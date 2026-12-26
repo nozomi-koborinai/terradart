@@ -12,4 +12,5 @@ export 'src/account/aws_account_primary_contact.dart'
 export 'src/account/aws_account_region.dart' show AwsAccountRegion;
 export 'src/data/aws_account_primary_contact.dart'
     show DataAwsAccountPrimaryContact;
-export 'src/data/aws_account_regions.dart' show DataAwsAccountRegions;
+export 'src/data/aws_account_regions.dart'
+    show DataAccountRegionsRegionOptStatusContains, DataAwsAccountRegions;

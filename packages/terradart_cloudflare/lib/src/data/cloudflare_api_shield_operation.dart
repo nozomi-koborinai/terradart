@@ -9,6 +9,108 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_api_shield_operation`.
 const Set<String> _cloudflareApiShieldOperationSensitive = <String>{};
 
+/// Data Api Shield Operation enum for `feature`.
+extension type const DataApiShieldOperationFeature._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApiShieldOperationFeature.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApiShieldOperationFeature.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApiShieldOperationFeature.arg(TfArg<String> arg) : this._(arg);
+
+  static const thresholds = DataApiShieldOperationFeature._(
+    TfArgLiteral('thresholds'),
+  );
+  static const parameterSchemas = DataApiShieldOperationFeature._(
+    TfArgLiteral('parameter_schemas'),
+  );
+  static const schemaInfo = DataApiShieldOperationFeature._(
+    TfArgLiteral('schema_info'),
+  );
+  static const confidenceIntervals = DataApiShieldOperationFeature._(
+    TfArgLiteral('confidence_intervals'),
+  );
+
+  static const List<DataApiShieldOperationFeature> values = [
+    thresholds,
+    parameterSchemas,
+    schemaInfo,
+    confidenceIntervals,
+  ];
+}
+
+/// Exactly one of `operation_id`, `filter` on `data.cloudflare_api_shield_operation`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.operationId(...)`.
+sealed class DataApiShieldOperationLookup {
+  const DataApiShieldOperationLookup();
+
+  /// Sets `operation_id`.
+  const factory DataApiShieldOperationLookup.operationId(
+    TfArg<String> operationId,
+  ) = DataApiShieldOperationLookupOperationId;
+
+  /// Sets `filter`.
+  const factory DataApiShieldOperationLookup.filter(
+    DataApiShieldOperationFilter filter,
+  ) = DataApiShieldOperationLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataApiShieldOperationLookup.operationId] choice: sets `operation_id`.
+final class DataApiShieldOperationLookupOperationId
+    extends DataApiShieldOperationLookup {
+  const DataApiShieldOperationLookupOperationId(this.operationId);
+
+  final TfArg<String> operationId;
+
+  @internal
+  @override
+  String get blockKey => 'operation_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'operation_id': operationId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'operation_id': operationId};
+}
+
+/// The [DataApiShieldOperationLookup.filter] choice: sets `filter`.
+final class DataApiShieldOperationLookupFilter
+    extends DataApiShieldOperationLookup {
+  const DataApiShieldOperationLookupFilter(this.filter);
+
+  final DataApiShieldOperationFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_api_shield_operation` (derived from provider schema).
 @immutable
@@ -26,7 +128,7 @@ final class DataApiShieldOperationFilter {
 
   final TfArg<String>? endpoint;
 
-  final TfArg<List<String>>? feature;
+  final EnumList<DataApiShieldOperationFilterFeature>? feature;
 
   final TfArg<List<String>>? host;
 
@@ -58,6 +160,37 @@ extension type const DataApiShieldOperationDirection._(TfArg<String> _)
   static const desc = DataApiShieldOperationDirection._(TfArgLiteral('desc'));
 
   static const List<DataApiShieldOperationDirection> values = [asc, desc];
+}
+
+/// `feature` — derived from the provider schema description.
+extension type const DataApiShieldOperationFilterFeature._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApiShieldOperationFilterFeature.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApiShieldOperationFilterFeature.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApiShieldOperationFilterFeature.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const thresholds = DataApiShieldOperationFilterFeature._(
+    TfArgLiteral('thresholds'),
+  );
+  static const parameterSchemas = DataApiShieldOperationFilterFeature._(
+    TfArgLiteral('parameter_schemas'),
+  );
+  static const schemaInfo = DataApiShieldOperationFilterFeature._(
+    TfArgLiteral('schema_info'),
+  );
+  static const confidenceIntervals = DataApiShieldOperationFilterFeature._(
+    TfArgLiteral('confidence_intervals'),
+  );
+
+  static const List<DataApiShieldOperationFilterFeature> values = [
+    thresholds,
+    parameterSchemas,
+    schemaInfo,
+    confidenceIntervals,
+  ];
 }
 
 /// `order` — derived from the provider schema description.
@@ -95,11 +228,10 @@ extension type const DataApiShieldOperationOrder._(TfArg<String> _)
 final class DataCloudflareApiShieldOperation extends Data {
   DataCloudflareApiShieldOperation(
     super.localName, {
-    TfArg<List<String>>? feature,
-    TfArg<String>? operationId,
+    EnumList<DataApiShieldOperationFeature>? feature,
+    required DataApiShieldOperationLookup lookup,
     TfArg<bool>? withSchemas,
     RefTo<CloudflareZone>? zoneId,
-    DataApiShieldOperationFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -107,10 +239,9 @@ final class DataCloudflareApiShieldOperation extends Data {
          terraformType: tfType,
          argMap: {
            'feature': ?feature,
-           'operation_id': ?operationId,
+           ...lookup.argMap,
            'with_schemas': ?withSchemas,
            'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
 

@@ -5,11 +5,45 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_billing_views`.
 const Set<String> _awsBillingViewsSensitive = <String>{};
 
+/// Data Billing Views Billing View enum for `billing_view_types`.
+extension type const DataBillingViewsBillingViewTypes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataBillingViewsBillingViewTypes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataBillingViewsBillingViewTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataBillingViewsBillingViewTypes.arg(TfArg<String> arg) : this._(arg);
+
+  static const primary = DataBillingViewsBillingViewTypes._(
+    TfArgLiteral('PRIMARY'),
+  );
+  static const billingGroup = DataBillingViewsBillingViewTypes._(
+    TfArgLiteral('BILLING_GROUP'),
+  );
+  static const custom = DataBillingViewsBillingViewTypes._(
+    TfArgLiteral('CUSTOM'),
+  );
+  static const billingTransfer = DataBillingViewsBillingViewTypes._(
+    TfArgLiteral('BILLING_TRANSFER'),
+  );
+  static const billingTransferShowback = DataBillingViewsBillingViewTypes._(
+    TfArgLiteral('BILLING_TRANSFER_SHOWBACK'),
+  );
+
+  static const List<DataBillingViewsBillingViewTypes> values = [
+    primary,
+    billingGroup,
+    custom,
+    billingTransfer,
+    billingTransferShowback,
+  ];
+}
+
 /// Factory wrapper for `aws_billing_views`.
 final class DataAwsBillingViews extends Data {
   DataAwsBillingViews(
     super.localName, {
-    TfArg<List<String>>? billingViewTypes,
+    EnumList<DataBillingViewsBillingViewTypes>? billingViewTypes,
     super.dependsOn,
     super.provider,
     super.timeouts,

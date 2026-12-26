@@ -1811,18 +1811,16 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataDomainLookupId',
+            'domain': 'DataDomainLookupDomain',
+          },
         ),
         MigrateSlot(
           tfName: 'organization_id',
@@ -9449,18 +9447,16 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataProxyRuleLookupId',
+            'domain': 'DataProxyRuleLookupDomain',
+          },
         ),
         MigrateSlot(
           tfName: 'project_id',
@@ -12332,6 +12328,62 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         ),
       ],
       shorthand: 'passwordWo',
+    ),
+    'DataDomainLookupDomain': MigrateHelper(
+      className: 'DataDomainLookupDomain',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'domain',
+          dartName: 'domain',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'domain',
+    ),
+    'DataDomainLookupId': MigrateHelper(
+      className: 'DataDomainLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataProxyRuleLookupDomain': MigrateHelper(
+      className: 'DataProxyRuleLookupDomain',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'domain',
+          dartName: 'domain',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'domain',
+    ),
+    'DataProxyRuleLookupId': MigrateHelper(
+      className: 'DataProxyRuleLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
     ),
     'EscalationSteps': MigrateHelper(
       className: 'EscalationSteps',

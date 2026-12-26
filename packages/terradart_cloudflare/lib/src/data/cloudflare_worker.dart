@@ -9,6 +9,74 @@ import '../workers/cloudflare_worker.dart';
 /// Sensitive field paths for `cloudflare_worker`.
 const Set<String> _cloudflareWorkerSensitive = <String>{};
 
+/// Exactly one of `worker_id`, `filter` on `data.cloudflare_worker`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.workerId(...)`.
+sealed class DataWorkerLookup {
+  const DataWorkerLookup();
+
+  /// Sets `worker_id`.
+  const factory DataWorkerLookup.workerId(TfArg<String> workerId) =
+      DataWorkerLookupWorkerId;
+
+  /// Sets `filter`.
+  const factory DataWorkerLookup.filter(DataWorkerFilter filter) =
+      DataWorkerLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataWorkerLookup.workerId] choice: sets `worker_id`.
+final class DataWorkerLookupWorkerId extends DataWorkerLookup {
+  const DataWorkerLookupWorkerId(this.workerId);
+
+  final TfArg<String> workerId;
+
+  @internal
+  @override
+  String get blockKey => 'worker_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'worker_id': workerId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'worker_id': workerId};
+}
+
+/// The [DataWorkerLookup.filter] choice: sets `filter`.
+final class DataWorkerLookupFilter extends DataWorkerLookup {
+  const DataWorkerLookupFilter(this.filter);
+
+  final DataWorkerFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_worker` (derived from provider schema).
 @immutable
@@ -74,18 +142,13 @@ final class DataCloudflareWorker extends Data {
   DataCloudflareWorker(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? workerId,
-    DataWorkerFilter? filter,
+    required DataWorkerLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'worker_id': ?workerId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_worker';

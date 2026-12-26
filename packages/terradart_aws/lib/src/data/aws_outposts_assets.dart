@@ -5,6 +5,36 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_outposts_assets`.
 const Set<String> _awsOutpostsAssetsSensitive = <String>{};
 
+/// Data Outposts Assets Status Id enum for `status_id_filter`.
+extension type const DataOutpostsAssetsStatusIdFilter._(TfArg<String> _)
+    implements TfArg<String> {
+  DataOutpostsAssetsStatusIdFilter.variable(String name)
+    : this._(TfArg.variable(name));
+  DataOutpostsAssetsStatusIdFilter.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataOutpostsAssetsStatusIdFilter.arg(TfArg<String> arg) : this._(arg);
+
+  static const active = DataOutpostsAssetsStatusIdFilter._(
+    TfArgLiteral('ACTIVE'),
+  );
+  static const retiring = DataOutpostsAssetsStatusIdFilter._(
+    TfArgLiteral('RETIRING'),
+  );
+  static const isolated = DataOutpostsAssetsStatusIdFilter._(
+    TfArgLiteral('ISOLATED'),
+  );
+  static const installing = DataOutpostsAssetsStatusIdFilter._(
+    TfArgLiteral('INSTALLING'),
+  );
+
+  static const List<DataOutpostsAssetsStatusIdFilter> values = [
+    active,
+    retiring,
+    isolated,
+    installing,
+  ];
+}
+
 /// Factory wrapper for `aws_outposts_assets`.
 final class DataAwsOutpostsAssets extends Data {
   DataAwsOutpostsAssets(
@@ -12,7 +42,7 @@ final class DataAwsOutpostsAssets extends Data {
     required TfArg<String> arn,
     TfArg<List<String>>? hostIdFilter,
     TfArg<String>? region,
-    TfArg<List<String>>? statusIdFilter,
+    EnumList<DataOutpostsAssetsStatusIdFilter>? statusIdFilter,
     super.dependsOn,
     super.provider,
     super.timeouts,

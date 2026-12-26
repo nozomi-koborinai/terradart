@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../project/appwrite_project.dart' show AppwriteProject;
@@ -8,6 +9,72 @@ import '../proxy/appwrite_proxy_rule.dart';
 /// Sensitive field paths for `appwrite_proxy_rule`.
 const Set<String> _appwriteProxyRuleSensitive = <String>{};
 
+/// Exactly one of `id`, `domain` on `data.appwrite_proxy_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataProxyRuleLookup {
+  const DataProxyRuleLookup();
+
+  /// Sets `id`.
+  const factory DataProxyRuleLookup.id(TfArg<String> id) =
+      DataProxyRuleLookupId;
+
+  /// Sets `domain`.
+  const factory DataProxyRuleLookup.domain(TfArg<String> domain) =
+      DataProxyRuleLookupDomain;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataProxyRuleLookup.id] choice: sets `id`.
+final class DataProxyRuleLookupId extends DataProxyRuleLookup {
+  const DataProxyRuleLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataProxyRuleLookup.domain] choice: sets `domain`.
+final class DataProxyRuleLookupDomain extends DataProxyRuleLookup {
+  const DataProxyRuleLookupDomain(this.domain);
+
+  final TfArg<String> domain;
+
+  @internal
+  @override
+  String get blockKey => 'domain';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
+}
+
 /// Factory wrapper for `appwrite_proxy_rule`.
 ///
 /// Fetches a custom domain proxy rule of an Appwrite project by ID or by
@@ -15,19 +82,14 @@ const Set<String> _appwriteProxyRuleSensitive = <String>{};
 final class DataAppwriteProxyRule extends Data {
   DataAppwriteProxyRule(
     super.localName, {
-    TfArg<String>? domain,
-    TfArg<String>? id,
+    required DataProxyRuleLookup lookup,
     RefTo<AppwriteProject>? projectId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'domain': ?domain,
-           'id': ?id,
-           'project_id': ?projectId?.encodeAs('id'),
-         },
+         argMap: {...lookup.argMap, 'project_id': ?projectId?.encodeAs('id')},
        );
 
   static const String tfType = 'appwrite_proxy_rule';

@@ -4,6 +4,3 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
-
-sealedNames:
-  "account_id, zone_id": scope

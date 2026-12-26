@@ -8,6 +8,63 @@ import '../route53/aws_route53_resolver_endpoint.dart'
 /// Sensitive field paths for `aws_route53_resolver_rules`.
 const Set<String> _awsRoute53ResolverRulesSensitive = <String>{};
 
+/// Data Route53 Resolver Rules Rule enum for `rule_type`.
+extension type const DataRoute53ResolverRulesRuleType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRoute53ResolverRulesRuleType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRoute53ResolverRulesRuleType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRoute53ResolverRulesRuleType.arg(TfArg<String> arg) : this._(arg);
+
+  static const forward = DataRoute53ResolverRulesRuleType._(
+    TfArgLiteral('FORWARD'),
+  );
+  static const system = DataRoute53ResolverRulesRuleType._(
+    TfArgLiteral('SYSTEM'),
+  );
+  static const recursive = DataRoute53ResolverRulesRuleType._(
+    TfArgLiteral('RECURSIVE'),
+  );
+  static const delegate = DataRoute53ResolverRulesRuleType._(
+    TfArgLiteral('DELEGATE'),
+  );
+
+  static const List<DataRoute53ResolverRulesRuleType> values = [
+    forward,
+    system,
+    recursive,
+    delegate,
+  ];
+}
+
+/// Data Route53 Resolver Rules Share enum for `share_status`.
+extension type const DataRoute53ResolverRulesShareStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRoute53ResolverRulesShareStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRoute53ResolverRulesShareStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRoute53ResolverRulesShareStatus.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const notShared = DataRoute53ResolverRulesShareStatus._(
+    TfArgLiteral('NOT_SHARED'),
+  );
+  static const sharedWithMe = DataRoute53ResolverRulesShareStatus._(
+    TfArgLiteral('SHARED_WITH_ME'),
+  );
+  static const sharedByMe = DataRoute53ResolverRulesShareStatus._(
+    TfArgLiteral('SHARED_BY_ME'),
+  );
+
+  static const List<DataRoute53ResolverRulesShareStatus> values = [
+    notShared,
+    sharedWithMe,
+    sharedByMe,
+  ];
+}
+
 /// Factory wrapper for `aws_route53_resolver_rules`.
 final class DataAwsRoute53ResolverRules extends Data {
   DataAwsRoute53ResolverRules(
@@ -16,8 +73,8 @@ final class DataAwsRoute53ResolverRules extends Data {
     TfArg<String>? ownerId,
     TfArg<String>? region,
     RefTo<AwsRoute53ResolverEndpoint>? resolverEndpointId,
-    TfArg<String>? ruleType,
-    TfArg<String>? shareStatus,
+    DataRoute53ResolverRulesRuleType? ruleType,
+    DataRoute53ResolverRulesShareStatus? shareStatus,
     super.dependsOn,
     super.provider,
     super.timeouts,

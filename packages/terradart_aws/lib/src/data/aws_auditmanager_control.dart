@@ -7,13 +7,35 @@ import '../auditmanager/aws_auditmanager_control.dart';
 /// Sensitive field paths for `aws_auditmanager_control`.
 const Set<String> _awsAuditmanagerControlSensitive = <String>{};
 
+/// Data Auditmanager Control enum for `type`.
+extension type const DataAuditmanagerControlType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataAuditmanagerControlType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataAuditmanagerControlType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataAuditmanagerControlType.arg(TfArg<String> arg) : this._(arg);
+
+  static const standard = DataAuditmanagerControlType._(
+    TfArgLiteral('Standard'),
+  );
+  static const custom = DataAuditmanagerControlType._(TfArgLiteral('Custom'));
+  static const core = DataAuditmanagerControlType._(TfArgLiteral('Core'));
+
+  static const List<DataAuditmanagerControlType> values = [
+    standard,
+    custom,
+    core,
+  ];
+}
+
 /// Factory wrapper for `aws_auditmanager_control`.
 final class DataAwsAuditmanagerControl extends Data {
   DataAwsAuditmanagerControl(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> type,
+    required DataAuditmanagerControlType type,
     super.dependsOn,
     super.provider,
     super.timeouts,

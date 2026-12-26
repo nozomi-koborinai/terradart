@@ -9,6 +9,77 @@ import '../zero_trust/cloudflare_zero_trust_casb_integration.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_casb_integration`.
 const Set<String> _cloudflareZeroTrustCasbIntegrationSensitive = <String>{};
 
+/// Exactly one of `id`, `filter` on `data.cloudflare_zero_trust_casb_integration`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataZeroTrustCasbIntegrationLookup {
+  const DataZeroTrustCasbIntegrationLookup();
+
+  /// Sets `id`.
+  const factory DataZeroTrustCasbIntegrationLookup.id(TfArg<String> id) =
+      DataZeroTrustCasbIntegrationLookupId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCasbIntegrationLookup.filter(
+    DataZeroTrustCasbIntegrationFilter filter,
+  ) = DataZeroTrustCasbIntegrationLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCasbIntegrationLookup.id] choice: sets `id`.
+final class DataZeroTrustCasbIntegrationLookupId
+    extends DataZeroTrustCasbIntegrationLookup {
+  const DataZeroTrustCasbIntegrationLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataZeroTrustCasbIntegrationLookup.filter] choice: sets `filter`.
+final class DataZeroTrustCasbIntegrationLookupFilter
+    extends DataZeroTrustCasbIntegrationLookup {
+  const DataZeroTrustCasbIntegrationLookupFilter(this.filter);
+
+  final DataZeroTrustCasbIntegrationFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_casb_integration` (derived from provider schema).
 @immutable
@@ -141,18 +212,13 @@ final class DataCloudflareZeroTrustCasbIntegration extends Data {
   DataCloudflareZeroTrustCasbIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? id,
-    DataZeroTrustCasbIntegrationFilter? filter,
+    required DataZeroTrustCasbIntegrationLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'id': ?id,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_casb_integration';

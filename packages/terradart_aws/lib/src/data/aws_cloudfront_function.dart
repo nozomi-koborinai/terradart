@@ -7,12 +7,29 @@ import '../cloudfront/aws_cloudfront_function.dart';
 /// Sensitive field paths for `aws_cloudfront_function`.
 const Set<String> _awsCloudfrontFunctionSensitive = <String>{};
 
+/// Data Cloudfront Function enum for `stage`.
+extension type const DataCloudfrontFunctionStage._(TfArg<String> _)
+    implements TfArg<String> {
+  DataCloudfrontFunctionStage.variable(String name)
+    : this._(TfArg.variable(name));
+  DataCloudfrontFunctionStage.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataCloudfrontFunctionStage.arg(TfArg<String> arg) : this._(arg);
+
+  static const development = DataCloudfrontFunctionStage._(
+    TfArgLiteral('DEVELOPMENT'),
+  );
+  static const live = DataCloudfrontFunctionStage._(TfArgLiteral('LIVE'));
+
+  static const List<DataCloudfrontFunctionStage> values = [development, live];
+}
+
 /// Factory wrapper for `aws_cloudfront_function`.
 final class DataAwsCloudfrontFunction extends Data {
   DataAwsCloudfrontFunction(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> stage,
+    required DataCloudfrontFunctionStage stage,
     super.dependsOn,
     super.provider,
     super.timeouts,

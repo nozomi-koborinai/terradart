@@ -64,6 +64,47 @@ extension type const DataSharesOrder._(TfArg<String> _)
   static const List<DataSharesOrder> values = [name, created];
 }
 
+/// Data Shares Resource enum for `resource_types`.
+extension type const DataSharesResourceTypes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataSharesResourceTypes.variable(String name) : this._(TfArg.variable(name));
+  DataSharesResourceTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataSharesResourceTypes.arg(TfArg<String> arg) : this._(arg);
+
+  static const customRuleset = DataSharesResourceTypes._(
+    TfArgLiteral('custom-ruleset'),
+  );
+  static const gatewayPolicy = DataSharesResourceTypes._(
+    TfArgLiteral('gateway-policy'),
+  );
+  static const gatewayDestinationIp = DataSharesResourceTypes._(
+    TfArgLiteral('gateway-destination-ip'),
+  );
+  static const gatewayBlockPageSettings = DataSharesResourceTypes._(
+    TfArgLiteral('gateway-block-page-settings'),
+  );
+  static const gatewayExtendedEmailMatching = DataSharesResourceTypes._(
+    TfArgLiteral('gateway-extended-email-matching'),
+  );
+  static const idpFederationGrant = DataSharesResourceTypes._(
+    TfArgLiteral('idp-federation-grant'),
+  );
+  static const trustGrant = DataSharesResourceTypes._(
+    TfArgLiteral('trust-grant'),
+  );
+
+  static const List<DataSharesResourceTypes> values = [
+    customRuleset,
+    gatewayPolicy,
+    gatewayDestinationIp,
+    gatewayBlockPageSettings,
+    gatewayExtendedEmailMatching,
+    idpFederationGrant,
+    trustGrant,
+  ];
+}
+
 /// Data Shares enum for `status`.
 extension type const DataSharesStatus._(TfArg<String> _)
     implements TfArg<String> {
@@ -111,7 +152,7 @@ final class DataCloudflareShares extends Data {
     DataSharesKind? kind,
     TfArg<num>? maxItems,
     DataSharesOrder? order,
-    TfArg<List<String>>? resourceTypes,
+    EnumList<DataSharesResourceTypes>? resourceTypes,
     DataSharesStatus? status,
     TfArg<List<String>>? tag,
     DataSharesTargetType? targetType,

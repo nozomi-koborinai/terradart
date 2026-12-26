@@ -5,12 +5,70 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_db_event_categories`.
 const Set<String> _awsDbEventCategoriesSensitive = <String>{};
 
+/// Data Db Event Categories Source enum for `source_type`.
+extension type const DataDbEventCategoriesSourceType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataDbEventCategoriesSourceType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataDbEventCategoriesSourceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataDbEventCategoriesSourceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const dbInstance = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-instance'),
+  );
+  static const dbParameterGroup = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-parameter-group'),
+  );
+  static const dbSecurityGroup = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-security-group'),
+  );
+  static const dbSnapshot = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-snapshot'),
+  );
+  static const dbCluster = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-cluster'),
+  );
+  static const dbClusterSnapshot = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-cluster-snapshot'),
+  );
+  static const customEngineVersion = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('custom-engine-version'),
+  );
+  static const dbProxy = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-proxy'),
+  );
+  static const blueGreenDeployment = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('blue-green-deployment'),
+  );
+  static const dbShardGroup = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('db-shard-group'),
+  );
+  static const zeroEtl = DataDbEventCategoriesSourceType._(
+    TfArgLiteral('zero-etl'),
+  );
+
+  static const List<DataDbEventCategoriesSourceType> values = [
+    dbInstance,
+    dbParameterGroup,
+    dbSecurityGroup,
+    dbSnapshot,
+    dbCluster,
+    dbClusterSnapshot,
+    customEngineVersion,
+    dbProxy,
+    blueGreenDeployment,
+    dbShardGroup,
+    zeroEtl,
+  ];
+}
+
 /// Factory wrapper for `aws_db_event_categories`.
 final class DataAwsDbEventCategories extends Data {
   DataAwsDbEventCategories(
     super.localName, {
     TfArg<String>? region,
-    TfArg<String>? sourceType,
+    DataDbEventCategoriesSourceType? sourceType,
     super.dependsOn,
     super.provider,
     super.timeouts,

@@ -6,6 +6,41 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_imagebuilder_container_recipes`.
 const Set<String> _awsImagebuilderContainerRecipesSensitive = <String>{};
 
+/// Data Imagebuilder Container Recipes enum for `owner`.
+extension type const DataImagebuilderContainerRecipesOwner._(TfArg<String> _)
+    implements TfArg<String> {
+  DataImagebuilderContainerRecipesOwner.variable(String name)
+    : this._(TfArg.variable(name));
+  DataImagebuilderContainerRecipesOwner.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataImagebuilderContainerRecipesOwner.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const self = DataImagebuilderContainerRecipesOwner._(
+    TfArgLiteral('Self'),
+  );
+  static const shared = DataImagebuilderContainerRecipesOwner._(
+    TfArgLiteral('Shared'),
+  );
+  static const amazon = DataImagebuilderContainerRecipesOwner._(
+    TfArgLiteral('Amazon'),
+  );
+  static const thirdparty = DataImagebuilderContainerRecipesOwner._(
+    TfArgLiteral('ThirdParty'),
+  );
+  static const awsmarketplace = DataImagebuilderContainerRecipesOwner._(
+    TfArgLiteral('AWSMarketplace'),
+  );
+
+  static const List<DataImagebuilderContainerRecipesOwner> values = [
+    self,
+    shared,
+    amazon,
+    thirdparty,
+    awsmarketplace,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_imagebuilder_container_recipes` (derived from provider schema).
 @immutable
@@ -30,7 +65,7 @@ final class DataImagebuilderContainerRecipesFilter {
 final class DataAwsImagebuilderContainerRecipes extends Data {
   DataAwsImagebuilderContainerRecipes(
     super.localName, {
-    TfArg<String>? owner,
+    DataImagebuilderContainerRecipesOwner? owner,
     TfArg<String>? region,
     List<DataImagebuilderContainerRecipesFilter>? filter,
     super.dependsOn,

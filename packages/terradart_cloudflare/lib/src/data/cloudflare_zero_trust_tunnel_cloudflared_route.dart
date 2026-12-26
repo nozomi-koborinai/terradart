@@ -12,6 +12,78 @@ import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.d
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredRouteSensitive =
     <String>{};
 
+/// Exactly one of `route_id`, `filter` on `data.cloudflare_zero_trust_tunnel_cloudflared_route`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.routeId(...)`.
+sealed class DataZeroTrustTunnelCloudflaredRouteLookup {
+  const DataZeroTrustTunnelCloudflaredRouteLookup();
+
+  /// Sets `route_id`.
+  const factory DataZeroTrustTunnelCloudflaredRouteLookup.routeId(
+    TfArg<String> routeId,
+  ) = DataZeroTrustTunnelCloudflaredRouteLookupRouteId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustTunnelCloudflaredRouteLookup.filter(
+    DataZeroTrustTunnelCloudflaredRouteFilter filter,
+  ) = DataZeroTrustTunnelCloudflaredRouteLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustTunnelCloudflaredRouteLookup.routeId] choice: sets `route_id`.
+final class DataZeroTrustTunnelCloudflaredRouteLookupRouteId
+    extends DataZeroTrustTunnelCloudflaredRouteLookup {
+  const DataZeroTrustTunnelCloudflaredRouteLookupRouteId(this.routeId);
+
+  final TfArg<String> routeId;
+
+  @internal
+  @override
+  String get blockKey => 'route_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'route_id': routeId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'route_id': routeId};
+}
+
+/// The [DataZeroTrustTunnelCloudflaredRouteLookup.filter] choice: sets `filter`.
+final class DataZeroTrustTunnelCloudflaredRouteLookupFilter
+    extends DataZeroTrustTunnelCloudflaredRouteLookup {
+  const DataZeroTrustTunnelCloudflaredRouteLookupFilter(this.filter);
+
+  final DataZeroTrustTunnelCloudflaredRouteFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_tunnel_cloudflared_route` (derived from provider schema).
 @immutable
@@ -37,7 +109,7 @@ final class DataZeroTrustTunnelCloudflaredRouteFilter {
 
   final TfArg<String>? networkSuperset;
 
-  final TfArg<List<String>>? tunTypes;
+  final EnumList<DataZeroTrustTunnelCloudflaredRouteTunTypes>? tunTypes;
 
   final TfArg<String>? tunnelId;
 
@@ -57,6 +129,51 @@ final class DataZeroTrustTunnelCloudflaredRouteFilter {
   };
 }
 
+/// `tun_types` — derived from the provider schema description.
+extension type const DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataZeroTrustTunnelCloudflaredRouteTunTypes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataZeroTrustTunnelCloudflaredRouteTunTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZeroTrustTunnelCloudflaredRouteTunTypes.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const cfdTunnel = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('cfd_tunnel'),
+  );
+  static const warpConnector = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('warp_connector'),
+  );
+  static const warp = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('warp'),
+  );
+  static const magic = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('magic'),
+  );
+  static const ipSec = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('ip_sec'),
+  );
+  static const gre = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('gre'),
+  );
+  static const cni = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
+    TfArgLiteral('cni'),
+  );
+
+  static const List<DataZeroTrustTunnelCloudflaredRouteTunTypes> values = [
+    cfdTunnel,
+    warpConnector,
+    warp,
+    magic,
+    ipSec,
+    gre,
+    cni,
+  ];
+}
+
 /// Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared_route`.
 ///
 /// Accepted Permissions
@@ -67,18 +184,13 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoute extends Data {
   DataCloudflareZeroTrustTunnelCloudflaredRoute(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? routeId,
-    DataZeroTrustTunnelCloudflaredRouteFilter? filter,
+    required DataZeroTrustTunnelCloudflaredRouteLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'route_id': ?routeId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared_route';

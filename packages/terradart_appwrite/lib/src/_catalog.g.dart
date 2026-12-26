@@ -402,8 +402,12 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `appwrite_domain`.',
-    constructorParams: <String>['localName', 'domain', 'id', 'organizationId'],
-    nestedTypes: <String>[],
+    constructorParams: <String>['localName', 'lookup', 'organizationId'],
+    nestedTypes: <String>[
+      'DataDomainLookup',
+      'DataDomainLookupId',
+      'DataDomainLookupDomain',
+    ],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_domain`.\n\nFetches a domain in an Appwrite organization by ID or by name. Use it to\nmanage the DNS records of a domain that Terraform does not own, such as one\nbought through the Console.',
@@ -1768,8 +1772,12 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `appwrite_proxy_rule`.',
-    constructorParams: <String>['localName', 'domain', 'id', 'projectId'],
-    nestedTypes: <String>[],
+    constructorParams: <String>['localName', 'lookup', 'projectId'],
+    nestedTypes: <String>[
+      'DataProxyRuleLookup',
+      'DataProxyRuleLookupId',
+      'DataProxyRuleLookupDomain',
+    ],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_proxy_rule`.\n\nFetches a custom domain proxy rule of an Appwrite project by ID or by\ndomain.',

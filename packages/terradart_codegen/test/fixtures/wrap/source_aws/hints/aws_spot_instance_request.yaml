@@ -37,6 +37,11 @@ properties:
           - "sc1"
           - "st1"
           - "gp3"
+  - api_name: instance_interruption_behavior
+    enum_values:
+      - "hibernate"
+      - "stop"
+      - "terminate"
   - api_name: maintenance_options
     properties:
       - api_name: auto_recovery
@@ -83,6 +88,10 @@ properties:
       - api_name: interface_type
         enum_values:
           - "secondary"
+  - api_name: spot_type
+    enum_values:
+      - "one-time"
+      - "persistent"
   - api_name: tenancy
     enum_values:
       - "default"

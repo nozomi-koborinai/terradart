@@ -139,12 +139,18 @@ export 'src/data/aws_bedrock_custom_models.dart'
 export 'src/data/aws_bedrock_foundation_model.dart'
     show DataAwsBedrockFoundationModel;
 export 'src/data/aws_bedrock_foundation_model_agreement_offers.dart'
-    show DataAwsBedrockFoundationModelAgreementOffers;
+    show
+        DataAwsBedrockFoundationModelAgreementOffers,
+        DataBedrockFoundationModelAgreementOffersOfferType;
 export 'src/data/aws_bedrock_foundation_models.dart'
-    show DataAwsBedrockFoundationModels;
+    show
+        DataAwsBedrockFoundationModels,
+        DataBedrockFoundationModelsByCustomizationType,
+        DataBedrockFoundationModelsByInferenceType,
+        DataBedrockFoundationModelsByOutputModality;
 export 'src/data/aws_bedrock_inference_profile.dart'
     show DataAwsBedrockInferenceProfile;
 export 'src/data/aws_bedrock_inference_profiles.dart'
-    show DataAwsBedrockInferenceProfiles;
+    show DataAwsBedrockInferenceProfiles, DataBedrockInferenceProfilesType;
 export 'src/data/aws_bedrock_use_case_for_model_access.dart'
     show DataAwsBedrockUseCaseForModelAccess;

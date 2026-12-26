@@ -5,13 +5,21 @@ library;
 
 export 'package:terradart_core/terradart_core.dart';
 
-export 'src/data/aws_wafv2_ip_set.dart' show DataAwsWafv2IpSet;
+export 'src/data/aws_wafv2_ip_set.dart'
+    show DataAwsWafv2IpSet, DataWafv2IpSetScope;
 export 'src/data/aws_wafv2_managed_rule_group.dart'
-    show DataAwsWafv2ManagedRuleGroup;
+    show DataAwsWafv2ManagedRuleGroup, DataWafv2ManagedRuleGroupScope;
 export 'src/data/aws_wafv2_regex_pattern_set.dart'
-    show DataAwsWafv2RegexPatternSet;
-export 'src/data/aws_wafv2_rule_group.dart' show DataAwsWafv2RuleGroup;
-export 'src/data/aws_wafv2_web_acl.dart' show DataAwsWafv2WebAcl;
+    show DataAwsWafv2RegexPatternSet, DataWafv2RegexPatternSetScope;
+export 'src/data/aws_wafv2_rule_group.dart'
+    show DataAwsWafv2RuleGroup, DataWafv2RuleGroupScope;
+export 'src/data/aws_wafv2_web_acl.dart'
+    show
+        DataAwsWafv2WebAcl,
+        DataWafv2WebAclLookup,
+        DataWafv2WebAclLookupName,
+        DataWafv2WebAclLookupResourceArn,
+        DataWafv2WebAclScope;
 export 'src/wafv2/aws_wafv2_api_key.dart' show AwsWafv2ApiKey, Wafv2ApiKeyScope;
 export 'src/wafv2/aws_wafv2_ip_set.dart'
     show

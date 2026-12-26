@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
@@ -8,15 +9,80 @@ import '../connect/aws_connect_user.dart';
 /// Sensitive field paths for `aws_connect_user`.
 const Set<String> _awsConnectUserSensitive = <String>{};
 
+/// Exactly one of `name`, `user_id` on `data.aws_connect_user`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataConnectUserLookup {
+  const DataConnectUserLookup();
+
+  /// Sets `name`.
+  const factory DataConnectUserLookup.name(TfArg<String> name) =
+      DataConnectUserLookupName;
+
+  /// Sets `user_id`.
+  const factory DataConnectUserLookup.userId(TfArg<String> userId) =
+      DataConnectUserLookupUserId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectUserLookup.name] choice: sets `name`.
+final class DataConnectUserLookupName extends DataConnectUserLookup {
+  const DataConnectUserLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataConnectUserLookup.userId] choice: sets `user_id`.
+final class DataConnectUserLookupUserId extends DataConnectUserLookup {
+  const DataConnectUserLookupUserId(this.userId);
+
+  final TfArg<String> userId;
+
+  @internal
+  @override
+  String get blockKey => 'user_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'user_id': userId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'user_id': userId};
+}
+
 /// Factory wrapper for `aws_connect_user`.
 final class DataAwsConnectUser extends Data {
   DataAwsConnectUser(
     super.localName, {
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
+    required DataConnectUserLookup lookup,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? userId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,10 +90,9 @@ final class DataAwsConnectUser extends Data {
          terraformType: tfType,
          argMap: {
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
+           ...lookup.argMap,
            'region': ?region,
            'tags': ?tags,
-           'user_id': ?userId,
          },
        );
 

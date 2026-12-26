@@ -1,9 +1,9 @@
 # Provider enum hints — cloudflare/terraform-provider-cloudflare
 
 One file per resource type: the enum value sets the provider's Go source
-enforces (`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource
-schemas under `internal/services/`, and the `switch` over an attribute
-in `Create` whose `default:` is an error), as a Magic Modules YAML subset
+enforces (`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource and
+data source schemas under `internal/services/`, and the `switch` over an
+attribute in `Create` whose `default:` is an error), as a Magic Modules YAML subset
 (`properties[].api_name` / `enum_values`). `terradart wrap
 --provider-enums` merges them into the schema IR (top-level attributes)
 and the nested helper types. `provider_version` must match
@@ -13,7 +13,8 @@ and the nested helper types. `provider_version` must match
 exactly one of (`<kind>validator.ExactlyOneOf` on an attribute or
 `resourcevalidator.ExactlyOneOf` in `ConfigValidators`, or an
 `AtLeastOneOf` set whose members all pairwise `ConflictsWith` /
-`Conflicting`), as dotted paths that share one parent block; `wrap`
+`Conflicting`, or the `account_id` / `zone_id` pair that `Create` or
+`Read` branches on), as dotted paths that share one parent block; `wrap`
 turns each into a required sealed type. `at_most_one_of_groups` lists
 the other sets of one block's inputs that pairwise `ConflictsWith` /
 `Conflicting` (and conflict with nothing else): the provider accepts

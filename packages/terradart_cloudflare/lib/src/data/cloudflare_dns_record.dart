@@ -9,6 +9,74 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_dns_record`.
 const Set<String> _cloudflareDnsRecordSensitive = <String>{};
 
+/// Exactly one of `dns_record_id`, `filter` on `data.cloudflare_dns_record`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.dnsRecordId(...)`.
+sealed class DataDnsRecordLookup {
+  const DataDnsRecordLookup();
+
+  /// Sets `dns_record_id`.
+  const factory DataDnsRecordLookup.dnsRecordId(TfArg<String> dnsRecordId) =
+      DataDnsRecordLookupDnsRecordId;
+
+  /// Sets `filter`.
+  const factory DataDnsRecordLookup.filter(DataDnsRecordFilter filter) =
+      DataDnsRecordLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataDnsRecordLookup.dnsRecordId] choice: sets `dns_record_id`.
+final class DataDnsRecordLookupDnsRecordId extends DataDnsRecordLookup {
+  const DataDnsRecordLookupDnsRecordId(this.dnsRecordId);
+
+  final TfArg<String> dnsRecordId;
+
+  @internal
+  @override
+  String get blockKey => 'dns_record_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'dns_record_id': dnsRecordId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'dns_record_id': dnsRecordId};
+}
+
+/// The [DataDnsRecordLookup.filter] choice: sets `filter`.
+final class DataDnsRecordLookupFilter extends DataDnsRecordLookup {
+  const DataDnsRecordLookupFilter(this.filter);
+
+  final DataDnsRecordFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_dns_record` (derived from provider schema).
 @immutable
@@ -343,20 +411,18 @@ final class DataDnsRecordTag {
 final class DataCloudflareDnsRecord extends Data {
   DataCloudflareDnsRecord(
     super.localName, {
-    TfArg<String>? dnsRecordId,
+    required DataDnsRecordLookup lookup,
     TfArg<bool>? includeShadowMetadata,
     RefTo<CloudflareZone>? zoneId,
-    DataDnsRecordFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dns_record_id': ?dnsRecordId,
+           ...lookup.argMap,
            'include_shadow_metadata': ?includeShadowMetadata,
            'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
 

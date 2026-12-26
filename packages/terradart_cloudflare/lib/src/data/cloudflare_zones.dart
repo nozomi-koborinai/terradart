@@ -78,6 +78,26 @@ extension type const DataZonesStatus._(TfArg<String> _)
   ];
 }
 
+/// Data Zones enum for `type`.
+extension type const DataZonesType._(TfArg<String> _) implements TfArg<String> {
+  DataZonesType.variable(String name) : this._(TfArg.variable(name));
+  DataZonesType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZonesType.arg(TfArg<String> arg) : this._(arg);
+
+  static const full = DataZonesType._(TfArgLiteral('full'));
+  static const partial = DataZonesType._(TfArgLiteral('partial'));
+  static const secondary = DataZonesType._(TfArgLiteral('secondary'));
+  static const internal = DataZonesType._(TfArgLiteral('internal'));
+
+  static const List<DataZonesType> values = [
+    full,
+    partial,
+    secondary,
+    internal,
+  ];
+}
+
 /// Typed helper for the `account` block of
 /// `cloudflare_zones` (derived from provider schema).
 @immutable
@@ -109,7 +129,7 @@ final class DataCloudflareZones extends Data {
     TfArg<String>? name,
     DataZonesOrder? order,
     DataZonesStatus? status,
-    TfArg<List<String>>? type,
+    EnumList<DataZonesType>? type,
     DataZonesAccount? account,
     super.dependsOn,
     super.provider,

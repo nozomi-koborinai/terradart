@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -9,26 +10,159 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_ruleset`.
 const Set<String> _cloudflareRulesetSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_ruleset`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataRulesetScope {
+  const DataRulesetScope();
+
+  /// Sets `account_id`.
+  const factory DataRulesetScope.accountId(RefTo<CloudflareAccount> accountId) =
+      DataRulesetScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataRulesetScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      DataRulesetScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataRulesetScope.accountId] choice: sets `account_id`.
+final class DataRulesetScopeAccountId extends DataRulesetScope {
+  const DataRulesetScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataRulesetScope.zoneId] choice: sets `zone_id`.
+final class DataRulesetScopeZoneId extends DataRulesetScope {
+  const DataRulesetScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
+/// Exactly one of `id`, `ruleset_id` on `data.cloudflare_ruleset`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataRulesetLookup {
+  const DataRulesetLookup();
+
+  /// Sets `id`.
+  const factory DataRulesetLookup.id(TfArg<String> id) = DataRulesetLookupId;
+
+  /// Sets `ruleset_id`.
+  const factory DataRulesetLookup.rulesetId(TfArg<String> rulesetId) =
+      DataRulesetLookupRulesetId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataRulesetLookup.id] choice: sets `id`.
+final class DataRulesetLookupId extends DataRulesetLookup {
+  const DataRulesetLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataRulesetLookup.rulesetId] choice: sets `ruleset_id`.
+final class DataRulesetLookupRulesetId extends DataRulesetLookup {
+  const DataRulesetLookupRulesetId(this.rulesetId);
+
+  final TfArg<String> rulesetId;
+
+  @internal
+  @override
+  String get blockKey => 'ruleset_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'ruleset_id': rulesetId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'ruleset_id': rulesetId};
+}
+
 /// Factory wrapper for `cloudflare_ruleset`.
 final class DataCloudflareRuleset extends Data {
   DataCloudflareRuleset(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? id,
+    required DataRulesetScope scope,
+    required DataRulesetLookup lookup,
     TfArg<bool>? includeRules,
-    TfArg<String>? rulesetId,
-    RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'id': ?id,
+           ...scope.argMap,
+           ...lookup.argMap,
            'include_rules': ?includeRules,
-           'ruleset_id': ?rulesetId,
-           'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
 

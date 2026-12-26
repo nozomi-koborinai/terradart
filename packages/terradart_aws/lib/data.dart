@@ -11,17 +11,25 @@ export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_account_primary_contact.dart'
     show DataAwsAccountPrimaryContact;
-export 'src/data/aws_account_regions.dart' show DataAwsAccountRegions;
+export 'src/data/aws_account_regions.dart'
+    show DataAccountRegionsRegionOptStatusContains, DataAwsAccountRegions;
 export 'src/data/aws_accountaccess_application.dart'
-    show DataAwsAccountaccessApplication;
+    show
+        DataAccountaccessApplicationLookup,
+        DataAccountaccessApplicationLookupArn,
+        DataAccountaccessApplicationLookupIdentityCenterInstanceArn,
+        DataAwsAccountaccessApplication;
 export 'src/data/aws_accountaccess_entitlements.dart'
     show
         DataAccountaccessEntitlementsFilter,
         DataAccountaccessEntitlementsIdentityCenter,
+        DataAccountaccessEntitlementsIdentityCenterGroupId,
+        DataAccountaccessEntitlementsIdentityCenterUserId,
         DataAccountaccessEntitlementsPrincipal,
         DataAccountaccessEntitlementsPrincipalRole,
         DataAwsAccountaccessEntitlements;
-export 'src/data/aws_acm_certificate.dart' show DataAwsAcmCertificate;
+export 'src/data/aws_acm_certificate.dart'
+    show DataAcmCertificateKeyTypes, DataAwsAcmCertificate;
 export 'src/data/aws_acmpca_certificate.dart' show DataAwsAcmpcaCertificate;
 export 'src/data/aws_acmpca_certificate_authority.dart'
     show DataAwsAcmpcaCertificateAuthority;
@@ -40,18 +48,32 @@ export 'src/data/aws_api_gateway_authorizers.dart'
     show DataAwsApiGatewayAuthorizers;
 export 'src/data/aws_api_gateway_domain_name.dart'
     show DataAwsApiGatewayDomainName;
-export 'src/data/aws_api_gateway_export.dart' show DataAwsApiGatewayExport;
+export 'src/data/aws_api_gateway_export.dart'
+    show
+        DataApiGatewayExportAccepts,
+        DataApiGatewayExportType,
+        DataAwsApiGatewayExport;
 export 'src/data/aws_api_gateway_resource.dart' show DataAwsApiGatewayResource;
 export 'src/data/aws_api_gateway_rest_api.dart' show DataAwsApiGatewayRestApi;
-export 'src/data/aws_api_gateway_sdk.dart' show DataAwsApiGatewaySdk;
+export 'src/data/aws_api_gateway_sdk.dart'
+    show DataApiGatewaySdkType, DataAwsApiGatewaySdk;
 export 'src/data/aws_api_gateway_vpc_link.dart' show DataAwsApiGatewayVpcLink;
 export 'src/data/aws_apigatewayv2_api.dart' show DataAwsApigatewayv2Api;
 export 'src/data/aws_apigatewayv2_apis.dart' show DataAwsApigatewayv2Apis;
-export 'src/data/aws_apigatewayv2_export.dart' show DataAwsApigatewayv2Export;
+export 'src/data/aws_apigatewayv2_export.dart'
+    show
+        DataApigatewayv2ExportOutputType,
+        DataApigatewayv2ExportSpecification,
+        DataApigatewayv2ExportVersion,
+        DataAwsApigatewayv2Export;
 export 'src/data/aws_apigatewayv2_vpc_link.dart'
     show DataAwsApigatewayv2VpcLink;
 export 'src/data/aws_appconfig_application.dart'
-    show DataAwsAppconfigApplication;
+    show
+        DataAppconfigApplicationLookup,
+        DataAppconfigApplicationLookupId,
+        DataAppconfigApplicationLookupName,
+        DataAwsAppconfigApplication;
 export 'src/data/aws_appconfig_configuration_profile.dart'
     show DataAwsAppconfigConfigurationProfile;
 export 'src/data/aws_appconfig_configuration_profiles.dart'
@@ -75,22 +97,33 @@ export 'src/data/aws_appmesh_virtual_service.dart'
     show DataAwsAppmeshVirtualService;
 export 'src/data/aws_apprunner_hosted_zone_id.dart'
     show DataAwsApprunnerHostedZoneId;
-export 'src/data/aws_appstream_image.dart' show DataAwsAppstreamImage;
+export 'src/data/aws_appstream_image.dart'
+    show
+        DataAppstreamImageLookup,
+        DataAppstreamImageLookupArn,
+        DataAppstreamImageLookupName,
+        DataAppstreamImageLookupNameRegex,
+        DataAppstreamImageType,
+        DataAwsAppstreamImage;
 export 'src/data/aws_arcregionswitch_plan.dart' show DataAwsArcregionswitchPlan;
 export 'src/data/aws_arcregionswitch_route53_health_checks.dart'
     show DataAwsArcregionswitchRoute53HealthChecks;
 export 'src/data/aws_arn.dart' show DataAwsArn;
 export 'src/data/aws_athena_named_query.dart' show DataAwsAthenaNamedQuery;
-export 'src/data/aws_auditmanager_control.dart' show DataAwsAuditmanagerControl;
+export 'src/data/aws_auditmanager_control.dart'
+    show DataAuditmanagerControlType, DataAwsAuditmanagerControl;
 export 'src/data/aws_auditmanager_framework.dart'
-    show DataAwsAuditmanagerFramework;
+    show DataAuditmanagerFrameworkType, DataAwsAuditmanagerFramework;
 export 'src/data/aws_autoscaling_group.dart' show DataAwsAutoscalingGroup;
 export 'src/data/aws_autoscaling_groups.dart'
     show DataAutoscalingGroupsFilter, DataAwsAutoscalingGroups;
 export 'src/data/aws_availability_zone.dart'
     show DataAvailabilityZoneFilter, DataAwsAvailabilityZone;
 export 'src/data/aws_availability_zones.dart'
-    show DataAvailabilityZonesFilter, DataAwsAvailabilityZones;
+    show
+        DataAvailabilityZonesFilter,
+        DataAvailabilityZonesState,
+        DataAwsAvailabilityZones;
 export 'src/data/aws_backup_framework.dart' show DataAwsBackupFramework;
 export 'src/data/aws_backup_plan.dart' show DataAwsBackupPlan;
 export 'src/data/aws_backup_report_plan.dart' show DataAwsBackupReportPlan;
@@ -98,7 +131,13 @@ export 'src/data/aws_backup_selection.dart' show DataAwsBackupSelection;
 export 'src/data/aws_backup_vault.dart' show DataAwsBackupVault;
 export 'src/data/aws_batch_compute_environment.dart'
     show DataAwsBatchComputeEnvironment;
-export 'src/data/aws_batch_job_definition.dart' show DataAwsBatchJobDefinition;
+export 'src/data/aws_batch_job_definition.dart'
+    show
+        DataAwsBatchJobDefinition,
+        DataBatchJobDefinitionLookup,
+        DataBatchJobDefinitionLookupArn,
+        DataBatchJobDefinitionLookupName,
+        DataBatchJobDefinitionStatus;
 export 'src/data/aws_batch_job_queue.dart' show DataAwsBatchJobQueue;
 export 'src/data/aws_batch_scheduling_policy.dart'
     show DataAwsBatchSchedulingPolicy;
@@ -108,13 +147,19 @@ export 'src/data/aws_bedrock_custom_models.dart'
 export 'src/data/aws_bedrock_foundation_model.dart'
     show DataAwsBedrockFoundationModel;
 export 'src/data/aws_bedrock_foundation_model_agreement_offers.dart'
-    show DataAwsBedrockFoundationModelAgreementOffers;
+    show
+        DataAwsBedrockFoundationModelAgreementOffers,
+        DataBedrockFoundationModelAgreementOffersOfferType;
 export 'src/data/aws_bedrock_foundation_models.dart'
-    show DataAwsBedrockFoundationModels;
+    show
+        DataAwsBedrockFoundationModels,
+        DataBedrockFoundationModelsByCustomizationType,
+        DataBedrockFoundationModelsByInferenceType,
+        DataBedrockFoundationModelsByOutputModality;
 export 'src/data/aws_bedrock_inference_profile.dart'
     show DataAwsBedrockInferenceProfile;
 export 'src/data/aws_bedrock_inference_profiles.dart'
-    show DataAwsBedrockInferenceProfiles;
+    show DataAwsBedrockInferenceProfiles, DataBedrockInferenceProfilesType;
 export 'src/data/aws_bedrock_use_case_for_model_access.dart'
     show DataAwsBedrockUseCaseForModelAccess;
 export 'src/data/aws_bedrockagent_agent_versions.dart'
@@ -124,7 +169,8 @@ export 'src/data/aws_bedrockagent_agent_versions.dart'
         DataBedrockagentAgentVersionsGuardrailConfiguration;
 export 'src/data/aws_billing_service_account.dart'
     show DataAwsBillingServiceAccount;
-export 'src/data/aws_billing_views.dart' show DataAwsBillingViews;
+export 'src/data/aws_billing_views.dart'
+    show DataAwsBillingViews, DataBillingViewsBillingViewTypes;
 export 'src/data/aws_budgets_budget.dart' show DataAwsBudgetsBudget;
 export 'src/data/aws_caller_identity.dart' show DataAwsCallerIdentity;
 export 'src/data/aws_canonical_user_id.dart' show DataAwsCanonicalUserId;
@@ -137,9 +183,15 @@ export 'src/data/aws_ce_tags.dart'
         DataCeTagsDimension,
         DataCeTagsFilter,
         DataCeTagsFilterTags,
+        DataCeTagsKey,
+        DataCeTagsMatchOptions,
         DataCeTagsNot,
         DataCeTagsOr,
+        DataCeTagsQuery,
+        DataCeTagsQuerySearchString,
+        DataCeTagsQuerySortBy,
         DataCeTagsSortBy,
+        DataCeTagsSortOrder,
         DataCeTagsTimePeriod;
 export 'src/data/aws_chatbot_slack_workspace.dart'
     show DataAwsChatbotSlackWorkspace;
@@ -148,16 +200,32 @@ export 'src/data/aws_cloudcontrolapi_resource.dart'
 export 'src/data/aws_cloudformation_export.dart'
     show DataAwsCloudformationExport;
 export 'src/data/aws_cloudformation_stack.dart' show DataAwsCloudformationStack;
-export 'src/data/aws_cloudformation_type.dart' show DataAwsCloudformationType;
+export 'src/data/aws_cloudformation_type.dart'
+    show DataAwsCloudformationType, DataCloudformationType;
 export 'src/data/aws_cloudfront_cache_policy.dart'
-    show DataAwsCloudfrontCachePolicy;
+    show
+        DataAwsCloudfrontCachePolicy,
+        DataCloudfrontCachePolicyLookup,
+        DataCloudfrontCachePolicyLookupId,
+        DataCloudfrontCachePolicyLookupName;
 export 'src/data/aws_cloudfront_connection_group.dart'
-    show DataAwsCloudfrontConnectionGroup;
+    show
+        DataAwsCloudfrontConnectionGroup,
+        DataCloudfrontConnectionGroupLookup,
+        DataCloudfrontConnectionGroupLookupId,
+        DataCloudfrontConnectionGroupLookupRoutingEndpoint;
 export 'src/data/aws_cloudfront_distribution.dart'
     show DataAwsCloudfrontDistribution;
 export 'src/data/aws_cloudfront_distribution_tenant.dart'
-    show DataAwsCloudfrontDistributionTenant;
-export 'src/data/aws_cloudfront_function.dart' show DataAwsCloudfrontFunction;
+    show
+        DataAwsCloudfrontDistributionTenant,
+        DataCloudfrontDistributionTenantLookup,
+        DataCloudfrontDistributionTenantLookupArn,
+        DataCloudfrontDistributionTenantLookupDomain,
+        DataCloudfrontDistributionTenantLookupId,
+        DataCloudfrontDistributionTenantLookupName;
+export 'src/data/aws_cloudfront_function.dart'
+    show DataAwsCloudfrontFunction, DataCloudfrontFunctionStage;
 export 'src/data/aws_cloudfront_log_delivery_canonical_user_id.dart'
     show DataAwsCloudfrontLogDeliveryCanonicalUserId;
 export 'src/data/aws_cloudfront_origin_access_control.dart'
@@ -167,11 +235,19 @@ export 'src/data/aws_cloudfront_origin_access_identities.dart'
 export 'src/data/aws_cloudfront_origin_access_identity.dart'
     show DataAwsCloudfrontOriginAccessIdentity;
 export 'src/data/aws_cloudfront_origin_request_policy.dart'
-    show DataAwsCloudfrontOriginRequestPolicy;
+    show
+        DataAwsCloudfrontOriginRequestPolicy,
+        DataCloudfrontOriginRequestPolicyLookup,
+        DataCloudfrontOriginRequestPolicyLookupId,
+        DataCloudfrontOriginRequestPolicyLookupName;
 export 'src/data/aws_cloudfront_realtime_log_config.dart'
     show DataAwsCloudfrontRealtimeLogConfig;
 export 'src/data/aws_cloudfront_response_headers_policy.dart'
-    show DataAwsCloudfrontResponseHeadersPolicy;
+    show
+        DataAwsCloudfrontResponseHeadersPolicy,
+        DataCloudfrontResponseHeadersPolicyLookup,
+        DataCloudfrontResponseHeadersPolicyLookupId,
+        DataCloudfrontResponseHeadersPolicyLookupName;
 export 'src/data/aws_cloudhsm_v2_cluster.dart' show DataAwsCloudhsmV2Cluster;
 export 'src/data/aws_cloudtrail_service_account.dart'
     show DataAwsCloudtrailServiceAccount;
@@ -204,7 +280,9 @@ export 'src/data/aws_cloudwatch_log_groups.dart'
 export 'src/data/aws_codeartifact_authorization_token.dart'
     show DataAwsCodeartifactAuthorizationToken;
 export 'src/data/aws_codeartifact_repository_endpoint.dart'
-    show DataAwsCodeartifactRepositoryEndpoint;
+    show
+        DataAwsCodeartifactRepositoryEndpoint,
+        DataCodeartifactRepositoryEndpointFormat;
 export 'src/data/aws_codebuild_fleet.dart' show DataAwsCodebuildFleet;
 export 'src/data/aws_codecatalyst_dev_environment.dart'
     show
@@ -217,7 +295,11 @@ export 'src/data/aws_codecommit_repository.dart'
 export 'src/data/aws_codeguruprofiler_profiling_group.dart'
     show DataAwsCodeguruprofilerProfilingGroup;
 export 'src/data/aws_codestarconnections_connection.dart'
-    show DataAwsCodestarconnectionsConnection;
+    show
+        DataAwsCodestarconnectionsConnection,
+        DataCodestarconnectionsConnectionLookup,
+        DataCodestarconnectionsConnectionLookupArn,
+        DataCodestarconnectionsConnectionLookupName;
 export 'src/data/aws_cognito_identity_pool.dart'
     show DataAwsCognitoIdentityPool;
 export 'src/data/aws_cognito_user_group.dart' show DataAwsCognitoUserGroup;
@@ -232,30 +314,81 @@ export 'src/data/aws_cognito_user_pool_signing_certificate.dart'
 export 'src/data/aws_cognito_user_pools.dart' show DataAwsCognitoUserPools;
 export 'src/data/aws_connect_bot_association.dart'
     show DataAwsConnectBotAssociation, DataConnectBotAssociationLexBot;
-export 'src/data/aws_connect_contact_flow.dart' show DataAwsConnectContactFlow;
+export 'src/data/aws_connect_contact_flow.dart'
+    show
+        DataAwsConnectContactFlow,
+        DataConnectContactFlowLookup,
+        DataConnectContactFlowLookupContactFlowId,
+        DataConnectContactFlowLookupName;
 export 'src/data/aws_connect_contact_flow_module.dart'
-    show DataAwsConnectContactFlowModule;
+    show
+        DataAwsConnectContactFlowModule,
+        DataConnectContactFlowModuleLookup,
+        DataConnectContactFlowModuleLookupContactFlowModuleId,
+        DataConnectContactFlowModuleLookupName;
 export 'src/data/aws_connect_hours_of_operation.dart'
-    show DataAwsConnectHoursOfOperation;
-export 'src/data/aws_connect_instance.dart' show DataAwsConnectInstance;
+    show
+        DataAwsConnectHoursOfOperation,
+        DataConnectHoursOfOperationLookup,
+        DataConnectHoursOfOperationLookupHoursOfOperationId,
+        DataConnectHoursOfOperationLookupName;
+export 'src/data/aws_connect_instance.dart'
+    show
+        DataAwsConnectInstance,
+        DataConnectInstanceLookup,
+        DataConnectInstanceLookupInstanceAlias,
+        DataConnectInstanceLookupInstanceId;
 export 'src/data/aws_connect_instance_storage_config.dart'
-    show DataAwsConnectInstanceStorageConfig;
+    show
+        DataAwsConnectInstanceStorageConfig,
+        DataConnectInstanceStorageConfigResourceType;
 export 'src/data/aws_connect_lambda_function_association.dart'
     show DataAwsConnectLambdaFunctionAssociation;
 export 'src/data/aws_connect_prompt.dart' show DataAwsConnectPrompt;
-export 'src/data/aws_connect_queue.dart' show DataAwsConnectQueue;
+export 'src/data/aws_connect_queue.dart'
+    show
+        DataAwsConnectQueue,
+        DataConnectQueueLookup,
+        DataConnectQueueLookupName,
+        DataConnectQueueLookupQueueId;
 export 'src/data/aws_connect_quick_connect.dart'
-    show DataAwsConnectQuickConnect;
+    show
+        DataAwsConnectQuickConnect,
+        DataConnectQuickConnectLookup,
+        DataConnectQuickConnectLookupName,
+        DataConnectQuickConnectLookupQuickConnectId;
 export 'src/data/aws_connect_routing_profile.dart'
-    show DataAwsConnectRoutingProfile;
+    show
+        DataAwsConnectRoutingProfile,
+        DataConnectRoutingProfileLookup,
+        DataConnectRoutingProfileLookupName,
+        DataConnectRoutingProfileLookupRoutingProfileId;
 export 'src/data/aws_connect_security_profile.dart'
-    show DataAwsConnectSecurityProfile;
-export 'src/data/aws_connect_user.dart' show DataAwsConnectUser;
+    show
+        DataAwsConnectSecurityProfile,
+        DataConnectSecurityProfileLookup,
+        DataConnectSecurityProfileLookupName,
+        DataConnectSecurityProfileLookupSecurityProfileId;
+export 'src/data/aws_connect_user.dart'
+    show
+        DataAwsConnectUser,
+        DataConnectUserLookup,
+        DataConnectUserLookupName,
+        DataConnectUserLookupUserId;
 export 'src/data/aws_connect_user_hierarchy_group.dart'
-    show DataAwsConnectUserHierarchyGroup;
+    show
+        DataAwsConnectUserHierarchyGroup,
+        DataConnectUserHierarchyGroupLookup,
+        DataConnectUserHierarchyGroupLookupHierarchyGroupId,
+        DataConnectUserHierarchyGroupLookupName;
 export 'src/data/aws_connect_user_hierarchy_structure.dart'
     show DataAwsConnectUserHierarchyStructure;
-export 'src/data/aws_connect_vocabulary.dart' show DataAwsConnectVocabulary;
+export 'src/data/aws_connect_vocabulary.dart'
+    show
+        DataAwsConnectVocabulary,
+        DataConnectVocabularyLookup,
+        DataConnectVocabularyLookupName,
+        DataConnectVocabularyLookupVocabularyId;
 export 'src/data/aws_controltower_controls.dart'
     show DataAwsControltowerControls;
 export 'src/data/aws_cur_report_definition.dart'
@@ -272,7 +405,8 @@ export 'src/data/aws_datazone_domain.dart' show DataAwsDatazoneDomain;
 export 'src/data/aws_datazone_environment_blueprint.dart'
     show DataAwsDatazoneEnvironmentBlueprint;
 export 'src/data/aws_db_cluster_snapshot.dart' show DataAwsDbClusterSnapshot;
-export 'src/data/aws_db_event_categories.dart' show DataAwsDbEventCategories;
+export 'src/data/aws_db_event_categories.dart'
+    show DataAwsDbEventCategories, DataDbEventCategoriesSourceType;
 export 'src/data/aws_db_instance.dart' show DataAwsDbInstance;
 export 'src/data/aws_db_instances.dart'
     show DataAwsDbInstances, DataDbInstancesFilter;
@@ -287,7 +421,9 @@ export 'src/data/aws_devopsguru_notification_channel.dart'
         DataDevopsguruNotificationChannelFilters,
         DataDevopsguruNotificationChannelSns;
 export 'src/data/aws_devopsguru_resource_collection.dart'
-    show DataAwsDevopsguruResourceCollection;
+    show
+        DataAwsDevopsguruResourceCollection,
+        DataDevopsguruResourceCollectionType;
 export 'src/data/aws_directory_service_directory.dart'
     show DataAwsDirectoryServiceDirectory;
 export 'src/data/aws_dms_certificate.dart' show DataAwsDmsCertificate;
@@ -297,16 +433,26 @@ export 'src/data/aws_dms_replication_instance.dart'
 export 'src/data/aws_dms_replication_subnet_group.dart'
     show DataAwsDmsReplicationSubnetGroup;
 export 'src/data/aws_dms_replication_task.dart' show DataAwsDmsReplicationTask;
-export 'src/data/aws_docdb_engine_version.dart' show DataAwsDocdbEngineVersion;
+export 'src/data/aws_docdb_engine_version.dart'
+    show
+        DataAwsDocdbEngineVersion,
+        DataDocdbEngineVersionSelection,
+        DataDocdbEngineVersionSelectionPreferredVersions,
+        DataDocdbEngineVersionSelectionVersion;
 export 'src/data/aws_docdb_orderable_db_instance.dart'
-    show DataAwsDocdbOrderableDbInstance;
+    show
+        DataAwsDocdbOrderableDbInstance,
+        DataDocdbOrderableDbInstanceSelection,
+        DataDocdbOrderableDbInstanceSelectionInstanceClass,
+        DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses;
 export 'src/data/aws_dx_connection.dart' show DataAwsDxConnection;
 export 'src/data/aws_dx_gateway.dart' show DataAwsDxGateway;
 export 'src/data/aws_dx_location.dart' show DataAwsDxLocation;
 export 'src/data/aws_dx_locations.dart' show DataAwsDxLocations;
 export 'src/data/aws_dx_router_configuration.dart'
     show DataAwsDxRouterConfiguration;
-export 'src/data/aws_dynamodb_backups.dart' show DataAwsDynamodbBackups;
+export 'src/data/aws_dynamodb_backups.dart'
+    show DataAwsDynamodbBackups, DataDynamodbBackupsBackupType;
 export 'src/data/aws_dynamodb_table.dart'
     show DataAwsDynamodbTable, DataDynamodbTableServerSideEncryption;
 export 'src/data/aws_dynamodb_table_item.dart' show DataAwsDynamodbTableItem;
@@ -338,9 +484,15 @@ export 'src/data/aws_ec2_host.dart' show DataAwsEc2Host, DataEc2HostFilter;
 export 'src/data/aws_ec2_hosts.dart' show DataAwsEc2Hosts, DataEc2HostsFilter;
 export 'src/data/aws_ec2_instance_type.dart' show DataAwsEc2InstanceType;
 export 'src/data/aws_ec2_instance_type_offering.dart'
-    show DataAwsEc2InstanceTypeOffering, DataEc2InstanceTypeOfferingFilter;
+    show
+        DataAwsEc2InstanceTypeOffering,
+        DataEc2InstanceTypeOfferingFilter,
+        DataEc2InstanceTypeOfferingLocationType;
 export 'src/data/aws_ec2_instance_type_offerings.dart'
-    show DataAwsEc2InstanceTypeOfferings, DataEc2InstanceTypeOfferingsFilter;
+    show
+        DataAwsEc2InstanceTypeOfferings,
+        DataEc2InstanceTypeOfferingsFilter,
+        DataEc2InstanceTypeOfferingsLocationType;
 export 'src/data/aws_ec2_instance_types.dart'
     show DataAwsEc2InstanceTypes, DataEc2InstanceTypesFilter;
 export 'src/data/aws_ec2_local_gateway.dart'
@@ -462,8 +614,13 @@ export 'src/data/aws_ecr_lifecycle_policy_document.dart'
     show
         DataAwsEcrLifecyclePolicyDocument,
         DataEcrLifecyclePolicyDocumentAction,
+        DataEcrLifecyclePolicyDocumentCountType,
         DataEcrLifecyclePolicyDocumentRule,
-        DataEcrLifecyclePolicyDocumentSelection;
+        DataEcrLifecyclePolicyDocumentSelection,
+        DataEcrLifecyclePolicyDocumentStorageClass,
+        DataEcrLifecyclePolicyDocumentTagStatus,
+        DataEcrLifecyclePolicyDocumentTargetStorageClass,
+        DataEcrLifecyclePolicyDocumentType;
 export 'src/data/aws_ecr_pull_through_cache_rule.dart'
     show DataAwsEcrPullThroughCacheRule;
 export 'src/data/aws_ecr_repositories.dart' show DataAwsEcrRepositories;
@@ -486,11 +643,15 @@ export 'src/data/aws_ecs_task_execution.dart'
         DataEcsTaskExecutionCapacityProviderStrategy,
         DataEcsTaskExecutionContainerOverrides,
         DataEcsTaskExecutionEnvironment,
+        DataEcsTaskExecutionLaunchType,
         DataEcsTaskExecutionNetworkConfiguration,
         DataEcsTaskExecutionOverrides,
         DataEcsTaskExecutionPlacementConstraints,
         DataEcsTaskExecutionPlacementStrategy,
-        DataEcsTaskExecutionResourceRequirements;
+        DataEcsTaskExecutionPropagateTags,
+        DataEcsTaskExecutionResourceRequirements,
+        DataEcsTaskExecutionResourceRequirementsType,
+        DataEcsTaskExecutionType;
 export 'src/data/aws_efs_access_point.dart' show DataAwsEfsAccessPoint;
 export 'src/data/aws_efs_access_points.dart' show DataAwsEfsAccessPoints;
 export 'src/data/aws_efs_file_system.dart' show DataAwsEfsFileSystem;
@@ -503,7 +664,8 @@ export 'src/data/aws_eks_addon.dart' show DataAwsEksAddon;
 export 'src/data/aws_eks_addon_version.dart' show DataAwsEksAddonVersion;
 export 'src/data/aws_eks_cluster.dart' show DataAwsEksCluster;
 export 'src/data/aws_eks_cluster_auth.dart' show DataAwsEksClusterAuth;
-export 'src/data/aws_eks_cluster_versions.dart' show DataAwsEksClusterVersions;
+export 'src/data/aws_eks_cluster_versions.dart'
+    show DataAwsEksClusterVersions, DataEksClusterVersionsVersionStatus;
 export 'src/data/aws_eks_clusters.dart' show DataAwsEksClusters;
 export 'src/data/aws_eks_node_group.dart' show DataAwsEksNodeGroup;
 export 'src/data/aws_eks_node_groups.dart' show DataAwsEksNodeGroups;
@@ -517,13 +679,22 @@ export 'src/data/aws_elasticache_cluster.dart' show DataAwsElasticacheCluster;
 export 'src/data/aws_elasticache_replication_group.dart'
     show DataAwsElasticacheReplicationGroup;
 export 'src/data/aws_elasticache_reserved_cache_node_offering.dart'
-    show DataAwsElasticacheReservedCacheNodeOffering;
+    show
+        DataAwsElasticacheReservedCacheNodeOffering,
+        DataElasticacheReservedCacheNodeOfferingDuration,
+        DataElasticacheReservedCacheNodeOfferingProductDescription,
+        DataElasticacheReservedCacheNodeOfferingType;
 export 'src/data/aws_elasticache_serverless_cache.dart'
     show DataAwsElasticacheServerlessCache;
 export 'src/data/aws_elasticache_service_update_actions.dart'
-    show DataAwsElasticacheServiceUpdateActions;
+    show
+        DataAwsElasticacheServiceUpdateActions,
+        DataElasticacheServiceUpdateActionsLookup,
+        DataElasticacheServiceUpdateActionsLookupCacheClusterId,
+        DataElasticacheServiceUpdateActionsLookupReplicationGroupId,
+        DataElasticacheServiceUpdateActionsServiceUpdateStatus;
 export 'src/data/aws_elasticache_service_updates.dart'
-    show DataAwsElasticacheServiceUpdates;
+    show DataAwsElasticacheServiceUpdates, DataElasticacheServiceUpdatesStatus;
 export 'src/data/aws_elasticache_subnet_group.dart'
     show DataAwsElasticacheSubnetGroup;
 export 'src/data/aws_elasticache_user.dart'
@@ -558,7 +729,12 @@ export 'src/data/aws_globalaccelerator_accelerator.dart'
 export 'src/data/aws_globalaccelerator_custom_routing_accelerator.dart'
     show DataAwsGlobalacceleratorCustomRoutingAccelerator;
 export 'src/data/aws_glue_catalog.dart' show DataAwsGlueCatalog;
-export 'src/data/aws_glue_catalog_table.dart' show DataAwsGlueCatalogTable;
+export 'src/data/aws_glue_catalog_table.dart'
+    show
+        DataAwsGlueCatalogTable,
+        DataGlueCatalogTableSnapshot,
+        DataGlueCatalogTableSnapshotQueryAsOfTime,
+        DataGlueCatalogTableSnapshotTransactionId;
 export 'src/data/aws_glue_connection.dart' show DataAwsGlueConnection;
 export 'src/data/aws_glue_data_catalog_encryption_settings.dart'
     show DataAwsGlueDataCatalogEncryptionSettings;
@@ -568,7 +744,8 @@ export 'src/data/aws_glue_script.dart'
         DataAwsGlueScript,
         DataGlueScriptArgs,
         DataGlueScriptDagEdge,
-        DataGlueScriptDagNode;
+        DataGlueScriptDagNode,
+        DataGlueScriptLanguage;
 export 'src/data/aws_grafana_workspace.dart' show DataAwsGrafanaWorkspace;
 export 'src/data/aws_guardduty_detector.dart' show DataAwsGuarddutyDetector;
 export 'src/data/aws_guardduty_finding_ids.dart'
@@ -580,7 +757,11 @@ export 'src/data/aws_iam_instance_profile.dart' show DataAwsIamInstanceProfile;
 export 'src/data/aws_iam_instance_profiles.dart'
     show DataAwsIamInstanceProfiles;
 export 'src/data/aws_iam_openid_connect_provider.dart'
-    show DataAwsIamOpenidConnectProvider;
+    show
+        DataAwsIamOpenidConnectProvider,
+        DataIamOpenidConnectProviderLookup,
+        DataIamOpenidConnectProviderLookupArn,
+        DataIamOpenidConnectProviderLookupUrl;
 export 'src/data/aws_iam_outbound_web_identity_federation.dart'
     show DataAwsIamOutboundWebIdentityFederation;
 export 'src/data/aws_iam_policy.dart' show DataAwsIamPolicy;
@@ -588,9 +769,11 @@ export 'src/data/aws_iam_policy_document.dart'
     show
         DataAwsIamPolicyDocument,
         DataIamPolicyDocumentCondition,
+        DataIamPolicyDocumentEffect,
         DataIamPolicyDocumentNotPrincipals,
         DataIamPolicyDocumentPrincipals,
-        DataIamPolicyDocumentStatement;
+        DataIamPolicyDocumentStatement,
+        DataIamPolicyDocumentVersion;
 export 'src/data/aws_iam_principal_policy_simulation.dart'
     show
         DataAwsIamPrincipalPolicySimulation,
@@ -602,16 +785,26 @@ export 'src/data/aws_iam_role_policy_attachments.dart'
 export 'src/data/aws_iam_roles.dart' show DataAwsIamRoles;
 export 'src/data/aws_iam_saml_provider.dart' show DataAwsIamSamlProvider;
 export 'src/data/aws_iam_server_certificate.dart'
-    show DataAwsIamServerCertificate;
+    show
+        DataAwsIamServerCertificate,
+        DataIamServerCertificateName,
+        DataIamServerCertificateNameChoice,
+        DataIamServerCertificateNamePrefix;
 export 'src/data/aws_iam_session_context.dart' show DataAwsIamSessionContext;
 export 'src/data/aws_iam_user.dart' show DataAwsIamUser;
-export 'src/data/aws_iam_user_ssh_key.dart' show DataAwsIamUserSshKey;
+export 'src/data/aws_iam_user_ssh_key.dart'
+    show DataAwsIamUserSshKey, DataIamUserSshKeyEncoding;
 export 'src/data/aws_iam_users.dart' show DataAwsIamUsers;
 export 'src/data/aws_identitystore_group.dart'
     show
         DataAwsIdentitystoreGroup,
         DataIdentitystoreGroupAlternateIdentifier,
+        DataIdentitystoreGroupAlternateIdentifierExternalId,
+        DataIdentitystoreGroupAlternateIdentifierUniqueAttribute,
         DataIdentitystoreGroupExternalId,
+        DataIdentitystoreGroupLookup,
+        DataIdentitystoreGroupLookupAlternateIdentifier,
+        DataIdentitystoreGroupLookupGroupId,
         DataIdentitystoreGroupUniqueAttribute;
 export 'src/data/aws_identitystore_group_memberships.dart'
     show DataAwsIdentitystoreGroupMemberships;
@@ -620,19 +813,28 @@ export 'src/data/aws_identitystore_user.dart'
     show
         DataAwsIdentitystoreUser,
         DataIdentitystoreUserAlternateIdentifier,
+        DataIdentitystoreUserAlternateIdentifierExternalId,
+        DataIdentitystoreUserAlternateIdentifierUniqueAttribute,
         DataIdentitystoreUserExternalId,
+        DataIdentitystoreUserLookup,
+        DataIdentitystoreUserLookupAlternateIdentifier,
+        DataIdentitystoreUserLookupUserId,
         DataIdentitystoreUserUniqueAttribute;
 export 'src/data/aws_identitystore_users.dart' show DataAwsIdentitystoreUsers;
 export 'src/data/aws_imagebuilder_component.dart'
     show DataAwsImagebuilderComponent;
 export 'src/data/aws_imagebuilder_components.dart'
-    show DataAwsImagebuilderComponents, DataImagebuilderComponentsFilter;
+    show
+        DataAwsImagebuilderComponents,
+        DataImagebuilderComponentsFilter,
+        DataImagebuilderComponentsOwner;
 export 'src/data/aws_imagebuilder_container_recipe.dart'
     show DataAwsImagebuilderContainerRecipe;
 export 'src/data/aws_imagebuilder_container_recipes.dart'
     show
         DataAwsImagebuilderContainerRecipes,
-        DataImagebuilderContainerRecipesFilter;
+        DataImagebuilderContainerRecipesFilter,
+        DataImagebuilderContainerRecipesOwner;
 export 'src/data/aws_imagebuilder_distribution_configuration.dart'
     show DataAwsImagebuilderDistributionConfiguration;
 export 'src/data/aws_imagebuilder_distribution_configurations.dart'
@@ -649,7 +851,10 @@ export 'src/data/aws_imagebuilder_image_pipelines.dart'
 export 'src/data/aws_imagebuilder_image_recipe.dart'
     show DataAwsImagebuilderImageRecipe;
 export 'src/data/aws_imagebuilder_image_recipes.dart'
-    show DataAwsImagebuilderImageRecipes, DataImagebuilderImageRecipesFilter;
+    show
+        DataAwsImagebuilderImageRecipes,
+        DataImagebuilderImageRecipesFilter,
+        DataImagebuilderImageRecipesOwner;
 export 'src/data/aws_imagebuilder_infrastructure_configuration.dart'
     show DataAwsImagebuilderInfrastructureConfiguration;
 export 'src/data/aws_imagebuilder_infrastructure_configurations.dart'
@@ -659,10 +864,12 @@ export 'src/data/aws_imagebuilder_infrastructure_configurations.dart'
 export 'src/data/aws_inspector_rules_packages.dart'
     show DataAwsInspectorRulesPackages;
 export 'src/data/aws_instance.dart' show DataAwsInstance, DataInstanceFilter;
-export 'src/data/aws_instances.dart' show DataAwsInstances, DataInstancesFilter;
+export 'src/data/aws_instances.dart'
+    show DataAwsInstances, DataInstancesFilter, DataInstancesInstanceStateNames;
 export 'src/data/aws_internet_gateway.dart'
     show DataAwsInternetGateway, DataInternetGatewayFilter;
-export 'src/data/aws_iot_endpoint.dart' show DataAwsIotEndpoint;
+export 'src/data/aws_iot_endpoint.dart'
+    show DataAwsIotEndpoint, DataIotEndpointType;
 export 'src/data/aws_iot_registration_code.dart'
     show DataAwsIotRegistrationCode;
 export 'src/data/aws_ip_ranges.dart' show DataAwsIpRanges;
@@ -681,12 +888,20 @@ export 'src/data/aws_kinesis_stream_consumer.dart'
     show DataAwsKinesisStreamConsumer;
 export 'src/data/aws_kms_alias.dart' show DataAwsKmsAlias;
 export 'src/data/aws_kms_ciphertext.dart' show DataAwsKmsCiphertext;
-export 'src/data/aws_kms_custom_key_store.dart' show DataAwsKmsCustomKeyStore;
+export 'src/data/aws_kms_custom_key_store.dart'
+    show
+        DataAwsKmsCustomKeyStore,
+        DataKmsCustomKeyStoreLookup,
+        DataKmsCustomKeyStoreLookupCustomKeyStoreId,
+        DataKmsCustomKeyStoreLookupCustomKeyStoreName;
 export 'src/data/aws_kms_key.dart' show DataAwsKmsKey;
 export 'src/data/aws_kms_public_key.dart' show DataAwsKmsPublicKey;
 export 'src/data/aws_kms_secret.dart' show DataAwsKmsSecret, DataKmsSecret;
 export 'src/data/aws_kms_secrets.dart'
-    show DataAwsKmsSecrets, DataKmsSecretsSecret;
+    show
+        DataAwsKmsSecrets,
+        DataKmsSecretsEncryptionAlgorithm,
+        DataKmsSecretsSecret;
 export 'src/data/aws_lakeformation_data_lake_settings.dart'
     show DataAwsLakeformationDataLakeSettings;
 export 'src/data/aws_lakeformation_permissions.dart'
@@ -698,6 +913,7 @@ export 'src/data/aws_lakeformation_permissions.dart'
         DataLakeformationPermissionsExpression,
         DataLakeformationPermissionsLfTag,
         DataLakeformationPermissionsLfTagPolicy,
+        DataLakeformationPermissionsResourceType,
         DataLakeformationPermissionsTable,
         DataLakeformationPermissionsTableWithColumns;
 export 'src/data/aws_lakeformation_resource.dart'
@@ -709,7 +925,11 @@ export 'src/data/aws_lambda_function.dart' show DataAwsLambdaFunction;
 export 'src/data/aws_lambda_function_url.dart' show DataAwsLambdaFunctionUrl;
 export 'src/data/aws_lambda_functions.dart' show DataAwsLambdaFunctions;
 export 'src/data/aws_lambda_invocation.dart' show DataAwsLambdaInvocation;
-export 'src/data/aws_lambda_layer_version.dart' show DataAwsLambdaLayerVersion;
+export 'src/data/aws_lambda_layer_version.dart'
+    show
+        DataAwsLambdaLayerVersion,
+        DataLambdaLayerVersionCompatibleArchitecture,
+        DataLambdaLayerVersionCompatibleRuntime;
 export 'src/data/aws_lambdamicrovms_image_version.dart'
     show DataAwsLambdamicrovmsImageVersion;
 export 'src/data/aws_lambdaweb_function.dart' show DataAwsLambdawebFunction;
@@ -719,7 +939,8 @@ export 'src/data/aws_launch_configuration.dart' show DataAwsLaunchConfiguration;
 export 'src/data/aws_launch_template.dart'
     show DataAwsLaunchTemplate, DataLaunchTemplateFilter;
 export 'src/data/aws_lb.dart' show DataAwsLb;
-export 'src/data/aws_lb_hosted_zone_id.dart' show DataAwsLbHostedZoneId;
+export 'src/data/aws_lb_hosted_zone_id.dart'
+    show DataAwsLbHostedZoneId, DataLbHostedZoneIdLoadBalancerType;
 export 'src/data/aws_lb_listener.dart' show DataAwsLbListener;
 export 'src/data/aws_lb_listener_rule.dart'
     show
@@ -736,6 +957,9 @@ export 'src/data/aws_lb_listener_rule.dart'
         DataLbListenerRuleHttpHeader,
         DataLbListenerRuleHttpRequestMethod,
         DataLbListenerRuleJwtValidation,
+        DataLbListenerRuleLookup,
+        DataLbListenerRuleLookupArn,
+        DataLbListenerRuleLookupListenerArn,
         DataLbListenerRulePathPattern,
         DataLbListenerRuleQueryString,
         DataLbListenerRuleRedirect,
@@ -782,17 +1006,30 @@ export 'src/data/aws_memorydb_snapshot.dart' show DataAwsMemorydbSnapshot;
 export 'src/data/aws_memorydb_subnet_group.dart'
     show DataAwsMemorydbSubnetGroup;
 export 'src/data/aws_memorydb_user.dart' show DataAwsMemorydbUser;
-export 'src/data/aws_mq_broker.dart' show DataAwsMqBroker;
+export 'src/data/aws_mq_broker.dart'
+    show
+        DataAwsMqBroker,
+        DataMqBrokerLookup,
+        DataMqBrokerLookupBrokerId,
+        DataMqBrokerLookupBrokerName;
 export 'src/data/aws_mq_broker_engine_types.dart'
-    show DataAwsMqBrokerEngineTypes;
+    show DataAwsMqBrokerEngineTypes, DataMqBrokerEngineTypesEngineType;
 export 'src/data/aws_mq_broker_instance_type_offerings.dart'
-    show DataAwsMqBrokerInstanceTypeOfferings;
+    show
+        DataAwsMqBrokerInstanceTypeOfferings,
+        DataMqBrokerInstanceTypeOfferingsEngineType,
+        DataMqBrokerInstanceTypeOfferingsStorageType;
 export 'src/data/aws_msk_bootstrap_brokers.dart'
     show DataAwsMskBootstrapBrokers;
 export 'src/data/aws_msk_broker_nodes.dart' show DataAwsMskBrokerNodes;
 export 'src/data/aws_msk_cluster.dart' show DataAwsMskCluster;
 export 'src/data/aws_msk_configuration.dart' show DataAwsMskConfiguration;
-export 'src/data/aws_msk_kafka_version.dart' show DataAwsMskKafkaVersion;
+export 'src/data/aws_msk_kafka_version.dart'
+    show
+        DataAwsMskKafkaVersion,
+        DataMskKafkaVersionSelection,
+        DataMskKafkaVersionSelectionPreferredVersions,
+        DataMskKafkaVersionSelectionVersion;
 export 'src/data/aws_msk_topic.dart' show DataAwsMskTopic;
 export 'src/data/aws_msk_vpc_connection.dart' show DataAwsMskVpcConnection;
 export 'src/data/aws_mskconnect_connector.dart' show DataAwsMskconnectConnector;
@@ -805,9 +1042,13 @@ export 'src/data/aws_nat_gateway.dart'
 export 'src/data/aws_nat_gateways.dart'
     show DataAwsNatGateways, DataNatGatewaysFilter;
 export 'src/data/aws_neptune_engine_version.dart'
-    show DataAwsNeptuneEngineVersion;
+    show DataAwsNeptuneEngineVersion, DataNeptuneEngineVersionEngine;
 export 'src/data/aws_neptune_orderable_db_instance.dart'
-    show DataAwsNeptuneOrderableDbInstance;
+    show
+        DataAwsNeptuneOrderableDbInstance,
+        DataNeptuneOrderableDbInstanceSelection,
+        DataNeptuneOrderableDbInstanceSelectionInstanceClass,
+        DataNeptuneOrderableDbInstanceSelectionPreferredInstanceClasses;
 export 'src/data/aws_network_acls.dart'
     show DataAwsNetworkAcls, DataNetworkAclsFilter;
 export 'src/data/aws_network_interface.dart'
@@ -815,7 +1056,7 @@ export 'src/data/aws_network_interface.dart'
 export 'src/data/aws_network_interfaces.dart'
     show DataAwsNetworkInterfaces, DataNetworkInterfacesFilter;
 export 'src/data/aws_networkfirewall_firewall.dart'
-    show DataAwsNetworkfirewallFirewall;
+    show DataAwsNetworkfirewallFirewall, DataNetworkfirewallFirewallType;
 export 'src/data/aws_networkfirewall_firewall_policy.dart'
     show DataAwsNetworkfirewallFirewallPolicy;
 export 'src/data/aws_networkfirewall_resource_policy.dart'
@@ -829,23 +1070,34 @@ export 'src/data/aws_networkmanager_core_network.dart'
 export 'src/data/aws_networkmanager_core_network_policy_document.dart'
     show
         DataAwsNetworkmanagerCoreNetworkPolicyDocument,
+        DataNetworkmanagerCoreNetworkPolicyDocumentActionType,
+        DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod,
         DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentConditions,
         DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPolicies,
         DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesAction,
+        DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType,
         DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingConditions,
         DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRules,
         DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesAction,
+        DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType,
+        DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic,
         DataNetworkmanagerCoreNetworkPolicyDocumentCoreNetworkConfiguration,
         DataNetworkmanagerCoreNetworkPolicyDocumentEdgeLocationAssociation,
         DataNetworkmanagerCoreNetworkPolicyDocumentEdgeLocations,
         DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditions,
+        DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType,
+        DataNetworkmanagerCoreNetworkPolicyDocumentMode,
         DataNetworkmanagerCoreNetworkPolicyDocumentNetworkFunctionGroups,
+        DataNetworkmanagerCoreNetworkPolicyDocumentOperator,
         DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicies,
+        DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection,
         DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyRules,
         DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinition,
         DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinitionAction,
         DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActions,
+        DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction,
         DataNetworkmanagerCoreNetworkPolicyDocumentSegments,
+        DataNetworkmanagerCoreNetworkPolicyDocumentVersion,
         DataNetworkmanagerCoreNetworkPolicyDocumentVia,
         DataNetworkmanagerCoreNetworkPolicyDocumentWhenSentTo,
         DataNetworkmanagerCoreNetworkPolicyDocumentWithEdgeOverride;
@@ -895,15 +1147,27 @@ export 'src/data/aws_odb_network_peering_connections.dart'
 export 'src/data/aws_odb_networks.dart' show DataAwsOdbNetworks;
 export 'src/data/aws_opensearch_domain.dart' show DataAwsOpensearchDomain;
 export 'src/data/aws_opensearchserverless_access_policy.dart'
-    show DataAwsOpensearchserverlessAccessPolicy;
+    show
+        DataAwsOpensearchserverlessAccessPolicy,
+        DataOpensearchserverlessAccessPolicyType;
 export 'src/data/aws_opensearchserverless_collection.dart'
-    show DataAwsOpensearchserverlessCollection;
+    show
+        DataAwsOpensearchserverlessCollection,
+        DataOpensearchserverlessCollectionLookup,
+        DataOpensearchserverlessCollectionLookupId,
+        DataOpensearchserverlessCollectionLookupName;
 export 'src/data/aws_opensearchserverless_collection_group.dart'
-    show DataAwsOpensearchserverlessCollectionGroup;
+    show
+        DataAwsOpensearchserverlessCollectionGroup,
+        DataOpensearchserverlessCollectionGroupLookup,
+        DataOpensearchserverlessCollectionGroupLookupId,
+        DataOpensearchserverlessCollectionGroupLookupName;
 export 'src/data/aws_opensearchserverless_collection_groups.dart'
     show DataAwsOpensearchserverlessCollectionGroups;
 export 'src/data/aws_opensearchserverless_lifecycle_policy.dart'
-    show DataAwsOpensearchserverlessLifecyclePolicy;
+    show
+        DataAwsOpensearchserverlessLifecyclePolicy,
+        DataOpensearchserverlessLifecyclePolicyType;
 export 'src/data/aws_opensearchserverless_security_config.dart'
     show
         DataAwsOpensearchserverlessSecurityConfig,
@@ -944,18 +1208,32 @@ export 'src/data/aws_organizations_policy.dart' show DataAwsOrganizationsPolicy;
 export 'src/data/aws_organizations_resource_tags.dart'
     show DataAwsOrganizationsResourceTags;
 export 'src/data/aws_outposts_asset.dart' show DataAwsOutpostsAsset;
-export 'src/data/aws_outposts_assets.dart' show DataAwsOutpostsAssets;
+export 'src/data/aws_outposts_assets.dart'
+    show DataAwsOutpostsAssets, DataOutpostsAssetsStatusIdFilter;
 export 'src/data/aws_outposts_outpost.dart' show DataAwsOutpostsOutpost;
 export 'src/data/aws_outposts_outpost_instance_type.dart'
-    show DataAwsOutpostsOutpostInstanceType;
+    show
+        DataAwsOutpostsOutpostInstanceType,
+        DataOutpostsOutpostInstanceTypeSelection,
+        DataOutpostsOutpostInstanceTypeSelectionInstanceType,
+        DataOutpostsOutpostInstanceTypeSelectionPreferredInstanceTypes;
 export 'src/data/aws_outposts_outpost_instance_types.dart'
     show DataAwsOutpostsOutpostInstanceTypes;
 export 'src/data/aws_outposts_outposts.dart' show DataAwsOutpostsOutposts;
-export 'src/data/aws_outposts_site.dart' show DataAwsOutpostsSite;
+export 'src/data/aws_outposts_site.dart'
+    show
+        DataAwsOutpostsSite,
+        DataOutpostsSiteLookup,
+        DataOutpostsSiteLookupId,
+        DataOutpostsSiteLookupName;
 export 'src/data/aws_outposts_sites.dart' show DataAwsOutpostsSites;
 export 'src/data/aws_partition.dart' show DataAwsPartition;
 export 'src/data/aws_polly_voices.dart'
-    show DataAwsPollyVoices, DataPollyVoices;
+    show
+        DataAwsPollyVoices,
+        DataPollyVoices,
+        DataPollyVoicesEngine,
+        DataPollyVoicesLanguageCode;
 export 'src/data/aws_prefix_list.dart'
     show DataAwsPrefixList, DataPrefixListFilter;
 export 'src/data/aws_pricing_product.dart'
@@ -972,8 +1250,17 @@ export 'src/data/aws_quicksight_group.dart' show DataAwsQuicksightGroup;
 export 'src/data/aws_quicksight_theme.dart' show DataAwsQuicksightTheme;
 export 'src/data/aws_quicksight_user.dart' show DataAwsQuicksightUser;
 export 'src/data/aws_ram_resource_share.dart'
-    show DataAwsRamResourceShare, DataRamResourceShareFilter;
-export 'src/data/aws_rds_certificate.dart' show DataAwsRdsCertificate;
+    show
+        DataAwsRamResourceShare,
+        DataRamResourceShareFilter,
+        DataRamResourceShareResourceOwner,
+        DataRamResourceShareStatusFilter;
+export 'src/data/aws_rds_certificate.dart'
+    show
+        DataAwsRdsCertificate,
+        DataRdsCertificateSelection,
+        DataRdsCertificateSelectionDefaultForNewLaunches,
+        DataRdsCertificateSelectionLatestValidTill;
 export 'src/data/aws_rds_cluster.dart' show DataAwsRdsCluster;
 export 'src/data/aws_rds_cluster_parameter_group.dart'
     show DataAwsRdsClusterParameterGroup;
@@ -981,12 +1268,15 @@ export 'src/data/aws_rds_clusters.dart'
     show DataAwsRdsClusters, DataRdsClustersFilter;
 export 'src/data/aws_rds_engine_version.dart'
     show DataAwsRdsEngineVersion, DataRdsEngineVersionFilter;
-export 'src/data/aws_rds_events.dart' show DataAwsRdsEvents;
+export 'src/data/aws_rds_events.dart'
+    show DataAwsRdsEvents, DataRdsEventsSourceType;
 export 'src/data/aws_rds_global_cluster.dart' show DataAwsRdsGlobalCluster;
 export 'src/data/aws_rds_orderable_db_instance.dart'
     show DataAwsRdsOrderableDbInstance;
 export 'src/data/aws_rds_reserved_instance_offering.dart'
-    show DataAwsRdsReservedInstanceOffering;
+    show
+        DataAwsRdsReservedInstanceOffering,
+        DataRdsReservedInstanceOfferingType;
 export 'src/data/aws_rds_snapshots.dart'
     show DataAwsRdsSnapshots, DataRdsSnapshotsFilter;
 export 'src/data/aws_redshift_cluster.dart' show DataAwsRedshiftCluster;
@@ -996,7 +1286,9 @@ export 'src/data/aws_redshift_data_shares.dart' show DataAwsRedshiftDataShares;
 export 'src/data/aws_redshift_orderable_cluster.dart'
     show DataAwsRedshiftOrderableCluster;
 export 'src/data/aws_redshift_producer_data_shares.dart'
-    show DataAwsRedshiftProducerDataShares;
+    show
+        DataAwsRedshiftProducerDataShares,
+        DataRedshiftProducerDataSharesStatus;
 export 'src/data/aws_redshift_subnet_group.dart'
     show DataAwsRedshiftSubnetGroup;
 export 'src/data/aws_redshiftserverless_credentials.dart'
@@ -1005,7 +1297,12 @@ export 'src/data/aws_redshiftserverless_namespace.dart'
     show DataAwsRedshiftserverlessNamespace;
 export 'src/data/aws_redshiftserverless_workgroup.dart'
     show DataAwsRedshiftserverlessWorkgroup;
-export 'src/data/aws_region.dart' show DataAwsRegion;
+export 'src/data/aws_region.dart'
+    show
+        DataAwsRegion,
+        DataRegionLookup,
+        DataRegionLookupName,
+        DataRegionLookupRegion;
 export 'src/data/aws_regions.dart' show DataAwsRegions, DataRegionsFilter;
 export 'src/data/aws_resiliencehubv2_policy.dart'
     show DataAwsResiliencehubv2Policy;
@@ -1042,9 +1339,12 @@ export 'src/data/aws_route53_resolver_query_log_config.dart'
         DataAwsRoute53ResolverQueryLogConfig,
         DataRoute53ResolverQueryLogConfigFilter;
 export 'src/data/aws_route53_resolver_rule.dart'
-    show DataAwsRoute53ResolverRule;
+    show DataAwsRoute53ResolverRule, DataRoute53ResolverRuleType;
 export 'src/data/aws_route53_resolver_rules.dart'
-    show DataAwsRoute53ResolverRules;
+    show
+        DataAwsRoute53ResolverRules,
+        DataRoute53ResolverRulesRuleType,
+        DataRoute53ResolverRulesShareStatus;
 export 'src/data/aws_route53_traffic_policy_document.dart'
     show
         DataAwsRoute53TrafficPolicyDocument,
@@ -1055,11 +1355,17 @@ export 'src/data/aws_route53_traffic_policy_document.dart'
         DataRoute53TrafficPolicyDocumentPrimary,
         DataRoute53TrafficPolicyDocumentRegion,
         DataRoute53TrafficPolicyDocumentRule,
-        DataRoute53TrafficPolicyDocumentSecondary;
+        DataRoute53TrafficPolicyDocumentSecondary,
+        DataRoute53TrafficPolicyDocumentType,
+        DataRoute53TrafficPolicyDocumentVersion;
 export 'src/data/aws_route53_zone.dart' show DataAwsRoute53Zone;
 export 'src/data/aws_route53_zones.dart' show DataAwsRoute53Zones;
 export 'src/data/aws_route53profiles_profile.dart'
-    show DataAwsRoute53profilesProfile;
+    show
+        DataAwsRoute53profilesProfile,
+        DataRoute53profilesProfileLookup,
+        DataRoute53profilesProfileLookupId,
+        DataRoute53profilesProfileLookupName;
 export 'src/data/aws_route53profiles_profiles.dart'
     show DataAwsRoute53profilesProfiles;
 export 'src/data/aws_route_table.dart'
@@ -1081,8 +1387,10 @@ export 'src/data/aws_s3_bucket_replication_configuration.dart'
     show DataAwsS3BucketReplicationConfiguration;
 export 'src/data/aws_s3_buckets.dart' show DataAwsS3Buckets;
 export 'src/data/aws_s3_directory_buckets.dart' show DataAwsS3DirectoryBuckets;
-export 'src/data/aws_s3_object.dart' show DataAwsS3Object;
-export 'src/data/aws_s3_objects.dart' show DataAwsS3Objects;
+export 'src/data/aws_s3_object.dart'
+    show DataAwsS3Object, DataS3ObjectChecksumMode;
+export 'src/data/aws_s3_objects.dart'
+    show DataAwsS3Objects, DataS3ObjectsEncodingType, DataS3ObjectsRequestPayer;
 export 'src/data/aws_s3control_access_points.dart'
     show DataAwsS3controlAccessPoints;
 export 'src/data/aws_s3control_multi_region_access_point.dart'
@@ -1100,17 +1408,30 @@ export 'src/data/aws_s3files_file_systems.dart'
     show DataAwsS3filesFileSystems, DataS3filesFileSystems;
 export 'src/data/aws_s3files_mount_target.dart' show DataAwsS3filesMountTarget;
 export 'src/data/aws_sagemaker_hub_content.dart'
-    show DataAwsSagemakerHubContent;
+    show DataAwsSagemakerHubContent, DataSagemakerHubContentType;
 export 'src/data/aws_sagemaker_prebuilt_ecr_image.dart'
-    show DataAwsSagemakerPrebuiltEcrImage;
+    show
+        DataAwsSagemakerPrebuiltEcrImage,
+        DataSagemakerPrebuiltEcrImageRepositoryName;
 export 'src/data/aws_savingsplans_offerings.dart'
-    show DataAwsSavingsplansOfferings, DataSavingsplansOfferingsFilter;
+    show
+        DataAwsSavingsplansOfferings,
+        DataSavingsplansOfferingsCurrencies,
+        DataSavingsplansOfferingsFilter,
+        DataSavingsplansOfferingsName,
+        DataSavingsplansOfferingsPaymentOptions,
+        DataSavingsplansOfferingsPlanTypes,
+        DataSavingsplansOfferingsProductType;
 export 'src/data/aws_savingsplans_savings_plan.dart'
     show DataAwsSavingsplansSavingsPlan;
 export 'src/data/aws_secretsmanager_random_password.dart'
     show DataAwsSecretsmanagerRandomPassword;
 export 'src/data/aws_secretsmanager_secret.dart'
-    show DataAwsSecretsmanagerSecret;
+    show
+        DataAwsSecretsmanagerSecret,
+        DataSecretsmanagerSecretLookup,
+        DataSecretsmanagerSecretLookupArn,
+        DataSecretsmanagerSecretLookupName;
 export 'src/data/aws_secretsmanager_secret_rotation.dart'
     show DataAwsSecretsmanagerSecretRotation;
 export 'src/data/aws_secretsmanager_secret_version.dart'
@@ -1133,36 +1454,65 @@ export 'src/data/aws_serverlessapplicationrepository_application.dart'
     show DataAwsServerlessapplicationrepositoryApplication;
 export 'src/data/aws_service.dart' show DataAwsService;
 export 'src/data/aws_service_discovery_dns_namespace.dart'
-    show DataAwsServiceDiscoveryDnsNamespace;
+    show
+        DataAwsServiceDiscoveryDnsNamespace,
+        DataServiceDiscoveryDnsNamespaceType;
 export 'src/data/aws_service_discovery_http_namespace.dart'
     show DataAwsServiceDiscoveryHttpNamespace;
 export 'src/data/aws_service_discovery_service.dart'
     show DataAwsServiceDiscoveryService;
 export 'src/data/aws_service_principal.dart' show DataAwsServicePrincipal;
 export 'src/data/aws_servicecatalog_constraint.dart'
-    show DataAwsServicecatalogConstraint;
+    show
+        DataAwsServicecatalogConstraint,
+        DataServicecatalogConstraintAcceptLanguage;
 export 'src/data/aws_servicecatalog_launch_paths.dart'
-    show DataAwsServicecatalogLaunchPaths;
+    show
+        DataAwsServicecatalogLaunchPaths,
+        DataServicecatalogLaunchPathsAcceptLanguage;
 export 'src/data/aws_servicecatalog_portfolio.dart'
-    show DataAwsServicecatalogPortfolio;
+    show
+        DataAwsServicecatalogPortfolio,
+        DataServicecatalogPortfolioAcceptLanguage;
 export 'src/data/aws_servicecatalog_portfolio_constraints.dart'
-    show DataAwsServicecatalogPortfolioConstraints;
+    show
+        DataAwsServicecatalogPortfolioConstraints,
+        DataServicecatalogPortfolioConstraintsAcceptLanguage;
 export 'src/data/aws_servicecatalog_product.dart'
-    show DataAwsServicecatalogProduct;
+    show DataAwsServicecatalogProduct, DataServicecatalogProductAcceptLanguage;
 export 'src/data/aws_servicecatalog_provisioning_artifacts.dart'
-    show DataAwsServicecatalogProvisioningArtifacts;
+    show
+        DataAwsServicecatalogProvisioningArtifacts,
+        DataServicecatalogProvisioningArtifactsAcceptLanguage;
 export 'src/data/aws_servicecatalogappregistry_application.dart'
     show DataAwsServicecatalogappregistryApplication;
 export 'src/data/aws_servicecatalogappregistry_attribute_group.dart'
-    show DataAwsServicecatalogappregistryAttributeGroup;
+    show
+        DataAwsServicecatalogappregistryAttributeGroup,
+        DataServicecatalogappregistryAttributeGroupLookup,
+        DataServicecatalogappregistryAttributeGroupLookupArn,
+        DataServicecatalogappregistryAttributeGroupLookupId,
+        DataServicecatalogappregistryAttributeGroupLookupName;
 export 'src/data/aws_servicecatalogappregistry_attribute_group_associations.dart'
-    show DataAwsServicecatalogappregistryAttributeGroupAssociations;
+    show
+        DataAwsServicecatalogappregistryAttributeGroupAssociations,
+        DataServicecatalogappregistryAttributeGroupAssociationsLookup,
+        DataServicecatalogappregistryAttributeGroupAssociationsLookupId,
+        DataServicecatalogappregistryAttributeGroupAssociationsLookupName;
 export 'src/data/aws_servicequotas_service.dart'
     show DataAwsServicequotasService;
 export 'src/data/aws_servicequotas_service_quota.dart'
-    show DataAwsServicequotasServiceQuota;
+    show
+        DataAwsServicequotasServiceQuota,
+        DataServicequotasServiceQuotaLookup,
+        DataServicequotasServiceQuotaLookupQuotaCode,
+        DataServicequotasServiceQuotaLookupQuotaName;
 export 'src/data/aws_servicequotas_templates.dart'
-    show DataAwsServicequotasTemplates;
+    show
+        DataAwsServicequotasTemplates,
+        DataServicequotasTemplatesAwsRegion,
+        DataServicequotasTemplatesRegion,
+        DataServicequotasTemplatesRegionChoice;
 export 'src/data/aws_ses_active_receipt_rule_set.dart'
     show DataAwsSesActiveReceiptRuleSet;
 export 'src/data/aws_ses_domain_identity.dart' show DataAwsSesDomainIdentity;
@@ -1174,12 +1524,22 @@ export 'src/data/aws_sesv2_dedicated_ip_pool.dart'
 export 'src/data/aws_sesv2_email_identity.dart' show DataAwsSesv2EmailIdentity;
 export 'src/data/aws_sesv2_email_identity_mail_from_attributes.dart'
     show DataAwsSesv2EmailIdentityMailFromAttributes;
-export 'src/data/aws_sfn_activity.dart' show DataAwsSfnActivity;
+export 'src/data/aws_sfn_activity.dart'
+    show
+        DataAwsSfnActivity,
+        DataSfnActivityLookup,
+        DataSfnActivityLookupArn,
+        DataSfnActivityLookupName;
 export 'src/data/aws_sfn_alias.dart' show DataAwsSfnAlias;
 export 'src/data/aws_sfn_state_machine.dart' show DataAwsSfnStateMachine;
 export 'src/data/aws_sfn_state_machine_versions.dart'
     show DataAwsSfnStateMachineVersions;
-export 'src/data/aws_shield_protection.dart' show DataAwsShieldProtection;
+export 'src/data/aws_shield_protection.dart'
+    show
+        DataAwsShieldProtection,
+        DataShieldProtectionLookup,
+        DataShieldProtectionLookupProtectionId,
+        DataShieldProtectionLookupResourceArn;
 export 'src/data/aws_signer_signing_job.dart' show DataAwsSignerSigningJob;
 export 'src/data/aws_signer_signing_profile.dart'
     show DataAwsSignerSigningProfile;
@@ -1188,7 +1548,8 @@ export 'src/data/aws_spot_datafeed_subscription.dart'
     show DataAwsSpotDatafeedSubscription;
 export 'src/data/aws_sqs_queue.dart' show DataAwsSqsQueue;
 export 'src/data/aws_sqs_queues.dart' show DataAwsSqsQueues;
-export 'src/data/aws_ssm_document.dart' show DataAwsSsmDocument;
+export 'src/data/aws_ssm_document.dart'
+    show DataAwsSsmDocument, DataSsmDocumentFormat;
 export 'src/data/aws_ssm_instances.dart'
     show DataAwsSsmInstances, DataSsmInstancesFilter;
 export 'src/data/aws_ssm_maintenance_windows.dart'
@@ -1196,7 +1557,8 @@ export 'src/data/aws_ssm_maintenance_windows.dart'
 export 'src/data/aws_ssm_parameter.dart' show DataAwsSsmParameter;
 export 'src/data/aws_ssm_parameters_by_path.dart'
     show DataAwsSsmParametersByPath;
-export 'src/data/aws_ssm_patch_baseline.dart' show DataAwsSsmPatchBaseline;
+export 'src/data/aws_ssm_patch_baseline.dart'
+    show DataAwsSsmPatchBaseline, DataSsmPatchBaselineOperatingSystem;
 export 'src/data/aws_ssm_patch_baselines.dart'
     show DataAwsSsmPatchBaselines, DataSsmPatchBaselinesFilter;
 export 'src/data/aws_ssmcontacts_contact.dart' show DataAwsSsmcontactsContact;
@@ -1215,19 +1577,28 @@ export 'src/data/aws_ssoadmin_application_providers.dart'
     show DataAwsSsoadminApplicationProviders;
 export 'src/data/aws_ssoadmin_instances.dart' show DataAwsSsoadminInstances;
 export 'src/data/aws_ssoadmin_permission_set.dart'
-    show DataAwsSsoadminPermissionSet;
+    show
+        DataAwsSsoadminPermissionSet,
+        DataSsoadminPermissionSetLookup,
+        DataSsoadminPermissionSetLookupArn,
+        DataSsoadminPermissionSetLookupName;
 export 'src/data/aws_ssoadmin_permission_sets.dart'
     show DataAwsSsoadminPermissionSets;
 export 'src/data/aws_ssoadmin_principal_application_assignments.dart'
     show
         DataAwsSsoadminPrincipalApplicationAssignments,
-        DataSsoadminPrincipalApplicationAssignments;
+        DataSsoadminPrincipalApplicationAssignments,
+        DataSsoadminPrincipalApplicationAssignmentsPrincipalType;
 export 'src/data/aws_storagegateway_local_disk.dart'
     show DataAwsStoragegatewayLocalDisk;
 export 'src/data/aws_subnet.dart' show DataAwsSubnet, DataSubnetFilter;
 export 'src/data/aws_subnets.dart' show DataAwsSubnets, DataSubnetsFilter;
 export 'src/data/aws_synthetics_runtime_version.dart'
-    show DataAwsSyntheticsRuntimeVersion;
+    show
+        DataAwsSyntheticsRuntimeVersion,
+        DataSyntheticsRuntimeVersionSelection,
+        DataSyntheticsRuntimeVersionSelectionLatest,
+        DataSyntheticsRuntimeVersionSelectionVersion;
 export 'src/data/aws_synthetics_runtime_versions.dart'
     show DataAwsSyntheticsRuntimeVersions;
 export 'src/data/aws_timestreaminfluxdb_db_backups.dart'
@@ -1249,7 +1620,13 @@ export 'src/data/aws_vpc_endpoint.dart'
 export 'src/data/aws_vpc_endpoint_associations.dart'
     show DataAwsVpcEndpointAssociations;
 export 'src/data/aws_vpc_endpoint_service.dart'
-    show DataAwsVpcEndpointService, DataVpcEndpointServiceFilter;
+    show
+        DataAwsVpcEndpointService,
+        DataVpcEndpointServiceFilter,
+        DataVpcEndpointServiceLookup,
+        DataVpcEndpointServiceLookupService,
+        DataVpcEndpointServiceLookupServiceName,
+        DataVpcEndpointServiceType;
 export 'src/data/aws_vpc_ipam.dart' show DataAwsVpcIpam;
 export 'src/data/aws_vpc_ipam_pool.dart'
     show DataAwsVpcIpamPool, DataVpcIpamPoolFilter;
@@ -1273,11 +1650,20 @@ export 'src/data/aws_vpclattice_auth_policy.dart'
 export 'src/data/aws_vpclattice_listener.dart' show DataAwsVpclatticeListener;
 export 'src/data/aws_vpclattice_resource_policy.dart'
     show DataAwsVpclatticeResourcePolicy;
-export 'src/data/aws_vpclattice_service.dart' show DataAwsVpclatticeService;
+export 'src/data/aws_vpclattice_service.dart'
+    show
+        DataAwsVpclatticeService,
+        DataVpclatticeServiceLookup,
+        DataVpclatticeServiceLookupName,
+        DataVpclatticeServiceLookupServiceIdentifier;
 export 'src/data/aws_vpclattice_service_network.dart'
     show DataAwsVpclatticeServiceNetwork;
 export 'src/data/aws_vpclattice_service_network_service_associations.dart'
-    show DataAwsVpclatticeServiceNetworkServiceAssociations;
+    show
+        DataAwsVpclatticeServiceNetworkServiceAssociations,
+        DataVpclatticeServiceNetworkServiceAssociationsLookup,
+        DataVpclatticeServiceNetworkServiceAssociationsLookupServiceIdentifier,
+        DataVpclatticeServiceNetworkServiceAssociationsLookupServiceNetworkIdentifier;
 export 'src/data/aws_vpcs.dart' show DataAwsVpcs, DataVpcsFilter;
 export 'src/data/aws_vpn_connection.dart'
     show DataAwsVpnConnection, DataVpnConnectionFilter;
@@ -1296,13 +1682,21 @@ export 'src/data/aws_wafregional_rule.dart' show DataAwsWafregionalRule;
 export 'src/data/aws_wafregional_subscribed_rule_group.dart'
     show DataAwsWafregionalSubscribedRuleGroup;
 export 'src/data/aws_wafregional_web_acl.dart' show DataAwsWafregionalWebAcl;
-export 'src/data/aws_wafv2_ip_set.dart' show DataAwsWafv2IpSet;
+export 'src/data/aws_wafv2_ip_set.dart'
+    show DataAwsWafv2IpSet, DataWafv2IpSetScope;
 export 'src/data/aws_wafv2_managed_rule_group.dart'
-    show DataAwsWafv2ManagedRuleGroup;
+    show DataAwsWafv2ManagedRuleGroup, DataWafv2ManagedRuleGroupScope;
 export 'src/data/aws_wafv2_regex_pattern_set.dart'
-    show DataAwsWafv2RegexPatternSet;
-export 'src/data/aws_wafv2_rule_group.dart' show DataAwsWafv2RuleGroup;
-export 'src/data/aws_wafv2_web_acl.dart' show DataAwsWafv2WebAcl;
+    show DataAwsWafv2RegexPatternSet, DataWafv2RegexPatternSetScope;
+export 'src/data/aws_wafv2_rule_group.dart'
+    show DataAwsWafv2RuleGroup, DataWafv2RuleGroupScope;
+export 'src/data/aws_wafv2_web_acl.dart'
+    show
+        DataAwsWafv2WebAcl,
+        DataWafv2WebAclLookup,
+        DataWafv2WebAclLookupName,
+        DataWafv2WebAclLookupResourceArn,
+        DataWafv2WebAclScope;
 export 'src/data/aws_workspaces_bundle.dart' show DataAwsWorkspacesBundle;
 export 'src/data/aws_workspaces_directory.dart' show DataAwsWorkspacesDirectory;
 export 'src/data/aws_workspaces_image.dart' show DataAwsWorkspacesImage;

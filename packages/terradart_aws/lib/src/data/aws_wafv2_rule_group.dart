@@ -7,13 +7,29 @@ import '../wafv2/aws_wafv2_rule_group.dart';
 /// Sensitive field paths for `aws_wafv2_rule_group`.
 const Set<String> _awsWafv2RuleGroupSensitive = <String>{};
 
+/// Data Wafv2 Rule Group enum for `scope`.
+extension type const DataWafv2RuleGroupScope._(TfArg<String> _)
+    implements TfArg<String> {
+  DataWafv2RuleGroupScope.variable(String name) : this._(TfArg.variable(name));
+  DataWafv2RuleGroupScope.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataWafv2RuleGroupScope.arg(TfArg<String> arg) : this._(arg);
+
+  static const cloudfront = DataWafv2RuleGroupScope._(
+    TfArgLiteral('CLOUDFRONT'),
+  );
+  static const regional = DataWafv2RuleGroupScope._(TfArgLiteral('REGIONAL'));
+
+  static const List<DataWafv2RuleGroupScope> values = [cloudfront, regional];
+}
+
 /// Factory wrapper for `aws_wafv2_rule_group`.
 final class DataAwsWafv2RuleGroup extends Data {
   DataAwsWafv2RuleGroup(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> scope,
+    required DataWafv2RuleGroupScope scope,
     super.dependsOn,
     super.provider,
     super.timeouts,

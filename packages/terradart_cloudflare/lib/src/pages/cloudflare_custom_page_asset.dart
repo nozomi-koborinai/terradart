@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -7,6 +8,79 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_page_asset`.
 const Set<String> _cloudflareCustomPageAssetSensitive = <String>{};
+
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_custom_page_asset`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class CustomPageAssetScope {
+  const CustomPageAssetScope();
+
+  /// Sets `account_id`.
+  const factory CustomPageAssetScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = CustomPageAssetScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory CustomPageAssetScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      CustomPageAssetScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [CustomPageAssetScope.accountId] choice: sets `account_id`.
+final class CustomPageAssetScopeAccountId extends CustomPageAssetScope {
+  const CustomPageAssetScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [CustomPageAssetScope.zoneId] choice: sets `zone_id`.
+final class CustomPageAssetScopeZoneId extends CustomPageAssetScope {
+  const CustomPageAssetScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
 
 /// Factory wrapper for `cloudflare_custom_page_asset`.
 ///
@@ -18,11 +92,10 @@ const Set<String> _cloudflareCustomPageAssetSensitive = <String>{};
 final class CloudflareCustomPageAsset extends Resource {
   CloudflareCustomPageAsset(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required CustomPageAssetScope scope,
     required TfArg<String> description,
     required TfArg<String> name,
     required TfArg<String> url,
-    RefTo<CloudflareZone>? zoneId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,11 +103,10 @@ final class CloudflareCustomPageAsset extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'description': description,
            'name': name,
            'url': url,
-           'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
 

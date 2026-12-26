@@ -9,6 +9,78 @@ import '../cloudforce_one/cloudflare_cloudforce_one_request.dart';
 /// Sensitive field paths for `cloudflare_cloudforce_one_request`.
 const Set<String> _cloudflareCloudforceOneRequestSensitive = <String>{};
 
+/// Exactly one of `request_id`, `filter` on `data.cloudflare_cloudforce_one_request`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.requestId(...)`.
+sealed class DataCloudforceOneRequestLookup {
+  const DataCloudforceOneRequestLookup();
+
+  /// Sets `request_id`.
+  const factory DataCloudforceOneRequestLookup.requestId(
+    TfArg<String> requestId,
+  ) = DataCloudforceOneRequestLookupRequestId;
+
+  /// Sets `filter`.
+  const factory DataCloudforceOneRequestLookup.filter(
+    DataCloudforceOneRequestFilter filter,
+  ) = DataCloudforceOneRequestLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCloudforceOneRequestLookup.requestId] choice: sets `request_id`.
+final class DataCloudforceOneRequestLookupRequestId
+    extends DataCloudforceOneRequestLookup {
+  const DataCloudforceOneRequestLookupRequestId(this.requestId);
+
+  final TfArg<String> requestId;
+
+  @internal
+  @override
+  String get blockKey => 'request_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'request_id': requestId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'request_id': requestId};
+}
+
+/// The [DataCloudforceOneRequestLookup.filter] choice: sets `filter`.
+final class DataCloudforceOneRequestLookupFilter
+    extends DataCloudforceOneRequestLookup {
+  const DataCloudforceOneRequestLookupFilter(this.filter);
+
+  final DataCloudforceOneRequestFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_cloudforce_one_request` (derived from provider schema).
 @immutable
@@ -124,18 +196,13 @@ final class DataCloudflareCloudforceOneRequest extends Data {
   DataCloudflareCloudforceOneRequest(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? requestId,
-    DataCloudforceOneRequestFilter? filter,
+    required DataCloudforceOneRequestLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'request_id': ?requestId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_cloudforce_one_request';

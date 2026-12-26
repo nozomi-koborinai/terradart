@@ -7,13 +7,30 @@ import '../opensearchserverless/aws_opensearchserverless_access_policy.dart';
 /// Sensitive field paths for `aws_opensearchserverless_access_policy`.
 const Set<String> _awsOpensearchserverlessAccessPolicySensitive = <String>{};
 
+/// Data Opensearchserverless Access Policy enum for `type`.
+extension type const DataOpensearchserverlessAccessPolicyType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataOpensearchserverlessAccessPolicyType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataOpensearchserverlessAccessPolicyType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataOpensearchserverlessAccessPolicyType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const data = DataOpensearchserverlessAccessPolicyType._(
+    TfArgLiteral('data'),
+  );
+
+  static const List<DataOpensearchserverlessAccessPolicyType> values = [data];
+}
+
 /// Factory wrapper for `aws_opensearchserverless_access_policy`.
 final class DataAwsOpensearchserverlessAccessPolicy extends Data {
   DataAwsOpensearchserverlessAccessPolicy(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> type,
+    required DataOpensearchserverlessAccessPolicyType type,
     super.dependsOn,
     super.provider,
     super.timeouts,

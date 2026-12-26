@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
@@ -8,6 +9,79 @@ import '../glue/aws_glue_catalog_table.dart';
 /// Sensitive field paths for `aws_glue_catalog_table`.
 const Set<String> _awsGlueCatalogTableSensitive = <String>{};
 
+/// At most one of `query_as_of_time`, `transaction_id` on `data.aws_glue_catalog_table`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.queryAsOfTime(...)`.
+sealed class DataGlueCatalogTableSnapshot {
+  const DataGlueCatalogTableSnapshot();
+
+  /// Sets `query_as_of_time`.
+  const factory DataGlueCatalogTableSnapshot.queryAsOfTime(
+    TfArg<String> queryAsOfTime,
+  ) = DataGlueCatalogTableSnapshotQueryAsOfTime;
+
+  /// Sets `transaction_id`.
+  const factory DataGlueCatalogTableSnapshot.transactionId(
+    TfArg<num> transactionId,
+  ) = DataGlueCatalogTableSnapshotTransactionId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataGlueCatalogTableSnapshot.queryAsOfTime] choice: sets `query_as_of_time`.
+final class DataGlueCatalogTableSnapshotQueryAsOfTime
+    extends DataGlueCatalogTableSnapshot {
+  const DataGlueCatalogTableSnapshotQueryAsOfTime(this.queryAsOfTime);
+
+  final TfArg<String> queryAsOfTime;
+
+  @internal
+  @override
+  String get blockKey => 'query_as_of_time';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'query_as_of_time': queryAsOfTime.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'query_as_of_time': queryAsOfTime};
+}
+
+/// The [DataGlueCatalogTableSnapshot.transactionId] choice: sets `transaction_id`.
+final class DataGlueCatalogTableSnapshotTransactionId
+    extends DataGlueCatalogTableSnapshot {
+  const DataGlueCatalogTableSnapshotTransactionId(this.transactionId);
+
+  final TfArg<num> transactionId;
+
+  @internal
+  @override
+  String get blockKey => 'transaction_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'transaction_id': transactionId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'transaction_id': transactionId};
+}
+
 /// Factory wrapper for `aws_glue_catalog_table`.
 final class DataAwsGlueCatalogTable extends Data {
   DataAwsGlueCatalogTable(
@@ -15,9 +89,8 @@ final class DataAwsGlueCatalogTable extends Data {
     TfArg<String>? catalogId,
     required RefTo<AwsGlueCatalogDatabase> databaseName,
     required TfArg<String> name,
-    TfArg<String>? queryAsOfTime,
+    DataGlueCatalogTableSnapshot? snapshot,
     TfArg<String>? region,
-    TfArg<num>? transactionId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,9 +100,8 @@ final class DataAwsGlueCatalogTable extends Data {
            'catalog_id': ?catalogId,
            'database_name': databaseName.encodeAs('name'),
            'name': name,
-           'query_as_of_time': ?queryAsOfTime,
+           ...?snapshot?.argMap,
            'region': ?region,
-           'transaction_id': ?transactionId,
          },
        );
 

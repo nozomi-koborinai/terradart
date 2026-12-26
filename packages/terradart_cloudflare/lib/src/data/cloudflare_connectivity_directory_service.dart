@@ -9,6 +9,78 @@ import '../connectivity/cloudflare_connectivity_directory_service.dart';
 /// Sensitive field paths for `cloudflare_connectivity_directory_service`.
 const Set<String> _cloudflareConnectivityDirectoryServiceSensitive = <String>{};
 
+/// Exactly one of `service_id`, `filter` on `data.cloudflare_connectivity_directory_service`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.serviceId(...)`.
+sealed class DataConnectivityDirectoryServiceLookup {
+  const DataConnectivityDirectoryServiceLookup();
+
+  /// Sets `service_id`.
+  const factory DataConnectivityDirectoryServiceLookup.serviceId(
+    TfArg<String> serviceId,
+  ) = DataConnectivityDirectoryServiceLookupServiceId;
+
+  /// Sets `filter`.
+  const factory DataConnectivityDirectoryServiceLookup.filter(
+    DataConnectivityDirectoryServiceFilter filter,
+  ) = DataConnectivityDirectoryServiceLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectivityDirectoryServiceLookup.serviceId] choice: sets `service_id`.
+final class DataConnectivityDirectoryServiceLookupServiceId
+    extends DataConnectivityDirectoryServiceLookup {
+  const DataConnectivityDirectoryServiceLookupServiceId(this.serviceId);
+
+  final TfArg<String> serviceId;
+
+  @internal
+  @override
+  String get blockKey => 'service_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'service_id': serviceId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'service_id': serviceId};
+}
+
+/// The [DataConnectivityDirectoryServiceLookup.filter] choice: sets `filter`.
+final class DataConnectivityDirectoryServiceLookupFilter
+    extends DataConnectivityDirectoryServiceLookup {
+  const DataConnectivityDirectoryServiceLookupFilter(this.filter);
+
+  final DataConnectivityDirectoryServiceFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_connectivity_directory_service` (derived from provider schema).
 @immutable
@@ -56,18 +128,13 @@ final class DataCloudflareConnectivityDirectoryService extends Data {
   DataCloudflareConnectivityDirectoryService(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? serviceId,
-    DataConnectivityDirectoryServiceFilter? filter,
+    required DataConnectivityDirectoryServiceLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'service_id': ?serviceId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_connectivity_directory_service';

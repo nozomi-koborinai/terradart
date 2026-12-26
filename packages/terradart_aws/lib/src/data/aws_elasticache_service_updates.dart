@@ -5,12 +5,39 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_elasticache_service_updates`.
 const Set<String> _awsElasticacheServiceUpdatesSensitive = <String>{};
 
+/// Data Elasticache Service Updates enum for `status`.
+extension type const DataElasticacheServiceUpdatesStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  DataElasticacheServiceUpdatesStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  DataElasticacheServiceUpdatesStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataElasticacheServiceUpdatesStatus.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const available = DataElasticacheServiceUpdatesStatus._(
+    TfArgLiteral('available'),
+  );
+  static const cancelled = DataElasticacheServiceUpdatesStatus._(
+    TfArgLiteral('cancelled'),
+  );
+  static const expired = DataElasticacheServiceUpdatesStatus._(
+    TfArgLiteral('expired'),
+  );
+
+  static const List<DataElasticacheServiceUpdatesStatus> values = [
+    available,
+    cancelled,
+    expired,
+  ];
+}
+
 /// Factory wrapper for `aws_elasticache_service_updates`.
 final class DataAwsElasticacheServiceUpdates extends Data {
   DataAwsElasticacheServiceUpdates(
     super.localName, {
     TfArg<String>? region,
-    TfArg<List<String>>? status,
+    EnumList<DataElasticacheServiceUpdatesStatus>? status,
     super.dependsOn,
     super.provider,
     super.timeouts,

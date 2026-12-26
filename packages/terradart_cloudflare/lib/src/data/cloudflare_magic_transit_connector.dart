@@ -9,6 +9,78 @@ import '../magic/cloudflare_magic_transit_connector.dart';
 /// Sensitive field paths for `cloudflare_magic_transit_connector`.
 const Set<String> _cloudflareMagicTransitConnectorSensitive = <String>{};
 
+/// Exactly one of `connector_id`, `filter` on `data.cloudflare_magic_transit_connector`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.connectorId(...)`.
+sealed class DataMagicTransitConnectorLookup {
+  const DataMagicTransitConnectorLookup();
+
+  /// Sets `connector_id`.
+  const factory DataMagicTransitConnectorLookup.connectorId(
+    TfArg<String> connectorId,
+  ) = DataMagicTransitConnectorLookupConnectorId;
+
+  /// Sets `filter`.
+  const factory DataMagicTransitConnectorLookup.filter(
+    DataMagicTransitConnectorFilter filter,
+  ) = DataMagicTransitConnectorLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataMagicTransitConnectorLookup.connectorId] choice: sets `connector_id`.
+final class DataMagicTransitConnectorLookupConnectorId
+    extends DataMagicTransitConnectorLookup {
+  const DataMagicTransitConnectorLookupConnectorId(this.connectorId);
+
+  final TfArg<String> connectorId;
+
+  @internal
+  @override
+  String get blockKey => 'connector_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'connector_id': connectorId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'connector_id': connectorId};
+}
+
+/// The [DataMagicTransitConnectorLookup.filter] choice: sets `filter`.
+final class DataMagicTransitConnectorLookupFilter
+    extends DataMagicTransitConnectorLookup {
+  const DataMagicTransitConnectorLookupFilter(this.filter);
+
+  final DataMagicTransitConnectorFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_magic_transit_connector` (derived from provider schema).
 @immutable
@@ -53,18 +125,13 @@ final class DataCloudflareMagicTransitConnector extends Data {
   DataCloudflareMagicTransitConnector(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? connectorId,
-    DataMagicTransitConnectorFilter? filter,
+    required DataMagicTransitConnectorLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'connector_id': ?connectorId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_magic_transit_connector';

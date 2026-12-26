@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_contact_flow_module.dart';
@@ -8,13 +9,87 @@ import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 /// Sensitive field paths for `aws_connect_contact_flow_module`.
 const Set<String> _awsConnectContactFlowModuleSensitive = <String>{};
 
+/// Exactly one of `contact_flow_module_id`, `name` on `data.aws_connect_contact_flow_module`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.contactFlowModuleId(...)`.
+sealed class DataConnectContactFlowModuleLookup {
+  const DataConnectContactFlowModuleLookup();
+
+  /// Sets `contact_flow_module_id`.
+  const factory DataConnectContactFlowModuleLookup.contactFlowModuleId(
+    TfArg<String> contactFlowModuleId,
+  ) = DataConnectContactFlowModuleLookupContactFlowModuleId;
+
+  /// Sets `name`.
+  const factory DataConnectContactFlowModuleLookup.name(TfArg<String> name) =
+      DataConnectContactFlowModuleLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectContactFlowModuleLookup.contactFlowModuleId] choice: sets `contact_flow_module_id`.
+final class DataConnectContactFlowModuleLookupContactFlowModuleId
+    extends DataConnectContactFlowModuleLookup {
+  const DataConnectContactFlowModuleLookupContactFlowModuleId(
+    this.contactFlowModuleId,
+  );
+
+  final TfArg<String> contactFlowModuleId;
+
+  @internal
+  @override
+  String get blockKey => 'contact_flow_module_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'contact_flow_module_id': contactFlowModuleId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'contact_flow_module_id': contactFlowModuleId,
+  };
+}
+
+/// The [DataConnectContactFlowModuleLookup.name] choice: sets `name`.
+final class DataConnectContactFlowModuleLookupName
+    extends DataConnectContactFlowModuleLookup {
+  const DataConnectContactFlowModuleLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_connect_contact_flow_module`.
 final class DataAwsConnectContactFlowModule extends Data {
   DataAwsConnectContactFlowModule(
     super.localName, {
-    TfArg<String>? contactFlowModuleId,
+    required DataConnectContactFlowModuleLookup lookup,
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -23,9 +98,8 @@ final class DataAwsConnectContactFlowModule extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'contact_flow_module_id': ?contactFlowModuleId,
+           ...lookup.argMap,
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
            'region': ?region,
            'tags': ?tags,
          },

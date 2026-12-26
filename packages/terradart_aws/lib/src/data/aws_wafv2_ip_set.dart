@@ -7,13 +7,27 @@ import '../wafv2/aws_wafv2_ip_set.dart';
 /// Sensitive field paths for `aws_wafv2_ip_set`.
 const Set<String> _awsWafv2IpSetSensitive = <String>{};
 
+/// Data Wafv2 Ip Set enum for `scope`.
+extension type const DataWafv2IpSetScope._(TfArg<String> _)
+    implements TfArg<String> {
+  DataWafv2IpSetScope.variable(String name) : this._(TfArg.variable(name));
+  DataWafv2IpSetScope.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataWafv2IpSetScope.arg(TfArg<String> arg) : this._(arg);
+
+  static const cloudfront = DataWafv2IpSetScope._(TfArgLiteral('CLOUDFRONT'));
+  static const regional = DataWafv2IpSetScope._(TfArgLiteral('REGIONAL'));
+
+  static const List<DataWafv2IpSetScope> values = [cloudfront, regional];
+}
+
 /// Factory wrapper for `aws_wafv2_ip_set`.
 final class DataAwsWafv2IpSet extends Data {
   DataAwsWafv2IpSet(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> scope,
+    required DataWafv2IpSetScope scope,
     super.dependsOn,
     super.provider,
     super.timeouts,

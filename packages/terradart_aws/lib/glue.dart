@@ -6,7 +6,12 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_glue_catalog.dart' show DataAwsGlueCatalog;
-export 'src/data/aws_glue_catalog_table.dart' show DataAwsGlueCatalogTable;
+export 'src/data/aws_glue_catalog_table.dart'
+    show
+        DataAwsGlueCatalogTable,
+        DataGlueCatalogTableSnapshot,
+        DataGlueCatalogTableSnapshotQueryAsOfTime,
+        DataGlueCatalogTableSnapshotTransactionId;
 export 'src/data/aws_glue_connection.dart' show DataAwsGlueConnection;
 export 'src/data/aws_glue_data_catalog_encryption_settings.dart'
     show DataAwsGlueDataCatalogEncryptionSettings;
@@ -16,7 +21,8 @@ export 'src/data/aws_glue_script.dart'
         DataAwsGlueScript,
         DataGlueScriptArgs,
         DataGlueScriptDagEdge,
-        DataGlueScriptDagNode;
+        DataGlueScriptDagNode,
+        DataGlueScriptLanguage;
 export 'src/glue/aws_glue_catalog.dart'
     show
         AwsGlueCatalog,

@@ -15,6 +15,54 @@ import '../kms/aws_kms_key.dart' show AwsKmsKey;
 /// Sensitive field paths for `aws_spot_instance_request`.
 const Set<String> _awsSpotInstanceRequestSensitive = <String>{};
 
+/// Spot Instance Request Instance Interruption enum for `instance_interruption_behavior`.
+extension type const SpotInstanceRequestInstanceInterruptionBehavior._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SpotInstanceRequestInstanceInterruptionBehavior.variable(String name)
+    : this._(TfArg.variable(name));
+  SpotInstanceRequestInstanceInterruptionBehavior.expression(String template)
+    : this._(TfArg.expression(template));
+  const SpotInstanceRequestInstanceInterruptionBehavior.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const hibernate = SpotInstanceRequestInstanceInterruptionBehavior._(
+    TfArgLiteral('hibernate'),
+  );
+  static const stop = SpotInstanceRequestInstanceInterruptionBehavior._(
+    TfArgLiteral('stop'),
+  );
+  static const terminate = SpotInstanceRequestInstanceInterruptionBehavior._(
+    TfArgLiteral('terminate'),
+  );
+
+  static const List<SpotInstanceRequestInstanceInterruptionBehavior> values = [
+    hibernate,
+    stop,
+    terminate,
+  ];
+}
+
+/// Spot Instance Request Spot enum for `spot_type`.
+extension type const SpotInstanceRequestSpotType._(TfArg<String> _)
+    implements TfArg<String> {
+  SpotInstanceRequestSpotType.variable(String name)
+    : this._(TfArg.variable(name));
+  SpotInstanceRequestSpotType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SpotInstanceRequestSpotType.arg(TfArg<String> arg) : this._(arg);
+
+  static const oneTime = SpotInstanceRequestSpotType._(
+    TfArgLiteral('one-time'),
+  );
+  static const persistent = SpotInstanceRequestSpotType._(
+    TfArgLiteral('persistent'),
+  );
+
+  static const List<SpotInstanceRequestSpotType> values = [oneTime, persistent];
+}
+
 /// Spot Instance Request enum for `tenancy`.
 extension type const SpotInstanceRequestTenancy._(TfArg<String> _)
     implements TfArg<String> {
@@ -1036,7 +1084,8 @@ final class AwsSpotInstanceRequest extends Resource {
     SpotInstanceRequestPlacement? placement,
     RefTo<AwsIamInstanceProfile>? iamInstanceProfile,
     TfArg<String>? instanceInitiatedShutdownBehavior,
-    TfArg<String>? instanceInterruptionBehavior,
+    SpotInstanceRequestInstanceInterruptionBehavior?
+    instanceInterruptionBehavior,
     TfArg<String>? instanceType,
     TfArg<num>? ipv6AddressCount,
     TfArg<List<String>>? ipv6Addresses,
@@ -1050,7 +1099,7 @@ final class AwsSpotInstanceRequest extends Resource {
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
     TfArg<bool>? sourceDestCheck,
     TfArg<String>? spotPrice,
-    TfArg<String>? spotType,
+    SpotInstanceRequestSpotType? spotType,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
     SpotInstanceRequestTenancy? tenancy,

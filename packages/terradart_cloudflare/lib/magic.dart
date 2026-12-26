@@ -19,13 +19,21 @@ export 'src/data/cloudflare_magic_transit_connector.dart'
     show
         DataCloudflareMagicTransitConnector,
         DataMagicTransitConnectorDeviceType,
-        DataMagicTransitConnectorFilter;
+        DataMagicTransitConnectorFilter,
+        DataMagicTransitConnectorLookup,
+        DataMagicTransitConnectorLookupConnectorId,
+        DataMagicTransitConnectorLookupFilter;
 export 'src/data/cloudflare_magic_transit_connectors.dart'
     show
         DataCloudflareMagicTransitConnectors,
         DataMagicTransitConnectorsDeviceType;
 export 'src/data/cloudflare_magic_transit_site.dart'
-    show DataCloudflareMagicTransitSite, DataMagicTransitSiteFilter;
+    show
+        DataCloudflareMagicTransitSite,
+        DataMagicTransitSiteFilter,
+        DataMagicTransitSiteLookup,
+        DataMagicTransitSiteLookupFilter,
+        DataMagicTransitSiteLookupSiteId;
 export 'src/data/cloudflare_magic_transit_site_acl.dart'
     show DataCloudflareMagicTransitSiteAcl;
 export 'src/data/cloudflare_magic_transit_site_acls.dart'

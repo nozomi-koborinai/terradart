@@ -22,6 +22,36 @@ extension type const DataApiShieldOperationsDirection._(TfArg<String> _)
   static const List<DataApiShieldOperationsDirection> values = [asc, desc];
 }
 
+/// Data Api Shield Operations enum for `feature`.
+extension type const DataApiShieldOperationsFeature._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApiShieldOperationsFeature.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApiShieldOperationsFeature.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApiShieldOperationsFeature.arg(TfArg<String> arg) : this._(arg);
+
+  static const thresholds = DataApiShieldOperationsFeature._(
+    TfArgLiteral('thresholds'),
+  );
+  static const parameterSchemas = DataApiShieldOperationsFeature._(
+    TfArgLiteral('parameter_schemas'),
+  );
+  static const schemaInfo = DataApiShieldOperationsFeature._(
+    TfArgLiteral('schema_info'),
+  );
+  static const confidenceIntervals = DataApiShieldOperationsFeature._(
+    TfArgLiteral('confidence_intervals'),
+  );
+
+  static const List<DataApiShieldOperationsFeature> values = [
+    thresholds,
+    parameterSchemas,
+    schemaInfo,
+    confidenceIntervals,
+  ];
+}
+
 /// Data Api Shield Operations enum for `order`.
 extension type const DataApiShieldOperationsOrder._(TfArg<String> _)
     implements TfArg<String> {
@@ -59,7 +89,7 @@ final class DataCloudflareApiShieldOperations extends Data {
     super.localName, {
     DataApiShieldOperationsDirection? direction,
     TfArg<String>? endpoint,
-    TfArg<List<String>>? feature,
+    EnumList<DataApiShieldOperationsFeature>? feature,
     TfArg<List<String>>? host,
     TfArg<num>? maxItems,
     TfArg<List<String>>? method,

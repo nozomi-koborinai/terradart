@@ -6,6 +6,37 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_ec2_instance_type_offering`.
 const Set<String> _awsEc2InstanceTypeOfferingSensitive = <String>{};
 
+/// Data Ec2 Instance Type Offering Location enum for `location_type`.
+extension type const DataEc2InstanceTypeOfferingLocationType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEc2InstanceTypeOfferingLocationType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEc2InstanceTypeOfferingLocationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEc2InstanceTypeOfferingLocationType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const region = DataEc2InstanceTypeOfferingLocationType._(
+    TfArgLiteral('region'),
+  );
+  static const availabilityZone = DataEc2InstanceTypeOfferingLocationType._(
+    TfArgLiteral('availability-zone'),
+  );
+  static const availabilityZoneId = DataEc2InstanceTypeOfferingLocationType._(
+    TfArgLiteral('availability-zone-id'),
+  );
+  static const outpost = DataEc2InstanceTypeOfferingLocationType._(
+    TfArgLiteral('outpost'),
+  );
+
+  static const List<DataEc2InstanceTypeOfferingLocationType> values = [
+    region,
+    availabilityZone,
+    availabilityZoneId,
+    outpost,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_ec2_instance_type_offering` (derived from provider schema).
 @immutable
@@ -30,7 +61,7 @@ final class DataEc2InstanceTypeOfferingFilter {
 final class DataAwsEc2InstanceTypeOffering extends Data {
   DataAwsEc2InstanceTypeOffering(
     super.localName, {
-    TfArg<String>? locationType,
+    DataEc2InstanceTypeOfferingLocationType? locationType,
     TfArg<List<String>>? preferredInstanceTypes,
     TfArg<String>? region,
     List<DataEc2InstanceTypeOfferingFilter>? filter,

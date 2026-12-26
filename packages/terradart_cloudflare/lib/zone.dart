@@ -12,6 +12,10 @@ export 'src/data/cloudflare_zone.dart'
         DataZoneDirection,
         DataZoneFilter,
         DataZoneFilterStatus,
+        DataZoneFilterType,
+        DataZoneLookup,
+        DataZoneLookupFilter,
+        DataZoneLookupZoneId,
         DataZoneMatch,
         DataZoneOrder;
 export 'src/data/cloudflare_zone_auto_origin_tls_kex.dart'
@@ -25,7 +29,12 @@ export 'src/data/cloudflare_zone_dns_settings.dart'
 export 'src/data/cloudflare_zone_dnssec.dart' show DataCloudflareZoneDnssec;
 export 'src/data/cloudflare_zone_hold.dart' show DataCloudflareZoneHold;
 export 'src/data/cloudflare_zone_lockdown.dart'
-    show DataCloudflareZoneLockdown, DataZoneLockdownFilter;
+    show
+        DataCloudflareZoneLockdown,
+        DataZoneLockdownFilter,
+        DataZoneLockdownLookup,
+        DataZoneLockdownLookupFilter,
+        DataZoneLockdownLookupLockDownsId;
 export 'src/data/cloudflare_zone_lockdowns.dart'
     show DataCloudflareZoneLockdowns;
 export 'src/data/cloudflare_zone_setting.dart' show DataCloudflareZoneSetting;

@@ -13,6 +13,58 @@ import '../iam/aws_iam_role.dart' show AwsIamRole;
 /// Sensitive field paths for `aws_ecs_task_execution`.
 const Set<String> _awsEcsTaskExecutionSensitive = <String>{};
 
+/// Data Ecs Task Execution Launch enum for `launch_type`.
+extension type const DataEcsTaskExecutionLaunchType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEcsTaskExecutionLaunchType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcsTaskExecutionLaunchType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcsTaskExecutionLaunchType.arg(TfArg<String> arg) : this._(arg);
+
+  static const ec2 = DataEcsTaskExecutionLaunchType._(TfArgLiteral('EC2'));
+  static const fargate = DataEcsTaskExecutionLaunchType._(
+    TfArgLiteral('FARGATE'),
+  );
+  static const external = DataEcsTaskExecutionLaunchType._(
+    TfArgLiteral('EXTERNAL'),
+  );
+  static const managedInstances = DataEcsTaskExecutionLaunchType._(
+    TfArgLiteral('MANAGED_INSTANCES'),
+  );
+
+  static const List<DataEcsTaskExecutionLaunchType> values = [
+    ec2,
+    fargate,
+    external,
+    managedInstances,
+  ];
+}
+
+/// Data Ecs Task Execution Propagate enum for `propagate_tags`.
+extension type const DataEcsTaskExecutionPropagateTags._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEcsTaskExecutionPropagateTags.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcsTaskExecutionPropagateTags.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcsTaskExecutionPropagateTags.arg(TfArg<String> arg) : this._(arg);
+
+  static const taskDefinition = DataEcsTaskExecutionPropagateTags._(
+    TfArgLiteral('TASK_DEFINITION'),
+  );
+  static const service = DataEcsTaskExecutionPropagateTags._(
+    TfArgLiteral('SERVICE'),
+  );
+  static const none = DataEcsTaskExecutionPropagateTags._(TfArgLiteral('NONE'));
+
+  static const List<DataEcsTaskExecutionPropagateTags> values = [
+    taskDefinition,
+    service,
+    none,
+  ];
+}
+
 /// Typed helper for the `capacity_provider_strategy` block of
 /// `aws_ecs_task_execution` (derived from provider schema).
 @immutable
@@ -167,7 +219,7 @@ final class DataEcsTaskExecutionResourceRequirements {
     required this.value,
   });
 
-  final TfArg<String> type;
+  final DataEcsTaskExecutionResourceRequirementsType type;
 
   final TfArg<String> value;
 
@@ -176,6 +228,36 @@ final class DataEcsTaskExecutionResourceRequirements {
     'type': type.toTfJson(),
     'value': value.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataEcsTaskExecutionResourceRequirementsType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataEcsTaskExecutionResourceRequirementsType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcsTaskExecutionResourceRequirementsType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcsTaskExecutionResourceRequirementsType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const gpu = DataEcsTaskExecutionResourceRequirementsType._(
+    TfArgLiteral('GPU'),
+  );
+  static const inferenceaccelerator =
+      DataEcsTaskExecutionResourceRequirementsType._(
+        TfArgLiteral('InferenceAccelerator'),
+      );
+  static const neurondevice = DataEcsTaskExecutionResourceRequirementsType._(
+    TfArgLiteral('NeuronDevice'),
+  );
+
+  static const List<DataEcsTaskExecutionResourceRequirementsType> values = [
+    gpu,
+    inferenceaccelerator,
+    neurondevice,
+  ];
 }
 
 /// Typed helper for the `placement_constraints` block of
@@ -189,13 +271,32 @@ final class DataEcsTaskExecutionPlacementConstraints {
 
   final TfArg<String>? expression;
 
-  final TfArg<String> type;
+  final DataEcsTaskExecutionType type;
 
   @internal
   Map<String, Object?> encode() => {
     'expression': ?expression?.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataEcsTaskExecutionType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEcsTaskExecutionType.variable(String name) : this._(TfArg.variable(name));
+  DataEcsTaskExecutionType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcsTaskExecutionType.arg(TfArg<String> arg) : this._(arg);
+
+  static const distinctinstance = DataEcsTaskExecutionType._(
+    TfArgLiteral('distinctInstance'),
+  );
+  static const memberof = DataEcsTaskExecutionType._(TfArgLiteral('memberOf'));
+
+  static const List<DataEcsTaskExecutionType> values = [
+    distinctinstance,
+    memberof,
+  ];
 }
 
 /// Typed helper for the `placement_strategy` block of
@@ -225,9 +326,9 @@ final class DataAwsEcsTaskExecution extends Data {
     TfArg<bool>? enableEcsManagedTags,
     TfArg<bool>? enableExecuteCommand,
     TfArg<String>? group,
-    TfArg<String>? launchType,
+    DataEcsTaskExecutionLaunchType? launchType,
     TfArg<String>? platformVersion,
-    TfArg<String>? propagateTags,
+    DataEcsTaskExecutionPropagateTags? propagateTags,
     TfArg<String>? referenceId,
     TfArg<String>? region,
     TfArg<String>? startedBy,

@@ -7,13 +7,28 @@ import '../cloudformation/aws_cloudformation_type.dart';
 /// Sensitive field paths for `aws_cloudformation_type`.
 const Set<String> _awsCloudformationTypeSensitive = <String>{};
 
+/// Data Cloudformation enum for `type`.
+extension type const DataCloudformationType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataCloudformationType.variable(String name) : this._(TfArg.variable(name));
+  DataCloudformationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataCloudformationType.arg(TfArg<String> arg) : this._(arg);
+
+  static const resource = DataCloudformationType._(TfArgLiteral('RESOURCE'));
+  static const module = DataCloudformationType._(TfArgLiteral('MODULE'));
+  static const hook = DataCloudformationType._(TfArgLiteral('HOOK'));
+
+  static const List<DataCloudformationType> values = [resource, module, hook];
+}
+
 /// Factory wrapper for `aws_cloudformation_type`.
 final class DataAwsCloudformationType extends Data {
   DataAwsCloudformationType(
     super.localName, {
     TfArg<String>? arn,
     TfArg<String>? region,
-    TfArg<String>? type,
+    DataCloudformationType? type,
     TfArg<String>? typeName,
     TfArg<String>? versionId,
     super.dependsOn,

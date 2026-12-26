@@ -8,6 +8,25 @@ import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
 /// Sensitive field paths for `aws_route53_traffic_policy_document`.
 const Set<String> _awsRoute53TrafficPolicyDocumentSensitive = <String>{};
 
+/// Data Route53 Traffic Policy Document enum for `version`.
+extension type const DataRoute53TrafficPolicyDocumentVersion._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRoute53TrafficPolicyDocumentVersion.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRoute53TrafficPolicyDocumentVersion.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRoute53TrafficPolicyDocumentVersion.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const v2015x10x01 = DataRoute53TrafficPolicyDocumentVersion._(
+    TfArgLiteral('2015-10-01'),
+  );
+
+  static const List<DataRoute53TrafficPolicyDocumentVersion> values = [
+    v2015x10x01,
+  ];
+}
+
 /// Typed helper for the `endpoint` block of
 /// `aws_route53_traffic_policy_document` (derived from provider schema).
 @immutable
@@ -23,7 +42,7 @@ final class DataRoute53TrafficPolicyDocumentEndpoint {
 
   final TfArg<String>? region;
 
-  final TfArg<String>? type;
+  final DataRoute53TrafficPolicyDocumentType? type;
 
   final TfArg<String>? value;
 
@@ -34,6 +53,49 @@ final class DataRoute53TrafficPolicyDocumentEndpoint {
     'type': ?type?.toTfJson(),
     'value': ?value?.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataRoute53TrafficPolicyDocumentType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRoute53TrafficPolicyDocumentType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRoute53TrafficPolicyDocumentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRoute53TrafficPolicyDocumentType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const applicationLoadBalancer = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('application-load-balancer'),
+  );
+  static const cloudfront = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('cloudfront'),
+  );
+  static const elasticBeanstalk = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('elastic-beanstalk'),
+  );
+  static const elasticLoadBalancer = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('elastic-load-balancer'),
+  );
+  static const networkLoadBalancer = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('network-load-balancer'),
+  );
+  static const s3Website = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('s3-website'),
+  );
+  static const value = DataRoute53TrafficPolicyDocumentType._(
+    TfArgLiteral('value'),
+  );
+
+  static const List<DataRoute53TrafficPolicyDocumentType> values = [
+    applicationLoadBalancer,
+    cloudfront,
+    elasticBeanstalk,
+    elasticLoadBalancer,
+    networkLoadBalancer,
+    s3Website,
+    value,
+  ];
 }
 
 /// Typed helper for the `rule` block of
@@ -287,7 +349,7 @@ final class DataAwsRoute53TrafficPolicyDocument extends Data {
     TfArg<String>? recordType,
     TfArg<String>? startEndpoint,
     TfArg<String>? startRule,
-    TfArg<String>? version,
+    DataRoute53TrafficPolicyDocumentVersion? version,
     List<DataRoute53TrafficPolicyDocumentEndpoint>? endpoint,
     List<DataRoute53TrafficPolicyDocumentRule>? rule,
     super.dependsOn,

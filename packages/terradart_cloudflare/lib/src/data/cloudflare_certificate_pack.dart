@@ -9,6 +9,81 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_certificate_pack`.
 const Set<String> _cloudflareCertificatePackSensitive = <String>{};
 
+/// Exactly one of `certificate_pack_id`, `filter` on `data.cloudflare_certificate_pack`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.certificatePackId(...)`.
+sealed class DataCertificatePackLookup {
+  const DataCertificatePackLookup();
+
+  /// Sets `certificate_pack_id`.
+  const factory DataCertificatePackLookup.certificatePackId(
+    TfArg<String> certificatePackId,
+  ) = DataCertificatePackLookupCertificatePackId;
+
+  /// Sets `filter`.
+  const factory DataCertificatePackLookup.filter(
+    DataCertificatePackFilter filter,
+  ) = DataCertificatePackLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCertificatePackLookup.certificatePackId] choice: sets `certificate_pack_id`.
+final class DataCertificatePackLookupCertificatePackId
+    extends DataCertificatePackLookup {
+  const DataCertificatePackLookupCertificatePackId(this.certificatePackId);
+
+  final TfArg<String> certificatePackId;
+
+  @internal
+  @override
+  String get blockKey => 'certificate_pack_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'certificate_pack_id': certificatePackId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'certificate_pack_id': certificatePackId,
+  };
+}
+
+/// The [DataCertificatePackLookup.filter] choice: sets `filter`.
+final class DataCertificatePackLookupFilter extends DataCertificatePackLookup {
+  const DataCertificatePackLookupFilter(this.filter);
+
+  final DataCertificatePackFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_certificate_pack` (derived from provider schema).
 @immutable
@@ -65,19 +140,14 @@ extension type const DataCertificatePackFilterStatus._(TfArg<String> _)
 final class DataCloudflareCertificatePack extends Data {
   DataCloudflareCertificatePack(
     super.localName, {
-    TfArg<String>? certificatePackId,
+    required DataCertificatePackLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataCertificatePackFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'certificate_pack_id': ?certificatePackId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_certificate_pack';

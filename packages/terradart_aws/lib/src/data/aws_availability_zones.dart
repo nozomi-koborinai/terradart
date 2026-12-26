@@ -6,6 +6,40 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_availability_zones`.
 const Set<String> _awsAvailabilityZonesSensitive = <String>{};
 
+/// Data Availability Zones enum for `state`.
+extension type const DataAvailabilityZonesState._(TfArg<String> _)
+    implements TfArg<String> {
+  DataAvailabilityZonesState.variable(String name)
+    : this._(TfArg.variable(name));
+  DataAvailabilityZonesState.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataAvailabilityZonesState.arg(TfArg<String> arg) : this._(arg);
+
+  static const available = DataAvailabilityZonesState._(
+    TfArgLiteral('available'),
+  );
+  static const information = DataAvailabilityZonesState._(
+    TfArgLiteral('information'),
+  );
+  static const impaired = DataAvailabilityZonesState._(
+    TfArgLiteral('impaired'),
+  );
+  static const unavailable = DataAvailabilityZonesState._(
+    TfArgLiteral('unavailable'),
+  );
+  static const constrained = DataAvailabilityZonesState._(
+    TfArgLiteral('constrained'),
+  );
+
+  static const List<DataAvailabilityZonesState> values = [
+    available,
+    information,
+    impaired,
+    unavailable,
+    constrained,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_availability_zones` (derived from provider schema).
 @immutable
@@ -31,7 +65,7 @@ final class DataAwsAvailabilityZones extends Data {
     TfArg<List<String>>? excludeNames,
     TfArg<List<String>>? excludeZoneIds,
     TfArg<String>? region,
-    TfArg<String>? state,
+    DataAvailabilityZonesState? state,
     List<DataAvailabilityZonesFilter>? filter,
     super.dependsOn,
     super.provider,

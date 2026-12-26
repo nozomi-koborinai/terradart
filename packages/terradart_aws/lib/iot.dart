@@ -5,7 +5,8 @@ library;
 
 export 'package:terradart_core/terradart_core.dart';
 
-export 'src/data/aws_iot_endpoint.dart' show DataAwsIotEndpoint;
+export 'src/data/aws_iot_endpoint.dart'
+    show DataAwsIotEndpoint, DataIotEndpointType;
 export 'src/data/aws_iot_registration_code.dart'
     show DataAwsIotRegistrationCode;
 export 'src/iot/aws_iot_authorizer.dart'

@@ -8,12 +8,48 @@ import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
 /// Sensitive field paths for `aws_api_gateway_export`.
 const Set<String> _awsApiGatewayExportSensitive = <String>{};
 
+/// Data Api Gateway Export enum for `accepts`.
+extension type const DataApiGatewayExportAccepts._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApiGatewayExportAccepts.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApiGatewayExportAccepts.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApiGatewayExportAccepts.arg(TfArg<String> arg) : this._(arg);
+
+  static const applicationJson = DataApiGatewayExportAccepts._(
+    TfArgLiteral('application/json'),
+  );
+  static const applicationYaml = DataApiGatewayExportAccepts._(
+    TfArgLiteral('application/yaml'),
+  );
+
+  static const List<DataApiGatewayExportAccepts> values = [
+    applicationJson,
+    applicationYaml,
+  ];
+}
+
+/// Data Api Gateway Export enum for `export_type`.
+extension type const DataApiGatewayExportType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApiGatewayExportType.variable(String name) : this._(TfArg.variable(name));
+  DataApiGatewayExportType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApiGatewayExportType.arg(TfArg<String> arg) : this._(arg);
+
+  static const oas30 = DataApiGatewayExportType._(TfArgLiteral('oas30'));
+  static const swagger = DataApiGatewayExportType._(TfArgLiteral('swagger'));
+
+  static const List<DataApiGatewayExportType> values = [oas30, swagger];
+}
+
 /// Factory wrapper for `aws_api_gateway_export`.
 final class DataAwsApiGatewayExport extends Data {
   DataAwsApiGatewayExport(
     super.localName, {
-    TfArg<String>? accepts,
-    required TfArg<String> exportType,
+    DataApiGatewayExportAccepts? accepts,
+    required DataApiGatewayExportType exportType,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
     required RefTo<AwsApiGatewayRestApi> restApiId,

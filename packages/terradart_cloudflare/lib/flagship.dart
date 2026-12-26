@@ -8,7 +8,12 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/cloudflare_flagship_app.dart' show DataCloudflareFlagshipApp;
 export 'src/data/cloudflare_flagship_apps.dart' show DataCloudflareFlagshipApps;
 export 'src/data/cloudflare_flagship_flag.dart'
-    show DataCloudflareFlagshipFlag, DataFlagshipFlagFilter;
+    show
+        DataCloudflareFlagshipFlag,
+        DataFlagshipFlagFilter,
+        DataFlagshipFlagLookup,
+        DataFlagshipFlagLookupFilter,
+        DataFlagshipFlagLookupFlagKey;
 export 'src/data/cloudflare_flagship_flags.dart'
     show DataCloudflareFlagshipFlags;
 export 'src/flagship/cloudflare_flagship_app.dart' show CloudflareFlagshipApp;

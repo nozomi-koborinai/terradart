@@ -9,12 +9,40 @@ import '../sagemaker/aws_sagemaker_hub_content_reference.dart'
 /// Sensitive field paths for `aws_sagemaker_hub_content`.
 const Set<String> _awsSagemakerHubContentSensitive = <String>{};
 
+/// Data Sagemaker Hub Content enum for `hub_content_type`.
+extension type const DataSagemakerHubContentType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataSagemakerHubContentType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataSagemakerHubContentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataSagemakerHubContentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const model = DataSagemakerHubContentType._(TfArgLiteral('Model'));
+  static const notebook = DataSagemakerHubContentType._(
+    TfArgLiteral('Notebook'),
+  );
+  static const modelreference = DataSagemakerHubContentType._(
+    TfArgLiteral('ModelReference'),
+  );
+  static const dataset = DataSagemakerHubContentType._(TfArgLiteral('DataSet'));
+  static const jsondoc = DataSagemakerHubContentType._(TfArgLiteral('JsonDoc'));
+
+  static const List<DataSagemakerHubContentType> values = [
+    model,
+    notebook,
+    modelreference,
+    dataset,
+    jsondoc,
+  ];
+}
+
 /// Factory wrapper for `aws_sagemaker_hub_content`.
 final class DataAwsSagemakerHubContent extends Data {
   DataAwsSagemakerHubContent(
     super.localName, {
     required RefTo<AwsSagemakerHubContentReference> hubContentName,
-    required TfArg<String> hubContentType,
+    required DataSagemakerHubContentType hubContentType,
     TfArg<String>? hubContentVersion,
     required RefTo<AwsSagemakerHub> hubName,
     TfArg<String>? region,

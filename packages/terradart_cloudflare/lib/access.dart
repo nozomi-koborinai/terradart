@@ -9,6 +9,9 @@ export 'src/access/cloudflare_access_rule.dart'
     show
         AccessRuleConfiguration,
         AccessRuleMode,
+        AccessRuleScope,
+        AccessRuleScopeAccountId,
+        AccessRuleScopeZoneId,
         AccessRuleTarget,
         CloudflareAccessRule;
 export 'src/data/cloudflare_access_rule.dart'
@@ -17,8 +20,14 @@ export 'src/data/cloudflare_access_rule.dart'
         DataAccessRuleDirection,
         DataAccessRuleFilter,
         DataAccessRuleFilterMode,
+        DataAccessRuleLookup,
+        DataAccessRuleLookupFilter,
+        DataAccessRuleLookupRuleId,
         DataAccessRuleMatch,
         DataAccessRuleOrder,
+        DataAccessRuleScope,
+        DataAccessRuleScopeAccountId,
+        DataAccessRuleScopeZoneId,
         DataAccessRuleTarget,
         DataCloudflareAccessRule;
 export 'src/data/cloudflare_access_rules.dart'
@@ -28,5 +37,8 @@ export 'src/data/cloudflare_access_rules.dart'
         DataAccessRulesMatch,
         DataAccessRulesMode,
         DataAccessRulesOrder,
+        DataAccessRulesScope,
+        DataAccessRulesScopeAccountId,
+        DataAccessRulesScopeZoneId,
         DataAccessRulesTarget,
         DataCloudflareAccessRules;

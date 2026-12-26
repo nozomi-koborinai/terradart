@@ -10,6 +10,78 @@ import '../zero_trust/cloudflare_zero_trust_access_ai_controls_mcp_portal.dart';
 const Set<String> _cloudflareZeroTrustAccessAiControlsMcpPortalSensitive =
     <String>{};
 
+/// Exactly one of `id`, `filter` on `data.cloudflare_zero_trust_access_ai_controls_mcp_portal`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataZeroTrustAccessAiControlsMcpPortalLookup {
+  const DataZeroTrustAccessAiControlsMcpPortalLookup();
+
+  /// Sets `id`.
+  const factory DataZeroTrustAccessAiControlsMcpPortalLookup.id(
+    TfArg<String> id,
+  ) = DataZeroTrustAccessAiControlsMcpPortalLookupId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustAccessAiControlsMcpPortalLookup.filter(
+    DataZeroTrustAccessAiControlsMcpPortalFilter filter,
+  ) = DataZeroTrustAccessAiControlsMcpPortalLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessAiControlsMcpPortalLookup.id] choice: sets `id`.
+final class DataZeroTrustAccessAiControlsMcpPortalLookupId
+    extends DataZeroTrustAccessAiControlsMcpPortalLookup {
+  const DataZeroTrustAccessAiControlsMcpPortalLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataZeroTrustAccessAiControlsMcpPortalLookup.filter] choice: sets `filter`.
+final class DataZeroTrustAccessAiControlsMcpPortalLookupFilter
+    extends DataZeroTrustAccessAiControlsMcpPortalLookup {
+  const DataZeroTrustAccessAiControlsMcpPortalLookupFilter(this.filter);
+
+  final DataZeroTrustAccessAiControlsMcpPortalFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_access_ai_controls_mcp_portal` (derived from provider schema).
 @immutable
@@ -31,18 +103,13 @@ final class DataCloudflareZeroTrustAccessAiControlsMcpPortal extends Data {
   DataCloudflareZeroTrustAccessAiControlsMcpPortal(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? id,
-    DataZeroTrustAccessAiControlsMcpPortalFilter? filter,
+    required DataZeroTrustAccessAiControlsMcpPortalLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'id': ?id,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType =

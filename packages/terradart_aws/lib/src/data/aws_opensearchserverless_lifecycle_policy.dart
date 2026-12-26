@@ -7,13 +7,34 @@ import '../opensearchserverless/aws_opensearchserverless_lifecycle_policy.dart';
 /// Sensitive field paths for `aws_opensearchserverless_lifecycle_policy`.
 const Set<String> _awsOpensearchserverlessLifecyclePolicySensitive = <String>{};
 
+/// Data Opensearchserverless Lifecycle Policy enum for `type`.
+extension type const DataOpensearchserverlessLifecyclePolicyType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataOpensearchserverlessLifecyclePolicyType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataOpensearchserverlessLifecyclePolicyType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataOpensearchserverlessLifecyclePolicyType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const retention = DataOpensearchserverlessLifecyclePolicyType._(
+    TfArgLiteral('retention'),
+  );
+
+  static const List<DataOpensearchserverlessLifecyclePolicyType> values = [
+    retention,
+  ];
+}
+
 /// Factory wrapper for `aws_opensearchserverless_lifecycle_policy`.
 final class DataAwsOpensearchserverlessLifecyclePolicy extends Data {
   DataAwsOpensearchserverlessLifecyclePolicy(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> type,
+    required DataOpensearchserverlessLifecyclePolicyType type,
     super.dependsOn,
     super.provider,
     super.timeouts,

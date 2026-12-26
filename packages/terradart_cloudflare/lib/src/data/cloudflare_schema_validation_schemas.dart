@@ -9,6 +9,78 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_schema_validation_schemas`.
 const Set<String> _cloudflareSchemaValidationSchemasSensitive = <String>{};
 
+/// Exactly one of `schema_id`, `filter` on `data.cloudflare_schema_validation_schemas`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.schemaId(...)`.
+sealed class DataSchemaValidationSchemasLookup {
+  const DataSchemaValidationSchemasLookup();
+
+  /// Sets `schema_id`.
+  const factory DataSchemaValidationSchemasLookup.schemaId(
+    TfArg<String> schemaId,
+  ) = DataSchemaValidationSchemasLookupSchemaId;
+
+  /// Sets `filter`.
+  const factory DataSchemaValidationSchemasLookup.filter(
+    DataSchemaValidationSchemasFilter filter,
+  ) = DataSchemaValidationSchemasLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataSchemaValidationSchemasLookup.schemaId] choice: sets `schema_id`.
+final class DataSchemaValidationSchemasLookupSchemaId
+    extends DataSchemaValidationSchemasLookup {
+  const DataSchemaValidationSchemasLookupSchemaId(this.schemaId);
+
+  final TfArg<String> schemaId;
+
+  @internal
+  @override
+  String get blockKey => 'schema_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'schema_id': schemaId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'schema_id': schemaId};
+}
+
+/// The [DataSchemaValidationSchemasLookup.filter] choice: sets `filter`.
+final class DataSchemaValidationSchemasLookupFilter
+    extends DataSchemaValidationSchemasLookup {
+  const DataSchemaValidationSchemasLookupFilter(this.filter);
+
+  final DataSchemaValidationSchemasFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_schema_validation_schemas` (derived from provider schema).
 @immutable
@@ -33,9 +105,8 @@ final class DataCloudflareSchemaValidationSchemas extends Data {
   DataCloudflareSchemaValidationSchemas(
     super.localName, {
     TfArg<bool>? omitSource,
-    TfArg<String>? schemaId,
+    required DataSchemaValidationSchemasLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataSchemaValidationSchemasFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -43,9 +114,8 @@ final class DataCloudflareSchemaValidationSchemas extends Data {
          terraformType: tfType,
          argMap: {
            'omit_source': ?omitSource,
-           'schema_id': ?schemaId,
+           ...lookup.argMap,
            'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
 

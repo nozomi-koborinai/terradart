@@ -39,6 +39,7 @@ export 'src/auditmanager/aws_auditmanager_framework_share.dart'
     show AwsAuditmanagerFrameworkShare;
 export 'src/auditmanager/aws_auditmanager_organization_admin_account_registration.dart'
     show AwsAuditmanagerOrganizationAdminAccountRegistration;
-export 'src/data/aws_auditmanager_control.dart' show DataAwsAuditmanagerControl;
+export 'src/data/aws_auditmanager_control.dart'
+    show DataAuditmanagerControlType, DataAwsAuditmanagerControl;
 export 'src/data/aws_auditmanager_framework.dart'
-    show DataAwsAuditmanagerFramework;
+    show DataAuditmanagerFrameworkType, DataAwsAuditmanagerFramework;

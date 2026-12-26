@@ -29,6 +29,9 @@ export 'src/data/cloudflare_custom_hostname.dart'
         DataCustomHostnameFilter,
         DataCustomHostnameFilterHostname,
         DataCustomHostnameFilterHostnameStatus,
+        DataCustomHostnameLookup,
+        DataCustomHostnameLookupCustomHostnameId,
+        DataCustomHostnameLookupFilter,
         DataCustomHostnameOrder,
         DataCustomHostnameSslStatus;
 export 'src/data/cloudflare_custom_hostname_fallback_origin.dart'

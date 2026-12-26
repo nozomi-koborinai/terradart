@@ -1,9 +1,87 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `aws_docdb_orderable_db_instance`.
 const Set<String> _awsDocdbOrderableDbInstanceSensitive = <String>{};
+
+/// At most one of `instance_class`, `preferred_instance_classes` on `data.aws_docdb_orderable_db_instance`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.instanceClass(...)`.
+sealed class DataDocdbOrderableDbInstanceSelection {
+  const DataDocdbOrderableDbInstanceSelection();
+
+  /// Sets `instance_class`.
+  const factory DataDocdbOrderableDbInstanceSelection.instanceClass(
+    TfArg<String> instanceClass,
+  ) = DataDocdbOrderableDbInstanceSelectionInstanceClass;
+
+  /// Sets `preferred_instance_classes`.
+  const factory DataDocdbOrderableDbInstanceSelection.preferredInstanceClasses(
+    TfArg<List<String>> preferredInstanceClasses,
+  ) = DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataDocdbOrderableDbInstanceSelection.instanceClass] choice: sets `instance_class`.
+final class DataDocdbOrderableDbInstanceSelectionInstanceClass
+    extends DataDocdbOrderableDbInstanceSelection {
+  const DataDocdbOrderableDbInstanceSelectionInstanceClass(this.instanceClass);
+
+  final TfArg<String> instanceClass;
+
+  @internal
+  @override
+  String get blockKey => 'instance_class';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'instance_class': instanceClass.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'instance_class': instanceClass};
+}
+
+/// The [DataDocdbOrderableDbInstanceSelection.preferredInstanceClasses] choice: sets `preferred_instance_classes`.
+final class DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses
+    extends DataDocdbOrderableDbInstanceSelection {
+  const DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses(
+    this.preferredInstanceClasses,
+  );
+
+  final TfArg<List<String>> preferredInstanceClasses;
+
+  @internal
+  @override
+  String get blockKey => 'preferred_instance_classes';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'preferred_instance_classes': preferredInstanceClasses.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'preferred_instance_classes': preferredInstanceClasses,
+  };
+}
 
 /// Factory wrapper for `aws_docdb_orderable_db_instance`.
 final class DataAwsDocdbOrderableDbInstance extends Data {
@@ -11,9 +89,8 @@ final class DataAwsDocdbOrderableDbInstance extends Data {
     super.localName, {
     TfArg<String>? engine,
     TfArg<String>? engineVersion,
-    TfArg<String>? instanceClass,
+    DataDocdbOrderableDbInstanceSelection? selection,
     TfArg<String>? licenseModel,
-    TfArg<List<String>>? preferredInstanceClasses,
     TfArg<String>? region,
     TfArg<bool>? vpc,
     super.dependsOn,
@@ -24,9 +101,8 @@ final class DataAwsDocdbOrderableDbInstance extends Data {
          argMap: {
            'engine': ?engine,
            'engine_version': ?engineVersion,
-           'instance_class': ?instanceClass,
+           ...?selection?.argMap,
            'license_model': ?licenseModel,
-           'preferred_instance_classes': ?preferredInstanceClasses,
            'region': ?region,
            'vpc': ?vpc,
          },

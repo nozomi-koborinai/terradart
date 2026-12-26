@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../opensearchserverless/aws_opensearchserverless_collection.dart';
@@ -7,19 +8,87 @@ import '../opensearchserverless/aws_opensearchserverless_collection.dart';
 /// Sensitive field paths for `aws_opensearchserverless_collection`.
 const Set<String> _awsOpensearchserverlessCollectionSensitive = <String>{};
 
+/// Exactly one of `id`, `name` on `data.aws_opensearchserverless_collection`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataOpensearchserverlessCollectionLookup {
+  const DataOpensearchserverlessCollectionLookup();
+
+  /// Sets `id`.
+  const factory DataOpensearchserverlessCollectionLookup.id(TfArg<String> id) =
+      DataOpensearchserverlessCollectionLookupId;
+
+  /// Sets `name`.
+  const factory DataOpensearchserverlessCollectionLookup.name(
+    TfArg<String> name,
+  ) = DataOpensearchserverlessCollectionLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataOpensearchserverlessCollectionLookup.id] choice: sets `id`.
+final class DataOpensearchserverlessCollectionLookupId
+    extends DataOpensearchserverlessCollectionLookup {
+  const DataOpensearchserverlessCollectionLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataOpensearchserverlessCollectionLookup.name] choice: sets `name`.
+final class DataOpensearchserverlessCollectionLookupName
+    extends DataOpensearchserverlessCollectionLookup {
+  const DataOpensearchserverlessCollectionLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_opensearchserverless_collection`.
 final class DataAwsOpensearchserverlessCollection extends Data {
   DataAwsOpensearchserverlessCollection(
     super.localName, {
-    TfArg<String>? id,
-    TfArg<String>? name,
+    required DataOpensearchserverlessCollectionLookup lookup,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'id': ?id, 'name': ?name, 'region': ?region},
+         argMap: {...lookup.argMap, 'region': ?region},
        );
 
   static const String tfType = 'aws_opensearchserverless_collection';

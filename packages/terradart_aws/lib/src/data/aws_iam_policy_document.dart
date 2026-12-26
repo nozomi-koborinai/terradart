@@ -6,6 +6,28 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_iam_policy_document`.
 const Set<String> _awsIamPolicyDocumentSensitive = <String>{};
 
+/// Data Iam Policy Document enum for `version`.
+extension type const DataIamPolicyDocumentVersion._(TfArg<String> _)
+    implements TfArg<String> {
+  DataIamPolicyDocumentVersion.variable(String name)
+    : this._(TfArg.variable(name));
+  DataIamPolicyDocumentVersion.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataIamPolicyDocumentVersion.arg(TfArg<String> arg) : this._(arg);
+
+  static const v2008x10x17 = DataIamPolicyDocumentVersion._(
+    TfArgLiteral('2008-10-17'),
+  );
+  static const v2012x10x17 = DataIamPolicyDocumentVersion._(
+    TfArgLiteral('2012-10-17'),
+  );
+
+  static const List<DataIamPolicyDocumentVersion> values = [
+    v2008x10x17,
+    v2012x10x17,
+  ];
+}
+
 /// Typed helper for the `statement` block of
 /// `aws_iam_policy_document` (derived from provider schema).
 @immutable
@@ -24,7 +46,7 @@ final class DataIamPolicyDocumentStatement {
 
   final TfArg<List<String>>? actions;
 
-  final TfArg<String>? effect;
+  final DataIamPolicyDocumentEffect? effect;
 
   final TfArg<List<String>>? notActions;
 
@@ -55,6 +77,21 @@ final class DataIamPolicyDocumentStatement {
     if (principals != null)
       'principals': [for (final e in principals!) e.encode()],
   };
+}
+
+/// `effect` — derived from the provider schema description.
+extension type const DataIamPolicyDocumentEffect._(TfArg<String> _)
+    implements TfArg<String> {
+  DataIamPolicyDocumentEffect.variable(String name)
+    : this._(TfArg.variable(name));
+  DataIamPolicyDocumentEffect.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataIamPolicyDocumentEffect.arg(TfArg<String> arg) : this._(arg);
+
+  static const allow = DataIamPolicyDocumentEffect._(TfArgLiteral('Allow'));
+  static const deny = DataIamPolicyDocumentEffect._(TfArgLiteral('Deny'));
+
+  static const List<DataIamPolicyDocumentEffect> values = [allow, deny];
 }
 
 /// Typed helper for the `statement.condition` block of
@@ -137,7 +174,7 @@ final class DataAwsIamPolicyDocument extends Data {
     TfArg<String>? policyId,
     TfArg<String>? sourceJson,
     TfArg<List<String>>? sourcePolicyDocuments,
-    TfArg<String>? version,
+    DataIamPolicyDocumentVersion? version,
     List<DataIamPolicyDocumentStatement>? statement,
     super.dependsOn,
     super.provider,

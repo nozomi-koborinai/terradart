@@ -9,6 +9,74 @@ import '../user/cloudflare_user_group.dart';
 /// Sensitive field paths for `cloudflare_user_group`.
 const Set<String> _cloudflareUserGroupSensitive = <String>{};
 
+/// Exactly one of `user_group_id`, `filter` on `data.cloudflare_user_group`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.userGroupId(...)`.
+sealed class DataUserGroupLookup {
+  const DataUserGroupLookup();
+
+  /// Sets `user_group_id`.
+  const factory DataUserGroupLookup.userGroupId(TfArg<String> userGroupId) =
+      DataUserGroupLookupUserGroupId;
+
+  /// Sets `filter`.
+  const factory DataUserGroupLookup.filter(DataUserGroupFilter filter) =
+      DataUserGroupLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataUserGroupLookup.userGroupId] choice: sets `user_group_id`.
+final class DataUserGroupLookupUserGroupId extends DataUserGroupLookup {
+  const DataUserGroupLookupUserGroupId(this.userGroupId);
+
+  final TfArg<String> userGroupId;
+
+  @internal
+  @override
+  String get blockKey => 'user_group_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'user_group_id': userGroupId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'user_group_id': userGroupId};
+}
+
+/// The [DataUserGroupLookup.filter] choice: sets `filter`.
+final class DataUserGroupLookupFilter extends DataUserGroupLookup {
+  const DataUserGroupLookupFilter(this.filter);
+
+  final DataUserGroupFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_user_group` (derived from provider schema).
 @immutable
@@ -60,18 +128,13 @@ final class DataCloudflareUserGroup extends Data {
   DataCloudflareUserGroup(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? userGroupId,
-    DataUserGroupFilter? filter,
+    required DataUserGroupLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'user_group_id': ?userGroupId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_user_group';

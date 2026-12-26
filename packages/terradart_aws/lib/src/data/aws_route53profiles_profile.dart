@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../route53profiles/aws_route53profiles_profile.dart';
@@ -7,16 +8,87 @@ import '../route53profiles/aws_route53profiles_profile.dart';
 /// Sensitive field paths for `aws_route53profiles_profile`.
 const Set<String> _awsRoute53profilesProfileSensitive = <String>{};
 
+/// Exactly one of `id`, `name` on `data.aws_route53profiles_profile`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataRoute53profilesProfileLookup {
+  const DataRoute53profilesProfileLookup();
+
+  /// Sets `id`.
+  const factory DataRoute53profilesProfileLookup.id(TfArg<String> id) =
+      DataRoute53profilesProfileLookupId;
+
+  /// Sets `name`.
+  const factory DataRoute53profilesProfileLookup.name(TfArg<String> name) =
+      DataRoute53profilesProfileLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataRoute53profilesProfileLookup.id] choice: sets `id`.
+final class DataRoute53profilesProfileLookupId
+    extends DataRoute53profilesProfileLookup {
+  const DataRoute53profilesProfileLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataRoute53profilesProfileLookup.name] choice: sets `name`.
+final class DataRoute53profilesProfileLookupName
+    extends DataRoute53profilesProfileLookup {
+  const DataRoute53profilesProfileLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_route53profiles_profile`.
 final class DataAwsRoute53profilesProfile extends Data {
   DataAwsRoute53profilesProfile(
     super.localName, {
-    TfArg<String>? name,
+    required DataRoute53profilesProfileLookup lookup,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': ?name, 'region': ?region});
+  }) : super(
+         terraformType: tfType,
+         argMap: {...lookup.argMap, 'region': ?region},
+       );
 
   static const String tfType = 'aws_route53profiles_profile';
 

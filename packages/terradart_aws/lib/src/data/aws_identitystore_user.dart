@@ -8,23 +8,139 @@ import '../identitystore/aws_identitystore_user.dart';
 /// Sensitive field paths for `aws_identitystore_user`.
 const Set<String> _awsIdentitystoreUserSensitive = <String>{};
 
-/// Typed helper for the `alternate_identifier` block of
-/// `aws_identitystore_user` (derived from provider schema).
-@immutable
-final class DataIdentitystoreUserAlternateIdentifier {
-  const DataIdentitystoreUserAlternateIdentifier({
-    this.externalId,
-    this.uniqueAttribute,
-  });
+/// Exactly one of `alternate_identifier`, `user_id` on `data.aws_identitystore_user`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.alternateIdentifier(...)`.
+sealed class DataIdentitystoreUserLookup {
+  const DataIdentitystoreUserLookup();
 
-  final DataIdentitystoreUserExternalId? externalId;
+  /// Sets `alternate_identifier`.
+  const factory DataIdentitystoreUserLookup.alternateIdentifier(
+    DataIdentitystoreUserAlternateIdentifier alternateIdentifier,
+  ) = DataIdentitystoreUserLookupAlternateIdentifier;
 
-  final DataIdentitystoreUserUniqueAttribute? uniqueAttribute;
+  /// Sets `user_id`.
+  const factory DataIdentitystoreUserLookup.userId(TfArg<String> userId) =
+      DataIdentitystoreUserLookupUserId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataIdentitystoreUserLookup.alternateIdentifier] choice: sets `alternate_identifier`.
+final class DataIdentitystoreUserLookupAlternateIdentifier
+    extends DataIdentitystoreUserLookup {
+  const DataIdentitystoreUserLookupAlternateIdentifier(
+    this.alternateIdentifier,
+  );
+
+  final DataIdentitystoreUserAlternateIdentifier alternateIdentifier;
+
+  @internal
+  @override
+  String get blockKey => 'alternate_identifier';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'external_id': ?externalId?.encode(),
-    'unique_attribute': ?uniqueAttribute?.encode(),
+    'alternate_identifier': alternateIdentifier.encode(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'alternate_identifier': TfArg.literal(alternateIdentifier.encode()),
+  };
+}
+
+/// The [DataIdentitystoreUserLookup.userId] choice: sets `user_id`.
+final class DataIdentitystoreUserLookupUserId
+    extends DataIdentitystoreUserLookup {
+  const DataIdentitystoreUserLookupUserId(this.userId);
+
+  final TfArg<String> userId;
+
+  @internal
+  @override
+  String get blockKey => 'user_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'user_id': userId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'user_id': userId};
+}
+
+/// Exactly one of `external_id`, `unique_attribute` on the `alternate_identifier` block of `aws_identitystore_user`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.externalId(...)`.
+sealed class DataIdentitystoreUserAlternateIdentifier {
+  const DataIdentitystoreUserAlternateIdentifier();
+
+  /// Sets `external_id`.
+  const factory DataIdentitystoreUserAlternateIdentifier.externalId(
+    DataIdentitystoreUserExternalId externalId,
+  ) = DataIdentitystoreUserAlternateIdentifierExternalId;
+
+  /// Sets `unique_attribute`.
+  const factory DataIdentitystoreUserAlternateIdentifier.uniqueAttribute(
+    DataIdentitystoreUserUniqueAttribute uniqueAttribute,
+  ) = DataIdentitystoreUserAlternateIdentifierUniqueAttribute;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [DataIdentitystoreUserAlternateIdentifier.externalId] choice: sets `external_id`.
+final class DataIdentitystoreUserAlternateIdentifierExternalId
+    extends DataIdentitystoreUserAlternateIdentifier {
+  const DataIdentitystoreUserAlternateIdentifierExternalId(this.externalId);
+
+  final DataIdentitystoreUserExternalId externalId;
+
+  @internal
+  @override
+  String get blockKey => 'external_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'external_id': externalId.encode()};
+}
+
+/// The [DataIdentitystoreUserAlternateIdentifier.uniqueAttribute] choice: sets `unique_attribute`.
+final class DataIdentitystoreUserAlternateIdentifierUniqueAttribute
+    extends DataIdentitystoreUserAlternateIdentifier {
+  const DataIdentitystoreUserAlternateIdentifierUniqueAttribute(
+    this.uniqueAttribute,
+  );
+
+  final DataIdentitystoreUserUniqueAttribute uniqueAttribute;
+
+  @internal
+  @override
+  String get blockKey => 'unique_attribute';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'unique_attribute': uniqueAttribute.encode(),
   };
 }
 
@@ -74,8 +190,7 @@ final class DataAwsIdentitystoreUser extends Data {
     super.localName, {
     required TfArg<String> identityStoreId,
     TfArg<String>? region,
-    TfArg<String>? userId,
-    DataIdentitystoreUserAlternateIdentifier? alternateIdentifier,
+    required DataIdentitystoreUserLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -84,11 +199,7 @@ final class DataAwsIdentitystoreUser extends Data {
          argMap: {
            'identity_store_id': identityStoreId,
            'region': ?region,
-           'user_id': ?userId,
-           if (alternateIdentifier != null)
-             'alternate_identifier': TfArg.literal(
-               alternateIdentifier.encode(),
-             ),
+           ...lookup.argMap,
          },
        );
 

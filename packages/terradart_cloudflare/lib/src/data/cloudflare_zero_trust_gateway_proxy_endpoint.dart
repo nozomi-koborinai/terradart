@@ -10,6 +10,84 @@ import '../zero_trust/cloudflare_zero_trust_gateway_proxy_endpoint.dart';
 const Set<String> _cloudflareZeroTrustGatewayProxyEndpointSensitive =
     <String>{};
 
+/// Exactly one of `proxy_endpoint_id`, `filter` on `data.cloudflare_zero_trust_gateway_proxy_endpoint`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.proxyEndpointId(...)`.
+sealed class DataZeroTrustGatewayProxyEndpointLookup {
+  const DataZeroTrustGatewayProxyEndpointLookup();
+
+  /// Sets `proxy_endpoint_id`.
+  const factory DataZeroTrustGatewayProxyEndpointLookup.proxyEndpointId(
+    TfArg<String> proxyEndpointId,
+  ) = DataZeroTrustGatewayProxyEndpointLookupProxyEndpointId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustGatewayProxyEndpointLookup.filter(
+    DataZeroTrustGatewayProxyEndpointFilter filter,
+  ) = DataZeroTrustGatewayProxyEndpointLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustGatewayProxyEndpointLookup.proxyEndpointId] choice: sets `proxy_endpoint_id`.
+final class DataZeroTrustGatewayProxyEndpointLookupProxyEndpointId
+    extends DataZeroTrustGatewayProxyEndpointLookup {
+  const DataZeroTrustGatewayProxyEndpointLookupProxyEndpointId(
+    this.proxyEndpointId,
+  );
+
+  final TfArg<String> proxyEndpointId;
+
+  @internal
+  @override
+  String get blockKey => 'proxy_endpoint_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'proxy_endpoint_id': proxyEndpointId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'proxy_endpoint_id': proxyEndpointId,
+  };
+}
+
+/// The [DataZeroTrustGatewayProxyEndpointLookup.filter] choice: sets `filter`.
+final class DataZeroTrustGatewayProxyEndpointLookupFilter
+    extends DataZeroTrustGatewayProxyEndpointLookup {
+  const DataZeroTrustGatewayProxyEndpointLookupFilter(this.filter);
+
+  final DataZeroTrustGatewayProxyEndpointFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_gateway_proxy_endpoint` (derived from provider schema).
 @immutable
@@ -99,18 +177,13 @@ final class DataCloudflareZeroTrustGatewayProxyEndpoint extends Data {
   DataCloudflareZeroTrustGatewayProxyEndpoint(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? proxyEndpointId,
-    DataZeroTrustGatewayProxyEndpointFilter? filter,
+    required DataZeroTrustGatewayProxyEndpointLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'proxy_endpoint_id': ?proxyEndpointId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_gateway_proxy_endpoint';

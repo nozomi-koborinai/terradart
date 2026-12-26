@@ -5,9 +5,18 @@ library;
 
 export 'package:terradart_core/terradart_core.dart';
 
-export 'src/data/aws_docdb_engine_version.dart' show DataAwsDocdbEngineVersion;
+export 'src/data/aws_docdb_engine_version.dart'
+    show
+        DataAwsDocdbEngineVersion,
+        DataDocdbEngineVersionSelection,
+        DataDocdbEngineVersionSelectionPreferredVersions,
+        DataDocdbEngineVersionSelectionVersion;
 export 'src/data/aws_docdb_orderable_db_instance.dart'
-    show DataAwsDocdbOrderableDbInstance;
+    show
+        DataAwsDocdbOrderableDbInstance,
+        DataDocdbOrderableDbInstanceSelection,
+        DataDocdbOrderableDbInstanceSelectionInstanceClass,
+        DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses;
 export 'src/docdb/aws_docdb_cluster.dart'
     show
         AwsDocdbCluster,

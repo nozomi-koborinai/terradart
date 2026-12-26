@@ -9,6 +9,77 @@ import '../email/cloudflare_email_security_domain.dart';
 /// Sensitive field paths for `cloudflare_email_security_domain`.
 const Set<String> _cloudflareEmailSecurityDomainSensitive = <String>{};
 
+/// Exactly one of `domain_id`, `filter` on `data.cloudflare_email_security_domain`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.domainId(...)`.
+sealed class DataEmailSecurityDomainLookup {
+  const DataEmailSecurityDomainLookup();
+
+  /// Sets `domain_id`.
+  const factory DataEmailSecurityDomainLookup.domainId(TfArg<String> domainId) =
+      DataEmailSecurityDomainLookupDomainId;
+
+  /// Sets `filter`.
+  const factory DataEmailSecurityDomainLookup.filter(
+    DataEmailSecurityDomainFilter filter,
+  ) = DataEmailSecurityDomainLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailSecurityDomainLookup.domainId] choice: sets `domain_id`.
+final class DataEmailSecurityDomainLookupDomainId
+    extends DataEmailSecurityDomainLookup {
+  const DataEmailSecurityDomainLookupDomainId(this.domainId);
+
+  final TfArg<String> domainId;
+
+  @internal
+  @override
+  String get blockKey => 'domain_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain_id': domainId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain_id': domainId};
+}
+
+/// The [DataEmailSecurityDomainLookup.filter] choice: sets `filter`.
+final class DataEmailSecurityDomainLookupFilter
+    extends DataEmailSecurityDomainLookup {
+  const DataEmailSecurityDomainLookupFilter(this.filter);
+
+  final DataEmailSecurityDomainFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_security_domain` (derived from provider schema).
 @immutable
@@ -199,18 +270,13 @@ final class DataCloudflareEmailSecurityDomain extends Data {
   DataCloudflareEmailSecurityDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? domainId,
-    DataEmailSecurityDomainFilter? filter,
+    required DataEmailSecurityDomainLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'domain_id': ?domainId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_email_security_domain';

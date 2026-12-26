@@ -9,6 +9,78 @@ import '../zero_trust/cloudflare_zero_trust_cws_tenant_structure.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_tenant_structure`.
 const Set<String> _cloudflareZeroTrustCwsTenantStructureSensitive = <String>{};
 
+/// Exactly one of `structure_id`, `filter` on `data.cloudflare_zero_trust_cws_tenant_structure`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.structureId(...)`.
+sealed class DataZeroTrustCwsTenantStructureLookup {
+  const DataZeroTrustCwsTenantStructureLookup();
+
+  /// Sets `structure_id`.
+  const factory DataZeroTrustCwsTenantStructureLookup.structureId(
+    TfArg<String> structureId,
+  ) = DataZeroTrustCwsTenantStructureLookupStructureId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsTenantStructureLookup.filter(
+    DataZeroTrustCwsTenantStructureFilter filter,
+  ) = DataZeroTrustCwsTenantStructureLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsTenantStructureLookup.structureId] choice: sets `structure_id`.
+final class DataZeroTrustCwsTenantStructureLookupStructureId
+    extends DataZeroTrustCwsTenantStructureLookup {
+  const DataZeroTrustCwsTenantStructureLookupStructureId(this.structureId);
+
+  final TfArg<String> structureId;
+
+  @internal
+  @override
+  String get blockKey => 'structure_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'structure_id': structureId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'structure_id': structureId};
+}
+
+/// The [DataZeroTrustCwsTenantStructureLookup.filter] choice: sets `filter`.
+final class DataZeroTrustCwsTenantStructureLookupFilter
+    extends DataZeroTrustCwsTenantStructureLookup {
+  const DataZeroTrustCwsTenantStructureLookupFilter(this.filter);
+
+  final DataZeroTrustCwsTenantStructureFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_cws_tenant_structure` (derived from provider schema).
 @immutable
@@ -92,18 +164,13 @@ final class DataCloudflareZeroTrustCwsTenantStructure extends Data {
   DataCloudflareZeroTrustCwsTenantStructure(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? structureId,
-    DataZeroTrustCwsTenantStructureFilter? filter,
+    required DataZeroTrustCwsTenantStructureLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'structure_id': ?structureId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_cws_tenant_structure';

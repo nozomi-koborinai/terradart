@@ -7,18 +7,48 @@ import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 /// Sensitive field paths for `aws_s3_objects`.
 const Set<String> _awsS3ObjectsSensitive = <String>{};
 
+/// Data S3 Objects Encoding enum for `encoding_type`.
+extension type const DataS3ObjectsEncodingType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataS3ObjectsEncodingType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataS3ObjectsEncodingType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataS3ObjectsEncodingType.arg(TfArg<String> arg) : this._(arg);
+
+  static const url = DataS3ObjectsEncodingType._(TfArgLiteral('url'));
+
+  static const List<DataS3ObjectsEncodingType> values = [url];
+}
+
+/// Data S3 Objects Request enum for `request_payer`.
+extension type const DataS3ObjectsRequestPayer._(TfArg<String> _)
+    implements TfArg<String> {
+  DataS3ObjectsRequestPayer.variable(String name)
+    : this._(TfArg.variable(name));
+  DataS3ObjectsRequestPayer.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataS3ObjectsRequestPayer.arg(TfArg<String> arg) : this._(arg);
+
+  static const requester = DataS3ObjectsRequestPayer._(
+    TfArgLiteral('requester'),
+  );
+
+  static const List<DataS3ObjectsRequestPayer> values = [requester];
+}
+
 /// Factory wrapper for `aws_s3_objects`.
 final class DataAwsS3Objects extends Data {
   DataAwsS3Objects(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
     TfArg<String>? delimiter,
-    TfArg<String>? encodingType,
+    DataS3ObjectsEncodingType? encodingType,
     TfArg<bool>? fetchOwner,
     TfArg<num>? maxKeys,
     TfArg<String>? prefix,
     TfArg<String>? region,
-    TfArg<String>? requestPayer,
+    DataS3ObjectsRequestPayer? requestPayer,
     TfArg<String>? startAfter,
     super.dependsOn,
     super.provider,

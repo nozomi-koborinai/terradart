@@ -7,11 +7,38 @@ import '../servicecatalog/aws_servicecatalog_product.dart';
 /// Sensitive field paths for `aws_servicecatalog_product`.
 const Set<String> _awsServicecatalogProductSensitive = <String>{};
 
+/// Data Servicecatalog Product Accept enum for `accept_language`.
+extension type const DataServicecatalogProductAcceptLanguage._(TfArg<String> _)
+    implements TfArg<String> {
+  DataServicecatalogProductAcceptLanguage.variable(String name)
+    : this._(TfArg.variable(name));
+  DataServicecatalogProductAcceptLanguage.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataServicecatalogProductAcceptLanguage.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const en = DataServicecatalogProductAcceptLanguage._(
+    TfArgLiteral('en'),
+  );
+  static const jp = DataServicecatalogProductAcceptLanguage._(
+    TfArgLiteral('jp'),
+  );
+  static const zh = DataServicecatalogProductAcceptLanguage._(
+    TfArgLiteral('zh'),
+  );
+
+  static const List<DataServicecatalogProductAcceptLanguage> values = [
+    en,
+    jp,
+    zh,
+  ];
+}
+
 /// Factory wrapper for `aws_servicecatalog_product`.
 final class DataAwsServicecatalogProduct extends Data {
   DataAwsServicecatalogProduct(
     super.localName, {
-    TfArg<String>? acceptLanguage,
+    DataServicecatalogProductAcceptLanguage? acceptLanguage,
     required TfArg<String> id,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,

@@ -74,4 +74,5 @@ export 'src/cloudformation/aws_cloudformation_type.dart'
 export 'src/data/aws_cloudformation_export.dart'
     show DataAwsCloudformationExport;
 export 'src/data/aws_cloudformation_stack.dart' show DataAwsCloudformationStack;
-export 'src/data/aws_cloudformation_type.dart' show DataAwsCloudformationType;
+export 'src/data/aws_cloudformation_type.dart'
+    show DataAwsCloudformationType, DataCloudformationType;

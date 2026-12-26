@@ -2,6 +2,12 @@ kind: data_source
 outputDir: data
 schemaStubBodyMode: bare
 deriveEnums: true
+deriveExactlyOne: true
 deriveClassDoc: true
 deriveOutputGetters: true
 deriveNestedTypes: true
+
+# The provider checks this against every EC2 instance type of its release, over
+# 1,400 values. An enum of them would reject a type that AWS adds later.
+dartTypeOverrides:
+  instance_type: String

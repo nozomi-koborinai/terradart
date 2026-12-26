@@ -8,12 +8,25 @@ import '../s3/aws_s3_object.dart';
 /// Sensitive field paths for `aws_s3_object`.
 const Set<String> _awsS3ObjectSensitive = <String>{};
 
+/// Data S3 Object Checksum enum for `checksum_mode`.
+extension type const DataS3ObjectChecksumMode._(TfArg<String> _)
+    implements TfArg<String> {
+  DataS3ObjectChecksumMode.variable(String name) : this._(TfArg.variable(name));
+  DataS3ObjectChecksumMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataS3ObjectChecksumMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const enabled = DataS3ObjectChecksumMode._(TfArgLiteral('ENABLED'));
+
+  static const List<DataS3ObjectChecksumMode> values = [enabled];
+}
+
 /// Factory wrapper for `aws_s3_object`.
 final class DataAwsS3Object extends Data {
   DataAwsS3Object(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
-    TfArg<String>? checksumMode,
+    DataS3ObjectChecksumMode? checksumMode,
     TfArg<String>? downloadBody,
     required TfArg<String> key,
     TfArg<String>? range,

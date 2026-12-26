@@ -6,17 +6,27 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_servicecatalog_constraint.dart'
-    show DataAwsServicecatalogConstraint;
+    show
+        DataAwsServicecatalogConstraint,
+        DataServicecatalogConstraintAcceptLanguage;
 export 'src/data/aws_servicecatalog_launch_paths.dart'
-    show DataAwsServicecatalogLaunchPaths;
+    show
+        DataAwsServicecatalogLaunchPaths,
+        DataServicecatalogLaunchPathsAcceptLanguage;
 export 'src/data/aws_servicecatalog_portfolio.dart'
-    show DataAwsServicecatalogPortfolio;
+    show
+        DataAwsServicecatalogPortfolio,
+        DataServicecatalogPortfolioAcceptLanguage;
 export 'src/data/aws_servicecatalog_portfolio_constraints.dart'
-    show DataAwsServicecatalogPortfolioConstraints;
+    show
+        DataAwsServicecatalogPortfolioConstraints,
+        DataServicecatalogPortfolioConstraintsAcceptLanguage;
 export 'src/data/aws_servicecatalog_product.dart'
-    show DataAwsServicecatalogProduct;
+    show DataAwsServicecatalogProduct, DataServicecatalogProductAcceptLanguage;
 export 'src/data/aws_servicecatalog_provisioning_artifacts.dart'
-    show DataAwsServicecatalogProvisioningArtifacts;
+    show
+        DataAwsServicecatalogProvisioningArtifacts,
+        DataServicecatalogProvisioningArtifactsAcceptLanguage;
 export 'src/servicecatalog/aws_servicecatalog_budget_resource_association.dart'
     show AwsServicecatalogBudgetResourceAssociation;
 export 'src/servicecatalog/aws_servicecatalog_constraint.dart'

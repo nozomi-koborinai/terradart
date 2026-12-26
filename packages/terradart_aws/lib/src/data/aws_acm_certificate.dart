@@ -7,12 +7,46 @@ import '../acm/aws_acm_certificate.dart';
 /// Sensitive field paths for `aws_acm_certificate`.
 const Set<String> _awsAcmCertificateSensitive = <String>{};
 
+/// Data Acm Certificate Key enum for `key_types`.
+extension type const DataAcmCertificateKeyTypes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataAcmCertificateKeyTypes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataAcmCertificateKeyTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataAcmCertificateKeyTypes.arg(TfArg<String> arg) : this._(arg);
+
+  static const rsa1024 = DataAcmCertificateKeyTypes._(TfArgLiteral('RSA_1024'));
+  static const rsa2048 = DataAcmCertificateKeyTypes._(TfArgLiteral('RSA_2048'));
+  static const rsa3072 = DataAcmCertificateKeyTypes._(TfArgLiteral('RSA_3072'));
+  static const rsa4096 = DataAcmCertificateKeyTypes._(TfArgLiteral('RSA_4096'));
+  static const ecPrime256v1 = DataAcmCertificateKeyTypes._(
+    TfArgLiteral('EC_prime256v1'),
+  );
+  static const ecSecp384r1 = DataAcmCertificateKeyTypes._(
+    TfArgLiteral('EC_secp384r1'),
+  );
+  static const ecSecp521r1 = DataAcmCertificateKeyTypes._(
+    TfArgLiteral('EC_secp521r1'),
+  );
+
+  static const List<DataAcmCertificateKeyTypes> values = [
+    rsa1024,
+    rsa2048,
+    rsa3072,
+    rsa4096,
+    ecPrime256v1,
+    ecSecp384r1,
+    ecSecp521r1,
+  ];
+}
+
 /// Factory wrapper for `aws_acm_certificate`.
 final class DataAwsAcmCertificate extends Data {
   DataAwsAcmCertificate(
     super.localName, {
     TfArg<String>? domain,
-    TfArg<List<String>>? keyTypes,
+    EnumList<DataAcmCertificateKeyTypes>? keyTypes,
     TfArg<bool>? mostRecent,
     TfArg<String>? region,
     TfArg<List<String>>? statuses,

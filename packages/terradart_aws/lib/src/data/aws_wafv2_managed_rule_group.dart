@@ -5,13 +5,35 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_wafv2_managed_rule_group`.
 const Set<String> _awsWafv2ManagedRuleGroupSensitive = <String>{};
 
+/// Data Wafv2 Managed Rule Group enum for `scope`.
+extension type const DataWafv2ManagedRuleGroupScope._(TfArg<String> _)
+    implements TfArg<String> {
+  DataWafv2ManagedRuleGroupScope.variable(String name)
+    : this._(TfArg.variable(name));
+  DataWafv2ManagedRuleGroupScope.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataWafv2ManagedRuleGroupScope.arg(TfArg<String> arg) : this._(arg);
+
+  static const cloudfront = DataWafv2ManagedRuleGroupScope._(
+    TfArgLiteral('CLOUDFRONT'),
+  );
+  static const regional = DataWafv2ManagedRuleGroupScope._(
+    TfArgLiteral('REGIONAL'),
+  );
+
+  static const List<DataWafv2ManagedRuleGroupScope> values = [
+    cloudfront,
+    regional,
+  ];
+}
+
 /// Factory wrapper for `aws_wafv2_managed_rule_group`.
 final class DataAwsWafv2ManagedRuleGroup extends Data {
   DataAwsWafv2ManagedRuleGroup(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> scope,
+    required DataWafv2ManagedRuleGroupScope scope,
     required TfArg<String> vendorName,
     TfArg<String>? versionName,
     super.dependsOn,

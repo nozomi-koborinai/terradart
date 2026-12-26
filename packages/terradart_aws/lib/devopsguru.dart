@@ -11,7 +11,9 @@ export 'src/data/aws_devopsguru_notification_channel.dart'
         DataDevopsguruNotificationChannelFilters,
         DataDevopsguruNotificationChannelSns;
 export 'src/data/aws_devopsguru_resource_collection.dart'
-    show DataAwsDevopsguruResourceCollection;
+    show
+        DataAwsDevopsguruResourceCollection,
+        DataDevopsguruResourceCollectionType;
 export 'src/devopsguru/aws_devopsguru_event_sources_config.dart'
     show
         AwsDevopsguruEventSourcesConfig,

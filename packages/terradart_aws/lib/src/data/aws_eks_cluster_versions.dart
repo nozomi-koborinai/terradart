@@ -5,6 +5,33 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_eks_cluster_versions`.
 const Set<String> _awsEksClusterVersionsSensitive = <String>{};
 
+/// Data Eks Cluster Versions Version enum for `version_status`.
+extension type const DataEksClusterVersionsVersionStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEksClusterVersionsVersionStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEksClusterVersionsVersionStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEksClusterVersionsVersionStatus.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const unsupported = DataEksClusterVersionsVersionStatus._(
+    TfArgLiteral('UNSUPPORTED'),
+  );
+  static const standardSupport = DataEksClusterVersionsVersionStatus._(
+    TfArgLiteral('STANDARD_SUPPORT'),
+  );
+  static const extendedSupport = DataEksClusterVersionsVersionStatus._(
+    TfArgLiteral('EXTENDED_SUPPORT'),
+  );
+
+  static const List<DataEksClusterVersionsVersionStatus> values = [
+    unsupported,
+    standardSupport,
+    extendedSupport,
+  ];
+}
+
 /// Factory wrapper for `aws_eks_cluster_versions`.
 final class DataAwsEksClusterVersions extends Data {
   DataAwsEksClusterVersions(
@@ -14,7 +41,7 @@ final class DataAwsEksClusterVersions extends Data {
     TfArg<bool>? defaultOnly,
     TfArg<bool>? includeAll,
     TfArg<String>? region,
-    TfArg<String>? versionStatus,
+    DataEksClusterVersionsVersionStatus? versionStatus,
     super.dependsOn,
     super.provider,
     super.timeouts,

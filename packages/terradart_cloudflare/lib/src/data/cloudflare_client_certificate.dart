@@ -9,6 +9,84 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_client_certificate`.
 const Set<String> _cloudflareClientCertificateSensitive = <String>{};
 
+/// Exactly one of `client_certificate_id`, `filter` on `data.cloudflare_client_certificate`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.clientCertificateId(...)`.
+sealed class DataClientCertificateLookup {
+  const DataClientCertificateLookup();
+
+  /// Sets `client_certificate_id`.
+  const factory DataClientCertificateLookup.clientCertificateId(
+    TfArg<String> clientCertificateId,
+  ) = DataClientCertificateLookupClientCertificateId;
+
+  /// Sets `filter`.
+  const factory DataClientCertificateLookup.filter(
+    DataClientCertificateFilter filter,
+  ) = DataClientCertificateLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataClientCertificateLookup.clientCertificateId] choice: sets `client_certificate_id`.
+final class DataClientCertificateLookupClientCertificateId
+    extends DataClientCertificateLookup {
+  const DataClientCertificateLookupClientCertificateId(
+    this.clientCertificateId,
+  );
+
+  final TfArg<String> clientCertificateId;
+
+  @internal
+  @override
+  String get blockKey => 'client_certificate_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'client_certificate_id': clientCertificateId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'client_certificate_id': clientCertificateId,
+  };
+}
+
+/// The [DataClientCertificateLookup.filter] choice: sets `filter`.
+final class DataClientCertificateLookupFilter
+    extends DataClientCertificateLookup {
+  const DataClientCertificateLookupFilter(this.filter);
+
+  final DataClientCertificateFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_client_certificate` (derived from provider schema).
 @immutable
@@ -69,19 +147,14 @@ extension type const DataClientCertificateFilterStatus._(TfArg<String> _)
 final class DataCloudflareClientCertificate extends Data {
   DataCloudflareClientCertificate(
     super.localName, {
-    TfArg<String>? clientCertificateId,
+    required DataClientCertificateLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataClientCertificateFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'client_certificate_id': ?clientCertificateId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_client_certificate';

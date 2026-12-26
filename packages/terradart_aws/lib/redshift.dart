@@ -12,7 +12,9 @@ export 'src/data/aws_redshift_data_shares.dart' show DataAwsRedshiftDataShares;
 export 'src/data/aws_redshift_orderable_cluster.dart'
     show DataAwsRedshiftOrderableCluster;
 export 'src/data/aws_redshift_producer_data_shares.dart'
-    show DataAwsRedshiftProducerDataShares;
+    show
+        DataAwsRedshiftProducerDataShares,
+        DataRedshiftProducerDataSharesStatus;
 export 'src/data/aws_redshift_subnet_group.dart'
     show DataAwsRedshiftSubnetGroup;
 export 'src/redshift/aws_redshift_authentication_profile.dart'

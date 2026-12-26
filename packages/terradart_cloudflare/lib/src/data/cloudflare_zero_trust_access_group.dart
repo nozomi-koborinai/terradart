@@ -10,6 +10,153 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_zero_trust_access_group`.
 const Set<String> _cloudflareZeroTrustAccessGroupSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_zero_trust_access_group`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataZeroTrustAccessGroupScope {
+  const DataZeroTrustAccessGroupScope();
+
+  /// Sets `account_id`.
+  const factory DataZeroTrustAccessGroupScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataZeroTrustAccessGroupScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataZeroTrustAccessGroupScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = DataZeroTrustAccessGroupScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessGroupScope.accountId] choice: sets `account_id`.
+final class DataZeroTrustAccessGroupScopeAccountId
+    extends DataZeroTrustAccessGroupScope {
+  const DataZeroTrustAccessGroupScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataZeroTrustAccessGroupScope.zoneId] choice: sets `zone_id`.
+final class DataZeroTrustAccessGroupScopeZoneId
+    extends DataZeroTrustAccessGroupScope {
+  const DataZeroTrustAccessGroupScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
+/// Exactly one of `group_id`, `filter` on `data.cloudflare_zero_trust_access_group`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.groupId(...)`.
+sealed class DataZeroTrustAccessGroupLookup {
+  const DataZeroTrustAccessGroupLookup();
+
+  /// Sets `group_id`.
+  const factory DataZeroTrustAccessGroupLookup.groupId(TfArg<String> groupId) =
+      DataZeroTrustAccessGroupLookupGroupId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustAccessGroupLookup.filter(
+    DataZeroTrustAccessGroupFilter filter,
+  ) = DataZeroTrustAccessGroupLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessGroupLookup.groupId] choice: sets `group_id`.
+final class DataZeroTrustAccessGroupLookupGroupId
+    extends DataZeroTrustAccessGroupLookup {
+  const DataZeroTrustAccessGroupLookupGroupId(this.groupId);
+
+  final TfArg<String> groupId;
+
+  @internal
+  @override
+  String get blockKey => 'group_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'group_id': groupId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'group_id': groupId};
+}
+
+/// The [DataZeroTrustAccessGroupLookup.filter] choice: sets `filter`.
+final class DataZeroTrustAccessGroupLookupFilter
+    extends DataZeroTrustAccessGroupLookup {
+  const DataZeroTrustAccessGroupLookupFilter(this.filter);
+
+  final DataZeroTrustAccessGroupFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_access_group` (derived from provider schema).
 @immutable
@@ -37,21 +184,14 @@ final class DataZeroTrustAccessGroupFilter {
 final class DataCloudflareZeroTrustAccessGroup extends Data {
   DataCloudflareZeroTrustAccessGroup(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? groupId,
-    RefTo<CloudflareZone>? zoneId,
-    DataZeroTrustAccessGroupFilter? filter,
+    required DataZeroTrustAccessGroupScope scope,
+    required DataZeroTrustAccessGroupLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'group_id': ?groupId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...scope.argMap, ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_access_group';

@@ -64,3 +64,5 @@ properties:
           - "rfc3339"
           - "rfc3339ms"
           - "rfc3339ns"
+exactly_one_of_groups:
+  - ["account_id", "zone_id"]

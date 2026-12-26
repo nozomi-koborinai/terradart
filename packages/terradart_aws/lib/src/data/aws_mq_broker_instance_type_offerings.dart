@@ -5,14 +5,64 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_mq_broker_instance_type_offerings`.
 const Set<String> _awsMqBrokerInstanceTypeOfferingsSensitive = <String>{};
 
+/// Data Mq Broker Instance Type Offerings Engine enum for `engine_type`.
+extension type const DataMqBrokerInstanceTypeOfferingsEngineType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataMqBrokerInstanceTypeOfferingsEngineType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataMqBrokerInstanceTypeOfferingsEngineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataMqBrokerInstanceTypeOfferingsEngineType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const activemq = DataMqBrokerInstanceTypeOfferingsEngineType._(
+    TfArgLiteral('ACTIVEMQ'),
+  );
+  static const rabbitmq = DataMqBrokerInstanceTypeOfferingsEngineType._(
+    TfArgLiteral('RABBITMQ'),
+  );
+
+  static const List<DataMqBrokerInstanceTypeOfferingsEngineType> values = [
+    activemq,
+    rabbitmq,
+  ];
+}
+
+/// Data Mq Broker Instance Type Offerings Storage enum for `storage_type`.
+extension type const DataMqBrokerInstanceTypeOfferingsStorageType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataMqBrokerInstanceTypeOfferingsStorageType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataMqBrokerInstanceTypeOfferingsStorageType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataMqBrokerInstanceTypeOfferingsStorageType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const ebs = DataMqBrokerInstanceTypeOfferingsStorageType._(
+    TfArgLiteral('EBS'),
+  );
+  static const efs = DataMqBrokerInstanceTypeOfferingsStorageType._(
+    TfArgLiteral('EFS'),
+  );
+
+  static const List<DataMqBrokerInstanceTypeOfferingsStorageType> values = [
+    ebs,
+    efs,
+  ];
+}
+
 /// Factory wrapper for `aws_mq_broker_instance_type_offerings`.
 final class DataAwsMqBrokerInstanceTypeOfferings extends Data {
   DataAwsMqBrokerInstanceTypeOfferings(
     super.localName, {
-    TfArg<String>? engineType,
+    DataMqBrokerInstanceTypeOfferingsEngineType? engineType,
     TfArg<String>? hostInstanceType,
     TfArg<String>? region,
-    TfArg<String>? storageType,
+    DataMqBrokerInstanceTypeOfferingsStorageType? storageType,
     super.dependsOn,
     super.provider,
     super.timeouts,

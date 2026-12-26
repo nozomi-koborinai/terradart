@@ -10,6 +10,9 @@ export 'src/data/cloudflare_spectrum_application.dart'
         DataCloudflareSpectrumApplication,
         DataSpectrumApplicationDirection,
         DataSpectrumApplicationFilter,
+        DataSpectrumApplicationLookup,
+        DataSpectrumApplicationLookupAppId,
+        DataSpectrumApplicationLookupFilter,
         DataSpectrumApplicationOrder;
 export 'src/data/cloudflare_spectrum_applications.dart'
     show

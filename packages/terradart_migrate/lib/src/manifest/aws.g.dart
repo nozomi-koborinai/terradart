@@ -503,9 +503,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'region_opt_status_contains',
           dartName: 'regionOptStatusContains',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataAccountRegionsRegionOptStatusContains',
         ),
       ],
       getters: <MigrateGetter>[
@@ -582,18 +583,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'identity_center_instance_arn',
-          dartName: 'identityCenterInstanceArn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataAccountaccessApplicationLookupArn',
+            'identity_center_instance_arn':
+                'DataAccountaccessApplicationLookupIdentityCenterInstanceArn',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -708,8 +708,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           tfName: 'filter',
           dartName: 'filter',
           kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
+          required: true,
           wrapped: false,
           helper: 'DataAccountaccessEntitlementsFilter',
         ),
@@ -950,9 +949,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_types',
           dartName: 'keyTypes',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataAcmCertificateKeyTypes',
         ),
         MigrateSlot(
           tfName: 'most_recent',
@@ -6609,16 +6609,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accepts',
           dartName: 'accepts',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataApiGatewayExportAccepts',
         ),
         MigrateSlot(
           tfName: 'export_type',
           dartName: 'exportType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataApiGatewayExportType',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -8111,9 +8111,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sdk_type',
           dartName: 'sdkType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataApiGatewaySdkType',
         ),
         MigrateSlot(
           tfName: 'stage_name',
@@ -9291,9 +9291,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'export_version',
           dartName: 'exportVersion',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataApigatewayv2ExportVersion',
         ),
         MigrateSlot(
           tfName: 'include_extensions',
@@ -9305,9 +9305,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'output_type',
           dartName: 'outputType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataApigatewayv2ExportOutputType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -9319,9 +9319,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'specification',
           dartName: 'specification',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataApigatewayv2ExportSpecification',
         ),
         MigrateSlot(
           tfName: 'stage_name',
@@ -10778,11 +10778,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataAppconfigApplicationLookupId',
+            'name': 'DataAppconfigApplicationLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -14812,11 +14817,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataAppstreamImageLookupArn',
+            'name': 'DataAppstreamImageLookupName',
+            'name_regex': 'DataAppstreamImageLookupNameRegex',
+          },
         ),
         MigrateSlot(
           tfName: 'most_recent',
@@ -14824,20 +14835,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name_regex',
-          dartName: 'nameRegex',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -14849,9 +14846,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataAppstreamImageType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -17961,9 +17958,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataAuditmanagerControlType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -18096,9 +18093,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'framework_type',
           dartName: 'frameworkType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataAuditmanagerFrameworkType',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -19698,9 +19695,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'state',
           dartName: 'state',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataAvailabilityZonesState',
         ),
         MigrateSlot(
           tfName: 'filter',
@@ -21315,18 +21312,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataBatchJobDefinitionLookupArn',
+            'name': 'DataBatchJobDefinitionLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -21345,9 +21340,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'status',
           dartName: 'status',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataBatchJobDefinitionStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -22371,9 +22366,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'offer_type',
           dartName: 'offerType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataBedrockFoundationModelAgreementOffersOfferType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -22411,23 +22406,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'by_customization_type',
           dartName: 'byCustomizationType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataBedrockFoundationModelsByCustomizationType',
         ),
         MigrateSlot(
           tfName: 'by_inference_type',
           dartName: 'byInferenceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataBedrockFoundationModelsByInferenceType',
         ),
         MigrateSlot(
           tfName: 'by_output_modality',
           dartName: 'byOutputModality',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataBedrockFoundationModelsByOutputModality',
         ),
         MigrateSlot(
           tfName: 'by_provider',
@@ -22898,9 +22893,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataBedrockInferenceProfilesType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -26863,9 +26858,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'billing_view_types',
           dartName: 'billingViewTypes',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataBillingViewsBillingViewTypes',
         ),
       ],
       getters: <MigrateGetter>[
@@ -27711,11 +27707,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'search_string',
-          dartName: 'searchString',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'query',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'search_string': 'DataCeTagsQuerySearchString',
+            'sort_by': 'DataCeTagsQuerySortBy',
+          },
         ),
         MigrateSlot(
           tfName: 'tag_key',
@@ -27731,15 +27732,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'DataCeTagsFilter',
-        ),
-        MigrateSlot(
-          tfName: 'sort_by',
-          dartName: 'sortBy',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'DataCeTagsSortBy',
         ),
         MigrateSlot(
           tfName: 'time_period',
@@ -30372,9 +30364,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataCloudformationType',
         ),
         MigrateSlot(
           tfName: 'type_name',
@@ -30592,18 +30584,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataCloudfrontCachePolicyLookupId',
+            'name': 'DataCloudfrontCachePolicyLookupName',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -30812,11 +30802,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'routing_endpoint',
-          dartName: 'routingEndpoint',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataCloudfrontConnectionGroupLookupId',
+            'routing_endpoint':
+                'DataCloudfrontConnectionGroupLookupRoutingEndpoint',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -31405,25 +31401,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'domain',
-          dartName: 'domain',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataCloudfrontDistributionTenantLookupArn',
+            'domain': 'DataCloudfrontDistributionTenantLookupDomain',
+            'id': 'DataCloudfrontDistributionTenantLookupId',
+            'name': 'DataCloudfrontDistributionTenantLookupName',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -31673,9 +31662,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stage',
           dartName: 'stage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataCloudfrontFunctionStage',
         ),
       ],
       getters: <MigrateGetter>[
@@ -32347,18 +32336,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataCloudfrontOriginRequestPolicyLookupId',
+            'name': 'DataCloudfrontOriginRequestPolicyLookupName',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -32614,11 +32601,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataCloudfrontResponseHeadersPolicyLookupId',
+            'name': 'DataCloudfrontResponseHeadersPolicyLookupName',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -38177,9 +38169,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'format',
           dartName: 'format',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataCodeartifactRepositoryEndpointFormat',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -40921,18 +40913,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataCodestarconnectionsConnectionLookupArn',
+            'name': 'DataCodestarconnectionsConnectionLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -45560,11 +45550,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'contact_flow_id',
-          dartName: 'contactFlowId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'contact_flow_id': 'DataConnectContactFlowLookupContactFlowId',
+            'name': 'DataConnectContactFlowLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'instance_id',
@@ -45573,13 +45568,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           required: true,
           dartType: 'AwsConnectInstance',
           attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -45747,11 +45735,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'contact_flow_module_id',
-          dartName: 'contactFlowModuleId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'contact_flow_module_id':
+                'DataConnectContactFlowModuleLookupContactFlowModuleId',
+            'name': 'DataConnectContactFlowModuleLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'instance_id',
@@ -45760,13 +45754,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           required: true,
           dartType: 'AwsConnectInstance',
           attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -45915,11 +45902,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'hours_of_operation_id',
-          dartName: 'hoursOfOperationId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'hours_of_operation_id':
+                'DataConnectHoursOfOperationLookupHoursOfOperationId',
+            'name': 'DataConnectHoursOfOperationLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'instance_id',
@@ -45928,13 +45921,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           required: true,
           dartType: 'AwsConnectInstance',
           attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -46159,18 +46145,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'instance_alias',
-          dartName: 'instanceAlias',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'instance_id',
-          dartName: 'instanceId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'instance_alias': 'DataConnectInstanceLookupInstanceAlias',
+            'instance_id': 'DataConnectInstanceLookupInstanceId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -46347,9 +46331,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_type',
           dartName: 'resourceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataConnectInstanceStorageConfigResourceType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -46805,18 +46789,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'queue_id',
-          dartName: 'queueId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataConnectQueueLookupName',
+            'queue_id': 'DataConnectQueueLookupQueueId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -46969,18 +46951,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'quick_connect_id',
-          dartName: 'quickConnectId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataConnectQuickConnectLookupName',
+            'quick_connect_id': 'DataConnectQuickConnectLookupQuickConnectId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -47145,22 +47125,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataConnectRoutingProfileLookupName',
+            'routing_profile_id':
+                'DataConnectRoutingProfileLookupRoutingProfileId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'routing_profile_id',
-          dartName: 'routingProfileId',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -47317,22 +47296,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataConnectSecurityProfileLookupName',
+            'security_profile_id':
+                'DataConnectSecurityProfileLookupSecurityProfileId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'security_profile_id',
-          dartName: 'securityProfileId',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -47535,11 +47513,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataConnectUserLookupName',
+            'user_id': 'DataConnectUserLookupUserId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -47554,13 +47537,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'user_id',
-          dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
       ],
       getters: <MigrateGetter>[
@@ -47703,11 +47679,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'hierarchy_group_id',
-          dartName: 'hierarchyGroupId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'hierarchy_group_id':
+                'DataConnectUserHierarchyGroupLookupHierarchyGroupId',
+            'name': 'DataConnectUserHierarchyGroupLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'instance_id',
@@ -47716,13 +47698,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           required: true,
           dartType: 'AwsConnectInstance',
           attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -47956,11 +47931,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataConnectVocabularyLookupName',
+            'vocabulary_id': 'DataConnectVocabularyLookupVocabularyId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -47975,13 +47955,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'vocabulary_id',
-          dartName: 'vocabularyId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
       ],
       getters: <MigrateGetter>[
@@ -53026,9 +52999,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_type',
           dartName: 'sourceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataDbEventCategoriesSourceType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -57844,9 +57817,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataDevopsguruResourceCollectionType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -62595,22 +62568,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'preferred_versions',
-          dartName: 'preferredVersions',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'List<String>',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'preferred_versions':
+                'DataDocdbEngineVersionSelectionPreferredVersions',
+            'version': 'DataDocdbEngineVersionSelectionVersion',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -62905,11 +62877,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'instance_class',
-          dartName: 'instanceClass',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'instance_class':
+                'DataDocdbOrderableDbInstanceSelectionInstanceClass',
+            'preferred_instance_classes':
+                'DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses',
+          },
         ),
         MigrateSlot(
           tfName: 'license_model',
@@ -62917,13 +62896,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'preferred_instance_classes',
-          dartName: 'preferredInstanceClasses',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -66272,9 +66244,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_type',
           dartName: 'backupType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataDynamodbBackupsBackupType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -71414,9 +71386,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'location_type',
           dartName: 'locationType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEc2InstanceTypeOfferingLocationType',
         ),
         MigrateSlot(
           tfName: 'preferred_instance_types',
@@ -71476,9 +71448,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'location_type',
           dartName: 'locationType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEc2InstanceTypeOfferingsLocationType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -77192,7 +77164,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           tfName: 'rule',
           dartName: 'rule',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           repeated: true,
           wrapped: false,
           helper: 'DataEcrLifecyclePolicyDocumentRule',
@@ -80022,9 +79994,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'launch_type',
           dartName: 'launchType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEcsTaskExecutionLaunchType',
         ),
         MigrateSlot(
           tfName: 'platform_version',
@@ -80036,9 +80008,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'propagate_tags',
           dartName: 'propagateTags',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEcsTaskExecutionPropagateTags',
         ),
         MigrateSlot(
           tfName: 'reference_id',
@@ -82942,9 +82914,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version_status',
           dartName: 'versionStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEksClusterVersionsVersionStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -85819,23 +85791,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'duration',
           dartName: 'duration',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataElasticacheReservedCacheNodeOfferingDuration',
         ),
         MigrateSlot(
           tfName: 'offering_type',
           dartName: 'offeringType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataElasticacheReservedCacheNodeOfferingType',
         ),
         MigrateSlot(
           tfName: 'product_description',
           dartName: 'productDescription',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'DataElasticacheReservedCacheNodeOfferingProductDescription',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -86205,12 +86178,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'cache_cluster_id',
-          dartName: 'cacheClusterId',
-          kind: MigrateSlotKind.reference,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'AwsElasticacheCluster',
-          attribute: 'cluster_id',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'cache_cluster_id':
+                'DataElasticacheServiceUpdateActionsLookupCacheClusterId',
+            'replication_group_id':
+                'DataElasticacheServiceUpdateActionsLookupReplicationGroupId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -86220,19 +86199,12 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'replication_group_id',
-          dartName: 'replicationGroupId',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AwsElasticacheReplicationGroup',
-          attribute: 'replication_group_id',
-        ),
-        MigrateSlot(
           tfName: 'service_update_status',
           dartName: 'serviceUpdateStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataElasticacheServiceUpdateActionsServiceUpdateStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -86275,9 +86247,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'status',
           dartName: 'status',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataElasticacheServiceUpdatesStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -96050,11 +96023,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'query_as_of_time',
-          dartName: 'queryAsOfTime',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'snapshot',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'query_as_of_time': 'DataGlueCatalogTableSnapshotQueryAsOfTime',
+            'transaction_id': 'DataGlueCatalogTableSnapshotTransactionId',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -96062,13 +96040,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'transaction_id',
-          dartName: 'transactionId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
         ),
       ],
       getters: <MigrateGetter>[
@@ -97958,9 +97929,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'language',
           dartName: 'language',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataGlueScriptLanguage',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -100929,11 +100900,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataIamOpenidConnectProviderLookupArn',
+            'url': 'DataIamOpenidConnectProviderLookupUrl',
+          },
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -100941,13 +100917,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
-        ),
-        MigrateSlot(
-          tfName: 'url',
-          dartName: 'url',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
       ],
       getters: <MigrateGetter>[
@@ -101297,9 +101266,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version',
           dartName: 'version',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataIamPolicyDocumentVersion',
         ),
         MigrateSlot(
           tfName: 'statement',
@@ -102208,18 +102177,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
-          tfName: 'name',
+          tfName: '',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name_prefix',
-          dartName: 'namePrefix',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataIamServerCertificateNameChoice',
+            'name_prefix': 'DataIamServerCertificateNamePrefix',
+          },
         ),
         MigrateSlot(
           tfName: 'path_prefix',
@@ -102958,9 +102925,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'encoding',
           dartName: 'encoding',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataIamUserSshKeyEncoding',
         ),
         MigrateSlot(
           tfName: 'ssh_public_key_id',
@@ -103194,11 +103161,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'group_id',
-          dartName: 'groupId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'alternate_identifier':
+                'DataIdentitystoreGroupLookupAlternateIdentifier',
+            'group_id': 'DataIdentitystoreGroupLookupGroupId',
+          },
         ),
         MigrateSlot(
           tfName: 'identity_store_id',
@@ -103213,14 +103186,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'alternate_identifier',
-          dartName: 'alternateIdentifier',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'DataIdentitystoreGroupAlternateIdentifier',
         ),
       ],
       getters: <MigrateGetter>[
@@ -103596,19 +103561,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'user_id',
-          dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'alternate_identifier',
-          dartName: 'alternateIdentifier',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'DataIdentitystoreUserAlternateIdentifier',
+          merged: true,
+          variants: <String, String>{
+            'alternate_identifier':
+                'DataIdentitystoreUserLookupAlternateIdentifier',
+            'user_id': 'DataIdentitystoreUserLookupUserId',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -103967,9 +103930,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'owner',
           dartName: 'owner',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataImagebuilderComponentsOwner',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -104309,9 +104272,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'owner',
           dartName: 'owner',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataImagebuilderContainerRecipesOwner',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -105381,9 +105344,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'owner',
           dartName: 'owner',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataImagebuilderImageRecipesOwner',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -107310,9 +107273,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'instance_state_names',
           dartName: 'instanceStateNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataInstancesInstanceStateNames',
         ),
         MigrateSlot(
           tfName: 'instance_tags',
@@ -108218,9 +108182,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'endpoint_type',
           dartName: 'endpointType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataIotEndpointType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -112657,18 +112621,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'custom_key_store_id',
-          dartName: 'customKeyStoreId',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'custom_key_store_name',
-          dartName: 'customKeyStoreName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'custom_key_store_id':
+                'DataKmsCustomKeyStoreLookupCustomKeyStoreId',
+            'custom_key_store_name':
+                'DataKmsCustomKeyStoreLookupCustomKeyStoreName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -116800,16 +116764,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'compatible_architecture',
           dartName: 'compatibleArchitecture',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataLambdaLayerVersionCompatibleArchitecture',
         ),
         MigrateSlot(
           tfName: 'compatible_runtime',
           dartName: 'compatibleRuntime',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataLambdaLayerVersionCompatibleRuntime',
         ),
         MigrateSlot(
           tfName: 'layer_name',
@@ -119916,9 +119880,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'load_balancer_type',
           dartName: 'loadBalancerType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataLbHostedZoneIdLoadBalancerType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -120545,19 +120509,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'listener_arn',
-          dartName: 'listenerArn',
-          kind: MigrateSlotKind.reference,
-          required: false,
-          dartType: 'AwsLbListener',
-          attribute: 'arn',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataLbListenerRuleLookupArn',
+            'listener_arn': 'DataLbListenerRuleLookupListenerArn',
+          },
         ),
         MigrateSlot(
           tfName: 'priority',
@@ -130402,18 +130363,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'broker_id',
-          dartName: 'brokerId',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'broker_name',
-          dartName: 'brokerName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'broker_id': 'DataMqBrokerLookupBrokerId',
+            'broker_name': 'DataMqBrokerLookupBrokerName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -130555,9 +130514,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'engine_type',
           dartName: 'engineType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataMqBrokerEngineTypesEngineType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -130591,9 +130550,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'engine_type',
           dartName: 'engineType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataMqBrokerInstanceTypeOfferingsEngineType',
         ),
         MigrateSlot(
           tfName: 'host_instance_type',
@@ -130612,9 +130571,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_type',
           dartName: 'storageType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataMqBrokerInstanceTypeOfferingsStorageType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -131521,22 +131480,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'preferred_versions',
-          dartName: 'preferredVersions',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'preferred_versions':
+                'DataMskKafkaVersionSelectionPreferredVersions',
+            'version': 'DataMskKafkaVersionSelectionVersion',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -134316,9 +134274,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'engine',
           dartName: 'engine',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataNeptuneEngineVersionEngine',
         ),
         MigrateSlot(
           tfName: 'has_major_target',
@@ -134727,11 +134685,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'instance_class',
-          dartName: 'instanceClass',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'instance_class':
+                'DataNeptuneOrderableDbInstanceSelectionInstanceClass',
+            'preferred_instance_classes':
+                'DataNeptuneOrderableDbInstanceSelectionPreferredInstanceClasses',
+          },
         ),
         MigrateSlot(
           tfName: 'license_model',
@@ -134739,13 +134704,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'preferred_instance_classes',
-          dartName: 'preferredInstanceClasses',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -136482,9 +136440,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'firewall_type',
           dartName: 'firewallType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataNetworkfirewallFirewallType',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -138111,9 +138069,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version',
           dartName: 'version',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataNetworkmanagerCoreNetworkPolicyDocumentVersion',
         ),
         MigrateSlot(
           tfName: 'attachment_policies',
@@ -146684,9 +146642,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataOpensearchserverlessAccessPolicyType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -146843,18 +146801,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataOpensearchserverlessCollectionLookupId',
+            'name': 'DataOpensearchserverlessCollectionLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -147027,18 +146983,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataOpensearchserverlessCollectionGroupLookupId',
+            'name': 'DataOpensearchserverlessCollectionGroupLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -147191,9 +147145,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataOpensearchserverlessLifecyclePolicyType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -148935,9 +148889,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'status_id_filter',
           dartName: 'statusIdFilter',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataOutpostsAssetsStatusIdFilter',
         ),
       ],
       getters: <MigrateGetter>[
@@ -149173,18 +149128,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'instance_type',
-          dartName: 'instanceType',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'preferred_instance_types',
-          dartName: 'preferredInstanceTypes',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'List<String>',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'instance_type':
+                'DataOutpostsOutpostInstanceTypeSelectionInstanceType',
+            'preferred_instance_types':
+                'DataOutpostsOutpostInstanceTypeSelectionPreferredInstanceTypes',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -149322,11 +149277,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataOutpostsSiteLookupId',
+            'name': 'DataOutpostsSiteLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -151862,9 +151822,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'engine',
           dartName: 'engine',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataPollyVoicesEngine',
         ),
         MigrateSlot(
           tfName: 'include_additional_language_codes',
@@ -151876,9 +151836,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'language_code',
           dartName: 'languageCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataPollyVoicesLanguageCode',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -156384,16 +156344,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_owner',
           dartName: 'resourceOwner',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataRamResourceShareResourceOwner',
         ),
         MigrateSlot(
           tfName: 'resource_share_status',
           dartName: 'resourceShareStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRamResourceShareStatusFilter',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -156720,18 +156680,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'default_for_new_launches',
-          dartName: 'defaultForNewLaunches',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'latest_valid_till',
-          dartName: 'latestValidTill',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'default_for_new_launches':
+                'DataRdsCertificateSelectionDefaultForNewLaunches',
+            'latest_valid_till': 'DataRdsCertificateSelectionLatestValidTill',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -159201,9 +159160,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_type',
           dartName: 'sourceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRdsEventsSourceType',
         ),
         MigrateSlot(
           tfName: 'start_time',
@@ -160267,9 +160226,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'offering_type',
           dartName: 'offeringType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataRdsReservedInstanceOfferingType',
         ),
         MigrateSlot(
           tfName: 'product_description',
@@ -163010,9 +162969,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'status',
           dartName: 'status',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRedshiftProducerDataSharesStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -164729,18 +164688,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
-          dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataRegionLookupName',
+            'region': 'DataRegionLookupRegion',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -168969,9 +168926,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rule_type',
           dartName: 'ruleType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRoute53ResolverRuleType',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -169115,16 +169072,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rule_type',
           dartName: 'ruleType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRoute53ResolverRulesRuleType',
         ),
         MigrateSlot(
           tfName: 'share_status',
           dartName: 'shareStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRoute53ResolverRulesShareStatus',
         ),
       ],
       getters: <MigrateGetter>[
@@ -169238,9 +169195,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version',
           dartName: 'version',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRoute53TrafficPolicyDocumentVersion',
         ),
         MigrateSlot(
           tfName: 'endpoint',
@@ -170274,11 +170231,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id': 'DataRoute53profilesProfileLookupId',
+            'name': 'DataRoute53profilesProfileLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -174421,9 +174383,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'checksum_mode',
           dartName: 'checksumMode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataS3ObjectChecksumMode',
         ),
         MigrateSlot(
           tfName: 'download_body',
@@ -175219,9 +175181,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'encoding_type',
           dartName: 'encodingType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataS3ObjectsEncodingType',
         ),
         MigrateSlot(
           tfName: 'fetch_owner',
@@ -175254,9 +175216,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'request_payer',
           dartName: 'requestPayer',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataS3ObjectsRequestPayer',
         ),
         MigrateSlot(
           tfName: 'start_after',
@@ -179066,9 +179028,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hub_content_type',
           dartName: 'hubContentType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataSagemakerHubContentType',
         ),
         MigrateSlot(
           tfName: 'hub_content_version',
@@ -181002,9 +180964,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'repository_name',
           dartName: 'repositoryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataSagemakerPrebuiltEcrImageRepositoryName',
         ),
       ],
       getters: <MigrateGetter>[
@@ -181875,9 +181837,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'currencies',
           dartName: 'currencies',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataSavingsplansOfferingsCurrencies',
         ),
         MigrateSlot(
           tfName: 'descriptions',
@@ -181910,23 +181873,25 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'payment_options',
           dartName: 'paymentOptions',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataSavingsplansOfferingsPaymentOptions',
         ),
         MigrateSlot(
           tfName: 'plan_types',
           dartName: 'planTypes',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataSavingsplansOfferingsPlanTypes',
         ),
         MigrateSlot(
           tfName: 'product_type',
           dartName: 'productType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataSavingsplansOfferingsProductType',
         ),
         MigrateSlot(
           tfName: 'service_codes',
@@ -182975,18 +182940,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataSecretsmanagerSecretLookupArn',
+            'name': 'DataSecretsmanagerSecretLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -185771,9 +185734,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataServiceDiscoveryDnsNamespaceType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -186440,9 +186403,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accept_language',
           dartName: 'acceptLanguage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataServicecatalogConstraintAcceptLanguage',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -186508,9 +186471,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accept_language',
           dartName: 'acceptLanguage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataServicecatalogLaunchPathsAcceptLanguage',
         ),
         MigrateSlot(
           tfName: 'product_id',
@@ -186645,9 +186608,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accept_language',
           dartName: 'acceptLanguage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataServicecatalogPortfolioAcceptLanguage',
         ),
         MigrateSlot(
           tfName: 'id',
@@ -186712,9 +186675,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accept_language',
           dartName: 'acceptLanguage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataServicecatalogPortfolioConstraintsAcceptLanguage',
         ),
         MigrateSlot(
           tfName: 'portfolio_id',
@@ -187093,9 +187056,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accept_language',
           dartName: 'acceptLanguage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataServicecatalogProductAcceptLanguage',
         ),
         MigrateSlot(
           tfName: 'id',
@@ -187605,9 +187568,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'accept_language',
           dartName: 'acceptLanguage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataServicecatalogProvisioningArtifactsAcceptLanguage',
         ),
         MigrateSlot(
           tfName: 'product_id',
@@ -187993,18 +187956,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataServicecatalogappregistryAttributeGroupLookupArn',
+            'id': 'DataServicecatalogappregistryAttributeGroupLookupId',
+            'name': 'DataServicecatalogappregistryAttributeGroupLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -188087,18 +188049,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'id',
-          dartName: 'id',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'id':
+                'DataServicecatalogappregistryAttributeGroupAssociationsLookupId',
+            'name':
+                'DataServicecatalogappregistryAttributeGroupAssociationsLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -188317,18 +188279,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'quota_code',
-          dartName: 'quotaCode',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'quota_name',
-          dartName: 'quotaName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'quota_code': 'DataServicequotasServiceQuotaLookupQuotaCode',
+            'quota_name': 'DataServicequotasServiceQuotaLookupQuotaName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -188508,18 +188468,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'aws_region',
-          dartName: 'awsRegion',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'region',
+          tfName: '',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'aws_region': 'DataServicequotasTemplatesAwsRegion',
+            'region': 'DataServicequotasTemplatesRegionChoice',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -190477,18 +190435,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataSfnActivityLookupArn',
+            'name': 'DataSfnActivityLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -191030,18 +190986,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'protection_id',
-          dartName: 'protectionId',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'resource_arn',
-          dartName: 'resourceArn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'protection_id': 'DataShieldProtectionLookupProtectionId',
+            'resource_arn': 'DataShieldProtectionLookupResourceArn',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -193195,9 +193149,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'instance_interruption_behavior',
           dartName: 'instanceInterruptionBehavior',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'SpotInstanceRequestInstanceInterruptionBehavior',
         ),
         MigrateSlot(
           tfName: 'instance_type',
@@ -193296,9 +193250,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spot_type',
           dartName: 'spotType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'SpotInstanceRequestSpotType',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -194717,9 +194671,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'document_format',
           dartName: 'documentFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataSsmDocumentFormat',
         ),
         MigrateSlot(
           tfName: 'document_version',
@@ -195687,9 +195641,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operating_system',
           dartName: 'operatingSystem',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataSsmPatchBaselineOperatingSystem',
         ),
         MigrateSlot(
           tfName: 'owner',
@@ -197608,24 +197562,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'arn',
-          dartName: 'arn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'arn': 'DataSsoadminPermissionSetLookupArn',
+            'name': 'DataSsoadminPermissionSetLookupName',
+          },
         ),
         MigrateSlot(
           tfName: 'instance_arn',
           dartName: 'instanceArn',
           kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
           dartType: 'String',
         ),
         MigrateSlot(
@@ -197847,9 +197799,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'principal_type',
           dartName: 'principalType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataSsoadminPrincipalApplicationAssignmentsPrincipalType',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -200509,11 +200461,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'latest',
-          dartName: 'latest',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
+          tfName: '',
+          dartName: 'selection',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'latest': 'DataSyntheticsRuntimeVersionSelectionLatest',
+            'version': 'DataSyntheticsRuntimeVersionSelectionVersion',
+          },
         ),
         MigrateSlot(
           tfName: 'prefix',
@@ -200525,13 +200482,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'version',
-          dartName: 'version',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -206359,18 +206309,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'service',
-          dartName: 'service',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'service_name',
-          dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'service': 'DataVpcEndpointServiceLookupService',
+            'service_name': 'DataVpcEndpointServiceLookupServiceName',
+          },
         ),
         MigrateSlot(
           tfName: 'service_regions',
@@ -206382,9 +206330,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_type',
           dartName: 'serviceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataVpcEndpointServiceType',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -210397,22 +210345,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataVpclatticeServiceLookupName',
+            'service_identifier':
+                'DataVpclatticeServiceLookupServiceIdentifier',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'service_identifier',
-          dartName: 'serviceIdentifier',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -210756,18 +210703,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'service_identifier',
-          dartName: 'serviceIdentifier',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'service_network_identifier',
-          dartName: 'serviceNetworkIdentifier',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'service_identifier':
+                'DataVpclatticeServiceNetworkServiceAssociationsLookupServiceIdentifier',
+            'service_network_identifier':
+                'DataVpclatticeServiceNetworkServiceAssociationsLookupServiceNetworkIdentifier',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -213794,9 +213741,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scope',
           dartName: 'scope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataWafv2IpSetScope',
         ),
       ],
       getters: <MigrateGetter>[
@@ -213845,9 +213792,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scope',
           dartName: 'scope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataWafv2ManagedRuleGroupScope',
         ),
         MigrateSlot(
           tfName: 'vendor_name',
@@ -214017,9 +213964,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scope',
           dartName: 'scope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataWafv2RegexPatternSetScope',
         ),
       ],
       getters: <MigrateGetter>[
@@ -214192,9 +214139,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scope',
           dartName: 'scope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataWafv2RuleGroupScope',
         ),
       ],
       getters: <MigrateGetter>[
@@ -214396,11 +214343,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'name',
-          dartName: 'name',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'lookup',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'name': 'DataWafv2WebAclLookupName',
+            'resource_arn': 'DataWafv2WebAclLookupResourceArn',
+          },
         ),
         MigrateSlot(
           tfName: 'region',
@@ -214410,18 +214362,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'resource_arn',
-          dartName: 'resourceArn',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
           tfName: 'scope',
           dartName: 'scope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataWafv2WebAclScope',
         ),
       ],
       getters: <MigrateGetter>[
@@ -266324,6 +266269,36 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataAccountaccessApplicationLookupArn': MigrateHelper(
+      className: 'DataAccountaccessApplicationLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataAccountaccessApplicationLookupIdentityCenterInstanceArn':
+        MigrateHelper(
+          className:
+              'DataAccountaccessApplicationLookupIdentityCenterInstanceArn',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'identity_center_instance_arn',
+              dartName: 'identityCenterInstanceArn',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'identityCenterInstanceArn',
+        ),
     'DataAccountaccessEntitlementsFilter': MigrateHelper(
       className: 'DataAccountaccessEntitlementsFilter',
       slots: <MigrateSlot>[
@@ -266331,31 +266306,39 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           tfName: 'principal_role',
           dartName: 'principalRole',
           kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
+          required: true,
           wrapped: false,
           helper: 'DataAccountaccessEntitlementsPrincipalRole',
         ),
       ],
     ),
-    'DataAccountaccessEntitlementsIdentityCenter': MigrateHelper(
-      className: 'DataAccountaccessEntitlementsIdentityCenter',
+    'DataAccountaccessEntitlementsIdentityCenterGroupId': MigrateHelper(
+      className: 'DataAccountaccessEntitlementsIdentityCenterGroupId',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'group_id',
           dartName: 'groupId',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
+      ],
+      shorthand: 'groupId',
+    ),
+    'DataAccountaccessEntitlementsIdentityCenterUserId': MigrateHelper(
+      className: 'DataAccountaccessEntitlementsIdentityCenterUserId',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
       ],
+      shorthand: 'userId',
     ),
     'DataAccountaccessEntitlementsPrincipal': MigrateHelper(
       className: 'DataAccountaccessEntitlementsPrincipal',
@@ -266363,11 +266346,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_center',
           dartName: 'identityCenter',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'DataAccountaccessEntitlementsIdentityCenter',
+          variants: <String, String>{
+            'group_id': 'DataAccountaccessEntitlementsIdentityCenterGroupId',
+            'user_id': 'DataAccountaccessEntitlementsIdentityCenterUserId',
+          },
         ),
       ],
     ),
@@ -266394,7 +266379,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'principal',
           kind: MigrateSlotKind.helper,
           required: false,
-          repeated: true,
           wrapped: false,
           helper: 'DataAccountaccessEntitlementsPrincipal',
         ),
@@ -266437,6 +266421,76 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataAppconfigApplicationLookupId': MigrateHelper(
+      className: 'DataAppconfigApplicationLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataAppconfigApplicationLookupName': MigrateHelper(
+      className: 'DataAppconfigApplicationLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataAppstreamImageLookupArn': MigrateHelper(
+      className: 'DataAppstreamImageLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataAppstreamImageLookupName': MigrateHelper(
+      className: 'DataAppstreamImageLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataAppstreamImageLookupNameRegex': MigrateHelper(
+      className: 'DataAppstreamImageLookupNameRegex',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name_regex',
+          dartName: 'nameRegex',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'nameRegex',
     ),
     'DataAutoscalingGroupsFilter': MigrateHelper(
       className: 'DataAutoscalingGroupsFilter',
@@ -266494,6 +266548,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataBatchJobDefinitionLookupArn': MigrateHelper(
+      className: 'DataBatchJobDefinitionLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataBatchJobDefinitionLookupName': MigrateHelper(
+      className: 'DataBatchJobDefinitionLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
     ),
     'DataBedrockagentAgentVersionsAgentVersionSummaries': MigrateHelper(
       className: 'DataBedrockagentAgentVersionsAgentVersionSummaries',
@@ -266555,9 +266637,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'match_options',
           dartName: 'matchOptions',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataCeTagsMatchOptions',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -266574,16 +266657,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key',
           dartName: 'key',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataCeTagsKey',
         ),
         MigrateSlot(
           tfName: 'match_options',
           dartName: 'matchOptions',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataCeTagsMatchOptions',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -266662,9 +266746,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'match_options',
           dartName: 'matchOptions',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'DataCeTagsMatchOptions',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -266733,6 +266818,36 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataCeTagsQuerySearchString': MigrateHelper(
+      className: 'DataCeTagsQuerySearchString',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'search_string',
+          dartName: 'searchString',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'searchString',
+    ),
+    'DataCeTagsQuerySortBy': MigrateHelper(
+      className: 'DataCeTagsQuerySortBy',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'sort_by',
+          dartName: 'sortBy',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          repeated: true,
+          wrapped: false,
+          positional: true,
+          helper: 'DataCeTagsSortBy',
+        ),
+      ],
+      shorthand: 'sortBy',
+    ),
     'DataCeTagsSortBy': MigrateHelper(
       className: 'DataCeTagsSortBy',
       slots: <MigrateSlot>[
@@ -266746,9 +266861,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sort_order',
           dartName: 'sortOrder',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataCeTagsSortOrder',
         ),
       ],
     ),
@@ -266770,6 +266885,174 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
       ],
+    ),
+    'DataCloudfrontCachePolicyLookupId': MigrateHelper(
+      className: 'DataCloudfrontCachePolicyLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataCloudfrontCachePolicyLookupName': MigrateHelper(
+      className: 'DataCloudfrontCachePolicyLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataCloudfrontConnectionGroupLookupId': MigrateHelper(
+      className: 'DataCloudfrontConnectionGroupLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataCloudfrontConnectionGroupLookupRoutingEndpoint': MigrateHelper(
+      className: 'DataCloudfrontConnectionGroupLookupRoutingEndpoint',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'routing_endpoint',
+          dartName: 'routingEndpoint',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'routingEndpoint',
+    ),
+    'DataCloudfrontDistributionTenantLookupArn': MigrateHelper(
+      className: 'DataCloudfrontDistributionTenantLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataCloudfrontDistributionTenantLookupDomain': MigrateHelper(
+      className: 'DataCloudfrontDistributionTenantLookupDomain',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'domain',
+          dartName: 'domain',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'domain',
+    ),
+    'DataCloudfrontDistributionTenantLookupId': MigrateHelper(
+      className: 'DataCloudfrontDistributionTenantLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataCloudfrontDistributionTenantLookupName': MigrateHelper(
+      className: 'DataCloudfrontDistributionTenantLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataCloudfrontOriginRequestPolicyLookupId': MigrateHelper(
+      className: 'DataCloudfrontOriginRequestPolicyLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataCloudfrontOriginRequestPolicyLookupName': MigrateHelper(
+      className: 'DataCloudfrontOriginRequestPolicyLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataCloudfrontResponseHeadersPolicyLookupId': MigrateHelper(
+      className: 'DataCloudfrontResponseHeadersPolicyLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataCloudfrontResponseHeadersPolicyLookupName': MigrateHelper(
+      className: 'DataCloudfrontResponseHeadersPolicyLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
     ),
     'DataCloudwatchLogDataProtectionPolicyDocumentAudit': MigrateHelper(
       className: 'DataCloudwatchLogDataProtectionPolicyDocumentAudit',
@@ -266963,6 +267246,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       className: 'DataCodecatalystDevEnvironmentRepositories',
       slots: <MigrateSlot>[],
     ),
+    'DataCodestarconnectionsConnectionLookupArn': MigrateHelper(
+      className: 'DataCodestarconnectionsConnectionLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataCodestarconnectionsConnectionLookupName': MigrateHelper(
+      className: 'DataCodestarconnectionsConnectionLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
     'DataConnectBotAssociationLexBot': MigrateHelper(
       className: 'DataConnectBotAssociationLexBot',
       slots: <MigrateSlot>[
@@ -266982,6 +267293,314 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           attribute: 'name',
         ),
       ],
+    ),
+    'DataConnectContactFlowLookupContactFlowId': MigrateHelper(
+      className: 'DataConnectContactFlowLookupContactFlowId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'contact_flow_id',
+          dartName: 'contactFlowId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'contactFlowId',
+    ),
+    'DataConnectContactFlowLookupName': MigrateHelper(
+      className: 'DataConnectContactFlowLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectContactFlowModuleLookupContactFlowModuleId': MigrateHelper(
+      className: 'DataConnectContactFlowModuleLookupContactFlowModuleId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'contact_flow_module_id',
+          dartName: 'contactFlowModuleId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'contactFlowModuleId',
+    ),
+    'DataConnectContactFlowModuleLookupName': MigrateHelper(
+      className: 'DataConnectContactFlowModuleLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectHoursOfOperationLookupHoursOfOperationId': MigrateHelper(
+      className: 'DataConnectHoursOfOperationLookupHoursOfOperationId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'hours_of_operation_id',
+          dartName: 'hoursOfOperationId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'hoursOfOperationId',
+    ),
+    'DataConnectHoursOfOperationLookupName': MigrateHelper(
+      className: 'DataConnectHoursOfOperationLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectInstanceLookupInstanceAlias': MigrateHelper(
+      className: 'DataConnectInstanceLookupInstanceAlias',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'instance_alias',
+          dartName: 'instanceAlias',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'instanceAlias',
+    ),
+    'DataConnectInstanceLookupInstanceId': MigrateHelper(
+      className: 'DataConnectInstanceLookupInstanceId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'instance_id',
+          dartName: 'instanceId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'instanceId',
+    ),
+    'DataConnectQueueLookupName': MigrateHelper(
+      className: 'DataConnectQueueLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectQueueLookupQueueId': MigrateHelper(
+      className: 'DataConnectQueueLookupQueueId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'queue_id',
+          dartName: 'queueId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'queueId',
+    ),
+    'DataConnectQuickConnectLookupName': MigrateHelper(
+      className: 'DataConnectQuickConnectLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectQuickConnectLookupQuickConnectId': MigrateHelper(
+      className: 'DataConnectQuickConnectLookupQuickConnectId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'quick_connect_id',
+          dartName: 'quickConnectId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'quickConnectId',
+    ),
+    'DataConnectRoutingProfileLookupName': MigrateHelper(
+      className: 'DataConnectRoutingProfileLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectRoutingProfileLookupRoutingProfileId': MigrateHelper(
+      className: 'DataConnectRoutingProfileLookupRoutingProfileId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'routing_profile_id',
+          dartName: 'routingProfileId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'routingProfileId',
+    ),
+    'DataConnectSecurityProfileLookupName': MigrateHelper(
+      className: 'DataConnectSecurityProfileLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectSecurityProfileLookupSecurityProfileId': MigrateHelper(
+      className: 'DataConnectSecurityProfileLookupSecurityProfileId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'security_profile_id',
+          dartName: 'securityProfileId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'securityProfileId',
+    ),
+    'DataConnectUserHierarchyGroupLookupHierarchyGroupId': MigrateHelper(
+      className: 'DataConnectUserHierarchyGroupLookupHierarchyGroupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'hierarchy_group_id',
+          dartName: 'hierarchyGroupId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'hierarchyGroupId',
+    ),
+    'DataConnectUserHierarchyGroupLookupName': MigrateHelper(
+      className: 'DataConnectUserHierarchyGroupLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectUserLookupName': MigrateHelper(
+      className: 'DataConnectUserLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectUserLookupUserId': MigrateHelper(
+      className: 'DataConnectUserLookupUserId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'user_id',
+          dartName: 'userId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'userId',
+    ),
+    'DataConnectVocabularyLookupName': MigrateHelper(
+      className: 'DataConnectVocabularyLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataConnectVocabularyLookupVocabularyId': MigrateHelper(
+      className: 'DataConnectVocabularyLookupVocabularyId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'vocabulary_id',
+          dartName: 'vocabularyId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'vocabularyId',
     ),
     'DataCustomerGatewayFilter': MigrateHelper(
       className: 'DataCustomerGatewayFilter',
@@ -267033,6 +267652,64 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       className: 'DataDevopsguruNotificationChannelSns',
       slots: <MigrateSlot>[],
     ),
+    'DataDocdbEngineVersionSelectionPreferredVersions': MigrateHelper(
+      className: 'DataDocdbEngineVersionSelectionPreferredVersions',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'preferred_versions',
+          dartName: 'preferredVersions',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'List<String>',
+        ),
+      ],
+      shorthand: 'preferredVersions',
+    ),
+    'DataDocdbEngineVersionSelectionVersion': MigrateHelper(
+      className: 'DataDocdbEngineVersionSelectionVersion',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'version',
+          dartName: 'version',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'version',
+    ),
+    'DataDocdbOrderableDbInstanceSelectionInstanceClass': MigrateHelper(
+      className: 'DataDocdbOrderableDbInstanceSelectionInstanceClass',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'instance_class',
+          dartName: 'instanceClass',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'instanceClass',
+    ),
+    'DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses':
+        MigrateHelper(
+          className:
+              'DataDocdbOrderableDbInstanceSelectionPreferredInstanceClasses',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'preferred_instance_classes',
+              dartName: 'preferredInstanceClasses',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'List<String>',
+            ),
+          ],
+          shorthand: 'preferredInstanceClasses',
+        ),
     'DataDynamodbTableServerSideEncryption': MigrateHelper(
       className: 'DataDynamodbTableServerSideEncryption',
       slots: <MigrateSlot>[],
@@ -267898,16 +268575,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_storage_class',
           dartName: 'targetStorageClass',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEcrLifecyclePolicyDocumentTargetStorageClass',
         ),
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataEcrLifecyclePolicyDocumentType',
         ),
       ],
     ),
@@ -267933,7 +268610,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartName: 'action',
           kind: MigrateSlotKind.helper,
           required: false,
-          repeated: true,
           wrapped: false,
           helper: 'DataEcrLifecyclePolicyDocumentAction',
         ),
@@ -267941,8 +268617,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           tfName: 'selection',
           dartName: 'selection',
           kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
+          required: true,
           wrapped: false,
           helper: 'DataEcrLifecyclePolicyDocumentSelection',
         ),
@@ -267961,9 +268636,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'count_type',
           dartName: 'countType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataEcrLifecyclePolicyDocumentCountType',
         ),
         MigrateSlot(
           tfName: 'count_unit',
@@ -267975,9 +268650,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_class',
           dartName: 'storageClass',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataEcrLifecyclePolicyDocumentStorageClass',
         ),
         MigrateSlot(
           tfName: 'tag_pattern_list',
@@ -267996,9 +268671,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tag_status',
           dartName: 'tagStatus',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataEcrLifecyclePolicyDocumentTagStatus',
         ),
       ],
     ),
@@ -268212,9 +268887,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataEcsTaskExecutionType',
         ),
       ],
     ),
@@ -268243,9 +268918,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataEcsTaskExecutionResourceRequirementsType',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -268294,6 +268969,38 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataElasticacheServiceUpdateActionsLookupCacheClusterId': MigrateHelper(
+      className: 'DataElasticacheServiceUpdateActionsLookupCacheClusterId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'cache_cluster_id',
+          dartName: 'cacheClusterId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsElasticacheCluster',
+          attribute: 'cluster_id',
+        ),
+      ],
+      shorthand: 'cacheClusterId',
+    ),
+    'DataElasticacheServiceUpdateActionsLookupReplicationGroupId':
+        MigrateHelper(
+          className:
+              'DataElasticacheServiceUpdateActionsLookupReplicationGroupId',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'replication_group_id',
+              dartName: 'replicationGroupId',
+              kind: MigrateSlotKind.reference,
+              required: true,
+              positional: true,
+              dartType: 'AwsElasticacheReplicationGroup',
+              attribute: 'replication_group_id',
+            ),
+          ],
+          shorthand: 'replicationGroupId',
+        ),
     'DataElasticacheUserAuthenticationMode': MigrateHelper(
       className: 'DataElasticacheUserAuthenticationMode',
       slots: <MigrateSlot>[
@@ -268389,6 +269096,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataGlueCatalogTableSnapshotQueryAsOfTime': MigrateHelper(
+      className: 'DataGlueCatalogTableSnapshotQueryAsOfTime',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'query_as_of_time',
+          dartName: 'queryAsOfTime',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'queryAsOfTime',
+    ),
+    'DataGlueCatalogTableSnapshotTransactionId': MigrateHelper(
+      className: 'DataGlueCatalogTableSnapshotTransactionId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'transaction_id',
+          dartName: 'transactionId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'num',
+        ),
+      ],
+      shorthand: 'transactionId',
+    ),
     'DataGlueScriptArgs': MigrateHelper(
       className: 'DataGlueScriptArgs',
       slots: <MigrateSlot>[
@@ -268476,6 +269211,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataIamOpenidConnectProviderLookupArn': MigrateHelper(
+      className: 'DataIamOpenidConnectProviderLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataIamOpenidConnectProviderLookupUrl': MigrateHelper(
+      className: 'DataIamOpenidConnectProviderLookupUrl',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'url',
+          dartName: 'url',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'url',
+    ),
     'DataIamPolicyDocumentCondition': MigrateHelper(
       className: 'DataIamPolicyDocumentCondition',
       slots: <MigrateSlot>[
@@ -268553,9 +269316,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'effect',
           dartName: 'effect',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataIamPolicyDocumentEffect',
         ),
         MigrateSlot(
           tfName: 'not_actions',
@@ -268640,26 +269403,63 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'DataIdentitystoreGroupAlternateIdentifier': MigrateHelper(
-      className: 'DataIdentitystoreGroupAlternateIdentifier',
+    'DataIamServerCertificateNameChoice': MigrateHelper(
+      className: 'DataIamServerCertificateNameChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataIamServerCertificateNamePrefix': MigrateHelper(
+      className: 'DataIamServerCertificateNamePrefix',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name_prefix',
+          dartName: 'namePrefix',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'namePrefix',
+    ),
+    'DataIdentitystoreGroupAlternateIdentifierExternalId': MigrateHelper(
+      className: 'DataIdentitystoreGroupAlternateIdentifierExternalId',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'external_id',
           dartName: 'externalId',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DataIdentitystoreGroupExternalId',
         ),
+      ],
+      shorthand: 'externalId',
+    ),
+    'DataIdentitystoreGroupAlternateIdentifierUniqueAttribute': MigrateHelper(
+      className: 'DataIdentitystoreGroupAlternateIdentifierUniqueAttribute',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'unique_attribute',
           dartName: 'uniqueAttribute',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DataIdentitystoreGroupUniqueAttribute',
         ),
       ],
+      shorthand: 'uniqueAttribute',
     ),
     'DataIdentitystoreGroupExternalId': MigrateHelper(
       className: 'DataIdentitystoreGroupExternalId',
@@ -268680,6 +269480,40 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataIdentitystoreGroupLookupAlternateIdentifier': MigrateHelper(
+      className: 'DataIdentitystoreGroupLookupAlternateIdentifier',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'alternate_identifier',
+          dartName: 'alternateIdentifier',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          positional: true,
+          variants: <String, String>{
+            'external_id':
+                'DataIdentitystoreGroupAlternateIdentifierExternalId',
+            'unique_attribute':
+                'DataIdentitystoreGroupAlternateIdentifierUniqueAttribute',
+          },
+        ),
+      ],
+      shorthand: 'alternateIdentifier',
+    ),
+    'DataIdentitystoreGroupLookupGroupId': MigrateHelper(
+      className: 'DataIdentitystoreGroupLookupGroupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'group_id',
+          dartName: 'groupId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'groupId',
+    ),
     'DataIdentitystoreGroupUniqueAttribute': MigrateHelper(
       className: 'DataIdentitystoreGroupUniqueAttribute',
       slots: <MigrateSlot>[
@@ -268699,26 +269533,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'DataIdentitystoreUserAlternateIdentifier': MigrateHelper(
-      className: 'DataIdentitystoreUserAlternateIdentifier',
+    'DataIdentitystoreUserAlternateIdentifierExternalId': MigrateHelper(
+      className: 'DataIdentitystoreUserAlternateIdentifierExternalId',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'external_id',
           dartName: 'externalId',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DataIdentitystoreUserExternalId',
         ),
+      ],
+      shorthand: 'externalId',
+    ),
+    'DataIdentitystoreUserAlternateIdentifierUniqueAttribute': MigrateHelper(
+      className: 'DataIdentitystoreUserAlternateIdentifierUniqueAttribute',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'unique_attribute',
           dartName: 'uniqueAttribute',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DataIdentitystoreUserUniqueAttribute',
         ),
       ],
+      shorthand: 'uniqueAttribute',
     ),
     'DataIdentitystoreUserExternalId': MigrateHelper(
       className: 'DataIdentitystoreUserExternalId',
@@ -268738,6 +269581,39 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
       ],
+    ),
+    'DataIdentitystoreUserLookupAlternateIdentifier': MigrateHelper(
+      className: 'DataIdentitystoreUserLookupAlternateIdentifier',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'alternate_identifier',
+          dartName: 'alternateIdentifier',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          positional: true,
+          variants: <String, String>{
+            'external_id': 'DataIdentitystoreUserAlternateIdentifierExternalId',
+            'unique_attribute':
+                'DataIdentitystoreUserAlternateIdentifierUniqueAttribute',
+          },
+        ),
+      ],
+      shorthand: 'alternateIdentifier',
+    ),
+    'DataIdentitystoreUserLookupUserId': MigrateHelper(
+      className: 'DataIdentitystoreUserLookupUserId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'user_id',
+          dartName: 'userId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'userId',
     ),
     'DataIdentitystoreUserUniqueAttribute': MigrateHelper(
       className: 'DataIdentitystoreUserUniqueAttribute',
@@ -268948,6 +269824,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataKmsCustomKeyStoreLookupCustomKeyStoreId': MigrateHelper(
+      className: 'DataKmsCustomKeyStoreLookupCustomKeyStoreId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'custom_key_store_id',
+          dartName: 'customKeyStoreId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'customKeyStoreId',
+    ),
+    'DataKmsCustomKeyStoreLookupCustomKeyStoreName': MigrateHelper(
+      className: 'DataKmsCustomKeyStoreLookupCustomKeyStoreName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'custom_key_store_name',
+          dartName: 'customKeyStoreName',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'customKeyStoreName',
+    ),
     'DataKmsSecret': MigrateHelper(
       className: 'DataKmsSecret',
       slots: <MigrateSlot>[
@@ -268994,9 +269898,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'encryption_algorithm',
           dartName: 'encryptionAlgorithm',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataKmsSecretsEncryptionAlgorithm',
         ),
         MigrateSlot(
           tfName: 'grant_tokens',
@@ -269161,9 +270065,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_type',
           dartName: 'resourceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataLakeformationPermissionsResourceType',
         ),
         MigrateSlot(
           tfName: 'expression',
@@ -269476,6 +270380,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataLbListenerRuleLookupArn': MigrateHelper(
+      className: 'DataLbListenerRuleLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataLbListenerRuleLookupListenerArn': MigrateHelper(
+      className: 'DataLbListenerRuleLookupListenerArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'listener_arn',
+          dartName: 'listenerArn',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          positional: true,
+          dartType: 'AwsLbListener',
+          attribute: 'arn',
+        ),
+      ],
+      shorthand: 'listenerArn',
+    ),
     'DataLbListenerRulePathPattern': MigrateHelper(
       className: 'DataLbListenerRulePathPattern',
       slots: <MigrateSlot>[],
@@ -269593,6 +270526,62 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataMqBrokerLookupBrokerId': MigrateHelper(
+      className: 'DataMqBrokerLookupBrokerId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'broker_id',
+          dartName: 'brokerId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'brokerId',
+    ),
+    'DataMqBrokerLookupBrokerName': MigrateHelper(
+      className: 'DataMqBrokerLookupBrokerName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'broker_name',
+          dartName: 'brokerName',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'brokerName',
+    ),
+    'DataMskKafkaVersionSelectionPreferredVersions': MigrateHelper(
+      className: 'DataMskKafkaVersionSelectionPreferredVersions',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'preferred_versions',
+          dartName: 'preferredVersions',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'List<String>',
+        ),
+      ],
+      shorthand: 'preferredVersions',
+    ),
+    'DataMskKafkaVersionSelectionVersion': MigrateHelper(
+      className: 'DataMskKafkaVersionSelectionVersion',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'version',
+          dartName: 'version',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'version',
+    ),
     'DataNatGatewayFilter': MigrateHelper(
       className: 'DataNatGatewayFilter',
       slots: <MigrateSlot>[
@@ -269631,6 +270620,36 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataNeptuneOrderableDbInstanceSelectionInstanceClass': MigrateHelper(
+      className: 'DataNeptuneOrderableDbInstanceSelectionInstanceClass',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'instance_class',
+          dartName: 'instanceClass',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'instanceClass',
+    ),
+    'DataNeptuneOrderableDbInstanceSelectionPreferredInstanceClasses':
+        MigrateHelper(
+          className:
+              'DataNeptuneOrderableDbInstanceSelectionPreferredInstanceClasses',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'preferred_instance_classes',
+              dartName: 'preferredInstanceClasses',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'List<String>',
+            ),
+          ],
+          shorthand: 'preferredInstanceClasses',
+        ),
     'DataNetworkAclsFilter': MigrateHelper(
       className: 'DataNetworkAclsFilter',
       slots: <MigrateSlot>[
@@ -269703,16 +270722,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'operator',
               dartName: 'operator',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: false,
-              dartType: 'String',
+              dartType: 'DataNetworkmanagerCoreNetworkPolicyDocumentOperator',
             ),
             MigrateSlot(
               tfName: 'type',
               dartName: 'type',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: true,
-              dartType: 'String',
+              dartType:
+                  'DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType',
             ),
             MigrateSlot(
               tfName: 'value',
@@ -269730,9 +270750,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'condition_logic',
           dartName: 'conditionLogic',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -269784,9 +270804,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'association_method',
               dartName: 'associationMethod',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: false,
-              dartType: 'String',
+              dartType:
+                  'DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod',
             ),
             MigrateSlot(
               tfName: 'require_acceptance',
@@ -269819,9 +270840,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'type',
               dartName: 'type',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: true,
-              dartType: 'String',
+              dartType:
+                  'DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType',
             ),
             MigrateSlot(
               tfName: 'value',
@@ -270005,9 +271027,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -270059,9 +271082,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'routing_policy_direction',
           dartName: 'routingPolicyDirection',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection',
         ),
         MigrateSlot(
           tfName: 'routing_policy_name',
@@ -270118,9 +271142,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'condition_logic',
           dartName: 'conditionLogic',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic',
         ),
         MigrateSlot(
           tfName: 'action',
@@ -270150,9 +271174,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'type',
               dartName: 'type',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: true,
-              dartType: 'String',
+              dartType: 'DataNetworkmanagerCoreNetworkPolicyDocumentActionType',
             ),
             MigrateSlot(
               tfName: 'value',
@@ -270169,9 +271193,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action',
           dartName: 'action',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -270197,9 +271222,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mode',
           dartName: 'mode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataNetworkmanagerCoreNetworkPolicyDocumentMode',
         ),
         MigrateSlot(
           tfName: 'routing_policy_names',
@@ -270371,6 +271396,62 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             ),
           ],
         ),
+    'DataOpensearchserverlessCollectionGroupLookupId': MigrateHelper(
+      className: 'DataOpensearchserverlessCollectionGroupLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataOpensearchserverlessCollectionGroupLookupName': MigrateHelper(
+      className: 'DataOpensearchserverlessCollectionGroupLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataOpensearchserverlessCollectionLookupId': MigrateHelper(
+      className: 'DataOpensearchserverlessCollectionLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataOpensearchserverlessCollectionLookupName': MigrateHelper(
+      className: 'DataOpensearchserverlessCollectionLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
     'DataOpensearchserverlessSecurityConfigIamFederationOptions': MigrateHelper(
       className: 'DataOpensearchserverlessSecurityConfigIamFederationOptions',
       slots: <MigrateSlot>[],
@@ -270384,6 +271465,64 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'DataOpensearchserverlessSecurityConfigSamlOptions': MigrateHelper(
       className: 'DataOpensearchserverlessSecurityConfigSamlOptions',
       slots: <MigrateSlot>[],
+    ),
+    'DataOutpostsOutpostInstanceTypeSelectionInstanceType': MigrateHelper(
+      className: 'DataOutpostsOutpostInstanceTypeSelectionInstanceType',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'instance_type',
+          dartName: 'instanceType',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'instanceType',
+    ),
+    'DataOutpostsOutpostInstanceTypeSelectionPreferredInstanceTypes':
+        MigrateHelper(
+          className:
+              'DataOutpostsOutpostInstanceTypeSelectionPreferredInstanceTypes',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'preferred_instance_types',
+              dartName: 'preferredInstanceTypes',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'List<String>',
+            ),
+          ],
+          shorthand: 'preferredInstanceTypes',
+        ),
+    'DataOutpostsSiteLookupId': MigrateHelper(
+      className: 'DataOutpostsSiteLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataOutpostsSiteLookupName': MigrateHelper(
+      className: 'DataOutpostsSiteLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
     ),
     'DataPollyVoices': MigrateHelper(
       className: 'DataPollyVoices',
@@ -270446,6 +271585,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataRdsCertificateSelectionDefaultForNewLaunches': MigrateHelper(
+      className: 'DataRdsCertificateSelectionDefaultForNewLaunches',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'default_for_new_launches',
+          dartName: 'defaultForNewLaunches',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'bool',
+        ),
+      ],
+      shorthand: 'defaultForNewLaunches',
+    ),
+    'DataRdsCertificateSelectionLatestValidTill': MigrateHelper(
+      className: 'DataRdsCertificateSelectionLatestValidTill',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'latest_valid_till',
+          dartName: 'latestValidTill',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'bool',
+        ),
+      ],
+      shorthand: 'latestValidTill',
+    ),
     'DataRdsClustersFilter': MigrateHelper(
       className: 'DataRdsClustersFilter',
       slots: <MigrateSlot>[
@@ -270502,6 +271669,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataRegionLookupName': MigrateHelper(
+      className: 'DataRegionLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataRegionLookupRegion': MigrateHelper(
+      className: 'DataRegionLookupRegion',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'region',
+          dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'region',
     ),
     'DataRegionsFilter': MigrateHelper(
       className: 'DataRegionsFilter',
@@ -270599,9 +271794,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DataRoute53TrafficPolicyDocumentType',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -270936,6 +272131,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataRoute53profilesProfileLookupId': MigrateHelper(
+      className: 'DataRoute53profilesProfileLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataRoute53profilesProfileLookupName': MigrateHelper(
+      className: 'DataRoute53profilesProfileLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
     'DataRouteTableFilter': MigrateHelper(
       className: 'DataRouteTableFilter',
       slots: <MigrateSlot>[
@@ -271006,9 +272229,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataSavingsplansOfferingsName',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -271018,6 +272241,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataSecretsmanagerSecretLookupArn': MigrateHelper(
+      className: 'DataSecretsmanagerSecretLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataSecretsmanagerSecretLookupName': MigrateHelper(
+      className: 'DataSecretsmanagerSecretLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
     ),
     'DataSecretsmanagerSecretsFilter': MigrateHelper(
       className: 'DataSecretsmanagerSecretsFilter',
@@ -271076,6 +272327,192 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataServicecatalogappregistryAttributeGroupAssociationsLookupId':
+        MigrateHelper(
+          className:
+              'DataServicecatalogappregistryAttributeGroupAssociationsLookupId',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'id',
+              dartName: 'id',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'id',
+        ),
+    'DataServicecatalogappregistryAttributeGroupAssociationsLookupName':
+        MigrateHelper(
+          className:
+              'DataServicecatalogappregistryAttributeGroupAssociationsLookupName',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'name',
+              dartName: 'name',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'name',
+        ),
+    'DataServicecatalogappregistryAttributeGroupLookupArn': MigrateHelper(
+      className: 'DataServicecatalogappregistryAttributeGroupLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataServicecatalogappregistryAttributeGroupLookupId': MigrateHelper(
+      className: 'DataServicecatalogappregistryAttributeGroupLookupId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'id',
+    ),
+    'DataServicecatalogappregistryAttributeGroupLookupName': MigrateHelper(
+      className: 'DataServicecatalogappregistryAttributeGroupLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataServicequotasServiceQuotaLookupQuotaCode': MigrateHelper(
+      className: 'DataServicequotasServiceQuotaLookupQuotaCode',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'quota_code',
+          dartName: 'quotaCode',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'quotaCode',
+    ),
+    'DataServicequotasServiceQuotaLookupQuotaName': MigrateHelper(
+      className: 'DataServicequotasServiceQuotaLookupQuotaName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'quota_name',
+          dartName: 'quotaName',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'quotaName',
+    ),
+    'DataServicequotasTemplatesAwsRegion': MigrateHelper(
+      className: 'DataServicequotasTemplatesAwsRegion',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'aws_region',
+          dartName: 'awsRegion',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'awsRegion',
+    ),
+    'DataServicequotasTemplatesRegionChoice': MigrateHelper(
+      className: 'DataServicequotasTemplatesRegionChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'region',
+          dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'region',
+    ),
+    'DataSfnActivityLookupArn': MigrateHelper(
+      className: 'DataSfnActivityLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataSfnActivityLookupName': MigrateHelper(
+      className: 'DataSfnActivityLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataShieldProtectionLookupProtectionId': MigrateHelper(
+      className: 'DataShieldProtectionLookupProtectionId',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'protection_id',
+          dartName: 'protectionId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'protectionId',
+    ),
+    'DataShieldProtectionLookupResourceArn': MigrateHelper(
+      className: 'DataShieldProtectionLookupResourceArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'resource_arn',
+          dartName: 'resourceArn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'resourceArn',
+    ),
     'DataSsmInstancesFilter': MigrateHelper(
       className: 'DataSsmInstancesFilter',
       slots: <MigrateSlot>[
@@ -271133,6 +272570,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataSsoadminPermissionSetLookupArn': MigrateHelper(
+      className: 'DataSsoadminPermissionSetLookupArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'arn',
+          dartName: 'arn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'arn',
+    ),
+    'DataSsoadminPermissionSetLookupName': MigrateHelper(
+      className: 'DataSsoadminPermissionSetLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
     'DataSsoadminPrincipalApplicationAssignments': MigrateHelper(
       className: 'DataSsoadminPrincipalApplicationAssignments',
       slots: <MigrateSlot>[],
@@ -271174,6 +272639,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataSyntheticsRuntimeVersionSelectionLatest': MigrateHelper(
+      className: 'DataSyntheticsRuntimeVersionSelectionLatest',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'latest',
+          dartName: 'latest',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'bool',
+        ),
+      ],
+      shorthand: 'latest',
+    ),
+    'DataSyntheticsRuntimeVersionSelectionVersion': MigrateHelper(
+      className: 'DataSyntheticsRuntimeVersionSelectionVersion',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'version',
+          dartName: 'version',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'version',
     ),
     'DataVpcDhcpOptionsFilter': MigrateHelper(
       className: 'DataVpcDhcpOptionsFilter',
@@ -271231,6 +272724,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataVpcEndpointServiceLookupService': MigrateHelper(
+      className: 'DataVpcEndpointServiceLookupService',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'service',
+          dartName: 'service',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'service',
+    ),
+    'DataVpcEndpointServiceLookupServiceName': MigrateHelper(
+      className: 'DataVpcEndpointServiceLookupServiceName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'service_name',
+          dartName: 'serviceName',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'serviceName',
     ),
     'DataVpcFilter': MigrateHelper(
       className: 'DataVpcFilter',
@@ -271403,6 +272924,66 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'DataVpclatticeServiceLookupName': MigrateHelper(
+      className: 'DataVpclatticeServiceLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataVpclatticeServiceLookupServiceIdentifier': MigrateHelper(
+      className: 'DataVpclatticeServiceLookupServiceIdentifier',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'service_identifier',
+          dartName: 'serviceIdentifier',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'serviceIdentifier',
+    ),
+    'DataVpclatticeServiceNetworkServiceAssociationsLookupServiceIdentifier':
+        MigrateHelper(
+          className:
+              'DataVpclatticeServiceNetworkServiceAssociationsLookupServiceIdentifier',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'service_identifier',
+              dartName: 'serviceIdentifier',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'serviceIdentifier',
+        ),
+    'DataVpclatticeServiceNetworkServiceAssociationsLookupServiceNetworkIdentifier':
+        MigrateHelper(
+          className:
+              'DataVpclatticeServiceNetworkServiceAssociationsLookupServiceNetworkIdentifier',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'service_network_identifier',
+              dartName: 'serviceNetworkIdentifier',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'serviceNetworkIdentifier',
+        ),
     'DataVpcsFilter': MigrateHelper(
       className: 'DataVpcsFilter',
       slots: <MigrateSlot>[
@@ -271459,6 +273040,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'DataWafv2WebAclLookupName': MigrateHelper(
+      className: 'DataWafv2WebAclLookupName',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'name',
+    ),
+    'DataWafv2WebAclLookupResourceArn': MigrateHelper(
+      className: 'DataWafv2WebAclLookupResourceArn',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'resource_arn',
+          dartName: 'resourceArn',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'resourceArn',
     ),
     'DataexchangeEventAction': MigrateHelper(
       className: 'DataexchangeEventAction',
@@ -420904,11 +422513,1113 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'ACTIVE': 'active',
       },
     ),
+    'DataAccountRegionsRegionOptStatusContains': MigrateEnum(
+      name: 'DataAccountRegionsRegionOptStatusContains',
+      members: <String, String>{
+        'ENABLED': 'enabled',
+        'ENABLING': 'enabling',
+        'DISABLING': 'disabling',
+        'DISABLED': 'disabled',
+        'ENABLED_BY_DEFAULT': 'enabledByDefault',
+      },
+    ),
+    'DataAcmCertificateKeyTypes': MigrateEnum(
+      name: 'DataAcmCertificateKeyTypes',
+      members: <String, String>{
+        'RSA_1024': 'rsa1024',
+        'RSA_2048': 'rsa2048',
+        'RSA_3072': 'rsa3072',
+        'RSA_4096': 'rsa4096',
+        'EC_prime256v1': 'ecPrime256v1',
+        'EC_secp384r1': 'ecSecp384r1',
+        'EC_secp521r1': 'ecSecp521r1',
+      },
+    ),
+    'DataApiGatewayExportAccepts': MigrateEnum(
+      name: 'DataApiGatewayExportAccepts',
+      members: <String, String>{
+        'application/json': 'applicationJson',
+        'application/yaml': 'applicationYaml',
+      },
+    ),
+    'DataApiGatewayExportType': MigrateEnum(
+      name: 'DataApiGatewayExportType',
+      members: <String, String>{'oas30': 'oas30', 'swagger': 'swagger'},
+    ),
+    'DataApiGatewaySdkType': MigrateEnum(
+      name: 'DataApiGatewaySdkType',
+      members: <String, String>{
+        'java': 'java',
+        'javascript': 'javascript',
+        'android': 'android',
+        'objectivec': 'objectivec',
+        'swift': 'swift',
+        'ruby': 'ruby',
+      },
+    ),
+    'DataApigatewayv2ExportOutputType': MigrateEnum(
+      name: 'DataApigatewayv2ExportOutputType',
+      members: <String, String>{'JSON': 'json', 'YAML': 'yaml'},
+    ),
+    'DataApigatewayv2ExportSpecification': MigrateEnum(
+      name: 'DataApigatewayv2ExportSpecification',
+      members: <String, String>{'OAS30': 'oas30'},
+    ),
+    'DataApigatewayv2ExportVersion': MigrateEnum(
+      name: 'DataApigatewayv2ExportVersion',
+      members: <String, String>{'1.0': 'v1p0'},
+    ),
+    'DataAppstreamImageType': MigrateEnum(
+      name: 'DataAppstreamImageType',
+      members: <String, String>{
+        'PUBLIC': 'public',
+        'PRIVATE': 'private',
+        'SHARED': 'shared',
+      },
+    ),
+    'DataAuditmanagerControlType': MigrateEnum(
+      name: 'DataAuditmanagerControlType',
+      members: <String, String>{
+        'Standard': 'standard',
+        'Custom': 'custom',
+        'Core': 'core',
+      },
+    ),
+    'DataAuditmanagerFrameworkType': MigrateEnum(
+      name: 'DataAuditmanagerFrameworkType',
+      members: <String, String>{'Standard': 'standard', 'Custom': 'custom'},
+    ),
+    'DataAvailabilityZonesState': MigrateEnum(
+      name: 'DataAvailabilityZonesState',
+      members: <String, String>{
+        'available': 'available',
+        'information': 'information',
+        'impaired': 'impaired',
+        'unavailable': 'unavailable',
+        'constrained': 'constrained',
+      },
+    ),
+    'DataBatchJobDefinitionStatus': MigrateEnum(
+      name: 'DataBatchJobDefinitionStatus',
+      members: <String, String>{'INACTIVE': 'inactive', 'ACTIVE': 'active'},
+    ),
+    'DataBedrockFoundationModelAgreementOffersOfferType': MigrateEnum(
+      name: 'DataBedrockFoundationModelAgreementOffersOfferType',
+      members: <String, String>{'ALL': 'all', 'PUBLIC': 'public'},
+    ),
+    'DataBedrockFoundationModelsByCustomizationType': MigrateEnum(
+      name: 'DataBedrockFoundationModelsByCustomizationType',
+      members: <String, String>{
+        'FINE_TUNING': 'fineTuning',
+        'CONTINUED_PRE_TRAINING': 'continuedPreTraining',
+        'DISTILLATION': 'distillation',
+      },
+    ),
+    'DataBedrockFoundationModelsByInferenceType': MigrateEnum(
+      name: 'DataBedrockFoundationModelsByInferenceType',
+      members: <String, String>{
+        'ON_DEMAND': 'onDemand',
+        'PROVISIONED': 'provisioned',
+      },
+    ),
+    'DataBedrockFoundationModelsByOutputModality': MigrateEnum(
+      name: 'DataBedrockFoundationModelsByOutputModality',
+      members: <String, String>{
+        'TEXT': 'text',
+        'IMAGE': 'image',
+        'EMBEDDING': 'embedding',
+      },
+    ),
+    'DataBedrockInferenceProfilesType': MigrateEnum(
+      name: 'DataBedrockInferenceProfilesType',
+      members: <String, String>{
+        'SYSTEM_DEFINED': 'systemDefined',
+        'APPLICATION': 'application',
+      },
+    ),
+    'DataBillingViewsBillingViewTypes': MigrateEnum(
+      name: 'DataBillingViewsBillingViewTypes',
+      members: <String, String>{
+        'PRIMARY': 'primary',
+        'BILLING_GROUP': 'billingGroup',
+        'CUSTOM': 'custom',
+        'BILLING_TRANSFER': 'billingTransfer',
+        'BILLING_TRANSFER_SHOWBACK': 'billingTransferShowback',
+      },
+    ),
+    'DataCeTagsKey': MigrateEnum(
+      name: 'DataCeTagsKey',
+      members: <String, String>{
+        'AZ': 'az',
+        'INSTANCE_TYPE': 'instanceType',
+        'LINKED_ACCOUNT': 'linkedAccount',
+        'PAYER_ACCOUNT': 'payerAccount',
+        'LINKED_ACCOUNT_NAME': 'linkedAccountName',
+        'OPERATION': 'operation',
+        'PURCHASE_TYPE': 'purchaseType',
+        'REGION': 'region',
+        'SERVICE': 'service',
+        'SERVICE_CODE': 'serviceCode',
+        'USAGE_TYPE': 'usageType',
+        'USAGE_TYPE_GROUP': 'usageTypeGroup',
+        'RECORD_TYPE': 'recordType',
+        'OPERATING_SYSTEM': 'operatingSystem',
+        'TENANCY': 'tenancy',
+        'SCOPE': 'scope',
+        'PLATFORM': 'platform',
+        'SUBSCRIPTION_ID': 'subscriptionId',
+        'LEGAL_ENTITY_NAME': 'legalEntityName',
+        'DEPLOYMENT_OPTION': 'deploymentOption',
+        'DATABASE_ENGINE': 'databaseEngine',
+        'CACHE_ENGINE': 'cacheEngine',
+        'INSTANCE_TYPE_FAMILY': 'instanceTypeFamily',
+        'BILLING_ENTITY': 'billingEntity',
+        'RESERVATION_ID': 'reservationId',
+        'RESOURCE_ID': 'resourceId',
+        'RIGHTSIZING_TYPE': 'rightsizingType',
+        'SAVINGS_PLANS_TYPE': 'savingsPlansType',
+        'SAVINGS_PLAN_ARN': 'savingsPlanArn',
+        'PAYMENT_OPTION': 'paymentOption',
+        'AGREEMENT_END_DATE_TIME_AFTER': 'agreementEndDateTimeAfter',
+        'AGREEMENT_END_DATE_TIME_BEFORE': 'agreementEndDateTimeBefore',
+        'INVOICING_ENTITY': 'invoicingEntity',
+        'ANOMALY_TOTAL_IMPACT_ABSOLUTE': 'anomalyTotalImpactAbsolute',
+        'ANOMALY_TOTAL_IMPACT_PERCENTAGE': 'anomalyTotalImpactPercentage',
+        'PRODUCT_ATTRIBUTE': 'productAttribute',
+      },
+    ),
+    'DataCeTagsMatchOptions': MigrateEnum(
+      name: 'DataCeTagsMatchOptions',
+      members: <String, String>{
+        'EQUALS': 'equals',
+        'ABSENT': 'absent',
+        'STARTS_WITH': 'startsWith',
+        'ENDS_WITH': 'endsWith',
+        'CONTAINS': 'contains',
+        'CASE_SENSITIVE': 'caseSensitive',
+        'CASE_INSENSITIVE': 'caseInsensitive',
+        'GREATER_THAN_OR_EQUAL': 'greaterThanOrEqual',
+      },
+    ),
+    'DataCeTagsSortOrder': MigrateEnum(
+      name: 'DataCeTagsSortOrder',
+      members: <String, String>{
+        'ASCENDING': 'ascending',
+        'DESCENDING': 'descending',
+      },
+    ),
+    'DataCloudformationType': MigrateEnum(
+      name: 'DataCloudformationType',
+      members: <String, String>{
+        'RESOURCE': 'resource',
+        'MODULE': 'module',
+        'HOOK': 'hook',
+      },
+    ),
+    'DataCloudfrontFunctionStage': MigrateEnum(
+      name: 'DataCloudfrontFunctionStage',
+      members: <String, String>{'DEVELOPMENT': 'development', 'LIVE': 'live'},
+    ),
+    'DataCodeartifactRepositoryEndpointFormat': MigrateEnum(
+      name: 'DataCodeartifactRepositoryEndpointFormat',
+      members: <String, String>{
+        'npm': 'npm',
+        'pypi': 'pypi',
+        'maven': 'maven',
+        'nuget': 'nuget',
+        'generic': 'generic',
+        'ruby': 'ruby',
+        'swift': 'swift',
+        'cargo': 'cargo',
+      },
+    ),
+    'DataConnectInstanceStorageConfigResourceType': MigrateEnum(
+      name: 'DataConnectInstanceStorageConfigResourceType',
+      members: <String, String>{
+        'CHAT_TRANSCRIPTS': 'chatTranscripts',
+        'CALL_RECORDINGS': 'callRecordings',
+        'SCHEDULED_REPORTS': 'scheduledReports',
+        'MEDIA_STREAMS': 'mediaStreams',
+        'CONTACT_TRACE_RECORDS': 'contactTraceRecords',
+        'AGENT_EVENTS': 'agentEvents',
+        'REAL_TIME_CONTACT_ANALYSIS_SEGMENTS':
+            'realTimeContactAnalysisSegments',
+        'ATTACHMENTS': 'attachments',
+        'CONTACT_EVALUATIONS': 'contactEvaluations',
+        'SCREEN_RECORDINGS': 'screenRecordings',
+        'REAL_TIME_CONTACT_ANALYSIS_CHAT_SEGMENTS':
+            'realTimeContactAnalysisChatSegments',
+        'REAL_TIME_CONTACT_ANALYSIS_VOICE_SEGMENTS':
+            'realTimeContactAnalysisVoiceSegments',
+        'EMAIL_MESSAGES': 'emailMessages',
+      },
+    ),
+    'DataDbEventCategoriesSourceType': MigrateEnum(
+      name: 'DataDbEventCategoriesSourceType',
+      members: <String, String>{
+        'db-instance': 'dbInstance',
+        'db-parameter-group': 'dbParameterGroup',
+        'db-security-group': 'dbSecurityGroup',
+        'db-snapshot': 'dbSnapshot',
+        'db-cluster': 'dbCluster',
+        'db-cluster-snapshot': 'dbClusterSnapshot',
+        'custom-engine-version': 'customEngineVersion',
+        'db-proxy': 'dbProxy',
+        'blue-green-deployment': 'blueGreenDeployment',
+        'db-shard-group': 'dbShardGroup',
+        'zero-etl': 'zeroEtl',
+      },
+    ),
+    'DataDevopsguruResourceCollectionType': MigrateEnum(
+      name: 'DataDevopsguruResourceCollectionType',
+      members: <String, String>{
+        'AWS_CLOUD_FORMATION': 'awsCloudFormation',
+        'AWS_SERVICE': 'awsService',
+        'AWS_TAGS': 'awsTags',
+      },
+    ),
+    'DataDynamodbBackupsBackupType': MigrateEnum(
+      name: 'DataDynamodbBackupsBackupType',
+      members: <String, String>{
+        'USER': 'user',
+        'SYSTEM': 'system',
+        'AWS_BACKUP': 'awsBackup',
+        'ALL': 'all',
+      },
+    ),
+    'DataEc2InstanceTypeOfferingLocationType': MigrateEnum(
+      name: 'DataEc2InstanceTypeOfferingLocationType',
+      members: <String, String>{
+        'region': 'region',
+        'availability-zone': 'availabilityZone',
+        'availability-zone-id': 'availabilityZoneId',
+        'outpost': 'outpost',
+      },
+    ),
+    'DataEc2InstanceTypeOfferingsLocationType': MigrateEnum(
+      name: 'DataEc2InstanceTypeOfferingsLocationType',
+      members: <String, String>{
+        'region': 'region',
+        'availability-zone': 'availabilityZone',
+        'availability-zone-id': 'availabilityZoneId',
+        'outpost': 'outpost',
+      },
+    ),
+    'DataEcrLifecyclePolicyDocumentCountType': MigrateEnum(
+      name: 'DataEcrLifecyclePolicyDocumentCountType',
+      members: <String, String>{
+        'imageCountMoreThan': 'imagecountmorethan',
+        'sinceImagePulled': 'sinceimagepulled',
+        'sinceImagePushed': 'sinceimagepushed',
+        'sinceImageTransitioned': 'sinceimagetransitioned',
+      },
+    ),
+    'DataEcrLifecyclePolicyDocumentStorageClass': MigrateEnum(
+      name: 'DataEcrLifecyclePolicyDocumentStorageClass',
+      members: <String, String>{'archive': 'archive', 'standard': 'standard'},
+    ),
+    'DataEcrLifecyclePolicyDocumentTagStatus': MigrateEnum(
+      name: 'DataEcrLifecyclePolicyDocumentTagStatus',
+      members: <String, String>{
+        'any': 'any',
+        'tagged': 'tagged',
+        'untagged': 'untagged',
+      },
+    ),
+    'DataEcrLifecyclePolicyDocumentTargetStorageClass': MigrateEnum(
+      name: 'DataEcrLifecyclePolicyDocumentTargetStorageClass',
+      members: <String, String>{'archive': 'archive'},
+    ),
+    'DataEcrLifecyclePolicyDocumentType': MigrateEnum(
+      name: 'DataEcrLifecyclePolicyDocumentType',
+      members: <String, String>{'expire': 'expire', 'transition': 'transition'},
+    ),
+    'DataEcsTaskExecutionLaunchType': MigrateEnum(
+      name: 'DataEcsTaskExecutionLaunchType',
+      members: <String, String>{
+        'EC2': 'ec2',
+        'FARGATE': 'fargate',
+        'EXTERNAL': 'external',
+        'MANAGED_INSTANCES': 'managedInstances',
+      },
+    ),
+    'DataEcsTaskExecutionPropagateTags': MigrateEnum(
+      name: 'DataEcsTaskExecutionPropagateTags',
+      members: <String, String>{
+        'TASK_DEFINITION': 'taskDefinition',
+        'SERVICE': 'service',
+        'NONE': 'none',
+      },
+    ),
+    'DataEcsTaskExecutionResourceRequirementsType': MigrateEnum(
+      name: 'DataEcsTaskExecutionResourceRequirementsType',
+      members: <String, String>{
+        'GPU': 'gpu',
+        'InferenceAccelerator': 'inferenceaccelerator',
+        'NeuronDevice': 'neurondevice',
+      },
+    ),
+    'DataEcsTaskExecutionType': MigrateEnum(
+      name: 'DataEcsTaskExecutionType',
+      members: <String, String>{
+        'distinctInstance': 'distinctinstance',
+        'memberOf': 'memberof',
+      },
+    ),
+    'DataEksClusterVersionsVersionStatus': MigrateEnum(
+      name: 'DataEksClusterVersionsVersionStatus',
+      members: <String, String>{
+        'UNSUPPORTED': 'unsupported',
+        'STANDARD_SUPPORT': 'standardSupport',
+        'EXTENDED_SUPPORT': 'extendedSupport',
+      },
+    ),
+    'DataElasticacheReservedCacheNodeOfferingDuration': MigrateEnum(
+      name: 'DataElasticacheReservedCacheNodeOfferingDuration',
+      members: <String, String>{'P1Y': 'p1y', 'P3Y': 'p3y'},
+    ),
+    'DataElasticacheReservedCacheNodeOfferingProductDescription': MigrateEnum(
+      name: 'DataElasticacheReservedCacheNodeOfferingProductDescription',
+      members: <String, String>{
+        'memcached': 'memcached',
+        'redis': 'redis',
+        'valkey': 'valkey',
+      },
+    ),
+    'DataElasticacheReservedCacheNodeOfferingType': MigrateEnum(
+      name: 'DataElasticacheReservedCacheNodeOfferingType',
+      members: <String, String>{
+        'Light Utilization': 'lightUtilization',
+        'Medium Utilization': 'mediumUtilization',
+        'Heavy Utilization': 'heavyUtilization',
+        'Partial Upfront': 'partialUpfront',
+        'All Upfront': 'allUpfront',
+        'No Upfront': 'noUpfront',
+      },
+    ),
+    'DataElasticacheServiceUpdateActionsServiceUpdateStatus': MigrateEnum(
+      name: 'DataElasticacheServiceUpdateActionsServiceUpdateStatus',
+      members: <String, String>{
+        'available': 'available',
+        'cancelled': 'cancelled',
+        'expired': 'expired',
+      },
+    ),
+    'DataElasticacheServiceUpdatesStatus': MigrateEnum(
+      name: 'DataElasticacheServiceUpdatesStatus',
+      members: <String, String>{
+        'available': 'available',
+        'cancelled': 'cancelled',
+        'expired': 'expired',
+      },
+    ),
+    'DataGlueScriptLanguage': MigrateEnum(
+      name: 'DataGlueScriptLanguage',
+      members: <String, String>{'PYTHON': 'python', 'SCALA': 'scala'},
+    ),
+    'DataIamPolicyDocumentEffect': MigrateEnum(
+      name: 'DataIamPolicyDocumentEffect',
+      members: <String, String>{'Allow': 'allow', 'Deny': 'deny'},
+    ),
+    'DataIamPolicyDocumentVersion': MigrateEnum(
+      name: 'DataIamPolicyDocumentVersion',
+      members: <String, String>{
+        '2008-10-17': 'v2008x10x17',
+        '2012-10-17': 'v2012x10x17',
+      },
+    ),
+    'DataIamUserSshKeyEncoding': MigrateEnum(
+      name: 'DataIamUserSshKeyEncoding',
+      members: <String, String>{'SSH': 'ssh', 'PEM': 'pem'},
+    ),
+    'DataImagebuilderComponentsOwner': MigrateEnum(
+      name: 'DataImagebuilderComponentsOwner',
+      members: <String, String>{
+        'Self': 'self',
+        'Shared': 'shared',
+        'Amazon': 'amazon',
+        'ThirdParty': 'thirdparty',
+        'AWSMarketplace': 'awsmarketplace',
+      },
+    ),
+    'DataImagebuilderContainerRecipesOwner': MigrateEnum(
+      name: 'DataImagebuilderContainerRecipesOwner',
+      members: <String, String>{
+        'Self': 'self',
+        'Shared': 'shared',
+        'Amazon': 'amazon',
+        'ThirdParty': 'thirdparty',
+        'AWSMarketplace': 'awsmarketplace',
+      },
+    ),
+    'DataImagebuilderImageRecipesOwner': MigrateEnum(
+      name: 'DataImagebuilderImageRecipesOwner',
+      members: <String, String>{
+        'Self': 'self',
+        'Shared': 'shared',
+        'Amazon': 'amazon',
+        'ThirdParty': 'thirdparty',
+        'AWSMarketplace': 'awsmarketplace',
+      },
+    ),
+    'DataInstancesInstanceStateNames': MigrateEnum(
+      name: 'DataInstancesInstanceStateNames',
+      members: <String, String>{
+        'pending': 'pending',
+        'running': 'running',
+        'shutting-down': 'shuttingDown',
+        'terminated': 'terminated',
+        'stopping': 'stopping',
+        'stopped': 'stopped',
+      },
+    ),
+    'DataIotEndpointType': MigrateEnum(
+      name: 'DataIotEndpointType',
+      members: <String, String>{
+        'iot:CredentialProvider': 'iotCredentialprovider',
+        'iot:Data': 'iotData',
+        'iot:Data-ATS': 'iotDataAts',
+        'iot:Jobs': 'iotJobs',
+      },
+    ),
+    'DataKmsSecretsEncryptionAlgorithm': MigrateEnum(
+      name: 'DataKmsSecretsEncryptionAlgorithm',
+      members: <String, String>{
+        'SYMMETRIC_DEFAULT': 'symmetricDefault',
+        'RSAES_OAEP_SHA_1': 'rsaesOaepSha1',
+        'RSAES_OAEP_SHA_256': 'rsaesOaepSha256',
+        'SM2PKE': 'sm2pke',
+      },
+    ),
+    'DataLakeformationPermissionsResourceType': MigrateEnum(
+      name: 'DataLakeformationPermissionsResourceType',
+      members: <String, String>{'DATABASE': 'database', 'TABLE': 'table'},
+    ),
+    'DataLambdaLayerVersionCompatibleArchitecture': MigrateEnum(
+      name: 'DataLambdaLayerVersionCompatibleArchitecture',
+      members: <String, String>{'x86_64': 'x8664', 'arm64': 'arm64'},
+    ),
+    'DataLambdaLayerVersionCompatibleRuntime': MigrateEnum(
+      name: 'DataLambdaLayerVersionCompatibleRuntime',
+      members: <String, String>{
+        'nodejs': 'nodejs',
+        'nodejs4.3': 'nodejs4p3',
+        'nodejs6.10': 'nodejs6p10',
+        'nodejs8.10': 'nodejs8p10',
+        'nodejs10.x': 'nodejs10X',
+        'nodejs12.x': 'nodejs12X',
+        'nodejs14.x': 'nodejs14X',
+        'nodejs16.x': 'nodejs16X',
+        'nodejs18.x': 'nodejs18X',
+        'nodejs20.x': 'nodejs20X',
+        'nodejs22.x': 'nodejs22X',
+        'nodejs24.x': 'nodejs24X',
+        'java8': 'java8',
+        'java8.al2': 'java8Al2',
+        'java11': 'java11',
+        'java17': 'java17',
+        'java21': 'java21',
+        'java25': 'java25',
+        'python2.7': 'python2p7',
+        'python3.6': 'python3p6',
+        'python3.7': 'python3p7',
+        'python3.8': 'python3p8',
+        'python3.9': 'python3p9',
+        'python3.10': 'python3p10',
+        'python3.11': 'python3p11',
+        'python3.12': 'python3p12',
+        'python3.13': 'python3p13',
+        'python3.14': 'python3p14',
+        'dotnetcore1.0': 'dotnetcore1p0',
+        'dotnetcore2.0': 'dotnetcore2p0',
+        'dotnetcore2.1': 'dotnetcore2p1',
+        'dotnetcore3.1': 'dotnetcore3p1',
+        'dotnet6': 'dotnet6',
+        'dotnet8': 'dotnet8',
+        'dotnet10': 'dotnet10',
+        'nodejs4.3-edge': 'nodejs4p3Edge',
+        'go1.x': 'go1X',
+        'ruby2.5': 'ruby2p5',
+        'ruby2.7': 'ruby2p7',
+        'ruby3.2': 'ruby3p2',
+        'ruby3.3': 'ruby3p3',
+        'ruby3.4': 'ruby3p4',
+        'ruby4.0': 'ruby4p0',
+        'provided': 'provided',
+        'provided.al2': 'providedAl2',
+        'provided.al2023': 'providedAl2023',
+        'nodejs26.x': 'nodejs26X',
+        'python3.15': 'python3p15',
+        'java8.al2023': 'java8Al2023',
+        'java11.al2023': 'java11Al2023',
+        'java17.al2023': 'java17Al2023',
+        'custom': 'custom',
+      },
+    ),
+    'DataLbHostedZoneIdLoadBalancerType': MigrateEnum(
+      name: 'DataLbHostedZoneIdLoadBalancerType',
+      members: <String, String>{
+        'application': 'application',
+        'network': 'network',
+      },
+    ),
+    'DataMqBrokerEngineTypesEngineType': MigrateEnum(
+      name: 'DataMqBrokerEngineTypesEngineType',
+      members: <String, String>{'ACTIVEMQ': 'activemq', 'RABBITMQ': 'rabbitmq'},
+    ),
+    'DataMqBrokerInstanceTypeOfferingsEngineType': MigrateEnum(
+      name: 'DataMqBrokerInstanceTypeOfferingsEngineType',
+      members: <String, String>{'ACTIVEMQ': 'activemq', 'RABBITMQ': 'rabbitmq'},
+    ),
+    'DataMqBrokerInstanceTypeOfferingsStorageType': MigrateEnum(
+      name: 'DataMqBrokerInstanceTypeOfferingsStorageType',
+      members: <String, String>{'EBS': 'ebs', 'EFS': 'efs'},
+    ),
+    'DataNeptuneEngineVersionEngine': MigrateEnum(
+      name: 'DataNeptuneEngineVersionEngine',
+      members: <String, String>{'neptune': 'neptune'},
+    ),
+    'DataNetworkfirewallFirewallType': MigrateEnum(
+      name: 'DataNetworkfirewallFirewallType',
+      members: <String, String>{
+        'FIREWALL': 'firewall',
+        'IGW_FIREWALL': 'igwFirewall',
+      },
+    ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentActionType': MigrateEnum(
+      name: 'DataNetworkmanagerCoreNetworkPolicyDocumentActionType',
+      members: <String, String>{
+        'drop': 'drop',
+        'allow': 'allow',
+        'summarize': 'summarize',
+        'prepend-asn-list': 'prependAsnList',
+        'remove-asn-list': 'removeAsnList',
+        'replace-asn-list': 'replaceAsnList',
+        'add-community': 'addCommunity',
+        'remove-community': 'removeCommunity',
+        'set-med': 'setMed',
+        'set-local-preference': 'setLocalPreference',
+      },
+    ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod': MigrateEnum(
+      name: 'DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod',
+      members: <String, String>{'tag': 'tag', 'constant': 'constant'},
+    ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType':
+        MigrateEnum(
+          name:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType',
+          members: <String, String>{
+            'account-id': 'accountId',
+            'any': 'any',
+            'tag-value': 'tagValue',
+            'tag-name': 'tagName',
+            'tag-exists': 'tagExists',
+            'resource-id': 'resourceId',
+            'region': 'region',
+            'attachment-type': 'attachmentType',
+          },
+        ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType':
+        MigrateEnum(
+          name:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType',
+          members: <String, String>{
+            'routing-policy-label': 'routingPolicyLabel',
+          },
+        ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic': MigrateEnum(
+      name: 'DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic',
+      members: <String, String>{'and': 'and', 'or': 'or'},
+    ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType':
+        MigrateEnum(
+          name:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType',
+          members: <String, String>{
+            'prefix-equals': 'prefixEquals',
+            'prefix-in-cidr': 'prefixInCidr',
+            'prefix-in-prefix-list': 'prefixInPrefixList',
+            'asn-in-as-path': 'asnInAsPath',
+            'community-in-list': 'communityInList',
+            'med-equals': 'medEquals',
+          },
+        ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentMode': MigrateEnum(
+      name: 'DataNetworkmanagerCoreNetworkPolicyDocumentMode',
+      members: <String, String>{
+        'attachment-route': 'attachmentRoute',
+        'single-hop': 'singleHop',
+        'dual-hop': 'dualHop',
+      },
+    ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentOperator': MigrateEnum(
+      name: 'DataNetworkmanagerCoreNetworkPolicyDocumentOperator',
+      members: <String, String>{
+        'equals': 'equals',
+        'not-equals': 'notEquals',
+        'contains': 'contains',
+        'begins-with': 'beginsWith',
+      },
+    ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection':
+        MigrateEnum(
+          name:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection',
+          members: <String, String>{
+            'inbound': 'inbound',
+            'outbound': 'outbound',
+          },
+        ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction':
+        MigrateEnum(
+          name:
+              'DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction',
+          members: <String, String>{
+            'share': 'share',
+            'create-route': 'createRoute',
+            'send-via': 'sendVia',
+            'send-to': 'sendTo',
+            'associate-routing-policy': 'associateRoutingPolicy',
+          },
+        ),
+    'DataNetworkmanagerCoreNetworkPolicyDocumentVersion': MigrateEnum(
+      name: 'DataNetworkmanagerCoreNetworkPolicyDocumentVersion',
+      members: <String, String>{'2021.12': 'v2021p12', '2025.11': 'v2025p11'},
+    ),
+    'DataOpensearchserverlessAccessPolicyType': MigrateEnum(
+      name: 'DataOpensearchserverlessAccessPolicyType',
+      members: <String, String>{'data': 'data'},
+    ),
+    'DataOpensearchserverlessLifecyclePolicyType': MigrateEnum(
+      name: 'DataOpensearchserverlessLifecyclePolicyType',
+      members: <String, String>{'retention': 'retention'},
+    ),
     'DataOpensearchserverlessSecurityPolicyType': MigrateEnum(
       name: 'DataOpensearchserverlessSecurityPolicyType',
       members: <String, String>{
         'encryption': 'encryption',
         'network': 'network',
+      },
+    ),
+    'DataOutpostsAssetsStatusIdFilter': MigrateEnum(
+      name: 'DataOutpostsAssetsStatusIdFilter',
+      members: <String, String>{
+        'ACTIVE': 'active',
+        'RETIRING': 'retiring',
+        'ISOLATED': 'isolated',
+        'INSTALLING': 'installing',
+      },
+    ),
+    'DataPollyVoicesEngine': MigrateEnum(
+      name: 'DataPollyVoicesEngine',
+      members: <String, String>{
+        'standard': 'standard',
+        'neural': 'neural',
+        'long-form': 'longForm',
+        'generative': 'generative',
+      },
+    ),
+    'DataPollyVoicesLanguageCode': MigrateEnum(
+      name: 'DataPollyVoicesLanguageCode',
+      members: <String, String>{
+        'arb': 'arb',
+        'cmn-CN': 'cmnCn',
+        'cy-GB': 'cyGb',
+        'da-DK': 'daDk',
+        'de-DE': 'deDe',
+        'en-AU': 'enAu',
+        'en-GB': 'enGb',
+        'en-GB-WLS': 'enGbWls',
+        'en-IN': 'enIn',
+        'en-US': 'enUs',
+        'es-ES': 'esEs',
+        'es-MX': 'esMx',
+        'es-US': 'esUs',
+        'fr-CA': 'frCa',
+        'fr-FR': 'frFr',
+        'is-IS': 'isIs',
+        'it-IT': 'itIt',
+        'ja-JP': 'jaJp',
+        'hi-IN': 'hiIn',
+        'ko-KR': 'koKr',
+        'nb-NO': 'nbNo',
+        'nl-NL': 'nlNl',
+        'pl-PL': 'plPl',
+        'pt-BR': 'ptBr',
+        'pt-PT': 'ptPt',
+        'ro-RO': 'roRo',
+        'ru-RU': 'ruRu',
+        'sv-SE': 'svSe',
+        'tr-TR': 'trTr',
+        'en-NZ': 'enNz',
+        'en-ZA': 'enZa',
+        'ca-ES': 'caEs',
+        'de-AT': 'deAt',
+        'yue-CN': 'yueCn',
+        'ar-AE': 'arAe',
+        'fi-FI': 'fiFi',
+        'en-IE': 'enIe',
+        'nl-BE': 'nlBe',
+        'fr-BE': 'frBe',
+        'cs-CZ': 'csCz',
+        'de-CH': 'deCh',
+        'en-SG': 'enSg',
+      },
+    ),
+    'DataRamResourceShareResourceOwner': MigrateEnum(
+      name: 'DataRamResourceShareResourceOwner',
+      members: <String, String>{
+        'SELF': 'self',
+        'OTHER-ACCOUNTS': 'otherAccounts',
+      },
+    ),
+    'DataRamResourceShareStatusFilter': MigrateEnum(
+      name: 'DataRamResourceShareStatusFilter',
+      members: <String, String>{
+        'PENDING': 'pending',
+        'ACTIVE': 'active',
+        'FAILED': 'failed',
+        'DELETING': 'deleting',
+        'DELETED': 'deleted',
+      },
+    ),
+    'DataRdsEventsSourceType': MigrateEnum(
+      name: 'DataRdsEventsSourceType',
+      members: <String, String>{
+        'db-instance': 'dbInstance',
+        'db-parameter-group': 'dbParameterGroup',
+        'db-security-group': 'dbSecurityGroup',
+        'db-snapshot': 'dbSnapshot',
+        'db-cluster': 'dbCluster',
+        'db-cluster-snapshot': 'dbClusterSnapshot',
+        'custom-engine-version': 'customEngineVersion',
+        'db-proxy': 'dbProxy',
+        'blue-green-deployment': 'blueGreenDeployment',
+        'db-shard-group': 'dbShardGroup',
+        'zero-etl': 'zeroEtl',
+      },
+    ),
+    'DataRdsReservedInstanceOfferingType': MigrateEnum(
+      name: 'DataRdsReservedInstanceOfferingType',
+      members: <String, String>{
+        'Partial Upfront': 'partialUpfront',
+        'All Upfront': 'allUpfront',
+        'No Upfront': 'noUpfront',
+      },
+    ),
+    'DataRedshiftProducerDataSharesStatus': MigrateEnum(
+      name: 'DataRedshiftProducerDataSharesStatus',
+      members: <String, String>{
+        'ACTIVE': 'active',
+        'AUTHORIZED': 'authorized',
+        'PENDING_AUTHORIZATION': 'pendingAuthorization',
+        'DEAUTHORIZED': 'deauthorized',
+        'REJECTED': 'rejected',
+      },
+    ),
+    'DataRoute53ResolverRuleType': MigrateEnum(
+      name: 'DataRoute53ResolverRuleType',
+      members: <String, String>{
+        'FORWARD': 'forward',
+        'SYSTEM': 'system',
+        'RECURSIVE': 'recursive',
+        'DELEGATE': 'delegate',
+      },
+    ),
+    'DataRoute53ResolverRulesRuleType': MigrateEnum(
+      name: 'DataRoute53ResolverRulesRuleType',
+      members: <String, String>{
+        'FORWARD': 'forward',
+        'SYSTEM': 'system',
+        'RECURSIVE': 'recursive',
+        'DELEGATE': 'delegate',
+      },
+    ),
+    'DataRoute53ResolverRulesShareStatus': MigrateEnum(
+      name: 'DataRoute53ResolverRulesShareStatus',
+      members: <String, String>{
+        'NOT_SHARED': 'notShared',
+        'SHARED_WITH_ME': 'sharedWithMe',
+        'SHARED_BY_ME': 'sharedByMe',
+      },
+    ),
+    'DataRoute53TrafficPolicyDocumentType': MigrateEnum(
+      name: 'DataRoute53TrafficPolicyDocumentType',
+      members: <String, String>{
+        'application-load-balancer': 'applicationLoadBalancer',
+        'cloudfront': 'cloudfront',
+        'elastic-beanstalk': 'elasticBeanstalk',
+        'elastic-load-balancer': 'elasticLoadBalancer',
+        'network-load-balancer': 'networkLoadBalancer',
+        's3-website': 's3Website',
+        'value': 'value',
+      },
+    ),
+    'DataRoute53TrafficPolicyDocumentVersion': MigrateEnum(
+      name: 'DataRoute53TrafficPolicyDocumentVersion',
+      members: <String, String>{'2015-10-01': 'v2015x10x01'},
+    ),
+    'DataS3ObjectChecksumMode': MigrateEnum(
+      name: 'DataS3ObjectChecksumMode',
+      members: <String, String>{'ENABLED': 'enabled'},
+    ),
+    'DataS3ObjectsEncodingType': MigrateEnum(
+      name: 'DataS3ObjectsEncodingType',
+      members: <String, String>{'url': 'url'},
+    ),
+    'DataS3ObjectsRequestPayer': MigrateEnum(
+      name: 'DataS3ObjectsRequestPayer',
+      members: <String, String>{'requester': 'requester'},
+    ),
+    'DataSagemakerHubContentType': MigrateEnum(
+      name: 'DataSagemakerHubContentType',
+      members: <String, String>{
+        'Model': 'model',
+        'Notebook': 'notebook',
+        'ModelReference': 'modelreference',
+        'DataSet': 'dataset',
+        'JsonDoc': 'jsondoc',
+      },
+    ),
+    'DataSagemakerPrebuiltEcrImageRepositoryName': MigrateEnum(
+      name: 'DataSagemakerPrebuiltEcrImageRepositoryName',
+      members: <String, String>{
+        'autogluon-training': 'autogluonTraining',
+        'autogluon-inference': 'autogluonInference',
+        'blazingtext': 'blazingtext',
+        'sagemaker-chainer': 'sagemakerChainer',
+        'sagemaker-clarify-processing': 'sagemakerClarifyProcessing',
+        'djl-inference': 'djlInference',
+        'sagemaker-data-wrangler-container': 'sagemakerDataWranglerContainer',
+        'sagemaker-debugger-rules': 'sagemakerDebuggerRules',
+        'forecasting-deepar': 'forecastingDeepar',
+        'factorization-machines': 'factorizationMachines',
+        'huggingface-tensorflow-training': 'huggingfaceTensorflowTraining',
+        'huggingface-pytorch-training': 'huggingfacePytorchTraining',
+        'huggingface-pytorch-training-neuronx':
+            'huggingfacePytorchTrainingNeuronx',
+        'huggingface-pytorch-trcomp-training':
+            'huggingfacePytorchTrcompTraining',
+        'huggingface-tensorflow-trcomp-training':
+            'huggingfaceTensorflowTrcompTraining',
+        'huggingface-tensorflow-inference': 'huggingfaceTensorflowInference',
+        'huggingface-pytorch-inference': 'huggingfacePytorchInference',
+        'huggingface-pytorch-inference-neuron':
+            'huggingfacePytorchInferenceNeuron',
+        'huggingface-pytorch-inference-neuronx':
+            'huggingfacePytorchInferenceNeuronx',
+        'huggingface-pytorch-tgi-inference': 'huggingfacePytorchTgiInference',
+        'tei': 'tei',
+        'tei-cpu': 'teiCpu',
+        'ipinsights': 'ipinsights',
+        'image-classification': 'imageClassification',
+        'sagemaker-neo-mxnet': 'sagemakerNeoMxnet',
+        'sagemaker-neo-pytorch': 'sagemakerNeoPytorch',
+        'kmeans': 'kmeans',
+        'knn': 'knn',
+        'lda': 'lda',
+        'linear-learner': 'linearLearner',
+        'sagemaker-model-monitor-analyzer': 'sagemakerModelMonitorAnalyzer',
+        'mxnet-training': 'mxnetTraining',
+        'mxnet-inference': 'mxnetInference',
+        'mxnet-inference-eia': 'mxnetInferenceEia',
+        'sagemaker-rl-mxnet': 'sagemakerRlMxnet',
+        'ntm': 'ntm',
+        'image-classification-neo': 'imageClassificationNeo',
+        'sagemaker-inference-mxnet': 'sagemakerInferenceMxnet',
+        'sagemaker-inference-pytorch': 'sagemakerInferencePytorch',
+        'sagemaker-inference-tensorflow': 'sagemakerInferenceTensorflow',
+        'xgboost-neo': 'xgboostNeo',
+        'sagemaker-tritonserver': 'sagemakerTritonserver',
+        'object-detection': 'objectDetection',
+        'object2vec': 'object2vec',
+        'pca': 'pca',
+        'pytorch-training': 'pytorchTraining',
+        'pytorch-training-neuronx': 'pytorchTrainingNeuronx',
+        'pytorch-trcomp-training': 'pytorchTrcompTraining',
+        'pytorch-inference': 'pytorchInference',
+        'pytorch-inference-eia': 'pytorchInferenceEia',
+        'pytorch-inference-graviton': 'pytorchInferenceGraviton',
+        'pytorch-inference-neuronx': 'pytorchInferenceNeuronx',
+        'randomcutforest': 'randomcutforest',
+        'sagemaker-rl-ray-container': 'sagemakerRlRayContainer',
+        'sagemaker-rl-coach-container': 'sagemakerRlCoachContainer',
+        'sagemaker-base-python': 'sagemakerBasePython',
+        'sagemaker-geospatial-v1-0': 'sagemakerGeospatialV10',
+        'sagemaker-mxnet': 'sagemakerMxnet',
+        'sagemaker-mxnet-serving': 'sagemakerMxnetServing',
+        'sagemaker-mxnet-eia': 'sagemakerMxnetEia',
+        'sagemaker-mxnet-serving-eia': 'sagemakerMxnetServingEia',
+        'sagemaker-pytorch': 'sagemakerPytorch',
+        'sagemaker-tensorflow': 'sagemakerTensorflow',
+        'sagemaker-tensorflow-eia': 'sagemakerTensorflowEia',
+        'sagemaker-scikit-learn': 'sagemakerScikitLearn',
+        'semantic-segmentation': 'semanticSegmentation',
+        'seq2seq': 'seq2seq',
+        'sagemaker-spark-processing': 'sagemakerSparkProcessing',
+        'sagemaker-sparkml-serving': 'sagemakerSparkmlServing',
+        'tensorflow-training': 'tensorflowTraining',
+        'tensorflow-inference': 'tensorflowInference',
+        'tensorflow-inference-eia': 'tensorflowInferenceEia',
+        'tensorflow-inference-graviton': 'tensorflowInferenceGraviton',
+        'sagemaker-tensorflow-serving': 'sagemakerTensorflowServing',
+        'sagemaker-tensorflow-serving-eia': 'sagemakerTensorflowServingEia',
+        'sagemaker-tensorflow-scriptmode': 'sagemakerTensorflowScriptmode',
+        'sagemaker-rl-tensorflow': 'sagemakerRlTensorflow',
+        'sagemaker-neo-tensorflow': 'sagemakerNeoTensorflow',
+        'stabilityai-pytorch-inference': 'stabilityaiPytorchInference',
+        'sagemaker-rl-vw-container': 'sagemakerRlVwContainer',
+        'sagemaker-xgboost': 'sagemakerXgboost',
+      },
+    ),
+    'DataSavingsplansOfferingsCurrencies': MigrateEnum(
+      name: 'DataSavingsplansOfferingsCurrencies',
+      members: <String, String>{'CNY': 'cny', 'USD': 'usd', 'EUR': 'eur'},
+    ),
+    'DataSavingsplansOfferingsName': MigrateEnum(
+      name: 'DataSavingsplansOfferingsName',
+      members: <String, String>{
+        'region': 'region',
+        'instanceFamily': 'instancefamily',
+      },
+    ),
+    'DataSavingsplansOfferingsPaymentOptions': MigrateEnum(
+      name: 'DataSavingsplansOfferingsPaymentOptions',
+      members: <String, String>{
+        'All Upfront': 'allUpfront',
+        'Partial Upfront': 'partialUpfront',
+        'No Upfront': 'noUpfront',
+      },
+    ),
+    'DataSavingsplansOfferingsPlanTypes': MigrateEnum(
+      name: 'DataSavingsplansOfferingsPlanTypes',
+      members: <String, String>{
+        'Compute': 'compute',
+        'EC2Instance': 'ec2instance',
+        'SageMaker': 'sagemaker',
+        'Database': 'database',
+      },
+    ),
+    'DataSavingsplansOfferingsProductType': MigrateEnum(
+      name: 'DataSavingsplansOfferingsProductType',
+      members: <String, String>{
+        'EC2': 'ec2',
+        'Fargate': 'fargate',
+        'Lambda': 'lambda',
+        'SageMaker': 'sagemaker',
+        'RDS': 'rds',
+        'DSQL': 'dsql',
+        'DynamoDB': 'dynamodb',
+        'ElastiCache': 'elasticache',
+        'DocDB': 'docdb',
+        'Neptune': 'neptune',
+        'Timestream': 'timestream',
+        'Keyspaces': 'keyspaces',
+        'DMS': 'dms',
+        'OpenSearch': 'opensearch',
+      },
+    ),
+    'DataServiceDiscoveryDnsNamespaceType': MigrateEnum(
+      name: 'DataServiceDiscoveryDnsNamespaceType',
+      members: <String, String>{
+        'DNS_PUBLIC': 'dnsPublic',
+        'DNS_PRIVATE': 'dnsPrivate',
+      },
+    ),
+    'DataServicecatalogConstraintAcceptLanguage': MigrateEnum(
+      name: 'DataServicecatalogConstraintAcceptLanguage',
+      members: <String, String>{'en': 'en', 'jp': 'jp', 'zh': 'zh'},
+    ),
+    'DataServicecatalogLaunchPathsAcceptLanguage': MigrateEnum(
+      name: 'DataServicecatalogLaunchPathsAcceptLanguage',
+      members: <String, String>{'en': 'en', 'jp': 'jp', 'zh': 'zh'},
+    ),
+    'DataServicecatalogPortfolioAcceptLanguage': MigrateEnum(
+      name: 'DataServicecatalogPortfolioAcceptLanguage',
+      members: <String, String>{'en': 'en', 'jp': 'jp', 'zh': 'zh'},
+    ),
+    'DataServicecatalogPortfolioConstraintsAcceptLanguage': MigrateEnum(
+      name: 'DataServicecatalogPortfolioConstraintsAcceptLanguage',
+      members: <String, String>{'en': 'en', 'jp': 'jp', 'zh': 'zh'},
+    ),
+    'DataServicecatalogProductAcceptLanguage': MigrateEnum(
+      name: 'DataServicecatalogProductAcceptLanguage',
+      members: <String, String>{'en': 'en', 'jp': 'jp', 'zh': 'zh'},
+    ),
+    'DataServicecatalogProvisioningArtifactsAcceptLanguage': MigrateEnum(
+      name: 'DataServicecatalogProvisioningArtifactsAcceptLanguage',
+      members: <String, String>{'en': 'en', 'jp': 'jp', 'zh': 'zh'},
+    ),
+    'DataSsmDocumentFormat': MigrateEnum(
+      name: 'DataSsmDocumentFormat',
+      members: <String, String>{'YAML': 'yaml', 'JSON': 'json', 'TEXT': 'text'},
+    ),
+    'DataSsmPatchBaselineOperatingSystem': MigrateEnum(
+      name: 'DataSsmPatchBaselineOperatingSystem',
+      members: <String, String>{
+        'WINDOWS': 'windows',
+        'AMAZON_LINUX': 'amazonLinux',
+        'AMAZON_LINUX_2': 'amazonLinux2',
+        'AMAZON_LINUX_2022': 'amazonLinux2022',
+        'UBUNTU': 'ubuntu',
+        'REDHAT_ENTERPRISE_LINUX': 'redhatEnterpriseLinux',
+        'SUSE': 'suse',
+        'CENTOS': 'centos',
+        'ORACLE_LINUX': 'oracleLinux',
+        'DEBIAN': 'debian',
+        'MACOS': 'macos',
+        'RASPBIAN': 'raspbian',
+        'ROCKY_LINUX': 'rockyLinux',
+        'ALMA_LINUX': 'almaLinux',
+        'AMAZON_LINUX_2023': 'amazonLinux2023',
+      },
+    ),
+    'DataSsoadminPrincipalApplicationAssignmentsPrincipalType': MigrateEnum(
+      name: 'DataSsoadminPrincipalApplicationAssignmentsPrincipalType',
+      members: <String, String>{'USER': 'user', 'GROUP': 'group'},
+    ),
+    'DataVpcEndpointServiceType': MigrateEnum(
+      name: 'DataVpcEndpointServiceType',
+      members: <String, String>{
+        'Interface': 'interface',
+        'Gateway': 'gateway',
+        'GatewayLoadBalancer': 'gatewayloadbalancer',
+      },
+    ),
+    'DataWafv2IpSetScope': MigrateEnum(
+      name: 'DataWafv2IpSetScope',
+      members: <String, String>{
+        'CLOUDFRONT': 'cloudfront',
+        'REGIONAL': 'regional',
+      },
+    ),
+    'DataWafv2ManagedRuleGroupScope': MigrateEnum(
+      name: 'DataWafv2ManagedRuleGroupScope',
+      members: <String, String>{
+        'CLOUDFRONT': 'cloudfront',
+        'REGIONAL': 'regional',
+      },
+    ),
+    'DataWafv2RegexPatternSetScope': MigrateEnum(
+      name: 'DataWafv2RegexPatternSetScope',
+      members: <String, String>{
+        'CLOUDFRONT': 'cloudfront',
+        'REGIONAL': 'regional',
+      },
+    ),
+    'DataWafv2RuleGroupScope': MigrateEnum(
+      name: 'DataWafv2RuleGroupScope',
+      members: <String, String>{
+        'CLOUDFRONT': 'cloudfront',
+        'REGIONAL': 'regional',
+      },
+    ),
+    'DataWafv2WebAclScope': MigrateEnum(
+      name: 'DataWafv2WebAclScope',
+      members: <String, String>{
+        'CLOUDFRONT': 'cloudfront',
+        'REGIONAL': 'regional',
       },
     ),
     'DataexchangeDataSetAssetType': MigrateEnum(
@@ -436833,6 +439544,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'SpotInstanceRequestHttpTokens',
       members: <String, String>{'optional': 'optional', 'required': 'required'},
     ),
+    'SpotInstanceRequestInstanceInterruptionBehavior': MigrateEnum(
+      name: 'SpotInstanceRequestInstanceInterruptionBehavior',
+      members: <String, String>{
+        'hibernate': 'hibernate',
+        'stop': 'stop',
+        'terminate': 'terminate',
+      },
+    ),
     'SpotInstanceRequestInstanceMetadataTags': MigrateEnum(
       name: 'SpotInstanceRequestInstanceMetadataTags',
       members: <String, String>{'disabled': 'disabled', 'enabled': 'enabled'},
@@ -436844,6 +439563,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'SpotInstanceRequestNestedVirtualization': MigrateEnum(
       name: 'SpotInstanceRequestNestedVirtualization',
       members: <String, String>{'enabled': 'enabled', 'disabled': 'disabled'},
+    ),
+    'SpotInstanceRequestSpotType': MigrateEnum(
+      name: 'SpotInstanceRequestSpotType',
+      members: <String, String>{
+        'one-time': 'oneTime',
+        'persistent': 'persistent',
+      },
     ),
     'SpotInstanceRequestTenancy': MigrateEnum(
       name: 'SpotInstanceRequestTenancy',

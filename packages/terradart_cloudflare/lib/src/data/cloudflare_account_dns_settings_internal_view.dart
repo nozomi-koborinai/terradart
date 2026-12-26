@@ -11,6 +11,78 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 const Set<String> _cloudflareAccountDnsSettingsInternalViewSensitive =
     <String>{};
 
+/// Exactly one of `view_id`, `filter` on `data.cloudflare_account_dns_settings_internal_view`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.viewId(...)`.
+sealed class DataAccountDnsSettingsInternalViewLookup {
+  const DataAccountDnsSettingsInternalViewLookup();
+
+  /// Sets `view_id`.
+  const factory DataAccountDnsSettingsInternalViewLookup.viewId(
+    TfArg<String> viewId,
+  ) = DataAccountDnsSettingsInternalViewLookupViewId;
+
+  /// Sets `filter`.
+  const factory DataAccountDnsSettingsInternalViewLookup.filter(
+    DataAccountDnsSettingsInternalViewFilter filter,
+  ) = DataAccountDnsSettingsInternalViewLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAccountDnsSettingsInternalViewLookup.viewId] choice: sets `view_id`.
+final class DataAccountDnsSettingsInternalViewLookupViewId
+    extends DataAccountDnsSettingsInternalViewLookup {
+  const DataAccountDnsSettingsInternalViewLookupViewId(this.viewId);
+
+  final TfArg<String> viewId;
+
+  @internal
+  @override
+  String get blockKey => 'view_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'view_id': viewId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'view_id': viewId};
+}
+
+/// The [DataAccountDnsSettingsInternalViewLookup.filter] choice: sets `filter`.
+final class DataAccountDnsSettingsInternalViewLookupFilter
+    extends DataAccountDnsSettingsInternalViewLookup {
+  const DataAccountDnsSettingsInternalViewLookupFilter(this.filter);
+
+  final DataAccountDnsSettingsInternalViewFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_account_dns_settings_internal_view` (derived from provider schema).
 @immutable
@@ -159,18 +231,13 @@ final class DataCloudflareAccountDnsSettingsInternalView extends Data {
   DataCloudflareAccountDnsSettingsInternalView(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? viewId,
-    DataAccountDnsSettingsInternalViewFilter? filter,
+    required DataAccountDnsSettingsInternalViewLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'view_id': ?viewId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_account_dns_settings_internal_view';

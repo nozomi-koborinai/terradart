@@ -7,11 +7,26 @@ import '../iam/aws_iam_user_ssh_key.dart';
 /// Sensitive field paths for `aws_iam_user_ssh_key`.
 const Set<String> _awsIamUserSshKeySensitive = <String>{};
 
+/// Data Iam User Ssh Key enum for `encoding`.
+extension type const DataIamUserSshKeyEncoding._(TfArg<String> _)
+    implements TfArg<String> {
+  DataIamUserSshKeyEncoding.variable(String name)
+    : this._(TfArg.variable(name));
+  DataIamUserSshKeyEncoding.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataIamUserSshKeyEncoding.arg(TfArg<String> arg) : this._(arg);
+
+  static const ssh = DataIamUserSshKeyEncoding._(TfArgLiteral('SSH'));
+  static const pem = DataIamUserSshKeyEncoding._(TfArgLiteral('PEM'));
+
+  static const List<DataIamUserSshKeyEncoding> values = [ssh, pem];
+}
+
 /// Factory wrapper for `aws_iam_user_ssh_key`.
 final class DataAwsIamUserSshKey extends Data {
   DataAwsIamUserSshKey(
     super.localName, {
-    required TfArg<String> encoding,
+    required DataIamUserSshKeyEncoding encoding,
     required TfArg<String> sshPublicKeyId,
     required TfArg<String> username,
     super.dependsOn,

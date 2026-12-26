@@ -6,14 +6,116 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _awsElasticacheReservedCacheNodeOfferingSensitive =
     <String>{};
 
+/// Data Elasticache Reserved Cache Node Offering enum for `duration`.
+extension type const DataElasticacheReservedCacheNodeOfferingDuration._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataElasticacheReservedCacheNodeOfferingDuration.variable(String name)
+    : this._(TfArg.variable(name));
+  DataElasticacheReservedCacheNodeOfferingDuration.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataElasticacheReservedCacheNodeOfferingDuration.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const p1y = DataElasticacheReservedCacheNodeOfferingDuration._(
+    TfArgLiteral('P1Y'),
+  );
+  static const p3y = DataElasticacheReservedCacheNodeOfferingDuration._(
+    TfArgLiteral('P3Y'),
+  );
+
+  static const List<DataElasticacheReservedCacheNodeOfferingDuration> values = [
+    p1y,
+    p3y,
+  ];
+}
+
+/// Data Elasticache Reserved Cache Node Offering enum for `offering_type`.
+extension type const DataElasticacheReservedCacheNodeOfferingType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataElasticacheReservedCacheNodeOfferingType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataElasticacheReservedCacheNodeOfferingType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataElasticacheReservedCacheNodeOfferingType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const lightUtilization =
+      DataElasticacheReservedCacheNodeOfferingType._(
+        TfArgLiteral('Light Utilization'),
+      );
+  static const mediumUtilization =
+      DataElasticacheReservedCacheNodeOfferingType._(
+        TfArgLiteral('Medium Utilization'),
+      );
+  static const heavyUtilization =
+      DataElasticacheReservedCacheNodeOfferingType._(
+        TfArgLiteral('Heavy Utilization'),
+      );
+  static const partialUpfront = DataElasticacheReservedCacheNodeOfferingType._(
+    TfArgLiteral('Partial Upfront'),
+  );
+  static const allUpfront = DataElasticacheReservedCacheNodeOfferingType._(
+    TfArgLiteral('All Upfront'),
+  );
+  static const noUpfront = DataElasticacheReservedCacheNodeOfferingType._(
+    TfArgLiteral('No Upfront'),
+  );
+
+  static const List<DataElasticacheReservedCacheNodeOfferingType> values = [
+    lightUtilization,
+    mediumUtilization,
+    heavyUtilization,
+    partialUpfront,
+    allUpfront,
+    noUpfront,
+  ];
+}
+
+/// Data Elasticache Reserved Cache Node Offering Product enum for `product_description`.
+extension type const DataElasticacheReservedCacheNodeOfferingProductDescription._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataElasticacheReservedCacheNodeOfferingProductDescription.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataElasticacheReservedCacheNodeOfferingProductDescription.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataElasticacheReservedCacheNodeOfferingProductDescription.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const memcached =
+      DataElasticacheReservedCacheNodeOfferingProductDescription._(
+        TfArgLiteral('memcached'),
+      );
+  static const redis =
+      DataElasticacheReservedCacheNodeOfferingProductDescription._(
+        TfArgLiteral('redis'),
+      );
+  static const valkey =
+      DataElasticacheReservedCacheNodeOfferingProductDescription._(
+        TfArgLiteral('valkey'),
+      );
+
+  static const List<DataElasticacheReservedCacheNodeOfferingProductDescription>
+  values = [memcached, redis, valkey];
+}
+
 /// Factory wrapper for `aws_elasticache_reserved_cache_node_offering`.
 final class DataAwsElasticacheReservedCacheNodeOffering extends Data {
   DataAwsElasticacheReservedCacheNodeOffering(
     super.localName, {
     required TfArg<String> cacheNodeType,
-    required TfArg<String> duration,
-    required TfArg<String> offeringType,
-    required TfArg<String> productDescription,
+    required DataElasticacheReservedCacheNodeOfferingDuration duration,
+    required DataElasticacheReservedCacheNodeOfferingType offeringType,
+    required DataElasticacheReservedCacheNodeOfferingProductDescription
+    productDescription,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,

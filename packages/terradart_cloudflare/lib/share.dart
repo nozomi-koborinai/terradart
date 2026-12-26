@@ -15,7 +15,11 @@ export 'src/data/cloudflare_share.dart'
         DataShareFilterStatus,
         DataShareFilterTargetType,
         DataShareIncludeTagsFrom,
-        DataShareOrder;
+        DataShareLookup,
+        DataShareLookupFilter,
+        DataShareLookupShareId,
+        DataShareOrder,
+        DataShareResourceTypes;
 export 'src/data/cloudflare_share_recipient.dart'
     show DataCloudflareShareRecipient;
 export 'src/data/cloudflare_share_recipients.dart'
@@ -25,7 +29,10 @@ export 'src/data/cloudflare_share_resource.dart'
         DataCloudflareShareResource,
         DataShareResourceFilter,
         DataShareResourceFilterResourceType,
-        DataShareResourceFilterStatus;
+        DataShareResourceFilterStatus,
+        DataShareResourceLookup,
+        DataShareResourceLookupFilter,
+        DataShareResourceLookupShareResourceId;
 export 'src/data/cloudflare_share_resources.dart'
     show
         DataCloudflareShareResources,

@@ -9,6 +9,74 @@ import '../workers/cloudflare_workers_script.dart';
 /// Sensitive field paths for `cloudflare_workers_script`.
 const Set<String> _cloudflareWorkersScriptSensitive = <String>{};
 
+/// Exactly one of `script_name`, `filter` on `data.cloudflare_workers_script`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.scriptName(...)`.
+sealed class DataWorkersScriptLookup {
+  const DataWorkersScriptLookup();
+
+  /// Sets `script_name`.
+  const factory DataWorkersScriptLookup.scriptName(TfArg<String> scriptName) =
+      DataWorkersScriptLookupScriptName;
+
+  /// Sets `filter`.
+  const factory DataWorkersScriptLookup.filter(DataWorkersScriptFilter filter) =
+      DataWorkersScriptLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataWorkersScriptLookup.scriptName] choice: sets `script_name`.
+final class DataWorkersScriptLookupScriptName extends DataWorkersScriptLookup {
+  const DataWorkersScriptLookupScriptName(this.scriptName);
+
+  final TfArg<String> scriptName;
+
+  @internal
+  @override
+  String get blockKey => 'script_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'script_name': scriptName.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'script_name': scriptName};
+}
+
+/// The [DataWorkersScriptLookup.filter] choice: sets `filter`.
+final class DataWorkersScriptLookupFilter extends DataWorkersScriptLookup {
+  const DataWorkersScriptLookupFilter(this.filter);
+
+  final DataWorkersScriptFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_workers_script` (derived from provider schema).
 @immutable
@@ -34,18 +102,13 @@ final class DataCloudflareWorkersScript extends Data {
   DataCloudflareWorkersScript(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? scriptName,
-    DataWorkersScriptFilter? filter,
+    required DataWorkersScriptLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'script_name': ?scriptName,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_workers_script';

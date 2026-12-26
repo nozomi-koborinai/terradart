@@ -15,7 +15,12 @@ export 'src/data/appwrite_auth_user.dart' show DataAppwriteAuthUser;
 export 'src/data/appwrite_documentsdb.dart' show DataAppwriteDocumentsdb;
 export 'src/data/appwrite_documentsdb_specifications.dart'
     show DataAppwriteDocumentsdbSpecifications;
-export 'src/data/appwrite_domain.dart' show DataAppwriteDomain;
+export 'src/data/appwrite_domain.dart'
+    show
+        DataAppwriteDomain,
+        DataDomainLookup,
+        DataDomainLookupDomain,
+        DataDomainLookupId;
 export 'src/data/appwrite_escalation.dart' show DataAppwriteEscalation;
 export 'src/data/appwrite_function.dart' show DataAppwriteFunction;
 export 'src/data/appwrite_messaging_topic.dart' show DataAppwriteMessagingTopic;
@@ -47,7 +52,12 @@ export 'src/data/appwrite_postgresql_extensions.dart'
 export 'src/data/appwrite_postgresql_specifications.dart'
     show DataAppwritePostgresqlSpecifications;
 export 'src/data/appwrite_project.dart' show DataAppwriteProject;
-export 'src/data/appwrite_proxy_rule.dart' show DataAppwriteProxyRule;
+export 'src/data/appwrite_proxy_rule.dart'
+    show
+        DataAppwriteProxyRule,
+        DataProxyRuleLookup,
+        DataProxyRuleLookupDomain,
+        DataProxyRuleLookupId;
 export 'src/data/appwrite_site.dart' show DataAppwriteSite;
 export 'src/data/appwrite_storage_bucket.dart' show DataAppwriteStorageBucket;
 export 'src/data/appwrite_tablesdb.dart' show DataAppwriteTablesdb;

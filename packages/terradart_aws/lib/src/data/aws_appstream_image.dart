@@ -1,30 +1,132 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `aws_appstream_image`.
 const Set<String> _awsAppstreamImageSensitive = <String>{};
 
+/// Data Appstream Image enum for `type`.
+extension type const DataAppstreamImageType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataAppstreamImageType.variable(String name) : this._(TfArg.variable(name));
+  DataAppstreamImageType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataAppstreamImageType.arg(TfArg<String> arg) : this._(arg);
+
+  static const public = DataAppstreamImageType._(TfArgLiteral('PUBLIC'));
+  static const private = DataAppstreamImageType._(TfArgLiteral('PRIVATE'));
+  static const shared = DataAppstreamImageType._(TfArgLiteral('SHARED'));
+
+  static const List<DataAppstreamImageType> values = [public, private, shared];
+}
+
+/// At most one of `arn`, `name`, `name_regex` on `data.aws_appstream_image`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.arn(...)`.
+sealed class DataAppstreamImageLookup {
+  const DataAppstreamImageLookup();
+
+  /// Sets `arn`.
+  const factory DataAppstreamImageLookup.arn(TfArg<String> arn) =
+      DataAppstreamImageLookupArn;
+
+  /// Sets `name`.
+  const factory DataAppstreamImageLookup.name(TfArg<String> name) =
+      DataAppstreamImageLookupName;
+
+  /// Sets `name_regex`.
+  const factory DataAppstreamImageLookup.nameRegex(TfArg<String> nameRegex) =
+      DataAppstreamImageLookupNameRegex;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAppstreamImageLookup.arn] choice: sets `arn`.
+final class DataAppstreamImageLookupArn extends DataAppstreamImageLookup {
+  const DataAppstreamImageLookupArn(this.arn);
+
+  final TfArg<String> arn;
+
+  @internal
+  @override
+  String get blockKey => 'arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'arn': arn};
+}
+
+/// The [DataAppstreamImageLookup.name] choice: sets `name`.
+final class DataAppstreamImageLookupName extends DataAppstreamImageLookup {
+  const DataAppstreamImageLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataAppstreamImageLookup.nameRegex] choice: sets `name_regex`.
+final class DataAppstreamImageLookupNameRegex extends DataAppstreamImageLookup {
+  const DataAppstreamImageLookupNameRegex(this.nameRegex);
+
+  final TfArg<String> nameRegex;
+
+  @internal
+  @override
+  String get blockKey => 'name_regex';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name_regex': nameRegex.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name_regex': nameRegex};
+}
+
 /// Factory wrapper for `aws_appstream_image`.
 final class DataAwsAppstreamImage extends Data {
   DataAwsAppstreamImage(
     super.localName, {
-    TfArg<String>? arn,
+    DataAppstreamImageLookup? lookup,
     TfArg<bool>? mostRecent,
-    TfArg<String>? name,
-    TfArg<String>? nameRegex,
     TfArg<String>? region,
-    TfArg<String>? type,
+    DataAppstreamImageType? type,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'arn': ?arn,
+           ...?lookup?.argMap,
            'most_recent': ?mostRecent,
-           'name': ?name,
-           'name_regex': ?nameRegex,
            'region': ?region,
            'type': ?type,
          },
