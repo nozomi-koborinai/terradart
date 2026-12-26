@@ -1,4 +1,4 @@
-# Value-set validators the azurerm and flat plugin-framework hint extractors
+# Value-set validators the azurerm and plugin-framework hint extractors
 # cannot evaluate statically, and on appwrite and cloudflare the `switch` in
 # `Create` that tool/provider_hints_switch.dart cannot.
 # tool/extract_provider_hints.dart fails on an unresolved validator not

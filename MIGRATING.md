@@ -8162,7 +8162,7 @@ they name, or of the data source that reads it. To rewrite a call:
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: TfArg.variable('bucket_name'))` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .variable('bucket_name'))` |
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).id)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .arg(CloudflareR2Bucket('assets', ...).id))` |
 | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal([.literal('peer-1')]), zoneId: .literal('z'))` |
-| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` |
+| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .a, value: .literal('203.0.113.10'))` |
 | `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: .literal([.literal('email')]), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
@@ -8389,6 +8389,53 @@ attribute its `ref` emits, and the inputs that take it.
 - `AppwriteVectorsdbCollection`, `id`:
   `AppwriteVectorsdbDocument.collectionId`,
   `AppwriteVectorsdbIndex.collectionId`.
+
+### More Appwrite inputs with a fixed value set are enums
+
+**Breaking (`terradart_appwrite`).** 22 inputs across 13 resources now take a
+generated enum instead of a raw `String` (or `EnumList` instead of
+`TfArg<List<String>>` on `AppwriteProjectEnvironment.resources`), after the
+provider-hint extractor was taught to read non-literal `stringvalidator.OneOf`
+value sets and stop computed type names from overwriting literal ones.
+
+Pass a member with a dot shorthand (`.site`, `.a`, `.deny`). A value the enum
+does not list goes through `.arg(.literal(...))`. Single values still take
+`.variable(...)` and `.expression(...)`. For `AppwriteProjectEnvironment.resources`,
+wrap enum members in `.literal([...])`; whole-list `.variable(...)` and
+`.expression(...)` compile unchanged. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .literal('site'))` | `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .site)` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal(['user', 'database']))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal([.user, .database]))` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` |
+| `AppwriteWafRule('block', name: .literal('block'), type: .literal('deny'))` | `AppwriteWafRule('block', name: .literal('block'), type: .deny)` |
+| `AppwriteProjectOauthProvider('gh', providerId: .literal('github'))` | `AppwriteProjectOauthProvider('gh', providerId: .github)` |
+
+The inputs and their enum types:
+
+- `AppwriteAnalyticsProperty.type` → `AnalyticsPropertyType`
+- `AppwriteApp.type` → `AppType`
+- `AppwriteAuthUserTarget.providerType` → `AuthUserTargetProviderType`
+- `AppwriteDomainRecord.type` → `DomainRecordType`
+- `AppwriteMonitor.method` → `MonitorMethod`
+- `AppwriteMonitor.record` → `MonitorRecord`
+- `AppwriteMonitor.severity` → `MonitorSeverity`
+- `AppwriteMonitor.tlsMode` → `MonitorTlsMode`
+- `AppwriteMonitor.type` → `MonitorType`
+- `AppwriteProjectEmailTemplate.locale` → `ProjectEmailTemplateLocale`
+- `AppwriteProjectEmailTemplate.type` → `ProjectEmailTemplateType`
+- `AppwriteProjectEnvironment.resources` → `EnumList<ProjectEnvironmentResources>`
+- `AppwriteProjectLdap.encryption` → `ProjectLdapEncryption`
+- `AppwriteProjectOauthProvider.providerId` → `ProjectOauthProviderName`
+- `AppwriteProjectPlatform.type` → `ProjectPlatformType`
+- `AppwriteProjectSmtp.secure` → `ProjectSmtpSecure`
+- `AppwriteProxyRule.redirectResourceType` → `ProxyRuleRedirectResourceType`
+- `AppwriteProxyRule.type` → `ProxyRuleType`
+- `AppwriteWafRule.challengeType` → `WafRuleChallengeType`
+- `AppwriteWafRule.resourceType` → `WafRuleResourceType`
+- `AppwriteWafRule.strategy` → `WafRuleStrategy`
+- `AppwriteWafRule.type` → `WafRuleAction`
 
 ### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
 
