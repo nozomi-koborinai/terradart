@@ -11,6 +11,7 @@ import '../ec2/aws_egress_only_internet_gateway.dart'
 import '../ec2/aws_nat_gateway.dart' show AwsNatGateway;
 import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 import '../ec2/aws_vpc_peering_connection.dart' show AwsVpcPeeringConnection;
+import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
 
 /// Sensitive field paths for `aws_route`.
 const Set<String> _awsRouteSensitive = <String>{};
@@ -264,7 +265,7 @@ final class AwsRoute extends Resource {
     TfArg<String>? localGatewayId,
     RefTo<AwsNatGateway>? natGatewayId,
     TfArg<String>? networkInterfaceId,
-    TfArg<String>? odbNetworkArn,
+    RefTo<AwsOdbNetwork>? odbNetworkArn,
     TfArg<String>? region,
     required TfArg<String> routeTableId,
     RefTo<AwsEc2TransitGateway>? transitGatewayId,
@@ -284,7 +285,7 @@ final class AwsRoute extends Resource {
            'local_gateway_id': ?localGatewayId,
            'nat_gateway_id': ?natGatewayId?.encodeAs('id'),
            'network_interface_id': ?networkInterfaceId,
-           'odb_network_arn': ?odbNetworkArn,
+           'odb_network_arn': ?odbNetworkArn?.encodeAs('arn'),
            'region': ?region,
            'route_table_id': routeTableId,
            'transit_gateway_id': ?transitGatewayId?.encodeAs('id'),

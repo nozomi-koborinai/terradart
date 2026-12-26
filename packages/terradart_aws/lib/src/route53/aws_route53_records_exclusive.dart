@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../elb/aws_elb.dart' show AwsElb;
 import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
+import '../route53/aws_route53_traffic_policy_instance.dart'
+    show AwsRoute53TrafficPolicyInstance;
 import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
 
 /// Sensitive field paths for `aws_route53_records_exclusive`.
@@ -44,7 +46,7 @@ final class Route53RecordsExclusiveResourceRecordSet {
 
   final TfArg<String>? setIdentifier;
 
-  final TfArg<String>? trafficPolicyInstanceId;
+  final RefTo<AwsRoute53TrafficPolicyInstance>? trafficPolicyInstanceId;
 
   final TfArg<num>? ttl;
 
@@ -70,7 +72,9 @@ final class Route53RecordsExclusiveResourceRecordSet {
     'name': name.toTfJson(),
     'region': ?region?.toTfJson(),
     'set_identifier': ?setIdentifier?.toTfJson(),
-    'traffic_policy_instance_id': ?trafficPolicyInstanceId?.toTfJson(),
+    'traffic_policy_instance_id': ?trafficPolicyInstanceId
+        ?.encodeAs('id')
+        .toTfJson(),
     'ttl': ?ttl?.toTfJson(),
     'type': ?type?.toTfJson(),
     'weight': ?weight?.toTfJson(),

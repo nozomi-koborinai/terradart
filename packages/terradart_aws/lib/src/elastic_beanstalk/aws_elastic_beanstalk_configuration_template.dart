@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../elastic_beanstalk/aws_elastic_beanstalk_application.dart'
     show AwsElasticBeanstalkApplication;
+import '../elastic_beanstalk/aws_elastic_beanstalk_environment.dart'
+    show AwsElasticBeanstalkEnvironment;
 
 /// Sensitive field paths for `aws_elastic_beanstalk_configuration_template`.
 const Set<String> _awsElasticBeanstalkConfigurationTemplateSensitive =
@@ -44,7 +46,7 @@ final class AwsElasticBeanstalkConfigurationTemplate extends Resource {
     super.localName, {
     required RefTo<AwsElasticBeanstalkApplication> application,
     TfArg<String>? description,
-    TfArg<String>? environmentId,
+    RefTo<AwsElasticBeanstalkEnvironment>? environmentId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<String>? solutionStackName,
@@ -58,7 +60,7 @@ final class AwsElasticBeanstalkConfigurationTemplate extends Resource {
          argMap: {
            'application': application.encodeAs('name'),
            'description': ?description,
-           'environment_id': ?environmentId,
+           'environment_id': ?environmentId?.encodeAs('id'),
            'name': name,
            'region': ?region,
            'solution_stack_name': ?solutionStackName,

@@ -7,6 +7,8 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_human_task_ui.dart'
+    show AwsSagemakerHumanTaskUi;
 import '../sagemaker/aws_sagemaker_workteam.dart' show AwsSagemakerWorkteam;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -144,13 +146,13 @@ final class SagemakerLabelingJobUiConfig {
     this.uiTemplateS3Uri,
   });
 
-  final TfArg<String>? humanTaskUiArn;
+  final RefTo<AwsSagemakerHumanTaskUi>? humanTaskUiArn;
 
   final TfArg<String>? uiTemplateS3Uri;
 
   @internal
   Map<String, Object?> encode() => {
-    'human_task_ui_arn': ?humanTaskUiArn?.toTfJson(),
+    'human_task_ui_arn': ?humanTaskUiArn?.encodeAs('arn').toTfJson(),
     'ui_template_s3_uri': ?uiTemplateS3Uri?.toTfJson(),
   };
 }

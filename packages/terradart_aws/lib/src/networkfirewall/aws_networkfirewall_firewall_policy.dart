@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../networkfirewall/aws_networkfirewall_rule_group.dart'
     show AwsNetworkfirewallRuleGroup;
+import '../networkfirewall/aws_networkfirewall_tls_inspection_configuration.dart'
+    show AwsNetworkfirewallTlsInspectionConfiguration;
 import '../route53/aws_route53_resolver_firewall_rule_group.dart'
     show AwsRoute53ResolverFirewallRuleGroup;
 
@@ -80,7 +82,8 @@ final class NetworkfirewallFirewallPolicy {
 
   final TfArg<List<String>> statelessFragmentDefaultActions;
 
-  final TfArg<String>? tlsInspectionConfigurationArn;
+  final RefTo<AwsNetworkfirewallTlsInspectionConfiguration>?
+  tlsInspectionConfigurationArn;
 
   final NetworkfirewallFirewallPolicyVariables? policyVariables;
 
@@ -107,7 +110,8 @@ final class NetworkfirewallFirewallPolicy {
     'stateless_fragment_default_actions': statelessFragmentDefaultActions
         .toTfJson(),
     'tls_inspection_configuration_arn': ?tlsInspectionConfigurationArn
-        ?.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
     'policy_variables': ?policyVariables?.encode(),
     'route53_resolved_ip_validation': ?route53ResolvedIpValidation?.encode(),
     'stateful_engine_options': ?statefulEngineOptions?.encode(),

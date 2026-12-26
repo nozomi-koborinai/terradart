@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_openzfs_snapshot.dart' show AwsFsxOpenzfsSnapshot;
+
 /// Sensitive field paths for `aws_fsx_openzfs_volume`.
 const Set<String> _awsFsxOpenzfsVolumeSensitive = <String>{};
 
@@ -110,12 +112,12 @@ final class FsxOpenzfsVolumeOriginSnapshot {
 
   final FsxOpenzfsVolumeCopyStrategy copyStrategy;
 
-  final TfArg<String> snapshotArn;
+  final RefTo<AwsFsxOpenzfsSnapshot> snapshotArn;
 
   @internal
   Map<String, Object?> encode() => {
     'copy_strategy': copyStrategy.toTfJson(),
-    'snapshot_arn': snapshotArn.toTfJson(),
+    'snapshot_arn': snapshotArn.encodeAs('arn').toTfJson(),
   };
 }
 

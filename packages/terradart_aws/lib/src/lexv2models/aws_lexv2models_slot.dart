@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../lexv2models/aws_lexv2models_bot.dart' show AwsLexv2modelsBot;
 import '../lexv2models/aws_lexv2models_bot_locale.dart'
     show AwsLexv2modelsBotLocale;
+import '../lexv2models/aws_lexv2models_intent.dart' show AwsLexv2modelsIntent;
 import '../lexv2models/aws_lexv2models_slot_type.dart'
     show AwsLexv2modelsSlotType;
 
@@ -709,11 +710,11 @@ final class AwsLexv2modelsSlot extends Resource {
     required RefTo<AwsLexv2modelsBot> botId,
     required TfArg<String> botVersion,
     TfArg<String>? description,
-    required TfArg<String> intentId,
+    required RefTo<AwsLexv2modelsIntent> intentId,
     required RefTo<AwsLexv2modelsBotLocale> localeId,
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<String>? slotTypeId,
+    RefTo<AwsLexv2modelsSlotType>? slotTypeId,
     List<Lexv2modelsSlotMultipleValuesSetting>? multipleValuesSetting,
     List<Lexv2modelsSlotObfuscationSetting>? obfuscationSetting,
     Lexv2modelsSlotSubSlotSetting? subSlotSetting,
@@ -728,11 +729,11 @@ final class AwsLexv2modelsSlot extends Resource {
            'bot_id': botId.encodeAs('id'),
            'bot_version': botVersion,
            'description': ?description,
-           'intent_id': intentId,
+           'intent_id': intentId.encodeAs('intent_id'),
            'locale_id': localeId.encodeAs('locale_id'),
            'name': name,
            'region': ?region,
-           'slot_type_id': ?slotTypeId,
+           'slot_type_id': ?slotTypeId?.encodeAs('slot_type_id'),
            if (multipleValuesSetting != null)
              'multiple_values_setting': TfArg.literal([
                for (final e in multipleValuesSetting) e.encode(),

@@ -41,6 +41,12 @@ ReportInputs _baseInputs({
         : null,
     schemaDiff:
         schemaDiff ?? {'added_resources': added, 'removed_resources': removed},
+    references: const {
+      'typed': <String, String>{},
+      'paramOrder': <String>[],
+      'awaitingReview': <String, String>{},
+      'maybe': <String, String>{},
+    },
     lane: lane,
   );
 }

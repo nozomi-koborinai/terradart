@@ -3,8 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_browser.dart'
+    show AwsBedrockagentcoreBrowser;
+import '../bedrockagentcore/aws_bedrockagentcore_code_interpreter.dart'
+    show AwsBedrockagentcoreCodeInterpreter;
+import '../bedrockagentcore/aws_bedrockagentcore_gateway.dart'
+    show AwsBedrockagentcoreGateway;
 import '../bedrockagentcore/aws_bedrockagentcore_memory.dart'
     show AwsBedrockagentcoreMemory;
+import '../bedrockagentcore/aws_bedrockagentcore_workload_identity.dart'
+    show AwsBedrockagentcoreWorkloadIdentity;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../efs/aws_efs_access_point.dart' show AwsEfsAccessPoint;
@@ -101,13 +109,14 @@ final class BedrockagentcoreHarnessAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<String>>? workloadIdentities;
+  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
+  workloadIdentities;
 
   final List<BedrockagentcoreHarnessHostingEnvironment>? hostingEnvironment;
 
   @internal
   Map<String, Object?> encode() => {
-    'workload_identities': ?workloadIdentities?.toTfJson(),
+    'workload_identities': ?workloadIdentities?.encodeAs('name').toTfJson(),
     if (hostingEnvironment != null)
       'hosting_environment': [for (final e in hostingEnvironment!) e.encode()],
   };
@@ -1175,10 +1184,12 @@ final class BedrockagentcoreHarnessConfig {
 final class BedrockagentcoreHarnessAgentcoreBrowser {
   const BedrockagentcoreHarnessAgentcoreBrowser({this.browserArn});
 
-  final TfArg<String>? browserArn;
+  final RefTo<AwsBedrockagentcoreBrowser>? browserArn;
 
   @internal
-  Map<String, Object?> encode() => {'browser_arn': ?browserArn?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'browser_arn': ?browserArn?.encodeAs('browser_arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `tool.config.agentcore_code_interpreter` block of
@@ -1189,11 +1200,13 @@ final class BedrockagentcoreHarnessAgentcoreCodeInterpreter {
     this.codeInterpreterArn,
   });
 
-  final TfArg<String>? codeInterpreterArn;
+  final RefTo<AwsBedrockagentcoreCodeInterpreter>? codeInterpreterArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'code_interpreter_arn': ?codeInterpreterArn?.toTfJson(),
+    'code_interpreter_arn': ?codeInterpreterArn
+        ?.encodeAs('code_interpreter_arn')
+        .toTfJson(),
   };
 }
 
@@ -1206,13 +1219,13 @@ final class BedrockagentcoreHarnessAgentcoreGateway {
     this.outboundAuth,
   });
 
-  final TfArg<String> gatewayArn;
+  final RefTo<AwsBedrockagentcoreGateway> gatewayArn;
 
   final BedrockagentcoreHarnessOutboundAuth? outboundAuth;
 
   @internal
   Map<String, Object?> encode() => {
-    'gateway_arn': gatewayArn.toTfJson(),
+    'gateway_arn': gatewayArn.encodeAs('gateway_arn').toTfJson(),
     if (outboundAuth != null) 'outbound_auth': [outboundAuth!.encode()],
   };
 }

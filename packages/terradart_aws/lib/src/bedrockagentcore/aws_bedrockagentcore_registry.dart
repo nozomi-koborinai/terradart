@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_workload_identity.dart'
+    show AwsBedrockagentcoreWorkloadIdentity;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
@@ -112,13 +114,14 @@ final class BedrockagentcoreRegistryAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<String>>? workloadIdentities;
+  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
+  workloadIdentities;
 
   final List<BedrockagentcoreRegistryHostingEnvironment>? hostingEnvironment;
 
   @internal
   Map<String, Object?> encode() => {
-    'workload_identities': ?workloadIdentities?.toTfJson(),
+    'workload_identities': ?workloadIdentities?.encodeAs('name').toTfJson(),
     if (hostingEnvironment != null)
       'hosting_environment': [for (final e in hostingEnvironment!) e.encode()],
   };

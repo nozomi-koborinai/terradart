@@ -14,13 +14,13 @@ const Set<String> _awsDsqlClusterSensitive = <String>{};
 final class DsqlClusterMultiRegionProperties {
   const DsqlClusterMultiRegionProperties({this.clusters, this.witnessRegion});
 
-  final TfArg<List<String>>? clusters;
+  final TfArg<List<RefTo<AwsDsqlCluster>>>? clusters;
 
   final TfArg<String>? witnessRegion;
 
   @internal
   Map<String, Object?> encode() => {
-    'clusters': ?clusters?.toTfJson(),
+    'clusters': ?clusters?.encodeAs('arn').toTfJson(),
     'witness_region': ?witnessRegion?.toTfJson(),
   };
 }

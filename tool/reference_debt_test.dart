@@ -4,7 +4,7 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:test/test.dart';
 
 import 'reference_debt.dart';
-import 'wrap_lanes.dart' show referenceDebtLanes;
+import 'wrap_lanes.dart' show parseWrapLanes;
 
 const _catalog = {
   'google_compute_instance',
@@ -30,6 +30,7 @@ void main() {
     expect(named('resource_policy_id'), 'google_compute_resource_policy');
     expect(named('addresses'), 'google_compute_address');
     expect(named('kms_crypto_key'), 'google_kms_crypto_key');
+    expect(named('address_ref'), 'google_compute_address');
     expect(named('description'), isNull);
     expect(
       namedFactory('aws_sagemaker_domain', 'image_arn', _catalog),
@@ -111,11 +112,19 @@ void main() {
   test('every untyped input named after a factory has a reason', () {
     final debt = parseReferenceDebt(File(referenceDebtPath).readAsStringSync());
     final providers = File('tool/providers.yaml').readAsStringSync();
-    expect(debt.keys, referenceDebtLanes.keys);
-    for (final lane in referenceDebtLanes.keys) {
+    final untyped = untypedReferencesByLane(providers);
+    expect(
+      untyped.keys,
+      [for (final lane in parseWrapLanes(providers)) lane.name],
+      reason:
+          'give the lane `references: typed` in tool/providers.yaml; without '
+          'it nobody hears of a new input that names a resource',
+    );
+    expect(untyped.keys, containsAll(debt.keys));
+    for (final MapEntry(key: lane, value: inputs) in untyped.entries) {
       final (debt: _, :missing, :stale) = syncReferenceDebt(
-        debt[lane]!,
-        laneUntypedReferences(providers, lane),
+        debt[lane] ?? const {},
+        inputs,
       );
       expect(
         missing,

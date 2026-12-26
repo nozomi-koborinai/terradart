@@ -101,7 +101,7 @@ final class BedrockdataautomationProjectFallbackBlueprint {
     this.blueprintVersion,
   });
 
-  final TfArg<String> blueprintArn;
+  final RefTo<AwsBedrockdataautomationBlueprint> blueprintArn;
 
   final TfArg<String>? blueprintStage;
 
@@ -109,7 +109,7 @@ final class BedrockdataautomationProjectFallbackBlueprint {
 
   @internal
   Map<String, Object?> encode() => {
-    'blueprint_arn': blueprintArn.toTfJson(),
+    'blueprint_arn': blueprintArn.encodeAs('arn').toTfJson(),
     'blueprint_stage': ?blueprintStage?.toTfJson(),
     'blueprint_version': ?blueprintVersion?.toTfJson(),
   };

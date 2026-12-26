@@ -2853,9 +2853,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'listener_arn',
           dartName: 'listenerArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsAlbListener',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -8182,9 +8183,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'client_certificate_id',
           dartName: 'clientCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsApiGatewayClientCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'deployment_id',
@@ -8204,9 +8206,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'documentation_version',
           dartName: 'documentationVersion',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsApiGatewayDocumentationVersion',
+          attribute: 'version',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -13168,9 +13171,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mesh_name',
           dartName: 'meshName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsAppmeshMesh',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mesh_owner',
@@ -13333,9 +13337,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mesh_name',
           dartName: 'meshName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsAppmeshMesh',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mesh_owner',
@@ -13678,9 +13683,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mesh_name',
           dartName: 'meshName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsAppmeshMesh',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mesh_owner',
@@ -18471,9 +18477,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'placement_group',
           dartName: 'placementGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsPlacementGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'protect_from_scale_in',
@@ -22016,9 +22023,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'guardrail_version',
           dartName: 'guardrailVersion',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsBedrockGuardrailVersion',
+          attribute: 'version',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -26889,9 +26897,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'billing_view_arn',
           dartName: 'billingViewArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsBillingView',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'budget_type',
@@ -30706,9 +30715,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'anycast_ip_list_id',
           dartName: 'anycastIpListId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontAnycastIpList',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -30907,9 +30917,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'anycast_ip_list_id',
           dartName: 'anycastIpListId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontAnycastIpList',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'comment',
@@ -31277,9 +31288,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connection_group_id',
           dartName: 'connectionGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontConnectionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'distribution_id',
@@ -34751,9 +34763,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'event_bus_name',
           dartName: 'eventBusName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudwatchEventBus',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'event_pattern',
@@ -34973,9 +34986,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rule',
           dartName: 'rule',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCloudwatchEventRule',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'target_id',
@@ -36953,9 +36967,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_group_names',
           dartName: 'logGroupNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsCloudwatchLogGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -39117,9 +39133,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'project_name',
           dartName: 'projectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCodecatalystProject',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -39217,9 +39234,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'project_name',
           dartName: 'projectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCodecatalystProject',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -39389,9 +39407,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'project_name',
           dartName: 'projectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCodecatalystProject',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -39776,9 +39795,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'repository_name',
           dartName: 'repositoryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCodecommitRepository',
+          attribute: 'repository_name',
         ),
         MigrateSlot(
           tfName: 'trigger',
@@ -52265,9 +52285,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'glossary_terms',
           dartName: 'glossaryTerms',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsDatazoneGlossaryTerm',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -52479,9 +52501,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parameter_group_name',
           dartName: 'parameterGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDaxParameterGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -52509,9 +52532,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'subnet_group_name',
           dartName: 'subnetGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDaxSubnetGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -53248,9 +53272,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'db_subnet_group_name',
           dartName: 'dbSubnetGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDbSubnetGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dedicated_log_volume',
@@ -55563,9 +55588,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'option_group_name',
           dartName: 'optionGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDbOptionGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'presigned_url',
@@ -60449,9 +60475,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'replication_subnet_group_id',
           dartName: 'replicationSubnetGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsReplicationSubnetGroup',
+          attribute: 'replication_subnet_group_id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -61183,9 +61210,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'compression_type',
@@ -69342,9 +69370,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'placement_group_arn',
           dartName: 'placementGroupArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsPlacementGroup',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -70111,9 +70140,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'local_gateway_route_table_id',
           dartName: 'localGatewayRouteTableId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsEc2LocalGatewayRouteTable',
+          attribute: 'local_gateway_route_table_id',
         ),
         MigrateSlot(
           tfName: 'pool_id',
@@ -79058,9 +79088,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iam_role',
           dartName: 'iamRole',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsIamRole',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'launch_type',
@@ -83914,9 +83945,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'environment_id',
           dartName: 'environmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsElasticBeanstalkEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -84360,9 +84392,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parameter_group_name',
           dartName: 'parameterGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsElasticacheParameterGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'port',
@@ -85120,9 +85153,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'global_replication_group_id',
           dartName: 'globalReplicationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsElasticacheGlobalReplicationGroup',
+          attribute: 'global_replication_group_id',
         ),
         MigrateSlot(
           tfName: 'ip_discovery',
@@ -92890,9 +92924,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_id',
           dartName: 'backupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsFsxBackup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'copy_tags_to_backups',
@@ -97186,9 +97221,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'security_configuration',
           dartName: 'securityConfiguration',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsGlueSecurityConfiguration',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -106381,9 +106417,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ami',
           dartName: 'ami',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsAmi',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'associate_public_ip_address',
@@ -109297,9 +109334,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recording_configuration_arn',
           dartName: 'recordingConfigurationArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsIvsRecordingConfiguration',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -112961,9 +112999,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'custom_key_store_id',
           dartName: 'customKeyStoreId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsKmsCustomKeyStore',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'customer_master_key_spec',
@@ -122713,9 +122752,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'intent_id',
           dartName: 'intentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsLexv2modelsIntent',
+          attribute: 'intent_id',
         ),
         MigrateSlot(
           tfName: 'locale_id',
@@ -122742,9 +122782,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'slot_type_id',
           dartName: 'slotTypeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsLexv2modelsSlotType',
+          attribute: 'slot_type_id',
         ),
         MigrateSlot(
           tfName: 'multiple_values_setting',
@@ -122952,9 +122993,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'license_configuration_arn',
           dartName: 'licenseConfigurationArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsLicensemanagerLicenseConfiguration',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -124211,9 +124253,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_name',
           dartName: 'certificateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsLightsailCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'ip_address_type',
@@ -124393,9 +124436,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsLightsailDomain',
+          attribute: 'domain_name',
         ),
         MigrateSlot(
           tfName: 'is_alias',
@@ -129007,9 +129051,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parameter_group_name',
           dartName: 'parameterGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsMemorydbParameterGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'port',
@@ -133902,9 +133947,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'neptune_subnet_group_name',
           dartName: 'neptuneSubnetGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNeptuneSubnetGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'port',
@@ -137820,9 +137866,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'device_id',
           dartName: 'deviceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNetworkmanagerDevice',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'global_network_id',
@@ -138179,9 +138226,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'link_id',
           dartName: 'linkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNetworkmanagerLink',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138419,9 +138467,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'site_id',
           dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNetworkmanagerSite',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -138891,9 +138940,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'site_id',
           dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNetworkmanagerSite',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -139258,9 +139308,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'link_id',
           dartName: 'linkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNetworkmanagerLink',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'transit_gateway_connect_peer_arn',
@@ -144735,9 +144786,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cloud_exadata_infrastructure_id',
           dartName: 'cloudExadataInfrastructureId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsOdbCloudExadataInfrastructure',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -145376,16 +145428,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'odb_network_arn',
           dartName: 'odbNetworkArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsOdbNetwork',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'odb_network_id',
           dartName: 'odbNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsOdbNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'peer_network_cidrs',
@@ -150666,9 +150720,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_set_name',
           dartName: 'configurationSetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsPinpointsmsvoicev2ConfigurationSet',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -153532,9 +153587,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'theme_arn',
           dartName: 'themeArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightTheme',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'definition',
@@ -153818,9 +153874,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'theme_arn',
           dartName: 'themeArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightTheme',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'version_description',
@@ -154741,9 +154798,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace',
           dartName: 'namespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightNamespace',
+          attribute: 'namespace',
         ),
         MigrateSlot(
           tfName: 'policy_arn',
@@ -155163,9 +155221,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace',
           dartName: 'namespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightNamespace',
+          attribute: 'namespace',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -155225,9 +155284,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace',
           dartName: 'namespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightNamespace',
+          attribute: 'namespace',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -155890,9 +155950,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace',
           dartName: 'namespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightNamespace',
+          attribute: 'namespace',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -156249,9 +156310,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'permission_arns',
           dartName: 'permissionArns',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsRamPermission',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -156860,9 +156923,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'db_subnet_group_name',
           dartName: 'dbSubnetGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDbSubnetGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'db_system_id',
@@ -163161,9 +163225,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_copy_grant_name',
           dartName: 'snapshotCopyGrantName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRedshiftSnapshotCopyGrant',
+          attribute: 'snapshot_copy_grant_name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -166469,9 +166534,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'odb_network_arn',
           dartName: 'odbNetworkArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsOdbNetwork',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -166691,9 +166757,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'odb_network_arn',
           dartName: 'odbNetworkArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsOdbNetwork',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -177400,9 +177467,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace',
           dartName: 'namespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsS3tablesNamespace',
+          attribute: 'namespace',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -177730,9 +177798,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vector_bucket_arn',
           dartName: 'vectorBucketArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsS3vectorsVectorBucket',
+          attribute: 'vector_bucket_arn',
         ),
       ],
       getters: <MigrateGetter>[
@@ -179496,9 +179565,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'image_name',
           dartName: 'imageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsSagemakerImage',
+          attribute: 'image_name',
         ),
         MigrateSlot(
           tfName: 'job_type',
@@ -182537,9 +182607,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'registry_name',
           dartName: 'registryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsSchemasRegistry',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -186656,9 +186727,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'product_id',
           dartName: 'productId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsServicecatalogProduct',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -194141,9 +194213,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iam_role',
           dartName: 'iamRole',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsIamRole',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -214682,9 +214755,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'organization_id',
           dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsWorkmailOrganization',
+          attribute: 'organization_id',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -214724,9 +214798,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'organization_id',
           dartName: 'organizationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsWorkmailOrganization',
+          attribute: 'organization_id',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -216885,9 +216960,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'browser_settings_arn',
           dartName: 'browserSettingsArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsWorkspaceswebBrowserSettings',
+          attribute: 'browser_settings_arn',
         ),
         MigrateSlot(
           tfName: 'customer_managed_key',
@@ -219189,9 +219265,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_group_arn',
           dartName: 'targetGroupArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsAlbTargetGroup',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -224373,9 +224450,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connector_profile_name',
           dartName: 'connectorProfileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsAppflowConnectorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'connector_type',
@@ -225147,9 +225225,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connector_profile_name',
           dartName: 'connectorProfileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsAppflowConnectorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'connector_type',
@@ -227398,9 +227477,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_name',
           dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsServiceDiscoveryService',
+          attribute: 'name',
         ),
       ],
     ),
@@ -228360,9 +228440,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_service_name',
           dartName: 'virtualServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsAppmeshVirtualService',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'client_policy',
@@ -234411,10 +234492,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'cloudformation_stack_arn',
               dartName: 'cloudformationStackArn',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AwsCloudformationStack',
+              attribute: 'id',
             ),
           ],
           shorthand: 'cloudformationStackArn',
@@ -235075,9 +235157,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'framework_arns',
           dartName: 'frameworkArns',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsBackupFramework',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'number_of_frameworks',
@@ -239287,9 +239371,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'agent_alias_arn',
           dartName: 'agentAliasArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsBedrockagentAgentAlias',
+          attribute: 'agent_alias_arn',
         ),
       ],
     ),
@@ -239721,9 +239806,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'knowledge_base_id',
           dartName: 'knowledgeBaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsBedrockagentKnowledgeBase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'model_id',
@@ -240662,9 +240748,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kendra_index_arn',
           dartName: 'kendraIndexArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsKendraIndex',
+          attribute: 'arn',
         ),
       ],
     ),
@@ -242139,9 +242226,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workload_identities',
           dartName: 'workloadIdentities',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsBedrockagentcoreWorkloadIdentity',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'hosting_environment',
@@ -243255,9 +243344,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workload_identities',
           dartName: 'workloadIdentities',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsBedrockagentcoreWorkloadIdentity',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'hosting_environment',
@@ -245398,9 +245489,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'browser_arn',
           dartName: 'browserArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsBedrockagentcoreBrowser',
+          attribute: 'browser_arn',
         ),
       ],
     ),
@@ -245410,9 +245502,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'code_interpreter_arn',
           dartName: 'codeInterpreterArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsBedrockagentcoreCodeInterpreter',
+          attribute: 'code_interpreter_arn',
         ),
       ],
     ),
@@ -245422,9 +245515,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gateway_arn',
           dartName: 'gatewayArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsBedrockagentcoreGateway',
+          attribute: 'gateway_arn',
         ),
         MigrateSlot(
           tfName: 'outbound_auth',
@@ -245506,9 +245600,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workload_identities',
           dartName: 'workloadIdentities',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsBedrockagentcoreWorkloadIdentity',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'hosting_environment',
@@ -248134,9 +248230,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'evaluator_id',
           dartName: 'evaluatorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsBedrockagentcoreEvaluator',
+          attribute: 'evaluator_id',
         ),
       ],
     ),
@@ -248278,9 +248375,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workload_identities',
           dartName: 'workloadIdentities',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsBedrockagentcoreWorkloadIdentity',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'hosting_environment',
@@ -248852,9 +248951,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'blueprint_arn',
           dartName: 'blueprintArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsBedrockdataautomationBlueprint',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'blueprint_stage',
@@ -252229,9 +252329,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'table_name',
           dartName: 'tableName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsGlueCatalogTable',
+          attribute: 'name',
         ),
       ],
     ),
@@ -253994,9 +254095,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'origin_access_identity',
           dartName: 'originAccessIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontOriginAccessIdentity',
+          attribute: 'cloudfront_access_identity_path',
         ),
       ],
     ),
@@ -254526,9 +254628,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'origin_request_policy_id',
           dartName: 'originRequestPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontOriginRequestPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'path_pattern',
@@ -254540,16 +254643,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'realtime_log_config_arn',
           dartName: 'realtimeLogConfigArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontRealtimeLogConfig',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'response_headers_policy_id',
           dartName: 'responseHeadersPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontResponseHeadersPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_origin_id',
@@ -254744,23 +254849,26 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'origin_request_policy_id',
           dartName: 'originRequestPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontOriginRequestPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'realtime_log_config_arn',
           dartName: 'realtimeLogConfigArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontRealtimeLogConfig',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'response_headers_policy_id',
           dartName: 'responseHeadersPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontResponseHeadersPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_origin_id',
@@ -255215,9 +255323,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vpc_origin_id',
           dartName: 'vpcOriginId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsCloudfrontVpcOrigin',
+          attribute: 'id',
         ),
       ],
     ),
@@ -265148,16 +265257,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_flow_id',
           dartName: 'contactFlowId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsConnectContactFlow',
+          attribute: 'contact_flow_id',
         ),
         MigrateSlot(
           tfName: 'queue_id',
           dartName: 'queueId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsConnectQueue',
+          attribute: 'queue_id',
         ),
       ],
     ),
@@ -265167,16 +265278,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_flow_id',
           dartName: 'contactFlowId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsConnectContactFlow',
+          attribute: 'contact_flow_id',
         ),
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsConnectUser',
+          attribute: 'user_id',
         ),
       ],
     ),
@@ -267921,9 +268034,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'capacity_provider',
           dartName: 'capacityProvider',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsEcsCapacityProvider',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'weight',
@@ -270525,9 +270639,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_check',
           dartName: 'healthCheck',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53HealthCheck',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'latitude',
@@ -270572,9 +270687,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_check',
           dartName: 'healthCheck',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53HealthCheck',
+          attribute: 'id',
         ),
       ],
     ),
@@ -270612,9 +270728,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_check',
           dartName: 'healthCheck',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53HealthCheck',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_default',
@@ -270659,9 +270776,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_check',
           dartName: 'healthCheck',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53HealthCheck',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'rule_reference',
@@ -270692,9 +270810,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_check',
           dartName: 'healthCheck',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53HealthCheck',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -270803,9 +270922,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_check',
           dartName: 'healthCheck',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53HealthCheck',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'rule_reference',
@@ -274781,9 +274901,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -274821,9 +274942,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -274889,9 +275011,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -274943,9 +275066,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'port',
@@ -274990,9 +275114,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -275065,9 +275190,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -275105,9 +275231,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'port',
@@ -275159,9 +275286,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -275241,9 +275369,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -275428,9 +275557,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_arn',
           dartName: 'certificateArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsDmsCertificate',
+          attribute: 'certificate_arn',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -276942,9 +277072,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'clusters',
           dartName: 'clusters',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsDsqlCluster',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'witness_region',
@@ -276995,10 +277127,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dx_gateway_id',
           dartName: 'dxGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AwsDxGateway',
+          attribute: 'id',
         ),
       ],
       shorthand: 'dxGatewayId',
@@ -278005,9 +278138,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'transit_gateway_id',
           dartName: 'transitGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsEc2TransitGateway',
+          attribute: 'id',
         ),
       ],
     ),
@@ -278356,9 +278490,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'launch_template_name',
           dartName: 'launchTemplateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsLaunchTemplate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'version',
@@ -289396,9 +289531,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_arn',
           dartName: 'snapshotArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsFsxOpenzfsSnapshot',
+          attribute: 'arn',
         ),
       ],
     ),
@@ -290544,9 +290680,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connection_name',
           dartName: 'connectionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsGlueConnection',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'identifier',
@@ -292099,9 +292236,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connection_name',
           dartName: 'connectionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsGlueConnection',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -292733,9 +292871,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connection_name',
           dartName: 'connectionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsGlueConnection',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_name',
@@ -299792,9 +299931,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_source_ids',
           dartName: 'dataSourceIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsKendraDataSource',
+          attribute: 'data_source_id',
         ),
         MigrateSlot(
           tfName: 'direct_put_content',
@@ -307891,10 +308032,12 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'security_group_names',
           dartName: 'securityGroupNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
+          repeated: true,
           positional: true,
-          dartType: 'List<String>',
+          dartType: 'AwsSecurityGroup',
+          attribute: 'name',
         ),
       ],
       shorthand: 'securityGroupNames',
@@ -308319,9 +308462,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_group_arn',
           dartName: 'targetGroupArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsLbTargetGroup',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -311260,9 +311404,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kendra_index',
           dartName: 'kendraIndex',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsKendraIndex',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'query_filter_string',
@@ -312779,9 +312924,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'slot_type_id',
           dartName: 'slotTypeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsLexv2modelsSlotType',
+          attribute: 'slot_type_id',
         ),
       ],
     ),
@@ -313009,9 +313155,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_name',
           dartName: 'certificateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsLightsailCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'domain_names',
@@ -315050,9 +315197,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'relay',
           dartName: 'relay',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsMailmanagerRelay',
+          attribute: 'id',
         ),
       ],
     ),
@@ -319827,9 +319975,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'channel_id',
           dartName: 'channelId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsMediaPackageChannel',
+          attribute: 'channel_id',
         ),
       ],
     ),
@@ -320073,9 +320222,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'multiplex_id',
           dartName: 'multiplexId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsMedialiveMultiplex',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'program_name',
@@ -324536,9 +324686,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tls_inspection_configuration_arn',
           dartName: 'tlsInspectionConfigurationArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsNetworkfirewallTlsInspectionConfiguration',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'policy_variables',
@@ -329926,9 +330077,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'instances',
           dartName: 'instances',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsInstance',
+          attribute: 'id',
         ),
       ],
     ),
@@ -359298,9 +359451,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_source_arn',
           dartName: 'dataSourceArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsQuicksightDataSource',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -359795,9 +359949,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace',
           dartName: 'namespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsQuicksightNamespace',
+          attribute: 'namespace',
         ),
         MigrateSlot(
           tfName: 'permission_policy',
@@ -360823,9 +360978,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'group',
           dartName: 'group',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsQuicksightGroup',
+          attribute: 'group_name',
         ),
         MigrateSlot(
           tfName: 'user',
@@ -363917,9 +364074,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_set_arn',
           dartName: 'dataSetArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsQuicksightDataSet',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'data_set_placeholder',
@@ -376070,9 +376228,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_journey_ids',
           dartName: 'userJourneyIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AwsResiliencehubv2UserJourney',
+          attribute: 'user_journey_id',
         ),
       ],
     ),
@@ -376741,9 +376901,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'traffic_policy_instance_id',
           dartName: 'trafficPolicyInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsRoute53TrafficPolicyInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ttl',
@@ -383535,9 +383696,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sagemaker_image_arn',
           dartName: 'sagemakerImageArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsSagemakerImage',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'sagemaker_image_version_alias',
@@ -383549,9 +383711,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sagemaker_image_version_arn',
           dartName: 'sagemakerImageVersionArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsSagemakerImageVersion',
+          attribute: 'arn',
         ),
       ],
     ),
@@ -383994,9 +384157,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iot_thing_name',
           dartName: 'iotThingName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsIotThing',
+          attribute: 'name',
         ),
       ],
     ),
@@ -388525,9 +388689,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'human_task_ui_arn',
           dartName: 'humanTaskUiArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsSagemakerHumanTaskUi',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'ui_template_s3_uri',
@@ -389766,16 +389931,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_image_config_name',
           dartName: 'appImageConfigName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsSagemakerAppImageConfig',
+          attribute: 'app_image_config_name',
         ),
         MigrateSlot(
           tfName: 'image_name',
           dartName: 'imageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsSagemakerImage',
+          attribute: 'image_name',
         ),
         MigrateSlot(
           tfName: 'image_version_number',
@@ -389807,9 +389974,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sagemaker_image_arn',
           dartName: 'sagemakerImageArn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsSagemakerImage',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'sagemaker_image_version_alias',
@@ -390060,9 +390228,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'algorithm_name',
           dartName: 'algorithmName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsSagemakerAlgorithm',
+          attribute: 'arn',
         ),
         MigrateSlot(
           tfName: 'container_arguments',
@@ -391152,16 +391321,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_image_config_name',
           dartName: 'appImageConfigName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsSagemakerAppImageConfig',
+          attribute: 'app_image_config_name',
         ),
         MigrateSlot(
           tfName: 'image_name',
           dartName: 'imageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AwsSagemakerImage',
+          attribute: 'image_name',
         ),
         MigrateSlot(
           tfName: 'image_version_number',
@@ -398037,10 +398208,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'provisioning_artifact_id',
           dartName: 'provisioningArtifactId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AwsServicecatalogProvisioningArtifact',
+          attribute: 'provisioning_artifact_id',
         ),
       ],
       shorthand: 'provisioningArtifactId',
@@ -399801,9 +399973,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iam_instance_profile',
           dartName: 'iamInstanceProfile',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AwsIamInstanceProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'iam_instance_profile_arn',
@@ -400617,10 +400790,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'placement_group',
           dartName: 'placementGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AwsPlacementGroup',
+          attribute: 'name',
         ),
       ],
       shorthand: 'placementGroup',
@@ -400631,10 +400805,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'placement_group_id',
           dartName: 'placementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AwsPlacementGroup',
+          attribute: 'placement_group_id',
         ),
       ],
       shorthand: 'placementGroupId',
@@ -405109,10 +405284,11 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vpc_endpoint_id',
           dartName: 'vpcEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AwsVpcEndpoint',
+          attribute: 'id',
         ),
       ],
       shorthand: 'vpcEndpointId',

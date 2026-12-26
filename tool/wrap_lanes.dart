@@ -31,18 +31,6 @@ typedef MmSync = ({String providerRepo, String servicesDir});
 
 const referenceTargetsPath = 'tool/reference_targets.yaml';
 
-/// Lanes `tool/reference_debt.dart` checks, each with the lanes whose
-/// factories its inputs may name. Declared here because importing that file
-/// compiles every migration manifest into each tool that reads this one.
-const referenceDebtLanes = {
-  'google': ['google'],
-  'google-beta': ['google-beta', 'google'],
-  'aws': ['aws'],
-  'azure': ['azure'],
-  'cloudflare': ['cloudflare'],
-  'appwrite': ['appwrite'],
-};
-
 enum ReferenceMode { check, typed }
 
 class WrapLane {
@@ -309,6 +297,15 @@ WrapLane _parseLane(String name, Object? entry) {
     providerGuide: optionalString('providerGuide'),
   );
 }
+
+/// Lanes `tool/reference_debt.dart` checks, each with the lanes whose
+/// factories its inputs may name. Declared here because importing that file
+/// compiles every migration manifest into each tool that reads this one.
+Map<String, List<String>> referenceDebtLanes(List<WrapLane> lanes) => {
+  for (final lane in lanes)
+    if (lane.references == ReferenceMode.typed)
+      lane.name: [lane.name, ?lane.referenceLane?.name],
+};
 
 List<String> staleHints(String schemaDir) {
   final versionFile = File(p.join(schemaDir, 'provider_version.txt'));
@@ -801,20 +798,40 @@ Future<void> main(List<String> args) async {
         var run = await _runDart(args, codegen, captureLog: capture);
         if (capture) {
           const maxSelfHealPasses = 5;
+          final overridesRoot = p.join(repoRoot, lane.overridesRoot);
+          final droppedInputs = loadLintDebtLedger(
+            p.join(repoRoot, droppedInputDebtPath),
+          ).keys.toSet();
+          final references = <AddReferenceInput>{};
           for (var pass = 1; pass <= maxSelfHealPasses; pass++) {
-            final fixes = parseMechanicalWrapFixes(run.log);
-            if (fixes.isEmpty) break;
-            final applied = applyMechanicalOverrideFixes(
-              p.join(repoRoot, lane.overridesRoot),
-              fixes,
+            final fixes = withoutKnownInputs(
+              parseMechanicalWrapFixes(run.log),
+              overridesRoot,
+              droppedInputs,
             );
+            if (fixes.isEmpty) break;
+            final applied = applyMechanicalOverrideFixes(overridesRoot, fixes);
             if (applied.isEmpty) break;
+            references.addAll(
+              fixes.whereType<AddReferenceInput>().where(
+                (f) => applied.contains(f.description),
+              ),
+            );
             print(
               '>> self-heal overrides (${lane.name}, pass $pass): '
               '${applied.join('; ')}',
             );
             print('>> ${gate.label} (${lane.name}) retry $pass');
             run = await _runDart(args, codegen, captureLog: true);
+          }
+          final reverted = run.code == 0
+              ? const <String>[]
+              : revertUntypedReferences(overridesRoot, references, run.log);
+          if (reverted.isNotEmpty) {
+            print(
+              '>> wrap cannot type these; reverted (${lane.name}): '
+              '${reverted.join('; ')}',
+            );
           }
         }
         if (run.code != 0) {
@@ -877,7 +894,7 @@ Future<void> main(List<String> args) async {
               failed.add('${lane.name} (prose sources, exit $code)');
             }
           }
-          if (referenceDebtLanes.containsKey(lane.name)) {
+          if (referenceDebtLanes(allLanes).containsKey(lane.name)) {
             final code = await _runTool(repoRoot, 'tool/reference_debt.dart', [
               '--fix',
             ], label: 'reference_debt --fix');

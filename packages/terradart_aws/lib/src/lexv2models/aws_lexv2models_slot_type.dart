@@ -37,12 +37,12 @@ final class Lexv2modelsSlotTypeSubSlots {
 
   final TfArg<String> name;
 
-  final TfArg<String> slotTypeId;
+  final RefTo<AwsLexv2modelsSlotType> slotTypeId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'slot_type_id': slotTypeId.toTfJson(),
+    'slot_type_id': slotTypeId.encodeAs('slot_type_id').toTfJson(),
   };
 }
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_certificate.dart' show AwsDmsCertificate;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
@@ -257,7 +258,7 @@ final class AwsDmsS3Endpoint extends Resource {
     TfArg<num>? cdcMaxBatchInterval,
     TfArg<num>? cdcMinFileSize,
     TfArg<String>? cdcPath,
-    TfArg<String>? certificateArn,
+    RefTo<AwsDmsCertificate>? certificateArn,
     DmsS3EndpointCompressionType? compressionType,
     TfArg<String>? csvDelimiter,
     TfArg<String>? csvNoSupValue,
@@ -313,7 +314,7 @@ final class AwsDmsS3Endpoint extends Resource {
            'cdc_max_batch_interval': ?cdcMaxBatchInterval,
            'cdc_min_file_size': ?cdcMinFileSize,
            'cdc_path': ?cdcPath,
-           'certificate_arn': ?certificateArn,
+           'certificate_arn': ?certificateArn?.encodeAs('certificate_arn'),
            'compression_type': ?compressionType,
            'csv_delimiter': ?csvDelimiter,
            'csv_no_sup_value': ?csvNoSupValue,

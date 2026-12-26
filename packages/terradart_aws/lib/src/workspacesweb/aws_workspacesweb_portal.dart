@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../workspacesweb/aws_workspacesweb_browser_settings.dart'
+    show AwsWorkspaceswebBrowserSettings;
 
 /// Sensitive field paths for `aws_workspacesweb_portal`.
 const Set<String> _awsWorkspaceswebPortalSensitive = <String>{};
@@ -62,7 +64,7 @@ final class AwsWorkspaceswebPortal extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
     WorkspaceswebPortalAuthenticationType? authenticationType,
-    TfArg<String>? browserSettingsArn,
+    RefTo<AwsWorkspaceswebBrowserSettings>? browserSettingsArn,
     RefTo<AwsKmsKey>? customerManagedKey,
     TfArg<String>? displayName,
     WorkspaceswebPortalInstanceType? instanceType,
@@ -78,7 +80,9 @@ final class AwsWorkspaceswebPortal extends Resource {
          argMap: {
            'additional_encryption_context': ?additionalEncryptionContext,
            'authentication_type': ?authenticationType,
-           'browser_settings_arn': ?browserSettingsArn,
+           'browser_settings_arn': ?browserSettingsArn?.encodeAs(
+             'browser_settings_arn',
+           ),
            'customer_managed_key': ?customerManagedKey?.encodeAs('arn'),
            'display_name': ?displayName,
            'instance_type': ?instanceType,

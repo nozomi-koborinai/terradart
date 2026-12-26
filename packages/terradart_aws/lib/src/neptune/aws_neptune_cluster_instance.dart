@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../neptune/aws_neptune_subnet_group.dart' show AwsNeptuneSubnetGroup;
+
 /// Sensitive field paths for `aws_neptune_cluster_instance`.
 const Set<String> _awsNeptuneClusterInstanceSensitive = <String>{};
 
@@ -110,7 +112,7 @@ final class AwsNeptuneClusterInstance extends Resource {
     NeptuneClusterInstanceIdentifier? identifier,
     required TfArg<String> instanceClass,
     TfArg<String>? neptuneParameterGroupName,
-    TfArg<String>? neptuneSubnetGroupName,
+    RefTo<AwsNeptuneSubnetGroup>? neptuneSubnetGroupName,
     TfArg<num>? port,
     TfArg<String>? preferredBackupWindow,
     TfArg<String>? preferredMaintenanceWindow,
@@ -135,7 +137,9 @@ final class AwsNeptuneClusterInstance extends Resource {
            ...?identifier?.argMap,
            'instance_class': instanceClass,
            'neptune_parameter_group_name': ?neptuneParameterGroupName,
-           'neptune_subnet_group_name': ?neptuneSubnetGroupName,
+           'neptune_subnet_group_name': ?neptuneSubnetGroupName?.encodeAs(
+             'name',
+           ),
            'port': ?port,
            'preferred_backup_window': ?preferredBackupWindow,
            'preferred_maintenance_window': ?preferredMaintenanceWindow,

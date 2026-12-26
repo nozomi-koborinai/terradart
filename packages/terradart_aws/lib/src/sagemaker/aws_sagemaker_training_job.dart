@@ -7,6 +7,7 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_algorithm.dart' show AwsSagemakerAlgorithm;
 import '../sagemaker/aws_sagemaker_mlflow_tracking_server.dart'
     show AwsSagemakerMlflowTrackingServer;
 import '../sagemaker/aws_sagemaker_model_package_group.dart'
@@ -30,7 +31,7 @@ final class SagemakerTrainingJobAlgorithmSpecification {
     this.trainingImageConfig,
   });
 
-  final TfArg<String>? algorithmName;
+  final RefTo<AwsSagemakerAlgorithm>? algorithmName;
 
   final TfArg<List<String>>? containerArguments;
 
@@ -48,7 +49,7 @@ final class SagemakerTrainingJobAlgorithmSpecification {
 
   @internal
   Map<String, Object?> encode() => {
-    'algorithm_name': ?algorithmName?.toTfJson(),
+    'algorithm_name': ?algorithmName?.encodeAs('arn').toTfJson(),
     'container_arguments': ?containerArguments?.toTfJson(),
     'container_entrypoint': ?containerEntrypoint?.toTfJson(),
     'enable_sagemaker_metrics_time_series': ?enableSagemakerMetricsTimeSeries

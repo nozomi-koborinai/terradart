@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_policy.dart' show AwsIamPolicy;
+import '../quicksight/aws_quicksight_group.dart' show AwsQuicksightGroup;
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
 
 /// Sensitive field paths for `aws_quicksight_iam_policy_assignment`.
 const Set<String> _awsQuicksightIamPolicyAssignmentSensitive = <String>{};
@@ -41,13 +44,13 @@ extension type const QuicksightIamPolicyAssignmentStatus._(TfArg<String> _)
 final class QuicksightIamPolicyAssignmentIdentities {
   const QuicksightIamPolicyAssignmentIdentities({this.group, this.user});
 
-  final TfArg<List<String>>? group;
+  final TfArg<List<RefTo<AwsQuicksightGroup>>>? group;
 
   final TfArg<List<String>>? user;
 
   @internal
   Map<String, Object?> encode() => {
-    'group': ?group?.toTfJson(),
+    'group': ?group?.encodeAs('group_name').toTfJson(),
     'user': ?user?.toTfJson(),
   };
 }
@@ -59,7 +62,7 @@ final class AwsQuicksightIamPolicyAssignment extends Resource {
     required TfArg<String> assignmentName,
     required QuicksightIamPolicyAssignmentStatus assignmentStatus,
     TfArg<String>? awsAccountId,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     RefTo<AwsIamPolicy>? policyArn,
     TfArg<String>? region,
     QuicksightIamPolicyAssignmentIdentities? identities,
@@ -73,7 +76,7 @@ final class AwsQuicksightIamPolicyAssignment extends Resource {
            'assignment_name': assignmentName,
            'assignment_status': assignmentStatus,
            'aws_account_id': ?awsAccountId,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'policy_arn': ?policyArn?.encodeAs('arn'),
            'region': ?region,
            if (identities != null)

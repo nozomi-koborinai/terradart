@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../neptunegraph/aws_neptunegraph_graph.dart' show AwsNeptunegraphGraph;
 import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
@@ -109,11 +110,11 @@ final class BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration {
     required this.kendraIndexArn,
   });
 
-  final TfArg<String> kendraIndexArn;
+  final RefTo<AwsKendraIndex> kendraIndexArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'kendra_index_arn': kendraIndexArn.toTfJson(),
+    'kendra_index_arn': kendraIndexArn.encodeAs('arn').toTfJson(),
   };
 }
 

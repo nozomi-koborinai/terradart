@@ -240,6 +240,206 @@ func split(s string) []string { return strings.FieldsFunc(s, func(r rune) bool {
     });
   });
 
+  group('scanFrameworkProvider', () {
+    late Directory root;
+    setUp(() => root = Directory.systemTemp.createTempSync('hints_fw_'));
+    tearDown(() => root.deleteSync(recursive: true));
+
+    void write(String path, String src) => File(p.join(root.path, path))
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync(src);
+
+    test('evaluates non-literal OneOf sets and records unreadable ones', () {
+      write('go.mod', 'module example.com/terraform-provider-demo\n');
+      write('internal/shared/values.go', '''
+package shared
+
+const (
+	KindSite     = "site"
+	KindFunction = "function"
+)
+''');
+      write('internal/services/proxy/values.go', '''
+package proxy
+
+import "example.com/terraform-provider-demo/internal/shared"
+
+var ruleTypes = []string{shared.KindSite, shared.KindFunction}
+''');
+      write('internal/services/proxy/resource.go', '''
+package proxy
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *rule) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_proxy_rule"
+}
+
+func (r *rule) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"type": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf(ruleTypes...),
+				},
+			},
+			"dynamic": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf(runtimeValues()...),
+				},
+			},
+		},
+	}
+}
+''');
+
+      final scan = scanFrameworkProvider(
+        root,
+        provider: 'demo',
+        knownTypes: const ['demo_proxy_rule'],
+      );
+      expect(scan.byType.keys, {'demo_proxy_rule'});
+      final byPath = {
+        for (final h in scan.byType['demo_proxy_rule']!.hints)
+          h.dotted: h.values,
+      };
+      expect(byPath, {
+        'type': ['site', 'function'],
+      });
+      expect(scan.unresolvedSites, ['demo_proxy_rule dynamic']);
+      expect(unresolvedSiteErrors(scan.unresolvedSites, const {}), [
+        contains('unresolved value-set validator: demo_proxy_rule dynamic'),
+      ]);
+      expect(
+        unresolvedSiteErrors(scan.unresolvedSites, {
+          'demo_proxy_rule dynamic': 'returned by the API at run time',
+        }),
+        isEmpty,
+      );
+    });
+
+    test('computed TypeName skips types claimed by literal resources', () {
+      write('go.mod', 'module example.com/terraform-provider-demo\n');
+      write('internal/services/app/app_resource.go', '''
+package app
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *app) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_app"
+}
+
+func (r *app) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"type": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf("confidential", "public"),
+				},
+			},
+		},
+	}
+}
+''');
+      write('internal/services/docdb/resource.go', '''
+package docdb
+
+import (
+	"fmt"
+
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *docdb) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = fmt.Sprintf("%s_%s", req.ProviderTypeName, r.prefix)
+}
+
+func (r *docdb) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"sync_mode": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf("async", "quorum"),
+				},
+			},
+		},
+	}
+}
+''');
+      write('internal/services/monitor/resource.go', '''
+package monitor
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *monitor) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_monitor"
+}
+
+func (r *monitor) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"type": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf("http", "dns"),
+				},
+			},
+		},
+	}
+}
+''');
+
+      final scan = scanFrameworkProvider(
+        root,
+        provider: 'demo',
+        knownTypes: const [
+          'demo_app',
+          'demo_documentsdb',
+          'demo_monitor',
+          'demo_vectorsdb',
+        ],
+      );
+      Map<String, List<String>> hintsOf(String type) => {
+        for (final h in scan.byType[type]!.hints) h.dotted: h.values,
+      };
+      expect(scan.byType.keys, {
+        'demo_app',
+        'demo_documentsdb',
+        'demo_monitor',
+        'demo_vectorsdb',
+      });
+      expect(hintsOf('demo_app'), {
+        'type': ['confidential', 'public'],
+      });
+      expect(hintsOf('demo_monitor'), {
+        'type': ['http', 'dns'],
+      });
+      expect(hintsOf('demo_documentsdb'), {
+        'sync_mode': ['async', 'quorum'],
+      });
+      expect(hintsOf('demo_vectorsdb'), {
+        'sync_mode': ['async', 'quorum'],
+      });
+    });
+  });
+
   group('scanAwsProvider', () {
     late Directory root;
     late String sdkDir;

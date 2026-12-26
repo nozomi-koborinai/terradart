@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../mailmanager/aws_mailmanager_relay.dart' show AwsMailmanagerRelay;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -402,13 +403,13 @@ final class MailmanagerRuleSetRelay {
 
   final MailmanagerRuleSetMailFrom? mailFrom;
 
-  final TfArg<String> relay;
+  final RefTo<AwsMailmanagerRelay> relay;
 
   @internal
   Map<String, Object?> encode() => {
     'action_failure_policy': ?actionFailurePolicy?.toTfJson(),
     'mail_from': ?mailFrom?.toTfJson(),
-    'relay': relay.toTfJson(),
+    'relay': relay.encodeAs('id').toTfJson(),
   };
 }
 
