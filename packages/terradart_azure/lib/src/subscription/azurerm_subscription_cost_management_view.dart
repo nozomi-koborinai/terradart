@@ -6,6 +6,89 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `azurerm_subscription_cost_management_view`.
 const Set<String> _azurermSubscriptionCostManagementViewSensitive = <String>{};
 
+/// Subscription Cost Management View Chart enum for `chart_type`.
+extension type const SubscriptionCostManagementViewChartType._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewChartType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewChartType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewChartType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const area = SubscriptionCostManagementViewChartType._(
+    TfArgLiteral('Area'),
+  );
+  static const groupedColumn = SubscriptionCostManagementViewChartType._(
+    TfArgLiteral('GroupedColumn'),
+  );
+  static const line = SubscriptionCostManagementViewChartType._(
+    TfArgLiteral('Line'),
+  );
+  static const stackedColumn = SubscriptionCostManagementViewChartType._(
+    TfArgLiteral('StackedColumn'),
+  );
+  static const table = SubscriptionCostManagementViewChartType._(
+    TfArgLiteral('Table'),
+  );
+
+  static const List<SubscriptionCostManagementViewChartType> values = [
+    area,
+    groupedColumn,
+    line,
+    stackedColumn,
+    table,
+  ];
+}
+
+/// Subscription Cost Management View Report enum for `report_type`.
+extension type const SubscriptionCostManagementViewReportType._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewReportType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewReportType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewReportType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const usage = SubscriptionCostManagementViewReportType._(
+    TfArgLiteral('Usage'),
+  );
+
+  static const List<SubscriptionCostManagementViewReportType> values = [usage];
+}
+
+/// Subscription Cost Management View enum for `timeframe`.
+extension type const SubscriptionCostManagementViewTimeframe._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewTimeframe.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewTimeframe.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewTimeframe.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const custom = SubscriptionCostManagementViewTimeframe._(
+    TfArgLiteral('Custom'),
+  );
+  static const monthToDate = SubscriptionCostManagementViewTimeframe._(
+    TfArgLiteral('MonthToDate'),
+  );
+  static const weekToDate = SubscriptionCostManagementViewTimeframe._(
+    TfArgLiteral('WeekToDate'),
+  );
+  static const yearToDate = SubscriptionCostManagementViewTimeframe._(
+    TfArgLiteral('YearToDate'),
+  );
+
+  static const List<SubscriptionCostManagementViewTimeframe> values = [
+    custom,
+    monthToDate,
+    weekToDate,
+    yearToDate,
+  ];
+}
+
 /// Typed helper for the `dataset` block of
 /// `azurerm_subscription_cost_management_view` (derived from provider schema).
 @immutable
@@ -17,7 +100,7 @@ final class SubscriptionCostManagementViewDataset {
     this.sorting,
   });
 
-  final TfArg<String> granularity;
+  final SubscriptionCostManagementViewGranularity granularity;
 
   final List<SubscriptionCostManagementViewAggregation> aggregation;
 
@@ -32,6 +115,31 @@ final class SubscriptionCostManagementViewDataset {
     if (grouping != null) 'grouping': [for (final e in grouping!) e.encode()],
     if (sorting != null) 'sorting': [for (final e in sorting!) e.encode()],
   };
+}
+
+/// `granularity` — derived from the provider schema description.
+extension type const SubscriptionCostManagementViewGranularity._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewGranularity.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewGranularity.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewGranularity.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const daily = SubscriptionCostManagementViewGranularity._(
+    TfArgLiteral('Daily'),
+  );
+  static const monthly = SubscriptionCostManagementViewGranularity._(
+    TfArgLiteral('Monthly'),
+  );
+
+  static const List<SubscriptionCostManagementViewGranularity> values = [
+    daily,
+    monthly,
+  ];
 }
 
 /// Typed helper for the `dataset.aggregation` block of
@@ -65,13 +173,36 @@ final class SubscriptionCostManagementViewGrouping {
 
   final TfArg<String> name;
 
-  final TfArg<String> type;
+  final SubscriptionCostManagementViewPivotType type;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SubscriptionCostManagementViewPivotType._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewPivotType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewPivotType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewPivotType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const dimension = SubscriptionCostManagementViewPivotType._(
+    TfArgLiteral('Dimension'),
+  );
+  static const tagKey = SubscriptionCostManagementViewPivotType._(
+    TfArgLiteral('TagKey'),
+  );
+
+  static const List<SubscriptionCostManagementViewPivotType> values = [
+    dimension,
+    tagKey,
+  ];
 }
 
 /// Typed helper for the `dataset.sorting` block of
@@ -83,7 +214,7 @@ final class SubscriptionCostManagementViewSorting {
     required this.name,
   });
 
-  final TfArg<String> direction;
+  final SubscriptionCostManagementViewDirection direction;
 
   final TfArg<String> name;
 
@@ -94,16 +225,62 @@ final class SubscriptionCostManagementViewSorting {
   };
 }
 
+/// `direction` — derived from the provider schema description.
+extension type const SubscriptionCostManagementViewDirection._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewDirection.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewDirection.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewDirection.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const ascending = SubscriptionCostManagementViewDirection._(
+    TfArgLiteral('Ascending'),
+  );
+  static const descending = SubscriptionCostManagementViewDirection._(
+    TfArgLiteral('Descending'),
+  );
+
+  static const List<SubscriptionCostManagementViewDirection> values = [
+    ascending,
+    descending,
+  ];
+}
+
 /// Typed helper for the `kpi` block of
 /// `azurerm_subscription_cost_management_view` (derived from provider schema).
 @immutable
 final class SubscriptionCostManagementViewKpi {
   const SubscriptionCostManagementViewKpi({required this.type});
 
-  final TfArg<String> type;
+  final SubscriptionCostManagementViewKpiType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SubscriptionCostManagementViewKpiType._(TfArg<String> _)
+    implements TfArg<String> {
+  SubscriptionCostManagementViewKpiType.variable(String name)
+    : this._(TfArg.variable(name));
+  SubscriptionCostManagementViewKpiType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SubscriptionCostManagementViewKpiType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const budget = SubscriptionCostManagementViewKpiType._(
+    TfArgLiteral('Budget'),
+  );
+  static const forecast = SubscriptionCostManagementViewKpiType._(
+    TfArgLiteral('Forecast'),
+  );
+
+  static const List<SubscriptionCostManagementViewKpiType> values = [
+    budget,
+    forecast,
+  ];
 }
 
 /// Typed helper for the `pivot` block of
@@ -117,7 +294,7 @@ final class SubscriptionCostManagementViewPivot {
 
   final TfArg<String> name;
 
-  final TfArg<String> type;
+  final SubscriptionCostManagementViewPivotType type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -131,12 +308,12 @@ final class AzurermSubscriptionCostManagementView extends Resource {
   AzurermSubscriptionCostManagementView(
     super.localName, {
     required TfArg<bool> accumulated,
-    required TfArg<String> chartType,
+    required SubscriptionCostManagementViewChartType chartType,
     required TfArg<String> displayName,
     required TfArg<String> name,
-    required TfArg<String> reportType,
+    required SubscriptionCostManagementViewReportType reportType,
     required TfArg<String> subscriptionId,
-    required TfArg<String> timeframe,
+    required SubscriptionCostManagementViewTimeframe timeframe,
     required SubscriptionCostManagementViewDataset dataset,
     List<SubscriptionCostManagementViewKpi>? kpi,
     List<SubscriptionCostManagementViewPivot>? pivot,

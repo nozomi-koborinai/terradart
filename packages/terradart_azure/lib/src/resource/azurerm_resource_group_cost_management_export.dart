@@ -10,6 +10,64 @@ import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 const Set<String> _azurermResourceGroupCostManagementExportSensitive =
     <String>{};
 
+/// Resource Group Cost Management Export File enum for `file_format`.
+extension type const ResourceGroupCostManagementExportFileFormat._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourceGroupCostManagementExportFileFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceGroupCostManagementExportFileFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceGroupCostManagementExportFileFormat.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const csv = ResourceGroupCostManagementExportFileFormat._(
+    TfArgLiteral('Csv'),
+  );
+  static const parquet = ResourceGroupCostManagementExportFileFormat._(
+    TfArgLiteral('Parquet'),
+  );
+
+  static const List<ResourceGroupCostManagementExportFileFormat> values = [
+    csv,
+    parquet,
+  ];
+}
+
+/// Resource Group Cost Management Export Recurrence enum for `recurrence_type`.
+extension type const ResourceGroupCostManagementExportRecurrenceType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourceGroupCostManagementExportRecurrenceType.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceGroupCostManagementExportRecurrenceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceGroupCostManagementExportRecurrenceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const annually = ResourceGroupCostManagementExportRecurrenceType._(
+    TfArgLiteral('Annually'),
+  );
+  static const daily = ResourceGroupCostManagementExportRecurrenceType._(
+    TfArgLiteral('Daily'),
+  );
+  static const monthly = ResourceGroupCostManagementExportRecurrenceType._(
+    TfArgLiteral('Monthly'),
+  );
+  static const weekly = ResourceGroupCostManagementExportRecurrenceType._(
+    TfArgLiteral('Weekly'),
+  );
+
+  static const List<ResourceGroupCostManagementExportRecurrenceType> values = [
+    annually,
+    daily,
+    monthly,
+    weekly,
+  ];
+}
+
 /// Typed helper for the `export_data_options` block of
 /// `azurerm_resource_group_cost_management_export` (derived from provider schema).
 @immutable
@@ -19,15 +77,111 @@ final class ResourceGroupCostManagementExportDataOptions {
     required this.type,
   });
 
-  final TfArg<String> timeFrame;
+  final ResourceGroupCostManagementExportTimeFrame timeFrame;
 
-  final TfArg<String> type;
+  final ResourceGroupCostManagementExportType type;
 
   @internal
   Map<String, Object?> encode() => {
     'time_frame': timeFrame.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `time_frame` — derived from the provider schema description.
+extension type const ResourceGroupCostManagementExportTimeFrame._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourceGroupCostManagementExportTimeFrame.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceGroupCostManagementExportTimeFrame.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceGroupCostManagementExportTimeFrame.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const custom = ResourceGroupCostManagementExportTimeFrame._(
+    TfArgLiteral('Custom'),
+  );
+  static const billingMonthToDate =
+      ResourceGroupCostManagementExportTimeFrame._(
+        TfArgLiteral('BillingMonthToDate'),
+      );
+  static const theLastBillingMonth =
+      ResourceGroupCostManagementExportTimeFrame._(
+        TfArgLiteral('TheLastBillingMonth'),
+      );
+  static const theLastMonth = ResourceGroupCostManagementExportTimeFrame._(
+    TfArgLiteral('TheLastMonth'),
+  );
+  static const weekToDate = ResourceGroupCostManagementExportTimeFrame._(
+    TfArgLiteral('WeekToDate'),
+  );
+  static const monthToDate = ResourceGroupCostManagementExportTimeFrame._(
+    TfArgLiteral('MonthToDate'),
+  );
+  static const theLast7days = ResourceGroupCostManagementExportTimeFrame._(
+    TfArgLiteral('TheLast7Days'),
+  );
+
+  static const List<ResourceGroupCostManagementExportTimeFrame> values = [
+    custom,
+    billingMonthToDate,
+    theLastBillingMonth,
+    theLastMonth,
+    weekToDate,
+    monthToDate,
+    theLast7days,
+  ];
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ResourceGroupCostManagementExportType._(TfArg<String> _)
+    implements TfArg<String> {
+  ResourceGroupCostManagementExportType.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceGroupCostManagementExportType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceGroupCostManagementExportType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const actualCost = ResourceGroupCostManagementExportType._(
+    TfArgLiteral('ActualCost'),
+  );
+  static const amortizedCost = ResourceGroupCostManagementExportType._(
+    TfArgLiteral('AmortizedCost'),
+  );
+  static const focusCost = ResourceGroupCostManagementExportType._(
+    TfArgLiteral('FocusCost'),
+  );
+  static const priceSheet = ResourceGroupCostManagementExportType._(
+    TfArgLiteral('PriceSheet'),
+  );
+  static const reservationDetails = ResourceGroupCostManagementExportType._(
+    TfArgLiteral('ReservationDetails'),
+  );
+  static const reservationRecommendations =
+      ResourceGroupCostManagementExportType._(
+        TfArgLiteral('ReservationRecommendations'),
+      );
+  static const reservationTransactions =
+      ResourceGroupCostManagementExportType._(
+        TfArgLiteral('ReservationTransactions'),
+      );
+  static const usage = ResourceGroupCostManagementExportType._(
+    TfArgLiteral('Usage'),
+  );
+
+  static const List<ResourceGroupCostManagementExportType> values = [
+    actualCost,
+    amortizedCost,
+    focusCost,
+    priceSheet,
+    reservationDetails,
+    reservationRecommendations,
+    reservationTransactions,
+    usage,
+  ];
 }
 
 /// Typed helper for the `export_data_storage_location` block of
@@ -55,11 +209,11 @@ final class AzurermResourceGroupCostManagementExport extends Resource {
   AzurermResourceGroupCostManagementExport(
     super.localName, {
     TfArg<bool>? active,
-    TfArg<String>? fileFormat,
+    ResourceGroupCostManagementExportFileFormat? fileFormat,
     required TfArg<String> name,
     required TfArg<String> recurrencePeriodEndDate,
     required TfArg<String> recurrencePeriodStartDate,
-    required TfArg<String> recurrenceType,
+    required ResourceGroupCostManagementExportRecurrenceType recurrenceType,
     required RefTo<AzurermResourceGroup> resourceGroupId,
     required ResourceGroupCostManagementExportDataOptions exportDataOptions,
     required ResourceGroupCostManagementExportDataStorageLocation

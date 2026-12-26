@@ -8,6 +8,106 @@ import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
 /// Sensitive field paths for `azurerm_netapp_volume_bucket`.
 const Set<String> _azurermNetappVolumeBucketSensitive = <String>{};
 
+/// Netapp Volume Bucket enum for `permissions`.
+extension type const NetappVolumeBucketPermissions._(TfArg<String> _)
+    implements TfArg<String> {
+  NetappVolumeBucketPermissions.variable(String name)
+    : this._(TfArg.variable(name));
+  NetappVolumeBucketPermissions.expression(String template)
+    : this._(TfArg.expression(template));
+  const NetappVolumeBucketPermissions.arg(TfArg<String> arg) : this._(arg);
+
+  static const readOnly = NetappVolumeBucketPermissions._(
+    TfArgLiteral('ReadOnly'),
+  );
+  static const readWrite = NetappVolumeBucketPermissions._(
+    TfArgLiteral('ReadWrite'),
+  );
+
+  static const List<NetappVolumeBucketPermissions> values = [
+    readOnly,
+    readWrite,
+  ];
+}
+
+/// Exactly one of `file_system_cifs_username`, `file_system_nfs_user` on `azurerm_netapp_volume_bucket`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.fileSystemCifsUsername(...)`.
+sealed class NetappVolumeBucketFileSystem {
+  const NetappVolumeBucketFileSystem();
+
+  /// Sets `file_system_cifs_username`.
+  const factory NetappVolumeBucketFileSystem.fileSystemCifsUsername(
+    TfArg<String> fileSystemCifsUsername,
+  ) = NetappVolumeBucketFileSystemCifsUsername;
+
+  /// Sets `file_system_nfs_user`.
+  const factory NetappVolumeBucketFileSystem.fileSystemNfsUser(
+    NetappVolumeBucketFileSystemNfsUser fileSystemNfsUser,
+  ) = NetappVolumeBucketFileSystemNfsUserChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [NetappVolumeBucketFileSystem.fileSystemCifsUsername] choice: sets `file_system_cifs_username`.
+final class NetappVolumeBucketFileSystemCifsUsername
+    extends NetappVolumeBucketFileSystem {
+  const NetappVolumeBucketFileSystemCifsUsername(this.fileSystemCifsUsername);
+
+  final TfArg<String> fileSystemCifsUsername;
+
+  @internal
+  @override
+  String get blockKey => 'file_system_cifs_username';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'file_system_cifs_username': fileSystemCifsUsername.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'file_system_cifs_username': fileSystemCifsUsername,
+  };
+}
+
+/// The [NetappVolumeBucketFileSystem.fileSystemNfsUser] choice: sets `file_system_nfs_user`.
+final class NetappVolumeBucketFileSystemNfsUserChoice
+    extends NetappVolumeBucketFileSystem {
+  const NetappVolumeBucketFileSystemNfsUserChoice(this.fileSystemNfsUser);
+
+  final NetappVolumeBucketFileSystemNfsUser fileSystemNfsUser;
+
+  @internal
+  @override
+  String get blockKey => 'file_system_nfs_user';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'file_system_nfs_user': fileSystemNfsUser.encode(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'file_system_nfs_user': TfArg.literal(fileSystemNfsUser.encode()),
+  };
+}
+
 /// Typed helper for the `file_system_nfs_user` block of
 /// `azurerm_netapp_volume_bucket` (derived from provider schema).
 @immutable
@@ -60,12 +160,11 @@ final class NetappVolumeBucketKeyVault {
 final class AzurermNetappVolumeBucket extends Resource {
   AzurermNetappVolumeBucket(
     super.localName, {
-    TfArg<String>? fileSystemCifsUsername,
+    required NetappVolumeBucketFileSystem fileSystem,
     required TfArg<String> name,
     TfArg<String>? path,
-    TfArg<String>? permissions,
+    NetappVolumeBucketPermissions? permissions,
     required RefTo<AzurermNetappVolume> volumeId,
-    NetappVolumeBucketFileSystemNfsUser? fileSystemNfsUser,
     NetappVolumeBucketKeyVault? keyVault,
     super.lifecycle,
     super.dependsOn,
@@ -74,13 +173,11 @@ final class AzurermNetappVolumeBucket extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_cifs_username': ?fileSystemCifsUsername,
+           ...fileSystem.argMap,
            'name': name,
            'path': ?path,
            'permissions': ?permissions,
            'volume_id': volumeId.encodeAs('id'),
-           if (fileSystemNfsUser != null)
-             'file_system_nfs_user': TfArg.literal(fileSystemNfsUser.encode()),
            if (keyVault != null) 'key_vault': TfArg.literal(keyVault.encode()),
          },
        );

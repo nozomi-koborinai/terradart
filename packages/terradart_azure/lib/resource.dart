@@ -11,41 +11,65 @@ export 'src/data/azurerm_resource_group_template_deployment.dart'
 export 'src/resource/azurerm_resource_deployment_script_azure_cli.dart'
     show
         AzurermResourceDeploymentScriptAzureCli,
+        ResourceDeploymentScriptAzureCliCleanupPreference,
         ResourceDeploymentScriptAzureCliContainer,
         ResourceDeploymentScriptAzureCliEnvironmentVariable,
         ResourceDeploymentScriptAzureCliIdentity,
-        ResourceDeploymentScriptAzureCliStorageAccount;
+        ResourceDeploymentScriptAzureCliScript,
+        ResourceDeploymentScriptAzureCliScriptContent,
+        ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri,
+        ResourceDeploymentScriptAzureCliStorageAccount,
+        ResourceDeploymentScriptAzureCliType;
 export 'src/resource/azurerm_resource_deployment_script_azure_power_shell.dart'
     show
         AzurermResourceDeploymentScriptAzurePowerShell,
+        ResourceDeploymentScriptAzurePowerShellCleanupPreference,
         ResourceDeploymentScriptAzurePowerShellContainer,
         ResourceDeploymentScriptAzurePowerShellEnvironmentVariable,
         ResourceDeploymentScriptAzurePowerShellIdentity,
-        ResourceDeploymentScriptAzurePowerShellStorageAccount;
+        ResourceDeploymentScriptAzurePowerShellScript,
+        ResourceDeploymentScriptAzurePowerShellScriptContent,
+        ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri,
+        ResourceDeploymentScriptAzurePowerShellStorageAccount,
+        ResourceDeploymentScriptAzurePowerShellType;
 export 'src/resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 export 'src/resource/azurerm_resource_group_cost_management_export.dart'
     show
         AzurermResourceGroupCostManagementExport,
         ResourceGroupCostManagementExportDataOptions,
-        ResourceGroupCostManagementExportDataStorageLocation;
+        ResourceGroupCostManagementExportDataStorageLocation,
+        ResourceGroupCostManagementExportFileFormat,
+        ResourceGroupCostManagementExportRecurrenceType,
+        ResourceGroupCostManagementExportTimeFrame,
+        ResourceGroupCostManagementExportType;
 export 'src/resource/azurerm_resource_group_cost_management_view.dart'
     show
         AzurermResourceGroupCostManagementView,
         ResourceGroupCostManagementViewAggregation,
+        ResourceGroupCostManagementViewChartType,
         ResourceGroupCostManagementViewDataset,
+        ResourceGroupCostManagementViewDirection,
+        ResourceGroupCostManagementViewGranularity,
         ResourceGroupCostManagementViewGrouping,
         ResourceGroupCostManagementViewKpi,
+        ResourceGroupCostManagementViewKpiType,
         ResourceGroupCostManagementViewPivot,
-        ResourceGroupCostManagementViewSorting;
+        ResourceGroupCostManagementViewPivotType,
+        ResourceGroupCostManagementViewReportType,
+        ResourceGroupCostManagementViewSorting,
+        ResourceGroupCostManagementViewTimeframe;
 export 'src/resource/azurerm_resource_group_policy_assignment.dart'
     show
         AzurermResourceGroupPolicyAssignment,
         ResourceGroupPolicyAssignmentIdentity,
         ResourceGroupPolicyAssignmentNonComplianceMessage,
         ResourceGroupPolicyAssignmentOverrides,
+        ResourceGroupPolicyAssignmentOverridesKind,
         ResourceGroupPolicyAssignmentOverridesSelectors,
         ResourceGroupPolicyAssignmentResourceSelectors,
-        ResourceGroupPolicyAssignmentResourceSelectorsSelectors;
+        ResourceGroupPolicyAssignmentResourceSelectorsKind,
+        ResourceGroupPolicyAssignmentResourceSelectorsSelectors,
+        ResourceGroupPolicyAssignmentType;
 export 'src/resource/azurerm_resource_group_policy_exemption.dart'
     show AzurermResourceGroupPolicyExemption;
 export 'src/resource/azurerm_resource_group_policy_remediation.dart'
@@ -69,9 +93,12 @@ export 'src/resource/azurerm_resource_policy_assignment.dart'
         ResourcePolicyAssignmentIdentity,
         ResourcePolicyAssignmentNonComplianceMessage,
         ResourcePolicyAssignmentOverrides,
+        ResourcePolicyAssignmentOverridesKind,
         ResourcePolicyAssignmentOverridesSelectors,
         ResourcePolicyAssignmentResourceSelectors,
-        ResourcePolicyAssignmentResourceSelectorsSelectors;
+        ResourcePolicyAssignmentResourceSelectorsKind,
+        ResourcePolicyAssignmentResourceSelectorsSelectors,
+        ResourcePolicyAssignmentType;
 export 'src/resource/azurerm_resource_policy_exemption.dart'
     show AzurermResourcePolicyExemption;
 export 'src/resource/azurerm_resource_policy_remediation.dart'
