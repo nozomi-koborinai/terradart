@@ -1,0 +1,28 @@
+# Dummy values for constructor arguments in the google leftover coverage stack
+# (examples/google_leftover_quickstart). The generator asks for a value by
+# Dart owner and parameter (`CoverageDummies.valueFor`);
+# `dart tool/coverage_stack.dart --lane google` renders the stack from this
+# file, validates it as required CI does, and writes back each value the
+# provider asked for, with the diagnostic it answered as `why:`.
+#
+# Key: `Owner.param` (the Dart class holding the parameter: factory, helper
+# or sealed type), a bare `param` (any owner), or a glob of either with `*`
+# for any run of characters, matched case-sensitively. An exact
+# `Owner.param` wins, then a bare `param`, then the first glob in file
+# order. Value: a string, number, bool or list of them. `${name}` reads one
+# of the names the stack declares:
+#   leftover, location
+# The map form adds `why:`, or holds Dart source as `dart:` where no
+# literal can say it.
+
+location: '${location}'
+member:
+  dart: '.user(''leftover@example.com'')'
+members:
+  dart: '[.user(''leftover@example.com'')]'
+policyData: '{"bindings":[]}'
+region: '${location}'
+
+GoogleResourceManagerCapabilityConfig.parent: 'projects/123456789012'
+GoogleVertexAiTrainingPipeline.trainingTaskInputs: '{}'
+VertexAiOnlineEvaluatorMetricSources.metric: '{}'
