@@ -313,7 +313,7 @@ func (r *rule) Schema(_ context.Context, _ resource.SchemaRequest, resp *resourc
       });
       expect(scan.unresolvedSites, ['demo_proxy_rule dynamic']);
       expect(unresolvedSiteErrors(scan.unresolvedSites, const {}), [
-        contains('unresolved value-set validator: demo_proxy_rule dynamic'),
+        contains('unresolved validator: demo_proxy_rule dynamic'),
       ]);
       expect(
         unresolvedSiteErrors(scan.unresolvedSites, {
