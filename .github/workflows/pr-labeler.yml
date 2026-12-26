@@ -20,9 +20,14 @@ permissions:
   pull-requests: write
   issues: write
 
+# `type from title` is a required check: queue runs for the same PR instead of
+# cancelling in-progress or pending ones (e.g. when Bugbot edits the body after
+# a push), while keeping label updates serialized so `syncPrLabels` and
+# `actions/labeler` cannot race on `removeLabel`.
 concurrency:
   group: pr-labeler-${{ github.event.pull_request.number || format('backfill-{0}', github.run_id) }}
-  cancel-in-progress: true
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   area:
