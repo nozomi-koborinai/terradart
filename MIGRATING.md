@@ -10520,7 +10520,7 @@ JSON stays the same. A value that an enum does not list goes through
 | `DataIamPolicyDocumentStatement(effect: .literal('Allow'), actions: ...)` | `DataIamPolicyDocumentStatement(effect: .allow, actions: ...)` |
 | `DataAwsCloudfrontCachePolicy('optimized', name: .literal('Managed-CachingOptimized'))` | `DataAwsCloudfrontCachePolicy('optimized', lookup: .name(.literal('Managed-CachingOptimized')))` |
 | `DataAwsSecretsmanagerSecret('db', arn: .literal(arn))` | `DataAwsSecretsmanagerSecret('db', lookup: .arn(.literal(arn)))` |
-| `DataAwsIdentitystoreGroup('admins', identityStoreId: ..., alternateIdentifier: .uniqueAttribute(...))` | `DataAwsIdentitystoreGroup('admins', identityStoreId: ..., lookup: .alternateIdentifier(.uniqueAttribute(...)))` |
+| `DataAwsIdentitystoreGroup('admins', identityStoreId: ..., alternateIdentifier: .new(uniqueAttribute: ...))` | `DataAwsIdentitystoreGroup('admins', identityStoreId: ..., lookup: .alternateIdentifier(.uniqueAttribute(...)))` |
 | `DataAwsEcrLifecyclePolicyDocument('keep', rule: [.new(selection: [.new(...)], ...)])` | `DataAwsEcrLifecyclePolicyDocument('keep', rule: [.new(selection: .new(...), ...)])` |
 
 `DataAwsEc2SpotPrice.instanceType` stays a `String`. The sealed arguments, each
