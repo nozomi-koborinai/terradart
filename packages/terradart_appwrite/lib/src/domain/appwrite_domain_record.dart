@@ -7,6 +7,39 @@ import '../domain/appwrite_domain.dart' show AppwriteDomain;
 /// Sensitive field paths for `appwrite_domain_record`.
 const Set<String> _appwriteDomainRecordSensitive = <String>{};
 
+/// Domain Record enum for `type`.
+extension type const DomainRecordType._(TfArg<String> _)
+    implements TfArg<String> {
+  DomainRecordType.variable(String name) : this._(TfArg.variable(name));
+  DomainRecordType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DomainRecordType.arg(TfArg<String> arg) : this._(arg);
+
+  static const a = DomainRecordType._(TfArgLiteral('A'));
+  static const aaaa = DomainRecordType._(TfArgLiteral('AAAA'));
+  static const alias = DomainRecordType._(TfArgLiteral('ALIAS'));
+  static const caa = DomainRecordType._(TfArgLiteral('CAA'));
+  static const cname = DomainRecordType._(TfArgLiteral('CNAME'));
+  static const https = DomainRecordType._(TfArgLiteral('HTTPS'));
+  static const mx = DomainRecordType._(TfArgLiteral('MX'));
+  static const ns = DomainRecordType._(TfArgLiteral('NS'));
+  static const srv = DomainRecordType._(TfArgLiteral('SRV'));
+  static const txt = DomainRecordType._(TfArgLiteral('TXT'));
+
+  static const List<DomainRecordType> values = [
+    a,
+    aaaa,
+    alias,
+    caa,
+    cname,
+    https,
+    mx,
+    ns,
+    srv,
+    txt,
+  ];
+}
+
 /// Factory wrapper for `appwrite_domain_record`.
 ///
 /// Manages a DNS record in the zone Appwrite hosts for an organization domain.
@@ -20,7 +53,7 @@ final class AppwriteDomainRecord extends Resource {
     TfArg<num>? port,
     TfArg<num>? priority,
     TfArg<num>? ttl,
-    required TfArg<String> type,
+    required DomainRecordType type,
     required TfArg<String> value,
     TfArg<num>? weight,
     super.lifecycle,

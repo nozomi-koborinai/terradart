@@ -256,10 +256,12 @@ final class ClouddeployTargetGke {
 final class ClouddeployTargetMultiTarget {
   const ClouddeployTargetMultiTarget({required this.targetIds});
 
-  final TfArg<List<String>> targetIds;
+  final TfArg<List<RefTo<GoogleClouddeployTarget>>> targetIds;
 
   @internal
-  Map<String, Object?> encode() => {'target_ids': targetIds.toTfJson()};
+  Map<String, Object?> encode() => {
+    'target_ids': targetIds.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `run` block of

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_local_gateway_route_table.dart'
+    show AwsEc2LocalGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_coip_pool`.
 const Set<String> _awsEc2CoipPoolSensitive = <String>{};
 
@@ -27,7 +30,7 @@ final class DataEc2CoipPoolFilter {
 final class DataAwsEc2CoipPool extends Data {
   DataAwsEc2CoipPool(
     super.localName, {
-    TfArg<String>? localGatewayRouteTableId,
+    RefTo<AwsEc2LocalGatewayRouteTable>? localGatewayRouteTableId,
     TfArg<String>? poolId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -38,7 +41,9 @@ final class DataAwsEc2CoipPool extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'local_gateway_route_table_id': ?localGatewayRouteTableId,
+           'local_gateway_route_table_id': ?localGatewayRouteTableId?.encodeAs(
+             'local_gateway_route_table_id',
+           ),
            'pool_id': ?poolId,
            'region': ?region,
            'tags': ?tags,

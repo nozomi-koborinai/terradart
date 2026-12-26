@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_client_certificate.dart'
+    show AwsApiGatewayClientCertificate;
 import '../api_gateway/aws_api_gateway_deployment.dart'
     show AwsApiGatewayDeployment;
+import '../api_gateway/aws_api_gateway_documentation_version.dart'
+    show AwsApiGatewayDocumentationVersion;
 import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
 
 /// Sensitive field paths for `aws_api_gateway_stage`.
@@ -94,10 +98,10 @@ final class AwsApiGatewayStage extends Resource {
     super.localName, {
     TfArg<bool>? cacheClusterEnabled,
     ApiGatewayStageCacheClusterSize? cacheClusterSize,
-    TfArg<String>? clientCertificateId,
+    RefTo<AwsApiGatewayClientCertificate>? clientCertificateId,
     required RefTo<AwsApiGatewayDeployment> deploymentId,
     TfArg<String>? description,
-    TfArg<String>? documentationVersion,
+    RefTo<AwsApiGatewayDocumentationVersion>? documentationVersion,
     TfArg<String>? region,
     required RefTo<AwsApiGatewayRestApi> restApiId,
     required TfArg<String> stageName,
@@ -115,10 +119,10 @@ final class AwsApiGatewayStage extends Resource {
          argMap: {
            'cache_cluster_enabled': ?cacheClusterEnabled,
            'cache_cluster_size': ?cacheClusterSize,
-           'client_certificate_id': ?clientCertificateId,
+           'client_certificate_id': ?clientCertificateId?.encodeAs('id'),
            'deployment_id': deploymentId.encodeAs('id'),
            'description': ?description,
-           'documentation_version': ?documentationVersion,
+           'documentation_version': ?documentationVersion?.encodeAs('version'),
            'region': ?region,
            'rest_api_id': restApiId.encodeAs('id'),
            'stage_name': stageName,

@@ -10,6 +10,22 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_auth_user_target`.
 const Set<String> _appwriteAuthUserTargetSensitive = <String>{};
 
+/// Auth User Target Provider enum for `provider_type`.
+extension type const AuthUserTargetProviderType._(TfArg<String> _)
+    implements TfArg<String> {
+  AuthUserTargetProviderType.variable(String name)
+    : this._(TfArg.variable(name));
+  AuthUserTargetProviderType.expression(String template)
+    : this._(TfArg.expression(template));
+  const AuthUserTargetProviderType.arg(TfArg<String> arg) : this._(arg);
+
+  static const email = AuthUserTargetProviderType._(TfArgLiteral('email'));
+  static const sms = AuthUserTargetProviderType._(TfArgLiteral('sms'));
+  static const push = AuthUserTargetProviderType._(TfArgLiteral('push'));
+
+  static const List<AuthUserTargetProviderType> values = [email, sms, push];
+}
+
 /// Factory wrapper for `appwrite_auth_user_target`.
 ///
 /// Manages a messaging target of an Appwrite user: an email address, phone
@@ -22,7 +38,7 @@ final class AppwriteAuthUserTarget extends Resource {
     TfArg<String>? name,
     RefTo<AppwriteProject>? projectId,
     RefTo<AppwriteMessagingProvider>? providerId,
-    required TfArg<String> providerType,
+    required AuthUserTargetProviderType providerType,
     required RefTo<AppwriteAuthUser> userId,
     super.lifecycle,
     super.dependsOn,

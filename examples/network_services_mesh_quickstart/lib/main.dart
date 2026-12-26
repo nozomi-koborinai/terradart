@@ -37,7 +37,6 @@ final class NetworkServicesMeshStack extends Stack {
       ),
     );
 
-    final meshId = TfArg.literal([mesh.id.interpolation]);
     final onMesh = [apiNetworkServices, mesh];
 
     add(
@@ -70,7 +69,7 @@ final class NetworkServicesMeshStack extends Stack {
         'grpc',
         name: .literal('terradart-grpc-route'),
         hostnames: .literal(['example.com']),
-        meshes: meshId,
+        meshes: .literal([mesh.ref]),
         rules: [
           NetworkServicesGrpcRouteRules(
             matches: [

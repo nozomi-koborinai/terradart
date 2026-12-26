@@ -17,6 +17,11 @@ Terradart turns a Dart Stack into Terraform JSON. `terradart-codegen wrap` gener
 - Toolchain changes for cloud agents go in `.cursor/install.sh`.
 - To recover a failed release, re-run the failed jobs on the tag's workflow run.
 
+## Schema bump
+
+- A new `awaiting-review:` line in `tool/reference_debt.yaml` turns auto-merge off. Before you merge that bump, type the input in `tool/reference_targets.yaml` or replace the line with the reason it stays a string: typing it after a release breaks the API. The drift report's other guesses block nothing, so read them.
+- When a rule in `tool/reference_targets.yaml` matches a new input of an existing type, the bump adds it to the override's `paramOrder` and lists it in the drift report. An input that `tool/dropped_input_debt.yaml` already lists is not new: add that one by hand.
+
 ## API design
 
 - An override holds human API decisions only, never a fact the schema or Magic Modules already states.

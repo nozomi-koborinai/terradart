@@ -723,6 +723,99 @@ Future<Directory> _download(String repo, String version) async {
   return tmp;
 }
 
+/// Scans a plugin-framework provider whose resources live under
+/// `internal/services/`.
+AwsHintsScan scanFrameworkProvider(
+  Directory root, {
+  required String provider,
+  required Iterable<String> knownTypes,
+}) {
+  final services = Directory(p.join(root.path, 'internal', 'services'));
+  if (!services.existsSync()) {
+    throw FileSystemException(
+      'no internal/services and no internal/provider/*_resource.go',
+      root.path,
+    );
+  }
+  final goMod = File(p.join(root.path, 'go.mod')).readAsStringSync();
+  final module = RegExp(
+    r'^module\s+(\S+)',
+    multiLine: true,
+  ).firstMatch(goMod)!.group(1)!;
+  final sets = FrameworkValueSets(root, module, external: (_) => null);
+  final dirs = services.listSync().whereType<Directory>().toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  final sources = [
+    for (final dir in dirs)
+      for (final source in resourceSources(dir))
+        (source: source, typeNameSrc: source.typeName.readAsStringSync()),
+  ];
+  final claimed = {
+    for (final s in sources)
+      ?resourceTypeName(s.typeNameSrc, provider: provider),
+  };
+  final unclaimed = [
+    for (final t in knownTypes)
+      if (!claimed.contains(t)) t,
+  ];
+  final result = AwsHintsScan({});
+  for (final s in sources) {
+    final types = resourceTypeNames(
+      s.typeNameSrc,
+      provider: provider,
+      knownTypes: unclaimed,
+    );
+    if (types.isEmpty) continue;
+    final sourcePath = p.relative(s.source.schema.path, from: root.path);
+    final src = s.source.schema.readAsStringSync();
+    final imports = parseGoImports(src);
+    final packageDir = p.posix.joinAll(
+      p.split(p.relative(s.source.schema.parent.path, from: root.path)),
+    );
+    final FrameworkSchemaScan scan;
+    try {
+      scan = scanFrameworkSchema(
+        src,
+        readValueSet: (toks, i) => sets.read(
+          toks,
+          i,
+          imports: imports,
+          packagePath: '$module/$packageDir',
+        ),
+      );
+    } on FormatException catch (e) {
+      throw FormatException('$sourcePath: ${e.message}');
+    }
+    result
+      ..groupValidators += scan.groups.length + scan.atMostOne.length
+      ..unresolvedGroups += scan.unresolved;
+    final switches = scanCreateSwitches(s.source.typeName);
+    final validated = {
+      for (final h in scan.hints) h.dotted,
+      ...scan.unresolvedSites,
+    };
+    for (final type in types) {
+      result.unresolvedSites.addAll([
+        for (final site in scan.unresolvedSites) '$type $site',
+        for (final site in switches.unresolvedSites)
+          if (!validated.contains(site)) '$type $site',
+      ]);
+      result.byType[type] = (
+        sourcePath: sourcePath,
+        hints: [
+          ...scan.hints,
+          for (final h in switches.hints)
+            if (!validated.contains(h.dotted)) h,
+        ],
+        groups: scan.groups,
+        atMostOne: scan.atMostOne,
+      );
+      result.unsealed.addAll([for (final u in scan.unsealed) '$type $u']);
+    }
+  }
+  return result;
+}
+
 Future<void> main(List<String> args) async {
   String? repo;
   String? version;
@@ -783,8 +876,6 @@ Future<void> main(List<String> args) async {
       : _HintDialect.framework;
   final found = byKind((_) => <String, AwsTypeHints>{});
   final unsealed = <String>[];
-  var groupValidators = 0;
-  var unresolvedGroups = 0;
   if (dialect == _HintDialect.aws) {
     var sdk = sdkDir;
     if (sdk == null) {
@@ -860,77 +951,32 @@ Future<void> main(List<String> args) async {
       'relation validator(s) not evaluable (dropped)',
     );
   } else {
-    final services = Directory(p.join(root.path, 'internal', 'services'));
-    if (!services.existsSync()) {
-      _fail(
-        _exitFetch,
-        'no internal/services and no internal/provider/*_resource.go under '
-        '${root.path}',
+    final AwsHintsScan scan;
+    try {
+      scan = scanFrameworkProvider(
+        root,
+        provider: provider,
+        knownTypes: schemas.resources.keys,
       );
-    }
-    final unread = <String>[];
-    final unresolvedSites = <String>[];
-    final dirs = services.listSync().whereType<Directory>().toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
-    for (final dir in dirs) {
-      for (final source in resourceSources(dir)) {
-        final types = resourceTypeNames(
-          source.typeName.readAsStringSync(),
-          provider: provider,
-          knownTypes: schemas.resources.keys,
-        );
-        if (types.isEmpty) continue;
-        final sourcePath = p.relative(source.schema.path, from: root.path);
-        final FrameworkSchemaScan scan;
-        try {
-          scan = scanFrameworkSchema(source.schema.readAsStringSync());
-        } on FormatException catch (e) {
-          _fail(_exitData, '$sourcePath: ${e.message}');
-        }
-        groupValidators += scan.groups.length + scan.atMostOne.length;
-        unresolvedGroups += scan.unresolved;
-        final switches = scanCreateSwitches(source.typeName);
-        final validated = {
-          for (final h in scan.hints) h.dotted,
-          ...scan.unresolvedSites,
-        };
-        for (final type in types) {
-          unread.addAll([for (final s in scan.unresolvedSites) '$type.$s']);
-          unresolvedSites.addAll([
-            for (final s in switches.unresolvedSites)
-              if (!validated.contains(s)) '$type $s',
-          ]);
-          found.resources[type] = (
-            sourcePath: sourcePath,
-            hints: [
-              ...scan.hints,
-              for (final h in switches.hints)
-                if (!validated.contains(h.dotted)) h,
-            ],
-            groups: scan.groups,
-            atMostOne: scan.atMostOne,
-          );
-          for (final s in scan.unsealed) {
-            unsealed.add('$type $s');
-          }
-        }
-      }
+    } on FileSystemException catch (e) {
+      _fail(_exitFetch, '${e.message} under ${e.path}');
+    } on FormatException catch (e) {
+      _fail(_exitData, e.message);
     }
     final unresolved = unresolvedSiteErrors(
-      unresolvedSites,
+      scan.unresolvedSites,
       readUnresolvedLedger(provider),
     );
     if (unresolved.isNotEmpty) {
       _fail(_exitData, unresolved.join('\n'));
     }
+    found.resources.addAll(scan.byType);
+    unsealed.addAll(scan.unsealed);
     print(
-      'extract_provider_hints: $groupValidators exactly-one / '
-      'at-most-one group(s) in resource schemas, $unresolvedGroups '
+      'extract_provider_hints: ${scan.groupValidators} exactly-one / '
+      'at-most-one group(s) in resource schemas, ${scan.unresolvedGroups} '
       'relation validator(s) not evaluable (dropped)',
     );
-    for (final s in unread) {
-      print('skipped: $s (a value-set validator without literal values)');
-    }
   }
 
   final HintsWriteReport report;

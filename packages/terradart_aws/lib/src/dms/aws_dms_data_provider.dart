@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_certificate.dart' show AwsDmsCertificate;
+
 /// Sensitive field paths for `aws_dms_data_provider`.
 const Set<String> _awsDmsDataProviderSensitive = <String>{};
 
@@ -129,7 +131,7 @@ final class DmsDataProviderDocDbSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -141,7 +143,7 @@ final class DmsDataProviderDocDbSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'port': ?port?.toTfJson(),
     'server_name': ?serverName?.toTfJson(),
@@ -165,7 +167,7 @@ final class DmsDataProviderIbmDb2LuwSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -185,7 +187,7 @@ final class DmsDataProviderIbmDb2LuwSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'encryption_algorithm': ?encryptionAlgorithm?.toTfJson(),
     'port': ?port?.toTfJson(),
@@ -211,7 +213,7 @@ final class DmsDataProviderIbmDb2ZosSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -227,7 +229,7 @@ final class DmsDataProviderIbmDb2ZosSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'port': ?port?.toTfJson(),
     's3_access_role_arn': ?s3AccessRoleArn?.toTfJson(),
@@ -250,7 +252,7 @@ final class DmsDataProviderMariaDbSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<num>? port;
 
@@ -264,7 +266,7 @@ final class DmsDataProviderMariaDbSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'port': ?port?.toTfJson(),
     's3_access_role_arn': ?s3AccessRoleArn?.toTfJson(),
     's3_path': ?s3Path?.toTfJson(),
@@ -287,7 +289,7 @@ final class DmsDataProviderMicrosoftSqlServerSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -303,7 +305,7 @@ final class DmsDataProviderMicrosoftSqlServerSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'port': ?port?.toTfJson(),
     's3_access_role_arn': ?s3AccessRoleArn?.toTfJson(),
@@ -334,7 +336,7 @@ final class DmsDataProviderMongoDbSettings {
 
   final DmsDataProviderAuthType? authType;
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -349,7 +351,7 @@ final class DmsDataProviderMongoDbSettings {
     'auth_mechanism': ?authMechanism?.toTfJson(),
     'auth_source': ?authSource?.toTfJson(),
     'auth_type': ?authType?.toTfJson(),
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'port': ?port?.toTfJson(),
     'server_name': ?serverName?.toTfJson(),
@@ -410,7 +412,7 @@ final class DmsDataProviderMysqlSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<num>? port;
 
@@ -424,7 +426,7 @@ final class DmsDataProviderMysqlSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'port': ?port?.toTfJson(),
     's3_access_role_arn': ?s3AccessRoleArn?.toTfJson(),
     's3_path': ?s3Path?.toTfJson(),
@@ -454,7 +456,7 @@ final class DmsDataProviderOracleSettings {
 
   final TfArg<String>? asmServer;
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -479,7 +481,7 @@ final class DmsDataProviderOracleSettings {
   @internal
   Map<String, Object?> encode() => {
     'asm_server': ?asmServer?.toTfJson(),
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'port': ?port?.toTfJson(),
     's3_access_role_arn': ?s3AccessRoleArn?.toTfJson(),
@@ -511,7 +513,7 @@ final class DmsDataProviderPostgresqlSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -527,7 +529,7 @@ final class DmsDataProviderPostgresqlSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'port': ?port?.toTfJson(),
     's3_access_role_arn': ?s3AccessRoleArn?.toTfJson(),
@@ -582,7 +584,7 @@ final class DmsDataProviderSybaseAseSettings {
     this.sslMode,
   });
 
-  final TfArg<String>? certificateArn;
+  final RefTo<AwsDmsCertificate>? certificateArn;
 
   final TfArg<String>? databaseName;
 
@@ -596,7 +598,7 @@ final class DmsDataProviderSybaseAseSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': ?certificateArn?.toTfJson(),
+    'certificate_arn': ?certificateArn?.encodeAs('certificate_arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'encrypt_password': ?encryptPassword?.toTfJson(),
     'port': ?port?.toTfJson(),

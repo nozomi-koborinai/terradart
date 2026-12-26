@@ -9,6 +9,7 @@ import '../cloudwatch/aws_cloudwatch_log_stream.dart'
     show AwsCloudwatchLogStream;
 import '../directory_service/aws_directory_service_directory.dart'
     show AwsDirectoryServiceDirectory;
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../iam/aws_iam_saml_provider.dart' show AwsIamSamlProvider;
@@ -257,12 +258,12 @@ final class Ec2ClientVpnEndpointTransitGatewayConfiguration {
 
   final Ec2ClientVpnEndpointAvailabilityZone? availabilityZone;
 
-  final TfArg<String>? transitGatewayId;
+  final RefTo<AwsEc2TransitGateway>? transitGatewayId;
 
   @internal
   Map<String, Object?> encode() => {
     ...?availabilityZone?.encode(),
-    'transit_gateway_id': ?transitGatewayId?.toTfJson(),
+    'transit_gateway_id': ?transitGatewayId?.encodeAs('id').toTfJson(),
   };
 }
 

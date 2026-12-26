@@ -12,6 +12,7 @@ import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
 import '../secret_manager/google_secret_manager_secret.dart'
     show GoogleSecretManagerSecret;
+import '../sql/google_sql_database.dart' show GoogleSqlDatabase;
 
 /// Sensitive field paths for `google_sql_database_instance`.
 const Set<String> _googleSqlDatabaseInstanceSensitive = <String>{
@@ -363,7 +364,7 @@ final class SqlDatabaseInstanceClone {
 
   final TfArg<String>? allocatedIpRange;
 
-  final TfArg<List<String>>? databaseNames;
+  final TfArg<List<RefTo<GoogleSqlDatabase>>>? databaseNames;
 
   final TfArg<String>? pointInTime;
 
@@ -378,7 +379,7 @@ final class SqlDatabaseInstanceClone {
   @internal
   Map<String, Object?> encode() => {
     'allocated_ip_range': ?allocatedIpRange?.toTfJson(),
-    'database_names': ?databaseNames?.toTfJson(),
+    'database_names': ?databaseNames?.encodeAs('name').toTfJson(),
     'point_in_time': ?pointInTime?.toTfJson(),
     'preferred_zone': ?preferredZone?.toTfJson(),
     'source_instance_deletion_time': ?sourceInstanceDeletionTime?.toTfJson(),

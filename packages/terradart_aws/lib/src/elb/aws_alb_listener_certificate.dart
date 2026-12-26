@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_alb_listener.dart' show AwsAlbListener;
+
 /// Sensitive field paths for `aws_alb_listener_certificate`.
 const Set<String> _awsAlbListenerCertificateSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsAlbListenerCertificate extends Resource {
   AwsAlbListenerCertificate(
     super.localName, {
     required TfArg<String> certificateArn,
-    required TfArg<String> listenerArn,
+    required RefTo<AwsAlbListener> listenerArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +22,7 @@ final class AwsAlbListenerCertificate extends Resource {
          terraformType: tfType,
          argMap: {
            'certificate_arn': certificateArn,
-           'listener_arn': listenerArn,
+           'listener_arn': listenerArn.encodeAs('arn'),
            'region': ?region,
          },
        );

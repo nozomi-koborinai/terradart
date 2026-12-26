@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
 import '../ec2/aws_ec2_capacity_reservation.dart'
     show AwsEc2CapacityReservation;
 import '../ec2/aws_ec2_secondary_subnet.dart' show AwsEc2SecondarySubnet;
@@ -994,7 +995,7 @@ final class InstanceSecondaryNetworkInterface {
 final class AwsInstance extends Resource {
   AwsInstance(
     super.localName, {
-    TfArg<String>? ami,
+    RefTo<AwsAmi>? ami,
     TfArg<bool>? associatePublicIpAddress,
     TfArg<String>? availabilityZone,
     TfArg<bool>? disableApiStop,
@@ -1049,7 +1050,7 @@ final class AwsInstance extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ami': ?ami,
+           'ami': ?ami?.encodeAs('id'),
            'associate_public_ip_address': ?associatePublicIpAddress,
            'availability_zone': ?availabilityZone,
            'disable_api_stop': ?disableApiStop,

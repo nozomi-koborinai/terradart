@@ -11,6 +11,20 @@ const Set<String> _appwriteProjectSmtpSensitive = <String>{
   'password_wo',
 };
 
+/// Project Smtp enum for `secure`.
+extension type const ProjectSmtpSecure._(TfArg<String> _)
+    implements TfArg<String> {
+  ProjectSmtpSecure.variable(String name) : this._(TfArg.variable(name));
+  ProjectSmtpSecure.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProjectSmtpSecure.arg(TfArg<String> arg) : this._(arg);
+
+  static const tls = ProjectSmtpSecure._(TfArgLiteral('tls'));
+  static const ssl = ProjectSmtpSecure._(TfArgLiteral('ssl'));
+
+  static const List<ProjectSmtpSecure> values = [tls, ssl];
+}
+
 /// At most one of `password`, `password_wo` on `appwrite_project_smtp`: the provider rejects
 /// more than one, so each variant sets one of them and a
 /// null choice sets none.
@@ -93,7 +107,7 @@ final class AppwriteProjectSmtp extends Resource {
     RefTo<AppwriteProject>? projectId,
     TfArg<String>? replyToEmail,
     TfArg<String>? replyToName,
-    TfArg<String>? secure,
+    ProjectSmtpSecure? secure,
     required TfArg<String> senderEmail,
     TfArg<String>? senderName,
     TfArg<String>? username,
