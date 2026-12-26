@@ -192,14 +192,14 @@ void main() {
       expect(slots.argMapEntry('location'), "'location': location,");
     });
 
-    test('an enum override is the enum type, and a list takes an EnumList', () {
+    test('an enum override is the enum type, and a list a plain List', () {
       final slots = _slots(
         typeOverrides: {'note': 'Status', 'colors': 'List<Color>'},
       );
       expect(slots.parameter('note'), 'Status? note');
       expect(slots.argMapEntry('note'), "'note': ?note,");
-      expect(slots.parameter('colors'), 'EnumList<Color>? colors');
-      expect(slots.argMapEntry('colors'), "'colors': ?colors,");
+      expect(slots.parameter('colors'), 'List<Color>? colors');
+      expect(slots.argMapEntry('colors'), "'colors': ?colors?.encode(),");
     });
 
     test('a resource deprecation escapes quotes and backslashes', () {

@@ -20,6 +20,8 @@ extension type const CognitoUserPoolClientAllowedOauthFlows._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CognitoUserPoolClientAllowedOauthFlows.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoUserPoolClientAllowedOauthFlows.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const code = CognitoUserPoolClientAllowedOauthFlows._(
     TfArgLiteral('code'),
@@ -47,6 +49,8 @@ extension type const CognitoUserPoolClientExplicitAuthFlows._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CognitoUserPoolClientExplicitAuthFlows.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoUserPoolClientExplicitAuthFlows.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const adminNoSrpAuth = CognitoUserPoolClientExplicitAuthFlows._(
     TfArgLiteral('ADMIN_NO_SRP_AUTH'),
@@ -270,7 +274,7 @@ final class AwsCognitoUserPoolClient extends Resource {
   AwsCognitoUserPoolClient(
     super.localName, {
     TfArg<num>? accessTokenValidity,
-    EnumList<CognitoUserPoolClientAllowedOauthFlows>? allowedOauthFlows,
+    List<CognitoUserPoolClientAllowedOauthFlows>? allowedOauthFlows,
     TfArg<bool>? allowedOauthFlowsUserPoolClient,
     TfArg<List<String>>? allowedOauthScopes,
     TfArg<num>? authSessionValidity,
@@ -278,7 +282,7 @@ final class AwsCognitoUserPoolClient extends Resource {
     TfArg<String>? defaultRedirectUri,
     TfArg<bool>? enablePropagateAdditionalUserContextData,
     TfArg<bool>? enableTokenRevocation,
-    EnumList<CognitoUserPoolClientExplicitAuthFlows>? explicitAuthFlows,
+    List<CognitoUserPoolClientExplicitAuthFlows>? explicitAuthFlows,
     TfArg<bool>? generateSecret,
     TfArg<num>? idTokenValidity,
     TfArg<List<String>>? logoutUrls,
@@ -290,9 +294,9 @@ final class AwsCognitoUserPoolClient extends Resource {
     TfArg<List<String>>? supportedIdentityProviders,
     required RefTo<AwsCognitoUserPool> userPoolId,
     TfArg<List<String>>? writeAttributes,
-    List<CognitoUserPoolClientAnalyticsConfiguration>? analyticsConfiguration,
-    List<CognitoUserPoolClientRefreshTokenRotation>? refreshTokenRotation,
-    List<CognitoUserPoolClientTokenValidityUnits>? tokenValidityUnits,
+    CognitoUserPoolClientAnalyticsConfiguration? analyticsConfiguration,
+    CognitoUserPoolClientRefreshTokenRotation? refreshTokenRotation,
+    CognitoUserPoolClientTokenValidityUnits? tokenValidityUnits,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -301,7 +305,7 @@ final class AwsCognitoUserPoolClient extends Resource {
          terraformType: tfType,
          argMap: {
            'access_token_validity': ?accessTokenValidity,
-           'allowed_oauth_flows': ?allowedOauthFlows,
+           'allowed_oauth_flows': ?allowedOauthFlows?.encode(),
            'allowed_oauth_flows_user_pool_client':
                ?allowedOauthFlowsUserPoolClient,
            'allowed_oauth_scopes': ?allowedOauthScopes,
@@ -311,7 +315,7 @@ final class AwsCognitoUserPoolClient extends Resource {
            'enable_propagate_additional_user_context_data':
                ?enablePropagateAdditionalUserContextData,
            'enable_token_revocation': ?enableTokenRevocation,
-           'explicit_auth_flows': ?explicitAuthFlows,
+           'explicit_auth_flows': ?explicitAuthFlows?.encode(),
            'generate_secret': ?generateSecret,
            'id_token_validity': ?idTokenValidity,
            'logout_urls': ?logoutUrls,
@@ -325,15 +329,15 @@ final class AwsCognitoUserPoolClient extends Resource {
            'write_attributes': ?writeAttributes,
            if (analyticsConfiguration != null)
              'analytics_configuration': TfArg.literal([
-               for (final e in analyticsConfiguration) e.encode(),
+               analyticsConfiguration.encode(),
              ]),
            if (refreshTokenRotation != null)
              'refresh_token_rotation': TfArg.literal([
-               for (final e in refreshTokenRotation) e.encode(),
+               refreshTokenRotation.encode(),
              ]),
            if (tokenValidityUnits != null)
              'token_validity_units': TfArg.literal([
-               for (final e in tokenValidityUnits) e.encode(),
+               tokenValidityUnits.encode(),
              ]),
          },
        );

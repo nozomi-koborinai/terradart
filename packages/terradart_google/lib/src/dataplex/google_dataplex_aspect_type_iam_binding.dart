@@ -45,7 +45,7 @@ final class GoogleDataplexAspectTypeIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataplexAspectType> aspectType,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexAspectTypeIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleDataplexAspectTypeIamBinding extends Resource {
          argMap: {
            'aspect_type_id': aspectType.encodeAs('aspect_type_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? aspectType.alsoAs('location')),

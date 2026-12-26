@@ -46,7 +46,7 @@ final class GoogleSourcerepoRepositoryIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleSourcerepoRepository> repository,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     SourcerepoRepositoryIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleSourcerepoRepositoryIamBinding extends Resource {
          argMap: {
            'repository': repository.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? repository.alsoAs('project')),

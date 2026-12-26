@@ -15,16 +15,16 @@ const Set<String> _googleDnsOutboundEndpointSensitive = <String>{};
 final class GoogleDnsOutboundEndpoint extends Resource {
   GoogleDnsOutboundEndpoint(
     super.localName, {
+    required TfArg<String> name,
+    required TfArg<String> location,
+    required RefTo<GoogleComputeNetwork> network,
+    required RefTo<GoogleComputeSubnetwork> subnetwork,
+    TfArg<String>? endpointIp,
+    TfArg<String>? description,
+    TfArg<Map<String, String>>? labels,
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
-    TfArg<String>? endpointIp,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    required TfArg<String> name,
-    required RefTo<GoogleComputeNetwork> network,
     TfArg<String>? project,
-    required RefTo<GoogleComputeSubnetwork> subnetwork,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -32,16 +32,16 @@ final class GoogleDnsOutboundEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'name': name,
+           'location': location,
+           'network': network.encodeAs('id'),
+           'subnetwork': subnetwork.encodeAs('id'),
+           'endpoint_ip': ?endpointIp,
+           'description': ?description,
+           'labels': ?labels,
            'annotations': ?annotations,
            'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'endpoint_ip': ?endpointIp,
-           'labels': ?labels,
-           'location': location,
-           'name': name,
-           'network': network.encodeAs('id'),
            'project': ?project,
-           'subnetwork': subnetwork.encodeAs('id'),
          },
        );
 

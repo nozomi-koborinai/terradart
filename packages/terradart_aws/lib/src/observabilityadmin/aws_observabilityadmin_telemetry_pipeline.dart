@@ -25,7 +25,7 @@ final class AwsObservabilityadminTelemetryPipeline extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<ObservabilityadminTelemetryPipelineConfiguration>? configuration,
+    required ObservabilityadminTelemetryPipelineConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -36,10 +36,7 @@ final class AwsObservabilityadminTelemetryPipeline extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

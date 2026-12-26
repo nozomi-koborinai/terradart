@@ -141,7 +141,7 @@ final class MaintenanceConfigurationLinux {
     this.packageNamesMaskToInclude,
   });
 
-  final EnumList<MaintenanceConfigurationLinuxClassificationsToInclude>?
+  final List<MaintenanceConfigurationLinuxClassificationsToInclude>?
   classificationsToInclude;
 
   final TfArg<List<String>>? packageNamesMaskToExclude;
@@ -169,6 +169,9 @@ extension type const MaintenanceConfigurationLinuxClassificationsToInclude._(
   const MaintenanceConfigurationLinuxClassificationsToInclude.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MaintenanceConfigurationLinuxClassificationsToInclude.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const critical =
       MaintenanceConfigurationLinuxClassificationsToInclude._(
@@ -196,7 +199,7 @@ final class MaintenanceConfigurationWindows {
     this.kbNumbersToInclude,
   });
 
-  final EnumList<MaintenanceConfigurationWindowsClassificationsToInclude>?
+  final List<MaintenanceConfigurationWindowsClassificationsToInclude>?
   classificationsToInclude;
 
   final TfArg<List<String>>? kbNumbersToExclude;
@@ -224,6 +227,9 @@ extension type const MaintenanceConfigurationWindowsClassificationsToInclude._(
   const MaintenanceConfigurationWindowsClassificationsToInclude.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MaintenanceConfigurationWindowsClassificationsToInclude.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const critical =
       MaintenanceConfigurationWindowsClassificationsToInclude._(

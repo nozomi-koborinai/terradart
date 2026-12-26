@@ -44,7 +44,7 @@ final class GoogleGkeHubScopeIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleGkeHubScope> scope,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     GkeHubScopeIamBindingCondition? condition,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleGkeHubScopeIamBinding extends Resource {
          argMap: {
            'scope_id': scope.encodeAs('scope_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? scope.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

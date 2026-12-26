@@ -58,7 +58,7 @@ final class AwsResourceexplorer2View extends Resource {
     TfArg<String>? region,
     TfArg<String>? scope,
     TfArg<Map<String, String>>? tags,
-    List<Resourceexplorer2ViewFilters>? filters,
+    Resourceexplorer2ViewFilters? filters,
     List<Resourceexplorer2ViewIncludedProperty>? includedProperty,
     super.lifecycle,
     super.dependsOn,
@@ -72,8 +72,7 @@ final class AwsResourceexplorer2View extends Resource {
            'region': ?region,
            'scope': ?scope,
            'tags': ?tags,
-           if (filters != null)
-             'filters': TfArg.literal([for (final e in filters) e.encode()]),
+           if (filters != null) 'filters': TfArg.literal([filters.encode()]),
            if (includedProperty != null)
              'included_property': TfArg.literal([
                for (final e in includedProperty) e.encode(),

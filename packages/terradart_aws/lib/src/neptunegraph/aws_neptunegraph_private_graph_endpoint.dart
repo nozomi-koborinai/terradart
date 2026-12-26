@@ -16,9 +16,9 @@ final class AwsNeptunegraphPrivateGraphEndpoint extends Resource {
     super.localName, {
     required RefTo<AwsNeptunegraphGraph> graphIdentifier,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
+    List<RefTo<AwsSubnet>>? subnetIds,
     required RefTo<AwsVpc> vpcId,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

@@ -9,3 +9,5 @@ properties:
       - "PendingReview"
       - "Approved"
       - "Archived"
+single_blocks:
+  - "security_config"

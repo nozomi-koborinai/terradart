@@ -455,7 +455,7 @@ final class WorkersScriptBindings {
 
   final WorkersScriptType type;
 
-  final EnumList<WorkersScriptUsages>? usages;
+  final List<WorkersScriptUsages>? usages;
 
   final TfArg<String>? versionId;
 
@@ -674,6 +674,8 @@ extension type const WorkersScriptUsages._(TfArg<String> _)
   WorkersScriptUsages.expression(String template)
     : this._(TfArg.expression(template));
   const WorkersScriptUsages.arg(TfArg<String> arg) : this._(arg);
+  WorkersScriptUsages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const encrypt = WorkersScriptUsages._(TfArgLiteral('encrypt'));
   static const decrypt = WorkersScriptUsages._(TfArgLiteral('decrypt'));

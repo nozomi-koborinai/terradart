@@ -108,15 +108,40 @@ final class AppConfigurationEncryption {
 final class AppConfigurationIdentity {
   const AppConfigurationIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final AppConfigurationType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const AppConfigurationType._(TfArg<String> _)
+    implements TfArg<String> {
+  AppConfigurationType.variable(String name) : this._(TfArg.variable(name));
+  AppConfigurationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const AppConfigurationType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = AppConfigurationType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = AppConfigurationType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = AppConfigurationType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<AppConfigurationType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `replica` block of

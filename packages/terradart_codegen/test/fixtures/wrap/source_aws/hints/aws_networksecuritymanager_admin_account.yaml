@@ -18,3 +18,9 @@ properties:
       - "OFFBOARDED"
 exactly_one_of_groups:
   - ["admin_scope.scope_filter.exclude_only", "admin_scope.scope_filter.include_all", "admin_scope.scope_filter.include_only"]
+single_blocks:
+  - "admin_scope"
+  - "admin_scope.firewall_type_scope"
+  - "admin_scope.scope_filter"
+  - "admin_scope.scope_filter.exclude_only"
+  - "admin_scope.scope_filter.include_only"

@@ -41,7 +41,7 @@ final class AwsApiGatewayAuthorizer extends Resource {
     TfArg<String>? identitySource,
     TfArg<String>? identityValidationExpression,
     required TfArg<String> name,
-    TfArg<List<RefTo<AwsCognitoUserPool>>>? providerArns,
+    List<RefTo<AwsCognitoUserPool>>? providerArns,
     TfArg<String>? region,
     required RefTo<AwsApiGatewayRestApi> restApiId,
     ApiGatewayAuthorizerType? type,

@@ -139,9 +139,9 @@ final class SyntheticsCanaryVpcConfig {
 
   final TfArg<bool>? ipv6AllowedForDualStack;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnetIds;
+  final List<RefTo<AwsSubnet>>? subnetIds;
 
   @internal
   Map<String, Object?> encode() => {

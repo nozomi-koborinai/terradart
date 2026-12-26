@@ -48,7 +48,7 @@ final class GoogleLoggingLogViewIamBinding extends Resource {
     required RefTo<GoogleLoggingLogView> logView,
     TfArg<String>? parent,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     LoggingLogViewIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -62,7 +62,7 @@ final class GoogleLoggingLogViewIamBinding extends Resource {
            'name': logView.encodeAs('name'),
            'parent': ?(parent ?? logView.alsoAs('parent')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

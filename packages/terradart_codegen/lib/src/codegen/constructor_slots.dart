@@ -58,7 +58,11 @@ final class ConstructorSlots {
           ),
           appliedDeprecations[attr.name],
         ),
-        argMapEntry: _argMapEntry(attr.name, isRequired),
+        argMapEntry: _argMapEntry(
+          attr.name,
+          isRequired,
+          list: isEnumListType(typeOverride ?? writeDartType(attr.type)),
+        ),
       );
     }
     for (final nested in def.root.nestedBlocks) {
@@ -165,6 +169,7 @@ final class ConstructorSlots {
     required: child.required,
     repeated: child.repeated,
     keyed: child.keyed,
+    singleInList: child.singleInList,
     wrapInTfArg: false,
   );
 
@@ -264,6 +269,8 @@ final class ConstructorSlots {
         ? '[for (final e in $dartName) e.encode()]'
         : spec.keyed
         ? '{for (final e in $dartName.entries) e.key: e.value.encode()}'
+        : spec.singleInList
+        ? '[$dartName.encode()]'
         : '$dartName.encode()';
     final entry = "'${spec.tfName}': TfArg.literal($encodeExpr),";
     final argMapEntry = isRequired ? entry : 'if ($dartName != null) $entry';
@@ -279,6 +286,7 @@ HelperMember _helperMember({
   required bool repeated,
   required bool keyed,
   required bool wrapInTfArg,
+  bool singleInList = false,
   bool sensitive = false,
 }) {
   final ident = safeDartIdentifier(dartName);
@@ -302,11 +310,13 @@ HelperMember _helperMember({
   } else if (keyed) {
     final source = required ? ident : '$ident!';
     valueExpr = '{for (final e in $source.entries) e.key: e.value$accessor}';
+  } else if (singleInList) {
+    valueExpr = '[${required ? ident : '$ident!'}$accessor]';
   } else {
     valueExpr = required ? '$ident$accessor' : '?$ident?$accessor';
   }
   final entry = "'$tfName': $valueExpr,";
-  final encodeEntry = required || !(repeated || keyed)
+  final encodeEntry = required || !(repeated || keyed || singleInList)
       ? entry
       : 'if ($ident != null) $entry';
   return (ctorParam: ctorParam, fieldDecl: fieldDecl, encodeEntry: encodeEntry);
@@ -355,10 +365,10 @@ String _nestedBlockParam(NestedBlockDef nested, {required bool isRequired}) {
   return '${modifier}TfArg<$innerType>$nullSuffix $dartName';
 }
 
-String _argMapEntry(String snakeName, bool isRequired) {
+String _argMapEntry(String snakeName, bool isRequired, {bool list = false}) {
   final camel = snakeToDartIdent(snakeName);
-  if (isRequired) return "'$snakeName': $camel,";
-  return "'$snakeName': ?$camel,";
+  if (isRequired) return "'$snakeName': $camel${list ? '.encode()' : ''},";
+  return "'$snakeName': ?$camel${list ? '?.encode()' : ''},";
 }
 
 String _deprecated(String param, String? deprecation) {

@@ -254,7 +254,7 @@ WrapperOverride _derive(
         ident: ident,
         fieldType: argTypeFor(dartType, sensitive: takesSensitive(attr)),
         encodeExpr: '$ident.toTfJson()',
-        argMapExpr: ident,
+        argMapExpr: isEnumListType(dartType) ? '$ident.encode()' : ident,
         deprecation: deprecation,
         defaultValue: null,
       );
@@ -266,6 +266,8 @@ WrapperOverride _derive(
       final bare = ConstructorSlots.nestedParamType(spec);
       final encode = spec.repeated
           ? '[for (final e in $ident) e.encode()]'
+          : spec.singleInList
+          ? '[$ident.encode()]'
           : '$ident.encode()';
       return (
         tfName: m,

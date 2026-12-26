@@ -21,3 +21,9 @@ properties:
           - "ALL"
           - "KEYS_ONLY"
           - "INCLUDE"
+required_blocks:
+  - "key_schema"
+single_blocks:
+  - "on_demand_throughput"
+  - "projection"
+  - "provisioned_throughput"

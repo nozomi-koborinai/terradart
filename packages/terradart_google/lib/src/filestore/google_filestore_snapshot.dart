@@ -33,7 +33,7 @@ const Set<String> _googleFilestoreSnapshotSensitive = <String>{};
 ///   ),
 ///   networks: [
 ///     FilestoreInstanceNetworks(
-///       modes: .literal([.modeIpv4]),
+///       modes: [.modeIpv4],
 ///       network: vpc.ref,
 ///     ),
 ///   ],

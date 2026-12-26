@@ -45,7 +45,7 @@ extension type const IvschatRoomFallbackResult._(TfArg<String> _)
 final class AwsIvschatRoom extends Resource {
   AwsIvschatRoom(
     super.localName, {
-    TfArg<List<RefTo<AwsIvschatLoggingConfiguration>>>?
+    List<RefTo<AwsIvschatLoggingConfiguration>>?
     loggingConfigurationIdentifiers,
     TfArg<num>? maximumMessageLength,
     TfArg<num>? maximumMessageRatePerSecond,

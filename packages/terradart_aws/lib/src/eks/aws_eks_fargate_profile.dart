@@ -35,7 +35,7 @@ final class AwsEksFargateProfile extends Resource {
     required TfArg<String> fargateProfileName,
     required RefTo<AwsIamRole> podExecutionRoleArn,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
+    List<RefTo<AwsSubnet>>? subnetIds,
     TfArg<Map<String, String>>? tags,
     required List<EksFargateProfileSelector> selector,
     super.lifecycle,

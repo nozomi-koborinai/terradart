@@ -32,6 +32,7 @@ void main() {
         TfRef<String>() => 'ref',
         TfArgVariable<String>() => 'variable',
         TfArgExpression<String>() => 'expression',
+        TfArgAll() => 'all',
       };
       expect(kind, 'literal');
     });
@@ -174,13 +175,14 @@ void main() {
     });
   });
 
-  group('TfArg sealed exhaustive (4-way)', () {
-    test('switch covers Literal, Ref, Variable, Expression', () {
+  group('TfArg sealed exhaustive (5-way)', () {
+    test('switch covers Literal, Ref, Variable, Expression, All', () {
       String dispatch(TfArg<String> arg) => switch (arg) {
         TfArgLiteral<String>() => 'literal',
         TfRef<String>() => 'ref',
         TfArgVariable<String>() => 'variable',
         TfArgExpression<String>() => 'expression',
+        TfArgAll() => 'all',
       };
 
       expect(dispatch(const TfArgLiteral<String>('x')), equals('literal'));

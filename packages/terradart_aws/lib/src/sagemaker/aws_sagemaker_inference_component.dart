@@ -20,7 +20,7 @@ sealed class SagemakerInferenceComponentSpec {
 
   /// Sets `specification`.
   const factory SagemakerInferenceComponentSpec.specification(
-    List<SagemakerInferenceComponentSpecification> specification,
+    SagemakerInferenceComponentSpecification specification,
   ) = SagemakerInferenceComponentSpecSpecification;
 
   /// Sets `specifications`.
@@ -46,7 +46,7 @@ final class SagemakerInferenceComponentSpecSpecification
     extends SagemakerInferenceComponentSpec {
   const SagemakerInferenceComponentSpecSpecification(this.specification);
 
-  final List<SagemakerInferenceComponentSpecification> specification;
+  final SagemakerInferenceComponentSpecification specification;
 
   @internal
   @override
@@ -55,13 +55,13 @@ final class SagemakerInferenceComponentSpecSpecification
   @internal
   @override
   Map<String, Object?> encode() => {
-    'specification': [for (final e in specification) e.encode()],
+    'specification': [specification.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'specification': TfArg.literal([for (final e in specification) e.encode()]),
+    'specification': TfArg.literal([specification.encode()]),
   };
 }
 
@@ -97,25 +97,19 @@ final class SagemakerInferenceComponentSpecSpecifications
 final class SagemakerInferenceComponentDeploymentConfig {
   const SagemakerInferenceComponentDeploymentConfig({
     this.autoRollbackConfiguration,
-    this.rollingUpdatePolicy,
+    required this.rollingUpdatePolicy,
   });
 
-  final List<SagemakerInferenceComponentAutoRollbackConfiguration>?
+  final SagemakerInferenceComponentAutoRollbackConfiguration?
   autoRollbackConfiguration;
 
-  final List<SagemakerInferenceComponentRollingUpdatePolicy>?
-  rollingUpdatePolicy;
+  final SagemakerInferenceComponentRollingUpdatePolicy rollingUpdatePolicy;
 
   @internal
   Map<String, Object?> encode() => {
     if (autoRollbackConfiguration != null)
-      'auto_rollback_configuration': [
-        for (final e in autoRollbackConfiguration!) e.encode(),
-      ],
-    if (rollingUpdatePolicy != null)
-      'rolling_update_policy': [
-        for (final e in rollingUpdatePolicy!) e.encode(),
-      ],
+      'auto_rollback_configuration': [autoRollbackConfiguration!.encode()],
+    'rolling_update_policy': [rollingUpdatePolicy.encode()],
   };
 }
 
@@ -154,7 +148,7 @@ final class SagemakerInferenceComponentRollingUpdatePolicy {
   const SagemakerInferenceComponentRollingUpdatePolicy({
     this.maximumExecutionTimeoutInSeconds,
     required this.waitIntervalInSeconds,
-    this.maximumBatchSize,
+    required this.maximumBatchSize,
     this.rollbackMaximumBatchSize,
   });
 
@@ -162,9 +156,9 @@ final class SagemakerInferenceComponentRollingUpdatePolicy {
 
   final TfArg<num> waitIntervalInSeconds;
 
-  final List<SagemakerInferenceComponentMaximumBatchSize>? maximumBatchSize;
+  final SagemakerInferenceComponentMaximumBatchSize maximumBatchSize;
 
-  final List<SagemakerInferenceComponentRollbackMaximumBatchSize>?
+  final SagemakerInferenceComponentRollbackMaximumBatchSize?
   rollbackMaximumBatchSize;
 
   @internal
@@ -172,12 +166,9 @@ final class SagemakerInferenceComponentRollingUpdatePolicy {
     'maximum_execution_timeout_in_seconds': ?maximumExecutionTimeoutInSeconds
         ?.toTfJson(),
     'wait_interval_in_seconds': waitIntervalInSeconds.toTfJson(),
-    if (maximumBatchSize != null)
-      'maximum_batch_size': [for (final e in maximumBatchSize!) e.encode()],
+    'maximum_batch_size': [maximumBatchSize.encode()],
     if (rollbackMaximumBatchSize != null)
-      'rollback_maximum_batch_size': [
-        for (final e in rollbackMaximumBatchSize!) e.encode(),
-      ],
+      'rollback_maximum_batch_size': [rollbackMaximumBatchSize!.encode()],
   };
 }
 
@@ -276,16 +267,16 @@ final class SagemakerInferenceComponentSpecification {
 
   final RefTo<AwsSagemakerModel>? modelName;
 
-  final List<SagemakerInferenceComponentComputeResourceRequirements>?
+  final SagemakerInferenceComponentComputeResourceRequirements?
   computeResourceRequirements;
 
-  final List<SagemakerInferenceComponentContainer>? container;
+  final SagemakerInferenceComponentContainer? container;
 
-  final List<SagemakerInferenceComponentDataCacheConfig>? dataCacheConfig;
+  final SagemakerInferenceComponentDataCacheConfig? dataCacheConfig;
 
-  final List<SagemakerInferenceComponentSchedulingConfig>? schedulingConfig;
+  final SagemakerInferenceComponentSchedulingConfig? schedulingConfig;
 
-  final List<SagemakerInferenceComponentStartupParameters>? startupParameters;
+  final SagemakerInferenceComponentStartupParameters? startupParameters;
 
   @internal
   Map<String, Object?> encode() => {
@@ -295,17 +286,14 @@ final class SagemakerInferenceComponentSpecification {
     'instance_type': ?instanceType?.toTfJson(),
     'model_name': ?modelName?.encodeAs('name').toTfJson(),
     if (computeResourceRequirements != null)
-      'compute_resource_requirements': [
-        for (final e in computeResourceRequirements!) e.encode(),
-      ],
-    if (container != null)
-      'container': [for (final e in container!) e.encode()],
+      'compute_resource_requirements': [computeResourceRequirements!.encode()],
+    if (container != null) 'container': [container!.encode()],
     if (dataCacheConfig != null)
-      'data_cache_config': [for (final e in dataCacheConfig!) e.encode()],
+      'data_cache_config': [dataCacheConfig!.encode()],
     if (schedulingConfig != null)
-      'scheduling_config': [for (final e in schedulingConfig!) e.encode()],
+      'scheduling_config': [schedulingConfig!.encode()],
     if (startupParameters != null)
-      'startup_parameters': [for (final e in startupParameters!) e.encode()],
+      'startup_parameters': [startupParameters!.encode()],
   };
 }
 
@@ -1480,7 +1468,7 @@ final class SagemakerInferenceComponentContainer {
 
   final TfArg<String>? image;
 
-  final List<SagemakerInferenceComponentContainerMetricsConfig>?
+  final SagemakerInferenceComponentContainerMetricsConfig?
   containerMetricsConfig;
 
   @internal
@@ -1489,9 +1477,7 @@ final class SagemakerInferenceComponentContainer {
     'environment': ?environment?.toTfJson(),
     'image': ?image?.toTfJson(),
     if (containerMetricsConfig != null)
-      'container_metrics_config': [
-        for (final e in containerMetricsConfig!) e.encode(),
-      ],
+      'container_metrics_config': [containerMetricsConfig!.encode()],
   };
 }
 
@@ -1504,12 +1490,12 @@ final class SagemakerInferenceComponentContainerMetricsConfig {
     this.metricsEndpoint,
   });
 
-  final List<SagemakerInferenceComponentMetricsEndpoint>? metricsEndpoint;
+  final SagemakerInferenceComponentMetricsEndpoint? metricsEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     if (metricsEndpoint != null)
-      'metrics_endpoint': [for (final e in metricsEndpoint!) e.encode()],
+      'metrics_endpoint': [metricsEndpoint!.encode()],
   };
 }
 
@@ -1562,16 +1548,14 @@ final class SagemakerInferenceComponentSchedulingConfig {
 
   final SagemakerInferenceComponentPlacementStrategy placementStrategy;
 
-  final List<SagemakerInferenceComponentAvailabilityZoneBalance>?
+  final SagemakerInferenceComponentAvailabilityZoneBalance?
   availabilityZoneBalance;
 
   @internal
   Map<String, Object?> encode() => {
     'placement_strategy': placementStrategy.toTfJson(),
     if (availabilityZoneBalance != null)
-      'availability_zone_balance': [
-        for (final e in availabilityZoneBalance!) e.encode(),
-      ],
+      'availability_zone_balance': [availabilityZoneBalance!.encode()],
   };
 }
 
@@ -1686,16 +1670,16 @@ final class SagemakerInferenceComponentSpecifications {
 
   final RefTo<AwsSagemakerModel>? modelName;
 
-  final List<SagemakerInferenceComponentComputeResourceRequirements>?
+  final SagemakerInferenceComponentComputeResourceRequirements?
   computeResourceRequirements;
 
-  final List<SagemakerInferenceComponentContainer>? container;
+  final SagemakerInferenceComponentContainer? container;
 
-  final List<SagemakerInferenceComponentDataCacheConfig>? dataCacheConfig;
+  final SagemakerInferenceComponentDataCacheConfig? dataCacheConfig;
 
-  final List<SagemakerInferenceComponentSchedulingConfig>? schedulingConfig;
+  final SagemakerInferenceComponentSchedulingConfig? schedulingConfig;
 
-  final List<SagemakerInferenceComponentStartupParameters>? startupParameters;
+  final SagemakerInferenceComponentStartupParameters? startupParameters;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1703,17 +1687,14 @@ final class SagemakerInferenceComponentSpecifications {
     'instance_type': ?instanceType?.toTfJson(),
     'model_name': ?modelName?.encodeAs('name').toTfJson(),
     if (computeResourceRequirements != null)
-      'compute_resource_requirements': [
-        for (final e in computeResourceRequirements!) e.encode(),
-      ],
-    if (container != null)
-      'container': [for (final e in container!) e.encode()],
+      'compute_resource_requirements': [computeResourceRequirements!.encode()],
+    if (container != null) 'container': [container!.encode()],
     if (dataCacheConfig != null)
-      'data_cache_config': [for (final e in dataCacheConfig!) e.encode()],
+      'data_cache_config': [dataCacheConfig!.encode()],
     if (schedulingConfig != null)
-      'scheduling_config': [for (final e in schedulingConfig!) e.encode()],
+      'scheduling_config': [schedulingConfig!.encode()],
     if (startupParameters != null)
-      'startup_parameters': [for (final e in startupParameters!) e.encode()],
+      'startup_parameters': [startupParameters!.encode()],
   };
 }
 
@@ -1726,8 +1707,8 @@ final class AwsSagemakerInferenceComponent extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? variantName,
-    List<SagemakerInferenceComponentDeploymentConfig>? deploymentConfig,
-    List<SagemakerInferenceComponentRuntimeConfig>? runtimeConfig,
+    SagemakerInferenceComponentDeploymentConfig? deploymentConfig,
+    SagemakerInferenceComponentRuntimeConfig? runtimeConfig,
     required SagemakerInferenceComponentSpec spec,
     super.lifecycle,
     super.dependsOn,
@@ -1742,13 +1723,9 @@ final class AwsSagemakerInferenceComponent extends Resource {
            'tags': ?tags,
            'variant_name': ?variantName,
            if (deploymentConfig != null)
-             'deployment_config': TfArg.literal([
-               for (final e in deploymentConfig) e.encode(),
-             ]),
+             'deployment_config': TfArg.literal([deploymentConfig.encode()]),
            if (runtimeConfig != null)
-             'runtime_config': TfArg.literal([
-               for (final e in runtimeConfig) e.encode(),
-             ]),
+             'runtime_config': TfArg.literal([runtimeConfig.encode()]),
            ...spec.argMap,
          },
        );

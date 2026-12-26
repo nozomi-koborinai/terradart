@@ -2,9 +2,5 @@
 # v6.75.0 internal/service/resourceexplorer2/view.go. Never hand-edit;
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
-properties:
-  - api_name: included_property
-    properties:
-      - api_name: name
-        enum_values:
-          - "tags"
+single_blocks:
+  - "filters"

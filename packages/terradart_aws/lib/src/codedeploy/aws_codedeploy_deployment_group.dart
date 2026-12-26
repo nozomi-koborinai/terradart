@@ -480,7 +480,7 @@ final class CodedeployDeploymentGroupTargetGroupPairInfo {
 final class CodedeployDeploymentGroupProdTrafficRoute {
   const CodedeployDeploymentGroupProdTrafficRoute({required this.listenerArns});
 
-  final TfArg<List<RefTo<AwsLbListener>>> listenerArns;
+  final List<RefTo<AwsLbListener>> listenerArns;
 
   @internal
   Map<String, Object?> encode() => {
@@ -546,7 +546,7 @@ final class CodedeployDeploymentGroupTriggerConfiguration {
     required this.triggerTargetArn,
   });
 
-  final EnumList<CodedeployDeploymentGroupTriggerEvents> triggerEvents;
+  final List<CodedeployDeploymentGroupTriggerEvents> triggerEvents;
 
   final TfArg<String> triggerName;
 
@@ -569,6 +569,8 @@ extension type const CodedeployDeploymentGroupTriggerEvents._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CodedeployDeploymentGroupTriggerEvents.arg(TfArg<String> arg)
     : this._(arg);
+  CodedeployDeploymentGroupTriggerEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const deploymentStart = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentStart'),
@@ -620,7 +622,7 @@ final class AwsCodedeployDeploymentGroup extends Resource {
   AwsCodedeployDeploymentGroup(
     super.localName, {
     required RefTo<AwsCodedeployApp> appName,
-    TfArg<List<RefTo<AwsAutoscalingGroup>>>? autoscalingGroups,
+    List<RefTo<AwsAutoscalingGroup>>? autoscalingGroups,
     RefTo<AwsCodedeployDeploymentConfig>? deploymentConfigName,
     required TfArg<String> deploymentGroupName,
     CodedeployDeploymentGroupOutdatedInstancesStrategy?

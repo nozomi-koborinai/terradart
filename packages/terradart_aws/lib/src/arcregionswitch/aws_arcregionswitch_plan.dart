@@ -116,12 +116,12 @@ final class ArcregionswitchPlanReportConfiguration {
 final class ArcregionswitchPlanReportOutput {
   const ArcregionswitchPlanReportOutput({this.s3Configuration});
 
-  final List<ArcregionswitchPlanS3Configuration>? s3Configuration;
+  final ArcregionswitchPlanS3Configuration? s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
     if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+      's3_configuration': [s3Configuration!.encode()],
   };
 }
 
@@ -369,7 +369,7 @@ final class ArcregionswitchPlanStep {
   final List<ArcregionswitchPlanRdsPromoteReadReplicaConfig>?
   rdsPromoteReadReplicaConfig;
 
-  final List<ArcregionswitchPlanRdsSwitchoverReadReplicaConfig>?
+  final ArcregionswitchPlanRdsSwitchoverReadReplicaConfig?
   rdsSwitchoverReadReplicaConfig;
 
   final List<ArcregionswitchPlanRegionSwitchPlanConfig>? regionSwitchPlanConfig;
@@ -438,7 +438,7 @@ final class ArcregionswitchPlanStep {
       ],
     if (rdsSwitchoverReadReplicaConfig != null)
       'rds_switchover_read_replica_config': [
-        for (final e in rdsSwitchoverReadReplicaConfig!) e.encode(),
+        rdsSwitchoverReadReplicaConfig!.encode(),
       ],
     if (regionSwitchPlanConfig != null)
       'region_switch_plan_config': [
@@ -963,8 +963,7 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
 
   final List<ArcregionswitchPlanAsg>? asg;
 
-  final List<ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful>?
-  ungraceful;
+  final ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful? ungraceful;
 
   @internal
   Map<String, Object?> encode() => {
@@ -973,8 +972,7 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
     'wait_elb_target_group_healthy': ?waitElbTargetGroupHealthy?.toTfJson(),
     if (asg != null) 'asg': [for (final e in asg!) e.encode()],
-    if (ungraceful != null)
-      'ungraceful': [for (final e in ungraceful!) e.encode()],
+    if (ungraceful != null) 'ungraceful': [ungraceful!.encode()],
   };
 }
 
@@ -1100,8 +1098,7 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
 
   final List<ArcregionswitchPlanService>? service;
 
-  final List<ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful>?
-  ungraceful;
+  final ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful? ungraceful;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1110,8 +1107,7 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
     'wait_elb_target_group_healthy': ?waitElbTargetGroupHealthy?.toTfJson(),
     if (service != null) 'service': [for (final e in service!) e.encode()],
-    if (ungraceful != null)
-      'ungraceful': [for (final e in ungraceful!) e.encode()],
+    if (ungraceful != null) 'ungraceful': [ungraceful!.encode()],
   };
 }
 
@@ -1628,7 +1624,7 @@ final class ArcregionswitchPlanParallelConfigStep {
   final List<ArcregionswitchPlanRdsPromoteReadReplicaConfig>?
   rdsPromoteReadReplicaConfig;
 
-  final List<ArcregionswitchPlanRdsSwitchoverReadReplicaConfig>?
+  final ArcregionswitchPlanRdsSwitchoverReadReplicaConfig?
   rdsSwitchoverReadReplicaConfig;
 
   final List<ArcregionswitchPlanRegionSwitchPlanConfig>? regionSwitchPlanConfig;
@@ -1695,7 +1691,7 @@ final class ArcregionswitchPlanParallelConfigStep {
       ],
     if (rdsSwitchoverReadReplicaConfig != null)
       'rds_switchover_read_replica_config': [
-        for (final e in rdsSwitchoverReadReplicaConfig!) e.encode(),
+        rdsSwitchoverReadReplicaConfig!.encode(),
       ],
     if (regionSwitchPlanConfig != null)
       'region_switch_plan_config': [
@@ -1787,8 +1783,7 @@ final class ArcregionswitchPlanRdsSwitchoverReadReplicaConfig {
 
   final TfArg<num>? timeoutMinutes;
 
-  final List<ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngraceful>?
-  ungraceful;
+  final ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngraceful? ungraceful;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1796,8 +1791,7 @@ final class ArcregionswitchPlanRdsSwitchoverReadReplicaConfig {
     'db_instance_arn_map': dbInstanceArnMap.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
-    if (ungraceful != null)
-      'ungraceful': [for (final e in ungraceful!) e.encode()],
+    if (ungraceful != null) 'ungraceful': [ungraceful!.encode()],
   };
 }
 
@@ -1942,7 +1936,7 @@ final class AwsArcregionswitchPlan extends Resource {
     TfArg<bool>? serviceQuotaChecksEnabled,
     TfArg<Map<String, String>>? tags,
     List<ArcregionswitchPlanAssociatedAlarms>? associatedAlarms,
-    List<ArcregionswitchPlanReportConfiguration>? reportConfiguration,
+    ArcregionswitchPlanReportConfiguration? reportConfiguration,
     List<ArcregionswitchPlanTriggers>? triggers,
     List<ArcregionswitchPlanWorkflow>? workflow,
     super.lifecycle,
@@ -1968,7 +1962,7 @@ final class AwsArcregionswitchPlan extends Resource {
              ]),
            if (reportConfiguration != null)
              'report_configuration': TfArg.literal([
-               for (final e in reportConfiguration) e.encode(),
+               reportConfiguration.encode(),
              ]),
            if (triggers != null)
              'triggers': TfArg.literal([for (final e in triggers) e.encode()]),

@@ -55,7 +55,7 @@ final class VirtualDesktopScalingPlanSchedule {
     required this.rampUpStartTime,
   });
 
-  final EnumList<VirtualDesktopScalingPlanDaysOfWeek> daysOfWeek;
+  final List<VirtualDesktopScalingPlanDaysOfWeek> daysOfWeek;
 
   final TfArg<String> name;
 
@@ -131,6 +131,8 @@ extension type const VirtualDesktopScalingPlanDaysOfWeek._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualDesktopScalingPlanDaysOfWeek.arg(TfArg<String> arg)
     : this._(arg);
+  VirtualDesktopScalingPlanDaysOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const friday = VirtualDesktopScalingPlanDaysOfWeek._(
     TfArgLiteral('Friday'),

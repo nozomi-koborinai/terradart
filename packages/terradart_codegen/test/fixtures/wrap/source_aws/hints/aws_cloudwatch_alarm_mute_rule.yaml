@@ -8,3 +8,7 @@ properties:
       - "SCHEDULED"
       - "ACTIVE"
       - "EXPIRED"
+single_blocks:
+  - "mute_targets"
+  - "rule"
+  - "rule.schedule"

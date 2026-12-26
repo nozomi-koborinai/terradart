@@ -48,7 +48,7 @@ final class SagemakerUserProfileUserSettings {
 
   final RefTo<AwsIamRole> executionRole;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
   final SagemakerUserProfileStudioWebPortal? studioWebPortal;
 
@@ -1408,8 +1408,7 @@ final class SagemakerUserProfileJupyterServerAppSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
-  lifecycleConfigArns;
+  final List<RefTo<AwsSagemakerStudioLifecycleConfig>>? lifecycleConfigArns;
 
   final List<SagemakerUserProfileCodeRepository>? codeRepository;
 
@@ -1434,8 +1433,7 @@ final class SagemakerUserProfileKernelGatewayAppSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
-  lifecycleConfigArns;
+  final List<RefTo<AwsSagemakerStudioLifecycleConfig>>? lifecycleConfigArns;
 
   final List<SagemakerUserProfileCustomImage>? customImage;
 
@@ -1629,11 +1627,11 @@ final class SagemakerUserProfileStudioWebPortalSettings {
     this.hiddenMlTools,
   });
 
-  final EnumList<SagemakerUserProfileHiddenAppTypes>? hiddenAppTypes;
+  final List<SagemakerUserProfileHiddenAppTypes>? hiddenAppTypes;
 
-  final EnumList<SagemakerUserProfileHiddenInstanceTypes>? hiddenInstanceTypes;
+  final List<SagemakerUserProfileHiddenInstanceTypes>? hiddenInstanceTypes;
 
-  final EnumList<SagemakerUserProfileHiddenMlTools>? hiddenMlTools;
+  final List<SagemakerUserProfileHiddenMlTools>? hiddenMlTools;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1651,6 +1649,8 @@ extension type const SagemakerUserProfileHiddenAppTypes._(TfArg<String> _)
   SagemakerUserProfileHiddenAppTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SagemakerUserProfileHiddenAppTypes.arg(TfArg<String> arg) : this._(arg);
+  SagemakerUserProfileHiddenAppTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const jupyterServer = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('JupyterServer'),
@@ -1702,6 +1702,8 @@ extension type const SagemakerUserProfileHiddenInstanceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerUserProfileHiddenInstanceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerUserProfileHiddenInstanceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const system = SagemakerUserProfileHiddenInstanceTypes._(
     TfArgLiteral('system'),
@@ -2421,6 +2423,8 @@ extension type const SagemakerUserProfileHiddenMlTools._(TfArg<String> _)
   SagemakerUserProfileHiddenMlTools.expression(String template)
     : this._(TfArg.expression(template));
   const SagemakerUserProfileHiddenMlTools.arg(TfArg<String> arg) : this._(arg);
+  SagemakerUserProfileHiddenMlTools.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const dataWrangler = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('DataWrangler'),

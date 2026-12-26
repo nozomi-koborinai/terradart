@@ -62,6 +62,8 @@ extension type const ComputeInterconnectRequestedFeatures._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ComputeInterconnectRequestedFeatures.arg(TfArg<String> arg)
     : this._(arg);
+  ComputeInterconnectRequestedFeatures.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const macsec = ComputeInterconnectRequestedFeatures._(
     TfArgLiteral('MACSEC'),
@@ -287,7 +289,7 @@ final class GoogleComputeInterconnect extends Resource {
     TfArg<bool>? macsecEnabled,
     TfArg<String>? nocContactEmail,
     TfArg<String>? remoteLocation,
-    EnumList<ComputeInterconnectRequestedFeatures>? requestedFeatures,
+    List<ComputeInterconnectRequestedFeatures>? requestedFeatures,
     TfArg<Map<String, String>>? labels,
     ComputeInterconnectMacsec? macsec,
     TfArg<bool>? aaiEnabled,
@@ -314,7 +316,7 @@ final class GoogleComputeInterconnect extends Resource {
            'macsec_enabled': ?macsecEnabled,
            'noc_contact_email': ?nocContactEmail,
            'remote_location': ?remoteLocation,
-           'requested_features': ?requestedFeatures,
+           'requested_features': ?requestedFeatures?.encode(),
            'labels': ?labels,
            if (macsec != null) 'macsec': TfArg.literal(macsec.encode()),
            'aai_enabled': ?aaiEnabled,

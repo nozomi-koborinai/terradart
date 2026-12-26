@@ -14,10 +14,25 @@ const Set<String> _azurermDataShareAccountSensitive = <String>{};
 final class DataShareAccountIdentity {
   const DataShareAccountIdentity({required this.type});
 
-  final TfArg<String> type;
+  final DataShareAccountType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataShareAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataShareAccountType.variable(String name) : this._(TfArg.variable(name));
+  DataShareAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataShareAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = DataShareAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<DataShareAccountType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_data_share_account`.

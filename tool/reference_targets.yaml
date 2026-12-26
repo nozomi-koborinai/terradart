@@ -3,7 +3,7 @@
 # `terradart wrap --reference-targets` reads the section of the lane's
 # provider source. Each rule types every curated resource and data source
 # input whose dotted path (from the root, `network_interface.subnetwork`)
-# matches `slots` as `RefTo<Target>` — `TfArg<List<RefTo<Target>>>` for a list — and
+# matches `slots` as `RefTo<Target>` — `List<RefTo<Target>>` for a list — and
 # encodes it as `attribute` of the referenced block. The rules are name
 # patterns on purpose: a resource a later provider pin adds gets typed
 # references by the weekly schema bump with no edit here.
@@ -48,12 +48,12 @@
 #
 # A section entry `- principals: IamPrincipal` types every input whose path
 # matches its `slots`, on a type its `types` matches, as the hand-written
-# `IamPrincipal` of `terradart_google` (`TfArg<List<IamPrincipal>>` for a
+# `IamPrincipal` of `terradart_google` (`List<IamPrincipal>` for a
 # list): `member: runtime.principal`, `member: .user('a@example.com')`. A
 # curated block with a computed `member` attribute (a service account, a
 # service agent) carries the `principal` getter. On appwrite the entry names
 # `AppwritePermission` of `terradart_appwrite`:
-# `permissions: .literal([.read(.any), .write(.team(editors.ref))])`.
+# `permissions: [.read(.any), .write(.team(editors.ref))]`.
 #
 # A section entry `- inherit: <provider source>` takes that section's rules
 # for a lane whose inputs name the other lane's resources (google-beta →

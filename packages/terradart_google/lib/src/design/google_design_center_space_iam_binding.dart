@@ -35,20 +35,20 @@ final class DesignCenterSpaceIamBindingCondition {
 
 /// Factory wrapper for `google_design_center_space_iam_binding`.
 ///
-/// Authoritative IAM binding for a single `role`.
+/// Authoritative IAM binding for a single `role` on an Application Design
+/// Center space.
 ///
-/// Replaces the entire member list for that role, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_design_center_space_iam_member` for single grants.
+/// Replaces the entire member list for that role, also grants made outside
+/// this stack. Prefer [GoogleDesignCenterSpaceIamMember] for additive grants.
 final class GoogleDesignCenterSpaceIamBinding extends Resource {
   GoogleDesignCenterSpaceIamBinding(
     super.localName, {
-    TfArg<String>? location,
-    required TfArg<List<IamPrincipal>> members,
-    TfArg<String>? project,
-    required TfArg<String> role,
     required RefTo<GoogleDesignCenterSpace> space,
+    required TfArg<String> role,
+    required List<IamPrincipal> members,
     DesignCenterSpaceIamBindingCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -56,13 +56,13 @@ final class GoogleDesignCenterSpaceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': ?(location ?? space.alsoAs('location')),
-           'members': members,
-           'project': ?(project ?? space.alsoAs('project')),
-           'role': role,
            'space_id': space.encodeAs('space_id'),
+           'role': role,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?(location ?? space.alsoAs('location')),
+           'project': ?(project ?? space.alsoAs('project')),
          },
        );
 

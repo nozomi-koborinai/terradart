@@ -24,12 +24,12 @@ sealed class MskChannelDestination {
 
   /// Sets `iceberg_destination`.
   const factory MskChannelDestination.icebergDestination(
-    List<MskChannelIcebergDestination> icebergDestination,
+    MskChannelIcebergDestination icebergDestination,
   ) = MskChannelIcebergDestinationChoice;
 
   /// Sets `s3_destination`.
   const factory MskChannelDestination.s3Destination(
-    List<MskChannelS3Destination> s3Destination,
+    MskChannelS3Destination s3Destination,
   ) = MskChannelS3DestinationChoice;
 
   /// The Terraform argument this choice sets.
@@ -49,7 +49,7 @@ sealed class MskChannelDestination {
 final class MskChannelIcebergDestinationChoice extends MskChannelDestination {
   const MskChannelIcebergDestinationChoice(this.icebergDestination);
 
-  final List<MskChannelIcebergDestination> icebergDestination;
+  final MskChannelIcebergDestination icebergDestination;
 
   @internal
   @override
@@ -58,15 +58,13 @@ final class MskChannelIcebergDestinationChoice extends MskChannelDestination {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'iceberg_destination': [for (final e in icebergDestination) e.encode()],
+    'iceberg_destination': [icebergDestination.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'iceberg_destination': TfArg.literal([
-      for (final e in icebergDestination) e.encode(),
-    ]),
+    'iceberg_destination': TfArg.literal([icebergDestination.encode()]),
   };
 }
 
@@ -74,7 +72,7 @@ final class MskChannelIcebergDestinationChoice extends MskChannelDestination {
 final class MskChannelS3DestinationChoice extends MskChannelDestination {
   const MskChannelS3DestinationChoice(this.s3Destination);
 
-  final List<MskChannelS3Destination> s3Destination;
+  final MskChannelS3Destination s3Destination;
 
   @internal
   @override
@@ -83,15 +81,13 @@ final class MskChannelS3DestinationChoice extends MskChannelDestination {
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3_destination': [for (final e in s3Destination) e.encode()],
+    's3_destination': [s3Destination.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    's3_destination': TfArg.literal([
-      for (final e in s3Destination) e.encode(),
-    ]),
+    's3_destination': TfArg.literal([s3Destination.encode()]),
   };
 }
 
@@ -119,10 +115,10 @@ final class MskChannelIcebergDestination {
     this.dataFreshnessInSeconds,
     required this.serviceExecutionRoleArn,
     this.catalog,
-    this.deadLetterQueueS3,
-    this.destinationTable,
-    this.schemaEvolution,
-    this.tableCreation,
+    required this.deadLetterQueueS3,
+    required this.destinationTable,
+    required this.schemaEvolution,
+    required this.tableCreation,
   });
 
   final TfArg<bool> appendOnly;
@@ -133,15 +129,15 @@ final class MskChannelIcebergDestination {
 
   final RefTo<AwsIamRole> serviceExecutionRoleArn;
 
-  final List<MskChannelCatalog>? catalog;
+  final MskChannelCatalog? catalog;
 
-  final List<MskChannelDeadLetterQueueS3>? deadLetterQueueS3;
+  final MskChannelDeadLetterQueueS3 deadLetterQueueS3;
 
-  final List<MskChannelDestinationTable>? destinationTable;
+  final MskChannelDestinationTable destinationTable;
 
-  final List<MskChannelSchemaEvolution>? schemaEvolution;
+  final MskChannelSchemaEvolution schemaEvolution;
 
-  final List<MskChannelTableCreation>? tableCreation;
+  final MskChannelTableCreation tableCreation;
 
   @internal
   Map<String, Object?> encode() => {
@@ -151,15 +147,11 @@ final class MskChannelIcebergDestination {
     'service_execution_role_arn': serviceExecutionRoleArn
         .encodeAs('arn')
         .toTfJson(),
-    if (catalog != null) 'catalog': [for (final e in catalog!) e.encode()],
-    if (deadLetterQueueS3 != null)
-      'dead_letter_queue_s3': [for (final e in deadLetterQueueS3!) e.encode()],
-    if (destinationTable != null)
-      'destination_table': [for (final e in destinationTable!) e.encode()],
-    if (schemaEvolution != null)
-      'schema_evolution': [for (final e in schemaEvolution!) e.encode()],
-    if (tableCreation != null)
-      'table_creation': [for (final e in tableCreation!) e.encode()],
+    if (catalog != null) 'catalog': [catalog!.encode()],
+    'dead_letter_queue_s3': [deadLetterQueueS3.encode()],
+    'destination_table': [destinationTable.encode()],
+    'schema_evolution': [schemaEvolution.encode()],
+    'table_creation': [tableCreation.encode()],
   };
 }
 
@@ -234,14 +226,13 @@ final class MskChannelDestinationTable {
 
   final TfArg<String>? destinationTableName;
 
-  final List<MskChannelPartitionSpec>? partitionSpec;
+  final MskChannelPartitionSpec? partitionSpec;
 
   @internal
   Map<String, Object?> encode() => {
     'destination_database_name': ?destinationDatabaseName?.toTfJson(),
     'destination_table_name': ?destinationTableName?.toTfJson(),
-    if (partitionSpec != null)
-      'partition_spec': [for (final e in partitionSpec!) e.encode()],
+    if (partitionSpec != null) 'partition_spec': [partitionSpec!.encode()],
   };
 }
 
@@ -324,18 +315,17 @@ final class MskChannelTableCreation {
 final class MskChannelLoggingInfo {
   const MskChannelLoggingInfo({this.cloudwatchLogs, this.firehose, this.s3});
 
-  final List<MskChannelCloudwatchLogs>? cloudwatchLogs;
+  final MskChannelCloudwatchLogs? cloudwatchLogs;
 
-  final List<MskChannelFirehose>? firehose;
+  final MskChannelFirehose? firehose;
 
-  final List<MskChannelS3>? s3;
+  final MskChannelS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (cloudwatchLogs != null)
-      'cloudwatch_logs': [for (final e in cloudwatchLogs!) e.encode()],
-    if (firehose != null) 'firehose': [for (final e in firehose!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (cloudwatchLogs != null) 'cloudwatch_logs': [cloudwatchLogs!.encode()],
+    if (firehose != null) 'firehose': [firehose!.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -400,17 +390,17 @@ final class MskChannelS3Destination {
   const MskChannelS3Destination({
     this.dataFreshnessInSeconds,
     required this.serviceExecutionRoleArn,
-    this.deadLetterQueueS3,
-    this.storage,
+    required this.deadLetterQueueS3,
+    required this.storage,
   });
 
   final TfArg<num>? dataFreshnessInSeconds;
 
   final RefTo<AwsIamRole> serviceExecutionRoleArn;
 
-  final List<MskChannelDeadLetterQueueS3>? deadLetterQueueS3;
+  final MskChannelDeadLetterQueueS3 deadLetterQueueS3;
 
-  final List<MskChannelStorage>? storage;
+  final MskChannelStorage storage;
 
   @internal
   Map<String, Object?> encode() => {
@@ -418,9 +408,8 @@ final class MskChannelS3Destination {
     'service_execution_role_arn': serviceExecutionRoleArn
         .encodeAs('arn')
         .toTfJson(),
-    if (deadLetterQueueS3 != null)
-      'dead_letter_queue_s3': [for (final e in deadLetterQueueS3!) e.encode()],
-    if (storage != null) 'storage': [for (final e in storage!) e.encode()],
+    'dead_letter_queue_s3': [deadLetterQueueS3.encode()],
+    'storage': [storage.encode()],
   };
 }
 
@@ -507,23 +496,21 @@ extension type const MskChannelStorageClass._(TfArg<String> _)
 final class MskChannelTopicConfiguration {
   const MskChannelTopicConfiguration({
     required this.topicArn,
-    this.recordConverter,
+    required this.recordConverter,
     this.recordSchema,
   });
 
   final RefTo<AwsMskTopic> topicArn;
 
-  final List<MskChannelRecordConverter>? recordConverter;
+  final MskChannelRecordConverter recordConverter;
 
-  final List<MskChannelRecordSchema>? recordSchema;
+  final MskChannelRecordSchema? recordSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'topic_arn': topicArn.encodeAs('arn').toTfJson(),
-    if (recordConverter != null)
-      'record_converter': [for (final e in recordConverter!) e.encode()],
-    if (recordSchema != null)
-      'record_schema': [for (final e in recordSchema!) e.encode()],
+    'record_converter': [recordConverter.encode()],
+    if (recordSchema != null) 'record_schema': [recordSchema!.encode()],
   };
 }
 
@@ -588,10 +575,10 @@ final class AwsMskChannel extends Resource {
     required RefTo<AwsMskCluster> clusterArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<MskChannelEncryptionConfiguration>? encryptionConfiguration,
+    MskChannelEncryptionConfiguration? encryptionConfiguration,
     required MskChannelDestination destination,
-    List<MskChannelLoggingInfo>? loggingInfo,
-    List<MskChannelTopicConfiguration>? topicConfiguration,
+    MskChannelLoggingInfo? loggingInfo,
+    required MskChannelTopicConfiguration topicConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -605,17 +592,12 @@ final class AwsMskChannel extends Resource {
            'tags': ?tags,
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
            ...destination.argMap,
            if (loggingInfo != null)
-             'logging_info': TfArg.literal([
-               for (final e in loggingInfo) e.encode(),
-             ]),
-           if (topicConfiguration != null)
-             'topic_configuration': TfArg.literal([
-               for (final e in topicConfiguration) e.encode(),
-             ]),
+             'logging_info': TfArg.literal([loggingInfo.encode()]),
+           'topic_configuration': TfArg.literal([topicConfiguration.encode()]),
          },
        );
 

@@ -13,3 +13,7 @@ properties:
       - "Deactivated"
       - "ActiveNonInvocable"
       - "Deleting"
+required_blocks:
+  - "function_scaling_config"
+single_blocks:
+  - "function_scaling_config"

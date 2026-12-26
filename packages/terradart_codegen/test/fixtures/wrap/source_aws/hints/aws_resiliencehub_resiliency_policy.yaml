@@ -22,3 +22,9 @@ properties:
       - "CoreServices"
       - "NonCritical"
       - "NotApplicable"
+single_blocks:
+  - "policy"
+  - "policy.az"
+  - "policy.hardware"
+  - "policy.region"
+  - "policy.software"

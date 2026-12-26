@@ -674,7 +674,7 @@ final class GeminiDataAnalyticsDataAgentSchemaRelationships {
 
   final TfArg<num>? confidenceScore;
 
-  final EnumList<GeminiDataAnalyticsDataAgentSources>? sources;
+  final List<GeminiDataAnalyticsDataAgentSources>? sources;
 
   final GeminiDataAnalyticsDataAgentLeftSchemaPaths leftSchemaPaths;
 
@@ -698,6 +698,8 @@ extension type const GeminiDataAnalyticsDataAgentSources._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GeminiDataAnalyticsDataAgentSources.arg(TfArg<String> arg)
     : this._(arg);
+  GeminiDataAnalyticsDataAgentSources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const bigqueryJobHistory = GeminiDataAnalyticsDataAgentSources._(
     TfArgLiteral('BIGQUERY_JOB_HISTORY'),
@@ -889,14 +891,14 @@ final class GoogleGeminiDataAnalyticsDataAgent extends Resource {
   GoogleGeminiDataAnalyticsDataAgent(
     super.localName, {
     required TfArg<String> dataAgentId,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
+    required TfArg<String> location,
     TfArg<String>? displayName,
+    TfArg<String>? description,
+    GeminiDataAnalyticsDataAgentDataAnalyticsAgent? dataAnalyticsAgent,
     RefTo<GoogleKmsCryptoKey>? kmsKey,
     TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
-    GeminiDataAnalyticsDataAgentDataAnalyticsAgent? dataAnalyticsAgent,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -905,15 +907,15 @@ final class GoogleGeminiDataAnalyticsDataAgent extends Resource {
          terraformType: tfType,
          argMap: {
            'data_agent_id': dataAgentId,
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'display_name': ?displayName,
-           'kms_key': ?kmsKey?.encodeAs('id'),
-           'labels': ?labels,
            'location': location,
-           'project': ?project,
+           'display_name': ?displayName,
+           'description': ?description,
            if (dataAnalyticsAgent != null)
              'data_analytics_agent': TfArg.literal(dataAnalyticsAgent.encode()),
+           'kms_key': ?kmsKey?.encodeAs('id'),
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

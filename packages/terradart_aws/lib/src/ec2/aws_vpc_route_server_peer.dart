@@ -58,7 +58,7 @@ final class AwsVpcRouteServerPeer extends Resource {
     TfArg<String>? region,
     required RefTo<AwsVpcRouteServerEndpoint> routeServerEndpointId,
     TfArg<Map<String, String>>? tags,
-    List<VpcRouteServerPeerBgpOptions>? bgpOptions,
+    required VpcRouteServerPeerBgpOptions bgpOptions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -72,10 +72,7 @@ final class AwsVpcRouteServerPeer extends Resource {
              'route_server_endpoint_id',
            ),
            'tags': ?tags,
-           if (bgpOptions != null)
-             'bgp_options': TfArg.literal([
-               for (final e in bgpOptions) e.encode(),
-             ]),
+           'bgp_options': TfArg.literal([bgpOptions.encode()]),
          },
        );
 

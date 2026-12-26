@@ -48,7 +48,7 @@ final class GoogleBigqueryDatapolicyv2DataPolicyIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyv2DataPolicy> dataPolicy,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryDatapolicyv2DataPolicyIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -61,7 +61,7 @@ final class GoogleBigqueryDatapolicyv2DataPolicyIamBinding extends Resource {
          argMap: {
            'data_policy_id': dataPolicy.encodeAs('data_policy_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? dataPolicy.alsoAs('location')),

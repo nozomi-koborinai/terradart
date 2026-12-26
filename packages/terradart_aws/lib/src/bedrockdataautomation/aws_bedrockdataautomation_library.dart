@@ -36,7 +36,7 @@ final class AwsBedrockdataautomationLibrary extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockdataautomationLibraryEncryptionConfiguration>?
+    BedrockdataautomationLibraryEncryptionConfiguration?
     encryptionConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -51,7 +51,7 @@ final class AwsBedrockdataautomationLibrary extends Resource {
            'tags': ?tags,
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
          },
        );

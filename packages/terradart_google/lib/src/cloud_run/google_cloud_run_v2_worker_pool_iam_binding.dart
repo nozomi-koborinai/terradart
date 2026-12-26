@@ -46,7 +46,7 @@ final class GoogleCloudRunV2WorkerPoolIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleCloudRunV2WorkerPool> workerPool,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     CloudRunV2WorkerPoolIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -59,7 +59,7 @@ final class GoogleCloudRunV2WorkerPoolIamBinding extends Resource {
          argMap: {
            'name': workerPool.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? workerPool.alsoAs('location')),

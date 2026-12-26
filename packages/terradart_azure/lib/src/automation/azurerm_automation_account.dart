@@ -56,15 +56,40 @@ final class AutomationAccountEncryption {
 final class AutomationAccountIdentity {
   const AutomationAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final AutomationAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const AutomationAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  AutomationAccountType.variable(String name) : this._(TfArg.variable(name));
+  AutomationAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const AutomationAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = AutomationAccountType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = AutomationAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = AutomationAccountType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<AutomationAccountType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_automation_account`.

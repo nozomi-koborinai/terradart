@@ -72,6 +72,9 @@ extension type const SentinelAlertRuleMsSecurityIncidentSeverityFilter._(
     : this._(TfArg.expression(template));
   const SentinelAlertRuleMsSecurityIncidentSeverityFilter.arg(TfArg<String> arg)
     : this._(arg);
+  SentinelAlertRuleMsSecurityIncidentSeverityFilter.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const high = SentinelAlertRuleMsSecurityIncidentSeverityFilter._(
     TfArgLiteral('High'),
@@ -106,7 +109,7 @@ final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
     required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     required SentinelAlertRuleMsSecurityIncidentProductFilter productFilter,
-    required EnumList<SentinelAlertRuleMsSecurityIncidentSeverityFilter>
+    required List<SentinelAlertRuleMsSecurityIncidentSeverityFilter>
     severityFilter,
     super.lifecycle,
     super.dependsOn,
@@ -124,7 +127,7 @@ final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
            'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'product_filter': productFilter,
-           'severity_filter': severityFilter,
+           'severity_filter': severityFilter.encode(),
          },
        );
 

@@ -45,7 +45,7 @@ final class AwsDatazoneFormType extends Resource {
     required RefTo<AwsDatazoneProject> owningProjectIdentifier,
     TfArg<String>? region,
     DatazoneFormTypeStatus? status,
-    List<DatazoneFormTypeModel>? model,
+    required DatazoneFormTypeModel model,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -59,8 +59,7 @@ final class AwsDatazoneFormType extends Resource {
            'owning_project_identifier': owningProjectIdentifier.encodeAs('id'),
            'region': ?region,
            'status': ?status,
-           if (model != null)
-             'model': TfArg.literal([for (final e in model) e.encode()]),
+           'model': TfArg.literal([model.encode()]),
          },
        );
 

@@ -24,7 +24,7 @@ final class AppwriteVectorsdbDocument extends Resource {
     required RefTo<AppwriteVectorsdb> databaseId,
     required RefTo<AppwriteVectorsdbCollection> collectionId,
     required TfArg<String> data,
-    TfArg<List<AppwritePermission>>? permissions,
+    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -36,7 +36,7 @@ final class AppwriteVectorsdbDocument extends Resource {
            'database_id': databaseId.encodeAs('id'),
            'collection_id': collectionId.encodeAs('id'),
            'data': data,
-           'permissions': ?permissions,
+           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

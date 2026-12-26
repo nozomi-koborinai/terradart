@@ -9,3 +9,8 @@ properties:
         enum_values:
           - "ENABLED"
           - "DISABLED"
+required_blocks:
+  - "attachments_configuration"
+single_blocks:
+  - "attachments_configuration"
+  - "encryption_configuration"

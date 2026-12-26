@@ -45,7 +45,7 @@ final class GoogleServiceAccountIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccount,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ServiceAccountIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -56,7 +56,7 @@ final class GoogleServiceAccountIamBinding extends Resource {
          argMap: {
            'service_account_id': serviceAccount.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

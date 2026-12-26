@@ -4,3 +4,11 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// AI Security for Apps on a zone. Destroying this resource only drops it from
+  /// Terraform state: the zone keeps its last [enabled] value.
+
+paramOrder:
+  - zone_id
+  - enabled

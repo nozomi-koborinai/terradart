@@ -26,3 +26,7 @@ properties:
       - "TERMINATING"
       - "UPDATING"
       - "MAINTENANCE_IN_PROGRESS"
+required_blocks:
+  - "maintenance_window"
+single_blocks:
+  - "maintenance_window"

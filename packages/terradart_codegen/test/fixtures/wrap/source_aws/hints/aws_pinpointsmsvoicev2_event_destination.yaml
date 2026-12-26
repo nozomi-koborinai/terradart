@@ -59,3 +59,7 @@ properties:
       - "RCS_FALLEN_BACK_TO_SMS"
 exactly_one_of_groups:
   - ["cloudwatch_logs_destination", "kinesis_firehose_destination", "sns_destination"]
+single_blocks:
+  - "cloudwatch_logs_destination"
+  - "kinesis_firehose_destination"
+  - "sns_destination"

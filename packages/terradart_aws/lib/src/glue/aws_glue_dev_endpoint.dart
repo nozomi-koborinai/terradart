@@ -136,7 +136,7 @@ final class AwsGlueDevEndpoint extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     RefTo<AwsGlueSecurityConfiguration>? securityConfiguration,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
     GlueDevEndpointWorkerType? workerType,

@@ -19,3 +19,12 @@ properties:
                   - "PASS"
                   - "DROP"
                   - "REJECT"
+required_blocks:
+  - "tls_inspection_configuration"
+  - "tls_inspection_configuration.server_certificate_configuration"
+  - "tls_inspection_configuration.server_certificate_configuration.scope"
+  - "tls_inspection_configuration.server_certificate_configuration.scope.destination"
+single_blocks:
+  - "tls_inspection_configuration"
+  - "tls_inspection_configuration.server_certificate_configuration"
+  - "tls_inspection_configuration.server_certificate_configuration.check_certificate_revocation_status"

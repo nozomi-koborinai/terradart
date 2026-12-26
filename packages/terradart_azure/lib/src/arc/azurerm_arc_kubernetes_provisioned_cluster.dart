@@ -38,10 +38,29 @@ final class ArcKubernetesProvisionedClusterAzureActiveDirectory {
 final class ArcKubernetesProvisionedClusterIdentity {
   const ArcKubernetesProvisionedClusterIdentity({required this.type});
 
-  final TfArg<String> type;
+  final ArcKubernetesProvisionedClusterType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ArcKubernetesProvisionedClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  ArcKubernetesProvisionedClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  ArcKubernetesProvisionedClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ArcKubernetesProvisionedClusterType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const systemAssigned = ArcKubernetesProvisionedClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ArcKubernetesProvisionedClusterType> values = [
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_arc_kubernetes_provisioned_cluster`.

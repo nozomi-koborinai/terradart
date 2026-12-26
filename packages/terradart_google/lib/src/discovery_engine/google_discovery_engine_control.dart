@@ -69,6 +69,8 @@ extension type const DiscoveryEngineControlUseCases._(TfArg<String> _)
   DiscoveryEngineControlUseCases.expression(String template)
     : this._(TfArg.expression(template));
   const DiscoveryEngineControlUseCases.arg(TfArg<String> arg) : this._(arg);
+  DiscoveryEngineControlUseCases.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const searchUseCaseSearch = DiscoveryEngineControlUseCases._(
     TfArgLiteral('SEARCH_USE_CASE_SEARCH'),
@@ -589,7 +591,7 @@ final class GoogleDiscoveryEngineControl extends Resource {
     required TfArg<String> displayName,
     required DiscoveryEngineControlSolutionType solutionType,
     required DiscoveryEngineControlAction action,
-    EnumList<DiscoveryEngineControlUseCases>? useCases,
+    List<DiscoveryEngineControlUseCases>? useCases,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     List<DiscoveryEngineControlConditions>? conditions,
@@ -606,7 +608,7 @@ final class GoogleDiscoveryEngineControl extends Resource {
            'control_id': controlId,
            'display_name': displayName,
            'solution_type': solutionType,
-           'use_cases': ?useCases,
+           'use_cases': ?useCases?.encode(),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            ...action.argMap,

@@ -15,8 +15,8 @@ const Set<String> _awsVpcSecurityGroupRulesExclusiveSensitive = <String>{};
 final class AwsVpcSecurityGroupRulesExclusive extends Resource {
   AwsVpcSecurityGroupRulesExclusive(
     super.localName, {
-    required TfArg<List<RefTo<AwsVpcSecurityGroupEgressRule>>> egressRuleIds,
-    required TfArg<List<RefTo<AwsVpcSecurityGroupIngressRule>>> ingressRuleIds,
+    required List<RefTo<AwsVpcSecurityGroupEgressRule>> egressRuleIds,
+    required List<RefTo<AwsVpcSecurityGroupIngressRule>> ingressRuleIds,
     TfArg<String>? region,
     required RefTo<AwsSecurityGroup> securityGroupId,
     super.lifecycle,

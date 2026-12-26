@@ -104,7 +104,7 @@ final class DevTestScheduleWeeklyRecurrence {
 
   final TfArg<String> time;
 
-  final EnumList<DevTestScheduleWeekDays>? weekDays;
+  final List<DevTestScheduleWeekDays>? weekDays;
 
   @internal
   Map<String, Object?> encode() => {
@@ -120,6 +120,8 @@ extension type const DevTestScheduleWeekDays._(TfArg<String> _)
   DevTestScheduleWeekDays.expression(String template)
     : this._(TfArg.expression(template));
   const DevTestScheduleWeekDays.arg(TfArg<String> arg) : this._(arg);
+  DevTestScheduleWeekDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = DevTestScheduleWeekDays._(TfArgLiteral('Monday'));
   static const tuesday = DevTestScheduleWeekDays._(TfArgLiteral('Tuesday'));

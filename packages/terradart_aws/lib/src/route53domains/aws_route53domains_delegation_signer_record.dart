@@ -39,7 +39,7 @@ final class AwsRoute53domainsDelegationSignerRecord extends Resource {
   AwsRoute53domainsDelegationSignerRecord(
     super.localName, {
     required TfArg<String> domainName,
-    List<Route53domainsDelegationSignerRecordSigningAttributes>?
+    required Route53domainsDelegationSignerRecordSigningAttributes
     signingAttributes,
     super.lifecycle,
     super.dependsOn,
@@ -49,10 +49,7 @@ final class AwsRoute53domainsDelegationSignerRecord extends Resource {
          terraformType: tfType,
          argMap: {
            'domain_name': domainName,
-           if (signingAttributes != null)
-             'signing_attributes': TfArg.literal([
-               for (final e in signingAttributes) e.encode(),
-             ]),
+           'signing_attributes': TfArg.literal([signingAttributes.encode()]),
          },
        );
 

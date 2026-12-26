@@ -123,7 +123,7 @@ final class ContainerAttachedClusterLoggingConfig {
 final class ContainerAttachedClusterComponentConfig {
   const ContainerAttachedClusterComponentConfig({this.enableComponents});
 
-  final EnumList<ContainerAttachedClusterEnableComponents>? enableComponents;
+  final List<ContainerAttachedClusterEnableComponents>? enableComponents;
 
   @internal
   Map<String, Object?> encode() => {
@@ -140,6 +140,8 @@ extension type const ContainerAttachedClusterEnableComponents._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ContainerAttachedClusterEnableComponents.arg(TfArg<String> arg)
     : this._(arg);
+  ContainerAttachedClusterEnableComponents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const systemComponents = ContainerAttachedClusterEnableComponents._(
     TfArgLiteral('SYSTEM_COMPONENTS'),

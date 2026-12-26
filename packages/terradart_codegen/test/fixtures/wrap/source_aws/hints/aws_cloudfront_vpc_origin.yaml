@@ -10,3 +10,9 @@ properties:
           - "http-only"
           - "match-viewer"
           - "https-only"
+required_blocks:
+  - "vpc_origin_endpoint_config"
+  - "vpc_origin_endpoint_config.origin_ssl_protocols"
+single_blocks:
+  - "vpc_origin_endpoint_config"
+  - "vpc_origin_endpoint_config.origin_ssl_protocols"

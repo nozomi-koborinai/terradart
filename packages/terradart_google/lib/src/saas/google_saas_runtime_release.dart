@@ -74,7 +74,7 @@ extension type const SaasRuntimeReleaseType._(TfArg<String> _)
 final class SaasRuntimeReleaseRequirements {
   const SaasRuntimeReleaseRequirements({this.upgradeableFromReleases});
 
-  final TfArg<List<RefTo<GoogleSaasRuntimeRelease>>>? upgradeableFromReleases;
+  final List<RefTo<GoogleSaasRuntimeRelease>>? upgradeableFromReleases;
 
   @internal
   Map<String, Object?> encode() => {
@@ -92,16 +92,16 @@ final class SaasRuntimeReleaseRequirements {
 final class GoogleSaasRuntimeRelease extends Resource {
   GoogleSaasRuntimeRelease(
     super.localName, {
-    TfArg<Map<String, String>>? annotations,
-    TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    TfArg<String>? project,
     required TfArg<String> releaseId,
+    required TfArg<String> location,
     required RefTo<GoogleSaasRuntimeUnitKind> unitKind,
     SaasRuntimeReleaseBlueprint? blueprint,
     List<SaasRuntimeReleaseInputVariableDefaults>? inputVariableDefaults,
     SaasRuntimeReleaseRequirements? releaseRequirements,
+    TfArg<Map<String, String>>? labels,
+    TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -109,12 +109,8 @@ final class GoogleSaasRuntimeRelease extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
            'release_id': releaseId,
+           'location': location,
            'unit_kind': unitKind.encodeAs('id'),
            if (blueprint != null)
              'blueprint': TfArg.literal(blueprint.encode()),
@@ -126,6 +122,10 @@ final class GoogleSaasRuntimeRelease extends Resource {
              'release_requirements': TfArg.literal(
                releaseRequirements.encode(),
              ),
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

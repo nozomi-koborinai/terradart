@@ -20,15 +20,37 @@ const Set<String> _azurermChaosStudioExperimentSensitive = <String>{};
 final class ChaosStudioExperimentIdentity {
   const ChaosStudioExperimentIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ChaosStudioExperimentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ChaosStudioExperimentType._(TfArg<String> _)
+    implements TfArg<String> {
+  ChaosStudioExperimentType.variable(String name)
+    : this._(TfArg.variable(name));
+  ChaosStudioExperimentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ChaosStudioExperimentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ChaosStudioExperimentType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ChaosStudioExperimentType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ChaosStudioExperimentType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `selectors` block of
@@ -40,7 +62,7 @@ final class ChaosStudioExperimentSelectors {
     required this.name,
   });
 
-  final TfArg<List<RefTo<AzurermChaosStudioTarget>>> chaosStudioTargetIds;
+  final List<RefTo<AzurermChaosStudioTarget>> chaosStudioTargetIds;
 
   final TfArg<String> name;
 

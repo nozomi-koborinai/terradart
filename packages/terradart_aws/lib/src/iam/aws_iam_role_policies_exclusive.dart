@@ -12,7 +12,7 @@ const Set<String> _awsIamRolePoliciesExclusiveSensitive = <String>{};
 final class AwsIamRolePoliciesExclusive extends Resource {
   AwsIamRolePoliciesExclusive(
     super.localName, {
-    required TfArg<List<RefTo<AwsIamRolePolicy>>> policyNames,
+    required List<RefTo<AwsIamRolePolicy>> policyNames,
     required RefTo<AwsIamRole> roleName,
     super.lifecycle,
     super.dependsOn,

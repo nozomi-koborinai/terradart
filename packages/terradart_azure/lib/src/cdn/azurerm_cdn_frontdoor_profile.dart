@@ -38,15 +38,40 @@ extension type const CdnFrontdoorProfileSkuName._(TfArg<String> _)
 final class CdnFrontdoorProfileIdentity {
   const CdnFrontdoorProfileIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final CdnFrontdoorProfileType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CdnFrontdoorProfileType._(TfArg<String> _)
+    implements TfArg<String> {
+  CdnFrontdoorProfileType.variable(String name) : this._(TfArg.variable(name));
+  CdnFrontdoorProfileType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CdnFrontdoorProfileType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = CdnFrontdoorProfileType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = CdnFrontdoorProfileType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = CdnFrontdoorProfileType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<CdnFrontdoorProfileType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `log_scrubbing_rule` block of

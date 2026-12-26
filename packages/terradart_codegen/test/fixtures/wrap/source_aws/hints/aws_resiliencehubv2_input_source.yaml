@@ -19,3 +19,9 @@ properties:
                       - "DOES_NOT_EXIST"
 exactly_one_of_groups:
   - ["resource_configuration.cfn_stack_arn", "resource_configuration.design_file_s3_url", "resource_configuration.eks", "resource_configuration.resource_tag", "resource_configuration.tf_state_file_url"]
+required_blocks:
+  - "resource_configuration"
+single_blocks:
+  - "resource_configuration"
+  - "resource_configuration.eks"
+  - "resource_configuration.eks.label_selector"

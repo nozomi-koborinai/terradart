@@ -1,8 +1,11 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
 import 'catalog_class_names.dart';
 import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
+import 'coverage_verdict.dart' show FactoryKind;
 import 'dot_shorthands.dart';
 
 /// Kind of generated declaration parsed from a provider package's `lib/src/`.
@@ -49,6 +52,7 @@ final class LeftoverStackGenerator implements CoverageStackGenerator {
   const LeftoverStackGenerator({
     required this.slug,
     required this.lane,
+    this.dummies,
     required this.providerLabel,
     required this.packageImport,
     required this.srcRoot,
@@ -59,6 +63,8 @@ final class LeftoverStackGenerator implements CoverageStackGenerator {
     required this.bindingDecls,
     this.skipResourceTypes = const {},
     this.skipDataTypes = const {},
+    this.skipDataSources = false,
+    this.skipCoveredExamples = false,
     this.sealedMember = const {},
     this.requiredAtValidate = const {},
     this.listCounts = const {},
@@ -76,6 +82,16 @@ final class LeftoverStackGenerator implements CoverageStackGenerator {
   final String slug;
 
   final String lane;
+  final String? dummies;
+
+  @override
+  String get dummiesName => dummies ?? lane;
+
+  @override
+  Set<FactoryKind> get coveredKinds => skipDataSources
+      ? const {FactoryKind.resource}
+      : const {FactoryKind.resource, FactoryKind.dataSource};
+
   final String providerLabel;
   final String packageImport;
   final String srcRoot;
@@ -89,6 +105,8 @@ final class LeftoverStackGenerator implements CoverageStackGenerator {
   final List<String> bindingDecls;
   final Set<String> skipResourceTypes;
   final Set<String> skipDataTypes;
+  final bool skipDataSources;
+  final bool skipCoveredExamples;
   final Map<String, String> sealedMember;
   final Map<String, List<String>> requiredAtValidate;
   final Map<String, int> listCounts;
@@ -190,12 +208,19 @@ final class _LeftoverRenderer {
   final _sealedVariants = <String, List<String>>{};
   final _enums = <String, List<(String, String)>>{};
   final _usedKeys = <String>{};
+  final _alreadyRequired = <String>{};
   var _insideHelper = false;
 
   RenderedStack render({required Set<String> exclude}) {
     final catalogued = config.filterByCatalog
         ? catalogClassNames(config.srcRoot)
         : null;
+    final covered = config.skipCoveredExamples
+        ? _coveredInOtherQuickstarts(
+            config.slug,
+            catalogued ?? catalogClassNames(config.srcRoot),
+          )
+        : const <String>{};
     final files =
         Directory(config.srcRoot)
             .listSync(recursive: true)
@@ -230,6 +255,10 @@ final class _LeftoverRenderer {
             cls.kind == LeftoverKind.data) {
           if (cls.tfType == null) continue;
           if (catalogued != null && !catalogued.contains(cls.name)) continue;
+          if (config.skipDataSources && cls.kind == LeftoverKind.data) {
+            continue;
+          }
+          if (covered.contains(cls.name)) continue;
           if (cls.kind == LeftoverKind.resource &&
               config.skipResourceTypes.contains(cls.tfType)) {
             continue;
@@ -356,7 +385,7 @@ final class _LeftoverRenderer {
   }
 
   _ParsedFile _parseFile(File file) {
-    final src = readWrapperSource(file);
+    final src = file.readAsStringSync();
     final classes = <String, _ClassInfo>{};
     for (final m in RegExp(r'sealed class (\w+)').allMatches(src)) {
       _sealedVariants[m.group(1)!] = [];
@@ -423,8 +452,13 @@ final class _LeftoverRenderer {
     for (final name in extras) {
       if (_isSealedMember(required, name, helpers)) continue;
       if (required.any((p) => p.name == name)) {
-        if (strict) {
-          throw StateError('$owner.$name is not an optional parameter');
+        // A provider bump can make any of these required, so it costs a note
+        // and not the render.
+        if (strict && _alreadyRequired.add('$owner.$name')) {
+          stderr.writeln(
+            '${config.slug}: $owner.$name is a required parameter now; '
+            'drop it from _requiredAtValidate',
+          );
         }
         continue;
       }
@@ -689,6 +723,16 @@ final class _LeftoverRenderer {
     }
     if (t.startsWith('List<') && t.endsWith('>')) {
       final inner = t.substring(5, t.length - 1);
+      if (inner.startsWith('RefTo<') || _enums.containsKey(inner)) {
+        return _literalInner(
+          t,
+          helpers,
+          depth: depth,
+          name: name,
+          sensitive: sensitive,
+          owner: owner,
+        );
+      }
       final item = _dummyForType(
         inner,
         helpers,
@@ -841,11 +885,8 @@ final class _LeftoverRenderer {
       if (t.startsWith('RefTo')) return 'RefTo.literal($dart)';
       return t.startsWith('TfArg') ? 'TfArg.literal($dart)' : dart;
     }
-    final enumType = _enumSlotType(type);
-    if (enumType != null) {
-      if (!value.isString) return null;
-      final member = _enumFor(enumType, dart);
-      return t.startsWith('List<') ? '[$member,]' : member;
+    if (_enums.containsKey(t)) {
+      return value.isString ? _enumFor(t, dart) : null;
     }
     if (t.startsWith('RefTo<')) {
       return value.isString ? 'RefTo.literal($dart)' : null;
@@ -935,14 +976,6 @@ final class _LeftoverRenderer {
       _ => t.startsWith('List<') && json is List,
     };
     return fits ? value.dart : null;
-  }
-
-  String? _enumSlotType(String type) {
-    final m = RegExp(
-      r'^(?:List<)?(\w+)>?\??$',
-    ).firstMatch(type.replaceAll(RegExp(r'\s+'), ''));
-    final name = m?.group(1);
-    return name != null && _enums.containsKey(name) ? name : null;
   }
 
   String? _listEnum(String t) {
@@ -1152,7 +1185,8 @@ Map<String, String> _parseFields(String body) {
   Map<String, String> fields,
 ) {
   final positional = RegExp(
-    'const ${RegExp.escape(className)}\\(\\s*this\\.(\\w+),?\\s*\\);',
+    'const ${RegExp.escape(className)}\\(\\s*\\[?\\s*this\\.(\\w+)'
+    r'(?:\s*=\s*const\s+\w+\(\))?,?\s*\]?\s*\);',
   ).firstMatch(body);
   if (positional != null) {
     final name = positional.group(1)!;
@@ -1257,4 +1291,89 @@ bool _isSensitive(String name, Set<String> sensitive) {
 String _headType(String type) {
   final i = type.indexOf('<');
   return i < 0 ? type : type.substring(0, i);
+}
+
+final _ctorCall = RegExp(r'\b([A-Z][A-Za-z0-9_]*)\s*\(');
+final _identChar = RegExp(r'[A-Za-z0-9_]');
+
+Set<String> _coveredInOtherQuickstarts(String ownSlug, Set<String> classNames) {
+  if (classNames.isEmpty) return const {};
+  final examples = Directory('examples');
+  if (!examples.existsSync()) return const {};
+  final ownDir = '${ownSlug}_quickstart';
+  final found = <String>{};
+  for (final entity in examples.listSync().whereType<Directory>()) {
+    final name = p.basename(entity.path);
+    if (!name.endsWith('_quickstart') || name == ownDir) continue;
+    final lib = Directory(p.join(entity.path, 'lib'));
+    if (!lib.existsSync()) continue;
+    for (final file in lib.listSync(recursive: true).whereType<File>()) {
+      if (!file.path.endsWith('.dart')) continue;
+      final stripped = _stripCommentsAndStrings(file.readAsStringSync());
+      for (final m in _ctorCall.allMatches(stripped)) {
+        final cls = m.group(1)!;
+        if (classNames.contains(cls)) found.add(cls);
+      }
+    }
+  }
+  return found;
+}
+
+String _stripCommentsAndStrings(String source) {
+  final out = StringBuffer();
+  var i = 0;
+  while (i < source.length) {
+    final c = source[i];
+    final raw =
+        c == 'r' &&
+        i + 1 < source.length &&
+        (source[i + 1] == "'" || source[i + 1] == '"') &&
+        (i == 0 || !_identChar.hasMatch(source[i - 1]));
+    if (raw || c == "'" || c == '"') {
+      final start = raw ? i + 1 : i;
+      final quote = source[start];
+      final triple =
+          start + 2 < source.length &&
+          source[start + 1] == quote &&
+          source[start + 2] == quote;
+      final marker = quote * (triple ? 3 : 1);
+      i = start + marker.length;
+      while (i < source.length) {
+        if (!raw && source[i] == r'\') {
+          i += i + 1 < source.length ? 2 : 1;
+          continue;
+        }
+        if (source.startsWith(marker, i)) {
+          i += marker.length;
+          break;
+        }
+        i++;
+      }
+      out.write(' ');
+      continue;
+    }
+    if (c == '/' && i + 1 < source.length) {
+      final next = source[i + 1];
+      if (next == '/') {
+        i += 2;
+        while (i < source.length && source[i] != '\n') {
+          i++;
+        }
+        continue;
+      }
+      if (next == '*') {
+        i += 2;
+        while (i + 1 < source.length &&
+            !(source[i] == '*' && source[i + 1] == '/')) {
+          i++;
+        }
+        i = i + 2 <= source.length ? i + 2 : source.length;
+        out.write(' ');
+        continue;
+      }
+    }
+    out.write(c);
+    i++;
+  }
+  return out.toString();
 }

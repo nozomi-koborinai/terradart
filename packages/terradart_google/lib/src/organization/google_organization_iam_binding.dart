@@ -43,7 +43,7 @@ final class GoogleOrganizationIamBinding extends Resource {
     super.localName, {
     required TfArg<String> orgId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     OrganizationIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -54,7 +54,7 @@ final class GoogleOrganizationIamBinding extends Resource {
          argMap: {
            'org_id': orgId,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

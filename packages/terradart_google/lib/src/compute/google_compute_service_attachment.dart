@@ -72,7 +72,7 @@ final class GoogleComputeServiceAttachment extends Resource {
     TfArg<List<String>>? domainNames,
     required TfArg<bool> enableProxyProtocol,
     required TfArg<String> name,
-    required TfArg<List<RefTo<GoogleComputeSubnetwork>>> natSubnets,
+    required List<RefTo<GoogleComputeSubnetwork>> natSubnets,
     TfArg<num>? natIpsPerEndpoint,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,

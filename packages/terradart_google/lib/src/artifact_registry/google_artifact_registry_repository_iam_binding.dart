@@ -47,7 +47,7 @@ final class GoogleArtifactRegistryRepositoryIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleArtifactRegistryRepository> repository,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ArtifactRegistryRepositoryIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -60,7 +60,7 @@ final class GoogleArtifactRegistryRepositoryIamBinding extends Resource {
          argMap: {
            'repository': repository.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? repository.alsoAs('location')),

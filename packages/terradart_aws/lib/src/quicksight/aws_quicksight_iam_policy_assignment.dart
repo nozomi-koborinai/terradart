@@ -44,7 +44,7 @@ extension type const QuicksightIamPolicyAssignmentStatus._(TfArg<String> _)
 final class QuicksightIamPolicyAssignmentIdentities {
   const QuicksightIamPolicyAssignmentIdentities({this.group, this.user});
 
-  final TfArg<List<RefTo<AwsQuicksightGroup>>>? group;
+  final List<RefTo<AwsQuicksightGroup>>? group;
 
   final TfArg<List<String>>? user;
 
@@ -65,7 +65,7 @@ final class AwsQuicksightIamPolicyAssignment extends Resource {
     RefTo<AwsQuicksightNamespace>? namespace,
     RefTo<AwsIamPolicy>? policyArn,
     TfArg<String>? region,
-    List<QuicksightIamPolicyAssignmentIdentities>? identities,
+    QuicksightIamPolicyAssignmentIdentities? identities,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -80,9 +80,7 @@ final class AwsQuicksightIamPolicyAssignment extends Resource {
            'policy_arn': ?policyArn?.encodeAs('arn'),
            'region': ?region,
            if (identities != null)
-             'identities': TfArg.literal([
-               for (final e in identities) e.encode(),
-             ]),
+             'identities': TfArg.literal([identities.encode()]),
          },
        );
 

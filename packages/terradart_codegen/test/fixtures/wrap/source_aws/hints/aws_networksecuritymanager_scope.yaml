@@ -144,3 +144,27 @@ exactly_one_of_groups:
   - ["scope_configuration.resource_scope.include.expression.criteria.alb_config", "scope_configuration.resource_scope.include.expression.criteria.tags"]
   - ["scope_configuration.resource_scope.include.expression.not.alb_config", "scope_configuration.resource_scope.include.expression.not.tags"]
   - ["scope_configuration.resource_scope.include.expression.or.alb_config", "scope_configuration.resource_scope.include.expression.or.tags"]
+required_blocks:
+  - "scope_configuration"
+  - "scope_configuration.resource_scope"
+single_blocks:
+  - "scope_configuration"
+  - "scope_configuration.account_filter"
+  - "scope_configuration.account_filter.exclude"
+  - "scope_configuration.account_filter.include"
+  - "scope_configuration.resource_scope.exclude"
+  - "scope_configuration.resource_scope.exclude.expression"
+  - "scope_configuration.resource_scope.exclude.expression.and.alb_config"
+  - "scope_configuration.resource_scope.exclude.expression.criteria"
+  - "scope_configuration.resource_scope.exclude.expression.criteria.alb_config"
+  - "scope_configuration.resource_scope.exclude.expression.not"
+  - "scope_configuration.resource_scope.exclude.expression.not.alb_config"
+  - "scope_configuration.resource_scope.exclude.expression.or.alb_config"
+  - "scope_configuration.resource_scope.include"
+  - "scope_configuration.resource_scope.include.expression"
+  - "scope_configuration.resource_scope.include.expression.and.alb_config"
+  - "scope_configuration.resource_scope.include.expression.criteria"
+  - "scope_configuration.resource_scope.include.expression.criteria.alb_config"
+  - "scope_configuration.resource_scope.include.expression.not"
+  - "scope_configuration.resource_scope.include.expression.not.alb_config"
+  - "scope_configuration.resource_scope.include.expression.or.alb_config"

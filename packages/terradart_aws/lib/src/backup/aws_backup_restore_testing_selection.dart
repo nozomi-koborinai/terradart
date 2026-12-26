@@ -24,7 +24,7 @@ sealed class BackupRestoreTestingSelectionProtectedResource {
 
   /// Sets `protected_resource_conditions`.
   const factory BackupRestoreTestingSelectionProtectedResource.protectedResourceConditions(
-    List<BackupRestoreTestingSelectionProtectedResourceConditions>
+    BackupRestoreTestingSelectionProtectedResourceConditions
     protectedResourceConditions,
   ) = BackupRestoreTestingSelectionProtectedResourceConditionsChoice;
 
@@ -74,7 +74,7 @@ final class BackupRestoreTestingSelectionProtectedResourceConditionsChoice
     this.protectedResourceConditions,
   );
 
-  final List<BackupRestoreTestingSelectionProtectedResourceConditions>
+  final BackupRestoreTestingSelectionProtectedResourceConditions
   protectedResourceConditions;
 
   @internal
@@ -84,16 +84,14 @@ final class BackupRestoreTestingSelectionProtectedResourceConditionsChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'protected_resource_conditions': [
-      for (final e in protectedResourceConditions) e.encode(),
-    ],
+    'protected_resource_conditions': [protectedResourceConditions.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
     'protected_resource_conditions': TfArg.literal([
-      for (final e in protectedResourceConditions) e.encode(),
+      protectedResourceConditions.encode(),
     ]),
   };
 }

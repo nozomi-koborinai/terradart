@@ -340,7 +340,7 @@ final class AwsLaunchConfiguration extends Resource {
     LaunchConfigurationName? name,
     TfArg<String>? placementTenancy,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     TfArg<String>? spotPrice,
     LaunchConfigurationUserData? userData,
     List<LaunchConfigurationEbsBlockDevice>? ebsBlockDevice,

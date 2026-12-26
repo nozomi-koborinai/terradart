@@ -47,6 +47,8 @@ extension type const BudgetsBudgetMetrics._(TfArg<String> _)
   BudgetsBudgetMetrics.expression(String template)
     : this._(TfArg.expression(template));
   const BudgetsBudgetMetrics.arg(TfArg<String> arg) : this._(arg);
+  BudgetsBudgetMetrics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const blendedCost = BudgetsBudgetMetrics._(
     TfArgLiteral('BlendedCost'),
@@ -198,7 +200,7 @@ sealed class BudgetsBudgetMeasure {
 
   /// Sets `metrics`.
   const factory BudgetsBudgetMeasure.metrics(
-    EnumList<BudgetsBudgetMetrics> metrics,
+    List<BudgetsBudgetMetrics> metrics,
   ) = BudgetsBudgetMeasureMetrics;
 
   /// The Terraform argument this choice sets.
@@ -239,7 +241,7 @@ final class BudgetsBudgetMeasureCostTypes extends BudgetsBudgetMeasure {
 final class BudgetsBudgetMeasureMetrics extends BudgetsBudgetMeasure {
   const BudgetsBudgetMeasureMetrics(this.metrics);
 
-  final EnumList<BudgetsBudgetMetrics> metrics;
+  final List<BudgetsBudgetMetrics> metrics;
 
   @internal
   @override
@@ -251,7 +253,7 @@ final class BudgetsBudgetMeasureMetrics extends BudgetsBudgetMeasure {
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'metrics': metrics};
+  Map<String, TfArg<Object?>> get argMap => {'metrics': metrics.encode()};
 }
 
 /// At most one of `name`, `name_prefix` on `aws_budgets_budget`: the provider rejects
@@ -664,7 +666,7 @@ final class BudgetsBudgetCostCategories {
 
   final TfArg<String>? key;
 
-  final EnumList<BudgetsBudgetMatchOptions>? matchOptions;
+  final List<BudgetsBudgetMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -684,6 +686,8 @@ extension type const BudgetsBudgetMatchOptions._(TfArg<String> _)
   BudgetsBudgetMatchOptions.expression(String template)
     : this._(TfArg.expression(template));
   const BudgetsBudgetMatchOptions.arg(TfArg<String> arg) : this._(arg);
+  BudgetsBudgetMatchOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const equals = BudgetsBudgetMatchOptions._(TfArgLiteral('EQUALS'));
   static const absent = BudgetsBudgetMatchOptions._(TfArgLiteral('ABSENT'));
@@ -728,7 +732,7 @@ final class BudgetsBudgetDimensions {
 
   final BudgetsBudgetKey key;
 
-  final EnumList<BudgetsBudgetMatchOptions>? matchOptions;
+  final List<BudgetsBudgetMatchOptions>? matchOptions;
 
   final TfArg<List<String>> values;
 
@@ -939,7 +943,7 @@ final class BudgetsBudgetFilterExpressionTags {
 
   final TfArg<String>? key;
 
-  final EnumList<BudgetsBudgetMatchOptions>? matchOptions;
+  final List<BudgetsBudgetMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -970,7 +974,7 @@ final class BudgetsBudgetNotification {
 
   final TfArg<List<String>>? subscriberEmailAddresses;
 
-  final TfArg<List<RefTo<AwsSnsTopic>>>? subscriberSnsTopicArns;
+  final List<RefTo<AwsSnsTopic>>? subscriberSnsTopicArns;
 
   final TfArg<num> threshold;
 

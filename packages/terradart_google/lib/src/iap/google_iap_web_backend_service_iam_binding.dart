@@ -65,7 +65,7 @@ final class GoogleIapWebBackendServiceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeBackendService> webBackendService,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapWebBackendServiceIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -77,7 +77,7 @@ final class GoogleIapWebBackendServiceIamBinding extends Resource {
          argMap: {
            'web_backend_service': webBackendService.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

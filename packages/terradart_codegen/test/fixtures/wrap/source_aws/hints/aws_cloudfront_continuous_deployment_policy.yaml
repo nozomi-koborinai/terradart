@@ -9,3 +9,11 @@ properties:
         enum_values:
           - "SingleWeight"
           - "SingleHeader"
+required_blocks:
+  - "staging_distribution_dns_names"
+single_blocks:
+  - "staging_distribution_dns_names"
+  - "traffic_config"
+  - "traffic_config.single_header_config"
+  - "traffic_config.single_weight_config"
+  - "traffic_config.single_weight_config.session_stickiness_config"

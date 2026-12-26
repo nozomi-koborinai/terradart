@@ -1665,15 +1665,41 @@ extension type const LinuxFunctionAppSlotConnectionStringType._(TfArg<String> _)
 final class LinuxFunctionAppSlotIdentity {
   const LinuxFunctionAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxFunctionAppSlotIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxFunctionAppSlotIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxFunctionAppSlotIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  LinuxFunctionAppSlotIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxFunctionAppSlotIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxFunctionAppSlotIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxFunctionAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxFunctionAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxFunctionAppSlotIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of

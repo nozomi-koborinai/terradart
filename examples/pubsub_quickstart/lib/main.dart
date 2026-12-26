@@ -88,7 +88,7 @@ final class OrdersStack extends Stack {
         'orders_schema_viewer_binding',
         schema: ordersSchema.ref,
         role: .literal('roles/pubsub.viewer'),
-        members: .literal([ordersPublisher.principal]),
+        members: [ordersPublisher.principal],
         dependsOn: [ordersSchema, ordersPublisher],
       ),
     );
@@ -152,7 +152,7 @@ final class OrdersStack extends Stack {
         'orders_publisher_binding',
         topic: topic.ref,
         role: .literal('roles/pubsub.viewer'),
-        members: .literal([ordersPublisher.principal]),
+        members: [ordersPublisher.principal],
         dependsOn: [topic, ordersPublisher],
       ),
     );

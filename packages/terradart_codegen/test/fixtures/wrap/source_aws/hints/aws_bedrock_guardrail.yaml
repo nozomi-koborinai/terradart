@@ -160,3 +160,10 @@ properties:
             enum_values:
               - "BLOCK"
               - "NONE"
+single_blocks:
+  - "content_policy_config"
+  - "contextual_grounding_policy_config"
+  - "cross_region_config"
+  - "sensitive_information_policy_config"
+  - "topic_policy_config"
+  - "word_policy_config"

@@ -15,6 +15,8 @@ extension type const OamLinkResourceTypes._(TfArg<String> _)
   OamLinkResourceTypes.expression(String template)
     : this._(TfArg.expression(template));
   const OamLinkResourceTypes.arg(TfArg<String> arg) : this._(arg);
+  OamLinkResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const awsCloudWatchMetric = OamLinkResourceTypes._(
     TfArgLiteral('AWS::CloudWatch::Metric'),
@@ -100,7 +102,7 @@ final class AwsOamLink extends Resource {
     super.localName, {
     required TfArg<String> labelTemplate,
     TfArg<String>? region,
-    required EnumList<OamLinkResourceTypes> resourceTypes,
+    required List<OamLinkResourceTypes> resourceTypes,
     required RefTo<AwsOamSink> sinkIdentifier,
     TfArg<Map<String, String>>? tags,
     OamLinkConfiguration? linkConfiguration,
@@ -113,7 +115,7 @@ final class AwsOamLink extends Resource {
          argMap: {
            'label_template': labelTemplate,
            'region': ?region,
-           'resource_types': resourceTypes,
+           'resource_types': resourceTypes.encode(),
            'sink_identifier': sinkIdentifier.encodeAs('arn'),
            'tags': ?tags,
            if (linkConfiguration != null)

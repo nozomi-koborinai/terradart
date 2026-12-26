@@ -17,6 +17,9 @@ extension type const Sesv2AccountSuppressionAttributesSuppressedReasons._(
   const Sesv2AccountSuppressionAttributesSuppressedReasons.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  Sesv2AccountSuppressionAttributesSuppressedReasons.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const bounce = Sesv2AccountSuppressionAttributesSuppressedReasons._(
     TfArgLiteral('BOUNCE'),
@@ -34,7 +37,7 @@ final class AwsSesv2AccountSuppressionAttributes extends Resource {
   AwsSesv2AccountSuppressionAttributes(
     super.localName, {
     TfArg<String>? region,
-    required EnumList<Sesv2AccountSuppressionAttributesSuppressedReasons>
+    required List<Sesv2AccountSuppressionAttributesSuppressedReasons>
     suppressedReasons,
     super.lifecycle,
     super.dependsOn,
@@ -42,7 +45,10 @@ final class AwsSesv2AccountSuppressionAttributes extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'suppressed_reasons': suppressedReasons},
+         argMap: {
+           'region': ?region,
+           'suppressed_reasons': suppressedReasons.encode(),
+         },
        );
 
   static const String tfType = 'aws_sesv2_account_suppression_attributes';

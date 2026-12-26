@@ -11,7 +11,7 @@ const Set<String> _awsDsqlClusterPeeringSensitive = <String>{};
 final class AwsDsqlClusterPeering extends Resource {
   AwsDsqlClusterPeering(
     super.localName, {
-    required TfArg<List<RefTo<AwsDsqlCluster>>> clusters,
+    required List<RefTo<AwsDsqlCluster>> clusters,
     required RefTo<AwsDsqlCluster> identifier,
     TfArg<String>? region,
     required TfArg<String> witnessRegion,

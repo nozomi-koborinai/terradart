@@ -31,3 +31,7 @@ properties:
           - "DISABLED"
 exactly_one_of_groups:
   - ["analytics_configuration.application_arn", "analytics_configuration.application_id"]
+single_blocks:
+  - "analytics_configuration"
+  - "refresh_token_rotation"
+  - "token_validity_units"

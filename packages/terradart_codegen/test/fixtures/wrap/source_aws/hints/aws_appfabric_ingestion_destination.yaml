@@ -15,3 +15,17 @@ properties:
             enum_values:
               - "ocsf"
               - "raw"
+required_blocks:
+  - "destination_configuration"
+  - "destination_configuration.audit_log"
+  - "destination_configuration.audit_log.destination"
+  - "processing_configuration"
+  - "processing_configuration.audit_log"
+single_blocks:
+  - "destination_configuration"
+  - "destination_configuration.audit_log"
+  - "destination_configuration.audit_log.destination"
+  - "destination_configuration.audit_log.destination.firehose_stream"
+  - "destination_configuration.audit_log.destination.s3_bucket"
+  - "processing_configuration"
+  - "processing_configuration.audit_log"

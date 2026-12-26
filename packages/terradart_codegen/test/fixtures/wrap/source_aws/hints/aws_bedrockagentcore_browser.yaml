@@ -15,3 +15,17 @@ properties:
         enum_values:
           - "PUBLIC"
           - "VPC"
+required_blocks:
+  - "certificate.location"
+  - "enterprise_policy.location"
+  - "network_configuration"
+single_blocks:
+  - "browser_signing"
+  - "certificate.location"
+  - "certificate.location.secrets_manager"
+  - "enterprise_policy.location"
+  - "enterprise_policy.location.s3"
+  - "network_configuration"
+  - "network_configuration.vpc_config"
+  - "recording"
+  - "recording.s3_location"

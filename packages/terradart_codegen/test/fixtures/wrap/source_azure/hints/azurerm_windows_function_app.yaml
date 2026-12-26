@@ -64,6 +64,13 @@ properties:
           - "SQLAzure"
           - "SQLServer"
           - "ServiceBus"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: site_config
     properties:
       - api_name: application_stack

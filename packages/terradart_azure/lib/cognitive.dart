@@ -18,6 +18,7 @@ export 'src/cognitive/azurerm_cognitive_account.dart'
         CognitiveAccountScenario,
         CognitiveAccountSkuName,
         CognitiveAccountStorage,
+        CognitiveAccountType,
         CognitiveAccountVirtualNetworkRules;
 export 'src/cognitive/azurerm_cognitive_account_connection_account_key.dart'
     show
@@ -42,7 +43,10 @@ export 'src/cognitive/azurerm_cognitive_account_connection_entra_id.dart'
 export 'src/cognitive/azurerm_cognitive_account_customer_managed_key.dart'
     show AzurermCognitiveAccountCustomerManagedKey;
 export 'src/cognitive/azurerm_cognitive_account_project.dart'
-    show AzurermCognitiveAccountProject, CognitiveAccountProjectIdentity;
+    show
+        AzurermCognitiveAccountProject,
+        CognitiveAccountProjectIdentity,
+        CognitiveAccountProjectType;
 export 'src/cognitive/azurerm_cognitive_account_project_connection_entra_id.dart'
     show
         AzurermCognitiveAccountProjectConnectionEntraId,

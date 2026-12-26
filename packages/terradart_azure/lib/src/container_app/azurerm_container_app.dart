@@ -71,15 +71,38 @@ extension type const ContainerAppProtocol._(TfArg<String> _)
 final class ContainerAppIdentity {
   const ContainerAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerAppType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerAppType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerAppType.variable(String name) : this._(TfArg.variable(name));
+  ContainerAppType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerAppType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerAppType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = ContainerAppType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerAppType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerAppType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `ingress` block of

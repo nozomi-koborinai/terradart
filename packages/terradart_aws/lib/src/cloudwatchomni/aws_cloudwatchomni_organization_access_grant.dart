@@ -119,7 +119,7 @@ final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
     required CloudwatchomniOrganizationAccessGrantPermission permission,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<CloudwatchomniOrganizationAccessGrantPrincipal>? principal,
+    required CloudwatchomniOrganizationAccessGrantPrincipal principal,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -132,10 +132,7 @@ final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
            'permission': permission,
            'region': ?region,
            'tags': ?tags,
-           if (principal != null)
-             'principal': TfArg.literal([
-               for (final e in principal) e.encode(),
-             ]),
+           'principal': TfArg.literal([principal.encode()]),
          },
        );
 

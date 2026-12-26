@@ -19,6 +19,8 @@ extension type const SecureSourceManagerHookEvents._(TfArg<String> _)
   SecureSourceManagerHookEvents.expression(String template)
     : this._(TfArg.expression(template));
   const SecureSourceManagerHookEvents.arg(TfArg<String> arg) : this._(arg);
+  SecureSourceManagerHookEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const push = SecureSourceManagerHookEvents._(TfArgLiteral('PUSH'));
   static const pullRequest = SecureSourceManagerHookEvents._(
@@ -66,7 +68,7 @@ final class GoogleSecureSourceManagerHook extends Resource {
     required TfArg<String> location,
     required RefTo<GoogleSecureSourceManagerRepository> repositoryId,
     required TfArg<String> targetUri,
-    EnumList<SecureSourceManagerHookEvents>? events,
+    List<SecureSourceManagerHookEvents>? events,
     TfArg<bool>? disabled,
     Sensitive<String>? sensitiveQueryString,
     SecureSourceManagerHookPushOption? pushOption,
@@ -84,7 +86,7 @@ final class GoogleSecureSourceManagerHook extends Resource {
            'location': location,
            'repository_id': repositoryId.encodeAs('repository_id'),
            'target_uri': targetUri,
-           'events': ?events,
+           'events': ?events?.encode(),
            'disabled': ?disabled,
            'sensitive_query_string': ?sensitiveQueryString,
            if (pushOption != null)

@@ -78,11 +78,11 @@ final class DlmLifecyclePolicyDetails {
 
   final DlmLifecyclePolicyType? policyType;
 
-  final EnumList<DlmLifecyclePolicyResourceLocations>? resourceLocations;
+  final List<DlmLifecyclePolicyResourceLocations>? resourceLocations;
 
   final DlmLifecyclePolicyResourceType? resourceType;
 
-  final EnumList<DlmLifecyclePolicyResourceTypes>? resourceTypes;
+  final List<DlmLifecyclePolicyResourceTypes>? resourceTypes;
 
   final TfArg<num>? retainInterval;
 
@@ -171,6 +171,8 @@ extension type const DlmLifecyclePolicyResourceLocations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DlmLifecyclePolicyResourceLocations.arg(TfArg<String> arg)
     : this._(arg);
+  DlmLifecyclePolicyResourceLocations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const cloud = DlmLifecyclePolicyResourceLocations._(
     TfArgLiteral('CLOUD'),
@@ -216,6 +218,8 @@ extension type const DlmLifecyclePolicyResourceTypes._(TfArg<String> _)
   DlmLifecyclePolicyResourceTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DlmLifecyclePolicyResourceTypes.arg(TfArg<String> arg) : this._(arg);
+  DlmLifecyclePolicyResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const volume = DlmLifecyclePolicyResourceTypes._(
     TfArgLiteral('VOLUME'),
@@ -685,7 +689,7 @@ final class DlmLifecyclePolicyScripts {
 
   final TfArg<num>? maximumRetryCount;
 
-  final EnumList<DlmLifecyclePolicyStages>? stages;
+  final List<DlmLifecyclePolicyStages>? stages;
 
   @internal
   Map<String, Object?> encode() => {
@@ -727,6 +731,8 @@ extension type const DlmLifecyclePolicyStages._(TfArg<String> _)
   DlmLifecyclePolicyStages.expression(String template)
     : this._(TfArg.expression(template));
   const DlmLifecyclePolicyStages.arg(TfArg<String> arg) : this._(arg);
+  DlmLifecyclePolicyStages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pre = DlmLifecyclePolicyStages._(TfArgLiteral('PRE'));
   static const post = DlmLifecyclePolicyStages._(TfArgLiteral('POST'));

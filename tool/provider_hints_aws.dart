@@ -5,6 +5,7 @@ import 'package:terradart_codegen/src/codegen/exclusive_groups.dart';
 
 import 'extract_provider_hints.dart';
 import 'http_retry.dart';
+import 'provider_hints_aws_blocks.dart';
 
 bool isAwsProviderSource(Directory root) =>
     Directory(p.join(root.path, 'internal', 'service')).existsSync() &&
@@ -33,6 +34,9 @@ final class GoPackage {
   final Map<String, GoFunc> funcs = {};
   final Map<String, List<String>> resourceFuncs = {};
 
+  /// The functions of [resourceFuncs] that build a plugin-framework resource.
+  final Set<String> frameworkFuncs = {};
+
   void addFile(String src, {required String file}) {
     final imports = parseGoImports(src);
     for (final m in _annotatedFunc.allMatches(src)) {
@@ -42,6 +46,9 @@ final class GoPackage {
       ];
       if (types.isNotEmpty) {
         (resourceFuncs[m.group(2)!] ??= []).addAll(types);
+        if (m.group(1)!.contains('@FrameworkResource(')) {
+          frameworkFuncs.add(m.group(2)!);
+        }
       }
     }
     final toks = tokenizeGo(src);
@@ -267,7 +274,7 @@ final _annotatedFunc = RegExp(
   multiLine: true,
 );
 final _resourceAnnotation = RegExp(
-  r'@(SDKResource|FrameworkResource)\("([a-z0-9_]+)"',
+  r'@(SDKResource|FrameworkResource)\("?([a-z0-9_]+)"?',
 );
 final _importBlock = RegExp(r'^import\s*\(([^)]*)\)', multiLine: true);
 final _importLine = RegExp(r'^\s*(\w+|\.|_)?\s*"([^"]+)"', multiLine: true);
@@ -1262,6 +1269,7 @@ final class AwsHintsScan {
 
   final Map<String, AwsTypeHints> byType;
   final Map<String, AwsTypeHints> dataSourcesByType = {};
+  final Map<String, BlockLimits> blockLimits = {};
   final unsealed = <String>[];
   var validators = 0;
   var unresolved = 0;
@@ -1326,9 +1334,10 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       dir: load(dir, '$module/internal/service/${p.basename(dir.path)}'),
   };
   final eval = _Evaluator(packages);
+  final blockLimits = AwsBlockLimits(root, module);
   final result = AwsHintsScan({});
 
-  for (final pkg in servicePkgs.values) {
+  for (final MapEntry(key: dir, value: pkg) in servicePkgs.entries) {
     final scans = <String, _FuncScan>{};
     _FuncScan scanOf(String key, [_Env args = const {}]) {
       final cacheKey = args.isEmpty
@@ -1451,7 +1460,11 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       List<List<List<String>>> split(List<List<String>> gs) => [
         for (final g in gs) ([...g]..sort()).map((m) => m.split('.')).toList(),
       ];
+      final limits = pkg.frameworkFuncs.contains(fn)
+          ? blockLimits.read(p.basename(dir.path), fn)
+          : null;
       for (final type in types) {
+        if (limits != null) result.blockLimits[type] = limits;
         result.byType[type] = (
           sourcePath: ctor.file,
           hints: byPath.values.toList(),

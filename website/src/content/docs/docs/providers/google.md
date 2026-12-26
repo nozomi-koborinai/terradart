@@ -132,7 +132,7 @@ add(
     'admins',
     bucket: uploads.ref,
     role: .literal('roles/storage.admin'),
-    members: .literal([.group('sre@example.com'), .user('alice@example.com')]),
+    members: [.group('sre@example.com'), .user('alice@example.com')],
   ),
 );
 ```

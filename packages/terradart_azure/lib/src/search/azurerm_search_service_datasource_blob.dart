@@ -38,6 +38,13 @@ final class SearchServiceDatasourceBlobEncryptionKey {
 }
 
 /// Factory wrapper for `azurerm_search_service_datasource_blob`.
+///
+/// A blob container that an Azure AI Search indexer reads. The connection
+/// string is write-only: raise [connectionStringWoVersion] to apply a new one.
+///
+/// [softDeleteMarkerValue] needs [softDeleteColumnName]. In [encryptionKey], set
+/// the client ID and the client secret together, or neither to use the search
+/// service's system-assigned identity.
 final class AzurermSearchServiceDatasourceBlob extends Resource {
   AzurermSearchServiceDatasourceBlob(
     super.localName, {

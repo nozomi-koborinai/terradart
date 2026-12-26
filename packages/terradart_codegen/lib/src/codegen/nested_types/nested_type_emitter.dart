@@ -15,12 +15,14 @@ String renderNestedTypes(
   final buf = StringBuffer();
   final rendered = <String>{};
   final layouts = _layouts(specs);
+  final listEnums = _listEnums(specs);
   for (final spec in _byTfName(specs, (NestedBlockSpec s) => s.tfName)) {
     final tree = _renderBlockTree(
       spec,
       resourceTerraformType,
       rendered,
       layouts,
+      listEnums,
     );
     if (tree.isEmpty) continue;
     if (buf.isNotEmpty) buf.writeln();
@@ -34,6 +36,7 @@ String _renderBlockTree(
   String resourceTerraformType,
   Set<String> rendered,
   Map<String, _Layout> layouts,
+  Set<String> listEnums,
 ) {
   if (!rendered.add(spec.className)) return '';
   final layout = layouts[spec.className]!;
@@ -76,7 +79,7 @@ String _renderBlockTree(
     if (!rendered.add(attr.dartType)) continue;
     buf
       ..writeln()
-      ..write(_renderEnum(attr));
+      ..write(_renderEnum(attr, inList: listEnums.contains(attr.dartType)));
   }
 
   for (final child in _byTfName(
@@ -88,6 +91,7 @@ String _renderBlockTree(
       resourceTerraformType,
       rendered,
       layouts,
+      listEnums,
     );
     if (tree.isEmpty) continue;
     buf
@@ -145,13 +149,14 @@ String _renderClass(
   return buf.toString();
 }
 
-String _renderEnum(NestedAttrSpec attr) {
+String _renderEnum(NestedAttrSpec attr, {required bool inList}) {
   final values = attr.enumValues!;
   return renderTerraformEnum(
     doc: '`${attr.tfName}` — derived from the provider schema description.',
     name: attr.dartType,
     members: enumMemberNames(values),
     rawValues: values,
+    inList: inList,
   );
 }
 
@@ -199,6 +204,7 @@ List<_Member> _members(NestedBlockSpec spec) {
           ident: safeDartIdentifier(snakeToCamel(child.tfName)),
           elementType: child.className,
           repeated: child.repeated,
+          singleInList: child.singleInList,
           wrapInTfArg: false,
           defaultValue: emptyBlockDefault(child),
         ),
@@ -263,6 +269,14 @@ Map<String, _Layout> _layouts(List<NestedBlockSpec> specs) {
   }
   return out;
 }
+
+Set<String> _listEnums(List<NestedBlockSpec> specs) => {
+  for (final s in specs) ...{
+    for (final a in s.attrs)
+      if (a.enumValues != null && a.repeated) a.dartType,
+    ..._listEnums(s.children),
+  },
+};
 
 Set<String> nestedTypeNames(List<NestedBlockSpec> specs) {
   final out = <String>{};
@@ -576,6 +590,7 @@ ExactlyOneVariant _variant({
   required String elementType,
   required bool repeated,
   required bool wrapInTfArg,
+  bool singleInList = false,
   bool sensitive = false,
   String? defaultValue,
 }) {
@@ -589,6 +604,8 @@ ExactlyOneVariant _variant({
     fieldType: repeated ? 'List<$elementDartType>' : elementDartType,
     encodeExpr: repeated
         ? '[for (final e in $ident) e$accessor]'
+        : singleInList
+        ? '[$ident$accessor]'
         : '$ident$accessor',
     argMapExpr: null,
     deprecation: null,

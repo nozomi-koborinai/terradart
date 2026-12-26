@@ -595,7 +595,7 @@ final class BigqueryJobLoad {
 
   final TfArg<String>? quote;
 
-  final EnumList<BigqueryJobSchemaUpdateOptions>? schemaUpdateOptions;
+  final List<BigqueryJobSchemaUpdateOptions>? schemaUpdateOptions;
 
   final TfArg<num>? skipLeadingRows;
 
@@ -676,6 +676,8 @@ extension type const BigqueryJobSchemaUpdateOptions._(TfArg<String> _)
   BigqueryJobSchemaUpdateOptions.expression(String template)
     : this._(TfArg.expression(template));
   const BigqueryJobSchemaUpdateOptions.arg(TfArg<String> arg) : this._(arg);
+  BigqueryJobSchemaUpdateOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const allowFieldAddition = BigqueryJobSchemaUpdateOptions._(
     TfArgLiteral('ALLOW_FIELD_ADDITION'),
@@ -775,7 +777,7 @@ final class BigqueryJobQuery {
 
   final TfArg<String> query;
 
-  final EnumList<BigqueryJobSchemaUpdateOptions>? schemaUpdateOptions;
+  final List<BigqueryJobSchemaUpdateOptions>? schemaUpdateOptions;
 
   final TfArg<bool>? useLegacySql;
 

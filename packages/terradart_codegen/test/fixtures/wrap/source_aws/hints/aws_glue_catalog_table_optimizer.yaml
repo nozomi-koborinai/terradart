@@ -19,3 +19,13 @@ properties:
       - "compaction"
       - "retention"
       - "orphan_file_deletion"
+required_blocks:
+  - "configuration"
+single_blocks:
+  - "configuration"
+  - "configuration.compaction_configuration"
+  - "configuration.compaction_configuration.iceberg_configuration"
+  - "configuration.orphan_file_deletion_configuration"
+  - "configuration.orphan_file_deletion_configuration.iceberg_configuration"
+  - "configuration.retention_configuration"
+  - "configuration.retention_configuration.iceberg_configuration"

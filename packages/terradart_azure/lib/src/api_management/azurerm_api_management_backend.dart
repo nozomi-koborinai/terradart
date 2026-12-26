@@ -173,7 +173,7 @@ final class ApiManagementBackendCredentials {
     this.authorization,
   });
 
-  final TfArg<List<RefTo<AzurermApiManagementCertificate>>>? certificate;
+  final List<RefTo<AzurermApiManagementCertificate>>? certificate;
 
   final TfArg<Map<String, String>>? header;
 

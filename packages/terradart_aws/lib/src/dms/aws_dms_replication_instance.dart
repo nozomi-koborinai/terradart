@@ -74,7 +74,7 @@ final class AwsDmsReplicationInstance extends Resource {
     required TfArg<String> replicationInstanceId,
     RefTo<AwsDmsReplicationSubnetGroup>? replicationSubnetGroupId,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     DmsReplicationInstanceKerberosAuthenticationSettings?
     kerberosAuthenticationSettings,
     super.lifecycle,

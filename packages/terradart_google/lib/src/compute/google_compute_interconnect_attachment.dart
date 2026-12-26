@@ -349,7 +349,7 @@ final class GoogleComputeInterconnectAttachment extends Resource {
     TfArg<bool>? adminEnabled,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
-    TfArg<List<RefTo<GoogleComputeAddress>>>? ipsecInternalAddresses,
+    List<RefTo<GoogleComputeAddress>>? ipsecInternalAddresses,
     TfArg<num>? subnetLength,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,

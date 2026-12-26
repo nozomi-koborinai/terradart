@@ -47,7 +47,7 @@ final class GoogleIapWebRegionBackendServiceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeRegionBackendService> webRegionBackendService,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapWebRegionBackendServiceIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -62,7 +62,7 @@ final class GoogleIapWebRegionBackendServiceIamBinding extends Resource {
              'name',
            ),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?region,

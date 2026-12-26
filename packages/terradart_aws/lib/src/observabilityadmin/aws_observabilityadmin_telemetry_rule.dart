@@ -34,12 +34,12 @@ final class ObservabilityadminTelemetryRule {
 
   final TfArg<String>? selectionCriteria;
 
-  final EnumList<ObservabilityadminTelemetryRuleTelemetrySourceTypes>?
+  final List<ObservabilityadminTelemetryRuleTelemetrySourceTypes>?
   telemetrySourceTypes;
 
   final ObservabilityadminTelemetryRuleTelemetryType telemetryType;
 
-  final List<ObservabilityadminTelemetryRuleDestinationConfiguration>?
+  final ObservabilityadminTelemetryRuleDestinationConfiguration?
   destinationConfiguration;
 
   @internal
@@ -53,9 +53,7 @@ final class ObservabilityadminTelemetryRule {
     'telemetry_source_types': ?telemetrySourceTypes?.toTfJson(),
     'telemetry_type': telemetryType.toTfJson(),
     if (destinationConfiguration != null)
-      'destination_configuration': [
-        for (final e in destinationConfiguration!) e.encode(),
-      ],
+      'destination_configuration': [destinationConfiguration!.encode()],
   };
 }
 
@@ -197,6 +195,9 @@ extension type const ObservabilityadminTelemetryRuleTelemetrySourceTypes._(
   const ObservabilityadminTelemetryRuleTelemetrySourceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ObservabilityadminTelemetryRuleTelemetrySourceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const vpcFlowLogs =
       ObservabilityadminTelemetryRuleTelemetrySourceTypes._(
@@ -294,22 +295,22 @@ final class ObservabilityadminTelemetryRuleDestinationConfiguration {
 
   final TfArg<num>? retentionInDays;
 
-  final List<ObservabilityadminTelemetryRuleCloudtrailParameters>?
+  final ObservabilityadminTelemetryRuleCloudtrailParameters?
   cloudtrailParameters;
 
-  final List<ObservabilityadminTelemetryRuleElbLoadBalancerLoggingParameters>?
+  final ObservabilityadminTelemetryRuleElbLoadBalancerLoggingParameters?
   elbLoadBalancerLoggingParameters;
 
-  final List<ObservabilityadminTelemetryRuleLogDeliveryParameters>?
+  final ObservabilityadminTelemetryRuleLogDeliveryParameters?
   logDeliveryParameters;
 
-  final List<ObservabilityadminTelemetryRuleMskMonitoringParameters>?
+  final ObservabilityadminTelemetryRuleMskMonitoringParameters?
   mskMonitoringParameters;
 
-  final List<ObservabilityadminTelemetryRuleVpcFlowLogParameters>?
+  final ObservabilityadminTelemetryRuleVpcFlowLogParameters?
   vpcFlowLogParameters;
 
-  final List<ObservabilityadminTelemetryRuleWafLoggingParameters>?
+  final ObservabilityadminTelemetryRuleWafLoggingParameters?
   wafLoggingParameters;
 
   @internal
@@ -318,29 +319,19 @@ final class ObservabilityadminTelemetryRuleDestinationConfiguration {
     'destination_type': ?destinationType?.toTfJson(),
     'retention_in_days': ?retentionInDays?.toTfJson(),
     if (cloudtrailParameters != null)
-      'cloudtrail_parameters': [
-        for (final e in cloudtrailParameters!) e.encode(),
-      ],
+      'cloudtrail_parameters': [cloudtrailParameters!.encode()],
     if (elbLoadBalancerLoggingParameters != null)
       'elb_load_balancer_logging_parameters': [
-        for (final e in elbLoadBalancerLoggingParameters!) e.encode(),
+        elbLoadBalancerLoggingParameters!.encode(),
       ],
     if (logDeliveryParameters != null)
-      'log_delivery_parameters': [
-        for (final e in logDeliveryParameters!) e.encode(),
-      ],
+      'log_delivery_parameters': [logDeliveryParameters!.encode()],
     if (mskMonitoringParameters != null)
-      'msk_monitoring_parameters': [
-        for (final e in mskMonitoringParameters!) e.encode(),
-      ],
+      'msk_monitoring_parameters': [mskMonitoringParameters!.encode()],
     if (vpcFlowLogParameters != null)
-      'vpc_flow_log_parameters': [
-        for (final e in vpcFlowLogParameters!) e.encode(),
-      ],
+      'vpc_flow_log_parameters': [vpcFlowLogParameters!.encode()],
     if (wafLoggingParameters != null)
-      'waf_logging_parameters': [
-        for (final e in wafLoggingParameters!) e.encode(),
-      ],
+      'waf_logging_parameters': [wafLoggingParameters!.encode()],
   };
 }
 
@@ -498,7 +489,7 @@ extension type const ObservabilityadminTelemetryRuleOutputFormat._(
 final class ObservabilityadminTelemetryRuleLogDeliveryParameters {
   const ObservabilityadminTelemetryRuleLogDeliveryParameters({this.logTypes});
 
-  final EnumList<ObservabilityadminTelemetryRuleLogTypes>? logTypes;
+  final List<ObservabilityadminTelemetryRuleLogTypes>? logTypes;
 
   @internal
   Map<String, Object?> encode() => {'log_types': ?logTypes?.toTfJson()};
@@ -513,6 +504,8 @@ extension type const ObservabilityadminTelemetryRuleLogTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ObservabilityadminTelemetryRuleLogTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ObservabilityadminTelemetryRuleLogTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const applicationLogs = ObservabilityadminTelemetryRuleLogTypes._(
     TfArgLiteral('APPLICATION_LOGS'),
@@ -639,15 +632,14 @@ final class ObservabilityadminTelemetryRuleWafLoggingParameters {
 
   final ObservabilityadminTelemetryRuleLogType? logType;
 
-  final List<ObservabilityadminTelemetryRuleLoggingFilter>? loggingFilter;
+  final ObservabilityadminTelemetryRuleLoggingFilter? loggingFilter;
 
   final List<ObservabilityadminTelemetryRuleRedactedFields>? redactedFields;
 
   @internal
   Map<String, Object?> encode() => {
     'log_type': ?logType?.toTfJson(),
-    if (loggingFilter != null)
-      'logging_filter': [for (final e in loggingFilter!) e.encode()],
+    if (loggingFilter != null) 'logging_filter': [loggingFilter!.encode()],
     if (redactedFields != null)
       'redacted_fields': [for (final e in redactedFields!) e.encode()],
   };
@@ -797,12 +789,12 @@ sealed class ObservabilityadminTelemetryRuleConditions {
 
   /// Sets `action_condition`.
   const factory ObservabilityadminTelemetryRuleConditions.actionCondition(
-    List<ObservabilityadminTelemetryRuleActionCondition> actionCondition,
+    ObservabilityadminTelemetryRuleActionCondition actionCondition,
   ) = ObservabilityadminTelemetryRuleConditionsActionCondition;
 
   /// Sets `label_name_condition`.
   const factory ObservabilityadminTelemetryRuleConditions.labelNameCondition(
-    List<ObservabilityadminTelemetryRuleLabelNameCondition> labelNameCondition,
+    ObservabilityadminTelemetryRuleLabelNameCondition labelNameCondition,
   ) = ObservabilityadminTelemetryRuleConditionsLabelNameCondition;
 
   /// The Terraform argument this choice sets.
@@ -820,7 +812,7 @@ final class ObservabilityadminTelemetryRuleConditionsActionCondition
     this.actionCondition,
   );
 
-  final List<ObservabilityadminTelemetryRuleActionCondition> actionCondition;
+  final ObservabilityadminTelemetryRuleActionCondition actionCondition;
 
   @internal
   @override
@@ -829,7 +821,7 @@ final class ObservabilityadminTelemetryRuleConditionsActionCondition
   @internal
   @override
   Map<String, Object?> encode() => {
-    'action_condition': [for (final e in actionCondition) e.encode()],
+    'action_condition': [actionCondition.encode()],
   };
 }
 
@@ -840,8 +832,7 @@ final class ObservabilityadminTelemetryRuleConditionsLabelNameCondition
     this.labelNameCondition,
   );
 
-  final List<ObservabilityadminTelemetryRuleLabelNameCondition>
-  labelNameCondition;
+  final ObservabilityadminTelemetryRuleLabelNameCondition labelNameCondition;
 
   @internal
   @override
@@ -850,7 +841,7 @@ final class ObservabilityadminTelemetryRuleConditionsLabelNameCondition
   @internal
   @override
   Map<String, Object?> encode() => {
-    'label_name_condition': [for (final e in labelNameCondition) e.encode()],
+    'label_name_condition': [labelNameCondition.encode()],
   };
 }
 
@@ -934,15 +925,14 @@ final class ObservabilityadminTelemetryRuleRedactedFields {
 
   final TfArg<String>? uriPath;
 
-  final List<ObservabilityadminTelemetryRuleSingleHeader>? singleHeader;
+  final ObservabilityadminTelemetryRuleSingleHeader? singleHeader;
 
   @internal
   Map<String, Object?> encode() => {
     'method': ?method?.toTfJson(),
     'query_string': ?queryString?.toTfJson(),
     'uri_path': ?uriPath?.toTfJson(),
-    if (singleHeader != null)
-      'single_header': [for (final e in singleHeader!) e.encode()],
+    if (singleHeader != null) 'single_header': [singleHeader!.encode()],
   };
 }
 
@@ -965,7 +955,7 @@ final class AwsObservabilityadminTelemetryRule extends Resource {
     TfArg<String>? region,
     required TfArg<String> ruleName,
     TfArg<Map<String, String>>? tags,
-    List<ObservabilityadminTelemetryRule>? rule,
+    required ObservabilityadminTelemetryRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -976,8 +966,7 @@ final class AwsObservabilityadminTelemetryRule extends Resource {
            'region': ?region,
            'rule_name': ruleName,
            'tags': ?tags,
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

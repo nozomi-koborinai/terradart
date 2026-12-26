@@ -740,7 +740,7 @@ final class GoogleComputeInstanceGroupManager extends Resource {
     listManagedInstancesResults,
     TfArg<bool>? waitForInstances,
     TfArg<String>? waitForInstancesStatus,
-    TfArg<List<RefTo<GoogleComputeTargetPool>>>? targetPools,
+    List<RefTo<GoogleComputeTargetPool>>? targetPools,
     required List<ComputeInstanceGroupManagerVersion> versions,
     List<ComputeInstanceGroupManagerNamedPort>? namedPorts,
     ComputeInstanceGroupManagerAutoHealingPolicy? autoHealingPolicies,

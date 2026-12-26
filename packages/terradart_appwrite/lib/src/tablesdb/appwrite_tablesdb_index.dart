@@ -16,7 +16,7 @@ const Set<String> _appwriteTablesdbIndexSensitive = <String>{};
 final class AppwriteTablesdbIndex extends Resource {
   AppwriteTablesdbIndex(
     super.localName, {
-    required TfArg<List<RefTo<AppwriteTablesdbColumn>>> columns,
+    required List<RefTo<AppwriteTablesdbColumn>> columns,
     required RefTo<AppwriteTablesdb> databaseId,
     TfArg<String>? key,
     TfArg<List<String>>? orders,

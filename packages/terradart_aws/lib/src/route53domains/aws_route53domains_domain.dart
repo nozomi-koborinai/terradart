@@ -799,9 +799,9 @@ final class AwsRoute53domainsDomain extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? techPrivacy,
     TfArg<bool>? transferLock,
-    List<Route53domainsDomainAdminContact>? adminContact,
-    List<Route53domainsDomainRegistrantContact>? registrantContact,
-    List<Route53domainsDomainTechContact>? techContact,
+    required Route53domainsDomainAdminContact adminContact,
+    required Route53domainsDomainRegistrantContact registrantContact,
+    required Route53domainsDomainTechContact techContact,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -820,18 +820,9 @@ final class AwsRoute53domainsDomain extends Resource {
            'tags': ?tags,
            'tech_privacy': ?techPrivacy,
            'transfer_lock': ?transferLock,
-           if (adminContact != null)
-             'admin_contact': TfArg.literal([
-               for (final e in adminContact) e.encode(),
-             ]),
-           if (registrantContact != null)
-             'registrant_contact': TfArg.literal([
-               for (final e in registrantContact) e.encode(),
-             ]),
-           if (techContact != null)
-             'tech_contact': TfArg.literal([
-               for (final e in techContact) e.encode(),
-             ]),
+           'admin_contact': TfArg.literal([adminContact.encode()]),
+           'registrant_contact': TfArg.literal([registrantContact.encode()]),
+           'tech_contact': TfArg.literal([techContact.encode()]),
          },
        );
 

@@ -44,7 +44,7 @@ final class GooglePubsubTopicIamBinding extends Resource {
     super.localName, {
     required RefTo<GooglePubsubTopic> topic,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     PubsubTopicIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GooglePubsubTopicIamBinding extends Resource {
          argMap: {
            'topic': topic.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

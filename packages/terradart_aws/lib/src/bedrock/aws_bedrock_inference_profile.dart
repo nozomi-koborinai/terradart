@@ -26,7 +26,7 @@ final class AwsBedrockInferenceProfile extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockInferenceProfileModelSource>? modelSource,
+    BedrockInferenceProfileModelSource? modelSource,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -39,9 +39,7 @@ final class AwsBedrockInferenceProfile extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (modelSource != null)
-             'model_source': TfArg.literal([
-               for (final e in modelSource) e.encode(),
-             ]),
+             'model_source': TfArg.literal([modelSource.encode()]),
          },
        );
 

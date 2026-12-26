@@ -90,10 +90,10 @@ final class _SubnetworkStack extends Stack {
         network: network.ref,
         serviceClass: const .literal('gcp-memorystore-redis'),
         pscConfig: .new(
-          subnetworks: .literal([
+          subnetworks: [
             subnet.ref,
             .literal('projects/p/regions/r/subnetworks/other'),
-          ]),
+          ],
         ),
       ),
     );
@@ -109,7 +109,7 @@ final class _SubnetworkStack extends Stack {
         'app',
         name: const .literal('app'),
         connectionPreference: .acceptAutomatic,
-        subnetworks: .literal([subnet.ref]),
+        subnetworks: [subnet.ref],
       ),
     );
   }

@@ -45,7 +45,7 @@ final class GoogleComputeRegionDiskIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeRegionDisk> disk,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeRegionDiskIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleComputeRegionDiskIamBinding extends Resource {
          argMap: {
            'name': disk.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?(region ?? disk.alsoAs('region')),

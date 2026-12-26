@@ -47,7 +47,7 @@ final class GoogleAccessContextManagerAccessPolicyIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleAccessContextManagerAccessPolicy> accessPolicy,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     AccessContextManagerAccessPolicyIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -58,7 +58,7 @@ final class GoogleAccessContextManagerAccessPolicyIamBinding extends Resource {
          argMap: {
            'name': accessPolicy.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

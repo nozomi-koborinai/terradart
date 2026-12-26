@@ -163,7 +163,7 @@ final class AwsIotDomainConfiguration extends Resource {
     TfArg<String>? domainName,
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsAcmCertificate>>>? serverCertificateArns,
+    List<RefTo<AwsAcmCertificate>>? serverCertificateArns,
     IotDomainConfigurationServiceType? serviceType,
     IotDomainConfigurationStatus? status,
     TfArg<Map<String, String>>? tags,

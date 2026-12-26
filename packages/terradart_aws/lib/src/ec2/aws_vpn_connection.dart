@@ -95,6 +95,8 @@ extension type const VpnConnectionTunnel1IkeVersions._(TfArg<String> _)
   VpnConnectionTunnel1IkeVersions.expression(String template)
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel1IkeVersions.arg(TfArg<String> arg) : this._(arg);
+  VpnConnectionTunnel1IkeVersions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ikev1 = VpnConnectionTunnel1IkeVersions._(TfArgLiteral('ikev1'));
   static const ikev2 = VpnConnectionTunnel1IkeVersions._(TfArgLiteral('ikev2'));
@@ -113,6 +115,9 @@ extension type const VpnConnectionTunnel1Phase1EncryptionAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel1Phase1EncryptionAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel1Phase1EncryptionAlgorithms.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const aes128 = VpnConnectionTunnel1Phase1EncryptionAlgorithms._(
     TfArgLiteral('AES128'),
@@ -146,6 +151,8 @@ extension type const VpnConnectionTunnel1Phase1IntegrityAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel1Phase1IntegrityAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel1Phase1IntegrityAlgorithms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sha1 = VpnConnectionTunnel1Phase1IntegrityAlgorithms._(
     TfArgLiteral('SHA1'),
@@ -179,6 +186,9 @@ extension type const VpnConnectionTunnel1Phase2EncryptionAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel1Phase2EncryptionAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel1Phase2EncryptionAlgorithms.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const aes128 = VpnConnectionTunnel1Phase2EncryptionAlgorithms._(
     TfArgLiteral('AES128'),
@@ -212,6 +222,8 @@ extension type const VpnConnectionTunnel1Phase2IntegrityAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel1Phase2IntegrityAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel1Phase2IntegrityAlgorithms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sha1 = VpnConnectionTunnel1Phase2IntegrityAlgorithms._(
     TfArgLiteral('SHA1'),
@@ -286,6 +298,8 @@ extension type const VpnConnectionTunnel2IkeVersions._(TfArg<String> _)
   VpnConnectionTunnel2IkeVersions.expression(String template)
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel2IkeVersions.arg(TfArg<String> arg) : this._(arg);
+  VpnConnectionTunnel2IkeVersions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ikev1 = VpnConnectionTunnel2IkeVersions._(TfArgLiteral('ikev1'));
   static const ikev2 = VpnConnectionTunnel2IkeVersions._(TfArgLiteral('ikev2'));
@@ -304,6 +318,9 @@ extension type const VpnConnectionTunnel2Phase1EncryptionAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel2Phase1EncryptionAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel2Phase1EncryptionAlgorithms.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const aes128 = VpnConnectionTunnel2Phase1EncryptionAlgorithms._(
     TfArgLiteral('AES128'),
@@ -337,6 +354,8 @@ extension type const VpnConnectionTunnel2Phase1IntegrityAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel2Phase1IntegrityAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel2Phase1IntegrityAlgorithms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sha1 = VpnConnectionTunnel2Phase1IntegrityAlgorithms._(
     TfArgLiteral('SHA1'),
@@ -370,6 +389,9 @@ extension type const VpnConnectionTunnel2Phase2EncryptionAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel2Phase2EncryptionAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel2Phase2EncryptionAlgorithms.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const aes128 = VpnConnectionTunnel2Phase2EncryptionAlgorithms._(
     TfArgLiteral('AES128'),
@@ -403,6 +425,8 @@ extension type const VpnConnectionTunnel2Phase2IntegrityAlgorithms._(
     : this._(TfArg.expression(template));
   const VpnConnectionTunnel2Phase2IntegrityAlgorithms.arg(TfArg<String> arg)
     : this._(arg);
+  VpnConnectionTunnel2Phase2IntegrityAlgorithms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sha1 = VpnConnectionTunnel2Phase2IntegrityAlgorithms._(
     TfArgLiteral('SHA1'),
@@ -609,19 +633,19 @@ final class AwsVpnConnection extends Resource {
     VpnConnectionTunnel1DpdTimeoutAction? tunnel1DpdTimeoutAction,
     TfArg<num>? tunnel1DpdTimeoutSeconds,
     TfArg<bool>? tunnel1EnableTunnelLifecycleControl,
-    EnumList<VpnConnectionTunnel1IkeVersions>? tunnel1IkeVersions,
+    List<VpnConnectionTunnel1IkeVersions>? tunnel1IkeVersions,
     TfArg<String>? tunnel1InsideCidr,
     TfArg<String>? tunnel1InsideIpv6Cidr,
     TfArg<List<num>>? tunnel1Phase1DhGroupNumbers,
-    EnumList<VpnConnectionTunnel1Phase1EncryptionAlgorithms>?
+    List<VpnConnectionTunnel1Phase1EncryptionAlgorithms>?
     tunnel1Phase1EncryptionAlgorithms,
-    EnumList<VpnConnectionTunnel1Phase1IntegrityAlgorithms>?
+    List<VpnConnectionTunnel1Phase1IntegrityAlgorithms>?
     tunnel1Phase1IntegrityAlgorithms,
     TfArg<num>? tunnel1Phase1LifetimeSeconds,
     TfArg<List<num>>? tunnel1Phase2DhGroupNumbers,
-    EnumList<VpnConnectionTunnel1Phase2EncryptionAlgorithms>?
+    List<VpnConnectionTunnel1Phase2EncryptionAlgorithms>?
     tunnel1Phase2EncryptionAlgorithms,
-    EnumList<VpnConnectionTunnel1Phase2IntegrityAlgorithms>?
+    List<VpnConnectionTunnel1Phase2IntegrityAlgorithms>?
     tunnel1Phase2IntegrityAlgorithms,
     TfArg<num>? tunnel1Phase2LifetimeSeconds,
     Sensitive<String>? tunnel1PresharedKey,
@@ -632,19 +656,19 @@ final class AwsVpnConnection extends Resource {
     VpnConnectionTunnel2DpdTimeoutAction? tunnel2DpdTimeoutAction,
     TfArg<num>? tunnel2DpdTimeoutSeconds,
     TfArg<bool>? tunnel2EnableTunnelLifecycleControl,
-    EnumList<VpnConnectionTunnel2IkeVersions>? tunnel2IkeVersions,
+    List<VpnConnectionTunnel2IkeVersions>? tunnel2IkeVersions,
     TfArg<String>? tunnel2InsideCidr,
     TfArg<String>? tunnel2InsideIpv6Cidr,
     TfArg<List<num>>? tunnel2Phase1DhGroupNumbers,
-    EnumList<VpnConnectionTunnel2Phase1EncryptionAlgorithms>?
+    List<VpnConnectionTunnel2Phase1EncryptionAlgorithms>?
     tunnel2Phase1EncryptionAlgorithms,
-    EnumList<VpnConnectionTunnel2Phase1IntegrityAlgorithms>?
+    List<VpnConnectionTunnel2Phase1IntegrityAlgorithms>?
     tunnel2Phase1IntegrityAlgorithms,
     TfArg<num>? tunnel2Phase1LifetimeSeconds,
     TfArg<List<num>>? tunnel2Phase2DhGroupNumbers,
-    EnumList<VpnConnectionTunnel2Phase2EncryptionAlgorithms>?
+    List<VpnConnectionTunnel2Phase2EncryptionAlgorithms>?
     tunnel2Phase2EncryptionAlgorithms,
-    EnumList<VpnConnectionTunnel2Phase2IntegrityAlgorithms>?
+    List<VpnConnectionTunnel2Phase2IntegrityAlgorithms>?
     tunnel2Phase2IntegrityAlgorithms,
     TfArg<num>? tunnel2Phase2LifetimeSeconds,
     Sensitive<String>? tunnel2PresharedKey,
@@ -684,20 +708,20 @@ final class AwsVpnConnection extends Resource {
            'tunnel1_dpd_timeout_seconds': ?tunnel1DpdTimeoutSeconds,
            'tunnel1_enable_tunnel_lifecycle_control':
                ?tunnel1EnableTunnelLifecycleControl,
-           'tunnel1_ike_versions': ?tunnel1IkeVersions,
+           'tunnel1_ike_versions': ?tunnel1IkeVersions?.encode(),
            'tunnel1_inside_cidr': ?tunnel1InsideCidr,
            'tunnel1_inside_ipv6_cidr': ?tunnel1InsideIpv6Cidr,
            'tunnel1_phase1_dh_group_numbers': ?tunnel1Phase1DhGroupNumbers,
            'tunnel1_phase1_encryption_algorithms':
-               ?tunnel1Phase1EncryptionAlgorithms,
+               ?tunnel1Phase1EncryptionAlgorithms?.encode(),
            'tunnel1_phase1_integrity_algorithms':
-               ?tunnel1Phase1IntegrityAlgorithms,
+               ?tunnel1Phase1IntegrityAlgorithms?.encode(),
            'tunnel1_phase1_lifetime_seconds': ?tunnel1Phase1LifetimeSeconds,
            'tunnel1_phase2_dh_group_numbers': ?tunnel1Phase2DhGroupNumbers,
            'tunnel1_phase2_encryption_algorithms':
-               ?tunnel1Phase2EncryptionAlgorithms,
+               ?tunnel1Phase2EncryptionAlgorithms?.encode(),
            'tunnel1_phase2_integrity_algorithms':
-               ?tunnel1Phase2IntegrityAlgorithms,
+               ?tunnel1Phase2IntegrityAlgorithms?.encode(),
            'tunnel1_phase2_lifetime_seconds': ?tunnel1Phase2LifetimeSeconds,
            'tunnel1_preshared_key': ?tunnel1PresharedKey,
            'tunnel1_rekey_fuzz_percentage': ?tunnel1RekeyFuzzPercentage,
@@ -708,20 +732,20 @@ final class AwsVpnConnection extends Resource {
            'tunnel2_dpd_timeout_seconds': ?tunnel2DpdTimeoutSeconds,
            'tunnel2_enable_tunnel_lifecycle_control':
                ?tunnel2EnableTunnelLifecycleControl,
-           'tunnel2_ike_versions': ?tunnel2IkeVersions,
+           'tunnel2_ike_versions': ?tunnel2IkeVersions?.encode(),
            'tunnel2_inside_cidr': ?tunnel2InsideCidr,
            'tunnel2_inside_ipv6_cidr': ?tunnel2InsideIpv6Cidr,
            'tunnel2_phase1_dh_group_numbers': ?tunnel2Phase1DhGroupNumbers,
            'tunnel2_phase1_encryption_algorithms':
-               ?tunnel2Phase1EncryptionAlgorithms,
+               ?tunnel2Phase1EncryptionAlgorithms?.encode(),
            'tunnel2_phase1_integrity_algorithms':
-               ?tunnel2Phase1IntegrityAlgorithms,
+               ?tunnel2Phase1IntegrityAlgorithms?.encode(),
            'tunnel2_phase1_lifetime_seconds': ?tunnel2Phase1LifetimeSeconds,
            'tunnel2_phase2_dh_group_numbers': ?tunnel2Phase2DhGroupNumbers,
            'tunnel2_phase2_encryption_algorithms':
-               ?tunnel2Phase2EncryptionAlgorithms,
+               ?tunnel2Phase2EncryptionAlgorithms?.encode(),
            'tunnel2_phase2_integrity_algorithms':
-               ?tunnel2Phase2IntegrityAlgorithms,
+               ?tunnel2Phase2IntegrityAlgorithms?.encode(),
            'tunnel2_phase2_lifetime_seconds': ?tunnel2Phase2LifetimeSeconds,
            'tunnel2_preshared_key': ?tunnel2PresharedKey,
            'tunnel2_rekey_fuzz_percentage': ?tunnel2RekeyFuzzPercentage,

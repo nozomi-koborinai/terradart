@@ -17,9 +17,9 @@ const Set<String> _googleBigtableMemoryLayerSensitive = <String>{};
 final class GoogleBigtableMemoryLayer extends Resource {
   GoogleBigtableMemoryLayer(
     super.localName, {
+    required RefTo<GoogleBigtableInstance> instance,
     required TfArg<String> cluster,
     TfArg<String>? deletionPolicy,
-    required RefTo<GoogleBigtableInstance> instance,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -28,9 +28,9 @@ final class GoogleBigtableMemoryLayer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'instance': instance.encodeAs('name'),
            'cluster': cluster,
            'deletion_policy': ?deletionPolicy,
-           'instance': instance.encodeAs('name'),
            'project': ?project,
          },
        );

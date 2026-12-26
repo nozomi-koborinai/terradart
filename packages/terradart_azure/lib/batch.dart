@@ -18,7 +18,8 @@ export 'src/batch/azurerm_batch_account.dart'
         BatchAccountNetworkProfile,
         BatchAccountNodeManagementAccess,
         BatchAccountPoolAllocationMode,
-        BatchAccountStorageAccountAuthenticationMode;
+        BatchAccountStorageAccountAuthenticationMode,
+        BatchAccountType;
 export 'src/batch/azurerm_batch_application.dart' show AzurermBatchApplication;
 export 'src/batch/azurerm_batch_job.dart' show AzurermBatchJob;
 export 'src/batch/azurerm_batch_pool.dart'
@@ -66,6 +67,7 @@ export 'src/batch/azurerm_batch_pool.dart'
         BatchPoolStorageImageReference,
         BatchPoolTargetNodeCommunicationMode,
         BatchPoolTaskSchedulingPolicy,
+        BatchPoolType,
         BatchPoolUserAccounts,
         BatchPoolUserIdentity,
         BatchPoolWindows,

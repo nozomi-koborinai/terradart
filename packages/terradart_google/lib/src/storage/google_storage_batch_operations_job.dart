@@ -280,9 +280,9 @@ final class StorageBatchOperationsJobLoggingConfig {
     required this.logActions,
   });
 
-  final EnumList<StorageBatchOperationsJobLogActionStates> logActionStates;
+  final List<StorageBatchOperationsJobLogActionStates> logActionStates;
 
-  final EnumList<StorageBatchOperationsJobLogActions> logActions;
+  final List<StorageBatchOperationsJobLogActions> logActions;
 
   @internal
   Map<String, Object?> encode() => {
@@ -300,6 +300,8 @@ extension type const StorageBatchOperationsJobLogActionStates._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageBatchOperationsJobLogActionStates.arg(TfArg<String> arg)
     : this._(arg);
+  StorageBatchOperationsJobLogActionStates.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const succeeded = StorageBatchOperationsJobLogActionStates._(
     TfArgLiteral('SUCCEEDED'),
@@ -323,6 +325,8 @@ extension type const StorageBatchOperationsJobLogActions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageBatchOperationsJobLogActions.arg(TfArg<String> arg)
     : this._(arg);
+  StorageBatchOperationsJobLogActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const transform = StorageBatchOperationsJobLogActions._(
     TfArgLiteral('TRANSFORM'),

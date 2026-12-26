@@ -411,7 +411,7 @@ final class StorageBucketCondition {
 
   final TfArg<List<String>>? matchesPrefix;
 
-  final EnumList<StorageBucketMatchesStorageClass>? matchesStorageClass;
+  final List<StorageBucketMatchesStorageClass>? matchesStorageClass;
 
   final TfArg<List<String>>? matchesSuffix;
 
@@ -465,6 +465,8 @@ extension type const StorageBucketMatchesStorageClass._(TfArg<String> _)
   StorageBucketMatchesStorageClass.expression(String template)
     : this._(TfArg.expression(template));
   const StorageBucketMatchesStorageClass.arg(TfArg<String> arg) : this._(arg);
+  StorageBucketMatchesStorageClass.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const multiRegional = StorageBucketMatchesStorageClass._(
     TfArgLiteral('MULTI_REGIONAL'),

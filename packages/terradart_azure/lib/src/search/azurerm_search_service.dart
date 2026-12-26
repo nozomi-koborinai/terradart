@@ -135,15 +135,38 @@ extension type const SearchServiceSku._(TfArg<String> _)
 final class SearchServiceIdentity {
   const SearchServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final SearchServiceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SearchServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  SearchServiceType.variable(String name) : this._(TfArg.variable(name));
+  SearchServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SearchServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SearchServiceType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = SearchServiceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = SearchServiceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<SearchServiceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_search_service`.

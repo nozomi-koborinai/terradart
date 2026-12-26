@@ -16,15 +16,36 @@ const Set<String> _azurermLogAnalyticsClusterSensitive = <String>{};
 final class LogAnalyticsClusterIdentity {
   const LogAnalyticsClusterIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LogAnalyticsClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LogAnalyticsClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  LogAnalyticsClusterType.variable(String name) : this._(TfArg.variable(name));
+  LogAnalyticsClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LogAnalyticsClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LogAnalyticsClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LogAnalyticsClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<LogAnalyticsClusterType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_log_analytics_cluster`.

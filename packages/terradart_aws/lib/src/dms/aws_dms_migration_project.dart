@@ -92,11 +92,11 @@ final class AwsDmsMigrationProject extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? transformationRules,
-    List<DmsMigrationProjectSchemaConversionApplicationAttributes>?
+    DmsMigrationProjectSchemaConversionApplicationAttributes?
     schemaConversionApplicationAttributes,
-    List<DmsMigrationProjectSourceDataProviderDescriptor>?
+    required List<DmsMigrationProjectSourceDataProviderDescriptor>
     sourceDataProviderDescriptor,
-    List<DmsMigrationProjectTargetDataProviderDescriptor>?
+    required List<DmsMigrationProjectTargetDataProviderDescriptor>
     targetDataProviderDescriptor,
     super.lifecycle,
     super.dependsOn,
@@ -113,17 +113,14 @@ final class AwsDmsMigrationProject extends Resource {
            'transformation_rules': ?transformationRules,
            if (schemaConversionApplicationAttributes != null)
              'schema_conversion_application_attributes': TfArg.literal([
-               for (final e in schemaConversionApplicationAttributes)
-                 e.encode(),
+               schemaConversionApplicationAttributes.encode(),
              ]),
-           if (sourceDataProviderDescriptor != null)
-             'source_data_provider_descriptor': TfArg.literal([
-               for (final e in sourceDataProviderDescriptor) e.encode(),
-             ]),
-           if (targetDataProviderDescriptor != null)
-             'target_data_provider_descriptor': TfArg.literal([
-               for (final e in targetDataProviderDescriptor) e.encode(),
-             ]),
+           'source_data_provider_descriptor': TfArg.literal([
+             for (final e in sourceDataProviderDescriptor) e.encode(),
+           ]),
+           'target_data_provider_descriptor': TfArg.literal([
+             for (final e in targetDataProviderDescriptor) e.encode(),
+           ]),
          },
        );
 

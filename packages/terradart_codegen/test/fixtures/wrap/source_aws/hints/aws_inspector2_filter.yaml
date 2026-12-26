@@ -303,3 +303,13 @@ properties:
                   - "EQUALS"
                   - "PREFIX"
                   - "NOT_EQUALS"
+required_blocks:
+  - "filter_criteria"
+single_blocks:
+  - "filter_criteria.vulnerable_packages.architecture"
+  - "filter_criteria.vulnerable_packages.file_path"
+  - "filter_criteria.vulnerable_packages.name"
+  - "filter_criteria.vulnerable_packages.release"
+  - "filter_criteria.vulnerable_packages.source_lambda_layer_arn"
+  - "filter_criteria.vulnerable_packages.source_layer_hash"
+  - "filter_criteria.vulnerable_packages.version"

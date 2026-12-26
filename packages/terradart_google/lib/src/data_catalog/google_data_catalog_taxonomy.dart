@@ -14,6 +14,8 @@ extension type const DataCatalogTaxonomyActivatedPolicyTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataCatalogTaxonomyActivatedPolicyTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataCatalogTaxonomyActivatedPolicyTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const policyTypeUnspecified =
       DataCatalogTaxonomyActivatedPolicyTypes._(
@@ -50,7 +52,7 @@ extension type const DataCatalogTaxonomyActivatedPolicyTypes._(TfArg<String> _)
 ///   'pii',
 ///   displayName: TfArg.literal('PII taxonomy'),
 ///   description: TfArg.literal('Policy tags for PII columns'),
-///   activatedPolicyTypes: .literal([.fineGrainedAccessControl]),
+///   activatedPolicyTypes: [.fineGrainedAccessControl],
 ///   region: TfArg.literal('us-central1'),
 /// );
 /// ```
@@ -59,7 +61,7 @@ final class GoogleDataCatalogTaxonomy extends Resource {
     super.localName, {
     required TfArg<String> displayName,
     TfArg<String>? description,
-    EnumList<DataCatalogTaxonomyActivatedPolicyTypes>? activatedPolicyTypes,
+    List<DataCatalogTaxonomyActivatedPolicyTypes>? activatedPolicyTypes,
     TfArg<String>? region,
     TfArg<String>? project,
     TfArg<String>? deletionPolicy,
@@ -72,7 +74,7 @@ final class GoogleDataCatalogTaxonomy extends Resource {
          argMap: {
            'display_name': displayName,
            'description': ?description,
-           'activated_policy_types': ?activatedPolicyTypes,
+           'activated_policy_types': ?activatedPolicyTypes?.encode(),
            'region': ?region,
            'project': ?project,
            'deletion_policy': ?deletionPolicy,

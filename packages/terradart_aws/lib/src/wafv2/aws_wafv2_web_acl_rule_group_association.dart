@@ -43,12 +43,12 @@ sealed class Wafv2WebAclRuleGroupAssociationSource {
 
   /// Sets `managed_rule_group`.
   const factory Wafv2WebAclRuleGroupAssociationSource.managedRuleGroup(
-    List<Wafv2WebAclRuleGroupAssociationManagedRuleGroup> managedRuleGroup,
+    Wafv2WebAclRuleGroupAssociationManagedRuleGroup managedRuleGroup,
   ) = Wafv2WebAclRuleGroupAssociationSourceManagedRuleGroup;
 
   /// Sets `rule_group_reference`.
   const factory Wafv2WebAclRuleGroupAssociationSource.ruleGroupReference(
-    List<Wafv2WebAclRuleGroupAssociationRuleGroupReference> ruleGroupReference,
+    Wafv2WebAclRuleGroupAssociationRuleGroupReference ruleGroupReference,
   ) = Wafv2WebAclRuleGroupAssociationSourceRuleGroupReference;
 
   /// The Terraform argument this choice sets.
@@ -71,7 +71,7 @@ final class Wafv2WebAclRuleGroupAssociationSourceManagedRuleGroup
     this.managedRuleGroup,
   );
 
-  final List<Wafv2WebAclRuleGroupAssociationManagedRuleGroup> managedRuleGroup;
+  final Wafv2WebAclRuleGroupAssociationManagedRuleGroup managedRuleGroup;
 
   @internal
   @override
@@ -80,15 +80,13 @@ final class Wafv2WebAclRuleGroupAssociationSourceManagedRuleGroup
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_rule_group': [for (final e in managedRuleGroup) e.encode()],
+    'managed_rule_group': [managedRuleGroup.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'managed_rule_group': TfArg.literal([
-      for (final e in managedRuleGroup) e.encode(),
-    ]),
+    'managed_rule_group': TfArg.literal([managedRuleGroup.encode()]),
   };
 }
 
@@ -99,8 +97,7 @@ final class Wafv2WebAclRuleGroupAssociationSourceRuleGroupReference
     this.ruleGroupReference,
   );
 
-  final List<Wafv2WebAclRuleGroupAssociationRuleGroupReference>
-  ruleGroupReference;
+  final Wafv2WebAclRuleGroupAssociationRuleGroupReference ruleGroupReference;
 
   @internal
   @override
@@ -109,15 +106,13 @@ final class Wafv2WebAclRuleGroupAssociationSourceRuleGroupReference
   @internal
   @override
   Map<String, Object?> encode() => {
-    'rule_group_reference': [for (final e in ruleGroupReference) e.encode()],
+    'rule_group_reference': [ruleGroupReference.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'rule_group_reference': TfArg.literal([
-      for (final e in ruleGroupReference) e.encode(),
-    ]),
+    'rule_group_reference': TfArg.literal([ruleGroupReference.encode()]),
   };
 }
 
@@ -139,7 +134,7 @@ final class Wafv2WebAclRuleGroupAssociationManagedRuleGroup {
 
   final TfArg<String>? version;
 
-  final List<Wafv2WebAclRuleGroupAssociationManagedRuleGroupConfigs>?
+  final Wafv2WebAclRuleGroupAssociationManagedRuleGroupConfigs?
   managedRuleGroupConfigs;
 
   final List<Wafv2WebAclRuleGroupAssociationRuleActionOverride>?
@@ -151,9 +146,7 @@ final class Wafv2WebAclRuleGroupAssociationManagedRuleGroup {
     'vendor_name': vendorName.toTfJson(),
     'version': ?version?.toTfJson(),
     if (managedRuleGroupConfigs != null)
-      'managed_rule_group_configs': [
-        for (final e in managedRuleGroupConfigs!) e.encode(),
-      ],
+      'managed_rule_group_configs': [managedRuleGroupConfigs!.encode()],
     if (ruleActionOverride != null)
       'rule_action_override': [for (final e in ruleActionOverride!) e.encode()],
   };
@@ -170,35 +163,31 @@ final class Wafv2WebAclRuleGroupAssociationManagedRuleGroupConfigs {
     this.awsManagedRulesBotControlRuleSet,
   });
 
-  final List<Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSet>?
+  final Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSet?
   awsManagedRulesAcfpRuleSet;
 
-  final List<Wafv2WebAclRuleGroupAssociationAwsManagedRulesAntiDdosRuleSet>?
+  final Wafv2WebAclRuleGroupAssociationAwsManagedRulesAntiDdosRuleSet?
   awsManagedRulesAntiDdosRuleSet;
 
-  final List<Wafv2WebAclRuleGroupAssociationAwsManagedRulesAtpRuleSet>?
+  final Wafv2WebAclRuleGroupAssociationAwsManagedRulesAtpRuleSet?
   awsManagedRulesAtpRuleSet;
 
-  final List<Wafv2WebAclRuleGroupAssociationAwsManagedRulesBotControlRuleSet>?
+  final Wafv2WebAclRuleGroupAssociationAwsManagedRulesBotControlRuleSet?
   awsManagedRulesBotControlRuleSet;
 
   @internal
   Map<String, Object?> encode() => {
     if (awsManagedRulesAcfpRuleSet != null)
-      'aws_managed_rules_acfp_rule_set': [
-        for (final e in awsManagedRulesAcfpRuleSet!) e.encode(),
-      ],
+      'aws_managed_rules_acfp_rule_set': [awsManagedRulesAcfpRuleSet!.encode()],
     if (awsManagedRulesAntiDdosRuleSet != null)
       'aws_managed_rules_anti_ddos_rule_set': [
-        for (final e in awsManagedRulesAntiDdosRuleSet!) e.encode(),
+        awsManagedRulesAntiDdosRuleSet!.encode(),
       ],
     if (awsManagedRulesAtpRuleSet != null)
-      'aws_managed_rules_atp_rule_set': [
-        for (final e in awsManagedRulesAtpRuleSet!) e.encode(),
-      ],
+      'aws_managed_rules_atp_rule_set': [awsManagedRulesAtpRuleSet!.encode()],
     if (awsManagedRulesBotControlRuleSet != null)
       'aws_managed_rules_bot_control_rule_set': [
-        for (final e in awsManagedRulesBotControlRuleSet!) e.encode(),
+        awsManagedRulesBotControlRuleSet!.encode(),
       ],
   };
 }
@@ -221,13 +210,10 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSet {
 
   final TfArg<String> registrationPagePath;
 
-  final List<
-    Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSetRequestInspection
-  >?
+  final Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSetRequestInspection?
   requestInspection;
 
-  final List<Wafv2WebAclRuleGroupAssociationResponseInspection>?
-  responseInspection;
+  final Wafv2WebAclRuleGroupAssociationResponseInspection? responseInspection;
 
   @internal
   Map<String, Object?> encode() => {
@@ -235,9 +221,9 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSet {
     'enable_regex_in_path': ?enableRegexInPath?.toTfJson(),
     'registration_page_path': registrationPagePath.toTfJson(),
     if (requestInspection != null)
-      'request_inspection': [for (final e in requestInspection!) e.encode()],
+      'request_inspection': [requestInspection!.encode()],
     if (responseInspection != null)
-      'response_inspection': [for (final e in responseInspection!) e.encode()],
+      'response_inspection': [responseInspection!.encode()],
   };
 }
 
@@ -256,30 +242,25 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAcfpRuleSetRequestInsp
 
   final Wafv2WebAclRuleGroupAssociationPayloadType payloadType;
 
-  final List<Wafv2WebAclRuleGroupAssociationAddressFields>? addressFields;
+  final Wafv2WebAclRuleGroupAssociationAddressFields? addressFields;
 
-  final List<Wafv2WebAclRuleGroupAssociationEmailField>? emailField;
+  final Wafv2WebAclRuleGroupAssociationEmailField? emailField;
 
-  final List<Wafv2WebAclRuleGroupAssociationPasswordField>? passwordField;
+  final Wafv2WebAclRuleGroupAssociationPasswordField? passwordField;
 
-  final List<Wafv2WebAclRuleGroupAssociationPhoneNumberFields>?
-  phoneNumberFields;
+  final Wafv2WebAclRuleGroupAssociationPhoneNumberFields? phoneNumberFields;
 
-  final List<Wafv2WebAclRuleGroupAssociationUsernameField>? usernameField;
+  final Wafv2WebAclRuleGroupAssociationUsernameField? usernameField;
 
   @internal
   Map<String, Object?> encode() => {
     'payload_type': payloadType.toTfJson(),
-    if (addressFields != null)
-      'address_fields': [for (final e in addressFields!) e.encode()],
-    if (emailField != null)
-      'email_field': [for (final e in emailField!) e.encode()],
-    if (passwordField != null)
-      'password_field': [for (final e in passwordField!) e.encode()],
+    if (addressFields != null) 'address_fields': [addressFields!.encode()],
+    if (emailField != null) 'email_field': [emailField!.encode()],
+    if (passwordField != null) 'password_field': [passwordField!.encode()],
     if (phoneNumberFields != null)
-      'phone_number_fields': [for (final e in phoneNumberFields!) e.encode()],
-    if (usernameField != null)
-      'username_field': [for (final e in usernameField!) e.encode()],
+      'phone_number_fields': [phoneNumberFields!.encode()],
+    if (usernameField != null) 'username_field': [usernameField!.encode()],
   };
 }
 
@@ -390,22 +371,20 @@ final class Wafv2WebAclRuleGroupAssociationResponseInspection {
     this.statusCode,
   });
 
-  final List<Wafv2WebAclRuleGroupAssociationBodyContains>? bodyContains;
+  final Wafv2WebAclRuleGroupAssociationBodyContains? bodyContains;
 
-  final List<Wafv2WebAclRuleGroupAssociationHeader>? header;
+  final Wafv2WebAclRuleGroupAssociationHeader? header;
 
-  final List<Wafv2WebAclRuleGroupAssociationJson>? json;
+  final Wafv2WebAclRuleGroupAssociationJson? json;
 
-  final List<Wafv2WebAclRuleGroupAssociationStatusCode>? statusCode;
+  final Wafv2WebAclRuleGroupAssociationStatusCode? statusCode;
 
   @internal
   Map<String, Object?> encode() => {
-    if (bodyContains != null)
-      'body_contains': [for (final e in bodyContains!) e.encode()],
-    if (header != null) 'header': [for (final e in header!) e.encode()],
-    if (json != null) 'json': [for (final e in json!) e.encode()],
-    if (statusCode != null)
-      'status_code': [for (final e in statusCode!) e.encode()],
+    if (bodyContains != null) 'body_contains': [bodyContains!.encode()],
+    if (header != null) 'header': [header!.encode()],
+    if (json != null) 'json': [json!.encode()],
+    if (statusCode != null) 'status_code': [statusCode!.encode()],
   };
 }
 
@@ -512,16 +491,14 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAntiDdosRuleSet {
 
   final TfArg<String>? sensitivityToBlock;
 
-  final List<Wafv2WebAclRuleGroupAssociationClientSideActionConfig>?
+  final Wafv2WebAclRuleGroupAssociationClientSideActionConfig?
   clientSideActionConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'sensitivity_to_block': ?sensitivityToBlock?.toTfJson(),
     if (clientSideActionConfig != null)
-      'client_side_action_config': [
-        for (final e in clientSideActionConfig!) e.encode(),
-      ],
+      'client_side_action_config': [clientSideActionConfig!.encode()],
   };
 }
 
@@ -531,13 +508,12 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAntiDdosRuleSet {
 final class Wafv2WebAclRuleGroupAssociationClientSideActionConfig {
   const Wafv2WebAclRuleGroupAssociationClientSideActionConfig({this.challenge});
 
-  final List<Wafv2WebAclRuleGroupAssociationClientSideActionConfigChallenge>?
+  final Wafv2WebAclRuleGroupAssociationClientSideActionConfigChallenge?
   challenge;
 
   @internal
   Map<String, Object?> encode() => {
-    if (challenge != null)
-      'challenge': [for (final e in challenge!) e.encode()],
+    if (challenge != null) 'challenge': [challenge!.encode()],
   };
 }
 
@@ -598,22 +574,19 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAtpRuleSet {
 
   final TfArg<String> loginPath;
 
-  final List<
-    Wafv2WebAclRuleGroupAssociationAwsManagedRulesAtpRuleSetRequestInspection
-  >?
+  final Wafv2WebAclRuleGroupAssociationAwsManagedRulesAtpRuleSetRequestInspection?
   requestInspection;
 
-  final List<Wafv2WebAclRuleGroupAssociationResponseInspection>?
-  responseInspection;
+  final Wafv2WebAclRuleGroupAssociationResponseInspection? responseInspection;
 
   @internal
   Map<String, Object?> encode() => {
     'enable_regex_in_path': ?enableRegexInPath?.toTfJson(),
     'login_path': loginPath.toTfJson(),
     if (requestInspection != null)
-      'request_inspection': [for (final e in requestInspection!) e.encode()],
+      'request_inspection': [requestInspection!.encode()],
     if (responseInspection != null)
-      'response_inspection': [for (final e in responseInspection!) e.encode()],
+      'response_inspection': [responseInspection!.encode()],
   };
 }
 
@@ -629,17 +602,15 @@ final class Wafv2WebAclRuleGroupAssociationAwsManagedRulesAtpRuleSetRequestInspe
 
   final Wafv2WebAclRuleGroupAssociationPayloadType payloadType;
 
-  final List<Wafv2WebAclRuleGroupAssociationPasswordField>? passwordField;
+  final Wafv2WebAclRuleGroupAssociationPasswordField? passwordField;
 
-  final List<Wafv2WebAclRuleGroupAssociationUsernameField>? usernameField;
+  final Wafv2WebAclRuleGroupAssociationUsernameField? usernameField;
 
   @internal
   Map<String, Object?> encode() => {
     'payload_type': payloadType.toTfJson(),
-    if (passwordField != null)
-      'password_field': [for (final e in passwordField!) e.encode()],
-    if (usernameField != null)
-      'username_field': [for (final e in usernameField!) e.encode()],
+    if (passwordField != null) 'password_field': [passwordField!.encode()],
+    if (usernameField != null) 'username_field': [usernameField!.encode()],
   };
 }
 
@@ -675,13 +646,12 @@ final class Wafv2WebAclRuleGroupAssociationRuleActionOverride {
 
   final TfArg<String> name;
 
-  final List<Wafv2WebAclRuleGroupAssociationActionToUse>? actionToUse;
+  final Wafv2WebAclRuleGroupAssociationActionToUse? actionToUse;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    if (actionToUse != null)
-      'action_to_use': [for (final e in actionToUse!) e.encode()],
+    if (actionToUse != null) 'action_to_use': [actionToUse!.encode()],
   };
 }
 
@@ -698,24 +668,23 @@ final class Wafv2WebAclRuleGroupAssociationActionToUse {
     this.count,
   });
 
-  final List<Wafv2WebAclRuleGroupAssociationAllow>? allow;
+  final Wafv2WebAclRuleGroupAssociationAllow? allow;
 
-  final List<Wafv2WebAclRuleGroupAssociationBlock>? block;
+  final Wafv2WebAclRuleGroupAssociationBlock? block;
 
-  final List<Wafv2WebAclRuleGroupAssociationCaptcha>? captcha;
+  final Wafv2WebAclRuleGroupAssociationCaptcha? captcha;
 
-  final List<Wafv2WebAclRuleGroupAssociationChallenge>? challenge;
+  final Wafv2WebAclRuleGroupAssociationChallenge? challenge;
 
-  final List<Wafv2WebAclRuleGroupAssociationCount>? count;
+  final Wafv2WebAclRuleGroupAssociationCount? count;
 
   @internal
   Map<String, Object?> encode() => {
-    if (allow != null) 'allow': [for (final e in allow!) e.encode()],
-    if (block != null) 'block': [for (final e in block!) e.encode()],
-    if (captcha != null) 'captcha': [for (final e in captcha!) e.encode()],
-    if (challenge != null)
-      'challenge': [for (final e in challenge!) e.encode()],
-    if (count != null) 'count': [for (final e in count!) e.encode()],
+    if (allow != null) 'allow': [allow!.encode()],
+    if (block != null) 'block': [block!.encode()],
+    if (captcha != null) 'captcha': [captcha!.encode()],
+    if (challenge != null) 'challenge': [challenge!.encode()],
+    if (count != null) 'count': [count!.encode()],
   };
 }
 
@@ -726,15 +695,13 @@ final class Wafv2WebAclRuleGroupAssociationActionToUse {
 final class Wafv2WebAclRuleGroupAssociationAllow {
   const Wafv2WebAclRuleGroupAssociationAllow({this.customRequestHandling});
 
-  final List<Wafv2WebAclRuleGroupAssociationCustomRequestHandling>?
+  final Wafv2WebAclRuleGroupAssociationCustomRequestHandling?
   customRequestHandling;
 
   @internal
   Map<String, Object?> encode() => {
     if (customRequestHandling != null)
-      'custom_request_handling': [
-        for (final e in customRequestHandling!) e.encode(),
-      ],
+      'custom_request_handling': [customRequestHandling!.encode()],
   };
 }
 
@@ -784,12 +751,11 @@ final class Wafv2WebAclRuleGroupAssociationInsertHeader {
 final class Wafv2WebAclRuleGroupAssociationBlock {
   const Wafv2WebAclRuleGroupAssociationBlock({this.customResponse});
 
-  final List<Wafv2WebAclRuleGroupAssociationCustomResponse>? customResponse;
+  final Wafv2WebAclRuleGroupAssociationCustomResponse? customResponse;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customResponse != null)
-      'custom_response': [for (final e in customResponse!) e.encode()],
+    if (customResponse != null) 'custom_response': [customResponse!.encode()],
   };
 }
 
@@ -847,15 +813,13 @@ final class Wafv2WebAclRuleGroupAssociationResponseHeader {
 final class Wafv2WebAclRuleGroupAssociationCaptcha {
   const Wafv2WebAclRuleGroupAssociationCaptcha({this.customRequestHandling});
 
-  final List<Wafv2WebAclRuleGroupAssociationCustomRequestHandling>?
+  final Wafv2WebAclRuleGroupAssociationCustomRequestHandling?
   customRequestHandling;
 
   @internal
   Map<String, Object?> encode() => {
     if (customRequestHandling != null)
-      'custom_request_handling': [
-        for (final e in customRequestHandling!) e.encode(),
-      ],
+      'custom_request_handling': [customRequestHandling!.encode()],
   };
 }
 
@@ -866,15 +830,13 @@ final class Wafv2WebAclRuleGroupAssociationCaptcha {
 final class Wafv2WebAclRuleGroupAssociationChallenge {
   const Wafv2WebAclRuleGroupAssociationChallenge({this.customRequestHandling});
 
-  final List<Wafv2WebAclRuleGroupAssociationCustomRequestHandling>?
+  final Wafv2WebAclRuleGroupAssociationCustomRequestHandling?
   customRequestHandling;
 
   @internal
   Map<String, Object?> encode() => {
     if (customRequestHandling != null)
-      'custom_request_handling': [
-        for (final e in customRequestHandling!) e.encode(),
-      ],
+      'custom_request_handling': [customRequestHandling!.encode()],
   };
 }
 
@@ -885,15 +847,13 @@ final class Wafv2WebAclRuleGroupAssociationChallenge {
 final class Wafv2WebAclRuleGroupAssociationCount {
   const Wafv2WebAclRuleGroupAssociationCount({this.customRequestHandling});
 
-  final List<Wafv2WebAclRuleGroupAssociationCustomRequestHandling>?
+  final Wafv2WebAclRuleGroupAssociationCustomRequestHandling?
   customRequestHandling;
 
   @internal
   Map<String, Object?> encode() => {
     if (customRequestHandling != null)
-      'custom_request_handling': [
-        for (final e in customRequestHandling!) e.encode(),
-      ],
+      'custom_request_handling': [customRequestHandling!.encode()],
   };
 }
 
@@ -956,7 +916,7 @@ final class AwsWafv2WebAclRuleGroupAssociation extends Resource {
     required TfArg<String> ruleName,
     required RefTo<AwsWafv2WebAcl> webAclArn,
     required Wafv2WebAclRuleGroupAssociationSource source,
-    List<Wafv2WebAclRuleGroupAssociationVisibilityConfig>? visibilityConfig,
+    Wafv2WebAclRuleGroupAssociationVisibilityConfig? visibilityConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -971,9 +931,7 @@ final class AwsWafv2WebAclRuleGroupAssociation extends Resource {
            'web_acl_arn': webAclArn.encodeAs('arn'),
            ...source.argMap,
            if (visibilityConfig != null)
-             'visibility_config': TfArg.literal([
-               for (final e in visibilityConfig) e.encode(),
-             ]),
+             'visibility_config': TfArg.literal([visibilityConfig.encode()]),
          },
        );
 

@@ -113,7 +113,7 @@ BumpLane _bump({
   scaffold: 'lane',
   dataSources: false,
   rideAlong: rideAlong,
-  exampleGenerator: null,
+  exampleGenerators: const [],
   exampleCovers: const {},
   mm: false,
 );

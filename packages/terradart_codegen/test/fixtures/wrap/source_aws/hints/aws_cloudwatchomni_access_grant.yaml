@@ -40,3 +40,8 @@ properties:
             enum_values:
               - "LOGS"
               - "TRACES"
+required_blocks:
+  - "principal"
+  - "scoped_action.resource.row_scope_group.row_scope"
+single_blocks:
+  - "principal"

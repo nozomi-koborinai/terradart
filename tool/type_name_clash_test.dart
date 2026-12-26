@@ -61,7 +61,7 @@ final class _NetappStack extends Stack {
         location: const .literal('us-central1'),
         storagePool: .literal('terradart-pool'),
         capacityGib: const .literal('100'),
-        protocols: const .literal([.nfsv3]),
+        protocols: const [.nfsv3],
         shareName: const .literal('shared'),
         securityStyle: NetappVolumeSecurityStyle.unix,
         tieringPolicy: const NetappVolumeTieringPolicy(tierAction: .enabled),

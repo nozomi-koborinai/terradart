@@ -58,7 +58,7 @@ final class PrivatecaCertificateTemplatePassthroughExtensions {
     this.additionalExtensions,
   });
 
-  final EnumList<PrivatecaCertificateTemplateKnownExtensions>? knownExtensions;
+  final List<PrivatecaCertificateTemplateKnownExtensions>? knownExtensions;
 
   final List<
     PrivatecaCertificateTemplatePassthroughExtensionsAdditionalExtensions
@@ -86,6 +86,8 @@ extension type const PrivatecaCertificateTemplateKnownExtensions._(
     : this._(TfArg.expression(template));
   const PrivatecaCertificateTemplateKnownExtensions.arg(TfArg<String> arg)
     : this._(arg);
+  PrivatecaCertificateTemplateKnownExtensions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const baseKeyUsage = PrivatecaCertificateTemplateKnownExtensions._(
     TfArgLiteral('BASE_KEY_USAGE'),

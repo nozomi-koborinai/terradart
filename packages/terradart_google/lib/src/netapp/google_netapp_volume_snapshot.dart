@@ -32,7 +32,7 @@ const Set<String> _googleNetappVolumeSnapshotSensitive = <String>{};
 ///   location: .literal('us-central1'),
 ///   storagePool: .literal('pool'),
 ///   capacityGib: .literal('100'),
-///   protocols: .literal([.nfsv3]),
+///   protocols: [.nfsv3],
 /// ));
 /// GoogleNetappVolumeSnapshot(
 ///   'snap',

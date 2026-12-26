@@ -566,15 +566,40 @@ final class LinuxVirtualMachineGalleryApplication {
 final class LinuxVirtualMachineIdentity {
   const LinuxVirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxVirtualMachineType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxVirtualMachineType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxVirtualMachineType.variable(String name) : this._(TfArg.variable(name));
+  LinuxVirtualMachineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxVirtualMachineType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxVirtualMachineType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxVirtualMachineType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxVirtualMachineType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxVirtualMachineType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `os_disk` block of
@@ -991,7 +1016,7 @@ final class AzurermLinuxVirtualMachine extends Resource {
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
+    required List<RefTo<AzurermNetworkInterface>> networkInterfaceIds,
     LinuxVirtualMachinePatchAssessmentMode? patchAssessmentMode,
     LinuxVirtualMachinePatchMode? patchMode,
     TfArg<num>? platformFaultDomain,

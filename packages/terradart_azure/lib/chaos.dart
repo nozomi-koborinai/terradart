@@ -15,6 +15,7 @@ export 'src/chaos/azurerm_chaos_studio_experiment.dart'
         ChaosStudioExperimentBranch,
         ChaosStudioExperimentIdentity,
         ChaosStudioExperimentSelectors,
-        ChaosStudioExperimentSteps;
+        ChaosStudioExperimentSteps,
+        ChaosStudioExperimentType;
 export 'src/chaos/azurerm_chaos_studio_target.dart'
     show AzurermChaosStudioTarget;

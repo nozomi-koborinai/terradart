@@ -54,7 +54,7 @@ final class CdnFrontdoorSecurityPolicyAssociation {
     required this.domain,
   });
 
-  final EnumList<CdnFrontdoorSecurityPolicyPatternsToMatch> patternsToMatch;
+  final List<CdnFrontdoorSecurityPolicyPatternsToMatch> patternsToMatch;
 
   final List<CdnFrontdoorSecurityPolicyDomain> domain;
 
@@ -76,6 +76,8 @@ extension type const CdnFrontdoorSecurityPolicyPatternsToMatch._(
     : this._(TfArg.expression(template));
   const CdnFrontdoorSecurityPolicyPatternsToMatch.arg(TfArg<String> arg)
     : this._(arg);
+  CdnFrontdoorSecurityPolicyPatternsToMatch.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const value = CdnFrontdoorSecurityPolicyPatternsToMatch._(
     TfArgLiteral('/*'),

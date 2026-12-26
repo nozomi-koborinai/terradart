@@ -255,7 +255,7 @@ extension type const GlueJobProvider._(TfArg<String> _)
 final class AwsGlueJob extends Resource {
   AwsGlueJob(
     super.localName, {
-    TfArg<List<RefTo<AwsGlueConnection>>>? connections,
+    List<RefTo<AwsGlueConnection>>? connections,
     TfArg<Map<String, String>>? defaultArguments,
     TfArg<String>? description,
     GlueJobExecutionClass? executionClass,

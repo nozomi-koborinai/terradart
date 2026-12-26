@@ -111,6 +111,8 @@ extension type const TransferServerProtocols._(TfArg<String> _)
   TransferServerProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const TransferServerProtocols.arg(TfArg<String> arg) : this._(arg);
+  TransferServerProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sftp = TransferServerProtocols._(TfArgLiteral('SFTP'));
   static const ftp = TransferServerProtocols._(TfArgLiteral('FTP'));
@@ -269,9 +271,9 @@ final class TransferServerEndpointDetails {
 
   final TfArg<List<String>>? addressAllocationIds;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnetIds;
+  final List<RefTo<AwsSubnet>>? subnetIds;
 
   final RefTo<AwsVpcEndpoint>? vpcEndpointId;
 
@@ -298,7 +300,7 @@ final class TransferServerProtocolDetails {
     this.tlsSessionResumptionMode,
   });
 
-  final EnumList<TransferServerAs2Transports>? as2Transports;
+  final List<TransferServerAs2Transports>? as2Transports;
 
   final TfArg<String>? passiveIp;
 
@@ -323,6 +325,8 @@ extension type const TransferServerAs2Transports._(TfArg<String> _)
   TransferServerAs2Transports.expression(String template)
     : this._(TfArg.expression(template));
   const TransferServerAs2Transports.arg(TfArg<String> arg) : this._(arg);
+  TransferServerAs2Transports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = TransferServerAs2Transports._(TfArgLiteral('HTTP'));
 
@@ -492,7 +496,7 @@ final class AwsTransferServer extends Resource {
     RefTo<AwsIamRole>? loggingRole,
     Sensitive<String>? postAuthenticationLoginBanner,
     Sensitive<String>? preAuthenticationLoginBanner,
-    EnumList<TransferServerProtocols>? protocols,
+    List<TransferServerProtocols>? protocols,
     TfArg<String>? region,
     TransferServerSecurityPolicyName? securityPolicyName,
     TransferServerSftpAuthenticationMethods? sftpAuthenticationMethods,
@@ -523,7 +527,7 @@ final class AwsTransferServer extends Resource {
            'logging_role': ?loggingRole?.encodeAs('arn'),
            'post_authentication_login_banner': ?postAuthenticationLoginBanner,
            'pre_authentication_login_banner': ?preAuthenticationLoginBanner,
-           'protocols': ?protocols,
+           'protocols': ?protocols?.encode(),
            'region': ?region,
            'security_policy_name': ?securityPolicyName,
            'sftp_authentication_methods': ?sftpAuthenticationMethods,

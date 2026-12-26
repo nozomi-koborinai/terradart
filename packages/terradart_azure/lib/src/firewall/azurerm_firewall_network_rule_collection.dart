@@ -52,17 +52,17 @@ final class FirewallNetworkRuleCollectionRule {
 
   final TfArg<List<String>>? destinationFqdns;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? destinationIpGroups;
+  final List<RefTo<AzurermIpGroup>>? destinationIpGroups;
 
   final TfArg<List<String>> destinationPorts;
 
   final TfArg<String> name;
 
-  final EnumList<FirewallNetworkRuleCollectionProtocols> protocols;
+  final List<FirewallNetworkRuleCollectionProtocols> protocols;
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   @internal
   Map<String, Object?> encode() => {
@@ -87,6 +87,8 @@ extension type const FirewallNetworkRuleCollectionProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FirewallNetworkRuleCollectionProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  FirewallNetworkRuleCollectionProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const any = FirewallNetworkRuleCollectionProtocols._(
     TfArgLiteral('Any'),

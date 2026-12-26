@@ -5,3 +5,12 @@ provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["content.file", "content.source_url", "content.zip"]
   - ["content.file.body.bytes", "content.file.body.text"]
+required_blocks:
+  - "content"
+  - "content.file.body"
+single_blocks:
+  - "content"
+  - "content.file"
+  - "content.file.body"
+  - "content.source_url"
+  - "content.zip"

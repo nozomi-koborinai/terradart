@@ -22,6 +22,8 @@ extension type const MongoClusterAuthenticationMethods._(TfArg<String> _)
   MongoClusterAuthenticationMethods.expression(String template)
     : this._(TfArg.expression(template));
   const MongoClusterAuthenticationMethods.arg(TfArg<String> arg) : this._(arg);
+  MongoClusterAuthenticationMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const microsoftEntraId = MongoClusterAuthenticationMethods._(
     TfArgLiteral('MicrosoftEntraID'),
@@ -201,15 +203,28 @@ final class MongoClusterCustomerManagedKey {
 final class MongoClusterIdentity {
   const MongoClusterIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final MongoClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MongoClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  MongoClusterType.variable(String name) : this._(TfArg.variable(name));
+  MongoClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MongoClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MongoClusterType._(TfArgLiteral('UserAssigned'));
+
+  static const List<MongoClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `restore` block of
@@ -238,7 +253,7 @@ final class AzurermMongoCluster extends Resource {
     super.localName, {
     Sensitive<String>? administratorPassword,
     TfArg<String>? administratorUsername,
-    EnumList<MongoClusterAuthenticationMethods>? authenticationMethods,
+    List<MongoClusterAuthenticationMethods>? authenticationMethods,
     MongoClusterComputeTier? computeTier,
     TfArg<bool>? cosmosDbNetworkBypassEnabled,
     MongoClusterCreateMode? createMode,
@@ -268,7 +283,7 @@ final class AzurermMongoCluster extends Resource {
          argMap: {
            'administrator_password': ?administratorPassword,
            'administrator_username': ?administratorUsername,
-           'authentication_methods': ?authenticationMethods,
+           'authentication_methods': ?authenticationMethods?.encode(),
            'compute_tier': ?computeTier,
            'cosmos_db_network_bypass_enabled': ?cosmosDbNetworkBypassEnabled,
            'create_mode': ?createMode,

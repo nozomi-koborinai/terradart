@@ -112,3 +112,18 @@ properties:
           - "Insights"
 exactly_one_of_groups:
   - ["rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions.action_condition", "rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions.label_name_condition"]
+required_blocks:
+  - "rule"
+single_blocks:
+  - "rule"
+  - "rule.destination_configuration"
+  - "rule.destination_configuration.cloudtrail_parameters"
+  - "rule.destination_configuration.elb_load_balancer_logging_parameters"
+  - "rule.destination_configuration.log_delivery_parameters"
+  - "rule.destination_configuration.msk_monitoring_parameters"
+  - "rule.destination_configuration.vpc_flow_log_parameters"
+  - "rule.destination_configuration.waf_logging_parameters"
+  - "rule.destination_configuration.waf_logging_parameters.logging_filter"
+  - "rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions.action_condition"
+  - "rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions.label_name_condition"
+  - "rule.destination_configuration.waf_logging_parameters.redacted_fields.single_header"

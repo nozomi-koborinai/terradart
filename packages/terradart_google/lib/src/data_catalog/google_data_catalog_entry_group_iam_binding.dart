@@ -47,7 +47,7 @@ final class GoogleDataCatalogEntryGroupIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataCatalogEntryGroup> entryGroup,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataCatalogEntryGroupIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -60,7 +60,7 @@ final class GoogleDataCatalogEntryGroupIamBinding extends Resource {
          argMap: {
            'entry_group': entryGroup.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?region,

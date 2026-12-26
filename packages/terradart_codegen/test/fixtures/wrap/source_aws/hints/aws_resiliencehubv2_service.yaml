@@ -7,3 +7,7 @@ properties:
     enum_values:
       - "ENABLED"
       - "DISABLED"
+required_blocks:
+  - "permission_model"
+single_blocks:
+  - "permission_model"

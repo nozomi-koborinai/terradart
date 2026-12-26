@@ -87,6 +87,8 @@ extension type const SentinelMetadataThreatAnalysisTactics._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SentinelMetadataThreatAnalysisTactics.arg(TfArg<String> arg)
     : this._(arg);
+  SentinelMetadataThreatAnalysisTactics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const reconnaissance = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('Reconnaissance'),
@@ -309,7 +311,7 @@ final class AzurermSentinelMetadata extends Resource {
     TfArg<List<String>>? previewImages,
     TfArg<List<String>>? previewImagesDark,
     TfArg<List<String>>? providers,
-    EnumList<SentinelMetadataThreatAnalysisTactics>? threatAnalysisTactics,
+    List<SentinelMetadataThreatAnalysisTactics>? threatAnalysisTactics,
     TfArg<List<String>>? threatAnalysisTechniques,
     TfArg<String>? version,
     required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
@@ -337,7 +339,7 @@ final class AzurermSentinelMetadata extends Resource {
            'preview_images': ?previewImages,
            'preview_images_dark': ?previewImagesDark,
            'providers': ?providers,
-           'threat_analysis_tactics': ?threatAnalysisTactics,
+           'threat_analysis_tactics': ?threatAnalysisTactics?.encode(),
            'threat_analysis_techniques': ?threatAnalysisTechniques,
            'version': ?version,
            'workspace_id': workspaceId.encodeAs('id'),

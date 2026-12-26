@@ -10,17 +10,17 @@ const Set<String> _googleCloudRunV2InstanceIamPolicySensitive = <String>{};
 
 /// Factory wrapper for `google_cloud_run_v2_instance_iam_policy`.
 ///
-/// Authoritative IAM policy.
+/// Authoritative IAM policy for a Cloud Run v2 instance.
 ///
-/// Replaces the entire IAM policy, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_cloud_run_v2_instance_iam_member` for single grants.
+/// `policy_data` replaces the entire IAM policy, also grants made outside
+/// this stack. Prefer [GoogleCloudRunV2InstanceIamMember] for
+/// single-principal grants.
 final class GoogleCloudRunV2InstanceIamPolicy extends Resource {
   GoogleCloudRunV2InstanceIamPolicy(
     super.localName, {
-    TfArg<String>? location,
     required RefTo<GoogleCloudRunV2Instance> instance,
     required TfArg<String> policyData,
+    TfArg<String>? location,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -29,9 +29,9 @@ final class GoogleCloudRunV2InstanceIamPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': ?(location ?? instance.alsoAs('location')),
            'name': instance.encodeAs('name'),
            'policy_data': policyData,
+           'location': ?(location ?? instance.alsoAs('location')),
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );

@@ -11,3 +11,11 @@ properties:
     enum_values:
       - "Accept"
       - "Deny"
+single_blocks:
+  - "catalog_properties"
+  - "catalog_properties.data_lake_access_properties"
+  - "catalog_properties.iceberg_optimization_properties"
+  - "create_database_default_permissions.principal"
+  - "create_table_default_permissions.principal"
+  - "federated_catalog"
+  - "target_redshift_catalog"

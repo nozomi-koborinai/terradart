@@ -26,3 +26,14 @@ properties:
       - "Expired"
       - "Validating"
       - "Scheduled"
+required_blocks:
+  - "input_data_config"
+  - "input_data_config.s3_input_data_config"
+  - "output_data_config"
+  - "output_data_config.s3_output_data_config"
+single_blocks:
+  - "input_data_config"
+  - "input_data_config.s3_input_data_config"
+  - "output_data_config"
+  - "output_data_config.s3_output_data_config"
+  - "vpc_config"

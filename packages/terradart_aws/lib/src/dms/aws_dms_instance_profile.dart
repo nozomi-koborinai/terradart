@@ -39,7 +39,7 @@ final class AwsDmsInstanceProfile extends Resource {
     TfArg<String>? region,
     RefTo<AwsDmsReplicationSubnetGroup>? subnetGroupIdentifier,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

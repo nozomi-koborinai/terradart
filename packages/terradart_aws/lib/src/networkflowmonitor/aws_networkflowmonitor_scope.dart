@@ -12,18 +12,17 @@ const Set<String> _awsNetworkflowmonitorScopeSensitive = <String>{};
 final class NetworkflowmonitorScopeTarget {
   const NetworkflowmonitorScopeTarget({
     required this.region,
-    this.targetIdentifier,
+    required this.targetIdentifier,
   });
 
   final TfArg<String> region;
 
-  final List<NetworkflowmonitorScopeTargetIdentifier>? targetIdentifier;
+  final NetworkflowmonitorScopeTargetIdentifier targetIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
     'region': region.toTfJson(),
-    if (targetIdentifier != null)
-      'target_identifier': [for (final e in targetIdentifier!) e.encode()],
+    'target_identifier': [targetIdentifier.encode()],
   };
 }
 
@@ -33,17 +32,17 @@ final class NetworkflowmonitorScopeTarget {
 final class NetworkflowmonitorScopeTargetIdentifier {
   const NetworkflowmonitorScopeTargetIdentifier({
     required this.targetType,
-    this.targetId,
+    required this.targetId,
   });
 
   final NetworkflowmonitorScopeTargetType targetType;
 
-  final List<NetworkflowmonitorScopeTargetId>? targetId;
+  final NetworkflowmonitorScopeTargetId targetId;
 
   @internal
   Map<String, Object?> encode() => {
     'target_type': targetType.toTfJson(),
-    if (targetId != null) 'target_id': [for (final e in targetId!) e.encode()],
+    'target_id': [targetId.encode()],
   };
 }
 
@@ -81,7 +80,7 @@ final class AwsNetworkflowmonitorScope extends Resource {
     super.localName, {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<NetworkflowmonitorScopeTarget>? target,
+    required List<NetworkflowmonitorScopeTarget> target,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -91,8 +90,7 @@ final class AwsNetworkflowmonitorScope extends Resource {
          argMap: {
            'region': ?region,
            'tags': ?tags,
-           if (target != null)
-             'target': TfArg.literal([for (final e in target) e.encode()]),
+           'target': TfArg.literal([for (final e in target) e.encode()]),
          },
        );
 

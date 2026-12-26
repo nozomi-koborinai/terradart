@@ -341,7 +341,7 @@ final class AwsEc2ClientVpnEndpoint extends Resource {
     TfArg<List<String>>? dnsServers,
     Ec2ClientVpnEndpointIpAddressType? endpointIpAddressType,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     Ec2ClientVpnEndpointSelfServicePortal? selfServicePortal,
     required RefTo<AwsAcmCertificate> serverCertificateArn,
     TfArg<num>? sessionTimeoutHours,

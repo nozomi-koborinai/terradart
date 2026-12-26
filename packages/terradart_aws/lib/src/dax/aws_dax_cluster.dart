@@ -53,7 +53,7 @@ final class AwsDaxCluster extends Resource {
     RefTo<AwsDaxParameterGroup>? parameterGroupName,
     TfArg<String>? region,
     required TfArg<num> replicationFactor,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     RefTo<AwsDaxSubnetGroup>? subnetGroupName,
     TfArg<Map<String, String>>? tags,
     DaxClusterServerSideEncryption? serverSideEncryption,

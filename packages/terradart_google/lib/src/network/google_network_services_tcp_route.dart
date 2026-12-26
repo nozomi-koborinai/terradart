@@ -104,8 +104,8 @@ final class GoogleNetworkServicesTcpRoute extends Resource {
     super.localName, {
     required TfArg<String> name,
     required List<NetworkServicesTcpRouteRules> rules,
-    TfArg<List<RefTo<GoogleNetworkServicesMesh>>>? meshes,
-    TfArg<List<RefTo<GoogleNetworkServicesGateway>>>? gateways,
+    List<RefTo<GoogleNetworkServicesMesh>>? meshes,
+    List<RefTo<GoogleNetworkServicesGateway>>? gateways,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,

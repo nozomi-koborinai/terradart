@@ -16,7 +16,7 @@ final class AzurermPrivateDnsResolverDnsForwardingRuleset extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermPrivateDnsResolverOutboundEndpoint>>>
+    required List<RefTo<AzurermPrivateDnsResolverOutboundEndpoint>>
     privateDnsResolverOutboundEndpointIds,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,

@@ -28,7 +28,7 @@ final class Sesv2ConfigurationSetEventDestination {
 
   final TfArg<bool>? enabled;
 
-  final EnumList<Sesv2ConfigurationSetEventDestinationMatchingEventTypes>
+  final List<Sesv2ConfigurationSetEventDestinationMatchingEventTypes>
   matchingEventTypes;
 
   final Sesv2ConfigurationSetEventDestinationTarget target;
@@ -200,6 +200,9 @@ extension type const Sesv2ConfigurationSetEventDestinationMatchingEventTypes._(
   const Sesv2ConfigurationSetEventDestinationMatchingEventTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  Sesv2ConfigurationSetEventDestinationMatchingEventTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const send = Sesv2ConfigurationSetEventDestinationMatchingEventTypes._(
     TfArgLiteral('SEND'),

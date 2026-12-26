@@ -44,7 +44,7 @@ final class GoogleComputeImageIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeImage> image,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeImageIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleComputeImageIamBinding extends Resource {
          argMap: {
            'image': image.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? image.alsoAs('project')),

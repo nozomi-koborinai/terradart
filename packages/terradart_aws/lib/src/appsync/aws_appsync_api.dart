@@ -15,39 +15,34 @@ const Set<String> _awsAppsyncApiSensitive = <String>{};
 @immutable
 final class AppsyncApiEventConfig {
   const AppsyncApiEventConfig({
-    this.authProvider,
-    this.connectionAuthMode,
-    this.defaultPublishAuthMode,
-    this.defaultSubscribeAuthMode,
+    required this.authProvider,
+    required this.connectionAuthMode,
+    required this.defaultPublishAuthMode,
+    required this.defaultSubscribeAuthMode,
     this.logConfig,
   });
 
-  final List<AppsyncApiAuthProvider>? authProvider;
+  final List<AppsyncApiAuthProvider> authProvider;
 
-  final List<AppsyncApiConnectionAuthMode>? connectionAuthMode;
+  final List<AppsyncApiConnectionAuthMode> connectionAuthMode;
 
-  final List<AppsyncApiDefaultPublishAuthMode>? defaultPublishAuthMode;
+  final List<AppsyncApiDefaultPublishAuthMode> defaultPublishAuthMode;
 
-  final List<AppsyncApiDefaultSubscribeAuthMode>? defaultSubscribeAuthMode;
+  final List<AppsyncApiDefaultSubscribeAuthMode> defaultSubscribeAuthMode;
 
-  final List<AppsyncApiLogConfig>? logConfig;
+  final AppsyncApiLogConfig? logConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (authProvider != null)
-      'auth_provider': [for (final e in authProvider!) e.encode()],
-    if (connectionAuthMode != null)
-      'connection_auth_mode': [for (final e in connectionAuthMode!) e.encode()],
-    if (defaultPublishAuthMode != null)
-      'default_publish_auth_mode': [
-        for (final e in defaultPublishAuthMode!) e.encode(),
-      ],
-    if (defaultSubscribeAuthMode != null)
-      'default_subscribe_auth_mode': [
-        for (final e in defaultSubscribeAuthMode!) e.encode(),
-      ],
-    if (logConfig != null)
-      'log_config': [for (final e in logConfig!) e.encode()],
+    'auth_provider': [for (final e in authProvider) e.encode()],
+    'connection_auth_mode': [for (final e in connectionAuthMode) e.encode()],
+    'default_publish_auth_mode': [
+      for (final e in defaultPublishAuthMode) e.encode(),
+    ],
+    'default_subscribe_auth_mode': [
+      for (final e in defaultSubscribeAuthMode) e.encode(),
+    ],
+    if (logConfig != null) 'log_config': [logConfig!.encode()],
   };
 }
 
@@ -64,25 +59,20 @@ final class AppsyncApiAuthProvider {
 
   final AppsyncApiAuthType authType;
 
-  final List<AppsyncApiCognitoConfig>? cognitoConfig;
+  final AppsyncApiCognitoConfig? cognitoConfig;
 
-  final List<AppsyncApiLambdaAuthorizerConfig>? lambdaAuthorizerConfig;
+  final AppsyncApiLambdaAuthorizerConfig? lambdaAuthorizerConfig;
 
-  final List<AppsyncApiOpenidConnectConfig>? openidConnectConfig;
+  final AppsyncApiOpenidConnectConfig? openidConnectConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'auth_type': authType.toTfJson(),
-    if (cognitoConfig != null)
-      'cognito_config': [for (final e in cognitoConfig!) e.encode()],
+    if (cognitoConfig != null) 'cognito_config': [cognitoConfig!.encode()],
     if (lambdaAuthorizerConfig != null)
-      'lambda_authorizer_config': [
-        for (final e in lambdaAuthorizerConfig!) e.encode(),
-      ],
+      'lambda_authorizer_config': [lambdaAuthorizerConfig!.encode()],
     if (openidConnectConfig != null)
-      'openid_connect_config': [
-        for (final e in openidConnectConfig!) e.encode(),
-      ],
+      'openid_connect_config': [openidConnectConfig!.encode()],
   };
 }
 
@@ -279,7 +269,7 @@ final class AwsAppsyncApi extends Resource {
     TfArg<String>? ownerContact,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AppsyncApiEventConfig>? eventConfig,
+    required AppsyncApiEventConfig eventConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -291,10 +281,7 @@ final class AwsAppsyncApi extends Resource {
            'owner_contact': ?ownerContact,
            'region': ?region,
            'tags': ?tags,
-           if (eventConfig != null)
-             'event_config': TfArg.literal([
-               for (final e in eventConfig) e.encode(),
-             ]),
+           'event_config': TfArg.literal([eventConfig.encode()]),
          },
        );
 

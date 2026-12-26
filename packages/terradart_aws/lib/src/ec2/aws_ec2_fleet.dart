@@ -188,11 +188,11 @@ final class Ec2FleetInstanceRequirements {
     required this.vcpuCount,
   });
 
-  final EnumList<Ec2FleetAcceleratorManufacturers>? acceleratorManufacturers;
+  final List<Ec2FleetAcceleratorManufacturers>? acceleratorManufacturers;
 
-  final EnumList<Ec2FleetAcceleratorNames>? acceleratorNames;
+  final List<Ec2FleetAcceleratorNames>? acceleratorNames;
 
-  final EnumList<Ec2FleetAcceleratorTypes>? acceleratorTypes;
+  final List<Ec2FleetAcceleratorTypes>? acceleratorTypes;
 
   final TfArg<List<String>>? allowedInstanceTypes;
 
@@ -200,15 +200,15 @@ final class Ec2FleetInstanceRequirements {
 
   final Ec2FleetBurstablePerformance? burstablePerformance;
 
-  final EnumList<Ec2FleetCpuManufacturers>? cpuManufacturers;
+  final List<Ec2FleetCpuManufacturers>? cpuManufacturers;
 
   final TfArg<List<String>>? excludedInstanceTypes;
 
-  final EnumList<Ec2FleetInstanceGenerations>? instanceGenerations;
+  final List<Ec2FleetInstanceGenerations>? instanceGenerations;
 
   final Ec2FleetLocalStorage? localStorage;
 
-  final EnumList<Ec2FleetLocalStorageTypes>? localStorageTypes;
+  final List<Ec2FleetLocalStorageTypes>? localStorageTypes;
 
   final TfArg<num>? maxSpotPriceAsPercentageOfOptimalOnDemandPrice;
 
@@ -276,6 +276,8 @@ extension type const Ec2FleetAcceleratorManufacturers._(TfArg<String> _)
   Ec2FleetAcceleratorManufacturers.expression(String template)
     : this._(TfArg.expression(template));
   const Ec2FleetAcceleratorManufacturers.arg(TfArg<String> arg) : this._(arg);
+  Ec2FleetAcceleratorManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonWebServices = Ec2FleetAcceleratorManufacturers._(
     TfArgLiteral('amazon-web-services'),
@@ -307,6 +309,8 @@ extension type const Ec2FleetAcceleratorNames._(TfArg<String> _)
   Ec2FleetAcceleratorNames.expression(String template)
     : this._(TfArg.expression(template));
   const Ec2FleetAcceleratorNames.arg(TfArg<String> arg) : this._(arg);
+  Ec2FleetAcceleratorNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const a100 = Ec2FleetAcceleratorNames._(TfArgLiteral('a100'));
   static const inferentia = Ec2FleetAcceleratorNames._(
@@ -368,6 +372,8 @@ extension type const Ec2FleetAcceleratorTypes._(TfArg<String> _)
   Ec2FleetAcceleratorTypes.expression(String template)
     : this._(TfArg.expression(template));
   const Ec2FleetAcceleratorTypes.arg(TfArg<String> arg) : this._(arg);
+  Ec2FleetAcceleratorTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const gpu = Ec2FleetAcceleratorTypes._(TfArgLiteral('gpu'));
   static const fpga = Ec2FleetAcceleratorTypes._(TfArgLiteral('fpga'));
@@ -432,6 +438,8 @@ extension type const Ec2FleetCpuManufacturers._(TfArg<String> _)
   Ec2FleetCpuManufacturers.expression(String template)
     : this._(TfArg.expression(template));
   const Ec2FleetCpuManufacturers.arg(TfArg<String> arg) : this._(arg);
+  Ec2FleetCpuManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const intel = Ec2FleetCpuManufacturers._(TfArgLiteral('intel'));
   static const amd = Ec2FleetCpuManufacturers._(TfArgLiteral('amd'));
@@ -456,6 +464,8 @@ extension type const Ec2FleetInstanceGenerations._(TfArg<String> _)
   Ec2FleetInstanceGenerations.expression(String template)
     : this._(TfArg.expression(template));
   const Ec2FleetInstanceGenerations.arg(TfArg<String> arg) : this._(arg);
+  Ec2FleetInstanceGenerations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const current = Ec2FleetInstanceGenerations._(TfArgLiteral('current'));
   static const previous = Ec2FleetInstanceGenerations._(
@@ -492,6 +502,8 @@ extension type const Ec2FleetLocalStorageTypes._(TfArg<String> _)
   Ec2FleetLocalStorageTypes.expression(String template)
     : this._(TfArg.expression(template));
   const Ec2FleetLocalStorageTypes.arg(TfArg<String> arg) : this._(arg);
+  Ec2FleetLocalStorageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hdd = Ec2FleetLocalStorageTypes._(TfArgLiteral('hdd'));
   static const ssd = Ec2FleetLocalStorageTypes._(TfArgLiteral('ssd'));

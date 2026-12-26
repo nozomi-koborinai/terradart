@@ -9,3 +9,5 @@ properties:
         enum_values:
           - "engaged"
           - "disengaged"
+single_blocks:
+  - "state"

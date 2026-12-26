@@ -22,13 +22,12 @@ sealed class PrometheusScraperDestination {
   const PrometheusScraperDestination();
 
   /// Sets `amp`.
-  const factory PrometheusScraperDestination.amp(
-    List<PrometheusScraperAmp> amp,
-  ) = PrometheusScraperDestinationAmp;
+  const factory PrometheusScraperDestination.amp(PrometheusScraperAmp amp) =
+      PrometheusScraperDestinationAmp;
 
   /// Sets `cloudwatch`.
   const factory PrometheusScraperDestination.cloudwatch(
-    List<PrometheusScraperCloudwatch> cloudwatch,
+    PrometheusScraperCloudwatch cloudwatch,
   ) = PrometheusScraperDestinationCloudwatch;
 
   /// The Terraform argument this choice sets.
@@ -44,7 +43,7 @@ final class PrometheusScraperDestinationAmp
     extends PrometheusScraperDestination {
   const PrometheusScraperDestinationAmp(this.amp);
 
-  final List<PrometheusScraperAmp> amp;
+  final PrometheusScraperAmp amp;
 
   @internal
   @override
@@ -53,7 +52,7 @@ final class PrometheusScraperDestinationAmp
   @internal
   @override
   Map<String, Object?> encode() => {
-    'amp': [for (final e in amp) e.encode()],
+    'amp': [amp.encode()],
   };
 }
 
@@ -62,7 +61,7 @@ final class PrometheusScraperDestinationCloudwatch
     extends PrometheusScraperDestination {
   const PrometheusScraperDestinationCloudwatch(this.cloudwatch);
 
-  final List<PrometheusScraperCloudwatch> cloudwatch;
+  final PrometheusScraperCloudwatch cloudwatch;
 
   @internal
   @override
@@ -71,7 +70,7 @@ final class PrometheusScraperDestinationCloudwatch
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cloudwatch': [for (final e in cloudwatch) e.encode()],
+    'cloudwatch': [cloudwatch.encode()],
   };
 }
 
@@ -105,14 +104,13 @@ final class PrometheusScraperCloudwatch {
 /// `aws_prometheus_scraper` (derived from provider schema).
 @immutable
 final class PrometheusScraperExporter {
-  const PrometheusScraperExporter({this.opensearch});
+  const PrometheusScraperExporter({required this.opensearch});
 
-  final List<PrometheusScraperOpensearch>? opensearch;
+  final PrometheusScraperOpensearch opensearch;
 
   @internal
   Map<String, Object?> encode() => {
-    if (opensearch != null)
-      'opensearch': [for (final e in opensearch!) e.encode()],
+    'opensearch': [opensearch.encode()],
   };
 }
 
@@ -158,11 +156,11 @@ sealed class PrometheusScraperSource {
   const PrometheusScraperSource();
 
   /// Sets `eks`.
-  const factory PrometheusScraperSource.eks(List<PrometheusScraperEks> eks) =
+  const factory PrometheusScraperSource.eks(PrometheusScraperEks eks) =
       PrometheusScraperSourceEks;
 
   /// Sets `vpc`.
-  const factory PrometheusScraperSource.vpc(List<PrometheusScraperVpc> vpc) =
+  const factory PrometheusScraperSource.vpc(PrometheusScraperVpc vpc) =
       PrometheusScraperSourceVpc;
 
   /// The Terraform argument this choice sets.
@@ -177,7 +175,7 @@ sealed class PrometheusScraperSource {
 final class PrometheusScraperSourceEks extends PrometheusScraperSource {
   const PrometheusScraperSourceEks(this.eks);
 
-  final List<PrometheusScraperEks> eks;
+  final PrometheusScraperEks eks;
 
   @internal
   @override
@@ -186,7 +184,7 @@ final class PrometheusScraperSourceEks extends PrometheusScraperSource {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'eks': [for (final e in eks) e.encode()],
+    'eks': [eks.encode()],
   };
 }
 
@@ -194,7 +192,7 @@ final class PrometheusScraperSourceEks extends PrometheusScraperSource {
 final class PrometheusScraperSourceVpc extends PrometheusScraperSource {
   const PrometheusScraperSourceVpc(this.vpc);
 
-  final List<PrometheusScraperVpc> vpc;
+  final PrometheusScraperVpc vpc;
 
   @internal
   @override
@@ -203,7 +201,7 @@ final class PrometheusScraperSourceVpc extends PrometheusScraperSource {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'vpc': [for (final e in vpc) e.encode()],
+    'vpc': [vpc.encode()],
   };
 }
 
@@ -219,9 +217,9 @@ final class PrometheusScraperEks {
 
   final RefTo<AwsEksCluster> clusterArn;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -240,9 +238,9 @@ final class PrometheusScraperVpc {
     required this.subnetIds,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -259,10 +257,10 @@ final class AwsPrometheusScraper extends Resource {
     TfArg<String>? region,
     required TfArg<String> scrapeConfiguration,
     TfArg<Map<String, String>>? tags,
-    List<PrometheusScraperDestination>? destination,
-    List<PrometheusScraperExporter>? exporter,
-    List<PrometheusScraperRoleConfiguration>? roleConfiguration,
-    List<PrometheusScraperSource>? source,
+    required PrometheusScraperDestination destination,
+    PrometheusScraperExporter? exporter,
+    PrometheusScraperRoleConfiguration? roleConfiguration,
+    PrometheusScraperSource? source,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -274,18 +272,11 @@ final class AwsPrometheusScraper extends Resource {
            'region': ?region,
            'scrape_configuration': scrapeConfiguration,
            'tags': ?tags,
-           if (destination != null)
-             'destination': TfArg.literal([
-               for (final e in destination) e.encode(),
-             ]),
-           if (exporter != null)
-             'exporter': TfArg.literal([for (final e in exporter) e.encode()]),
+           'destination': TfArg.literal([destination.encode()]),
+           if (exporter != null) 'exporter': TfArg.literal([exporter.encode()]),
            if (roleConfiguration != null)
-             'role_configuration': TfArg.literal([
-               for (final e in roleConfiguration) e.encode(),
-             ]),
-           if (source != null)
-             'source': TfArg.literal([for (final e in source) e.encode()]),
+             'role_configuration': TfArg.literal([roleConfiguration.encode()]),
+           if (source != null) 'source': TfArg.literal([source.encode()]),
          },
        );
 

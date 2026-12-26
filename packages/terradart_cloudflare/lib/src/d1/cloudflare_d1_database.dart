@@ -15,6 +15,7 @@ extension type const D1DatabaseFields._(TfArg<String> _)
   D1DatabaseFields.expression(String template)
     : this._(TfArg.expression(template));
   const D1DatabaseFields.arg(TfArg<String> arg) : this._(arg);
+  D1DatabaseFields.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const uuid = D1DatabaseFields._(TfArgLiteral('uuid'));
   static const name = D1DatabaseFields._(TfArgLiteral('name'));
@@ -119,7 +120,7 @@ final class CloudflareD1Database extends Resource {
   CloudflareD1Database(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    EnumList<D1DatabaseFields>? fields,
+    List<D1DatabaseFields>? fields,
     D1DatabaseJurisdiction? jurisdiction,
     required TfArg<String> name,
     D1DatabasePrimaryLocationHint? primaryLocationHint,
@@ -132,7 +133,7 @@ final class CloudflareD1Database extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'fields': ?fields,
+           'fields': ?fields?.encode(),
            'jurisdiction': ?jurisdiction,
            'name': name,
            'primary_location_hint': ?primaryLocationHint,

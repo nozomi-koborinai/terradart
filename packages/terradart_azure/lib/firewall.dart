@@ -52,7 +52,8 @@ export 'src/firewall/azurerm_firewall_policy.dart'
         FirewallPolicyThreatIntelligenceAllowlist,
         FirewallPolicyThreatIntelligenceMode,
         FirewallPolicyTlsCertificate,
-        FirewallPolicyTrafficBypass;
+        FirewallPolicyTrafficBypass,
+        FirewallPolicyType;
 export 'src/firewall/azurerm_firewall_policy_rule_collection_group.dart'
     show
         AzurermFirewallPolicyRuleCollectionGroup,

@@ -11,12 +11,15 @@ const Set<String> _googleDataformConfigSensitive = <String>{};
 ///
 /// Config is a singleton resource used to configure the default Dataform
 /// settings for a specified location.
+///
+/// Every location has exactly one config. Destroying this resource only
+/// removes it from the Terraform state.
 final class GoogleDataformConfig extends Resource {
   GoogleDataformConfig(
     super.localName, {
+    required TfArg<String> region,
     RefTo<GoogleKmsCryptoKey>? defaultKmsKeyName,
     TfArg<String>? project,
-    required TfArg<String> region,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,9 +27,9 @@ final class GoogleDataformConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'region': region,
            'default_kms_key_name': ?defaultKmsKeyName?.encodeAs('id'),
            'project': ?project,
-           'region': region,
          },
        );
 

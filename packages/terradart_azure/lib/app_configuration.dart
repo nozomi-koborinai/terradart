@@ -13,6 +13,7 @@ export 'src/app_configuration/azurerm_app_configuration.dart'
         AppConfigurationPublicNetworkAccess,
         AppConfigurationReplica,
         AppConfigurationSku,
+        AppConfigurationType,
         AzurermAppConfiguration;
 export 'src/app_configuration/azurerm_app_configuration_feature.dart'
     show

@@ -7,6 +7,11 @@ properties:
     enum_values:
       - "LIFTR"
       - "NEWRELIC"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "SystemAssigned"
   - api_name: org_creation_source
     enum_values:
       - "LIFTR"

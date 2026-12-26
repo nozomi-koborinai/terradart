@@ -12,9 +12,9 @@ final class CloudflareZeroTrustCwsWorkload extends Resource {
   CloudflareZeroTrustCwsWorkload(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
+    required TfArg<String> name,
     TfArg<String>? description,
     required TfArg<String> filter,
-    required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -24,9 +24,9 @@ final class CloudflareZeroTrustCwsWorkload extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
+           'name': name,
            'description': ?description,
            'filter': filter,
-           'name': name,
            'tags': ?tags,
          },
        );

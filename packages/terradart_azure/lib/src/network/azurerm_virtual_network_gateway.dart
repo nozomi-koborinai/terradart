@@ -300,9 +300,9 @@ final class VirtualNetworkGatewayVpnClientConfiguration {
 
   final Sensitive<String>? radiusServerSecret;
 
-  final EnumList<VirtualNetworkGatewayVpnAuthTypes>? vpnAuthTypes;
+  final List<VirtualNetworkGatewayVpnAuthTypes>? vpnAuthTypes;
 
-  final EnumList<VirtualNetworkGatewayVpnClientProtocols>? vpnClientProtocols;
+  final List<VirtualNetworkGatewayVpnClientProtocols>? vpnClientProtocols;
 
   final VirtualNetworkGatewayIpsecPolicy? ipsecPolicy;
 
@@ -347,6 +347,8 @@ extension type const VirtualNetworkGatewayVpnAuthTypes._(TfArg<String> _)
   VirtualNetworkGatewayVpnAuthTypes.expression(String template)
     : this._(TfArg.expression(template));
   const VirtualNetworkGatewayVpnAuthTypes.arg(TfArg<String> arg) : this._(arg);
+  VirtualNetworkGatewayVpnAuthTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aad = VirtualNetworkGatewayVpnAuthTypes._(TfArgLiteral('AAD'));
   static const certificate = VirtualNetworkGatewayVpnAuthTypes._(
@@ -372,6 +374,8 @@ extension type const VirtualNetworkGatewayVpnClientProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualNetworkGatewayVpnClientProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  VirtualNetworkGatewayVpnClientProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ikeV2 = VirtualNetworkGatewayVpnClientProtocols._(
     TfArgLiteral('IkeV2'),

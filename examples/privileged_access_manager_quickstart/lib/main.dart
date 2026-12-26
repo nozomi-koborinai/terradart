@@ -49,7 +49,7 @@ final class PrivilegedAccessManagerStack extends Stack {
         maxRequestDuration: .literal('1800s'),
         eligibleUsers: [
           PrivilegedAccessManagerEntitlementEligibleUsers(
-            principals: .literal([requester.principal]),
+            principals: [requester.principal],
           ),
         ],
         privilegedAccess: PrivilegedAccessManagerEntitlementPrivilegedAccess(

@@ -238,7 +238,7 @@ final class FrontdoorRoutingRule {
     this.redirectConfiguration,
   });
 
-  final EnumList<FrontdoorAcceptedProtocols> acceptedProtocols;
+  final List<FrontdoorAcceptedProtocols> acceptedProtocols;
 
   final TfArg<bool>? enabled;
 
@@ -272,6 +272,8 @@ extension type const FrontdoorAcceptedProtocols._(TfArg<String> _)
   FrontdoorAcceptedProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const FrontdoorAcceptedProtocols.arg(TfArg<String> arg) : this._(arg);
+  FrontdoorAcceptedProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = FrontdoorAcceptedProtocols._(TfArgLiteral('Http'));
   static const https = FrontdoorAcceptedProtocols._(TfArgLiteral('Https'));

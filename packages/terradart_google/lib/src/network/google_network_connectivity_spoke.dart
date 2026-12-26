@@ -311,7 +311,7 @@ final class NetworkConnectivitySpokeLinkedInterconnectAttachments {
 
   final TfArg<bool> siteToSiteDataTransfer;
 
-  final TfArg<List<RefTo<GoogleComputeInterconnectAttachment>>> uris;
+  final List<RefTo<GoogleComputeInterconnectAttachment>> uris;
 
   @internal
   Map<String, Object?> encode() => {
@@ -455,7 +455,7 @@ final class NetworkConnectivitySpokeLinkedVpnTunnels {
 
   final TfArg<bool> siteToSiteDataTransfer;
 
-  final TfArg<List<RefTo<GoogleComputeVpnTunnel>>> uris;
+  final List<RefTo<GoogleComputeVpnTunnel>> uris;
 
   @internal
   Map<String, Object?> encode() => {

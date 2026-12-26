@@ -48,7 +48,7 @@ final class AwsChatbotSlackChannelConfiguration extends Resource {
     TfArg<String>? region,
     required TfArg<String> slackChannelId,
     required TfArg<String> slackTeamId,
-    TfArg<List<RefTo<AwsSnsTopic>>>? snsTopicArns,
+    List<RefTo<AwsSnsTopic>>? snsTopicArns,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? userAuthorizationRequired,
     super.lifecycle,

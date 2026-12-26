@@ -12,4 +12,5 @@ export 'src/load_test/azurerm_load_test.dart'
         LoadTestEncryption,
         LoadTestEncryptionIdentity,
         LoadTestIdentity,
+        LoadTestIdentityType,
         LoadTestType;

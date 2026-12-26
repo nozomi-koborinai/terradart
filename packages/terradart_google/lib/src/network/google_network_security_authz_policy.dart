@@ -81,7 +81,7 @@ final class NetworkSecurityAuthzPolicyCustomProvider {
 final class NetworkSecurityAuthzPolicyAuthzExtension {
   const NetworkSecurityAuthzPolicyAuthzExtension({required this.resources});
 
-  final TfArg<List<RefTo<GoogleNetworkServicesAuthzExtension>>> resources;
+  final List<RefTo<GoogleNetworkServicesAuthzExtension>> resources;
 
   @internal
   Map<String, Object?> encode() => {

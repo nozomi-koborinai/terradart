@@ -51,3 +51,14 @@ properties:
           - "AMAZON_COGNITO_USER_POOLS"
           - "OPENID_CONNECT"
           - "AWS_LAMBDA"
+required_blocks:
+  - "handler_configs.on_publish.integration"
+  - "handler_configs.on_subscribe.integration"
+single_blocks:
+  - "handler_configs"
+  - "handler_configs.on_publish"
+  - "handler_configs.on_publish.integration"
+  - "handler_configs.on_publish.integration.lambda_config"
+  - "handler_configs.on_subscribe"
+  - "handler_configs.on_subscribe.integration"
+  - "handler_configs.on_subscribe.integration.lambda_config"

@@ -11,3 +11,5 @@ properties:
       - "GitLab"
       - "GitLabSelfManaged"
       - "AzureDevOps"
+single_blocks:
+  - "vpc_configuration"

@@ -13,6 +13,13 @@ properties:
         enum_values:
           - "Dynamic"
           - "Static"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
 at_most_one_of_groups:
   - ["auto_scale_profile", "capacity"]
   - ["frontend_private", "frontend_public"]

@@ -20,7 +20,7 @@ final class AzurermEventhubNamespaceCustomerManagedKey extends Resource {
     super.localName, {
     required RefTo<AzurermEventhubNamespace> eventhubNamespaceId,
     TfArg<bool>? infrastructureEncryptionEnabled,
-    required TfArg<List<RefTo<AzurermKeyVaultKey>>> keyVaultKeyIds,
+    required List<RefTo<AzurermKeyVaultKey>> keyVaultKeyIds,
     RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId,
     super.lifecycle,
     super.dependsOn,

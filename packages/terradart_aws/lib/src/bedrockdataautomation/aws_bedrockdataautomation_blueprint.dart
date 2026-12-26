@@ -67,7 +67,7 @@ final class AwsBedrockdataautomationBlueprint extends Resource {
     required TfArg<String> schema,
     TfArg<Map<String, String>>? tags,
     required BedrockdataautomationBlueprintType type,
-    List<BedrockdataautomationBlueprintEncryptionConfiguration>?
+    BedrockdataautomationBlueprintEncryptionConfiguration?
     encryptionConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -83,7 +83,7 @@ final class AwsBedrockdataautomationBlueprint extends Resource {
            'type': type,
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
          },
        );

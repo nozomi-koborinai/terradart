@@ -53,15 +53,40 @@ extension type const EventgridNamespaceSku._(TfArg<String> _)
 final class EventgridNamespaceIdentity {
   const EventgridNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final EventgridNamespaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EventgridNamespaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  EventgridNamespaceType.variable(String name) : this._(TfArg.variable(name));
+  EventgridNamespaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EventgridNamespaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = EventgridNamespaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = EventgridNamespaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = EventgridNamespaceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<EventgridNamespaceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `inbound_ip_rule` block of
@@ -107,7 +132,7 @@ final class EventgridNamespaceTopicSpacesConfiguration {
     this.staticRoutingEnrichment,
   });
 
-  final EnumList<EventgridNamespaceAlternativeAuthenticationNameSource>?
+  final List<EventgridNamespaceAlternativeAuthenticationNameSource>?
   alternativeAuthenticationNameSource;
 
   final TfArg<num>? maximumClientSessionsPerAuthenticationName;
@@ -154,6 +179,9 @@ extension type const EventgridNamespaceAlternativeAuthenticationNameSource._(
   const EventgridNamespaceAlternativeAuthenticationNameSource.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  EventgridNamespaceAlternativeAuthenticationNameSource.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const clientCertificateDns =
       EventgridNamespaceAlternativeAuthenticationNameSource._(

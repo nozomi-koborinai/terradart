@@ -41,11 +41,11 @@ final class KendraExperienceContentSourceConfiguration {
     this.faqIds,
   });
 
-  final TfArg<List<RefTo<AwsKendraDataSource>>>? dataSourceIds;
+  final List<RefTo<AwsKendraDataSource>>? dataSourceIds;
 
   final TfArg<bool>? directPutContent;
 
-  final TfArg<List<RefTo<AwsKendraFaq>>>? faqIds;
+  final List<RefTo<AwsKendraFaq>>? faqIds;
 
   @internal
   Map<String, Object?> encode() => {

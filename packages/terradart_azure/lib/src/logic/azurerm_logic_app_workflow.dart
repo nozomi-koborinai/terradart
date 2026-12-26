@@ -149,15 +149,36 @@ final class LogicAppWorkflowManagement {
 final class LogicAppWorkflowIdentity {
   const LogicAppWorkflowIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LogicAppWorkflowType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LogicAppWorkflowType._(TfArg<String> _)
+    implements TfArg<String> {
+  LogicAppWorkflowType.variable(String name) : this._(TfArg.variable(name));
+  LogicAppWorkflowType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LogicAppWorkflowType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LogicAppWorkflowType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LogicAppWorkflowType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<LogicAppWorkflowType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_logic_app_workflow`.

@@ -899,7 +899,7 @@ final class CloudRunV2JobSourceSecret extends CloudRunV2JobSource {
 final class CloudRunV2JobCloudSqlInstance {
   const CloudRunV2JobCloudSqlInstance({this.instances});
 
-  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
+  final List<RefTo<GoogleSqlDatabaseInstance>>? instances;
 
   @internal
   Map<String, Object?> encode() => {

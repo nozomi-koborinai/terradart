@@ -1533,8 +1533,7 @@ final class DataprocWorkflowTemplateSoftwareConfig {
 
   final TfArg<String>? imageVersion;
 
-  final EnumList<DataprocWorkflowTemplateOptionalComponents>?
-  optionalComponents;
+  final List<DataprocWorkflowTemplateOptionalComponents>? optionalComponents;
 
   final TfArg<Map<String, String>>? properties;
 
@@ -1557,6 +1556,8 @@ extension type const DataprocWorkflowTemplateOptionalComponents._(
     : this._(TfArg.expression(template));
   const DataprocWorkflowTemplateOptionalComponents.arg(TfArg<String> arg)
     : this._(arg);
+  DataprocWorkflowTemplateOptionalComponents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const alloydbConnector = DataprocWorkflowTemplateOptionalComponents._(
     TfArgLiteral('ALLOYDB_CONNECTOR'),

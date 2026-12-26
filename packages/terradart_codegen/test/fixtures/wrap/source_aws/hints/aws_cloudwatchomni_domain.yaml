@@ -7,3 +7,8 @@ properties:
     enum_values:
       - "IAM"
       - "IDC"
+required_blocks:
+  - "identity_provider_configuration.identity_center_configuration"
+single_blocks:
+  - "identity_provider_configuration"
+  - "identity_provider_configuration.identity_center_configuration"

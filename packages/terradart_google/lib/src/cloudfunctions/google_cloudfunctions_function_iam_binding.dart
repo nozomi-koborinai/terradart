@@ -46,7 +46,7 @@ final class GoogleCloudfunctionsFunctionIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleCloudfunctionsFunction> function,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     CloudfunctionsFunctionIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -59,7 +59,7 @@ final class GoogleCloudfunctionsFunctionIamBinding extends Resource {
          argMap: {
            'cloud_function': function.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?(region ?? function.alsoAs('region')),

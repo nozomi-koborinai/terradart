@@ -190,15 +190,41 @@ final class PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const userAssigned =
+      PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType._(
+        TfArgLiteral('UserAssigned'),
+      );
+
+  static const List<
+    PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType
+  >
+  values = [userAssigned];
 }
 
 /// Typed helper for the `network_profile` block of
@@ -213,11 +239,11 @@ final class PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerNetworkPro
     required this.virtualHubId,
   });
 
-  final TfArg<List<RefTo<AzurermPublicIp>>>? egressNatIpAddressIds;
+  final List<RefTo<AzurermPublicIp>>? egressNatIpAddressIds;
 
   final RefTo<AzurermPaloAltoVirtualNetworkAppliance> networkVirtualApplianceId;
 
-  final TfArg<List<RefTo<AzurermPublicIp>>> publicIpAddressIds;
+  final List<RefTo<AzurermPublicIp>> publicIpAddressIds;
 
   final TfArg<List<String>>? trustedAddressRanges;
 

@@ -4,3 +4,5 @@
 provider_version: "6.75.0"
 at_most_one_of_groups:
   - ["graph_name", "graph_name_prefix"]
+single_blocks:
+  - "vector_search_configuration"

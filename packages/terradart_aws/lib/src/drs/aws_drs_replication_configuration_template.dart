@@ -177,8 +177,7 @@ final class AwsDrsReplicationConfigurationTemplate extends Resource {
     TfArg<String>? ebsEncryptionKeyArn,
     TfArg<String>? region,
     required TfArg<String> replicationServerInstanceType,
-    required TfArg<List<RefTo<AwsSecurityGroup>>>
-    replicationServersSecurityGroupsIds,
+    required List<RefTo<AwsSecurityGroup>> replicationServersSecurityGroupsIds,
     required RefTo<AwsSubnet> stagingAreaSubnetId,
     required TfArg<Map<String, String>> stagingAreaTags,
     TfArg<Map<String, String>>? tags,

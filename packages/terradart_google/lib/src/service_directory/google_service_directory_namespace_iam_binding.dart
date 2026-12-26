@@ -47,7 +47,7 @@ final class GoogleServiceDirectoryNamespaceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleServiceDirectoryNamespace> namespace,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ServiceDirectoryNamespaceIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -58,7 +58,7 @@ final class GoogleServiceDirectoryNamespaceIamBinding extends Resource {
          argMap: {
            'name': namespace.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

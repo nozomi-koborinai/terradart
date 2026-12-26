@@ -82,15 +82,38 @@ extension type const RedisCacheSkuName._(TfArg<String> _)
 final class RedisCacheIdentity {
   const RedisCacheIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final RedisCacheType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const RedisCacheType._(TfArg<String> _)
+    implements TfArg<String> {
+  RedisCacheType.variable(String name) : this._(TfArg.variable(name));
+  RedisCacheType.expression(String template)
+    : this._(TfArg.expression(template));
+  const RedisCacheType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = RedisCacheType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = RedisCacheType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = RedisCacheType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<RedisCacheType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `patch_schedule` block of

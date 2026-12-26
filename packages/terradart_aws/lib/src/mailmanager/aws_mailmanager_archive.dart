@@ -108,7 +108,7 @@ final class AwsMailmanagerArchive extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<MailmanagerArchiveRetention>? retention,
+    MailmanagerArchiveRetention? retention,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -121,9 +121,7 @@ final class AwsMailmanagerArchive extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (retention != null)
-             'retention': TfArg.literal([
-               for (final e in retention) e.encode(),
-             ]),
+             'retention': TfArg.literal([retention.encode()]),
          },
        );
 

@@ -23,7 +23,7 @@ final class CloudfrontConnectionFunctionConfig {
 
   final CloudfrontConnectionFunctionRuntime runtime;
 
-  final List<CloudfrontConnectionFunctionKeyValueStoreAssociation>?
+  final CloudfrontConnectionFunctionKeyValueStoreAssociation?
   keyValueStoreAssociation;
 
   @internal
@@ -31,9 +31,7 @@ final class CloudfrontConnectionFunctionConfig {
     'comment': comment.toTfJson(),
     'runtime': runtime.toTfJson(),
     if (keyValueStoreAssociation != null)
-      'key_value_store_association': [
-        for (final e in keyValueStoreAssociation!) e.encode(),
-      ],
+      'key_value_store_association': [keyValueStoreAssociation!.encode()],
   };
 }
 
@@ -84,7 +82,7 @@ final class AwsCloudfrontConnectionFunction extends Resource {
     required TfArg<String> name,
     TfArg<bool>? publish,
     TfArg<Map<String, String>>? tags,
-    List<CloudfrontConnectionFunctionConfig>? connectionFunctionConfig,
+    required CloudfrontConnectionFunctionConfig connectionFunctionConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -96,10 +94,9 @@ final class AwsCloudfrontConnectionFunction extends Resource {
            'name': name,
            'publish': ?publish,
            'tags': ?tags,
-           if (connectionFunctionConfig != null)
-             'connection_function_config': TfArg.literal([
-               for (final e in connectionFunctionConfig) e.encode(),
-             ]),
+           'connection_function_config': TfArg.literal([
+             connectionFunctionConfig.encode(),
+           ]),
          },
        );
 

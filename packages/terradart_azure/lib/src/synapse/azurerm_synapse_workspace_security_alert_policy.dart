@@ -20,6 +20,9 @@ extension type const SynapseWorkspaceSecurityAlertPolicyDisabledAlerts._(
     : this._(TfArg.expression(template));
   const SynapseWorkspaceSecurityAlertPolicyDisabledAlerts.arg(TfArg<String> arg)
     : this._(arg);
+  SynapseWorkspaceSecurityAlertPolicyDisabledAlerts.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const sqlInjection =
       SynapseWorkspaceSecurityAlertPolicyDisabledAlerts._(
@@ -58,7 +61,7 @@ extension type const SynapseWorkspaceSecurityAlertPolicyDisabledAlerts._(
 final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
   AzurermSynapseWorkspaceSecurityAlertPolicy(
     super.localName, {
-    EnumList<SynapseWorkspaceSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
+    List<SynapseWorkspaceSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
     TfArg<bool>? emailAccountAdminsEnabled,
     TfArg<List<String>>? emailAddresses,
     required TfArg<String> policyState,
@@ -73,7 +76,7 @@ final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'disabled_alerts': ?disabledAlerts,
+           'disabled_alerts': ?disabledAlerts?.encode(),
            'email_account_admins_enabled': ?emailAccountAdminsEnabled,
            'email_addresses': ?emailAddresses,
            'policy_state': policyState,

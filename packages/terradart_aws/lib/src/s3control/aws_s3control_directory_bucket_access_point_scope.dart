@@ -18,8 +18,7 @@ final class S3controlDirectoryBucketAccessPointScope {
     this.prefixes,
   });
 
-  final EnumList<S3controlDirectoryBucketAccessPointScopePermissions>?
-  permissions;
+  final List<S3controlDirectoryBucketAccessPointScopePermissions>? permissions;
 
   final TfArg<List<String>>? prefixes;
 
@@ -43,6 +42,9 @@ extension type const S3controlDirectoryBucketAccessPointScopePermissions._(
   const S3controlDirectoryBucketAccessPointScopePermissions.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  S3controlDirectoryBucketAccessPointScopePermissions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const getObject =
       S3controlDirectoryBucketAccessPointScopePermissions._(
@@ -97,7 +99,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
     required TfArg<String> accountId,
     required RefTo<AwsS3AccessPoint> name,
     TfArg<String>? region,
-    List<S3controlDirectoryBucketAccessPointScope>? scope,
+    required S3controlDirectoryBucketAccessPointScope scope,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -108,8 +110,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
            'account_id': accountId,
            'name': name.encodeAs('name'),
            'region': ?region,
-           if (scope != null)
-             'scope': TfArg.literal([for (final e in scope) e.encode()]),
+           'scope': TfArg.literal([scope.encode()]),
          },
        );
 

@@ -24,3 +24,7 @@ properties:
       - "TERMINATING"
       - "UPDATING"
       - "MAINTENANCE_IN_PROGRESS"
+required_blocks:
+  - "data_collection_options"
+single_blocks:
+  - "data_collection_options"

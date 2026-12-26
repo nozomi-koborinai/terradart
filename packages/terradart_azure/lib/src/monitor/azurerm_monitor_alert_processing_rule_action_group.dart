@@ -413,7 +413,7 @@ final class MonitorAlertProcessingRuleActionGroupWeekly {
 final class AzurermMonitorAlertProcessingRuleActionGroup extends Resource {
   AzurermMonitorAlertProcessingRuleActionGroup(
     super.localName, {
-    required TfArg<List<RefTo<AzurermMonitorActionGroup>>> addActionGroupIds,
+    required List<RefTo<AzurermMonitorActionGroup>> addActionGroupIds,
     TfArg<String>? description,
     TfArg<bool>? enabled,
     required TfArg<String> name,

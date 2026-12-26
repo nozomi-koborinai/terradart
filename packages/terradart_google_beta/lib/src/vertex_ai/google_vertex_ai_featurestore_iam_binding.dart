@@ -42,7 +42,7 @@ final class GoogleVertexAiFeaturestoreIamBinding extends Resource {
   GoogleVertexAiFeaturestoreIamBinding(
     super.localName, {
     required RefTo<GoogleVertexAiFeaturestore> featurestore,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     TfArg<String>? region,
     required TfArg<String> role,
@@ -55,7 +55,7 @@ final class GoogleVertexAiFeaturestoreIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'featurestore': featurestore.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? featurestore.alsoAs('project')),
            'region': ?(region ?? featurestore.alsoAs('region')),
            'role': role,

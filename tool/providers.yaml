@@ -124,10 +124,11 @@
 #                                every schema type that lacks one
 #     rideAlong:     (optional) a lane re-extracted and regenerated at the
 #                    same version inside this lane's bump (google-beta)
-#     exampleGenerator: (optional) the tool/ library that renders the lane's
-#                    leftover example (its coverage stack); the bump runs
+#     exampleGenerator: (optional) the tool/ library (or list of libraries)
+#                    that renders the lane's leftover example(s) (its coverage
+#                    stack(s)); the bump runs
 #                    `dart tool/coverage_stack.dart --lane <name>` after a
-#                    regenerate, which renders and validates it
+#                    regenerate, which renders and validates them
 #     exampleCovers: (optional, needs exampleGenerator) which new factories
 #                    that example covers, so tool/bump_new_factories.dart
 #                    record writes `awaiting-example:` for the rest:
@@ -161,8 +162,9 @@ providers:
       dataSources: true
       scaffold: wrap-init
       rideAlong: google-beta
-      exampleGenerator: tool/generate_data_source_leftover_example.dart
-      exampleCovers: dataSources
+      exampleGenerator:
+        - tool/generate_google_leftover_example.dart
+        - tool/generate_data_source_leftover_example.dart
   google-beta:
     source: hashicorp/google-beta
     schemaDir: packages/terradart_codegen/test/fixtures/wrap/source_beta

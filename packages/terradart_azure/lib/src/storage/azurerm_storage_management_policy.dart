@@ -226,7 +226,7 @@ final class StorageManagementPolicyFilters {
     this.matchBlobIndexTag,
   });
 
-  final EnumList<StorageManagementPolicyBlobTypes> blobTypes;
+  final List<StorageManagementPolicyBlobTypes> blobTypes;
 
   final TfArg<List<String>>? prefixMatch;
 
@@ -249,6 +249,8 @@ extension type const StorageManagementPolicyBlobTypes._(TfArg<String> _)
   StorageManagementPolicyBlobTypes.expression(String template)
     : this._(TfArg.expression(template));
   const StorageManagementPolicyBlobTypes.arg(TfArg<String> arg) : this._(arg);
+  StorageManagementPolicyBlobTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const blockBlob = StorageManagementPolicyBlobTypes._(
     TfArgLiteral('blockBlob'),

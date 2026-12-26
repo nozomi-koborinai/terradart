@@ -361,7 +361,7 @@ extension type const CesToolFilterParameterBehavior._(TfArg<String> _)
 final class CesToolBoostSpecs {
   const CesToolBoostSpecs({required this.dataStores, required this.spec});
 
-  final TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStores;
+  final List<RefTo<GoogleDiscoveryEngineDataStore>> dataStores;
 
   final List<CesToolSpec> spec;
 

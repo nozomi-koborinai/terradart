@@ -345,7 +345,7 @@ final class S3BucketGrant {
 
   final TfArg<String>? id;
 
-  final EnumList<S3BucketPermissions> permissions;
+  final List<S3BucketPermissions> permissions;
 
   final S3BucketType type;
 
@@ -367,6 +367,8 @@ extension type const S3BucketPermissions._(TfArg<String> _)
   S3BucketPermissions.expression(String template)
     : this._(TfArg.expression(template));
   const S3BucketPermissions.arg(TfArg<String> arg) : this._(arg);
+  S3BucketPermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const fullControl = S3BucketPermissions._(
     TfArgLiteral('FULL_CONTROL'),

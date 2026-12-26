@@ -40,11 +40,11 @@ final class GoogleAgentIdentityAuthProviderIamMember extends Resource {
   GoogleAgentIdentityAuthProviderIamMember(
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
-    TfArg<String>? location,
-    required IamPrincipal member,
-    TfArg<String>? project,
     required TfArg<String> role,
+    required IamPrincipal member,
     AgentIdentityAuthProviderIamMemberCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,12 +53,12 @@ final class GoogleAgentIdentityAuthProviderIamMember extends Resource {
          terraformType: tfType,
          argMap: {
            'auth_provider_id': authProvider.encodeAs('auth_provider_id'),
-           'location': ?(location ?? authProvider.alsoAs('location')),
-           'member': member,
-           'project': ?(project ?? authProvider.alsoAs('project')),
            'role': role,
+           'member': member,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?(location ?? authProvider.alsoAs('location')),
+           'project': ?(project ?? authProvider.alsoAs('project')),
          },
        );
 

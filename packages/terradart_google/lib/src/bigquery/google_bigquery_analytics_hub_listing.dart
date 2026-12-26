@@ -22,6 +22,8 @@ extension type const BigqueryAnalyticsHubListingCategories._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BigqueryAnalyticsHubListingCategories.arg(TfArg<String> arg)
     : this._(arg);
+  BigqueryAnalyticsHubListingCategories.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const categoryOthers = BigqueryAnalyticsHubListingCategories._(
     TfArgLiteral('CATEGORY_OTHERS'),
@@ -345,7 +347,7 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
   GoogleBigqueryAnalyticsHubListing(
     super.localName, {
     TfArg<bool>? allowOnlyMetadataSharing,
-    EnumList<BigqueryAnalyticsHubListingCategories>? categories,
+    List<BigqueryAnalyticsHubListingCategories>? categories,
     required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchangeId,
     TfArg<bool>? deleteCommercial,
     TfArg<String>? description,
@@ -372,7 +374,7 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
          terraformType: tfType,
          argMap: {
            'allow_only_metadata_sharing': ?allowOnlyMetadataSharing,
-           'categories': ?categories,
+           'categories': ?categories?.encode(),
            'data_exchange_id': dataExchangeId.encodeAs('data_exchange_id'),
            'delete_commercial': ?deleteCommercial,
            'description': ?description,

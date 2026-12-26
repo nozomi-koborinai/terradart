@@ -44,7 +44,7 @@ final class GoogleFolderIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleFolder> folder,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     FolderIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -55,7 +55,7 @@ final class GoogleFolderIamBinding extends Resource {
          argMap: {
            'folder': folder.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

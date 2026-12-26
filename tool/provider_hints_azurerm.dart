@@ -8,6 +8,9 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override
 import 'extract_provider_hints.dart';
 import 'provider_hints_aws.dart';
 
+const _commonSchemaPackage =
+    'github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema';
+
 bool isAzurermProviderSource(Directory root) =>
     File(
       p.join(root.path, 'internal', 'provider', 'provider.go'),
@@ -216,31 +219,42 @@ final class _FuncRef {
 
 List<_FuncRef> _indexSchemaFuncs(Directory root, String module) {
   final out = <_FuncRef>[];
-  final services = Directory(p.join(root.path, 'internal', 'services'));
-  for (final entity in services.listSync(recursive: true)) {
-    if (entity is! File) continue;
-    if (!entity.path.endsWith('.go') || entity.path.endsWith('_test.go')) {
-      continue;
-    }
-    final src = entity.readAsStringSync();
-    final tokens = tokenizeGo(src);
-    final file = _FileTok(
-      p.relative(entity.path, from: root.path),
-      tokens,
-      parseGoImports(src),
-      '$module/${p.relative(entity.parent.path, from: root.path)}',
-    );
-    for (final ref in _funcs(file)) {
-      final leaf = ref.name.split('.').last;
-      final keep =
-          leaf == 'ResourceType' ||
-          leaf == 'Arguments' ||
-          leaf == 'SupportedResources' ||
-          leaf == 'SupportedDataSources' ||
-          !ref.name.contains('.');
-      if (keep) out.add(ref);
+  void scanDir(Directory dir, String Function(Directory parent) packagePathOf) {
+    if (!dir.existsSync()) return;
+    for (final entity in dir.listSync(recursive: true)) {
+      if (entity is! File) continue;
+      if (!entity.path.endsWith('.go') || entity.path.endsWith('_test.go')) {
+        continue;
+      }
+      final src = entity.readAsStringSync();
+      final tokens = tokenizeGo(src);
+      final file = _FileTok(
+        p.relative(entity.path, from: root.path),
+        tokens,
+        parseGoImports(src),
+        packagePathOf(entity.parent),
+      );
+      for (final ref in _funcs(file)) {
+        final leaf = ref.name.split('.').last;
+        final keep =
+            leaf == 'ResourceType' ||
+            leaf == 'Arguments' ||
+            leaf == 'SupportedResources' ||
+            leaf == 'SupportedDataSources' ||
+            !ref.name.contains('.');
+        if (keep) out.add(ref);
+      }
     }
   }
+
+  scanDir(
+    Directory(p.join(root.path, 'internal', 'services')),
+    (parent) => '$module/${p.relative(parent.path, from: root.path)}',
+  );
+  scanDir(
+    Directory(p.join(root.path, 'vendor', _commonSchemaPackage)),
+    (_) => _commonSchemaPackage,
+  );
   return out;
 }
 
@@ -443,12 +457,70 @@ void _walk(
       }
       final call = _schemaCallAt(t, i, end);
       if (call != null) {
-        final target = lookup(ref, call.qualifier, call.name);
-        if (target != null) follow(target, [...path, key]);
+        _followFieldHelper(
+          ref,
+          call.qualifier,
+          call.name,
+          [...path, key],
+          found,
+          lookup,
+          follow,
+        );
         i = call.next;
         continue;
       }
       i = _skipValue(t, i, end);
+      continue;
+    }
+    if (!schemaMap &&
+        path.isNotEmpty &&
+        tok.kind == GoTok.ident &&
+        ref.file.imports[tok.text] == _commonSchemaPackage &&
+        i + 4 < end &&
+        t[i + 1].text == '.' &&
+        t[i + 2].kind == GoTok.ident &&
+        t[i + 3].text == '(') {
+      final close = _matchParen(t, i + 3);
+      if (close < end) {
+        _followFieldHelper(
+          ref,
+          tok.text,
+          t[i + 2].text,
+          path,
+          found,
+          lookup,
+          follow,
+        );
+        i = close + 1;
+        continue;
+      }
+    }
+    if (!schemaMap &&
+        tok.kind == GoTok.ident &&
+        tok.text == 'Schema' &&
+        i + 6 < end &&
+        t[i + 1].text == '[' &&
+        t[i + 2].kind == GoTok.string &&
+        t[i + 3].text == ']' &&
+        t[i + 4].text == '.' &&
+        t[i + 5].text == 'ValidateFunc' &&
+        t[i + 6].text == '=') {
+      final fieldPath = [...path, t[i + 2].text];
+      final rhsStart = i + 7;
+      final rhsEnd = _skipExpr(t, rhsStart, end);
+      _walk(
+        t,
+        rhsStart,
+        rhsEnd,
+        fieldPath,
+        found,
+        index,
+        ref,
+        lookup,
+        follow,
+        schemaMap: false,
+      );
+      i = rhsEnd;
       continue;
     }
     if (tok.kind == GoTok.ident && tok.text == 'Schema') {
@@ -549,16 +621,18 @@ void _walk(
       found.validators++;
       final values = _sliceValues(t, i, end, index, ref);
       if (values == null || values.isEmpty) {
+        final dotted = path.join('.');
+        found.hints.removeWhere((h) => h.dotted == dotted);
         found.unresolved++;
-        found.unresolvedPaths.add(path.join('.'));
+        found.unresolvedPaths.add(dotted);
       } else {
-        found.hints.add(
-          GoEnumHint(
-            path: path,
-            values: values,
-            caseInsensitive: _ignoreCase(t, i, end),
-          ),
+        final hint = GoEnumHint(
+          path: path,
+          values: values,
+          caseInsensitive: _ignoreCase(t, i, end),
         );
+        found.hints.removeWhere((h) => h.dotted == hint.dotted);
+        found.hints.add(hint);
       }
     }
     if (tok.text == '{') {
@@ -579,6 +653,38 @@ void _walk(
       continue;
     }
     i++;
+  }
+}
+
+void _followFieldHelper(
+  _FuncRef ref,
+  String? qualifier,
+  String name,
+  List<String> fieldPath,
+  _BodyScan found,
+  _SchemaCall lookup,
+  void Function(_FuncRef current, List<String> path) follow,
+) {
+  final importPath = qualifier == null ? null : ref.file.imports[qualifier];
+  final isCommonSchema = importPath == _commonSchemaPackage;
+  final isIdentityHelper = name.contains('Identity');
+  final target = lookup(ref, qualifier, name);
+  if (target == null) {
+    if (isCommonSchema || isIdentityHelper) {
+      found.unresolved++;
+      found.unresolvedPaths.add(fieldPath.join('.'));
+    }
+    return;
+  }
+  final unresolvedBefore = found.unresolvedPaths.length;
+  follow(target, fieldPath);
+  if (isCommonSchema && isIdentityHelper && !name.endsWith('Computed')) {
+    final typePath = [...fieldPath, 'type'].join('.');
+    final hasTypeHint = found.hints.any((h) => h.dotted == typePath);
+    if (!hasTypeHint && found.unresolvedPaths.length == unresolvedBefore) {
+      found.unresolved++;
+      found.unresolvedPaths.add(typePath);
+    }
   }
 }
 

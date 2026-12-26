@@ -229,7 +229,7 @@ final class NetworkStack extends Stack {
         router: edgeRouter.ref,
         region: .literal('asia-northeast1'),
         natIpAllocateOption: .manualOnly,
-        initialNatIps: .literal([egressNatIp0.ref]),
+        initialNatIps: [egressNatIp0.ref],
         sourceSubnetworkIpRangesToNat:
             ComputeRouterNatSourceSubnetworkIpRangesToNat
                 .allSubnetworksAllIpRanges,
@@ -243,7 +243,7 @@ final class NetworkStack extends Stack {
         router: edgeRouter.ref,
         routerNat: egressNat.ref,
         region: .literal('asia-northeast1'),
-        natIps: .literal([egressNatIp1.ref]),
+        natIps: [egressNatIp1.ref],
         dependsOn: [egressNat, egressNatIp1],
       ),
     );
@@ -280,10 +280,7 @@ final class NetworkStack extends Stack {
           capacityGb: .literal(1024),
         ),
         networks: [
-          FilestoreInstanceNetworks(
-            network: mainVpc.ref,
-            modes: .literal([.modeIpv4]),
-          ),
+          FilestoreInstanceNetworks(network: mainVpc.ref, modes: [.modeIpv4]),
         ],
         dependsOn: apiDeps,
       ),
@@ -434,7 +431,7 @@ final class NetworkStack extends Stack {
         'bastion_instant_binding',
         instantSnapshot: bastionInstant.ref,
         role: .literal('roles/compute.viewer'),
-        members: .literal([oncallSre.principal]),
+        members: [oncallSre.principal],
         dependsOn: [oncallSre, bastionInstant],
       ),
     );
@@ -740,7 +737,7 @@ final class NetworkStack extends Stack {
         name: .literal('ops-psc-attachment'),
         region: .literal('asia-northeast1'),
         connectionPreference: .acceptAutomatic,
-        subnetworks: .literal([workloadSubnet.ref]),
+        subnetworks: [workloadSubnet.ref],
         dependsOn: [workloadSubnet, ...apiDeps],
       ),
     );
@@ -796,8 +793,8 @@ final class NetworkStack extends Stack {
         name: .literal('ops-legacy-target-pool'),
         region: .literal('asia-northeast1'),
         description: .literal('Legacy NLB target pool (demo)'),
-        instances: .literal([bastion.ref]),
-        healthChecks: .literal([legacyHttpHc.ref]),
+        instances: [bastion.ref],
+        healthChecks: [legacyHttpHc.ref],
         dependsOn: [bastion, legacyHttpHc],
       ),
     );
