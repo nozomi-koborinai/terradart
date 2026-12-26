@@ -37,23 +37,23 @@ extension type const WafRuleType._(TfArg<String> _) implements TfArg<String> {
   const WafRuleType.arg(TfArg<String> arg) : this._(arg);
 
   static const ipmatch = WafRuleType._(TfArgLiteral('IPMatch'));
-  static const bytematch = WafRuleType._(TfArgLiteral('ByteMatch'));
-  static const sqlinjectionmatch = WafRuleType._(
+  static const byteMatch = WafRuleType._(TfArgLiteral('ByteMatch'));
+  static const sqlInjectionMatch = WafRuleType._(
     TfArgLiteral('SqlInjectionMatch'),
   );
-  static const geomatch = WafRuleType._(TfArgLiteral('GeoMatch'));
-  static const sizeconstraint = WafRuleType._(TfArgLiteral('SizeConstraint'));
-  static const xssmatch = WafRuleType._(TfArgLiteral('XssMatch'));
-  static const regexmatch = WafRuleType._(TfArgLiteral('RegexMatch'));
+  static const geoMatch = WafRuleType._(TfArgLiteral('GeoMatch'));
+  static const sizeConstraint = WafRuleType._(TfArgLiteral('SizeConstraint'));
+  static const xssMatch = WafRuleType._(TfArgLiteral('XssMatch'));
+  static const regexMatch = WafRuleType._(TfArgLiteral('RegexMatch'));
 
   static const List<WafRuleType> values = [
     ipmatch,
-    bytematch,
-    sqlinjectionmatch,
-    geomatch,
-    sizeconstraint,
-    xssmatch,
-    regexmatch,
+    byteMatch,
+    sqlInjectionMatch,
+    geoMatch,
+    sizeConstraint,
+    xssMatch,
+    regexMatch,
   ];
 }
 

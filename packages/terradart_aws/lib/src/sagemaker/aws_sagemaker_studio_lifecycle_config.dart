@@ -15,24 +15,24 @@ extension type const SagemakerStudioLifecycleConfigAppType._(TfArg<String> _)
   const SagemakerStudioLifecycleConfigAppType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const jupyterserver = SagemakerStudioLifecycleConfigAppType._(
+  static const jupyterServer = SagemakerStudioLifecycleConfigAppType._(
     TfArgLiteral('JupyterServer'),
   );
-  static const kernelgateway = SagemakerStudioLifecycleConfigAppType._(
+  static const kernelGateway = SagemakerStudioLifecycleConfigAppType._(
     TfArgLiteral('KernelGateway'),
   );
-  static const codeeditor = SagemakerStudioLifecycleConfigAppType._(
+  static const codeEditor = SagemakerStudioLifecycleConfigAppType._(
     TfArgLiteral('CodeEditor'),
   );
-  static const jupyterlab = SagemakerStudioLifecycleConfigAppType._(
+  static const jupyterLab = SagemakerStudioLifecycleConfigAppType._(
     TfArgLiteral('JupyterLab'),
   );
 
   static const List<SagemakerStudioLifecycleConfigAppType> values = [
-    jupyterserver,
-    kernelgateway,
-    codeeditor,
-    jupyterlab,
+    jupyterServer,
+    kernelGateway,
+    codeEditor,
+    jupyterLab,
   ];
 }
 

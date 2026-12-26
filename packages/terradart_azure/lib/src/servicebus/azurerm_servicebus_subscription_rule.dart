@@ -19,16 +19,16 @@ extension type const ServicebusSubscriptionRuleFilterType._(TfArg<String> _)
   const ServicebusSubscriptionRuleFilterType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const correlationfilter = ServicebusSubscriptionRuleFilterType._(
+  static const correlationFilter = ServicebusSubscriptionRuleFilterType._(
     TfArgLiteral('CorrelationFilter'),
   );
-  static const sqlfilter = ServicebusSubscriptionRuleFilterType._(
+  static const sqlFilter = ServicebusSubscriptionRuleFilterType._(
     TfArgLiteral('SqlFilter'),
   );
 
   static const List<ServicebusSubscriptionRuleFilterType> values = [
-    correlationfilter,
-    sqlfilter,
+    correlationFilter,
+    sqlFilter,
   ];
 }
 

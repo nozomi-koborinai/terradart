@@ -231,11 +231,11 @@ extension type const R2BucketLifecycleStorageClass._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const R2BucketLifecycleStorageClass.arg(TfArg<String> arg) : this._(arg);
 
-  static const infrequentaccess = R2BucketLifecycleStorageClass._(
+  static const infrequentAccess = R2BucketLifecycleStorageClass._(
     TfArgLiteral('InfrequentAccess'),
   );
 
-  static const List<R2BucketLifecycleStorageClass> values = [infrequentaccess];
+  static const List<R2BucketLifecycleStorageClass> values = [infrequentAccess];
 }
 
 /// Factory wrapper for `cloudflare_r2_bucket_lifecycle`.

@@ -44,7 +44,7 @@ extension type const NetworkflowmonitorMonitorLocalResourceType._(
   static const awsEc2Vpc = NetworkflowmonitorMonitorLocalResourceType._(
     TfArgLiteral('AWS::EC2::VPC'),
   );
-  static const awsAvailabilityzone =
+  static const awsAvailabilityZone =
       NetworkflowmonitorMonitorLocalResourceType._(
         TfArgLiteral('AWS::AvailabilityZone'),
       );
@@ -60,7 +60,7 @@ extension type const NetworkflowmonitorMonitorLocalResourceType._(
 
   static const List<NetworkflowmonitorMonitorLocalResourceType> values = [
     awsEc2Vpc,
-    awsAvailabilityzone,
+    awsAvailabilityZone,
     awsEc2Subnet,
     awsRegion,
     awsEksCluster,
@@ -102,7 +102,7 @@ extension type const NetworkflowmonitorMonitorRemoteResourceType._(
   static const awsEc2Vpc = NetworkflowmonitorMonitorRemoteResourceType._(
     TfArgLiteral('AWS::EC2::VPC'),
   );
-  static const awsAvailabilityzone =
+  static const awsAvailabilityZone =
       NetworkflowmonitorMonitorRemoteResourceType._(
         TfArgLiteral('AWS::AvailabilityZone'),
       );
@@ -118,7 +118,7 @@ extension type const NetworkflowmonitorMonitorRemoteResourceType._(
 
   static const List<NetworkflowmonitorMonitorRemoteResourceType> values = [
     awsEc2Vpc,
-    awsAvailabilityzone,
+    awsAvailabilityZone,
     awsEc2Subnet,
     awsAwsservice,
     awsRegion,

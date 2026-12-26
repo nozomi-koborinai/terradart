@@ -165,19 +165,19 @@ extension type const SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const awsRekognitionDetectmoderationlabelsImageV3 =
+  static const awsRekognitionDetectModerationLabelsImageV3 =
       SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource._(
         TfArgLiteral('AWS/Rekognition/DetectModerationLabels/Image/V3'),
       );
-  static const awsTextractAnalyzedocumentFormsV1 =
+  static const awsTextractAnalyzeDocumentFormsV1 =
       SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource._(
         TfArgLiteral('AWS/Textract/AnalyzeDocument/Forms/V1'),
       );
 
   static const List<SagemakerFlowDefinitionAwsManagedHumanLoopRequestSource>
   values = [
-    awsRekognitionDetectmoderationlabelsImageV3,
-    awsTextractAnalyzedocumentFormsV1,
+    awsRekognitionDetectModerationLabelsImageV3,
+    awsTextractAnalyzeDocumentFormsV1,
   ];
 }
 

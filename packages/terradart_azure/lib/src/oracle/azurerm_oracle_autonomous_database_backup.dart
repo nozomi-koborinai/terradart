@@ -17,11 +17,11 @@ extension type const OracleAutonomousDatabaseBackupType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OracleAutonomousDatabaseBackupType.arg(TfArg<String> arg) : this._(arg);
 
-  static const longterm = OracleAutonomousDatabaseBackupType._(
+  static const longTerm = OracleAutonomousDatabaseBackupType._(
     TfArgLiteral('LongTerm'),
   );
 
-  static const List<OracleAutonomousDatabaseBackupType> values = [longterm];
+  static const List<OracleAutonomousDatabaseBackupType> values = [longTerm];
 }
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database_backup`.

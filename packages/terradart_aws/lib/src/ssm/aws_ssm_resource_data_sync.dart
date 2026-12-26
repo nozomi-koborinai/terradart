@@ -54,11 +54,11 @@ extension type const SsmResourceDataSyncFormat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SsmResourceDataSyncFormat.arg(TfArg<String> arg) : this._(arg);
 
-  static const jsonserde = SsmResourceDataSyncFormat._(
+  static const jsonSerDe = SsmResourceDataSyncFormat._(
     TfArgLiteral('JsonSerDe'),
   );
 
-  static const List<SsmResourceDataSyncFormat> values = [jsonserde];
+  static const List<SsmResourceDataSyncFormat> values = [jsonSerDe];
 }
 
 /// Typed helper for the `s3_destination.destination_data_sharing` block of

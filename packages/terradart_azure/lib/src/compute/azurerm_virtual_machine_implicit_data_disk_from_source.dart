@@ -18,16 +18,16 @@ extension type const VirtualMachineImplicitDataDiskFromSourceCaching._(
   const VirtualMachineImplicitDataDiskFromSourceCaching.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const readonly = VirtualMachineImplicitDataDiskFromSourceCaching._(
+  static const readOnly = VirtualMachineImplicitDataDiskFromSourceCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = VirtualMachineImplicitDataDiskFromSourceCaching._(
+  static const readWrite = VirtualMachineImplicitDataDiskFromSourceCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<VirtualMachineImplicitDataDiskFromSourceCaching> values = [
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 

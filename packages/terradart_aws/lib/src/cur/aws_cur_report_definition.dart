@@ -96,12 +96,12 @@ extension type const CurReportDefinitionFormat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CurReportDefinitionFormat.arg(TfArg<String> arg) : this._(arg);
 
-  static const textorcsv = CurReportDefinitionFormat._(
+  static const textOrcsv = CurReportDefinitionFormat._(
     TfArgLiteral('textORcsv'),
   );
   static const parquet = CurReportDefinitionFormat._(TfArgLiteral('Parquet'));
 
-  static const List<CurReportDefinitionFormat> values = [textorcsv, parquet];
+  static const List<CurReportDefinitionFormat> values = [textOrcsv, parquet];
 }
 
 /// Cur Report Definition Report enum for `report_versioning`.

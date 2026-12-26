@@ -19,22 +19,22 @@ extension type const CognitiveDeploymentVersionUpgradeOption._(TfArg<String> _)
   const CognitiveDeploymentVersionUpgradeOption.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const noautoupgrade = CognitiveDeploymentVersionUpgradeOption._(
+  static const noAutoUpgrade = CognitiveDeploymentVersionUpgradeOption._(
     TfArgLiteral('NoAutoUpgrade'),
   );
-  static const oncecurrentversionexpired =
+  static const onceCurrentVersionExpired =
       CognitiveDeploymentVersionUpgradeOption._(
         TfArgLiteral('OnceCurrentVersionExpired'),
       );
-  static const oncenewdefaultversionavailable =
+  static const onceNewDefaultVersionAvailable =
       CognitiveDeploymentVersionUpgradeOption._(
         TfArgLiteral('OnceNewDefaultVersionAvailable'),
       );
 
   static const List<CognitiveDeploymentVersionUpgradeOption> values = [
-    noautoupgrade,
-    oncecurrentversionexpired,
-    oncenewdefaultversionavailable,
+    noAutoUpgrade,
+    onceCurrentVersionExpired,
+    onceNewDefaultVersionAvailable,
   ];
 }
 
@@ -106,37 +106,37 @@ extension type const CognitiveDeploymentSkuName._(TfArg<String> _)
   static const standard = CognitiveDeploymentSkuName._(
     TfArgLiteral('Standard'),
   );
-  static const datazonebatch = CognitiveDeploymentSkuName._(
+  static const dataZoneBatch = CognitiveDeploymentSkuName._(
     TfArgLiteral('DataZoneBatch'),
   );
-  static const datazoneprovisionedmanaged = CognitiveDeploymentSkuName._(
+  static const dataZoneProvisionedManaged = CognitiveDeploymentSkuName._(
     TfArgLiteral('DataZoneProvisionedManaged'),
   );
-  static const datazonestandard = CognitiveDeploymentSkuName._(
+  static const dataZoneStandard = CognitiveDeploymentSkuName._(
     TfArgLiteral('DataZoneStandard'),
   );
-  static const globalbatch = CognitiveDeploymentSkuName._(
+  static const globalBatch = CognitiveDeploymentSkuName._(
     TfArgLiteral('GlobalBatch'),
   );
-  static const globalprovisionedmanaged = CognitiveDeploymentSkuName._(
+  static const globalProvisionedManaged = CognitiveDeploymentSkuName._(
     TfArgLiteral('GlobalProvisionedManaged'),
   );
-  static const globalstandard = CognitiveDeploymentSkuName._(
+  static const globalStandard = CognitiveDeploymentSkuName._(
     TfArgLiteral('GlobalStandard'),
   );
-  static const provisionedmanaged = CognitiveDeploymentSkuName._(
+  static const provisionedManaged = CognitiveDeploymentSkuName._(
     TfArgLiteral('ProvisionedManaged'),
   );
 
   static const List<CognitiveDeploymentSkuName> values = [
     standard,
-    datazonebatch,
-    datazoneprovisionedmanaged,
-    datazonestandard,
-    globalbatch,
-    globalprovisionedmanaged,
-    globalstandard,
-    provisionedmanaged,
+    dataZoneBatch,
+    dataZoneProvisionedManaged,
+    dataZoneStandard,
+    globalBatch,
+    globalProvisionedManaged,
+    globalStandard,
+    provisionedManaged,
   ];
 }
 

@@ -32,13 +32,13 @@ extension type const StreamAnalyticsOutputServicebusTopicAuthenticationMode._(
   static const msi = StreamAnalyticsOutputServicebusTopicAuthenticationMode._(
     TfArgLiteral('Msi'),
   );
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsOutputServicebusTopicAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
 
   static const List<StreamAnalyticsOutputServicebusTopicAuthenticationMode>
-  values = [msi, connectionstring];
+  values = [msi, connectionString];
 }
 
 /// Typed helper for the `serialization` block of
@@ -138,13 +138,13 @@ extension type const StreamAnalyticsOutputServicebusTopicFormat._(
   static const array = StreamAnalyticsOutputServicebusTopicFormat._(
     TfArgLiteral('Array'),
   );
-  static const lineseparated = StreamAnalyticsOutputServicebusTopicFormat._(
+  static const lineSeparated = StreamAnalyticsOutputServicebusTopicFormat._(
     TfArgLiteral('LineSeparated'),
   );
 
   static const List<StreamAnalyticsOutputServicebusTopicFormat> values = [
     array,
-    lineseparated,
+    lineSeparated,
   ];
 }
 

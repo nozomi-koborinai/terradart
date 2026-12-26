@@ -23,42 +23,42 @@ extension type const CognitiveAccountConnectionApiKeyCategory._(TfArg<String> _)
   static const aiservices = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('AIServices'),
   );
-  static const apimanagement = CognitiveAccountConnectionApiKeyCategory._(
+  static const apiManagement = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('ApiManagement'),
   );
-  static const apikey = CognitiveAccountConnectionApiKeyCategory._(
+  static const apiKey = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('ApiKey'),
   );
-  static const appconfig = CognitiveAccountConnectionApiKeyCategory._(
+  static const appConfig = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('AppConfig'),
   );
-  static const appinsights = CognitiveAccountConnectionApiKeyCategory._(
+  static const appInsights = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('AppInsights'),
   );
-  static const azureopenai = CognitiveAccountConnectionApiKeyCategory._(
+  static const azureOpenAi = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('AzureOpenAI'),
   );
-  static const bingllmsearch = CognitiveAccountConnectionApiKeyCategory._(
+  static const bingLlmsearch = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('BingLLMSearch'),
   );
-  static const cognitiveservice = CognitiveAccountConnectionApiKeyCategory._(
+  static const cognitiveService = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('CognitiveService'),
   );
-  static const cognitivesearch = CognitiveAccountConnectionApiKeyCategory._(
+  static const cognitiveSearch = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('CognitiveSearch'),
   );
-  static const groundingwithbingsearch =
+  static const groundingWithBingSearch =
       CognitiveAccountConnectionApiKeyCategory._(
         TfArgLiteral('GroundingWithBingSearch'),
       );
-  static const groundingwithcustomsearch =
+  static const groundingWithCustomSearch =
       CognitiveAccountConnectionApiKeyCategory._(
         TfArgLiteral('GroundingWithCustomSearch'),
       );
-  static const modelgateway = CognitiveAccountConnectionApiKeyCategory._(
+  static const modelGateway = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('ModelGateway'),
   );
-  static const openai = CognitiveAccountConnectionApiKeyCategory._(
+  static const openAi = CognitiveAccountConnectionApiKeyCategory._(
     TfArgLiteral('OpenAI'),
   );
   static const pinecone = CognitiveAccountConnectionApiKeyCategory._(
@@ -73,18 +73,18 @@ extension type const CognitiveAccountConnectionApiKeyCategory._(TfArg<String> _)
 
   static const List<CognitiveAccountConnectionApiKeyCategory> values = [
     aiservices,
-    apimanagement,
-    apikey,
-    appconfig,
-    appinsights,
-    azureopenai,
-    bingllmsearch,
-    cognitiveservice,
-    cognitivesearch,
-    groundingwithbingsearch,
-    groundingwithcustomsearch,
-    modelgateway,
-    openai,
+    apiManagement,
+    apiKey,
+    appConfig,
+    appInsights,
+    azureOpenAi,
+    bingLlmsearch,
+    cognitiveService,
+    cognitiveSearch,
+    groundingWithBingSearch,
+    groundingWithCustomSearch,
+    modelGateway,
+    openAi,
     pinecone,
     serp,
     serverless,

@@ -35,13 +35,13 @@ extension type const ConfigOrganizationManagedRuleMaximumExecutionFrequency._(
       ConfigOrganizationManagedRuleMaximumExecutionFrequency._(
         TfArgLiteral('Twelve_Hours'),
       );
-  static const twentyfourHours =
+  static const twentyFourHours =
       ConfigOrganizationManagedRuleMaximumExecutionFrequency._(
         TfArgLiteral('TwentyFour_Hours'),
       );
 
   static const List<ConfigOrganizationManagedRuleMaximumExecutionFrequency>
-  values = [oneHour, threeHours, sixHours, twelveHours, twentyfourHours];
+  values = [oneHour, threeHours, sixHours, twelveHours, twentyFourHours];
 }
 
 /// Factory wrapper for `aws_config_organization_managed_rule`.

@@ -135,13 +135,13 @@ extension type const ApiManagementStoreName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApiManagementStoreName.arg(TfArg<String> arg) : this._(arg);
 
-  static const certificateauthority = ApiManagementStoreName._(
+  static const certificateAuthority = ApiManagementStoreName._(
     TfArgLiteral('CertificateAuthority'),
   );
   static const root = ApiManagementStoreName._(TfArgLiteral('Root'));
 
   static const List<ApiManagementStoreName> values = [
-    certificateauthority,
+    certificateAuthority,
     root,
   ];
 }

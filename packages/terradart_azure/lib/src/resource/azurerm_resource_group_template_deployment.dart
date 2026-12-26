@@ -23,22 +23,22 @@ extension type const ResourceGroupTemplateDeploymentDebugLevel._(
   static const none = ResourceGroupTemplateDeploymentDebugLevel._(
     TfArgLiteral('none'),
   );
-  static const requestcontent = ResourceGroupTemplateDeploymentDebugLevel._(
+  static const requestContent = ResourceGroupTemplateDeploymentDebugLevel._(
     TfArgLiteral('requestContent'),
   );
-  static const responsecontent = ResourceGroupTemplateDeploymentDebugLevel._(
+  static const responseContent = ResourceGroupTemplateDeploymentDebugLevel._(
     TfArgLiteral('responseContent'),
   );
-  static const requestcontentResponsecontent =
+  static const requestContentResponseContent =
       ResourceGroupTemplateDeploymentDebugLevel._(
         TfArgLiteral('requestContent, responseContent'),
       );
 
   static const List<ResourceGroupTemplateDeploymentDebugLevel> values = [
     none,
-    requestcontent,
-    responsecontent,
-    requestcontentResponsecontent,
+    requestContent,
+    responseContent,
+    requestContentResponseContent,
   ];
 }
 

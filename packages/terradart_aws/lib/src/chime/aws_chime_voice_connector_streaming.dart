@@ -22,7 +22,7 @@ extension type const ChimeVoiceConnectorStreamingNotificationTargets._(
   const ChimeVoiceConnectorStreamingNotificationTargets.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const eventbridge = ChimeVoiceConnectorStreamingNotificationTargets._(
+  static const eventBridge = ChimeVoiceConnectorStreamingNotificationTargets._(
     TfArgLiteral('EventBridge'),
   );
   static const sns = ChimeVoiceConnectorStreamingNotificationTargets._(
@@ -33,7 +33,7 @@ extension type const ChimeVoiceConnectorStreamingNotificationTargets._(
   );
 
   static const List<ChimeVoiceConnectorStreamingNotificationTargets> values = [
-    eventbridge,
+    eventBridge,
     sns,
     sqs,
   ];

@@ -29,11 +29,11 @@ extension type const MachineLearningDatastoreBlobstorageServiceDataAuthIdentity.
       MachineLearningDatastoreBlobstorageServiceDataAuthIdentity._(
         TfArgLiteral('None'),
       );
-  static const workspacesystemassignedidentity =
+  static const workspaceSystemAssignedIdentity =
       MachineLearningDatastoreBlobstorageServiceDataAuthIdentity._(
         TfArgLiteral('WorkspaceSystemAssignedIdentity'),
       );
-  static const workspaceuserassignedidentity =
+  static const workspaceUserAssignedIdentity =
       MachineLearningDatastoreBlobstorageServiceDataAuthIdentity._(
         TfArgLiteral('WorkspaceUserAssignedIdentity'),
       );
@@ -41,8 +41,8 @@ extension type const MachineLearningDatastoreBlobstorageServiceDataAuthIdentity.
   static const List<MachineLearningDatastoreBlobstorageServiceDataAuthIdentity>
   values = [
     none,
-    workspacesystemassignedidentity,
-    workspaceuserassignedidentity,
+    workspaceSystemAssignedIdentity,
+    workspaceUserAssignedIdentity,
   ];
 }
 

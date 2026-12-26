@@ -23,9 +23,9 @@ extension type const EventhubStatus._(TfArg<String> _)
 
   static const active = EventhubStatus._(TfArgLiteral('Active'));
   static const disabled = EventhubStatus._(TfArgLiteral('Disabled'));
-  static const senddisabled = EventhubStatus._(TfArgLiteral('SendDisabled'));
+  static const sendDisabled = EventhubStatus._(TfArgLiteral('SendDisabled'));
 
-  static const List<EventhubStatus> values = [active, disabled, senddisabled];
+  static const List<EventhubStatus> values = [active, disabled, sendDisabled];
 }
 
 /// Exactly one of `message_retention`, `retention_description` on `azurerm_eventhub`: the provider rejects
@@ -149,9 +149,9 @@ extension type const EventhubEncoding._(TfArg<String> _)
   const EventhubEncoding.arg(TfArg<String> arg) : this._(arg);
 
   static const avro = EventhubEncoding._(TfArgLiteral('Avro'));
-  static const avrodeflate = EventhubEncoding._(TfArgLiteral('AvroDeflate'));
+  static const avroDeflate = EventhubEncoding._(TfArgLiteral('AvroDeflate'));
 
-  static const List<EventhubEncoding> values = [avro, avrodeflate];
+  static const List<EventhubEncoding> values = [avro, avroDeflate];
 }
 
 /// Typed helper for the `capture_description.destination` block of
@@ -200,12 +200,12 @@ extension type const EventhubDestinationName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EventhubDestinationName.arg(TfArg<String> arg) : this._(arg);
 
-  static const eventhubarchiveAzureblockblob = EventhubDestinationName._(
+  static const eventHubArchiveAzureBlockBlob = EventhubDestinationName._(
     TfArgLiteral('EventHubArchive.AzureBlockBlob'),
   );
 
   static const List<EventhubDestinationName> values = [
-    eventhubarchiveAzureblockblob,
+    eventHubArchiveAzureBlockBlob,
   ];
 }
 
@@ -218,20 +218,20 @@ extension type const EventhubStorageAuthenticationType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EventhubStorageAuthenticationType.arg(TfArg<String> arg) : this._(arg);
 
-  static const storagesas = EventhubStorageAuthenticationType._(
+  static const storageSas = EventhubStorageAuthenticationType._(
     TfArgLiteral('StorageSAS'),
   );
-  static const systemassigned = EventhubStorageAuthenticationType._(
+  static const systemAssigned = EventhubStorageAuthenticationType._(
     TfArgLiteral('SystemAssigned'),
   );
-  static const userassigned = EventhubStorageAuthenticationType._(
+  static const userAssigned = EventhubStorageAuthenticationType._(
     TfArgLiteral('UserAssigned'),
   );
 
   static const List<EventhubStorageAuthenticationType> values = [
-    storagesas,
-    systemassigned,
-    userassigned,
+    storageSas,
+    systemAssigned,
+    userAssigned,
   ];
 }
 

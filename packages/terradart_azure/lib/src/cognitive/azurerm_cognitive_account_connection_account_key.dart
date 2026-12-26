@@ -21,13 +21,13 @@ extension type const CognitiveAccountConnectionAccountKeyCategory._(
   const CognitiveAccountConnectionAccountKeyCategory.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azurestorageaccount =
+  static const azureStorageAccount =
       CognitiveAccountConnectionAccountKeyCategory._(
         TfArgLiteral('AzureStorageAccount'),
       );
 
   static const List<CognitiveAccountConnectionAccountKeyCategory> values = [
-    azurestorageaccount,
+    azureStorageAccount,
   ];
 }
 

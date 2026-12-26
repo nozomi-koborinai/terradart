@@ -173,15 +173,15 @@ extension type const S3BucketAclType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3BucketAclType.arg(TfArg<String> arg) : this._(arg);
 
-  static const canonicaluser = S3BucketAclType._(TfArgLiteral('CanonicalUser'));
-  static const amazoncustomerbyemail = S3BucketAclType._(
+  static const canonicalUser = S3BucketAclType._(TfArgLiteral('CanonicalUser'));
+  static const amazonCustomerByEmail = S3BucketAclType._(
     TfArgLiteral('AmazonCustomerByEmail'),
   );
   static const group = S3BucketAclType._(TfArgLiteral('Group'));
 
   static const List<S3BucketAclType> values = [
-    canonicaluser,
-    amazoncustomerbyemail,
+    canonicalUser,
+    amazonCustomerByEmail,
     group,
   ];
 }

@@ -24,10 +24,10 @@ extension type const WorkspaceswebIdentityProviderType._(TfArg<String> _)
   static const google = WorkspaceswebIdentityProviderType._(
     TfArgLiteral('Google'),
   );
-  static const loginwithamazon = WorkspaceswebIdentityProviderType._(
+  static const loginWithAmazon = WorkspaceswebIdentityProviderType._(
     TfArgLiteral('LoginWithAmazon'),
   );
-  static const signinwithapple = WorkspaceswebIdentityProviderType._(
+  static const signInWithApple = WorkspaceswebIdentityProviderType._(
     TfArgLiteral('SignInWithApple'),
   );
   static const oidc = WorkspaceswebIdentityProviderType._(TfArgLiteral('OIDC'));
@@ -36,8 +36,8 @@ extension type const WorkspaceswebIdentityProviderType._(TfArg<String> _)
     saml,
     facebook,
     google,
-    loginwithamazon,
-    signinwithapple,
+    loginWithAmazon,
+    signInWithApple,
     oidc,
   ];
 }

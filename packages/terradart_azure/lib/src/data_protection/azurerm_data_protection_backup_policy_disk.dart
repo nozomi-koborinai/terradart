@@ -63,28 +63,28 @@ extension type const DataProtectionBackupPolicyDiskAbsoluteCriteria._(
   const DataProtectionBackupPolicyDiskAbsoluteCriteria.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allbackup = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
+  static const allBackup = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
     TfArgLiteral('AllBackup'),
   );
-  static const firstofday = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
+  static const firstOfDay = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
     TfArgLiteral('FirstOfDay'),
   );
-  static const firstofmonth = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
+  static const firstOfMonth = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
     TfArgLiteral('FirstOfMonth'),
   );
-  static const firstofweek = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
+  static const firstOfWeek = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
     TfArgLiteral('FirstOfWeek'),
   );
-  static const firstofyear = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
+  static const firstOfYear = DataProtectionBackupPolicyDiskAbsoluteCriteria._(
     TfArgLiteral('FirstOfYear'),
   );
 
   static const List<DataProtectionBackupPolicyDiskAbsoluteCriteria> values = [
-    allbackup,
-    firstofday,
-    firstofmonth,
-    firstofweek,
-    firstofyear,
+    allBackup,
+    firstOfDay,
+    firstOfMonth,
+    firstOfWeek,
+    firstOfYear,
   ];
 }
 

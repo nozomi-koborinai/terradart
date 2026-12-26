@@ -38,16 +38,16 @@ extension type const BedrockagentcoreTokenVaultCmkKeyType._(TfArg<String> _)
   const BedrockagentcoreTokenVaultCmkKeyType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customermanagedkey = BedrockagentcoreTokenVaultCmkKeyType._(
+  static const customerManagedKey = BedrockagentcoreTokenVaultCmkKeyType._(
     TfArgLiteral('CustomerManagedKey'),
   );
-  static const servicemanagedkey = BedrockagentcoreTokenVaultCmkKeyType._(
+  static const serviceManagedKey = BedrockagentcoreTokenVaultCmkKeyType._(
     TfArgLiteral('ServiceManagedKey'),
   );
 
   static const List<BedrockagentcoreTokenVaultCmkKeyType> values = [
-    customermanagedkey,
-    servicemanagedkey,
+    customerManagedKey,
+    serviceManagedKey,
   ];
 }
 

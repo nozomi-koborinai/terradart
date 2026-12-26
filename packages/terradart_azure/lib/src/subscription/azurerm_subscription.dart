@@ -14,10 +14,10 @@ extension type const SubscriptionWorkload._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SubscriptionWorkload.arg(TfArg<String> arg) : this._(arg);
 
-  static const devtest = SubscriptionWorkload._(TfArgLiteral('DevTest'));
+  static const devTest = SubscriptionWorkload._(TfArgLiteral('DevTest'));
   static const production = SubscriptionWorkload._(TfArgLiteral('Production'));
 
-  static const List<SubscriptionWorkload> values = [devtest, production];
+  static const List<SubscriptionWorkload> values = [devTest, production];
 }
 
 /// Exactly one of `billing_scope_id`, `subscription_id` on `azurerm_subscription`: the provider rejects

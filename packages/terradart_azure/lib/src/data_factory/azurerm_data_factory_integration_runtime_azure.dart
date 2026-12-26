@@ -20,22 +20,22 @@ extension type const DataFactoryIntegrationRuntimeAzureComputeType._(
   const DataFactoryIntegrationRuntimeAzureComputeType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const computeoptimized =
+  static const computeOptimized =
       DataFactoryIntegrationRuntimeAzureComputeType._(
         TfArgLiteral('ComputeOptimized'),
       );
   static const general = DataFactoryIntegrationRuntimeAzureComputeType._(
     TfArgLiteral('General'),
   );
-  static const memoryoptimized =
+  static const memoryOptimized =
       DataFactoryIntegrationRuntimeAzureComputeType._(
         TfArgLiteral('MemoryOptimized'),
       );
 
   static const List<DataFactoryIntegrationRuntimeAzureComputeType> values = [
-    computeoptimized,
+    computeOptimized,
     general,
-    memoryoptimized,
+    memoryOptimized,
   ];
 }
 

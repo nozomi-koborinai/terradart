@@ -18,13 +18,13 @@ extension type const VirtualDesktopHostPoolLoadBalancerType._(TfArg<String> _)
   const VirtualDesktopHostPoolLoadBalancerType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const breadthfirst = VirtualDesktopHostPoolLoadBalancerType._(
+  static const breadthFirst = VirtualDesktopHostPoolLoadBalancerType._(
     TfArgLiteral('BreadthFirst'),
   );
-  static const depthfirst = VirtualDesktopHostPoolLoadBalancerType._(
+  static const depthFirst = VirtualDesktopHostPoolLoadBalancerType._(
     TfArgLiteral('DepthFirst'),
   );
-  static const multiplepersistent = VirtualDesktopHostPoolLoadBalancerType._(
+  static const multiplePersistent = VirtualDesktopHostPoolLoadBalancerType._(
     TfArgLiteral('MultiplePersistent'),
   );
   static const persistent = VirtualDesktopHostPoolLoadBalancerType._(
@@ -32,9 +32,9 @@ extension type const VirtualDesktopHostPoolLoadBalancerType._(TfArg<String> _)
   );
 
   static const List<VirtualDesktopHostPoolLoadBalancerType> values = [
-    breadthfirst,
-    depthfirst,
-    multiplepersistent,
+    breadthFirst,
+    depthFirst,
+    multiplePersistent,
     persistent,
   ];
 }
@@ -83,14 +83,14 @@ extension type const VirtualDesktopHostPoolPreferredAppGroupType._(
   static const none = VirtualDesktopHostPoolPreferredAppGroupType._(
     TfArgLiteral('None'),
   );
-  static const railapplications = VirtualDesktopHostPoolPreferredAppGroupType._(
+  static const railApplications = VirtualDesktopHostPoolPreferredAppGroupType._(
     TfArgLiteral('RailApplications'),
   );
 
   static const List<VirtualDesktopHostPoolPreferredAppGroupType> values = [
     desktop,
     none,
-    railapplications,
+    railApplications,
   ];
 }
 
@@ -112,11 +112,11 @@ extension type const VirtualDesktopHostPoolPublicNetworkAccess._(
   static const enabled = VirtualDesktopHostPoolPublicNetworkAccess._(
     TfArgLiteral('Enabled'),
   );
-  static const enabledforclientsonly =
+  static const enabledForClientsOnly =
       VirtualDesktopHostPoolPublicNetworkAccess._(
         TfArgLiteral('EnabledForClientsOnly'),
       );
-  static const enabledforsessionhostsonly =
+  static const enabledForSessionHostsOnly =
       VirtualDesktopHostPoolPublicNetworkAccess._(
         TfArgLiteral('EnabledForSessionHostsOnly'),
       );
@@ -124,8 +124,8 @@ extension type const VirtualDesktopHostPoolPublicNetworkAccess._(
   static const List<VirtualDesktopHostPoolPublicNetworkAccess> values = [
     disabled,
     enabled,
-    enabledforclientsonly,
-    enabledforsessionhostsonly,
+    enabledForClientsOnly,
+    enabledForSessionHostsOnly,
   ];
 }
 

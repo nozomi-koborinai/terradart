@@ -133,16 +133,16 @@ extension type const ServiceFabricManagedClusterType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ServiceFabricManagedClusterType.arg(TfArg<String> arg) : this._(arg);
 
-  static const adminclient = ServiceFabricManagedClusterType._(
+  static const adminClient = ServiceFabricManagedClusterType._(
     TfArgLiteral('AdminClient'),
   );
-  static const readonlyclient = ServiceFabricManagedClusterType._(
+  static const readOnlyClient = ServiceFabricManagedClusterType._(
     TfArgLiteral('ReadOnlyClient'),
   );
 
   static const List<ServiceFabricManagedClusterType> values = [
-    adminclient,
-    readonlyclient,
+    adminClient,
+    readOnlyClient,
   ];
 }
 
@@ -343,14 +343,14 @@ extension type const ServiceFabricManagedClusterDataDiskType._(TfArg<String> _)
   static const standardLrs = ServiceFabricManagedClusterDataDiskType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = ServiceFabricManagedClusterDataDiskType._(
+  static const standardSsdLrs = ServiceFabricManagedClusterDataDiskType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
 
   static const List<ServiceFabricManagedClusterDataDiskType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
+    standardSsdLrs,
   ];
 }
 

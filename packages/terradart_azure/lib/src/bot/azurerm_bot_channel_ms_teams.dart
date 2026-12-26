@@ -17,16 +17,16 @@ extension type const BotChannelMsTeamsDeploymentEnvironment._(TfArg<String> _)
   const BotChannelMsTeamsDeploymentEnvironment.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const commercialdeployment = BotChannelMsTeamsDeploymentEnvironment._(
+  static const commercialDeployment = BotChannelMsTeamsDeploymentEnvironment._(
     TfArgLiteral('CommercialDeployment'),
   );
-  static const gccmoderatedeployment = BotChannelMsTeamsDeploymentEnvironment._(
+  static const gccmoderateDeployment = BotChannelMsTeamsDeploymentEnvironment._(
     TfArgLiteral('GCCModerateDeployment'),
   );
 
   static const List<BotChannelMsTeamsDeploymentEnvironment> values = [
-    commercialdeployment,
-    gccmoderatedeployment,
+    commercialDeployment,
+    gccmoderateDeployment,
   ];
 }
 

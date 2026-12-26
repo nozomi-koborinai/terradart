@@ -33,7 +33,7 @@ extension type const SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
       SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
         TfArgLiteral('Premium_LRS'),
       );
-  static const premiumv2Lrs =
+  static const premiumV2Lrs =
       SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
         TfArgLiteral('PremiumV2_LRS'),
       );
@@ -45,15 +45,15 @@ extension type const SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
       SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
-  static const ultrassdLrs =
+  static const ultraSsdLrs =
       SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
         TfArgLiteral('UltraSSD_LRS'),
       );
@@ -61,12 +61,12 @@ extension type const SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType._(
   static const List<SiteRecoveryVmwareReplicatedVmDefaultRecoveryDiskType>
   values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -82,20 +82,20 @@ extension type const SiteRecoveryVmwareReplicatedVmLicenseType._(
   const SiteRecoveryVmwareReplicatedVmLicenseType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const nolicensetype = SiteRecoveryVmwareReplicatedVmLicenseType._(
+  static const noLicenseType = SiteRecoveryVmwareReplicatedVmLicenseType._(
     TfArgLiteral('NoLicenseType'),
   );
-  static const notspecified = SiteRecoveryVmwareReplicatedVmLicenseType._(
+  static const notSpecified = SiteRecoveryVmwareReplicatedVmLicenseType._(
     TfArgLiteral('NotSpecified'),
   );
-  static const windowsserver = SiteRecoveryVmwareReplicatedVmLicenseType._(
+  static const windowsServer = SiteRecoveryVmwareReplicatedVmLicenseType._(
     TfArgLiteral('WindowsServer'),
   );
 
   static const List<SiteRecoveryVmwareReplicatedVmLicenseType> values = [
-    nolicensetype,
-    notspecified,
-    windowsserver,
+    noLicenseType,
+    notSpecified,
+    windowsServer,
   ];
 }
 
