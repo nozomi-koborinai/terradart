@@ -5,6 +5,11 @@ library;
 
 export 'package:terradart_core/terradart_core.dart';
 
-export 'src/data/appwrite_proxy_rule.dart' show DataAppwriteProxyRule;
+export 'src/data/appwrite_proxy_rule.dart'
+    show
+        DataAppwriteProxyRule,
+        DataProxyRuleIdentifier,
+        DataProxyRuleIdentifierDomain,
+        DataProxyRuleIdentifierId;
 export 'src/proxy/appwrite_proxy_rule.dart'
     show AppwriteProxyRule, ProxyRuleRedirectResourceType, ProxyRuleType;

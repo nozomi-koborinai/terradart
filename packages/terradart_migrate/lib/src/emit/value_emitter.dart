@@ -106,7 +106,8 @@ final class ValueEmitter {
 
   var _typed = true;
 
-  String _arg(String call) => _typed ? '.$call' : 'TfArg.$call';
+  String _arg(String call, {bool sensitive = false}) =>
+      _typed ? '.$call' : '${sensitive ? 'Sensitive' : 'TfArg'}.$call';
 
   String _refTo(String call) => _typed ? '.$call' : 'RefTo.$call';
 
@@ -347,7 +348,7 @@ final class ValueEmitter {
     }
     final ref = singleReference(value);
     if (ref != null) {
-      final r = _refArg(ref, type: type);
+      final r = _refArg(ref, type: type, sensitive: sensitive);
       if (r != null) {
         if (!slot.wrapped) {
           throw MigrateBlocker(
@@ -377,13 +378,13 @@ final class ValueEmitter {
         'argument "$path" takes a bare Dart value, not an expression',
       );
     }
-    return _expression(value);
+    return _expression(value, sensitive: sensitive);
   }
 
-  String _expression(Expr value) {
+  String _expression(Expr value, {bool sensitive = false}) {
     final template = jsonValue(value)! as String;
     // A single-interpolation template preserves the expression's Terraform type rather than coercing to string.
-    if (liftWorkspace && !_isBareReference(value)) {
+    if (liftWorkspace && !sensitive && !_isBareReference(value)) {
       var read = false;
       final lifted = dartTemplate(template, (r) {
         if (r != _workspaceRead) return null;
@@ -402,7 +403,7 @@ final class ValueEmitter {
       }
     }
     usedVariables.addAll(templateVariableNames(template));
-    return _arg('expression(${dartString(template)})');
+    return _arg('expression(${dartString(template)})', sensitive: sensitive);
   }
 
   static const _workspace = r'${terraform.workspace}';
@@ -510,7 +511,11 @@ final class ValueEmitter {
     _ => 'expression',
   };
 
-  String? _refArg(TraversalExpr t, {required String type}) {
+  String? _refArg(
+    TraversalExpr t, {
+    required String type,
+    bool sensitive = false,
+  }) {
     switch (classifyTraversal(t)) {
       case VariableReference(:final name):
         usedVariables.add(name);
@@ -519,7 +524,7 @@ final class ValueEmitter {
           usedHandles.add(name);
           return handle.dartName;
         }
-        return _arg('variable(${dartString(name)})');
+        return _arg('variable(${dartString(name)})', sensitive: sensitive);
       case BlockReference(:final address, :final attribute):
         final target = ctx.targets[address];
         if (target == null || attribute.isEmpty) return null;
@@ -546,6 +551,7 @@ final class ValueEmitter {
             t.steps.length == 1 &&
             t.steps.single is AttrStep &&
             (t.steps.single as AttrStep).name == 'workspace') {
+          if (sensitive) return null;
           if (liftWorkspace && (type == 'String' || type == 'Object?')) {
             usedWorkspace = true;
             return _arg('literal(workspace)');

@@ -163,32 +163,43 @@ final class WafRulePasswordWo extends WafRulePassword {
 /// Factory wrapper for `appwrite_waf_rule`.
 ///
 /// Manages a web application firewall (WAF) rule on an Appwrite Cloud project.
+///
+/// [type] decides which inputs apply, and the provider rejects the others:
+///
+/// - `rateLimit`: [limit] and [interval] are required; [key], [strategy] and
+///   [maxBucketSize] are optional.
+/// - `redirect`: [location] and [statusCode] are required.
+/// - `challenge`: [challengeType], [difficulty], [ttl], [password], [attempts]
+///   and [attemptsInterval].
+///
+/// The `.passwordWo` variant of the password stays out of Terraform state.
+/// Raise [passwordWoVersion] to apply a new one.
 final class AppwriteWafRule extends Resource {
   AppwriteWafRule(
     super.localName, {
-    TfArg<num>? attempts,
-    TfArg<num>? attemptsInterval,
-    WafRuleChallengeType? challengeType,
-    TfArg<List<String>>? conditions,
+    required TfArg<String> name,
+    required WafRuleAction type,
     TfArg<String>? description,
-    TfArg<num>? difficulty,
     TfArg<bool>? enabled,
+    TfArg<num>? priority,
+    TfArg<List<String>>? conditions,
+    WafRuleResourceType? resourceType,
+    TfArg<String>? resourceId,
+    TfArg<num>? limit,
     TfArg<num>? interval,
     WafRuleKey? key,
-    TfArg<num>? limit,
-    TfArg<String>? location,
+    WafRuleStrategy? strategy,
     TfArg<num>? maxBucketSize,
-    required TfArg<String> name,
+    TfArg<String>? location,
+    TfArg<num>? statusCode,
+    WafRuleChallengeType? challengeType,
+    TfArg<num>? difficulty,
+    TfArg<num>? ttl,
     WafRulePassword? password,
     TfArg<num>? passwordWoVersion,
-    TfArg<num>? priority,
+    TfArg<num>? attempts,
+    TfArg<num>? attemptsInterval,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? resourceId,
-    WafRuleResourceType? resourceType,
-    TfArg<num>? statusCode,
-    WafRuleStrategy? strategy,
-    TfArg<num>? ttl,
-    required WafRuleAction type,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -196,29 +207,29 @@ final class AppwriteWafRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'attempts': ?attempts,
-           'attempts_interval': ?attemptsInterval,
-           'challenge_type': ?challengeType,
-           'conditions': ?conditions,
+           'name': name,
+           'type': type,
            'description': ?description,
-           'difficulty': ?difficulty,
            'enabled': ?enabled,
+           'priority': ?priority,
+           'conditions': ?conditions,
+           'resource_type': ?resourceType,
+           'resource_id': ?resourceId,
+           'limit': ?limit,
            'interval': ?interval,
            'key': ?key,
-           'limit': ?limit,
-           'location': ?location,
+           'strategy': ?strategy,
            'max_bucket_size': ?maxBucketSize,
-           'name': name,
+           'location': ?location,
+           'status_code': ?statusCode,
+           'challenge_type': ?challengeType,
+           'difficulty': ?difficulty,
+           'ttl': ?ttl,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
-           'priority': ?priority,
+           'attempts': ?attempts,
+           'attempts_interval': ?attemptsInterval,
            'project_id': ?projectId?.encodeAs('id'),
-           'resource_id': ?resourceId,
-           'resource_type': ?resourceType,
-           'status_code': ?statusCode,
-           'strategy': ?strategy,
-           'ttl': ?ttl,
-           'type': type,
          },
        );
 

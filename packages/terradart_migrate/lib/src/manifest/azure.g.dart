@@ -133352,10 +133352,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_group_id_wo',
           dartName: 'networkSecurityGroupIdWo',
-          kind: MigrateSlotKind.reference,
+          kind: MigrateSlotKind.scalar,
           required: false,
-          dartType: 'AzurermNetworkSecurityGroup',
-          attribute: 'id',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'network_security_group_id_wo_version',
@@ -133389,10 +133388,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_table_id_wo',
           dartName: 'routeTableIdWo',
-          kind: MigrateSlotKind.reference,
+          kind: MigrateSlotKind.scalar,
           required: false,
-          dartType: 'AzurermRouteTable',
-          attribute: 'id',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'route_table_id_wo_version',

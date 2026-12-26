@@ -96,21 +96,24 @@ final class ProjectSmtpPasswordWo extends ProjectSmtpPassword {
 ///
 /// Manages a project's custom SMTP server, which Appwrite sends the project's
 /// emails through instead of its own.
+///
+/// The `.passwordWo` variant of the password stays out of Terraform state.
+/// Raise [passwordWoVersion] to apply a new one.
 final class AppwriteProjectSmtp extends Resource {
   AppwriteProjectSmtp(
     super.localName, {
-    TfArg<bool>? enabled,
     required TfArg<String> host,
+    required TfArg<num> port,
+    ProjectSmtpSecure? secure,
+    TfArg<String>? username,
     ProjectSmtpPassword? password,
     TfArg<num>? passwordWoVersion,
-    required TfArg<num> port,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<String>? replyToEmail,
-    TfArg<String>? replyToName,
-    ProjectSmtpSecure? secure,
     required TfArg<String> senderEmail,
     TfArg<String>? senderName,
-    TfArg<String>? username,
+    TfArg<String>? replyToEmail,
+    TfArg<String>? replyToName,
+    TfArg<bool>? enabled,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -118,18 +121,18 @@ final class AppwriteProjectSmtp extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'enabled': ?enabled,
            'host': host,
+           'port': port,
+           'secure': ?secure,
+           'username': ?username,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
-           'port': port,
-           'project_id': ?projectId?.encodeAs('id'),
-           'reply_to_email': ?replyToEmail,
-           'reply_to_name': ?replyToName,
-           'secure': ?secure,
            'sender_email': senderEmail,
            'sender_name': ?senderName,
-           'username': ?username,
+           'reply_to_email': ?replyToEmail,
+           'reply_to_name': ?replyToName,
+           'enabled': ?enabled,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

@@ -5,16 +5,16 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_network_manager_ipam_pool.dart'
     show AzurermNetworkManagerIpamPool;
-import '../network/azurerm_network_security_group.dart'
-    show AzurermNetworkSecurityGroup;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
-import '../route/azurerm_route_table.dart' show AzurermRouteTable;
 import '../subnet/azurerm_subnet_service_endpoint_storage_policy.dart'
     show AzurermSubnetServiceEndpointStoragePolicy;
 
 /// Sensitive field paths for `azurerm_subnet`.
-const Set<String> _azurermSubnetSensitive = <String>{};
+const Set<String> _azurermSubnetSensitive = <String>{
+  'network_security_group_id_wo',
+  'route_table_id_wo',
+};
 
 /// Subnet Private Endpoint Network enum for `private_endpoint_network_policies`.
 extension type const SubnetPrivateEndpointNetworkPolicies._(TfArg<String> _)
@@ -593,12 +593,12 @@ final class AzurermSubnet extends Resource {
     required SubnetAddressing addressing,
     TfArg<bool>? defaultOutboundAccessEnabled,
     required TfArg<String> name,
-    RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupIdWo,
+    Sensitive<String>? networkSecurityGroupIdWo,
     TfArg<num>? networkSecurityGroupIdWoVersion,
     SubnetPrivateEndpointNetworkPolicies? privateEndpointNetworkPolicies,
     TfArg<bool>? privateLinkServiceNetworkPoliciesEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    RefTo<AzurermRouteTable>? routeTableIdWo,
+    Sensitive<String>? routeTableIdWo,
     TfArg<num>? routeTableIdWoVersion,
     List<RefTo<AzurermSubnetServiceEndpointStoragePolicy>>?
     serviceEndpointPolicyIds,
@@ -616,16 +616,14 @@ final class AzurermSubnet extends Resource {
            ...addressing.argMap,
            'default_outbound_access_enabled': ?defaultOutboundAccessEnabled,
            'name': name,
-           'network_security_group_id_wo': ?networkSecurityGroupIdWo?.encodeAs(
-             'id',
-           ),
+           'network_security_group_id_wo': ?networkSecurityGroupIdWo,
            'network_security_group_id_wo_version':
                ?networkSecurityGroupIdWoVersion,
            'private_endpoint_network_policies': ?privateEndpointNetworkPolicies,
            'private_link_service_network_policies_enabled':
                ?privateLinkServiceNetworkPoliciesEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'route_table_id_wo': ?routeTableIdWo?.encodeAs('id'),
+           'route_table_id_wo': ?routeTableIdWo,
            'route_table_id_wo_version': ?routeTableIdWoVersion,
            'service_endpoint_policy_ids': ?serviceEndpointPolicyIds?.encodeAs(
              'id',

@@ -1119,6 +1119,83 @@ resource "google_pubsub_topic" "x" {
       expect(reasonOf(r, 'google_sql_user.u'), contains('sensitive'));
       expect(r.stackSource, isNot(contains('hunter2')));
     });
+
+    test(
+      'a write-only literal is never copied, while *_wo_version stays literal',
+      () {
+        final literal = _migrateJson({
+          'terraform': _google,
+          'resource': {
+            'google_sql_user': {
+              'u': {
+                'name': 'u',
+                'instance': 'i',
+                'password_wo': 'hunter2',
+                'password_wo_version': 1,
+              },
+            },
+          },
+        });
+        expect(reasonOf(literal, 'google_sql_user.u'), contains('sensitive'));
+        expect(literal.stackSource, isNot(contains('hunter2')));
+
+        final withVar = _migrateJson({
+          'terraform': _google,
+          'variable': {
+            'db_password': {'type': 'string', 'sensitive': true},
+          },
+          'resource': {
+            'google_sql_user': {
+              'u': {
+                'name': 'u',
+                'instance': 'i',
+                'password_wo': r'${var.db_password}',
+                'password_wo_version': 1,
+              },
+            },
+          },
+        });
+        expect(
+          withVar.report.isComplete,
+          isTrue,
+          reason: withVar.report.renderText(),
+        );
+        expect(withVar.stackSource, contains('passwordWo: dbPassword'));
+        expect(withVar.stackSource, contains('passwordWoVersion: .literal(1)'));
+
+        final withWorkspace = migrateModule(
+          TfModule.fromHcl('''
+terraform {
+  required_providers {
+    google = { source = "hashicorp/google", version = "~> 8.0" }
+  }
+}
+resource "google_sql_user" "u" {
+  name                = "u"
+  instance            = "i"
+  password_wo         = terraform.workspace
+  password_wo_version = 1
+}
+'''),
+          name: 'test',
+          liftWorkspace: true,
+        );
+        expect(
+          withWorkspace.report.isComplete,
+          isTrue,
+          reason: withWorkspace.report.renderText(),
+        );
+        expect(
+          withWorkspace.stackSource,
+          contains(r"passwordWo: .expression(r'${terraform.workspace}')"),
+        );
+        expect(withWorkspace.stackSource, isNot(contains('.workspace()')));
+        expect(
+          withWorkspace.stackSource,
+          isNot(contains('.literal(workspace)')),
+        );
+      },
+    );
   });
 
   group('a map of blocks (nesting_mode map)', () {

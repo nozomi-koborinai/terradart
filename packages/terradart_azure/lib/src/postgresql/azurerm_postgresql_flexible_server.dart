@@ -13,6 +13,7 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 /// Sensitive field paths for `azurerm_postgresql_flexible_server`.
 const Set<String> _azurermPostgresqlFlexibleServerSensitive = <String>{
   'administrator_password',
+  'administrator_password_wo',
 };
 
 /// Postgresql Flexible Server Create enum for `create_mode`.
@@ -175,7 +176,7 @@ sealed class PostgresqlFlexibleServerAdministratorPassword {
 
   /// Sets `administrator_password_wo`.
   const factory PostgresqlFlexibleServerAdministratorPassword.administratorPasswordWo(
-    TfArg<String> administratorPasswordWo,
+    Sensitive<String> administratorPasswordWo,
   ) = PostgresqlFlexibleServerAdministratorPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -224,7 +225,7 @@ final class PostgresqlFlexibleServerAdministratorPasswordWo
     this.administratorPasswordWo,
   );
 
-  final TfArg<String> administratorPasswordWo;
+  final Sensitive<String> administratorPasswordWo;
 
   @internal
   @override

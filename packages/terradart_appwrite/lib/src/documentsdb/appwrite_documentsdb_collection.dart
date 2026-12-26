@@ -13,15 +13,18 @@ const Set<String> _appwriteDocumentsdbCollectionSensitive = <String>{};
 ///
 /// Manages a collection in an Appwrite DocumentsDB database. A DocumentsDB
 /// collection stores schemaless JSON documents.
+///
+/// Changing [attributes] replaces the collection and deletes its documents.
+/// Declare every attribute you intend to index when you create it.
 final class AppwriteDocumentsdbCollection extends Resource {
   AppwriteDocumentsdbCollection(
     super.localName, {
-    TfArg<String>? attributes,
     required RefTo<AppwriteDocumentsdb> databaseId,
+    required TfArg<String> name,
+    TfArg<String>? attributes,
+    TfArg<List<AppwritePermission>>? permissions,
     TfArg<bool>? documentSecurity,
     TfArg<bool>? enabled,
-    required TfArg<String> name,
-    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -30,12 +33,12 @@ final class AppwriteDocumentsdbCollection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'attributes': ?attributes,
            'database_id': databaseId.encodeAs('id'),
+           'name': name,
+           'attributes': ?attributes,
+           'permissions': ?permissions,
            'document_security': ?documentSecurity,
            'enabled': ?enabled,
-           'name': name,
-           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

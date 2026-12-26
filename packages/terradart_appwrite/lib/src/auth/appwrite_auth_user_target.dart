@@ -34,12 +34,12 @@ extension type const AuthUserTargetProviderType._(TfArg<String> _)
 final class AppwriteAuthUserTarget extends Resource {
   AppwriteAuthUserTarget(
     super.localName, {
+    required RefTo<AppwriteAuthUser> userId,
+    required AuthUserTargetProviderType providerType,
     required TfArg<String> identifier,
     TfArg<String>? name,
-    RefTo<AppwriteProject>? projectId,
     RefTo<AppwriteMessagingProvider>? providerId,
-    required AuthUserTargetProviderType providerType,
-    required RefTo<AppwriteAuthUser> userId,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -47,12 +47,12 @@ final class AppwriteAuthUserTarget extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'user_id': userId.encodeAs('id'),
+           'provider_type': providerType,
            'identifier': identifier,
            'name': ?name,
-           'project_id': ?projectId?.encodeAs('id'),
            'provider_id': ?providerId?.encodeAs('id'),
-           'provider_type': providerType,
-           'user_id': userId.encodeAs('id'),
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

@@ -9,7 +9,10 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_docdb_cluster`.
-const Set<String> _awsDocdbClusterSensitive = <String>{'master_password'};
+const Set<String> _awsDocdbClusterSensitive = <String>{
+  'master_password',
+  'master_password_wo',
+};
 
 /// Docdb Cluster Enabled Cloudwatch Logs enum for `enabled_cloudwatch_logs_exports`.
 extension type const DocdbClusterEnabledCloudwatchLogsExports._(TfArg<String> _)
@@ -174,7 +177,7 @@ sealed class DocdbClusterMasterPassword {
 
   /// Sets `master_password_wo`.
   const factory DocdbClusterMasterPassword.masterPasswordWo(
-    TfArg<String> masterPasswordWo,
+    Sensitive<String> masterPasswordWo,
   ) = DocdbClusterMasterPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -242,7 +245,7 @@ final class DocdbClusterMasterPasswordChoice
 final class DocdbClusterMasterPasswordWo extends DocdbClusterMasterPassword {
   const DocdbClusterMasterPasswordWo(this.masterPasswordWo);
 
-  final TfArg<String> masterPasswordWo;
+  final Sensitive<String> masterPasswordWo;
 
   @internal
   @override

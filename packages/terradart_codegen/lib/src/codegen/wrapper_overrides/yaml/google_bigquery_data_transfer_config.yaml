@@ -62,7 +62,7 @@ curatedDoc: |-
   /// goes in [params], the secret key goes in [sensitiveParams] (the
   /// provider rejects configurations that put the secret in [params]):
   /// ```dart
-  /// const awsSecretAccessKey = 'secret';
+  /// final awsSecretAccessKey = variable<String>('aws_secret_access_key', sensitive: true);
   /// final params = TfArg.literal(const {
   ///   'data_path': 's3://my-bucket/exports/{run_date}/*.csv',
   ///   'destination_table_name_template': 's3_import_{run_date}',
@@ -70,7 +70,7 @@ curatedDoc: |-
   ///   'file_format': 'CSV',
   /// });
   /// final sensitiveParams = BigqueryDataTransferConfigSensitiveParams(
-  ///   secretAccessKey: .secretAccessKeyWo(.literal(awsSecretAccessKey)),
+  ///   secretAccessKey: .secretAccessKeyWo(awsSecretAccessKey),
   ///   secretAccessKeyWoVersion: .literal('1'),
   /// );
   /// ```
@@ -147,12 +147,13 @@ paramOrder:
   - project
 
 # Schema-flagged `sensitive: true` on `sensitive_params.secret_access_key`
-# auto-populates the generated `sensitiveFields` set with the dotted
-# snake_case path. We restate it here so the contract is visible in the
-# override file itself — a reviewer scanning this file does not have to
-# cross-reference the schema to confirm the masking surface. Duplicates
-# collapse via the underlying Set, so this is purely additive
-# belt-and-suspenders. The `*_wo` and `*_wo_version` siblings are not
-# schema-sensitive (write-only semantics keep them out of state entirely).
+# and `write_only: true` on `sensitive_params.secret_access_key_wo`
+# auto-populate the generated `sensitiveFields` set with their dotted
+# snake_case paths. We restate `secret_access_key` here so the contract
+# is visible in the override file itself — a reviewer scanning this file
+# does not have to cross-reference the schema to confirm the masking
+# surface. Duplicates collapse via the underlying Set, so this is purely
+# additive belt-and-suspenders. The `*_wo_version` sibling stays a
+# non-sensitive version tag.
 extraSensitiveFields:
   - sensitive_params.secret_access_key

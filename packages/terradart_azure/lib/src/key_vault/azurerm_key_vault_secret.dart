@@ -6,7 +6,10 @@ import 'package:terradart_core/terradart_core.dart';
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 
 /// Sensitive field paths for `azurerm_key_vault_secret`.
-const Set<String> _azurermKeyVaultSecretSensitive = <String>{'value'};
+const Set<String> _azurermKeyVaultSecretSensitive = <String>{
+  'value',
+  'value_wo',
+};
 
 /// Exactly one of `value`, `value_wo` on `azurerm_key_vault_secret`: the provider rejects
 /// none and more than one, so each variant sets one of them.
@@ -20,7 +23,7 @@ sealed class KeyVaultSecretValue {
       KeyVaultSecretValueChoice;
 
   /// Sets `value_wo`.
-  const factory KeyVaultSecretValue.valueWo(TfArg<String> valueWo) =
+  const factory KeyVaultSecretValue.valueWo(Sensitive<String> valueWo) =
       KeyVaultSecretValueWo;
 
   /// The Terraform argument this choice sets.
@@ -59,7 +62,7 @@ final class KeyVaultSecretValueChoice extends KeyVaultSecretValue {
 final class KeyVaultSecretValueWo extends KeyVaultSecretValue {
   const KeyVaultSecretValueWo(this.valueWo);
 
-  final TfArg<String> valueWo;
+  final Sensitive<String> valueWo;
 
   @internal
   @override

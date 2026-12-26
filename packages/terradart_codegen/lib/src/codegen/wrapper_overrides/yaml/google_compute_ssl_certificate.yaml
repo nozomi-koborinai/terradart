@@ -58,7 +58,7 @@ curatedDoc: |-
   ///   'secret_version',
   ///   secret: secret.ref,
   ///   payload: .writeOnly(
-  ///     secretDataWo: .literal('pem'),
+  ///     secretDataWo: .variable('lb_cert_private_key'),
   ///     secretDataWoVersion: .literal('1'),
   ///   ),
   /// ));

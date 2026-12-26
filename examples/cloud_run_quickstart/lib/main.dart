@@ -104,15 +104,18 @@ final class ApiServiceStack extends Stack {
       ),
     );
 
+    final dbPasswordValue = variable<String>('db_password', sensitive: true);
+
     // The secret needs a VERSION holding the value; without it the service's
     // `versions/latest` reference 404s ("Secret ... versions/latest was not
-    // found"). Write-only data keeps the value out of Terraform state (§10.4).
+    // found"). Write-only data keeps the value out of Terraform state (§10.4),
+    // and the sensitive variable keeps it out of main.tf.json.
     final dbPasswordV1 = add(
       GoogleSecretManagerSecretVersion(
         'db_password_v1',
         secret: dbPassword.ref,
         payload: .writeOnly(
-          secretDataWo: .literal('placeholder-secret-value'),
+          secretDataWo: dbPasswordValue,
           secretDataWoVersion: .literal('1'),
         ),
         dependsOn: [dbPassword],

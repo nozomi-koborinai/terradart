@@ -81,14 +81,17 @@ final class ProjectVariableValueWo extends ProjectVariableValue {
 ///
 /// Manages an Appwrite project environment variable, shared by every function
 /// and site in the project.
+///
+/// The `.valueWo` variant of the value stays out of Terraform state. Raise
+/// [valueWoVersion] to apply a new one.
 final class AppwriteProjectVariable extends Resource {
   AppwriteProjectVariable(
     super.localName, {
     required TfArg<String> key,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<bool>? secret,
     required ProjectVariableValue value,
     TfArg<num>? valueWoVersion,
+    TfArg<bool>? secret,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -97,10 +100,10 @@ final class AppwriteProjectVariable extends Resource {
          terraformType: tfType,
          argMap: {
            'key': key,
-           'project_id': ?projectId?.encodeAs('id'),
-           'secret': ?secret,
            ...value.argMap,
            'value_wo_version': ?valueWoVersion,
+           'secret': ?secret,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

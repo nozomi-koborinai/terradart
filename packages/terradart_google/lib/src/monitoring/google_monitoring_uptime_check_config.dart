@@ -10,6 +10,7 @@ import '../monitoring/google_monitoring_group.dart' show GoogleMonitoringGroup;
 /// Sensitive field paths for `google_monitoring_uptime_check_config`.
 const Set<String> _googleMonitoringUptimeCheckConfigSensitive = <String>{
   'http_check.auth_info.password',
+  'http_check.auth_info.password_wo',
 };
 
 /// Monitoring Uptime Check Config enum for `period`.
@@ -639,7 +640,7 @@ sealed class MonitoringUptimeCheckConfigPassword {
 
   /// Sets `password_wo`.
   const factory MonitoringUptimeCheckConfigPassword.passwordWo(
-    TfArg<String> passwordWo,
+    Sensitive<String> passwordWo,
   ) = MonitoringUptimeCheckConfigPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -671,7 +672,7 @@ final class MonitoringUptimeCheckConfigPasswordWo
     extends MonitoringUptimeCheckConfigPassword {
   const MonitoringUptimeCheckConfigPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override

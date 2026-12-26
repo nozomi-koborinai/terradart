@@ -242,9 +242,7 @@ final Map<String, Object? Function()> _syntheticInstances = {
   'BigqueryConnectionCloudSqlPasswordChoice': () =>
       BigqueryConnectionCloudSqlPasswordChoice(.variable('secret')).encode(),
   'BigqueryConnectionCloudSqlPasswordWo': () =>
-      const BigqueryConnectionCloudSqlPasswordWo(
-        TfArg.literal('secret'),
-      ).encode(),
+      BigqueryConnectionCloudSqlPasswordWo(.variable('secret')).encode(),
   'BigqueryConnectionConfiguration': () =>
       const BigqueryConnectionConfiguration(
         connectorId: TfArg.literal('google-cloudsql-postgres'),
@@ -276,9 +274,9 @@ final Map<String, Object? Function()> _syntheticInstances = {
   'SpannerBackupScheduleIncrementalBackupSpec': () =>
       const SpannerBackupScheduleIncrementalBackupSpec().encode(),
   'SecretManagerSecretVersionWriteOnlyPayload': () =>
-      const SecretManagerSecretVersionWriteOnlyPayload(
-        secretDataWo: TfArg.literal('mock-secret'),
-        secretDataWoVersion: TfArg.literal('1'),
+      SecretManagerSecretVersionWriteOnlyPayload(
+        secretDataWo: .variable('mock_secret'),
+        secretDataWoVersion: const TfArg.literal('1'),
       ).encode(),
   'SecretManagerSecretVersionPlaintextPayload': () =>
       SecretManagerSecretVersionPlaintextPayload(
