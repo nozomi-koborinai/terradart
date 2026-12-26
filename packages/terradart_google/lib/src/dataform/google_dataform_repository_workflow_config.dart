@@ -81,16 +81,16 @@ final class DataformRepositoryWorkflowConfigIncludedTargets {
 final class GoogleDataformRepositoryWorkflowConfig extends Resource {
   GoogleDataformRepositoryWorkflowConfig(
     super.localName, {
-    TfArg<String>? cronSchedule,
-    TfArg<String>? deletionPolicy,
-    TfArg<bool>? disabled,
     required TfArg<String> name,
-    TfArg<String>? project,
+    required RefTo<GoogleDataformRepository> repository,
     TfArg<String>? region,
     required RefTo<GoogleDataformRepositoryReleaseConfig> releaseConfig,
-    RefTo<GoogleDataformRepository>? repository,
+    TfArg<String>? cronSchedule,
     TfArg<String>? timeZone,
     DataformRepositoryWorkflowConfigInvocationConfig? invocationConfig,
+    TfArg<bool>? disabled,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -98,17 +98,17 @@ final class GoogleDataformRepositoryWorkflowConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cron_schedule': ?cronSchedule,
-           'deletion_policy': ?deletionPolicy,
-           'disabled': ?disabled,
            'name': name,
-           'project': ?project,
+           'repository': repository.encodeAs('name'),
            'region': ?region,
            'release_config': releaseConfig.encodeAs('id'),
-           'repository': ?repository?.encodeAs('name'),
+           'cron_schedule': ?cronSchedule,
            'time_zone': ?timeZone,
            if (invocationConfig != null)
              'invocation_config': TfArg.literal(invocationConfig.encode()),
+           'disabled': ?disabled,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

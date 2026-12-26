@@ -37,12 +37,12 @@ final class DesignCenterSpaceIamMemberCondition {
 final class GoogleDesignCenterSpaceIamMember extends Resource {
   GoogleDesignCenterSpaceIamMember(
     super.localName, {
-    TfArg<String>? location,
-    required IamPrincipal member,
-    TfArg<String>? project,
-    required TfArg<String> role,
     required RefTo<GoogleDesignCenterSpace> space,
+    required TfArg<String> role,
+    required IamPrincipal member,
     DesignCenterSpaceIamMemberCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -50,13 +50,13 @@ final class GoogleDesignCenterSpaceIamMember extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': ?(location ?? space.alsoAs('location')),
-           'member': member,
-           'project': ?(project ?? space.alsoAs('project')),
-           'role': role,
            'space_id': space.encodeAs('space_id'),
+           'role': role,
+           'member': member,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?(location ?? space.alsoAs('location')),
+           'project': ?(project ?? space.alsoAs('project')),
          },
        );
 

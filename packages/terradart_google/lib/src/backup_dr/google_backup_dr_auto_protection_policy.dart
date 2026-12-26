@@ -90,13 +90,13 @@ final class GoogleBackupDrAutoProtectionPolicy extends Resource {
   GoogleBackupDrAutoProtectionPolicy(
     super.localName, {
     required TfArg<String> autoProtectionPolicyId,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
     required TfArg<String> location,
-    TfArg<String>? project,
     required List<BackupDrAutoProtectionPolicyBackupPlanDetails>
     backupPlanDetails,
     required BackupDrAutoProtectionPolicyCriteria criteria,
+    TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -105,14 +105,14 @@ final class GoogleBackupDrAutoProtectionPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_protection_policy_id': autoProtectionPolicyId,
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
            'location': location,
-           'project': ?project,
            'backup_plan_details': TfArg.literal([
              for (final e in backupPlanDetails) e.encode(),
            ]),
            'criteria': TfArg.literal(criteria.encode()),
+           'description': ?description,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

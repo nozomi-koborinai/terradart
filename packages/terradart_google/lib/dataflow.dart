@@ -32,6 +32,7 @@ export 'src/dataflow/google_dataflow_flex_template_job.dart'
     show
         DataflowFlexTemplateJobAutoscalingAlgorithm,
         DataflowFlexTemplateJobIpConfiguration,
+        DataflowFlexTemplateJobOnDelete,
         GoogleDataflowFlexTemplateJob;
 export 'src/dataflow/google_dataflow_job.dart'
     show DataflowJobIpConfiguration, DataflowJobOnDelete, GoogleDataflowJob;

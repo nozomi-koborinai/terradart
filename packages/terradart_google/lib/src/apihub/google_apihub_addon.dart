@@ -107,25 +107,98 @@ final class ApihubAddonGatewayPluginAddonConfig {
 final class ApihubAddonGatewayPluginConfigs {
   const ApihubAddonGatewayPluginConfigs({
     required this.pluginInstance,
-    this.apigeeEdgeConfig,
-    this.apigeeOpdkConfig,
-    this.apigeeXHybridConfig,
+    required this.gateway,
   });
 
   final RefTo<GoogleApihubPluginInstance> pluginInstance;
 
-  final ApihubAddonApigeeEdgeConfig? apigeeEdgeConfig;
-
-  final ApihubAddonApigeeOpdkConfig? apigeeOpdkConfig;
-
-  final ApihubAddonApigeeXHybridConfig? apigeeXHybridConfig;
+  final ApihubAddonGateway gateway;
 
   @internal
   Map<String, Object?> encode() => {
     'plugin_instance': pluginInstance.encodeAs('id').toTfJson(),
-    'apigee_edge_config': ?apigeeEdgeConfig?.encode(),
-    'apigee_opdk_config': ?apigeeOpdkConfig?.encode(),
-    'apigee_x_hybrid_config': ?apigeeXHybridConfig?.encode(),
+    ...gateway.encode(),
+  };
+}
+
+/// Exactly one of `apigee_edge_config`, `apigee_opdk_config`, `apigee_x_hybrid_config` on the `config.gateway_plugin_addon_config.gateway_plugin_configs` block of `google_apihub_addon`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.apigeeEdgeConfig(...)`.
+sealed class ApihubAddonGateway {
+  const ApihubAddonGateway();
+
+  /// Sets `apigee_edge_config`.
+  const factory ApihubAddonGateway.apigeeEdgeConfig(
+    ApihubAddonApigeeEdgeConfig apigeeEdgeConfig,
+  ) = ApihubAddonGatewayApigeeEdgeConfig;
+
+  /// Sets `apigee_opdk_config`.
+  const factory ApihubAddonGateway.apigeeOpdkConfig(
+    ApihubAddonApigeeOpdkConfig apigeeOpdkConfig,
+  ) = ApihubAddonGatewayApigeeOpdkConfig;
+
+  /// Sets `apigee_x_hybrid_config`.
+  const factory ApihubAddonGateway.apigeeXHybridConfig(
+    ApihubAddonApigeeXHybridConfig apigeeXHybridConfig,
+  ) = ApihubAddonGatewayApigeeXHybridConfig;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ApihubAddonGateway.apigeeEdgeConfig] choice: sets `apigee_edge_config`.
+final class ApihubAddonGatewayApigeeEdgeConfig extends ApihubAddonGateway {
+  const ApihubAddonGatewayApigeeEdgeConfig(this.apigeeEdgeConfig);
+
+  final ApihubAddonApigeeEdgeConfig apigeeEdgeConfig;
+
+  @internal
+  @override
+  String get blockKey => 'apigee_edge_config';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'apigee_edge_config': apigeeEdgeConfig.encode(),
+  };
+}
+
+/// The [ApihubAddonGateway.apigeeOpdkConfig] choice: sets `apigee_opdk_config`.
+final class ApihubAddonGatewayApigeeOpdkConfig extends ApihubAddonGateway {
+  const ApihubAddonGatewayApigeeOpdkConfig(this.apigeeOpdkConfig);
+
+  final ApihubAddonApigeeOpdkConfig apigeeOpdkConfig;
+
+  @internal
+  @override
+  String get blockKey => 'apigee_opdk_config';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'apigee_opdk_config': apigeeOpdkConfig.encode(),
+  };
+}
+
+/// The [ApihubAddonGateway.apigeeXHybridConfig] choice: sets `apigee_x_hybrid_config`.
+final class ApihubAddonGatewayApigeeXHybridConfig extends ApihubAddonGateway {
+  const ApihubAddonGatewayApigeeXHybridConfig(this.apigeeXHybridConfig);
+
+  final ApihubAddonApigeeXHybridConfig apigeeXHybridConfig;
+
+  @internal
+  @override
+  String get blockKey => 'apigee_x_hybrid_config';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'apigee_x_hybrid_config': apigeeXHybridConfig.encode(),
   };
 }
 
@@ -192,13 +265,17 @@ final class ApihubAddonApigeeXHybridConfig {
 /// Factory wrapper for `google_apihub_addon`.
 ///
 /// Addons are used to configure value-added services inside the API Hub.
+///
+/// An addon exists from the start: this resource configures it, and
+/// destroying the resource only removes it from the Terraform state. The
+/// configuration can change only while the addon is `ACTIVE`.
 final class GoogleApihubAddon extends Resource {
   GoogleApihubAddon(
     super.localName, {
     required TfArg<String> addonId,
     required TfArg<String> location,
-    TfArg<String>? project,
     required ApihubAddonConfig config,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -208,8 +285,8 @@ final class GoogleApihubAddon extends Resource {
          argMap: {
            'addon_id': addonId,
            'location': location,
-           'project': ?project,
            'config': TfArg.literal(config.encode()),
+           'project': ?project,
          },
        );
 

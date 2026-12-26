@@ -58,9 +58,9 @@ final class GoogleCloudIdentityPolicy extends Resource {
   GoogleCloudIdentityPolicy(
     super.localName, {
     required TfArg<String> customer,
-    TfArg<String>? deletionPolicy,
     required CloudIdentityPolicyQuery policyQuery,
     required CloudIdentityPolicySetting setting,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -69,9 +69,9 @@ final class GoogleCloudIdentityPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'customer': customer,
-           'deletion_policy': ?deletionPolicy,
            'policy_query': TfArg.literal(policyQuery.encode()),
            'setting': TfArg.literal(setting.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 
