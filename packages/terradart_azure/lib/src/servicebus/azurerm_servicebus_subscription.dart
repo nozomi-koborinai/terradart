@@ -22,14 +22,14 @@ extension type const ServicebusSubscriptionStatus._(TfArg<String> _)
   static const disabled = ServicebusSubscriptionStatus._(
     TfArgLiteral('Disabled'),
   );
-  static const receivedisabled = ServicebusSubscriptionStatus._(
+  static const receiveDisabled = ServicebusSubscriptionStatus._(
     TfArgLiteral('ReceiveDisabled'),
   );
 
   static const List<ServicebusSubscriptionStatus> values = [
     active,
     disabled,
-    receivedisabled,
+    receiveDisabled,
   ];
 }
 

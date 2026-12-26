@@ -38,7 +38,7 @@ extension type const SesEventDestinationMatchingTypes._(TfArg<String> _)
   static const click = SesEventDestinationMatchingTypes._(
     TfArgLiteral('click'),
   );
-  static const renderingfailure = SesEventDestinationMatchingTypes._(
+  static const renderingFailure = SesEventDestinationMatchingTypes._(
     TfArgLiteral('renderingFailure'),
   );
 
@@ -50,7 +50,7 @@ extension type const SesEventDestinationMatchingTypes._(TfArg<String> _)
     delivery,
     open,
     click,
-    renderingfailure,
+    renderingFailure,
   ];
 }
 
@@ -199,20 +199,20 @@ extension type const SesEventDestinationValueSource._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SesEventDestinationValueSource.arg(TfArg<String> arg) : this._(arg);
 
-  static const messagetag = SesEventDestinationValueSource._(
+  static const messageTag = SesEventDestinationValueSource._(
     TfArgLiteral('messageTag'),
   );
-  static const emailheader = SesEventDestinationValueSource._(
+  static const emailHeader = SesEventDestinationValueSource._(
     TfArgLiteral('emailHeader'),
   );
-  static const linktag = SesEventDestinationValueSource._(
+  static const linkTag = SesEventDestinationValueSource._(
     TfArgLiteral('linkTag'),
   );
 
   static const List<SesEventDestinationValueSource> values = [
-    messagetag,
-    emailheader,
-    linktag,
+    messageTag,
+    emailHeader,
+    linkTag,
   ];
 }
 

@@ -35,17 +35,17 @@ extension type const KeyVaultKeyOpts._(TfArg<String> _)
   static const decrypt = KeyVaultKeyOpts._(TfArgLiteral('decrypt'));
   static const encrypt = KeyVaultKeyOpts._(TfArgLiteral('encrypt'));
   static const sign = KeyVaultKeyOpts._(TfArgLiteral('sign'));
-  static const unwrapkey = KeyVaultKeyOpts._(TfArgLiteral('unwrapKey'));
+  static const unwrapKey = KeyVaultKeyOpts._(TfArgLiteral('unwrapKey'));
   static const verify = KeyVaultKeyOpts._(TfArgLiteral('verify'));
-  static const wrapkey = KeyVaultKeyOpts._(TfArgLiteral('wrapKey'));
+  static const wrapKey = KeyVaultKeyOpts._(TfArgLiteral('wrapKey'));
 
   static const List<KeyVaultKeyOpts> values = [
     decrypt,
     encrypt,
     sign,
-    unwrapkey,
+    unwrapKey,
     verify,
-    wrapkey,
+    wrapKey,
   ];
 }
 

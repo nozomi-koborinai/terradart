@@ -4,3 +4,12 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - name
+  - type
+  - domain
+  - allowed_origins
+  - enabled
+  - identify_users
+  - project_id

@@ -21,20 +21,20 @@ extension type const CognitiveAccountConnectionCustomKeysCategory._(
   const CognitiveAccountConnectionCustomKeysCategory.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customkeys = CognitiveAccountConnectionCustomKeysCategory._(
+  static const customKeys = CognitiveAccountConnectionCustomKeysCategory._(
     TfArgLiteral('CustomKeys'),
   );
-  static const remotea2a = CognitiveAccountConnectionCustomKeysCategory._(
+  static const remoteA2a = CognitiveAccountConnectionCustomKeysCategory._(
     TfArgLiteral('RemoteA2A'),
   );
-  static const remotetool = CognitiveAccountConnectionCustomKeysCategory._(
+  static const remoteTool = CognitiveAccountConnectionCustomKeysCategory._(
     TfArgLiteral('RemoteTool'),
   );
 
   static const List<CognitiveAccountConnectionCustomKeysCategory> values = [
-    customkeys,
-    remotea2a,
-    remotetool,
+    customKeys,
+    remoteA2a,
+    remoteTool,
   ];
 }
 

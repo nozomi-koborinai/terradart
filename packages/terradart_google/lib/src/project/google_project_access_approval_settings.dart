@@ -55,7 +55,7 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
       ProjectAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Anthos Identity Service'),
       );
-  static const alloydbForPostgresql =
+  static const alloyDbForPostgreSql =
       ProjectAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('AlloyDB for PostgreSQL'),
       );
@@ -78,7 +78,7 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
   static const accessTransparency = ProjectAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('Access Transparency'),
   );
-  static const bigquery = ProjectAccessApprovalSettingsCloudProduct._(
+  static const bigQuery = ProjectAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('BigQuery'),
   );
   static const certificateAuthorityService =
@@ -141,7 +141,7 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
       ProjectAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Cloud Memorystore for Redis'),
       );
-  static const cloudnetControl = ProjectAccessApprovalSettingsCloudProduct._(
+  static const cloudNetControl = ProjectAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('CloudNet Control'),
   );
   static const cloudRiptide = ProjectAccessApprovalSettingsCloudProduct._(
@@ -239,7 +239,7 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
   static const cloudInterconnect = ProjectAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('Cloud Interconnect'),
   );
-  static const cloudNetappVolumes = ProjectAccessApprovalSettingsCloudProduct._(
+  static const cloudNetAppVolumes = ProjectAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('Cloud NetApp Volumes'),
   );
   static const cloudStorage = ProjectAccessApprovalSettingsCloudProduct._(
@@ -495,14 +495,14 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
     ga,
     accessContextManager,
     anthosIdentityService,
-    alloydbForPostgresql,
+    alloyDbForPostgreSql,
     apigee,
     applicationIntegration,
     appHub,
     artifactRegistry,
     anthosServiceMesh,
     accessTransparency,
-    bigquery,
+    bigQuery,
     certificateAuthorityService,
     cloudBigtable,
     ccaiAssistAndKnowledge,
@@ -521,7 +521,7 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
     cloudDns,
     cloudLatency,
     cloudMemorystoreForRedis,
-    cloudnetControl,
+    cloudNetControl,
     cloudRiptide,
     cloudTasks,
     cloudTrace,
@@ -552,7 +552,7 @@ extension type const ProjectAccessApprovalSettingsCloudProduct._(
     cloudFunctions2ndGen,
     cloudFilestore,
     cloudInterconnect,
-    cloudNetappVolumes,
+    cloudNetAppVolumes,
     cloudStorage,
     generativeAiAppBuilder,
     googleKubernetesEngine,

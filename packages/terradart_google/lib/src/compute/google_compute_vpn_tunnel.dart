@@ -12,7 +12,10 @@ import '../compute/google_compute_vpn_gateway.dart'
     show GoogleComputeVpnGateway;
 
 /// Sensitive field paths for `google_compute_vpn_tunnel`.
-const Set<String> _googleComputeVpnTunnelSensitive = <String>{'shared_secret'};
+const Set<String> _googleComputeVpnTunnelSensitive = <String>{
+  'shared_secret',
+  'shared_secret_wo',
+};
 
 /// Exactly one of `shared_secret`, `shared_secret_wo` on `google_compute_vpn_tunnel`: the provider rejects
 /// none and more than one, so each variant sets one of them.
@@ -28,7 +31,7 @@ sealed class ComputeVpnTunnelSharedSecret {
 
   /// Sets `shared_secret_wo`.
   const factory ComputeVpnTunnelSharedSecret.sharedSecretWo(
-    TfArg<String> sharedSecretWo,
+    Sensitive<String> sharedSecretWo,
   ) = ComputeVpnTunnelSharedSecretWo;
 
   /// The Terraform argument this choice sets.
@@ -69,7 +72,7 @@ final class ComputeVpnTunnelSharedSecretWo
     extends ComputeVpnTunnelSharedSecret {
   const ComputeVpnTunnelSharedSecretWo(this.sharedSecretWo);
 
-  final TfArg<String> sharedSecretWo;
+  final Sensitive<String> sharedSecretWo;
 
   @internal
   @override

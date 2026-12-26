@@ -445,9 +445,9 @@ extension type const VirtualMachinePass._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualMachinePass.arg(TfArg<String> arg) : this._(arg);
 
-  static const oobesystem = VirtualMachinePass._(TfArgLiteral('oobeSystem'));
+  static const oobeSystem = VirtualMachinePass._(TfArgLiteral('oobeSystem'));
 
-  static const List<VirtualMachinePass> values = [oobesystem];
+  static const List<VirtualMachinePass> values = [oobeSystem];
 }
 
 /// `setting_name` — derived from the provider schema description.
@@ -459,16 +459,16 @@ extension type const VirtualMachineSettingName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualMachineSettingName.arg(TfArg<String> arg) : this._(arg);
 
-  static const autologon = VirtualMachineSettingName._(
+  static const autoLogon = VirtualMachineSettingName._(
     TfArgLiteral('AutoLogon'),
   );
-  static const firstlogoncommands = VirtualMachineSettingName._(
+  static const firstLogonCommands = VirtualMachineSettingName._(
     TfArgLiteral('FirstLogonCommands'),
   );
 
   static const List<VirtualMachineSettingName> values = [
-    autologon,
-    firstlogoncommands,
+    autoLogon,
+    firstLogonCommands,
   ];
 }
 
@@ -593,18 +593,18 @@ extension type const VirtualMachineStorageDataDiskManagedDiskType._(
   static const standardLrs = VirtualMachineStorageDataDiskManagedDiskType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = VirtualMachineStorageDataDiskManagedDiskType._(
+  static const standardSsdLrs = VirtualMachineStorageDataDiskManagedDiskType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const ultrassdLrs = VirtualMachineStorageDataDiskManagedDiskType._(
+  static const ultraSsdLrs = VirtualMachineStorageDataDiskManagedDiskType._(
     TfArgLiteral('UltraSSD_LRS'),
   );
 
   static const List<VirtualMachineStorageDataDiskManagedDiskType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -710,14 +710,14 @@ extension type const VirtualMachineStorageOsDiskManagedDiskType._(
   static const standardLrs = VirtualMachineStorageOsDiskManagedDiskType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = VirtualMachineStorageOsDiskManagedDiskType._(
+  static const standardSsdLrs = VirtualMachineStorageOsDiskManagedDiskType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
 
   static const List<VirtualMachineStorageOsDiskManagedDiskType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
+    standardSsdLrs,
   ];
 }
 

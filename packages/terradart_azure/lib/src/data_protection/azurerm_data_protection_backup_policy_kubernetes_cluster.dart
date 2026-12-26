@@ -62,17 +62,17 @@ extension type const DataProtectionBackupPolicyKubernetesClusterDataStoreType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const operationalstore =
+  static const operationalStore =
       DataProtectionBackupPolicyKubernetesClusterDataStoreType._(
         TfArgLiteral('OperationalStore'),
       );
-  static const vaultstore =
+  static const vaultStore =
       DataProtectionBackupPolicyKubernetesClusterDataStoreType._(
         TfArgLiteral('VaultStore'),
       );
 
   static const List<DataProtectionBackupPolicyKubernetesClusterDataStoreType>
-  values = [operationalstore, vaultstore];
+  values = [operationalStore, vaultStore];
 }
 
 /// Typed helper for the `retention_rule` block of
@@ -152,29 +152,29 @@ extension type const DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allbackup =
+  static const allBackup =
       DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria._(
         TfArgLiteral('AllBackup'),
       );
-  static const firstofday =
+  static const firstOfDay =
       DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria._(
         TfArgLiteral('FirstOfDay'),
       );
-  static const firstofmonth =
+  static const firstOfMonth =
       DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria._(
         TfArgLiteral('FirstOfMonth'),
       );
-  static const firstofweek =
+  static const firstOfWeek =
       DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria._(
         TfArgLiteral('FirstOfWeek'),
       );
-  static const firstofyear =
+  static const firstOfYear =
       DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria._(
         TfArgLiteral('FirstOfYear'),
       );
 
   static const List<DataProtectionBackupPolicyKubernetesClusterAbsoluteCriteria>
-  values = [allbackup, firstofday, firstofmonth, firstofweek, firstofyear];
+  values = [allBackup, firstOfDay, firstOfMonth, firstOfWeek, firstOfYear];
 }
 
 /// `weeks_of_month` — derived from the provider schema description.

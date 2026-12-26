@@ -68,16 +68,16 @@ extension type const CloudfrontContinuousDeploymentPolicyType._(TfArg<String> _)
   const CloudfrontContinuousDeploymentPolicyType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const singleweight = CloudfrontContinuousDeploymentPolicyType._(
+  static const singleWeight = CloudfrontContinuousDeploymentPolicyType._(
     TfArgLiteral('SingleWeight'),
   );
-  static const singleheader = CloudfrontContinuousDeploymentPolicyType._(
+  static const singleHeader = CloudfrontContinuousDeploymentPolicyType._(
     TfArgLiteral('SingleHeader'),
   );
 
   static const List<CloudfrontContinuousDeploymentPolicyType> values = [
-    singleweight,
-    singleheader,
+    singleWeight,
+    singleHeader,
   ];
 }
 

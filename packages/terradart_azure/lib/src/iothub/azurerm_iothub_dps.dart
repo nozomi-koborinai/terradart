@@ -19,14 +19,14 @@ extension type const IothubDpsAllocationPolicy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const IothubDpsAllocationPolicy.arg(TfArg<String> arg) : this._(arg);
 
-  static const geolatency = IothubDpsAllocationPolicy._(
+  static const geoLatency = IothubDpsAllocationPolicy._(
     TfArgLiteral('GeoLatency'),
   );
   static const hashed = IothubDpsAllocationPolicy._(TfArgLiteral('Hashed'));
   static const static = IothubDpsAllocationPolicy._(TfArgLiteral('Static'));
 
   static const List<IothubDpsAllocationPolicy> values = [
-    geolatency,
+    geoLatency,
     hashed,
     static,
   ];
@@ -69,10 +69,10 @@ extension type const IothubDpsTarget._(TfArg<String> _)
   const IothubDpsTarget.arg(TfArg<String> arg) : this._(arg);
 
   static const all = IothubDpsTarget._(TfArgLiteral('all'));
-  static const deviceapi = IothubDpsTarget._(TfArgLiteral('deviceApi'));
-  static const serviceapi = IothubDpsTarget._(TfArgLiteral('serviceApi'));
+  static const deviceApi = IothubDpsTarget._(TfArgLiteral('deviceApi'));
+  static const serviceApi = IothubDpsTarget._(TfArgLiteral('serviceApi'));
 
-  static const List<IothubDpsTarget> values = [all, deviceapi, serviceapi];
+  static const List<IothubDpsTarget> values = [all, deviceApi, serviceApi];
 }
 
 /// Typed helper for the `linked_hub` block of

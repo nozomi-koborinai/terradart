@@ -14,6 +14,7 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 /// Sensitive field paths for `azurerm_mysql_flexible_server`.
 const Set<String> _azurermMysqlFlexibleServerSensitive = <String>{
   'administrator_password',
+  'administrator_password_wo',
 };
 
 /// Mysql Flexible Server Create enum for `create_mode`.
@@ -28,10 +29,10 @@ extension type const MysqlFlexibleServerCreateMode._(TfArg<String> _)
   static const defaultCase = MysqlFlexibleServerCreateMode._(
     TfArgLiteral('Default'),
   );
-  static const georestore = MysqlFlexibleServerCreateMode._(
+  static const geoRestore = MysqlFlexibleServerCreateMode._(
     TfArgLiteral('GeoRestore'),
   );
-  static const pointintimerestore = MysqlFlexibleServerCreateMode._(
+  static const pointInTimeRestore = MysqlFlexibleServerCreateMode._(
     TfArgLiteral('PointInTimeRestore'),
   );
   static const replica = MysqlFlexibleServerCreateMode._(
@@ -40,8 +41,8 @@ extension type const MysqlFlexibleServerCreateMode._(TfArg<String> _)
 
   static const List<MysqlFlexibleServerCreateMode> values = [
     defaultCase,
-    georestore,
-    pointintimerestore,
+    geoRestore,
+    pointInTimeRestore,
     replica,
   ];
 }
@@ -116,7 +117,7 @@ sealed class MysqlFlexibleServerAdministratorPassword {
 
   /// Sets `administrator_password_wo`.
   const factory MysqlFlexibleServerAdministratorPassword.administratorPasswordWo(
-    TfArg<String> administratorPasswordWo,
+    Sensitive<String> administratorPasswordWo,
   ) = MysqlFlexibleServerAdministratorPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -165,7 +166,7 @@ final class MysqlFlexibleServerAdministratorPasswordWo
     this.administratorPasswordWo,
   );
 
-  final TfArg<String> administratorPasswordWo;
+  final Sensitive<String> administratorPasswordWo;
 
   @internal
   @override
@@ -246,12 +247,12 @@ extension type const MysqlFlexibleServerMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MysqlFlexibleServerMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const zoneredundant = MysqlFlexibleServerMode._(
+  static const zoneRedundant = MysqlFlexibleServerMode._(
     TfArgLiteral('ZoneRedundant'),
   );
-  static const samezone = MysqlFlexibleServerMode._(TfArgLiteral('SameZone'));
+  static const sameZone = MysqlFlexibleServerMode._(TfArgLiteral('SameZone'));
 
-  static const List<MysqlFlexibleServerMode> values = [zoneredundant, samezone];
+  static const List<MysqlFlexibleServerMode> values = [zoneRedundant, sameZone];
 }
 
 /// Typed helper for the `identity` block of

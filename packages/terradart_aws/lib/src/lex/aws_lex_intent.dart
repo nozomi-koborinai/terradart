@@ -261,10 +261,10 @@ extension type const LexIntentType._(TfArg<String> _) implements TfArg<String> {
     : this._(TfArg.expression(template));
   const LexIntentType.arg(TfArg<String> arg) : this._(arg);
 
-  static const returnintent = LexIntentType._(TfArgLiteral('ReturnIntent'));
-  static const codehook = LexIntentType._(TfArgLiteral('CodeHook'));
+  static const returnIntent = LexIntentType._(TfArgLiteral('ReturnIntent'));
+  static const codeHook = LexIntentType._(TfArgLiteral('CodeHook'));
 
-  static const List<LexIntentType> values = [returnintent, codehook];
+  static const List<LexIntentType> values = [returnIntent, codeHook];
 }
 
 /// Typed helper for the `fulfillment_activity.code_hook` block of

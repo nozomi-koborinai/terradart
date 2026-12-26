@@ -86,9 +86,9 @@ final class AppwriteOrganizationMembership extends Resource {
   AppwriteOrganizationMembership(
     super.localName, {
     required OrganizationMembershipMember member,
+    required TfArg<List<String>> roles,
     TfArg<String>? name,
     TfArg<String>? organizationId,
-    required TfArg<List<String>> roles,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -97,9 +97,9 @@ final class AppwriteOrganizationMembership extends Resource {
          terraformType: tfType,
          argMap: {
            ...member.argMap,
+           'roles': roles,
            'name': ?name,
            'organization_id': ?organizationId,
-           'roles': roles,
          },
        );
 

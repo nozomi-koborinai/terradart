@@ -72,7 +72,7 @@ extension type const SpringCloudServiceSkuTier._(TfArg<String> _)
     TfArgLiteral('Enterprise'),
   );
   static const standard = SpringCloudServiceSkuTier._(TfArgLiteral('Standard'));
-  static const standardgen2 = SpringCloudServiceSkuTier._(
+  static const standardGen2 = SpringCloudServiceSkuTier._(
     TfArgLiteral('StandardGen2'),
   );
 
@@ -80,7 +80,7 @@ extension type const SpringCloudServiceSkuTier._(TfArg<String> _)
     basic,
     enterprise,
     standard,
-    standardgen2,
+    standardGen2,
   ];
 }
 
@@ -364,16 +364,16 @@ extension type const SpringCloudServiceOutboundType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpringCloudServiceOutboundType.arg(TfArg<String> arg) : this._(arg);
 
-  static const loadbalancer = SpringCloudServiceOutboundType._(
+  static const loadBalancer = SpringCloudServiceOutboundType._(
     TfArgLiteral('loadBalancer'),
   );
-  static const userdefinedrouting = SpringCloudServiceOutboundType._(
+  static const userDefinedRouting = SpringCloudServiceOutboundType._(
     TfArgLiteral('userDefinedRouting'),
   );
 
   static const List<SpringCloudServiceOutboundType> values = [
-    loadbalancer,
-    userdefinedrouting,
+    loadBalancer,
+    userDefinedRouting,
   ];
 }
 

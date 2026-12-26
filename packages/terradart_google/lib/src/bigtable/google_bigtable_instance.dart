@@ -109,16 +109,16 @@ extension type const BigtableInstanceNodeScalingFactor._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BigtableInstanceNodeScalingFactor.arg(TfArg<String> arg) : this._(arg);
 
-  static const nodescalingfactor1x = BigtableInstanceNodeScalingFactor._(
+  static const nodeScalingFactor1x = BigtableInstanceNodeScalingFactor._(
     TfArgLiteral('NodeScalingFactor1X'),
   );
-  static const nodescalingfactor2x = BigtableInstanceNodeScalingFactor._(
+  static const nodeScalingFactor2x = BigtableInstanceNodeScalingFactor._(
     TfArgLiteral('NodeScalingFactor2X'),
   );
 
   static const List<BigtableInstanceNodeScalingFactor> values = [
-    nodescalingfactor1x,
-    nodescalingfactor2x,
+    nodeScalingFactor1x,
+    nodeScalingFactor2x,
   ];
 }
 

@@ -16,41 +16,41 @@ extension type const CloudwatchMetricAlarmComparisonOperator._(TfArg<String> _)
   const CloudwatchMetricAlarmComparisonOperator.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const greaterthanorequaltothreshold =
+  static const greaterThanOrEqualToThreshold =
       CloudwatchMetricAlarmComparisonOperator._(
         TfArgLiteral('GreaterThanOrEqualToThreshold'),
       );
-  static const greaterthanthreshold = CloudwatchMetricAlarmComparisonOperator._(
+  static const greaterThanThreshold = CloudwatchMetricAlarmComparisonOperator._(
     TfArgLiteral('GreaterThanThreshold'),
   );
-  static const lessthanthreshold = CloudwatchMetricAlarmComparisonOperator._(
+  static const lessThanThreshold = CloudwatchMetricAlarmComparisonOperator._(
     TfArgLiteral('LessThanThreshold'),
   );
-  static const lessthanorequaltothreshold =
+  static const lessThanOrEqualToThreshold =
       CloudwatchMetricAlarmComparisonOperator._(
         TfArgLiteral('LessThanOrEqualToThreshold'),
       );
-  static const lessthanlowerorgreaterthanupperthreshold =
+  static const lessThanLowerOrGreaterThanUpperThreshold =
       CloudwatchMetricAlarmComparisonOperator._(
         TfArgLiteral('LessThanLowerOrGreaterThanUpperThreshold'),
       );
-  static const lessthanlowerthreshold =
+  static const lessThanLowerThreshold =
       CloudwatchMetricAlarmComparisonOperator._(
         TfArgLiteral('LessThanLowerThreshold'),
       );
-  static const greaterthanupperthreshold =
+  static const greaterThanUpperThreshold =
       CloudwatchMetricAlarmComparisonOperator._(
         TfArgLiteral('GreaterThanUpperThreshold'),
       );
 
   static const List<CloudwatchMetricAlarmComparisonOperator> values = [
-    greaterthanorequaltothreshold,
-    greaterthanthreshold,
-    lessthanthreshold,
-    lessthanorequaltothreshold,
-    lessthanlowerorgreaterthanupperthreshold,
-    lessthanlowerthreshold,
-    greaterthanupperthreshold,
+    greaterThanOrEqualToThreshold,
+    greaterThanThreshold,
+    lessThanThreshold,
+    lessThanOrEqualToThreshold,
+    lessThanLowerOrGreaterThanUpperThreshold,
+    lessThanLowerThreshold,
+    greaterThanUpperThreshold,
   ];
 }
 
@@ -90,7 +90,7 @@ extension type const CloudwatchMetricAlarmStatistic._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudwatchMetricAlarmStatistic.arg(TfArg<String> arg) : this._(arg);
 
-  static const samplecount = CloudwatchMetricAlarmStatistic._(
+  static const sampleCount = CloudwatchMetricAlarmStatistic._(
     TfArgLiteral('SampleCount'),
   );
   static const average = CloudwatchMetricAlarmStatistic._(
@@ -105,7 +105,7 @@ extension type const CloudwatchMetricAlarmStatistic._(TfArg<String> _)
   );
 
   static const List<CloudwatchMetricAlarmStatistic> values = [
-    samplecount,
+    sampleCount,
     average,
     sum,
     minimum,
@@ -132,7 +132,7 @@ extension type const CloudwatchMetricAlarmTreatMissingData._(TfArg<String> _)
   static const missing = CloudwatchMetricAlarmTreatMissingData._(
     TfArgLiteral('missing'),
   );
-  static const notbreaching = CloudwatchMetricAlarmTreatMissingData._(
+  static const notBreaching = CloudwatchMetricAlarmTreatMissingData._(
     TfArgLiteral('notBreaching'),
   );
 
@@ -140,7 +140,7 @@ extension type const CloudwatchMetricAlarmTreatMissingData._(TfArg<String> _)
     breaching,
     ignore,
     missing,
-    notbreaching,
+    notBreaching,
   ];
 }
 
@@ -647,7 +647,7 @@ extension type const CloudwatchMetricAlarmStat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudwatchMetricAlarmStat.arg(TfArg<String> arg) : this._(arg);
 
-  static const samplecount = CloudwatchMetricAlarmStat._(
+  static const sampleCount = CloudwatchMetricAlarmStat._(
     TfArgLiteral('SampleCount'),
   );
   static const average = CloudwatchMetricAlarmStat._(TfArgLiteral('Average'));
@@ -656,7 +656,7 @@ extension type const CloudwatchMetricAlarmStat._(TfArg<String> _)
   static const maximum = CloudwatchMetricAlarmStat._(TfArgLiteral('Maximum'));
 
   static const List<CloudwatchMetricAlarmStat> values = [
-    samplecount,
+    sampleCount,
     average,
     sum,
     minimum,

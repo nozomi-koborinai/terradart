@@ -69,7 +69,7 @@ extension type const LogicAppActionHttpActionResult._(TfArg<String> _)
   static const skipped = LogicAppActionHttpActionResult._(
     TfArgLiteral('Skipped'),
   );
-  static const timedout = LogicAppActionHttpActionResult._(
+  static const timedOut = LogicAppActionHttpActionResult._(
     TfArgLiteral('TimedOut'),
   );
 
@@ -77,7 +77,7 @@ extension type const LogicAppActionHttpActionResult._(TfArg<String> _)
     succeeded,
     failed,
     skipped,
-    timedout,
+    timedOut,
   ];
 }
 

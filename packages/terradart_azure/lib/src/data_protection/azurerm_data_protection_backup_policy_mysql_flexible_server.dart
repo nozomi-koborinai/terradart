@@ -63,13 +63,13 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType.
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const vaultstore =
+  static const vaultStore =
       DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType._(
         TfArgLiteral('VaultStore'),
       );
 
   static const List<DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType>
-  values = [vaultstore];
+  values = [vaultStore];
 }
 
 /// Typed helper for the `retention_rule` block of
@@ -151,23 +151,23 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriter
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allbackup =
+  static const allBackup =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('AllBackup'),
       );
-  static const firstofday =
+  static const firstOfDay =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfDay'),
       );
-  static const firstofmonth =
+  static const firstOfMonth =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfMonth'),
       );
-  static const firstofweek =
+  static const firstOfWeek =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfWeek'),
       );
-  static const firstofyear =
+  static const firstOfYear =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfYear'),
       );
@@ -175,7 +175,7 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriter
   static const List<
     DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria
   >
-  values = [allbackup, firstofday, firstofmonth, firstofweek, firstofyear];
+  values = [allBackup, firstOfDay, firstOfMonth, firstOfWeek, firstOfYear];
 }
 
 /// `days_of_week` — derived from the provider schema description.

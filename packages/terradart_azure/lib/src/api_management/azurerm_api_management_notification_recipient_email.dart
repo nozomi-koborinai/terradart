@@ -23,43 +23,43 @@ extension type const ApiManagementNotificationRecipientEmailNotificationType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const accountclosedpublisher =
+  static const accountClosedPublisher =
       ApiManagementNotificationRecipientEmailNotificationType._(
         TfArgLiteral('AccountClosedPublisher'),
       );
   static const bcc = ApiManagementNotificationRecipientEmailNotificationType._(
     TfArgLiteral('BCC'),
   );
-  static const newapplicationnotificationmessage =
+  static const newApplicationNotificationMessage =
       ApiManagementNotificationRecipientEmailNotificationType._(
         TfArgLiteral('NewApplicationNotificationMessage'),
       );
-  static const newissuepublishernotificationmessage =
+  static const newIssuePublisherNotificationMessage =
       ApiManagementNotificationRecipientEmailNotificationType._(
         TfArgLiteral('NewIssuePublisherNotificationMessage'),
       );
-  static const purchasepublishernotificationmessage =
+  static const purchasePublisherNotificationMessage =
       ApiManagementNotificationRecipientEmailNotificationType._(
         TfArgLiteral('PurchasePublisherNotificationMessage'),
       );
-  static const quotalimitapproachingpublishernotificationmessage =
+  static const quotaLimitApproachingPublisherNotificationMessage =
       ApiManagementNotificationRecipientEmailNotificationType._(
         TfArgLiteral('QuotaLimitApproachingPublisherNotificationMessage'),
       );
-  static const requestpublishernotificationmessage =
+  static const requestPublisherNotificationMessage =
       ApiManagementNotificationRecipientEmailNotificationType._(
         TfArgLiteral('RequestPublisherNotificationMessage'),
       );
 
   static const List<ApiManagementNotificationRecipientEmailNotificationType>
   values = [
-    accountclosedpublisher,
+    accountClosedPublisher,
     bcc,
-    newapplicationnotificationmessage,
-    newissuepublishernotificationmessage,
-    purchasepublishernotificationmessage,
-    quotalimitapproachingpublishernotificationmessage,
-    requestpublishernotificationmessage,
+    newApplicationNotificationMessage,
+    newIssuePublisherNotificationMessage,
+    purchasePublisherNotificationMessage,
+    quotaLimitApproachingPublisherNotificationMessage,
+    requestPublisherNotificationMessage,
   ];
 }
 

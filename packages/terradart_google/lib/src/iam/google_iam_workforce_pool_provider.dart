@@ -8,8 +8,11 @@ import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
 /// Sensitive field paths for `google_iam_workforce_pool_provider`.
 const Set<String> _googleIamWorkforcePoolProviderSensitive = <String>{
   'extended_attributes_oauth2_client.client_secret.value.plain_text',
+  'extended_attributes_oauth2_client.client_secret.value.plain_text_wo',
   'extra_attributes_oauth2_client.client_secret.value.plain_text',
+  'extra_attributes_oauth2_client.client_secret.value.plain_text_wo',
   'oidc.client_secret.value.plain_text',
+  'oidc.client_secret.value.plain_text_wo',
 };
 
 /// `scim_usage` — whether authorization checks use SCIM-managed groups
@@ -297,7 +300,7 @@ sealed class IamWorkforcePoolProviderPlainText {
 
   /// Sets `plain_text_wo`.
   const factory IamWorkforcePoolProviderPlainText.plainTextWo(
-    TfArg<String> plainTextWo,
+    Sensitive<String> plainTextWo,
   ) = IamWorkforcePoolProviderPlainTextWo;
 
   /// The Terraform argument this choice sets.
@@ -329,7 +332,7 @@ final class IamWorkforcePoolProviderPlainTextWo
     extends IamWorkforcePoolProviderPlainText {
   const IamWorkforcePoolProviderPlainTextWo(this.plainTextWo);
 
-  final TfArg<String> plainTextWo;
+  final Sensitive<String> plainTextWo;
 
   @internal
   @override

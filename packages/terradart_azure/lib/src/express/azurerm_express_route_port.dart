@@ -20,16 +20,16 @@ extension type const ExpressRoutePortBillingType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ExpressRoutePortBillingType.arg(TfArg<String> arg) : this._(arg);
 
-  static const metereddata = ExpressRoutePortBillingType._(
+  static const meteredData = ExpressRoutePortBillingType._(
     TfArgLiteral('MeteredData'),
   );
-  static const unlimiteddata = ExpressRoutePortBillingType._(
+  static const unlimitedData = ExpressRoutePortBillingType._(
     TfArgLiteral('UnlimitedData'),
   );
 
   static const List<ExpressRoutePortBillingType> values = [
-    metereddata,
-    unlimiteddata,
+    meteredData,
+    unlimitedData,
   ];
 }
 
@@ -43,9 +43,9 @@ extension type const ExpressRoutePortEncapsulation._(TfArg<String> _)
   const ExpressRoutePortEncapsulation.arg(TfArg<String> arg) : this._(arg);
 
   static const dot1q = ExpressRoutePortEncapsulation._(TfArgLiteral('Dot1Q'));
-  static const qinq = ExpressRoutePortEncapsulation._(TfArgLiteral('QinQ'));
+  static const qinQ = ExpressRoutePortEncapsulation._(TfArgLiteral('QinQ'));
 
-  static const List<ExpressRoutePortEncapsulation> values = [dot1q, qinq];
+  static const List<ExpressRoutePortEncapsulation> values = [dot1q, qinQ];
 }
 
 /// Typed helper for the `identity` block of

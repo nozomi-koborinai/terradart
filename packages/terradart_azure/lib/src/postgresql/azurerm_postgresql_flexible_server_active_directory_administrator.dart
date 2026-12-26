@@ -30,7 +30,7 @@ extension type const PostgresqlFlexibleServerActiveDirectoryAdministratorPrincip
       PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType._(
         TfArgLiteral('Group'),
       );
-  static const serviceprincipal =
+  static const servicePrincipal =
       PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType._(
         TfArgLiteral('ServicePrincipal'),
       );
@@ -42,7 +42,7 @@ extension type const PostgresqlFlexibleServerActiveDirectoryAdministratorPrincip
   static const List<
     PostgresqlFlexibleServerActiveDirectoryAdministratorPrincipalType
   >
-  values = [group, serviceprincipal, user];
+  values = [group, servicePrincipal, user];
 }
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_active_directory_administrator`.

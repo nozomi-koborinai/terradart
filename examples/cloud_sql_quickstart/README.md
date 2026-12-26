@@ -34,7 +34,7 @@ examples/cloud_sql_quickstart/
 ```bash
 dart pub get
 export GCP_PROJECT_ID=your-project-id
-export DB_PASSWORD=$(openssl rand -base64 24)
+export TF_VAR_db_password=$(openssl rand -base64 24)
 terradart plan
 terradart apply
 ```
@@ -50,8 +50,9 @@ terradart apply
    zonal (single-zone) availability, 20 GB SSD, **private IP only**
    (`ipv4Enabled` false).
 5. `orders` -- one logical database inside the instance.
-6. `app` -- one `BUILT_IN` user whose password is sourced from
-   `DB_PASSWORD` and masked at synth time.
+6. `app` -- one `BUILT_IN` user whose password comes from the sensitive
+   `db_password` Terraform variable (`TF_VAR_db_password`) via `password_wo`,
+   so it never enters `main.tf.json` or Terraform state.
 7. `app-alloydb` -- AlloyDB cluster on the same VPC + PSA range (Wave 33).
 8. `primary` -- AlloyDB primary instance (2 vCPU).
 9. `app` -- AlloyDB built-in user (`AlloydbUserType.alloydbBuiltIn`).

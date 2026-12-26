@@ -7,6 +7,7 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _googleAppEngineApplicationSensitive = <String>{
   'iap.oauth2_client_secret',
   'iap.oauth2_client_secret_sha256',
+  'iap.oauth2_client_secret_wo',
 };
 
 /// App Engine Application Ssl enum for `ssl_policy`.
@@ -112,7 +113,7 @@ final class AppEngineApplicationIap {
 
   final Sensitive<String>? oauth2ClientSecret;
 
-  final TfArg<String>? oauth2ClientSecretWo;
+  final Sensitive<String>? oauth2ClientSecretWo;
 
   final TfArg<String>? oauth2ClientSecretWoVersion;
 

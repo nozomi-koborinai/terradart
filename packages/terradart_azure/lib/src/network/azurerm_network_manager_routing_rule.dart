@@ -39,16 +39,16 @@ extension type const NetworkManagerRoutingRuleDestinationType._(TfArg<String> _)
   const NetworkManagerRoutingRuleDestinationType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const addressprefix = NetworkManagerRoutingRuleDestinationType._(
+  static const addressPrefix = NetworkManagerRoutingRuleDestinationType._(
     TfArgLiteral('AddressPrefix'),
   );
-  static const servicetag = NetworkManagerRoutingRuleDestinationType._(
+  static const serviceTag = NetworkManagerRoutingRuleDestinationType._(
     TfArgLiteral('ServiceTag'),
   );
 
   static const List<NetworkManagerRoutingRuleDestinationType> values = [
-    addressprefix,
-    servicetag,
+    addressPrefix,
+    serviceTag,
   ];
 }
 
@@ -82,25 +82,25 @@ extension type const NetworkManagerRoutingRuleNextHopType._(TfArg<String> _)
   static const internet = NetworkManagerRoutingRuleNextHopType._(
     TfArgLiteral('Internet'),
   );
-  static const nonexthop = NetworkManagerRoutingRuleNextHopType._(
+  static const noNextHop = NetworkManagerRoutingRuleNextHopType._(
     TfArgLiteral('NoNextHop'),
   );
-  static const virtualappliance = NetworkManagerRoutingRuleNextHopType._(
+  static const virtualAppliance = NetworkManagerRoutingRuleNextHopType._(
     TfArgLiteral('VirtualAppliance'),
   );
-  static const virtualnetworkgateway = NetworkManagerRoutingRuleNextHopType._(
+  static const virtualNetworkGateway = NetworkManagerRoutingRuleNextHopType._(
     TfArgLiteral('VirtualNetworkGateway'),
   );
-  static const vnetlocal = NetworkManagerRoutingRuleNextHopType._(
+  static const vnetLocal = NetworkManagerRoutingRuleNextHopType._(
     TfArgLiteral('VnetLocal'),
   );
 
   static const List<NetworkManagerRoutingRuleNextHopType> values = [
     internet,
-    nonexthop,
-    virtualappliance,
-    virtualnetworkgateway,
-    vnetlocal,
+    noNextHop,
+    virtualAppliance,
+    virtualNetworkGateway,
+    vnetLocal,
   ];
 }
 

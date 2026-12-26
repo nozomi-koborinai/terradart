@@ -25,14 +25,14 @@ extension type const LambdaRuntimeManagementConfigUpdateRuntimeOn._(
   static const manual = LambdaRuntimeManagementConfigUpdateRuntimeOn._(
     TfArgLiteral('Manual'),
   );
-  static const functionupdate = LambdaRuntimeManagementConfigUpdateRuntimeOn._(
+  static const functionUpdate = LambdaRuntimeManagementConfigUpdateRuntimeOn._(
     TfArgLiteral('FunctionUpdate'),
   );
 
   static const List<LambdaRuntimeManagementConfigUpdateRuntimeOn> values = [
     auto,
     manual,
-    functionupdate,
+    functionUpdate,
   ];
 }
 

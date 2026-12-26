@@ -18,12 +18,12 @@ extension type const KustoClusterPublicIpType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KustoClusterPublicIpType.arg(TfArg<String> arg) : this._(arg);
 
-  static const dualstack = KustoClusterPublicIpType._(
+  static const dualStack = KustoClusterPublicIpType._(
     TfArgLiteral('DualStack'),
   );
   static const ipv4 = KustoClusterPublicIpType._(TfArgLiteral('IPv4'));
 
-  static const List<KustoClusterPublicIpType> values = [dualstack, ipv4];
+  static const List<KustoClusterPublicIpType> values = [dualStack, ipv4];
 }
 
 /// Typed helper for the `identity` block of
@@ -71,7 +71,7 @@ extension type const KustoClusterImage._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KustoClusterImage.arg(TfArg<String> arg) : this._(arg);
 
-  static const pythoncustomimage = KustoClusterImage._(
+  static const pythonCustomImage = KustoClusterImage._(
     TfArgLiteral('PythonCustomImage'),
   );
   static const python3117 = KustoClusterImage._(TfArgLiteral('Python3_11_7'));
@@ -86,7 +86,7 @@ extension type const KustoClusterImage._(TfArg<String> _)
   static const r = KustoClusterImage._(TfArgLiteral('R'));
 
   static const List<KustoClusterImage> values = [
-    pythoncustomimage,
+    pythonCustomImage,
     python3117,
     python3117Dl,
     python3108,

@@ -33,13 +33,13 @@ extension type const StreamAnalyticsStreamInputEventhubAuthenticationMode._(
   static const msi = StreamAnalyticsStreamInputEventhubAuthenticationMode._(
     TfArgLiteral('Msi'),
   );
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsStreamInputEventhubAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
 
   static const List<StreamAnalyticsStreamInputEventhubAuthenticationMode>
-  values = [msi, connectionstring];
+  values = [msi, connectionString];
 }
 
 /// Typed helper for the `serialization` block of

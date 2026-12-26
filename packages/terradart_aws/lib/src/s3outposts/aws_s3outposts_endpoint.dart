@@ -20,13 +20,13 @@ extension type const S3outpostsEndpointAccessType._(TfArg<String> _)
   static const private = S3outpostsEndpointAccessType._(
     TfArgLiteral('Private'),
   );
-  static const customerownedip = S3outpostsEndpointAccessType._(
+  static const customerOwnedIp = S3outpostsEndpointAccessType._(
     TfArgLiteral('CustomerOwnedIp'),
   );
 
   static const List<S3outpostsEndpointAccessType> values = [
     private,
-    customerownedip,
+    customerOwnedIp,
   ];
 }
 

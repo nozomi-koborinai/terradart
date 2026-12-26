@@ -18,12 +18,12 @@ extension type const MongoClusterUserIdentityProviderType._(TfArg<String> _)
   const MongoClusterUserIdentityProviderType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftentraid = MongoClusterUserIdentityProviderType._(
+  static const microsoftEntraId = MongoClusterUserIdentityProviderType._(
     TfArgLiteral('MicrosoftEntraID'),
   );
 
   static const List<MongoClusterUserIdentityProviderType> values = [
-    microsoftentraid,
+    microsoftEntraId,
   ];
 }
 
@@ -36,13 +36,13 @@ extension type const MongoClusterUserPrincipalType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MongoClusterUserPrincipalType.arg(TfArg<String> arg) : this._(arg);
 
-  static const serviceprincipal = MongoClusterUserPrincipalType._(
+  static const servicePrincipal = MongoClusterUserPrincipalType._(
     TfArgLiteral('servicePrincipal'),
   );
   static const user = MongoClusterUserPrincipalType._(TfArgLiteral('user'));
 
   static const List<MongoClusterUserPrincipalType> values = [
-    serviceprincipal,
+    servicePrincipal,
     user,
   ];
 }

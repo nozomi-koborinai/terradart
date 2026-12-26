@@ -25,13 +25,13 @@ extension type const AnalysisServicesServerQuerypoolConnectionMode._(
   static const all = AnalysisServicesServerQuerypoolConnectionMode._(
     TfArgLiteral('All'),
   );
-  static const readonly = AnalysisServicesServerQuerypoolConnectionMode._(
+  static const readOnly = AnalysisServicesServerQuerypoolConnectionMode._(
     TfArgLiteral('ReadOnly'),
   );
 
   static const List<AnalysisServicesServerQuerypoolConnectionMode> values = [
     all,
-    readonly,
+    readOnly,
   ];
 }
 

@@ -567,12 +567,12 @@ extension type const LambdaFunctionApplyOn._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LambdaFunctionApplyOn.arg(TfArg<String> arg) : this._(arg);
 
-  static const publishedversions = LambdaFunctionApplyOn._(
+  static const publishedVersions = LambdaFunctionApplyOn._(
     TfArgLiteral('PublishedVersions'),
   );
   static const none = LambdaFunctionApplyOn._(TfArgLiteral('None'));
 
-  static const List<LambdaFunctionApplyOn> values = [publishedversions, none];
+  static const List<LambdaFunctionApplyOn> values = [publishedVersions, none];
 }
 
 /// Typed helper for the `tenancy_config` block of
@@ -626,9 +626,9 @@ extension type const LambdaFunctionMode._(TfArg<String> _)
   const LambdaFunctionMode.arg(TfArg<String> arg) : this._(arg);
 
   static const active = LambdaFunctionMode._(TfArgLiteral('Active'));
-  static const passthrough = LambdaFunctionMode._(TfArgLiteral('PassThrough'));
+  static const passThrough = LambdaFunctionMode._(TfArgLiteral('PassThrough'));
 
-  static const List<LambdaFunctionMode> values = [active, passthrough];
+  static const List<LambdaFunctionMode> values = [active, passThrough];
 }
 
 /// Typed helper for the `vpc_config` block of

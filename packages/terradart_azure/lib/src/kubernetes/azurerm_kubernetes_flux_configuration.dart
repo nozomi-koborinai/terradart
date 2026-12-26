@@ -589,14 +589,14 @@ extension type const KubernetesFluxConfigurationProvider._(TfArg<String> _)
   static const generic = KubernetesFluxConfigurationProvider._(
     TfArgLiteral('Generic'),
   );
-  static const github = KubernetesFluxConfigurationProvider._(
+  static const gitHub = KubernetesFluxConfigurationProvider._(
     TfArgLiteral('GitHub'),
   );
 
   static const List<KubernetesFluxConfigurationProvider> values = [
     azure,
     generic,
-    github,
+    gitHub,
   ];
 }
 
@@ -737,7 +737,7 @@ extension type const KubernetesFluxConfigurationKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KubernetesFluxConfigurationKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const configmap = KubernetesFluxConfigurationKind._(
+  static const configMap = KubernetesFluxConfigurationKind._(
     TfArgLiteral('ConfigMap'),
   );
   static const secret = KubernetesFluxConfigurationKind._(
@@ -745,7 +745,7 @@ extension type const KubernetesFluxConfigurationKind._(TfArg<String> _)
   );
 
   static const List<KubernetesFluxConfigurationKind> values = [
-    configmap,
+    configMap,
     secret,
   ];
 }

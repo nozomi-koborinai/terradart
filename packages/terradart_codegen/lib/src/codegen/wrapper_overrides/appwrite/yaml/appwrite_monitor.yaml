@@ -4,3 +4,42 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [type] decides which inputs apply, and the provider rejects the others:
+  ///
+  /// - `http` takes the `.url` target, [method], [headers] and [body].
+  /// - `dns` takes the `.domain` target, [record] and [resolver].
+  /// - `tcp` and `smtp` take the `.host` target and need [port]; `smtp` also
+  ///   takes [tlsMode].
+  /// - `usage` takes no target. It needs [rules] and also takes [window].
+
+atMostOneOf:
+  - "domain, host, url"
+
+sealedNames:
+  "domain, host, url": target
+
+paramOrder:
+  - name
+  - type
+  - domain
+  - host
+  - url
+  - port
+  - method
+  - headers
+  - body
+  - record
+  - resolver
+  - tls_mode
+  - window
+  - rules
+  - severity
+  - interval
+  - timeout
+  - cooldown
+  - enabled
+  - escalation_id
+  - notify
+  - project_id

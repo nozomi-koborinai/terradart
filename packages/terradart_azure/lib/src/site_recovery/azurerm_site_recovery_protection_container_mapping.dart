@@ -54,17 +54,17 @@ extension type const SiteRecoveryProtectionContainerMappingAuthenticationType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const runasaccount =
+  static const runAsAccount =
       SiteRecoveryProtectionContainerMappingAuthenticationType._(
         TfArgLiteral('RunAsAccount'),
       );
-  static const systemassignedidentity =
+  static const systemAssignedIdentity =
       SiteRecoveryProtectionContainerMappingAuthenticationType._(
         TfArgLiteral('SystemAssignedIdentity'),
       );
 
   static const List<SiteRecoveryProtectionContainerMappingAuthenticationType>
-  values = [runasaccount, systemassignedidentity];
+  values = [runAsAccount, systemAssignedIdentity];
 }
 
 /// Factory wrapper for `azurerm_site_recovery_protection_container_mapping`.

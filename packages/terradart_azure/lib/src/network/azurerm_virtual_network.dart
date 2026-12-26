@@ -154,16 +154,16 @@ extension type const VirtualNetworkEnforcement._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualNetworkEnforcement.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowunencrypted = VirtualNetworkEnforcement._(
+  static const allowUnencrypted = VirtualNetworkEnforcement._(
     TfArgLiteral('AllowUnencrypted'),
   );
-  static const dropunencrypted = VirtualNetworkEnforcement._(
+  static const dropUnencrypted = VirtualNetworkEnforcement._(
     TfArgLiteral('DropUnencrypted'),
   );
 
   static const List<VirtualNetworkEnforcement> values = [
-    allowunencrypted,
-    dropunencrypted,
+    allowUnencrypted,
+    dropUnencrypted,
   ];
 }
 

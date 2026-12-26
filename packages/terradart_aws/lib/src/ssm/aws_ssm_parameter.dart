@@ -61,13 +61,13 @@ extension type const SsmParameterType._(TfArg<String> _)
   const SsmParameterType.arg(TfArg<String> arg) : this._(arg);
 
   static const string = SsmParameterType._(TfArgLiteral('String'));
-  static const stringlist = SsmParameterType._(TfArgLiteral('StringList'));
-  static const securestring = SsmParameterType._(TfArgLiteral('SecureString'));
+  static const stringList = SsmParameterType._(TfArgLiteral('StringList'));
+  static const secureString = SsmParameterType._(TfArgLiteral('SecureString'));
 
   static const List<SsmParameterType> values = [
     string,
-    stringlist,
-    securestring,
+    stringList,
+    secureString,
   ];
 }
 

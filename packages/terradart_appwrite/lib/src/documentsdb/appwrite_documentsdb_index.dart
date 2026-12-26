@@ -19,14 +19,14 @@ const Set<String> _appwriteDocumentsdbIndexSensitive = <String>{};
 final class AppwriteDocumentsdbIndex extends Resource {
   AppwriteDocumentsdbIndex(
     super.localName, {
-    required TfArg<List<String>> attributes,
-    required RefTo<AppwriteDocumentsdbCollection> collectionId,
     required RefTo<AppwriteDocumentsdb> databaseId,
+    required RefTo<AppwriteDocumentsdbCollection> collectionId,
     required TfArg<String> key,
-    TfArg<List<num>>? lengths,
-    TfArg<List<String>>? orders,
-    RefTo<AppwriteProject>? projectId,
     required TfArg<String> type,
+    required TfArg<List<String>> attributes,
+    TfArg<List<String>>? orders,
+    TfArg<List<num>>? lengths,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,14 +34,14 @@ final class AppwriteDocumentsdbIndex extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'attributes': attributes,
-           'collection_id': collectionId.encodeAs('id'),
            'database_id': databaseId.encodeAs('id'),
+           'collection_id': collectionId.encodeAs('id'),
            'key': key,
-           'lengths': ?lengths,
-           'orders': ?orders,
-           'project_id': ?projectId?.encodeAs('id'),
            'type': type,
+           'attributes': attributes,
+           'orders': ?orders,
+           'lengths': ?lengths,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

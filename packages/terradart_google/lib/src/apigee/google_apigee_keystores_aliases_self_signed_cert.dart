@@ -22,20 +22,20 @@ extension type const ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
   const ApigeeKeystoresAliasesSelfSignedCertSigAlg.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const sha512withrsa = ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
+  static const sha512withRsa = ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
     TfArgLiteral('SHA512withRSA'),
   );
-  static const sha384withrsa = ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
+  static const sha384withRsa = ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
     TfArgLiteral('SHA384withRSA'),
   );
-  static const sha256withrsa = ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
+  static const sha256withRsa = ApigeeKeystoresAliasesSelfSignedCertSigAlg._(
     TfArgLiteral('SHA256withRSA'),
   );
 
   static const List<ApigeeKeystoresAliasesSelfSignedCertSigAlg> values = [
-    sha512withrsa,
-    sha384withrsa,
-    sha256withrsa,
+    sha512withRsa,
+    sha384withRsa,
+    sha256withRsa,
   ];
 }
 

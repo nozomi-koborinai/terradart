@@ -7,7 +7,7 @@ import '../sql/google_sql_database_instance.dart'
     show GoogleSqlDatabaseInstance;
 
 /// Sensitive field paths for `google_sql_user`.
-const Set<String> _googleSqlUserSensitive = <String>{'password'};
+const Set<String> _googleSqlUserSensitive = <String>{'password', 'password_wo'};
 
 /// `deletion_policy` — Postgres users with granted SQL roles cannot be
 /// deleted via the API; `ABANDON` drops them from Terraform state only.
@@ -124,10 +124,9 @@ final class SqlUserPasswordPolicy {
 ///     so the secret arrives at apply time and never enters
 ///     `main.tf.json`.
 ///   * `password_wo` is the write-only variant (TF 1.11+). Write-only
-///     fields never enter Terraform state, so the wrapper's
-///     `sensitiveFields` set masks only the state-stored `password` —
-///     `password_wo` does not need to appear there. Bump
-///     `passwordWoVersion` to force a rotation.
+///     fields never enter Terraform state, and still take [Sensitive] so
+///     a literal never enters `main.tf.json`. Bump `passwordWoVersion`
+///     to force a rotation.
 /// - [host]: MySQL-only — restricts which client hosts may authenticate
 ///   with these credentials. Ignored on Postgres / SQL Server.
 ///
@@ -167,7 +166,7 @@ final class GoogleSqlUser extends Resource {
     required RefTo<GoogleSqlDatabaseInstance> instance,
     SqlUserType? type,
     Sensitive<String>? password,
-    TfArg<String>? passwordWo,
+    Sensitive<String>? passwordWo,
     TfArg<num>? passwordWoVersion,
     TfArg<String>? host,
     TfArg<List<String>>? databaseRoles,

@@ -82,13 +82,15 @@ void main() {
         ),
       );
 
+      final apiKeyValue = stack.variable<String>('api_key', sensitive: true);
+
       stack.add(
         GoogleSecretManagerSecretVersion(
           'api_key_v1',
           secret: secret.ref,
-          payload: const SecretManagerSecretVersionWriteOnlyPayload(
-            secretDataWo: TfArg.literal('REPLACE_ME'),
-            secretDataWoVersion: TfArg.literal('1'),
+          payload: SecretManagerSecretVersionWriteOnlyPayload(
+            secretDataWo: apiKeyValue,
+            secretDataWoVersion: const TfArg.literal('1'),
           ),
         ),
       );

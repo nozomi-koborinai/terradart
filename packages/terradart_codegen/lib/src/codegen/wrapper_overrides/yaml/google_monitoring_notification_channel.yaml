@@ -64,7 +64,7 @@ curatedDoc: |-
   ///     replication: .auto(const SecretManagerSecretAuto()),
   ///   )).ref,
   ///   payload: SecretManagerSecretVersionWriteOnlyPayload(
-  ///     secretDataWo: .literal('xoxb-token'),
+  ///     secretDataWo: .variable('slack_bot_token'),
   ///     secretDataWoVersion: .literal('1'),
   ///   ),
   /// ));

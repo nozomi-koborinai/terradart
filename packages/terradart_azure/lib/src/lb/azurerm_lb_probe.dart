@@ -16,16 +16,16 @@ extension type const LbProbeNoHealthyBackendsBehavior._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LbProbeNoHealthyBackendsBehavior.arg(TfArg<String> arg) : this._(arg);
 
-  static const allprobeddown = LbProbeNoHealthyBackendsBehavior._(
+  static const allProbedDown = LbProbeNoHealthyBackendsBehavior._(
     TfArgLiteral('AllProbedDown'),
   );
-  static const allprobedup = LbProbeNoHealthyBackendsBehavior._(
+  static const allProbedUp = LbProbeNoHealthyBackendsBehavior._(
     TfArgLiteral('AllProbedUp'),
   );
 
   static const List<LbProbeNoHealthyBackendsBehavior> values = [
-    allprobeddown,
-    allprobedup,
+    allProbedDown,
+    allProbedUp,
   ];
 }
 

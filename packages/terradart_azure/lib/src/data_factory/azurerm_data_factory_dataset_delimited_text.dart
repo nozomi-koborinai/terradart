@@ -33,10 +33,10 @@ extension type const DataFactoryDatasetDelimitedTextCompressionCodec._(
   static const deflate = DataFactoryDatasetDelimitedTextCompressionCodec._(
     TfArgLiteral('deflate'),
   );
-  static const zipdeflate = DataFactoryDatasetDelimitedTextCompressionCodec._(
+  static const zipDeflate = DataFactoryDatasetDelimitedTextCompressionCodec._(
     TfArgLiteral('ZipDeflate'),
   );
-  static const targzip = DataFactoryDatasetDelimitedTextCompressionCodec._(
+  static const tarGzip = DataFactoryDatasetDelimitedTextCompressionCodec._(
     TfArgLiteral('TarGzip'),
   );
   static const tar = DataFactoryDatasetDelimitedTextCompressionCodec._(
@@ -54,8 +54,8 @@ extension type const DataFactoryDatasetDelimitedTextCompressionCodec._(
     bzip2,
     gzip,
     deflate,
-    zipdeflate,
-    targzip,
+    zipDeflate,
+    tarGzip,
     tar,
     snappy,
     lz4,
@@ -354,10 +354,10 @@ extension type const DataFactoryDatasetDelimitedTextType._(TfArg<String> _)
   static const date = DataFactoryDatasetDelimitedTextType._(
     TfArgLiteral('Date'),
   );
-  static const datetime = DataFactoryDatasetDelimitedTextType._(
+  static const dateTime = DataFactoryDatasetDelimitedTextType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetDelimitedTextType._(
+  static const dateTimeOffset = DataFactoryDatasetDelimitedTextType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetDelimitedTextType._(
@@ -384,7 +384,7 @@ extension type const DataFactoryDatasetDelimitedTextType._(TfArg<String> _)
   static const string = DataFactoryDatasetDelimitedTextType._(
     TfArgLiteral('String'),
   );
-  static const timespan = DataFactoryDatasetDelimitedTextType._(
+  static const timeSpan = DataFactoryDatasetDelimitedTextType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -393,8 +393,8 @@ extension type const DataFactoryDatasetDelimitedTextType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -403,7 +403,7 @@ extension type const DataFactoryDatasetDelimitedTextType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

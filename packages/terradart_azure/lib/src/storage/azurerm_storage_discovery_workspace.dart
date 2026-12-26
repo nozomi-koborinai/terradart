@@ -63,13 +63,13 @@ extension type const StorageDiscoveryWorkspaceResourceTypes._(TfArg<String> _)
   const StorageDiscoveryWorkspaceResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftStorageStorageaccounts =
+  static const microsoftStorageStorageAccounts =
       StorageDiscoveryWorkspaceResourceTypes._(
         TfArgLiteral('Microsoft.Storage/storageAccounts'),
       );
 
   static const List<StorageDiscoveryWorkspaceResourceTypes> values = [
-    microsoftStorageStorageaccounts,
+    microsoftStorageStorageAccounts,
   ];
 }
 

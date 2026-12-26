@@ -21,18 +21,18 @@ extension type const KustoScriptPrincipalPermissionsAction._(TfArg<String> _)
   const KustoScriptPrincipalPermissionsAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const removepermissiononscriptcompletion =
+  static const removePermissionOnScriptCompletion =
       KustoScriptPrincipalPermissionsAction._(
         TfArgLiteral('RemovePermissionOnScriptCompletion'),
       );
-  static const retainpermissiononscriptcompletion =
+  static const retainPermissionOnScriptCompletion =
       KustoScriptPrincipalPermissionsAction._(
         TfArgLiteral('RetainPermissionOnScriptCompletion'),
       );
 
   static const List<KustoScriptPrincipalPermissionsAction> values = [
-    removepermissiononscriptcompletion,
-    retainpermissiononscriptcompletion,
+    removePermissionOnScriptCompletion,
+    retainPermissionOnScriptCompletion,
   ];
 }
 

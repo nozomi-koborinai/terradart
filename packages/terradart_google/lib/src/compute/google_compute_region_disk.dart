@@ -10,7 +10,9 @@ import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 /// Sensitive field paths for `google_compute_region_disk`.
 const Set<String> _googleComputeRegionDiskSensitive = <String>{
   'disk_encryption_key.raw_key',
+  'disk_encryption_key.raw_key_wo',
   'disk_encryption_key.rsa_encrypted_key',
+  'disk_encryption_key.rsa_encrypted_key_wo',
   'source_image_encryption_key.raw_key',
   'source_image_encryption_key.rsa_encrypted_key',
   'source_snapshot_encryption_key.raw_key',
@@ -184,7 +186,7 @@ sealed class ComputeRegionDiskRawKey {
       ComputeRegionDiskRawKeyChoice;
 
   /// Sets `raw_key_wo`.
-  const factory ComputeRegionDiskRawKey.rawKeyWo(TfArg<String> rawKeyWo) =
+  const factory ComputeRegionDiskRawKey.rawKeyWo(Sensitive<String> rawKeyWo) =
       ComputeRegionDiskRawKeyWo;
 
   /// The Terraform argument this choice sets.
@@ -214,7 +216,7 @@ final class ComputeRegionDiskRawKeyChoice extends ComputeRegionDiskRawKey {
 final class ComputeRegionDiskRawKeyWo extends ComputeRegionDiskRawKey {
   const ComputeRegionDiskRawKeyWo(this.rawKeyWo);
 
-  final TfArg<String> rawKeyWo;
+  final Sensitive<String> rawKeyWo;
 
   @internal
   @override
@@ -240,7 +242,7 @@ sealed class ComputeRegionDiskRsaEncryptedKey {
 
   /// Sets `rsa_encrypted_key_wo`.
   const factory ComputeRegionDiskRsaEncryptedKey.rsaEncryptedKeyWo(
-    TfArg<String> rsaEncryptedKeyWo,
+    Sensitive<String> rsaEncryptedKeyWo,
   ) = ComputeRegionDiskRsaEncryptedKeyWo;
 
   /// The Terraform argument this choice sets.
@@ -274,7 +276,7 @@ final class ComputeRegionDiskRsaEncryptedKeyWo
     extends ComputeRegionDiskRsaEncryptedKey {
   const ComputeRegionDiskRsaEncryptedKeyWo(this.rsaEncryptedKeyWo);
 
-  final TfArg<String> rsaEncryptedKeyWo;
+  final Sensitive<String> rsaEncryptedKeyWo;
 
   @internal
   @override

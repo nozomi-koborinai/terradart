@@ -118,11 +118,12 @@ void main() {
   });
 
   test(
-    'secret_manager_secret_version golden — write_only secret_data_wo is not marked sensitive by provider',
+    'secret_manager_secret_version golden — write_only secret_data_wo takes Sensitive',
     () {
       final stack = TestStack(
         providers: const [GoogleProvider(project: 'demo')],
       );
+      final apiKeyValue = stack.variable<String>('api_key', sensitive: true);
       final secret = stack.add(
         GoogleSecretManagerSecret(
           'api_key',
@@ -134,9 +135,9 @@ void main() {
         GoogleSecretManagerSecretVersion(
           'api_key_v1',
           secret: secret.ref,
-          payload: const SecretManagerSecretVersionWriteOnlyPayload(
-            secretDataWo: TfArg.literal('REPLACE_ME'),
-            secretDataWoVersion: TfArg.literal('1'),
+          payload: SecretManagerSecretVersionWriteOnlyPayload(
+            secretDataWo: apiKeyValue,
+            secretDataWoVersion: const TfArg.literal('1'),
           ),
         ),
       );

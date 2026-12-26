@@ -48,7 +48,7 @@ extension type const ConfigDeliveryChannelDeliveryFrequency._(TfArg<String> _)
   static const twelveHours = ConfigDeliveryChannelDeliveryFrequency._(
     TfArgLiteral('Twelve_Hours'),
   );
-  static const twentyfourHours = ConfigDeliveryChannelDeliveryFrequency._(
+  static const twentyFourHours = ConfigDeliveryChannelDeliveryFrequency._(
     TfArgLiteral('TwentyFour_Hours'),
   );
 
@@ -57,7 +57,7 @@ extension type const ConfigDeliveryChannelDeliveryFrequency._(TfArg<String> _)
     threeHours,
     sixHours,
     twelveHours,
-    twentyfourHours,
+    twentyFourHours,
   ];
 }
 

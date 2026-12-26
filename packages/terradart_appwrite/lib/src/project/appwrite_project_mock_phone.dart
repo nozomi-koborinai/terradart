@@ -12,6 +12,8 @@ const Set<String> _appwriteProjectMockPhoneSensitive = <String>{'otp'};
 /// Registers a mock phone number in a project. Signing in with a phone token
 /// for the number sends no SMS and accepts the fixed code set here, which lets
 /// test and app-review accounts sign in without a real phone.
+///
+/// [otp] is stored in Terraform state.
 final class AppwriteProjectMockPhone extends Resource {
   AppwriteProjectMockPhone(
     super.localName, {

@@ -17,10 +17,10 @@ const Set<String> _appwriteAuthTeamInstallationSensitive = <String>{};
 final class AppwriteAuthTeamInstallation extends Resource {
   AppwriteAuthTeamInstallation(
     super.localName, {
+    required RefTo<AppwriteAuthTeam> teamId,
     required RefTo<AppwriteApp> appId,
     TfArg<String>? authorizationDetails,
     RefTo<AppwriteProject>? projectId,
-    required RefTo<AppwriteAuthTeam> teamId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,10 +28,10 @@ final class AppwriteAuthTeamInstallation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'team_id': teamId.encodeAs('id'),
            'app_id': appId.encodeAs('id'),
            'authorization_details': ?authorizationDetails,
            'project_id': ?projectId?.encodeAs('id'),
-           'team_id': teamId.encodeAs('id'),
          },
        );
 

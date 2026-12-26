@@ -525,13 +525,13 @@ extension type const HdinsightSparkClusterVmSize._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const HdinsightSparkClusterVmSize.arg(TfArg<String> arg) : this._(arg);
 
-  static const extrasmall = HdinsightSparkClusterVmSize._(
+  static const extraSmall = HdinsightSparkClusterVmSize._(
     TfArgLiteral('ExtraSmall'),
   );
   static const small = HdinsightSparkClusterVmSize._(TfArgLiteral('Small'));
   static const medium = HdinsightSparkClusterVmSize._(TfArgLiteral('Medium'));
   static const large = HdinsightSparkClusterVmSize._(TfArgLiteral('Large'));
-  static const extralarge = HdinsightSparkClusterVmSize._(
+  static const extraLarge = HdinsightSparkClusterVmSize._(
     TfArgLiteral('ExtraLarge'),
   );
   static const a5 = HdinsightSparkClusterVmSize._(TfArgLiteral('A5'));
@@ -849,11 +849,11 @@ extension type const HdinsightSparkClusterVmSize._(TfArg<String> _)
   );
 
   static const List<HdinsightSparkClusterVmSize> values = [
-    extrasmall,
+    extraSmall,
     small,
     medium,
     large,
-    extralarge,
+    extraLarge,
     a5,
     a6,
     a7,

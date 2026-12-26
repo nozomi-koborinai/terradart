@@ -61,20 +61,20 @@ extension type const RecoveryServicesVaultStorageModeType._(TfArg<String> _)
   const RecoveryServicesVaultStorageModeType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const georedundant = RecoveryServicesVaultStorageModeType._(
+  static const geoRedundant = RecoveryServicesVaultStorageModeType._(
     TfArgLiteral('GeoRedundant'),
   );
-  static const locallyredundant = RecoveryServicesVaultStorageModeType._(
+  static const locallyRedundant = RecoveryServicesVaultStorageModeType._(
     TfArgLiteral('LocallyRedundant'),
   );
-  static const zoneredundant = RecoveryServicesVaultStorageModeType._(
+  static const zoneRedundant = RecoveryServicesVaultStorageModeType._(
     TfArgLiteral('ZoneRedundant'),
   );
 
   static const List<RecoveryServicesVaultStorageModeType> values = [
-    georedundant,
-    locallyredundant,
-    zoneredundant,
+    geoRedundant,
+    locallyRedundant,
+    zoneRedundant,
   ];
 }
 

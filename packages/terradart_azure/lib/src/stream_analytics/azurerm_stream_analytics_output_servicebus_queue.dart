@@ -29,7 +29,7 @@ extension type const StreamAnalyticsOutputServicebusQueueAuthenticationMode._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsOutputServicebusQueueAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
@@ -38,7 +38,7 @@ extension type const StreamAnalyticsOutputServicebusQueueAuthenticationMode._(
   );
 
   static const List<StreamAnalyticsOutputServicebusQueueAuthenticationMode>
-  values = [connectionstring, msi];
+  values = [connectionString, msi];
 }
 
 /// Typed helper for the `serialization` block of
@@ -138,13 +138,13 @@ extension type const StreamAnalyticsOutputServicebusQueueFormat._(
   static const array = StreamAnalyticsOutputServicebusQueueFormat._(
     TfArgLiteral('Array'),
   );
-  static const lineseparated = StreamAnalyticsOutputServicebusQueueFormat._(
+  static const lineSeparated = StreamAnalyticsOutputServicebusQueueFormat._(
     TfArgLiteral('LineSeparated'),
   );
 
   static const List<StreamAnalyticsOutputServicebusQueueFormat> values = [
     array,
-    lineseparated,
+    lineSeparated,
   ];
 }
 

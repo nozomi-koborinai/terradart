@@ -16,7 +16,7 @@ extension type const StorageEncryptionScopeSource._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageEncryptionScopeSource.arg(TfArg<String> arg) : this._(arg);
 
-  static const microsoftKeyvault = StorageEncryptionScopeSource._(
+  static const microsoftKeyVault = StorageEncryptionScopeSource._(
     TfArgLiteral('Microsoft.KeyVault'),
   );
   static const microsoftStorage = StorageEncryptionScopeSource._(
@@ -24,7 +24,7 @@ extension type const StorageEncryptionScopeSource._(TfArg<String> _)
   );
 
   static const List<StorageEncryptionScopeSource> values = [
-    microsoftKeyvault,
+    microsoftKeyVault,
     microsoftStorage,
   ];
 }

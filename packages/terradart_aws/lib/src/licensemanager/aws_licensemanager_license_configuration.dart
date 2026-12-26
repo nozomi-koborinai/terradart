@@ -19,7 +19,7 @@ extension type const LicensemanagerLicenseConfigurationLicenseCountingType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const vcpu = LicensemanagerLicenseConfigurationLicenseCountingType._(
+  static const vCpu = LicensemanagerLicenseConfigurationLicenseCountingType._(
     TfArgLiteral('vCPU'),
   );
   static const instance =
@@ -34,7 +34,7 @@ extension type const LicensemanagerLicenseConfigurationLicenseCountingType._(
   );
 
   static const List<LicensemanagerLicenseConfigurationLicenseCountingType>
-  values = [vcpu, instance, core, socket];
+  values = [vCpu, instance, core, socket];
 }
 
 /// Factory wrapper for `aws_licensemanager_license_configuration`.
