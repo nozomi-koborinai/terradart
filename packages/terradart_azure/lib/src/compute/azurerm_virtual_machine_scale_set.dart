@@ -187,13 +187,39 @@ final class VirtualMachineScaleSetIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final VirtualMachineScaleSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const VirtualMachineScaleSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  VirtualMachineScaleSetType.variable(String name)
+    : this._(TfArg.variable(name));
+  VirtualMachineScaleSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const VirtualMachineScaleSetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = VirtualMachineScaleSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = VirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = VirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<VirtualMachineScaleSetType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_profile` block of

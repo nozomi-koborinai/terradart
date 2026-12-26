@@ -34,6 +34,7 @@ export 'src/application_insights/azurerm_application_insights_web_test.dart'
 export 'src/application_insights/azurerm_application_insights_workbook.dart'
     show
         ApplicationInsightsWorkbookIdentity,
+        ApplicationInsightsWorkbookType,
         AzurermApplicationInsightsWorkbook;
 export 'src/application_insights/azurerm_application_insights_workbook_template.dart'
     show

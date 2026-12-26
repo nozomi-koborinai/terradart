@@ -15,4 +15,5 @@ export 'src/managed_lustre/azurerm_managed_lustre_file_system.dart'
         ManagedLustreFileSystemMaintenanceWindow,
         ManagedLustreFileSystemMode,
         ManagedLustreFileSystemRootSquash,
-        ManagedLustreFileSystemSkuName;
+        ManagedLustreFileSystemSkuName,
+        ManagedLustreFileSystemType;

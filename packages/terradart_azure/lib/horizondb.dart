@@ -21,6 +21,7 @@ export 'src/horizondb/azurerm_horizondb_cluster.dart'
         HorizondbClusterPostgresqlVersion,
         HorizondbClusterProcessor,
         HorizondbClusterPublicNetworkAccess,
-        HorizondbClusterReadWritePool;
+        HorizondbClusterReadWritePool,
+        HorizondbClusterType;
 export 'src/horizondb/azurerm_horizondb_firewall_rule.dart'
     show AzurermHorizondbFirewallRule;

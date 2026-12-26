@@ -19,7 +19,8 @@ export 'src/compute/azurerm_disk_encryption_set.dart'
     show
         AzurermDiskEncryptionSet,
         DiskEncryptionSetEncryptionType,
-        DiskEncryptionSetIdentity;
+        DiskEncryptionSetIdentity,
+        DiskEncryptionSetType;
 export 'src/compute/azurerm_gallery_application.dart'
     show AzurermGalleryApplication, GalleryApplicationSupportedOsType;
 export 'src/compute/azurerm_gallery_application_version.dart'
@@ -79,7 +80,8 @@ export 'src/compute/azurerm_linux_virtual_machine.dart'
         LinuxVirtualMachineSourceImageReferenceChoice,
         LinuxVirtualMachineStorageAccountType,
         LinuxVirtualMachineTerminationNotification,
-        LinuxVirtualMachineTimeout;
+        LinuxVirtualMachineTimeout,
+        LinuxVirtualMachineType;
 export 'src/compute/azurerm_linux_virtual_machine_scale_set.dart'
     show
         AzurermLinuxVirtualMachineScaleSet,
@@ -132,6 +134,7 @@ export 'src/compute/azurerm_linux_virtual_machine_scale_set.dart'
         LinuxVirtualMachineScaleSetSourceImageReferenceChoice,
         LinuxVirtualMachineScaleSetSpotRestore,
         LinuxVirtualMachineScaleSetTerminationNotification,
+        LinuxVirtualMachineScaleSetType,
         LinuxVirtualMachineScaleSetUpgradeMode,
         LinuxVirtualMachineScaleSetVersion;
 export 'src/compute/azurerm_managed_disk.dart'
@@ -209,6 +212,7 @@ export 'src/compute/azurerm_orchestrated_virtual_machine_scale_set.dart'
         OrchestratedVirtualMachineScaleSetSourceImageReference,
         OrchestratedVirtualMachineScaleSetSourceImageReferenceChoice,
         OrchestratedVirtualMachineScaleSetTerminationNotification,
+        OrchestratedVirtualMachineScaleSetType,
         OrchestratedVirtualMachineScaleSetUpgradeMode,
         OrchestratedVirtualMachineScaleSetVersion,
         OrchestratedVirtualMachineScaleSetVirtualMachineSize,
@@ -295,6 +299,7 @@ export 'src/compute/azurerm_virtual_machine.dart'
         VirtualMachineStorageImageReference,
         VirtualMachineStorageOsDisk,
         VirtualMachineStorageOsDiskManagedDiskType,
+        VirtualMachineType,
         VirtualMachineVaultCertificates,
         VirtualMachineWinrm;
 export 'src/compute/azurerm_virtual_machine_automanage_configuration_assignment.dart'
@@ -373,6 +378,7 @@ export 'src/compute/azurerm_virtual_machine_scale_set.dart'
         VirtualMachineScaleSetStorageProfileDataDisk,
         VirtualMachineScaleSetStorageProfileImageReference,
         VirtualMachineScaleSetStorageProfileOsDisk,
+        VirtualMachineScaleSetType,
         VirtualMachineScaleSetUpgradePolicyMode,
         VirtualMachineScaleSetVaultCertificates,
         VirtualMachineScaleSetWinrm;
@@ -440,6 +446,7 @@ export 'src/compute/azurerm_windows_virtual_machine.dart'
         WindowsVirtualMachineStorageAccountType,
         WindowsVirtualMachineTerminationNotification,
         WindowsVirtualMachineTimeout,
+        WindowsVirtualMachineType,
         WindowsVirtualMachineWinrmListener;
 export 'src/compute/azurerm_windows_virtual_machine_scale_set.dart'
     show
@@ -496,6 +503,7 @@ export 'src/compute/azurerm_windows_virtual_machine_scale_set.dart'
         WindowsVirtualMachineScaleSetSourceImageReferenceChoice,
         WindowsVirtualMachineScaleSetSpotRestore,
         WindowsVirtualMachineScaleSetTerminationNotification,
+        WindowsVirtualMachineScaleSetType,
         WindowsVirtualMachineScaleSetUpgradeMode,
         WindowsVirtualMachineScaleSetVersion,
         WindowsVirtualMachineScaleSetWinrmListener;

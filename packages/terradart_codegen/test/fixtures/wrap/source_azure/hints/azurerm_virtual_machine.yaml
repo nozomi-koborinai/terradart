@@ -3,6 +3,13 @@
 # re-extract with the command in README.md.
 provider_version: "5.16.0"
 properties:
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: license_type
     enum_values:
       - "Windows_Client"

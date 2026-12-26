@@ -10,7 +10,7 @@ export 'src/data/azurerm_stack_hci_cluster.dart'
 export 'src/data/azurerm_stack_hci_storage_path.dart'
     show DataAzurermStackHciStoragePath;
 export 'src/stack_hci/azurerm_stack_hci_cluster.dart'
-    show AzurermStackHciCluster, StackHciClusterIdentity;
+    show AzurermStackHciCluster, StackHciClusterIdentity, StackHciClusterType;
 export 'src/stack_hci/azurerm_stack_hci_deployment_setting.dart'
     show
         AzurermStackHciDeploymentSetting,

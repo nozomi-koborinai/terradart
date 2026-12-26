@@ -25,13 +25,35 @@ final class HealthcareMedtechServiceIdentity {
 
   final TfArg<List<String>>? identityIds;
 
-  final TfArg<String> type;
+  final HealthcareMedtechServiceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const HealthcareMedtechServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  HealthcareMedtechServiceType.variable(String name)
+    : this._(TfArg.variable(name));
+  HealthcareMedtechServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const HealthcareMedtechServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = HealthcareMedtechServiceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = HealthcareMedtechServiceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<HealthcareMedtechServiceType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_healthcare_medtech_service`.

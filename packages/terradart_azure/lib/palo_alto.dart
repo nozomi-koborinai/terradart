@@ -74,7 +74,8 @@ export 'src/palo_alto/azurerm_palo_alto_next_generation_firewall_virtual_hub_str
         PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerFrontendConfig,
         PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerIdentity,
         PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerNetworkProfile,
-        PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerProtocol;
+        PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerProtocol,
+        PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType;
 export 'src/palo_alto/azurerm_palo_alto_next_generation_firewall_virtual_network_local_rulestack.dart'
     show
         AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack,
@@ -111,6 +112,7 @@ export 'src/palo_alto/azurerm_palo_alto_next_generation_firewall_virtual_network
         PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity,
         PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile,
         PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerProtocol,
+        PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerType,
         PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration;
 export 'src/palo_alto/azurerm_palo_alto_virtual_network_appliance.dart'
     show AzurermPaloAltoVirtualNetworkAppliance;

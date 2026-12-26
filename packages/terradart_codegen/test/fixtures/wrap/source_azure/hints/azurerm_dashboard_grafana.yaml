@@ -10,6 +10,12 @@ properties:
     enum_values:
       - "12"
       - "13"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: sku
     enum_values:
       - "Standard"

@@ -28,7 +28,8 @@ export 'src/servicebus/azurerm_servicebus_namespace.dart'
         ServicebusNamespaceMinimumTlsVersion,
         ServicebusNamespaceNetworkRuleSet,
         ServicebusNamespaceNetworkRules,
-        ServicebusNamespaceSku;
+        ServicebusNamespaceSku,
+        ServicebusNamespaceType;
 export 'src/servicebus/azurerm_servicebus_namespace_authorization_rule.dart'
     show AzurermServicebusNamespaceAuthorizationRule;
 export 'src/servicebus/azurerm_servicebus_namespace_customer_managed_key.dart'

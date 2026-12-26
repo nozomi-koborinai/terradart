@@ -149796,9 +149796,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'AiFoundryType',
         ),
       ],
     ),
@@ -149829,9 +149829,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'AiFoundryProjectType',
         ),
       ],
     ),
@@ -151857,9 +151857,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApiManagementType',
         ),
       ],
     ),
@@ -152789,9 +152789,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'AppConfigurationType',
         ),
       ],
     ),
@@ -153699,9 +153699,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApplicationGatewayType',
         ),
       ],
     ),
@@ -154771,9 +154771,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ApplicationInsightsWorkbookType',
         ),
       ],
     ),
@@ -154823,9 +154823,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ArcKubernetesClusterExtensionIdentityType',
         ),
       ],
     ),
@@ -154863,9 +154863,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ArcKubernetesClusterType',
         ),
       ],
     ),
@@ -155364,9 +155364,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ArcKubernetesProvisionedClusterType',
         ),
       ],
     ),
@@ -155376,9 +155376,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ArcMachineType',
         ),
       ],
     ),
@@ -155388,9 +155388,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ArcResourceBridgeApplianceType',
         ),
       ],
     ),
@@ -155698,9 +155698,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'AutomationAccountType',
         ),
       ],
     ),
@@ -156806,9 +156806,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'BatchAccountType',
         ),
       ],
     ),
@@ -157334,9 +157334,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'BatchPoolType',
         ),
       ],
     ),
@@ -157904,9 +157904,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'BlueprintAssignmentIdentityType',
         ),
       ],
     ),
@@ -160510,9 +160510,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CdnFrontdoorProfileType',
         ),
       ],
     ),
@@ -161630,9 +161630,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ChaosStudioExperimentType',
         ),
       ],
     ),
@@ -161714,9 +161714,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CognitiveAccountType',
         ),
       ],
     ),
@@ -161790,9 +161790,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CognitiveAccountProjectType',
         ),
       ],
     ),
@@ -162837,9 +162837,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerAppEnvironmentType',
         ),
       ],
     ),
@@ -162986,9 +162986,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerAppType',
         ),
       ],
     ),
@@ -163384,9 +163384,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerAppJobType',
         ),
       ],
     ),
@@ -164786,9 +164786,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerGroupType',
         ),
       ],
     ),
@@ -165159,9 +165159,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerRegistryCredentialSetType',
         ),
       ],
     ),
@@ -165213,9 +165213,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerRegistryType',
         ),
       ],
     ),
@@ -165323,7 +165323,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'ContainerRegistryTaskType',
+          dartType: 'ContainerRegistryTaskBaseImageTriggerType',
         ),
         MigrateSlot(
           tfName: 'update_trigger_endpoint',
@@ -165596,9 +165596,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ContainerRegistryTaskIdentityType',
         ),
       ],
     ),
@@ -165816,7 +165816,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'CosmosdbAccountType',
+          dartType: 'CosmosdbAccountBackupType',
         ),
       ],
     ),
@@ -165995,9 +165995,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CosmosdbAccountIdentityType',
         ),
       ],
     ),
@@ -166073,9 +166073,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CosmosdbCassandraClusterType',
         ),
       ],
     ),
@@ -166740,9 +166740,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DashboardGrafanaType',
         ),
       ],
     ),
@@ -166822,9 +166822,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataDashboardGrafanaType',
         ),
       ],
     ),
@@ -168433,7 +168433,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'DataFactoryType',
+          dartType: 'DataFactoryGlobalParameterType',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -168459,9 +168459,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataFactoryIdentityType',
         ),
       ],
     ),
@@ -170271,9 +170271,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataNetappAccountType',
         ),
       ],
     ),
@@ -171136,9 +171136,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataProtectionBackupVaultType',
         ),
       ],
     ),
@@ -171232,9 +171232,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DataShareAccountType',
         ),
       ],
     ),
@@ -171604,9 +171604,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DatabricksAccessConnectorType',
         ),
       ],
     ),
@@ -171792,9 +171792,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DatadogMonitorType',
         ),
       ],
     ),
@@ -172020,9 +172020,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DevCenterType',
         ),
       ],
     ),
@@ -172041,9 +172041,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DevCenterProjectEnvironmentType',
         ),
       ],
     ),
@@ -172079,9 +172079,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DevCenterProjectType',
         ),
       ],
     ),
@@ -172367,9 +172367,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DigitalTwinsInstanceType',
         ),
       ],
     ),
@@ -172388,9 +172388,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DiskEncryptionSetType',
         ),
       ],
     ),
@@ -172661,9 +172661,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'DynatraceMonitorType',
         ),
       ],
     ),
@@ -172949,9 +172949,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ElasticSanVolumeGroupType',
         ),
       ],
     ),
@@ -172990,9 +172990,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EventgridDomainType',
         ),
       ],
     ),
@@ -173867,9 +173867,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EventgridNamespaceType',
         ),
       ],
     ),
@@ -174798,9 +174798,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EventgridSystemTopicIdentityType',
         ),
       ],
     ),
@@ -174819,9 +174819,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EventgridTopicType',
         ),
       ],
     ),
@@ -175053,9 +175053,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EventhubNamespaceType',
         ),
       ],
     ),
@@ -175296,9 +175296,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ExpressRoutePortType',
         ),
       ],
     ),
@@ -175782,9 +175782,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FirewallPolicyType',
         ),
       ],
     ),
@@ -176456,9 +176456,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FluidRelayServerType',
         ),
       ],
     ),
@@ -177938,7 +177938,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'FunctionAppFlexConsumptionType',
+          dartType: 'FunctionAppFlexConsumptionConnectionStringType',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -178295,9 +178295,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FunctionAppFlexConsumptionIdentityType',
         ),
       ],
     ),
@@ -183154,9 +183154,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'HealthcareDicomServiceType',
         ),
       ],
     ),
@@ -183263,9 +183263,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'HealthcareFhirServiceType',
         ),
       ],
     ),
@@ -183308,9 +183308,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'HealthcareMedtechServiceType',
         ),
       ],
     ),
@@ -183387,9 +183387,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'HealthcareServiceType',
         ),
       ],
     ),
@@ -183491,9 +183491,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'HorizondbClusterType',
         ),
       ],
     ),
@@ -183886,9 +183886,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'IotcentralApplicationType',
         ),
       ],
     ),
@@ -183954,9 +183954,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'IothubDeviceUpdateAccountType',
         ),
       ],
     ),
@@ -184336,9 +184336,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'IothubIdentityType',
         ),
       ],
     ),
@@ -185064,9 +185064,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'KubernetesAutomaticClusterType',
         ),
       ],
     ),
@@ -185986,9 +185986,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'KubernetesClusterType',
         ),
       ],
     ),
@@ -188566,9 +188566,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'KustoClusterType',
         ),
       ],
     ),
@@ -189927,9 +189927,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LinuxFunctionAppIdentityType',
         ),
       ],
     ),
@@ -191692,9 +191692,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LinuxFunctionAppSlotIdentityType',
         ),
       ],
     ),
@@ -193009,9 +193009,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LinuxVirtualMachineType',
         ),
       ],
     ),
@@ -193539,9 +193539,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LinuxVirtualMachineScaleSetType',
         ),
       ],
     ),
@@ -195358,9 +195358,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LinuxWebAppIdentityType',
         ),
       ],
     ),
@@ -197190,9 +197190,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LinuxWebAppSlotIdentityType',
         ),
       ],
     ),
@@ -198418,7 +198418,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'LoadTestType',
+          dartType: 'LoadTestIdentityType',
         ),
       ],
     ),
@@ -198437,9 +198437,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LoadTestType',
         ),
       ],
     ),
@@ -198512,9 +198512,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LogAnalyticsClusterType',
         ),
       ],
     ),
@@ -198589,9 +198589,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LogAnalyticsWorkspaceType',
         ),
       ],
     ),
@@ -198934,7 +198934,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'LogicAppStandardType',
+          dartType: 'LogicAppStandardConnectionStringType',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -198979,9 +198979,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LogicAppStandardIdentityType',
         ),
       ],
     ),
@@ -199425,9 +199425,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'LogicAppWorkflowType',
         ),
       ],
     ),
@@ -199500,9 +199500,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MachineLearningComputeClusterType',
         ),
       ],
     ),
@@ -199592,9 +199592,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MachineLearningComputeInstanceType',
         ),
       ],
     ),
@@ -199655,9 +199655,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MachineLearningInferenceClusterType',
         ),
       ],
     ),
@@ -199716,9 +199716,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MachineLearningRegistryType',
         ),
       ],
     ),
@@ -199765,9 +199765,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MachineLearningSynapseSparkType',
         ),
       ],
     ),
@@ -199841,9 +199841,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MachineLearningWorkspaceType',
         ),
       ],
     ),
@@ -200115,9 +200115,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ManagedApplicationType',
         ),
       ],
     ),
@@ -200248,9 +200248,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ManagedDevopsPoolType',
         ),
       ],
     ),
@@ -200941,9 +200941,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ManagedLustreFileSystemType',
         ),
       ],
     ),
@@ -201139,9 +201139,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ManagedRedisType',
         ),
       ],
     ),
@@ -201456,9 +201456,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MapsAccountType',
         ),
       ],
     ),
@@ -201528,9 +201528,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MongoClusterType',
         ),
       ],
     ),
@@ -203881,7 +203881,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'type',
           kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'MonitorDataCollectionRuleType',
+          dartType: 'MonitorDataCollectionRuleColumnType',
         ),
       ],
     ),
@@ -204226,9 +204226,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorDataCollectionRuleType',
         ),
       ],
     ),
@@ -205209,9 +205209,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorScheduledQueryRulesAlertV2Type',
         ),
       ],
     ),
@@ -205334,9 +205334,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MssqlDatabaseType',
         ),
       ],
     ),
@@ -205673,9 +205673,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MssqlJobAgentType',
         ),
       ],
     ),
@@ -205943,9 +205943,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MssqlManagedInstanceType',
         ),
       ],
     ),
@@ -206084,9 +206084,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MssqlServerType',
         ),
       ],
     ),
@@ -206862,9 +206862,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MysqlFlexibleServerType',
         ),
       ],
     ),
@@ -207126,9 +207126,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'NetappAccountType',
         ),
       ],
     ),
@@ -209067,9 +209067,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'NewRelicMonitorType',
         ),
       ],
     ),
@@ -209370,9 +209370,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'NginxDeploymentType',
         ),
       ],
     ),
@@ -210015,9 +210015,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'OrchestratedVirtualMachineScaleSetType',
         ),
       ],
     ),
@@ -211494,9 +211494,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'type',
               dartName: 'type',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: true,
-              dartType: 'String',
+              dartType:
+                  'PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType',
             ),
           ],
         ),
@@ -212051,9 +212052,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'type',
               dartName: 'type',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.enumValue,
               required: true,
-              dartType: 'String',
+              dartType:
+                  'PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerType',
             ),
           ],
         ),
@@ -212686,9 +212688,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'PostgresqlFlexibleServerType',
         ),
       ],
     ),
@@ -213098,9 +213100,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'PurviewAccountType',
         ),
       ],
     ),
@@ -213154,9 +213156,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'RecoveryServicesVaultType',
         ),
       ],
     ),
@@ -213527,9 +213529,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'RedisCacheType',
         ),
       ],
     ),
@@ -214908,9 +214910,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SearchServiceType',
         ),
       ],
     ),
@@ -216823,9 +216825,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ServicebusNamespaceType',
         ),
       ],
     ),
@@ -217416,9 +217418,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SignalrServiceType',
         ),
       ],
     ),
@@ -218167,9 +218169,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SpringCloudAppType',
         ),
       ],
     ),
@@ -219339,9 +219341,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'StackHciClusterType',
         ),
       ],
     ),
@@ -220042,9 +220044,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'StaticWebAppType',
         ),
       ],
     ),
@@ -220321,9 +220323,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'StorageAccountType',
         ),
       ],
     ),
@@ -221682,9 +221684,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'StreamAnalyticsJobIdentityType',
         ),
       ],
     ),
@@ -222881,9 +222883,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SynapseWorkspaceType',
         ),
       ],
     ),
@@ -223411,9 +223413,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'VideoIndexerAccountType',
         ),
       ],
     ),
@@ -223962,9 +223964,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'VirtualMachineType',
         ),
       ],
     ),
@@ -224622,9 +224624,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'VirtualMachineScaleSetType',
         ),
       ],
     ),
@@ -227544,9 +227546,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WebPubsubType',
         ),
       ],
     ),
@@ -227676,9 +227678,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WebPubsubSocketioType',
         ),
       ],
     ),
@@ -228631,9 +228633,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WindowsFunctionAppIdentityType',
         ),
       ],
     ),
@@ -230311,9 +230313,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WindowsFunctionAppSlotIdentityType',
         ),
       ],
     ),
@@ -231590,9 +231592,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WindowsVirtualMachineType',
         ),
       ],
     ),
@@ -232127,9 +232129,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WindowsVirtualMachineScaleSetType',
         ),
       ],
     ),
@@ -234060,9 +234062,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WindowsWebAppIdentityType',
         ),
       ],
     ),
@@ -235985,9 +235987,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WindowsWebAppSlotIdentityType',
         ),
       ],
     ),
@@ -237329,9 +237331,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WorkloadsSapDiscoveryVirtualInstanceType',
         ),
       ],
     ),
@@ -237404,9 +237406,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WorkloadsSapSingleNodeVirtualInstanceType',
         ),
       ],
     ),
@@ -237979,9 +237981,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'WorkloadsSapThreeTierVirtualInstanceType',
         ),
       ],
     ),
@@ -238297,9 +238299,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Disabled': 'disabled',
       },
     ),
+    'AiFoundryProjectType': MigrateEnum(
+      name: 'AiFoundryProjectType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'AiFoundryPublicNetworkAccess': MigrateEnum(
       name: 'AiFoundryPublicNetworkAccess',
       members: <String, String>{'Disabled': 'disabled', 'Enabled': 'enabled'},
+    ),
+    'AiFoundryType': MigrateEnum(
+      name: 'AiFoundryType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'AnalysisServicesServerQuerypoolConnectionMode': MigrateEnum(
       name: 'AnalysisServicesServerQuerypoolConnectionMode',
@@ -238571,6 +238589,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'suspended': 'suspended',
       },
     ),
+    'ApiManagementType': MigrateEnum(
+      name: 'ApiManagementType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ApiManagementUserConfirmation': MigrateEnum(
       name: 'ApiManagementUserConfirmation',
       members: <String, String>{'invite': 'invite', 'signup': 'signup'},
@@ -238625,6 +238651,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'developer': 'developer',
         'standard': 'standard',
         'premium': 'premium',
+      },
+    ),
+    'AppConfigurationType': MigrateEnum(
+      name: 'AppConfigurationType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'AppServiceCertificateBindingSslState': MigrateEnum(
@@ -238909,6 +238943,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'WAF_v2': 'wafV2',
       },
     ),
+    'ApplicationGatewayType': MigrateEnum(
+      name: 'ApplicationGatewayType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ApplicationGatewayVerifyClientCertificateRevocation': MigrateEnum(
       name: 'ApplicationGatewayVerifyClientCertificateRevocation',
       members: <String, String>{'OCSP': 'ocsp'},
@@ -238987,6 +239029,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ApplicationInsightsWebTestKind',
       members: <String, String>{'multistep': 'multistep', 'ping': 'ping'},
     ),
+    'ApplicationInsightsWorkbookType': MigrateEnum(
+      name: 'ApplicationInsightsWorkbookType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
+    'ArcKubernetesClusterExtensionIdentityType': MigrateEnum(
+      name: 'ArcKubernetesClusterExtensionIdentityType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
+    'ArcKubernetesClusterType': MigrateEnum(
+      name: 'ArcKubernetesClusterType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'ArcKubernetesFluxConfigurationReferenceType': MigrateEnum(
       name: 'ArcKubernetesFluxConfigurationReferenceType',
       members: <String, String>{
@@ -239000,6 +239058,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ArcKubernetesFluxConfigurationScope',
       members: <String, String>{'cluster': 'cluster', 'namespace': 'namespace'},
     ),
+    'ArcKubernetesProvisionedClusterType': MigrateEnum(
+      name: 'ArcKubernetesProvisionedClusterType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'ArcMachineKind': MigrateEnum(
       name: 'ArcMachineKind',
       members: <String, String>{
@@ -239012,6 +239074,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'VMware': 'vmware',
       },
     ),
+    'ArcMachineType': MigrateEnum(
+      name: 'ArcMachineType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'ArcResourceBridgeApplianceDistro': MigrateEnum(
       name: 'ArcResourceBridgeApplianceDistro',
       members: <String, String>{'AKSEdge': 'aksedge'},
@@ -239023,6 +239089,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'SCVMM': 'scvmm',
         'VMWare': 'vmware',
       },
+    ),
+    'ArcResourceBridgeApplianceType': MigrateEnum(
+      name: 'ArcResourceBridgeApplianceType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'AutomanageConfigurationAssignmentType': MigrateEnum(
       name: 'AutomanageConfigurationAssignmentType',
@@ -239074,6 +239144,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'AutomationAccountSkuName': MigrateEnum(
       name: 'AutomationAccountSkuName',
       members: <String, String>{'Basic': 'basic', 'Free': 'free'},
+    ),
+    'AutomationAccountType': MigrateEnum(
+      name: 'AutomationAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'AutomationRunbookType': MigrateEnum(
       name: 'AutomationRunbookType',
@@ -239296,6 +239374,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'StorageKeys': 'storageKeys',
       },
     ),
+    'BatchAccountType': MigrateEnum(
+      name: 'BatchAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'BatchPoolAccess': MigrateEnum(
       name: 'BatchPoolAccess',
       members: <String, String>{'Allow': 'allow', 'Deny': 'deny'},
@@ -239390,11 +239475,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Simplified': 'simplified',
       },
     ),
+    'BatchPoolType': MigrateEnum(
+      name: 'BatchPoolType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
     'BatchPoolWorkingDirectory': MigrateEnum(
       name: 'BatchPoolWorkingDirectory',
       members: <String, String>{
         'ContainerImageDefault': 'containerImageDefault',
         'TaskWorkingDirectory': 'taskWorkingDirectory',
+      },
+    ),
+    'BlueprintAssignmentIdentityType': MigrateEnum(
+      name: 'BlueprintAssignmentIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'BlueprintAssignmentLockMode': MigrateEnum(
@@ -239800,6 +239896,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Standard_AzureFrontDoor': 'standardAzureFrontDoor',
       },
     ),
+    'CdnFrontdoorProfileType': MigrateEnum(
+      name: 'CdnFrontdoorProfileType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'CdnFrontdoorRouteContentTypesToCompress': MigrateEnum(
       name: 'CdnFrontdoorRouteContentTypesToCompress',
       members: <String, String>{
@@ -240068,6 +240172,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'discrete': 'discrete',
       },
     ),
+    'ChaosStudioExperimentType': MigrateEnum(
+      name: 'ChaosStudioExperimentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'CognitiveAccountBypass': MigrateEnum(
       name: 'CognitiveAccountBypass',
       members: <String, String>{
@@ -240198,6 +240309,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Sharepoint': 'sharepoint',
       },
     ),
+    'CognitiveAccountProjectType': MigrateEnum(
+      name: 'CognitiveAccountProjectType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'CognitiveAccountRaiPolicyMode': MigrateEnum(
       name: 'CognitiveAccountRaiPolicyMode',
       members: <String, String>{
@@ -240252,6 +240371,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'S4': 's4',
         'S5': 's5',
         'S6': 's6',
+      },
+    ),
+    'CognitiveAccountType': MigrateEnum(
+      name: 'CognitiveAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'CognitiveDeploymentSkuName': MigrateEnum(
@@ -240441,6 +240568,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'ReadWrite': 'readWrite',
       },
     ),
+    'ContainerAppEnvironmentType': MigrateEnum(
+      name: 'ContainerAppEnvironmentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ContainerAppEnvironmentWorkloadProfileType': MigrateEnum(
       name: 'ContainerAppEnvironmentWorkloadProfileType',
       members: <String, String>{
@@ -240539,6 +240674,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ContainerAppJobTransport',
       members: <String, String>{'TCP': 'tcp', 'HTTP': 'http', 'HTTPS': 'https'},
     ),
+    'ContainerAppJobType': MigrateEnum(
+      name: 'ContainerAppJobType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ContainerAppLivenessProbeTransport': MigrateEnum(
       name: 'ContainerAppLivenessProbeTransport',
       members: <String, String>{'TCP': 'tcp', 'HTTP': 'http', 'HTTPS': 'https'},
@@ -240567,6 +240710,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'http': 'http',
         'http2': 'http2',
         'tcp': 'tcp',
+      },
+    ),
+    'ContainerAppType': MigrateEnum(
+      name: 'ContainerAppType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'ContainerConnectedRegistryAction': MigrateEnum(
@@ -240654,9 +240805,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Standard': 'standard',
       },
     ),
+    'ContainerGroupType': MigrateEnum(
+      name: 'ContainerGroupType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ContainerRegistryAgentPoolTier': MigrateEnum(
       name: 'ContainerRegistryAgentPoolTier',
       members: <String, String>{'S1': 's1', 'S2': 's2', 'S3': 's3', 'I6': 'i6'},
+    ),
+    'ContainerRegistryCredentialSetType': MigrateEnum(
+      name: 'ContainerRegistryCredentialSetType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'ContainerRegistryNetworkRuleBypassOption': MigrateEnum(
       name: 'ContainerRegistryNetworkRuleBypassOption',
@@ -240690,11 +240853,23 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'x86': 'x86',
       },
     ),
+    'ContainerRegistryTaskBaseImageTriggerType': MigrateEnum(
+      name: 'ContainerRegistryTaskBaseImageTriggerType',
+      members: <String, String>{'All': 'all', 'Runtime': 'runtime'},
+    ),
     'ContainerRegistryTaskEvents': MigrateEnum(
       name: 'ContainerRegistryTaskEvents',
       members: <String, String>{
         'commit': 'commit',
         'pullrequest': 'pullrequest',
+      },
+    ),
+    'ContainerRegistryTaskIdentityType': MigrateEnum(
+      name: 'ContainerRegistryTaskIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'ContainerRegistryTaskLoginMode': MigrateEnum(
@@ -240716,10 +240891,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ContainerRegistryTaskTokenType',
       members: <String, String>{'OAuth': 'oauth', 'PAT': 'pat'},
     ),
-    'ContainerRegistryTaskType': MigrateEnum(
-      name: 'ContainerRegistryTaskType',
-      members: <String, String>{'All': 'all', 'Runtime': 'runtime'},
-    ),
     'ContainerRegistryTaskUpdateTriggerPayloadType': MigrateEnum(
       name: 'ContainerRegistryTaskUpdateTriggerPayloadType',
       members: <String, String>{'Default': 'defaultCase', 'Token': 'token'},
@@ -240727,6 +240898,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ContainerRegistryTaskVariant': MigrateEnum(
       name: 'ContainerRegistryTaskVariant',
       members: <String, String>{'v8': 'v8', 'v7': 'v7', 'v6': 'v6'},
+    ),
+    'ContainerRegistryType': MigrateEnum(
+      name: 'ContainerRegistryType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'ContainerRegistryWebhookActions': MigrateEnum(
       name: 'ContainerRegistryWebhookActions',
@@ -240753,6 +240932,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'OPTIONS': 'options',
         'PUT': 'put',
         'PATCH': 'patch',
+      },
+    ),
+    'CosmosdbAccountBackupType': MigrateEnum(
+      name: 'CosmosdbAccountBackupType',
+      members: <String, String>{
+        'Continuous': 'continuous',
+        'Periodic': 'periodic',
       },
     ),
     'CosmosdbAccountCapabilitiesName': MigrateEnum(
@@ -240794,6 +240980,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'CosmosdbAccountCreateMode': MigrateEnum(
       name: 'CosmosdbAccountCreateMode',
       members: <String, String>{'Default': 'defaultCase', 'Restore': 'restore'},
+    ),
+    'CosmosdbAccountIdentityType': MigrateEnum(
+      name: 'CosmosdbAccountIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'CosmosdbAccountKind': MigrateEnum(
       name: 'CosmosdbAccountKind',
@@ -240841,16 +241035,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Continuous30Days': 'continuous30days',
       },
     ),
-    'CosmosdbAccountType': MigrateEnum(
-      name: 'CosmosdbAccountType',
-      members: <String, String>{
-        'Continuous': 'continuous',
-        'Periodic': 'periodic',
-      },
-    ),
     'CosmosdbCassandraClusterAuthenticationMethod': MigrateEnum(
       name: 'CosmosdbCassandraClusterAuthenticationMethod',
       members: <String, String>{'None': 'none', 'Cassandra': 'cassandra'},
+    ),
+    'CosmosdbCassandraClusterType': MigrateEnum(
+      name: 'CosmosdbCassandraClusterType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'CosmosdbCassandraClusterVersion': MigrateEnum(
       name: 'CosmosdbCassandraClusterVersion',
@@ -241045,6 +241236,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'OpportunisticStartTLS': 'opportunisticStartTls',
       },
     ),
+    'DashboardGrafanaType': MigrateEnum(
+      name: 'DashboardGrafanaType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'DataAdvisorRecommendationsFilterByCategory': MigrateEnum(
       name: 'DataAdvisorRecommendationsFilterByCategory',
       members: <String, String>{
@@ -241053,6 +241251,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'OperationalExcellence': 'operationalExcellence',
         'Performance': 'performance',
         'Security': 'security',
+      },
+    ),
+    'DataDashboardGrafanaType': MigrateEnum(
+      name: 'DataDashboardGrafanaType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'DataExpressRouteCircuitPeeringType': MigrateEnum(
@@ -241350,6 +241555,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'TimeSpan': 'timeSpan',
       },
     ),
+    'DataFactoryGlobalParameterType': MigrateEnum(
+      name: 'DataFactoryGlobalParameterType',
+      members: <String, String>{
+        'Array': 'array',
+        'Bool': 'bool',
+        'Float': 'float',
+        'Int': 'int',
+        'Object': 'object',
+        'String': 'string',
+      },
+    ),
+    'DataFactoryIdentityType': MigrateEnum(
+      name: 'DataFactoryIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'DataFactoryIntegrationRuntimeAzureComputeType': MigrateEnum(
       name: 'DataFactoryIntegrationRuntimeAzureComputeType',
       members: <String, String>{
@@ -241510,17 +241734,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Month': 'month',
       },
     ),
-    'DataFactoryType': MigrateEnum(
-      name: 'DataFactoryType',
-      members: <String, String>{
-        'Array': 'array',
-        'Bool': 'bool',
-        'Float': 'float',
-        'Int': 'int',
-        'Object': 'object',
-        'String': 'string',
-      },
-    ),
     'DataKeyVaultAccessPolicyName': MigrateEnum(
       name: 'DataKeyVaultAccessPolicyName',
       members: <String, String>{
@@ -241540,6 +241753,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'RSA1_5': 'rsa15',
         'RSA-OAEP': 'rsaOaep',
         'RSA-OAEP-256': 'rsaOaep256',
+      },
+    ),
+    'DataNetappAccountType': MigrateEnum(
+      name: 'DataNetappAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'DataOracleDatabaseSystemVersionsDatabaseSystemShape': MigrateEnum(
@@ -241867,6 +242087,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'On': 'on',
       },
     ),
+    'DataProtectionBackupVaultType': MigrateEnum(
+      name: 'DataProtectionBackupVaultType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'DataPublicIpsAllocationType': MigrateEnum(
       name: 'DataPublicIpsAllocationType',
       members: <String, String>{'Dynamic': 'dynamic', 'Static': 'static'},
@@ -241895,6 +242123,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'SQLDB': 'sqldb',
         'SQLManagedInstance': 'sqlmanagedInstance',
       },
+    ),
+    'DataShareAccountType': MigrateEnum(
+      name: 'DataShareAccountType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'DataShareKind': MigrateEnum(
       name: 'DataShareKind',
@@ -241954,6 +242186,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Standard_4vCores': 'standard4vCores',
       },
     ),
+    'DatabricksAccessConnectorType': MigrateEnum(
+      name: 'DatabricksAccessConnectorType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'DatabricksWorkspaceComplianceSecurityProfileStandards': MigrateEnum(
       name: 'DatabricksWorkspaceComplianceSecurityProfileStandards',
       members: <String, String>{
@@ -242001,6 +242241,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DatadogMonitorTagRuleAction': MigrateEnum(
       name: 'DatadogMonitorTagRuleAction',
       members: <String, String>{'Exclude': 'exclude', 'Include': 'include'},
+    ),
+    'DatadogMonitorType': MigrateEnum(
+      name: 'DatadogMonitorType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'DedicatedHardwareSecurityModuleSkuName': MigrateEnum(
       name: 'DedicatedHardwareSecurityModuleSkuName',
@@ -242083,6 +242327,30 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'None': 'none',
       },
     ),
+    'DevCenterProjectEnvironmentType': MigrateEnum(
+      name: 'DevCenterProjectEnvironmentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
+    'DevCenterProjectType': MigrateEnum(
+      name: 'DevCenterProjectType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
+    'DevCenterType': MigrateEnum(
+      name: 'DevCenterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'DevTestLinuxVirtualMachineProtocol': MigrateEnum(
       name: 'DevTestLinuxVirtualMachineProtocol',
       members: <String, String>{'Tcp': 'tcp', 'Udp': 'udp'},
@@ -242143,6 +242411,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'DevTestWindowsVirtualMachineStorageType',
       members: <String, String>{'Standard': 'standard', 'Premium': 'premium'},
     ),
+    'DigitalTwinsInstanceType': MigrateEnum(
+      name: 'DigitalTwinsInstanceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'DiskEncryptionSetEncryptionType': MigrateEnum(
       name: 'DiskEncryptionSetEncryptionType',
       members: <String, String>{
@@ -242151,6 +242427,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'EncryptionAtRestWithCustomerKey': 'encryptionAtRestWithCustomerKey',
         'EncryptionAtRestWithPlatformAndCustomerKeys':
             'encryptionAtRestWithPlatformAndCustomerKeys',
+      },
+    ),
+    'DiskEncryptionSetType': MigrateEnum(
+      name: 'DiskEncryptionSetType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'DnsCaaRecordTag': MigrateEnum(
@@ -242173,6 +242457,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'DynatraceMonitorMarketplaceSubscription': MigrateEnum(
       name: 'DynatraceMonitorMarketplaceSubscription',
       members: <String, String>{'Active': 'active', 'Suspended': 'suspended'},
+    ),
+    'DynatraceMonitorType': MigrateEnum(
+      name: 'DynatraceMonitorType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
     ),
     'DynatraceMonitorUsageType': MigrateEnum(
       name: 'DynatraceMonitorUsageType',
@@ -242212,6 +242500,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ElasticSanVolumeGroupProtocolType': MigrateEnum(
       name: 'ElasticSanVolumeGroupProtocolType',
       members: <String, String>{'Iscsi': 'iscsi'},
+    ),
+    'ElasticSanVolumeGroupType': MigrateEnum(
+      name: 'ElasticSanVolumeGroupType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
     ),
     'ElasticSanVolumeSourceType': MigrateEnum(
       name: 'ElasticSanVolumeSourceType',
@@ -242271,6 +242566,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'EventgridDomainMinimumTlsVersion',
       members: <String, String>{'1.1': 'v1p1', '1.2': 'v1p2', '1.0': 'v1p0'},
     ),
+    'EventgridDomainType': MigrateEnum(
+      name: 'EventgridDomainType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'EventgridEventSubscriptionDeadLetterIdentityType': MigrateEnum(
       name: 'EventgridEventSubscriptionDeadLetterIdentityType',
       members: <String, String>{
@@ -242312,6 +242614,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'EventgridNamespaceSku',
       members: <String, String>{'Standard': 'standard'},
     ),
+    'EventgridNamespaceType': MigrateEnum(
+      name: 'EventgridNamespaceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'EventgridPartnerNamespaceAction': MigrateEnum(
       name: 'EventgridPartnerNamespaceAction',
       members: <String, String>{'Allow': 'allow'},
@@ -242346,6 +242656,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'EventGridSchema': 'eventGridSchema',
       },
     ),
+    'EventgridSystemTopicIdentityType': MigrateEnum(
+      name: 'EventgridSystemTopicIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'EventgridTopicDataResidencyBoundary': MigrateEnum(
       name: 'EventgridTopicDataResidencyBoundary',
       members: <String, String>{
@@ -242364,6 +242682,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'EventgridTopicMinimumTlsVersion': MigrateEnum(
       name: 'EventgridTopicMinimumTlsVersion',
       members: <String, String>{'1.1': 'v1p1', '1.2': 'v1p2', '1.0': 'v1p0'},
+    ),
+    'EventgridTopicType': MigrateEnum(
+      name: 'EventgridTopicType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
     ),
     'EventhubCleanupPolicy': MigrateEnum(
       name: 'EventhubCleanupPolicy',
@@ -242405,6 +242730,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Basic': 'basic',
         'Premium': 'premium',
         'Standard': 'standard',
+      },
+    ),
+    'EventhubNamespaceType': MigrateEnum(
+      name: 'EventhubNamespaceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'EventhubStatus': MigrateEnum(
@@ -242457,6 +242790,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ExpressRoutePortEncapsulation': MigrateEnum(
       name: 'ExpressRoutePortEncapsulation',
       members: <String, String>{'Dot1Q': 'dot1q', 'QinQ': 'qinQ'},
+    ),
+    'ExpressRoutePortType': MigrateEnum(
+      name: 'ExpressRoutePortType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'ExtendedLocationCustomLocationHostType': MigrateEnum(
       name: 'ExtendedLocationCustomLocationHostType',
@@ -242585,6 +242926,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'FirewallPolicyThreatIntelligenceMode',
       members: <String, String>{'Alert': 'alert', 'Deny': 'deny', 'Off': 'off'},
     ),
+    'FirewallPolicyType': MigrateEnum(
+      name: 'FirewallPolicyType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'FirewallSkuName': MigrateEnum(
       name: 'FirewallSkuName',
       members: <String, String>{'AZFW_Hub': 'azfwHub', 'AZFW_VNet': 'azfwVnet'},
@@ -242604,6 +242953,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FluidRelayServerStorageSku': MigrateEnum(
       name: 'FluidRelayServerStorageSku',
       members: <String, String>{'basic': 'basic', 'standard': 'standard'},
+    ),
+    'FluidRelayServerType': MigrateEnum(
+      name: 'FluidRelayServerType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'FrontdoorAcceptedProtocols': MigrateEnum(
       name: 'FrontdoorAcceptedProtocols',
@@ -242837,6 +243194,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Required': 'required',
       },
     ),
+    'FunctionAppFlexConsumptionConnectionStringType': MigrateEnum(
+      name: 'FunctionAppFlexConsumptionConnectionStringType',
+      members: <String, String>{
+        'ApiHub': 'apiHub',
+        'Custom': 'custom',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
+        'SQLAzure': 'sqlazure',
+        'SQLServer': 'sqlserver',
+        'ServiceBus': 'serviceBus',
+      },
+    ),
     'FunctionAppFlexConsumptionCookieExpirationConvention': MigrateEnum(
       name: 'FunctionAppFlexConsumptionCookieExpirationConvention',
       members: <String, String>{
@@ -242861,6 +243234,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Custom': 'custom',
         'NoProxy': 'noProxy',
         'Standard': 'standard',
+      },
+    ),
+    'FunctionAppFlexConsumptionIdentityType': MigrateEnum(
+      name: 'FunctionAppFlexConsumptionIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'FunctionAppFlexConsumptionIpRestrictionDefaultAction': MigrateEnum(
@@ -242937,22 +243318,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'FunctionAppFlexConsumptionStorageContainerType': MigrateEnum(
       name: 'FunctionAppFlexConsumptionStorageContainerType',
       members: <String, String>{'blobContainer': 'blobContainer'},
-    ),
-    'FunctionAppFlexConsumptionType': MigrateEnum(
-      name: 'FunctionAppFlexConsumptionType',
-      members: <String, String>{
-        'ApiHub': 'apiHub',
-        'Custom': 'custom',
-        'DocDb': 'docDb',
-        'EventHub': 'eventHub',
-        'MySql': 'mySql',
-        'NotificationHub': 'notificationHub',
-        'PostgreSQL': 'postgreSql',
-        'RedisCache': 'redisCache',
-        'SQLAzure': 'sqlazure',
-        'SQLServer': 'sqlserver',
-        'ServiceBus': 'serviceBus',
-      },
     ),
     'FunctionAppFlexConsumptionUnauthenticatedAction': MigrateEnum(
       name: 'FunctionAppFlexConsumptionUnauthenticatedAction',
@@ -243744,6 +244109,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'S1': 's1',
       },
     ),
+    'HealthcareDicomServiceType': MigrateEnum(
+      name: 'HealthcareDicomServiceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'HealthcareFhirServiceAllowedMethods': MigrateEnum(
       name: 'HealthcareFhirServiceAllowedMethods',
       members: <String, String>{
@@ -243761,11 +244134,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'HealthcareFhirServiceKind',
       members: <String, String>{'fhir-R4': 'fhirR4', 'fhir-Stu3': 'fhirStu3'},
     ),
+    'HealthcareFhirServiceType': MigrateEnum(
+      name: 'HealthcareFhirServiceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'HealthcareMedtechServiceFhirDestinationIdentityResolutionType':
         MigrateEnum(
           name: 'HealthcareMedtechServiceFhirDestinationIdentityResolutionType',
           members: <String, String>{'Create': 'create', 'Lookup': 'lookup'},
         ),
+    'HealthcareMedtechServiceType': MigrateEnum(
+      name: 'HealthcareMedtechServiceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'HealthcareServiceAllowedMethods': MigrateEnum(
       name: 'HealthcareServiceAllowedMethods',
       members: <String, String>{
@@ -243787,6 +244174,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'fhir-Stu3': 'fhirStu3',
       },
     ),
+    'HealthcareServiceType': MigrateEnum(
+      name: 'HealthcareServiceType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'HorizondbClusterHighAvailabilityMode': MigrateEnum(
       name: 'HorizondbClusterHighAvailabilityMode',
       members: <String, String>{
@@ -243806,6 +244197,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'HorizondbClusterPublicNetworkAccess': MigrateEnum(
       name: 'HorizondbClusterPublicNetworkAccess',
       members: <String, String>{'Disabled': 'disabled', 'Enabled': 'enabled'},
+    ),
+    'HorizondbClusterType': MigrateEnum(
+      name: 'HorizondbClusterType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'ImageCaching': MigrateEnum(
       name: 'ImageCaching',
@@ -243882,9 +244277,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'IotcentralApplicationSku',
       members: <String, String>{'ST1': 'st1', 'ST2': 'st2', 'ST0': 'st0'},
     ),
+    'IotcentralApplicationType': MigrateEnum(
+      name: 'IotcentralApplicationType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'IothubDeviceUpdateAccountSku': MigrateEnum(
       name: 'IothubDeviceUpdateAccountSku',
       members: <String, String>{'Free': 'free', 'Standard': 'standard'},
+    ),
+    'IothubDeviceUpdateAccountType': MigrateEnum(
+      name: 'IothubDeviceUpdateAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'IothubDpsAllocationPolicy': MigrateEnum(
       name: 'IothubDpsAllocationPolicy',
@@ -243916,6 +244323,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'DigitalTwinChangeEvents': 'digitalTwinChangeEvents',
         'Invalid': 'invalid',
         'TwinChangeEvents': 'twinChangeEvents',
+      },
+    ),
+    'IothubIdentityType': MigrateEnum(
+      name: 'IothubIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'IothubMinTlsVersion': MigrateEnum(
@@ -244305,6 +244720,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'InitContainers': 'initContainers',
       },
     ),
+    'KubernetesAutomaticClusterType': MigrateEnum(
+      name: 'KubernetesAutomaticClusterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'KubernetesClusterArtifactSource': MigrateEnum(
       name: 'KubernetesClusterArtifactSource',
       members: <String, String>{'Cache': 'cache', 'Direct': 'direct'},
@@ -244593,6 +245015,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'KubernetesOfficial': 'kubernetesOfficial',
       },
     ),
+    'KubernetesClusterType': MigrateEnum(
+      name: 'KubernetesClusterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'KubernetesClusterWeekIndex': MigrateEnum(
       name: 'KubernetesClusterWeekIndex',
       members: <String, String>{
@@ -244748,6 +245177,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Standard_L16s_v2': 'standardL16sV2',
         'Standard_L32as_v3': 'standardL32asV3',
         'Standard_L32s_v3': 'standardL32sV3',
+      },
+    ),
+    'KustoClusterType': MigrateEnum(
+      name: 'KustoClusterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'KustoDatabasePrincipalAssignmentPrincipalType': MigrateEnum(
@@ -245013,6 +245450,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FtpsOnly': 'ftpsOnly',
       },
     ),
+    'LinuxFunctionAppIdentityType': MigrateEnum(
+      name: 'LinuxFunctionAppIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'LinuxFunctionAppIpRestrictionDefaultAction': MigrateEnum(
       name: 'LinuxFunctionAppIpRestrictionDefaultAction',
       members: <String, String>{'Allow': 'allow', 'Deny': 'deny'},
@@ -245210,6 +245655,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
         'FtpsOnly': 'ftpsOnly',
+      },
+    ),
+    'LinuxFunctionAppSlotIdentityType': MigrateEnum(
+      name: 'LinuxFunctionAppSlotIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'LinuxFunctionAppSlotIpRestrictionDefaultAction': MigrateEnum(
@@ -245537,6 +245990,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'DiskWithVMGuestState': 'diskWithVmguestState',
       },
     ),
+    'LinuxVirtualMachineScaleSetType': MigrateEnum(
+      name: 'LinuxVirtualMachineScaleSetType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'LinuxVirtualMachineScaleSetUpgradeMode': MigrateEnum(
       name: 'LinuxVirtualMachineScaleSetUpgradeMode',
       members: <String, String>{
@@ -245569,6 +246030,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxVirtualMachineTimeout': MigrateEnum(
       name: 'LinuxVirtualMachineTimeout',
       members: <String, String>{'PT15M': 'pt15m'},
+    ),
+    'LinuxVirtualMachineType': MigrateEnum(
+      name: 'LinuxVirtualMachineType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'LinuxWebAppActionType': MigrateEnum(
       name: 'LinuxWebAppActionType',
@@ -245662,6 +246131,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'LinuxWebAppGoVersion': MigrateEnum(
       name: 'LinuxWebAppGoVersion',
       members: <String, String>{'1.19': 'v1p19', '1.18': 'v1p18'},
+    ),
+    'LinuxWebAppIdentityType': MigrateEnum(
+      name: 'LinuxWebAppIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'LinuxWebAppIpRestrictionAction': MigrateEnum(
       name: 'LinuxWebAppIpRestrictionAction',
@@ -245902,6 +246379,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LinuxWebAppSlotGoVersion',
       members: <String, String>{'1.19': 'v1p19', '1.18': 'v1p18'},
     ),
+    'LinuxWebAppSlotIdentityType': MigrateEnum(
+      name: 'LinuxWebAppSlotIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'LinuxWebAppSlotIpRestrictionAction': MigrateEnum(
       name: 'LinuxWebAppSlotIpRestrictionAction',
       members: <String, String>{'Allow': 'allow', 'Deny': 'deny'},
@@ -246094,11 +246579,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'RedirectToLoginPage': 'redirectToLoginPage',
       },
     ),
-    'LoadTestType': MigrateEnum(
-      name: 'LoadTestType',
+    'LoadTestIdentityType': MigrateEnum(
+      name: 'LoadTestIdentityType',
       members: <String, String>{
         'SystemAssigned': 'systemAssigned',
         'UserAssigned': 'userAssigned',
+      },
+    ),
+    'LoadTestType': MigrateEnum(
+      name: 'LoadTestType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
+    'LogAnalyticsClusterType': MigrateEnum(
+      name: 'LogAnalyticsClusterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'LogAnalyticsDatasourceWindowsEventTypes': MigrateEnum(
@@ -246482,6 +246982,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'LogAnalyticsWorkspaceTablePlan',
       members: <String, String>{'Analytics': 'analytics', 'Basic': 'basic'},
     ),
+    'LogAnalyticsWorkspaceType': MigrateEnum(
+      name: 'LogAnalyticsWorkspaceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'LogicAppActionHttpActionResult': MigrateEnum(
       name: 'LogicAppActionHttpActionResult',
       members: <String, String>{
@@ -246576,6 +247083,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Required': 'required',
       },
     ),
+    'LogicAppStandardConnectionStringType': MigrateEnum(
+      name: 'LogicAppStandardConnectionStringType',
+      members: <String, String>{
+        'ApiHub': 'apiHub',
+        'Custom': 'custom',
+        'DocDb': 'docDb',
+        'EventHub': 'eventHub',
+        'MySql': 'mySql',
+        'NotificationHub': 'notificationHub',
+        'PostgreSQL': 'postgreSql',
+        'RedisCache': 'redisCache',
+        'SQLAzure': 'sqlazure',
+        'SQLServer': 'sqlserver',
+        'ServiceBus': 'serviceBus',
+      },
+    ),
     'LogicAppStandardDotnetFrameworkVersion': MigrateEnum(
       name: 'LogicAppStandardDotnetFrameworkVersion',
       members: <String, String>{
@@ -246592,6 +247115,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
         'FtpsOnly': 'ftpsOnly',
+      },
+    ),
+    'LogicAppStandardIdentityType': MigrateEnum(
+      name: 'LogicAppStandardIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'LogicAppStandardIpRestrictionDefaultAction': MigrateEnum(
@@ -246633,22 +247164,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'VSTSRM': 'vstsrm',
       },
     ),
-    'LogicAppStandardType': MigrateEnum(
-      name: 'LogicAppStandardType',
-      members: <String, String>{
-        'ApiHub': 'apiHub',
-        'Custom': 'custom',
-        'DocDb': 'docDb',
-        'EventHub': 'eventHub',
-        'MySql': 'mySql',
-        'NotificationHub': 'notificationHub',
-        'PostgreSQL': 'postgreSql',
-        'RedisCache': 'redisCache',
-        'SQLAzure': 'sqlazure',
-        'SQLServer': 'sqlserver',
-        'ServiceBus': 'serviceBus',
-      },
-    ),
     'LogicAppTriggerHttpRequestMethod': MigrateEnum(
       name: 'LogicAppTriggerHttpRequestMethod',
       members: <String, String>{
@@ -246682,6 +247197,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Sunday': 'sunday',
       },
     ),
+    'LogicAppWorkflowType': MigrateEnum(
+      name: 'LogicAppWorkflowType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
+    'MachineLearningComputeClusterType': MigrateEnum(
+      name: 'MachineLearningComputeClusterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'MachineLearningComputeClusterVmPriority': MigrateEnum(
       name: 'MachineLearningComputeClusterVmPriority',
       members: <String, String>{
@@ -246692,6 +247222,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MachineLearningComputeInstanceAuthorizationType': MigrateEnum(
       name: 'MachineLearningComputeInstanceAuthorizationType',
       members: <String, String>{'personal': 'personal'},
+    ),
+    'MachineLearningComputeInstanceType': MigrateEnum(
+      name: 'MachineLearningComputeInstanceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'MachineLearningDatastoreBlobstorageServiceDataAuthIdentity': MigrateEnum(
       name: 'MachineLearningDatastoreBlobstorageServiceDataAuthIdentity',
@@ -246725,6 +247263,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FastProd': 'fastProd',
       },
     ),
+    'MachineLearningInferenceClusterType': MigrateEnum(
+      name: 'MachineLearningInferenceClusterType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'MachineLearningRegistryPublicNetworkAccess': MigrateEnum(
       name: 'MachineLearningRegistryPublicNetworkAccess',
       members: <String, String>{'Enabled': 'enabled', 'Disabled': 'disabled'},
@@ -246755,6 +247301,22 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Standard_RAGZRS': 'standardRagzrs',
         'Premium_LRS': 'premiumLrs',
         'Premium_ZRS': 'premiumZrs',
+      },
+    ),
+    'MachineLearningRegistryType': MigrateEnum(
+      name: 'MachineLearningRegistryType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
+    'MachineLearningSynapseSparkType': MigrateEnum(
+      name: 'MachineLearningSynapseSparkType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'MachineLearningWorkspaceIsolationMode': MigrateEnum(
@@ -246891,6 +247453,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Identity': 'identity',
       },
     ),
+    'MachineLearningWorkspaceType': MigrateEnum(
+      name: 'MachineLearningWorkspaceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'MaintenanceAssignmentDynamicScopeOsTypes': MigrateEnum(
       name: 'MaintenanceAssignmentDynamicScopeOsTypes',
       members: <String, String>{'Linux': 'linux', 'Windows': 'windows'},
@@ -246969,6 +247539,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'ServiceCatalog': 'serviceCatalog',
       },
     ),
+    'ManagedApplicationType': MigrateEnum(
+      name: 'ManagedApplicationType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ManagedDevopsPoolCaching': MigrateEnum(
       name: 'ManagedDevopsPoolCaching',
       members: <String, String>{
@@ -247015,6 +247593,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'StandardSSD_LRS': 'standardSsdLrs',
         'StandardSSD_ZRS': 'standardSsdZrs',
       },
+    ),
+    'ManagedDevopsPoolType': MigrateEnum(
+      name: 'ManagedDevopsPoolType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'ManagedDiskCreateOption': MigrateEnum(
       name: 'ManagedDiskCreateOption',
@@ -247095,6 +247677,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'AMLFS-Durable-Premium-250': 'amlfsDurablePremium250',
         'AMLFS-Durable-Premium-500': 'amlfsDurablePremium500',
       },
+    ),
+    'ManagedLustreFileSystemType': MigrateEnum(
+      name: 'ManagedLustreFileSystemType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'ManagedRedisClientProtocol': MigrateEnum(
       name: 'ManagedRedisClientProtocol',
@@ -247194,6 +247780,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'MemoryOptimized_M700': 'memoryOptimizedM700',
       },
     ),
+    'ManagedRedisType': MigrateEnum(
+      name: 'ManagedRedisType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ManagementGroupPolicySetDefinitionPolicyType': MigrateEnum(
       name: 'ManagementGroupPolicySetDefinitionPolicyType',
       members: <String, String>{
@@ -247222,6 +247816,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MapsAccountSkuName': MigrateEnum(
       name: 'MapsAccountSkuName',
       members: <String, String>{'G2': 'g2', 'S1': 's1', 'S0': 's0'},
+    ),
+    'MapsAccountType': MigrateEnum(
+      name: 'MapsAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'MarketplaceRoleAssignmentConditionVersion': MigrateEnum(
       name: 'MarketplaceRoleAssignmentConditionVersion',
@@ -247274,6 +247876,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'PremiumSSD': 'premiumSsd',
         'PremiumSSDv2': 'premiumSsdv2',
       },
+    ),
+    'MongoClusterType': MigrateEnum(
+      name: 'MongoClusterType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'MongoClusterUserIdentityProviderType': MigrateEnum(
       name: 'MongoClusterUserIdentityProviderType',
@@ -247457,6 +248063,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MonitorDataCollectionEndpointKind',
       members: <String, String>{'Linux': 'linux', 'Windows': 'windows'},
     ),
+    'MonitorDataCollectionRuleColumnType': MigrateEnum(
+      name: 'MonitorDataCollectionRuleColumnType',
+      members: <String, String>{
+        'boolean': 'boolean',
+        'datetime': 'datetime',
+        'dynamic': 'dynamic',
+        'int': 'int',
+        'long': 'long',
+        'real': 'real',
+        'string': 'string',
+      },
+    ),
     'MonitorDataCollectionRuleFacilityNames': MigrateEnum(
       name: 'MonitorDataCollectionRuleFacilityNames',
       members: <String, String>{
@@ -247546,13 +248164,8 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MonitorDataCollectionRuleType': MigrateEnum(
       name: 'MonitorDataCollectionRuleType',
       members: <String, String>{
-        'boolean': 'boolean',
-        'datetime': 'datetime',
-        'dynamic': 'dynamic',
-        'int': 'int',
-        'long': 'long',
-        'real': 'real',
-        'string': 'string',
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'MonitorDiagnosticSettingLogAnalyticsDestinationType': MigrateEnum(
@@ -247737,6 +248350,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Maximum': 'maximum',
         'Minimum': 'minimum',
         'Total': 'total',
+      },
+    ),
+    'MonitorScheduledQueryRulesAlertV2Type': MigrateEnum(
+      name: 'MonitorScheduledQueryRulesAlertV2Type',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'MonitorScheduledQueryRulesAlertV2WindowDuration': MigrateEnum(
@@ -247925,6 +248545,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'StorageAccessKey': 'storageAccessKey',
       },
     ),
+    'MssqlDatabaseType': MigrateEnum(
+      name: 'MssqlDatabaseType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
     'MssqlDatabaseVulnerabilityAssessmentRuleBaselineName': MigrateEnum(
       name: 'MssqlDatabaseVulnerabilityAssessmentRuleBaselineName',
       members: <String, String>{'default': 'defaultCase', 'master': 'master'},
@@ -248063,6 +248687,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'JA800': 'ja800',
       },
     ),
+    'MssqlJobAgentType': MigrateEnum(
+      name: 'MssqlJobAgentType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
     'MssqlJobScheduleType': MigrateEnum(
       name: 'MssqlJobScheduleType',
       members: <String, String>{'Once': 'once', 'Recurring': 'recurring'},
@@ -248175,6 +248803,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'GZRS': 'gzrs',
       },
     ),
+    'MssqlManagedInstanceType': MigrateEnum(
+      name: 'MssqlManagedInstanceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'MssqlServerConnectionPolicy': MigrateEnum(
       name: 'MssqlServerConnectionPolicy',
       members: <String, String>{
@@ -248200,6 +248836,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'MssqlServerSecurityAlertPolicyState': MigrateEnum(
       name: 'MssqlServerSecurityAlertPolicyState',
       members: <String, String>{'Disabled': 'disabled', 'Enabled': 'enabled'},
+    ),
+    'MssqlServerType': MigrateEnum(
+      name: 'MssqlServerType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'MssqlServerVersion': MigrateEnum(
       name: 'MssqlServerVersion',
@@ -248335,6 +248979,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'MysqlFlexibleServerReplicationRole',
       members: <String, String>{'None': 'none'},
     ),
+    'MysqlFlexibleServerType': MigrateEnum(
+      name: 'MysqlFlexibleServerType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
     'MysqlFlexibleServerVersion': MigrateEnum(
       name: 'MysqlFlexibleServerVersion',
       members: <String, String>{
@@ -248348,6 +248996,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Standard': 'standard',
         'StandardV2': 'standardV2',
+      },
+    ),
+    'NetappAccountType': MigrateEnum(
+      name: 'NetappAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'NetappPoolEncryptionType': MigrateEnum(
@@ -248798,6 +249453,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'newrelic-pay-as-you-go-free-live': 'newrelicPayAsYouGoFreeLive',
       },
     ),
+    'NewRelicMonitorType': MigrateEnum(
+      name: 'NewRelicMonitorType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'NewRelicMonitorUsageType': MigrateEnum(
       name: 'NewRelicMonitorUsageType',
       members: <String, String>{'COMMITTED': 'committed', 'PAYG': 'payg'},
@@ -248813,6 +249472,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NginxDeploymentAutomaticUpgradeChannel': MigrateEnum(
       name: 'NginxDeploymentAutomaticUpgradeChannel',
       members: <String, String>{'stable': 'stable', 'preview': 'preview'},
+    ),
+    'NginxDeploymentType': MigrateEnum(
+      name: 'NginxDeploymentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'NotificationHubApplicationMode': MigrateEnum(
       name: 'NotificationHubApplicationMode',
@@ -249062,6 +249729,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FirstLogonCommands': 'firstLogonCommands',
       },
     ),
+    'OrchestratedVirtualMachineScaleSetType': MigrateEnum(
+      name: 'OrchestratedVirtualMachineScaleSetType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
     'OrchestratedVirtualMachineScaleSetUpgradeMode': MigrateEnum(
       name: 'OrchestratedVirtualMachineScaleSetUpgradeMode',
       members: <String, String>{
@@ -249159,6 +249830,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
               'PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerProtocol',
           members: <String, String>{'TCP': 'tcp', 'UDP': 'udp'},
         ),
+    'PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType':
+        MigrateEnum(
+          name:
+              'PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType',
+          members: <String, String>{'UserAssigned': 'userAssigned'},
+        ),
     'PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackProtocol':
         MigrateEnum(
           name:
@@ -249174,6 +249851,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           name:
               'PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerProtocol',
           members: <String, String>{'TCP': 'tcp', 'UDP': 'udp'},
+        ),
+    'PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerType':
+        MigrateEnum(
+          name:
+              'PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerType',
+          members: <String, String>{'UserAssigned': 'userAssigned'},
         ),
     'PimEligibleRoleAssignmentConditionVersion': MigrateEnum(
       name: 'PimEligibleRoleAssignmentConditionVersion',
@@ -249266,6 +249949,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         'Premium_LRS': 'premiumLrs',
         'PremiumV2_LRS': 'premiumV2Lrs',
+      },
+    ),
+    'PostgresqlFlexibleServerType': MigrateEnum(
+      name: 'PostgresqlFlexibleServerType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'PostgresqlFlexibleServerVersion': MigrateEnum(
@@ -249377,6 +250068,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'PublicIpVersion',
       members: <String, String>{'IPv4': 'ipv4', 'IPv6': 'ipv6'},
     ),
+    'PurviewAccountType': MigrateEnum(
+      name: 'PurviewAccountType',
+      members: <String, String>{
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'QumuloFileSystemStorageSku': MigrateEnum(
       name: 'QumuloFileSystemStorageSku',
       members: <String, String>{
@@ -249403,6 +250101,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'GeoRedundant': 'geoRedundant',
         'LocallyRedundant': 'locallyRedundant',
         'ZoneRedundant': 'zoneRedundant',
+      },
+    ),
+    'RecoveryServicesVaultType': MigrateEnum(
+      name: 'RecoveryServicesVaultType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'RedhatOpenshiftClusterOutboundType': MigrateEnum(
@@ -249445,6 +250151,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Basic': 'basic',
         'Premium': 'premium',
         'Standard': 'standard',
+      },
+    ),
+    'RedisCacheType': MigrateEnum(
+      name: 'RedisCacheType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'RedisLinkedServerRole': MigrateEnum(
@@ -249647,6 +250361,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'standard2': 'standard2',
         'storage_optimized_l1': 'storageOptimizedL1',
         'storage_optimized_l2': 'storageOptimizedL2',
+      },
+    ),
+    'SearchServiceType': MigrateEnum(
+      name: 'SearchServiceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'SecurityCenterAssessmentPolicyCategories': MigrateEnum(
@@ -250309,6 +251031,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Standard': 'standard',
       },
     ),
+    'ServicebusNamespaceType': MigrateEnum(
+      name: 'ServicebusNamespaceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'ServicebusQueueStatus': MigrateEnum(
       name: 'ServicebusQueueStatus',
       members: <String, String>{
@@ -250428,6 +251158,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_P2': 'premiumP2',
       },
     ),
+    'SignalrServiceType': MigrateEnum(
+      name: 'SignalrServiceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'SiteRecoveryProtectionContainerMappingAuthenticationType': MigrateEnum(
       name: 'SiteRecoveryProtectionContainerMappingAuthenticationType',
       members: <String, String>{
@@ -250496,6 +251233,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'mongo': 'mongo',
         'sql': 'sql',
         'table': 'table',
+      },
+    ),
+    'SpringCloudAppType': MigrateEnum(
+      name: 'SpringCloudAppType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'SpringCloudApplicationLiveViewName': MigrateEnum(
@@ -250641,6 +251386,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'StandardGen2': 'standardGen2',
       },
     ),
+    'StackHciClusterType': MigrateEnum(
+      name: 'StackHciClusterType',
+      members: <String, String>{'SystemAssigned': 'systemAssigned'},
+    ),
     'StackHciDeploymentSettingConfigurationMode': MigrateEnum(
       name: 'StackHciDeploymentSettingConfigurationMode',
       members: <String, String>{
@@ -250702,6 +251451,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StaticWebAppSkuTier': MigrateEnum(
       name: 'StaticWebAppSkuTier',
       members: <String, String>{'Standard': 'standard', 'Free': 'free'},
+    ),
+    'StaticWebAppType': MigrateEnum(
+      name: 'StaticWebAppType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
     ),
     'StorageAccountAccessTier': MigrateEnum(
       name: 'StorageAccountAccessTier',
@@ -250894,6 +251650,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StorageAccountTier': MigrateEnum(
       name: 'StorageAccountTier',
       members: <String, String>{'Premium': 'premium', 'Standard': 'standard'},
+    ),
+    'StorageAccountType': MigrateEnum(
+      name: 'StorageAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'StorageAccountVersions': MigrateEnum(
       name: 'StorageAccountVersions',
@@ -251097,6 +251861,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'StreamAnalyticsJobEventsOutOfOrderPolicy': MigrateEnum(
       name: 'StreamAnalyticsJobEventsOutOfOrderPolicy',
       members: <String, String>{'Adjust': 'adjust', 'Drop': 'drop'},
+    ),
+    'StreamAnalyticsJobIdentityType': MigrateEnum(
+      name: 'StreamAnalyticsJobIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
     ),
     'StreamAnalyticsJobOutputErrorPolicy': MigrateEnum(
       name: 'StreamAnalyticsJobOutputErrorPolicy',
@@ -251701,6 +252472,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Unsafe_Action': 'unsafeAction',
       },
     ),
+    'SynapseWorkspaceType': MigrateEnum(
+      name: 'SynapseWorkspaceType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'SystemCenterVirtualMachineManagerVirtualMachineInstanceBusType':
         MigrateEnum(
           name:
@@ -251791,6 +252570,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'VideoIndexerAccountPublicNetworkAccess': MigrateEnum(
       name: 'VideoIndexerAccountPublicNetworkAccess',
       members: <String, String>{'Disabled': 'disabled', 'Enabled': 'enabled'},
+    ),
+    'VideoIndexerAccountType': MigrateEnum(
+      name: 'VideoIndexerAccountType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'VirtualDesktopApplicationCommandLineArgumentPolicy': MigrateEnum(
       name: 'VirtualDesktopApplicationCommandLineArgumentPolicy',
@@ -252043,6 +252830,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Running': 'running',
       },
     ),
+    'VirtualMachineScaleSetType': MigrateEnum(
+      name: 'VirtualMachineScaleSetType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'VirtualMachineScaleSetUpgradePolicyMode': MigrateEnum(
       name: 'VirtualMachineScaleSetUpgradePolicyMode',
       members: <String, String>{
@@ -252073,6 +252868,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_LRS': 'premiumLrs',
         'Standard_LRS': 'standardLrs',
         'StandardSSD_LRS': 'standardSsdLrs',
+      },
+    ),
+    'VirtualMachineType': MigrateEnum(
+      name: 'VirtualMachineType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'VirtualNetworkEnforcement': MigrateEnum(
@@ -252783,6 +253586,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'Premium_P2': 'premiumP2',
       },
     ),
+    'WebPubsubSocketioType': MigrateEnum(
+      name: 'WebPubsubSocketioType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
+    'WebPubsubType': MigrateEnum(
+      name: 'WebPubsubType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'WindowsFunctionAppAction': MigrateEnum(
       name: 'WindowsFunctionAppAction',
       members: <String, String>{'Allow': 'allow', 'Deny': 'deny'},
@@ -252860,6 +253677,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
         'FtpsOnly': 'ftpsOnly',
+      },
+    ),
+    'WindowsFunctionAppIdentityType': MigrateEnum(
+      name: 'WindowsFunctionAppIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'WindowsFunctionAppIpRestrictionDefaultAction': MigrateEnum(
@@ -253047,6 +253872,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
         'FtpsOnly': 'ftpsOnly',
+      },
+    ),
+    'WindowsFunctionAppSlotIdentityType': MigrateEnum(
+      name: 'WindowsFunctionAppSlotIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'WindowsFunctionAppSlotIpRestrictionDefaultAction': MigrateEnum(
@@ -253371,6 +254204,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FirstLogonCommands': 'firstLogonCommands',
       },
     ),
+    'WindowsVirtualMachineScaleSetType': MigrateEnum(
+      name: 'WindowsVirtualMachineScaleSetType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'WindowsVirtualMachineScaleSetUpgradeMode': MigrateEnum(
       name: 'WindowsVirtualMachineScaleSetUpgradeMode',
       members: <String, String>{
@@ -253410,6 +254251,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'WindowsVirtualMachineTimeout': MigrateEnum(
       name: 'WindowsVirtualMachineTimeout',
       members: <String, String>{'PT15M': 'pt15m'},
+    ),
+    'WindowsVirtualMachineType': MigrateEnum(
+      name: 'WindowsVirtualMachineType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
     ),
     'WindowsWebAppActionType': MigrateEnum(
       name: 'WindowsWebAppActionType',
@@ -253519,6 +254368,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'AllAllowed': 'allAllowed',
         'Disabled': 'disabled',
         'FtpsOnly': 'ftpsOnly',
+      },
+    ),
+    'WindowsWebAppIdentityType': MigrateEnum(
+      name: 'WindowsWebAppIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
     'WindowsWebAppIpRestrictionAction': MigrateEnum(
@@ -253744,6 +254601,14 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FtpsOnly': 'ftpsOnly',
       },
     ),
+    'WindowsWebAppSlotIdentityType': MigrateEnum(
+      name: 'WindowsWebAppSlotIdentityType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+        'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
+      },
+    ),
     'WindowsWebAppSlotIpRestrictionAction': MigrateEnum(
       name: 'WindowsWebAppSlotIpRestrictionAction',
       members: <String, String>{'Allow': 'allow', 'Deny': 'deny'},
@@ -253915,6 +254780,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'S4HANA': 's4hana',
       },
     ),
+    'WorkloadsSapDiscoveryVirtualInstanceType': MigrateEnum(
+      name: 'WorkloadsSapDiscoveryVirtualInstanceType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
     'WorkloadsSapSingleNodeVirtualInstanceDataDiskVolumeName': MigrateEnum(
       name: 'WorkloadsSapSingleNodeVirtualInstanceDataDiskVolumeName',
       members: <String, String>{'default': 'defaultCase'},
@@ -253956,6 +254825,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'StandardSSD_ZRS': 'standardSsdZrs',
         'UltraSSD_LRS': 'ultraSsdLrs',
       },
+    ),
+    'WorkloadsSapSingleNodeVirtualInstanceType': MigrateEnum(
+      name: 'WorkloadsSapSingleNodeVirtualInstanceType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'WorkloadsSapSingleNodeVirtualInstanceVolumeName': MigrateEnum(
       name: 'WorkloadsSapSingleNodeVirtualInstanceVolumeName',
@@ -254027,6 +254900,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'StandardSSD_ZRS': 'standardSsdZrs',
         'UltraSSD_LRS': 'ultraSsdLrs',
       },
+    ),
+    'WorkloadsSapThreeTierVirtualInstanceType': MigrateEnum(
+      name: 'WorkloadsSapThreeTierVirtualInstanceType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
     ),
     'WorkloadsSapThreeTierVirtualInstanceVolumeName': MigrateEnum(
       name: 'WorkloadsSapThreeTierVirtualInstanceVolumeName',

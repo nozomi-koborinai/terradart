@@ -90,13 +90,34 @@ final class EventgridDomainIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final EventgridDomainType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EventgridDomainType._(TfArg<String> _)
+    implements TfArg<String> {
+  EventgridDomainType.variable(String name) : this._(TfArg.variable(name));
+  EventgridDomainType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EventgridDomainType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = EventgridDomainType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = EventgridDomainType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<EventgridDomainType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `input_mapping_default_values` block of

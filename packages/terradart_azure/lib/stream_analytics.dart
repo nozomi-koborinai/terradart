@@ -29,6 +29,7 @@ export 'src/stream_analytics/azurerm_stream_analytics_job.dart'
         StreamAnalyticsJobContentStoragePolicy,
         StreamAnalyticsJobEventsOutOfOrderPolicy,
         StreamAnalyticsJobIdentity,
+        StreamAnalyticsJobIdentityType,
         StreamAnalyticsJobOutputErrorPolicy,
         StreamAnalyticsJobSkuName,
         StreamAnalyticsJobStorageAccount,

@@ -38,5 +38,6 @@ export 'src/managed_devops/azurerm_managed_devops_pool.dart'
         ManagedDevopsPoolSundaySchedule,
         ManagedDevopsPoolThursdaySchedule,
         ManagedDevopsPoolTuesdaySchedule,
+        ManagedDevopsPoolType,
         ManagedDevopsPoolVirtualMachineScaleSetFabric,
         ManagedDevopsPoolWednesdaySchedule;

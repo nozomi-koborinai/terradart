@@ -276,13 +276,38 @@ final class MssqlManagedInstanceIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final MssqlManagedInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MssqlManagedInstanceType._(TfArg<String> _)
+    implements TfArg<String> {
+  MssqlManagedInstanceType.variable(String name) : this._(TfArg.variable(name));
+  MssqlManagedInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MssqlManagedInstanceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MssqlManagedInstanceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MssqlManagedInstanceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MssqlManagedInstanceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MssqlManagedInstanceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_mssql_managed_instance`.

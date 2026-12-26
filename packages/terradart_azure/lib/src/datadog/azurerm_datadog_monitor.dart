@@ -55,10 +55,25 @@ final class DatadogMonitorDatadogOrganization {
 final class DatadogMonitorIdentity {
   const DatadogMonitorIdentity({required this.type});
 
-  final TfArg<String> type;
+  final DatadogMonitorType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DatadogMonitorType._(TfArg<String> _)
+    implements TfArg<String> {
+  DatadogMonitorType.variable(String name) : this._(TfArg.variable(name));
+  DatadogMonitorType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DatadogMonitorType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = DatadogMonitorType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<DatadogMonitorType> values = [systemAssigned];
 }
 
 /// Typed helper for the `user` block of

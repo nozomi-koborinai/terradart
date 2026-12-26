@@ -1467,7 +1467,7 @@ final class FunctionAppFlexConsumptionConnectionString {
 
   final TfArg<String> name;
 
-  final FunctionAppFlexConsumptionType type;
+  final FunctionAppFlexConsumptionConnectionStringType type;
 
   final Sensitive<String> value;
 
@@ -1480,45 +1480,53 @@ final class FunctionAppFlexConsumptionConnectionString {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const FunctionAppFlexConsumptionType._(TfArg<String> _)
+extension type const FunctionAppFlexConsumptionConnectionStringType._(
+  TfArg<String> _
+)
     implements TfArg<String> {
-  FunctionAppFlexConsumptionType.variable(String name)
+  FunctionAppFlexConsumptionConnectionStringType.variable(String name)
     : this._(TfArg.variable(name));
-  FunctionAppFlexConsumptionType.expression(String template)
+  FunctionAppFlexConsumptionConnectionStringType.expression(String template)
     : this._(TfArg.expression(template));
-  const FunctionAppFlexConsumptionType.arg(TfArg<String> arg) : this._(arg);
+  const FunctionAppFlexConsumptionConnectionStringType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const apiHub = FunctionAppFlexConsumptionType._(
+  static const apiHub = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
-  static const custom = FunctionAppFlexConsumptionType._(
+  static const custom = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docDb = FunctionAppFlexConsumptionType._(TfArgLiteral('DocDb'));
-  static const eventHub = FunctionAppFlexConsumptionType._(
+  static const docDb = FunctionAppFlexConsumptionConnectionStringType._(
+    TfArgLiteral('DocDb'),
+  );
+  static const eventHub = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mySql = FunctionAppFlexConsumptionType._(TfArgLiteral('MySql'));
-  static const notificationHub = FunctionAppFlexConsumptionType._(
-    TfArgLiteral('NotificationHub'),
+  static const mySql = FunctionAppFlexConsumptionConnectionStringType._(
+    TfArgLiteral('MySql'),
   );
-  static const postgreSql = FunctionAppFlexConsumptionType._(
+  static const notificationHub =
+      FunctionAppFlexConsumptionConnectionStringType._(
+        TfArgLiteral('NotificationHub'),
+      );
+  static const postgreSql = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const redisCache = FunctionAppFlexConsumptionType._(
+  static const redisCache = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
-  static const sqlazure = FunctionAppFlexConsumptionType._(
+  static const sqlazure = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('SQLAzure'),
   );
-  static const sqlserver = FunctionAppFlexConsumptionType._(
+  static const sqlserver = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const serviceBus = FunctionAppFlexConsumptionType._(
+  static const serviceBus = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
-  static const List<FunctionAppFlexConsumptionType> values = [
+  static const List<FunctionAppFlexConsumptionConnectionStringType> values = [
     apiHub,
     custom,
     docDb,
@@ -1544,13 +1552,41 @@ final class FunctionAppFlexConsumptionIdentity {
 
   final TfArg<List<String>>? identityIds;
 
-  final TfArg<String> type;
+  final FunctionAppFlexConsumptionIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const FunctionAppFlexConsumptionIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  FunctionAppFlexConsumptionIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  FunctionAppFlexConsumptionIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const FunctionAppFlexConsumptionIdentityType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = FunctionAppFlexConsumptionIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = FunctionAppFlexConsumptionIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned =
+      FunctionAppFlexConsumptionIdentityType._(
+        TfArgLiteral('SystemAssigned, UserAssigned'),
+      );
+
+  static const List<FunctionAppFlexConsumptionIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of

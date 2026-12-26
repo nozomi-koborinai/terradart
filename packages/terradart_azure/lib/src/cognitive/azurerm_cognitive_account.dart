@@ -236,13 +236,38 @@ final class CognitiveAccountIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final CognitiveAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CognitiveAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  CognitiveAccountType.variable(String name) : this._(TfArg.variable(name));
+  CognitiveAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CognitiveAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = CognitiveAccountType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = CognitiveAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = CognitiveAccountType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<CognitiveAccountType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_acls` block of

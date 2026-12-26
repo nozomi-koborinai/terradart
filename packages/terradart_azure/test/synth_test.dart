@@ -9,6 +9,7 @@ import 'package:terradart_azure/network.dart';
 import 'package:terradart_azure/provider.dart';
 import 'package:terradart_azure/resource.dart';
 import 'package:terradart_azure/site_recovery.dart';
+import 'package:terradart_azure/storage.dart';
 import 'package:terradart_azure/subnet.dart';
 import 'package:test/test.dart';
 
@@ -525,6 +526,21 @@ void main() {
       'managed_disk': [
         {'disk_id': 'disk', 'target_disk_type': 'Premium_LRS'},
       ],
+    });
+  });
+
+  test('managed identity type enum synthesizes the provider wire values', () {
+    final account = AzurermStorageAccount(
+      'app',
+      accountReplicationType: .lrs,
+      accountTier: .standard,
+      identity: const StorageAccountIdentity(type: .systemAssignedUserAssigned),
+      location: const .literal('eastus'),
+      name: const .literal('appstorage'),
+      resourceGroupName: .literal('app'),
+    );
+    expect(_synthedArgs(account, const {'identity'}), {
+      'identity': {'type': 'SystemAssigned, UserAssigned'},
     });
   });
 }

@@ -15,6 +15,11 @@ properties:
         enum_values:
           - "ZoneRedundant"
           - "SameZone"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
   - api_name: public_network_access
     enum_values:
       - "Disabled"

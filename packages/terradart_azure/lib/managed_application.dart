@@ -12,7 +12,8 @@ export 'src/managed_application/azurerm_managed_application.dart'
         AzurermManagedApplication,
         ManagedApplicationIdentity,
         ManagedApplicationKind,
-        ManagedApplicationPlan;
+        ManagedApplicationPlan,
+        ManagedApplicationType;
 export 'src/managed_application/azurerm_managed_application_definition.dart'
     show
         AzurermManagedApplicationDefinition,
