@@ -202,6 +202,79 @@ The fields, by the resource they name:
 - `resourceGroupName` takes `RefTo<AzurermResourceGroup>` and emits its
   `name`: `DataShareDatasetBlobStorageAccount`.
 
+### Write-only inputs take `Sensitive<T>`
+
+**Breaking (`terradart_google`, `terradart_google_beta`, `terradart_aws`,
+`terradart_azure`).** Every provider schema attribute marked `write_only: true`
+now takes `Sensitive<T>` and is added to the resource's `sensitiveFields`, even
+when the upstream provider schema leaves `sensitive` unset. Plain literals
+(`.literal(...)`) are rejected at compile time so a write-only secret never
+lands in `tf-out/main.tf.json`.
+
+- Pass a sensitive Terraform variable (`variable<String>('...', sensitive: true)`),
+  `.variable('...')`, `.expression(...)`, or a `TfRef<String>` attribute getter.
+- Drop `const` on any payload or helper constructor that holds a write-only
+  input, because `Sensitive` values are not `const`.
+- Every `*_wo_version` companion input keeps `TfArg<T>` and still takes
+  `.literal(...)`.
+- `terradart migrate` refuses to copy a literal into a write-only input and
+  keeps `terraform.workspace` as `.expression(...)` there rather than emitting
+  `.workspace()` or `.literal(workspace)`.
+
+| Before | After |
+|---|---|
+| `GoogleSqlUser('app', passwordWo: .literal('...'), ...)` | `GoogleSqlUser('app', passwordWo: .variable('db_password'), ...)` |
+| `const SecretManagerSecretVersionWriteOnlyPayload(secretDataWo: .literal('...'), secretDataWoVersion: .literal('1'))` | `SecretManagerSecretVersionWriteOnlyPayload(secretDataWo: .variable('db_password'), secretDataWoVersion: const .literal('1'))` |
+| `AlloydbUserPassword.passwordWo(.literal('...'))` | `AlloydbUserPassword.passwordWo(.variable('db_password'))` |
+| `FirebaseAiLogicConfigApiKey.apiKeyWo(.literal('...'))` | `FirebaseAiLogicConfigApiKey.apiKeyWo(.variable('api_key'))` |
+| `AcmCertificateSource.privateKeyWo(.literal('...'))` | `AcmCertificateSource.privateKeyWo(.variable('private_key'))` |
+| `KeyVaultSecretValue.valueWo(.literal('...'))` | `KeyVaultSecretValue.valueWo(.variable('secret_value'))` |
+
+The affected inputs, by package:
+
+- **`terradart_google`**:
+  `AgentIdentityAuthProviderThreeLeggedOauthClientSecret.clientSecretWo`,
+  `AgentIdentityAuthProviderTwoLeggedOauthClientSecret.clientSecretWo`,
+  `AlloydbClusterPassword.passwordWo`, `AlloydbUserPassword.passwordWo`,
+  `AppEngineApplicationIap.oauth2ClientSecretWo`,
+  `BigqueryConnectionCloudSqlPassword.passwordWo`,
+  `BigqueryDataTransferConfigSecretAccessKey.secretAccessKeyWo`,
+  `CertificateManagerCertificatePrivateKey.pemPrivateKeyWo`,
+  `CesDeploymentInstagramCredentialsAuthCode.authCodeWo`,
+  `CesDeploymentPin.pinWo`,
+  `CesDeploymentWhatsappCredentialsAuthCode.authCodeWo`,
+  `ComputeBackendServiceOauth2ClientId.oauth2ClientIdWo`,
+  `ComputeBackendServiceOauth2ClientSecret.oauth2ClientSecretWo`,
+  `ComputeDiskRawKey.rawKeyWo`, `ComputeDiskRsaEncryptedKey.rsaEncryptedKeyWo`,
+  `ComputeRegionDiskRawKey.rawKeyWo`,
+  `ComputeRegionDiskRsaEncryptedKey.rsaEncryptedKeyWo`,
+  `ComputeRegionSslCertificatePrivateKey.privateKeyWo`,
+  `ComputeSslCertificatePrivateKey.privateKeyWo`,
+  `ComputeVpnTunnelSharedSecret.sharedSecretWo`,
+  `GoogleSqlDatabaseInstance.rootPasswordWo`, `GoogleSqlUser.passwordWo`,
+  `IamWorkforcePoolProviderPlainText.plainTextWo`,
+  `MonitoringNotificationChannelCredential.authTokenWo`,
+  `MonitoringNotificationChannelCredential.passwordWo`,
+  `MonitoringNotificationChannelCredential.serviceKeyWo`,
+  `MonitoringUptimeCheckConfigPassword.passwordWo`,
+  `SecretManagerRegionalSecretManagedRotationPassword.passwordWo`,
+  `SecretManagerRegionalSecretVersionPayload.secretDataWo`,
+  `SecretManagerSecretVersionPayload.writeOnly` (`secretDataWo`).
+- **`terradart_google_beta`**:
+  `FirebaseAiLogicConfigApiKey.apiKeyWo`.
+- **`terradart_aws`**:
+  `AcmCertificateSource.privateKeyWo`,
+  `DocdbClusterMasterPassword.masterPasswordWo`,
+  `RedshiftserverlessNamespaceAdminPassword.adminUserPasswordWo`.
+- **`terradart_azure`**:
+  `AzurermSearchServiceDatasourceBlob.connectionStringWo`,
+  `AzurermSubnet.networkSecurityGroupIdWo`, `AzurermSubnet.routeTableIdWo`,
+  `HorizondbClusterAdministratorPassword.administratorPasswordWo`,
+  `IothubDeviceUpdateInstanceDiagnosticStorageAccount.connectionStringWo`,
+  `KeyVaultSecretValue.valueWo`, `MssqlJobCredentialPassword.passwordWo`,
+  `MysqlFlexibleServerAdministratorPassword.administratorPasswordWo`,
+  `PostgresqlFlexibleServerAdministratorPassword.administratorPasswordWo`.
+
 ### Google subnetwork inputs take `RefTo<GoogleComputeSubnetwork>`
 
 **Breaking (`terradart_google`).** Every input that names a Compute Engine
@@ -9962,9 +10035,7 @@ attribute its `ref` emits, and the inputs that take it.
 
 - `AzurermNatGateway`, `id`: `AzurermSubnetNatGatewayAssociation.natGatewayId`.
 - `AzurermNetworkManagerIpamPool`, `id`: `SubnetIpAddressPool.id`.
-- `AzurermNetworkSecurityGroup`, `id`:
-  `AzurermSubnet.networkSecurityGroupIdWo`.
-- `AzurermRouteTable`, `id`: `AzurermSubnet.routeTableIdWo`,
+- `AzurermRouteTable`, `id`:
   `AzurermSubnetRouteTableAssociation.routeTableId`.
 - `AzurermSubnetServiceEndpointStoragePolicy`, `id`:
   `AzurermSubnet.serviceEndpointPolicyIds`.
@@ -10876,6 +10947,32 @@ The inputs and their enum types:
 - `AppwriteWafRule.resourceType` → `WafRuleResourceType`
 - `AppwriteWafRule.strategy` → `WafRuleStrategy`
 - `AppwriteWafRule.type` → `WafRuleAction`
+
+### Sealed exclusive arguments in `terradart_appwrite`
+
+**Breaking (`terradart_appwrite`).** Exclusive inputs on two resources and two
+data sources now take a sealed argument instead of separate optional parameters:
+
+- `AppwriteMonitor`: `domain`, `host` and `url` are replaced by the optional
+  sealed `target` (`MonitorTarget`: `.domain(...)`, `.host(...)`, `.url(...)`).
+- `AppwriteProjectPlatform`: `applicationId`, `bundleIdentifier`, `hostname`,
+  `packageIdentifierName` and `packageName` are replaced by the required sealed
+  `identifier` (`ProjectPlatformIdentifier`: `.applicationId(...)`,
+  `.bundleIdentifier(...)`, `.hostname(...)`, `.packageIdentifierName(...)`,
+  `.packageName(...)`).
+- `DataAppwriteDomain`: `domain` and `id` are replaced by the required sealed
+  `identifier` (`DataDomainIdentifier`: `.domain(...)`, `.id(...)`).
+- `DataAppwriteProxyRule`: `domain` and `id` are replaced by the required sealed
+  `identifier` (`DataProxyRuleIdentifier`: `.domain(...)`, `.id(...)`).
+
+The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AppwriteMonitor('api', name: .literal('api'), type: .literal('http'), url: .literal('https://example.com'))` | `AppwriteMonitor('api', name: .literal('api'), type: .http, target: .url(.literal('https://example.com')))` |
+| `AppwriteProjectPlatform('web', name: .literal('web'), type: .literal('web'), hostname: .literal('app.example.com'))` | `AppwriteProjectPlatform('web', name: .literal('web'), type: .web, identifier: .hostname(.literal('app.example.com')))` |
+| `DataAppwriteDomain('main', domain: .literal('example.com'))` | `DataAppwriteDomain('main', identifier: .domain(.literal('example.com')))` |
+| `DataAppwriteProxyRule('dash', domain: .literal('app.example.com'))` | `DataAppwriteProxyRule('dash', identifier: .domain(.literal('app.example.com')))` |
 
 ### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
 

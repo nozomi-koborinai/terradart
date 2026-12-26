@@ -4,3 +4,9 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - name
+  - steps
+  - repeat
+  - organization_id

@@ -4,3 +4,11 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - user_id
+  - provider_type
+  - identifier
+  - name
+  - provider_id
+  - project_id

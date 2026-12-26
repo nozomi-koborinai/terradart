@@ -703,7 +703,7 @@ List<NestedAttrSpec> _collectAttrs(
         reference: typeInfo.enumValues == null && override == null
             ? references([...path, tfName])
             : null,
-        sensitive: body['sensitive'] == true,
+        sensitive: body['sensitive'] == true || body['write_only'] == true,
       ),
     );
   }

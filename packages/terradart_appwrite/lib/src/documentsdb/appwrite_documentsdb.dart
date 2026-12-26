@@ -36,12 +36,12 @@ extension type const DocumentsdbSyncMode._(TfArg<String> _)
 final class AppwriteDocumentsdb extends Resource {
   AppwriteDocumentsdb(
     super.localName, {
-    TfArg<bool>? enabled,
     required TfArg<String> name,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<num>? replicas,
+    TfArg<bool>? enabled,
     TfArg<String>? specification,
+    TfArg<num>? replicas,
     DocumentsdbSyncMode? syncMode,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,12 +49,12 @@ final class AppwriteDocumentsdb extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'enabled': ?enabled,
            'name': name,
-           'project_id': ?projectId?.encodeAs('id'),
-           'replicas': ?replicas,
+           'enabled': ?enabled,
            'specification': ?specification,
+           'replicas': ?replicas,
            'sync_mode': ?syncMode,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

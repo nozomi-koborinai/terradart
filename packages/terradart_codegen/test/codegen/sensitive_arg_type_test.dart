@@ -12,12 +12,8 @@ Map<String, dynamic> _credential({bool sensitive = true}) => {
     'attributes': {
       'user': {'type': 'string', 'required': true},
       'password': {'type': 'string', 'optional': true, 'sensitive': sensitive},
-      'password_wo': {
-        'type': 'string',
-        'optional': true,
-        'sensitive': true,
-        'write_only': true,
-      },
+      'password_wo': {'type': 'string', 'optional': true, 'write_only': true},
+      'password_wo_version': {'type': 'number', 'optional': true},
     },
   },
 };
@@ -29,21 +25,23 @@ void main() {
     expect(argTypeFor('XMode', sensitive: true), 'XMode');
   });
 
-  test('a write-only input is sensitive too', () {
-    Attribute attr({required bool sensitive}) => Attribute(
-      name: 'password_wo',
-      type: const StringType(),
-      constraints: Constraints(
-        optional: true,
-        sensitive: sensitive,
-        writeOnly: true,
-      ),
-    );
-    expect(takesSensitive(attr(sensitive: true)), isTrue);
-    expect(takesSensitive(attr(sensitive: false)), isFalse);
+  test('a write-only input takes Sensitive even when not marked sensitive', () {
+    Attribute attr({required bool sensitive, required bool writeOnly}) =>
+        Attribute(
+          name: writeOnly ? 'password_wo' : 'password_wo_version',
+          type: const StringType(),
+          constraints: Constraints(
+            optional: true,
+            sensitive: sensitive,
+            writeOnly: writeOnly,
+          ),
+        );
+    expect(takesSensitive(attr(sensitive: true, writeOnly: true)), isTrue);
+    expect(takesSensitive(attr(sensitive: false, writeOnly: true)), isTrue);
+    expect(takesSensitive(attr(sensitive: false, writeOnly: false)), isFalse);
   });
 
-  test('a nested sensitive field renders Sensitive<T>', () {
+  test('a nested sensitive or write-only field renders Sensitive<T>', () {
     final specs = collectNestedTypes(
       resourceBlock: {
         'block_types': {'credential': _credential()},
@@ -55,11 +53,13 @@ void main() {
     final attrs = {for (final a in specs.single.attrs) a.tfName: a};
     expect(attrs['password']!.sensitive, isTrue);
     expect(attrs['password_wo']!.sensitive, isTrue);
+    expect(attrs['password_wo_version']!.sensitive, isFalse);
     expect(attrs['user']!.sensitive, isFalse);
 
     final source = renderNestedTypes(specs, resourceTerraformType: 'x_thing');
     expect(source, contains('final Sensitive<String>? password;'));
     expect(source, contains('final Sensitive<String>? passwordWo;'));
+    expect(source, contains('final TfArg<num>? passwordWoVersion;'));
     expect(source, contains('final TfArg<String> user;'));
   });
 

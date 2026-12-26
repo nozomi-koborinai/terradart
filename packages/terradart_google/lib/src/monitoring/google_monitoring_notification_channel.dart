@@ -6,8 +6,11 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `google_monitoring_notification_channel`.
 const Set<String> _googleMonitoringNotificationChannelSensitive = <String>{
   'sensitive_labels.auth_token',
+  'sensitive_labels.auth_token_wo',
   'sensitive_labels.password',
+  'sensitive_labels.password_wo',
   'sensitive_labels.service_key',
+  'sensitive_labels.service_key_wo',
 };
 
 /// Typed helper for the `sensitive_labels` block of
@@ -52,7 +55,7 @@ sealed class MonitoringNotificationChannelCredential {
 
   /// Sets `auth_token_wo`.
   const factory MonitoringNotificationChannelCredential.authTokenWo(
-    TfArg<String> authTokenWo,
+    Sensitive<String> authTokenWo,
   ) = MonitoringNotificationChannelCredentialAuthTokenWo;
 
   /// Sets `password`.
@@ -62,7 +65,7 @@ sealed class MonitoringNotificationChannelCredential {
 
   /// Sets `password_wo`.
   const factory MonitoringNotificationChannelCredential.passwordWo(
-    TfArg<String> passwordWo,
+    Sensitive<String> passwordWo,
   ) = MonitoringNotificationChannelCredentialPasswordWo;
 
   /// Sets `service_key`.
@@ -72,7 +75,7 @@ sealed class MonitoringNotificationChannelCredential {
 
   /// Sets `service_key_wo`.
   const factory MonitoringNotificationChannelCredential.serviceKeyWo(
-    TfArg<String> serviceKeyWo,
+    Sensitive<String> serviceKeyWo,
   ) = MonitoringNotificationChannelCredentialServiceKeyWo;
 
   /// The Terraform argument this choice sets.
@@ -104,7 +107,7 @@ final class MonitoringNotificationChannelCredentialAuthTokenWo
     extends MonitoringNotificationChannelCredential {
   const MonitoringNotificationChannelCredentialAuthTokenWo(this.authTokenWo);
 
-  final TfArg<String> authTokenWo;
+  final Sensitive<String> authTokenWo;
 
   @internal
   @override
@@ -136,7 +139,7 @@ final class MonitoringNotificationChannelCredentialPasswordWo
     extends MonitoringNotificationChannelCredential {
   const MonitoringNotificationChannelCredentialPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override
@@ -168,7 +171,7 @@ final class MonitoringNotificationChannelCredentialServiceKeyWo
     extends MonitoringNotificationChannelCredential {
   const MonitoringNotificationChannelCredentialServiceKeyWo(this.serviceKeyWo);
 
-  final TfArg<String> serviceKeyWo;
+  final Sensitive<String> serviceKeyWo;
 
   @internal
   @override
@@ -260,7 +263,7 @@ final class MonitoringNotificationChannelCredentialServiceKeyWo
 ///     replication: .auto(const SecretManagerSecretAuto()),
 ///   )).ref,
 ///   payload: SecretManagerSecretVersionWriteOnlyPayload(
-///     secretDataWo: .literal('xoxb-token'),
+///     secretDataWo: .variable('slack_bot_token'),
 ///     secretDataWoVersion: .literal('1'),
 ///   ),
 /// ));

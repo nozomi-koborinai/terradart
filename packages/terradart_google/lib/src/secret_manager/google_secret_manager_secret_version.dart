@@ -9,6 +9,7 @@ import '../secret_manager/google_secret_manager_secret.dart'
 /// Sensitive field paths for `google_secret_manager_secret_version`.
 const Set<String> _googleSecretManagerSecretVersionSensitive = <String>{
   'secret_data',
+  'secret_data_wo',
 };
 
 /// Secret data of `google_secret_manager_secret_version`. Sealed so the
@@ -20,7 +21,7 @@ sealed class SecretManagerSecretVersionPayload {
 
   /// Write-only secret data (Terraform 1.11+): the provider sends [secretDataWo] to Secret Manager but never stores it in state.
   const factory SecretManagerSecretVersionPayload.writeOnly({
-    required TfArg<String> secretDataWo,
+    required Sensitive<String> secretDataWo,
     required TfArg<String> secretDataWoVersion,
   }) = SecretManagerSecretVersionWriteOnlyPayload;
 
@@ -54,7 +55,7 @@ final class SecretManagerSecretVersionWriteOnlyPayload
     required this.secretDataWoVersion,
   });
 
-  final TfArg<String> secretDataWo;
+  final Sensitive<String> secretDataWo;
 
   /// Non-empty version tag of [secretDataWo]; `'0'` counts as unset.
   final TfArg<String> secretDataWoVersion;
@@ -144,17 +145,17 @@ extension type const SecretManagerSecretVersionDeletionPolicy._(TfArg<String> _)
 ///   in Terraform state (deprecated by Terradart policy).
 ///
 /// ```dart
+/// final apiKeyValue = variable<String>('api_key', sensitive: true);
 /// final apiKey = add(GoogleSecretManagerSecret(
 ///   'api_key',
 ///   secretId: .literal('api-key'),
 ///   replication: .auto(.new()),
 /// ));
-/// const apiKeyValue = 'secret';
 /// GoogleSecretManagerSecretVersion(
 ///   'api_key_v1',
 ///   secret: apiKey.ref,
 ///   payload: SecretManagerSecretVersionWriteOnlyPayload(
-///     secretDataWo: TfArg.literal(apiKeyValue),
+///     secretDataWo: apiKeyValue,
 ///     secretDataWoVersion: TfArg.literal('1'),
 ///   ),
 /// );

@@ -38,7 +38,15 @@ export 'src/project/appwrite_project_oauth_provider.dart'
         ProjectOauthProviderClientSecretWo,
         ProjectOauthProviderName;
 export 'src/project/appwrite_project_platform.dart'
-    show AppwriteProjectPlatform, ProjectPlatformType;
+    show
+        AppwriteProjectPlatform,
+        ProjectPlatformBundleIdentifier,
+        ProjectPlatformIdentifier,
+        ProjectPlatformIdentifierApplicationId,
+        ProjectPlatformIdentifierHostname,
+        ProjectPlatformIdentifierPackageIdentifierName,
+        ProjectPlatformIdentifierPackageName,
+        ProjectPlatformType;
 export 'src/project/appwrite_project_prefs.dart' show AppwriteProjectPrefs;
 export 'src/project/appwrite_project_protocols.dart'
     show AppwriteProjectProtocols;
