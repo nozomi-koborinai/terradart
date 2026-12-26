@@ -19,13 +19,13 @@ extension type const DatabaseMigrationProjectSourcePlatform._(TfArg<String> _)
   const DatabaseMigrationProjectSourcePlatform.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const mongodb = DatabaseMigrationProjectSourcePlatform._(
+  static const mongoDb = DatabaseMigrationProjectSourcePlatform._(
     TfArgLiteral('MongoDb'),
   );
-  static const mysql = DatabaseMigrationProjectSourcePlatform._(
+  static const mySql = DatabaseMigrationProjectSourcePlatform._(
     TfArgLiteral('MySQL'),
   );
-  static const postgresql = DatabaseMigrationProjectSourcePlatform._(
+  static const postgreSql = DatabaseMigrationProjectSourcePlatform._(
     TfArgLiteral('PostgreSql'),
   );
   static const sql = DatabaseMigrationProjectSourcePlatform._(
@@ -36,9 +36,9 @@ extension type const DatabaseMigrationProjectSourcePlatform._(TfArg<String> _)
   );
 
   static const List<DatabaseMigrationProjectSourcePlatform> values = [
-    mongodb,
-    mysql,
-    postgresql,
+    mongoDb,
+    mySql,
+    postgreSql,
     sql,
     unknown,
   ];
@@ -54,13 +54,13 @@ extension type const DatabaseMigrationProjectTargetPlatform._(TfArg<String> _)
   const DatabaseMigrationProjectTargetPlatform.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azuredbformysql = DatabaseMigrationProjectTargetPlatform._(
+  static const azureDbForMySql = DatabaseMigrationProjectTargetPlatform._(
     TfArgLiteral('AzureDbForMySql'),
   );
-  static const azuredbforpostgresql = DatabaseMigrationProjectTargetPlatform._(
+  static const azureDbForPostgreSql = DatabaseMigrationProjectTargetPlatform._(
     TfArgLiteral('AzureDbForPostgreSql'),
   );
-  static const mongodb = DatabaseMigrationProjectTargetPlatform._(
+  static const mongoDb = DatabaseMigrationProjectTargetPlatform._(
     TfArgLiteral('MongoDb'),
   );
   static const sqldb = DatabaseMigrationProjectTargetPlatform._(
@@ -74,9 +74,9 @@ extension type const DatabaseMigrationProjectTargetPlatform._(TfArg<String> _)
   );
 
   static const List<DatabaseMigrationProjectTargetPlatform> values = [
-    azuredbformysql,
-    azuredbforpostgresql,
-    mongodb,
+    azureDbForMySql,
+    azureDbForPostgreSql,
+    mongoDb,
     sqldb,
     sqlmi,
     unknown,

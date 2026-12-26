@@ -511,7 +511,7 @@ extension type const CloudwatchLogTransformerEventSource._(TfArg<String> _)
   const CloudwatchLogTransformerEventSource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cloudtrail = CloudwatchLogTransformerEventSource._(
+  static const cloudTrail = CloudwatchLogTransformerEventSource._(
     TfArgLiteral('CloudTrail'),
   );
   static const route53resolver = CloudwatchLogTransformerEventSource._(
@@ -528,7 +528,7 @@ extension type const CloudwatchLogTransformerEventSource._(TfArg<String> _)
   );
 
   static const List<CloudwatchLogTransformerEventSource> values = [
-    cloudtrail,
+    cloudTrail,
     route53resolver,
     vpcflow,
     eksaudit,

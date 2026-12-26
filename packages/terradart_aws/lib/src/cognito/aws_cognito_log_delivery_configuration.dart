@@ -61,16 +61,16 @@ extension type const CognitoLogDeliveryConfigurationEventSource._(
   const CognitoLogDeliveryConfigurationEventSource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const usernotification = CognitoLogDeliveryConfigurationEventSource._(
+  static const userNotification = CognitoLogDeliveryConfigurationEventSource._(
     TfArgLiteral('userNotification'),
   );
-  static const userauthevents = CognitoLogDeliveryConfigurationEventSource._(
+  static const userAuthEvents = CognitoLogDeliveryConfigurationEventSource._(
     TfArgLiteral('userAuthEvents'),
   );
 
   static const List<CognitoLogDeliveryConfigurationEventSource> values = [
-    usernotification,
-    userauthevents,
+    userNotification,
+    userAuthEvents,
   ];
 }
 

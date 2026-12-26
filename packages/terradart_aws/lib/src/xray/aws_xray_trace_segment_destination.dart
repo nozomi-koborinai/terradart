@@ -15,13 +15,13 @@ extension type const XrayTraceSegmentDestination._(TfArg<String> _)
   const XrayTraceSegmentDestination.arg(TfArg<String> arg) : this._(arg);
 
   static const xray = XrayTraceSegmentDestination._(TfArgLiteral('XRay'));
-  static const cloudwatchlogs = XrayTraceSegmentDestination._(
+  static const cloudWatchLogs = XrayTraceSegmentDestination._(
     TfArgLiteral('CloudWatchLogs'),
   );
 
   static const List<XrayTraceSegmentDestination> values = [
     xray,
-    cloudwatchlogs,
+    cloudWatchLogs,
   ];
 }
 

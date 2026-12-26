@@ -35,16 +35,16 @@ extension type const MssqlElasticpoolLicenseType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MssqlElasticpoolLicenseType.arg(TfArg<String> arg) : this._(arg);
 
-  static const baseprice = MssqlElasticpoolLicenseType._(
+  static const basePrice = MssqlElasticpoolLicenseType._(
     TfArgLiteral('BasePrice'),
   );
-  static const licenseincluded = MssqlElasticpoolLicenseType._(
+  static const licenseIncluded = MssqlElasticpoolLicenseType._(
     TfArgLiteral('LicenseIncluded'),
   );
 
   static const List<MssqlElasticpoolLicenseType> values = [
-    baseprice,
-    licenseincluded,
+    basePrice,
+    licenseIncluded,
   ];
 }
 
@@ -63,305 +63,305 @@ extension type const MssqlElasticpoolMaintenanceConfigurationName._(
   static const sqlDefault = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_Default'),
   );
-  static const sqlEastusDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlEastUsDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_EastUS_DB_1'),
   );
-  static const sqlEastus2Db1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlEastUs2Db1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_EastUS2_DB_1'),
   );
-  static const sqlSoutheastasiaDb1 =
+  static const sqlSoutheastAsiaDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SoutheastAsia_DB_1'),
       );
-  static const sqlAustraliaeastDb1 =
+  static const sqlAustraliaEastDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_AustraliaEast_DB_1'),
       );
-  static const sqlNortheuropeDb1 =
+  static const sqlNorthEuropeDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_NorthEurope_DB_1'),
       );
-  static const sqlSouthcentralusDb1 =
+  static const sqlSouthCentralUsDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SouthCentralUS_DB_1'),
       );
-  static const sqlWestus2Db1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlWestUs2Db1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_WestUS2_DB_1'),
   );
   static const sqlUksouthDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_UKSouth_DB_1'),
   );
-  static const sqlWesteuropeDb1 =
+  static const sqlWestEuropeDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_WestEurope_DB_1'),
       );
-  static const sqlEastusDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlEastUsDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_EastUS_DB_2'),
   );
-  static const sqlEastus2Db2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlEastUs2Db2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_EastUS2_DB_2'),
   );
-  static const sqlWestus2Db2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlWestUs2Db2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_WestUS2_DB_2'),
   );
-  static const sqlSoutheastasiaDb2 =
+  static const sqlSoutheastAsiaDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SoutheastAsia_DB_2'),
       );
-  static const sqlAustraliaeastDb2 =
+  static const sqlAustraliaEastDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_AustraliaEast_DB_2'),
       );
-  static const sqlNortheuropeDb2 =
+  static const sqlNorthEuropeDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_NorthEurope_DB_2'),
       );
-  static const sqlSouthcentralusDb2 =
+  static const sqlSouthCentralUsDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SouthCentralUS_DB_2'),
       );
   static const sqlUksouthDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_UKSouth_DB_2'),
   );
-  static const sqlWesteuropeDb2 =
+  static const sqlWestEuropeDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_WestEurope_DB_2'),
       );
-  static const sqlAustraliasoutheastDb1 =
+  static const sqlAustraliaSoutheastDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_AustraliaSoutheast_DB_1'),
       );
-  static const sqlBrazilsouthDb1 =
+  static const sqlBrazilSouthDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_BrazilSouth_DB_1'),
       );
-  static const sqlCanadacentralDb1 =
+  static const sqlCanadaCentralDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_CanadaCentral_DB_1'),
       );
-  static const sqlCanadaeastDb1 =
+  static const sqlCanadaEastDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_CanadaEast_DB_1'),
       );
-  static const sqlCentralusDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlCentralUsDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_CentralUS_DB_1'),
   );
-  static const sqlEastasiaDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlEastAsiaDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_EastAsia_DB_1'),
   );
-  static const sqlFrancecentralDb1 =
+  static const sqlFranceCentralDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_FranceCentral_DB_1'),
       );
-  static const sqlGermanywestcentralDb1 =
+  static const sqlGermanyWestCentralDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_GermanyWestCentral_DB_1'),
       );
-  static const sqlCentralindiaDb1 =
+  static const sqlCentralIndiaDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_CentralIndia_DB_1'),
       );
-  static const sqlSouthindiaDb1 =
+  static const sqlSouthIndiaDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SouthIndia_DB_1'),
       );
-  static const sqlJapaneastDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlJapanEastDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_JapanEast_DB_1'),
   );
-  static const sqlJapanwestDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlJapanWestDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_JapanWest_DB_1'),
   );
-  static const sqlNorthcentralusDb1 =
+  static const sqlNorthCentralUsDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_NorthCentralUS_DB_1'),
       );
   static const sqlUkwestDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_UKWest_DB_1'),
   );
-  static const sqlWestusDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlWestUsDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_WestUS_DB_1'),
   );
-  static const sqlAustraliasoutheastDb2 =
+  static const sqlAustraliaSoutheastDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_AustraliaSoutheast_DB_2'),
       );
-  static const sqlBrazilsouthDb2 =
+  static const sqlBrazilSouthDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_BrazilSouth_DB_2'),
       );
-  static const sqlCanadacentralDb2 =
+  static const sqlCanadaCentralDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_CanadaCentral_DB_2'),
       );
-  static const sqlCanadaeastDb2 =
+  static const sqlCanadaEastDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_CanadaEast_DB_2'),
       );
-  static const sqlCentralusDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlCentralUsDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_CentralUS_DB_2'),
   );
-  static const sqlEastasiaDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlEastAsiaDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_EastAsia_DB_2'),
   );
-  static const sqlFrancecentralDb2 =
+  static const sqlFranceCentralDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_FranceCentral_DB_2'),
       );
-  static const sqlGermanywestcentralDb2 =
+  static const sqlGermanyWestCentralDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_GermanyWestCentral_DB_2'),
       );
-  static const sqlCentralindiaDb2 =
+  static const sqlCentralIndiaDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_CentralIndia_DB_2'),
       );
-  static const sqlSouthindiaDb2 =
+  static const sqlSouthIndiaDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SouthIndia_DB_2'),
       );
-  static const sqlJapaneastDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlJapanEastDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_JapanEast_DB_2'),
   );
-  static const sqlJapanwestDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlJapanWestDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_JapanWest_DB_2'),
   );
-  static const sqlNorthcentralusDb2 =
+  static const sqlNorthCentralUsDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_NorthCentralUS_DB_2'),
       );
   static const sqlUkwestDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_UKWest_DB_2'),
   );
-  static const sqlWestusDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlWestUsDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_WestUS_DB_2'),
   );
-  static const sqlWestcentralusDb1 =
+  static const sqlWestCentralUsDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_WestCentralUS_DB_1'),
       );
-  static const sqlFrancesouthDb1 =
+  static const sqlFranceSouthDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_FranceSouth_DB_1'),
       );
-  static const sqlWestcentralusDb2 =
+  static const sqlWestCentralUsDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_WestCentralUS_DB_2'),
       );
-  static const sqlFrancesouthDb2 =
+  static const sqlFranceSouthDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_FranceSouth_DB_2'),
       );
-  static const sqlSwitzerlandnorthDb1 =
+  static const sqlSwitzerlandNorthDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SwitzerlandNorth_DB_1'),
       );
-  static const sqlSwitzerlandnorthDb2 =
+  static const sqlSwitzerlandNorthDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SwitzerlandNorth_DB_2'),
       );
-  static const sqlBrazilsoutheastDb1 =
+  static const sqlBrazilSoutheastDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_BrazilSoutheast_DB_1'),
       );
   static const sqlUaenorthDb1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_UAENorth_DB_1'),
   );
-  static const sqlBrazilsoutheastDb2 =
+  static const sqlBrazilSoutheastDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_BrazilSoutheast_DB_2'),
       );
   static const sqlUaenorthDb2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_UAENorth_DB_2'),
   );
-  static const sqlSouthafricanorthDb1 =
+  static const sqlSouthAfricaNorthDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SouthAfricaNorth_DB_1'),
       );
-  static const sqlSouthafricanorthDb2 =
+  static const sqlSouthAfricaNorthDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SouthAfricaNorth_DB_2'),
       );
-  static const sqlWestus3Db1 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlWestUs3Db1 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_WestUS3_DB_1'),
   );
-  static const sqlWestus3Db2 = MssqlElasticpoolMaintenanceConfigurationName._(
+  static const sqlWestUs3Db2 = MssqlElasticpoolMaintenanceConfigurationName._(
     TfArgLiteral('SQL_WestUS3_DB_2'),
   );
-  static const sqlSwedencentralDb1 =
+  static const sqlSwedenCentralDb1 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SwedenCentral_DB_1'),
       );
-  static const sqlSwedencentralDb2 =
+  static const sqlSwedenCentralDb2 =
       MssqlElasticpoolMaintenanceConfigurationName._(
         TfArgLiteral('SQL_SwedenCentral_DB_2'),
       );
 
   static const List<MssqlElasticpoolMaintenanceConfigurationName> values = [
     sqlDefault,
-    sqlEastusDb1,
-    sqlEastus2Db1,
-    sqlSoutheastasiaDb1,
-    sqlAustraliaeastDb1,
-    sqlNortheuropeDb1,
-    sqlSouthcentralusDb1,
-    sqlWestus2Db1,
+    sqlEastUsDb1,
+    sqlEastUs2Db1,
+    sqlSoutheastAsiaDb1,
+    sqlAustraliaEastDb1,
+    sqlNorthEuropeDb1,
+    sqlSouthCentralUsDb1,
+    sqlWestUs2Db1,
     sqlUksouthDb1,
-    sqlWesteuropeDb1,
-    sqlEastusDb2,
-    sqlEastus2Db2,
-    sqlWestus2Db2,
-    sqlSoutheastasiaDb2,
-    sqlAustraliaeastDb2,
-    sqlNortheuropeDb2,
-    sqlSouthcentralusDb2,
+    sqlWestEuropeDb1,
+    sqlEastUsDb2,
+    sqlEastUs2Db2,
+    sqlWestUs2Db2,
+    sqlSoutheastAsiaDb2,
+    sqlAustraliaEastDb2,
+    sqlNorthEuropeDb2,
+    sqlSouthCentralUsDb2,
     sqlUksouthDb2,
-    sqlWesteuropeDb2,
-    sqlAustraliasoutheastDb1,
-    sqlBrazilsouthDb1,
-    sqlCanadacentralDb1,
-    sqlCanadaeastDb1,
-    sqlCentralusDb1,
-    sqlEastasiaDb1,
-    sqlFrancecentralDb1,
-    sqlGermanywestcentralDb1,
-    sqlCentralindiaDb1,
-    sqlSouthindiaDb1,
-    sqlJapaneastDb1,
-    sqlJapanwestDb1,
-    sqlNorthcentralusDb1,
+    sqlWestEuropeDb2,
+    sqlAustraliaSoutheastDb1,
+    sqlBrazilSouthDb1,
+    sqlCanadaCentralDb1,
+    sqlCanadaEastDb1,
+    sqlCentralUsDb1,
+    sqlEastAsiaDb1,
+    sqlFranceCentralDb1,
+    sqlGermanyWestCentralDb1,
+    sqlCentralIndiaDb1,
+    sqlSouthIndiaDb1,
+    sqlJapanEastDb1,
+    sqlJapanWestDb1,
+    sqlNorthCentralUsDb1,
     sqlUkwestDb1,
-    sqlWestusDb1,
-    sqlAustraliasoutheastDb2,
-    sqlBrazilsouthDb2,
-    sqlCanadacentralDb2,
-    sqlCanadaeastDb2,
-    sqlCentralusDb2,
-    sqlEastasiaDb2,
-    sqlFrancecentralDb2,
-    sqlGermanywestcentralDb2,
-    sqlCentralindiaDb2,
-    sqlSouthindiaDb2,
-    sqlJapaneastDb2,
-    sqlJapanwestDb2,
-    sqlNorthcentralusDb2,
+    sqlWestUsDb1,
+    sqlAustraliaSoutheastDb2,
+    sqlBrazilSouthDb2,
+    sqlCanadaCentralDb2,
+    sqlCanadaEastDb2,
+    sqlCentralUsDb2,
+    sqlEastAsiaDb2,
+    sqlFranceCentralDb2,
+    sqlGermanyWestCentralDb2,
+    sqlCentralIndiaDb2,
+    sqlSouthIndiaDb2,
+    sqlJapanEastDb2,
+    sqlJapanWestDb2,
+    sqlNorthCentralUsDb2,
     sqlUkwestDb2,
-    sqlWestusDb2,
-    sqlWestcentralusDb1,
-    sqlFrancesouthDb1,
-    sqlWestcentralusDb2,
-    sqlFrancesouthDb2,
-    sqlSwitzerlandnorthDb1,
-    sqlSwitzerlandnorthDb2,
-    sqlBrazilsoutheastDb1,
+    sqlWestUsDb2,
+    sqlWestCentralUsDb1,
+    sqlFranceSouthDb1,
+    sqlWestCentralUsDb2,
+    sqlFranceSouthDb2,
+    sqlSwitzerlandNorthDb1,
+    sqlSwitzerlandNorthDb2,
+    sqlBrazilSoutheastDb1,
     sqlUaenorthDb1,
-    sqlBrazilsoutheastDb2,
+    sqlBrazilSoutheastDb2,
     sqlUaenorthDb2,
-    sqlSouthafricanorthDb1,
-    sqlSouthafricanorthDb2,
-    sqlWestus3Db1,
-    sqlWestus3Db2,
-    sqlSwedencentralDb1,
-    sqlSwedencentralDb2,
+    sqlSouthAfricaNorthDb1,
+    sqlSouthAfricaNorthDb2,
+    sqlWestUs3Db1,
+    sqlWestUs3Db2,
+    sqlSwedenCentralDb1,
+    sqlSwedenCentralDb2,
   ];
 }
 
@@ -513,11 +513,11 @@ extension type const MssqlElasticpoolSkuName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MssqlElasticpoolSkuName.arg(TfArg<String> arg) : this._(arg);
 
-  static const basicpool = MssqlElasticpoolSkuName._(TfArgLiteral('BasicPool'));
-  static const standardpool = MssqlElasticpoolSkuName._(
+  static const basicPool = MssqlElasticpoolSkuName._(TfArgLiteral('BasicPool'));
+  static const standardPool = MssqlElasticpoolSkuName._(
     TfArgLiteral('StandardPool'),
   );
-  static const premiumpool = MssqlElasticpoolSkuName._(
+  static const premiumPool = MssqlElasticpoolSkuName._(
     TfArgLiteral('PremiumPool'),
   );
   static const gpGen4 = MssqlElasticpoolSkuName._(TfArgLiteral('GP_Gen4'));
@@ -532,9 +532,9 @@ extension type const MssqlElasticpoolSkuName._(TfArg<String> _)
   static const hsMoprms = MssqlElasticpoolSkuName._(TfArgLiteral('HS_MOPRMS'));
 
   static const List<MssqlElasticpoolSkuName> values = [
-    basicpool,
-    standardpool,
-    premiumpool,
+    basicPool,
+    standardPool,
+    premiumPool,
     gpGen4,
     gpGen5,
     gpFsv2,
@@ -559,10 +559,10 @@ extension type const MssqlElasticpoolTier._(TfArg<String> _)
   static const basic = MssqlElasticpoolTier._(TfArgLiteral('Basic'));
   static const standard = MssqlElasticpoolTier._(TfArgLiteral('Standard'));
   static const premium = MssqlElasticpoolTier._(TfArgLiteral('Premium'));
-  static const generalpurpose = MssqlElasticpoolTier._(
+  static const generalPurpose = MssqlElasticpoolTier._(
     TfArgLiteral('GeneralPurpose'),
   );
-  static const businesscritical = MssqlElasticpoolTier._(
+  static const businessCritical = MssqlElasticpoolTier._(
     TfArgLiteral('BusinessCritical'),
   );
   static const hyperscale = MssqlElasticpoolTier._(TfArgLiteral('Hyperscale'));
@@ -571,8 +571,8 @@ extension type const MssqlElasticpoolTier._(TfArg<String> _)
     basic,
     standard,
     premium,
-    generalpurpose,
-    businesscritical,
+    generalPurpose,
+    businessCritical,
     hyperscale,
   ];
 }

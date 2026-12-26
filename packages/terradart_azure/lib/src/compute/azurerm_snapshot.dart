@@ -22,10 +22,10 @@ extension type const SnapshotCreateOption._(TfArg<String> _)
   const SnapshotCreateOption.arg(TfArg<String> arg) : this._(arg);
 
   static const copy = SnapshotCreateOption._(TfArgLiteral('Copy'));
-  static const copystart = SnapshotCreateOption._(TfArgLiteral('CopyStart'));
+  static const copyStart = SnapshotCreateOption._(TfArgLiteral('CopyStart'));
   static const import = SnapshotCreateOption._(TfArgLiteral('Import'));
 
-  static const List<SnapshotCreateOption> values = [copy, copystart, import];
+  static const List<SnapshotCreateOption> values = [copy, copyStart, import];
 }
 
 /// Snapshot Network Access enum for `network_access_policy`.
@@ -37,18 +37,18 @@ extension type const SnapshotNetworkAccessPolicy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SnapshotNetworkAccessPolicy.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowall = SnapshotNetworkAccessPolicy._(
+  static const allowAll = SnapshotNetworkAccessPolicy._(
     TfArgLiteral('AllowAll'),
   );
-  static const allowprivate = SnapshotNetworkAccessPolicy._(
+  static const allowPrivate = SnapshotNetworkAccessPolicy._(
     TfArgLiteral('AllowPrivate'),
   );
-  static const denyall = SnapshotNetworkAccessPolicy._(TfArgLiteral('DenyAll'));
+  static const denyAll = SnapshotNetworkAccessPolicy._(TfArgLiteral('DenyAll'));
 
   static const List<SnapshotNetworkAccessPolicy> values = [
-    allowall,
-    allowprivate,
-    denyall,
+    allowAll,
+    allowPrivate,
+    denyAll,
   ];
 }
 

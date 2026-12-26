@@ -294,31 +294,31 @@ extension type const ProjectEmailTemplateType._(TfArg<String> _)
   static const verification = ProjectEmailTemplateType._(
     TfArgLiteral('verification'),
   );
-  static const magicsession = ProjectEmailTemplateType._(
+  static const magicSession = ProjectEmailTemplateType._(
     TfArgLiteral('magicSession'),
   );
   static const recovery = ProjectEmailTemplateType._(TfArgLiteral('recovery'));
   static const invitation = ProjectEmailTemplateType._(
     TfArgLiteral('invitation'),
   );
-  static const mfachallenge = ProjectEmailTemplateType._(
+  static const mfaChallenge = ProjectEmailTemplateType._(
     TfArgLiteral('mfaChallenge'),
   );
-  static const sessionalert = ProjectEmailTemplateType._(
+  static const sessionAlert = ProjectEmailTemplateType._(
     TfArgLiteral('sessionAlert'),
   );
-  static const otpsession = ProjectEmailTemplateType._(
+  static const otpSession = ProjectEmailTemplateType._(
     TfArgLiteral('otpSession'),
   );
 
   static const List<ProjectEmailTemplateType> values = [
     verification,
-    magicsession,
+    magicSession,
     recovery,
     invitation,
-    mfachallenge,
-    sessionalert,
-    otpsession,
+    mfaChallenge,
+    sessionAlert,
+    otpSession,
   ];
 }
 

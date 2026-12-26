@@ -122,14 +122,14 @@ extension type const SagemakerUserProfileAutoMountHomeEfs._(TfArg<String> _)
   static const disabled = SagemakerUserProfileAutoMountHomeEfs._(
     TfArgLiteral('Disabled'),
   );
-  static const defaultasdomain = SagemakerUserProfileAutoMountHomeEfs._(
+  static const defaultAsDomain = SagemakerUserProfileAutoMountHomeEfs._(
     TfArgLiteral('DefaultAsDomain'),
   );
 
   static const List<SagemakerUserProfileAutoMountHomeEfs> values = [
     enabled,
     disabled,
-    defaultasdomain,
+    defaultAsDomain,
   ];
 }
 
@@ -302,7 +302,7 @@ extension type const SagemakerUserProfileDataSourceName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerUserProfileDataSourceName.arg(TfArg<String> arg) : this._(arg);
 
-  static const salesforcegenie = SagemakerUserProfileDataSourceName._(
+  static const salesforceGenie = SagemakerUserProfileDataSourceName._(
     TfArgLiteral('SalesforceGenie'),
   );
   static const snowflake = SagemakerUserProfileDataSourceName._(
@@ -310,7 +310,7 @@ extension type const SagemakerUserProfileDataSourceName._(TfArg<String> _)
   );
 
   static const List<SagemakerUserProfileDataSourceName> values = [
-    salesforcegenie,
+    salesforceGenie,
     snowflake,
   ];
 }
@@ -1652,28 +1652,28 @@ extension type const SagemakerUserProfileHiddenAppTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerUserProfileHiddenAppTypes.arg(TfArg<String> arg) : this._(arg);
 
-  static const jupyterserver = SagemakerUserProfileHiddenAppTypes._(
+  static const jupyterServer = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('JupyterServer'),
   );
-  static const kernelgateway = SagemakerUserProfileHiddenAppTypes._(
+  static const kernelGateway = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('KernelGateway'),
   );
-  static const detailedprofiler = SagemakerUserProfileHiddenAppTypes._(
+  static const detailedProfiler = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('DetailedProfiler'),
   );
-  static const tensorboard = SagemakerUserProfileHiddenAppTypes._(
+  static const tensorBoard = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('TensorBoard'),
   );
-  static const codeeditor = SagemakerUserProfileHiddenAppTypes._(
+  static const codeEditor = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('CodeEditor'),
   );
-  static const jupyterlab = SagemakerUserProfileHiddenAppTypes._(
+  static const jupyterLab = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('JupyterLab'),
   );
-  static const rstudioserverpro = SagemakerUserProfileHiddenAppTypes._(
+  static const rstudioServerPro = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('RStudioServerPro'),
   );
-  static const rsessiongateway = SagemakerUserProfileHiddenAppTypes._(
+  static const rsessionGateway = SagemakerUserProfileHiddenAppTypes._(
     TfArgLiteral('RSessionGateway'),
   );
   static const canvas = SagemakerUserProfileHiddenAppTypes._(
@@ -1681,14 +1681,14 @@ extension type const SagemakerUserProfileHiddenAppTypes._(TfArg<String> _)
   );
 
   static const List<SagemakerUserProfileHiddenAppTypes> values = [
-    jupyterserver,
-    kernelgateway,
-    detailedprofiler,
-    tensorboard,
-    codeeditor,
-    jupyterlab,
-    rstudioserverpro,
-    rsessiongateway,
+    jupyterServer,
+    kernelGateway,
+    detailedProfiler,
+    tensorBoard,
+    codeEditor,
+    jupyterLab,
+    rstudioServerPro,
+    rsessionGateway,
     canvas,
   ];
 }
@@ -2422,16 +2422,16 @@ extension type const SagemakerUserProfileHiddenMlTools._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerUserProfileHiddenMlTools.arg(TfArg<String> arg) : this._(arg);
 
-  static const datawrangler = SagemakerUserProfileHiddenMlTools._(
+  static const dataWrangler = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('DataWrangler'),
   );
-  static const featurestore = SagemakerUserProfileHiddenMlTools._(
+  static const featureStore = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('FeatureStore'),
   );
-  static const emrclusters = SagemakerUserProfileHiddenMlTools._(
+  static const emrClusters = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('EmrClusters'),
   );
-  static const automl = SagemakerUserProfileHiddenMlTools._(
+  static const autoMl = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('AutoMl'),
   );
   static const experiments = SagemakerUserProfileHiddenMlTools._(
@@ -2440,7 +2440,7 @@ extension type const SagemakerUserProfileHiddenMlTools._(TfArg<String> _)
   static const training = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('Training'),
   );
-  static const modelevaluation = SagemakerUserProfileHiddenMlTools._(
+  static const modelEvaluation = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('ModelEvaluation'),
   );
   static const pipelines = SagemakerUserProfileHiddenMlTools._(
@@ -2449,10 +2449,10 @@ extension type const SagemakerUserProfileHiddenMlTools._(TfArg<String> _)
   static const models = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('Models'),
   );
-  static const jumpstart = SagemakerUserProfileHiddenMlTools._(
+  static const jumpStart = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('JumpStart'),
   );
-  static const inferencerecommender = SagemakerUserProfileHiddenMlTools._(
+  static const inferenceRecommender = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('InferenceRecommender'),
   );
   static const endpoints = SagemakerUserProfileHiddenMlTools._(
@@ -2461,28 +2461,28 @@ extension type const SagemakerUserProfileHiddenMlTools._(TfArg<String> _)
   static const projects = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('Projects'),
   );
-  static const inferenceoptimization = SagemakerUserProfileHiddenMlTools._(
+  static const inferenceOptimization = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('InferenceOptimization'),
   );
-  static const performanceevaluation = SagemakerUserProfileHiddenMlTools._(
+  static const performanceEvaluation = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('PerformanceEvaluation'),
   );
-  static const lakeraguard = SagemakerUserProfileHiddenMlTools._(
+  static const lakeraGuard = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('LakeraGuard'),
   );
   static const comet = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('Comet'),
   );
-  static const deepchecksllmevaluation = SagemakerUserProfileHiddenMlTools._(
+  static const deepchecksLlmevaluation = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('DeepchecksLLMEvaluation'),
   );
   static const fiddler = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('Fiddler'),
   );
-  static const hyperpodclusters = SagemakerUserProfileHiddenMlTools._(
+  static const hyperPodClusters = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('HyperPodClusters'),
   );
-  static const runninginstances = SagemakerUserProfileHiddenMlTools._(
+  static const runningInstances = SagemakerUserProfileHiddenMlTools._(
     TfArgLiteral('RunningInstances'),
   );
   static const datasets = SagemakerUserProfileHiddenMlTools._(
@@ -2493,27 +2493,27 @@ extension type const SagemakerUserProfileHiddenMlTools._(TfArg<String> _)
   );
 
   static const List<SagemakerUserProfileHiddenMlTools> values = [
-    datawrangler,
-    featurestore,
-    emrclusters,
-    automl,
+    dataWrangler,
+    featureStore,
+    emrClusters,
+    autoMl,
     experiments,
     training,
-    modelevaluation,
+    modelEvaluation,
     pipelines,
     models,
-    jumpstart,
-    inferencerecommender,
+    jumpStart,
+    inferenceRecommender,
     endpoints,
     projects,
-    inferenceoptimization,
-    performanceevaluation,
-    lakeraguard,
+    inferenceOptimization,
+    performanceEvaluation,
+    lakeraGuard,
     comet,
-    deepchecksllmevaluation,
+    deepchecksLlmevaluation,
     fiddler,
-    hyperpodclusters,
-    runninginstances,
+    hyperPodClusters,
+    runningInstances,
     datasets,
     evaluators,
   ];

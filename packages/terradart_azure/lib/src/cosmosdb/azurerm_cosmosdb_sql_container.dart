@@ -24,13 +24,13 @@ extension type const CosmosdbSqlContainerPartitionKeyKind._(TfArg<String> _)
   static const hash = CosmosdbSqlContainerPartitionKeyKind._(
     TfArgLiteral('Hash'),
   );
-  static const multihash = CosmosdbSqlContainerPartitionKeyKind._(
+  static const multiHash = CosmosdbSqlContainerPartitionKeyKind._(
     TfArgLiteral('MultiHash'),
   );
 
   static const List<CosmosdbSqlContainerPartitionKeyKind> values = [
     hash,
-    multihash,
+    multiHash,
   ];
 }
 
@@ -81,11 +81,11 @@ extension type const CosmosdbSqlContainerMode._(TfArg<String> _)
   const CosmosdbSqlContainerMode.arg(TfArg<String> arg) : this._(arg);
 
   static const custom = CosmosdbSqlContainerMode._(TfArgLiteral('Custom'));
-  static const lastwriterwins = CosmosdbSqlContainerMode._(
+  static const lastWriterWins = CosmosdbSqlContainerMode._(
     TfArgLiteral('LastWriterWins'),
   );
 
-  static const List<CosmosdbSqlContainerMode> values = [custom, lastwriterwins];
+  static const List<CosmosdbSqlContainerMode> values = [custom, lastWriterWins];
 }
 
 /// Typed helper for the `indexing_policy` block of

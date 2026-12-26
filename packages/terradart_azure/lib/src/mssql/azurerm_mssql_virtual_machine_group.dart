@@ -92,16 +92,16 @@ extension type const MssqlVirtualMachineGroupClusterSubnetType._(
   const MssqlVirtualMachineGroupClusterSubnetType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const multisubnet = MssqlVirtualMachineGroupClusterSubnetType._(
+  static const multiSubnet = MssqlVirtualMachineGroupClusterSubnetType._(
     TfArgLiteral('MultiSubnet'),
   );
-  static const singlesubnet = MssqlVirtualMachineGroupClusterSubnetType._(
+  static const singleSubnet = MssqlVirtualMachineGroupClusterSubnetType._(
     TfArgLiteral('SingleSubnet'),
   );
 
   static const List<MssqlVirtualMachineGroupClusterSubnetType> values = [
-    multisubnet,
-    singlesubnet,
+    multiSubnet,
+    singleSubnet,
   ];
 }
 

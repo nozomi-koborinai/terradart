@@ -143,13 +143,13 @@ extension type const WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const customtext =
+  static const customText =
       WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType._(
         TfArgLiteral('CustomText'),
       );
 
   static const List<WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType>
-  values = [customtext];
+  values = [customText];
 }
 
 /// Factory wrapper for `aws_workspacesweb_data_protection_settings`.

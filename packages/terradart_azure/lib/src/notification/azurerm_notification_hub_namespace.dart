@@ -19,13 +19,13 @@ extension type const NotificationHubNamespaceType._(TfArg<String> _)
   static const messaging = NotificationHubNamespaceType._(
     TfArgLiteral('Messaging'),
   );
-  static const notificationhub = NotificationHubNamespaceType._(
+  static const notificationHub = NotificationHubNamespaceType._(
     TfArgLiteral('NotificationHub'),
   );
 
   static const List<NotificationHubNamespaceType> values = [
     messaging,
-    notificationhub,
+    notificationHub,
   ];
 }
 
@@ -41,10 +41,10 @@ extension type const NotificationHubNamespaceReplicationRegion._(
   const NotificationHubNamespaceReplicationRegion.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const australiaeast = NotificationHubNamespaceReplicationRegion._(
+  static const australiaEast = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('AustraliaEast'),
   );
-  static const brazilsouth = NotificationHubNamespaceReplicationRegion._(
+  static const brazilSouth = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('BrazilSouth'),
   );
   static const defaultCase = NotificationHubNamespaceReplicationRegion._(
@@ -53,28 +53,28 @@ extension type const NotificationHubNamespaceReplicationRegion._(
   static const none = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('None'),
   );
-  static const northeurope = NotificationHubNamespaceReplicationRegion._(
+  static const northEurope = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('NorthEurope'),
   );
-  static const southafricanorth = NotificationHubNamespaceReplicationRegion._(
+  static const southAfricaNorth = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('SouthAfricaNorth'),
   );
-  static const southeastasia = NotificationHubNamespaceReplicationRegion._(
+  static const southEastAsia = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('SouthEastAsia'),
   );
-  static const westus2 = NotificationHubNamespaceReplicationRegion._(
+  static const westUs2 = NotificationHubNamespaceReplicationRegion._(
     TfArgLiteral('WestUs2'),
   );
 
   static const List<NotificationHubNamespaceReplicationRegion> values = [
-    australiaeast,
-    brazilsouth,
+    australiaEast,
+    brazilSouth,
     defaultCase,
     none,
-    northeurope,
-    southafricanorth,
-    southeastasia,
-    westus2,
+    northEurope,
+    southAfricaNorth,
+    southEastAsia,
+    westUs2,
   ];
 }
 

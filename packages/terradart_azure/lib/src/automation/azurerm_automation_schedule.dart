@@ -23,7 +23,7 @@ extension type const AutomationScheduleFrequency._(TfArg<String> _)
   static const hour = AutomationScheduleFrequency._(TfArgLiteral('Hour'));
   static const minute = AutomationScheduleFrequency._(TfArgLiteral('Minute'));
   static const month = AutomationScheduleFrequency._(TfArgLiteral('Month'));
-  static const onetime = AutomationScheduleFrequency._(TfArgLiteral('OneTime'));
+  static const oneTime = AutomationScheduleFrequency._(TfArgLiteral('OneTime'));
   static const week = AutomationScheduleFrequency._(TfArgLiteral('Week'));
 
   static const List<AutomationScheduleFrequency> values = [
@@ -31,7 +31,7 @@ extension type const AutomationScheduleFrequency._(TfArg<String> _)
     hour,
     minute,
     month,
-    onetime,
+    oneTime,
     week,
   ];
 }

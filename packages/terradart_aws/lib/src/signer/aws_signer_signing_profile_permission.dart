@@ -18,24 +18,24 @@ extension type const SignerSigningProfilePermissionAction._(TfArg<String> _)
   const SignerSigningProfilePermissionAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const signerStartsigningjob = SignerSigningProfilePermissionAction._(
+  static const signerStartSigningJob = SignerSigningProfilePermissionAction._(
     TfArgLiteral('signer:StartSigningJob'),
   );
-  static const signerGetsigningprofile = SignerSigningProfilePermissionAction._(
+  static const signerGetSigningProfile = SignerSigningProfilePermissionAction._(
     TfArgLiteral('signer:GetSigningProfile'),
   );
-  static const signerRevokesignature = SignerSigningProfilePermissionAction._(
+  static const signerRevokeSignature = SignerSigningProfilePermissionAction._(
     TfArgLiteral('signer:RevokeSignature'),
   );
-  static const signerSignpayload = SignerSigningProfilePermissionAction._(
+  static const signerSignPayload = SignerSigningProfilePermissionAction._(
     TfArgLiteral('signer:SignPayload'),
   );
 
   static const List<SignerSigningProfilePermissionAction> values = [
-    signerStartsigningjob,
-    signerGetsigningprofile,
-    signerRevokesignature,
-    signerSignpayload,
+    signerStartSigningJob,
+    signerGetSigningProfile,
+    signerRevokeSignature,
+    signerSignPayload,
   ];
 }
 

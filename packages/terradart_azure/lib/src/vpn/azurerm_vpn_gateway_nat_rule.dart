@@ -38,12 +38,12 @@ extension type const VpnGatewayNatRuleMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VpnGatewayNatRuleMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const egresssnat = VpnGatewayNatRuleMode._(TfArgLiteral('EgressSnat'));
-  static const ingresssnat = VpnGatewayNatRuleMode._(
+  static const egressSnat = VpnGatewayNatRuleMode._(TfArgLiteral('EgressSnat'));
+  static const ingressSnat = VpnGatewayNatRuleMode._(
     TfArgLiteral('IngressSnat'),
   );
 
-  static const List<VpnGatewayNatRuleMode> values = [egresssnat, ingresssnat];
+  static const List<VpnGatewayNatRuleMode> values = [egressSnat, ingressSnat];
 }
 
 /// Vpn Gateway Nat Rule enum for `type`.

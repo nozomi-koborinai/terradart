@@ -28,7 +28,7 @@ extension type const ApplicationInsightsApplicationType._(TfArg<String> _)
   static const java = ApplicationInsightsApplicationType._(
     TfArgLiteral('java'),
   );
-  static const mobilecenter = ApplicationInsightsApplicationType._(
+  static const mobileCenter = ApplicationInsightsApplicationType._(
     TfArgLiteral('MobileCenter'),
   );
   static const phone = ApplicationInsightsApplicationType._(
@@ -46,7 +46,7 @@ extension type const ApplicationInsightsApplicationType._(TfArg<String> _)
     web,
     other,
     java,
-    mobilecenter,
+    mobileCenter,
     phone,
     store,
     ios,

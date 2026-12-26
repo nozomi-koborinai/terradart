@@ -16,24 +16,24 @@ extension type const NetappVolumeQuotaRuleQuotaType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetappVolumeQuotaRuleQuotaType.arg(TfArg<String> arg) : this._(arg);
 
-  static const defaultgroupquota = NetappVolumeQuotaRuleQuotaType._(
+  static const defaultGroupQuota = NetappVolumeQuotaRuleQuotaType._(
     TfArgLiteral('DefaultGroupQuota'),
   );
-  static const defaultuserquota = NetappVolumeQuotaRuleQuotaType._(
+  static const defaultUserQuota = NetappVolumeQuotaRuleQuotaType._(
     TfArgLiteral('DefaultUserQuota'),
   );
-  static const individualgroupquota = NetappVolumeQuotaRuleQuotaType._(
+  static const individualGroupQuota = NetappVolumeQuotaRuleQuotaType._(
     TfArgLiteral('IndividualGroupQuota'),
   );
-  static const individualuserquota = NetappVolumeQuotaRuleQuotaType._(
+  static const individualUserQuota = NetappVolumeQuotaRuleQuotaType._(
     TfArgLiteral('IndividualUserQuota'),
   );
 
   static const List<NetappVolumeQuotaRuleQuotaType> values = [
-    defaultgroupquota,
-    defaultuserquota,
-    individualgroupquota,
-    individualuserquota,
+    defaultGroupQuota,
+    defaultUserQuota,
+    individualGroupQuota,
+    individualUserQuota,
   ];
 }
 

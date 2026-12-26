@@ -170,11 +170,11 @@ extension type const EcsClusterSettingName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsClusterSettingName.arg(TfArg<String> arg) : this._(arg);
 
-  static const containerinsights = EcsClusterSettingName._(
+  static const containerInsights = EcsClusterSettingName._(
     TfArgLiteral('containerInsights'),
   );
 
-  static const List<EcsClusterSettingName> values = [containerinsights];
+  static const List<EcsClusterSettingName> values = [containerInsights];
 }
 
 /// Factory wrapper for `aws_ecs_cluster`.

@@ -23,14 +23,14 @@ extension type const NetworkManagerScopeAccesses._(TfArg<String> _)
     TfArgLiteral('Connectivity'),
   );
   static const routing = NetworkManagerScopeAccesses._(TfArgLiteral('Routing'));
-  static const securityadmin = NetworkManagerScopeAccesses._(
+  static const securityAdmin = NetworkManagerScopeAccesses._(
     TfArgLiteral('SecurityAdmin'),
   );
 
   static const List<NetworkManagerScopeAccesses> values = [
     connectivity,
     routing,
-    securityadmin,
+    securityAdmin,
   ];
 }
 

@@ -17,14 +17,14 @@ extension type const EfsFileSystemPerformanceMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EfsFileSystemPerformanceMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const generalpurpose = EfsFileSystemPerformanceMode._(
+  static const generalPurpose = EfsFileSystemPerformanceMode._(
     TfArgLiteral('generalPurpose'),
   );
-  static const maxio = EfsFileSystemPerformanceMode._(TfArgLiteral('maxIO'));
+  static const maxIo = EfsFileSystemPerformanceMode._(TfArgLiteral('maxIO'));
 
   static const List<EfsFileSystemPerformanceMode> values = [
-    generalpurpose,
-    maxio,
+    generalPurpose,
+    maxIo,
   ];
 }
 

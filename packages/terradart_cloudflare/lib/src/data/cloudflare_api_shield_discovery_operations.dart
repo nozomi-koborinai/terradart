@@ -81,17 +81,17 @@ extension type const DataApiShieldDiscoveryOperationsOrigin._(TfArg<String> _)
   static const ml = DataApiShieldDiscoveryOperationsOrigin._(
     TfArgLiteral('ML'),
   );
-  static const sessionidentifier = DataApiShieldDiscoveryOperationsOrigin._(
+  static const sessionIdentifier = DataApiShieldDiscoveryOperationsOrigin._(
     TfArgLiteral('SessionIdentifier'),
   );
-  static const labeldiscovery = DataApiShieldDiscoveryOperationsOrigin._(
+  static const labelDiscovery = DataApiShieldDiscoveryOperationsOrigin._(
     TfArgLiteral('LabelDiscovery'),
   );
 
   static const List<DataApiShieldDiscoveryOperationsOrigin> values = [
     ml,
-    sessionidentifier,
-    labeldiscovery,
+    sessionIdentifier,
+    labelDiscovery,
   ];
 }
 

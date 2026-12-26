@@ -53,7 +53,7 @@ extension type const VirtualHubRouteTableDestinationsType._(TfArg<String> _)
   static const cidr = VirtualHubRouteTableDestinationsType._(
     TfArgLiteral('CIDR'),
   );
-  static const resourceid = VirtualHubRouteTableDestinationsType._(
+  static const resourceId = VirtualHubRouteTableDestinationsType._(
     TfArgLiteral('ResourceId'),
   );
   static const service = VirtualHubRouteTableDestinationsType._(
@@ -62,7 +62,7 @@ extension type const VirtualHubRouteTableDestinationsType._(TfArg<String> _)
 
   static const List<VirtualHubRouteTableDestinationsType> values = [
     cidr,
-    resourceid,
+    resourceId,
     service,
   ];
 }
@@ -76,11 +76,11 @@ extension type const VirtualHubRouteTableNextHopType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualHubRouteTableNextHopType.arg(TfArg<String> arg) : this._(arg);
 
-  static const resourceid = VirtualHubRouteTableNextHopType._(
+  static const resourceId = VirtualHubRouteTableNextHopType._(
     TfArgLiteral('ResourceId'),
   );
 
-  static const List<VirtualHubRouteTableNextHopType> values = [resourceid];
+  static const List<VirtualHubRouteTableNextHopType> values = [resourceId];
 }
 
 /// Factory wrapper for `azurerm_virtual_hub_route_table`.

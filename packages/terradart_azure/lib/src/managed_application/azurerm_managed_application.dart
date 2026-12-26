@@ -18,16 +18,16 @@ extension type const ManagedApplicationKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedApplicationKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const marketplace = ManagedApplicationKind._(
+  static const marketPlace = ManagedApplicationKind._(
     TfArgLiteral('MarketPlace'),
   );
-  static const servicecatalog = ManagedApplicationKind._(
+  static const serviceCatalog = ManagedApplicationKind._(
     TfArgLiteral('ServiceCatalog'),
   );
 
   static const List<ManagedApplicationKind> values = [
-    marketplace,
-    servicecatalog,
+    marketPlace,
+    serviceCatalog,
   ];
 }
 

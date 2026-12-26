@@ -20,7 +20,7 @@ extension type const MonitorScheduledQueryRulesAlertQueryType._(TfArg<String> _)
   const MonitorScheduledQueryRulesAlertQueryType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const resultcount = MonitorScheduledQueryRulesAlertQueryType._(
+  static const resultCount = MonitorScheduledQueryRulesAlertQueryType._(
     TfArgLiteral('ResultCount'),
   );
   static const number = MonitorScheduledQueryRulesAlertQueryType._(
@@ -28,7 +28,7 @@ extension type const MonitorScheduledQueryRulesAlertQueryType._(TfArg<String> _)
   );
 
   static const List<MonitorScheduledQueryRulesAlertQueryType> values = [
-    resultcount,
+    resultCount,
     number,
   ];
 }
@@ -168,16 +168,16 @@ extension type const MonitorScheduledQueryRulesAlertOperator._(TfArg<String> _)
   const MonitorScheduledQueryRulesAlertOperator.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const greaterthan = MonitorScheduledQueryRulesAlertOperator._(
+  static const greaterThan = MonitorScheduledQueryRulesAlertOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal = MonitorScheduledQueryRulesAlertOperator._(
+  static const greaterThanOrEqual = MonitorScheduledQueryRulesAlertOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const lessthan = MonitorScheduledQueryRulesAlertOperator._(
+  static const lessThan = MonitorScheduledQueryRulesAlertOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal = MonitorScheduledQueryRulesAlertOperator._(
+  static const lessThanOrEqual = MonitorScheduledQueryRulesAlertOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
   static const equal = MonitorScheduledQueryRulesAlertOperator._(
@@ -185,10 +185,10 @@ extension type const MonitorScheduledQueryRulesAlertOperator._(TfArg<String> _)
   );
 
   static const List<MonitorScheduledQueryRulesAlertOperator> values = [
-    greaterthan,
-    greaterthanorequal,
-    lessthan,
-    lessthanorequal,
+    greaterThan,
+    greaterThanOrEqual,
+    lessThan,
+    lessThanOrEqual,
     equal,
   ];
 }

@@ -27,11 +27,11 @@ extension type const MachineLearningDatastoreDatalakeGen2ServiceDataIdentity._(
   static const none = MachineLearningDatastoreDatalakeGen2ServiceDataIdentity._(
     TfArgLiteral('None'),
   );
-  static const workspacesystemassignedidentity =
+  static const workspaceSystemAssignedIdentity =
       MachineLearningDatastoreDatalakeGen2ServiceDataIdentity._(
         TfArgLiteral('WorkspaceSystemAssignedIdentity'),
       );
-  static const workspaceuserassignedidentity =
+  static const workspaceUserAssignedIdentity =
       MachineLearningDatastoreDatalakeGen2ServiceDataIdentity._(
         TfArgLiteral('WorkspaceUserAssignedIdentity'),
       );
@@ -39,8 +39,8 @@ extension type const MachineLearningDatastoreDatalakeGen2ServiceDataIdentity._(
   static const List<MachineLearningDatastoreDatalakeGen2ServiceDataIdentity>
   values = [
     none,
-    workspacesystemassignedidentity,
-    workspaceuserassignedidentity,
+    workspaceSystemAssignedIdentity,
+    workspaceUserAssignedIdentity,
   ];
 }
 

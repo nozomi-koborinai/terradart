@@ -25,22 +25,22 @@ extension type const ManagementGroupTemplateDeploymentDebugLevel._(
   static const none = ManagementGroupTemplateDeploymentDebugLevel._(
     TfArgLiteral('none'),
   );
-  static const requestcontent = ManagementGroupTemplateDeploymentDebugLevel._(
+  static const requestContent = ManagementGroupTemplateDeploymentDebugLevel._(
     TfArgLiteral('requestContent'),
   );
-  static const responsecontent = ManagementGroupTemplateDeploymentDebugLevel._(
+  static const responseContent = ManagementGroupTemplateDeploymentDebugLevel._(
     TfArgLiteral('responseContent'),
   );
-  static const requestcontentResponsecontent =
+  static const requestContentResponseContent =
       ManagementGroupTemplateDeploymentDebugLevel._(
         TfArgLiteral('requestContent, responseContent'),
       );
 
   static const List<ManagementGroupTemplateDeploymentDebugLevel> values = [
     none,
-    requestcontent,
-    responsecontent,
-    requestcontentResponsecontent,
+    requestContent,
+    responseContent,
+    requestContentResponseContent,
   ];
 }
 

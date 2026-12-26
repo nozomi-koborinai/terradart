@@ -54,7 +54,7 @@ extension type const CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution._
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const authenticatedrole =
+  static const authenticatedRole =
       CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution._(
         TfArgLiteral('AuthenticatedRole'),
       );
@@ -64,7 +64,7 @@ extension type const CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution._
       );
 
   static const List<CognitoIdentityPoolRolesAttachmentAmbiguousRoleResolution>
-  values = [authenticatedrole, deny];
+  values = [authenticatedRole, deny];
 }
 
 /// `type` — derived from the provider schema description.
@@ -136,18 +136,18 @@ extension type const CognitoIdentityPoolRolesAttachmentMatchType._(
   static const contains = CognitoIdentityPoolRolesAttachmentMatchType._(
     TfArgLiteral('Contains'),
   );
-  static const startswith = CognitoIdentityPoolRolesAttachmentMatchType._(
+  static const startsWith = CognitoIdentityPoolRolesAttachmentMatchType._(
     TfArgLiteral('StartsWith'),
   );
-  static const notequal = CognitoIdentityPoolRolesAttachmentMatchType._(
+  static const notEqual = CognitoIdentityPoolRolesAttachmentMatchType._(
     TfArgLiteral('NotEqual'),
   );
 
   static const List<CognitoIdentityPoolRolesAttachmentMatchType> values = [
     equals,
     contains,
-    startswith,
-    notequal,
+    startsWith,
+    notEqual,
   ];
 }
 

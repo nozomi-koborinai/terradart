@@ -17,18 +17,18 @@ extension type const ResourcePolicyRemediationResourceDiscoveryMode._(
   const ResourcePolicyRemediationResourceDiscoveryMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const existingnoncompliant =
+  static const existingNonCompliant =
       ResourcePolicyRemediationResourceDiscoveryMode._(
         TfArgLiteral('ExistingNonCompliant'),
       );
-  static const reevaluatecompliance =
+  static const reEvaluateCompliance =
       ResourcePolicyRemediationResourceDiscoveryMode._(
         TfArgLiteral('ReEvaluateCompliance'),
       );
 
   static const List<ResourcePolicyRemediationResourceDiscoveryMode> values = [
-    existingnoncompliant,
-    reevaluatecompliance,
+    existingNonCompliant,
+    reEvaluateCompliance,
   ];
 }
 

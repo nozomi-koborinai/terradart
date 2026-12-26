@@ -154,39 +154,39 @@ extension type const BedrockagentcoreOnlineEvaluationConfigOperator._(
   static const equals = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('Equals'),
   );
-  static const notequals = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const notEquals = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('NotEquals'),
   );
-  static const greaterthan = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const greaterThan = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const lessthan = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const lessThan = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const greaterthanorequal =
+  static const greaterThanOrEqual =
       BedrockagentcoreOnlineEvaluationConfigOperator._(
         TfArgLiteral('GreaterThanOrEqual'),
       );
-  static const lessthanorequal =
+  static const lessThanOrEqual =
       BedrockagentcoreOnlineEvaluationConfigOperator._(
         TfArgLiteral('LessThanOrEqual'),
       );
   static const contains = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('Contains'),
   );
-  static const notcontains = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const notContains = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('NotContains'),
   );
 
   static const List<BedrockagentcoreOnlineEvaluationConfigOperator> values = [
     equals,
-    notequals,
-    greaterthan,
-    lessthan,
-    greaterthanorequal,
-    lessthanorequal,
+    notEquals,
+    greaterThan,
+    lessThan,
+    greaterThanOrEqual,
+    lessThanOrEqual,
     contains,
-    notcontains,
+    notContains,
   ];
 }
 

@@ -55,16 +55,16 @@ extension type const NetappVolumeEncryptionKeySource._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetappVolumeEncryptionKeySource.arg(TfArg<String> arg) : this._(arg);
 
-  static const microsoftKeyvault = NetappVolumeEncryptionKeySource._(
+  static const microsoftKeyVault = NetappVolumeEncryptionKeySource._(
     TfArgLiteral('Microsoft.KeyVault'),
   );
-  static const microsoftNetapp = NetappVolumeEncryptionKeySource._(
+  static const microsoftNetApp = NetappVolumeEncryptionKeySource._(
     TfArgLiteral('Microsoft.NetApp'),
   );
 
   static const List<NetappVolumeEncryptionKeySource> values = [
-    microsoftKeyvault,
-    microsoftNetapp,
+    microsoftKeyVault,
+    microsoftNetApp,
   ];
 }
 
@@ -173,12 +173,12 @@ extension type const NetappVolumeRetrievalPolicy._(TfArg<String> _)
     TfArgLiteral('Default'),
   );
   static const never = NetappVolumeRetrievalPolicy._(TfArgLiteral('Never'));
-  static const onread = NetappVolumeRetrievalPolicy._(TfArgLiteral('OnRead'));
+  static const onRead = NetappVolumeRetrievalPolicy._(TfArgLiteral('OnRead'));
 
   static const List<NetappVolumeRetrievalPolicy> values = [
     defaultCase,
     never,
-    onread,
+    onRead,
   ];
 }
 
@@ -192,13 +192,13 @@ extension type const AzurermNetappVolumeTieringPolicy._(TfArg<String> _)
   const AzurermNetappVolumeTieringPolicy.arg(TfArg<String> arg) : this._(arg);
 
   static const auto = AzurermNetappVolumeTieringPolicy._(TfArgLiteral('Auto'));
-  static const snapshotonly = AzurermNetappVolumeTieringPolicy._(
+  static const snapshotOnly = AzurermNetappVolumeTieringPolicy._(
     TfArgLiteral('SnapshotOnly'),
   );
 
   static const List<AzurermNetappVolumeTieringPolicy> values = [
     auto,
-    snapshotonly,
+    snapshotOnly,
   ];
 }
 

@@ -15,12 +15,12 @@ extension type const SchemasSchemaType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SchemasSchemaType.arg(TfArg<String> arg) : this._(arg);
 
-  static const openapi3 = SchemasSchemaType._(TfArgLiteral('OpenApi3'));
-  static const jsonschemadraft4 = SchemasSchemaType._(
+  static const openApi3 = SchemasSchemaType._(TfArgLiteral('OpenApi3'));
+  static const jsonschemaDraft4 = SchemasSchemaType._(
     TfArgLiteral('JSONSchemaDraft4'),
   );
 
-  static const List<SchemasSchemaType> values = [openapi3, jsonschemadraft4];
+  static const List<SchemasSchemaType> values = [openApi3, jsonschemaDraft4];
 }
 
 /// Factory wrapper for `aws_schemas_schema`.

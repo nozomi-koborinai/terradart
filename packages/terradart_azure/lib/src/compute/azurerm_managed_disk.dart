@@ -27,9 +27,9 @@ extension type const ManagedDiskCreateOption._(TfArg<String> _)
 
   static const copy = ManagedDiskCreateOption._(TfArgLiteral('Copy'));
   static const empty = ManagedDiskCreateOption._(TfArgLiteral('Empty'));
-  static const fromimage = ManagedDiskCreateOption._(TfArgLiteral('FromImage'));
+  static const fromImage = ManagedDiskCreateOption._(TfArgLiteral('FromImage'));
   static const import = ManagedDiskCreateOption._(TfArgLiteral('Import'));
-  static const importsecure = ManagedDiskCreateOption._(
+  static const importSecure = ManagedDiskCreateOption._(
     TfArgLiteral('ImportSecure'),
   );
   static const restore = ManagedDiskCreateOption._(TfArgLiteral('Restore'));
@@ -38,9 +38,9 @@ extension type const ManagedDiskCreateOption._(TfArg<String> _)
   static const List<ManagedDiskCreateOption> values = [
     copy,
     empty,
-    fromimage,
+    fromImage,
     import,
-    importsecure,
+    importSecure,
     restore,
     upload,
   ];
@@ -70,20 +70,20 @@ extension type const ManagedDiskNetworkAccessPolicy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedDiskNetworkAccessPolicy.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowall = ManagedDiskNetworkAccessPolicy._(
+  static const allowAll = ManagedDiskNetworkAccessPolicy._(
     TfArgLiteral('AllowAll'),
   );
-  static const allowprivate = ManagedDiskNetworkAccessPolicy._(
+  static const allowPrivate = ManagedDiskNetworkAccessPolicy._(
     TfArgLiteral('AllowPrivate'),
   );
-  static const denyall = ManagedDiskNetworkAccessPolicy._(
+  static const denyAll = ManagedDiskNetworkAccessPolicy._(
     TfArgLiteral('DenyAll'),
   );
 
   static const List<ManagedDiskNetworkAccessPolicy> values = [
-    allowall,
-    allowprivate,
-    denyall,
+    allowAll,
+    allowPrivate,
+    denyAll,
   ];
 }
 
@@ -109,23 +109,23 @@ extension type const ManagedDiskSecurityType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedDiskSecurityType.arg(TfArg<String> arg) : this._(arg);
 
-  static const confidentialvmVmgueststateonlyencryptedwithplatformkey =
+  static const confidentialVmVmguestStateOnlyEncryptedWithPlatformKey =
       ManagedDiskSecurityType._(
         TfArgLiteral('ConfidentialVM_VMGuestStateOnlyEncryptedWithPlatformKey'),
       );
-  static const confidentialvmDiskencryptedwithplatformkey =
+  static const confidentialVmDiskEncryptedWithPlatformKey =
       ManagedDiskSecurityType._(
         TfArgLiteral('ConfidentialVM_DiskEncryptedWithPlatformKey'),
       );
-  static const confidentialvmDiskencryptedwithcustomerkey =
+  static const confidentialVmDiskEncryptedWithCustomerKey =
       ManagedDiskSecurityType._(
         TfArgLiteral('ConfidentialVM_DiskEncryptedWithCustomerKey'),
       );
 
   static const List<ManagedDiskSecurityType> values = [
-    confidentialvmVmgueststateonlyencryptedwithplatformkey,
-    confidentialvmDiskencryptedwithplatformkey,
-    confidentialvmDiskencryptedwithcustomerkey,
+    confidentialVmVmguestStateOnlyEncryptedWithPlatformKey,
+    confidentialVmDiskEncryptedWithPlatformKey,
+    confidentialVmDiskEncryptedWithCustomerKey,
   ];
 }
 
@@ -141,7 +141,7 @@ extension type const ManagedDiskStorageAccountType._(TfArg<String> _)
   static const premiumLrs = ManagedDiskStorageAccountType._(
     TfArgLiteral('Premium_LRS'),
   );
-  static const premiumv2Lrs = ManagedDiskStorageAccountType._(
+  static const premiumV2Lrs = ManagedDiskStorageAccountType._(
     TfArgLiteral('PremiumV2_LRS'),
   );
   static const premiumZrs = ManagedDiskStorageAccountType._(
@@ -150,24 +150,24 @@ extension type const ManagedDiskStorageAccountType._(TfArg<String> _)
   static const standardLrs = ManagedDiskStorageAccountType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = ManagedDiskStorageAccountType._(
+  static const standardSsdLrs = ManagedDiskStorageAccountType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = ManagedDiskStorageAccountType._(
+  static const standardSsdZrs = ManagedDiskStorageAccountType._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
-  static const ultrassdLrs = ManagedDiskStorageAccountType._(
+  static const ultraSsdLrs = ManagedDiskStorageAccountType._(
     TfArgLiteral('UltraSSD_LRS'),
   );
 
   static const List<ManagedDiskStorageAccountType> values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 

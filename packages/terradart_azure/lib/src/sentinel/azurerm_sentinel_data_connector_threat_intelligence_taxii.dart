@@ -27,15 +27,15 @@ extension type const SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequenc
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const onceaday =
+  static const onceAday =
       SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency._(
         TfArgLiteral('OnceADay'),
       );
-  static const onceaminute =
+  static const onceAminute =
       SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency._(
         TfArgLiteral('OnceAMinute'),
       );
-  static const onceanhour =
+  static const onceAnHour =
       SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency._(
         TfArgLiteral('OnceAnHour'),
       );
@@ -43,7 +43,7 @@ extension type const SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequenc
   static const List<
     SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequency
   >
-  values = [onceaday, onceaminute, onceanhour];
+  values = [onceAday, onceAminute, onceAnHour];
 }
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_threat_intelligence_taxii`.

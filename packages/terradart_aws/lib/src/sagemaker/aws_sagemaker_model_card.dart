@@ -17,7 +17,7 @@ extension type const SagemakerModelCardStatus._(TfArg<String> _)
   const SagemakerModelCardStatus.arg(TfArg<String> arg) : this._(arg);
 
   static const draft = SagemakerModelCardStatus._(TfArgLiteral('Draft'));
-  static const pendingreview = SagemakerModelCardStatus._(
+  static const pendingReview = SagemakerModelCardStatus._(
     TfArgLiteral('PendingReview'),
   );
   static const approved = SagemakerModelCardStatus._(TfArgLiteral('Approved'));
@@ -25,7 +25,7 @@ extension type const SagemakerModelCardStatus._(TfArg<String> _)
 
   static const List<SagemakerModelCardStatus> values = [
     draft,
-    pendingreview,
+    pendingReview,
     approved,
     archived,
   ];

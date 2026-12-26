@@ -260,10 +260,10 @@ extension type const WorkspaceswebUserSettingsHiddenToolbarItems._(
   static const windows = WorkspaceswebUserSettingsHiddenToolbarItems._(
     TfArgLiteral('Windows'),
   );
-  static const dualmonitor = WorkspaceswebUserSettingsHiddenToolbarItems._(
+  static const dualMonitor = WorkspaceswebUserSettingsHiddenToolbarItems._(
     TfArgLiteral('DualMonitor'),
   );
-  static const fullscreen = WorkspaceswebUserSettingsHiddenToolbarItems._(
+  static const fullScreen = WorkspaceswebUserSettingsHiddenToolbarItems._(
     TfArgLiteral('FullScreen'),
   );
   static const webcam = WorkspaceswebUserSettingsHiddenToolbarItems._(
@@ -275,8 +275,8 @@ extension type const WorkspaceswebUserSettingsHiddenToolbarItems._(
 
   static const List<WorkspaceswebUserSettingsHiddenToolbarItems> values = [
     windows,
-    dualmonitor,
-    fullscreen,
+    dualMonitor,
+    fullScreen,
     webcam,
     microphone,
   ];

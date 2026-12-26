@@ -62,116 +62,116 @@ extension type const BedrockagentcoreOauth2CredentialProviderVendor._(
   const BedrockagentcoreOauth2CredentialProviderVendor.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const googleoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const googleOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('GoogleOauth2'),
   );
-  static const githuboauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const githubOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('GithubOauth2'),
   );
-  static const slackoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const slackOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('SlackOauth2'),
   );
-  static const salesforceoauth2 =
+  static const salesforceOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('SalesforceOauth2'),
       );
-  static const microsoftoauth2 =
+  static const microsoftOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('MicrosoftOauth2'),
       );
-  static const customoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const customOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('CustomOauth2'),
   );
-  static const atlassianoauth2 =
+  static const atlassianOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('AtlassianOauth2'),
       );
-  static const linkedinoauth2 =
+  static const linkedinOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('LinkedinOauth2'),
       );
   static const xoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('XOauth2'),
   );
-  static const oktaoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const oktaOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('OktaOauth2'),
   );
-  static const oneloginoauth2 =
+  static const oneLoginOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('OneLoginOauth2'),
       );
-  static const pingoneoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const pingOneOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('PingOneOauth2'),
   );
-  static const facebookoauth2 =
+  static const facebookOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('FacebookOauth2'),
       );
-  static const yandexoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const yandexOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('YandexOauth2'),
   );
-  static const redditoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const redditOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('RedditOauth2'),
   );
-  static const zoomoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const zoomOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('ZoomOauth2'),
   );
-  static const twitchoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const twitchOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('TwitchOauth2'),
   );
-  static const spotifyoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const spotifyOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('SpotifyOauth2'),
   );
-  static const dropboxoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const dropboxOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('DropboxOauth2'),
   );
-  static const notionoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const notionOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('NotionOauth2'),
   );
-  static const hubspotoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const hubspotOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('HubspotOauth2'),
   );
-  static const cyberarkoauth2 =
+  static const cyberArkOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('CyberArkOauth2'),
       );
-  static const fusionauthoauth2 =
+  static const fusionAuthOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('FusionAuthOauth2'),
       );
   static const auth0oauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('Auth0Oauth2'),
   );
-  static const cognitooauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const cognitoOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('CognitoOauth2'),
   );
 
   static const List<BedrockagentcoreOauth2CredentialProviderVendor> values = [
-    googleoauth2,
-    githuboauth2,
-    slackoauth2,
-    salesforceoauth2,
-    microsoftoauth2,
-    customoauth2,
-    atlassianoauth2,
-    linkedinoauth2,
+    googleOauth2,
+    githubOauth2,
+    slackOauth2,
+    salesforceOauth2,
+    microsoftOauth2,
+    customOauth2,
+    atlassianOauth2,
+    linkedinOauth2,
     xoauth2,
-    oktaoauth2,
-    oneloginoauth2,
-    pingoneoauth2,
-    facebookoauth2,
-    yandexoauth2,
-    redditoauth2,
-    zoomoauth2,
-    twitchoauth2,
-    spotifyoauth2,
-    dropboxoauth2,
-    notionoauth2,
-    hubspotoauth2,
-    cyberarkoauth2,
-    fusionauthoauth2,
+    oktaOauth2,
+    oneLoginOauth2,
+    pingOneOauth2,
+    facebookOauth2,
+    yandexOauth2,
+    redditOauth2,
+    zoomOauth2,
+    twitchOauth2,
+    spotifyOauth2,
+    dropboxOauth2,
+    notionOauth2,
+    hubspotOauth2,
+    cyberArkOauth2,
+    fusionAuthOauth2,
     auth0oauth2,
-    cognitooauth2,
+    cognitoOauth2,
   ];
 }
 

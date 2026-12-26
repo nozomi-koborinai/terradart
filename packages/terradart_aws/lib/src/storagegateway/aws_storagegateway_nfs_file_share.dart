@@ -97,20 +97,20 @@ extension type const StoragegatewayNfsFileShareSquash._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StoragegatewayNfsFileShareSquash.arg(TfArg<String> arg) : this._(arg);
 
-  static const allsquash = StoragegatewayNfsFileShareSquash._(
+  static const allSquash = StoragegatewayNfsFileShareSquash._(
     TfArgLiteral('AllSquash'),
   );
-  static const nosquash = StoragegatewayNfsFileShareSquash._(
+  static const noSquash = StoragegatewayNfsFileShareSquash._(
     TfArgLiteral('NoSquash'),
   );
-  static const rootsquash = StoragegatewayNfsFileShareSquash._(
+  static const rootSquash = StoragegatewayNfsFileShareSquash._(
     TfArgLiteral('RootSquash'),
   );
 
   static const List<StoragegatewayNfsFileShareSquash> values = [
-    allsquash,
-    nosquash,
-    rootsquash,
+    allSquash,
+    noSquash,
+    rootSquash,
   ];
 }
 

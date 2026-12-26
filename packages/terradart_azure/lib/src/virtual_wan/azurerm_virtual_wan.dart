@@ -26,7 +26,7 @@ extension type const VirtualWanOffice365LocalBreakoutCategory._(TfArg<String> _)
   static const optimize = VirtualWanOffice365LocalBreakoutCategory._(
     TfArgLiteral('Optimize'),
   );
-  static const optimizeandallow = VirtualWanOffice365LocalBreakoutCategory._(
+  static const optimizeAndAllow = VirtualWanOffice365LocalBreakoutCategory._(
     TfArgLiteral('OptimizeAndAllow'),
   );
 
@@ -34,7 +34,7 @@ extension type const VirtualWanOffice365LocalBreakoutCategory._(TfArg<String> _)
     all,
     none,
     optimize,
-    optimizeandallow,
+    optimizeAndAllow,
   ];
 }
 

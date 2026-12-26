@@ -36,7 +36,7 @@ extension type const SpringCloudConnectionClientType._(TfArg<String> _)
   static const nodejs = SpringCloudConnectionClientType._(
     TfArgLiteral('nodejs'),
   );
-  static const springboot = SpringCloudConnectionClientType._(
+  static const springBoot = SpringCloudConnectionClientType._(
     TfArgLiteral('springBoot'),
   );
 
@@ -49,7 +49,7 @@ extension type const SpringCloudConnectionClientType._(TfArg<String> _)
     ruby,
     django,
     nodejs,
-    springboot,
+    springBoot,
   ];
 }
 
@@ -62,16 +62,16 @@ extension type const SpringCloudConnectionVnetSolution._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpringCloudConnectionVnetSolution.arg(TfArg<String> arg) : this._(arg);
 
-  static const privatelink = SpringCloudConnectionVnetSolution._(
+  static const privateLink = SpringCloudConnectionVnetSolution._(
     TfArgLiteral('privateLink'),
   );
-  static const serviceendpoint = SpringCloudConnectionVnetSolution._(
+  static const serviceEndpoint = SpringCloudConnectionVnetSolution._(
     TfArgLiteral('serviceEndpoint'),
   );
 
   static const List<SpringCloudConnectionVnetSolution> values = [
-    privatelink,
-    serviceendpoint,
+    privateLink,
+    serviceEndpoint,
   ];
 }
 
@@ -125,25 +125,25 @@ extension type const SpringCloudConnectionType._(TfArg<String> _)
   const SpringCloudConnectionType.arg(TfArg<String> arg) : this._(arg);
 
   static const secret = SpringCloudConnectionType._(TfArgLiteral('secret'));
-  static const serviceprincipalsecret = SpringCloudConnectionType._(
+  static const servicePrincipalSecret = SpringCloudConnectionType._(
     TfArgLiteral('servicePrincipalSecret'),
   );
-  static const serviceprincipalcertificate = SpringCloudConnectionType._(
+  static const servicePrincipalCertificate = SpringCloudConnectionType._(
     TfArgLiteral('servicePrincipalCertificate'),
   );
-  static const systemassignedidentity = SpringCloudConnectionType._(
+  static const systemAssignedIdentity = SpringCloudConnectionType._(
     TfArgLiteral('systemAssignedIdentity'),
   );
-  static const userassignedidentity = SpringCloudConnectionType._(
+  static const userAssignedIdentity = SpringCloudConnectionType._(
     TfArgLiteral('userAssignedIdentity'),
   );
 
   static const List<SpringCloudConnectionType> values = [
     secret,
-    serviceprincipalsecret,
-    serviceprincipalcertificate,
-    systemassignedidentity,
-    userassignedidentity,
+    servicePrincipalSecret,
+    servicePrincipalCertificate,
+    systemAssignedIdentity,
+    userAssignedIdentity,
   ];
 }
 
