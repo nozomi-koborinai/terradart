@@ -1,7 +1,8 @@
 sealed class CoverageVerdict {
-  const CoverageVerdict(this.slug);
+  const CoverageVerdict(this.slug, {this.dummiesPath});
 
   final String slug;
+  final String? dummiesPath;
 }
 
 final class CoverageGreen extends CoverageVerdict {
@@ -12,6 +13,8 @@ final class CoverageGreen extends CoverageVerdict {
     required this.learned,
     required this.excluded,
     required this.pruned,
+    this.covers,
+    super.dummiesPath,
   }) : super(slug);
 
   final String engine;
@@ -19,6 +22,7 @@ final class CoverageGreen extends CoverageVerdict {
   final List<LearnedEntry> learned;
   final List<ExcludedFactory> excluded;
   final List<String> pruned;
+  final Set<FactoryKind>? covers;
 }
 
 final class CoverageBroken extends CoverageVerdict {
@@ -26,6 +30,7 @@ final class CoverageBroken extends CoverageVerdict {
     required String slug,
     required this.stage,
     required this.logExcerpt,
+    super.dummiesPath,
   }) : super(slug);
 
   final OracleStage stage;
@@ -93,6 +98,9 @@ Map<String, Object?> encodeVerdict(CoverageVerdict verdict) =>
       CoverageGreen() => {
         'verdict': 'green',
         'slug': verdict.slug,
+        'dummies_path': ?verdict.dummiesPath,
+        if (verdict.covers case final c?)
+          'covers': [for (final k in c) k.name]..sort(),
         'engine': verdict.engine,
         'providers': verdict.providers,
         'learned': [
@@ -131,17 +139,42 @@ Map<String, Object?> encodeVerdict(CoverageVerdict verdict) =>
       CoverageBroken() => {
         'verdict': 'broken',
         'slug': verdict.slug,
+        'dummies_path': ?verdict.dummiesPath,
         'stage': verdict.stage.name,
         'log': verdict.logExcerpt,
       },
     };
 
+Object encodeVerdicts(List<CoverageVerdict> verdicts) => verdicts.length == 1
+    ? encodeVerdict(verdicts.single)
+    : [for (final v in verdicts) encodeVerdict(v)];
+
+List<CoverageVerdict> decodeVerdicts(Object? json) => switch (json) {
+  final List<Object?> list => [for (final item in list) decodeVerdict(item)],
+  _ => [decodeVerdict(json)],
+};
+
 CoverageVerdict decodeVerdict(Object? json) {
   final m = _map(json, 'verdict');
   final slug = _string(m, 'slug');
+  final dummiesPath = switch (m['dummies_path']) {
+    null => null,
+    final String p => p,
+    _ => throw const FormatException('dummies_path: expected text'),
+  };
   return switch (m['verdict']) {
     'green' => CoverageGreen(
       slug: slug,
+      dummiesPath: dummiesPath,
+      covers: switch (m['covers']) {
+        null => null,
+        final List<Object?> list => {
+          for (final item in list)
+            FactoryKind.values.where((k) => k.name == item).firstOrNull ??
+                (throw FormatException('unknown factory kind $item')),
+        },
+        _ => throw const FormatException('covers: expected list'),
+      },
       engine: _string(m, 'engine'),
       providers: {
         for (final MapEntry(:key, :value) in _map(
@@ -171,6 +204,7 @@ CoverageVerdict decodeVerdict(Object? json) {
     ),
     'broken' => CoverageBroken(
       slug: slug,
+      dummiesPath: dummiesPath,
       stage:
           OracleStage.values.where((s) => s.name == m['stage']).firstOrNull ??
           (throw FormatException('unknown stage ${m['stage']}')),

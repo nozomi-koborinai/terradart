@@ -361,7 +361,7 @@ void main() {
       '[for n in google_x_network.n : n.self_link if n.name != "x"]',
       r'[for n in google_x_network.n : "x/${n.name}"]',
       'concat(google_x_network.n[*].self_link, var.extra)',
-      'concat(google_x_network.n[*].self_link, /* ] */ []',
+      'concat(google_x_network.n[*].self_link, /* ] */ [])',
       'var.on ? google_x_network.n[*].self_link : []',
     ]) {
       test('$source stays an expression', () {

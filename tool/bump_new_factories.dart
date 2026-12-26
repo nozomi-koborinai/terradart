@@ -32,11 +32,11 @@ const generatedFactoryNote =
     'its API (paramOrder, sealed slots, curatedDoc) and cover it in an '
     'example';
 
-String leftCoverageNote(String lane) =>
+String leftCoverageNote(String lane, {String? dummiesPath}) =>
     'the coverage stack left this factory out (its awaiting-example line in '
     'tool/example_debt.yaml says why); give its dummy value in '
-    'tool/coverage_dummies/$lane.yaml, delete that line, and run '
-    'dart tool/coverage_stack.dart --lane $lane';
+    '${dummiesPath ?? 'tool/coverage_dummies/$lane.yaml'}, delete that line, '
+    'and run dart tool/coverage_stack.dart --lane $lane';
 
 const _debtSectionHeader = '''
 # Awaiting an example: factories the weekly schema bump generated with a
@@ -280,27 +280,38 @@ List<CatalogFactory> newFactories(
 List<CatalogFactory> awaitingExample(
   List<CatalogFactory> factories,
   Set<String> coveredKinds,
-  CoverageVerdict? coverage,
+  List<CoverageVerdict> verdicts,
 ) {
-  if (coverage is! CoverageGreen) return factories;
-  final leftOut = {for (final e in coverage.excluded) e.typeKey};
+  final greens = verdicts.whereType<CoverageGreen>().toList();
+  if (greens.isEmpty) return factories;
+  final leftOut = {
+    for (final v in greens)
+      for (final e in v.excluded) e.typeKey,
+  };
+  final effectiveKinds = {
+    for (final v in greens)
+      ...switch (v.covers) {
+        final c? => c.map((k) => k.name),
+        null => coveredKinds,
+      },
+  }.intersection(coveredKinds);
   return [
     for (final f in factories)
-      if (!coveredKinds.contains(f.kind) ||
+      if (!effectiveKinds.contains(f.kind) ||
           leftOut.contains('${f.kind}:${f.tfType}'))
         f,
   ];
 }
 
 List<ExcludedFactory> leftExisting(
-  CoverageVerdict? coverage,
+  List<CoverageVerdict> verdicts,
   List<CatalogFactory> factories,
 ) {
-  if (coverage is! CoverageGreen) return const [];
   final added = {for (final f in factories) '${f.kind}:${f.tfType}'};
   return [
-    for (final e in coverage.excluded)
-      if (!added.contains(e.typeKey)) e,
+    for (final v in verdicts.whereType<CoverageGreen>())
+      for (final e in v.excluded)
+        if (!added.contains(e.typeKey)) e,
   ];
 }
 
@@ -404,13 +415,13 @@ Future<void> main(List<String> args) async {
       final detectedAt = flags['detected-at'];
       final version = flags['provider-version'];
       if (detectedAt == null || version == null) _usage();
-      final coverage = switch (flags['coverage']) {
-        final path? when File(path).existsSync() => decodeVerdict(
+      final coverages = switch (flags['coverage']) {
+        final path? when File(path).existsSync() => decodeVerdicts(
           jsonDecode(File(path).readAsStringSync()),
         ),
-        _ => null,
+        _ => const <CoverageVerdict>[],
       };
-      _record(lane, diff, outPath, detectedAt, version, coverage: coverage);
+      _record(lane, diff, outPath, detectedAt, version, coverages: coverages);
     default:
       _usage();
   }
@@ -538,7 +549,7 @@ void _record(
   String outPath,
   String detectedAt,
   String version, {
-  required CoverageVerdict? coverage,
+  required List<CoverageVerdict> coverages,
 }) {
   final catalog = readCatalog(
     File(
@@ -546,18 +557,26 @@ void _record(
     ).readAsStringSync(),
   );
   final factories = newFactories(diff, catalog);
-  final uncovered = awaitingExample(factories, lane.exampleCovers, coverage);
-  final existing = leftExisting(coverage, factories);
+  final uncovered = awaitingExample(factories, lane.exampleCovers, coverages);
+  final existing = leftExisting(coverages, factories);
+  final added = {for (final f in factories) '${f.kind}:${f.tfType}'};
+  final existingByDummies = <String?, List<CatalogFactory>>{};
+  for (final v in coverages.whereType<CoverageGreen>()) {
+    for (final e in v.excluded) {
+      if (added.contains(e.typeKey)) continue;
+      (existingByDummies[v.dummiesPath] ??= []).add((
+        tfType: e.tfType,
+        className: e.className,
+        kind: e.kind.name,
+      ));
+    }
+  }
   final backlog = File(curationBacklogPath);
   for (final (types, note) in [
     (factories, generatedFactoryNote),
-    (
-      [
-        for (final e in existing)
-          (tfType: e.tfType, className: e.className, kind: e.kind.name),
-      ],
-      leftCoverageNote(lane.lane.name),
-    ),
+    for (final MapEntry(key: dummiesPath, value: types)
+        in existingByDummies.entries)
+      (types, leftCoverageNote(lane.lane.name, dummiesPath: dummiesPath)),
   ]) {
     if (types.isEmpty) continue;
     final text = backlog.readAsStringSync();
@@ -581,13 +600,16 @@ void _record(
       ),
     );
   }
+  final allExcluded = [
+    for (final v in coverages.whereType<CoverageGreen>()) ...v.excluded,
+  ];
   if (uncovered.isNotEmpty || existing.isNotEmpty) {
     final debt = File(exampleDebtPath);
     debt.writeAsStringSync(
       appendAwaitingExampleDebt(
         debt.readAsStringSync(),
         factories: uncovered,
-        leftOut: coverage is CoverageGreen ? coverage.excluded : const [],
+        leftOut: allExcluded,
         source: lane.lane.source,
         providerVersion: version,
         detectedAt: detectedAt,
@@ -604,7 +626,7 @@ void _record(
     ..createSync(recursive: true)
     ..writeAsStringSync(
       jsonEncode({
-        'example_generator': coverage is CoverageGreen
+        'example_generator': coverages.any((v) => v is CoverageGreen)
             ? lane.exampleGenerator
             : null,
         'factories': [

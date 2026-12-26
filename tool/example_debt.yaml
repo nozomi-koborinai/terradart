@@ -938,20 +938,6 @@ DataCloudflareFirewallRule: provider bug — every configuration fails validate 
 # a tool/curation_backlog.yaml entry; the synth gate fails an
 # `awaiting-example:` line without one. Cover the factory in an example (and
 # delete the line) or replace the line with a reasoned entry.
-GoogleDialogflowTool: awaiting-example: google_dialogflow_tool added in hashicorp/google 8.6.0 (schema bump 2026-10-12)
-GoogleResourceManagerCapabilityConfig: awaiting-example: google_resource_manager_capability_config added in hashicorp/google 8.6.0 (schema bump 2026-10-12)
-GoogleVertexAiSemanticGovernancePolicy: awaiting-example: google_vertex_ai_semantic_governance_policy added in hashicorp/google 8.6.0 (schema bump 2026-10-12)
-GoogleGeminiDataAnalyticsDataAgent: awaiting-example: google_gemini_data_analytics_data_agent added in hashicorp/google 8.7.0 (schema bump 2026-10-18)
-GoogleGeminiDataAnalyticsDataAgentIamBinding: awaiting-example: google_gemini_data_analytics_data_agent_iam_binding added in hashicorp/google 8.7.0 (schema bump 2026-10-18)
-GoogleGeminiDataAnalyticsDataAgentIamMember: awaiting-example: google_gemini_data_analytics_data_agent_iam_member added in hashicorp/google 8.7.0 (schema bump 2026-10-18)
-GoogleGeminiDataAnalyticsDataAgentIamPolicy: awaiting-example: google_gemini_data_analytics_data_agent_iam_policy added in hashicorp/google 8.7.0 (schema bump 2026-10-18)
-GoogleVertexAiOnlineEvaluator: awaiting-example: google_vertex_ai_online_evaluator added in hashicorp/google 8.7.0 (schema bump 2026-10-18)
-GoogleCloudRunV2Instance: awaiting-example: google_cloud_run_v2_instance added in hashicorp/google 8.8.1 (schema bump 2026-10-25)
-GoogleCloudRunV2InstanceIamBinding: awaiting-example: google_cloud_run_v2_instance_iam_binding added in hashicorp/google 8.8.1 (schema bump 2026-10-25)
-GoogleCloudRunV2InstanceIamMember: awaiting-example: google_cloud_run_v2_instance_iam_member added in hashicorp/google 8.8.1 (schema bump 2026-10-25)
-GoogleCloudRunV2InstanceIamPolicy: awaiting-example: google_cloud_run_v2_instance_iam_policy added in hashicorp/google 8.8.1 (schema bump 2026-10-25)
-GoogleDnsOutboundEndpoint: awaiting-example: google_dns_outbound_endpoint added in hashicorp/google 8.8.1 (schema bump 2026-10-25)
-GoogleDocumentAiSchemaVersion: awaiting-example: google_document_ai_schema_version added in hashicorp/google 8.8.1 (schema bump 2026-10-25)
 
 # Azure factories examples/azure_leftover_quickstart does not construct.
 # terraform validate rejected the generated configuration. The reason is
@@ -1156,51 +1142,9 @@ DataAzurermSentinelAlertRuleAnomaly: provider rejected the coverage stack: "disp
 DataAzurermSentinelAlertRuleTemplate: provider rejected the coverage stack: "display_name": one of `display_name,name` must be specified
 DataAzurermServicebusQueueAuthorizationRule: provider rejected the coverage stack: "namespace_name": one of `namespace_name,queue_id,queue_name,resource_group_name` must be specified
 DataAzurermServicebusTopicAuthorizationRule: provider rejected the coverage stack: "namespace_name": one of `namespace_name,queue_name,resource_group_name,topic_id` must be specified
-GoogleAgentIdentityAuthProviderIamBinding: awaiting-example: google_agent_identity_auth_provider_iam_binding added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleAgentIdentityAuthProviderIamMember: awaiting-example: google_agent_identity_auth_provider_iam_member added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleAgentIdentityAuthProviderIamPolicy: awaiting-example: google_agent_identity_auth_provider_iam_policy added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleBigtableMemoryLayer: awaiting-example: google_bigtable_memory_layer added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleDataflowFlexTemplateJob: awaiting-example: google_dataflow_flex_template_job added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleNetworkServicesServiceLbPolicies: awaiting-example: google_network_services_service_lb_policies added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleResourceManagerBoundary: awaiting-example: google_resource_manager_boundary added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleResourceManagerBoundaryConfig: awaiting-example: google_resource_manager_boundary_config added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleVertexAiCustomJob: awaiting-example: google_vertex_ai_custom_job added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleVertexAiPipelineJob: awaiting-example: google_vertex_ai_pipeline_job added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
-GoogleVertexAiRagFile: awaiting-example: google_vertex_ai_rag_file added in hashicorp/google 8.9.0 (schema bump 2026-11-02)
 AwsBedrockdataautomationBlueprint: awaiting-example: aws_bedrockdataautomation_blueprint added in hashicorp/aws 6.72.0 (schema bump 2026-11-10); the coverage stack left it out: aws_bedrockdataautomation_blueprint.bedrockdataautomation_blueprint.schema rejected leftover: A string value was provided that is not valid JSON string format (RFC 7159). Given Value: leftover
 AwsLambdawebFunctionRevision: awaiting-example: aws_lambdaweb_function_revision added in hashicorp/aws 6.72.0 (schema bump 2026-11-10); the coverage stack left it out: aws_lambdaweb_function_revision.lambdaweb_function_revision: Block build_config must have a configuration value as the provider has marked it as required
 AwsNetworksecuritymanagerRule: awaiting-example: aws_networksecuritymanager_rule added in hashicorp/aws 6.72.0 (schema bump 2026-11-10); the coverage stack left it out: aws_networksecuritymanager_rule.networksecuritymanager_rule.configuration rejected leftover: A string value was provided that is not valid JSON string format (RFC 7159). Given Value: leftover
 AwsNetworksecuritymanagerScope: awaiting-example: aws_networksecuritymanager_scope added in hashicorp/aws 6.72.0 (schema bump 2026-11-10); the coverage stack left it out: aws_networksecuritymanager_scope.networksecuritymanager_scope: Block scope_configuration must have a configuration value as the provider has marked it as required
 AwsRdsTenantDatabase: awaiting-example: aws_rds_tenant_database added in hashicorp/aws 6.72.0 (schema bump 2026-11-10); the coverage stack left it out: aws_rds_tenant_database.rds_tenant_database: "final_snapshot_identifier" is required unless "skip_final_snapshot" is true
-GoogleManagedKafkaAclBinding: awaiting-example: google_managed_kafka_acl_binding added in hashicorp/google 8.10.0 (schema bump 2026-11-09)
-GoogleOracleDatabaseOdbDnsZone: awaiting-example: google_oracle_database_odb_dns_zone added in hashicorp/google 8.10.0 (schema bump 2026-11-09)
-GoogleSecretManagerRegionalSecretManagedRotation: awaiting-example: google_secret_manager_regional_secret_managed_rotation added in hashicorp/google 8.10.0 (schema bump 2026-11-09)
-GoogleVertexAiTrainingPipeline: awaiting-example: google_vertex_ai_training_pipeline added in hashicorp/google 8.10.0 (schema bump 2026-11-09)
-GoogleBackupDrAutoProtectionPolicy: awaiting-example: google_backup_dr_auto_protection_policy added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDataLineageOpenLineageJob: awaiting-example: google_data_lineage_open_lineage_job added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDataflowConfigStoreSetting: awaiting-example: google_dataflow_config_store_setting added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDataformConfig: awaiting-example: google_dataform_config added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDataformRepositoryReleaseConfig: awaiting-example: google_dataform_repository_release_config added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDataformRepositoryWorkflowConfig: awaiting-example: google_dataform_repository_workflow_config added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDialogflowCompanionAgent: awaiting-example: google_dialogflow_companion_agent added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleDiscoveryEngineProjectProvision: awaiting-example: google_discovery_engine_project_provision added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleRedisClusterTokenAuthUser: awaiting-example: google_redis_cluster_token_auth_user added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleVertexAiEvaluationItem: awaiting-example: google_vertex_ai_evaluation_item added in hashicorp/google 8.11.0 (schema bump 2026-11-16)
-GoogleApihubAddon: awaiting-example: google_apihub_addon added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleBackupDrAutoProtectionPolicyBinding: awaiting-example: google_backup_dr_auto_protection_policy_binding added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleCloudIdentityInboundOidcSsoProfile: awaiting-example: google_cloud_identity_inbound_oidc_sso_profile added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleCloudIdentityInboundSamlSsoProfile: awaiting-example: google_cloud_identity_inbound_saml_sso_profile added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleCloudIdentityPolicy: awaiting-example: google_cloud_identity_policy added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleDesignCenterApplication: awaiting-example: google_design_center_application added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleDesignCenterSpace: awaiting-example: google_design_center_space added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleDesignCenterSpaceIamBinding: awaiting-example: google_design_center_space_iam_binding added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleDesignCenterSpaceIamMember: awaiting-example: google_design_center_space_iam_member added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleDesignCenterSpaceIamPolicy: awaiting-example: google_design_center_space_iam_policy added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeRelease: awaiting-example: google_saas_runtime_release added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeRolloutKind: awaiting-example: google_saas_runtime_rollout_kind added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeSaas: awaiting-example: google_saas_runtime_saas added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeTenant: awaiting-example: google_saas_runtime_tenant added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeUnit: awaiting-example: google_saas_runtime_unit added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeUnitKind: awaiting-example: google_saas_runtime_unit_kind added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-GoogleSaasRuntimeUnitOperation: awaiting-example: google_saas_runtime_unit_operation added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
 AppwriteEscalation: the coverage stack cannot build steps, a required List<EscalationSteps>.
