@@ -13,6 +13,76 @@ const Set<String> _awsOdbAutonomousDatabaseSensitive = <String>{
   'admin_password_wo',
 };
 
+/// Odb Autonomous Database Autonomous Maintenance Schedule enum for `autonomous_maintenance_schedule_type`.
+extension type const OdbAutonomousDatabaseAutonomousMaintenanceScheduleType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseAutonomousMaintenanceScheduleType.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseAutonomousMaintenanceScheduleType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseAutonomousMaintenanceScheduleType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const early = OdbAutonomousDatabaseAutonomousMaintenanceScheduleType._(
+    TfArgLiteral('EARLY'),
+  );
+  static const regular =
+      OdbAutonomousDatabaseAutonomousMaintenanceScheduleType._(
+        TfArgLiteral('REGULAR'),
+      );
+
+  static const List<OdbAutonomousDatabaseAutonomousMaintenanceScheduleType>
+  values = [early, regular];
+}
+
+/// Odb Autonomous Database enum for `database_edition`.
+extension type const OdbAutonomousDatabaseEdition._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseEdition.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseEdition.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseEdition.arg(TfArg<String> arg) : this._(arg);
+
+  static const standardEdition = OdbAutonomousDatabaseEdition._(
+    TfArgLiteral('STANDARD_EDITION'),
+  );
+  static const enterpriseEdition = OdbAutonomousDatabaseEdition._(
+    TfArgLiteral('ENTERPRISE_EDITION'),
+  );
+
+  static const List<OdbAutonomousDatabaseEdition> values = [
+    standardEdition,
+    enterpriseEdition,
+  ];
+}
+
+/// Odb Autonomous Database Db enum for `db_workload`.
+extension type const OdbAutonomousDatabaseDbWorkload._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseDbWorkload.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseDbWorkload.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseDbWorkload.arg(TfArg<String> arg) : this._(arg);
+
+  static const oltp = OdbAutonomousDatabaseDbWorkload._(TfArgLiteral('OLTP'));
+  static const ajd = OdbAutonomousDatabaseDbWorkload._(TfArgLiteral('AJD'));
+  static const apex = OdbAutonomousDatabaseDbWorkload._(TfArgLiteral('APEX'));
+  static const lh = OdbAutonomousDatabaseDbWorkload._(TfArgLiteral('LH'));
+
+  static const List<OdbAutonomousDatabaseDbWorkload> values = [
+    oltp,
+    ajd,
+    apex,
+    lh,
+  ];
+}
+
 /// Odb Autonomous Database Encryption Key enum for `encryption_key_provider`.
 extension type const OdbAutonomousDatabaseEncryptionKeyProvider._(
   TfArg<String> _
@@ -35,6 +105,166 @@ extension type const OdbAutonomousDatabaseEncryptionKeyProvider._(
   static const List<OdbAutonomousDatabaseEncryptionKeyProvider> values = [
     oracleManaged,
     awsKms,
+  ];
+}
+
+/// Odb Autonomous Database License enum for `license_model`.
+extension type const OdbAutonomousDatabaseLicenseModel._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseLicenseModel.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseLicenseModel.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseLicenseModel.arg(TfArg<String> arg) : this._(arg);
+
+  static const bringYourOwnLicense = OdbAutonomousDatabaseLicenseModel._(
+    TfArgLiteral('BRING_YOUR_OWN_LICENSE'),
+  );
+  static const licenseIncluded = OdbAutonomousDatabaseLicenseModel._(
+    TfArgLiteral('LICENSE_INCLUDED'),
+  );
+
+  static const List<OdbAutonomousDatabaseLicenseModel> values = [
+    bringYourOwnLicense,
+    licenseIncluded,
+  ];
+}
+
+/// Odb Autonomous Database Open enum for `open_mode`.
+extension type const OdbAutonomousDatabaseOpenMode._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseOpenMode.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseOpenMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseOpenMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const readOnly = OdbAutonomousDatabaseOpenMode._(
+    TfArgLiteral('READ_ONLY'),
+  );
+  static const readWrite = OdbAutonomousDatabaseOpenMode._(
+    TfArgLiteral('READ_WRITE'),
+  );
+
+  static const List<OdbAutonomousDatabaseOpenMode> values = [
+    readOnly,
+    readWrite,
+  ];
+}
+
+/// Odb Autonomous Database Permission enum for `permission_level`.
+extension type const OdbAutonomousDatabasePermissionLevel._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabasePermissionLevel.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabasePermissionLevel.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabasePermissionLevel.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const restricted = OdbAutonomousDatabasePermissionLevel._(
+    TfArgLiteral('RESTRICTED'),
+  );
+  static const unrestricted = OdbAutonomousDatabasePermissionLevel._(
+    TfArgLiteral('UNRESTRICTED'),
+  );
+
+  static const List<OdbAutonomousDatabasePermissionLevel> values = [
+    restricted,
+    unrestricted,
+  ];
+}
+
+/// Odb Autonomous Database Refreshable enum for `refreshable_mode`.
+extension type const OdbAutonomousDatabaseRefreshableMode._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseRefreshableMode.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseRefreshableMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseRefreshableMode.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const automatic = OdbAutonomousDatabaseRefreshableMode._(
+    TfArgLiteral('AUTOMATIC'),
+  );
+  static const manual = OdbAutonomousDatabaseRefreshableMode._(
+    TfArgLiteral('MANUAL'),
+  );
+
+  static const List<OdbAutonomousDatabaseRefreshableMode> values = [
+    automatic,
+    manual,
+  ];
+}
+
+/// Odb Autonomous Database enum for `source`.
+extension type const OdbAutonomousDatabaseSource._(TfArg<String> _)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseSource.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseSource.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseSource.arg(TfArg<String> arg) : this._(arg);
+
+  static const none = OdbAutonomousDatabaseSource._(TfArgLiteral('NONE'));
+  static const database = OdbAutonomousDatabaseSource._(
+    TfArgLiteral('DATABASE'),
+  );
+  static const backupFromId = OdbAutonomousDatabaseSource._(
+    TfArgLiteral('BACKUP_FROM_ID'),
+  );
+  static const backupFromTimestamp = OdbAutonomousDatabaseSource._(
+    TfArgLiteral('BACKUP_FROM_TIMESTAMP'),
+  );
+  static const crossRegionDataguard = OdbAutonomousDatabaseSource._(
+    TfArgLiteral('CROSS_REGION_DATAGUARD'),
+  );
+  static const crossRegionDisasterRecovery = OdbAutonomousDatabaseSource._(
+    TfArgLiteral('CROSS_REGION_DISASTER_RECOVERY'),
+  );
+  static const cloneToRefreshable = OdbAutonomousDatabaseSource._(
+    TfArgLiteral('CLONE_TO_REFRESHABLE'),
+  );
+
+  static const List<OdbAutonomousDatabaseSource> values = [
+    none,
+    database,
+    backupFromId,
+    backupFromTimestamp,
+    crossRegionDataguard,
+    crossRegionDisasterRecovery,
+    cloneToRefreshable,
+  ];
+}
+
+/// Odb Autonomous Database Standby Allowlisted Ips enum for `standby_allowlisted_ips_source`.
+extension type const OdbAutonomousDatabaseStandbyAllowlistedIpsSource._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  OdbAutonomousDatabaseStandbyAllowlistedIpsSource.variable(String name)
+    : this._(TfArg.variable(name));
+  OdbAutonomousDatabaseStandbyAllowlistedIpsSource.expression(String template)
+    : this._(TfArg.expression(template));
+  const OdbAutonomousDatabaseStandbyAllowlistedIpsSource.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const primary = OdbAutonomousDatabaseStandbyAllowlistedIpsSource._(
+    TfArgLiteral('PRIMARY'),
+  );
+  static const separate = OdbAutonomousDatabaseStandbyAllowlistedIpsSource._(
+    TfArgLiteral('SEPARATE'),
+  );
+  static const notApplicable =
+      OdbAutonomousDatabaseStandbyAllowlistedIpsSource._(
+        TfArgLiteral('NOT_APPLICABLE'),
+      );
+
+  static const List<OdbAutonomousDatabaseStandbyAllowlistedIpsSource> values = [
+    primary,
+    separate,
+    notApplicable,
   ];
 }
 
@@ -405,52 +635,174 @@ extension type const OdbAutonomousDatabaseDayOfWeek._(TfArg<String> _)
   ];
 }
 
-/// Typed helper for the `source_configuration` block of
-/// `aws_odb_autonomous_database` (derived from provider schema).
-@immutable
-final class OdbAutonomousDatabaseSourceConfiguration {
-  const OdbAutonomousDatabaseSourceConfiguration({
-    this.cloneToRefreshable,
-    this.crossRegionDataGuard,
-    this.crossRegionDisasterRecovery,
-    this.databaseClone,
-    this.pointInTimeRestore,
-    this.restoreFromBackup,
-  });
+/// Exactly one of `clone_to_refreshable`, `cross_region_data_guard`, `cross_region_disaster_recovery`, `database_clone`, `point_in_time_restore`, `restore_from_backup` on the `source_configuration` block of `aws_odb_autonomous_database`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.cloneToRefreshable(...)`.
+sealed class OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfiguration();
 
-  final List<OdbAutonomousDatabaseCloneToRefreshable>? cloneToRefreshable;
+  /// Sets `clone_to_refreshable`.
+  const factory OdbAutonomousDatabaseSourceConfiguration.cloneToRefreshable(
+    List<OdbAutonomousDatabaseCloneToRefreshable> cloneToRefreshable,
+  ) = OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable;
 
-  final List<OdbAutonomousDatabaseCrossRegionDataGuard>? crossRegionDataGuard;
+  /// Sets `cross_region_data_guard`.
+  const factory OdbAutonomousDatabaseSourceConfiguration.crossRegionDataGuard(
+    List<OdbAutonomousDatabaseCrossRegionDataGuard> crossRegionDataGuard,
+  ) = OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard;
 
-  final List<OdbAutonomousDatabaseCrossRegionDisasterRecovery>?
-  crossRegionDisasterRecovery;
+  /// Sets `cross_region_disaster_recovery`.
+  const factory OdbAutonomousDatabaseSourceConfiguration.crossRegionDisasterRecovery(
+    List<OdbAutonomousDatabaseCrossRegionDisasterRecovery>
+    crossRegionDisasterRecovery,
+  ) = OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery;
 
-  final List<OdbAutonomousDatabaseClone>? databaseClone;
+  /// Sets `database_clone`.
+  const factory OdbAutonomousDatabaseSourceConfiguration.databaseClone(
+    List<OdbAutonomousDatabaseClone> databaseClone,
+  ) = OdbAutonomousDatabaseSourceConfigurationDatabaseClone;
 
-  final List<OdbAutonomousDatabasePointInTimeRestore>? pointInTimeRestore;
+  /// Sets `point_in_time_restore`.
+  const factory OdbAutonomousDatabaseSourceConfiguration.pointInTimeRestore(
+    List<OdbAutonomousDatabasePointInTimeRestore> pointInTimeRestore,
+  ) = OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore;
 
-  final List<OdbAutonomousDatabaseRestoreFromBackup>? restoreFromBackup;
+  /// Sets `restore_from_backup`.
+  const factory OdbAutonomousDatabaseSourceConfiguration.restoreFromBackup(
+    List<OdbAutonomousDatabaseRestoreFromBackup> restoreFromBackup,
+  ) = OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [OdbAutonomousDatabaseSourceConfiguration.cloneToRefreshable] choice: sets `clone_to_refreshable`.
+final class OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable
+    extends OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable(
+    this.cloneToRefreshable,
+  );
+
+  final List<OdbAutonomousDatabaseCloneToRefreshable> cloneToRefreshable;
+
+  @internal
+  @override
+  String get blockKey => 'clone_to_refreshable';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (cloneToRefreshable != null)
-      'clone_to_refreshable': [for (final e in cloneToRefreshable!) e.encode()],
-    if (crossRegionDataGuard != null)
-      'cross_region_data_guard': [
-        for (final e in crossRegionDataGuard!) e.encode(),
-      ],
-    if (crossRegionDisasterRecovery != null)
-      'cross_region_disaster_recovery': [
-        for (final e in crossRegionDisasterRecovery!) e.encode(),
-      ],
-    if (databaseClone != null)
-      'database_clone': [for (final e in databaseClone!) e.encode()],
-    if (pointInTimeRestore != null)
-      'point_in_time_restore': [
-        for (final e in pointInTimeRestore!) e.encode(),
-      ],
-    if (restoreFromBackup != null)
-      'restore_from_backup': [for (final e in restoreFromBackup!) e.encode()],
+    'clone_to_refreshable': [for (final e in cloneToRefreshable) e.encode()],
+  };
+}
+
+/// The [OdbAutonomousDatabaseSourceConfiguration.crossRegionDataGuard] choice: sets `cross_region_data_guard`.
+final class OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard
+    extends OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard(
+    this.crossRegionDataGuard,
+  );
+
+  final List<OdbAutonomousDatabaseCrossRegionDataGuard> crossRegionDataGuard;
+
+  @internal
+  @override
+  String get blockKey => 'cross_region_data_guard';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'cross_region_data_guard': [
+      for (final e in crossRegionDataGuard) e.encode(),
+    ],
+  };
+}
+
+/// The [OdbAutonomousDatabaseSourceConfiguration.crossRegionDisasterRecovery] choice: sets `cross_region_disaster_recovery`.
+final class OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery
+    extends OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery(
+    this.crossRegionDisasterRecovery,
+  );
+
+  final List<OdbAutonomousDatabaseCrossRegionDisasterRecovery>
+  crossRegionDisasterRecovery;
+
+  @internal
+  @override
+  String get blockKey => 'cross_region_disaster_recovery';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'cross_region_disaster_recovery': [
+      for (final e in crossRegionDisasterRecovery) e.encode(),
+    ],
+  };
+}
+
+/// The [OdbAutonomousDatabaseSourceConfiguration.databaseClone] choice: sets `database_clone`.
+final class OdbAutonomousDatabaseSourceConfigurationDatabaseClone
+    extends OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfigurationDatabaseClone(
+    this.databaseClone,
+  );
+
+  final List<OdbAutonomousDatabaseClone> databaseClone;
+
+  @internal
+  @override
+  String get blockKey => 'database_clone';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'database_clone': [for (final e in databaseClone) e.encode()],
+  };
+}
+
+/// The [OdbAutonomousDatabaseSourceConfiguration.pointInTimeRestore] choice: sets `point_in_time_restore`.
+final class OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore
+    extends OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore(
+    this.pointInTimeRestore,
+  );
+
+  final List<OdbAutonomousDatabasePointInTimeRestore> pointInTimeRestore;
+
+  @internal
+  @override
+  String get blockKey => 'point_in_time_restore';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'point_in_time_restore': [for (final e in pointInTimeRestore) e.encode()],
+  };
+}
+
+/// The [OdbAutonomousDatabaseSourceConfiguration.restoreFromBackup] choice: sets `restore_from_backup`.
+final class OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup
+    extends OdbAutonomousDatabaseSourceConfiguration {
+  const OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup(
+    this.restoreFromBackup,
+  );
+
+  final List<OdbAutonomousDatabaseRestoreFromBackup> restoreFromBackup;
+
+  @internal
+  @override
+  String get blockKey => 'restore_from_backup';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'restore_from_backup': [for (final e in restoreFromBackup) e.encode()],
   };
 }
 
@@ -736,7 +1088,8 @@ final class AwsOdbAutonomousDatabase extends Resource {
     TfArg<List<String>>? allowlistedIps,
     TfArg<num>? autoRefreshFrequencyInSeconds,
     TfArg<num>? autoRefreshPointLagInSeconds,
-    TfArg<String>? autonomousMaintenanceScheduleType,
+    OdbAutonomousDatabaseAutonomousMaintenanceScheduleType?
+    autonomousMaintenanceScheduleType,
     TfArg<num>? backupRetentionPeriodInDays,
     TfArg<num>? byolComputeCountLimit,
     TfArg<String>? characterSet,
@@ -744,10 +1097,10 @@ final class AwsOdbAutonomousDatabase extends Resource {
     TfArg<num>? cpuCoreCount,
     TfArg<num>? dataStorageSizeInGbs,
     TfArg<num>? dataStorageSizeInTbs,
-    TfArg<String>? databaseEdition,
+    OdbAutonomousDatabaseEdition? databaseEdition,
     TfArg<String>? dbName,
     TfArg<String>? dbVersion,
-    TfArg<String>? dbWorkload,
+    OdbAutonomousDatabaseDbWorkload? dbWorkload,
     TfArg<String>? displayName,
     OdbAutonomousDatabaseEncryptionKeyProvider? encryptionKeyProvider,
     TfArg<bool>? isAutoScalingEnabled,
@@ -757,20 +1110,21 @@ final class AwsOdbAutonomousDatabase extends Resource {
     TfArg<bool>? isMtlsConnectionRequired,
     TfArg<bool>? isRefreshableClone,
     RefTo<AwsKmsKey>? kmsKeyId,
-    TfArg<String>? licenseModel,
+    OdbAutonomousDatabaseLicenseModel? licenseModel,
     TfArg<num>? localAdgAutoFailoverMaxDataLossLimit,
     TfArg<String>? ncharacterSet,
     RefTo<AwsOdbNetwork>? odbNetworkId,
-    TfArg<String>? openMode,
-    TfArg<String>? permissionLevel,
+    OdbAutonomousDatabaseOpenMode? openMode,
+    OdbAutonomousDatabasePermissionLevel? permissionLevel,
     TfArg<String>? privateEndpointIp,
     TfArg<String>? privateEndpointLabel,
-    TfArg<String>? refreshableMode,
+    OdbAutonomousDatabaseRefreshableMode? refreshableMode,
     TfArg<String>? region,
     TfArg<String>? resourcePoolLeaderId,
-    TfArg<String>? source,
+    OdbAutonomousDatabaseSource? source,
     TfArg<List<String>>? standbyAllowlistedIps,
-    TfArg<String>? standbyAllowlistedIpsSource,
+    OdbAutonomousDatabaseStandbyAllowlistedIpsSource?
+    standbyAllowlistedIpsSource,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timeOfAutoRefreshStart,
     List<OdbAutonomousDatabaseCustomerContactsToSendToOci>?

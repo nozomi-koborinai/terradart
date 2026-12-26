@@ -34,11 +34,14 @@ export 'src/emr/aws_emr_cluster.dart'
         EmrClusterMasterInstanceFleet,
         EmrClusterMasterInstanceGroup,
         EmrClusterOnDemandSpecification,
+        EmrClusterOnDemandSpecificationAllocationStrategy,
         EmrClusterScaleDownBehavior,
         EmrClusterSpotSpecification,
+        EmrClusterSpotSpecificationAllocationStrategy,
         EmrClusterSubnet,
         EmrClusterSubnetId,
-        EmrClusterSubnetIds;
+        EmrClusterSubnetIds,
+        EmrClusterTimeoutAction;
 export 'src/emr/aws_emr_instance_fleet.dart'
     show
         AwsEmrInstanceFleet,

@@ -706,12 +706,12 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesResour
 @immutable
 final class SagemakerHyperParameterTuningJobAlgorithmSpecification {
   const SagemakerHyperParameterTuningJobAlgorithmSpecification({
-    this.algorithm,
+    required this.algorithm,
     required this.trainingInputMode,
     this.metricDefinitions,
   });
 
-  final SagemakerHyperParameterTuningJobAlgorithm? algorithm;
+  final SagemakerHyperParameterTuningJobAlgorithm algorithm;
 
   final SagemakerHyperParameterTuningJobTrainingInputMode trainingInputMode;
 
@@ -720,16 +720,15 @@ final class SagemakerHyperParameterTuningJobAlgorithmSpecification {
 
   @internal
   Map<String, Object?> encode() => {
-    ...?algorithm?.encode(),
+    ...algorithm.encode(),
     'training_input_mode': trainingInputMode.toTfJson(),
     if (metricDefinitions != null)
       'metric_definitions': [for (final e in metricDefinitions!) e.encode()],
   };
 }
 
-/// At most one of `algorithm_name`, `training_image` on the `training_job_definition.algorithm_specification` block of `aws_sagemaker_hyper_parameter_tuning_job`: the provider rejects
-/// more than one, so each variant sets one of them and a
-/// null choice sets none.
+/// Exactly one of `algorithm_name`, `training_image` on the `training_job_definition.algorithm_specification` block of `aws_sagemaker_hyper_parameter_tuning_job`: the provider rejects
+/// none and more than one, so each variant sets one of them.
 ///
 /// Pick one with a dot shorthand: `.algorithmName(...)`.
 sealed class SagemakerHyperParameterTuningJobAlgorithm {

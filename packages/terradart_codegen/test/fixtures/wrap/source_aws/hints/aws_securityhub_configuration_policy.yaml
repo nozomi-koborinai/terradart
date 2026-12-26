@@ -2,5 +2,18 @@
 # v6.75.0 internal/service/securityhub/configuration_policy.go. Never hand-edit;
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
+properties:
+  - api_name: configuration_policy
+    properties:
+      - api_name: security_controls_configuration
+        properties:
+          - api_name: security_control_custom_parameter
+            properties:
+              - api_name: parameter
+                properties:
+                  - api_name: value_type
+                    enum_values:
+                      - "DEFAULT"
+                      - "CUSTOM"
 at_most_one_of_groups:
   - ["configuration_policy.security_controls_configuration.disabled_control_identifiers", "configuration_policy.security_controls_configuration.enabled_control_identifiers"]

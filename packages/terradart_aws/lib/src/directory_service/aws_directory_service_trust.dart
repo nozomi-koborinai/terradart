@@ -56,6 +56,21 @@ extension type const DirectoryServiceTrustDirection._(TfArg<String> _)
   ];
 }
 
+/// Directory Service Trust enum for `trust_type`.
+extension type const DirectoryServiceTrustType._(TfArg<String> _)
+    implements TfArg<String> {
+  DirectoryServiceTrustType.variable(String name)
+    : this._(TfArg.variable(name));
+  DirectoryServiceTrustType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DirectoryServiceTrustType.arg(TfArg<String> arg) : this._(arg);
+
+  static const forest = DirectoryServiceTrustType._(TfArgLiteral('Forest'));
+  static const external = DirectoryServiceTrustType._(TfArgLiteral('External'));
+
+  static const List<DirectoryServiceTrustType> values = [forest, external];
+}
+
 /// Factory wrapper for `aws_directory_service_trust`.
 final class AwsDirectoryServiceTrust extends Resource {
   AwsDirectoryServiceTrust(
@@ -68,7 +83,7 @@ final class AwsDirectoryServiceTrust extends Resource {
     DirectoryServiceTrustSelectiveAuth? selectiveAuth,
     required DirectoryServiceTrustDirection trustDirection,
     required TfArg<String> trustPassword,
-    TfArg<String>? trustType,
+    DirectoryServiceTrustType? trustType,
     super.lifecycle,
     super.dependsOn,
     super.provider,

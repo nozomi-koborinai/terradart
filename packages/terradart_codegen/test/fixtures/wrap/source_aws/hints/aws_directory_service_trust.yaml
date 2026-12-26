@@ -12,3 +12,7 @@ properties:
       - "One-Way: Outgoing"
       - "One-Way: Incoming"
       - "Two-Way"
+  - api_name: trust_type
+    enum_values:
+      - "Forest"
+      - "External"

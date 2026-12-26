@@ -258,7 +258,12 @@ export 'src/s3/aws_s3_bucket_website_configuration.dart'
         S3BucketWebsiteConfigurationRedirectAllRequestsTo,
         S3BucketWebsiteConfigurationRoutingRule;
 export 'src/s3/aws_s3_directory_bucket.dart'
-    show AwsS3DirectoryBucket, S3DirectoryBucketLocation;
+    show
+        AwsS3DirectoryBucket,
+        S3DirectoryBucketDataRedundancy,
+        S3DirectoryBucketLocation,
+        S3DirectoryBucketLocationType,
+        S3DirectoryBucketType;
 export 'src/s3/aws_s3_object.dart'
     show
         AwsS3Object,

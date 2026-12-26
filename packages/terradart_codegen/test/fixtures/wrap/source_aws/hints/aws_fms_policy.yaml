@@ -11,6 +11,22 @@ properties:
     properties:
       - api_name: policy_option
         properties:
+          - api_name: network_acl_common_policy
+            properties:
+              - api_name: network_acl_entry_set
+                properties:
+                  - api_name: first_entry
+                    properties:
+                      - api_name: rule_action
+                        enum_values:
+                          - "allow"
+                          - "deny"
+                  - api_name: last_entry
+                    properties:
+                      - api_name: rule_action
+                        enum_values:
+                          - "allow"
+                          - "deny"
           - api_name: network_firewall_policy
             properties:
               - api_name: firewall_deployment_model

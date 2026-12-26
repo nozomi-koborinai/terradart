@@ -69,3 +69,6 @@ properties:
   - api_name: protocol_type
     enum_values:
       - "MCP"
+exactly_one_of_groups:
+  - ["authorizer_configuration.custom_jwt_authorizer.private_endpoint.managed_vpc_resource", "authorizer_configuration.custom_jwt_authorizer.private_endpoint.self_managed_lattice_resource"]
+  - ["authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.managed_vpc_resource", "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.self_managed_lattice_resource"]
