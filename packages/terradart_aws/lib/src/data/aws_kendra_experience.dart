@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kendra/aws_kendra_experience.dart';
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 
 /// Sensitive field paths for `aws_kendra_experience`.
 const Set<String> _awsKendraExperienceSensitive = <String>{};
@@ -12,7 +13,7 @@ final class DataAwsKendraExperience extends Data {
   DataAwsKendraExperience(
     super.localName, {
     required TfArg<String> experienceId,
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -21,7 +22,7 @@ final class DataAwsKendraExperience extends Data {
          terraformType: tfType,
          argMap: {
            'experience_id': experienceId,
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'region': ?region,
          },
        );

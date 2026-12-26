@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../inspector/aws_inspector_resource_group.dart'
+    show AwsInspectorResourceGroup;
+
 /// Sensitive field paths for `aws_inspector_assessment_target`.
 const Set<String> _awsInspectorAssessmentTargetSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsInspectorAssessmentTarget extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<String>? resourceGroupArn,
+    RefTo<AwsInspectorResourceGroup>? resourceGroupArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +24,7 @@ final class AwsInspectorAssessmentTarget extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           'resource_group_arn': ?resourceGroupArn,
+           'resource_group_arn': ?resourceGroupArn?.encodeAs('arn'),
          },
        );
 

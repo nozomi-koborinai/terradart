@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_device_fleet.dart'
+    show AwsSagemakerDeviceFleet;
+
 /// Sensitive field paths for `aws_sagemaker_device`.
 const Set<String> _awsSagemakerDeviceSensitive = <String>{};
 
@@ -34,7 +37,7 @@ final class SagemakerDevice {
 final class AwsSagemakerDevice extends Resource {
   AwsSagemakerDevice(
     super.localName, {
-    required TfArg<String> deviceFleetName,
+    required RefTo<AwsSagemakerDeviceFleet> deviceFleetName,
     TfArg<String>? region,
     required SagemakerDevice device,
     super.lifecycle,
@@ -44,7 +47,7 @@ final class AwsSagemakerDevice extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'device_fleet_name': deviceFleetName,
+           'device_fleet_name': deviceFleetName.encodeAs('device_fleet_name'),
            'region': ?region,
            'device': TfArg.literal(device.encode()),
          },

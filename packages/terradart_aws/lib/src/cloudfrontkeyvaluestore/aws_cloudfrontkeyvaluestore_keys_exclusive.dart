@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_key_value_store.dart'
+    show AwsCloudfrontKeyValueStore;
+
 /// Sensitive field paths for `aws_cloudfrontkeyvaluestore_keys_exclusive`.
 const Set<String> _awsCloudfrontkeyvaluestoreKeysExclusiveSensitive =
     <String>{};
@@ -31,7 +34,7 @@ final class CloudfrontkeyvaluestoreKeysExclusiveResourceKeyValuePair {
 final class AwsCloudfrontkeyvaluestoreKeysExclusive extends Resource {
   AwsCloudfrontkeyvaluestoreKeysExclusive(
     super.localName, {
-    required TfArg<String> keyValueStoreArn,
+    required RefTo<AwsCloudfrontKeyValueStore> keyValueStoreArn,
     TfArg<num>? maxBatchSize,
     List<CloudfrontkeyvaluestoreKeysExclusiveResourceKeyValuePair>?
     resourceKeyValuePair,
@@ -42,7 +45,7 @@ final class AwsCloudfrontkeyvaluestoreKeysExclusive extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'key_value_store_arn': keyValueStoreArn,
+           'key_value_store_arn': keyValueStoreArn.encodeAs('arn'),
            'max_batch_size': ?maxBatchSize,
            if (resourceKeyValuePair != null)
              'resource_key_value_pair': TfArg.literal([

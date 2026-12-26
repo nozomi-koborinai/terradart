@@ -6,8 +6,18 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_app_image_config.dart'
+    show AwsSagemakerAppImageConfig;
+import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
+import '../sagemaker/aws_sagemaker_image_version.dart'
+    show AwsSagemakerImageVersion;
+import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
+    show AwsSagemakerStudioLifecycleConfig;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_sagemaker_domain`.
 const Set<String> _awsSagemakerDomainSensitive = <String>{};
@@ -108,7 +118,7 @@ final class SagemakerDomainDefaultSpaceSettings {
     this.spaceStorageSettings,
   });
 
-  final TfArg<String> executionRole;
+  final RefTo<AwsIamRole> executionRole;
 
   final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
 
@@ -126,7 +136,7 @@ final class SagemakerDomainDefaultSpaceSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'execution_role': executionRole.toTfJson(),
+    'execution_role': executionRole.encodeAs('arn').toTfJson(),
     'security_groups': ?securityGroups?.encodeAs('id').toTfJson(),
     if (customFileSystemConfig != null)
       'custom_file_system_config': [
@@ -165,13 +175,13 @@ final class SagemakerDomainEfsFileSystemConfig {
     required this.fileSystemPath,
   });
 
-  final TfArg<String> fileSystemId;
+  final RefTo<AwsEfsFileSystem> fileSystemId;
 
   final TfArg<String> fileSystemPath;
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_id': fileSystemId.toTfJson(),
+    'file_system_id': fileSystemId.encodeAs('id').toTfJson(),
     'file_system_path': fileSystemPath.toTfJson(),
   };
 }
@@ -212,9 +222,10 @@ final class SagemakerDomainJupyterLabAppSettings {
     this.emrSettings,
   });
 
-  final TfArg<String>? builtInLifecycleConfigArn;
+  final RefTo<AwsSagemakerStudioLifecycleConfig>? builtInLifecycleConfigArn;
 
-  final TfArg<List<String>>? lifecycleConfigArns;
+  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
+  lifecycleConfigArns;
 
   final SagemakerDomainAppLifecycleManagement? appLifecycleManagement;
 
@@ -228,8 +239,10 @@ final class SagemakerDomainJupyterLabAppSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'built_in_lifecycle_config_arn': ?builtInLifecycleConfigArn?.toTfJson(),
-    'lifecycle_config_arns': ?lifecycleConfigArns?.toTfJson(),
+    'built_in_lifecycle_config_arn': ?builtInLifecycleConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'lifecycle_config_arns': ?lifecycleConfigArns?.encodeAs('arn').toTfJson(),
     'app_lifecycle_management': ?appLifecycleManagement?.encode(),
     if (codeRepository != null)
       'code_repository': [for (final e in codeRepository!) e.encode()],
@@ -328,16 +341,18 @@ final class SagemakerDomainCustomImage {
     this.imageVersionNumber,
   });
 
-  final TfArg<String> appImageConfigName;
+  final RefTo<AwsSagemakerAppImageConfig> appImageConfigName;
 
-  final TfArg<String> imageName;
+  final RefTo<AwsSagemakerImage> imageName;
 
   final TfArg<num>? imageVersionNumber;
 
   @internal
   Map<String, Object?> encode() => {
-    'app_image_config_name': appImageConfigName.toTfJson(),
-    'image_name': imageName.toTfJson(),
+    'app_image_config_name': appImageConfigName
+        .encodeAs('app_image_config_name')
+        .toTfJson(),
+    'image_name': imageName.encodeAs('image_name').toTfJson(),
     'image_version_number': ?imageVersionNumber?.toTfJson(),
   };
 }
@@ -357,21 +372,23 @@ final class SagemakerDomainDefaultResourceSpec {
 
   final SagemakerDomainInstanceType? instanceType;
 
-  final TfArg<String>? lifecycleConfigArn;
+  final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
-  final TfArg<String>? sagemakerImageArn;
+  final RefTo<AwsSagemakerImage>? sagemakerImageArn;
 
   final TfArg<String>? sagemakerImageVersionAlias;
 
-  final TfArg<String>? sagemakerImageVersionArn;
+  final RefTo<AwsSagemakerImageVersion>? sagemakerImageVersionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
-    'lifecycle_config_arn': ?lifecycleConfigArn?.toTfJson(),
-    'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
+    'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
+    'sagemaker_image_arn': ?sagemakerImageArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
-    'sagemaker_image_version_arn': ?sagemakerImageVersionArn?.toTfJson(),
+    'sagemaker_image_version_arn': ?sagemakerImageVersionArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -1101,14 +1118,14 @@ final class SagemakerDomainEmrSettings {
     this.executionRoleArns,
   });
 
-  final TfArg<List<String>>? assumableRoleArns;
+  final TfArg<List<RefTo<AwsIamRole>>>? assumableRoleArns;
 
-  final TfArg<List<String>>? executionRoleArns;
+  final TfArg<List<RefTo<AwsIamRole>>>? executionRoleArns;
 
   @internal
   Map<String, Object?> encode() => {
-    'assumable_role_arns': ?assumableRoleArns?.toTfJson(),
-    'execution_role_arns': ?executionRoleArns?.toTfJson(),
+    'assumable_role_arns': ?assumableRoleArns?.encodeAs('arn').toTfJson(),
+    'execution_role_arns': ?executionRoleArns?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -1149,7 +1166,8 @@ final class SagemakerDomainKernelGatewayAppSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<List<String>>? lifecycleConfigArns;
+  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
+  lifecycleConfigArns;
 
   final List<SagemakerDomainCustomImage>? customImage;
 
@@ -1157,7 +1175,7 @@ final class SagemakerDomainKernelGatewayAppSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'lifecycle_config_arns': ?lifecycleConfigArns?.toTfJson(),
+    'lifecycle_config_arns': ?lifecycleConfigArns?.encodeAs('arn').toTfJson(),
     if (customImage != null)
       'custom_image': [for (final e in customImage!) e.encode()],
     'default_resource_spec': ?defaultResourceSpec?.encode(),
@@ -1229,7 +1247,7 @@ final class SagemakerDomainDefaultUserSettings {
 
   final TfArg<String>? defaultLandingUri;
 
-  final TfArg<String> executionRole;
+  final RefTo<AwsIamRole> executionRole;
 
   final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
 
@@ -1265,7 +1283,7 @@ final class SagemakerDomainDefaultUserSettings {
   Map<String, Object?> encode() => {
     'auto_mount_home_efs': ?autoMountHomeEfs?.toTfJson(),
     'default_landing_uri': ?defaultLandingUri?.toTfJson(),
-    'execution_role': executionRole.toTfJson(),
+    'execution_role': executionRole.encodeAs('arn').toTfJson(),
     'security_groups': ?securityGroups?.encodeAs('id').toTfJson(),
     'studio_web_portal': ?studioWebPortal?.toTfJson(),
     'canvas_app_settings': ?canvasAppSettings?.encode(),
@@ -1437,11 +1455,13 @@ final class SagemakerDomainEmrServerlessSettings {
 final class SagemakerDomainGenerativeAiSettings {
   const SagemakerDomainGenerativeAiSettings({this.amazonBedrockRoleArn});
 
-  final TfArg<String>? amazonBedrockRoleArn;
+  final RefTo<AwsIamRole>? amazonBedrockRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'amazon_bedrock_role_arn': ?amazonBedrockRoleArn?.toTfJson(),
+    'amazon_bedrock_role_arn': ?amazonBedrockRoleArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -1457,14 +1477,14 @@ final class SagemakerDomainIdentityProviderOauthSettings {
 
   final SagemakerDomainDataSourceName? dataSourceName;
 
-  final TfArg<String> secretArn;
+  final RefTo<AwsSecretsmanagerSecret> secretArn;
 
   final SagemakerDomainStatus? status;
 
   @internal
   Map<String, Object?> encode() => {
     'data_source_name': ?dataSourceName?.toTfJson(),
-    'secret_arn': secretArn.toTfJson(),
+    'secret_arn': secretArn.encodeAs('arn').toTfJson(),
     'status': ?status?.toTfJson(),
   };
 }
@@ -1688,14 +1708,14 @@ final class SagemakerDomainSharingSettings {
 
   final SagemakerDomainNotebookOutputOption? notebookOutputOption;
 
-  final TfArg<String>? s3KmsKeyId;
+  final RefTo<AwsKmsKey>? s3KmsKeyId;
 
   final TfArg<String>? s3OutputPath;
 
   @internal
   Map<String, Object?> encode() => {
     'notebook_output_option': ?notebookOutputOption?.toTfJson(),
-    's3_kms_key_id': ?s3KmsKeyId?.toTfJson(),
+    's3_kms_key_id': ?s3KmsKeyId?.encodeAs('key_id').toTfJson(),
     's3_output_path': ?s3OutputPath?.toTfJson(),
   };
 }
@@ -2741,7 +2761,7 @@ final class SagemakerDomainRStudioServerProDomainSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<String> domainExecutionRoleArn;
+  final RefTo<AwsIamRole> domainExecutionRoleArn;
 
   final TfArg<String>? rStudioConnectUrl;
 
@@ -2751,7 +2771,9 @@ final class SagemakerDomainRStudioServerProDomainSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'domain_execution_role_arn': domainExecutionRoleArn.toTfJson(),
+    'domain_execution_role_arn': domainExecutionRoleArn
+        .encodeAs('arn')
+        .toTfJson(),
     'r_studio_connect_url': ?rStudioConnectUrl?.toTfJson(),
     'r_studio_package_manager_url': ?rStudioPackageManagerUrl?.toTfJson(),
     'default_resource_spec': ?defaultResourceSpec?.encode(),

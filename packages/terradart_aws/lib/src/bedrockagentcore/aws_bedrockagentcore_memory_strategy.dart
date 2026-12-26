@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_memory.dart'
+    show AwsBedrockagentcoreMemory;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_bedrockagentcore_memory_strategy`.
@@ -225,13 +229,15 @@ final class BedrockagentcoreMemoryStrategyInvocationConfiguration {
     required this.topicArn,
   });
 
-  final TfArg<String> payloadDeliveryBucketName;
+  final RefTo<AwsS3Bucket> payloadDeliveryBucketName;
 
   final RefTo<AwsSnsTopic> topicArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'payload_delivery_bucket_name': payloadDeliveryBucketName.toTfJson(),
+    'payload_delivery_bucket_name': payloadDeliveryBucketName
+        .encodeAs('bucket')
+        .toTfJson(),
     'topic_arn': topicArn.encodeAs('arn').toTfJson(),
   };
 }
@@ -560,8 +566,8 @@ final class AwsBedrockagentcoreMemoryStrategy extends Resource {
   AwsBedrockagentcoreMemoryStrategy(
     super.localName, {
     TfArg<String>? description,
-    TfArg<String>? memoryExecutionRoleArn,
-    required TfArg<String> memoryId,
+    RefTo<AwsIamRole>? memoryExecutionRoleArn,
+    required RefTo<AwsBedrockagentcoreMemory> memoryId,
     required TfArg<String> name,
     TfArg<List<String>>? namespaceTemplates,
     TfArg<List<String>>? namespaces,
@@ -579,8 +585,10 @@ final class AwsBedrockagentcoreMemoryStrategy extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'memory_execution_role_arn': ?memoryExecutionRoleArn,
-           'memory_id': memoryId,
+           'memory_execution_role_arn': ?memoryExecutionRoleArn?.encodeAs(
+             'arn',
+           ),
+           'memory_id': memoryId.encodeAs('id'),
            'name': name,
            'namespace_templates': ?namespaceTemplates,
            'namespaces': ?namespaces,

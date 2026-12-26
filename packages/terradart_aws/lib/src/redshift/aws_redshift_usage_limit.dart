@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+
 /// Sensitive field paths for `aws_redshift_usage_limit`.
 const Set<String> _awsRedshiftUsageLimitSensitive = <String>{};
 
@@ -97,7 +99,7 @@ final class AwsRedshiftUsageLimit extends Resource {
     super.localName, {
     required TfArg<num> amount,
     RedshiftUsageLimitBreachAction? breachAction,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     required RedshiftUsageLimitFeatureType featureType,
     required RedshiftUsageLimitType limitType,
     RedshiftUsageLimitPeriod? period,
@@ -112,7 +114,7 @@ final class AwsRedshiftUsageLimit extends Resource {
          argMap: {
            'amount': amount,
            'breach_action': ?breachAction,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('id'),
            'feature_type': featureType,
            'limit_type': limitType,
            'period': ?period,

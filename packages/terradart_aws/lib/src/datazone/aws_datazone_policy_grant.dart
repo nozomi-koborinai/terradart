@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_project.dart' show AwsDatazoneProject;
+
 /// Sensitive field paths for `aws_datazone_policy_grant`.
 const Set<String> _awsDatazonePolicyGrantSensitive = <String>{};
 
@@ -516,14 +519,14 @@ final class DatazonePolicyGrantProject {
 
   final DatazonePolicyGrantProjectDesignation projectDesignation;
 
-  final TfArg<String>? projectIdentifier;
+  final RefTo<AwsDatazoneProject>? projectIdentifier;
 
   final List<DatazonePolicyGrantDomainUnitFilter>? domainUnitFilter;
 
   @internal
   Map<String, Object?> encode() => {
     'project_designation': projectDesignation.toTfJson(),
-    'project_identifier': ?projectIdentifier?.toTfJson(),
+    'project_identifier': ?projectIdentifier?.encodeAs('id').toTfJson(),
     if (domainUnitFilter != null)
       'domain_unit_filter': [for (final e in domainUnitFilter!) e.encode()],
   };
@@ -617,7 +620,7 @@ final class DatazonePolicyGrantAllUsersGrantFilter {
 final class AwsDatazonePolicyGrant extends Resource {
   AwsDatazonePolicyGrant(
     super.localName, {
-    required TfArg<String> domainIdentifier,
+    required RefTo<AwsDatazoneDomain> domainIdentifier,
     required TfArg<String> entityIdentifier,
     required DatazonePolicyGrantEntityType entityType,
     required DatazonePolicyGrantPolicyType policyType,
@@ -631,7 +634,7 @@ final class AwsDatazonePolicyGrant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_identifier': domainIdentifier,
+           'domain_identifier': domainIdentifier.encodeAs('id'),
            'entity_identifier': entityIdentifier,
            'entity_type': entityType,
            'policy_type': policyType,

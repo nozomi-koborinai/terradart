@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codebuild/aws_codebuild_project.dart' show AwsCodebuildProject;
+
 /// Sensitive field paths for `aws_codebuild_webhook`.
 const Set<String> _awsCodebuildWebhookSensitive = <String>{'secret'};
 
@@ -362,7 +364,7 @@ final class AwsCodebuildWebhook extends Resource {
     CodebuildWebhookTrigger? trigger,
     CodebuildWebhookBuildType? buildType,
     TfArg<bool>? manualCreation,
-    required TfArg<String> projectName,
+    required RefTo<AwsCodebuildProject> projectName,
     TfArg<String>? region,
     CodebuildWebhookPullRequestBuildPolicy? pullRequestBuildPolicy,
     CodebuildWebhookScopeConfiguration? scopeConfiguration,
@@ -376,7 +378,7 @@ final class AwsCodebuildWebhook extends Resource {
            ...?trigger?.argMap,
            'build_type': ?buildType,
            'manual_creation': ?manualCreation,
-           'project_name': projectName,
+           'project_name': projectName.encodeAs('name'),
            'region': ?region,
            if (pullRequestBuildPolicy != null)
              'pull_request_build_policy': TfArg.literal(

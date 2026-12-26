@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elasticache/aws_elasticache_user.dart' show AwsElasticacheUser;
+import '../elasticache/aws_elasticache_user_group.dart'
+    show AwsElasticacheUserGroup;
+
 /// Sensitive field paths for `aws_elasticache_user_group_association`.
 const Set<String> _awsElasticacheUserGroupAssociationSensitive = <String>{};
 
@@ -10,8 +14,8 @@ final class AwsElasticacheUserGroupAssociation extends Resource {
   AwsElasticacheUserGroupAssociation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> userGroupId,
-    required TfArg<String> userId,
+    required RefTo<AwsElasticacheUserGroup> userGroupId,
+    required RefTo<AwsElasticacheUser> userId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,8 +24,8 @@ final class AwsElasticacheUserGroupAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'user_group_id': userGroupId,
-           'user_id': userId,
+           'user_group_id': userGroupId.encodeAs('user_group_id'),
+           'user_id': userId.encodeAs('user_id'),
          },
        );
 

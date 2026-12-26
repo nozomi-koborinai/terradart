@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_bedrockagentcore_memory`.
@@ -87,13 +89,13 @@ final class BedrockagentcoreMemoryKinesis {
     this.contentConfiguration,
   });
 
-  final TfArg<String> dataStreamArn;
+  final RefTo<AwsKinesisStream> dataStreamArn;
 
   final List<BedrockagentcoreMemoryContentConfiguration>? contentConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_stream_arn': dataStreamArn.toTfJson(),
+    'data_stream_arn': dataStreamArn.encodeAs('arn').toTfJson(),
     if (contentConfiguration != null)
       'content_configuration': [
         for (final e in contentConfiguration!) e.encode(),
@@ -171,7 +173,7 @@ final class AwsBedrockagentcoreMemory extends Resource {
     TfArg<String>? description,
     RefTo<AwsKmsKey>? encryptionKeyArn,
     required TfArg<num> eventExpiryDuration,
-    TfArg<String>? memoryExecutionRoleArn,
+    RefTo<AwsIamRole>? memoryExecutionRoleArn,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -188,7 +190,9 @@ final class AwsBedrockagentcoreMemory extends Resource {
            'description': ?description,
            'encryption_key_arn': ?encryptionKeyArn?.encodeAs('arn'),
            'event_expiry_duration': eventExpiryDuration,
-           'memory_execution_role_arn': ?memoryExecutionRoleArn,
+           'memory_execution_role_arn': ?memoryExecutionRoleArn?.encodeAs(
+             'arn',
+           ),
            'name': name,
            'region': ?region,
            'tags': ?tags,

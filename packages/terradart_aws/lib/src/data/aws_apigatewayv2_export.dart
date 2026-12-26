@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+import '../apigatewayv2/aws_apigatewayv2_stage.dart' show AwsApigatewayv2Stage;
+
 /// Sensitive field paths for `aws_apigatewayv2_export`.
 const Set<String> _awsApigatewayv2ExportSensitive = <String>{};
 
@@ -9,26 +12,26 @@ const Set<String> _awsApigatewayv2ExportSensitive = <String>{};
 final class DataAwsApigatewayv2Export extends Data {
   DataAwsApigatewayv2Export(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     TfArg<String>? exportVersion,
     TfArg<bool>? includeExtensions,
     required TfArg<String> outputType,
     TfArg<String>? region,
     required TfArg<String> specification,
-    TfArg<String>? stageName,
+    RefTo<AwsApigatewayv2Stage>? stageName,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'export_version': ?exportVersion,
            'include_extensions': ?includeExtensions,
            'output_type': outputType,
            'region': ?region,
            'specification': specification,
-           'stage_name': ?stageName,
+           'stage_name': ?stageName?.encodeAs('name'),
          },
        );
 

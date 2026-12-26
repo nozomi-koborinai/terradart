@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../detective/aws_detective_graph.dart' show AwsDetectiveGraph;
+
 /// Sensitive field paths for `aws_detective_member`.
 const Set<String> _awsDetectiveMemberSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AwsDetectiveMember extends Resource {
     required TfArg<String> accountId,
     TfArg<bool>? disableEmailNotification,
     required TfArg<String> emailAddress,
-    required TfArg<String> graphArn,
+    required RefTo<AwsDetectiveGraph> graphArn,
     TfArg<String>? message,
     TfArg<String>? region,
     super.lifecycle,
@@ -25,7 +27,7 @@ final class AwsDetectiveMember extends Resource {
            'account_id': accountId,
            'disable_email_notification': ?disableEmailNotification,
            'email_address': emailAddress,
-           'graph_arn': graphArn,
+           'graph_arn': graphArn.encodeAs('graph_arn'),
            'message': ?message,
            'region': ?region,
          },

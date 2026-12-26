@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_product.dart'
+    show AwsServicecatalogProduct;
+
 /// Sensitive field paths for `aws_sagemaker_project`.
 const Set<String> _awsSagemakerProjectSensitive = <String>{};
 
@@ -19,7 +22,7 @@ final class SagemakerProjectServiceCatalogProvisioningDetails {
 
   final TfArg<String>? pathId;
 
-  final TfArg<String> productId;
+  final RefTo<AwsServicecatalogProduct> productId;
 
   final TfArg<String>? provisioningArtifactId;
 
@@ -28,7 +31,7 @@ final class SagemakerProjectServiceCatalogProvisioningDetails {
   @internal
   Map<String, Object?> encode() => {
     'path_id': ?pathId?.toTfJson(),
-    'product_id': productId.toTfJson(),
+    'product_id': productId.encodeAs('id').toTfJson(),
     'provisioning_artifact_id': ?provisioningArtifactId?.toTfJson(),
     if (provisioningParameter != null)
       'provisioning_parameter': [

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
+
 /// Sensitive field paths for `aws_eip`.
 const Set<String> _awsEipSensitive = <String>{};
 
@@ -25,10 +29,10 @@ final class AwsEip extends Resource {
     TfArg<String>? associateWithPrivateIp,
     TfArg<String>? customerOwnedIpv4Pool,
     EipDomain? domain,
-    TfArg<String>? instance,
-    TfArg<String>? ipamPoolId,
+    RefTo<AwsInstance>? instance,
+    RefTo<AwsVpcIpamPool>? ipamPoolId,
     TfArg<String>? networkBorderGroup,
-    TfArg<String>? networkInterface,
+    RefTo<AwsNetworkInterface>? networkInterface,
     TfArg<String>? publicIpv4Pool,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -43,10 +47,10 @@ final class AwsEip extends Resource {
            'associate_with_private_ip': ?associateWithPrivateIp,
            'customer_owned_ipv4_pool': ?customerOwnedIpv4Pool,
            'domain': ?domain,
-           'instance': ?instance,
-           'ipam_pool_id': ?ipamPoolId,
+           'instance': ?instance?.encodeAs('id'),
+           'ipam_pool_id': ?ipamPoolId?.encodeAs('id'),
            'network_border_group': ?networkBorderGroup,
-           'network_interface': ?networkInterface,
+           'network_interface': ?networkInterface?.encodeAs('id'),
            'public_ipv4_pool': ?publicIpv4Pool,
            'region': ?region,
            'tags': ?tags,

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../elb/aws_lb.dart' show AwsLb;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_api_gateway_integration`.
 const Set<String> _awsApiGatewayIntegrationSensitive = <String>{};
 
@@ -132,17 +136,17 @@ final class AwsApiGatewayIntegration extends Resource {
     TfArg<String>? connectionId,
     ApiGatewayIntegrationConnectionType? connectionType,
     TfArg<String>? contentHandling,
-    TfArg<String>? credentials,
+    RefTo<AwsIamRole>? credentials,
     required TfArg<String> httpMethod,
     TfArg<String>? integrationHttpMethod,
-    TfArg<String>? integrationTarget,
+    RefTo<AwsLb>? integrationTarget,
     ApiGatewayIntegrationPassthroughBehavior? passthroughBehavior,
     TfArg<String>? region,
     TfArg<Map<String, String>>? requestParameters,
     TfArg<Map<String, String>>? requestTemplates,
     required TfArg<String> resourceId,
     ApiGatewayIntegrationResponseTransferMode? responseTransferMode,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     TfArg<num>? timeoutMilliseconds,
     required ApiGatewayIntegrationType type,
     TfArg<String>? uri,
@@ -159,17 +163,17 @@ final class AwsApiGatewayIntegration extends Resource {
            'connection_id': ?connectionId,
            'connection_type': ?connectionType,
            'content_handling': ?contentHandling,
-           'credentials': ?credentials,
+           'credentials': ?credentials?.encodeAs('arn'),
            'http_method': httpMethod,
            'integration_http_method': ?integrationHttpMethod,
-           'integration_target': ?integrationTarget,
+           'integration_target': ?integrationTarget?.encodeAs('arn'),
            'passthrough_behavior': ?passthroughBehavior,
            'region': ?region,
            'request_parameters': ?requestParameters,
            'request_templates': ?requestTemplates,
            'resource_id': resourceId,
            'response_transfer_mode': ?responseTransferMode,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'timeout_milliseconds': ?timeoutMilliseconds,
            'type': type,
            'uri': ?uri,

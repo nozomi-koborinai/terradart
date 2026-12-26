@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sagemaker/aws_sagemaker_hub_content_reference.dart'
+    show AwsSagemakerHubContentReference;
 
 /// Sensitive field paths for `aws_sagemaker_model`.
 const Set<String> _awsSagemakerModelSensitive = <String>{};
@@ -182,11 +184,13 @@ extension type const SagemakerModelS3DataType._(TfArg<String> _)
 final class SagemakerModelHubAccessConfig {
   const SagemakerModelHubAccessConfig({required this.hubContentArn});
 
-  final TfArg<String> hubContentArn;
+  final RefTo<AwsSagemakerHubContentReference> hubContentArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'hub_content_arn': hubContentArn.toTfJson(),
+    'hub_content_arn': hubContentArn
+        .encodeAs('versioned_hub_content_arn')
+        .toTfJson(),
   };
 }
 

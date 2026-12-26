@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
+
 /// Sensitive field paths for `aws_ec2_instance_state`.
 const Set<String> _awsEc2InstanceStateSensitive = <String>{};
 
@@ -24,7 +26,7 @@ final class AwsEc2InstanceState extends Resource {
   AwsEc2InstanceState(
     super.localName, {
     TfArg<bool>? force,
-    required TfArg<String> instanceId,
+    required RefTo<AwsInstance> instanceId,
     TfArg<String>? region,
     required Ec2InstanceState state,
     super.lifecycle,
@@ -35,7 +37,7 @@ final class AwsEc2InstanceState extends Resource {
          terraformType: tfType,
          argMap: {
            'force': ?force,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
            'state': state,
          },

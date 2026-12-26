@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_folder.dart' show AwsQuicksightFolder;
+
 /// Sensitive field paths for `aws_quicksight_folder_membership`.
 const Set<String> _awsQuicksightFolderMembershipSensitive = <String>{};
 
@@ -45,7 +47,7 @@ final class AwsQuicksightFolderMembership extends Resource {
   AwsQuicksightFolderMembership(
     super.localName, {
     TfArg<String>? awsAccountId,
-    required TfArg<String> folderId,
+    required RefTo<AwsQuicksightFolder> folderId,
     required TfArg<String> memberId,
     required QuicksightFolderMembershipMemberType memberType,
     TfArg<String>? region,
@@ -57,7 +59,7 @@ final class AwsQuicksightFolderMembership extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_account_id': ?awsAccountId,
-           'folder_id': folderId,
+           'folder_id': folderId.encodeAs('folder_id'),
            'member_id': memberId,
            'member_type': memberType,
            'region': ?region,

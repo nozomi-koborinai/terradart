@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam.dart' show AwsVpcIpam;
+
 /// Sensitive field paths for `aws_vpc_ipam_scope`.
 const Set<String> _awsVpcIpamScopeSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsVpcIpamScope extends Resource {
   AwsVpcIpamScope(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> ipamId,
+    required RefTo<AwsVpcIpam> ipamId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -21,7 +23,7 @@ final class AwsVpcIpamScope extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'ipam_id': ipamId,
+           'ipam_id': ipamId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
          },

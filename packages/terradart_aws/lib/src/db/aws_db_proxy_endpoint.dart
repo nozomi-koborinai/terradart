@@ -2,7 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_proxy.dart' show AwsDbProxy;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
 
 /// Sensitive field paths for `aws_db_proxy_endpoint`.
 const Set<String> _awsDbProxyEndpointSensitive = <String>{};
@@ -31,12 +33,12 @@ final class AwsDbProxyEndpoint extends Resource {
   AwsDbProxyEndpoint(
     super.localName, {
     required TfArg<String> dbProxyEndpointName,
-    required TfArg<String> dbProxyName,
+    required RefTo<AwsDbProxy> dbProxyName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     DbProxyEndpointTargetRole? targetRole,
     TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    required TfArg<List<String>> vpcSubnetIds,
+    required TfArg<List<RefTo<AwsSubnet>>> vpcSubnetIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,12 +47,12 @@ final class AwsDbProxyEndpoint extends Resource {
          terraformType: tfType,
          argMap: {
            'db_proxy_endpoint_name': dbProxyEndpointName,
-           'db_proxy_name': dbProxyName,
+           'db_proxy_name': dbProxyName.encodeAs('name'),
            'region': ?region,
            'tags': ?tags,
            'target_role': ?targetRole,
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
-           'vpc_subnet_ids': vpcSubnetIds,
+           'vpc_subnet_ids': vpcSubnetIds.encodeAs('id'),
          },
        );
 

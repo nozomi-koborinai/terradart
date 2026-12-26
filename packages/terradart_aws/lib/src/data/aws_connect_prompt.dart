@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+
 /// Sensitive field paths for `aws_connect_prompt`.
 const Set<String> _awsConnectPromptSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsConnectPromptSensitive = <String>{};
 final class DataAwsConnectPrompt extends Data {
   DataAwsConnectPrompt(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     required TfArg<String> name,
     TfArg<String>? region,
     super.dependsOn,
@@ -17,7 +19,11 @@ final class DataAwsConnectPrompt extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'instance_id': instanceId, 'name': name, 'region': ?region},
+         argMap: {
+           'instance_id': instanceId.encodeAs('id'),
+           'name': name,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_connect_prompt';

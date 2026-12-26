@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../lexv2models/aws_lexv2models_bot.dart' show AwsLexv2modelsBot;
+import '../lexv2models/aws_lexv2models_bot_locale.dart'
+    show AwsLexv2modelsBotLocale;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_lexv2models_slot_type`.
@@ -250,10 +253,10 @@ final class Lexv2modelsSlotTypeRegexFilter {
 final class AwsLexv2modelsSlotType extends Resource {
   AwsLexv2modelsSlotType(
     super.localName, {
-    required TfArg<String> botId,
+    required RefTo<AwsLexv2modelsBot> botId,
     required TfArg<String> botVersion,
     TfArg<String>? description,
-    required TfArg<String> localeId,
+    required RefTo<AwsLexv2modelsBotLocale> localeId,
     required TfArg<String> name,
     TfArg<String>? parentSlotTypeSignature,
     TfArg<String>? region,
@@ -268,10 +271,10 @@ final class AwsLexv2modelsSlotType extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bot_id': botId,
+           'bot_id': botId.encodeAs('id'),
            'bot_version': botVersion,
            'description': ?description,
-           'locale_id': localeId,
+           'locale_id': localeId.encodeAs('locale_id'),
            'name': name,
            'parent_slot_type_signature': ?parentSlotTypeSignature,
            'region': ?region,

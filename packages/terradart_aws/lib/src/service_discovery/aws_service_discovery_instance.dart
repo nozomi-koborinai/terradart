@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../service_discovery/aws_service_discovery_service.dart'
+    show AwsServiceDiscoveryService;
+
 /// Sensitive field paths for `aws_service_discovery_instance`.
 const Set<String> _awsServiceDiscoveryInstanceSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AwsServiceDiscoveryInstance extends Resource {
     required TfArg<Map<String, String>> attributes,
     required TfArg<String> instanceId,
     TfArg<String>? region,
-    required TfArg<String> serviceId,
+    required RefTo<AwsServiceDiscoveryService> serviceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +26,7 @@ final class AwsServiceDiscoveryInstance extends Resource {
            'attributes': attributes,
            'instance_id': instanceId,
            'region': ?region,
-           'service_id': serviceId,
+           'service_id': serviceId.encodeAs('id'),
          },
        );
 

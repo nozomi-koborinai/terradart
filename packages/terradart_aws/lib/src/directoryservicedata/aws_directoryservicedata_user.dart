@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directoryservicedata_user`.
 const Set<String> _awsDirectoryservicedataUserSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsDirectoryservicedataUserSensitive = <String>{};
 final class AwsDirectoryservicedataUser extends Resource {
   AwsDirectoryservicedataUser(
     super.localName, {
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     TfArg<String>? emailAddress,
     TfArg<String>? givenName,
     TfArg<String>? region,
@@ -22,7 +25,7 @@ final class AwsDirectoryservicedataUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'email_address': ?emailAddress,
            'given_name': ?givenName,
            'region': ?region,

@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_environment_blueprint_configuration.dart'
+    show AwsDatazoneEnvironmentBlueprintConfiguration;
+import '../datazone/aws_datazone_environment_profile.dart'
+    show AwsDatazoneEnvironmentProfile;
+import '../datazone/aws_datazone_glossary_term.dart'
+    show AwsDatazoneGlossaryTerm;
+import '../datazone/aws_datazone_project.dart' show AwsDatazoneProject;
+
 /// Sensitive field paths for `aws_datazone_environment`.
 const Set<String> _awsDatazoneEnvironmentSensitive = <String>{};
 
@@ -29,13 +38,13 @@ final class AwsDatazoneEnvironment extends Resource {
     super.localName, {
     TfArg<String>? accountIdentifier,
     TfArg<String>? accountRegion,
-    TfArg<String>? blueprintIdentifier,
+    RefTo<AwsDatazoneEnvironmentBlueprintConfiguration>? blueprintIdentifier,
     TfArg<String>? description,
-    required TfArg<String> domainIdentifier,
-    TfArg<List<String>>? glossaryTerms,
+    required RefTo<AwsDatazoneDomain> domainIdentifier,
+    TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? glossaryTerms,
     required TfArg<String> name,
-    required TfArg<String> profileIdentifier,
-    required TfArg<String> projectIdentifier,
+    required RefTo<AwsDatazoneEnvironmentProfile> profileIdentifier,
+    required RefTo<AwsDatazoneProject> projectIdentifier,
     TfArg<String>? region,
     List<DatazoneEnvironmentUserParameters>? userParameters,
     super.lifecycle,
@@ -47,13 +56,15 @@ final class AwsDatazoneEnvironment extends Resource {
          argMap: {
            'account_identifier': ?accountIdentifier,
            'account_region': ?accountRegion,
-           'blueprint_identifier': ?blueprintIdentifier,
+           'blueprint_identifier': ?blueprintIdentifier?.encodeAs(
+             'environment_blueprint_id',
+           ),
            'description': ?description,
-           'domain_identifier': domainIdentifier,
-           'glossary_terms': ?glossaryTerms,
+           'domain_identifier': domainIdentifier.encodeAs('id'),
+           'glossary_terms': ?glossaryTerms?.encodeAs('id'),
            'name': name,
-           'profile_identifier': profileIdentifier,
-           'project_identifier': projectIdentifier,
+           'profile_identifier': profileIdentifier.encodeAs('id'),
+           'project_identifier': projectIdentifier.encodeAs('id'),
            'region': ?region,
            if (userParameters != null)
              'user_parameters': TfArg.literal([

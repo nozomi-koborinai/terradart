@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
+
 /// Sensitive field paths for `aws_ecs_container_definition`.
 const Set<String> _awsEcsContainerDefinitionSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class DataAwsEcsContainerDefinition extends Data {
     super.localName, {
     required TfArg<String> containerName,
     TfArg<String>? region,
-    required TfArg<String> taskDefinition,
+    required RefTo<AwsEcsTaskDefinition> taskDefinition,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -20,7 +22,7 @@ final class DataAwsEcsContainerDefinition extends Data {
          argMap: {
            'container_name': containerName,
            'region': ?region,
-           'task_definition': taskDefinition,
+           'task_definition': taskDefinition.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
 
 /// Sensitive field paths for `aws_vpc_ipv6_cidr_block_association`.
 const Set<String> _awsVpcIpv6CidrBlockAssociationSensitive = <String>{};
@@ -13,7 +14,7 @@ final class AwsVpcIpv6CidrBlockAssociation extends Resource {
     super.localName, {
     TfArg<bool>? assignGeneratedIpv6CidrBlock,
     TfArg<String>? ipv6CidrBlock,
-    TfArg<String>? ipv6IpamPoolId,
+    RefTo<AwsVpcIpamPool>? ipv6IpamPoolId,
     TfArg<num>? ipv6NetmaskLength,
     TfArg<String>? ipv6Pool,
     TfArg<String>? region,
@@ -27,7 +28,7 @@ final class AwsVpcIpv6CidrBlockAssociation extends Resource {
          argMap: {
            'assign_generated_ipv6_cidr_block': ?assignGeneratedIpv6CidrBlock,
            'ipv6_cidr_block': ?ipv6CidrBlock,
-           'ipv6_ipam_pool_id': ?ipv6IpamPoolId,
+           'ipv6_ipam_pool_id': ?ipv6IpamPoolId?.encodeAs('id'),
            'ipv6_netmask_length': ?ipv6NetmaskLength,
            'ipv6_pool': ?ipv6Pool,
            'region': ?region,

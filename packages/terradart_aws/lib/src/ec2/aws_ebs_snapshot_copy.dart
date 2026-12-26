@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_ebs_snapshot_copy`.
@@ -18,7 +19,7 @@ final class AwsEbsSnapshotCopy extends Resource {
     TfArg<bool>? permanentRestore,
     TfArg<String>? region,
     required TfArg<String> sourceRegion,
-    required TfArg<String> sourceSnapshotId,
+    required RefTo<AwsEbsSnapshot> sourceSnapshotId,
     TfArg<String>? storageTier,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? temporaryRestoreDays,
@@ -36,7 +37,7 @@ final class AwsEbsSnapshotCopy extends Resource {
            'permanent_restore': ?permanentRestore,
            'region': ?region,
            'source_region': sourceRegion,
-           'source_snapshot_id': sourceSnapshotId,
+           'source_snapshot_id': sourceSnapshotId.encodeAs('id'),
            'storage_tier': ?storageTier,
            'tags': ?tags,
            'temporary_restore_days': ?temporaryRestoreDays,

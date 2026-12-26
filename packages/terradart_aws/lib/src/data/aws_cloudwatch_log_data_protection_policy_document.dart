@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_cloudwatch_log_data_protection_policy_document`.
@@ -160,11 +162,11 @@ final class DataCloudwatchLogDataProtectionPolicyDocumentFirehose {
     required this.deliveryStream,
   });
 
-  final TfArg<String> deliveryStream;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> deliveryStream;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream': deliveryStream.toTfJson(),
+    'delivery_stream': deliveryStream.encodeAs('name').toTfJson(),
   };
 }
 

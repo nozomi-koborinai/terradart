@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fis/aws_fis_experiment_template.dart' show AwsFisExperimentTemplate;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_fis_target_account_configuration`.
@@ -13,7 +14,7 @@ final class AwsFisTargetAccountConfiguration extends Resource {
     super.localName, {
     required TfArg<String> accountId,
     TfArg<String>? description,
-    required TfArg<String> experimentTemplateId,
+    required RefTo<AwsFisExperimentTemplate> experimentTemplateId,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
     super.lifecycle,
@@ -25,7 +26,7 @@ final class AwsFisTargetAccountConfiguration extends Resource {
          argMap: {
            'account_id': accountId,
            'description': ?description,
-           'experiment_template_id': experimentTemplateId,
+           'experiment_template_id': experimentTemplateId.encodeAs('id'),
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),
          },

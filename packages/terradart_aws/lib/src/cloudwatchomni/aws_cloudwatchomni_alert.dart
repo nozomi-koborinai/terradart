@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatchomni/aws_cloudwatchomni_access_profile.dart'
+    show AwsCloudwatchomniAccessProfile;
+import '../cloudwatchomni/aws_cloudwatchomni_space.dart'
+    show AwsCloudwatchomniSpace;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_cloudwatchomni_alert`.
 const Set<String> _awsCloudwatchomniAlertSensitive = <String>{};
 
@@ -33,7 +39,7 @@ final class CloudwatchomniAlertTarget {
     required this.type,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsSnsTopic> arn;
 
   final TfArg<Map<String, String>>? metadata;
 
@@ -41,7 +47,7 @@ final class CloudwatchomniAlertTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'metadata': ?metadata?.toTfJson(),
     'type': type.toTfJson(),
   };
@@ -320,9 +326,9 @@ final class AwsCloudwatchomniAlert extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<bool>? notificationsEnabled,
-    required TfArg<String> profileId,
+    required RefTo<AwsCloudwatchomniAccessProfile> profileId,
     TfArg<String>? region,
-    required TfArg<String> spaceId,
+    required RefTo<AwsCloudwatchomniSpace> spaceId,
     TfArg<Map<String, String>>? tags,
     List<CloudwatchomniAlertNotificationRule>? notificationRule,
     List<CloudwatchomniAlertRule>? rule,
@@ -336,9 +342,9 @@ final class AwsCloudwatchomniAlert extends Resource {
            'description': ?description,
            'name': name,
            'notifications_enabled': ?notificationsEnabled,
-           'profile_id': profileId,
+           'profile_id': profileId.encodeAs('profile_id'),
            'region': ?region,
-           'space_id': spaceId,
+           'space_id': spaceId.encodeAs('space_id'),
            'tags': ?tags,
            if (notificationRule != null)
              'notification_rule': TfArg.literal([

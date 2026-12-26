@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
 import '../dynamodb/aws_dynamodb_table_item.dart';
 
 /// Sensitive field paths for `aws_dynamodb_table_item`.
@@ -15,7 +16,7 @@ final class DataAwsDynamodbTableItem extends Data {
     required TfArg<String> key,
     TfArg<String>? projectionExpression,
     TfArg<String>? region,
-    required TfArg<String> tableName,
+    required RefTo<AwsDynamodbTable> tableName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +27,7 @@ final class DataAwsDynamodbTableItem extends Data {
            'key': key,
            'projection_expression': ?projectionExpression,
            'region': ?region,
-           'table_name': tableName,
+           'table_name': tableName.encodeAs('name'),
          },
        );
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
 import '../appmesh/aws_appmesh_virtual_gateway.dart';
 
 /// Sensitive field paths for `aws_appmesh_virtual_gateway`.
@@ -11,7 +12,7 @@ const Set<String> _awsAppmeshVirtualGatewaySensitive = <String>{};
 final class DataAwsAppmeshVirtualGateway extends Data {
   DataAwsAppmeshVirtualGateway(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -21,7 +22,7 @@ final class DataAwsAppmeshVirtualGateway extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

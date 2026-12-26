@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+import '../workspacesweb/aws_workspacesweb_user_settings.dart'
+    show AwsWorkspaceswebUserSettings;
+
 /// Sensitive field paths for `aws_workspacesweb_user_settings_association`.
 const Set<String> _awsWorkspaceswebUserSettingsAssociationSensitive =
     <String>{};
@@ -10,9 +15,9 @@ const Set<String> _awsWorkspaceswebUserSettingsAssociationSensitive =
 final class AwsWorkspaceswebUserSettingsAssociation extends Resource {
   AwsWorkspaceswebUserSettingsAssociation(
     super.localName, {
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
-    required TfArg<String> userSettingsArn,
+    required RefTo<AwsWorkspaceswebUserSettings> userSettingsArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,9 +25,9 @@ final class AwsWorkspaceswebUserSettingsAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'portal_arn': portalArn,
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
-           'user_settings_arn': userSettingsArn,
+           'user_settings_arn': userSettingsArn.encodeAs('user_settings_arn'),
          },
        );
 

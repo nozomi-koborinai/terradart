@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc.dart' show AwsVpc;
+
 /// Sensitive field paths for `aws_service_discovery_private_dns_namespace`.
 const Set<String> _awsServiceDiscoveryPrivateDnsNamespaceSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsServiceDiscoveryPrivateDnsNamespace extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> vpc,
+    required RefTo<AwsVpc> vpc,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AwsServiceDiscoveryPrivateDnsNamespace extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           'vpc': vpc,
+           'vpc': vpc.encodeAs('id'),
          },
        );
 

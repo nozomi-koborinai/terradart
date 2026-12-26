@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storagegateway/aws_storagegateway_gateway.dart'
+    show AwsStoragegatewayGateway;
+
 /// Sensitive field paths for `aws_storagegateway_upload_buffer`.
 const Set<String> _awsStoragegatewayUploadBufferSensitive = <String>{};
 
@@ -80,7 +83,7 @@ final class AwsStoragegatewayUploadBuffer extends Resource {
   AwsStoragegatewayUploadBuffer(
     super.localName, {
     required StoragegatewayUploadBufferDisk disk,
-    required TfArg<String> gatewayArn,
+    required RefTo<AwsStoragegatewayGateway> gatewayArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -88,7 +91,11 @@ final class AwsStoragegatewayUploadBuffer extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {...disk.argMap, 'gateway_arn': gatewayArn, 'region': ?region},
+         argMap: {
+           ...disk.argMap,
+           'gateway_arn': gatewayArn.encodeAs('arn'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_storagegateway_upload_buffer';

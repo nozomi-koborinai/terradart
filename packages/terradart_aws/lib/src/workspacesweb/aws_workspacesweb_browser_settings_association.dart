@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_browser_settings.dart'
+    show AwsWorkspaceswebBrowserSettings;
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+
 /// Sensitive field paths for `aws_workspacesweb_browser_settings_association`.
 const Set<String> _awsWorkspaceswebBrowserSettingsAssociationSensitive =
     <String>{};
@@ -10,8 +15,8 @@ const Set<String> _awsWorkspaceswebBrowserSettingsAssociationSensitive =
 final class AwsWorkspaceswebBrowserSettingsAssociation extends Resource {
   AwsWorkspaceswebBrowserSettingsAssociation(
     super.localName, {
-    required TfArg<String> browserSettingsArn,
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebBrowserSettings> browserSettingsArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,8 +25,10 @@ final class AwsWorkspaceswebBrowserSettingsAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'browser_settings_arn': browserSettingsArn,
-           'portal_arn': portalArn,
+           'browser_settings_arn': browserSettingsArn.encodeAs(
+             'browser_settings_arn',
+           ),
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
          },
        );

@@ -243,21 +243,21 @@ final class ServerlessApiStack extends Stack {
     ));
     final integration = add(AwsApigatewayv2Integration(
       'items',
-      apiId: api.id,
+      apiId: api.ref,
       integrationType: .awsProxy,
       integrationUri: fn.invokeArn,
       payloadFormatVersion: .v2p0,
     ));
     final route = add(AwsApigatewayv2Route(
       'get',
-      apiId: api.id,
+      apiId: api.ref,
       routeKey: .literal('GET /items/{id}'),
       target: .expression('integrations/${integration.id.interpolation}'),
       authorizationType: .none,
     ));
     final stage = add(AwsApigatewayv2Stage(
       'default',
-      apiId: api.id,
+      apiId: api.ref,
       name: .literal(r'$default'),
       autoDeploy: .literal(true),
       dependsOn: [route],

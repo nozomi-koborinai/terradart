@@ -3,10 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_policy_engine.dart'
+    show AwsBedrockagentcorePolicyEngine;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
 /// Sensitive field paths for `aws_bedrockagentcore_gateway`.
 const Set<String> _awsBedrockagentcoreGatewaySensitive = <String>{};
@@ -517,10 +520,10 @@ final class BedrockagentcoreGatewayInterceptor {
 final class BedrockagentcoreGatewayLambda {
   const BedrockagentcoreGatewayLambda({required this.arn});
 
-  final TfArg<String> arn;
+  final RefTo<AwsLambdaFunction> arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+  Map<String, Object?> encode() => {'arn': arn.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `policy_engine_configuration` block of
@@ -532,13 +535,13 @@ final class BedrockagentcoreGatewayPolicyEngineConfiguration {
     required this.mode,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsBedrockagentcorePolicyEngine> arn;
 
   final BedrockagentcoreGatewayMode mode;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('policy_engine_arn').toTfJson(),
     'mode': mode.toTfJson(),
   };
 }

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vpclattice/aws_vpclattice_target_group.dart'
+    show AwsVpclatticeTargetGroup;
+
 /// Sensitive field paths for `aws_vpclattice_target_group_attachment`.
 const Set<String> _awsVpclatticeTargetGroupAttachmentSensitive = <String>{};
 
@@ -28,7 +31,7 @@ final class AwsVpclatticeTargetGroupAttachment extends Resource {
   AwsVpclatticeTargetGroupAttachment(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> targetGroupIdentifier,
+    required RefTo<AwsVpclatticeTargetGroup> targetGroupIdentifier,
     required VpclatticeTargetGroupAttachmentTarget target,
     super.lifecycle,
     super.dependsOn,
@@ -38,7 +41,7 @@ final class AwsVpclatticeTargetGroupAttachment extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'target_group_identifier': targetGroupIdentifier,
+           'target_group_identifier': targetGroupIdentifier.encodeAs('id'),
            'target': TfArg.literal(target.encode()),
          },
        );

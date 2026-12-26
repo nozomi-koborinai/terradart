@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_route_table.dart'
+    show AwsEc2TransitGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_route_table_association`.
 const Set<String> _awsEc2TransitGatewayRouteTableAssociationSensitive =
     <String>{};
@@ -13,7 +16,7 @@ final class AwsEc2TransitGatewayRouteTableAssociation extends Resource {
     TfArg<String>? region,
     TfArg<bool>? replaceExistingAssociation,
     required TfArg<String> transitGatewayAttachmentId,
-    required TfArg<String> transitGatewayRouteTableId,
+    required RefTo<AwsEc2TransitGatewayRouteTable> transitGatewayRouteTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,7 +27,8 @@ final class AwsEc2TransitGatewayRouteTableAssociation extends Resource {
            'region': ?region,
            'replace_existing_association': ?replaceExistingAssociation,
            'transit_gateway_attachment_id': transitGatewayAttachmentId,
-           'transit_gateway_route_table_id': transitGatewayRouteTableId,
+           'transit_gateway_route_table_id': transitGatewayRouteTableId
+               .encodeAs('id'),
          },
        );
 

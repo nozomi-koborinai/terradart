@@ -3,8 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_batch_compute_environment`.
@@ -146,11 +152,11 @@ final class BatchComputeEnvironmentComputeResources {
 
   final TfArg<num>? desiredVcpus;
 
-  final TfArg<String>? ec2KeyPair;
+  final RefTo<AwsKeyPair>? ec2KeyPair;
 
-  final TfArg<String>? imageId;
+  final RefTo<AwsAmi>? imageId;
 
-  final TfArg<String>? instanceRole;
+  final RefTo<AwsIamInstanceProfile>? instanceRole;
 
   final TfArg<List<String>>? instanceType;
 
@@ -158,11 +164,11 @@ final class BatchComputeEnvironmentComputeResources {
 
   final TfArg<num>? minVcpus;
 
-  final TfArg<String>? placementGroup;
+  final RefTo<AwsPlacementGroup>? placementGroup;
 
   final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
 
-  final TfArg<String>? spotIamFleetRole;
+  final RefTo<AwsIamRole>? spotIamFleetRole;
 
   final TfArg<List<RefTo<AwsSubnet>>> subnets;
 
@@ -179,15 +185,15 @@ final class BatchComputeEnvironmentComputeResources {
     'allocation_strategy': ?allocationStrategy?.toTfJson(),
     'bid_percentage': ?bidPercentage?.toTfJson(),
     'desired_vcpus': ?desiredVcpus?.toTfJson(),
-    'ec2_key_pair': ?ec2KeyPair?.toTfJson(),
-    'image_id': ?imageId?.toTfJson(),
-    'instance_role': ?instanceRole?.toTfJson(),
+    'ec2_key_pair': ?ec2KeyPair?.encodeAs('id').toTfJson(),
+    'image_id': ?imageId?.encodeAs('id').toTfJson(),
+    'instance_role': ?instanceRole?.encodeAs('arn').toTfJson(),
     'instance_type': ?instanceType?.toTfJson(),
     'max_vcpus': maxVcpus.toTfJson(),
     'min_vcpus': ?minVcpus?.toTfJson(),
-    'placement_group': ?placementGroup?.toTfJson(),
+    'placement_group': ?placementGroup?.encodeAs('name').toTfJson(),
     'security_group_ids': ?securityGroupIds?.encodeAs('id').toTfJson(),
-    'spot_iam_fleet_role': ?spotIamFleetRole?.toTfJson(),
+    'spot_iam_fleet_role': ?spotIamFleetRole?.encodeAs('arn').toTfJson(),
     'subnets': subnets.encodeAs('id').toTfJson(),
     'tags': ?tags?.toTfJson(),
     'type': type.toTfJson(),
@@ -290,7 +296,7 @@ final class BatchComputeEnvironmentEc2Configuration {
     this.imageType,
   });
 
-  final TfArg<String>? imageIdOverride;
+  final RefTo<AwsAmi>? imageIdOverride;
 
   final TfArg<String>? imageKubernetesVersion;
 
@@ -298,7 +304,7 @@ final class BatchComputeEnvironmentEc2Configuration {
 
   @internal
   Map<String, Object?> encode() => {
-    'image_id_override': ?imageIdOverride?.toTfJson(),
+    'image_id_override': ?imageIdOverride?.encodeAs('id').toTfJson(),
     'image_kubernetes_version': ?imageKubernetesVersion?.toTfJson(),
     'image_type': ?imageType?.toTfJson(),
   };
@@ -331,12 +337,12 @@ sealed class BatchComputeEnvironmentIdentifier {
 
   /// Sets `launch_template_id`.
   const factory BatchComputeEnvironmentIdentifier.launchTemplateId(
-    TfArg<String> launchTemplateId,
+    RefTo<AwsLaunchTemplate> launchTemplateId,
   ) = BatchComputeEnvironmentIdentifierLaunchTemplateId;
 
   /// Sets `launch_template_name`.
   const factory BatchComputeEnvironmentIdentifier.launchTemplateName(
-    TfArg<String> launchTemplateName,
+    RefTo<AwsLaunchTemplate> launchTemplateName,
   ) = BatchComputeEnvironmentIdentifierLaunchTemplateName;
 
   /// The Terraform argument this choice sets.
@@ -354,7 +360,7 @@ final class BatchComputeEnvironmentIdentifierLaunchTemplateId
     this.launchTemplateId,
   );
 
-  final TfArg<String> launchTemplateId;
+  final RefTo<AwsLaunchTemplate> launchTemplateId;
 
   @internal
   @override
@@ -363,7 +369,7 @@ final class BatchComputeEnvironmentIdentifierLaunchTemplateId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'launch_template_id': launchTemplateId.toTfJson(),
+    'launch_template_id': launchTemplateId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -374,7 +380,7 @@ final class BatchComputeEnvironmentIdentifierLaunchTemplateName
     this.launchTemplateName,
   );
 
-  final TfArg<String> launchTemplateName;
+  final RefTo<AwsLaunchTemplate> launchTemplateName;
 
   @internal
   @override
@@ -383,7 +389,7 @@ final class BatchComputeEnvironmentIdentifierLaunchTemplateName
   @internal
   @override
   Map<String, Object?> encode() => {
-    'launch_template_name': launchTemplateName.toTfJson(),
+    'launch_template_name': launchTemplateName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -396,13 +402,13 @@ final class BatchComputeEnvironmentEksConfiguration {
     required this.kubernetesNamespace,
   });
 
-  final TfArg<String> eksClusterArn;
+  final RefTo<AwsEksCluster> eksClusterArn;
 
   final TfArg<String> kubernetesNamespace;
 
   @internal
   Map<String, Object?> encode() => {
-    'eks_cluster_arn': eksClusterArn.toTfJson(),
+    'eks_cluster_arn': eksClusterArn.encodeAs('arn').toTfJson(),
     'kubernetes_namespace': kubernetesNamespace.toTfJson(),
   };
 }

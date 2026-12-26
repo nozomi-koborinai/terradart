@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_public_key.dart'
+    show AwsCloudfrontPublicKey;
+
 /// Sensitive field paths for `aws_cloudfront_field_level_encryption_profile`.
 const Set<String> _awsCloudfrontFieldLevelEncryptionProfileSensitive =
     <String>{};
@@ -33,14 +36,14 @@ final class CloudfrontFieldLevelEncryptionProfileItems {
 
   final TfArg<String> providerId;
 
-  final TfArg<String> publicKeyId;
+  final RefTo<AwsCloudfrontPublicKey> publicKeyId;
 
   final CloudfrontFieldLevelEncryptionProfileFieldPatterns fieldPatterns;
 
   @internal
   Map<String, Object?> encode() => {
     'provider_id': providerId.toTfJson(),
-    'public_key_id': publicKeyId.toTfJson(),
+    'public_key_id': publicKeyId.encodeAs('id').toTfJson(),
     'field_patterns': fieldPatterns.encode(),
   };
 }

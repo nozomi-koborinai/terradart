@@ -116,14 +116,14 @@ final class GlueCatalogDatabaseTargetDatabase {
 
   final TfArg<String> catalogId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
   final TfArg<String>? region;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': catalogId.toTfJson(),
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     'region': ?region?.toTfJson(),
   };
 }

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_model_package_group.dart'
+    show AwsSagemakerModelPackageGroup;
+
 /// Sensitive field paths for `aws_sagemaker_model_package_group_policy`.
 const Set<String> _awsSagemakerModelPackageGroupPolicySensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsSagemakerModelPackageGroupPolicySensitive = <String>{};
 final class AwsSagemakerModelPackageGroupPolicy extends Resource {
   AwsSagemakerModelPackageGroupPolicy(
     super.localName, {
-    required TfArg<String> modelPackageGroupName,
+    required RefTo<AwsSagemakerModelPackageGroup> modelPackageGroupName,
     TfArg<String>? region,
     required TfArg<String> resourcePolicy,
     super.lifecycle,
@@ -19,7 +22,9 @@ final class AwsSagemakerModelPackageGroupPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'model_package_group_name': modelPackageGroupName,
+           'model_package_group_name': modelPackageGroupName.encodeAs(
+             'model_package_group_name',
+           ),
            'region': ?region,
            'resource_policy': resourcePolicy,
          },

@@ -3,10 +3,18 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_stream.dart'
+    show AwsCloudwatchLogStream;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_kinesisanalyticsv2_application`.
 const Set<String> _awsKinesisanalyticsv2ApplicationSensitive = <String>{};
@@ -280,15 +288,15 @@ final class Kinesisanalyticsv2ApplicationS3ContentLocation {
 
   final RefTo<AwsS3Bucket> bucketArn;
 
-  final TfArg<String> fileKey;
+  final RefTo<AwsS3Object> fileKey;
 
-  final TfArg<String>? objectVersion;
+  final RefTo<AwsS3Object>? objectVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket_arn': bucketArn.encodeAs('arn').toTfJson(),
-    'file_key': fileKey.toTfJson(),
-    'object_version': ?objectVersion?.toTfJson(),
+    'file_key': fileKey.encodeAs('key').toTfJson(),
+    'object_version': ?objectVersion?.encodeAs('version_id').toTfJson(),
   };
 }
 
@@ -838,10 +846,12 @@ final class Kinesisanalyticsv2ApplicationInputLambdaProcessor {
     required this.resourceArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsLambdaFunction> resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': resourceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `application_configuration.sql_application_configuration.input.input_schema` block of
@@ -1097,10 +1107,12 @@ final class Kinesisanalyticsv2ApplicationKinesisFirehoseInput {
     required this.resourceArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': resourceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `application_configuration.sql_application_configuration.input.kinesis_streams_input` block of
@@ -1111,10 +1123,12 @@ final class Kinesisanalyticsv2ApplicationKinesisStreamsInput {
     required this.resourceArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsKinesisStream> resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': resourceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `application_configuration.sql_application_configuration.output` block of
@@ -1174,10 +1188,12 @@ final class Kinesisanalyticsv2ApplicationKinesisFirehoseOutput {
     required this.resourceArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': resourceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `application_configuration.sql_application_configuration.output.kinesis_streams_output` block of
@@ -1188,10 +1204,12 @@ final class Kinesisanalyticsv2ApplicationKinesisStreamsOutput {
     required this.resourceArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsKinesisStream> resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': resourceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `application_configuration.sql_application_configuration.output.lambda_output` block of
@@ -1200,10 +1218,12 @@ final class Kinesisanalyticsv2ApplicationKinesisStreamsOutput {
 final class Kinesisanalyticsv2ApplicationLambdaOutput {
   const Kinesisanalyticsv2ApplicationLambdaOutput({required this.resourceArn});
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsLambdaFunction> resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': resourceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `application_configuration.sql_application_configuration.reference_data_source` block of
@@ -1303,10 +1323,12 @@ final class Kinesisanalyticsv2ApplicationCloudwatchLoggingOptions {
     required this.logStreamArn,
   });
 
-  final TfArg<String> logStreamArn;
+  final RefTo<AwsCloudwatchLogStream> logStreamArn;
 
   @internal
-  Map<String, Object?> encode() => {'log_stream_arn': logStreamArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'log_stream_arn': logStreamArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_kinesisanalyticsv2_application`.
@@ -1319,7 +1341,7 @@ final class AwsKinesisanalyticsv2Application extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     required Kinesisanalyticsv2ApplicationRuntimeEnvironment runtimeEnvironment,
-    required TfArg<String> serviceExecutionRole,
+    required RefTo<AwsIamRole> serviceExecutionRole,
     TfArg<bool>? startApplication,
     TfArg<Map<String, String>>? tags,
     Kinesisanalyticsv2ApplicationConfiguration? applicationConfiguration,
@@ -1338,7 +1360,7 @@ final class AwsKinesisanalyticsv2Application extends Resource {
            'name': name,
            'region': ?region,
            'runtime_environment': runtimeEnvironment,
-           'service_execution_role': serviceExecutionRole,
+           'service_execution_role': serviceExecutionRole.encodeAs('arn'),
            'start_application': ?startApplication,
            'tags': ?tags,
            if (applicationConfiguration != null)

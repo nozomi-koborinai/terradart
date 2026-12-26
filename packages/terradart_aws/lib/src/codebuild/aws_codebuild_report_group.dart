@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_codebuild_report_group`.
@@ -81,7 +82,7 @@ final class CodebuildReportGroupS3Destination {
 
   final TfArg<bool>? encryptionDisabled;
 
-  final TfArg<String> encryptionKey;
+  final RefTo<AwsKmsKey> encryptionKey;
 
   final CodebuildReportGroupPackaging? packaging;
 
@@ -91,7 +92,7 @@ final class CodebuildReportGroupS3Destination {
   Map<String, Object?> encode() => {
     'bucket': bucket.encodeAs('id').toTfJson(),
     'encryption_disabled': ?encryptionDisabled?.toTfJson(),
-    'encryption_key': encryptionKey.toTfJson(),
+    'encryption_key': encryptionKey.encodeAs('arn').toTfJson(),
     'packaging': ?packaging?.toTfJson(),
     'path': ?path?.toTfJson(),
   };

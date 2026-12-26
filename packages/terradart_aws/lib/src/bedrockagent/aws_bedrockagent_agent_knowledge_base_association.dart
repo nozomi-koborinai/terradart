@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent.dart' show AwsBedrockagentAgent;
+import '../bedrockagent/aws_bedrockagent_knowledge_base.dart'
+    show AwsBedrockagentKnowledgeBase;
+
 /// Sensitive field paths for `aws_bedrockagent_agent_knowledge_base_association`.
 const Set<String> _awsBedrockagentAgentKnowledgeBaseAssociationSensitive =
     <String>{};
@@ -60,10 +64,10 @@ extension type const BedrockagentAgentKnowledgeBaseAssociationKnowledgeBaseState
 final class AwsBedrockagentAgentKnowledgeBaseAssociation extends Resource {
   AwsBedrockagentAgentKnowledgeBaseAssociation(
     super.localName, {
-    required TfArg<String> agentId,
+    required RefTo<AwsBedrockagentAgent> agentId,
     BedrockagentAgentKnowledgeBaseAssociationAgentVersion? agentVersion,
     required TfArg<String> description,
-    required TfArg<String> knowledgeBaseId,
+    required RefTo<AwsBedrockagentKnowledgeBase> knowledgeBaseId,
     required BedrockagentAgentKnowledgeBaseAssociationKnowledgeBaseState
     knowledgeBaseState,
     TfArg<String>? region,
@@ -74,10 +78,10 @@ final class AwsBedrockagentAgentKnowledgeBaseAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_id': agentId,
+           'agent_id': agentId.encodeAs('id'),
            'agent_version': ?agentVersion,
            'description': description,
-           'knowledge_base_id': knowledgeBaseId,
+           'knowledge_base_id': knowledgeBaseId.encodeAs('id'),
            'knowledge_base_state': knowledgeBaseState,
            'region': ?region,
          },

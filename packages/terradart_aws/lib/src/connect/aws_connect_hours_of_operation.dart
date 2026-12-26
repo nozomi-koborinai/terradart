@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+
 /// Sensitive field paths for `aws_connect_hours_of_operation`.
 const Set<String> _awsConnectHoursOfOperationSensitive = <String>{};
 
@@ -109,7 +111,7 @@ final class AwsConnectHoursOfOperation extends Resource {
   AwsConnectHoursOfOperation(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -123,7 +125,7 @@ final class AwsConnectHoursOfOperation extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

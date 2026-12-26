@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
 
 /// Sensitive field paths for `aws_vpc_ipv4_cidr_block_association`.
 const Set<String> _awsVpcIpv4CidrBlockAssociationSensitive = <String>{};
@@ -12,7 +13,7 @@ final class AwsVpcIpv4CidrBlockAssociation extends Resource {
   AwsVpcIpv4CidrBlockAssociation(
     super.localName, {
     TfArg<String>? cidrBlock,
-    TfArg<String>? ipv4IpamPoolId,
+    RefTo<AwsVpcIpamPool>? ipv4IpamPoolId,
     TfArg<num>? ipv4NetmaskLength,
     TfArg<String>? region,
     required RefTo<AwsVpc> vpcId,
@@ -24,7 +25,7 @@ final class AwsVpcIpv4CidrBlockAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'cidr_block': ?cidrBlock,
-           'ipv4_ipam_pool_id': ?ipv4IpamPoolId,
+           'ipv4_ipam_pool_id': ?ipv4IpamPoolId?.encodeAs('id'),
            'ipv4_netmask_length': ?ipv4NetmaskLength,
            'region': ?region,
            'vpc_id': vpcId.encodeAs('id'),

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_cloudwatchomni_organization_domain`.
 const Set<String> _awsCloudwatchomniOrganizationDomainSensitive = <String>{};
 
@@ -69,7 +71,7 @@ final class CloudwatchomniOrganizationDomainIdentityCenterConfiguration {
 final class AwsCloudwatchomniOrganizationDomain extends Resource {
   AwsCloudwatchomniOrganizationDomain(
     super.localName, {
-    required TfArg<String> domainAccessRoleArn,
+    required RefTo<AwsIamRole> domainAccessRoleArn,
     required EnumList<CloudwatchomniOrganizationDomainIdentityProviders>
     identityProviders,
     required TfArg<String> name,
@@ -84,7 +86,7 @@ final class AwsCloudwatchomniOrganizationDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_access_role_arn': domainAccessRoleArn,
+           'domain_access_role_arn': domainAccessRoleArn.encodeAs('arn'),
            'identity_providers': identityProviders,
            'name': name,
            'region': ?region,

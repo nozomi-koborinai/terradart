@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sfn/aws_sfn_state_machine.dart' show AwsSfnStateMachine;
+
 /// Sensitive field paths for `aws_sfn_state_machine_versions`.
 const Set<String> _awsSfnStateMachineVersionsSensitive = <String>{};
 
@@ -10,13 +12,16 @@ final class DataAwsSfnStateMachineVersions extends Data {
   DataAwsSfnStateMachineVersions(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> statemachineArn,
+    required RefTo<AwsSfnStateMachine> statemachineArn,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'statemachine_arn': statemachineArn},
+         argMap: {
+           'region': ?region,
+           'statemachine_arn': statemachineArn.encodeAs('arn'),
+         },
        );
 
   static const String tfType = 'aws_sfn_state_machine_versions';

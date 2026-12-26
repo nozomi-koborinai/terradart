@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
 import '../cloudfront/aws_cloudfront_cache_policy.dart'
     show AwsCloudfrontCachePolicy;
+import '../cloudfront/aws_cloudfront_function.dart' show AwsCloudfrontFunction;
 import '../cloudfront/aws_cloudfront_origin_access_control.dart'
     show AwsCloudfrontOriginAccessControl;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
@@ -255,12 +256,12 @@ final class CloudfrontMultitenantDistributionFunctionAssociation {
 
   final CloudfrontMultitenantDistributionEventType eventType;
 
-  final TfArg<String> functionArn;
+  final RefTo<AwsCloudfrontFunction> functionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'event_type': eventType.toTfJson(),
-    'function_arn': functionArn.toTfJson(),
+    'function_arn': functionArn.encodeAs('arn').toTfJson(),
   };
 }
 

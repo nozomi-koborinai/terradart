@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrock/aws_bedrock_guardrail.dart' show AwsBedrockGuardrail;
+
 /// Sensitive field paths for `aws_bedrock_guardrail_version`.
 const Set<String> _awsBedrockGuardrailVersionSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsBedrockGuardrailVersion extends Resource {
   AwsBedrockGuardrailVersion(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> guardrailArn,
+    required RefTo<AwsBedrockGuardrail> guardrailArn,
     TfArg<String>? region,
     TfArg<bool>? skipDestroy,
     super.lifecycle,
@@ -21,7 +23,7 @@ final class AwsBedrockGuardrailVersion extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'guardrail_arn': guardrailArn,
+           'guardrail_arn': guardrailArn.encodeAs('guardrail_arn'),
            'region': ?region,
            'skip_destroy': ?skipDestroy,
          },

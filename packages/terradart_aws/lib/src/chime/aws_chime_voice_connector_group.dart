@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chime/aws_chime_voice_connector.dart' show AwsChimeVoiceConnector;
+
 /// Sensitive field paths for `aws_chime_voice_connector_group`.
 const Set<String> _awsChimeVoiceConnectorGroupSensitive = <String>{};
 
@@ -17,12 +19,12 @@ final class ChimeVoiceConnectorGroupConnector {
 
   final TfArg<num> priority;
 
-  final TfArg<String> voiceConnectorId;
+  final RefTo<AwsChimeVoiceConnector> voiceConnectorId;
 
   @internal
   Map<String, Object?> encode() => {
     'priority': priority.toTfJson(),
-    'voice_connector_id': voiceConnectorId.toTfJson(),
+    'voice_connector_id': voiceConnectorId.encodeAs('id').toTfJson(),
   };
 }
 

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
 /// Sensitive field paths for `aws_ec2_fleet`.
@@ -102,7 +103,7 @@ final class Ec2FleetLaunchTemplateSpecification {
     required this.version,
   });
 
-  final TfArg<String>? launchTemplateId;
+  final RefTo<AwsLaunchTemplate>? launchTemplateId;
 
   final TfArg<String>? launchTemplateName;
 
@@ -110,7 +111,7 @@ final class Ec2FleetLaunchTemplateSpecification {
 
   @internal
   Map<String, Object?> encode() => {
-    'launch_template_id': ?launchTemplateId?.toTfJson(),
+    'launch_template_id': ?launchTemplateId?.encodeAs('id').toTfJson(),
     'launch_template_name': ?launchTemplateName?.toTfJson(),
     'version': version.toTfJson(),
   };

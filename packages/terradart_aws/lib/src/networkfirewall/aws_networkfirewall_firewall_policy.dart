@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../networkfirewall/aws_networkfirewall_rule_group.dart'
+    show AwsNetworkfirewallRuleGroup;
+import '../route53/aws_route53_resolver_firewall_rule_group.dart'
+    show AwsRoute53ResolverFirewallRuleGroup;
 
 /// Sensitive field paths for `aws_networkfirewall_firewall_policy`.
 const Set<String> _awsNetworkfirewallFirewallPolicySensitive = <String>{};
@@ -188,7 +192,7 @@ final class NetworkfirewallFirewallPolicyRoute53ResolvedIpValidation {
   final NetworkfirewallFirewallPolicyDnsExpiryExceptionPolicy
   dnsExpiryExceptionPolicy;
 
-  final TfArg<String> dnsFirewallRuleGroupId;
+  final RefTo<AwsRoute53ResolverFirewallRuleGroup> dnsFirewallRuleGroupId;
 
   final TfArg<List<String>>? sourceIpRanges;
 
@@ -198,7 +202,9 @@ final class NetworkfirewallFirewallPolicyRoute53ResolvedIpValidation {
     'bypass_destination_validation_ip_ranges':
         ?bypassDestinationValidationIpRanges?.toTfJson(),
     'dns_expiry_exception_policy': dnsExpiryExceptionPolicy.toTfJson(),
-    'dns_firewall_rule_group_id': dnsFirewallRuleGroupId.toTfJson(),
+    'dns_firewall_rule_group_id': dnsFirewallRuleGroupId
+        .encodeAs('id')
+        .toTfJson(),
     'source_ip_ranges': ?sourceIpRanges?.toTfJson(),
   };
 }
@@ -364,7 +370,7 @@ final class NetworkfirewallFirewallPolicyStatefulRuleGroupReference {
 
   final TfArg<num>? priority;
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsNetworkfirewallRuleGroup> resourceArn;
 
   final NetworkfirewallFirewallPolicyOverride? override;
 
@@ -372,7 +378,7 @@ final class NetworkfirewallFirewallPolicyStatefulRuleGroupReference {
   Map<String, Object?> encode() => {
     'deep_threat_inspection': ?deepThreatInspection?.toTfJson(),
     'priority': ?priority?.toTfJson(),
-    'resource_arn': resourceArn.toTfJson(),
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
     'override': ?override?.encode(),
   };
 }
@@ -485,12 +491,12 @@ final class NetworkfirewallFirewallPolicyStatelessRuleGroupReference {
 
   final TfArg<num> priority;
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsNetworkfirewallRuleGroup> resourceArn;
 
   @internal
   Map<String, Object?> encode() => {
     'priority': priority.toTfJson(),
-    'resource_arn': resourceArn.toTfJson(),
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
   };
 }
 

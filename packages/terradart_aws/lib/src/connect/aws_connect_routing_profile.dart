@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../connect/aws_connect_queue.dart' show AwsConnectQueue;
+
 /// Sensitive field paths for `aws_connect_routing_profile`.
 const Set<String> _awsConnectRoutingProfileSensitive = <String>{};
 
@@ -103,14 +106,14 @@ final class ConnectRoutingProfileQueueConfigs {
 
   final TfArg<num> priority;
 
-  final TfArg<String> queueId;
+  final RefTo<AwsConnectQueue> queueId;
 
   @internal
   Map<String, Object?> encode() => {
     'channel': channel.toTfJson(),
     'delay': delay.toTfJson(),
     'priority': priority.toTfJson(),
-    'queue_id': queueId.toTfJson(),
+    'queue_id': queueId.encodeAs('queue_id').toTfJson(),
   };
 }
 
@@ -118,9 +121,9 @@ final class ConnectRoutingProfileQueueConfigs {
 final class AwsConnectRoutingProfile extends Resource {
   AwsConnectRoutingProfile(
     super.localName, {
-    required TfArg<String> defaultOutboundQueueId,
+    required RefTo<AwsConnectQueue> defaultOutboundQueueId,
     required TfArg<String> description,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -133,9 +136,11 @@ final class AwsConnectRoutingProfile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'default_outbound_queue_id': defaultOutboundQueueId,
+           'default_outbound_queue_id': defaultOutboundQueueId.encodeAs(
+             'queue_id',
+           ),
            'description': description,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

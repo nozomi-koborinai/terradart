@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_s3_bucket_replication_configuration`.
@@ -262,11 +263,11 @@ final class S3BucketReplicationConfigurationEncryptionConfiguration {
     required this.replicaKmsKeyId,
   });
 
-  final TfArg<String> replicaKmsKeyId;
+  final RefTo<AwsKmsKey> replicaKmsKeyId;
 
   @internal
   Map<String, Object?> encode() => {
-    'replica_kms_key_id': replicaKmsKeyId.toTfJson(),
+    'replica_kms_key_id': replicaKmsKeyId.encodeAs('arn').toTfJson(),
   };
 }
 

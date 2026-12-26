@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../securityhub/aws_securityhub_standards_subscription.dart'
+    show AwsSecurityhubStandardsSubscription;
+
 /// Sensitive field paths for `aws_securityhub_standards_control_association`.
 const Set<String> _awsSecurityhubStandardsControlAssociationSensitive =
     <String>{};
@@ -38,7 +41,7 @@ final class AwsSecurityhubStandardsControlAssociation extends Resource {
     required SecurityhubStandardsControlAssociationStatus associationStatus,
     TfArg<String>? region,
     required TfArg<String> securityControlId,
-    required TfArg<String> standardsArn,
+    required RefTo<AwsSecurityhubStandardsSubscription> standardsArn,
     TfArg<String>? updatedReason,
     super.lifecycle,
     super.dependsOn,
@@ -50,7 +53,7 @@ final class AwsSecurityhubStandardsControlAssociation extends Resource {
            'association_status': associationStatus,
            'region': ?region,
            'security_control_id': securityControlId,
-           'standards_arn': standardsArn,
+           'standards_arn': standardsArn.encodeAs('standards_arn'),
            'updated_reason': ?updatedReason,
          },
        );

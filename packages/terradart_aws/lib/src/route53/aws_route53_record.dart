@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_cidr_collection.dart'
+    show AwsRoute53CidrCollection;
+import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
 import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
 
 /// Sensitive field paths for `aws_route53_record`.
@@ -391,13 +394,13 @@ final class Route53RecordCidrRoutingPolicy {
     required this.locationName,
   });
 
-  final TfArg<String> collectionId;
+  final RefTo<AwsRoute53CidrCollection> collectionId;
 
   final TfArg<String> locationName;
 
   @internal
   Map<String, Object?> encode() => {
-    'collection_id': collectionId.toTfJson(),
+    'collection_id': collectionId.encodeAs('id').toTfJson(),
     'location_name': locationName.toTfJson(),
   };
 }
@@ -658,7 +661,7 @@ final class AwsRoute53Record extends Resource {
   AwsRoute53Record(
     super.localName, {
     TfArg<bool>? allowOverwrite,
-    TfArg<String>? healthCheckId,
+    RefTo<AwsRoute53HealthCheck>? healthCheckId,
     Route53RecordRoutingPolicy? routingPolicy,
     required TfArg<String> name,
     required Route53RecordTarget target,
@@ -674,7 +677,7 @@ final class AwsRoute53Record extends Resource {
          terraformType: tfType,
          argMap: {
            'allow_overwrite': ?allowOverwrite,
-           'health_check_id': ?healthCheckId,
+           'health_check_id': ?healthCheckId?.encodeAs('id'),
            ...?routingPolicy?.argMap,
            'name': name,
            ...target.argMap,

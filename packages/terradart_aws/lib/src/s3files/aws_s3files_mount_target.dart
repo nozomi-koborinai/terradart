@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../s3files/aws_s3files_file_system.dart' show AwsS3filesFileSystem;
 
 /// Sensitive field paths for `aws_s3files_mount_target`.
 const Set<String> _awsS3filesMountTargetSensitive = <String>{};
@@ -38,7 +39,7 @@ extension type const S3filesMountTargetIpAddressType._(TfArg<String> _)
 final class AwsS3filesMountTarget extends Resource {
   AwsS3filesMountTarget(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsS3filesFileSystem> fileSystemId,
     S3filesMountTargetIpAddressType? ipAddressType,
     TfArg<String>? ipv4Address,
     TfArg<String>? ipv6Address,
@@ -52,7 +53,7 @@ final class AwsS3filesMountTarget extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'ip_address_type': ?ipAddressType,
            'ipv4_address': ?ipv4Address,
            'ipv6_address': ?ipv6Address,

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../budgets/aws_budgets_budget.dart' show AwsBudgetsBudget;
 import '../iam/aws_iam_policy.dart' show AwsIamPolicy;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
@@ -284,7 +285,7 @@ final class AwsBudgetsBudgetAction extends Resource {
     TfArg<String>? accountId,
     required BudgetsBudgetActionType actionType,
     required BudgetsBudgetActionApprovalModel approvalModel,
-    required TfArg<String> budgetName,
+    required RefTo<AwsBudgetsBudget> budgetName,
     required RefTo<AwsIamRole> executionRoleArn,
     required BudgetsBudgetActionNotificationType notificationType,
     TfArg<Map<String, String>>? tags,
@@ -301,7 +302,7 @@ final class AwsBudgetsBudgetAction extends Resource {
            'account_id': ?accountId,
            'action_type': actionType,
            'approval_model': approvalModel,
-           'budget_name': budgetName,
+           'budget_name': budgetName.encodeAs('name'),
            'execution_role_arn': executionRoleArn.encodeAs('arn'),
            'notification_type': notificationType,
            'tags': ?tags,

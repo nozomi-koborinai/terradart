@@ -5,7 +5,12 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ecs/aws_ecs_capacity_provider.dart' show AwsEcsCapacityProvider;
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
+import '../ecs/aws_ecs_service.dart' show AwsEcsService;
+import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
+import '../service_discovery/aws_service_discovery_service.dart'
+    show AwsServiceDiscoveryService;
 
 /// Sensitive field paths for `aws_ecs_task_set`.
 const Set<String> _awsEcsTaskSetSensitive = <String>{};
@@ -124,14 +129,14 @@ final class EcsTaskSetCapacityProviderStrategy {
 
   final TfArg<num>? base;
 
-  final TfArg<String> capacityProvider;
+  final RefTo<AwsEcsCapacityProvider> capacityProvider;
 
   final TfArg<num> weight;
 
   @internal
   Map<String, Object?> encode() => {
     'base': ?base?.toTfJson(),
-    'capacity_provider': capacityProvider.toTfJson(),
+    'capacity_provider': capacityProvider.encodeAs('name').toTfJson(),
     'weight': weight.toTfJson(),
   };
 }
@@ -235,14 +240,14 @@ final class EcsTaskSetServiceRegistries {
 
   final TfArg<num>? port;
 
-  final TfArg<String> registryArn;
+  final RefTo<AwsServiceDiscoveryService> registryArn;
 
   @internal
   Map<String, Object?> encode() => {
     'container_name': ?containerName?.toTfJson(),
     'container_port': ?containerPort?.toTfJson(),
     'port': ?port?.toTfJson(),
-    'registry_arn': registryArn.toTfJson(),
+    'registry_arn': registryArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -256,9 +261,9 @@ final class AwsEcsTaskSet extends Resource {
     EcsTaskSetCompute? compute,
     TfArg<String>? platformVersion,
     TfArg<String>? region,
-    required TfArg<String> service,
+    required RefTo<AwsEcsService> service,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> taskDefinition,
+    required RefTo<AwsEcsTaskDefinition> taskDefinition,
     TfArg<bool>? waitUntilStable,
     TfArg<String>? waitUntilStableTimeout,
     List<EcsTaskSetLoadBalancer>? loadBalancer,
@@ -278,9 +283,9 @@ final class AwsEcsTaskSet extends Resource {
            ...?compute?.argMap,
            'platform_version': ?platformVersion,
            'region': ?region,
-           'service': service,
+           'service': service.encodeAs('id'),
            'tags': ?tags,
-           'task_definition': taskDefinition,
+           'task_definition': taskDefinition.encodeAs('arn'),
            'wait_until_stable': ?waitUntilStable,
            'wait_until_stable_timeout': ?waitUntilStableTimeout,
            if (loadBalancer != null)

@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+import '../iam/aws_iam_openid_connect_provider.dart'
+    show AwsIamOpenidConnectProvider;
+import '../iam/aws_iam_saml_provider.dart' show AwsIamSamlProvider;
+
 /// Sensitive field paths for `aws_cognito_identity_pool`.
 const Set<String> _awsCognitoIdentityPoolSensitive = <String>{};
 
@@ -16,7 +22,7 @@ final class CognitoIdentityPoolCognitoIdentityProviders {
     this.serverSideTokenCheck,
   });
 
-  final TfArg<String>? clientId;
+  final RefTo<AwsCognitoUserPoolClient>? clientId;
 
   final TfArg<String>? providerName;
 
@@ -24,7 +30,7 @@ final class CognitoIdentityPoolCognitoIdentityProviders {
 
   @internal
   Map<String, Object?> encode() => {
-    'client_id': ?clientId?.toTfJson(),
+    'client_id': ?clientId?.encodeAs('id').toTfJson(),
     'provider_name': ?providerName?.toTfJson(),
     'server_side_token_check': ?serverSideTokenCheck?.toTfJson(),
   };
@@ -38,9 +44,9 @@ final class AwsCognitoIdentityPool extends Resource {
     TfArg<bool>? allowUnauthenticatedIdentities,
     TfArg<String>? developerProviderName,
     required TfArg<String> identityPoolName,
-    TfArg<List<String>>? openidConnectProviderArns,
+    TfArg<List<RefTo<AwsIamOpenidConnectProvider>>>? openidConnectProviderArns,
     TfArg<String>? region,
-    TfArg<List<String>>? samlProviderArns,
+    TfArg<List<RefTo<AwsIamSamlProvider>>>? samlProviderArns,
     TfArg<Map<String, String>>? supportedLoginProviders,
     TfArg<Map<String, String>>? tags,
     List<CognitoIdentityPoolCognitoIdentityProviders>? cognitoIdentityProviders,
@@ -55,9 +61,11 @@ final class AwsCognitoIdentityPool extends Resource {
            'allow_unauthenticated_identities': ?allowUnauthenticatedIdentities,
            'developer_provider_name': ?developerProviderName,
            'identity_pool_name': identityPoolName,
-           'openid_connect_provider_arns': ?openidConnectProviderArns,
+           'openid_connect_provider_arns': ?openidConnectProviderArns?.encodeAs(
+             'arn',
+           ),
            'region': ?region,
-           'saml_provider_arns': ?samlProviderArns,
+           'saml_provider_arns': ?samlProviderArns?.encodeAs('arn'),
            'supported_login_providers': ?supportedLoginProviders,
            'tags': ?tags,
            if (cognitoIdentityProviders != null)

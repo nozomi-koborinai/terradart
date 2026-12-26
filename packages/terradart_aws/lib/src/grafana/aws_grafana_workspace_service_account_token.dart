@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../grafana/aws_grafana_workspace.dart' show AwsGrafanaWorkspace;
+import '../grafana/aws_grafana_workspace_service_account.dart'
+    show AwsGrafanaWorkspaceServiceAccount;
+
 /// Sensitive field paths for `aws_grafana_workspace_service_account_token`.
 const Set<String> _awsGrafanaWorkspaceServiceAccountTokenSensitive = <String>{
   'key',
@@ -14,8 +18,8 @@ final class AwsGrafanaWorkspaceServiceAccountToken extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     required TfArg<num> secondsToLive,
-    required TfArg<String> serviceAccountId,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsGrafanaWorkspaceServiceAccount> serviceAccountId,
+    required RefTo<AwsGrafanaWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,8 +30,10 @@ final class AwsGrafanaWorkspaceServiceAccountToken extends Resource {
            'name': name,
            'region': ?region,
            'seconds_to_live': secondsToLive,
-           'service_account_id': serviceAccountId,
-           'workspace_id': workspaceId,
+           'service_account_id': serviceAccountId.encodeAs(
+             'service_account_id',
+           ),
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

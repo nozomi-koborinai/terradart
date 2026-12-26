@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecs/aws_ecs_capacity_provider.dart' show AwsEcsCapacityProvider;
+
 /// Sensitive field paths for `aws_ecs_cluster_capacity_providers`.
 const Set<String> _awsEcsClusterCapacityProvidersSensitive = <String>{};
 
@@ -18,14 +20,14 @@ final class EcsClusterCapacityProvidersDefaultCapacityProviderStrategy {
 
   final TfArg<num>? base;
 
-  final TfArg<String> capacityProvider;
+  final RefTo<AwsEcsCapacityProvider> capacityProvider;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
     'base': ?base?.toTfJson(),
-    'capacity_provider': capacityProvider.toTfJson(),
+    'capacity_provider': capacityProvider.encodeAs('name').toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }
@@ -34,7 +36,7 @@ final class EcsClusterCapacityProvidersDefaultCapacityProviderStrategy {
 final class AwsEcsClusterCapacityProviders extends Resource {
   AwsEcsClusterCapacityProviders(
     super.localName, {
-    TfArg<List<String>>? capacityProviders,
+    TfArg<List<RefTo<AwsEcsCapacityProvider>>>? capacityProviders,
     required TfArg<String> clusterName,
     TfArg<String>? region,
     List<EcsClusterCapacityProvidersDefaultCapacityProviderStrategy>?
@@ -46,7 +48,7 @@ final class AwsEcsClusterCapacityProviders extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'capacity_providers': ?capacityProviders,
+           'capacity_providers': ?capacityProviders?.encodeAs('name'),
            'cluster_name': clusterName,
            'region': ?region,
            if (defaultCapacityProviderStrategy != null)

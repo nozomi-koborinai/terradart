@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_multicast_domain.dart'
+    show AwsEc2TransitGatewayMulticastDomain;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_multicast_group_member`.
 const Set<String> _awsEc2TransitGatewayMulticastGroupMemberSensitive =
     <String>{};
@@ -13,7 +16,8 @@ final class AwsEc2TransitGatewayMulticastGroupMember extends Resource {
     required TfArg<String> groupIpAddress,
     required TfArg<String> networkInterfaceId,
     TfArg<String>? region,
-    required TfArg<String> transitGatewayMulticastDomainId,
+    required RefTo<AwsEc2TransitGatewayMulticastDomain>
+    transitGatewayMulticastDomainId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +29,7 @@ final class AwsEc2TransitGatewayMulticastGroupMember extends Resource {
            'network_interface_id': networkInterfaceId,
            'region': ?region,
            'transit_gateway_multicast_domain_id':
-               transitGatewayMulticastDomainId,
+               transitGatewayMulticastDomainId.encodeAs('id'),
          },
        );
 

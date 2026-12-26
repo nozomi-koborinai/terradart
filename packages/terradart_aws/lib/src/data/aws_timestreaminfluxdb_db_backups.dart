@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../timestreaminfluxdb/aws_timestreaminfluxdb_db_instance.dart'
+    show AwsTimestreaminfluxdbDbInstance;
+
 /// Sensitive field paths for `aws_timestreaminfluxdb_db_backups`.
 const Set<String> _awsTimestreaminfluxdbDbBackupsSensitive = <String>{};
 
@@ -9,14 +12,17 @@ const Set<String> _awsTimestreaminfluxdbDbBackupsSensitive = <String>{};
 final class DataAwsTimestreaminfluxdbDbBackups extends Data {
   DataAwsTimestreaminfluxdbDbBackups(
     super.localName, {
-    TfArg<String>? dbResourceId,
+    RefTo<AwsTimestreaminfluxdbDbInstance>? dbResourceId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'db_resource_id': ?dbResourceId, 'region': ?region},
+         argMap: {
+           'db_resource_id': ?dbResourceId?.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_timestreaminfluxdb_db_backups';

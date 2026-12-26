@@ -3,10 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_managed_prefix_list.dart' show AwsEc2ManagedPrefixList;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../organizations/aws_organizations_organizational_unit.dart'
+    show AwsOrganizationsOrganizationalUnit;
 
 /// Sensitive field paths for `aws_grafana_workspace`.
 const Set<String> _awsGrafanaWorkspaceSensitive = <String>{};
@@ -150,14 +154,14 @@ final class GrafanaWorkspaceNetworkAccessControl {
     required this.vpceIds,
   });
 
-  final TfArg<List<String>> prefixListIds;
+  final TfArg<List<RefTo<AwsEc2ManagedPrefixList>>> prefixListIds;
 
-  final TfArg<List<String>> vpceIds;
+  final TfArg<List<RefTo<AwsVpcEndpoint>>> vpceIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'prefix_list_ids': prefixListIds.toTfJson(),
-    'vpce_ids': vpceIds.toTfJson(),
+    'prefix_list_ids': prefixListIds.encodeAs('id').toTfJson(),
+    'vpce_ids': vpceIds.encodeAs('id').toTfJson(),
   };
 }
 
@@ -197,7 +201,7 @@ final class AwsGrafanaWorkspace extends Resource {
     EnumList<GrafanaWorkspaceNotificationDestinations>?
     notificationDestinations,
     TfArg<String>? organizationRoleName,
-    TfArg<List<String>>? organizationalUnits,
+    TfArg<List<RefTo<AwsOrganizationsOrganizationalUnit>>>? organizationalUnits,
     required GrafanaWorkspacePermissionType permissionType,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
@@ -222,7 +226,7 @@ final class AwsGrafanaWorkspace extends Resource {
            'name': ?name,
            'notification_destinations': ?notificationDestinations,
            'organization_role_name': ?organizationRoleName,
-           'organizational_units': ?organizationalUnits,
+           'organizational_units': ?organizationalUnits?.encodeAs('id'),
            'permission_type': permissionType,
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),

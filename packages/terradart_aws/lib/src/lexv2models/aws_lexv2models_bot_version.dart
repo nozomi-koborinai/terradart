@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lexv2models/aws_lexv2models_bot.dart' show AwsLexv2modelsBot;
+
 /// Sensitive field paths for `aws_lexv2models_bot_version`.
 const Set<String> _awsLexv2modelsBotVersionSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsLexv2modelsBotVersionSensitive = <String>{};
 final class AwsLexv2modelsBotVersion extends Resource {
   AwsLexv2modelsBotVersion(
     super.localName, {
-    required TfArg<String> botId,
+    required RefTo<AwsLexv2modelsBot> botId,
     TfArg<String>? botVersion,
     TfArg<String>? description,
     required TfArg<Map<String, Map<String, Object?>>> localeSpecification,
@@ -21,7 +23,7 @@ final class AwsLexv2modelsBotVersion extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bot_id': botId,
+           'bot_id': botId.encodeAs('id'),
            'bot_version': ?botVersion,
            'description': ?description,
            'locale_specification': localeSpecification,

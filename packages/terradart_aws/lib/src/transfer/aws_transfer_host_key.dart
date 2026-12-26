@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../transfer/aws_transfer_server.dart' show AwsTransferServer;
+
 /// Sensitive field paths for `aws_transfer_host_key`.
 const Set<String> _awsTransferHostKeySensitive = <String>{
   'host_key_body',
@@ -85,7 +87,7 @@ final class AwsTransferHostKey extends Resource {
     TfArg<String>? description,
     required TransferHostKeyBody hostKeyBody,
     TfArg<String>? region,
-    required TfArg<String> serverId,
+    required RefTo<AwsTransferServer> serverId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -97,7 +99,7 @@ final class AwsTransferHostKey extends Resource {
            'description': ?description,
            ...hostKeyBody.argMap,
            'region': ?region,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'tags': ?tags,
          },
        );

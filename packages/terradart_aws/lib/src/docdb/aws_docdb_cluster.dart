@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../docdb/aws_docdb_global_cluster.dart' show AwsDocdbGlobalCluster;
+import '../docdb/aws_docdb_subnet_group.dart' show AwsDocdbSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
@@ -352,13 +354,15 @@ final class DocdbClusterRestoreToPointInTime {
 
   final DocdbClusterRestoreType? restoreType;
 
-  final TfArg<String> sourceClusterIdentifier;
+  final RefTo<AwsDocdbCluster> sourceClusterIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
     ...?target?.encode(),
     'restore_type': ?restoreType?.toTfJson(),
-    'source_cluster_identifier': sourceClusterIdentifier.toTfJson(),
+    'source_cluster_identifier': sourceClusterIdentifier
+        .encodeAs('cluster_identifier')
+        .toTfJson(),
   };
 }
 
@@ -469,14 +473,14 @@ final class AwsDocdbCluster extends Resource {
     DocdbClusterIdentifier? clusterIdentifier,
     TfArg<List<String>>? clusterMembers,
     TfArg<String>? dbClusterParameterGroupName,
-    TfArg<String>? dbSubnetGroupName,
+    RefTo<AwsDocdbSubnetGroup>? dbSubnetGroupName,
     TfArg<bool>? deletionProtection,
     EnumList<DocdbClusterEnabledCloudwatchLogsExports>?
     enabledCloudwatchLogsExports,
     DocdbClusterEngine? engine,
     TfArg<String>? engineVersion,
     TfArg<String>? finalSnapshotIdentifier,
-    TfArg<String>? globalClusterIdentifier,
+    RefTo<AwsDocdbGlobalCluster>? globalClusterIdentifier,
     RefTo<AwsKmsKey>? kmsKeyId,
     DocdbClusterMasterPassword? masterPassword,
     TfArg<num>? masterPasswordWoVersion,
@@ -508,13 +512,15 @@ final class AwsDocdbCluster extends Resource {
            ...?clusterIdentifier?.argMap,
            'cluster_members': ?clusterMembers,
            'db_cluster_parameter_group_name': ?dbClusterParameterGroupName,
-           'db_subnet_group_name': ?dbSubnetGroupName,
+           'db_subnet_group_name': ?dbSubnetGroupName?.encodeAs('name'),
            'deletion_protection': ?deletionProtection,
            'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports,
            'engine': ?engine,
            'engine_version': ?engineVersion,
            'final_snapshot_identifier': ?finalSnapshotIdentifier,
-           'global_cluster_identifier': ?globalClusterIdentifier,
+           'global_cluster_identifier': ?globalClusterIdentifier?.encodeAs(
+             'id',
+           ),
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            ...?masterPassword?.argMap,
            'master_password_wo_version': ?masterPasswordWoVersion,

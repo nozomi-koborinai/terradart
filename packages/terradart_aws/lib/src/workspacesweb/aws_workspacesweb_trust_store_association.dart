@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+import '../workspacesweb/aws_workspacesweb_trust_store.dart'
+    show AwsWorkspaceswebTrustStore;
+
 /// Sensitive field paths for `aws_workspacesweb_trust_store_association`.
 const Set<String> _awsWorkspaceswebTrustStoreAssociationSensitive = <String>{};
 
@@ -9,9 +14,9 @@ const Set<String> _awsWorkspaceswebTrustStoreAssociationSensitive = <String>{};
 final class AwsWorkspaceswebTrustStoreAssociation extends Resource {
   AwsWorkspaceswebTrustStoreAssociation(
     super.localName, {
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
-    required TfArg<String> trustStoreArn,
+    required RefTo<AwsWorkspaceswebTrustStore> trustStoreArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +24,9 @@ final class AwsWorkspaceswebTrustStoreAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'portal_arn': portalArn,
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
-           'trust_store_arn': trustStoreArn,
+           'trust_store_arn': trustStoreArn.encodeAs('trust_store_arn'),
          },
        );
 

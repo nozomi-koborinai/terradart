@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_access_point.dart' show AwsEfsAccessPoint;
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
 import '../efs/aws_efs_mount_target.dart';
 
 /// Sensitive field paths for `aws_efs_mount_target`.
@@ -11,8 +13,8 @@ const Set<String> _awsEfsMountTargetSensitive = <String>{};
 final class DataAwsEfsMountTarget extends Data {
   DataAwsEfsMountTarget(
     super.localName, {
-    TfArg<String>? accessPointId,
-    TfArg<String>? fileSystemId,
+    RefTo<AwsEfsAccessPoint>? accessPointId,
+    RefTo<AwsEfsFileSystem>? fileSystemId,
     TfArg<String>? mountTargetId,
     TfArg<String>? region,
     super.dependsOn,
@@ -21,8 +23,8 @@ final class DataAwsEfsMountTarget extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_point_id': ?accessPointId,
-           'file_system_id': ?fileSystemId,
+           'access_point_id': ?accessPointId?.encodeAs('id'),
+           'file_system_id': ?fileSystemId?.encodeAs('id'),
            'mount_target_id': ?mountTargetId,
            'region': ?region,
          },

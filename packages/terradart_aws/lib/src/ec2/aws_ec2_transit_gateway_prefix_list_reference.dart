@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_managed_prefix_list.dart' show AwsEc2ManagedPrefixList;
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_prefix_list_reference`.
 const Set<String> _awsEc2TransitGatewayPrefixListReferenceSensitive =
     <String>{};
@@ -11,10 +16,10 @@ final class AwsEc2TransitGatewayPrefixListReference extends Resource {
   AwsEc2TransitGatewayPrefixListReference(
     super.localName, {
     TfArg<bool>? blackhole,
-    required TfArg<String> prefixListId,
+    required RefTo<AwsEc2ManagedPrefixList> prefixListId,
     TfArg<String>? region,
-    TfArg<String>? transitGatewayAttachmentId,
-    required TfArg<String> transitGatewayRouteTableId,
+    RefTo<AwsEc2TransitGatewayVpcAttachment>? transitGatewayAttachmentId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayRouteTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,10 +28,12 @@ final class AwsEc2TransitGatewayPrefixListReference extends Resource {
          terraformType: tfType,
          argMap: {
            'blackhole': ?blackhole,
-           'prefix_list_id': prefixListId,
+           'prefix_list_id': prefixListId.encodeAs('id'),
            'region': ?region,
-           'transit_gateway_attachment_id': ?transitGatewayAttachmentId,
-           'transit_gateway_route_table_id': transitGatewayRouteTableId,
+           'transit_gateway_attachment_id': ?transitGatewayAttachmentId
+               ?.encodeAs('id'),
+           'transit_gateway_route_table_id': transitGatewayRouteTableId
+               .encodeAs('association_default_route_table_id'),
          },
        );
 

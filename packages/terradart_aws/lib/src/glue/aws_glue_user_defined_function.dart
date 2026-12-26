@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+
 /// Sensitive field paths for `aws_glue_user_defined_function`.
 const Set<String> _awsGlueUserDefinedFunctionSensitive = <String>{};
 
@@ -79,7 +81,7 @@ final class AwsGlueUserDefinedFunction extends Resource {
     super.localName, {
     TfArg<String>? catalogId,
     required TfArg<String> className,
-    required TfArg<String> databaseName,
+    required RefTo<AwsGlueCatalogDatabase> databaseName,
     required TfArg<String> name,
     required TfArg<String> ownerName,
     required GlueUserDefinedFunctionOwnerType ownerType,
@@ -94,7 +96,7 @@ final class AwsGlueUserDefinedFunction extends Resource {
          argMap: {
            'catalog_id': ?catalogId,
            'class_name': className,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'name': name,
            'owner_name': ownerName,
            'owner_type': ownerType,

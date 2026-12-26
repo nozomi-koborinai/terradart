@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_authorizer.dart'
+    show AwsApiGatewayAuthorizer;
+import '../api_gateway/aws_api_gateway_request_validator.dart'
+    show AwsApiGatewayRequestValidator;
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_method`.
 const Set<String> _awsApiGatewayMethodSensitive = <String>{};
 
@@ -12,15 +18,15 @@ final class AwsApiGatewayMethod extends Resource {
     TfArg<bool>? apiKeyRequired,
     required TfArg<String> authorization,
     TfArg<List<String>>? authorizationScopes,
-    TfArg<String>? authorizerId,
+    RefTo<AwsApiGatewayAuthorizer>? authorizerId,
     required TfArg<String> httpMethod,
     TfArg<String>? operationName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? requestModels,
     TfArg<Map<String, bool>>? requestParameters,
-    TfArg<String>? requestValidatorId,
+    RefTo<AwsApiGatewayRequestValidator>? requestValidatorId,
     required TfArg<String> resourceId,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -31,15 +37,15 @@ final class AwsApiGatewayMethod extends Resource {
            'api_key_required': ?apiKeyRequired,
            'authorization': authorization,
            'authorization_scopes': ?authorizationScopes,
-           'authorizer_id': ?authorizerId,
+           'authorizer_id': ?authorizerId?.encodeAs('id'),
            'http_method': httpMethod,
            'operation_name': ?operationName,
            'region': ?region,
            'request_models': ?requestModels,
            'request_parameters': ?requestParameters,
-           'request_validator_id': ?requestValidatorId,
+           'request_validator_id': ?requestValidatorId?.encodeAs('id'),
            'resource_id': resourceId,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
          },
        );
 

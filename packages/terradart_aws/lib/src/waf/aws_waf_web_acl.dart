@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+
 /// Sensitive field paths for `aws_waf_web_acl`.
 const Set<String> _awsWafWebAclSensitive = <String>{};
 
@@ -27,13 +30,13 @@ final class WafWebAclLoggingConfiguration {
     this.redactedFields,
   });
 
-  final TfArg<String> logDestination;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> logDestination;
 
   final WafWebAclRedactedFields? redactedFields;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_destination': logDestination.toTfJson(),
+    'log_destination': logDestination.encodeAs('arn').toTfJson(),
     'redacted_fields': ?redactedFields?.encode(),
   };
 }

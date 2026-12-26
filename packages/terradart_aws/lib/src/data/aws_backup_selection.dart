@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_plan.dart' show AwsBackupPlan;
 import '../backup/aws_backup_selection.dart';
 
 /// Sensitive field paths for `aws_backup_selection`.
@@ -11,7 +12,7 @@ const Set<String> _awsBackupSelectionSensitive = <String>{};
 final class DataAwsBackupSelection extends Data {
   DataAwsBackupSelection(
     super.localName, {
-    required TfArg<String> planId,
+    required RefTo<AwsBackupPlan> planId,
     TfArg<String>? region,
     required TfArg<String> selectionId,
     super.dependsOn,
@@ -20,7 +21,7 @@ final class DataAwsBackupSelection extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'plan_id': planId,
+           'plan_id': planId.encodeAs('id'),
            'region': ?region,
            'selection_id': selectionId,
          },

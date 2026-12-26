@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_crawler.dart' show AwsGlueCrawler;
+import '../glue/aws_glue_job.dart' show AwsGlueJob;
+import '../glue/aws_glue_security_configuration.dart'
+    show AwsGlueSecurityConfiguration;
+import '../glue/aws_glue_workflow.dart' show AwsGlueWorkflow;
+
 /// Sensitive field paths for `aws_glue_trigger`.
 const Set<String> _awsGlueTriggerSensitive = <String>{};
 
@@ -42,11 +48,11 @@ final class GlueTriggerActions {
 
   final TfArg<Map<String, String>>? arguments;
 
-  final TfArg<String>? crawlerName;
+  final RefTo<AwsGlueCrawler>? crawlerName;
 
-  final TfArg<String>? jobName;
+  final RefTo<AwsGlueJob>? jobName;
 
-  final TfArg<String>? securityConfiguration;
+  final RefTo<AwsGlueSecurityConfiguration>? securityConfiguration;
 
   final TfArg<num>? timeout;
 
@@ -55,9 +61,11 @@ final class GlueTriggerActions {
   @internal
   Map<String, Object?> encode() => {
     'arguments': ?arguments?.toTfJson(),
-    'crawler_name': ?crawlerName?.toTfJson(),
-    'job_name': ?jobName?.toTfJson(),
-    'security_configuration': ?securityConfiguration?.toTfJson(),
+    'crawler_name': ?crawlerName?.encodeAs('name').toTfJson(),
+    'job_name': ?jobName?.encodeAs('name').toTfJson(),
+    'security_configuration': ?securityConfiguration
+        ?.encodeAs('name')
+        .toTfJson(),
     'timeout': ?timeout?.toTfJson(),
     'notification_property': ?notificationProperty?.encode(),
   };
@@ -142,9 +150,9 @@ final class GlueTriggerConditions {
 
   final GlueTriggerCrawlState? crawlState;
 
-  final TfArg<String>? crawlerName;
+  final RefTo<AwsGlueCrawler>? crawlerName;
 
-  final TfArg<String>? jobName;
+  final RefTo<AwsGlueJob>? jobName;
 
   final GlueTriggerLogicalOperator? logicalOperator;
 
@@ -153,8 +161,8 @@ final class GlueTriggerConditions {
   @internal
   Map<String, Object?> encode() => {
     'crawl_state': ?crawlState?.toTfJson(),
-    'crawler_name': ?crawlerName?.toTfJson(),
-    'job_name': ?jobName?.toTfJson(),
+    'crawler_name': ?crawlerName?.encodeAs('name').toTfJson(),
+    'job_name': ?jobName?.encodeAs('name').toTfJson(),
     'logical_operator': ?logicalOperator?.toTfJson(),
     'state': ?state?.toTfJson(),
   };
@@ -251,7 +259,7 @@ final class AwsGlueTrigger extends Resource {
     TfArg<bool>? startOnCreation,
     TfArg<Map<String, String>>? tags,
     required GlueTriggerType type,
-    TfArg<String>? workflowName,
+    RefTo<AwsGlueWorkflow>? workflowName,
     required List<GlueTriggerActions> actions,
     List<GlueTriggerEventBatchingCondition>? eventBatchingCondition,
     GlueTriggerPredicate? predicate,
@@ -270,7 +278,7 @@ final class AwsGlueTrigger extends Resource {
            'start_on_creation': ?startOnCreation,
            'tags': ?tags,
            'type': type,
-           'workflow_name': ?workflowName,
+           'workflow_name': ?workflowName?.encodeAs('name'),
            'actions': TfArg.literal([for (final e in actions) e.encode()]),
            if (eventBatchingCondition != null)
              'event_batching_condition': TfArg.literal([

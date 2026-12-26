@@ -7,6 +7,8 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../secretsmanager/aws_secretsmanager_secret_version.dart'
+    show AwsSecretsmanagerSecretVersion;
 
 /// Sensitive field paths for `aws_bedrockagentcore_browser`.
 const Set<String> _awsBedrockagentcoreBrowserSensitive = <String>{};
@@ -58,10 +60,12 @@ final class BedrockagentcoreBrowserCertificateLocation {
 final class BedrockagentcoreBrowserSecretsManager {
   const BedrockagentcoreBrowserSecretsManager({required this.secretArn});
 
-  final TfArg<String> secretArn;
+  final RefTo<AwsSecretsmanagerSecretVersion> secretArn;
 
   @internal
-  Map<String, Object?> encode() => {'secret_arn': secretArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_arn': secretArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `enterprise_policy` block of

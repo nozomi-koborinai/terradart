@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+
 /// Sensitive field paths for `aws_workspacesweb_identity_provider`.
 const Set<String> _awsWorkspaceswebIdentityProviderSensitive = <String>{};
 
@@ -46,7 +49,7 @@ final class AwsWorkspaceswebIdentityProvider extends Resource {
     required TfArg<Map<String, String>> identityProviderDetails,
     required TfArg<String> identityProviderName,
     required WorkspaceswebIdentityProviderType identityProviderType,
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -59,7 +62,7 @@ final class AwsWorkspaceswebIdentityProvider extends Resource {
            'identity_provider_details': identityProviderDetails,
            'identity_provider_name': identityProviderName,
            'identity_provider_type': identityProviderType,
-           'portal_arn': portalArn,
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
            'tags': ?tags,
          },

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_template.dart' show AwsQuicksightTemplate;
+
 /// Sensitive field paths for `aws_quicksight_template_alias`.
 const Set<String> _awsQuicksightTemplateAliasSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AwsQuicksightTemplateAlias extends Resource {
     required TfArg<String> aliasName,
     TfArg<String>? awsAccountId,
     TfArg<String>? region,
-    required TfArg<String> templateId,
+    required RefTo<AwsQuicksightTemplate> templateId,
     required TfArg<num> templateVersionNumber,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class AwsQuicksightTemplateAlias extends Resource {
            'alias_name': aliasName,
            'aws_account_id': ?awsAccountId,
            'region': ?region,
-           'template_id': templateId,
+           'template_id': templateId.encodeAs('template_id'),
            'template_version_number': templateVersionNumber,
          },
        );

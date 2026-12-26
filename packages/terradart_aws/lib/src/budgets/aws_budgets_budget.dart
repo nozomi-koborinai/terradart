@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_budgets_budget`.
 const Set<String> _awsBudgetsBudgetSensitive = <String>{};
 
@@ -967,7 +969,7 @@ final class BudgetsBudgetNotification {
 
   final TfArg<List<String>>? subscriberEmailAddresses;
 
-  final TfArg<List<String>>? subscriberSnsTopicArns;
+  final TfArg<List<RefTo<AwsSnsTopic>>>? subscriberSnsTopicArns;
 
   final TfArg<num> threshold;
 
@@ -978,7 +980,9 @@ final class BudgetsBudgetNotification {
     'comparison_operator': comparisonOperator.toTfJson(),
     'notification_type': notificationType.toTfJson(),
     'subscriber_email_addresses': ?subscriberEmailAddresses?.toTfJson(),
-    'subscriber_sns_topic_arns': ?subscriberSnsTopicArns?.toTfJson(),
+    'subscriber_sns_topic_arns': ?subscriberSnsTopicArns
+        ?.encodeAs('arn')
+        .toTfJson(),
     'threshold': threshold.toTfJson(),
     'threshold_type': thresholdType.toTfJson(),
   };

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+
 /// Sensitive field paths for `aws_redshift_endpoint_authorization`.
 const Set<String> _awsRedshiftEndpointAuthorizationSensitive = <String>{};
 
@@ -10,10 +13,10 @@ final class AwsRedshiftEndpointAuthorization extends Resource {
   AwsRedshiftEndpointAuthorization(
     super.localName, {
     required TfArg<String> account,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     TfArg<bool>? forceDelete,
     TfArg<String>? region,
-    TfArg<List<String>>? vpcIds,
+    TfArg<List<RefTo<AwsVpc>>>? vpcIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,10 +25,12 @@ final class AwsRedshiftEndpointAuthorization extends Resource {
          terraformType: tfType,
          argMap: {
            'account': account,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs(
+             'cluster_identifier',
+           ),
            'force_delete': ?forceDelete,
            'region': ?region,
-           'vpc_ids': ?vpcIds,
+           'vpc_ids': ?vpcIds?.encodeAs('id'),
          },
        );
 

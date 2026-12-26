@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../grafana/aws_grafana_workspace.dart' show AwsGrafanaWorkspace;
+
 /// Sensitive field paths for `aws_grafana_license_association`.
 const Set<String> _awsGrafanaLicenseAssociationSensitive = <String>{};
 
@@ -35,7 +37,7 @@ final class AwsGrafanaLicenseAssociation extends Resource {
     TfArg<String>? grafanaToken,
     required GrafanaLicenseAssociationLicenseType licenseType,
     TfArg<String>? region,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsGrafanaWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -46,7 +48,7 @@ final class AwsGrafanaLicenseAssociation extends Resource {
            'grafana_token': ?grafanaToken,
            'license_type': licenseType,
            'region': ?region,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

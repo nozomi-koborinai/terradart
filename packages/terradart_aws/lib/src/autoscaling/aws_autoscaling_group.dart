@@ -3,7 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_launch_configuration.dart'
+    show AwsLaunchConfiguration;
+import '../ec2/aws_ec2_capacity_reservation.dart'
+    show AwsEc2CapacityReservation;
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../resourcegroups/aws_resourcegroups_group.dart'
+    show AwsResourcegroupsGroup;
 
 /// Sensitive field paths for `aws_autoscaling_group`.
 const Set<String> _awsAutoscalingGroupSensitive = <String>{};
@@ -44,7 +53,7 @@ sealed class AutoscalingGroupInstanceSource {
 
   /// Sets `launch_configuration`.
   const factory AutoscalingGroupInstanceSource.launchConfiguration(
-    TfArg<String> launchConfiguration,
+    RefTo<AwsLaunchConfiguration> launchConfiguration,
   ) = AutoscalingGroupInstanceSourceLaunchConfiguration;
 
   /// Sets `launch_template`.
@@ -77,7 +86,7 @@ final class AutoscalingGroupInstanceSourceLaunchConfiguration
     this.launchConfiguration,
   );
 
-  final TfArg<String> launchConfiguration;
+  final RefTo<AwsLaunchConfiguration> launchConfiguration;
 
   @internal
   @override
@@ -86,13 +95,13 @@ final class AutoscalingGroupInstanceSourceLaunchConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'launch_configuration': launchConfiguration.toTfJson(),
+    'launch_configuration': launchConfiguration.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'launch_configuration': launchConfiguration,
+    'launch_configuration': launchConfiguration.encodeAs('name'),
   };
 }
 
@@ -159,7 +168,7 @@ sealed class AutoscalingGroupPlacement {
 
   /// Sets `vpc_zone_identifier`.
   const factory AutoscalingGroupPlacement.vpcZoneIdentifier(
-    TfArg<List<String>> vpcZoneIdentifier,
+    TfArg<List<RefTo<AwsSubnet>>> vpcZoneIdentifier,
   ) = AutoscalingGroupPlacementVpcZoneIdentifier;
 
   /// The Terraform argument this choice sets.
@@ -204,7 +213,7 @@ final class AutoscalingGroupPlacementVpcZoneIdentifier
     extends AutoscalingGroupPlacement {
   const AutoscalingGroupPlacementVpcZoneIdentifier(this.vpcZoneIdentifier);
 
-  final TfArg<List<String>> vpcZoneIdentifier;
+  final TfArg<List<RefTo<AwsSubnet>>> vpcZoneIdentifier;
 
   @internal
   @override
@@ -213,13 +222,13 @@ final class AutoscalingGroupPlacementVpcZoneIdentifier
   @internal
   @override
   Map<String, Object?> encode() => {
-    'vpc_zone_identifier': vpcZoneIdentifier.toTfJson(),
+    'vpc_zone_identifier': vpcZoneIdentifier.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'vpc_zone_identifier': vpcZoneIdentifier,
+    'vpc_zone_identifier': vpcZoneIdentifier.encodeAs('id'),
   };
 }
 
@@ -405,12 +414,13 @@ sealed class AutoscalingGroupCapacityReservationTarget {
 
   /// Sets `capacity_reservation_ids`.
   const factory AutoscalingGroupCapacityReservationTarget.capacityReservationIds(
-    TfArg<List<String>> capacityReservationIds,
+    TfArg<List<RefTo<AwsEc2CapacityReservation>>> capacityReservationIds,
   ) = AutoscalingGroupCapacityReservationTargetCapacityReservationIds;
 
   /// Sets `capacity_reservation_resource_group_arns`.
   const factory AutoscalingGroupCapacityReservationTarget.capacityReservationResourceGroupArns(
-    TfArg<List<String>> capacityReservationResourceGroupArns,
+    TfArg<List<RefTo<AwsResourcegroupsGroup>>>
+    capacityReservationResourceGroupArns,
   ) = AutoscalingGroupCapacityReservationTargetCapacityReservationResourceGroupArns;
 
   /// The Terraform argument this choice sets.
@@ -428,7 +438,7 @@ final class AutoscalingGroupCapacityReservationTargetCapacityReservationIds
     this.capacityReservationIds,
   );
 
-  final TfArg<List<String>> capacityReservationIds;
+  final TfArg<List<RefTo<AwsEc2CapacityReservation>>> capacityReservationIds;
 
   @internal
   @override
@@ -437,7 +447,9 @@ final class AutoscalingGroupCapacityReservationTargetCapacityReservationIds
   @internal
   @override
   Map<String, Object?> encode() => {
-    'capacity_reservation_ids': capacityReservationIds.toTfJson(),
+    'capacity_reservation_ids': capacityReservationIds
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -448,7 +460,8 @@ final class AutoscalingGroupCapacityReservationTargetCapacityReservationResource
     this.capacityReservationResourceGroupArns,
   );
 
-  final TfArg<List<String>> capacityReservationResourceGroupArns;
+  final TfArg<List<RefTo<AwsResourcegroupsGroup>>>
+  capacityReservationResourceGroupArns;
 
   @internal
   @override
@@ -458,7 +471,7 @@ final class AutoscalingGroupCapacityReservationTargetCapacityReservationResource
   @override
   Map<String, Object?> encode() => {
     'capacity_reservation_resource_group_arns':
-        capacityReservationResourceGroupArns.toTfJson(),
+        capacityReservationResourceGroupArns.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -806,11 +819,11 @@ sealed class AutoscalingGroupIdentifier {
   const AutoscalingGroupIdentifier();
 
   /// Sets `id`.
-  const factory AutoscalingGroupIdentifier.id(TfArg<String> id) =
+  const factory AutoscalingGroupIdentifier.id(RefTo<AwsLaunchTemplate> id) =
       AutoscalingGroupIdentifierId;
 
   /// Sets `name`.
-  const factory AutoscalingGroupIdentifier.name(TfArg<String> name) =
+  const factory AutoscalingGroupIdentifier.name(RefTo<AwsLaunchTemplate> name) =
       AutoscalingGroupIdentifierName;
 
   /// The Terraform argument this choice sets.
@@ -825,7 +838,7 @@ sealed class AutoscalingGroupIdentifier {
 final class AutoscalingGroupIdentifierId extends AutoscalingGroupIdentifier {
   const AutoscalingGroupIdentifierId(this.id);
 
-  final TfArg<String> id;
+  final RefTo<AwsLaunchTemplate> id;
 
   @internal
   @override
@@ -833,14 +846,14 @@ final class AutoscalingGroupIdentifierId extends AutoscalingGroupIdentifier {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// The [AutoscalingGroupIdentifier.name] choice: sets `name`.
 final class AutoscalingGroupIdentifierName extends AutoscalingGroupIdentifier {
   const AutoscalingGroupIdentifierName(this.name);
 
-  final TfArg<String> name;
+  final RefTo<AwsLaunchTemplate> name;
 
   @internal
   @override
@@ -848,7 +861,7 @@ final class AutoscalingGroupIdentifierName extends AutoscalingGroupIdentifier {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `mixed_instances_policy` block of
@@ -939,16 +952,16 @@ final class AutoscalingGroupLaunchTemplateSpecification {
     this.version,
   });
 
-  final TfArg<String>? launchTemplateId;
+  final RefTo<AwsLaunchTemplate>? launchTemplateId;
 
-  final TfArg<String>? launchTemplateName;
+  final RefTo<AwsLaunchTemplate>? launchTemplateName;
 
   final TfArg<String>? version;
 
   @internal
   Map<String, Object?> encode() => {
-    'launch_template_id': ?launchTemplateId?.toTfJson(),
-    'launch_template_name': ?launchTemplateName?.toTfJson(),
+    'launch_template_id': ?launchTemplateId?.encodeAs('id').toTfJson(),
+    'launch_template_name': ?launchTemplateName?.encodeAs('name').toTfJson(),
     'version': ?version?.toTfJson(),
   };
 }
@@ -1602,9 +1615,9 @@ final class AwsAutoscalingGroup extends Resource {
     TfArg<String>? placementGroup,
     TfArg<bool>? protectFromScaleIn,
     TfArg<String>? region,
-    TfArg<String>? serviceLinkedRoleArn,
+    RefTo<AwsIamRole>? serviceLinkedRoleArn,
     TfArg<List<String>>? suspendedProcesses,
-    TfArg<List<String>>? targetGroupArns,
+    TfArg<List<RefTo<AwsLbTargetGroup>>>? targetGroupArns,
     TfArg<List<String>>? terminationPolicies,
     TfArg<String>? waitForCapacityTimeout,
     TfArg<num>? waitForElbCapacity,
@@ -1649,9 +1662,9 @@ final class AwsAutoscalingGroup extends Resource {
            'placement_group': ?placementGroup,
            'protect_from_scale_in': ?protectFromScaleIn,
            'region': ?region,
-           'service_linked_role_arn': ?serviceLinkedRoleArn,
+           'service_linked_role_arn': ?serviceLinkedRoleArn?.encodeAs('arn'),
            'suspended_processes': ?suspendedProcesses,
-           'target_group_arns': ?targetGroupArns,
+           'target_group_arns': ?targetGroupArns?.encodeAs('arn'),
            'termination_policies': ?terminationPolicies,
            'wait_for_capacity_timeout': ?waitForCapacityTimeout,
            'wait_for_elb_capacity': ?waitForElbCapacity,

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_appsync_graphql_api`.
 const Set<String> _awsAppsyncGraphqlApiSensitive = <String>{};
 
@@ -178,7 +182,7 @@ final class AppsyncGraphqlApiLambdaAuthorizerConfig {
 
   final TfArg<num>? authorizerResultTtlInSeconds;
 
-  final TfArg<String> authorizerUri;
+  final RefTo<AwsLambdaFunction> authorizerUri;
 
   final TfArg<String>? identityValidationExpression;
 
@@ -186,7 +190,7 @@ final class AppsyncGraphqlApiLambdaAuthorizerConfig {
   Map<String, Object?> encode() => {
     'authorizer_result_ttl_in_seconds': ?authorizerResultTtlInSeconds
         ?.toTfJson(),
-    'authorizer_uri': authorizerUri.toTfJson(),
+    'authorizer_uri': authorizerUri.encodeAs('arn').toTfJson(),
     'identity_validation_expression': ?identityValidationExpression?.toTfJson(),
   };
 }
@@ -234,13 +238,13 @@ final class AppsyncGraphqlApiAdditionalAuthenticationProviderUserPoolConfig {
 
   final TfArg<String>? awsRegion;
 
-  final TfArg<String> userPoolId;
+  final RefTo<AwsCognitoUserPool> userPoolId;
 
   @internal
   Map<String, Object?> encode() => {
     'app_id_client_regex': ?appIdClientRegex?.toTfJson(),
     'aws_region': ?awsRegion?.toTfJson(),
-    'user_pool_id': userPoolId.toTfJson(),
+    'user_pool_id': userPoolId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -361,7 +365,7 @@ final class AppsyncGraphqlApiLogConfig {
     required this.fieldLogLevel,
   });
 
-  final TfArg<String> cloudwatchLogsRoleArn;
+  final RefTo<AwsIamRole> cloudwatchLogsRoleArn;
 
   final TfArg<bool>? excludeVerboseContent;
 
@@ -369,7 +373,9 @@ final class AppsyncGraphqlApiLogConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'cloudwatch_logs_role_arn': cloudwatchLogsRoleArn.toTfJson(),
+    'cloudwatch_logs_role_arn': cloudwatchLogsRoleArn
+        .encodeAs('arn')
+        .toTfJson(),
     'exclude_verbose_content': ?excludeVerboseContent?.toTfJson(),
     'field_log_level': fieldLogLevel.toTfJson(),
   };
@@ -416,14 +422,14 @@ final class AppsyncGraphqlApiUserPoolConfig {
 
   final AppsyncGraphqlApiDefaultAction defaultAction;
 
-  final TfArg<String> userPoolId;
+  final RefTo<AwsCognitoUserPool> userPoolId;
 
   @internal
   Map<String, Object?> encode() => {
     'app_id_client_regex': ?appIdClientRegex?.toTfJson(),
     'aws_region': ?awsRegion?.toTfJson(),
     'default_action': defaultAction.toTfJson(),
-    'user_pool_id': userPoolId.toTfJson(),
+    'user_pool_id': userPoolId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -449,7 +455,7 @@ final class AwsAppsyncGraphqlApi extends Resource {
     AppsyncGraphqlApiType? apiType,
     required AppsyncGraphqlApiAuthenticationType authenticationType,
     AppsyncGraphqlApiIntrospectionConfig? introspectionConfig,
-    TfArg<String>? mergedApiExecutionRoleArn,
+    RefTo<AwsIamRole>? mergedApiExecutionRoleArn,
     required TfArg<String> name,
     TfArg<num>? queryDepthLimit,
     TfArg<String>? region,
@@ -475,7 +481,8 @@ final class AwsAppsyncGraphqlApi extends Resource {
            'api_type': ?apiType,
            'authentication_type': authenticationType,
            'introspection_config': ?introspectionConfig,
-           'merged_api_execution_role_arn': ?mergedApiExecutionRoleArn,
+           'merged_api_execution_role_arn': ?mergedApiExecutionRoleArn
+               ?.encodeAs('arn'),
            'name': name,
            'query_depth_limit': ?queryDepthLimit,
            'region': ?region,

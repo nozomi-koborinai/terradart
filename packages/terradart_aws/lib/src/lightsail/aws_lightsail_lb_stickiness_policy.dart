@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_lb.dart' show AwsLightsailLb;
+
 /// Sensitive field paths for `aws_lightsail_lb_stickiness_policy`.
 const Set<String> _awsLightsailLbStickinessPolicySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsLightsailLbStickinessPolicy extends Resource {
     super.localName, {
     required TfArg<num> cookieDuration,
     required TfArg<bool> enabled,
-    required TfArg<String> lbName,
+    required RefTo<AwsLightsailLb> lbName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +24,7 @@ final class AwsLightsailLbStickinessPolicy extends Resource {
          argMap: {
            'cookie_duration': cookieDuration,
            'enabled': enabled,
-           'lb_name': lbName,
+           'lb_name': lbName.encodeAs('name'),
            'region': ?region,
          },
        );

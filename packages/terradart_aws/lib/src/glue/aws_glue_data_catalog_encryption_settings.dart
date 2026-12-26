@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_glue_data_catalog_encryption_settings`.
 const Set<String> _awsGlueDataCatalogEncryptionSettingsSensitive = <String>{};
 
@@ -36,13 +39,13 @@ final class GlueDataCatalogEncryptionSettingsConnectionPasswordEncryption {
     required this.returnConnectionPasswordEncrypted,
   });
 
-  final TfArg<String>? awsKmsKeyId;
+  final RefTo<AwsKmsKey>? awsKmsKeyId;
 
   final TfArg<bool> returnConnectionPasswordEncrypted;
 
   @internal
   Map<String, Object?> encode() => {
-    'aws_kms_key_id': ?awsKmsKeyId?.toTfJson(),
+    'aws_kms_key_id': ?awsKmsKeyId?.encodeAs('arn').toTfJson(),
     'return_connection_password_encrypted': returnConnectionPasswordEncrypted
         .toTfJson(),
   };
@@ -61,16 +64,17 @@ final class GlueDataCatalogEncryptionSettingsEncryptionAtRest {
   final GlueDataCatalogEncryptionSettingsCatalogEncryptionMode
   catalogEncryptionMode;
 
-  final TfArg<String>? catalogEncryptionServiceRole;
+  final RefTo<AwsIamRole>? catalogEncryptionServiceRole;
 
-  final TfArg<String>? sseAwsKmsKeyId;
+  final RefTo<AwsKmsKey>? sseAwsKmsKeyId;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_encryption_mode': catalogEncryptionMode.toTfJson(),
     'catalog_encryption_service_role': ?catalogEncryptionServiceRole
-        ?.toTfJson(),
-    'sse_aws_kms_key_id': ?sseAwsKmsKeyId?.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'sse_aws_kms_key_id': ?sseAwsKmsKeyId?.encodeAs('arn').toTfJson(),
   };
 }
 

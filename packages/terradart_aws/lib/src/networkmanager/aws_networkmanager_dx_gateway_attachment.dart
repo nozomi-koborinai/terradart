@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
+import '../networkmanager/aws_networkmanager_core_network_policy_attachment.dart'
+    show AwsNetworkmanagerCoreNetworkPolicyAttachment;
+
 /// Sensitive field paths for `aws_networkmanager_dx_gateway_attachment`.
 const Set<String> _awsNetworkmanagerDxGatewayAttachmentSensitive = <String>{};
 
@@ -9,8 +13,8 @@ const Set<String> _awsNetworkmanagerDxGatewayAttachmentSensitive = <String>{};
 final class AwsNetworkmanagerDxGatewayAttachment extends Resource {
   AwsNetworkmanagerDxGatewayAttachment(
     super.localName, {
-    required TfArg<String> coreNetworkId,
-    required TfArg<String> directConnectGatewayArn,
+    required RefTo<AwsNetworkmanagerCoreNetworkPolicyAttachment> coreNetworkId,
+    required RefTo<AwsDxGateway> directConnectGatewayArn,
     required TfArg<List<String>> edgeLocations,
     TfArg<String>? routingPolicyLabel,
     TfArg<Map<String, String>>? tags,
@@ -21,8 +25,10 @@ final class AwsNetworkmanagerDxGatewayAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'core_network_id': coreNetworkId,
-           'direct_connect_gateway_arn': directConnectGatewayArn,
+           'core_network_id': coreNetworkId.encodeAs('core_network_id'),
+           'direct_connect_gateway_arn': directConnectGatewayArn.encodeAs(
+             'arn',
+           ),
            'edge_locations': edgeLocations,
            'routing_policy_label': ?routingPolicyLabel,
            'tags': ?tags,

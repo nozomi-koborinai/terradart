@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
+import '../appmesh/aws_appmesh_virtual_node.dart' show AwsAppmeshVirtualNode;
+import '../appmesh/aws_appmesh_virtual_router.dart'
+    show AwsAppmeshVirtualRouter;
+
 /// Sensitive field paths for `aws_appmesh_route`.
 const Set<String> _awsAppmeshRouteSensitive = <String>{};
 
@@ -94,14 +99,14 @@ final class AppmeshRouteWeightedTarget {
 
   final TfArg<num>? port;
 
-  final TfArg<String> virtualNode;
+  final RefTo<AwsAppmeshVirtualNode> virtualNode;
 
   final TfArg<num> weight;
 
   @internal
   Map<String, Object?> encode() => {
     'port': ?port?.toTfJson(),
-    'virtual_node': virtualNode.toTfJson(),
+    'virtual_node': virtualNode.encodeAs('name').toTfJson(),
     'weight': weight.toTfJson(),
   };
 }
@@ -653,12 +658,12 @@ final class AppmeshRouteTcpRouteTimeout {
 final class AwsAppmeshRoute extends Resource {
   AwsAppmeshRoute(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualRouterName,
+    required RefTo<AwsAppmeshVirtualRouter> virtualRouterName,
     required AppmeshRouteSpec spec,
     super.lifecycle,
     super.dependsOn,
@@ -667,12 +672,12 @@ final class AwsAppmeshRoute extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('id'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           'virtual_router_name': virtualRouterName,
+           'virtual_router_name': virtualRouterName.encodeAs('name'),
            'spec': TfArg.literal(spec.encode()),
          },
        );

@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../rds/aws_rds_cluster_instance.dart' show AwsRdsClusterInstance;
+import '../vpclattice/aws_vpclattice_domain_verification.dart'
+    show AwsVpclatticeDomainVerification;
+import '../vpclattice/aws_vpclattice_resource_gateway.dart'
+    show AwsVpclatticeResourceGateway;
+
 /// Sensitive field paths for `aws_vpclattice_resource_configuration`.
 const Set<String> _awsVpclatticeResourceConfigurationSensitive = <String>{};
 
@@ -38,12 +44,12 @@ sealed class VpclatticeResourceConfigurationParent {
 
   /// Sets `resource_configuration_group_id`.
   const factory VpclatticeResourceConfigurationParent.resourceConfigurationGroupId(
-    TfArg<String> resourceConfigurationGroupId,
+    RefTo<AwsVpclatticeResourceConfiguration> resourceConfigurationGroupId,
   ) = VpclatticeResourceConfigurationParentResourceConfigurationGroupId;
 
   /// Sets `resource_gateway_identifier`.
   const factory VpclatticeResourceConfigurationParent.resourceGatewayIdentifier(
-    TfArg<String> resourceGatewayIdentifier,
+    RefTo<AwsVpclatticeResourceGateway> resourceGatewayIdentifier,
   ) = VpclatticeResourceConfigurationParentResourceGatewayIdentifier;
 
   /// The Terraform argument this choice sets.
@@ -66,7 +72,7 @@ final class VpclatticeResourceConfigurationParentResourceConfigurationGroupId
     this.resourceConfigurationGroupId,
   );
 
-  final TfArg<String> resourceConfigurationGroupId;
+  final RefTo<AwsVpclatticeResourceConfiguration> resourceConfigurationGroupId;
 
   @internal
   @override
@@ -75,13 +81,17 @@ final class VpclatticeResourceConfigurationParentResourceConfigurationGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource_configuration_group_id': resourceConfigurationGroupId.toTfJson(),
+    'resource_configuration_group_id': resourceConfigurationGroupId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'resource_configuration_group_id': resourceConfigurationGroupId,
+    'resource_configuration_group_id': resourceConfigurationGroupId.encodeAs(
+      'id',
+    ),
   };
 }
 
@@ -92,7 +102,7 @@ final class VpclatticeResourceConfigurationParentResourceGatewayIdentifier
     this.resourceGatewayIdentifier,
   );
 
-  final TfArg<String> resourceGatewayIdentifier;
+  final RefTo<AwsVpclatticeResourceGateway> resourceGatewayIdentifier;
 
   @internal
   @override
@@ -101,13 +111,15 @@ final class VpclatticeResourceConfigurationParentResourceGatewayIdentifier
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource_gateway_identifier': resourceGatewayIdentifier.toTfJson(),
+    'resource_gateway_identifier': resourceGatewayIdentifier
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'resource_gateway_identifier': resourceGatewayIdentifier,
+    'resource_gateway_identifier': resourceGatewayIdentifier.encodeAs('id'),
   };
 }
 
@@ -226,10 +238,10 @@ final class VpclatticeResourceConfigurationDefinitionIpResource
 final class VpclatticeResourceConfigurationArnResource {
   const VpclatticeResourceConfigurationArnResource({required this.arn});
 
-  final TfArg<String> arn;
+  final RefTo<AwsRdsClusterInstance> arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+  Map<String, Object?> encode() => {'arn': arn.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `resource_configuration_definition.cidr_resource` block of
@@ -307,7 +319,7 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
     super.localName, {
     TfArg<bool>? allowAssociationToShareableServiceNetwork,
     TfArg<String>? customDomainName,
-    TfArg<String>? domainVerificationId,
+    RefTo<AwsVpclatticeDomainVerification>? domainVerificationId,
     required TfArg<String> name,
     TfArg<List<String>>? portRanges,
     VpclatticeResourceConfigurationProtocol? protocol,
@@ -327,7 +339,7 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
            'allow_association_to_shareable_service_network':
                ?allowAssociationToShareableServiceNetwork,
            'custom_domain_name': ?customDomainName,
-           'domain_verification_id': ?domainVerificationId,
+           'domain_verification_id': ?domainVerificationId?.encodeAs('id'),
            'name': name,
            'port_ranges': ?portRanges,
            'protocol': ?protocol,

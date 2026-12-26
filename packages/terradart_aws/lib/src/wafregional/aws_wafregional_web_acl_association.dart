@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../wafregional/aws_wafregional_web_acl.dart' show AwsWafregionalWebAcl;
+
 /// Sensitive field paths for `aws_wafregional_web_acl_association`.
 const Set<String> _awsWafregionalWebAclAssociationSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsWafregionalWebAclAssociation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> resourceArn,
-    required TfArg<String> webAclId,
+    required RefTo<AwsWafregionalWebAcl> webAclId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsWafregionalWebAclAssociation extends Resource {
          argMap: {
            'region': ?region,
            'resource_arn': resourceArn,
-           'web_acl_id': webAclId,
+           'web_acl_id': webAclId.encodeAs('id'),
          },
        );
 

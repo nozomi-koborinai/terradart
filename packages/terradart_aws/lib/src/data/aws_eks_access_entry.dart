@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../eks/aws_eks_access_entry.dart';
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
 
 /// Sensitive field paths for `aws_eks_access_entry`.
 const Set<String> _awsEksAccessEntrySensitive = <String>{};
@@ -11,7 +12,7 @@ const Set<String> _awsEksAccessEntrySensitive = <String>{};
 final class DataAwsEksAccessEntry extends Data {
   DataAwsEksAccessEntry(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     required TfArg<String> principalArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -21,7 +22,7 @@ final class DataAwsEksAccessEntry extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'principal_arn': principalArn,
            'region': ?region,
            'tags': ?tags,

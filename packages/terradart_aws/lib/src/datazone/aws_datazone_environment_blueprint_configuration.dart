@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_datazone_environment_blueprint_configuration`.
 const Set<String> _awsDatazoneEnvironmentBlueprintConfigurationSensitive =
     <String>{};
@@ -10,12 +13,12 @@ const Set<String> _awsDatazoneEnvironmentBlueprintConfigurationSensitive =
 final class AwsDatazoneEnvironmentBlueprintConfiguration extends Resource {
   AwsDatazoneEnvironmentBlueprintConfiguration(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AwsDatazoneDomain> domainId,
     required TfArg<List<String>> enabledRegions,
     required TfArg<String> environmentBlueprintId,
     TfArg<Map<String, String>>? globalParameters,
-    TfArg<String>? manageAccessRoleArn,
-    TfArg<String>? provisioningRoleArn,
+    RefTo<AwsIamRole>? manageAccessRoleArn,
+    RefTo<AwsIamRole>? provisioningRoleArn,
     TfArg<String>? region,
     TfArg<Map<String, Map<String, String>>>? regionalParameters,
     super.lifecycle,
@@ -25,12 +28,12 @@ final class AwsDatazoneEnvironmentBlueprintConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'enabled_regions': enabledRegions,
            'environment_blueprint_id': environmentBlueprintId,
            'global_parameters': ?globalParameters,
-           'manage_access_role_arn': ?manageAccessRoleArn,
-           'provisioning_role_arn': ?provisioningRoleArn,
+           'manage_access_role_arn': ?manageAccessRoleArn?.encodeAs('arn'),
+           'provisioning_role_arn': ?provisioningRoleArn?.encodeAs('arn'),
            'region': ?region,
            'regional_parameters': ?regionalParameters,
          },

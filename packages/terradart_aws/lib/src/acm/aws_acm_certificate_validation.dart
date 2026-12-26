@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../route53/aws_route53_record.dart' show AwsRoute53Record;
 
 /// Sensitive field paths for `aws_acm_certificate_validation`.
 const Set<String> _awsAcmCertificateValidationSensitive = <String>{};
@@ -13,7 +14,7 @@ final class AwsAcmCertificateValidation extends Resource {
     super.localName, {
     required RefTo<AwsAcmCertificate> certificateArn,
     TfArg<String>? region,
-    TfArg<List<String>>? validationRecordFqdns,
+    TfArg<List<RefTo<AwsRoute53Record>>>? validationRecordFqdns,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +24,7 @@ final class AwsAcmCertificateValidation extends Resource {
          argMap: {
            'certificate_arn': certificateArn.encodeAs('arn'),
            'region': ?region,
-           'validation_record_fqdns': ?validationRecordFqdns,
+           'validation_record_fqdns': ?validationRecordFqdns?.encodeAs('fqdn'),
          },
        );
 

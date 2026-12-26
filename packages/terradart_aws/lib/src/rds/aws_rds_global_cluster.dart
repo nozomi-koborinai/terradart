@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+
 /// Sensitive field paths for `aws_rds_global_cluster`.
 const Set<String> _awsRdsGlobalClusterSensitive = <String>{};
 
@@ -65,7 +67,7 @@ final class AwsRdsGlobalCluster extends Resource {
     TfArg<bool>? forceDestroy,
     required TfArg<String> globalClusterIdentifier,
     TfArg<String>? region,
-    TfArg<String>? sourceDbClusterIdentifier,
+    RefTo<AwsRdsCluster>? sourceDbClusterIdentifier,
     TfArg<bool>? storageEncrypted,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -83,7 +85,9 @@ final class AwsRdsGlobalCluster extends Resource {
            'force_destroy': ?forceDestroy,
            'global_cluster_identifier': globalClusterIdentifier,
            'region': ?region,
-           'source_db_cluster_identifier': ?sourceDbClusterIdentifier,
+           'source_db_cluster_identifier': ?sourceDbClusterIdentifier?.encodeAs(
+             'arn',
+           ),
            'storage_encrypted': ?storageEncrypted,
            'tags': ?tags,
          },

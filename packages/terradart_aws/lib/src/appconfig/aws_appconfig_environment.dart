@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_application.dart'
+    show AwsAppconfigApplication;
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_appconfig_environment`.
 const Set<String> _awsAppconfigEnvironmentSensitive = <String>{};
 
@@ -15,14 +21,14 @@ final class AppconfigEnvironmentMonitor {
     this.alarmRoleArn,
   });
 
-  final TfArg<String> alarmArn;
+  final RefTo<AwsCloudwatchMetricAlarm> alarmArn;
 
-  final TfArg<String>? alarmRoleArn;
+  final RefTo<AwsIamRole>? alarmRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'alarm_arn': alarmArn.toTfJson(),
-    'alarm_role_arn': ?alarmRoleArn?.toTfJson(),
+    'alarm_arn': alarmArn.encodeAs('arn').toTfJson(),
+    'alarm_role_arn': ?alarmRoleArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -30,7 +36,7 @@ final class AppconfigEnvironmentMonitor {
 final class AwsAppconfigEnvironment extends Resource {
   AwsAppconfigEnvironment(
     super.localName, {
-    required TfArg<String> applicationId,
+    required RefTo<AwsAppconfigApplication> applicationId,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -43,7 +49,7 @@ final class AwsAppconfigEnvironment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
+           'application_id': applicationId.encodeAs('id'),
            'description': ?description,
            'name': name,
            'region': ?region,

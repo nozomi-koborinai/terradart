@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+import '../lakeformation/aws_lakeformation_lf_tag.dart'
+    show AwsLakeformationLfTag;
 import '../lakeformation/aws_lakeformation_permissions.dart';
 
 /// Sensitive field paths for `aws_lakeformation_permissions`.
@@ -67,12 +71,12 @@ final class DataLakeformationPermissionsDatabase {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogDatabase> name;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 
@@ -88,14 +92,14 @@ final class DataLakeformationPermissionsLfTag {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> key;
+  final RefTo<AwsLakeformationLfTag> key;
 
   final TfArg<List<String>> values;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'key': key.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
     'values': values.toTfJson(),
   };
 }
@@ -133,13 +137,13 @@ final class DataLakeformationPermissionsExpression {
     required this.values,
   });
 
-  final TfArg<String> key;
+  final RefTo<AwsLakeformationLfTag> key;
 
   final TfArg<List<String>> values;
 
   @internal
   Map<String, Object?> encode() => {
-    'key': key.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
     'values': values.toTfJson(),
   };
 }
@@ -157,17 +161,17 @@ final class DataLakeformationPermissionsTable {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String>? name;
+  final RefTo<AwsGlueCatalogTable>? name;
 
   final TfArg<bool>? wildcard;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'name': ?name?.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'name': ?name?.encodeAs('name').toTfJson(),
     'wildcard': ?wildcard?.toTfJson(),
   };
 }
@@ -189,11 +193,11 @@ final class DataLakeformationPermissionsTableWithColumns {
 
   final TfArg<List<String>>? columnNames;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
   final TfArg<List<String>>? excludedColumnNames;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogTable> name;
 
   final TfArg<bool>? wildcard;
 
@@ -201,9 +205,9 @@ final class DataLakeformationPermissionsTableWithColumns {
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
     'column_names': ?columnNames?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     'excluded_column_names': ?excludedColumnNames?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'wildcard': ?wildcard?.toTfJson(),
   };
 }

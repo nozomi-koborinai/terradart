@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_policy_engine.dart'
+    show AwsBedrockagentcorePolicyEngine;
+
 /// Sensitive field paths for `aws_bedrockagentcore_policy`.
 const Set<String> _awsBedrockagentcorePolicySensitive = <String>{};
 
@@ -61,7 +64,7 @@ final class AwsBedrockagentcorePolicy extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> policyEngineId,
+    required RefTo<AwsBedrockagentcorePolicyEngine> policyEngineId,
     TfArg<String>? region,
     BedrockagentcorePolicyValidationMode? validationMode,
     List<BedrockagentcorePolicyDefinition>? definition,
@@ -74,7 +77,7 @@ final class AwsBedrockagentcorePolicy extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'policy_engine_id': policyEngineId,
+           'policy_engine_id': policyEngineId.encodeAs('policy_engine_id'),
            'region': ?region,
            'validation_mode': ?validationMode,
            if (definition != null)

@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elastic_beanstalk/aws_elastic_beanstalk_application.dart'
+    show AwsElasticBeanstalkApplication;
+import '../elastic_beanstalk/aws_elastic_beanstalk_application_version.dart'
+    show AwsElasticBeanstalkApplicationVersion;
+import '../elastic_beanstalk/aws_elastic_beanstalk_configuration_template.dart'
+    show AwsElasticBeanstalkConfigurationTemplate;
+
 /// Sensitive field paths for `aws_elastic_beanstalk_environment`.
 const Set<String> _awsElasticBeanstalkEnvironmentSensitive = <String>{};
 
@@ -48,7 +55,7 @@ sealed class ElasticBeanstalkEnvironmentPlatform {
 
   /// Sets `template_name`.
   const factory ElasticBeanstalkEnvironmentPlatform.templateName(
-    TfArg<String> templateName,
+    RefTo<AwsElasticBeanstalkConfigurationTemplate> templateName,
   ) = ElasticBeanstalkEnvironmentPlatformTemplateName;
 
   /// The Terraform argument this choice sets.
@@ -115,7 +122,7 @@ final class ElasticBeanstalkEnvironmentPlatformTemplateName
     extends ElasticBeanstalkEnvironmentPlatform {
   const ElasticBeanstalkEnvironmentPlatformTemplateName(this.templateName);
 
-  final TfArg<String> templateName;
+  final RefTo<AwsElasticBeanstalkConfigurationTemplate> templateName;
 
   @internal
   @override
@@ -123,11 +130,15 @@ final class ElasticBeanstalkEnvironmentPlatformTemplateName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'template_name': templateName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'template_name': templateName.encodeAs('name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'template_name': templateName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'template_name': templateName.encodeAs('name'),
+  };
 }
 
 /// Typed helper for the `setting` block of
@@ -162,7 +173,7 @@ final class ElasticBeanstalkEnvironmentSetting {
 final class AwsElasticBeanstalkEnvironment extends Resource {
   AwsElasticBeanstalkEnvironment(
     super.localName, {
-    required TfArg<String> application,
+    required RefTo<AwsElasticBeanstalkApplication> application,
     TfArg<String>? cnamePrefix,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -171,7 +182,7 @@ final class AwsElasticBeanstalkEnvironment extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     ElasticBeanstalkEnvironmentTier? tier,
-    TfArg<String>? versionLabel,
+    RefTo<AwsElasticBeanstalkApplicationVersion>? versionLabel,
     TfArg<String>? waitForReadyTimeout,
     List<ElasticBeanstalkEnvironmentSetting>? setting,
     super.lifecycle,
@@ -181,7 +192,7 @@ final class AwsElasticBeanstalkEnvironment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application': application,
+           'application': application.encodeAs('name'),
            'cname_prefix': ?cnamePrefix,
            'description': ?description,
            'name': name,
@@ -190,7 +201,7 @@ final class AwsElasticBeanstalkEnvironment extends Resource {
            'region': ?region,
            'tags': ?tags,
            'tier': ?tier,
-           'version_label': ?versionLabel,
+           'version_label': ?versionLabel?.encodeAs('name'),
            'wait_for_ready_timeout': ?waitForReadyTimeout,
            if (setting != null)
              'setting': TfArg.literal([for (final e in setting) e.encode()]),

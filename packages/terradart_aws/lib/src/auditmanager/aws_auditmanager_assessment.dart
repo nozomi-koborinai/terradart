@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auditmanager/aws_auditmanager_framework.dart'
+    show AwsAuditmanagerFramework;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_auditmanager_assessment`.
@@ -133,7 +135,7 @@ final class AwsAuditmanagerAssessment extends Resource {
   AwsAuditmanagerAssessment(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> frameworkId,
+    required RefTo<AwsAuditmanagerFramework> frameworkId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -149,7 +151,7 @@ final class AwsAuditmanagerAssessment extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'framework_id': frameworkId,
+           'framework_id': frameworkId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

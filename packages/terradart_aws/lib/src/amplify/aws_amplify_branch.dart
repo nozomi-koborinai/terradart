@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../amplify/aws_amplify_app.dart' show AwsAmplifyApp;
+import '../amplify/aws_amplify_backend_environment.dart'
+    show AwsAmplifyBackendEnvironment;
+
 /// Sensitive field paths for `aws_amplify_branch`.
 const Set<String> _awsAmplifyBranchSensitive = <String>{
   'basic_auth_credentials',
@@ -36,8 +40,8 @@ extension type const AmplifyBranchStage._(TfArg<String> _)
 final class AwsAmplifyBranch extends Resource {
   AwsAmplifyBranch(
     super.localName, {
-    required TfArg<String> appId,
-    TfArg<String>? backendEnvironmentArn,
+    required RefTo<AwsAmplifyApp> appId,
+    RefTo<AwsAmplifyBackendEnvironment>? backendEnvironmentArn,
     Sensitive<String>? basicAuthCredentials,
     required TfArg<String> branchName,
     TfArg<String>? description,
@@ -62,8 +66,8 @@ final class AwsAmplifyBranch extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
-           'backend_environment_arn': ?backendEnvironmentArn,
+           'app_id': appId.encodeAs('id'),
+           'backend_environment_arn': ?backendEnvironmentArn?.encodeAs('arn'),
            'basic_auth_credentials': ?basicAuthCredentials,
            'branch_name': branchName,
            'description': ?description,

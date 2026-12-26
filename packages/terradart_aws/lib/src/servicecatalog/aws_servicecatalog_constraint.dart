@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_product.dart'
+    show AwsServicecatalogProduct;
+
 /// Sensitive field paths for `aws_servicecatalog_constraint`.
 const Set<String> _awsServicecatalogConstraintSensitive = <String>{};
 
@@ -72,7 +75,7 @@ final class AwsServicecatalogConstraint extends Resource {
     TfArg<String>? description,
     required TfArg<String> parameters,
     required TfArg<String> portfolioId,
-    required TfArg<String> productId,
+    required RefTo<AwsServicecatalogProduct> productId,
     TfArg<String>? region,
     required ServicecatalogConstraintType type,
     super.lifecycle,
@@ -86,7 +89,7 @@ final class AwsServicecatalogConstraint extends Resource {
            'description': ?description,
            'parameters': parameters,
            'portfolio_id': portfolioId,
-           'product_id': productId,
+           'product_id': productId.encodeAs('id'),
            'region': ?region,
            'type': type,
          },

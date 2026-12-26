@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../config/aws_config_configuration_recorder.dart'
+    show AwsConfigConfigurationRecorder;
+
 /// Sensitive field paths for `aws_config_configuration_recorder_status`.
 const Set<String> _awsConfigConfigurationRecorderStatusSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsConfigConfigurationRecorderStatus extends Resource {
   AwsConfigConfigurationRecorderStatus(
     super.localName, {
     required TfArg<bool> isEnabled,
-    required TfArg<String> name,
+    required RefTo<AwsConfigConfigurationRecorder> name,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +21,11 @@ final class AwsConfigConfigurationRecorderStatus extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'is_enabled': isEnabled, 'name': name, 'region': ?region},
+         argMap: {
+           'is_enabled': isEnabled,
+           'name': name.encodeAs('name'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_config_configuration_recorder_status';

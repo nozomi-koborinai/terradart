@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecrpublic/aws_ecrpublic_repository.dart' show AwsEcrpublicRepository;
+
 /// Sensitive field paths for `aws_ecrpublic_images`.
 const Set<String> _awsEcrpublicImagesSensitive = <String>{};
 
@@ -31,7 +33,7 @@ final class DataAwsEcrpublicImages extends Data {
     super.localName, {
     TfArg<String>? region,
     TfArg<String>? registryId,
-    required TfArg<String> repositoryName,
+    required RefTo<AwsEcrpublicRepository> repositoryName,
     List<DataEcrpublicImagesImageIds>? imageIds,
     super.dependsOn,
     super.provider,
@@ -41,7 +43,7 @@ final class DataAwsEcrpublicImages extends Data {
          argMap: {
            'region': ?region,
            'registry_id': ?registryId,
-           'repository_name': repositoryName,
+           'repository_name': repositoryName.encodeAs('repository_name'),
            if (imageIds != null)
              'image_ids': TfArg.literal([for (final e in imageIds) e.encode()]),
          },

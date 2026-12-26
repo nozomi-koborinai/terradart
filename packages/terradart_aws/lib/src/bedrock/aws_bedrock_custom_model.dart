@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_bedrock_custom_model`.
 const Set<String> _awsBedrockCustomModelSensitive = <String>{};
@@ -121,7 +122,7 @@ final class AwsBedrockCustomModel extends Resource {
   AwsBedrockCustomModel(
     super.localName, {
     required TfArg<String> baseModelIdentifier,
-    TfArg<String>? customModelKmsKeyId,
+    RefTo<AwsKmsKey>? customModelKmsKeyId,
     required TfArg<String> customModelName,
     BedrockCustomModelCustomizationType? customizationType,
     required TfArg<Map<String, String>> hyperparameters,
@@ -141,7 +142,7 @@ final class AwsBedrockCustomModel extends Resource {
          terraformType: tfType,
          argMap: {
            'base_model_identifier': baseModelIdentifier,
-           'custom_model_kms_key_id': ?customModelKmsKeyId,
+           'custom_model_kms_key_id': ?customModelKmsKeyId?.encodeAs('arn'),
            'custom_model_name': customModelName,
            'customization_type': ?customizationType,
            'hyperparameters': hyperparameters,

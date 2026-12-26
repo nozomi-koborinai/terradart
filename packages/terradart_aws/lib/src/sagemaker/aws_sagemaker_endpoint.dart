@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+import '../sagemaker/aws_sagemaker_endpoint_configuration.dart'
+    show AwsSagemakerEndpointConfiguration;
+
 /// Sensitive field paths for `aws_sagemaker_endpoint`.
 const Set<String> _awsSagemakerEndpointSensitive = <String>{};
 
@@ -109,10 +114,12 @@ final class SagemakerEndpointAutoRollbackConfiguration {
 final class SagemakerEndpointAlarms {
   const SagemakerEndpointAlarms({required this.alarmName});
 
-  final TfArg<String> alarmName;
+  final RefTo<AwsCloudwatchMetricAlarm> alarmName;
 
   @internal
-  Map<String, Object?> encode() => {'alarm_name': alarmName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'alarm_name': alarmName.encodeAs('alarm_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `deployment_config.blue_green_update_policy` block of
@@ -331,7 +338,7 @@ final class SagemakerEndpointRollbackMaximumBatchSize {
 final class AwsSagemakerEndpoint extends Resource {
   AwsSagemakerEndpoint(
     super.localName, {
-    required TfArg<String> endpointConfigName,
+    required RefTo<AwsSagemakerEndpointConfiguration> endpointConfigName,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -343,7 +350,7 @@ final class AwsSagemakerEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'endpoint_config_name': endpointConfigName,
+           'endpoint_config_name': endpointConfigName.encodeAs('name'),
            'name': ?name,
            'region': ?region,
            'tags': ?tags,

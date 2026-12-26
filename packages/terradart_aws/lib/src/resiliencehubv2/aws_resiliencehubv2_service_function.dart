@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resiliencehubv2/aws_resiliencehubv2_service.dart'
+    show AwsResiliencehubv2Service;
+
 /// Sensitive field paths for `aws_resiliencehubv2_service_function`.
 const Set<String> _awsResiliencehubv2ServiceFunctionSensitive = <String>{};
 
@@ -38,7 +41,7 @@ final class AwsResiliencehubv2ServiceFunction extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> serviceArn,
+    required RefTo<AwsResiliencehubv2Service> serviceArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -50,7 +53,7 @@ final class AwsResiliencehubv2ServiceFunction extends Resource {
            'description': ?description,
            'name': name,
            'region': ?region,
-           'service_arn': serviceArn,
+           'service_arn': serviceArn.encodeAs('arn'),
          },
        );
 

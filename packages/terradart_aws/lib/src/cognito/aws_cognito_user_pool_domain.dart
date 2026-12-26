@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+
 /// Sensitive field paths for `aws_cognito_user_pool_domain`.
 const Set<String> _awsCognitoUserPoolDomainSensitive = <String>{};
 
@@ -9,11 +12,11 @@ const Set<String> _awsCognitoUserPoolDomainSensitive = <String>{};
 final class AwsCognitoUserPoolDomain extends Resource {
   AwsCognitoUserPoolDomain(
     super.localName, {
-    TfArg<String>? certificateArn,
+    RefTo<AwsAcmCertificate>? certificateArn,
     required TfArg<String> domain,
     TfArg<num>? managedLoginVersion,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,11 +24,11 @@ final class AwsCognitoUserPoolDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_arn': ?certificateArn,
+           'certificate_arn': ?certificateArn?.encodeAs('arn'),
            'domain': domain,
            'managed_login_version': ?managedLoginVersion,
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
          },
        );
 

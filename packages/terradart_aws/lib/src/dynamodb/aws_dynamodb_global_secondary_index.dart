@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+
 /// Sensitive field paths for `aws_dynamodb_global_secondary_index`.
 const Set<String> _awsDynamodbGlobalSecondaryIndexSensitive = <String>{};
 
@@ -174,7 +176,7 @@ final class AwsDynamodbGlobalSecondaryIndex extends Resource {
     super.localName, {
     required TfArg<String> indexName,
     TfArg<String>? region,
-    required TfArg<String> tableName,
+    required RefTo<AwsDynamodbTable> tableName,
     TfArg<Map<String, Object?>>? warmThroughput,
     List<DynamodbGlobalSecondaryIndexKeySchema>? keySchema,
     List<DynamodbGlobalSecondaryIndexOnDemandThroughput>? onDemandThroughput,
@@ -190,7 +192,7 @@ final class AwsDynamodbGlobalSecondaryIndex extends Resource {
          argMap: {
            'index_name': indexName,
            'region': ?region,
-           'table_name': tableName,
+           'table_name': tableName.encodeAs('name'),
            'warm_throughput': ?warmThroughput,
            if (keySchema != null)
              'key_schema': TfArg.literal([

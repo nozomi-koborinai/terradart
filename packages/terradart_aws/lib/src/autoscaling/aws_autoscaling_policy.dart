@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+
 /// Sensitive field paths for `aws_autoscaling_policy`.
 const Set<String> _awsAutoscalingPolicySensitive = <String>{};
 
@@ -914,7 +916,7 @@ final class AwsAutoscalingPolicy extends Resource {
   AwsAutoscalingPolicy(
     super.localName, {
     TfArg<String>? adjustmentType,
-    required TfArg<String> autoscalingGroupName,
+    required RefTo<AwsAutoscalingGroup> autoscalingGroupName,
     TfArg<num>? cooldown,
     TfArg<bool>? enabled,
     TfArg<num>? estimatedInstanceWarmup,
@@ -935,7 +937,7 @@ final class AwsAutoscalingPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'adjustment_type': ?adjustmentType,
-           'autoscaling_group_name': autoscalingGroupName,
+           'autoscaling_group_name': autoscalingGroupName.encodeAs('name'),
            'cooldown': ?cooldown,
            'enabled': ?enabled,
            'estimated_instance_warmup': ?estimatedInstanceWarmup,

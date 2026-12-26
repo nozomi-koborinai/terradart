@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_hosted_private_virtual_interface.dart'
+    show AwsDxHostedPrivateVirtualInterface;
+import '../ec2/aws_vpn_gateway.dart' show AwsVpnGateway;
+
 /// Sensitive field paths for `aws_dx_hosted_private_virtual_interface_accepter`.
 const Set<String> _awsDxHostedPrivateVirtualInterfaceAccepterSensitive =
     <String>{};
@@ -21,7 +25,7 @@ sealed class DxHostedPrivateVirtualInterfaceAccepterGatewayId {
 
   /// Sets `vpn_gateway_id`.
   const factory DxHostedPrivateVirtualInterfaceAccepterGatewayId.vpnGatewayId(
-    TfArg<String> vpnGatewayId,
+    RefTo<AwsVpnGateway> vpnGatewayId,
   ) = DxHostedPrivateVirtualInterfaceAccepterVpnGatewayId;
 
   /// The Terraform argument this choice sets.
@@ -62,7 +66,7 @@ final class DxHostedPrivateVirtualInterfaceAccepterVpnGatewayId
     extends DxHostedPrivateVirtualInterfaceAccepterGatewayId {
   const DxHostedPrivateVirtualInterfaceAccepterVpnGatewayId(this.vpnGatewayId);
 
-  final TfArg<String> vpnGatewayId;
+  final RefTo<AwsVpnGateway> vpnGatewayId;
 
   @internal
   @override
@@ -70,11 +74,15 @@ final class DxHostedPrivateVirtualInterfaceAccepterVpnGatewayId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'vpn_gateway_id': vpnGatewayId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'vpn_gateway_id': vpnGatewayId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'vpn_gateway_id': vpnGatewayId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'vpn_gateway_id': vpnGatewayId.encodeAs('id'),
+  };
 }
 
 /// Factory wrapper for `aws_dx_hosted_private_virtual_interface_accepter`.
@@ -86,7 +94,7 @@ final class AwsDxHostedPrivateVirtualInterfaceAccepter extends Resource {
     TfArg<num>? prefixPoolAllocatedCountIpv6,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualInterfaceId,
+    required RefTo<AwsDxHostedPrivateVirtualInterface> virtualInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -99,7 +107,7 @@ final class AwsDxHostedPrivateVirtualInterfaceAccepter extends Resource {
            'prefix_pool_allocated_count_ipv6': ?prefixPoolAllocatedCountIpv6,
            'region': ?region,
            'tags': ?tags,
-           'virtual_interface_id': virtualInterfaceId,
+           'virtual_interface_id': virtualInterfaceId.encodeAs('id'),
          },
        );
 

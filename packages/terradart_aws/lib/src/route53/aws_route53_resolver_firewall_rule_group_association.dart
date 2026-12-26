@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../route53/aws_route53_resolver_firewall_rule_group.dart'
+    show AwsRoute53ResolverFirewallRuleGroup;
 
 /// Sensitive field paths for `aws_route53_resolver_firewall_rule_group_association`.
 const Set<String> _awsRoute53ResolverFirewallRuleGroupAssociationSensitive =
@@ -42,7 +44,7 @@ extension type const Route53ResolverFirewallRuleGroupAssociationMutationProtecti
 final class AwsRoute53ResolverFirewallRuleGroupAssociation extends Resource {
   AwsRoute53ResolverFirewallRuleGroupAssociation(
     super.localName, {
-    required TfArg<String> firewallRuleGroupId,
+    required RefTo<AwsRoute53ResolverFirewallRuleGroup> firewallRuleGroupId,
     Route53ResolverFirewallRuleGroupAssociationMutationProtection?
     mutationProtection,
     required TfArg<String> name,
@@ -57,7 +59,7 @@ final class AwsRoute53ResolverFirewallRuleGroupAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'firewall_rule_group_id': firewallRuleGroupId,
+           'firewall_rule_group_id': firewallRuleGroupId.encodeAs('id'),
            'mutation_protection': ?mutationProtection,
            'name': name,
            'priority': priority,

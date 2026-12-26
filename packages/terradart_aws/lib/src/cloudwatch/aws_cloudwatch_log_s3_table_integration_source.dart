@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../observabilityadmin/aws_observabilityadmin_s3_table_integration.dart'
+    show AwsObservabilityadminS3TableIntegration;
+
 /// Sensitive field paths for `aws_cloudwatch_log_s3_table_integration_source`.
 const Set<String> _awsCloudwatchLogS3TableIntegrationSourceSensitive =
     <String>{};
@@ -31,7 +34,7 @@ final class CloudwatchLogS3TableIntegrationSourceDataSource {
 final class AwsCloudwatchLogS3TableIntegrationSource extends Resource {
   AwsCloudwatchLogS3TableIntegrationSource(
     super.localName, {
-    required TfArg<String> integrationArn,
+    required RefTo<AwsObservabilityadminS3TableIntegration> integrationArn,
     TfArg<String>? region,
     List<CloudwatchLogS3TableIntegrationSourceDataSource>? dataSource,
     super.lifecycle,
@@ -41,7 +44,7 @@ final class AwsCloudwatchLogS3TableIntegrationSource extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'integration_arn': integrationArn,
+           'integration_arn': integrationArn.encodeAs('arn'),
            'region': ?region,
            if (dataSource != null)
              'data_source': TfArg.literal([

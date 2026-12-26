@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../ec2/aws_vpc_endpoint.dart';
+import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
 
 /// Sensitive field paths for `aws_vpc_endpoint`.
 const Set<String> _awsVpcEndpointSensitive = <String>{};
@@ -31,7 +32,7 @@ final class DataAwsVpcEndpoint extends Data {
   DataAwsVpcEndpoint(
     super.localName, {
     TfArg<String>? region,
-    TfArg<String>? serviceName,
+    RefTo<AwsVpcEndpointService>? serviceName,
     TfArg<String>? serviceRegion,
     TfArg<String>? state,
     TfArg<Map<String, String>>? tags,
@@ -45,7 +46,7 @@ final class DataAwsVpcEndpoint extends Data {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'service_name': ?serviceName,
+           'service_name': ?serviceName?.encodeAs('service_name'),
            'service_region': ?serviceRegion,
            'state': ?state,
            'tags': ?tags,

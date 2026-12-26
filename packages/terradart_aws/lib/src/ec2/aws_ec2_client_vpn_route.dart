@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_client_vpn_endpoint.dart' show AwsEc2ClientVpnEndpoint;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+
 /// Sensitive field paths for `aws_ec2_client_vpn_route`.
 const Set<String> _awsEc2ClientVpnRouteSensitive = <String>{};
 
@@ -9,11 +12,11 @@ const Set<String> _awsEc2ClientVpnRouteSensitive = <String>{};
 final class AwsEc2ClientVpnRoute extends Resource {
   AwsEc2ClientVpnRoute(
     super.localName, {
-    required TfArg<String> clientVpnEndpointId,
+    required RefTo<AwsEc2ClientVpnEndpoint> clientVpnEndpointId,
     TfArg<String>? description,
     required TfArg<String> destinationCidrBlock,
     TfArg<String>? region,
-    TfArg<String>? targetVpcSubnetId,
+    RefTo<AwsSubnet>? targetVpcSubnetId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,11 +24,11 @@ final class AwsEc2ClientVpnRoute extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'client_vpn_endpoint_id': clientVpnEndpointId,
+           'client_vpn_endpoint_id': clientVpnEndpointId.encodeAs('id'),
            'description': ?description,
            'destination_cidr_block': destinationCidrBlock,
            'region': ?region,
-           'target_vpc_subnet_id': ?targetVpcSubnetId,
+           'target_vpc_subnet_id': ?targetVpcSubnetId?.encodeAs('id'),
          },
        );
 

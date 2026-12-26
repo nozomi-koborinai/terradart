@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../verifiedaccess/aws_verifiedaccess_instance.dart'
+    show AwsVerifiedaccessInstance;
+import '../verifiedaccess/aws_verifiedaccess_trust_provider.dart'
+    show AwsVerifiedaccessTrustProvider;
+
 /// Sensitive field paths for `aws_verifiedaccess_instance_trust_provider_attachment`.
 const Set<String> _awsVerifiedaccessInstanceTrustProviderAttachmentSensitive =
     <String>{};
@@ -11,8 +16,9 @@ final class AwsVerifiedaccessInstanceTrustProviderAttachment extends Resource {
   AwsVerifiedaccessInstanceTrustProviderAttachment(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> verifiedaccessInstanceId,
-    required TfArg<String> verifiedaccessTrustProviderId,
+    required RefTo<AwsVerifiedaccessInstance> verifiedaccessInstanceId,
+    required RefTo<AwsVerifiedaccessTrustProvider>
+    verifiedaccessTrustProviderId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,8 +27,11 @@ final class AwsVerifiedaccessInstanceTrustProviderAttachment extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'verifiedaccess_instance_id': verifiedaccessInstanceId,
-           'verifiedaccess_trust_provider_id': verifiedaccessTrustProviderId,
+           'verifiedaccess_instance_id': verifiedaccessInstanceId.encodeAs(
+             'id',
+           ),
+           'verifiedaccess_trust_provider_id': verifiedaccessTrustProviderId
+               .encodeAs('id'),
          },
        );
 

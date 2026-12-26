@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../fsx/aws_fsx_ontap_storage_virtual_machine.dart'
+    show AwsFsxOntapStorageVirtualMachine;
+
 /// Sensitive field paths for `aws_datasync_location_fsx_ontap_file_system`.
 const Set<String> _awsDatasyncLocationFsxOntapFileSystemSensitive = <String>{
   'protocol.smb.password',
@@ -188,8 +192,8 @@ final class AwsDatasyncLocationFsxOntapFileSystem extends Resource {
   AwsDatasyncLocationFsxOntapFileSystem(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<List<String>> securityGroupArns,
-    required TfArg<String> storageVirtualMachineArn,
+    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns,
+    required RefTo<AwsFsxOntapStorageVirtualMachine> storageVirtualMachineArn,
     TfArg<String>? subdirectory,
     TfArg<Map<String, String>>? tags,
     required DatasyncLocationFsxOntapFileSystemProtocol protocol,
@@ -201,8 +205,10 @@ final class AwsDatasyncLocationFsxOntapFileSystem extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'security_group_arns': securityGroupArns,
-           'storage_virtual_machine_arn': storageVirtualMachineArn,
+           'security_group_arns': securityGroupArns.encodeAs('arn'),
+           'storage_virtual_machine_arn': storageVirtualMachineArn.encodeAs(
+             'arn',
+           ),
            'subdirectory': ?subdirectory,
            'tags': ?tags,
            'protocol': TfArg.literal(protocol.encode()),

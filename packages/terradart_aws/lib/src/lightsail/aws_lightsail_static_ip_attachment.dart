@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_instance.dart' show AwsLightsailInstance;
+import '../lightsail/aws_lightsail_static_ip.dart' show AwsLightsailStaticIp;
+
 /// Sensitive field paths for `aws_lightsail_static_ip_attachment`.
 const Set<String> _awsLightsailStaticIpAttachmentSensitive = <String>{};
 
@@ -9,9 +12,9 @@ const Set<String> _awsLightsailStaticIpAttachmentSensitive = <String>{};
 final class AwsLightsailStaticIpAttachment extends Resource {
   AwsLightsailStaticIpAttachment(
     super.localName, {
-    required TfArg<String> instanceName,
+    required RefTo<AwsLightsailInstance> instanceName,
     TfArg<String>? region,
-    required TfArg<String> staticIpName,
+    required RefTo<AwsLightsailStaticIp> staticIpName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +22,9 @@ final class AwsLightsailStaticIpAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_name': instanceName,
+           'instance_name': instanceName.encodeAs('name'),
            'region': ?region,
-           'static_ip_name': staticIpName,
+           'static_ip_name': staticIpName.encodeAs('name'),
          },
        );
 

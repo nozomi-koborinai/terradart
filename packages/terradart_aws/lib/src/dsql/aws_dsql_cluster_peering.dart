@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dsql/aws_dsql_cluster.dart' show AwsDsqlCluster;
+
 /// Sensitive field paths for `aws_dsql_cluster_peering`.
 const Set<String> _awsDsqlClusterPeeringSensitive = <String>{};
 
@@ -9,8 +11,8 @@ const Set<String> _awsDsqlClusterPeeringSensitive = <String>{};
 final class AwsDsqlClusterPeering extends Resource {
   AwsDsqlClusterPeering(
     super.localName, {
-    required TfArg<List<String>> clusters,
-    required TfArg<String> identifier,
+    required TfArg<List<RefTo<AwsDsqlCluster>>> clusters,
+    required RefTo<AwsDsqlCluster> identifier,
     TfArg<String>? region,
     required TfArg<String> witnessRegion,
     super.lifecycle,
@@ -20,8 +22,8 @@ final class AwsDsqlClusterPeering extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'clusters': clusters,
-           'identifier': identifier,
+           'clusters': clusters.encodeAs('arn'),
+           'identifier': identifier.encodeAs('identifier'),
            'region': ?region,
            'witness_region': witnessRegion,
          },

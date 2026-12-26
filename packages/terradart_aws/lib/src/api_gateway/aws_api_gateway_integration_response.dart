@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_integration_response`.
 const Set<String> _awsApiGatewayIntegrationResponseSensitive = <String>{};
 
@@ -15,7 +17,7 @@ final class AwsApiGatewayIntegrationResponse extends Resource {
     required TfArg<String> resourceId,
     TfArg<Map<String, String>>? responseParameters,
     TfArg<Map<String, String>>? responseTemplates,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     TfArg<String>? selectionPattern,
     required TfArg<String> statusCode,
     super.lifecycle,
@@ -31,7 +33,7 @@ final class AwsApiGatewayIntegrationResponse extends Resource {
            'resource_id': resourceId,
            'response_parameters': ?responseParameters,
            'response_templates': ?responseTemplates,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'selection_pattern': ?selectionPattern,
            'status_code': statusCode,
          },

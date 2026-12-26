@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../route53/aws_route53_resolver_rule.dart' show AwsRoute53ResolverRule;
 
 /// Sensitive field paths for `aws_route53_resolver_rule_association`.
 const Set<String> _awsRoute53ResolverRuleAssociationSensitive = <String>{};
@@ -13,7 +14,7 @@ final class AwsRoute53ResolverRuleAssociation extends Resource {
     super.localName, {
     TfArg<String>? name,
     TfArg<String>? region,
-    required TfArg<String> resolverRuleId,
+    required RefTo<AwsRoute53ResolverRule> resolverRuleId,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +25,7 @@ final class AwsRoute53ResolverRuleAssociation extends Resource {
          argMap: {
            'name': ?name,
            'region': ?region,
-           'resolver_rule_id': resolverRuleId,
+           'resolver_rule_id': resolverRuleId.encodeAs('id'),
            'vpc_id': vpcId.encodeAs('id'),
          },
        );

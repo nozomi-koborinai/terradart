@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glacier/aws_glacier_vault.dart' show AwsGlacierVault;
+
 /// Sensitive field paths for `aws_glacier_vault_lock`.
 const Set<String> _awsGlacierVaultLockSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsGlacierVaultLock extends Resource {
     TfArg<bool>? ignoreDeletionError,
     required TfArg<String> policy,
     TfArg<String>? region,
-    required TfArg<String> vaultName,
+    required RefTo<AwsGlacierVault> vaultName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AwsGlacierVaultLock extends Resource {
            'ignore_deletion_error': ?ignoreDeletionError,
            'policy': policy,
            'region': ?region,
-           'vault_name': vaultName,
+           'vault_name': vaultName.encodeAs('name'),
          },
        );
 

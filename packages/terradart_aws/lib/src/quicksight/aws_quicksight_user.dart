@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
+
 /// Sensitive field paths for `aws_quicksight_user`.
 const Set<String> _awsQuicksightUserSensitive = <String>{};
 
@@ -70,7 +73,7 @@ final class AwsQuicksightUser extends Resource {
     required TfArg<String> email,
     TfArg<String>? iamArn,
     required QuicksightUserIdentityType identityType,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     TfArg<String>? region,
     TfArg<String>? sessionName,
     TfArg<String>? userName,
@@ -86,7 +89,7 @@ final class AwsQuicksightUser extends Resource {
            'email': email,
            'iam_arn': ?iamArn,
            'identity_type': identityType,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'region': ?region,
            'session_name': ?sessionName,
            'user_name': ?userName,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../accountaccess/aws_accountaccess_application.dart'
+    show AwsAccountaccessApplication;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_accountaccess_entitlements`.
@@ -87,7 +89,7 @@ final class DataAccountaccessEntitlementsIdentityCenter {
 final class DataAwsAccountaccessEntitlements extends Data {
   DataAwsAccountaccessEntitlements(
     super.localName, {
-    required TfArg<String> applicationArn,
+    required RefTo<AwsAccountaccessApplication> applicationArn,
     TfArg<String>? region,
     List<DataAccountaccessEntitlementsFilter>? filter,
     super.dependsOn,
@@ -96,7 +98,7 @@ final class DataAwsAccountaccessEntitlements extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_arn': applicationArn,
+           'application_arn': applicationArn.encodeAs('arn'),
            'region': ?region,
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datasync/aws_datasync_agent.dart' show AwsDatasyncAgent;
+
 /// Sensitive field paths for `aws_datasync_location_smb`.
 const Set<String> _awsDatasyncLocationSmbSensitive = <String>{'password'};
 
@@ -48,7 +50,7 @@ extension type const DatasyncLocationSmbVersion._(TfArg<String> _)
 final class AwsDatasyncLocationSmb extends Resource {
   AwsDatasyncLocationSmb(
     super.localName, {
-    required TfArg<List<String>> agentArns,
+    required TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns,
     TfArg<String>? domain,
     required Sensitive<String> password,
     TfArg<String>? region,
@@ -64,7 +66,7 @@ final class AwsDatasyncLocationSmb extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_arns': agentArns,
+           'agent_arns': agentArns.encodeAs('arn'),
            'domain': ?domain,
            'password': password,
            'region': ?region,

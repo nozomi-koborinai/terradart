@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_ipset`.
 const Set<String> _awsGuarddutyIpsetSensitive = <String>{};
 
@@ -35,7 +37,7 @@ final class AwsGuarddutyIpset extends Resource {
   AwsGuarddutyIpset(
     super.localName, {
     required TfArg<bool> activate,
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     required GuarddutyIpsetFormat format,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -49,7 +51,7 @@ final class AwsGuarddutyIpset extends Resource {
          terraformType: tfType,
          argMap: {
            'activate': activate,
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'format': format,
            'location': location,
            'name': name,

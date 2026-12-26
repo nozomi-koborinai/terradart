@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codeconnections/aws_codeconnections_host.dart'
+    show AwsCodeconnectionsHost;
+
 /// Sensitive field paths for `aws_codeconnections_connection`.
 const Set<String> _awsCodeconnectionsConnectionSensitive = <String>{};
 
@@ -54,8 +57,9 @@ sealed class CodeconnectionsConnectionHost {
   const CodeconnectionsConnectionHost();
 
   /// Sets `host_arn`.
-  const factory CodeconnectionsConnectionHost.hostArn(TfArg<String> hostArn) =
-      CodeconnectionsConnectionHostArn;
+  const factory CodeconnectionsConnectionHost.hostArn(
+    RefTo<AwsCodeconnectionsHost> hostArn,
+  ) = CodeconnectionsConnectionHostArn;
 
   /// Sets `provider_type`.
   const factory CodeconnectionsConnectionHost.providerType(
@@ -80,7 +84,7 @@ final class CodeconnectionsConnectionHostArn
     extends CodeconnectionsConnectionHost {
   const CodeconnectionsConnectionHostArn(this.hostArn);
 
-  final TfArg<String> hostArn;
+  final RefTo<AwsCodeconnectionsHost> hostArn;
 
   @internal
   @override
@@ -88,11 +92,15 @@ final class CodeconnectionsConnectionHostArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'host_arn': hostArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'host_arn': hostArn.encodeAs('arn').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'host_arn': hostArn};
+  Map<String, TfArg<Object?>> get argMap => {
+    'host_arn': hostArn.encodeAs('arn'),
+  };
 }
 
 /// The [CodeconnectionsConnectionHost.providerType] choice: sets `provider_type`.

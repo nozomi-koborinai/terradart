@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_documentation_part`.
 const Set<String> _awsApiGatewayDocumentationPartSensitive = <String>{};
 
@@ -44,7 +46,7 @@ final class AwsApiGatewayDocumentationPart extends Resource {
     super.localName, {
     required TfArg<String> properties,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     required ApiGatewayDocumentationPartLocation location,
     super.lifecycle,
     super.dependsOn,
@@ -55,7 +57,7 @@ final class AwsApiGatewayDocumentationPart extends Resource {
          argMap: {
            'properties': properties,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'location': TfArg.literal(location.encode()),
          },
        );

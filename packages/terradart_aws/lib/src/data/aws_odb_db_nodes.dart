@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../odb/aws_odb_cloud_vm_cluster.dart' show AwsOdbCloudVmCluster;
+
 /// Sensitive field paths for `aws_odb_db_nodes`.
 const Set<String> _awsOdbDbNodesSensitive = <String>{};
 
@@ -9,14 +11,17 @@ const Set<String> _awsOdbDbNodesSensitive = <String>{};
 final class DataAwsOdbDbNodes extends Data {
   DataAwsOdbDbNodes(
     super.localName, {
-    required TfArg<String> cloudVmClusterId,
+    required RefTo<AwsOdbCloudVmCluster> cloudVmClusterId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cloud_vm_cluster_id': cloudVmClusterId, 'region': ?region},
+         argMap: {
+           'cloud_vm_cluster_id': cloudVmClusterId.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_odb_db_nodes';

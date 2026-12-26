@@ -4,8 +4,13 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../glue/aws_glue_schema.dart' show AwsGlueSchema;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../msk/aws_msk_cluster.dart' show AwsMskCluster;
+import '../msk/aws_msk_topic.dart' show AwsMskTopic;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3tables/aws_s3tables_table_bucket.dart' show AwsS3tablesTableBucket;
 
 /// Sensitive field paths for `aws_msk_channel`.
 const Set<String> _awsMskChannelSensitive = <String>{};
@@ -126,7 +131,7 @@ final class MskChannelIcebergDestination {
 
   final TfArg<num>? dataFreshnessInSeconds;
 
-  final TfArg<String> serviceExecutionRoleArn;
+  final RefTo<AwsIamRole> serviceExecutionRoleArn;
 
   final List<MskChannelCatalog>? catalog;
 
@@ -143,7 +148,9 @@ final class MskChannelIcebergDestination {
     'append_only': appendOnly.toTfJson(),
     'compression_type': ?compressionType?.toTfJson(),
     'data_freshness_in_seconds': ?dataFreshnessInSeconds?.toTfJson(),
-    'service_execution_role_arn': serviceExecutionRoleArn.toTfJson(),
+    'service_execution_role_arn': serviceExecutionRoleArn
+        .encodeAs('arn')
+        .toTfJson(),
     if (catalog != null) 'catalog': [for (final e in catalog!) e.encode()],
     if (deadLetterQueueS3 != null)
       'dead_letter_queue_s3': [for (final e in deadLetterQueueS3!) e.encode()],
@@ -179,12 +186,12 @@ final class MskChannelCatalog {
 
   final TfArg<String>? catalogArn;
 
-  final TfArg<String>? warehouseLocation;
+  final RefTo<AwsS3tablesTableBucket>? warehouseLocation;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_arn': ?catalogArn?.toTfJson(),
-    'warehouse_location': ?warehouseLocation?.toTfJson(),
+    'warehouse_location': ?warehouseLocation?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -399,7 +406,7 @@ final class MskChannelS3Destination {
 
   final TfArg<num>? dataFreshnessInSeconds;
 
-  final TfArg<String> serviceExecutionRoleArn;
+  final RefTo<AwsIamRole> serviceExecutionRoleArn;
 
   final List<MskChannelDeadLetterQueueS3>? deadLetterQueueS3;
 
@@ -408,7 +415,9 @@ final class MskChannelS3Destination {
   @internal
   Map<String, Object?> encode() => {
     'data_freshness_in_seconds': ?dataFreshnessInSeconds?.toTfJson(),
-    'service_execution_role_arn': serviceExecutionRoleArn.toTfJson(),
+    'service_execution_role_arn': serviceExecutionRoleArn
+        .encodeAs('arn')
+        .toTfJson(),
     if (deadLetterQueueS3 != null)
       'dead_letter_queue_s3': [for (final e in deadLetterQueueS3!) e.encode()],
     if (storage != null) 'storage': [for (final e in storage!) e.encode()],
@@ -502,7 +511,7 @@ final class MskChannelTopicConfiguration {
     this.recordSchema,
   });
 
-  final TfArg<String> topicArn;
+  final RefTo<AwsMskTopic> topicArn;
 
   final List<MskChannelRecordConverter>? recordConverter;
 
@@ -510,7 +519,7 @@ final class MskChannelTopicConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'topic_arn': topicArn.toTfJson(),
+    'topic_arn': topicArn.encodeAs('arn').toTfJson(),
     if (recordConverter != null)
       'record_converter': [for (final e in recordConverter!) e.encode()],
     if (recordSchema != null)
@@ -563,10 +572,12 @@ extension type const MskChannelValueConverter._(TfArg<String> _)
 final class MskChannelRecordSchema {
   const MskChannelRecordSchema({required this.gsrArn});
 
-  final TfArg<String> gsrArn;
+  final RefTo<AwsGlueSchema> gsrArn;
 
   @internal
-  Map<String, Object?> encode() => {'gsr_arn': gsrArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'gsr_arn': gsrArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_msk_channel`.
@@ -574,7 +585,7 @@ final class AwsMskChannel extends Resource {
   AwsMskChannel(
     super.localName, {
     required TfArg<String> channelName,
-    required TfArg<String> clusterArn,
+    required RefTo<AwsMskCluster> clusterArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<MskChannelEncryptionConfiguration>? encryptionConfiguration,
@@ -589,7 +600,7 @@ final class AwsMskChannel extends Resource {
          terraformType: tfType,
          argMap: {
            'channel_name': channelName,
-           'cluster_arn': clusterArn,
+           'cluster_arn': clusterArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            if (encryptionConfiguration != null)

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+import '../redshiftserverless/aws_redshiftserverless_workgroup.dart'
+    show AwsRedshiftserverlessWorkgroup;
+
 /// Sensitive field paths for `aws_redshift_namespace_registration`.
 const Set<String> _awsRedshiftNamespaceRegistrationSensitive = <String>{};
 
@@ -11,10 +15,10 @@ final class AwsRedshiftNamespaceRegistration extends Resource {
     super.localName, {
     required TfArg<String> consumerIdentifier,
     required TfArg<String> namespaceType,
-    TfArg<String>? provisionedClusterIdentifier,
+    RefTo<AwsRedshiftCluster>? provisionedClusterIdentifier,
     TfArg<String>? region,
     TfArg<String>? serverlessNamespaceIdentifier,
-    TfArg<String>? serverlessWorkgroupIdentifier,
+    RefTo<AwsRedshiftserverlessWorkgroup>? serverlessWorkgroupIdentifier,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,10 +28,12 @@ final class AwsRedshiftNamespaceRegistration extends Resource {
          argMap: {
            'consumer_identifier': consumerIdentifier,
            'namespace_type': namespaceType,
-           'provisioned_cluster_identifier': ?provisionedClusterIdentifier,
+           'provisioned_cluster_identifier': ?provisionedClusterIdentifier
+               ?.encodeAs('cluster_identifier'),
            'region': ?region,
            'serverless_namespace_identifier': ?serverlessNamespaceIdentifier,
-           'serverless_workgroup_identifier': ?serverlessWorkgroupIdentifier,
+           'serverless_workgroup_identifier': ?serverlessWorkgroupIdentifier
+               ?.encodeAs('workgroup_name'),
          },
        );
 

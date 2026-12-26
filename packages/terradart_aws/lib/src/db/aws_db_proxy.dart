@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_db_proxy`.
 const Set<String> _awsDbProxySensitive = <String>{};
@@ -98,7 +101,7 @@ final class DbProxyAuth {
 
   final DbProxyIamAuth? iamAuth;
 
-  final TfArg<String>? secretArn;
+  final RefTo<AwsSecretsmanagerSecret>? secretArn;
 
   final TfArg<String>? username;
 
@@ -108,7 +111,7 @@ final class DbProxyAuth {
     'client_password_auth_type': ?clientPasswordAuthType?.toTfJson(),
     'description': ?description?.toTfJson(),
     'iam_auth': ?iamAuth?.toTfJson(),
-    'secret_arn': ?secretArn?.toTfJson(),
+    'secret_arn': ?secretArn?.encodeAs('arn').toTfJson(),
     'username': ?username?.toTfJson(),
   };
 }
@@ -191,7 +194,7 @@ final class AwsDbProxy extends Resource {
     TfArg<Map<String, String>>? tags,
     DbProxyTargetConnectionNetworkType? targetConnectionNetworkType,
     TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    required TfArg<List<String>> vpcSubnetIds,
+    required TfArg<List<RefTo<AwsSubnet>>> vpcSubnetIds,
     List<DbProxyAuth>? auth,
     super.lifecycle,
     super.dependsOn,
@@ -212,7 +215,7 @@ final class AwsDbProxy extends Resource {
            'tags': ?tags,
            'target_connection_network_type': ?targetConnectionNetworkType,
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
-           'vpc_subnet_ids': vpcSubnetIds,
+           'vpc_subnet_ids': vpcSubnetIds.encodeAs('id'),
            if (auth != null)
              'auth': TfArg.literal([for (final e in auth) e.encode()]),
          },

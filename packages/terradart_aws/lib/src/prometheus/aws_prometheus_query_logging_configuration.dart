@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
 
 /// Sensitive field paths for `aws_prometheus_query_logging_configuration`.
 const Set<String> _awsPrometheusQueryLoggingConfigurationSensitive = <String>{};
@@ -64,7 +66,7 @@ final class AwsPrometheusQueryLoggingConfiguration extends Resource {
   AwsPrometheusQueryLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsPrometheusWorkspace> workspaceId,
     List<PrometheusQueryLoggingConfigurationDestination>? destination,
     super.lifecycle,
     super.dependsOn,
@@ -74,7 +76,7 @@ final class AwsPrometheusQueryLoggingConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (destination != null)
              'destination': TfArg.literal([
                for (final e in destination) e.encode(),

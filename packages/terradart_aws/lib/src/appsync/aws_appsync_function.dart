@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_function`.
 const Set<String> _awsAppsyncFunctionSensitive = <String>{};
 
@@ -146,7 +148,7 @@ final class AppsyncFunctionLambdaConflictHandlerConfig {
 final class AwsAppsyncFunction extends Resource {
   AwsAppsyncFunction(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsAppsyncGraphqlApi> apiId,
     TfArg<String>? code,
     required TfArg<String> dataSource,
     TfArg<String>? description,
@@ -165,7 +167,7 @@ final class AwsAppsyncFunction extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'code': ?code,
            'data_source': dataSource,
            'description': ?description,

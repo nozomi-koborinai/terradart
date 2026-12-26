@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_hub.dart' show AwsSagemakerHub;
+import '../sagemaker/aws_sagemaker_hub_content_reference.dart'
+    show AwsSagemakerHubContentReference;
+
 /// Sensitive field paths for `aws_sagemaker_hub_content`.
 const Set<String> _awsSagemakerHubContentSensitive = <String>{};
 
@@ -9,10 +13,10 @@ const Set<String> _awsSagemakerHubContentSensitive = <String>{};
 final class DataAwsSagemakerHubContent extends Data {
   DataAwsSagemakerHubContent(
     super.localName, {
-    required TfArg<String> hubContentName,
+    required RefTo<AwsSagemakerHubContentReference> hubContentName,
     required TfArg<String> hubContentType,
     TfArg<String>? hubContentVersion,
-    required TfArg<String> hubName,
+    required RefTo<AwsSagemakerHub> hubName,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -20,10 +24,10 @@ final class DataAwsSagemakerHubContent extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hub_content_name': hubContentName,
+           'hub_content_name': hubContentName.encodeAs('hub_content_name'),
            'hub_content_type': hubContentType,
            'hub_content_version': ?hubContentVersion,
-           'hub_name': hubName,
+           'hub_name': hubName.encodeAs('hub_name'),
            'region': ?region,
          },
        );

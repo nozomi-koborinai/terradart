@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../macie2/aws_macie2_custom_data_identifier.dart'
+    show AwsMacie2CustomDataIdentifier;
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+
 /// Sensitive field paths for `aws_macie2_classification_job`.
 const Set<String> _awsMacie2ClassificationJobSensitive = <String>{};
 
@@ -371,12 +375,12 @@ final class Macie2ClassificationJobBucketDefinitions {
 
   final TfArg<String> accountId;
 
-  final TfArg<List<String>> buckets;
+  final TfArg<List<RefTo<AwsS3Bucket>>> buckets;
 
   @internal
   Map<String, Object?> encode() => {
     'account_id': accountId.toTfJson(),
-    'buckets': buckets.toTfJson(),
+    'buckets': buckets.encodeAs('bucket').toTfJson(),
   };
 }
 
@@ -731,7 +735,7 @@ final class Macie2ClassificationJobScheduleFrequencyWeeklySchedule
 final class AwsMacie2ClassificationJob extends Resource {
   AwsMacie2ClassificationJob(
     super.localName, {
-    TfArg<List<String>>? customDataIdentifierIds,
+    TfArg<List<RefTo<AwsMacie2CustomDataIdentifier>>>? customDataIdentifierIds,
     TfArg<String>? description,
     TfArg<bool>? initialRun,
     Macie2ClassificationJobStatus? jobStatus,
@@ -749,7 +753,9 @@ final class AwsMacie2ClassificationJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'custom_data_identifier_ids': ?customDataIdentifierIds,
+           'custom_data_identifier_ids': ?customDataIdentifierIds?.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'initial_run': ?initialRun,
            'job_status': ?jobStatus,

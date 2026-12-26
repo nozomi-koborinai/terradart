@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 
 /// Sensitive field paths for `aws_vpc_endpoint_subnet_association`.
 const Set<String> _awsVpcEndpointSubnetAssociationSensitive = <String>{};
@@ -13,7 +14,7 @@ final class AwsVpcEndpointSubnetAssociation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsSubnet> subnetId,
-    required TfArg<String> vpcEndpointId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +24,7 @@ final class AwsVpcEndpointSubnetAssociation extends Resource {
          argMap: {
            'region': ?region,
            'subnet_id': subnetId.encodeAs('id'),
-           'vpc_endpoint_id': vpcEndpointId,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
          },
        );
 

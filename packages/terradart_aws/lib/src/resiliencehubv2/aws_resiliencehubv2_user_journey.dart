@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resiliencehubv2/aws_resiliencehubv2_policy.dart'
+    show AwsResiliencehubv2Policy;
+import '../resiliencehubv2/aws_resiliencehubv2_system.dart'
+    show AwsResiliencehubv2System;
+
 /// Sensitive field paths for `aws_resiliencehubv2_user_journey`.
 const Set<String> _awsResiliencehubv2UserJourneySensitive = <String>{};
 
@@ -11,9 +16,9 @@ final class AwsResiliencehubv2UserJourney extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    TfArg<String>? policyArn,
+    RefTo<AwsResiliencehubv2Policy>? policyArn,
     TfArg<String>? region,
-    required TfArg<String> systemArn,
+    required RefTo<AwsResiliencehubv2System> systemArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,9 +28,9 @@ final class AwsResiliencehubv2UserJourney extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'policy_arn': ?policyArn,
+           'policy_arn': ?policyArn?.encodeAs('arn'),
            'region': ?region,
-           'system_arn': systemArn,
+           'system_arn': systemArn.encodeAs('arn'),
          },
        );
 

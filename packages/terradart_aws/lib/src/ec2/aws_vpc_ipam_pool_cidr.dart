@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
+
 /// Sensitive field paths for `aws_vpc_ipam_pool_cidr`.
 const Set<String> _awsVpcIpamPoolCidrSensitive = <String>{};
 
@@ -95,7 +97,7 @@ final class AwsVpcIpamPoolCidr extends Resource {
   AwsVpcIpamPoolCidr(
     super.localName, {
     VpcIpamPoolCidrRange? range,
-    required TfArg<String> ipamPoolId,
+    required RefTo<AwsVpcIpamPool> ipamPoolId,
     TfArg<String>? region,
     VpcIpamPoolCidrAuthorizationContext? cidrAuthorizationContext,
     super.lifecycle,
@@ -106,7 +108,7 @@ final class AwsVpcIpamPoolCidr extends Resource {
          terraformType: tfType,
          argMap: {
            ...?range?.argMap,
-           'ipam_pool_id': ipamPoolId,
+           'ipam_pool_id': ipamPoolId.encodeAs('id'),
            'region': ?region,
            if (cidrAuthorizationContext != null)
              'cidr_authorization_context': TfArg.literal(

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_workspacesweb_user_settings`.
 const Set<String> _awsWorkspaceswebUserSettingsSensitive = <String>{};
 
@@ -378,7 +380,7 @@ final class AwsWorkspaceswebUserSettings extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
     required WorkspaceswebUserSettingsCopyAllowed copyAllowed,
-    TfArg<String>? customerManagedKey,
+    RefTo<AwsKmsKey>? customerManagedKey,
     WorkspaceswebUserSettingsDeepLinkAllowed? deepLinkAllowed,
     TfArg<num>? disconnectTimeoutInMinutes,
     required WorkspaceswebUserSettingsDownloadAllowed downloadAllowed,
@@ -400,7 +402,7 @@ final class AwsWorkspaceswebUserSettings extends Resource {
          argMap: {
            'additional_encryption_context': ?additionalEncryptionContext,
            'copy_allowed': copyAllowed,
-           'customer_managed_key': ?customerManagedKey,
+           'customer_managed_key': ?customerManagedKey?.encodeAs('arn'),
            'deep_link_allowed': ?deepLinkAllowed,
            'disconnect_timeout_in_minutes': ?disconnectTimeoutInMinutes,
            'download_allowed': downloadAllowed,

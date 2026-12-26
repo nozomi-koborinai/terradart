@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent.dart' show AwsBedrockagentAgent;
+import '../bedrockagent/aws_bedrockagent_agent_alias.dart'
+    show AwsBedrockagentAgentAlias;
+
 /// Sensitive field paths for `aws_bedrockagent_agent_collaborator`.
 const Set<String> _awsBedrockagentAgentCollaboratorSensitive = <String>{};
 
@@ -39,17 +43,19 @@ extension type const BedrockagentAgentCollaboratorRelayConversationHistory._(
 final class BedrockagentAgentCollaboratorAgentDescriptor {
   const BedrockagentAgentCollaboratorAgentDescriptor({required this.aliasArn});
 
-  final TfArg<String> aliasArn;
+  final RefTo<AwsBedrockagentAgentAlias> aliasArn;
 
   @internal
-  Map<String, Object?> encode() => {'alias_arn': aliasArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'alias_arn': aliasArn.encodeAs('agent_alias_arn').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_bedrockagent_agent_collaborator`.
 final class AwsBedrockagentAgentCollaborator extends Resource {
   AwsBedrockagentAgentCollaborator(
     super.localName, {
-    required TfArg<String> agentId,
+    required RefTo<AwsBedrockagentAgent> agentId,
     TfArg<String>? agentVersion,
     required TfArg<String> collaborationInstruction,
     required TfArg<String> collaboratorName,
@@ -65,7 +71,7 @@ final class AwsBedrockagentAgentCollaborator extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_id': agentId,
+           'agent_id': agentId.encodeAs('agent_id'),
            'agent_version': ?agentVersion,
            'collaboration_instruction': collaborationInstruction,
            'collaborator_name': collaboratorName,

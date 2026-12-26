@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_gamelift_game_session_queue`.
 const Set<String> _awsGameliftGameSessionQueueSensitive = <String>{};
 
@@ -34,7 +36,7 @@ final class AwsGameliftGameSessionQueue extends Resource {
     TfArg<String>? customEventData,
     TfArg<List<String>>? destinations,
     required TfArg<String> name,
-    TfArg<String>? notificationTarget,
+    RefTo<AwsSnsTopic>? notificationTarget,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? timeoutInSeconds,
@@ -49,7 +51,7 @@ final class AwsGameliftGameSessionQueue extends Resource {
            'custom_event_data': ?customEventData,
            'destinations': ?destinations,
            'name': name,
-           'notification_target': ?notificationTarget,
+           'notification_target': ?notificationTarget?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'timeout_in_seconds': ?timeoutInSeconds,

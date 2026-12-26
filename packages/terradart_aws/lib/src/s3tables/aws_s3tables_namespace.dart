@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3tables/aws_s3tables_table_bucket.dart' show AwsS3tablesTableBucket;
+
 /// Sensitive field paths for `aws_s3tables_namespace`.
 const Set<String> _awsS3tablesNamespaceSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsS3tablesNamespace extends Resource {
     super.localName, {
     required TfArg<String> namespace,
     TfArg<String>? region,
-    required TfArg<String> tableBucketArn,
+    required RefTo<AwsS3tablesTableBucket> tableBucketArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsS3tablesNamespace extends Resource {
          argMap: {
            'namespace': namespace,
            'region': ?region,
-           'table_bucket_arn': tableBucketArn,
+           'table_bucket_arn': tableBucketArn.encodeAs('arn'),
          },
        );
 

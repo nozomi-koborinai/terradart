@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../detective/aws_detective_graph.dart' show AwsDetectiveGraph;
+
 /// Sensitive field paths for `aws_detective_invitation_accepter`.
 const Set<String> _awsDetectiveInvitationAccepterSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsDetectiveInvitationAccepterSensitive = <String>{};
 final class AwsDetectiveInvitationAccepter extends Resource {
   AwsDetectiveInvitationAccepter(
     super.localName, {
-    required TfArg<String> graphArn,
+    required RefTo<AwsDetectiveGraph> graphArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +19,10 @@ final class AwsDetectiveInvitationAccepter extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'graph_arn': graphArn, 'region': ?region},
+         argMap: {
+           'graph_arn': graphArn.encodeAs('graph_arn'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_detective_invitation_accepter';

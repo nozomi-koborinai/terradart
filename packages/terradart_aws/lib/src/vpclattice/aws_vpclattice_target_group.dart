@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc.dart' show AwsVpc;
+
 /// Sensitive field paths for `aws_vpclattice_target_group`.
 const Set<String> _awsVpclatticeTargetGroupSensitive = <String>{};
 
@@ -53,7 +55,7 @@ final class VpclatticeTargetGroupConfig {
 
   final VpclatticeTargetGroupProtocolVersion? protocolVersion;
 
-  final TfArg<String>? vpcIdentifier;
+  final RefTo<AwsVpc>? vpcIdentifier;
 
   final VpclatticeTargetGroupHealthCheck? healthCheck;
 
@@ -64,7 +66,7 @@ final class VpclatticeTargetGroupConfig {
     'port': ?port?.toTfJson(),
     'protocol': ?protocol?.toTfJson(),
     'protocol_version': ?protocolVersion?.toTfJson(),
-    'vpc_identifier': ?vpcIdentifier?.toTfJson(),
+    'vpc_identifier': ?vpcIdentifier?.encodeAs('id').toTfJson(),
     'health_check': ?healthCheck?.encode(),
   };
 }

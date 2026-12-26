@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_request_validator`.
 const Set<String> _awsApiGatewayRequestValidatorSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsApiGatewayRequestValidator extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     TfArg<bool>? validateRequestBody,
     TfArg<bool>? validateRequestParameters,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class AwsApiGatewayRequestValidator extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'validate_request_body': ?validateRequestBody,
            'validate_request_parameters': ?validateRequestParameters,
          },

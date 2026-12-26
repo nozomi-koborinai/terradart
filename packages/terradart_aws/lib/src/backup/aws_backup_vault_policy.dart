@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_vault.dart' show AwsBackupVault;
+
 /// Sensitive field paths for `aws_backup_vault_policy`.
 const Set<String> _awsBackupVaultPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsBackupVaultPolicySensitive = <String>{};
 final class AwsBackupVaultPolicy extends Resource {
   AwsBackupVaultPolicy(
     super.localName, {
-    required TfArg<String> backupVaultName,
+    required RefTo<AwsBackupVault> backupVaultName,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsBackupVaultPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_vault_name': backupVaultName,
+           'backup_vault_name': backupVaultName.encodeAs('name'),
            'policy': policy,
            'region': ?region,
          },

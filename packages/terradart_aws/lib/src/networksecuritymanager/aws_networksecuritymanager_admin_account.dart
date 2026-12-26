@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../organizations/aws_organizations_organizational_unit.dart'
+    show AwsOrganizationsOrganizationalUnit;
+
 /// Sensitive field paths for `aws_networksecuritymanager_admin_account`.
 const Set<String> _awsNetworksecuritymanagerAdminAccountSensitive = <String>{};
 
@@ -199,12 +202,13 @@ final class NetworksecuritymanagerAdminAccountIncludeOnly {
 
   final TfArg<List<String>>? accounts;
 
-  final TfArg<List<String>>? organizationalUnits;
+  final TfArg<List<RefTo<AwsOrganizationsOrganizationalUnit>>>?
+  organizationalUnits;
 
   @internal
   Map<String, Object?> encode() => {
     'accounts': ?accounts?.toTfJson(),
-    'organizational_units': ?organizationalUnits?.toTfJson(),
+    'organizational_units': ?organizationalUnits?.encodeAs('id').toTfJson(),
   };
 }
 

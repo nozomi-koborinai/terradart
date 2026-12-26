@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_rest_api_put`.
 const Set<String> _awsApiGatewayRestApiPutSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsApiGatewayRestApiPut extends Resource {
     TfArg<bool>? failOnWarnings,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     TfArg<Map<String, String>>? triggers,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +28,7 @@ final class AwsApiGatewayRestApiPut extends Resource {
            'fail_on_warnings': ?failOnWarnings,
            'parameters': ?parameters,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'triggers': ?triggers,
          },
        );

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
+
 /// Sensitive field paths for `aws_lb_trust_store`.
 const Set<String> _awsLbTrustStoreSensitive = <String>{};
 
@@ -77,8 +80,8 @@ final class LbTrustStoreNamePrefix extends LbTrustStoreName {
 final class AwsLbTrustStore extends Resource {
   AwsLbTrustStore(
     super.localName, {
-    required TfArg<String> caCertificatesBundleS3Bucket,
-    required TfArg<String> caCertificatesBundleS3Key,
+    required RefTo<AwsS3Bucket> caCertificatesBundleS3Bucket,
+    required RefTo<AwsS3Object> caCertificatesBundleS3Key,
     TfArg<String>? caCertificatesBundleS3ObjectVersion,
     LbTrustStoreName? name,
     TfArg<String>? region,
@@ -90,8 +93,11 @@ final class AwsLbTrustStore extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ca_certificates_bundle_s3_bucket': caCertificatesBundleS3Bucket,
-           'ca_certificates_bundle_s3_key': caCertificatesBundleS3Key,
+           'ca_certificates_bundle_s3_bucket': caCertificatesBundleS3Bucket
+               .encodeAs('bucket'),
+           'ca_certificates_bundle_s3_key': caCertificatesBundleS3Key.encodeAs(
+             'key',
+           ),
            'ca_certificates_bundle_s3_object_version':
                ?caCertificatesBundleS3ObjectVersion,
            ...?name?.argMap,

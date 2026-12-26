@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+
 /// Sensitive field paths for `aws_chimesdkvoice_global_settings`.
 const Set<String> _awsChimesdkvoiceGlobalSettingsSensitive = <String>{};
 
@@ -12,10 +14,12 @@ const Set<String> _awsChimesdkvoiceGlobalSettingsSensitive = <String>{};
 final class ChimesdkvoiceGlobalSettingsVoiceConnector {
   const ChimesdkvoiceGlobalSettingsVoiceConnector({this.cdrBucket});
 
-  final TfArg<String>? cdrBucket;
+  final RefTo<AwsS3Bucket>? cdrBucket;
 
   @internal
-  Map<String, Object?> encode() => {'cdr_bucket': ?cdrBucket?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'cdr_bucket': ?cdrBucket?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_chimesdkvoice_global_settings`.

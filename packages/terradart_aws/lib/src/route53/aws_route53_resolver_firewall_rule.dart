@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_resolver_firewall_domain_list.dart'
+    show AwsRoute53ResolverFirewallDomainList;
+import '../route53/aws_route53_resolver_firewall_rule_group.dart'
+    show AwsRoute53ResolverFirewallRuleGroup;
+
 /// Sensitive field paths for `aws_route53_resolver_firewall_rule`.
 const Set<String> _awsRoute53ResolverFirewallRuleSensitive = <String>{};
 
@@ -176,10 +181,10 @@ final class AwsRoute53ResolverFirewallRule extends Resource {
     Route53ResolverFirewallRuleBlockResponse? blockResponse,
     Route53ResolverFirewallRuleConfidenceThreshold? confidenceThreshold,
     Route53ResolverFirewallRuleDnsThreatProtection? dnsThreatProtection,
-    TfArg<String>? firewallDomainListId,
+    RefTo<AwsRoute53ResolverFirewallDomainList>? firewallDomainListId,
     Route53ResolverFirewallRuleFirewallDomainRedirectionAction?
     firewallDomainRedirectionAction,
-    required TfArg<String> firewallRuleGroupId,
+    required RefTo<AwsRoute53ResolverFirewallRuleGroup> firewallRuleGroupId,
     required TfArg<String> name,
     required TfArg<num> priority,
     TfArg<String>? qType,
@@ -198,10 +203,10 @@ final class AwsRoute53ResolverFirewallRule extends Resource {
            'block_response': ?blockResponse,
            'confidence_threshold': ?confidenceThreshold,
            'dns_threat_protection': ?dnsThreatProtection,
-           'firewall_domain_list_id': ?firewallDomainListId,
+           'firewall_domain_list_id': ?firewallDomainListId?.encodeAs('id'),
            'firewall_domain_redirection_action':
                ?firewallDomainRedirectionAction,
-           'firewall_rule_group_id': firewallRuleGroupId,
+           'firewall_rule_group_id': firewallRuleGroupId.encodeAs('id'),
            'name': name,
            'priority': priority,
            'q_type': ?qType,

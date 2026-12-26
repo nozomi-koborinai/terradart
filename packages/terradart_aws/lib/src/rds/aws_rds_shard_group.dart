@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+
 /// Sensitive field paths for `aws_rds_shard_group`.
 const Set<String> _awsRdsShardGroupSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsRdsShardGroup extends Resource {
   AwsRdsShardGroup(
     super.localName, {
     TfArg<num>? computeRedundancy,
-    required TfArg<String> dbClusterIdentifier,
+    required RefTo<AwsRdsCluster> dbClusterIdentifier,
     required TfArg<String> dbShardGroupIdentifier,
     required TfArg<num> maxAcu,
     TfArg<num>? minAcu,
@@ -25,7 +27,7 @@ final class AwsRdsShardGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'compute_redundancy': ?computeRedundancy,
-           'db_cluster_identifier': dbClusterIdentifier,
+           'db_cluster_identifier': dbClusterIdentifier.encodeAs('id'),
            'db_shard_group_identifier': dbShardGroupIdentifier,
            'max_acu': maxAcu,
            'min_acu': ?minAcu,

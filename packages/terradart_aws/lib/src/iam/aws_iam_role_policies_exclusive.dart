@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../iam/aws_iam_role_policy.dart' show AwsIamRolePolicy;
 
 /// Sensitive field paths for `aws_iam_role_policies_exclusive`.
 const Set<String> _awsIamRolePoliciesExclusiveSensitive = <String>{};
@@ -11,7 +12,7 @@ const Set<String> _awsIamRolePoliciesExclusiveSensitive = <String>{};
 final class AwsIamRolePoliciesExclusive extends Resource {
   AwsIamRolePoliciesExclusive(
     super.localName, {
-    required TfArg<List<String>> policyNames,
+    required TfArg<List<RefTo<AwsIamRolePolicy>>> policyNames,
     required RefTo<AwsIamRole> roleName,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +21,7 @@ final class AwsIamRolePoliciesExclusive extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'policy_names': policyNames,
+           'policy_names': policyNames.encodeAs('name'),
            'role_name': roleName.encodeAs('name'),
          },
        );

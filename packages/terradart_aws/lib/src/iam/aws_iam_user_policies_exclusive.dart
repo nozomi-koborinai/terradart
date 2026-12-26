@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_user_policy.dart' show AwsIamUserPolicy;
+
 /// Sensitive field paths for `aws_iam_user_policies_exclusive`.
 const Set<String> _awsIamUserPoliciesExclusiveSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsIamUserPoliciesExclusiveSensitive = <String>{};
 final class AwsIamUserPoliciesExclusive extends Resource {
   AwsIamUserPoliciesExclusive(
     super.localName, {
-    required TfArg<List<String>> policyNames,
+    required TfArg<List<RefTo<AwsIamUserPolicy>>> policyNames,
     required TfArg<String> userName,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +19,10 @@ final class AwsIamUserPoliciesExclusive extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'policy_names': policyNames, 'user_name': userName},
+         argMap: {
+           'policy_names': policyNames.encodeAs('name'),
+           'user_name': userName,
+         },
        );
 
   static const String tfType = 'aws_iam_user_policies_exclusive';

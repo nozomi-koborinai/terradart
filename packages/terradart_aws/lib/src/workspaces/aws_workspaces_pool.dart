@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_workspaces_pool`.
 const Set<String> _awsWorkspacesPoolSensitive = <String>{};
 
@@ -46,7 +49,7 @@ final class AwsWorkspacesPool extends Resource {
     TfArg<List<Map<String, Object?>>>? applicationSettings,
     required TfArg<String> bundleId,
     required TfArg<String> description,
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     required TfArg<String> poolName,
     TfArg<String>? region,
     required WorkspacesPoolRunningMode runningMode,
@@ -63,7 +66,7 @@ final class AwsWorkspacesPool extends Resource {
            'application_settings': ?applicationSettings,
            'bundle_id': bundleId,
            'description': description,
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'pool_name': poolName,
            'region': ?region,
            'running_mode': runningMode,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+import '../opensearch/aws_opensearch_package.dart' show AwsOpensearchPackage;
+
 /// Sensitive field paths for `aws_opensearch_package_association`.
 const Set<String> _awsOpensearchPackageAssociationSensitive = <String>{};
 
@@ -9,8 +12,8 @@ const Set<String> _awsOpensearchPackageAssociationSensitive = <String>{};
 final class AwsOpensearchPackageAssociation extends Resource {
   AwsOpensearchPackageAssociation(
     super.localName, {
-    required TfArg<String> domainName,
-    required TfArg<String> packageId,
+    required RefTo<AwsOpensearchDomain> domainName,
+    required RefTo<AwsOpensearchPackage> packageId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -19,8 +22,8 @@ final class AwsOpensearchPackageAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_name': domainName,
-           'package_id': packageId,
+           'domain_name': domainName.encodeAs('domain_name'),
+           'package_id': packageId.encodeAs('id'),
            'region': ?region,
          },
        );

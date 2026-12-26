@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../wafv2/aws_wafv2_ip_set.dart' show AwsWafv2IpSet;
+import '../wafv2/aws_wafv2_regex_pattern_set.dart' show AwsWafv2RegexPatternSet;
+import '../wafv2/aws_wafv2_rule_group.dart' show AwsWafv2RuleGroup;
+import '../wafv2/aws_wafv2_web_acl.dart' show AwsWafv2WebAcl;
+
 /// Sensitive field paths for `aws_wafv2_web_acl_rule`.
 const Set<String> _awsWafv2WebAclRuleSensitive = <String>{};
 
@@ -909,13 +914,13 @@ final class Wafv2WebAclRuleIpSetReferenceStatement {
     this.ipSetForwardedIpConfig,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsWafv2IpSet> arn;
 
   final List<Wafv2WebAclRuleIpSetForwardedIpConfig>? ipSetForwardedIpConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     if (ipSetForwardedIpConfig != null)
       'ip_set_forwarded_ip_config': [
         for (final e in ipSetForwardedIpConfig!) e.encode(),
@@ -1216,7 +1221,7 @@ final class Wafv2WebAclRuleRegexPatternSetReferenceStatement {
     this.textTransformation,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsWafv2RegexPatternSet> arn;
 
   final List<Wafv2WebAclRuleFieldToMatch>? fieldToMatch;
 
@@ -1224,7 +1229,7 @@ final class Wafv2WebAclRuleRegexPatternSetReferenceStatement {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     if (fieldToMatch != null)
       'field_to_match': [for (final e in fieldToMatch!) e.encode()],
     if (textTransformation != null)
@@ -2427,7 +2432,7 @@ final class Wafv2WebAclRuleStatementRuleGroupReferenceStatement {
     this.ruleActionOverride,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsWafv2RuleGroup> arn;
 
   final List<Wafv2WebAclRuleNamed>? excludedRule;
 
@@ -2436,7 +2441,7 @@ final class Wafv2WebAclRuleStatementRuleGroupReferenceStatement {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     if (excludedRule != null)
       'excluded_rule': [for (final e in excludedRule!) e.encode()],
     if (ruleActionOverride != null)
@@ -2475,7 +2480,7 @@ final class AwsWafv2WebAclRule extends Resource {
     required TfArg<String> name,
     required TfArg<num> priority,
     TfArg<String>? region,
-    required TfArg<String> webAclArn,
+    required RefTo<AwsWafv2WebAcl> webAclArn,
     Wafv2WebAclRuleBehavior? behavior,
     List<Wafv2WebAclRuleCaptchaConfig>? captchaConfig,
     List<Wafv2WebAclRuleCaptchaConfig>? challengeConfig,
@@ -2492,7 +2497,7 @@ final class AwsWafv2WebAclRule extends Resource {
            'name': name,
            'priority': priority,
            'region': ?region,
-           'web_acl_arn': webAclArn,
+           'web_acl_arn': webAclArn.encodeAs('arn'),
            ...?behavior?.argMap,
            if (captchaConfig != null)
              'captcha_config': TfArg.literal([

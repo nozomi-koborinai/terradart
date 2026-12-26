@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_knowledge_base.dart'
+    show AwsBedrockagentKnowledgeBase;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
@@ -1713,7 +1715,7 @@ final class AwsBedrockagentDataSource extends Resource {
     super.localName, {
     BedrockagentDataSourceDataDeletionPolicy? dataDeletionPolicy,
     TfArg<String>? description,
-    required TfArg<String> knowledgeBaseId,
+    required RefTo<AwsBedrockagentKnowledgeBase> knowledgeBaseId,
     required TfArg<String> name,
     TfArg<String>? region,
     List<BedrockagentDataSourceConfiguration>? dataSourceConfiguration,
@@ -1730,7 +1732,7 @@ final class AwsBedrockagentDataSource extends Resource {
          argMap: {
            'data_deletion_policy': ?dataDeletionPolicy,
            'description': ?description,
-           'knowledge_base_id': knowledgeBaseId,
+           'knowledge_base_id': knowledgeBaseId.encodeAs('id'),
            'name': name,
            'region': ?region,
            if (dataSourceConfiguration != null)

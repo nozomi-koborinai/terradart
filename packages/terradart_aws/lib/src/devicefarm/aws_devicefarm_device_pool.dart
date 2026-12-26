@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../devicefarm/aws_devicefarm_project.dart' show AwsDevicefarmProject;
+
 /// Sensitive field paths for `aws_devicefarm_device_pool`.
 const Set<String> _awsDevicefarmDevicePoolSensitive = <String>{};
 
@@ -135,7 +137,7 @@ final class AwsDevicefarmDevicePool extends Resource {
     TfArg<String>? description,
     TfArg<num>? maxDevices,
     required TfArg<String> name,
-    required TfArg<String> projectArn,
+    required RefTo<AwsDevicefarmProject> projectArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required List<DevicefarmDevicePoolRule> rule,
@@ -149,7 +151,7 @@ final class AwsDevicefarmDevicePool extends Resource {
            'description': ?description,
            'max_devices': ?maxDevices,
            'name': name,
-           'project_arn': projectArn,
+           'project_arn': projectArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'rule': TfArg.literal([for (final e in rule) e.encode()]),

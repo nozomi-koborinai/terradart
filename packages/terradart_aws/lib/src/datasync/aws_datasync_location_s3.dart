@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datasync/aws_datasync_agent.dart' show AwsDatasyncAgent;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_datasync_location_s3`.
@@ -60,11 +62,11 @@ extension type const DatasyncLocationS3StorageClass._(TfArg<String> _)
 final class DatasyncLocationS3Config {
   const DatasyncLocationS3Config({required this.bucketAccessRoleArn});
 
-  final TfArg<String> bucketAccessRoleArn;
+  final RefTo<AwsIamRole> bucketAccessRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'bucket_access_role_arn': bucketAccessRoleArn.toTfJson(),
+    'bucket_access_role_arn': bucketAccessRoleArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -72,7 +74,7 @@ final class DatasyncLocationS3Config {
 final class AwsDatasyncLocationS3 extends Resource {
   AwsDatasyncLocationS3(
     super.localName, {
-    TfArg<List<String>>? agentArns,
+    TfArg<List<RefTo<AwsDatasyncAgent>>>? agentArns,
     TfArg<String>? region,
     required RefTo<AwsS3Bucket> s3BucketArn,
     DatasyncLocationS3StorageClass? s3StorageClass,
@@ -86,7 +88,7 @@ final class AwsDatasyncLocationS3 extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_arns': ?agentArns,
+           'agent_arns': ?agentArns?.encodeAs('arn'),
            'region': ?region,
            's3_bucket_arn': s3BucketArn.encodeAs('arn'),
            's3_storage_class': ?s3StorageClass,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auditmanager/aws_auditmanager_framework.dart'
+    show AwsAuditmanagerFramework;
+
 /// Sensitive field paths for `aws_auditmanager_framework_share`.
 const Set<String> _awsAuditmanagerFrameworkShareSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AwsAuditmanagerFrameworkShare extends Resource {
     TfArg<String>? comment,
     required TfArg<String> destinationAccount,
     required TfArg<String> destinationRegion,
-    required TfArg<String> frameworkId,
+    required RefTo<AwsAuditmanagerFramework> frameworkId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +27,7 @@ final class AwsAuditmanagerFrameworkShare extends Resource {
            'comment': ?comment,
            'destination_account': destinationAccount,
            'destination_region': destinationRegion,
-           'framework_id': frameworkId,
+           'framework_id': frameworkId.encodeAs('id'),
            'region': ?region,
          },
        );

@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../resiliencehubv2/aws_resiliencehubv2_policy.dart'
+    show AwsResiliencehubv2Policy;
+import '../resiliencehubv2/aws_resiliencehubv2_system.dart'
+    show AwsResiliencehubv2System;
 
 /// Sensitive field paths for `aws_resiliencehubv2_service`.
 const Set<String> _awsResiliencehubv2ServiceSensitive = <String>{};
@@ -42,13 +46,13 @@ final class Resiliencehubv2ServiceAssociatedSystem {
     this.userJourneyIds,
   });
 
-  final TfArg<String> systemArn;
+  final RefTo<AwsResiliencehubv2System> systemArn;
 
   final TfArg<List<String>>? userJourneyIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'system_arn': systemArn.toTfJson(),
+    'system_arn': systemArn.encodeAs('arn').toTfJson(),
     'user_journey_ids': ?userJourneyIds?.toTfJson(),
   };
 }
@@ -102,7 +106,7 @@ final class AwsResiliencehubv2Service extends Resource {
     TfArg<String>? description,
     RefTo<AwsKmsKey>? kmsKeyId,
     required TfArg<String> name,
-    TfArg<String>? policyArn,
+    RefTo<AwsResiliencehubv2Policy>? policyArn,
     TfArg<String>? region,
     required TfArg<List<String>> regions,
     TfArg<Map<String, String>>? tags,
@@ -119,7 +123,7 @@ final class AwsResiliencehubv2Service extends Resource {
            'description': ?description,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'name': name,
-           'policy_arn': ?policyArn,
+           'policy_arn': ?policyArn?.encodeAs('arn'),
            'region': ?region,
            'regions': regions,
            'tags': ?tags,

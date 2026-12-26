@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_workspacesweb_session_logger`.
@@ -263,7 +264,7 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
   AwsWorkspaceswebSessionLogger(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
-    TfArg<String>? customerManagedKey,
+    RefTo<AwsKmsKey>? customerManagedKey,
     TfArg<String>? displayName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -277,7 +278,7 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
          terraformType: tfType,
          argMap: {
            'additional_encryption_context': ?additionalEncryptionContext,
-           'customer_managed_key': ?customerManagedKey,
+           'customer_managed_key': ?customerManagedKey?.encodeAs('arn'),
            'display_name': ?displayName,
            'region': ?region,
            'tags': ?tags,

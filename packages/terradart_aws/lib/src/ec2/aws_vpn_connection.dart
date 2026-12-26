@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../ec2/aws_customer_gateway.dart' show AwsCustomerGateway;
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_vpn_concentrator.dart' show AwsVpnConcentrator;
+import '../ec2/aws_vpn_gateway.dart' show AwsVpnGateway;
 
 /// Sensitive field paths for `aws_vpn_connection`.
 const Set<String> _awsVpnConnectionSensitive = <String>{
@@ -520,7 +524,7 @@ final class VpnConnectionCloudwatchLogOptions {
 
   final TfArg<bool>? bgpLogEnabled;
 
-  final TfArg<String>? bgpLogGroupArn;
+  final RefTo<AwsCloudwatchLogGroup>? bgpLogGroupArn;
 
   final TfArg<String>? bgpLogOutputFormat;
 
@@ -533,7 +537,7 @@ final class VpnConnectionCloudwatchLogOptions {
   @internal
   Map<String, Object?> encode() => {
     'bgp_log_enabled': ?bgpLogEnabled?.toTfJson(),
-    'bgp_log_group_arn': ?bgpLogGroupArn?.toTfJson(),
+    'bgp_log_group_arn': ?bgpLogGroupArn?.encodeAs('arn').toTfJson(),
     'bgp_log_output_format': ?bgpLogOutputFormat?.toTfJson(),
     'log_enabled': ?logEnabled?.toTfJson(),
     'log_group_arn': ?logGroupArn?.encodeAs('arn').toTfJson(),
@@ -559,7 +563,7 @@ final class VpnConnectionTunnel2LogOptions {
 final class AwsVpnConnection extends Resource {
   AwsVpnConnection(
     super.localName, {
-    required TfArg<String> customerGatewayId,
+    required RefTo<AwsCustomerGateway> customerGatewayId,
     TfArg<bool>? enableAcceleration,
     TfArg<String>? localIpv4NetworkCidr,
     TfArg<String>? localIpv6NetworkCidr,
@@ -570,7 +574,7 @@ final class AwsVpnConnection extends Resource {
     TfArg<String>? remoteIpv6NetworkCidr,
     TfArg<bool>? staticRoutesOnly,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? transitGatewayId,
+    RefTo<AwsEc2TransitGateway>? transitGatewayId,
     TfArg<String>? transportTransitGatewayAttachmentId,
     VpnConnectionTunnel1DpdTimeoutAction? tunnel1DpdTimeoutAction,
     TfArg<num>? tunnel1DpdTimeoutSeconds,
@@ -621,8 +625,8 @@ final class AwsVpnConnection extends Resource {
     VpnConnectionTunnelBandwidth? tunnelBandwidth,
     VpnConnectionTunnelInsideIpVersion? tunnelInsideIpVersion,
     required VpnConnectionType type,
-    TfArg<String>? vpnConcentratorId,
-    TfArg<String>? vpnGatewayId,
+    RefTo<AwsVpnConcentrator>? vpnConcentratorId,
+    RefTo<AwsVpnGateway>? vpnGatewayId,
     VpnConnectionTunnel1LogOptions? tunnel1LogOptions,
     VpnConnectionTunnel2LogOptions? tunnel2LogOptions,
     super.lifecycle,
@@ -632,7 +636,7 @@ final class AwsVpnConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer_gateway_id': customerGatewayId,
+           'customer_gateway_id': customerGatewayId.encodeAs('id'),
            'enable_acceleration': ?enableAcceleration,
            'local_ipv4_network_cidr': ?localIpv4NetworkCidr,
            'local_ipv6_network_cidr': ?localIpv6NetworkCidr,
@@ -643,7 +647,7 @@ final class AwsVpnConnection extends Resource {
            'remote_ipv6_network_cidr': ?remoteIpv6NetworkCidr,
            'static_routes_only': ?staticRoutesOnly,
            'tags': ?tags,
-           'transit_gateway_id': ?transitGatewayId,
+           'transit_gateway_id': ?transitGatewayId?.encodeAs('id'),
            'transport_transit_gateway_attachment_id':
                ?transportTransitGatewayAttachmentId,
            'tunnel1_dpd_timeout_action': ?tunnel1DpdTimeoutAction,
@@ -697,8 +701,10 @@ final class AwsVpnConnection extends Resource {
            'tunnel_bandwidth': ?tunnelBandwidth,
            'tunnel_inside_ip_version': ?tunnelInsideIpVersion,
            'type': type,
-           'vpn_concentrator_id': ?vpnConcentratorId,
-           'vpn_gateway_id': ?vpnGatewayId,
+           'vpn_concentrator_id': ?vpnConcentratorId?.encodeAs(
+             'vpn_concentrator_id',
+           ),
+           'vpn_gateway_id': ?vpnGatewayId?.encodeAs('id'),
            if (tunnel1LogOptions != null)
              'tunnel1_log_options': TfArg.literal(tunnel1LogOptions.encode()),
            if (tunnel2LogOptions != null)

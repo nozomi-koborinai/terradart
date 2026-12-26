@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../cloudwatch/aws_cloudwatch_log_stream.dart'
+    show AwsCloudwatchLogStream;
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../iam/aws_iam_saml_provider.dart' show AwsIamSamlProvider;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
 /// Sensitive field paths for `aws_ec2_client_vpn_endpoint`.
@@ -114,22 +121,26 @@ final class Ec2ClientVpnEndpointAuthenticationOptions {
     required this.type,
   });
 
-  final TfArg<String>? activeDirectoryId;
+  final RefTo<AwsDirectoryServiceDirectory>? activeDirectoryId;
 
-  final TfArg<String>? rootCertificateChainArn;
+  final RefTo<AwsAcmCertificate>? rootCertificateChainArn;
 
-  final TfArg<String>? samlProviderArn;
+  final RefTo<AwsIamSamlProvider>? samlProviderArn;
 
-  final TfArg<String>? selfServiceSamlProviderArn;
+  final RefTo<AwsIamSamlProvider>? selfServiceSamlProviderArn;
 
   final Ec2ClientVpnEndpointType type;
 
   @internal
   Map<String, Object?> encode() => {
-    'active_directory_id': ?activeDirectoryId?.toTfJson(),
-    'root_certificate_chain_arn': ?rootCertificateChainArn?.toTfJson(),
-    'saml_provider_arn': ?samlProviderArn?.toTfJson(),
-    'self_service_saml_provider_arn': ?selfServiceSamlProviderArn?.toTfJson(),
+    'active_directory_id': ?activeDirectoryId?.encodeAs('id').toTfJson(),
+    'root_certificate_chain_arn': ?rootCertificateChainArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'saml_provider_arn': ?samlProviderArn?.encodeAs('arn').toTfJson(),
+    'self_service_saml_provider_arn': ?selfServiceSamlProviderArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -221,16 +232,16 @@ final class Ec2ClientVpnEndpointConnectionLogOptions {
     required this.enabled,
   });
 
-  final TfArg<String>? cloudwatchLogGroup;
+  final RefTo<AwsCloudwatchLogGroup>? cloudwatchLogGroup;
 
-  final TfArg<String>? cloudwatchLogStream;
+  final RefTo<AwsCloudwatchLogStream>? cloudwatchLogStream;
 
   final TfArg<bool> enabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'cloudwatch_log_group': ?cloudwatchLogGroup?.toTfJson(),
-    'cloudwatch_log_stream': ?cloudwatchLogStream?.toTfJson(),
+    'cloudwatch_log_group': ?cloudwatchLogGroup?.encodeAs('name').toTfJson(),
+    'cloudwatch_log_stream': ?cloudwatchLogStream?.encodeAs('name').toTfJson(),
     'enabled': enabled.toTfJson(),
   };
 }
@@ -331,7 +342,7 @@ final class AwsEc2ClientVpnEndpoint extends Resource {
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     Ec2ClientVpnEndpointSelfServicePortal? selfServicePortal,
-    required TfArg<String> serverCertificateArn,
+    required RefTo<AwsAcmCertificate> serverCertificateArn,
     TfArg<num>? sessionTimeoutHours,
     TfArg<bool>? splitTunnel,
     TfArg<Map<String, String>>? tags,
@@ -363,7 +374,7 @@ final class AwsEc2ClientVpnEndpoint extends Resource {
            'region': ?region,
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'self_service_portal': ?selfServicePortal,
-           'server_certificate_arn': serverCertificateArn,
+           'server_certificate_arn': serverCertificateArn.encodeAs('arn'),
            'session_timeout_hours': ?sessionTimeoutHours,
            'split_tunnel': ?splitTunnel,
            'tags': ?tags,

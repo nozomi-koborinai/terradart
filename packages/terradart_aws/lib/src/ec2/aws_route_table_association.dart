@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_internet_gateway.dart' show AwsInternetGateway;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
 /// Sensitive field paths for `aws_route_table_association`.
@@ -16,8 +17,9 @@ sealed class RouteTableAssociationTarget {
   const RouteTableAssociationTarget();
 
   /// Sets `gateway_id`.
-  const factory RouteTableAssociationTarget.gatewayId(TfArg<String> gatewayId) =
-      RouteTableAssociationTargetGatewayId;
+  const factory RouteTableAssociationTarget.gatewayId(
+    RefTo<AwsInternetGateway> gatewayId,
+  ) = RouteTableAssociationTargetGatewayId;
 
   /// Sets `subnet_id`.
   const factory RouteTableAssociationTarget.subnetId(
@@ -42,7 +44,7 @@ final class RouteTableAssociationTargetGatewayId
     extends RouteTableAssociationTarget {
   const RouteTableAssociationTargetGatewayId(this.gatewayId);
 
-  final TfArg<String> gatewayId;
+  final RefTo<AwsInternetGateway> gatewayId;
 
   @internal
   @override
@@ -50,11 +52,15 @@ final class RouteTableAssociationTargetGatewayId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'gateway_id': gatewayId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'gateway_id': gatewayId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'gateway_id': gatewayId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'gateway_id': gatewayId.encodeAs('id'),
+  };
 }
 
 /// The [RouteTableAssociationTarget.subnetId] choice: sets `subnet_id`.

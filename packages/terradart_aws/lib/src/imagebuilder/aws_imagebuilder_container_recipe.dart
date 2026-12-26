@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+import '../ecr/aws_ecr_repository.dart' show AwsEcrRepository;
+import '../imagebuilder/aws_imagebuilder_component.dart'
+    show AwsImagebuilderComponent;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_imagebuilder_container_recipe`.
@@ -141,13 +146,13 @@ final class ImagebuilderContainerRecipeComponent {
     this.parameter,
   });
 
-  final TfArg<String> componentArn;
+  final RefTo<AwsImagebuilderComponent> componentArn;
 
   final List<ImagebuilderContainerRecipeParameter>? parameter;
 
   @internal
   Map<String, Object?> encode() => {
-    'component_arn': componentArn.toTfJson(),
+    'component_arn': componentArn.encodeAs('arn').toTfJson(),
     if (parameter != null)
       'parameter': [for (final e in parameter!) e.encode()],
   };
@@ -182,13 +187,13 @@ final class ImagebuilderContainerRecipeInstanceConfiguration {
     this.blockDeviceMapping,
   });
 
-  final TfArg<String>? image;
+  final RefTo<AwsAmi>? image;
 
   final List<ImagebuilderContainerRecipeBlockDeviceMapping>? blockDeviceMapping;
 
   @internal
   Map<String, Object?> encode() => {
-    'image': ?image?.toTfJson(),
+    'image': ?image?.encodeAs('id').toTfJson(),
     if (blockDeviceMapping != null)
       'block_device_mapping': [for (final e in blockDeviceMapping!) e.encode()],
   };
@@ -245,7 +250,7 @@ final class ImagebuilderContainerRecipeEbs {
 
   final RefTo<AwsKmsKey>? kmsKeyId;
 
-  final TfArg<String>? snapshotId;
+  final RefTo<AwsEbsSnapshot>? snapshotId;
 
   final TfArg<num>? throughput;
 
@@ -259,7 +264,7 @@ final class ImagebuilderContainerRecipeEbs {
     'encrypted': ?encrypted?.toTfJson(),
     'iops': ?iops?.toTfJson(),
     'kms_key_id': ?kmsKeyId?.encodeAs('arn').toTfJson(),
-    'snapshot_id': ?snapshotId?.toTfJson(),
+    'snapshot_id': ?snapshotId?.encodeAs('id').toTfJson(),
     'throughput': ?throughput?.toTfJson(),
     'volume_size': ?volumeSize?.toTfJson(),
     'volume_type': ?volumeType?.toTfJson(),
@@ -318,13 +323,13 @@ final class ImagebuilderContainerRecipeTargetRepository {
     required this.service,
   });
 
-  final TfArg<String> repositoryName;
+  final RefTo<AwsEcrRepository> repositoryName;
 
   final ImagebuilderContainerRecipeService service;
 
   @internal
   Map<String, Object?> encode() => {
-    'repository_name': repositoryName.toTfJson(),
+    'repository_name': repositoryName.encodeAs('name').toTfJson(),
     'service': service.toTfJson(),
   };
 }

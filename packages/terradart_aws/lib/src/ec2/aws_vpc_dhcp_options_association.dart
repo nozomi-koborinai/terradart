@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_dhcp_options.dart' show AwsVpcDhcpOptions;
 
 /// Sensitive field paths for `aws_vpc_dhcp_options_association`.
 const Set<String> _awsVpcDhcpOptionsAssociationSensitive = <String>{};
@@ -11,7 +12,7 @@ const Set<String> _awsVpcDhcpOptionsAssociationSensitive = <String>{};
 final class AwsVpcDhcpOptionsAssociation extends Resource {
   AwsVpcDhcpOptionsAssociation(
     super.localName, {
-    required TfArg<String> dhcpOptionsId,
+    required RefTo<AwsVpcDhcpOptions> dhcpOptionsId,
     TfArg<String>? region,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
@@ -21,7 +22,7 @@ final class AwsVpcDhcpOptionsAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dhcp_options_id': dhcpOptionsId,
+           'dhcp_options_id': dhcpOptionsId.encodeAs('id'),
            'region': ?region,
            'vpc_id': vpcId.encodeAs('id'),
          },

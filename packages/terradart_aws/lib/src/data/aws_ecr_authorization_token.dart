@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecr/aws_ecr_repository.dart' show AwsEcrRepository;
+
 /// Sensitive field paths for `aws_ecr_authorization_token`.
 const Set<String> _awsEcrAuthorizationTokenSensitive = <String>{
   'authorization_token',
@@ -13,13 +15,16 @@ final class DataAwsEcrAuthorizationToken extends Data {
   DataAwsEcrAuthorizationToken(
     super.localName, {
     TfArg<String>? region,
-    TfArg<String>? registryId,
+    RefTo<AwsEcrRepository>? registryId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'registry_id': ?registryId},
+         argMap: {
+           'region': ?region,
+           'registry_id': ?registryId?.encodeAs('registry_id'),
+         },
        );
 
   static const String tfType = 'aws_ecr_authorization_token';

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elasticsearch/aws_elasticsearch_domain.dart'
+    show AwsElasticsearchDomain;
+
 /// Sensitive field paths for `aws_elasticsearch_domain_policy`.
 const Set<String> _awsElasticsearchDomainPolicySensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsElasticsearchDomainPolicy extends Resource {
   AwsElasticsearchDomainPolicy(
     super.localName, {
     required TfArg<String> accessPolicies,
-    required TfArg<String> domainName,
+    required RefTo<AwsElasticsearchDomain> domainName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AwsElasticsearchDomainPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'access_policies': accessPolicies,
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'region': ?region,
          },
        );

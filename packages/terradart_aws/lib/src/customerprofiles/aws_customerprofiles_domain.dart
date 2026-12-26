@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
 
 /// Sensitive field paths for `aws_customerprofiles_domain`.
 const Set<String> _awsCustomerprofilesDomainSensitive = <String>{};
@@ -363,8 +365,8 @@ final class CustomerprofilesDomainMatchingRules {
 final class AwsCustomerprofilesDomain extends Resource {
   AwsCustomerprofilesDomain(
     super.localName, {
-    TfArg<String>? deadLetterQueueUrl,
-    TfArg<String>? defaultEncryptionKey,
+    RefTo<AwsSqsQueue>? deadLetterQueueUrl,
+    RefTo<AwsKmsKey>? defaultEncryptionKey,
     required TfArg<num> defaultExpirationDays,
     required TfArg<String> domainName,
     TfArg<String>? region,
@@ -378,8 +380,8 @@ final class AwsCustomerprofilesDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dead_letter_queue_url': ?deadLetterQueueUrl,
-           'default_encryption_key': ?defaultEncryptionKey,
+           'dead_letter_queue_url': ?deadLetterQueueUrl?.encodeAs('id'),
+           'default_encryption_key': ?defaultEncryptionKey?.encodeAs('arn'),
            'default_expiration_days': defaultExpirationDays,
            'domain_name': domainName,
            'region': ?region,

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appfabric/aws_appfabric_app_authorization.dart'
+    show AwsAppfabricAppAuthorization;
+import '../appfabric/aws_appfabric_app_bundle.dart' show AwsAppfabricAppBundle;
+
 /// Sensitive field paths for `aws_appfabric_app_authorization_connection`.
 const Set<String> _awsAppfabricAppAuthorizationConnectionSensitive = <String>{};
 
@@ -30,8 +34,8 @@ final class AppfabricAppAuthorizationConnectionAuthRequest {
 final class AwsAppfabricAppAuthorizationConnection extends Resource {
   AwsAppfabricAppAuthorizationConnection(
     super.localName, {
-    required TfArg<String> appAuthorizationArn,
-    required TfArg<String> appBundleArn,
+    required RefTo<AwsAppfabricAppAuthorization> appAuthorizationArn,
+    required RefTo<AwsAppfabricAppBundle> appBundleArn,
     TfArg<String>? region,
     List<AppfabricAppAuthorizationConnectionAuthRequest>? authRequest,
     super.lifecycle,
@@ -41,8 +45,8 @@ final class AwsAppfabricAppAuthorizationConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_authorization_arn': appAuthorizationArn,
-           'app_bundle_arn': appBundleArn,
+           'app_authorization_arn': appAuthorizationArn.encodeAs('arn'),
+           'app_bundle_arn': appBundleArn.encodeAs('arn'),
            'region': ?region,
            if (authRequest != null)
              'auth_request': TfArg.literal([

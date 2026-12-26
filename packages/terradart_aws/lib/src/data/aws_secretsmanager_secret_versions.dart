@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_secretsmanager_secret_versions`.
 const Set<String> _awsSecretsmanagerSecretVersionsSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class DataAwsSecretsmanagerSecretVersions extends Data {
     super.localName, {
     TfArg<bool>? includeDeprecated,
     TfArg<String>? region,
-    required TfArg<String> secretId,
+    required RefTo<AwsSecretsmanagerSecret> secretId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -20,7 +23,7 @@ final class DataAwsSecretsmanagerSecretVersions extends Data {
          argMap: {
            'include_deprecated': ?includeDeprecated,
            'region': ?region,
-           'secret_id': secretId,
+           'secret_id': secretId.encodeAs('id'),
          },
        );
 

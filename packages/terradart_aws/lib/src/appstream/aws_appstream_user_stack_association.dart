@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appstream/aws_appstream_stack.dart' show AwsAppstreamStack;
+import '../appstream/aws_appstream_user.dart' show AwsAppstreamUser;
+
 /// Sensitive field paths for `aws_appstream_user_stack_association`.
 const Set<String> _awsAppstreamUserStackAssociationSensitive = <String>{};
 
@@ -45,8 +48,8 @@ final class AwsAppstreamUserStackAssociation extends Resource {
     required AppstreamUserStackAssociationAuthenticationType authenticationType,
     TfArg<String>? region,
     TfArg<bool>? sendEmailNotification,
-    required TfArg<String> stackName,
-    required TfArg<String> userName,
+    required RefTo<AwsAppstreamStack> stackName,
+    required RefTo<AwsAppstreamUser> userName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -57,8 +60,8 @@ final class AwsAppstreamUserStackAssociation extends Resource {
            'authentication_type': authenticationType,
            'region': ?region,
            'send_email_notification': ?sendEmailNotification,
-           'stack_name': stackName,
-           'user_name': userName,
+           'stack_name': stackName.encodeAs('name'),
+           'user_name': userName.encodeAs('user_name'),
          },
        );
 

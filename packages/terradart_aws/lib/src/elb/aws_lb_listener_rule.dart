@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+import '../cognito/aws_cognito_user_pool_domain.dart'
+    show AwsCognitoUserPoolDomain;
+import '../elb/aws_lb_listener.dart' show AwsLbListener;
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
+
 /// Sensitive field paths for `aws_lb_listener_rule`.
 const Set<String> _awsLbListenerRuleSensitive = <String>{
   'action.authenticate_oidc.client_secret',
@@ -26,7 +34,7 @@ final class LbListenerRuleAction {
 
   final TfArg<num>? order;
 
-  final TfArg<String>? targetGroupArn;
+  final RefTo<AwsLbTargetGroup>? targetGroupArn;
 
   final LbListenerRuleActionType type;
 
@@ -45,7 +53,7 @@ final class LbListenerRuleAction {
   @internal
   Map<String, Object?> encode() => {
     'order': ?order?.toTfJson(),
-    'target_group_arn': ?targetGroupArn?.toTfJson(),
+    'target_group_arn': ?targetGroupArn?.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
     'authenticate_cognito': ?authenticateCognito?.encode(),
     'authenticate_oidc': ?authenticateOidc?.encode(),
@@ -114,11 +122,11 @@ final class LbListenerRuleAuthenticateCognito {
 
   final TfArg<num>? sessionTimeout;
 
-  final TfArg<String> userPoolArn;
+  final RefTo<AwsCognitoUserPool> userPoolArn;
 
-  final TfArg<String> userPoolClientId;
+  final RefTo<AwsCognitoUserPoolClient> userPoolClientId;
 
-  final TfArg<String> userPoolDomain;
+  final RefTo<AwsCognitoUserPoolDomain> userPoolDomain;
 
   @internal
   Map<String, Object?> encode() => {
@@ -128,9 +136,9 @@ final class LbListenerRuleAuthenticateCognito {
     'scope': ?scope?.toTfJson(),
     'session_cookie_name': ?sessionCookieName?.toTfJson(),
     'session_timeout': ?sessionTimeout?.toTfJson(),
-    'user_pool_arn': userPoolArn.toTfJson(),
-    'user_pool_client_id': userPoolClientId.toTfJson(),
-    'user_pool_domain': userPoolDomain.toTfJson(),
+    'user_pool_arn': userPoolArn.encodeAs('arn').toTfJson(),
+    'user_pool_client_id': userPoolClientId.encodeAs('id').toTfJson(),
+    'user_pool_domain': userPoolDomain.encodeAs('domain').toTfJson(),
   };
 }
 
@@ -314,13 +322,13 @@ final class LbListenerRuleStickiness {
 final class LbListenerRuleTargetGroup {
   const LbListenerRuleTargetGroup({required this.arn, this.weight});
 
-  final TfArg<String> arn;
+  final RefTo<AwsLbTargetGroup> arn;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }
@@ -712,7 +720,7 @@ final class LbListenerRuleUrlRewriteConfig {
 final class AwsLbListenerRule extends Resource {
   AwsLbListenerRule(
     super.localName, {
-    required TfArg<String> listenerArn,
+    required RefTo<AwsLbListener> listenerArn,
     TfArg<num>? priority,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -726,7 +734,7 @@ final class AwsLbListenerRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'listener_arn': listenerArn,
+           'listener_arn': listenerArn.encodeAs('arn'),
            'priority': ?priority,
            'region': ?region,
            'tags': ?tags,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_vpc_endpoint_route_table_association`.
 const Set<String> _awsVpcEndpointRouteTableAssociationSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsVpcEndpointRouteTableAssociation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> routeTableId,
-    required TfArg<String> vpcEndpointId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsVpcEndpointRouteTableAssociation extends Resource {
          argMap: {
            'region': ?region,
            'route_table_id': routeTableId,
-           'vpc_endpoint_id': vpcEndpointId,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
          },
        );
 

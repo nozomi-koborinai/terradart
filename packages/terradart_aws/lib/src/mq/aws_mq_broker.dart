@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../mq/aws_mq_configuration.dart' show AwsMqConfiguration;
+import '../ram/aws_ram_resource_share.dart' show AwsRamResourceShare;
 
 /// Sensitive field paths for `aws_mq_broker`.
 const Set<String> _awsMqBrokerSensitive = <String>{
@@ -111,13 +113,13 @@ extension type const MqBrokerStorageType._(TfArg<String> _)
 final class MqBrokerConfiguration {
   const MqBrokerConfiguration({this.id, this.revision});
 
-  final TfArg<String>? id;
+  final RefTo<AwsMqConfiguration>? id;
 
   final TfArg<num>? revision;
 
   @internal
   Map<String, Object?> encode() => {
-    'id': ?id?.toTfJson(),
+    'id': ?id?.encodeAs('id').toTfJson(),
     'revision': ?revision?.toTfJson(),
   };
 }
@@ -304,14 +306,14 @@ final class AwsMqBroker extends Resource {
     TfArg<bool>? autoMinorVersionUpgrade,
     required TfArg<String> brokerName,
     MqBrokerDataReplicationMode? dataReplicationMode,
-    TfArg<String>? dataReplicationPrimaryBrokerArn,
+    RefTo<AwsMqBroker>? dataReplicationPrimaryBrokerArn,
     MqBrokerDeploymentMode? deploymentMode,
     required MqBrokerEngineType engineType,
     required TfArg<String> engineVersion,
     required TfArg<String> hostInstanceType,
     TfArg<bool>? publiclyAccessible,
     TfArg<String>? region,
-    TfArg<List<String>>? resourceShareArns,
+    TfArg<List<RefTo<AwsRamResourceShare>>>? resourceShareArns,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
     MqBrokerStorageType? storageType,
     TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
@@ -335,14 +337,14 @@ final class AwsMqBroker extends Resource {
            'broker_name': brokerName,
            'data_replication_mode': ?dataReplicationMode,
            'data_replication_primary_broker_arn':
-               ?dataReplicationPrimaryBrokerArn,
+               ?dataReplicationPrimaryBrokerArn?.encodeAs('arn'),
            'deployment_mode': ?deploymentMode,
            'engine_type': engineType,
            'engine_version': engineVersion,
            'host_instance_type': hostInstanceType,
            'publicly_accessible': ?publiclyAccessible,
            'region': ?region,
-           'resource_share_arns': ?resourceShareArns,
+           'resource_share_arns': ?resourceShareArns?.encodeAs('arn'),
            'security_groups': ?securityGroups?.encodeAs('id'),
            'storage_type': ?storageType,
            'subnet_ids': ?subnetIds?.encodeAs('id'),

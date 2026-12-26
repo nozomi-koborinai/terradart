@@ -3,8 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_server_certificate.dart' show AwsIamServerCertificate;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_elb`.
@@ -174,7 +176,7 @@ final class ElbListener {
 
   final TfArg<String> lbProtocol;
 
-  final TfArg<String>? sslCertificateId;
+  final RefTo<AwsIamServerCertificate>? sslCertificateId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -182,7 +184,7 @@ final class ElbListener {
     'instance_protocol': instanceProtocol.toTfJson(),
     'lb_port': lbPort.toTfJson(),
     'lb_protocol': lbProtocol.toTfJson(),
-    'ssl_certificate_id': ?sslCertificateId?.toTfJson(),
+    'ssl_certificate_id': ?sslCertificateId?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -196,7 +198,7 @@ final class AwsElb extends Resource {
     TfArg<bool>? crossZoneLoadBalancing,
     ElbDesyncMitigationMode? desyncMitigationMode,
     TfArg<num>? idleTimeout,
-    TfArg<List<String>>? instances,
+    TfArg<List<RefTo<AwsInstance>>>? instances,
     TfArg<bool>? internal,
     ElbName? name,
     TfArg<String>? region,
@@ -220,7 +222,7 @@ final class AwsElb extends Resource {
            'cross_zone_load_balancing': ?crossZoneLoadBalancing,
            'desync_mitigation_mode': ?desyncMitigationMode,
            'idle_timeout': ?idleTimeout,
-           'instances': ?instances,
+           'instances': ?instances?.encodeAs('id'),
            'internal': ?internal,
            ...?name?.argMap,
            'region': ?region,

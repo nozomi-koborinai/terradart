@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_traffic_mirror_filter.dart'
+    show AwsEc2TrafficMirrorFilter;
+
 /// Sensitive field paths for `aws_ec2_traffic_mirror_filter_rule`.
 const Set<String> _awsEc2TrafficMirrorFilterRuleSensitive = <String>{};
 
@@ -99,7 +102,7 @@ final class AwsEc2TrafficMirrorFilterRule extends Resource {
     required TfArg<num> ruleNumber,
     required TfArg<String> sourceCidrBlock,
     required Ec2TrafficMirrorFilterRuleTrafficDirection trafficDirection,
-    required TfArg<String> trafficMirrorFilterId,
+    required RefTo<AwsEc2TrafficMirrorFilter> trafficMirrorFilterId,
     Ec2TrafficMirrorFilterRuleDestinationPortRange? destinationPortRange,
     Ec2TrafficMirrorFilterRuleSourcePortRange? sourcePortRange,
     super.lifecycle,
@@ -117,7 +120,7 @@ final class AwsEc2TrafficMirrorFilterRule extends Resource {
            'rule_number': ruleNumber,
            'source_cidr_block': sourceCidrBlock,
            'traffic_direction': trafficDirection,
-           'traffic_mirror_filter_id': trafficMirrorFilterId,
+           'traffic_mirror_filter_id': trafficMirrorFilterId.encodeAs('id'),
            if (destinationPortRange != null)
              'destination_port_range': TfArg.literal(
                destinationPortRange.encode(),

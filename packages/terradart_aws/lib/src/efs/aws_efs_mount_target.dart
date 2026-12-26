@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
 
 /// Sensitive field paths for `aws_efs_mount_target`.
 const Set<String> _awsEfsMountTargetSensitive = <String>{};
@@ -38,7 +39,7 @@ extension type const EfsMountTargetIpAddressType._(TfArg<String> _)
 final class AwsEfsMountTarget extends Resource {
   AwsEfsMountTarget(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsEfsFileSystem> fileSystemId,
     TfArg<String>? ipAddress,
     EfsMountTargetIpAddressType? ipAddressType,
     TfArg<String>? ipv6Address,
@@ -52,7 +53,7 @@ final class AwsEfsMountTarget extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'ip_address': ?ipAddress,
            'ip_address_type': ?ipAddressType,
            'ipv6_address': ?ipv6Address,

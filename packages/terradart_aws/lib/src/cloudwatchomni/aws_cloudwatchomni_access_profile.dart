@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatchomni/aws_cloudwatchomni_space.dart'
+    show AwsCloudwatchomniSpace;
+
 /// Sensitive field paths for `aws_cloudwatchomni_access_profile`.
 const Set<String> _awsCloudwatchomniAccessProfileSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AwsCloudwatchomniAccessProfile extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> spaceId,
+    required RefTo<AwsCloudwatchomniSpace> spaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +26,7 @@ final class AwsCloudwatchomniAccessProfile extends Resource {
            'description': ?description,
            'name': name,
            'region': ?region,
-           'space_id': spaceId,
+           'space_id': spaceId.encodeAs('space_id'),
          },
        );
 

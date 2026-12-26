@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
+import '../glue/aws_glue_schema.dart' show AwsGlueSchema;
+
 /// Sensitive field paths for `aws_glue_catalog_table`.
 const Set<String> _awsGlueCatalogTableSensitive = <String>{};
 
@@ -527,13 +531,13 @@ final class GlueCatalogTableSchemaVersionId extends GlueCatalogTableSchema {
 final class GlueCatalogTableSchemaId {
   const GlueCatalogTableSchemaId({this.registryName, required this.schema});
 
-  final TfArg<String>? registryName;
+  final RefTo<AwsGlueSchema>? registryName;
 
   final GlueCatalogTableSchemaIdSchema schema;
 
   @internal
   Map<String, Object?> encode() => {
-    'registry_name': ?registryName?.toTfJson(),
+    'registry_name': ?registryName?.encodeAs('registry_name').toTfJson(),
     ...schema.encode(),
   };
 }
@@ -547,12 +551,12 @@ sealed class GlueCatalogTableSchemaIdSchema {
 
   /// Sets `schema_arn`.
   const factory GlueCatalogTableSchemaIdSchema.schemaArn(
-    TfArg<String> schemaArn,
+    RefTo<AwsGlueSchema> schemaArn,
   ) = GlueCatalogTableSchemaIdSchemaArn;
 
   /// Sets `schema_name`.
   const factory GlueCatalogTableSchemaIdSchema.schemaName(
-    TfArg<String> schemaName,
+    RefTo<AwsGlueSchema> schemaName,
   ) = GlueCatalogTableSchemaIdSchemaName;
 
   /// The Terraform argument this choice sets.
@@ -568,7 +572,7 @@ final class GlueCatalogTableSchemaIdSchemaArn
     extends GlueCatalogTableSchemaIdSchema {
   const GlueCatalogTableSchemaIdSchemaArn(this.schemaArn);
 
-  final TfArg<String> schemaArn;
+  final RefTo<AwsGlueSchema> schemaArn;
 
   @internal
   @override
@@ -576,7 +580,9 @@ final class GlueCatalogTableSchemaIdSchemaArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'schema_arn': schemaArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'schema_arn': schemaArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// The [GlueCatalogTableSchemaIdSchema.schemaName] choice: sets `schema_name`.
@@ -584,7 +590,7 @@ final class GlueCatalogTableSchemaIdSchemaName
     extends GlueCatalogTableSchemaIdSchema {
   const GlueCatalogTableSchemaIdSchemaName(this.schemaName);
 
-  final TfArg<String> schemaName;
+  final RefTo<AwsGlueSchema> schemaName;
 
   @internal
   @override
@@ -592,7 +598,9 @@ final class GlueCatalogTableSchemaIdSchemaName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'schema_name': schemaName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'schema_name': schemaName.encodeAs('schema_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `storage_descriptor.ser_de_info` block of
@@ -677,17 +685,17 @@ final class GlueCatalogTableTargetTable {
 
   final TfArg<String> catalogId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogTable> name;
 
   final TfArg<String>? region;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': catalogId.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'name': name.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'region': ?region?.toTfJson(),
   };
 }
@@ -777,7 +785,7 @@ final class GlueCatalogTableRepresentations {
 
   final TfArg<String>? dialectVersion;
 
-  final TfArg<String>? validationConnection;
+  final RefTo<AwsGlueConnection>? validationConnection;
 
   final TfArg<String>? viewExpandedText;
 
@@ -787,7 +795,7 @@ final class GlueCatalogTableRepresentations {
   Map<String, Object?> encode() => {
     'dialect': ?dialect?.toTfJson(),
     'dialect_version': ?dialectVersion?.toTfJson(),
-    'validation_connection': ?validationConnection?.toTfJson(),
+    'validation_connection': ?validationConnection?.encodeAs('name').toTfJson(),
     'view_expanded_text': ?viewExpandedText?.toTfJson(),
     'view_original_text': ?viewOriginalText?.toTfJson(),
   };
@@ -813,7 +821,7 @@ final class AwsGlueCatalogTable extends Resource {
   AwsGlueCatalogTable(
     super.localName, {
     TfArg<String>? catalogId,
-    required TfArg<String> databaseName,
+    required RefTo<AwsGlueCatalogDatabase> databaseName,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? owner,
@@ -837,7 +845,7 @@ final class AwsGlueCatalogTable extends Resource {
          terraformType: tfType,
          argMap: {
            'catalog_id': ?catalogId,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'description': ?description,
            'name': name,
            'owner': ?owner,

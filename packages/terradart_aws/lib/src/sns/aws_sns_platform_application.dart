@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_sns_platform_application`.
 const Set<String> _awsSnsPlatformApplicationSensitive = <String>{
   'platform_credential',
@@ -14,17 +17,17 @@ final class AwsSnsPlatformApplication extends Resource {
     super.localName, {
     TfArg<String>? applePlatformBundleId,
     TfArg<String>? applePlatformTeamId,
-    TfArg<String>? eventDeliveryFailureTopicArn,
-    TfArg<String>? eventEndpointCreatedTopicArn,
-    TfArg<String>? eventEndpointDeletedTopicArn,
-    TfArg<String>? eventEndpointUpdatedTopicArn,
-    TfArg<String>? failureFeedbackRoleArn,
+    RefTo<AwsSnsTopic>? eventDeliveryFailureTopicArn,
+    RefTo<AwsSnsTopic>? eventEndpointCreatedTopicArn,
+    RefTo<AwsSnsTopic>? eventEndpointDeletedTopicArn,
+    RefTo<AwsSnsTopic>? eventEndpointUpdatedTopicArn,
+    RefTo<AwsIamRole>? failureFeedbackRoleArn,
     required TfArg<String> name,
     required TfArg<String> platform,
     required Sensitive<String> platformCredential,
     Sensitive<String>? platformPrincipal,
     TfArg<String>? region,
-    TfArg<String>? successFeedbackRoleArn,
+    RefTo<AwsIamRole>? successFeedbackRoleArn,
     TfArg<String>? successFeedbackSampleRate,
     super.lifecycle,
     super.dependsOn,
@@ -35,17 +38,25 @@ final class AwsSnsPlatformApplication extends Resource {
          argMap: {
            'apple_platform_bundle_id': ?applePlatformBundleId,
            'apple_platform_team_id': ?applePlatformTeamId,
-           'event_delivery_failure_topic_arn': ?eventDeliveryFailureTopicArn,
-           'event_endpoint_created_topic_arn': ?eventEndpointCreatedTopicArn,
-           'event_endpoint_deleted_topic_arn': ?eventEndpointDeletedTopicArn,
-           'event_endpoint_updated_topic_arn': ?eventEndpointUpdatedTopicArn,
-           'failure_feedback_role_arn': ?failureFeedbackRoleArn,
+           'event_delivery_failure_topic_arn': ?eventDeliveryFailureTopicArn
+               ?.encodeAs('arn'),
+           'event_endpoint_created_topic_arn': ?eventEndpointCreatedTopicArn
+               ?.encodeAs('arn'),
+           'event_endpoint_deleted_topic_arn': ?eventEndpointDeletedTopicArn
+               ?.encodeAs('arn'),
+           'event_endpoint_updated_topic_arn': ?eventEndpointUpdatedTopicArn
+               ?.encodeAs('arn'),
+           'failure_feedback_role_arn': ?failureFeedbackRoleArn?.encodeAs(
+             'arn',
+           ),
            'name': name,
            'platform': platform,
            'platform_credential': platformCredential,
            'platform_principal': ?platformPrincipal,
            'region': ?region,
-           'success_feedback_role_arn': ?successFeedbackRoleArn,
+           'success_feedback_role_arn': ?successFeedbackRoleArn?.encodeAs(
+             'arn',
+           ),
            'success_feedback_sample_rate': ?successFeedbackSampleRate,
          },
        );

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../memorydb/aws_memorydb_user.dart' show AwsMemorydbUser;
+
 /// Sensitive field paths for `aws_memorydb_acl`.
 const Set<String> _awsMemorydbAclSensitive = <String>{};
 
@@ -80,7 +82,7 @@ final class AwsMemorydbAcl extends Resource {
     MemorydbAclName? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<String>>? userNames,
+    TfArg<List<RefTo<AwsMemorydbUser>>>? userNames,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -91,7 +93,7 @@ final class AwsMemorydbAcl extends Resource {
            ...?name?.argMap,
            'region': ?region,
            'tags': ?tags,
-           'user_names': ?userNames,
+           'user_names': ?userNames?.encodeAs('id'),
          },
        );
 

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../transfer/aws_transfer_server.dart' show AwsTransferServer;
 
 /// Sensitive field paths for `aws_transfer_access`.
 const Set<String> _awsTransferAccessSensitive = <String>{};
@@ -79,7 +80,7 @@ final class AwsTransferAccess extends Resource {
     TfArg<String>? policy,
     TfArg<String>? region,
     RefTo<AwsIamRole>? role,
-    required TfArg<String> serverId,
+    required RefTo<AwsTransferServer> serverId,
     List<TransferAccessHomeDirectoryMappings>? homeDirectoryMappings,
     TransferAccessPosixProfile? posixProfile,
     super.lifecycle,
@@ -95,7 +96,7 @@ final class AwsTransferAccess extends Resource {
            'policy': ?policy,
            'region': ?region,
            'role': ?role?.encodeAs('arn'),
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            if (homeDirectoryMappings != null)
              'home_directory_mappings': TfArg.literal([
                for (final e in homeDirectoryMappings) e.encode(),

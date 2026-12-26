@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+import '../networkmanager/aws_networkmanager_site.dart'
+    show AwsNetworkmanagerSite;
+
 /// Sensitive field paths for `aws_networkmanager_device`.
 const Set<String> _awsNetworkmanagerDeviceSensitive = <String>{};
 
@@ -16,7 +22,7 @@ sealed class NetworkmanagerDeviceAwsLocation {
 
   /// Sets `subnet_arn`.
   const factory NetworkmanagerDeviceAwsLocation.subnetArn(
-    TfArg<String> subnetArn,
+    RefTo<AwsSubnet> subnetArn,
   ) = NetworkmanagerDeviceAwsLocationSubnetArn;
 
   /// Sets `zone`.
@@ -36,7 +42,7 @@ final class NetworkmanagerDeviceAwsLocationSubnetArn
     extends NetworkmanagerDeviceAwsLocation {
   const NetworkmanagerDeviceAwsLocationSubnetArn(this.subnetArn);
 
-  final TfArg<String> subnetArn;
+  final RefTo<AwsSubnet> subnetArn;
 
   @internal
   @override
@@ -44,7 +50,9 @@ final class NetworkmanagerDeviceAwsLocationSubnetArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'subnet_arn': subnetArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_arn': subnetArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// The [NetworkmanagerDeviceAwsLocation.zone] choice: sets `zone`.
@@ -92,10 +100,10 @@ final class AwsNetworkmanagerDevice extends Resource {
   AwsNetworkmanagerDevice(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<String>? model,
     TfArg<String>? serialNumber,
-    TfArg<String>? siteId,
+    RefTo<AwsNetworkmanagerSite>? siteId,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? type,
     TfArg<String>? vendor,
@@ -109,10 +117,10 @@ final class AwsNetworkmanagerDevice extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'global_network_id': globalNetworkId,
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'model': ?model,
            'serial_number': ?serialNumber,
-           'site_id': ?siteId,
+           'site_id': ?siteId?.encodeAs('id'),
            'tags': ?tags,
            'type': ?type,
            'vendor': ?vendor,

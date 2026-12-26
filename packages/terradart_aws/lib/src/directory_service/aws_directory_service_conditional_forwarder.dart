@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directory_service_conditional_forwarder`.
 const Set<String> _awsDirectoryServiceConditionalForwarderSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsDirectoryServiceConditionalForwarderSensitive =
 final class AwsDirectoryServiceConditionalForwarder extends Resource {
   AwsDirectoryServiceConditionalForwarder(
     super.localName, {
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     required TfArg<List<String>> dnsIps,
     TfArg<String>? region,
     required TfArg<String> remoteDomainName,
@@ -21,7 +24,7 @@ final class AwsDirectoryServiceConditionalForwarder extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'dns_ips': dnsIps,
            'region': ?region,
            'remote_domain_name': remoteDomainName,

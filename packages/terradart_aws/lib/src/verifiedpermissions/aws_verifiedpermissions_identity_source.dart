@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+import '../verifiedpermissions/aws_verifiedpermissions_policy_store.dart'
+    show AwsVerifiedpermissionsPolicyStore;
+
 /// Sensitive field paths for `aws_verifiedpermissions_identity_source`.
 const Set<String> _awsVerifiedpermissionsIdentitySourceSensitive = <String>{};
 
@@ -44,9 +50,9 @@ final class VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration {
     this.groupConfiguration,
   });
 
-  final TfArg<List<String>>? clientIds;
+  final TfArg<List<RefTo<AwsCognitoUserPoolClient>>>? clientIds;
 
-  final TfArg<String> userPoolArn;
+  final RefTo<AwsCognitoUserPool> userPoolArn;
 
   final List<
     VerifiedpermissionsIdentitySourceCognitoUserPoolConfigurationGroupConfiguration
@@ -55,8 +61,8 @@ final class VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'client_ids': ?clientIds?.toTfJson(),
-    'user_pool_arn': userPoolArn.toTfJson(),
+    'client_ids': ?clientIds?.encodeAs('id').toTfJson(),
+    'user_pool_arn': userPoolArn.encodeAs('arn').toTfJson(),
     if (groupConfiguration != null)
       'group_configuration': [for (final e in groupConfiguration!) e.encode()],
   };
@@ -198,7 +204,7 @@ final class VerifiedpermissionsIdentitySourceIdentityTokenOnly {
 final class AwsVerifiedpermissionsIdentitySource extends Resource {
   AwsVerifiedpermissionsIdentitySource(
     super.localName, {
-    required TfArg<String> policyStoreId,
+    required RefTo<AwsVerifiedpermissionsPolicyStore> policyStoreId,
     TfArg<String>? principalEntityType,
     TfArg<String>? region,
     List<VerifiedpermissionsIdentitySourceConfiguration>? configuration,
@@ -209,7 +215,7 @@ final class AwsVerifiedpermissionsIdentitySource extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'policy_store_id': policyStoreId,
+           'policy_store_id': policyStoreId.encodeAs('id'),
            'principal_entity_type': ?principalEntityType,
            'region': ?region,
            if (configuration != null)

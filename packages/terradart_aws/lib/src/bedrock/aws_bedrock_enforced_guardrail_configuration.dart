@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrock/aws_bedrock_guardrail.dart' show AwsBedrockGuardrail;
+
 /// Sensitive field paths for `aws_bedrock_enforced_guardrail_configuration`.
 const Set<String> _awsBedrockEnforcedGuardrailConfigurationSensitive =
     <String>{};
@@ -101,7 +103,7 @@ extension type const BedrockEnforcedGuardrailConfigurationSystem._(
 final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
   AwsBedrockEnforcedGuardrailConfiguration(
     super.localName, {
-    required TfArg<String> guardrailArn,
+    required RefTo<AwsBedrockGuardrail> guardrailArn,
     required TfArg<String> guardrailVersion,
     TfArg<String>? region,
     List<BedrockEnforcedGuardrailConfigurationModelEnforcement>?
@@ -115,7 +117,7 @@ final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'guardrail_arn': guardrailArn,
+           'guardrail_arn': guardrailArn.encodeAs('guardrail_arn'),
            'guardrail_version': guardrailVersion,
            'region': ?region,
            if (modelEnforcement != null)

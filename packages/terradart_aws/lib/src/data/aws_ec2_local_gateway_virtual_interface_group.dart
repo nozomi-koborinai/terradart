@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_local_gateway_route_table.dart'
+    show AwsEc2LocalGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_local_gateway_virtual_interface_group`.
 const Set<String> _awsEc2LocalGatewayVirtualInterfaceGroupSensitive =
     <String>{};
@@ -31,7 +34,7 @@ final class DataEc2LocalGatewayVirtualInterfaceGroupFilter {
 final class DataAwsEc2LocalGatewayVirtualInterfaceGroup extends Data {
   DataAwsEc2LocalGatewayVirtualInterfaceGroup(
     super.localName, {
-    TfArg<String>? localGatewayId,
+    RefTo<AwsEc2LocalGatewayRouteTable>? localGatewayId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<DataEc2LocalGatewayVirtualInterfaceGroupFilter>? filter,
@@ -41,7 +44,7 @@ final class DataAwsEc2LocalGatewayVirtualInterfaceGroup extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'local_gateway_id': ?localGatewayId,
+           'local_gateway_id': ?localGatewayId?.encodeAs('local_gateway_id'),
            'region': ?region,
            'tags': ?tags,
            if (filter != null)

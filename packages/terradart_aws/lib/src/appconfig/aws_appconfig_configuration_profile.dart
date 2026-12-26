@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_application.dart'
+    show AwsAppconfigApplication;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_appconfig_configuration_profile`.
@@ -81,7 +83,7 @@ extension type const AppconfigConfigurationProfileValidatorType._(
 final class AwsAppconfigConfigurationProfile extends Resource {
   AwsAppconfigConfigurationProfile(
     super.localName, {
-    required TfArg<String> applicationId,
+    required RefTo<AwsAppconfigApplication> applicationId,
     TfArg<String>? description,
     RefTo<AwsKmsKey>? kmsKeyIdentifier,
     required TfArg<String> locationUri,
@@ -98,7 +100,7 @@ final class AwsAppconfigConfigurationProfile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
+           'application_id': applicationId.encodeAs('id'),
            'description': ?description,
            'kms_key_identifier': ?kmsKeyIdentifier?.encodeAs('arn'),
            'location_uri': locationUri,

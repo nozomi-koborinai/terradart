@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3control/aws_s3control_access_grants_location.dart'
+    show AwsS3controlAccessGrantsLocation;
+
 /// Sensitive field paths for `aws_s3control_access_grant`.
 const Set<String> _awsS3controlAccessGrantSensitive = <String>{};
 
@@ -106,7 +109,7 @@ extension type const S3controlAccessGrantGranteeType._(TfArg<String> _)
 final class AwsS3controlAccessGrant extends Resource {
   AwsS3controlAccessGrant(
     super.localName, {
-    required TfArg<String> accessGrantsLocationId,
+    required RefTo<AwsS3controlAccessGrantsLocation> accessGrantsLocationId,
     TfArg<String>? accountId,
     required S3controlAccessGrantPermission permission,
     TfArg<String>? region,
@@ -122,7 +125,9 @@ final class AwsS3controlAccessGrant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_grants_location_id': accessGrantsLocationId,
+           'access_grants_location_id': accessGrantsLocationId.encodeAs(
+             'access_grants_location_id',
+           ),
            'account_id': ?accountId,
            'permission': permission,
            'region': ?region,

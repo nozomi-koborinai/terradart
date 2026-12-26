@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+
 /// Sensitive field paths for `aws_glue_partition`.
 const Set<String> _awsGluePartitionSensitive = <String>{};
 
@@ -165,11 +168,11 @@ final class AwsGluePartition extends Resource {
   AwsGluePartition(
     super.localName, {
     TfArg<String>? catalogId,
-    required TfArg<String> databaseName,
+    required RefTo<AwsGlueCatalogDatabase> databaseName,
     TfArg<Map<String, String>>? parameters,
     required TfArg<List<String>> partitionValues,
     TfArg<String>? region,
-    required TfArg<String> tableName,
+    required RefTo<AwsGlueCatalogTable> tableName,
     GluePartitionStorageDescriptor? storageDescriptor,
     super.lifecycle,
     super.dependsOn,
@@ -179,11 +182,11 @@ final class AwsGluePartition extends Resource {
          terraformType: tfType,
          argMap: {
            'catalog_id': ?catalogId,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'parameters': ?parameters,
            'partition_values': partitionValues,
            'region': ?region,
-           'table_name': tableName,
+           'table_name': tableName.encodeAs('name'),
            if (storageDescriptor != null)
              'storage_descriptor': TfArg.literal(storageDescriptor.encode()),
          },

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../odb/aws_odb_cloud_exadata_infrastructure.dart'
+    show AwsOdbCloudExadataInfrastructure;
+import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
+
 /// Sensitive field paths for `aws_odb_cloud_autonomous_vm_cluster`.
 const Set<String> _awsOdbCloudAutonomousVmClusterSensitive = <String>{};
 
@@ -93,8 +97,8 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
   AwsOdbCloudAutonomousVmCluster(
     super.localName, {
     required TfArg<num> autonomousDataStorageSizeInTbs,
-    TfArg<String>? cloudExadataInfrastructureArn,
-    TfArg<String>? cloudExadataInfrastructureId,
+    RefTo<AwsOdbCloudExadataInfrastructure>? cloudExadataInfrastructureArn,
+    RefTo<AwsOdbCloudExadataInfrastructure>? cloudExadataInfrastructureId,
     required TfArg<num> cpuCoreCountPerNode,
     required TfArg<List<String>> dbServers,
     TfArg<String>? description,
@@ -102,8 +106,8 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
     TfArg<bool>? isMtlsEnabledVmCluster,
     OdbCloudAutonomousVmClusterLicenseModel? licenseModel,
     required TfArg<num> memoryPerOracleComputeUnitInGbs,
-    TfArg<String>? odbNetworkArn,
-    TfArg<String>? odbNetworkId,
+    RefTo<AwsOdbNetwork>? odbNetworkArn,
+    RefTo<AwsOdbNetwork>? odbNetworkId,
     TfArg<String>? region,
     required TfArg<num> scanListenerPortNonTls,
     required TfArg<num> scanListenerPortTls,
@@ -120,8 +124,10 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
          argMap: {
            'autonomous_data_storage_size_in_tbs':
                autonomousDataStorageSizeInTbs,
-           'cloud_exadata_infrastructure_arn': ?cloudExadataInfrastructureArn,
-           'cloud_exadata_infrastructure_id': ?cloudExadataInfrastructureId,
+           'cloud_exadata_infrastructure_arn': ?cloudExadataInfrastructureArn
+               ?.encodeAs('arn'),
+           'cloud_exadata_infrastructure_id': ?cloudExadataInfrastructureId
+               ?.encodeAs('id'),
            'cpu_core_count_per_node': cpuCoreCountPerNode,
            'db_servers': dbServers,
            'description': ?description,
@@ -130,8 +136,8 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
            'license_model': ?licenseModel,
            'memory_per_oracle_compute_unit_in_gbs':
                memoryPerOracleComputeUnitInGbs,
-           'odb_network_arn': ?odbNetworkArn,
-           'odb_network_id': ?odbNetworkId,
+           'odb_network_arn': ?odbNetworkArn?.encodeAs('arn'),
+           'odb_network_id': ?odbNetworkId?.encodeAs('id'),
            'region': ?region,
            'scan_listener_port_non_tls': scanListenerPortNonTls,
            'scan_listener_port_tls': scanListenerPortTls,

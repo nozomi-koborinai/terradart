@@ -3,8 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_capacity_reservation.dart'
+    show AwsEc2CapacityReservation;
+import '../ec2/aws_ec2_secondary_subnet.dart' show AwsEc2SecondarySubnet;
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_instance`.
@@ -39,8 +47,9 @@ sealed class InstancePlacement {
   ) = InstancePlacementHostResourceGroupArn;
 
   /// Sets `placement_group`.
-  const factory InstancePlacement.placementGroup(TfArg<String> placementGroup) =
-      InstancePlacementGroup;
+  const factory InstancePlacement.placementGroup(
+    RefTo<AwsPlacementGroup> placementGroup,
+  ) = InstancePlacementGroup;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -82,7 +91,7 @@ final class InstancePlacementHostResourceGroupArn extends InstancePlacement {
 final class InstancePlacementGroup extends InstancePlacement {
   const InstancePlacementGroup(this.placementGroup);
 
-  final TfArg<String> placementGroup;
+  final RefTo<AwsPlacementGroup> placementGroup;
 
   @internal
   @override
@@ -91,12 +100,14 @@ final class InstancePlacementGroup extends InstancePlacement {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'placement_group': placementGroup.toTfJson(),
+    'placement_group': placementGroup.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'placement_group': placementGroup};
+  Map<String, TfArg<Object?>> get argMap => {
+    'placement_group': placementGroup.encodeAs('name'),
+  };
 }
 
 /// At most one of `user_data`, `user_data_base64` on `aws_instance`: the provider rejects
@@ -273,7 +284,7 @@ sealed class InstanceCapacityReservationTarget {
 
   /// Sets `capacity_reservation_id`.
   const factory InstanceCapacityReservationTarget.capacityReservationId(
-    TfArg<String> capacityReservationId,
+    RefTo<AwsEc2CapacityReservation> capacityReservationId,
   ) = InstanceCapacityReservationTargetCapacityReservationId;
 
   /// Sets `capacity_reservation_resource_group_arn`.
@@ -296,7 +307,7 @@ final class InstanceCapacityReservationTargetCapacityReservationId
     this.capacityReservationId,
   );
 
-  final TfArg<String> capacityReservationId;
+  final RefTo<AwsEc2CapacityReservation> capacityReservationId;
 
   @internal
   @override
@@ -305,7 +316,7 @@ final class InstanceCapacityReservationTargetCapacityReservationId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'capacity_reservation_id': capacityReservationId.toTfJson(),
+    'capacity_reservation_id': capacityReservationId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -652,10 +663,11 @@ sealed class InstanceIdentifier {
   const InstanceIdentifier();
 
   /// Sets `id`.
-  const factory InstanceIdentifier.id(TfArg<String> id) = InstanceIdentifierId;
+  const factory InstanceIdentifier.id(RefTo<AwsLaunchTemplate> id) =
+      InstanceIdentifierId;
 
   /// Sets `name`.
-  const factory InstanceIdentifier.name(TfArg<String> name) =
+  const factory InstanceIdentifier.name(RefTo<AwsLaunchTemplate> name) =
       InstanceIdentifierName;
 
   /// The Terraform argument this choice sets.
@@ -670,7 +682,7 @@ sealed class InstanceIdentifier {
 final class InstanceIdentifierId extends InstanceIdentifier {
   const InstanceIdentifierId(this.id);
 
-  final TfArg<String> id;
+  final RefTo<AwsLaunchTemplate> id;
 
   @internal
   @override
@@ -678,14 +690,14 @@ final class InstanceIdentifierId extends InstanceIdentifier {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// The [InstanceIdentifier.name] choice: sets `name`.
 final class InstanceIdentifierName extends InstanceIdentifier {
   const InstanceIdentifierName(this.name);
 
-  final TfArg<String> name;
+  final RefTo<AwsLaunchTemplate> name;
 
   @internal
   @override
@@ -693,7 +705,7 @@ final class InstanceIdentifierName extends InstanceIdentifier {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `maintenance_options` block of
@@ -827,14 +839,14 @@ final class InstanceNetworkInterface {
 
   final TfArg<num>? networkCardIndex;
 
-  final TfArg<String> networkInterfaceId;
+  final RefTo<AwsNetworkInterface> networkInterfaceId;
 
   @internal
   Map<String, Object?> encode() => {
     'delete_on_termination': ?deleteOnTermination?.toTfJson(),
     'device_index': deviceIndex.toTfJson(),
     'network_card_index': ?networkCardIndex?.toTfJson(),
-    'network_interface_id': networkInterfaceId.toTfJson(),
+    'network_interface_id': networkInterfaceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -844,11 +856,11 @@ final class InstanceNetworkInterface {
 final class InstancePrimaryNetworkInterface {
   const InstancePrimaryNetworkInterface({required this.networkInterfaceId});
 
-  final TfArg<String> networkInterfaceId;
+  final RefTo<AwsNetworkInterface> networkInterfaceId;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_interface_id': networkInterfaceId.toTfJson(),
+    'network_interface_id': networkInterfaceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -965,7 +977,7 @@ final class InstanceSecondaryNetworkInterface {
 
   final TfArg<num>? privateIpAddressCount;
 
-  final TfArg<String> secondarySubnetId;
+  final RefTo<AwsEc2SecondarySubnet> secondarySubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -974,7 +986,7 @@ final class InstanceSecondaryNetworkInterface {
     'interface_type': ?interfaceType?.toTfJson(),
     'network_card_index': networkCardIndex.toTfJson(),
     'private_ip_address_count': ?privateIpAddressCount?.toTfJson(),
-    'secondary_subnet_id': secondarySubnetId.toTfJson(),
+    'secondary_subnet_id': secondarySubnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -994,14 +1006,14 @@ final class AwsInstance extends Resource {
     TfArg<bool>? hibernation,
     TfArg<String>? hostId,
     InstancePlacement? placement,
-    TfArg<String>? iamInstanceProfile,
+    RefTo<AwsIamInstanceProfile>? iamInstanceProfile,
     TfArg<String>? instanceInitiatedShutdownBehavior,
     TfArg<String>? instanceType,
     TfArg<num>? ipv6AddressCount,
     TfArg<List<String>>? ipv6Addresses,
-    TfArg<String>? keyName,
+    RefTo<AwsKeyPair>? keyName,
     TfArg<bool>? monitoring,
-    TfArg<String>? placementGroupId,
+    RefTo<AwsPlacementGroup>? placementGroupId,
     TfArg<num>? placementPartitionNumber,
     TfArg<String>? privateIp,
     TfArg<String>? region,
@@ -1049,15 +1061,17 @@ final class AwsInstance extends Resource {
            'hibernation': ?hibernation,
            'host_id': ?hostId,
            ...?placement?.argMap,
-           'iam_instance_profile': ?iamInstanceProfile,
+           'iam_instance_profile': ?iamInstanceProfile?.encodeAs('name'),
            'instance_initiated_shutdown_behavior':
                ?instanceInitiatedShutdownBehavior,
            'instance_type': ?instanceType,
            'ipv6_address_count': ?ipv6AddressCount,
            'ipv6_addresses': ?ipv6Addresses,
-           'key_name': ?keyName,
+           'key_name': ?keyName?.encodeAs('key_name'),
            'monitoring': ?monitoring,
-           'placement_group_id': ?placementGroupId,
+           'placement_group_id': ?placementGroupId?.encodeAs(
+             'placement_group_id',
+           ),
            'placement_partition_number': ?placementPartitionNumber,
            'private_ip': ?privateIp,
            'region': ?region,

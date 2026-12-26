@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_key_value_store.dart'
+    show AwsCloudfrontKeyValueStore;
+
 /// Sensitive field paths for `aws_cloudfront_connection_function`.
 const Set<String> _awsCloudfrontConnectionFunctionSensitive = <String>{};
 
@@ -65,11 +68,11 @@ final class CloudfrontConnectionFunctionKeyValueStoreAssociation {
     required this.keyValueStoreArn,
   });
 
-  final TfArg<String> keyValueStoreArn;
+  final RefTo<AwsCloudfrontKeyValueStore> keyValueStoreArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_value_store_arn': keyValueStoreArn.toTfJson(),
+    'key_value_store_arn': keyValueStoreArn.encodeAs('arn').toTfJson(),
   };
 }
 

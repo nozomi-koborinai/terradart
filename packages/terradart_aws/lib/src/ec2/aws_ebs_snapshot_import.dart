@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_ebs_snapshot_import`.
 const Set<String> _awsEbsSnapshotImportSensitive = <String>{};
@@ -142,12 +143,12 @@ final class EbsSnapshotImportUserBucket {
 
   final RefTo<AwsS3Bucket> s3Bucket;
 
-  final TfArg<String> s3Key;
+  final RefTo<AwsS3Object> s3Key;
 
   @internal
   Map<String, Object?> encode() => {
     's3_bucket': s3Bucket.encodeAs('id').toTfJson(),
-    's3_key': s3Key.toTfJson(),
+    's3_key': s3Key.encodeAs('key').toTfJson(),
   };
 }
 

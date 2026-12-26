@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_appsync_api`.
 const Set<String> _awsAppsyncApiSensitive = <String>{};
 
@@ -123,13 +127,13 @@ final class AppsyncApiCognitoConfig {
 
   final TfArg<String> awsRegion;
 
-  final TfArg<String> userPoolId;
+  final RefTo<AwsCognitoUserPool> userPoolId;
 
   @internal
   Map<String, Object?> encode() => {
     'app_id_client_regex': ?appIdClientRegex?.toTfJson(),
     'aws_region': awsRegion.toTfJson(),
-    'user_pool_id': userPoolId.toTfJson(),
+    'user_pool_id': userPoolId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -145,7 +149,7 @@ final class AppsyncApiLambdaAuthorizerConfig {
 
   final TfArg<num>? authorizerResultTtlInSeconds;
 
-  final TfArg<String> authorizerUri;
+  final RefTo<AwsLambdaFunction> authorizerUri;
 
   final TfArg<String>? identityValidationExpression;
 
@@ -153,7 +157,7 @@ final class AppsyncApiLambdaAuthorizerConfig {
   Map<String, Object?> encode() => {
     'authorizer_result_ttl_in_seconds': ?authorizerResultTtlInSeconds
         ?.toTfJson(),
-    'authorizer_uri': authorizerUri.toTfJson(),
+    'authorizer_uri': authorizerUri.encodeAs('arn').toTfJson(),
     'identity_validation_expression': ?identityValidationExpression?.toTfJson(),
   };
 }
@@ -231,13 +235,15 @@ final class AppsyncApiLogConfig {
     required this.logLevel,
   });
 
-  final TfArg<String> cloudwatchLogsRoleArn;
+  final RefTo<AwsIamRole> cloudwatchLogsRoleArn;
 
   final AppsyncApiLogLevel logLevel;
 
   @internal
   Map<String, Object?> encode() => {
-    'cloudwatch_logs_role_arn': cloudwatchLogsRoleArn.toTfJson(),
+    'cloudwatch_logs_role_arn': cloudwatchLogsRoleArn
+        .encodeAs('arn')
+        .toTfJson(),
     'log_level': logLevel.toTfJson(),
   };
 }

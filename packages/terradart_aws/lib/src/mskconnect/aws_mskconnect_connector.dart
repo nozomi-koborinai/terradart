@@ -6,6 +6,11 @@ import 'package:terradart_core/terradart_core.dart';
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../mskconnect/aws_mskconnect_custom_plugin.dart'
+    show AwsMskconnectCustomPlugin;
+import '../mskconnect/aws_mskconnect_worker_configuration.dart'
+    show AwsMskconnectWorkerConfiguration;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_mskconnect_connector`.
@@ -399,13 +404,13 @@ final class MskconnectConnectorCustomPlugin {
     required this.revision,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsMskconnectCustomPlugin> arn;
 
   final TfArg<num> revision;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'revision': revision.toTfJson(),
   };
 }
@@ -419,13 +424,13 @@ final class MskconnectConnectorWorkerConfiguration {
     required this.revision,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsMskconnectWorkerConfiguration> arn;
 
   final TfArg<num> revision;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'revision': revision.toTfJson(),
   };
 }
@@ -439,7 +444,7 @@ final class AwsMskconnectConnector extends Resource {
     required TfArg<String> kafkaconnectVersion,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> serviceExecutionRoleArn,
+    required RefTo<AwsIamRole> serviceExecutionRoleArn,
     TfArg<Map<String, String>>? tags,
     required MskconnectConnectorCapacity capacity,
     required MskconnectConnectorKafkaCluster kafkaCluster,
@@ -462,7 +467,9 @@ final class AwsMskconnectConnector extends Resource {
            'kafkaconnect_version': kafkaconnectVersion,
            'name': name,
            'region': ?region,
-           'service_execution_role_arn': serviceExecutionRoleArn,
+           'service_execution_role_arn': serviceExecutionRoleArn.encodeAs(
+             'arn',
+           ),
            'tags': ?tags,
            'capacity': TfArg.literal(capacity.encode()),
            'kafka_cluster': TfArg.literal(kafkaCluster.encode()),

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+
 /// Sensitive field paths for `aws_cloudwatch_composite_alarm`.
 const Set<String> _awsCloudwatchCompositeAlarmSensitive = <String>{};
 
@@ -16,7 +19,7 @@ final class CloudwatchCompositeAlarmActionsSuppressor {
     required this.waitPeriod,
   });
 
-  final TfArg<String> alarm;
+  final RefTo<AwsCloudwatchMetricAlarm> alarm;
 
   final TfArg<num> extensionPeriod;
 
@@ -24,7 +27,7 @@ final class CloudwatchCompositeAlarmActionsSuppressor {
 
   @internal
   Map<String, Object?> encode() => {
-    'alarm': alarm.toTfJson(),
+    'alarm': alarm.encodeAs('alarm_name').toTfJson(),
     'extension_period': extensionPeriod.toTfJson(),
     'wait_period': waitPeriod.toTfJson(),
   };

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+
 /// Sensitive field paths for `aws_dynamodb_backups`.
 const Set<String> _awsDynamodbBackupsSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class DataAwsDynamodbBackups extends Data {
     super.localName, {
     TfArg<String>? backupType,
     TfArg<String>? region,
-    TfArg<String>? tableName,
+    RefTo<AwsDynamodbTable>? tableName,
     TfArg<String>? timeRangeLowerBound,
     TfArg<String>? timeRangeUpperBound,
     super.dependsOn,
@@ -22,7 +24,7 @@ final class DataAwsDynamodbBackups extends Data {
          argMap: {
            'backup_type': ?backupType,
            'region': ?region,
-           'table_name': ?tableName,
+           'table_name': ?tableName?.encodeAs('name'),
            'time_range_lower_bound': ?timeRangeLowerBound,
            'time_range_upper_bound': ?timeRangeUpperBound,
          },

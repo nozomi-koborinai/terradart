@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_application.dart'
+    show AwsAppconfigApplication;
+
 /// Sensitive field paths for `aws_appconfig_configuration_profiles`.
 const Set<String> _awsAppconfigConfigurationProfilesSensitive = <String>{};
 
@@ -9,14 +12,17 @@ const Set<String> _awsAppconfigConfigurationProfilesSensitive = <String>{};
 final class DataAwsAppconfigConfigurationProfiles extends Data {
   DataAwsAppconfigConfigurationProfiles(
     super.localName, {
-    required TfArg<String> applicationId,
+    required RefTo<AwsAppconfigApplication> applicationId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'application_id': applicationId, 'region': ?region},
+         argMap: {
+           'application_id': applicationId.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_appconfig_configuration_profiles';

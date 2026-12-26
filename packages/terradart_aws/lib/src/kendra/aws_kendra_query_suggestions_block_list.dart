@@ -4,7 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_kendra_query_suggestions_block_list`.
 const Set<String> _awsKendraQuerySuggestionsBlockListSensitive = <String>{};
@@ -20,12 +22,12 @@ final class KendraQuerySuggestionsBlockListSourceS3Path {
 
   final RefTo<AwsS3Bucket> bucket;
 
-  final TfArg<String> key;
+  final RefTo<AwsS3Object> key;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket': bucket.encodeAs('id').toTfJson(),
-    'key': key.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
   };
 }
 
@@ -34,7 +36,7 @@ final class AwsKendraQuerySuggestionsBlockList extends Resource {
   AwsKendraQuerySuggestionsBlockList(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     required TfArg<String> name,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
@@ -48,7 +50,7 @@ final class AwsKendraQuerySuggestionsBlockList extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),

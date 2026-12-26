@@ -4,7 +4,15 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../neptune/aws_neptune_cluster_parameter_group.dart'
+    show AwsNeptuneClusterParameterGroup;
+import '../neptune/aws_neptune_cluster_snapshot.dart'
+    show AwsNeptuneClusterSnapshot;
+import '../neptune/aws_neptune_global_cluster.dart'
+    show AwsNeptuneGlobalCluster;
+import '../neptune/aws_neptune_subnet_group.dart' show AwsNeptuneSubnetGroup;
 
 /// Sensitive field paths for `aws_neptune_cluster`.
 const Set<String> _awsNeptuneClusterSensitive = <String>{};
@@ -190,13 +198,13 @@ final class AwsNeptuneCluster extends Resource {
     NeptuneClusterEngine? engine,
     TfArg<String>? engineVersion,
     TfArg<String>? finalSnapshotIdentifier,
-    TfArg<String>? globalClusterIdentifier,
+    RefTo<AwsNeptuneGlobalCluster>? globalClusterIdentifier,
     TfArg<bool>? iamDatabaseAuthenticationEnabled,
-    TfArg<List<String>>? iamRoles,
+    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
     RefTo<AwsKmsKey>? kmsKeyArn,
-    TfArg<String>? neptuneClusterParameterGroupName,
+    RefTo<AwsNeptuneClusterParameterGroup>? neptuneClusterParameterGroupName,
     TfArg<String>? neptuneInstanceParameterGroupName,
-    TfArg<String>? neptuneSubnetGroupName,
+    RefTo<AwsNeptuneSubnetGroup>? neptuneSubnetGroupName,
     NeptuneClusterNetworkType? networkType,
     TfArg<num>? port,
     TfArg<String>? preferredBackupWindow,
@@ -204,7 +212,7 @@ final class AwsNeptuneCluster extends Resource {
     TfArg<String>? region,
     TfArg<String>? replicationSourceIdentifier,
     TfArg<bool>? skipFinalSnapshot,
-    TfArg<String>? snapshotIdentifier,
+    RefTo<AwsNeptuneClusterSnapshot>? snapshotIdentifier,
     TfArg<bool>? storageEncrypted,
     NeptuneClusterStorageType? storageType,
     TfArg<Map<String, String>>? tags,
@@ -229,16 +237,20 @@ final class AwsNeptuneCluster extends Resource {
            'engine': ?engine,
            'engine_version': ?engineVersion,
            'final_snapshot_identifier': ?finalSnapshotIdentifier,
-           'global_cluster_identifier': ?globalClusterIdentifier,
+           'global_cluster_identifier': ?globalClusterIdentifier?.encodeAs(
+             'id',
+           ),
            'iam_database_authentication_enabled':
                ?iamDatabaseAuthenticationEnabled,
-           'iam_roles': ?iamRoles,
+           'iam_roles': ?iamRoles?.encodeAs('arn'),
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            'neptune_cluster_parameter_group_name':
-               ?neptuneClusterParameterGroupName,
+               ?neptuneClusterParameterGroupName?.encodeAs('id'),
            'neptune_instance_parameter_group_name':
                ?neptuneInstanceParameterGroupName,
-           'neptune_subnet_group_name': ?neptuneSubnetGroupName,
+           'neptune_subnet_group_name': ?neptuneSubnetGroupName?.encodeAs(
+             'name',
+           ),
            'network_type': ?networkType,
            'port': ?port,
            'preferred_backup_window': ?preferredBackupWindow,
@@ -246,7 +258,7 @@ final class AwsNeptuneCluster extends Resource {
            'region': ?region,
            'replication_source_identifier': ?replicationSourceIdentifier,
            'skip_final_snapshot': ?skipFinalSnapshot,
-           'snapshot_identifier': ?snapshotIdentifier,
+           'snapshot_identifier': ?snapshotIdentifier?.encodeAs('id'),
            'storage_encrypted': ?storageEncrypted,
            'storage_type': ?storageType,
            'tags': ?tags,

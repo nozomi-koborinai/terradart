@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../lex/aws_lex_bot.dart' show AwsLexBot;
+
 /// Sensitive field paths for `aws_connect_bot_association`.
 const Set<String> _awsConnectBotAssociationSensitive = <String>{};
 
@@ -14,12 +17,12 @@ final class ConnectBotAssociationLexBot {
 
   final TfArg<String>? lexRegion;
 
-  final TfArg<String> name;
+  final RefTo<AwsLexBot> name;
 
   @internal
   Map<String, Object?> encode() => {
     'lex_region': ?lexRegion?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 
@@ -27,7 +30,7 @@ final class ConnectBotAssociationLexBot {
 final class AwsConnectBotAssociation extends Resource {
   AwsConnectBotAssociation(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? region,
     required ConnectBotAssociationLexBot lexBot,
     super.lifecycle,
@@ -37,7 +40,7 @@ final class AwsConnectBotAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
            'lex_bot': TfArg.literal(lexBot.encode()),
          },

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apprunner/aws_apprunner_service.dart' show AwsApprunnerService;
+
 /// Sensitive field paths for `aws_apprunner_custom_domain_association`.
 const Set<String> _awsApprunnerCustomDomainAssociationSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AwsApprunnerCustomDomainAssociation extends Resource {
     required TfArg<String> domainName,
     TfArg<bool>? enableWwwSubdomain,
     TfArg<String>? region,
-    required TfArg<String> serviceArn,
+    required RefTo<AwsApprunnerService> serviceArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +25,7 @@ final class AwsApprunnerCustomDomainAssociation extends Resource {
            'domain_name': domainName,
            'enable_www_subdomain': ?enableWwwSubdomain,
            'region': ?region,
-           'service_arn': serviceArn,
+           'service_arn': serviceArn.encodeAs('arn'),
          },
        );
 

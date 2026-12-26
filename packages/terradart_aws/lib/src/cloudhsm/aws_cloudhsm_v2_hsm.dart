@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudhsm/aws_cloudhsm_v2_cluster.dart' show AwsCloudhsmV2Cluster;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
 /// Sensitive field paths for `aws_cloudhsm_v2_hsm`.
@@ -89,7 +90,7 @@ final class AwsCloudhsmV2Hsm extends Resource {
   AwsCloudhsmV2Hsm(
     super.localName, {
     required CloudhsmV2HsmPlacement placement,
-    required TfArg<String> clusterId,
+    required RefTo<AwsCloudhsmV2Cluster> clusterId,
     TfArg<String>? ipAddress,
     TfArg<String>? region,
     super.lifecycle,
@@ -100,7 +101,7 @@ final class AwsCloudhsmV2Hsm extends Resource {
          terraformType: tfType,
          argMap: {
            ...placement.argMap,
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('cluster_id'),
            'ip_address': ?ipAddress,
            'region': ?region,
          },

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_proxy.dart' show AwsDbProxy;
+import '../db/aws_db_proxy_default_target_group.dart'
+    show AwsDbProxyDefaultTargetGroup;
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+
 /// Sensitive field paths for `aws_db_proxy_target`.
 const Set<String> _awsDbProxyTargetSensitive = <String>{};
 
@@ -15,7 +20,7 @@ sealed class DbProxyTargetDatabase {
 
   /// Sets `db_cluster_identifier`.
   const factory DbProxyTargetDatabase.dbClusterIdentifier(
-    TfArg<String> dbClusterIdentifier,
+    RefTo<AwsRdsCluster> dbClusterIdentifier,
   ) = DbProxyTargetDatabaseDbClusterIdentifier;
 
   /// Sets `db_instance_identifier`.
@@ -41,7 +46,7 @@ final class DbProxyTargetDatabaseDbClusterIdentifier
     extends DbProxyTargetDatabase {
   const DbProxyTargetDatabaseDbClusterIdentifier(this.dbClusterIdentifier);
 
-  final TfArg<String> dbClusterIdentifier;
+  final RefTo<AwsRdsCluster> dbClusterIdentifier;
 
   @internal
   @override
@@ -50,13 +55,15 @@ final class DbProxyTargetDatabaseDbClusterIdentifier
   @internal
   @override
   Map<String, Object?> encode() => {
-    'db_cluster_identifier': dbClusterIdentifier.toTfJson(),
+    'db_cluster_identifier': dbClusterIdentifier
+        .encodeAs('cluster_identifier')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'db_cluster_identifier': dbClusterIdentifier,
+    'db_cluster_identifier': dbClusterIdentifier.encodeAs('cluster_identifier'),
   };
 }
 
@@ -89,9 +96,9 @@ final class AwsDbProxyTarget extends Resource {
   AwsDbProxyTarget(
     super.localName, {
     required DbProxyTargetDatabase database,
-    required TfArg<String> dbProxyName,
+    required RefTo<AwsDbProxy> dbProxyName,
     TfArg<String>? region,
-    required TfArg<String> targetGroupName,
+    required RefTo<AwsDbProxyDefaultTargetGroup> targetGroupName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -100,9 +107,9 @@ final class AwsDbProxyTarget extends Resource {
          terraformType: tfType,
          argMap: {
            ...database.argMap,
-           'db_proxy_name': dbProxyName,
+           'db_proxy_name': dbProxyName.encodeAs('name'),
            'region': ?region,
-           'target_group_name': targetGroupName,
+           'target_group_name': targetGroupName.encodeAs('name'),
          },
        );
 

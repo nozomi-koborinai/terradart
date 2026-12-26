@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../athena/aws_athena_workgroup.dart' show AwsAthenaWorkgroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -94,7 +95,7 @@ final class AwsAthenaDatabase extends Resource {
     required TfArg<String> name,
     TfArg<Map<String, String>>? properties,
     TfArg<String>? region,
-    TfArg<String>? workgroup,
+    RefTo<AwsAthenaWorkgroup>? workgroup,
     AthenaDatabaseAclConfiguration? aclConfiguration,
     AthenaDatabaseEncryptionConfiguration? encryptionConfiguration,
     super.lifecycle,
@@ -111,7 +112,7 @@ final class AwsAthenaDatabase extends Resource {
            'name': name,
            'properties': ?properties,
            'region': ?region,
-           'workgroup': ?workgroup,
+           'workgroup': ?workgroup?.encodeAs('id'),
            if (aclConfiguration != null)
              'acl_configuration': TfArg.literal(aclConfiguration.encode()),
            if (encryptionConfiguration != null)

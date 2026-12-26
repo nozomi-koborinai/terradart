@@ -8,6 +8,7 @@ import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_synthetics_canary`.
 const Set<String> _awsSyntheticsCanarySensitive = <String>{};
@@ -164,8 +165,8 @@ final class AwsSyntheticsCanary extends Resource {
     TfArg<String>? region,
     required TfArg<String> runtimeVersion,
     RefTo<AwsS3Bucket>? s3Bucket,
-    TfArg<String>? s3Key,
-    TfArg<String>? s3Version,
+    RefTo<AwsS3Object>? s3Key,
+    RefTo<AwsS3Object>? s3Version,
     TfArg<bool>? startCanary,
     TfArg<num>? successRetentionPeriod,
     TfArg<Map<String, String>>? tags,
@@ -191,8 +192,8 @@ final class AwsSyntheticsCanary extends Resource {
            'region': ?region,
            'runtime_version': runtimeVersion,
            's3_bucket': ?s3Bucket?.encodeAs('id'),
-           's3_key': ?s3Key,
-           's3_version': ?s3Version,
+           's3_key': ?s3Key?.encodeAs('key'),
+           's3_version': ?s3Version?.encodeAs('version_id'),
            'start_canary': ?startCanary,
            'success_retention_period': ?successRetentionPeriod,
            'tags': ?tags,

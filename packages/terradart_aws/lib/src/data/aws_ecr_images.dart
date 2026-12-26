@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecr/aws_ecr_repository.dart' show AwsEcrRepository;
+
 /// Sensitive field paths for `aws_ecr_images`.
 const Set<String> _awsEcrImagesSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class DataAwsEcrImages extends Data {
     super.localName, {
     TfArg<String>? region,
     TfArg<String>? registryId,
-    required TfArg<String> repositoryName,
+    required RefTo<AwsEcrRepository> repositoryName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -20,7 +22,7 @@ final class DataAwsEcrImages extends Data {
          argMap: {
            'region': ?region,
            'registry_id': ?registryId,
-           'repository_name': repositoryName,
+           'repository_name': repositoryName.encodeAs('name'),
          },
        );
 

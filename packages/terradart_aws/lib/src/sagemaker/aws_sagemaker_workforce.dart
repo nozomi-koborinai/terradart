@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
@@ -95,14 +98,14 @@ final class SagemakerWorkforceCognitoConfig {
     required this.userPool,
   });
 
-  final TfArg<String> clientId;
+  final RefTo<AwsCognitoUserPoolClient> clientId;
 
-  final TfArg<String> userPool;
+  final RefTo<AwsCognitoUserPool> userPool;
 
   @internal
   Map<String, Object?> encode() => {
-    'client_id': clientId.toTfJson(),
-    'user_pool': userPool.toTfJson(),
+    'client_id': clientId.encodeAs('id').toTfJson(),
+    'user_pool': userPool.encodeAs('id').toTfJson(),
   };
 }
 

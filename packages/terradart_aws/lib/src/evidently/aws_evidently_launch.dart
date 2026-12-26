@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../evidently/aws_evidently_feature.dart' show AwsEvidentlyFeature;
+import '../evidently/aws_evidently_project.dart' show AwsEvidentlyProject;
+import '../evidently/aws_evidently_segment.dart' show AwsEvidentlySegment;
+
 /// Sensitive field paths for `aws_evidently_launch`.
 const Set<String> _awsEvidentlyLaunchSensitive = <String>{};
 
@@ -19,7 +23,7 @@ final class EvidentlyLaunchGroups {
 
   final TfArg<String>? description;
 
-  final TfArg<String> feature;
+  final RefTo<AwsEvidentlyFeature> feature;
 
   final TfArg<String> name;
 
@@ -28,7 +32,7 @@ final class EvidentlyLaunchGroups {
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
-    'feature': feature.toTfJson(),
+    'feature': feature.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'variation': variation.toTfJson(),
   };
@@ -131,14 +135,14 @@ final class EvidentlyLaunchSegmentOverrides {
 
   final TfArg<num> evaluationOrder;
 
-  final TfArg<String> segment;
+  final RefTo<AwsEvidentlySegment> segment;
 
   final TfArg<Map<String, num>> weights;
 
   @internal
   Map<String, Object?> encode() => {
     'evaluation_order': evaluationOrder.toTfJson(),
-    'segment': segment.toTfJson(),
+    'segment': segment.encodeAs('name').toTfJson(),
     'weights': weights.toTfJson(),
   };
 }
@@ -149,7 +153,7 @@ final class AwsEvidentlyLaunch extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> project,
+    required RefTo<AwsEvidentlyProject> project,
     TfArg<String>? randomizationSalt,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -165,7 +169,7 @@ final class AwsEvidentlyLaunch extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'project': project,
+           'project': project.encodeAs('name'),
            'randomization_salt': ?randomizationSalt,
            'region': ?region,
            'tags': ?tags,

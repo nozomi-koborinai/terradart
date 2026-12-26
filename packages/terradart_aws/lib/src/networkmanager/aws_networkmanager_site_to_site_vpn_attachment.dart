@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_core_network_policy_attachment.dart'
+    show AwsNetworkmanagerCoreNetworkPolicyAttachment;
+
 /// Sensitive field paths for `aws_networkmanager_site_to_site_vpn_attachment`.
 const Set<String> _awsNetworkmanagerSiteToSiteVpnAttachmentSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsNetworkmanagerSiteToSiteVpnAttachmentSensitive =
 final class AwsNetworkmanagerSiteToSiteVpnAttachment extends Resource {
   AwsNetworkmanagerSiteToSiteVpnAttachment(
     super.localName, {
-    required TfArg<String> coreNetworkId,
+    required RefTo<AwsNetworkmanagerCoreNetworkPolicyAttachment> coreNetworkId,
     TfArg<String>? routingPolicyLabel,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> vpnConnectionArn,
@@ -21,7 +24,7 @@ final class AwsNetworkmanagerSiteToSiteVpnAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'core_network_id': coreNetworkId,
+           'core_network_id': coreNetworkId.encodeAs('core_network_id'),
            'routing_policy_label': ?routingPolicyLabel,
            'tags': ?tags,
            'vpn_connection_arn': vpnConnectionArn,

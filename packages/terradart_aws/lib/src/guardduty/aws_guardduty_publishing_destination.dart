@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_guardduty_publishing_destination`.
@@ -27,7 +28,7 @@ final class AwsGuarddutyPublishingDestination extends Resource {
     super.localName, {
     required TfArg<String> destinationArn,
     GuarddutyPublishingDestinationType? destinationType,
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     required RefTo<AwsKmsKey> kmsKeyArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -40,7 +41,7 @@ final class AwsGuarddutyPublishingDestination extends Resource {
          argMap: {
            'destination_arn': destinationArn,
            'destination_type': ?destinationType,
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'kms_key_arn': kmsKeyArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,

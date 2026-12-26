@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+
 /// Sensitive field paths for `aws_glue_data_quality_ruleset`.
 const Set<String> _awsGlueDataQualityRulesetSensitive = <String>{};
 
@@ -18,15 +21,15 @@ final class GlueDataQualityRulesetTargetTable {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String> tableName;
+  final RefTo<AwsGlueCatalogTable> tableName;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
   };
 }
 

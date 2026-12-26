@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_redshiftserverless_namespace`.
@@ -161,8 +162,8 @@ final class AwsRedshiftserverlessNamespace extends Resource {
     TfArg<num>? adminUserPasswordWoVersion,
     Sensitive<String>? adminUsername,
     TfArg<String>? dbName,
-    TfArg<String>? defaultIamRoleArn,
-    TfArg<List<String>>? iamRoles,
+    RefTo<AwsIamRole>? defaultIamRoleArn,
+    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
     RefTo<AwsKmsKey>? kmsKeyId,
     EnumList<RedshiftserverlessNamespaceLogExports>? logExports,
     required TfArg<String> namespaceName,
@@ -180,8 +181,8 @@ final class AwsRedshiftserverlessNamespace extends Resource {
            'admin_user_password_wo_version': ?adminUserPasswordWoVersion,
            'admin_username': ?adminUsername,
            'db_name': ?dbName,
-           'default_iam_role_arn': ?defaultIamRoleArn,
-           'iam_roles': ?iamRoles,
+           'default_iam_role_arn': ?defaultIamRoleArn?.encodeAs('arn'),
+           'iam_roles': ?iamRoles?.encodeAs('arn'),
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'log_exports': ?logExports,
            'namespace_name': namespaceName,

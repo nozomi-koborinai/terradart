@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_cloudformation_stack_set`.
 const Set<String> _awsCloudformationStackSetSensitive = <String>{};
 
@@ -156,7 +158,7 @@ final class CloudformationStackSetAutoDeployment {
     this.retainStacksOnAccountRemoval,
   });
 
-  final TfArg<List<String>>? dependsOnStackSets;
+  final TfArg<List<RefTo<AwsCloudformationStackSet>>>? dependsOnStackSets;
 
   final TfArg<bool>? enabled;
 
@@ -164,7 +166,7 @@ final class CloudformationStackSetAutoDeployment {
 
   @internal
   Map<String, Object?> encode() => {
-    'depends_on_stack_sets': ?dependsOnStackSets?.toTfJson(),
+    'depends_on_stack_sets': ?dependsOnStackSets?.encodeAs('arn').toTfJson(),
     'enabled': ?enabled?.toTfJson(),
     'retain_stacks_on_account_removal': ?retainStacksOnAccountRemoval
         ?.toTfJson(),
@@ -368,11 +370,11 @@ extension type const CloudformationStackSetRegionConcurrencyType._(
 final class AwsCloudformationStackSet extends Resource {
   AwsCloudformationStackSet(
     super.localName, {
-    TfArg<String>? administrationRoleArn,
+    RefTo<AwsIamRole>? administrationRoleArn,
     CloudformationStackSetCallAs? callAs,
     EnumList<CloudformationStackSetCapabilities>? capabilities,
     TfArg<String>? description,
-    TfArg<String>? executionRoleName,
+    RefTo<AwsIamRole>? executionRoleName,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     CloudformationStackSetPermissionModel? permissionModel,
@@ -389,11 +391,11 @@ final class AwsCloudformationStackSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'administration_role_arn': ?administrationRoleArn,
+           'administration_role_arn': ?administrationRoleArn?.encodeAs('arn'),
            'call_as': ?callAs,
            'capabilities': ?capabilities,
            'description': ?description,
-           'execution_role_name': ?executionRoleName,
+           'execution_role_name': ?executionRoleName?.encodeAs('name'),
            'name': name,
            'parameters': ?parameters,
            'permission_model': ?permissionModel,

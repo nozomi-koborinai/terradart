@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_client_vpn_endpoint.dart' show AwsEc2ClientVpnEndpoint;
+
 /// Sensitive field paths for `aws_ec2_client_vpn_authorization_rule`.
 const Set<String> _awsEc2ClientVpnAuthorizationRuleSensitive = <String>{};
 
@@ -89,7 +91,7 @@ final class AwsEc2ClientVpnAuthorizationRule extends Resource {
   AwsEc2ClientVpnAuthorizationRule(
     super.localName, {
     required Ec2ClientVpnAuthorizationRuleAudience audience,
-    required TfArg<String> clientVpnEndpointId,
+    required RefTo<AwsEc2ClientVpnEndpoint> clientVpnEndpointId,
     TfArg<String>? description,
     TfArg<String>? region,
     required TfArg<String> targetNetworkCidr,
@@ -101,7 +103,7 @@ final class AwsEc2ClientVpnAuthorizationRule extends Resource {
          terraformType: tfType,
          argMap: {
            ...audience.argMap,
-           'client_vpn_endpoint_id': clientVpnEndpointId,
+           'client_vpn_endpoint_id': clientVpnEndpointId.encodeAs('id'),
            'description': ?description,
            'region': ?region,
            'target_network_cidr': targetNetworkCidr,

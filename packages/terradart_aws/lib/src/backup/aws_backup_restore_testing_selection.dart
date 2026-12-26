@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_restore_testing_plan.dart'
+    show AwsBackupRestoreTestingPlan;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_backup_restore_testing_selection`.
@@ -168,7 +170,7 @@ final class AwsBackupRestoreTestingSelection extends Resource {
     required TfArg<String> protectedResourceType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? restoreMetadataOverrides,
-    required TfArg<String> restoreTestingPlanName,
+    required RefTo<AwsBackupRestoreTestingPlan> restoreTestingPlanName,
     TfArg<num>? validationWindowHours,
     super.lifecycle,
     super.dependsOn,
@@ -183,7 +185,7 @@ final class AwsBackupRestoreTestingSelection extends Resource {
            'protected_resource_type': protectedResourceType,
            'region': ?region,
            'restore_metadata_overrides': ?restoreMetadataOverrides,
-           'restore_testing_plan_name': restoreTestingPlanName,
+           'restore_testing_plan_name': restoreTestingPlanName.encodeAs('name'),
            'validation_window_hours': ?validationWindowHours,
          },
        );

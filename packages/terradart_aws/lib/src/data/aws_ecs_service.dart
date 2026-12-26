@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
 import '../ecs/aws_ecs_service.dart';
 
 /// Sensitive field paths for `aws_ecs_service`.
@@ -11,7 +12,7 @@ const Set<String> _awsEcsServiceSensitive = <String>{};
 final class DataAwsEcsService extends Data {
   DataAwsEcsService(
     super.localName, {
-    required TfArg<String> clusterArn,
+    required RefTo<AwsEcsCluster> clusterArn,
     TfArg<String>? region,
     required TfArg<String> serviceName,
     TfArg<Map<String, String>>? tags,
@@ -21,7 +22,7 @@ final class DataAwsEcsService extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_arn': clusterArn,
+           'cluster_arn': clusterArn.encodeAs('arn'),
            'region': ?region,
            'service_name': serviceName,
            'tags': ?tags,

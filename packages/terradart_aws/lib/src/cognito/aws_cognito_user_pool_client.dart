@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_cognito_user_pool_client`.
@@ -287,7 +288,7 @@ final class AwsCognitoUserPoolClient extends Resource {
     TfArg<num>? refreshTokenValidity,
     TfArg<String>? region,
     TfArg<List<String>>? supportedIdentityProviders,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     TfArg<List<String>>? writeAttributes,
     List<CognitoUserPoolClientAnalyticsConfiguration>? analyticsConfiguration,
     List<CognitoUserPoolClientRefreshTokenRotation>? refreshTokenRotation,
@@ -320,7 +321,7 @@ final class AwsCognitoUserPoolClient extends Resource {
            'refresh_token_validity': ?refreshTokenValidity,
            'region': ?region,
            'supported_identity_providers': ?supportedIdentityProviders,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            'write_attributes': ?writeAttributes,
            if (analyticsConfiguration != null)
              'analytics_configuration': TfArg.literal([

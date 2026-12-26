@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chime/aws_chime_voice_connector.dart' show AwsChimeVoiceConnector;
+
 /// Sensitive field paths for `aws_chime_voice_connector_logging`.
 const Set<String> _awsChimeVoiceConnectorLoggingSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AwsChimeVoiceConnectorLogging extends Resource {
     TfArg<bool>? enableMediaMetricLogs,
     TfArg<bool>? enableSipLogs,
     TfArg<String>? region,
-    required TfArg<String> voiceConnectorId,
+    required RefTo<AwsChimeVoiceConnector> voiceConnectorId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +25,7 @@ final class AwsChimeVoiceConnectorLogging extends Resource {
            'enable_media_metric_logs': ?enableMediaMetricLogs,
            'enable_sip_logs': ?enableSipLogs,
            'region': ?region,
-           'voice_connector_id': voiceConnectorId,
+           'voice_connector_id': voiceConnectorId.encodeAs('id'),
          },
        );
 

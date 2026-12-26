@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appstream/aws_appstream_fleet.dart' show AwsAppstreamFleet;
+import '../appstream/aws_appstream_stack.dart' show AwsAppstreamStack;
+
 /// Sensitive field paths for `aws_appstream_fleet_stack_association`.
 const Set<String> _awsAppstreamFleetStackAssociationSensitive = <String>{};
 
@@ -9,9 +12,9 @@ const Set<String> _awsAppstreamFleetStackAssociationSensitive = <String>{};
 final class AwsAppstreamFleetStackAssociation extends Resource {
   AwsAppstreamFleetStackAssociation(
     super.localName, {
-    required TfArg<String> fleetName,
+    required RefTo<AwsAppstreamFleet> fleetName,
     TfArg<String>? region,
-    required TfArg<String> stackName,
+    required RefTo<AwsAppstreamStack> stackName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +22,9 @@ final class AwsAppstreamFleetStackAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'fleet_name': fleetName,
+           'fleet_name': fleetName.encodeAs('name'),
            'region': ?region,
-           'stack_name': stackName,
+           'stack_name': stackName.encodeAs('name'),
          },
        );
 

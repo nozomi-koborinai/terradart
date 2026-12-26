@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssmcontacts/aws_ssmcontacts_contact.dart' show AwsSsmcontactsContact;
+
 /// Sensitive field paths for `aws_ssmcontacts_contact_channel`.
 const Set<String> _awsSsmcontactsContactChannelSensitive = <String>{};
 
@@ -22,7 +24,7 @@ final class SsmcontactsContactChannelDeliveryAddress {
 final class AwsSsmcontactsContactChannel extends Resource {
   AwsSsmcontactsContactChannel(
     super.localName, {
-    required TfArg<String> contactId,
+    required RefTo<AwsSsmcontactsContact> contactId,
     required TfArg<String> name,
     TfArg<String>? region,
     required TfArg<String> type,
@@ -34,7 +36,7 @@ final class AwsSsmcontactsContactChannel extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'contact_id': contactId,
+           'contact_id': contactId.encodeAs('arn'),
            'name': name,
            'region': ?region,
            'type': type,

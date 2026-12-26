@@ -3,7 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+import '../codedeploy/aws_codedeploy_app.dart' show AwsCodedeployApp;
+import '../codedeploy/aws_codedeploy_deployment_config.dart'
+    show AwsCodedeployDeploymentConfig;
+import '../elb/aws_elb.dart' show AwsElb;
+import '../elb/aws_lb_listener.dart' show AwsLbListener;
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_codedeploy_deployment_group`.
 const Set<String> _awsCodedeployDeploymentGroupSensitive = <String>{};
@@ -424,10 +432,10 @@ final class CodedeployDeploymentGroupLoadBalancerInfo {
 final class CodedeployDeploymentGroupElbInfo {
   const CodedeployDeploymentGroupElbInfo({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<AwsElb>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `load_balancer_info.target_group_info` block of
@@ -472,10 +480,12 @@ final class CodedeployDeploymentGroupTargetGroupPairInfo {
 final class CodedeployDeploymentGroupProdTrafficRoute {
   const CodedeployDeploymentGroupProdTrafficRoute({required this.listenerArns});
 
-  final TfArg<List<String>> listenerArns;
+  final TfArg<List<RefTo<AwsLbListener>>> listenerArns;
 
   @internal
-  Map<String, Object?> encode() => {'listener_arns': listenerArns.toTfJson()};
+  Map<String, Object?> encode() => {
+    'listener_arns': listenerArns.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `load_balancer_info.target_group_pair_info.target_group` block of
@@ -484,10 +494,10 @@ final class CodedeployDeploymentGroupProdTrafficRoute {
 final class CodedeployDeploymentGroupTargetGroup {
   const CodedeployDeploymentGroupTargetGroup({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<AwsLbTargetGroup> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `load_balancer_info.target_group_pair_info.test_traffic_route` block of
@@ -540,13 +550,13 @@ final class CodedeployDeploymentGroupTriggerConfiguration {
 
   final TfArg<String> triggerName;
 
-  final TfArg<String> triggerTargetArn;
+  final RefTo<AwsSnsTopic> triggerTargetArn;
 
   @internal
   Map<String, Object?> encode() => {
     'trigger_events': triggerEvents.toTfJson(),
     'trigger_name': triggerName.toTfJson(),
-    'trigger_target_arn': triggerTargetArn.toTfJson(),
+    'trigger_target_arn': triggerTargetArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -609,9 +619,9 @@ extension type const CodedeployDeploymentGroupTriggerEvents._(TfArg<String> _)
 final class AwsCodedeployDeploymentGroup extends Resource {
   AwsCodedeployDeploymentGroup(
     super.localName, {
-    required TfArg<String> appName,
-    TfArg<List<String>>? autoscalingGroups,
-    TfArg<String>? deploymentConfigName,
+    required RefTo<AwsCodedeployApp> appName,
+    TfArg<List<RefTo<AwsAutoscalingGroup>>>? autoscalingGroups,
+    RefTo<AwsCodedeployDeploymentConfig>? deploymentConfigName,
     required TfArg<String> deploymentGroupName,
     CodedeployDeploymentGroupOutdatedInstancesStrategy?
     outdatedInstancesStrategy,
@@ -639,9 +649,9 @@ final class AwsCodedeployDeploymentGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_name': appName,
-           'autoscaling_groups': ?autoscalingGroups,
-           'deployment_config_name': ?deploymentConfigName,
+           'app_name': appName.encodeAs('name'),
+           'autoscaling_groups': ?autoscalingGroups?.encodeAs('name'),
+           'deployment_config_name': ?deploymentConfigName?.encodeAs('id'),
            'deployment_group_name': deploymentGroupName,
            'outdated_instances_strategy': ?outdatedInstancesStrategy,
            'region': ?region,

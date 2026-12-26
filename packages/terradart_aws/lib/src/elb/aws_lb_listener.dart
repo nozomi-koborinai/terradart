@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+import '../cognito/aws_cognito_user_pool_domain.dart'
+    show AwsCognitoUserPoolDomain;
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
+import '../elb/aws_lb_trust_store.dart' show AwsLbTrustStore;
+
 /// Sensitive field paths for `aws_lb_listener`.
 const Set<String> _awsLbListenerSensitive = <String>{
   'default_action.authenticate_oidc.client_secret',
@@ -168,11 +176,11 @@ final class LbListenerAuthenticateCognito {
 
   final TfArg<num>? sessionTimeout;
 
-  final TfArg<String> userPoolArn;
+  final RefTo<AwsCognitoUserPool> userPoolArn;
 
-  final TfArg<String> userPoolClientId;
+  final RefTo<AwsCognitoUserPoolClient> userPoolClientId;
 
-  final TfArg<String> userPoolDomain;
+  final RefTo<AwsCognitoUserPoolDomain> userPoolDomain;
 
   @internal
   Map<String, Object?> encode() => {
@@ -182,9 +190,9 @@ final class LbListenerAuthenticateCognito {
     'scope': ?scope?.toTfJson(),
     'session_cookie_name': ?sessionCookieName?.toTfJson(),
     'session_timeout': ?sessionTimeout?.toTfJson(),
-    'user_pool_arn': userPoolArn.toTfJson(),
-    'user_pool_client_id': userPoolClientId.toTfJson(),
-    'user_pool_domain': userPoolDomain.toTfJson(),
+    'user_pool_arn': userPoolArn.encodeAs('arn').toTfJson(),
+    'user_pool_client_id': userPoolClientId.encodeAs('id').toTfJson(),
+    'user_pool_domain': userPoolDomain.encodeAs('domain').toTfJson(),
   };
 }
 
@@ -362,13 +370,13 @@ final class LbListenerStickiness {
 final class LbListenerTargetGroup {
   const LbListenerTargetGroup({required this.arn, this.weight});
 
-  final TfArg<String> arn;
+  final RefTo<AwsLbTargetGroup> arn;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }
@@ -532,7 +540,7 @@ final class LbListenerMutualAuthentication {
 
   final LbListenerMode mode;
 
-  final TfArg<String>? trustStoreArn;
+  final RefTo<AwsLbTrustStore>? trustStoreArn;
 
   @internal
   Map<String, Object?> encode() => {
@@ -540,7 +548,7 @@ final class LbListenerMutualAuthentication {
     'ignore_client_certificate_expiry': ?ignoreClientCertificateExpiry
         ?.toTfJson(),
     'mode': mode.toTfJson(),
-    'trust_store_arn': ?trustStoreArn?.toTfJson(),
+    'trust_store_arn': ?trustStoreArn?.encodeAs('arn').toTfJson(),
   };
 }
 

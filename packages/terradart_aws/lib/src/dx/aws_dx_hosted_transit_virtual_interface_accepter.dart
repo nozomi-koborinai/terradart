@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
+import '../dx/aws_dx_hosted_transit_virtual_interface.dart'
+    show AwsDxHostedTransitVirtualInterface;
+
 /// Sensitive field paths for `aws_dx_hosted_transit_virtual_interface_accepter`.
 const Set<String> _awsDxHostedTransitVirtualInterfaceAccepterSensitive =
     <String>{};
@@ -10,12 +14,12 @@ const Set<String> _awsDxHostedTransitVirtualInterfaceAccepterSensitive =
 final class AwsDxHostedTransitVirtualInterfaceAccepter extends Resource {
   AwsDxHostedTransitVirtualInterfaceAccepter(
     super.localName, {
-    required TfArg<String> dxGatewayId,
+    required RefTo<AwsDxGateway> dxGatewayId,
     TfArg<num>? prefixPoolAllocatedCountIpv4,
     TfArg<num>? prefixPoolAllocatedCountIpv6,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualInterfaceId,
+    required RefTo<AwsDxHostedTransitVirtualInterface> virtualInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,12 +27,12 @@ final class AwsDxHostedTransitVirtualInterfaceAccepter extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dx_gateway_id': dxGatewayId,
+           'dx_gateway_id': dxGatewayId.encodeAs('id'),
            'prefix_pool_allocated_count_ipv4': ?prefixPoolAllocatedCountIpv4,
            'prefix_pool_allocated_count_ipv6': ?prefixPoolAllocatedCountIpv6,
            'region': ?region,
            'tags': ?tags,
-           'virtual_interface_id': virtualInterfaceId,
+           'virtual_interface_id': virtualInterfaceId.encodeAs('id'),
          },
        );
 

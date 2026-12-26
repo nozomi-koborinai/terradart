@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_vpc_attachment.dart'
+    show AwsNetworkmanagerVpcAttachment;
+
 /// Sensitive field paths for `aws_networkmanager_attachment_routing_policy_label`.
 const Set<String> _awsNetworkmanagerAttachmentRoutingPolicyLabelSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsNetworkmanagerAttachmentRoutingPolicyLabelSensitive =
 final class AwsNetworkmanagerAttachmentRoutingPolicyLabel extends Resource {
   AwsNetworkmanagerAttachmentRoutingPolicyLabel(
     super.localName, {
-    required TfArg<String> attachmentId,
+    required RefTo<AwsNetworkmanagerVpcAttachment> attachmentId,
     required TfArg<String> coreNetworkId,
     required TfArg<String> routingPolicyLabel,
     super.lifecycle,
@@ -20,7 +23,7 @@ final class AwsNetworkmanagerAttachmentRoutingPolicyLabel extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'attachment_id': attachmentId,
+           'attachment_id': attachmentId.encodeAs('id'),
            'core_network_id': coreNetworkId,
            'routing_policy_label': routingPolicyLabel,
          },

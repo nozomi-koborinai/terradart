@@ -3,9 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../batch/aws_batch_job_definition.dart' show AwsBatchJobDefinition;
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../cloudwatch/aws_cloudwatch_log_stream.dart'
+    show AwsCloudwatchLogStream;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
@@ -1255,7 +1259,7 @@ final class PipesPipeBatchJobParameters {
     this.retryStrategy,
   });
 
-  final TfArg<String> jobDefinition;
+  final RefTo<AwsBatchJobDefinition> jobDefinition;
 
   final TfArg<String> jobName;
 
@@ -1271,7 +1275,7 @@ final class PipesPipeBatchJobParameters {
 
   @internal
   Map<String, Object?> encode() => {
-    'job_definition': jobDefinition.toTfJson(),
+    'job_definition': jobDefinition.encodeAs('arn').toTfJson(),
     'job_name': jobName.toTfJson(),
     'parameters': ?parameters?.toTfJson(),
     'array_properties': ?arrayProperties?.encode(),
@@ -1434,13 +1438,13 @@ final class PipesPipeRetryStrategy {
 final class PipesPipeCloudwatchLogsParameters {
   const PipesPipeCloudwatchLogsParameters({this.logStreamName, this.timestamp});
 
-  final TfArg<String>? logStreamName;
+  final RefTo<AwsCloudwatchLogStream>? logStreamName;
 
   final TfArg<String>? timestamp;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_stream_name': ?logStreamName?.toTfJson(),
+    'log_stream_name': ?logStreamName?.encodeAs('name').toTfJson(),
     'timestamp': ?timestamp?.toTfJson(),
   };
 }
@@ -1485,7 +1489,7 @@ final class PipesPipeEcsTaskParameters {
 
   final TfArg<num>? taskCount;
 
-  final TfArg<String> taskDefinitionArn;
+  final RefTo<AwsEcsTaskDefinition> taskDefinitionArn;
 
   final List<PipesPipeCapacityProviderStrategy>? capacityProviderStrategy;
 
@@ -1508,7 +1512,7 @@ final class PipesPipeEcsTaskParameters {
     'reference_id': ?referenceId?.toTfJson(),
     'tags': ?tags?.toTfJson(),
     'task_count': ?taskCount?.toTfJson(),
-    'task_definition_arn': taskDefinitionArn.toTfJson(),
+    'task_definition_arn': taskDefinitionArn.encodeAs('arn').toTfJson(),
     if (capacityProviderStrategy != null)
       'capacity_provider_strategy': [
         for (final e in capacityProviderStrategy!) e.encode(),

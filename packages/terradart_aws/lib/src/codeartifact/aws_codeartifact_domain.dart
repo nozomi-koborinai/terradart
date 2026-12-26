@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_codeartifact_domain`.
 const Set<String> _awsCodeartifactDomainSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsCodeartifactDomain extends Resource {
   AwsCodeartifactDomain(
     super.localName, {
     required TfArg<String> domain,
-    TfArg<String>? encryptionKey,
+    RefTo<AwsKmsKey>? encryptionKey,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -21,7 +23,7 @@ final class AwsCodeartifactDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'domain': domain,
-           'encryption_key': ?encryptionKey,
+           'encryption_key': ?encryptionKey?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

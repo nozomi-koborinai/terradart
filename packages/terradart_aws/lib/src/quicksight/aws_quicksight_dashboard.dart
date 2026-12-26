@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_data_set.dart' show AwsQuicksightDataSet;
+import '../quicksight/aws_quicksight_template.dart' show AwsQuicksightTemplate;
+
 /// Sensitive field paths for `aws_quicksight_dashboard`.
 const Set<String> _awsQuicksightDashboardSensitive = <String>{};
 
@@ -821,13 +824,13 @@ final class QuicksightDashboardDataSetIdentifiersDeclarations {
     this.identifier,
   });
 
-  final TfArg<String>? dataSetArn;
+  final RefTo<AwsQuicksightDataSet>? dataSetArn;
 
   final TfArg<String>? identifier;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_set_arn': ?dataSetArn?.toTfJson(),
+    'data_set_arn': ?dataSetArn?.encodeAs('arn').toTfJson(),
     'identifier': ?identifier?.toTfJson(),
   };
 }
@@ -10947,13 +10950,13 @@ final class QuicksightDashboardSourceTemplate {
     required this.dataSetReferences,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsQuicksightTemplate> arn;
 
   final List<QuicksightDashboardDataSetReferences> dataSetReferences;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'data_set_references': [for (final e in dataSetReferences) e.encode()],
   };
 }
@@ -10967,13 +10970,13 @@ final class QuicksightDashboardDataSetReferences {
     required this.dataSetPlaceholder,
   });
 
-  final TfArg<String> dataSetArn;
+  final RefTo<AwsQuicksightDataSet> dataSetArn;
 
   final TfArg<String> dataSetPlaceholder;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_set_arn': dataSetArn.toTfJson(),
+    'data_set_arn': dataSetArn.encodeAs('arn').toTfJson(),
     'data_set_placeholder': dataSetPlaceholder.toTfJson(),
   };
 }

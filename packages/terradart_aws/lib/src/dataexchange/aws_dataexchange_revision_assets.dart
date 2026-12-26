@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataexchange/aws_dataexchange_data_set.dart'
+    show AwsDataexchangeDataSet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -162,7 +164,7 @@ final class AwsDataexchangeRevisionAssets extends Resource {
   AwsDataexchangeRevisionAssets(
     super.localName, {
     TfArg<String>? comment,
-    required TfArg<String> dataSetId,
+    required RefTo<AwsDataexchangeDataSet> dataSetId,
     TfArg<bool>? finalized,
     TfArg<bool>? forceDestroy,
     TfArg<String>? region,
@@ -176,7 +178,7 @@ final class AwsDataexchangeRevisionAssets extends Resource {
          terraformType: tfType,
          argMap: {
            'comment': ?comment,
-           'data_set_id': dataSetId,
+           'data_set_id': dataSetId.encodeAs('id'),
            'finalized': ?finalized,
            'force_destroy': ?forceDestroy,
            'region': ?region,

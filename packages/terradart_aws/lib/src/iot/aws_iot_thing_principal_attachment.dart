@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iot/aws_iot_thing.dart' show AwsIotThing;
+
 /// Sensitive field paths for `aws_iot_thing_principal_attachment`.
 const Set<String> _awsIotThingPrincipalAttachmentSensitive = <String>{};
 
@@ -37,7 +39,7 @@ final class AwsIotThingPrincipalAttachment extends Resource {
     super.localName, {
     required TfArg<String> principal,
     TfArg<String>? region,
-    required TfArg<String> thing,
+    required RefTo<AwsIotThing> thing,
     IotThingPrincipalAttachmentThingPrincipalType? thingPrincipalType,
     super.lifecycle,
     super.dependsOn,
@@ -48,7 +50,7 @@ final class AwsIotThingPrincipalAttachment extends Resource {
          argMap: {
            'principal': principal,
            'region': ?region,
-           'thing': thing,
+           'thing': thing.encodeAs('name'),
            'thing_principal_type': ?thingPrincipalType,
          },
        );

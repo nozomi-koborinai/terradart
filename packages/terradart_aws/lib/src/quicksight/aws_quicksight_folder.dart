@@ -48,7 +48,7 @@ final class AwsQuicksightFolder extends Resource {
     required TfArg<String> folderId,
     QuicksightFolderType? folderType,
     TfArg<String>? name,
-    TfArg<String>? parentFolderArn,
+    RefTo<AwsQuicksightFolder>? parentFolderArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<QuicksightFolderPermissions>? permissions,
@@ -63,7 +63,7 @@ final class AwsQuicksightFolder extends Resource {
            'folder_id': folderId,
            'folder_type': ?folderType,
            'name': ?name,
-           'parent_folder_arn': ?parentFolderArn,
+           'parent_folder_arn': ?parentFolderArn?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            if (permissions != null)

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_resolver_firewall_rule_group.dart'
+    show AwsRoute53ResolverFirewallRuleGroup;
+
 /// Sensitive field paths for `aws_route53_resolver_firewall_rules`.
 const Set<String> _awsRoute53ResolverFirewallRulesSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class DataAwsRoute53ResolverFirewallRules extends Data {
   DataAwsRoute53ResolverFirewallRules(
     super.localName, {
     TfArg<String>? action,
-    required TfArg<String> firewallRuleGroupId,
+    required RefTo<AwsRoute53ResolverFirewallRuleGroup> firewallRuleGroupId,
     TfArg<num>? priority,
     TfArg<String>? region,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class DataAwsRoute53ResolverFirewallRules extends Data {
          terraformType: tfType,
          argMap: {
            'action': ?action,
-           'firewall_rule_group_id': firewallRuleGroupId,
+           'firewall_rule_group_id': firewallRuleGroupId.encodeAs('id'),
            'priority': ?priority,
            'region': ?region,
          },

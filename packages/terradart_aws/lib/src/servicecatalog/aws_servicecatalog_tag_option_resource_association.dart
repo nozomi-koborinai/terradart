@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_tag_option.dart'
+    show AwsServicecatalogTagOption;
+
 /// Sensitive field paths for `aws_servicecatalog_tag_option_resource_association`.
 const Set<String> _awsServicecatalogTagOptionResourceAssociationSensitive =
     <String>{};
@@ -12,7 +15,7 @@ final class AwsServicecatalogTagOptionResourceAssociation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> resourceId,
-    required TfArg<String> tagOptionId,
+    required RefTo<AwsServicecatalogTagOption> tagOptionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,7 +25,7 @@ final class AwsServicecatalogTagOptionResourceAssociation extends Resource {
          argMap: {
            'region': ?region,
            'resource_id': resourceId,
-           'tag_option_id': tagOptionId,
+           'tag_option_id': tagOptionId.encodeAs('id'),
          },
        );
 

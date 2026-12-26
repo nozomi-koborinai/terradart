@@ -13,15 +13,18 @@ const referenceDebtPath = 'tool/reference_debt.yaml';
 /// The one reason `--fix` writes: a new input nobody has looked at yet.
 const awaitingReviewPrefix = 'awaiting-review:';
 
-/// A project, folder or billing account comes from the environment, not from
-/// a resource of the same Stack.
+/// A project, folder, billing account or AWS region comes from the
+/// environment, not from a resource of the same Stack.
 const _ambientTargets = {
   'google_project',
   'google_folder',
   'google_billing_subaccount',
+  'aws_account_region',
+  'aws_directory_service_region',
+  'aws_ssoadmin_region',
 };
 
-final _suffix = RegExp(r'_(ids?|names?|self_links?|uris?|urls?|links?)$');
+final _suffix = RegExp(r'_(ids?|names?|arns?|self_links?|uris?|urls?|links?)$');
 
 String _singular(String name) => name.endsWith('ies')
     ? '${name.substring(0, name.length - 3)}y'
@@ -39,9 +42,11 @@ String? namedFactory(String type, String leaf, Set<String> catalog) {
     leaf,
     leaf.replaceFirst(_suffix, ''),
   }.expand((s) => {s, _singular(s)});
-  final service = type.split('_').skip(1).toList();
+  final parts = type.split('_');
+  final provider = parts.first;
+  final service = parts.skip(1).toList();
   for (var n = service.length - 1; n >= 0; n--) {
-    final prefix = ['google', ...service.take(n)].join('_');
+    final prefix = [provider, ...service.take(n)].join('_');
     for (final stem in stems) {
       final target = '${prefix}_$stem';
       if (catalog.contains(target)) return target;
@@ -95,7 +100,7 @@ Map<String, Map<String, String>> parseReferenceDebt(String source) {
 String renderReferenceDebt(Map<String, Map<String, String>> debt) {
   final out = StringBuffer()
     ..writeln('# Inputs named after a factory that stay strings, with why')
-    ..writeln('# (tool/reference_debt.dart, lanes google and google-beta).')
+    ..writeln('# (tool/reference_debt.dart).')
     ..writeln('#')
     ..writeln('# To type one, add it to the `inputs:` of its lane in')
     ..writeln('# tool/reference_targets.yaml with the attribute the provider')

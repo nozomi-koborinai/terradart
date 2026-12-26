@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+import '../imagebuilder/aws_imagebuilder_component.dart'
+    show AwsImagebuilderComponent;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_imagebuilder_image_recipe`.
@@ -59,7 +62,7 @@ final class ImagebuilderImageRecipeEbs {
 
   final RefTo<AwsKmsKey>? kmsKeyId;
 
-  final TfArg<String>? snapshotId;
+  final RefTo<AwsEbsSnapshot>? snapshotId;
 
   final TfArg<num>? throughput;
 
@@ -73,7 +76,7 @@ final class ImagebuilderImageRecipeEbs {
     'encrypted': ?encrypted?.toTfJson(),
     'iops': ?iops?.toTfJson(),
     'kms_key_id': ?kmsKeyId?.encodeAs('arn').toTfJson(),
-    'snapshot_id': ?snapshotId?.toTfJson(),
+    'snapshot_id': ?snapshotId?.encodeAs('id').toTfJson(),
     'throughput': ?throughput?.toTfJson(),
     'volume_size': ?volumeSize?.toTfJson(),
     'volume_type': ?volumeType?.toTfJson(),
@@ -119,13 +122,13 @@ final class ImagebuilderImageRecipeComponent {
     this.parameter,
   });
 
-  final TfArg<String> componentArn;
+  final RefTo<AwsImagebuilderComponent> componentArn;
 
   final List<ImagebuilderImageRecipeParameter>? parameter;
 
   @internal
   Map<String, Object?> encode() => {
-    'component_arn': componentArn.toTfJson(),
+    'component_arn': componentArn.encodeAs('arn').toTfJson(),
     if (parameter != null)
       'parameter': [for (final e in parameter!) e.encode()],
   };

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../finspace/aws_finspace_kx_environment.dart'
+    show AwsFinspaceKxEnvironment;
+
 /// Sensitive field paths for `aws_finspace_kx_database`.
 const Set<String> _awsFinspaceKxDatabaseSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsFinspaceKxDatabase extends Resource {
   AwsFinspaceKxDatabase(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> environmentId,
+    required RefTo<AwsFinspaceKxEnvironment> environmentId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -22,7 +25,7 @@ final class AwsFinspaceKxDatabase extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

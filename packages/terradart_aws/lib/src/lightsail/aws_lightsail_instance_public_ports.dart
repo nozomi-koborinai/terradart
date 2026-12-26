@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_instance.dart' show AwsLightsailInstance;
+
 /// Sensitive field paths for `aws_lightsail_instance_public_ports`.
 const Set<String> _awsLightsailInstancePublicPortsSensitive = <String>{};
 
@@ -46,7 +48,7 @@ final class LightsailInstancePublicPortsPortInfo {
 final class AwsLightsailInstancePublicPorts extends Resource {
   AwsLightsailInstancePublicPorts(
     super.localName, {
-    required TfArg<String> instanceName,
+    required RefTo<AwsLightsailInstance> instanceName,
     TfArg<String>? region,
     required List<LightsailInstancePublicPortsPortInfo> portInfo,
     super.lifecycle,
@@ -56,7 +58,7 @@ final class AwsLightsailInstancePublicPorts extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_name': instanceName,
+           'instance_name': instanceName.encodeAs('name'),
            'region': ?region,
            'port_info': TfArg.literal([for (final e in portInfo) e.encode()]),
          },

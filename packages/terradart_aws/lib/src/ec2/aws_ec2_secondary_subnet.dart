@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_secondary_network.dart' show AwsEc2SecondaryNetwork;
+
 /// Sensitive field paths for `aws_ec2_secondary_subnet`.
 const Set<String> _awsEc2SecondarySubnetSensitive = <String>{};
 
@@ -92,7 +94,7 @@ final class AwsEc2SecondarySubnet extends Resource {
     Ec2SecondarySubnetAvailabilityZone? availabilityZone,
     required TfArg<String> ipv4CidrBlock,
     TfArg<String>? region,
-    required TfArg<String> secondaryNetworkId,
+    required RefTo<AwsEc2SecondaryNetwork> secondaryNetworkId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -104,7 +106,7 @@ final class AwsEc2SecondarySubnet extends Resource {
            ...?availabilityZone?.argMap,
            'ipv4_cidr_block': ipv4CidrBlock,
            'region': ?region,
-           'secondary_network_id': secondaryNetworkId,
+           'secondary_network_id': secondaryNetworkId.encodeAs('id'),
            'tags': ?tags,
          },
        );

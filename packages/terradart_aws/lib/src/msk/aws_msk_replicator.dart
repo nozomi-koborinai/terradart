@@ -4,8 +4,15 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../msk/aws_msk_cluster.dart' show AwsMskCluster;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_msk_replicator`.
 const Set<String> _awsMskReplicatorSensitive = <String>{};
@@ -48,11 +55,11 @@ final class MskReplicatorKafkaCluster {
 final class MskReplicatorAmazonMskCluster {
   const MskReplicatorAmazonMskCluster({required this.mskClusterArn});
 
-  final TfArg<String> mskClusterArn;
+  final RefTo<AwsMskCluster> mskClusterArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'msk_cluster_arn': mskClusterArn.toTfJson(),
+    'msk_cluster_arn': mskClusterArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -116,12 +123,12 @@ final class MskReplicatorSaslScram {
 
   final MskReplicatorMechanism mechanism;
 
-  final TfArg<String> secretArn;
+  final RefTo<AwsSecretsmanagerSecret> secretArn;
 
   @internal
   Map<String, Object?> encode() => {
     'mechanism': mechanism.toTfJson(),
-    'secret_arn': secretArn.toTfJson(),
+    'secret_arn': secretArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -145,11 +152,11 @@ extension type const MskReplicatorMechanism._(TfArg<String> _)
 final class MskReplicatorEncryptionInTransit {
   const MskReplicatorEncryptionInTransit({required this.rootCaCertificate});
 
-  final TfArg<String> rootCaCertificate;
+  final RefTo<AwsSecretsmanagerSecret> rootCaCertificate;
 
   @internal
   Map<String, Object?> encode() => {
-    'root_ca_certificate': rootCaCertificate.toTfJson(),
+    'root_ca_certificate': rootCaCertificate.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -162,13 +169,13 @@ final class MskReplicatorVpcConfig {
     required this.subnetIds,
   });
 
-  final TfArg<List<String>>? securityGroupsIds;
+  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupsIds;
 
   final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'security_groups_ids': ?securityGroupsIds?.toTfJson(),
+    'security_groups_ids': ?securityGroupsIds?.encodeAs('id').toTfJson(),
     'subnet_ids': subnetIds.encodeAs('id').toTfJson(),
   };
 }
@@ -234,13 +241,13 @@ final class MskReplicatorCloudwatchLogs {
 final class MskReplicatorFirehose {
   const MskReplicatorFirehose({this.deliveryStream, required this.enabled});
 
-  final TfArg<String>? deliveryStream;
+  final RefTo<AwsKinesisFirehoseDeliveryStream>? deliveryStream;
 
   final TfArg<bool> enabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream': ?deliveryStream?.toTfJson(),
+    'delivery_stream': ?deliveryStream?.encodeAs('name').toTfJson(),
     'enabled': enabled.toTfJson(),
   };
 }
@@ -308,7 +315,7 @@ sealed class MskReplicatorSourceKafkaCluster {
 
   /// Sets `source_kafka_cluster_arn`.
   const factory MskReplicatorSourceKafkaCluster.sourceKafkaClusterArn(
-    TfArg<String> sourceKafkaClusterArn,
+    RefTo<AwsMskCluster> sourceKafkaClusterArn,
   ) = MskReplicatorSourceKafkaClusterArn;
 
   /// Sets `source_kafka_cluster_id`.
@@ -329,7 +336,7 @@ final class MskReplicatorSourceKafkaClusterArn
     extends MskReplicatorSourceKafkaCluster {
   const MskReplicatorSourceKafkaClusterArn(this.sourceKafkaClusterArn);
 
-  final TfArg<String> sourceKafkaClusterArn;
+  final RefTo<AwsMskCluster> sourceKafkaClusterArn;
 
   @internal
   @override
@@ -338,7 +345,9 @@ final class MskReplicatorSourceKafkaClusterArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_kafka_cluster_arn': sourceKafkaClusterArn.toTfJson(),
+    'source_kafka_cluster_arn': sourceKafkaClusterArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -369,7 +378,7 @@ sealed class MskReplicatorTargetKafkaCluster {
 
   /// Sets `target_kafka_cluster_arn`.
   const factory MskReplicatorTargetKafkaCluster.targetKafkaClusterArn(
-    TfArg<String> targetKafkaClusterArn,
+    RefTo<AwsMskCluster> targetKafkaClusterArn,
   ) = MskReplicatorTargetKafkaClusterArn;
 
   /// Sets `target_kafka_cluster_id`.
@@ -390,7 +399,7 @@ final class MskReplicatorTargetKafkaClusterArn
     extends MskReplicatorTargetKafkaCluster {
   const MskReplicatorTargetKafkaClusterArn(this.targetKafkaClusterArn);
 
-  final TfArg<String> targetKafkaClusterArn;
+  final RefTo<AwsMskCluster> targetKafkaClusterArn;
 
   @internal
   @override
@@ -399,7 +408,9 @@ final class MskReplicatorTargetKafkaClusterArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'target_kafka_cluster_arn': targetKafkaClusterArn.toTfJson(),
+    'target_kafka_cluster_arn': targetKafkaClusterArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -596,7 +607,7 @@ final class AwsMskReplicator extends Resource {
     TfArg<String>? description,
     TfArg<String>? region,
     required TfArg<String> replicatorName,
-    required TfArg<String> serviceExecutionRoleArn,
+    required RefTo<AwsIamRole> serviceExecutionRoleArn,
     TfArg<Map<String, String>>? tags,
     required List<MskReplicatorKafkaCluster> kafkaCluster,
     MskReplicatorLogDelivery? logDelivery,
@@ -611,7 +622,9 @@ final class AwsMskReplicator extends Resource {
            'description': ?description,
            'region': ?region,
            'replicator_name': replicatorName,
-           'service_execution_role_arn': serviceExecutionRoleArn,
+           'service_execution_role_arn': serviceExecutionRoleArn.encodeAs(
+             'arn',
+           ),
            'tags': ?tags,
            'kafka_cluster': TfArg.literal([
              for (final e in kafkaCluster) e.encode(),

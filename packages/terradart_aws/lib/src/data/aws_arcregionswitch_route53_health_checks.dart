@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../arcregionswitch/aws_arcregionswitch_plan.dart'
+    show AwsArcregionswitchPlan;
+
 /// Sensitive field paths for `aws_arcregionswitch_route53_health_checks`.
 const Set<String> _awsArcregionswitchRoute53HealthChecksSensitive = <String>{};
 
@@ -9,14 +12,14 @@ const Set<String> _awsArcregionswitchRoute53HealthChecksSensitive = <String>{};
 final class DataAwsArcregionswitchRoute53HealthChecks extends Data {
   DataAwsArcregionswitchRoute53HealthChecks(
     super.localName, {
-    required TfArg<String> planArn,
+    required RefTo<AwsArcregionswitchPlan> planArn,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'plan_arn': planArn, 'region': ?region},
+         argMap: {'plan_arn': planArn.encodeAs('arn'), 'region': ?region},
        );
 
   static const String tfType = 'aws_arcregionswitch_route53_health_checks';

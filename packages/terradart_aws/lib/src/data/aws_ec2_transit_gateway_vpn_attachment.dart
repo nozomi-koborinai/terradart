@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_vpn_attachment`.
 const Set<String> _awsEc2TransitGatewayVpnAttachmentSensitive = <String>{};
 
@@ -32,7 +34,7 @@ final class DataAwsEc2TransitGatewayVpnAttachment extends Data {
     super.localName, {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? transitGatewayId,
+    RefTo<AwsEc2TransitGateway>? transitGatewayId,
     TfArg<String>? vpnConnectionId,
     List<DataEc2TransitGatewayVpnAttachmentFilter>? filter,
     super.dependsOn,
@@ -43,7 +45,7 @@ final class DataAwsEc2TransitGatewayVpnAttachment extends Data {
          argMap: {
            'region': ?region,
            'tags': ?tags,
-           'transit_gateway_id': ?transitGatewayId,
+           'transit_gateway_id': ?transitGatewayId?.encodeAs('id'),
            'vpn_connection_id': ?vpnConnectionId,
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),

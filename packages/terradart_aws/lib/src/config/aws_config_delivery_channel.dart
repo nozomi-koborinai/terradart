@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -68,7 +69,7 @@ final class AwsConfigDeliveryChannel extends Resource {
     TfArg<String>? region,
     required RefTo<AwsS3Bucket> s3BucketName,
     TfArg<String>? s3KeyPrefix,
-    TfArg<String>? s3KmsKeyArn,
+    RefTo<AwsKmsKey>? s3KmsKeyArn,
     RefTo<AwsSnsTopic>? snsTopicArn,
     ConfigDeliveryChannelSnapshotDeliveryProperties? snapshotDeliveryProperties,
     super.lifecycle,
@@ -82,7 +83,7 @@ final class AwsConfigDeliveryChannel extends Resource {
            'region': ?region,
            's3_bucket_name': s3BucketName.encodeAs('id'),
            's3_key_prefix': ?s3KeyPrefix,
-           's3_kms_key_arn': ?s3KmsKeyArn,
+           's3_kms_key_arn': ?s3KmsKeyArn?.encodeAs('arn'),
            'sns_topic_arn': ?snsTopicArn?.encodeAs('arn'),
            if (snapshotDeliveryProperties != null)
              'snapshot_delivery_properties': TfArg.literal(

@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../pinpointsmsvoicev2/aws_pinpointsmsvoicev2_opt_out_list.dart'
+    show AwsPinpointsmsvoicev2OptOutList;
+import '../pinpointsmsvoicev2/aws_pinpointsmsvoicev2_phone_number.dart'
+    show AwsPinpointsmsvoicev2PhoneNumber;
+
 /// Sensitive field paths for `aws_pinpointsmsvoicev2_pool`.
 const Set<String> _awsPinpointsmsvoicev2PoolSensitive = <String>{};
 
@@ -34,14 +40,15 @@ final class AwsPinpointsmsvoicev2Pool extends Resource {
     TfArg<bool>? deletionProtectionEnabled,
     TfArg<String>? isoCountryCode,
     required Pinpointsmsvoicev2PoolMessageType messageType,
-    TfArg<String>? optOutListName,
-    required TfArg<List<String>> originationIdentities,
+    RefTo<AwsPinpointsmsvoicev2OptOutList>? optOutListName,
+    required TfArg<List<RefTo<AwsPinpointsmsvoicev2PhoneNumber>>>
+    originationIdentities,
     TfArg<String>? region,
     TfArg<bool>? selfManagedOptOutsEnabled,
     TfArg<bool>? sharedRoutesEnabled,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? twoWayChannelArn,
-    TfArg<String>? twoWayChannelRole,
+    RefTo<AwsIamRole>? twoWayChannelRole,
     TfArg<bool>? twoWayEnabled,
     super.lifecycle,
     super.dependsOn,
@@ -53,14 +60,14 @@ final class AwsPinpointsmsvoicev2Pool extends Resource {
            'deletion_protection_enabled': ?deletionProtectionEnabled,
            'iso_country_code': ?isoCountryCode,
            'message_type': messageType,
-           'opt_out_list_name': ?optOutListName,
-           'origination_identities': originationIdentities,
+           'opt_out_list_name': ?optOutListName?.encodeAs('name'),
+           'origination_identities': originationIdentities.encodeAs('arn'),
            'region': ?region,
            'self_managed_opt_outs_enabled': ?selfManagedOptOutsEnabled,
            'shared_routes_enabled': ?sharedRoutesEnabled,
            'tags': ?tags,
            'two_way_channel_arn': ?twoWayChannelArn,
-           'two_way_channel_role': ?twoWayChannelRole,
+           'two_way_channel_role': ?twoWayChannelRole?.encodeAs('arn'),
            'two_way_enabled': ?twoWayEnabled,
          },
        );

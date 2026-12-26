@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../keyspaces/aws_keyspaces_keyspace.dart' show AwsKeyspacesKeyspace;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_keyspaces_table`.
@@ -295,7 +296,7 @@ final class AwsKeyspacesTable extends Resource {
   AwsKeyspacesTable(
     super.localName, {
     TfArg<num>? defaultTimeToLive,
-    required TfArg<String> keyspaceName,
+    required RefTo<AwsKeyspacesKeyspace> keyspaceName,
     TfArg<String>? region,
     required TfArg<String> tableName,
     TfArg<Map<String, String>>? tags,
@@ -314,7 +315,7 @@ final class AwsKeyspacesTable extends Resource {
          terraformType: tfType,
          argMap: {
            'default_time_to_live': ?defaultTimeToLive,
-           'keyspace_name': keyspaceName,
+           'keyspace_name': keyspaceName.encodeAs('name'),
            'region': ?region,
            'table_name': tableName,
            'tags': ?tags,

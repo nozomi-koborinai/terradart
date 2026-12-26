@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../iam/aws_iam_user.dart' show AwsIamUser;
+
 /// Sensitive field paths for `aws_datazone_user_profile`.
 const Set<String> _awsDatazoneUserProfileSensitive = <String>{};
 
@@ -67,10 +70,10 @@ extension type const DatazoneUserProfileUserType._(TfArg<String> _)
 final class AwsDatazoneUserProfile extends Resource {
   AwsDatazoneUserProfile(
     super.localName, {
-    required TfArg<String> domainIdentifier,
+    required RefTo<AwsDatazoneDomain> domainIdentifier,
     TfArg<String>? region,
     DatazoneUserProfileStatus? status,
-    required TfArg<String> userIdentifier,
+    required RefTo<AwsIamUser> userIdentifier,
     DatazoneUserProfileUserType? userType,
     super.lifecycle,
     super.dependsOn,
@@ -79,10 +82,10 @@ final class AwsDatazoneUserProfile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_identifier': domainIdentifier,
+           'domain_identifier': domainIdentifier.encodeAs('id'),
            'region': ?region,
            'status': ?status,
-           'user_identifier': userIdentifier,
+           'user_identifier': userIdentifier.encodeAs('arn'),
            'user_type': ?userType,
          },
        );

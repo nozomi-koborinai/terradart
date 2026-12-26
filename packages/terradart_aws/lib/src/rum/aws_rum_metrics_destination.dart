@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../rum/aws_rum_app_monitor.dart' show AwsRumAppMonitor;
 
 /// Sensitive field paths for `aws_rum_metrics_destination`.
 const Set<String> _awsRumMetricsDestinationSensitive = <String>{};
@@ -25,7 +26,7 @@ extension type const RumMetricsDestination._(TfArg<String> _)
 final class AwsRumMetricsDestination extends Resource {
   AwsRumMetricsDestination(
     super.localName, {
-    required TfArg<String> appMonitorName,
+    required RefTo<AwsRumAppMonitor> appMonitorName,
     required RumMetricsDestination destination,
     TfArg<String>? destinationArn,
     RefTo<AwsIamRole>? iamRoleArn,
@@ -37,7 +38,7 @@ final class AwsRumMetricsDestination extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_monitor_name': appMonitorName,
+           'app_monitor_name': appMonitorName.encodeAs('name'),
            'destination': destination,
            'destination_arn': ?destinationArn,
            'iam_role_arn': ?iamRoleArn?.encodeAs('arn'),

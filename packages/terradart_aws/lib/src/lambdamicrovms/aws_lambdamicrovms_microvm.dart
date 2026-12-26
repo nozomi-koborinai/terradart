@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambdamicrovms/aws_lambdamicrovms_image.dart'
+    show AwsLambdamicrovmsImage;
 
 /// Sensitive field paths for `aws_lambdamicrovms_microvm`.
 const Set<String> _awsLambdamicrovmsMicrovmSensitive = <String>{};
@@ -84,7 +86,7 @@ final class AwsLambdamicrovmsMicrovm extends Resource {
     super.localName, {
     TfArg<List<String>>? egressNetworkConnectors,
     RefTo<AwsIamRole>? executionRoleArn,
-    required TfArg<String> imageArn,
+    required RefTo<AwsLambdamicrovmsImage> imageArn,
     TfArg<String>? imageVersion,
     TfArg<List<String>>? ingressNetworkConnectors,
     TfArg<num>? maximumDurationInSeconds,
@@ -101,7 +103,7 @@ final class AwsLambdamicrovmsMicrovm extends Resource {
          argMap: {
            'egress_network_connectors': ?egressNetworkConnectors,
            'execution_role_arn': ?executionRoleArn?.encodeAs('arn'),
-           'image_arn': imageArn,
+           'image_arn': imageArn.encodeAs('arn'),
            'image_version': ?imageVersion,
            'ingress_network_connectors': ?ingressNetworkConnectors,
            'maximum_duration_in_seconds': ?maximumDurationInSeconds,

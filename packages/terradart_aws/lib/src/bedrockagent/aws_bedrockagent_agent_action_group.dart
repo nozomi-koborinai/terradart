@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent.dart' show AwsBedrockagentAgent;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_bedrockagent_agent_action_group`.
 const Set<String> _awsBedrockagentAgentActionGroupSensitive = <String>{};
@@ -162,12 +165,12 @@ final class BedrockagentAgentActionGroupExecutor {
 
   final BedrockagentAgentActionGroupCustomControl? customControl;
 
-  final TfArg<String>? lambda;
+  final RefTo<AwsLambdaFunction>? lambda;
 
   @internal
   Map<String, Object?> encode() => {
     'custom_control': ?customControl?.toTfJson(),
-    'lambda': ?lambda?.toTfJson(),
+    'lambda': ?lambda?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -260,12 +263,12 @@ final class BedrockagentAgentActionGroupS3 {
 
   final RefTo<AwsS3Bucket>? s3BucketName;
 
-  final TfArg<String>? s3ObjectKey;
+  final RefTo<AwsS3Object>? s3ObjectKey;
 
   @internal
   Map<String, Object?> encode() => {
     's3_bucket_name': ?s3BucketName?.encodeAs('id').toTfJson(),
-    's3_object_key': ?s3ObjectKey?.toTfJson(),
+    's3_object_key': ?s3ObjectKey?.encodeAs('key').toTfJson(),
   };
 }
 
@@ -392,7 +395,7 @@ final class AwsBedrockagentAgentActionGroup extends Resource {
     super.localName, {
     required TfArg<String> actionGroupName,
     BedrockagentAgentActionGroupState? actionGroupState,
-    required TfArg<String> agentId,
+    required RefTo<AwsBedrockagentAgent> agentId,
     required TfArg<String> agentVersion,
     BedrockagentAgentActionGroupDefinition? definition,
     TfArg<bool>? prepareAgent,
@@ -410,7 +413,7 @@ final class AwsBedrockagentAgentActionGroup extends Resource {
          argMap: {
            'action_group_name': actionGroupName,
            'action_group_state': ?actionGroupState,
-           'agent_id': agentId,
+           'agent_id': agentId.encodeAs('agent_id'),
            'agent_version': agentVersion,
            ...?definition?.argMap,
            'prepare_agent': ?prepareAgent,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directory_service_shared_directory`.
 const Set<String> _awsDirectoryServiceSharedDirectorySensitive = <String>{
   'notes',
@@ -69,7 +72,7 @@ extension type const DirectoryServiceSharedDirectoryType._(TfArg<String> _)
 final class AwsDirectoryServiceSharedDirectory extends Resource {
   AwsDirectoryServiceSharedDirectory(
     super.localName, {
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     DirectoryServiceSharedDirectoryMethod? method,
     Sensitive<String>? notes,
     TfArg<String>? region,
@@ -81,7 +84,7 @@ final class AwsDirectoryServiceSharedDirectory extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'method': ?method,
            'notes': ?notes,
            'region': ?region,

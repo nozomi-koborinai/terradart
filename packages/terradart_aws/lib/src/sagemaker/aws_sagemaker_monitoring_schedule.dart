@@ -7,6 +7,9 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_data_quality_job_definition.dart'
+    show AwsSagemakerDataQualityJobDefinition;
+import '../sagemaker/aws_sagemaker_endpoint.dart' show AwsSagemakerEndpoint;
 
 /// Sensitive field paths for `aws_sagemaker_monitoring_schedule`.
 const Set<String> _awsSagemakerMonitoringScheduleSensitive = <String>{};
@@ -22,7 +25,8 @@ final class SagemakerMonitoringScheduleConfig {
     this.scheduleConfig,
   });
 
-  final TfArg<String>? monitoringJobDefinitionName;
+  final RefTo<AwsSagemakerDataQualityJobDefinition>?
+  monitoringJobDefinitionName;
 
   final SagemakerMonitoringScheduleMonitoringType monitoringType;
 
@@ -33,7 +37,9 @@ final class SagemakerMonitoringScheduleConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'monitoring_job_definition_name': ?monitoringJobDefinitionName?.toTfJson(),
+    'monitoring_job_definition_name': ?monitoringJobDefinitionName
+        ?.encodeAs('name')
+        .toTfJson(),
     'monitoring_type': monitoringType.toTfJson(),
     'monitoring_job_definition': ?monitoringJobDefinition?.encode(),
     'schedule_config': ?scheduleConfig?.encode(),
@@ -397,7 +403,7 @@ final class SagemakerMonitoringScheduleEndpointInput {
 
   final TfArg<String>? endTimeOffset;
 
-  final TfArg<String> endpointName;
+  final RefTo<AwsSagemakerEndpoint> endpointName;
 
   final TfArg<String>? excludeFeaturesAttribute;
 
@@ -421,7 +427,7 @@ final class SagemakerMonitoringScheduleEndpointInput {
   @internal
   Map<String, Object?> encode() => {
     'end_time_offset': ?endTimeOffset?.toTfJson(),
-    'endpoint_name': endpointName.toTfJson(),
+    'endpoint_name': endpointName.encodeAs('name').toTfJson(),
     'exclude_features_attribute': ?excludeFeaturesAttribute?.toTfJson(),
     'features_attribute': ?featuresAttribute?.toTfJson(),
     'inference_attribute': ?inferenceAttribute?.toTfJson(),

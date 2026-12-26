@@ -2,7 +2,14 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_carrier_gateway.dart' show AwsEc2CarrierGateway;
+import '../ec2/aws_ec2_managed_prefix_list.dart' show AwsEc2ManagedPrefixList;
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_egress_only_internet_gateway.dart'
+    show AwsEgressOnlyInternetGateway;
+import '../ec2/aws_nat_gateway.dart' show AwsNatGateway;
 import '../ec2/aws_route.dart';
+import '../ec2/aws_vpc_peering_connection.dart' show AwsVpcPeeringConnection;
 
 /// Sensitive field paths for `aws_route`.
 const Set<String> _awsRouteSensitive = <String>{};
@@ -11,44 +18,46 @@ const Set<String> _awsRouteSensitive = <String>{};
 final class DataAwsRoute extends Data {
   DataAwsRoute(
     super.localName, {
-    TfArg<String>? carrierGatewayId,
+    RefTo<AwsEc2CarrierGateway>? carrierGatewayId,
     TfArg<String>? coreNetworkArn,
     TfArg<String>? destinationCidrBlock,
     TfArg<String>? destinationIpv6CidrBlock,
-    TfArg<String>? destinationPrefixListId,
-    TfArg<String>? egressOnlyGatewayId,
+    RefTo<AwsEc2ManagedPrefixList>? destinationPrefixListId,
+    RefTo<AwsEgressOnlyInternetGateway>? egressOnlyGatewayId,
     TfArg<String>? gatewayId,
     TfArg<String>? instanceId,
     TfArg<String>? localGatewayId,
-    TfArg<String>? natGatewayId,
+    RefTo<AwsNatGateway>? natGatewayId,
     TfArg<String>? networkInterfaceId,
     TfArg<String>? odbNetworkArn,
     TfArg<String>? region,
     required TfArg<String> routeTableId,
-    TfArg<String>? transitGatewayId,
-    TfArg<String>? vpcPeeringConnectionId,
+    RefTo<AwsEc2TransitGateway>? transitGatewayId,
+    RefTo<AwsVpcPeeringConnection>? vpcPeeringConnectionId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'carrier_gateway_id': ?carrierGatewayId,
+           'carrier_gateway_id': ?carrierGatewayId?.encodeAs('id'),
            'core_network_arn': ?coreNetworkArn,
            'destination_cidr_block': ?destinationCidrBlock,
            'destination_ipv6_cidr_block': ?destinationIpv6CidrBlock,
-           'destination_prefix_list_id': ?destinationPrefixListId,
-           'egress_only_gateway_id': ?egressOnlyGatewayId,
+           'destination_prefix_list_id': ?destinationPrefixListId?.encodeAs(
+             'id',
+           ),
+           'egress_only_gateway_id': ?egressOnlyGatewayId?.encodeAs('id'),
            'gateway_id': ?gatewayId,
            'instance_id': ?instanceId,
            'local_gateway_id': ?localGatewayId,
-           'nat_gateway_id': ?natGatewayId,
+           'nat_gateway_id': ?natGatewayId?.encodeAs('id'),
            'network_interface_id': ?networkInterfaceId,
            'odb_network_arn': ?odbNetworkArn,
            'region': ?region,
            'route_table_id': routeTableId,
-           'transit_gateway_id': ?transitGatewayId,
-           'vpc_peering_connection_id': ?vpcPeeringConnectionId,
+           'transit_gateway_id': ?transitGatewayId?.encodeAs('id'),
+           'vpc_peering_connection_id': ?vpcPeeringConnectionId?.encodeAs('id'),
          },
        );
 

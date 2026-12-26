@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../config/aws_config_connector.dart' show AwsConfigConnector;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_securityhub_connector_v2`.
@@ -44,7 +45,7 @@ final class SecurityhubConnectorV2Azure {
     this.scopeConfiguration,
   });
 
-  final TfArg<String> awsConfigConnectorArn;
+  final RefTo<AwsConfigConnector> awsConfigConnectorArn;
 
   final TfArg<List<String>> azureRegions;
 
@@ -52,7 +53,9 @@ final class SecurityhubConnectorV2Azure {
 
   @internal
   Map<String, Object?> encode() => {
-    'aws_config_connector_arn': awsConfigConnectorArn.toTfJson(),
+    'aws_config_connector_arn': awsConfigConnectorArn
+        .encodeAs('arn')
+        .toTfJson(),
     'azure_regions': azureRegions.toTfJson(),
     if (scopeConfiguration != null)
       'scope_configuration': [for (final e in scopeConfiguration!) e.encode()],

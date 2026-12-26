@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_workspacesweb_ip_access_settings`.
 const Set<String> _awsWorkspaceswebIpAccessSettingsSensitive = <String>{};
 
@@ -31,7 +33,7 @@ final class AwsWorkspaceswebIpAccessSettings extends Resource {
   AwsWorkspaceswebIpAccessSettings(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
-    TfArg<String>? customerManagedKey,
+    RefTo<AwsKmsKey>? customerManagedKey,
     TfArg<String>? description,
     required TfArg<String> displayName,
     TfArg<String>? region,
@@ -45,7 +47,7 @@ final class AwsWorkspaceswebIpAccessSettings extends Resource {
          terraformType: tfType,
          argMap: {
            'additional_encryption_context': ?additionalEncryptionContext,
-           'customer_managed_key': ?customerManagedKey,
+           'customer_managed_key': ?customerManagedKey?.encodeAs('arn'),
            'description': ?description,
            'display_name': displayName,
            'region': ?region,

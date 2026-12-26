@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+
 /// Sensitive field paths for `aws_acmpca_certificate_authority_certificate`.
 const Set<String> _awsAcmpcaCertificateAuthorityCertificateSensitive =
     <String>{};
@@ -11,7 +14,7 @@ final class AwsAcmpcaCertificateAuthorityCertificate extends Resource {
   AwsAcmpcaCertificateAuthorityCertificate(
     super.localName, {
     required TfArg<String> certificate,
-    required TfArg<String> certificateAuthorityArn,
+    required RefTo<AwsAcmpcaCertificateAuthority> certificateAuthorityArn,
     TfArg<String>? certificateChain,
     TfArg<String>? region,
     super.lifecycle,
@@ -22,7 +25,7 @@ final class AwsAcmpcaCertificateAuthorityCertificate extends Resource {
          terraformType: tfType,
          argMap: {
            'certificate': certificate,
-           'certificate_authority_arn': certificateAuthorityArn,
+           'certificate_authority_arn': certificateAuthorityArn.encodeAs('arn'),
            'certificate_chain': ?certificateChain,
            'region': ?region,
          },

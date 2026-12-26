@@ -3,8 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_certificate.dart' show AwsDmsCertificate;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_dms_endpoint`.
 const Set<String> _awsDmsEndpointSensitive = <String>{
@@ -150,7 +155,7 @@ final class DmsEndpointElasticsearchSettings {
 
   final TfArg<num>? fullLoadErrorPercentage;
 
-  final TfArg<String> serviceAccessRoleArn;
+  final RefTo<AwsIamRole> serviceAccessRoleArn;
 
   final TfArg<bool>? useNewMappingType;
 
@@ -159,7 +164,7 @@ final class DmsEndpointElasticsearchSettings {
     'endpoint_uri': endpointUri.toTfJson(),
     'error_retry_duration': ?errorRetryDuration?.toTfJson(),
     'full_load_error_percentage': ?fullLoadErrorPercentage?.toTfJson(),
-    'service_access_role_arn': serviceAccessRoleArn.toTfJson(),
+    'service_access_role_arn': serviceAccessRoleArn.encodeAs('arn').toTfJson(),
     'use_new_mapping_type': ?useNewMappingType?.toTfJson(),
   };
 }
@@ -345,9 +350,9 @@ final class DmsEndpointKinesisSettings {
 
   final TfArg<bool>? partitionIncludeSchemaTable;
 
-  final TfArg<String>? serviceAccessRoleArn;
+  final RefTo<AwsIamRole>? serviceAccessRoleArn;
 
-  final TfArg<String>? streamArn;
+  final RefTo<AwsKinesisStream>? streamArn;
 
   final TfArg<bool>? useLargeIntegerValue;
 
@@ -360,8 +365,10 @@ final class DmsEndpointKinesisSettings {
     'include_transaction_details': ?includeTransactionDetails?.toTfJson(),
     'message_format': ?messageFormat?.toTfJson(),
     'partition_include_schema_table': ?partitionIncludeSchemaTable?.toTfJson(),
-    'service_access_role_arn': ?serviceAccessRoleArn?.toTfJson(),
-    'stream_arn': ?streamArn?.toTfJson(),
+    'service_access_role_arn': ?serviceAccessRoleArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'stream_arn': ?streamArn?.encodeAs('arn').toTfJson(),
     'use_large_integer_value': ?useLargeIntegerValue?.toTfJson(),
   };
 }
@@ -829,7 +836,7 @@ final class DmsEndpointPostgresSettings {
 
   final DmsEndpointPluginName? pluginName;
 
-  final TfArg<String>? serviceAccessRoleArn;
+  final RefTo<AwsIamRole>? serviceAccessRoleArn;
 
   final TfArg<String>? slotName;
 
@@ -851,7 +858,9 @@ final class DmsEndpointPostgresSettings {
     'map_long_varchar_as': ?mapLongVarcharAs?.toTfJson(),
     'max_file_size': ?maxFileSize?.toTfJson(),
     'plugin_name': ?pluginName?.toTfJson(),
-    'service_access_role_arn': ?serviceAccessRoleArn?.toTfJson(),
+    'service_access_role_arn': ?serviceAccessRoleArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'slot_name': ?slotName?.toTfJson(),
   };
 }
@@ -1019,7 +1028,7 @@ final class DmsEndpointRedshiftSettings {
 
   final TfArg<String>? serverSideEncryptionKmsKeyId;
 
-  final TfArg<String>? serviceAccessRoleArn;
+  final RefTo<AwsIamRole>? serviceAccessRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1028,7 +1037,9 @@ final class DmsEndpointRedshiftSettings {
     'encryption_mode': ?encryptionMode?.toTfJson(),
     'server_side_encryption_kms_key_id': ?serverSideEncryptionKmsKeyId
         ?.toTfJson(),
-    'service_access_role_arn': ?serviceAccessRoleArn?.toTfJson(),
+    'service_access_role_arn': ?serviceAccessRoleArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -1051,7 +1062,7 @@ extension type const DmsEndpointEncryptionMode._(TfArg<String> _)
 final class AwsDmsEndpoint extends Resource {
   AwsDmsEndpoint(
     super.localName, {
-    TfArg<String>? certificateArn,
+    RefTo<AwsDmsCertificate>? certificateArn,
     TfArg<String>? databaseName,
     required TfArg<String> endpointId,
     required DmsEndpointType endpointType,
@@ -1062,10 +1073,10 @@ final class AwsDmsEndpoint extends Resource {
     TfArg<bool>? pauseReplicationTasks,
     TfArg<num>? port,
     TfArg<String>? region,
-    TfArg<String>? secretsManagerAccessRoleArn,
-    TfArg<String>? secretsManagerArn,
+    RefTo<AwsIamRole>? secretsManagerAccessRoleArn,
+    RefTo<AwsSecretsmanagerSecret>? secretsManagerArn,
     TfArg<String>? serverName,
-    TfArg<String>? serviceAccessRole,
+    RefTo<AwsIamRole>? serviceAccessRole,
     DmsEndpointSslMode? sslMode,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
@@ -1085,7 +1096,7 @@ final class AwsDmsEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_arn': ?certificateArn,
+           'certificate_arn': ?certificateArn?.encodeAs('certificate_arn'),
            'database_name': ?databaseName,
            'endpoint_id': endpointId,
            'endpoint_type': endpointType,
@@ -1096,10 +1107,11 @@ final class AwsDmsEndpoint extends Resource {
            'pause_replication_tasks': ?pauseReplicationTasks,
            'port': ?port,
            'region': ?region,
-           'secrets_manager_access_role_arn': ?secretsManagerAccessRoleArn,
-           'secrets_manager_arn': ?secretsManagerArn,
+           'secrets_manager_access_role_arn': ?secretsManagerAccessRoleArn
+               ?.encodeAs('arn'),
+           'secrets_manager_arn': ?secretsManagerArn?.encodeAs('id'),
            'server_name': ?serverName,
-           'service_access_role': ?serviceAccessRole,
+           'service_access_role': ?serviceAccessRole?.encodeAs('arn'),
            'ssl_mode': ?sslMode,
            'tags': ?tags,
            'username': ?username,

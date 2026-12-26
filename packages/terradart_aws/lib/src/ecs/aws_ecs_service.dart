@@ -3,11 +3,28 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ecs/aws_ecs_capacity_provider.dart' show AwsEcsCapacityProvider;
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
+import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
+import '../elb/aws_elb.dart' show AwsElb;
+import '../elb/aws_lb_listener_rule.dart' show AwsLbListenerRule;
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../service_discovery/aws_service_discovery_http_namespace.dart'
+    show AwsServiceDiscoveryHttpNamespace;
+import '../service_discovery/aws_service_discovery_service.dart'
+    show AwsServiceDiscoveryService;
+import '../vpclattice/aws_vpclattice_target_group.dart'
+    show AwsVpclatticeTargetGroup;
 
 /// Sensitive field paths for `aws_ecs_service`.
 const Set<String> _awsEcsServiceSensitive = <String>{};
@@ -106,7 +123,7 @@ final class EcsServiceAlarms {
     required this.rollback,
   });
 
-  final TfArg<List<String>> alarmNames;
+  final TfArg<List<RefTo<AwsCloudwatchMetricAlarm>>> alarmNames;
 
   final TfArg<bool> enable;
 
@@ -114,7 +131,7 @@ final class EcsServiceAlarms {
 
   @internal
   Map<String, Object?> encode() => {
-    'alarm_names': alarmNames.toTfJson(),
+    'alarm_names': alarmNames.encodeAs('alarm_name').toTfJson(),
     'enable': enable.toTfJson(),
     'rollback': rollback.toTfJson(),
   };
@@ -132,14 +149,14 @@ final class EcsServiceCapacityProviderStrategy {
 
   final TfArg<num>? base;
 
-  final TfArg<String> capacityProvider;
+  final RefTo<AwsEcsCapacityProvider> capacityProvider;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
     'base': ?base?.toTfJson(),
-    'capacity_provider': capacityProvider.toTfJson(),
+    'capacity_provider': capacityProvider.encodeAs('name').toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }
@@ -253,7 +270,7 @@ final class EcsServiceLifecycleHook {
 
   final TfArg<String>? hookDetails;
 
-  final TfArg<String>? hookTargetArn;
+  final RefTo<AwsLambdaFunction>? hookTargetArn;
 
   final EnumList<EcsServiceLifecycleStages> lifecycleStages;
 
@@ -266,7 +283,7 @@ final class EcsServiceLifecycleHook {
   @internal
   Map<String, Object?> encode() => {
     'hook_details': ?hookDetails?.toTfJson(),
-    'hook_target_arn': ?hookTargetArn?.toTfJson(),
+    'hook_target_arn': ?hookTargetArn?.encodeAs('arn').toTfJson(),
     'lifecycle_stages': lifecycleStages.toTfJson(),
     'role_arn': ?roleArn?.encodeAs('arn').toTfJson(),
     'target_type': ?targetType?.toTfJson(),
@@ -437,7 +454,7 @@ final class EcsServiceLoadBalancer {
 
   final TfArg<num> containerPort;
 
-  final TfArg<String>? elbName;
+  final RefTo<AwsElb>? elbName;
 
   final TfArg<String>? targetGroupArn;
 
@@ -447,7 +464,7 @@ final class EcsServiceLoadBalancer {
   Map<String, Object?> encode() => {
     'container_name': containerName.toTfJson(),
     'container_port': containerPort.toTfJson(),
-    'elb_name': ?elbName?.toTfJson(),
+    'elb_name': ?elbName?.encodeAs('id').toTfJson(),
     'target_group_arn': ?targetGroupArn?.toTfJson(),
     'advanced_configuration': ?advancedConfiguration?.encode(),
   };
@@ -464,20 +481,24 @@ final class EcsServiceAdvancedConfiguration {
     this.testListenerRule,
   });
 
-  final TfArg<String> alternateTargetGroupArn;
+  final RefTo<AwsLbTargetGroup> alternateTargetGroupArn;
 
-  final TfArg<String> productionListenerRule;
+  final RefTo<AwsLbListenerRule> productionListenerRule;
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String>? testListenerRule;
+  final RefTo<AwsLbListenerRule>? testListenerRule;
 
   @internal
   Map<String, Object?> encode() => {
-    'alternate_target_group_arn': alternateTargetGroupArn.toTfJson(),
-    'production_listener_rule': productionListenerRule.toTfJson(),
+    'alternate_target_group_arn': alternateTargetGroupArn
+        .encodeAs('arn')
+        .toTfJson(),
+    'production_listener_rule': productionListenerRule
+        .encodeAs('arn')
+        .toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'test_listener_rule': ?testListenerRule?.toTfJson(),
+    'test_listener_rule': ?testListenerRule?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -602,7 +623,7 @@ final class EcsServiceConnectConfiguration {
 
   final TfArg<bool> enabled;
 
-  final TfArg<String>? namespace;
+  final RefTo<AwsServiceDiscoveryHttpNamespace>? namespace;
 
   final EcsServiceAccessLogConfiguration? accessLogConfiguration;
 
@@ -613,7 +634,7 @@ final class EcsServiceConnectConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
-    'namespace': ?namespace?.toTfJson(),
+    'namespace': ?namespace?.encodeAs('arn').toTfJson(),
     'access_log_configuration': ?accessLogConfiguration?.encode(),
     'log_configuration': ?logConfiguration?.encode(),
     if (service != null) 'service': [for (final e in service!) e.encode()],
@@ -899,11 +920,11 @@ final class EcsServiceTls {
 final class EcsServiceIssuerCertAuthority {
   const EcsServiceIssuerCertAuthority({required this.awsPcaAuthorityArn});
 
-  final TfArg<String> awsPcaAuthorityArn;
+  final RefTo<AwsAcmpcaCertificateAuthority> awsPcaAuthorityArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'aws_pca_authority_arn': awsPcaAuthorityArn.toTfJson(),
+    'aws_pca_authority_arn': awsPcaAuthorityArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -924,14 +945,14 @@ final class EcsServiceRegistries {
 
   final TfArg<num>? port;
 
-  final TfArg<String> registryArn;
+  final RefTo<AwsServiceDiscoveryService> registryArn;
 
   @internal
   Map<String, Object?> encode() => {
     'container_name': ?containerName?.toTfJson(),
     'container_port': ?containerPort?.toTfJson(),
     'port': ?port?.toTfJson(),
-    'registry_arn': registryArn.toTfJson(),
+    'registry_arn': registryArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -985,7 +1006,7 @@ final class EcsServiceManagedEbsVolume {
 
   final TfArg<num>? sizeInGb;
 
-  final TfArg<String>? snapshotId;
+  final RefTo<AwsEbsSnapshot>? snapshotId;
 
   final TfArg<num>? throughput;
 
@@ -1003,7 +1024,7 @@ final class EcsServiceManagedEbsVolume {
     'kms_key_id': ?kmsKeyId?.encodeAs('arn').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
     'size_in_gb': ?sizeInGb?.toTfJson(),
-    'snapshot_id': ?snapshotId?.toTfJson(),
+    'snapshot_id': ?snapshotId?.encodeAs('id').toTfJson(),
     'throughput': ?throughput?.toTfJson(),
     'volume_initialization_rate': ?volumeInitializationRate?.toTfJson(),
     'volume_type': ?volumeType?.toTfJson(),
@@ -1106,13 +1127,13 @@ final class EcsServiceVpcLatticeConfigurations {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> targetGroupArn;
+  final RefTo<AwsVpclatticeTargetGroup> targetGroupArn;
 
   @internal
   Map<String, Object?> encode() => {
     'port_name': portName.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'target_group_arn': targetGroupArn.toTfJson(),
+    'target_group_arn': targetGroupArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -1139,7 +1160,7 @@ final class AwsEcsService extends Resource {
     EcsServiceSchedulingStrategy? schedulingStrategy,
     TfArg<bool>? sigintRollback,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? taskDefinition,
+    RefTo<AwsEcsTaskDefinition>? taskDefinition,
     TfArg<Map<String, String>>? triggers,
     TfArg<bool>? waitForSteadyState,
     EcsServiceAlarms? alarms,
@@ -1182,7 +1203,7 @@ final class AwsEcsService extends Resource {
            'scheduling_strategy': ?schedulingStrategy,
            'sigint_rollback': ?sigintRollback,
            'tags': ?tags,
-           'task_definition': ?taskDefinition,
+           'task_definition': ?taskDefinition?.encodeAs('arn'),
            'triggers': ?triggers,
            'wait_for_steady_state': ?waitForSteadyState,
            if (alarms != null) 'alarms': TfArg.literal(alarms.encode()),

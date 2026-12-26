@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+
 /// Sensitive field paths for `aws_rolesanywhere_trust_anchor`.
 const Set<String> _awsRolesanywhereTrustAnchorSensitive = <String>{};
 
@@ -125,13 +128,13 @@ final class RolesanywhereTrustAnchorSourceData {
     this.x509CertificateData,
   });
 
-  final TfArg<String>? acmPcaArn;
+  final RefTo<AwsAcmpcaCertificateAuthority>? acmPcaArn;
 
   final TfArg<String>? x509CertificateData;
 
   @internal
   Map<String, Object?> encode() => {
-    'acm_pca_arn': ?acmPcaArn?.toTfJson(),
+    'acm_pca_arn': ?acmPcaArn?.encodeAs('arn').toTfJson(),
     'x509_certificate_data': ?x509CertificateData?.toTfJson(),
   };
 }

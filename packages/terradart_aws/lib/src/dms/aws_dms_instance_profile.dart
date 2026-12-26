@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_replication_subnet_group.dart'
+    show AwsDmsReplicationSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
@@ -35,7 +37,7 @@ final class AwsDmsInstanceProfile extends Resource {
     DmsInstanceProfileNetworkType? networkType,
     TfArg<bool>? publiclyAccessible,
     TfArg<String>? region,
-    TfArg<String>? subnetGroupIdentifier,
+    RefTo<AwsDmsReplicationSubnetGroup>? subnetGroupIdentifier,
     TfArg<Map<String, String>>? tags,
     TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
     super.lifecycle,
@@ -52,7 +54,7 @@ final class AwsDmsInstanceProfile extends Resource {
            'network_type': ?networkType,
            'publicly_accessible': ?publiclyAccessible,
            'region': ?region,
-           'subnet_group_identifier': ?subnetGroupIdentifier,
+           'subnet_group_identifier': ?subnetGroupIdentifier?.encodeAs('id'),
            'tags': ?tags,
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },

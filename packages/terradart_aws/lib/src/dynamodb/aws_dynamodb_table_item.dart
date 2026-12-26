@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+
 /// Sensitive field paths for `aws_dynamodb_table_item`.
 const Set<String> _awsDynamodbTableItemSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsDynamodbTableItem extends Resource {
     required TfArg<String> item,
     TfArg<String>? rangeKey,
     TfArg<String>? region,
-    required TfArg<String> tableName,
+    required RefTo<AwsDynamodbTable> tableName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AwsDynamodbTableItem extends Resource {
            'item': item,
            'range_key': ?rangeKey,
            'region': ?region,
-           'table_name': tableName,
+           'table_name': tableName.encodeAs('name'),
          },
        );
 

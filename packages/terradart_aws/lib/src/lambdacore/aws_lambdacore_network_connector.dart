@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_lambdacore_network_connector`.
 const Set<String> _awsLambdacoreNetworkConnectorSensitive = <String>{};
@@ -114,7 +115,7 @@ final class AwsLambdacoreNetworkConnector extends Resource {
   AwsLambdacoreNetworkConnector(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> operatorRole,
+    required RefTo<AwsIamRole> operatorRole,
     TfArg<String>? region,
     List<LambdacoreNetworkConnectorConfiguration>? configuration,
     super.lifecycle,
@@ -125,7 +126,7 @@ final class AwsLambdacoreNetworkConnector extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'operator_role': operatorRole,
+           'operator_role': operatorRole.encodeAs('arn'),
            'region': ?region,
            if (configuration != null)
              'configuration': TfArg.literal([

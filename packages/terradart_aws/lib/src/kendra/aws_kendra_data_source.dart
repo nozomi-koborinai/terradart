@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -602,7 +603,7 @@ final class AwsKendraDataSource extends Resource {
   AwsKendraDataSource(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     TfArg<String>? languageCode,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -621,7 +622,7 @@ final class AwsKendraDataSource extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'language_code': ?languageCode,
            'name': name,
            'region': ?region,

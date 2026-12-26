@@ -3,8 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../service_discovery/aws_service_discovery_http_namespace.dart'
+    show AwsServiceDiscoveryHttpNamespace;
 
 /// Sensitive field paths for `aws_ecs_cluster`.
 const Set<String> _awsEcsClusterSensitive = <String>{};
@@ -86,7 +89,7 @@ final class EcsClusterLogConfiguration {
 
   final TfArg<bool>? cloudWatchEncryptionEnabled;
 
-  final TfArg<String>? cloudWatchLogGroupName;
+  final RefTo<AwsCloudwatchLogGroup>? cloudWatchLogGroupName;
 
   final TfArg<bool>? s3BucketEncryptionEnabled;
 
@@ -97,7 +100,9 @@ final class EcsClusterLogConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'cloud_watch_encryption_enabled': ?cloudWatchEncryptionEnabled?.toTfJson(),
-    'cloud_watch_log_group_name': ?cloudWatchLogGroupName?.toTfJson(),
+    'cloud_watch_log_group_name': ?cloudWatchLogGroupName
+        ?.encodeAs('name')
+        .toTfJson(),
     's3_bucket_encryption_enabled': ?s3BucketEncryptionEnabled?.toTfJson(),
     's3_bucket_name': ?s3BucketName?.encodeAs('id').toTfJson(),
     's3_key_prefix': ?s3KeyPrefix?.toTfJson(),
@@ -113,14 +118,15 @@ final class EcsClusterManagedStorageConfiguration {
     this.kmsKeyId,
   });
 
-  final TfArg<String>? fargateEphemeralStorageKmsKeyId;
+  final RefTo<AwsKmsKey>? fargateEphemeralStorageKmsKeyId;
 
   final RefTo<AwsKmsKey>? kmsKeyId;
 
   @internal
   Map<String, Object?> encode() => {
     'fargate_ephemeral_storage_kms_key_id': ?fargateEphemeralStorageKmsKeyId
-        ?.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
     'kms_key_id': ?kmsKeyId?.encodeAs('arn').toTfJson(),
   };
 }
@@ -131,10 +137,12 @@ final class EcsClusterManagedStorageConfiguration {
 final class EcsClusterServiceConnectDefaults {
   const EcsClusterServiceConnectDefaults({required this.namespace});
 
-  final TfArg<String> namespace;
+  final RefTo<AwsServiceDiscoveryHttpNamespace> namespace;
 
   @internal
-  Map<String, Object?> encode() => {'namespace': namespace.toTfJson()};
+  Map<String, Object?> encode() => {
+    'namespace': namespace.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `setting` block of

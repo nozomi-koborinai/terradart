@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_redshift_scheduled_action`.
 const Set<String> _awsRedshiftScheduledActionSensitive = <String>{};
 
@@ -151,7 +153,7 @@ final class AwsRedshiftScheduledAction extends Resource {
     TfArg<String>? description,
     TfArg<bool>? enable,
     TfArg<String>? endTime,
-    required TfArg<String> iamRole,
+    required RefTo<AwsIamRole> iamRole,
     required TfArg<String> name,
     TfArg<String>? region,
     required TfArg<String> schedule,
@@ -167,7 +169,7 @@ final class AwsRedshiftScheduledAction extends Resource {
            'description': ?description,
            'enable': ?enable,
            'end_time': ?endTime,
-           'iam_role': iamRole,
+           'iam_role': iamRole.encodeAs('arn'),
            'name': name,
            'region': ?region,
            'schedule': schedule,

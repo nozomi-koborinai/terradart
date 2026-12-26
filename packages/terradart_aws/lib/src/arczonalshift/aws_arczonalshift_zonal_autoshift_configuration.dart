@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+
 /// Sensitive field paths for `aws_arczonalshift_zonal_autoshift_configuration`.
 const Set<String> _awsArczonalshiftZonalAutoshiftConfigurationSensitive =
     <String>{};
@@ -125,13 +128,13 @@ final class ArczonalshiftZonalAutoshiftConfigurationBlockingAlarms {
     required this.type,
   });
 
-  final TfArg<String> alarmIdentifier;
+  final RefTo<AwsCloudwatchMetricAlarm> alarmIdentifier;
 
   final ArczonalshiftZonalAutoshiftConfigurationType type;
 
   @internal
   Map<String, Object?> encode() => {
-    'alarm_identifier': alarmIdentifier.toTfJson(),
+    'alarm_identifier': alarmIdentifier.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -166,13 +169,13 @@ final class ArczonalshiftZonalAutoshiftConfigurationOutcomeAlarms {
     required this.type,
   });
 
-  final TfArg<String> alarmIdentifier;
+  final RefTo<AwsCloudwatchMetricAlarm> alarmIdentifier;
 
   final ArczonalshiftZonalAutoshiftConfigurationType type;
 
   @internal
   Map<String, Object?> encode() => {
-    'alarm_identifier': alarmIdentifier.toTfJson(),
+    'alarm_identifier': alarmIdentifier.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
   };
 }

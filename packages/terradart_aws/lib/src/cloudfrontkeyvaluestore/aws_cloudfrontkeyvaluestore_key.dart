@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_key_value_store.dart'
+    show AwsCloudfrontKeyValueStore;
+
 /// Sensitive field paths for `aws_cloudfrontkeyvaluestore_key`.
 const Set<String> _awsCloudfrontkeyvaluestoreKeySensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsCloudfrontkeyvaluestoreKey extends Resource {
   AwsCloudfrontkeyvaluestoreKey(
     super.localName, {
     required TfArg<String> key,
-    required TfArg<String> keyValueStoreArn,
+    required RefTo<AwsCloudfrontKeyValueStore> keyValueStoreArn,
     required TfArg<String> value,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AwsCloudfrontkeyvaluestoreKey extends Resource {
          terraformType: tfType,
          argMap: {
            'key': key,
-           'key_value_store_arn': keyValueStoreArn,
+           'key_value_store_arn': keyValueStoreArn.encodeAs('arn'),
            'value': value,
          },
        );

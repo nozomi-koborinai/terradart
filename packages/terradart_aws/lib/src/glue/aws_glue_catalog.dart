@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
@@ -106,7 +107,7 @@ final class GlueCatalogDataLakeAccessProperties {
 
   final TfArg<bool>? dataLakeAccess;
 
-  final TfArg<String>? dataTransferRole;
+  final RefTo<AwsIamRole>? dataTransferRole;
 
   final RefTo<AwsKmsKey>? kmsKey;
 
@@ -114,7 +115,7 @@ final class GlueCatalogDataLakeAccessProperties {
   Map<String, Object?> encode() => {
     'catalog_type': ?catalogType?.toTfJson(),
     'data_lake_access': ?dataLakeAccess?.toTfJson(),
-    'data_transfer_role': ?dataTransferRole?.toTfJson(),
+    'data_transfer_role': ?dataTransferRole?.encodeAs('arn').toTfJson(),
     'kms_key': ?kmsKey?.encodeAs('arn').toTfJson(),
   };
 }
@@ -214,17 +215,17 @@ final class GlueCatalogFederatedCatalog {
     this.identifier,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final TfArg<String>? connectionType;
 
-  final TfArg<String>? identifier;
+  final RefTo<AwsGlueConnection>? identifier;
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'connection_type': ?connectionType?.toTfJson(),
-    'identifier': ?identifier?.toTfJson(),
+    'identifier': ?identifier?.encodeAs('name').toTfJson(),
   };
 }
 

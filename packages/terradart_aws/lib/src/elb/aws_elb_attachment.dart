@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
+import '../elb/aws_elb.dart' show AwsElb;
+
 /// Sensitive field paths for `aws_elb_attachment`.
 const Set<String> _awsElbAttachmentSensitive = <String>{};
 
@@ -9,8 +12,8 @@ const Set<String> _awsElbAttachmentSensitive = <String>{};
 final class AwsElbAttachment extends Resource {
   AwsElbAttachment(
     super.localName, {
-    required TfArg<String> elb,
-    required TfArg<String> instance,
+    required RefTo<AwsElb> elb,
+    required RefTo<AwsInstance> instance,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +21,11 @@ final class AwsElbAttachment extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'elb': elb, 'instance': instance, 'region': ?region},
+         argMap: {
+           'elb': elb.encodeAs('id'),
+           'instance': instance.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_elb_attachment';

@@ -3,9 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_option_group.dart' show AwsDbOptionGroup;
+import '../db/aws_db_parameter_group.dart' show AwsDbParameterGroup;
+import '../db/aws_db_snapshot.dart' show AwsDbSnapshot;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../secretsmanager/aws_secretsmanager_secret_version.dart'
+    show AwsSecretsmanagerSecretVersion;
 
 /// Sensitive field paths for `aws_db_instance`.
 const Set<String> _awsDbInstanceSensitive = <String>{'password', 'password_wo'};
@@ -367,7 +374,7 @@ final class DbInstanceRestoreToPointInTime {
 
   final TfArg<String>? sourceDbInstanceIdentifier;
 
-  final TfArg<String>? sourceDbiResourceId;
+  final RefTo<AwsDbInstance>? sourceDbiResourceId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -375,7 +382,9 @@ final class DbInstanceRestoreToPointInTime {
     'source_db_instance_automated_backups_arn':
         ?sourceDbInstanceAutomatedBackupsArn?.toTfJson(),
     'source_db_instance_identifier': ?sourceDbInstanceIdentifier?.toTfJson(),
-    'source_dbi_resource_id': ?sourceDbiResourceId?.toTfJson(),
+    'source_dbi_resource_id': ?sourceDbiResourceId
+        ?.encodeAs('resource_id')
+        .toTfJson(),
   };
 }
 
@@ -452,7 +461,7 @@ final class DbInstanceS3Import {
 
   final TfArg<String>? bucketPrefix;
 
-  final TfArg<String> ingestionRole;
+  final RefTo<AwsIamRole> ingestionRole;
 
   final TfArg<String> sourceEngine;
 
@@ -462,7 +471,7 @@ final class DbInstanceS3Import {
   Map<String, Object?> encode() => {
     'bucket_name': bucketName.encodeAs('id').toTfJson(),
     'bucket_prefix': ?bucketPrefix?.toTfJson(),
-    'ingestion_role': ingestionRole.toTfJson(),
+    'ingestion_role': ingestionRole.encodeAs('arn').toTfJson(),
     'source_engine': sourceEngine.toTfJson(),
     'source_engine_version': sourceEngineVersion.toTfJson(),
   };
@@ -492,10 +501,10 @@ final class AwsDbInstance extends Resource {
     TfArg<bool>? deleteAutomatedBackups,
     TfArg<bool>? deletionProtection,
     TfArg<String>? domain,
-    TfArg<String>? domainAuthSecretArn,
+    RefTo<AwsSecretsmanagerSecretVersion>? domainAuthSecretArn,
     TfArg<List<String>>? domainDnsIps,
     TfArg<String>? domainFqdn,
-    TfArg<String>? domainIamRoleName,
+    RefTo<AwsIamRole>? domainIamRoleName,
     TfArg<String>? domainOu,
     EnumList<DbInstanceEnabledCloudwatchLogsExports>?
     enabledCloudwatchLogsExports,
@@ -514,13 +523,13 @@ final class AwsDbInstance extends Resource {
     TfArg<String>? masterUserSecretKmsKeyId,
     TfArg<num>? maxAllocatedStorage,
     TfArg<num>? monitoringInterval,
-    TfArg<String>? monitoringRoleArn,
+    RefTo<AwsIamRole>? monitoringRoleArn,
     TfArg<bool>? multiAz,
     TfArg<bool>? multiTenant,
     TfArg<String>? ncharCharacterSetName,
     DbInstanceNetworkType? networkType,
-    TfArg<String>? optionGroupName,
-    TfArg<String>? parameterGroupName,
+    RefTo<AwsDbOptionGroup>? optionGroupName,
+    RefTo<AwsDbParameterGroup>? parameterGroupName,
     TfArg<num>? passwordWoVersion,
     TfArg<bool>? performanceInsightsEnabled,
     RefTo<AwsKmsKey>? performanceInsightsKmsKeyId,
@@ -530,9 +539,9 @@ final class AwsDbInstance extends Resource {
     TfArg<String>? region,
     DbInstanceReplicaMode? replicaMode,
     TfArg<String>? replicateSourceDb,
-    TfArg<String>? replicateSourceDbCluster,
+    RefTo<AwsRdsCluster>? replicateSourceDbCluster,
     TfArg<bool>? skipFinalSnapshot,
-    TfArg<String>? snapshotIdentifier,
+    RefTo<AwsDbSnapshot>? snapshotIdentifier,
     TfArg<bool>? storageEncrypted,
     TfArg<num>? storageThroughput,
     TfArg<String>? storageType,
@@ -572,10 +581,10 @@ final class AwsDbInstance extends Resource {
            'delete_automated_backups': ?deleteAutomatedBackups,
            'deletion_protection': ?deletionProtection,
            'domain': ?domain,
-           'domain_auth_secret_arn': ?domainAuthSecretArn,
+           'domain_auth_secret_arn': ?domainAuthSecretArn?.encodeAs('arn'),
            'domain_dns_ips': ?domainDnsIps,
            'domain_fqdn': ?domainFqdn,
-           'domain_iam_role_name': ?domainIamRoleName,
+           'domain_iam_role_name': ?domainIamRoleName?.encodeAs('name'),
            'domain_ou': ?domainOu,
            'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports,
            'engine': ?engine,
@@ -594,13 +603,13 @@ final class AwsDbInstance extends Resource {
            'master_user_secret_kms_key_id': ?masterUserSecretKmsKeyId,
            'max_allocated_storage': ?maxAllocatedStorage,
            'monitoring_interval': ?monitoringInterval,
-           'monitoring_role_arn': ?monitoringRoleArn,
+           'monitoring_role_arn': ?monitoringRoleArn?.encodeAs('arn'),
            'multi_az': ?multiAz,
            'multi_tenant': ?multiTenant,
            'nchar_character_set_name': ?ncharCharacterSetName,
            'network_type': ?networkType,
-           'option_group_name': ?optionGroupName,
-           'parameter_group_name': ?parameterGroupName,
+           'option_group_name': ?optionGroupName?.encodeAs('name'),
+           'parameter_group_name': ?parameterGroupName?.encodeAs('name'),
            'password_wo_version': ?passwordWoVersion,
            'performance_insights_enabled': ?performanceInsightsEnabled,
            'performance_insights_kms_key_id': ?performanceInsightsKmsKeyId
@@ -612,9 +621,11 @@ final class AwsDbInstance extends Resource {
            'region': ?region,
            'replica_mode': ?replicaMode,
            'replicate_source_db': ?replicateSourceDb,
-           'replicate_source_db_cluster': ?replicateSourceDbCluster,
+           'replicate_source_db_cluster': ?replicateSourceDbCluster?.encodeAs(
+             'cluster_identifier',
+           ),
            'skip_final_snapshot': ?skipFinalSnapshot,
-           'snapshot_identifier': ?snapshotIdentifier,
+           'snapshot_identifier': ?snapshotIdentifier?.encodeAs('id'),
            'storage_encrypted': ?storageEncrypted,
            'storage_throughput': ?storageThroughput,
            'storage_type': ?storageType,

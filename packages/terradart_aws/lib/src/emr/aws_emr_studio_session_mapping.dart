@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../emr/aws_emr_studio.dart' show AwsEmrStudio;
+import '../iam/aws_iam_policy.dart' show AwsIamPolicy;
+
 /// Sensitive field paths for `aws_emr_studio_session_mapping`.
 const Set<String> _awsEmrStudioSessionMappingSensitive = <String>{};
 
@@ -103,8 +106,8 @@ final class AwsEmrStudioSessionMapping extends Resource {
     required EmrStudioSessionMappingIdentity identity,
     required EmrStudioSessionMappingIdentityType identityType,
     TfArg<String>? region,
-    required TfArg<String> sessionPolicyArn,
-    required TfArg<String> studioId,
+    required RefTo<AwsIamPolicy> sessionPolicyArn,
+    required RefTo<AwsEmrStudio> studioId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -115,8 +118,8 @@ final class AwsEmrStudioSessionMapping extends Resource {
            ...identity.argMap,
            'identity_type': identityType,
            'region': ?region,
-           'session_policy_arn': sessionPolicyArn,
-           'studio_id': studioId,
+           'session_policy_arn': sessionPolicyArn.encodeAs('arn'),
+           'studio_id': studioId.encodeAs('id'),
          },
        );
 

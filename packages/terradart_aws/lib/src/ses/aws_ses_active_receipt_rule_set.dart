@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ses/aws_ses_receipt_rule_set.dart' show AwsSesReceiptRuleSet;
+
 /// Sensitive field paths for `aws_ses_active_receipt_rule_set`.
 const Set<String> _awsSesActiveReceiptRuleSetSensitive = <String>{};
 
@@ -10,14 +12,17 @@ final class AwsSesActiveReceiptRuleSet extends Resource {
   AwsSesActiveReceiptRuleSet(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> ruleSetName,
+    required RefTo<AwsSesReceiptRuleSet> ruleSetName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'rule_set_name': ruleSetName},
+         argMap: {
+           'region': ?region,
+           'rule_set_name': ruleSetName.encodeAs('rule_set_name'),
+         },
        );
 
   static const String tfType = 'aws_ses_active_receipt_rule_set';

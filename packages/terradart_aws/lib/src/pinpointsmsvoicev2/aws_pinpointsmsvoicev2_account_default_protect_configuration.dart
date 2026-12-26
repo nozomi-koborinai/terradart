@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../pinpointsmsvoicev2/aws_pinpointsmsvoicev2_protect_configuration.dart'
+    show AwsPinpointsmsvoicev2ProtectConfiguration;
+
 /// Sensitive field paths for `aws_pinpointsmsvoicev2_account_default_protect_configuration`.
 const Set<String>
 _awsPinpointsmsvoicev2AccountDefaultProtectConfigurationSensitive = <String>{};
@@ -11,7 +14,8 @@ final class AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration
     extends Resource {
   AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration(
     super.localName, {
-    required TfArg<String> protectConfigurationId,
+    required RefTo<AwsPinpointsmsvoicev2ProtectConfiguration>
+    protectConfigurationId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +24,7 @@ final class AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration
   }) : super(
          terraformType: tfType,
          argMap: {
-           'protect_configuration_id': protectConfigurationId,
+           'protect_configuration_id': protectConfigurationId.encodeAs('id'),
            'region': ?region,
          },
        );

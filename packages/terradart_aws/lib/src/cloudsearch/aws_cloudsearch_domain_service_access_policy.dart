@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudsearch/aws_cloudsearch_domain.dart' show AwsCloudsearchDomain;
+
 /// Sensitive field paths for `aws_cloudsearch_domain_service_access_policy`.
 const Set<String> _awsCloudsearchDomainServiceAccessPolicySensitive =
     <String>{};
@@ -11,7 +13,7 @@ final class AwsCloudsearchDomainServiceAccessPolicy extends Resource {
   AwsCloudsearchDomainServiceAccessPolicy(
     super.localName, {
     required TfArg<String> accessPolicy,
-    required TfArg<String> domainName,
+    required RefTo<AwsCloudsearchDomain> domainName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class AwsCloudsearchDomainServiceAccessPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'access_policy': accessPolicy,
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('id'),
            'region': ?region,
          },
        );

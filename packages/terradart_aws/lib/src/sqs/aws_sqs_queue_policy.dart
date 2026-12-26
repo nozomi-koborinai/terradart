@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
+
 /// Sensitive field paths for `aws_sqs_queue_policy`.
 const Set<String> _awsSqsQueuePolicySensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsSqsQueuePolicy extends Resource {
   AwsSqsQueuePolicy(
     super.localName, {
     required TfArg<String> policy,
-    required TfArg<String> queueUrl,
+    required RefTo<AwsSqsQueue> queueUrl,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +20,11 @@ final class AwsSqsQueuePolicy extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'policy': policy, 'queue_url': queueUrl, 'region': ?region},
+         argMap: {
+           'policy': policy,
+           'queue_url': queueUrl.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_sqs_queue_policy';

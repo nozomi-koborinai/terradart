@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_hours_of_operation.dart'
+    show AwsConnectHoursOfOperation;
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../connect/aws_connect_quick_connect.dart' show AwsConnectQuickConnect;
+
 /// Sensitive field paths for `aws_connect_queue`.
 const Set<String> _awsConnectQueueSensitive = <String>{};
 
@@ -49,11 +54,11 @@ final class AwsConnectQueue extends Resource {
   AwsConnectQueue(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> hoursOfOperationId,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectHoursOfOperation> hoursOfOperationId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<num>? maxContacts,
     required TfArg<String> name,
-    TfArg<List<String>>? quickConnectIds,
+    TfArg<List<RefTo<AwsConnectQuickConnect>>>? quickConnectIds,
     TfArg<String>? region,
     ConnectQueueStatus? status,
     TfArg<Map<String, String>>? tags,
@@ -66,11 +71,13 @@ final class AwsConnectQueue extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'hours_of_operation_id': hoursOfOperationId,
-           'instance_id': instanceId,
+           'hours_of_operation_id': hoursOfOperationId.encodeAs(
+             'hours_of_operation_id',
+           ),
+           'instance_id': instanceId.encodeAs('id'),
            'max_contacts': ?maxContacts,
            'name': name,
-           'quick_connect_ids': ?quickConnectIds,
+           'quick_connect_ids': ?quickConnectIds?.encodeAs('quick_connect_id'),
            'region': ?region,
            'status': ?status,
            'tags': ?tags,

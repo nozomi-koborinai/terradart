@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../batch/aws_batch_compute_environment.dart'
+    show AwsBatchComputeEnvironment;
+import '../batch/aws_batch_scheduling_policy.dart'
+    show AwsBatchSchedulingPolicy;
+
 /// Sensitive field paths for `aws_batch_job_queue`.
 const Set<String> _awsBatchJobQueueSensitive = <String>{};
 
@@ -15,13 +20,13 @@ final class BatchJobQueueComputeEnvironmentOrder {
     required this.order,
   });
 
-  final TfArg<String> computeEnvironment;
+  final RefTo<AwsBatchComputeEnvironment> computeEnvironment;
 
   final TfArg<num> order;
 
   @internal
   Map<String, Object?> encode() => {
-    'compute_environment': computeEnvironment.toTfJson(),
+    'compute_environment': computeEnvironment.encodeAs('arn').toTfJson(),
     'order': order.toTfJson(),
   };
 }
@@ -61,7 +66,7 @@ final class AwsBatchJobQueue extends Resource {
     required TfArg<String> name,
     required TfArg<num> priority,
     TfArg<String>? region,
-    TfArg<String>? schedulingPolicyArn,
+    RefTo<AwsBatchSchedulingPolicy>? schedulingPolicyArn,
     required TfArg<String> state,
     TfArg<Map<String, String>>? tags,
     List<BatchJobQueueComputeEnvironmentOrder>? computeEnvironmentOrder,
@@ -76,7 +81,7 @@ final class AwsBatchJobQueue extends Resource {
            'name': name,
            'priority': priority,
            'region': ?region,
-           'scheduling_policy_arn': ?schedulingPolicyArn,
+           'scheduling_policy_arn': ?schedulingPolicyArn?.encodeAs('arn'),
            'state': state,
            'tags': ?tags,
            if (computeEnvironmentOrder != null)

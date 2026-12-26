@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../route53/aws_route53_delegation_set.dart'
+    show AwsRoute53DelegationSet;
 
 /// Sensitive field paths for `aws_route53_zone`.
 const Set<String> _awsRoute53ZoneSensitive = <String>{};
@@ -18,7 +20,7 @@ sealed class Route53ZoneVisibility {
 
   /// Sets `delegation_set_id`.
   const factory Route53ZoneVisibility.delegationSetId(
-    TfArg<String> delegationSetId,
+    RefTo<AwsRoute53DelegationSet> delegationSetId,
   ) = Route53ZoneVisibilityDelegationSetId;
 
   /// Sets `vpc`.
@@ -42,7 +44,7 @@ sealed class Route53ZoneVisibility {
 final class Route53ZoneVisibilityDelegationSetId extends Route53ZoneVisibility {
   const Route53ZoneVisibilityDelegationSetId(this.delegationSetId);
 
-  final TfArg<String> delegationSetId;
+  final RefTo<AwsRoute53DelegationSet> delegationSetId;
 
   @internal
   @override
@@ -51,13 +53,13 @@ final class Route53ZoneVisibilityDelegationSetId extends Route53ZoneVisibility {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'delegation_set_id': delegationSetId.toTfJson(),
+    'delegation_set_id': delegationSetId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'delegation_set_id': delegationSetId,
+    'delegation_set_id': delegationSetId.encodeAs('id'),
   };
 }
 

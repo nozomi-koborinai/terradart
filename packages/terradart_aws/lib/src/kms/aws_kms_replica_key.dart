@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_kms_replica_key`.
 const Set<String> _awsKmsReplicaKeySensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AwsKmsReplicaKey extends Resource {
     TfArg<String>? description,
     TfArg<bool>? enabled,
     TfArg<String>? policy,
-    required TfArg<String> primaryKeyArn,
+    required RefTo<AwsKmsKey> primaryKeyArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -30,7 +32,7 @@ final class AwsKmsReplicaKey extends Resource {
            'description': ?description,
            'enabled': ?enabled,
            'policy': ?policy,
-           'primary_key_arn': primaryKeyArn,
+           'primary_key_arn': primaryKeyArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

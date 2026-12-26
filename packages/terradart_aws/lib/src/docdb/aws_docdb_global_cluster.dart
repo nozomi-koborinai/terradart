@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../docdb/aws_docdb_cluster.dart' show AwsDocdbCluster;
+
 /// Sensitive field paths for `aws_docdb_global_cluster`.
 const Set<String> _awsDocdbGlobalClusterSensitive = <String>{};
 
@@ -33,7 +35,7 @@ sealed class DocdbGlobalClusterSource {
 
   /// Sets `source_db_cluster_identifier`.
   const factory DocdbGlobalClusterSource.sourceDbClusterIdentifier(
-    TfArg<String> sourceDbClusterIdentifier,
+    RefTo<AwsDocdbCluster> sourceDbClusterIdentifier,
   ) = DocdbGlobalClusterSourceDbClusterIdentifier;
 
   /// The Terraform argument this choice sets.
@@ -75,7 +77,7 @@ final class DocdbGlobalClusterSourceDbClusterIdentifier
     this.sourceDbClusterIdentifier,
   );
 
-  final TfArg<String> sourceDbClusterIdentifier;
+  final RefTo<AwsDocdbCluster> sourceDbClusterIdentifier;
 
   @internal
   @override
@@ -84,13 +86,15 @@ final class DocdbGlobalClusterSourceDbClusterIdentifier
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_db_cluster_identifier': sourceDbClusterIdentifier.toTfJson(),
+    'source_db_cluster_identifier': sourceDbClusterIdentifier
+        .encodeAs('arn')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'source_db_cluster_identifier': sourceDbClusterIdentifier,
+    'source_db_cluster_identifier': sourceDbClusterIdentifier.encodeAs('arn'),
   };
 }
 

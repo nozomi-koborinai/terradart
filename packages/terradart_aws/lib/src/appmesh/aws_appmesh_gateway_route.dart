@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
+import '../appmesh/aws_appmesh_virtual_gateway.dart'
+    show AwsAppmeshVirtualGateway;
+import '../appmesh/aws_appmesh_virtual_service.dart'
+    show AwsAppmeshVirtualService;
+
 /// Sensitive field paths for `aws_appmesh_gateway_route`.
 const Set<String> _awsAppmeshGatewayRouteSensitive = <String>{};
 
@@ -158,11 +164,11 @@ final class AppmeshGatewayRouteTarget {
 final class AppmeshGatewayRouteVirtualService {
   const AppmeshGatewayRouteVirtualService({required this.virtualServiceName});
 
-  final TfArg<String> virtualServiceName;
+  final RefTo<AwsAppmeshVirtualService> virtualServiceName;
 
   @internal
   Map<String, Object?> encode() => {
-    'virtual_service_name': virtualServiceName.toTfJson(),
+    'virtual_service_name': virtualServiceName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -501,12 +507,12 @@ final class AppmeshGatewayRouteHttpRoute {
 final class AwsAppmeshGatewayRoute extends Resource {
   AwsAppmeshGatewayRoute(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualGatewayName,
+    required RefTo<AwsAppmeshVirtualGateway> virtualGatewayName,
     required AppmeshGatewayRouteSpec spec,
     super.lifecycle,
     super.dependsOn,
@@ -515,12 +521,12 @@ final class AwsAppmeshGatewayRoute extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           'virtual_gateway_name': virtualGatewayName,
+           'virtual_gateway_name': virtualGatewayName.encodeAs('name'),
            'spec': TfArg.literal(spec.encode()),
          },
        );

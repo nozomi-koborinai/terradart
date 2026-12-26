@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+import '../networkmanager/aws_networkmanager_site.dart'
+    show AwsNetworkmanagerSite;
+
 /// Sensitive field paths for `aws_networkmanager_link`.
 const Set<String> _awsNetworkmanagerLinkSensitive = <String>{};
 
@@ -28,9 +33,9 @@ final class AwsNetworkmanagerLink extends Resource {
   AwsNetworkmanagerLink(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<String>? providerName,
-    required TfArg<String> siteId,
+    required RefTo<AwsNetworkmanagerSite> siteId,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? type,
     required NetworkmanagerLinkBandwidth bandwidth,
@@ -42,9 +47,9 @@ final class AwsNetworkmanagerLink extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'global_network_id': globalNetworkId,
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'provider_name': ?providerName,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('id'),
            'tags': ?tags,
            'type': ?type,
            'bandwidth': TfArg.literal(bandwidth.encode()),

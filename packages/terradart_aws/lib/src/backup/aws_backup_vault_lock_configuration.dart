@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_vault.dart' show AwsBackupVault;
+
 /// Sensitive field paths for `aws_backup_vault_lock_configuration`.
 const Set<String> _awsBackupVaultLockConfigurationSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsBackupVaultLockConfigurationSensitive = <String>{};
 final class AwsBackupVaultLockConfiguration extends Resource {
   AwsBackupVaultLockConfiguration(
     super.localName, {
-    required TfArg<String> backupVaultName,
+    required RefTo<AwsBackupVault> backupVaultName,
     TfArg<num>? changeableForDays,
     TfArg<num>? maxRetentionDays,
     TfArg<num>? minRetentionDays,
@@ -21,7 +23,7 @@ final class AwsBackupVaultLockConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_vault_name': backupVaultName,
+           'backup_vault_name': backupVaultName.encodeAs('name'),
            'changeable_for_days': ?changeableForDays,
            'max_retention_days': ?maxRetentionDays,
            'min_retention_days': ?minRetentionDays,

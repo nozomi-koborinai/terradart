@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_cloudformation_stack`.
 const Set<String> _awsCloudformationStackSensitive = <String>{};
@@ -65,7 +66,7 @@ final class AwsCloudformationStack extends Resource {
     TfArg<bool>? disableRollback,
     RefTo<AwsIamRole>? iamRoleArn,
     required TfArg<String> name,
-    TfArg<List<String>>? notificationArns,
+    TfArg<List<RefTo<AwsSnsTopic>>>? notificationArns,
     CloudformationStackOnFailure? onFailure,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? policyBody,
@@ -86,7 +87,7 @@ final class AwsCloudformationStack extends Resource {
            'disable_rollback': ?disableRollback,
            'iam_role_arn': ?iamRoleArn?.encodeAs('arn'),
            'name': name,
-           'notification_arns': ?notificationArns,
+           'notification_arns': ?notificationArns?.encodeAs('arn'),
            'on_failure': ?onFailure,
            'parameters': ?parameters,
            'policy_body': ?policyBody,

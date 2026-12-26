@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_dashboard.dart'
+    show AwsCloudwatchDashboard;
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
@@ -207,10 +209,12 @@ final class FisExperimentTemplateDataSources {
 final class FisExperimentTemplateCloudwatchDashboard {
   const FisExperimentTemplateCloudwatchDashboard({this.dashboardArn});
 
-  final TfArg<String>? dashboardArn;
+  final RefTo<AwsCloudwatchDashboard>? dashboardArn;
 
   @internal
-  Map<String, Object?> encode() => {'dashboard_arn': ?dashboardArn?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'dashboard_arn': ?dashboardArn?.encodeAs('dashboard_arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `experiment_report_configuration.outputs` block of

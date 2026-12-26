@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_internet_gateway.dart' show AwsInternetGateway;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
 /// Sensitive field paths for `aws_internet_gateway_attachment`.
@@ -11,7 +12,7 @@ const Set<String> _awsInternetGatewayAttachmentSensitive = <String>{};
 final class AwsInternetGatewayAttachment extends Resource {
   AwsInternetGatewayAttachment(
     super.localName, {
-    required TfArg<String> internetGatewayId,
+    required RefTo<AwsInternetGateway> internetGatewayId,
     TfArg<String>? region,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
@@ -21,7 +22,7 @@ final class AwsInternetGatewayAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'internet_gateway_id': internetGatewayId,
+           'internet_gateway_id': internetGatewayId.encodeAs('id'),
            'region': ?region,
            'vpc_id': vpcId.encodeAs('id'),
          },

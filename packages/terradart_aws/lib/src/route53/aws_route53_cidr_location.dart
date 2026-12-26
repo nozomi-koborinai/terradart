@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_cidr_collection.dart'
+    show AwsRoute53CidrCollection;
+
 /// Sensitive field paths for `aws_route53_cidr_location`.
 const Set<String> _awsRoute53CidrLocationSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsRoute53CidrLocation extends Resource {
   AwsRoute53CidrLocation(
     super.localName, {
     required TfArg<List<String>> cidrBlocks,
-    required TfArg<String> cidrCollectionId,
+    required RefTo<AwsRoute53CidrCollection> cidrCollectionId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AwsRoute53CidrLocation extends Resource {
          terraformType: tfType,
          argMap: {
            'cidr_blocks': cidrBlocks,
-           'cidr_collection_id': cidrCollectionId,
+           'cidr_collection_id': cidrCollectionId.encodeAs('id'),
            'name': name,
          },
        );

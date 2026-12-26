@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatchomni/aws_cloudwatchomni_domain.dart'
+    show AwsCloudwatchomniDomain;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_cloudwatchomni_space`.
@@ -55,9 +58,9 @@ extension type const CloudwatchomniSpaceEncryptionStrategy._(TfArg<String> _)
 final class AwsCloudwatchomniSpace extends Resource {
   AwsCloudwatchomniSpace(
     super.localName, {
-    TfArg<String>? agentCoreEvaluationRoleArn,
-    required TfArg<String> dataAccessRoleArn,
-    required TfArg<String> domainId,
+    RefTo<AwsIamRole>? agentCoreEvaluationRoleArn,
+    required RefTo<AwsIamRole> dataAccessRoleArn,
+    required RefTo<AwsCloudwatchomniDomain> domainId,
     required TfArg<String> name,
     TfArg<String>? region,
     List<CloudwatchomniSpaceEncryptionConfiguration>? encryptionConfiguration,
@@ -68,9 +71,10 @@ final class AwsCloudwatchomniSpace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_core_evaluation_role_arn': ?agentCoreEvaluationRoleArn,
-           'data_access_role_arn': dataAccessRoleArn,
-           'domain_id': domainId,
+           'agent_core_evaluation_role_arn': ?agentCoreEvaluationRoleArn
+               ?.encodeAs('arn'),
+           'data_access_role_arn': dataAccessRoleArn.encodeAs('arn'),
+           'domain_id': domainId.encodeAs('domain_id'),
            'name': name,
            'region': ?region,
            if (encryptionConfiguration != null)

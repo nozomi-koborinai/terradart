@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_route_server_endpoint.dart'
+    show AwsVpcRouteServerEndpoint;
+
 /// Sensitive field paths for `aws_vpc_route_server_peer`.
 const Set<String> _awsVpcRouteServerPeerSensitive = <String>{};
 
@@ -53,7 +56,7 @@ final class AwsVpcRouteServerPeer extends Resource {
     super.localName, {
     required TfArg<String> peerAddress,
     TfArg<String>? region,
-    required TfArg<String> routeServerEndpointId,
+    required RefTo<AwsVpcRouteServerEndpoint> routeServerEndpointId,
     TfArg<Map<String, String>>? tags,
     List<VpcRouteServerPeerBgpOptions>? bgpOptions,
     super.lifecycle,
@@ -65,7 +68,9 @@ final class AwsVpcRouteServerPeer extends Resource {
          argMap: {
            'peer_address': peerAddress,
            'region': ?region,
-           'route_server_endpoint_id': routeServerEndpointId,
+           'route_server_endpoint_id': routeServerEndpointId.encodeAs(
+             'route_server_endpoint_id',
+           ),
            'tags': ?tags,
            if (bgpOptions != null)
              'bgp_options': TfArg.literal([

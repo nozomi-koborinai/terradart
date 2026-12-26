@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataexchange/aws_dataexchange_data_set.dart'
+    show AwsDataexchangeDataSet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -123,10 +125,12 @@ final class DataexchangeEventActionEvent {
 final class DataexchangeEventActionRevisionPublished {
   const DataexchangeEventActionRevisionPublished({required this.dataSetId});
 
-  final TfArg<String> dataSetId;
+  final RefTo<AwsDataexchangeDataSet> dataSetId;
 
   @internal
-  Map<String, Object?> encode() => {'data_set_id': dataSetId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'data_set_id': dataSetId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_dataexchange_event_action`.

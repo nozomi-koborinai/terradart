@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_logically_air_gapped_vault.dart'
+    show AwsBackupLogicallyAirGappedVault;
+import '../backup/aws_backup_vault.dart' show AwsBackupVault;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_backup_plan`.
 const Set<String> _awsBackupPlanSensitive = <String>{};
 
@@ -72,9 +77,10 @@ final class BackupPlanRule {
 
   final TfArg<num>? startWindow;
 
-  final TfArg<String>? targetLogicallyAirGappedBackupVaultArn;
+  final RefTo<AwsBackupLogicallyAirGappedVault>?
+  targetLogicallyAirGappedBackupVaultArn;
 
-  final TfArg<String> targetVaultName;
+  final RefTo<AwsBackupVault> targetVaultName;
 
   final List<BackupPlanCopyAction>? copyAction;
 
@@ -92,8 +98,8 @@ final class BackupPlanRule {
     'schedule_expression_timezone': ?scheduleExpressionTimezone?.toTfJson(),
     'start_window': ?startWindow?.toTfJson(),
     'target_logically_air_gapped_backup_vault_arn':
-        ?targetLogicallyAirGappedBackupVaultArn?.toTfJson(),
-    'target_vault_name': targetVaultName.toTfJson(),
+        ?targetLogicallyAirGappedBackupVaultArn?.encodeAs('arn').toTfJson(),
+    'target_vault_name': targetVaultName.encodeAs('name').toTfJson(),
     if (copyAction != null)
       'copy_action': [for (final e in copyAction!) e.encode()],
     'lifecycle': ?lifecycle?.encode(),
@@ -111,13 +117,13 @@ final class BackupPlanCopyAction {
     this.lifecycle,
   });
 
-  final TfArg<String> destinationVaultArn;
+  final RefTo<AwsBackupVault> destinationVaultArn;
 
   final BackupPlanLifecycle? lifecycle;
 
   @internal
   Map<String, Object?> encode() => {
-    'destination_vault_arn': destinationVaultArn.toTfJson(),
+    'destination_vault_arn': destinationVaultArn.encodeAs('arn').toTfJson(),
     'lifecycle': ?lifecycle?.encode(),
   };
 }
@@ -213,13 +219,13 @@ final class BackupPlanScanSetting {
 
   final TfArg<List<String>> resourceTypes;
 
-  final TfArg<String> scannerRoleArn;
+  final RefTo<AwsIamRole> scannerRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
     'malware_scanner': malwareScanner.toTfJson(),
     'resource_types': resourceTypes.toTfJson(),
-    'scanner_role_arn': scannerRoleArn.toTfJson(),
+    'scanner_role_arn': scannerRoleArn.encodeAs('arn').toTfJson(),
   };
 }
 

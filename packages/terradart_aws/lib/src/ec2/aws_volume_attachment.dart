@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_volume.dart' show AwsEbsVolume;
+import '../ec2/aws_instance.dart' show AwsInstance;
+
 /// Sensitive field paths for `aws_volume_attachment`.
 const Set<String> _awsVolumeAttachmentSensitive = <String>{};
 
@@ -11,11 +14,11 @@ final class AwsVolumeAttachment extends Resource {
     super.localName, {
     required TfArg<String> deviceName,
     TfArg<bool>? forceDetach,
-    required TfArg<String> instanceId,
+    required RefTo<AwsInstance> instanceId,
     TfArg<String>? region,
     TfArg<bool>? skipDestroy,
     TfArg<bool>? stopInstanceBeforeDetaching,
-    required TfArg<String> volumeId,
+    required RefTo<AwsEbsVolume> volumeId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,11 +28,11 @@ final class AwsVolumeAttachment extends Resource {
          argMap: {
            'device_name': deviceName,
            'force_detach': ?forceDetach,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
            'skip_destroy': ?skipDestroy,
            'stop_instance_before_detaching': ?stopInstanceBeforeDetaching,
-           'volume_id': volumeId,
+           'volume_id': volumeId.encodeAs('id'),
          },
        );
 

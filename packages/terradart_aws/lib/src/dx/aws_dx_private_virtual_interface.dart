@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
+import '../ec2/aws_vpn_gateway.dart' show AwsVpnGateway;
+
 /// Sensitive field paths for `aws_dx_private_virtual_interface`.
 const Set<String> _awsDxPrivateVirtualInterfaceSensitive = <String>{};
 
@@ -38,12 +41,12 @@ sealed class DxPrivateVirtualInterfaceGatewayId {
 
   /// Sets `dx_gateway_id`.
   const factory DxPrivateVirtualInterfaceGatewayId.dxGatewayId(
-    TfArg<String> dxGatewayId,
+    RefTo<AwsDxGateway> dxGatewayId,
   ) = DxPrivateVirtualInterfaceDxGatewayId;
 
   /// Sets `vpn_gateway_id`.
   const factory DxPrivateVirtualInterfaceGatewayId.vpnGatewayId(
-    TfArg<String> vpnGatewayId,
+    RefTo<AwsVpnGateway> vpnGatewayId,
   ) = DxPrivateVirtualInterfaceVpnGatewayId;
 
   /// The Terraform argument this choice sets.
@@ -64,7 +67,7 @@ final class DxPrivateVirtualInterfaceDxGatewayId
     extends DxPrivateVirtualInterfaceGatewayId {
   const DxPrivateVirtualInterfaceDxGatewayId(this.dxGatewayId);
 
-  final TfArg<String> dxGatewayId;
+  final RefTo<AwsDxGateway> dxGatewayId;
 
   @internal
   @override
@@ -72,11 +75,15 @@ final class DxPrivateVirtualInterfaceDxGatewayId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'dx_gateway_id': dxGatewayId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'dx_gateway_id': dxGatewayId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'dx_gateway_id': dxGatewayId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'dx_gateway_id': dxGatewayId.encodeAs('id'),
+  };
 }
 
 /// The [DxPrivateVirtualInterfaceGatewayId.vpnGatewayId] choice: sets `vpn_gateway_id`.
@@ -84,7 +91,7 @@ final class DxPrivateVirtualInterfaceVpnGatewayId
     extends DxPrivateVirtualInterfaceGatewayId {
   const DxPrivateVirtualInterfaceVpnGatewayId(this.vpnGatewayId);
 
-  final TfArg<String> vpnGatewayId;
+  final RefTo<AwsVpnGateway> vpnGatewayId;
 
   @internal
   @override
@@ -92,11 +99,15 @@ final class DxPrivateVirtualInterfaceVpnGatewayId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'vpn_gateway_id': vpnGatewayId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'vpn_gateway_id': vpnGatewayId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'vpn_gateway_id': vpnGatewayId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'vpn_gateway_id': vpnGatewayId.encodeAs('id'),
+  };
 }
 
 /// Factory wrapper for `aws_dx_private_virtual_interface`.

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../ssoadmin/aws_ssoadmin_trusted_token_issuer.dart'
+    show AwsSsoadminTrustedTokenIssuer;
 
 /// Sensitive field paths for `aws_redshift_idc_application`.
 const Set<String> _awsRedshiftIdcApplicationSensitive = <String>{};
@@ -36,12 +38,14 @@ final class RedshiftIdcApplicationAuthorizedTokenIssuer {
 
   final TfArg<List<String>>? authorizedAudiencesList;
 
-  final TfArg<String>? trustedTokenIssuerArn;
+  final RefTo<AwsSsoadminTrustedTokenIssuer>? trustedTokenIssuerArn;
 
   @internal
   Map<String, Object?> encode() => {
     'authorized_audiences_list': ?authorizedAudiencesList?.toTfJson(),
-    'trusted_token_issuer_arn': ?trustedTokenIssuerArn?.toTfJson(),
+    'trusted_token_issuer_arn': ?trustedTokenIssuerArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 

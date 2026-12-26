@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_model`.
 const Set<String> _awsApiGatewayModelSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsApiGatewayModel extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     TfArg<String>? schema,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +28,7 @@ final class AwsApiGatewayModel extends Resource {
            'description': ?description,
            'name': name,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'schema': ?schema,
          },
        );

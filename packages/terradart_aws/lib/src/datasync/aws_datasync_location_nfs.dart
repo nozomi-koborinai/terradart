@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datasync/aws_datasync_agent.dart' show AwsDatasyncAgent;
+
 /// Sensitive field paths for `aws_datasync_location_nfs`.
 const Set<String> _awsDatasyncLocationNfsSensitive = <String>{};
 
@@ -50,10 +52,12 @@ extension type const DatasyncLocationNfsVersion._(TfArg<String> _)
 final class DatasyncLocationNfsOnPremConfig {
   const DatasyncLocationNfsOnPremConfig({required this.agentArns});
 
-  final TfArg<List<String>> agentArns;
+  final TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns;
 
   @internal
-  Map<String, Object?> encode() => {'agent_arns': agentArns.toTfJson()};
+  Map<String, Object?> encode() => {
+    'agent_arns': agentArns.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_datasync_location_nfs`.

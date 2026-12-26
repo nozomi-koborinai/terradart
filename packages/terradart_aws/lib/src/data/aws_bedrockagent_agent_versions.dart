@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent.dart' show AwsBedrockagentAgent;
+
 /// Sensitive field paths for `aws_bedrockagent_agent_versions`.
 const Set<String> _awsBedrockagentAgentVersionsSensitive = <String>{};
 
@@ -40,7 +42,7 @@ final class DataBedrockagentAgentVersionsGuardrailConfiguration {
 final class DataAwsBedrockagentAgentVersions extends Data {
   DataAwsBedrockagentAgentVersions(
     super.localName, {
-    required TfArg<String> agentId,
+    required RefTo<AwsBedrockagentAgent> agentId,
     TfArg<String>? region,
     List<DataBedrockagentAgentVersionsAgentVersionSummaries>?
     agentVersionSummaries,
@@ -50,7 +52,7 @@ final class DataAwsBedrockagentAgentVersions extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_id': agentId,
+           'agent_id': agentId.encodeAs('agent_id'),
            'region': ?region,
            if (agentVersionSummaries != null)
              'agent_version_summaries': TfArg.literal([

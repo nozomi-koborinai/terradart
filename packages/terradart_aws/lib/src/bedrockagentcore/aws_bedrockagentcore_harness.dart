@@ -3,10 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_memory.dart'
+    show AwsBedrockagentcoreMemory;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../efs/aws_efs_access_point.dart' show AwsEfsAccessPoint;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../s3files/aws_s3files_access_point.dart' show AwsS3filesAccessPoint;
 
 /// Sensitive field paths for `aws_bedrockagentcore_harness`.
 const Set<String> _awsBedrockagentcoreHarnessSensitive = <String>{
@@ -460,13 +464,13 @@ final class BedrockagentcoreHarnessEfsAccessPoint {
     required this.mountPath,
   });
 
-  final TfArg<String> accessPointArn;
+  final RefTo<AwsEfsAccessPoint> accessPointArn;
 
   final TfArg<String> mountPath;
 
   @internal
   Map<String, Object?> encode() => {
-    'access_point_arn': accessPointArn.toTfJson(),
+    'access_point_arn': accessPointArn.encodeAs('arn').toTfJson(),
     'mount_path': mountPath.toTfJson(),
   };
 }
@@ -480,13 +484,13 @@ final class BedrockagentcoreHarnessS3FilesAccessPoint {
     required this.mountPath,
   });
 
-  final TfArg<String> accessPointArn;
+  final RefTo<AwsS3filesAccessPoint> accessPointArn;
 
   final TfArg<String> mountPath;
 
   @internal
   Map<String, Object?> encode() => {
-    'access_point_arn': accessPointArn.toTfJson(),
+    'access_point_arn': accessPointArn.encodeAs('arn').toTfJson(),
     'mount_path': mountPath.toTfJson(),
   };
 }
@@ -640,7 +644,7 @@ final class BedrockagentcoreHarnessAgentcoreMemoryConfiguration {
 
   final TfArg<String>? actorId;
 
-  final TfArg<String> arn;
+  final RefTo<AwsBedrockagentcoreMemory> arn;
 
   final TfArg<num>? messagesCount;
 
@@ -649,7 +653,7 @@ final class BedrockagentcoreHarnessAgentcoreMemoryConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'actor_id': ?actorId?.toTfJson(),
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'messages_count': ?messagesCount?.toTfJson(),
     if (retrievalConfig != null)
       'retrieval_config': [for (final e in retrievalConfig!) e.encode()],

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../s3tables/aws_s3tables_table.dart' show AwsS3tablesTable;
+import '../s3tables/aws_s3tables_table_bucket.dart' show AwsS3tablesTableBucket;
 
 /// Sensitive field paths for `aws_s3tables_table_replication`.
 const Set<String> _awsS3tablesTableReplicationSensitive = <String>{};
@@ -31,11 +33,13 @@ final class S3tablesTableReplicationDestination {
     required this.destinationTableBucketArn,
   });
 
-  final TfArg<String> destinationTableBucketArn;
+  final RefTo<AwsS3tablesTableBucket> destinationTableBucketArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'destination_table_bucket_arn': destinationTableBucketArn.toTfJson(),
+    'destination_table_bucket_arn': destinationTableBucketArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -45,7 +49,7 @@ final class AwsS3tablesTableReplication extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsIamRole> role,
-    required TfArg<String> tableArn,
+    required RefTo<AwsS3tablesTable> tableArn,
     List<S3tablesTableReplicationRule>? rule,
     super.lifecycle,
     super.dependsOn,
@@ -56,7 +60,7 @@ final class AwsS3tablesTableReplication extends Resource {
          argMap: {
            'region': ?region,
            'role': role.encodeAs('arn'),
-           'table_arn': tableArn,
+           'table_arn': tableArn.encodeAs('arn'),
            if (rule != null)
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_data_set.dart' show AwsQuicksightDataSet;
+
 /// Sensitive field paths for `aws_quicksight_refresh_schedule`.
 const Set<String> _awsQuicksightRefreshScheduleSensitive = <String>{};
 
@@ -226,7 +228,7 @@ final class AwsQuicksightRefreshSchedule extends Resource {
   AwsQuicksightRefreshSchedule(
     super.localName, {
     TfArg<String>? awsAccountId,
-    required TfArg<String> dataSetId,
+    required RefTo<AwsQuicksightDataSet> dataSetId,
     TfArg<String>? region,
     required TfArg<String> scheduleId,
     List<QuicksightRefreshSchedule>? schedule,
@@ -238,7 +240,7 @@ final class AwsQuicksightRefreshSchedule extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_account_id': ?awsAccountId,
-           'data_set_id': dataSetId,
+           'data_set_id': dataSetId.encodeAs('data_set_id'),
            'region': ?region,
            'schedule_id': scheduleId,
            if (schedule != null)

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_apigatewayv2_authorizer`.
 const Set<String> _awsApigatewayv2AuthorizerSensitive = <String>{};
 
@@ -67,12 +71,12 @@ final class Apigatewayv2AuthorizerJwtConfiguration {
 final class AwsApigatewayv2Authorizer extends Resource {
   AwsApigatewayv2Authorizer(
     super.localName, {
-    required TfArg<String> apiId,
-    TfArg<String>? authorizerCredentialsArn,
+    required RefTo<AwsApigatewayv2Api> apiId,
+    RefTo<AwsIamRole>? authorizerCredentialsArn,
     Apigatewayv2AuthorizerPayloadFormatVersion? authorizerPayloadFormatVersion,
     TfArg<num>? authorizerResultTtlInSeconds,
     required Apigatewayv2AuthorizerType authorizerType,
-    TfArg<String>? authorizerUri,
+    RefTo<AwsLambdaFunction>? authorizerUri,
     TfArg<bool>? enableSimpleResponses,
     TfArg<List<String>>? identitySources,
     required TfArg<String> name,
@@ -85,12 +89,14 @@ final class AwsApigatewayv2Authorizer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
-           'authorizer_credentials_arn': ?authorizerCredentialsArn,
+           'api_id': apiId.encodeAs('id'),
+           'authorizer_credentials_arn': ?authorizerCredentialsArn?.encodeAs(
+             'arn',
+           ),
            'authorizer_payload_format_version': ?authorizerPayloadFormatVersion,
            'authorizer_result_ttl_in_seconds': ?authorizerResultTtlInSeconds,
            'authorizer_type': authorizerType,
-           'authorizer_uri': ?authorizerUri,
+           'authorizer_uri': ?authorizerUri?.encodeAs('invoke_arn'),
            'enable_simple_responses': ?enableSimpleResponses,
            'identity_sources': ?identitySources,
            'name': name,

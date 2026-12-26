@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_lb_listener.dart' show AwsLbListener;
 import '../elb/aws_lb_listener_rule.dart';
 
 /// Sensitive field paths for `aws_lb_listener_rule`.
@@ -338,7 +339,7 @@ final class DataAwsLbListenerRule extends Data {
   DataAwsLbListenerRule(
     super.localName, {
     TfArg<String>? arn,
-    TfArg<String>? listenerArn,
+    RefTo<AwsLbListener>? listenerArn,
     TfArg<num>? priority,
     TfArg<String>? region,
     List<DataLbListenerRuleAction>? action,
@@ -351,7 +352,7 @@ final class DataAwsLbListenerRule extends Data {
          terraformType: tfType,
          argMap: {
            'arn': ?arn,
-           'listener_arn': ?listenerArn,
+           'listener_arn': ?listenerArn?.encodeAs('arn'),
            'priority': ?priority,
            'region': ?region,
            if (action != null)

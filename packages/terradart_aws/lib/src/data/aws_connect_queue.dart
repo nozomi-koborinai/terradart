@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 import '../connect/aws_connect_queue.dart';
 
 /// Sensitive field paths for `aws_connect_queue`.
@@ -11,7 +12,7 @@ const Set<String> _awsConnectQueueSensitive = <String>{};
 final class DataAwsConnectQueue extends Data {
   DataAwsConnectQueue(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? name,
     TfArg<String>? queueId,
     TfArg<String>? region,
@@ -22,7 +23,7 @@ final class DataAwsConnectQueue extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': ?name,
            'queue_id': ?queueId,
            'region': ?region,

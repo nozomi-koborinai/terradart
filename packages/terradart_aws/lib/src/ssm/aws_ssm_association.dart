@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../ssm/aws_ssm_document.dart' show AwsSsmDocument;
 
 /// Sensitive field paths for `aws_ssm_association`.
 const Set<String> _awsSsmAssociationSensitive = <String>{};
@@ -110,7 +111,7 @@ final class AwsSsmAssociation extends Resource {
     TfArg<String>? documentVersion,
     TfArg<String>? maxConcurrency,
     TfArg<String>? maxErrors,
-    required TfArg<String> name,
+    required RefTo<AwsSsmDocument> name,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
     TfArg<String>? scheduleExpression,
@@ -134,7 +135,7 @@ final class AwsSsmAssociation extends Resource {
            'document_version': ?documentVersion,
            'max_concurrency': ?maxConcurrency,
            'max_errors': ?maxErrors,
-           'name': name,
+           'name': name.encodeAs('name'),
            'parameters': ?parameters,
            'region': ?region,
            'schedule_expression': ?scheduleExpression,

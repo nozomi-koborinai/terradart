@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kendra/aws_kendra_faq.dart';
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 
 /// Sensitive field paths for `aws_kendra_faq`.
 const Set<String> _awsKendraFaqSensitive = <String>{};
@@ -12,7 +13,7 @@ final class DataAwsKendraFaq extends Data {
   DataAwsKendraFaq(
     super.localName, {
     required TfArg<String> faqId,
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -22,7 +23,7 @@ final class DataAwsKendraFaq extends Data {
          terraformType: tfType,
          argMap: {
            'faq_id': faqId,
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
          },

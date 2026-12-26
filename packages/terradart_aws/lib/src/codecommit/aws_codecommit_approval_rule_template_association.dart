@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codecommit/aws_codecommit_approval_rule_template.dart'
+    show AwsCodecommitApprovalRuleTemplate;
+import '../codecommit/aws_codecommit_repository.dart'
+    show AwsCodecommitRepository;
+
 /// Sensitive field paths for `aws_codecommit_approval_rule_template_association`.
 const Set<String> _awsCodecommitApprovalRuleTemplateAssociationSensitive =
     <String>{};
@@ -10,9 +15,9 @@ const Set<String> _awsCodecommitApprovalRuleTemplateAssociationSensitive =
 final class AwsCodecommitApprovalRuleTemplateAssociation extends Resource {
   AwsCodecommitApprovalRuleTemplateAssociation(
     super.localName, {
-    required TfArg<String> approvalRuleTemplateName,
+    required RefTo<AwsCodecommitApprovalRuleTemplate> approvalRuleTemplateName,
     TfArg<String>? region,
-    required TfArg<String> repositoryName,
+    required RefTo<AwsCodecommitRepository> repositoryName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,9 +25,11 @@ final class AwsCodecommitApprovalRuleTemplateAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'approval_rule_template_name': approvalRuleTemplateName,
+           'approval_rule_template_name': approvalRuleTemplateName.encodeAs(
+             'name',
+           ),
            'region': ?region,
-           'repository_name': repositoryName,
+           'repository_name': repositoryName.encodeAs('repository_name'),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_connect.dart'
+    show AwsEc2TransitGatewayConnect;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_connect_peer`.
 const Set<String> _awsEc2TransitGatewayConnectPeerSensitive = <String>{};
 
@@ -15,7 +18,7 @@ final class AwsEc2TransitGatewayConnectPeer extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? transitGatewayAddress,
-    required TfArg<String> transitGatewayAttachmentId,
+    required RefTo<AwsEc2TransitGatewayConnect> transitGatewayAttachmentId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -29,7 +32,9 @@ final class AwsEc2TransitGatewayConnectPeer extends Resource {
            'region': ?region,
            'tags': ?tags,
            'transit_gateway_address': ?transitGatewayAddress,
-           'transit_gateway_attachment_id': transitGatewayAttachmentId,
+           'transit_gateway_attachment_id': transitGatewayAttachmentId.encodeAs(
+             'id',
+           ),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_bucket.dart' show AwsLightsailBucket;
+
 /// Sensitive field paths for `aws_lightsail_bucket_access_key`.
 const Set<String> _awsLightsailBucketAccessKeySensitive = <String>{
   'secret_access_key',
@@ -11,7 +13,7 @@ const Set<String> _awsLightsailBucketAccessKeySensitive = <String>{
 final class AwsLightsailBucketAccessKey extends Resource {
   AwsLightsailBucketAccessKey(
     super.localName, {
-    required TfArg<String> bucketName,
+    required RefTo<AwsLightsailBucket> bucketName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -19,7 +21,7 @@ final class AwsLightsailBucketAccessKey extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'bucket_name': bucketName, 'region': ?region},
+         argMap: {'bucket_name': bucketName.encodeAs('id'), 'region': ?region},
        );
 
   static const String tfType = 'aws_lightsail_bucket_access_key';

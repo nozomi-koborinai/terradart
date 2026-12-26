@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../mailmanager/aws_mailmanager_rule_set.dart'
+    show AwsMailmanagerRuleSet;
+import '../mailmanager/aws_mailmanager_traffic_policy.dart'
+    show AwsMailmanagerTrafficPolicy;
 
 /// Sensitive field paths for `aws_mailmanager_ingress_point`.
 const Set<String> _awsMailmanagerIngressPointSensitive = <String>{
@@ -179,11 +184,11 @@ final class MailmanagerIngressPointPrivateNetworkConfiguration {
     required this.vpcEndpointId,
   });
 
-  final TfArg<String> vpcEndpointId;
+  final RefTo<AwsVpcEndpoint> vpcEndpointId;
 
   @internal
   Map<String, Object?> encode() => {
-    'vpc_endpoint_id': vpcEndpointId.toTfJson(),
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -224,11 +229,11 @@ final class AwsMailmanagerIngressPoint extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> ruleSetId,
+    required RefTo<AwsMailmanagerRuleSet> ruleSetId,
     MailmanagerIngressPointStatusToUpdate? statusToUpdate,
     TfArg<Map<String, String>>? tags,
     MailmanagerIngressPointTlsPolicy? tlsPolicy,
-    required TfArg<String> trafficPolicyId,
+    required RefTo<AwsMailmanagerTrafficPolicy> trafficPolicyId,
     required MailmanagerIngressPointType type,
     List<MailmanagerIngressPointConfiguration>? ingressPointConfiguration,
     List<MailmanagerIngressPointNetworkConfiguration>? networkConfiguration,
@@ -241,11 +246,11 @@ final class AwsMailmanagerIngressPoint extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           'rule_set_id': ruleSetId,
+           'rule_set_id': ruleSetId.encodeAs('id'),
            'status_to_update': ?statusToUpdate,
            'tags': ?tags,
            'tls_policy': ?tlsPolicy,
-           'traffic_policy_id': trafficPolicyId,
+           'traffic_policy_id': trafficPolicyId.encodeAs('id'),
            'type': type,
            if (ingressPointConfiguration != null)
              'ingress_point_configuration': TfArg.literal([

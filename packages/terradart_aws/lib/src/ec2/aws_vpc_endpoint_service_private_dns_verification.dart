@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
+
 /// Sensitive field paths for `aws_vpc_endpoint_service_private_dns_verification`.
 const Set<String> _awsVpcEndpointServicePrivateDnsVerificationSensitive =
     <String>{};
@@ -11,7 +13,7 @@ final class AwsVpcEndpointServicePrivateDnsVerification extends Resource {
   AwsVpcEndpointServicePrivateDnsVerification(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> serviceId,
+    required RefTo<AwsVpcEndpointService> serviceId,
     TfArg<bool>? waitForVerification,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class AwsVpcEndpointServicePrivateDnsVerification extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'service_id': serviceId,
+           'service_id': serviceId.encodeAs('id'),
            'wait_for_verification': ?waitForVerification,
          },
        );

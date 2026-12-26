@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
 import '../appmesh/aws_appmesh_virtual_router.dart';
 
 /// Sensitive field paths for `aws_appmesh_virtual_router`.
@@ -11,7 +12,7 @@ const Set<String> _awsAppmeshVirtualRouterSensitive = <String>{};
 final class DataAwsAppmeshVirtualRouter extends Data {
   DataAwsAppmeshVirtualRouter(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -22,7 +23,7 @@ final class DataAwsAppmeshVirtualRouter extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,

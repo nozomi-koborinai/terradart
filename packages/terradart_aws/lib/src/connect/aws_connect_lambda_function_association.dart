@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
 /// Sensitive field paths for `aws_connect_lambda_function_association`.
@@ -12,7 +13,7 @@ final class AwsConnectLambdaFunctionAssociation extends Resource {
   AwsConnectLambdaFunctionAssociation(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionArn,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +23,7 @@ final class AwsConnectLambdaFunctionAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'function_arn': functionArn.encodeAs('arn'),
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
          },
        );

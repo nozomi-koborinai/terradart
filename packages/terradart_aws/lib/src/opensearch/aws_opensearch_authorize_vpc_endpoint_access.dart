@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+
 /// Sensitive field paths for `aws_opensearch_authorize_vpc_endpoint_access`.
 const Set<String> _awsOpensearchAuthorizeVpcEndpointAccessSensitive =
     <String>{};
@@ -11,7 +13,7 @@ final class AwsOpensearchAuthorizeVpcEndpointAccess extends Resource {
   AwsOpensearchAuthorizeVpcEndpointAccess(
     super.localName, {
     required TfArg<String> account,
-    required TfArg<String> domainName,
+    required RefTo<AwsOpensearchDomain> domainName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class AwsOpensearchAuthorizeVpcEndpointAccess extends Resource {
          terraformType: tfType,
          argMap: {
            'account': account,
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'region': ?region,
          },
        );

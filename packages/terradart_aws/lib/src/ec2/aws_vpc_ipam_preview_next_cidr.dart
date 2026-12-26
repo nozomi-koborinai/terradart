@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
+
 /// Sensitive field paths for `aws_vpc_ipam_preview_next_cidr`.
 const Set<String> _awsVpcIpamPreviewNextCidrSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsVpcIpamPreviewNextCidr extends Resource {
   AwsVpcIpamPreviewNextCidr(
     super.localName, {
     TfArg<List<String>>? disallowedCidrs,
-    required TfArg<String> ipamPoolId,
+    required RefTo<AwsVpcIpamPool> ipamPoolId,
     TfArg<num>? netmaskLength,
     TfArg<String>? region,
     super.lifecycle,
@@ -21,7 +23,7 @@ final class AwsVpcIpamPreviewNextCidr extends Resource {
          terraformType: tfType,
          argMap: {
            'disallowed_cidrs': ?disallowedCidrs,
-           'ipam_pool_id': ipamPoolId,
+           'ipam_pool_id': ipamPoolId.encodeAs('id'),
            'netmask_length': ?netmaskLength,
            'region': ?region,
          },

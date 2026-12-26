@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../docdb/aws_docdb_cluster.dart' show AwsDocdbCluster;
+
 /// Sensitive field paths for `aws_docdb_cluster_snapshot`.
 const Set<String> _awsDocdbClusterSnapshotSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsDocdbClusterSnapshotSensitive = <String>{};
 final class AwsDocdbClusterSnapshot extends Resource {
   AwsDocdbClusterSnapshot(
     super.localName, {
-    required TfArg<String> dbClusterIdentifier,
+    required RefTo<AwsDocdbCluster> dbClusterIdentifier,
     required TfArg<String> dbClusterSnapshotIdentifier,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsDocdbClusterSnapshot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'db_cluster_identifier': dbClusterIdentifier,
+           'db_cluster_identifier': dbClusterIdentifier.encodeAs('id'),
            'db_cluster_snapshot_identifier': dbClusterSnapshotIdentifier,
            'region': ?region,
          },

@@ -3,9 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../fsx/aws_fsx_backup.dart' show AwsFsxBackup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_fsx_windows_file_system`.
 const Set<String> _awsFsxWindowsFileSystemSensitive = <String>{
@@ -86,7 +92,7 @@ sealed class FsxWindowsFileSystemActiveDirectory {
 
   /// Sets `active_directory_id`.
   const factory FsxWindowsFileSystemActiveDirectory.activeDirectoryId(
-    TfArg<String> activeDirectoryId,
+    RefTo<AwsDirectoryServiceDirectory> activeDirectoryId,
   ) = FsxWindowsFileSystemActiveDirectoryId;
 
   /// Sets `self_managed_active_directory`.
@@ -112,7 +118,7 @@ final class FsxWindowsFileSystemActiveDirectoryId
     extends FsxWindowsFileSystemActiveDirectory {
   const FsxWindowsFileSystemActiveDirectoryId(this.activeDirectoryId);
 
-  final TfArg<String> activeDirectoryId;
+  final RefTo<AwsDirectoryServiceDirectory> activeDirectoryId;
 
   @internal
   @override
@@ -121,13 +127,13 @@ final class FsxWindowsFileSystemActiveDirectoryId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'active_directory_id': activeDirectoryId.toTfJson(),
+    'active_directory_id': activeDirectoryId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'active_directory_id': activeDirectoryId,
+    'active_directory_id': activeDirectoryId.encodeAs('id'),
   };
 }
 
@@ -170,7 +176,7 @@ final class FsxWindowsFileSystemAuditLogConfiguration {
     this.fileShareAccessAuditLogLevel,
   });
 
-  final TfArg<String>? auditLogDestination;
+  final RefTo<AwsCloudwatchLogGroup>? auditLogDestination;
 
   final FsxWindowsFileSystemFileAccessAuditLogLevel? fileAccessAuditLogLevel;
 
@@ -179,7 +185,7 @@ final class FsxWindowsFileSystemAuditLogConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'audit_log_destination': ?auditLogDestination?.toTfJson(),
+    'audit_log_destination': ?auditLogDestination?.encodeAs('arn').toTfJson(),
     'file_access_audit_log_level': ?fileAccessAuditLogLevel?.toTfJson(),
     'file_share_access_audit_log_level': ?fileShareAccessAuditLogLevel
         ?.toTfJson(),
@@ -310,9 +316,9 @@ final class FsxWindowsFileSystemSelfManagedActiveDirectory {
 
   final TfArg<List<String>> dnsIps;
 
-  final TfArg<String>? domainJoinServiceAccountSecret;
+  final RefTo<AwsSecretsmanagerSecret>? domainJoinServiceAccountSecret;
 
-  final TfArg<String> domainName;
+  final RefTo<AwsDirectoryServiceDirectory> domainName;
 
   final TfArg<String>? fileSystemAdministratorsGroup;
 
@@ -330,8 +336,9 @@ final class FsxWindowsFileSystemSelfManagedActiveDirectory {
   Map<String, Object?> encode() => {
     'dns_ips': dnsIps.toTfJson(),
     'domain_join_service_account_secret': ?domainJoinServiceAccountSecret
-        ?.toTfJson(),
-    'domain_name': domainName.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'domain_name': domainName.encodeAs('name').toTfJson(),
     'file_system_administrators_group': ?fileSystemAdministratorsGroup
         ?.toTfJson(),
     'organizational_unit_distinguished_name':
@@ -350,14 +357,14 @@ final class AwsFsxWindowsFileSystem extends Resource {
     FsxWindowsFileSystemActiveDirectory? activeDirectory,
     TfArg<List<String>>? aliases,
     TfArg<num>? automaticBackupRetentionDays,
-    TfArg<String>? backupId,
+    RefTo<AwsFsxBackup>? backupId,
     TfArg<bool>? copyTagsToBackups,
     TfArg<String>? dailyAutomaticBackupStartTime,
     FsxWindowsFileSystemDeploymentType? deploymentType,
     TfArg<Map<String, String>>? finalBackupTags,
     RefTo<AwsKmsKey>? kmsKeyId,
     FsxWindowsFileSystemNetworkType? networkType,
-    TfArg<String>? preferredSubnetId,
+    RefTo<AwsSubnet>? preferredSubnetId,
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     TfArg<bool>? skipFinalBackup,
@@ -379,14 +386,14 @@ final class AwsFsxWindowsFileSystem extends Resource {
            ...?activeDirectory?.argMap,
            'aliases': ?aliases,
            'automatic_backup_retention_days': ?automaticBackupRetentionDays,
-           'backup_id': ?backupId,
+           'backup_id': ?backupId?.encodeAs('id'),
            'copy_tags_to_backups': ?copyTagsToBackups,
            'daily_automatic_backup_start_time': ?dailyAutomaticBackupStartTime,
            'deployment_type': ?deploymentType,
            'final_backup_tags': ?finalBackupTags,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'network_type': ?networkType,
-           'preferred_subnet_id': ?preferredSubnetId,
+           'preferred_subnet_id': ?preferredSubnetId?.encodeAs('id'),
            'region': ?region,
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'skip_final_backup': ?skipFinalBackup,

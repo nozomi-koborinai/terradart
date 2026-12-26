@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../finspace/aws_finspace_kx_environment.dart'
+    show AwsFinspaceKxEnvironment;
+
 /// Sensitive field paths for `aws_finspace_kx_volume`.
 const Set<String> _awsFinspaceKxVolumeSensitive = <String>{};
 
@@ -87,7 +90,7 @@ final class AwsFinspaceKxVolume extends Resource {
     required TfArg<List<String>> availabilityZones,
     required FinspaceKxVolumeAzMode azMode,
     TfArg<String>? description,
-    required TfArg<String> environmentId,
+    required RefTo<AwsFinspaceKxEnvironment> environmentId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -103,7 +106,7 @@ final class AwsFinspaceKxVolume extends Resource {
            'availability_zones': availabilityZones,
            'az_mode': azMode,
            'description': ?description,
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

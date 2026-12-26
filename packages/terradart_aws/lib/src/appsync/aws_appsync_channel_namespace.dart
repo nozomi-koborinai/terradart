@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_api.dart' show AwsAppsyncApi;
+
 /// Sensitive field paths for `aws_appsync_channel_namespace`.
 const Set<String> _awsAppsyncChannelNamespaceSensitive = <String>{};
 
@@ -206,7 +208,7 @@ final class AppsyncChannelNamespaceSubscribeAuthMode {
 final class AwsAppsyncChannelNamespace extends Resource {
   AwsAppsyncChannelNamespace(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsAppsyncApi> apiId,
     TfArg<String>? codeHandlers,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -221,7 +223,7 @@ final class AwsAppsyncChannelNamespace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('api_id'),
            'code_handlers': ?codeHandlers,
            'name': name,
            'region': ?region,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_sns_sms_preferences`.
 const Set<String> _awsSnsSmsPreferencesSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsSnsSmsPreferences extends Resource {
     super.localName, {
     TfArg<String>? defaultSenderId,
     TfArg<String>? defaultSmsType,
-    TfArg<String>? deliveryStatusIamRoleArn,
+    RefTo<AwsIamRole>? deliveryStatusIamRoleArn,
     TfArg<String>? deliveryStatusSuccessSamplingRate,
     TfArg<num>? monthlySpendLimit,
     TfArg<String>? region,
@@ -25,7 +27,9 @@ final class AwsSnsSmsPreferences extends Resource {
          argMap: {
            'default_sender_id': ?defaultSenderId,
            'default_sms_type': ?defaultSmsType,
-           'delivery_status_iam_role_arn': ?deliveryStatusIamRoleArn,
+           'delivery_status_iam_role_arn': ?deliveryStatusIamRoleArn?.encodeAs(
+             'arn',
+           ),
            'delivery_status_success_sampling_rate':
                ?deliveryStatusSuccessSamplingRate,
            'monthly_spend_limit': ?monthlySpendLimit,

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vpclattice/aws_vpclattice_resource_configuration.dart'
+    show AwsVpclatticeResourceConfiguration;
+import '../vpclattice/aws_vpclattice_service_network.dart'
+    show AwsVpclatticeServiceNetwork;
+
 /// Sensitive field paths for `aws_vpclattice_service_network_resource_association`.
 const Set<String> _awsVpclatticeServiceNetworkResourceAssociationSensitive =
     <String>{};
@@ -12,8 +17,9 @@ final class AwsVpclatticeServiceNetworkResourceAssociation extends Resource {
     super.localName, {
     TfArg<bool>? privateDnsEnabled,
     TfArg<String>? region,
-    required TfArg<String> resourceConfigurationIdentifier,
-    required TfArg<String> serviceNetworkIdentifier,
+    required RefTo<AwsVpclatticeResourceConfiguration>
+    resourceConfigurationIdentifier,
+    required RefTo<AwsVpclatticeServiceNetwork> serviceNetworkIdentifier,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -24,8 +30,11 @@ final class AwsVpclatticeServiceNetworkResourceAssociation extends Resource {
          argMap: {
            'private_dns_enabled': ?privateDnsEnabled,
            'region': ?region,
-           'resource_configuration_identifier': resourceConfigurationIdentifier,
-           'service_network_identifier': serviceNetworkIdentifier,
+           'resource_configuration_identifier': resourceConfigurationIdentifier
+               .encodeAs('id'),
+           'service_network_identifier': serviceNetworkIdentifier.encodeAs(
+             'id',
+           ),
            'tags': ?tags,
          },
        );

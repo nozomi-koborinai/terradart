@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_deployment`.
 const Set<String> _awsApiGatewayDeploymentSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsApiGatewayDeployment extends Resource {
     super.localName, {
     TfArg<String>? description,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     TfArg<Map<String, String>>? triggers,
     TfArg<Map<String, String>>? variables,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class AwsApiGatewayDeployment extends Resource {
          argMap: {
            'description': ?description,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'triggers': ?triggers,
            'variables': ?variables,
          },

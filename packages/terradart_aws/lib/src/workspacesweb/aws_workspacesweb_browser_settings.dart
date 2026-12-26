@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_workspacesweb_browser_settings`.
 const Set<String> _awsWorkspaceswebBrowserSettingsSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsWorkspaceswebBrowserSettings extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
     required TfArg<String> browserPolicy,
-    TfArg<String>? customerManagedKey,
+    RefTo<AwsKmsKey>? customerManagedKey,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class AwsWorkspaceswebBrowserSettings extends Resource {
          argMap: {
            'additional_encryption_context': ?additionalEncryptionContext,
            'browser_policy': browserPolicy,
-           'customer_managed_key': ?customerManagedKey,
+           'customer_managed_key': ?customerManagedKey?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

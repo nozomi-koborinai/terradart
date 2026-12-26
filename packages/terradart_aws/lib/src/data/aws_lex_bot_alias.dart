@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lex/aws_lex_bot.dart' show AwsLexBot;
 import '../lex/aws_lex_bot_alias.dart';
 
 /// Sensitive field paths for `aws_lex_bot_alias`.
@@ -11,7 +12,7 @@ const Set<String> _awsLexBotAliasSensitive = <String>{};
 final class DataAwsLexBotAlias extends Data {
   DataAwsLexBotAlias(
     super.localName, {
-    required TfArg<String> botName,
+    required RefTo<AwsLexBot> botName,
     required TfArg<String> name,
     TfArg<String>? region,
     super.dependsOn,
@@ -19,7 +20,11 @@ final class DataAwsLexBotAlias extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'bot_name': botName, 'name': name, 'region': ?region},
+         argMap: {
+           'bot_name': botName.encodeAs('name'),
+           'name': name,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_lex_bot_alias';

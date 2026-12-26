@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_cognito_log_delivery_configuration`.
@@ -120,10 +123,12 @@ final class CognitoLogDeliveryConfigurationCloudWatchLogsConfiguration {
 final class CognitoLogDeliveryConfigurationFirehoseConfiguration {
   const CognitoLogDeliveryConfigurationFirehoseConfiguration({this.streamArn});
 
-  final TfArg<String>? streamArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream>? streamArn;
 
   @internal
-  Map<String, Object?> encode() => {'stream_arn': ?streamArn?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'stream_arn': ?streamArn?.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `log_configurations.s3_configuration` block of
@@ -145,7 +150,7 @@ final class AwsCognitoLogDeliveryConfiguration extends Resource {
   AwsCognitoLogDeliveryConfiguration(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     List<CognitoLogDeliveryConfigurationLogConfigurations>? logConfigurations,
     super.lifecycle,
     super.dependsOn,
@@ -155,7 +160,7 @@ final class AwsCognitoLogDeliveryConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            if (logConfigurations != null)
              'log_configurations': TfArg.literal([
                for (final e in logConfigurations) e.encode(),

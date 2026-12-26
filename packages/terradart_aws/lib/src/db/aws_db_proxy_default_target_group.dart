@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_proxy.dart' show AwsDbProxy;
+
 /// Sensitive field paths for `aws_db_proxy_default_target_group`.
 const Set<String> _awsDbProxyDefaultTargetGroupSensitive = <String>{};
 
@@ -65,7 +67,7 @@ extension type const DbProxyDefaultTargetGroupSessionPinningFilters._(
 final class AwsDbProxyDefaultTargetGroup extends Resource {
   AwsDbProxyDefaultTargetGroup(
     super.localName, {
-    required TfArg<String> dbProxyName,
+    required RefTo<AwsDbProxy> dbProxyName,
     TfArg<String>? region,
     DbProxyDefaultTargetGroupConnectionPoolConfig? connectionPoolConfig,
     super.lifecycle,
@@ -75,7 +77,7 @@ final class AwsDbProxyDefaultTargetGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'db_proxy_name': dbProxyName,
+           'db_proxy_name': dbProxyName.encodeAs('name'),
            'region': ?region,
            if (connectionPoolConfig != null)
              'connection_pool_config': TfArg.literal(

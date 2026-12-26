@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+
 /// Sensitive field paths for `aws_apigatewayv2_integration`.
 const Set<String> _awsApigatewayv2IntegrationSensitive = <String>{};
 
@@ -175,7 +177,7 @@ final class Apigatewayv2IntegrationTlsConfig {
 final class AwsApigatewayv2Integration extends Resource {
   AwsApigatewayv2Integration(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     TfArg<String>? connectionId,
     Apigatewayv2IntegrationConnectionType? connectionType,
     Apigatewayv2IntegrationContentHandlingStrategy? contentHandlingStrategy,
@@ -201,7 +203,7 @@ final class AwsApigatewayv2Integration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'connection_id': ?connectionId,
            'connection_type': ?connectionType,
            'content_handling_strategy': ?contentHandlingStrategy,

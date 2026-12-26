@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storagegateway/aws_storagegateway_gateway.dart'
+    show AwsStoragegatewayGateway;
+
 /// Sensitive field paths for `aws_storagegateway_local_disk`.
 const Set<String> _awsStoragegatewayLocalDiskSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class DataAwsStoragegatewayLocalDisk extends Data {
     super.localName, {
     TfArg<String>? diskNode,
     TfArg<String>? diskPath,
-    required TfArg<String> gatewayArn,
+    required RefTo<AwsStoragegatewayGateway> gatewayArn,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -21,7 +24,7 @@ final class DataAwsStoragegatewayLocalDisk extends Data {
          argMap: {
            'disk_node': ?diskNode,
            'disk_path': ?diskPath,
-           'gateway_arn': gatewayArn,
+           'gateway_arn': gatewayArn.encodeAs('arn'),
            'region': ?region,
          },
        );

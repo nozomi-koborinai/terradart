@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_model.dart' show AwsSagemakerModel;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_sagemaker_endpoint_configuration`.
 const Set<String> _awsSagemakerEndpointConfigurationSensitive = <String>{};
@@ -154,18 +156,18 @@ final class SagemakerEndpointConfigurationNotificationConfig {
     this.successTopic,
   });
 
-  final TfArg<String>? errorTopic;
+  final RefTo<AwsSnsTopic>? errorTopic;
 
   final EnumList<SagemakerEndpointConfigurationIncludeInferenceResponseIn>?
   includeInferenceResponseIn;
 
-  final TfArg<String>? successTopic;
+  final RefTo<AwsSnsTopic>? successTopic;
 
   @internal
   Map<String, Object?> encode() => {
-    'error_topic': ?errorTopic?.toTfJson(),
+    'error_topic': ?errorTopic?.encodeAs('arn').toTfJson(),
     'include_inference_response_in': ?includeInferenceResponseIn?.toTfJson(),
-    'success_topic': ?successTopic?.toTfJson(),
+    'success_topic': ?successTopic?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -335,7 +337,7 @@ final class SagemakerEndpointConfigurationProductionVariants {
 
   final TfArg<num>? modelDataDownloadTimeoutInSeconds;
 
-  final TfArg<String>? modelName;
+  final RefTo<AwsSagemakerModel>? modelName;
 
   final TfArg<String>? variantName;
 
@@ -366,7 +368,7 @@ final class SagemakerEndpointConfigurationProductionVariants {
     'instance_type': ?instanceType?.toTfJson(),
     'model_data_download_timeout_in_seconds': ?modelDataDownloadTimeoutInSeconds
         ?.toTfJson(),
-    'model_name': ?modelName?.toTfJson(),
+    'model_name': ?modelName?.encodeAs('name').toTfJson(),
     'variant_name': ?variantName?.toTfJson(),
     'volume_size_in_gb': ?volumeSizeInGb?.toTfJson(),
     'capacity_reservation_config': ?capacityReservationConfig?.encode(),
@@ -1814,7 +1816,7 @@ final class SagemakerEndpointConfigurationShadowProductionVariants {
 
   final TfArg<num>? modelDataDownloadTimeoutInSeconds;
 
-  final TfArg<String>? modelName;
+  final RefTo<AwsSagemakerModel>? modelName;
 
   final TfArg<String>? variantName;
 
@@ -1845,7 +1847,7 @@ final class SagemakerEndpointConfigurationShadowProductionVariants {
     'instance_type': ?instanceType?.toTfJson(),
     'model_data_download_timeout_in_seconds': ?modelDataDownloadTimeoutInSeconds
         ?.toTfJson(),
-    'model_name': ?modelName?.toTfJson(),
+    'model_name': ?modelName?.encodeAs('name').toTfJson(),
     'variant_name': ?variantName?.toTfJson(),
     'volume_size_in_gb': ?volumeSizeInGb?.toTfJson(),
     'capacity_reservation_config': ?capacityReservationConfig?.encode(),

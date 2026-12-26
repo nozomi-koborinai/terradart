@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+
 /// Sensitive field paths for `aws_customer_gateway`.
 const Set<String> _awsCustomerGatewaySensitive = <String>{};
 
@@ -96,7 +98,7 @@ final class AwsCustomerGateway extends Resource {
   AwsCustomerGateway(
     super.localName, {
     CustomerGatewayBgpAsn? bgpAsn,
-    TfArg<String>? certificateArn,
+    RefTo<AwsAcmCertificate>? certificateArn,
     TfArg<String>? deviceName,
     TfArg<String>? ipAddress,
     TfArg<String>? region,
@@ -110,7 +112,7 @@ final class AwsCustomerGateway extends Resource {
          terraformType: tfType,
          argMap: {
            ...?bgpAsn?.argMap,
-           'certificate_arn': ?certificateArn,
+           'certificate_arn': ?certificateArn?.encodeAs('arn'),
            'device_name': ?deviceName,
            'ip_address': ?ipAddress,
            'region': ?region,

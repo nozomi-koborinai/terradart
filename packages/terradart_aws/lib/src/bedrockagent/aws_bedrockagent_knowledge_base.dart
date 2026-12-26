@@ -5,6 +5,17 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../neptunegraph/aws_neptunegraph_graph.dart' show AwsNeptunegraphGraph;
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+import '../opensearchserverless/aws_opensearchserverless_collection.dart'
+    show AwsOpensearchserverlessCollection;
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+import '../redshiftserverless/aws_redshiftserverless_workgroup.dart'
+    show AwsRedshiftserverlessWorkgroup;
+import '../s3vectors/aws_s3vectors_index.dart' show AwsS3vectorsIndex;
+import '../s3vectors/aws_s3vectors_vector_bucket.dart'
+    show AwsS3vectorsVectorBucket;
 
 /// Sensitive field paths for `aws_bedrockagent_knowledge_base`.
 const Set<String> _awsBedrockagentKnowledgeBaseSensitive = <String>{};
@@ -467,7 +478,7 @@ final class BedrockagentKnowledgeBaseProvisionedConfiguration {
     this.authConfiguration,
   });
 
-  final TfArg<String> clusterIdentifier;
+  final RefTo<AwsRedshiftCluster> clusterIdentifier;
 
   final List<
     BedrockagentKnowledgeBaseProvisionedConfigurationAuthConfiguration
@@ -476,7 +487,9 @@ final class BedrockagentKnowledgeBaseProvisionedConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'cluster_identifier': clusterIdentifier.toTfJson(),
+    'cluster_identifier': clusterIdentifier
+        .encodeAs('cluster_identifier')
+        .toTfJson(),
     if (authConfiguration != null)
       'auth_configuration': [for (final e in authConfiguration!) e.encode()],
   };
@@ -545,14 +558,14 @@ final class BedrockagentKnowledgeBaseServerlessConfiguration {
     this.authConfiguration,
   });
 
-  final TfArg<String> workgroupArn;
+  final RefTo<AwsRedshiftserverlessWorkgroup> workgroupArn;
 
   final List<BedrockagentKnowledgeBaseServerlessConfigurationAuthConfiguration>?
   authConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    'workgroup_arn': workgroupArn.toTfJson(),
+    'workgroup_arn': workgroupArn.encodeAs('arn').toTfJson(),
     if (authConfiguration != null)
       'auth_configuration': [for (final e in authConfiguration!) e.encode()],
   };
@@ -1140,7 +1153,7 @@ final class BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration {
     this.fieldMapping,
   });
 
-  final TfArg<String> graphArn;
+  final RefTo<AwsNeptunegraphGraph> graphArn;
 
   final List<
     BedrockagentKnowledgeBaseNeptuneAnalyticsConfigurationFieldMapping
@@ -1149,7 +1162,7 @@ final class BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'graph_arn': graphArn.toTfJson(),
+    'graph_arn': graphArn.encodeAs('arn').toTfJson(),
     if (fieldMapping != null)
       'field_mapping': [for (final e in fieldMapping!) e.encode()],
   };
@@ -1187,7 +1200,7 @@ final class BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration {
     this.fieldMapping,
   });
 
-  final TfArg<String> domainArn;
+  final RefTo<AwsOpensearchDomain> domainArn;
 
   final TfArg<String> domainEndpoint;
 
@@ -1198,7 +1211,7 @@ final class BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'domain_arn': domainArn.toTfJson(),
+    'domain_arn': domainArn.encodeAs('arn').toTfJson(),
     'domain_endpoint': domainEndpoint.toTfJson(),
     'vector_index_name': vectorIndexName.toTfJson(),
     if (fieldMapping != null)
@@ -1216,7 +1229,7 @@ final class BedrockagentKnowledgeBaseOpensearchServerlessConfiguration {
     this.fieldMapping,
   });
 
-  final TfArg<String> collectionArn;
+  final RefTo<AwsOpensearchserverlessCollection> collectionArn;
 
   final TfArg<String> vectorIndexName;
 
@@ -1225,7 +1238,7 @@ final class BedrockagentKnowledgeBaseOpensearchServerlessConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'collection_arn': collectionArn.toTfJson(),
+    'collection_arn': collectionArn.encodeAs('arn').toTfJson(),
     'vector_index_name': vectorIndexName.toTfJson(),
     if (fieldMapping != null)
       'field_mapping': [for (final e in fieldMapping!) e.encode()],
@@ -1278,9 +1291,9 @@ final class BedrockagentKnowledgeBaseRdsConfiguration {
 
   final TfArg<String> credentialsSecretArn;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsRdsCluster> databaseName;
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsRdsCluster> resourceArn;
 
   final TfArg<String> tableName;
 
@@ -1290,8 +1303,8 @@ final class BedrockagentKnowledgeBaseRdsConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'credentials_secret_arn': credentialsSecretArn.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'resource_arn': resourceArn.toTfJson(),
+    'database_name': databaseName.encodeAs('database_name').toTfJson(),
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
     'table_name': tableName.toTfJson(),
     if (fieldMapping != null)
       'field_mapping': [for (final e in fieldMapping!) e.encode()],
@@ -1396,17 +1409,19 @@ final class BedrockagentKnowledgeBaseS3VectorsConfiguration {
     this.vectorBucketArn,
   });
 
-  final TfArg<String>? indexArn;
+  final RefTo<AwsS3vectorsIndex>? indexArn;
 
-  final TfArg<String>? indexName;
+  final RefTo<AwsS3vectorsIndex>? indexName;
 
-  final TfArg<String>? vectorBucketArn;
+  final RefTo<AwsS3vectorsVectorBucket>? vectorBucketArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'index_arn': ?indexArn?.toTfJson(),
-    'index_name': ?indexName?.toTfJson(),
-    'vector_bucket_arn': ?vectorBucketArn?.toTfJson(),
+    'index_arn': ?indexArn?.encodeAs('index_arn').toTfJson(),
+    'index_name': ?indexName?.encodeAs('index_name').toTfJson(),
+    'vector_bucket_arn': ?vectorBucketArn
+        ?.encodeAs('vector_bucket_arn')
+        .toTfJson(),
   };
 }
 

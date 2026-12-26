@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_external_key.dart' show AwsKmsExternalKey;
+
 /// Sensitive field paths for `aws_kms_replica_external_key`.
 const Set<String> _awsKmsReplicaExternalKeySensitive = <String>{
   'key_material_base64',
@@ -17,7 +19,7 @@ final class AwsKmsReplicaExternalKey extends Resource {
     TfArg<bool>? enabled,
     Sensitive<String>? keyMaterialBase64,
     TfArg<String>? policy,
-    required TfArg<String> primaryKeyArn,
+    required RefTo<AwsKmsExternalKey> primaryKeyArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? validTo,
@@ -35,7 +37,7 @@ final class AwsKmsReplicaExternalKey extends Resource {
            'enabled': ?enabled,
            'key_material_base64': ?keyMaterialBase64,
            'policy': ?policy,
-           'primary_key_arn': primaryKeyArn,
+           'primary_key_arn': primaryKeyArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'valid_to': ?validTo,

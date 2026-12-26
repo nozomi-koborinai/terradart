@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatchomni/aws_cloudwatchomni_domain.dart'
+    show AwsCloudwatchomniDomain;
+import '../cloudwatchomni/aws_cloudwatchomni_space.dart'
+    show AwsCloudwatchomniSpace;
+
 /// Sensitive field paths for `aws_cloudwatchomni_access_grant`.
 const Set<String> _awsCloudwatchomniAccessGrantSensitive = <String>{};
 
@@ -261,11 +266,11 @@ extension type const CloudwatchomniAccessGrantOperator._(TfArg<String> _)
 final class AwsCloudwatchomniAccessGrant extends Resource {
   AwsCloudwatchomniAccessGrant(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AwsCloudwatchomniDomain> domainId,
     required TfArg<String> name,
     required CloudwatchomniAccessGrantPermission permission,
     TfArg<String>? region,
-    required TfArg<String> spaceId,
+    required RefTo<AwsCloudwatchomniSpace> spaceId,
     TfArg<Map<String, String>>? tags,
     List<CloudwatchomniAccessGrantPrincipal>? principal,
     List<CloudwatchomniAccessGrantScopedAction>? scopedAction,
@@ -276,11 +281,11 @@ final class AwsCloudwatchomniAccessGrant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('domain_id'),
            'name': name,
            'permission': permission,
            'region': ?region,
-           'space_id': spaceId,
+           'space_id': spaceId.encodeAs('space_id'),
            'tags': ?tags,
            if (principal != null)
              'principal': TfArg.literal([

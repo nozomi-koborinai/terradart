@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+
 /// Sensitive field paths for `aws_lakeformation_data_cells_filter`.
 const Set<String> _awsLakeformationDataCellsFilterSensitive = <String>{};
 
@@ -22,13 +25,13 @@ final class LakeformationDataCellsFilterTableData {
 
   final LakeformationDataCellsFilterColumn column;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
   final TfArg<String> name;
 
   final TfArg<String> tableCatalogId;
 
-  final TfArg<String> tableName;
+  final RefTo<AwsGlueCatalogTable> tableName;
 
   final TfArg<String>? versionId;
 
@@ -37,10 +40,10 @@ final class LakeformationDataCellsFilterTableData {
   @internal
   Map<String, Object?> encode() => {
     ...column.encode(),
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'table_catalog_id': tableCatalogId.toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
     'version_id': ?versionId?.toTfJson(),
     if (rowFilter != null)
       'row_filter': [for (final e in rowFilter!) e.encode()],

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oam/aws_oam_sink.dart' show AwsOamSink;
+
 /// Sensitive field paths for `aws_oam_link`.
 const Set<String> _awsOamLinkSensitive = <String>{};
 
@@ -99,7 +101,7 @@ final class AwsOamLink extends Resource {
     required TfArg<String> labelTemplate,
     TfArg<String>? region,
     required EnumList<OamLinkResourceTypes> resourceTypes,
-    required TfArg<String> sinkIdentifier,
+    required RefTo<AwsOamSink> sinkIdentifier,
     TfArg<Map<String, String>>? tags,
     OamLinkConfiguration? linkConfiguration,
     super.lifecycle,
@@ -112,7 +114,7 @@ final class AwsOamLink extends Resource {
            'label_template': labelTemplate,
            'region': ?region,
            'resource_types': resourceTypes,
-           'sink_identifier': sinkIdentifier,
+           'sink_identifier': sinkIdentifier.encodeAs('arn'),
            'tags': ?tags,
            if (linkConfiguration != null)
              'link_configuration': TfArg.literal(linkConfiguration.encode()),

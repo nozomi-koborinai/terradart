@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_agent_runtime.dart'
+    show AwsBedrockagentcoreAgentRuntime;
+
 /// Sensitive field paths for `aws_bedrockagentcore_agent_runtime_endpoint`.
 const Set<String> _awsBedrockagentcoreAgentRuntimeEndpointSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsBedrockagentcoreAgentRuntimeEndpointSensitive =
 final class AwsBedrockagentcoreAgentRuntimeEndpoint extends Resource {
   AwsBedrockagentcoreAgentRuntimeEndpoint(
     super.localName, {
-    required TfArg<String> agentRuntimeId,
+    required RefTo<AwsBedrockagentcoreAgentRuntime> agentRuntimeId,
     TfArg<String>? agentRuntimeVersion,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -23,7 +26,7 @@ final class AwsBedrockagentcoreAgentRuntimeEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_runtime_id': agentRuntimeId,
+           'agent_runtime_id': agentRuntimeId.encodeAs('agent_runtime_id'),
            'agent_runtime_version': ?agentRuntimeVersion,
            'description': ?description,
            'name': name,

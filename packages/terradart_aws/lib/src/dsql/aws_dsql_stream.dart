@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dsql/aws_dsql_cluster.dart' show AwsDsqlCluster;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 
 /// Sensitive field paths for `aws_dsql_stream`.
 const Set<String> _awsDsqlStreamSensitive = <String>{};
@@ -56,12 +58,12 @@ final class DsqlStreamKinesis {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> streamArn;
+  final RefTo<AwsKinesisStream> streamArn;
 
   @internal
   Map<String, Object?> encode() => {
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'stream_arn': streamArn.toTfJson(),
+    'stream_arn': streamArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -69,7 +71,7 @@ final class DsqlStreamKinesis {
 final class AwsDsqlStream extends Resource {
   AwsDsqlStream(
     super.localName, {
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsDsqlCluster> clusterIdentifier,
     required DsqlStreamFormat format,
     required DsqlStreamOrdering ordering,
     TfArg<String>? region,
@@ -82,7 +84,7 @@ final class AwsDsqlStream extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('identifier'),
            'format': format,
            'ordering': ordering,
            'region': ?region,

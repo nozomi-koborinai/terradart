@@ -3,10 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../cognito/aws_cognito_identity_pool.dart' show AwsCognitoIdentityPool;
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../iam/aws_iam_user.dart' show AwsIamUser;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_opensearch_domain`.
@@ -105,7 +109,7 @@ final class OpensearchDomainMasterUserOptions {
     this.masterUserPassword,
   });
 
-  final TfArg<String>? masterUserArn;
+  final RefTo<AwsIamUser>? masterUserArn;
 
   final TfArg<String>? masterUserName;
 
@@ -113,7 +117,7 @@ final class OpensearchDomainMasterUserOptions {
 
   @internal
   Map<String, Object?> encode() => {
-    'master_user_arn': ?masterUserArn?.toTfJson(),
+    'master_user_arn': ?masterUserArn?.encodeAs('arn').toTfJson(),
     'master_user_name': ?masterUserName?.toTfJson(),
     'master_user_password': ?masterUserPassword?.toTfJson(),
   };
@@ -466,18 +470,18 @@ final class OpensearchDomainCognitoOptions {
 
   final TfArg<bool>? enabled;
 
-  final TfArg<String> identityPoolId;
+  final RefTo<AwsCognitoIdentityPool> identityPoolId;
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> userPoolId;
+  final RefTo<AwsCognitoUserPool> userPoolId;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
-    'identity_pool_id': identityPoolId.toTfJson(),
+    'identity_pool_id': identityPoolId.encodeAs('id').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'user_pool_id': userPoolId.toTfJson(),
+    'user_pool_id': userPoolId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -533,7 +537,7 @@ final class OpensearchDomainEndpointOptions {
 
   final TfArg<String>? customEndpoint;
 
-  final TfArg<String>? customEndpointCertificateArn;
+  final RefTo<AwsAcmCertificate>? customEndpointCertificateArn;
 
   final TfArg<bool>? customEndpointEnabled;
 
@@ -545,7 +549,8 @@ final class OpensearchDomainEndpointOptions {
   Map<String, Object?> encode() => {
     'custom_endpoint': ?customEndpoint?.toTfJson(),
     'custom_endpoint_certificate_arn': ?customEndpointCertificateArn
-        ?.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
     'custom_endpoint_enabled': ?customEndpointEnabled?.toTfJson(),
     'enforce_https': ?enforceHttps?.toTfJson(),
     'tls_security_policy': ?tlsSecurityPolicy?.toTfJson(),

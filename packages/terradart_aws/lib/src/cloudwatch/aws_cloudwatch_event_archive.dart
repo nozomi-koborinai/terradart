@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_cloudwatch_event_archive`.
@@ -13,7 +14,7 @@ final class AwsCloudwatchEventArchive extends Resource {
     super.localName, {
     TfArg<String>? description,
     TfArg<String>? eventPattern,
-    required TfArg<String> eventSourceArn,
+    required RefTo<AwsCloudwatchEventBus> eventSourceArn,
     RefTo<AwsKmsKey>? kmsKeyIdentifier,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -27,7 +28,7 @@ final class AwsCloudwatchEventArchive extends Resource {
          argMap: {
            'description': ?description,
            'event_pattern': ?eventPattern,
-           'event_source_arn': eventSourceArn,
+           'event_source_arn': eventSourceArn.encodeAs('arn'),
            'kms_key_identifier': ?kmsKeyIdentifier?.encodeAs('arn'),
            'name': name,
            'region': ?region,

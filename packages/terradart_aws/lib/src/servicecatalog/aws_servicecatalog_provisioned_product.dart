@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_product.dart'
+    show AwsServicecatalogProduct;
+
 /// Sensitive field paths for `aws_servicecatalog_provisioned_product`.
 const Set<String> _awsServicecatalogProvisionedProductSensitive = <String>{};
 
@@ -44,12 +47,12 @@ sealed class ServicecatalogProvisionedProductIdentifier {
 
   /// Sets `product_id`.
   const factory ServicecatalogProvisionedProductIdentifier.productId(
-    TfArg<String> productId,
+    RefTo<AwsServicecatalogProduct> productId,
   ) = ServicecatalogProvisionedProductIdentifierProductId;
 
   /// Sets `product_name`.
   const factory ServicecatalogProvisionedProductIdentifier.productName(
-    TfArg<String> productName,
+    RefTo<AwsServicecatalogProduct> productName,
   ) = ServicecatalogProvisionedProductIdentifierProductName;
 
   /// The Terraform argument this choice sets.
@@ -70,7 +73,7 @@ final class ServicecatalogProvisionedProductIdentifierProductId
     extends ServicecatalogProvisionedProductIdentifier {
   const ServicecatalogProvisionedProductIdentifierProductId(this.productId);
 
-  final TfArg<String> productId;
+  final RefTo<AwsServicecatalogProduct> productId;
 
   @internal
   @override
@@ -78,11 +81,15 @@ final class ServicecatalogProvisionedProductIdentifierProductId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'product_id': productId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'product_id': productId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'product_id': productId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'product_id': productId.encodeAs('id'),
+  };
 }
 
 /// The [ServicecatalogProvisionedProductIdentifier.productName] choice: sets `product_name`.
@@ -90,7 +97,7 @@ final class ServicecatalogProvisionedProductIdentifierProductName
     extends ServicecatalogProvisionedProductIdentifier {
   const ServicecatalogProvisionedProductIdentifierProductName(this.productName);
 
-  final TfArg<String> productName;
+  final RefTo<AwsServicecatalogProduct> productName;
 
   @internal
   @override
@@ -98,11 +105,15 @@ final class ServicecatalogProvisionedProductIdentifierProductName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'product_name': productName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'product_name': productName.encodeAs('name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'product_name': productName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'product_name': productName.encodeAs('name'),
+  };
 }
 
 /// Exactly one of `provisioning_artifact_id`, `provisioning_artifact_name` on `aws_servicecatalog_provisioned_product`: the provider rejects

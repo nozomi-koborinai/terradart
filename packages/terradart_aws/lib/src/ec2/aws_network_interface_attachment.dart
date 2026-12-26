@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+
 /// Sensitive field paths for `aws_network_interface_attachment`.
 const Set<String> _awsNetworkInterfaceAttachmentSensitive = <String>{};
 
@@ -10,9 +13,9 @@ final class AwsNetworkInterfaceAttachment extends Resource {
   AwsNetworkInterfaceAttachment(
     super.localName, {
     required TfArg<num> deviceIndex,
-    required TfArg<String> instanceId,
+    required RefTo<AwsInstance> instanceId,
     TfArg<num>? networkCardIndex,
-    required TfArg<String> networkInterfaceId,
+    required RefTo<AwsNetworkInterface> networkInterfaceId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,9 +25,9 @@ final class AwsNetworkInterfaceAttachment extends Resource {
          terraformType: tfType,
          argMap: {
            'device_index': deviceIndex,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'network_card_index': ?networkCardIndex,
-           'network_interface_id': networkInterfaceId,
+           'network_interface_id': networkInterfaceId.encodeAs('id'),
            'region': ?region,
          },
        );

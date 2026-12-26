@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../notifications/aws_notifications_notification_configuration.dart'
+    show AwsNotificationsNotificationConfiguration;
+
 /// Sensitive field paths for `aws_notifications_channel_association`.
 const Set<String> _awsNotificationsChannelAssociationSensitive = <String>{};
 
@@ -10,7 +13,8 @@ final class AwsNotificationsChannelAssociation extends Resource {
   AwsNotificationsChannelAssociation(
     super.localName, {
     required TfArg<String> arn,
-    required TfArg<String> notificationConfigurationArn,
+    required RefTo<AwsNotificationsNotificationConfiguration>
+    notificationConfigurationArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,7 +23,8 @@ final class AwsNotificationsChannelAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'arn': arn,
-           'notification_configuration_arn': notificationConfigurationArn,
+           'notification_configuration_arn': notificationConfigurationArn
+               .encodeAs('arn'),
          },
        );
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_vault.dart' show AwsBackupVault;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_backup_vault_notifications`.
@@ -167,7 +168,7 @@ final class AwsBackupVaultNotifications extends Resource {
     super.localName, {
     required EnumList<BackupVaultNotificationsBackupVaultEvents>
     backupVaultEvents,
-    required TfArg<String> backupVaultName,
+    required RefTo<AwsBackupVault> backupVaultName,
     TfArg<String>? region,
     required RefTo<AwsSnsTopic> snsTopicArn,
     super.lifecycle,
@@ -178,7 +179,7 @@ final class AwsBackupVaultNotifications extends Resource {
          terraformType: tfType,
          argMap: {
            'backup_vault_events': backupVaultEvents,
-           'backup_vault_name': backupVaultName,
+           'backup_vault_name': backupVaultName.encodeAs('name'),
            'region': ?region,
            'sns_topic_arn': snsTopicArn.encodeAs('arn'),
          },

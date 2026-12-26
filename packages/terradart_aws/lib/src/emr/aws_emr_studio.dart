@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -32,7 +33,7 @@ final class AwsEmrStudio extends Resource {
     required TfArg<String> defaultS3Location,
     TfArg<String>? description,
     RefTo<AwsKmsKey>? encryptionKeyArn,
-    required TfArg<String> engineSecurityGroupId,
+    required RefTo<AwsSecurityGroup> engineSecurityGroupId,
     TfArg<String>? idpAuthUrl,
     TfArg<String>? idpRelayStateParameterName,
     required TfArg<String> name,
@@ -40,9 +41,9 @@ final class AwsEmrStudio extends Resource {
     required RefTo<AwsIamRole> serviceRole,
     required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? userRole,
+    RefTo<AwsIamRole>? userRole,
     required RefTo<AwsVpc> vpcId,
-    required TfArg<String> workspaceSecurityGroupId,
+    required RefTo<AwsSecurityGroup> workspaceSecurityGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -54,7 +55,7 @@ final class AwsEmrStudio extends Resource {
            'default_s3_location': defaultS3Location,
            'description': ?description,
            'encryption_key_arn': ?encryptionKeyArn?.encodeAs('arn'),
-           'engine_security_group_id': engineSecurityGroupId,
+           'engine_security_group_id': engineSecurityGroupId.encodeAs('id'),
            'idp_auth_url': ?idpAuthUrl,
            'idp_relay_state_parameter_name': ?idpRelayStateParameterName,
            'name': name,
@@ -62,9 +63,11 @@ final class AwsEmrStudio extends Resource {
            'service_role': serviceRole.encodeAs('arn'),
            'subnet_ids': subnetIds.encodeAs('id'),
            'tags': ?tags,
-           'user_role': ?userRole,
+           'user_role': ?userRole?.encodeAs('arn'),
            'vpc_id': vpcId.encodeAs('id'),
-           'workspace_security_group_id': workspaceSecurityGroupId,
+           'workspace_security_group_id': workspaceSecurityGroupId.encodeAs(
+             'id',
+           ),
          },
        );
 

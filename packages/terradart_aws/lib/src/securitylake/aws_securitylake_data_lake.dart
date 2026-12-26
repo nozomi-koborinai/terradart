@@ -119,7 +119,7 @@ final class SecuritylakeDataLakeReplicationConfiguration {
 final class AwsSecuritylakeDataLake extends Resource {
   AwsSecuritylakeDataLake(
     super.localName, {
-    required TfArg<String> metaStoreManagerRoleArn,
+    required RefTo<AwsIamRole> metaStoreManagerRoleArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<SecuritylakeDataLakeConfiguration>? configuration,
@@ -130,7 +130,9 @@ final class AwsSecuritylakeDataLake extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'meta_store_manager_role_arn': metaStoreManagerRoleArn,
+           'meta_store_manager_role_arn': metaStoreManagerRoleArn.encodeAs(
+             'arn',
+           ),
            'region': ?region,
            'tags': ?tags,
            if (configuration != null)

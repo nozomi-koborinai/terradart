@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../ssm/aws_ssm_document.dart' show AwsSsmDocument;
 
 /// Sensitive field paths for `aws_dlm_lifecycle_policy`.
 const Set<String> _awsDlmLifecyclePolicySensitive = <String>{};
@@ -675,7 +677,7 @@ final class DlmLifecyclePolicyScripts {
 
   final TfArg<bool>? executeOperationOnScriptFailure;
 
-  final TfArg<String> executionHandler;
+  final RefTo<AwsSsmDocument> executionHandler;
 
   final DlmLifecyclePolicyExecutionHandlerService? executionHandlerService;
 
@@ -689,7 +691,7 @@ final class DlmLifecyclePolicyScripts {
   Map<String, Object?> encode() => {
     'execute_operation_on_script_failure': ?executeOperationOnScriptFailure
         ?.toTfJson(),
-    'execution_handler': executionHandler.toTfJson(),
+    'execution_handler': executionHandler.encodeAs('arn').toTfJson(),
     'execution_handler_service': ?executionHandlerService?.toTfJson(),
     'execution_timeout': ?executionTimeout?.toTfJson(),
     'maximum_retry_count': ?maximumRetryCount?.toTfJson(),
@@ -746,7 +748,7 @@ final class DlmLifecyclePolicyCrossRegionCopyRule {
     this.retainRule,
   });
 
-  final TfArg<String>? cmkArn;
+  final RefTo<AwsKmsKey>? cmkArn;
 
   final TfArg<bool>? copyTags;
 
@@ -762,7 +764,7 @@ final class DlmLifecyclePolicyCrossRegionCopyRule {
 
   @internal
   Map<String, Object?> encode() => {
-    'cmk_arn': ?cmkArn?.toTfJson(),
+    'cmk_arn': ?cmkArn?.encodeAs('arn').toTfJson(),
     'copy_tags': ?copyTags?.toTfJson(),
     'encrypted': encrypted.toTfJson(),
     'target': ?target?.toTfJson(),

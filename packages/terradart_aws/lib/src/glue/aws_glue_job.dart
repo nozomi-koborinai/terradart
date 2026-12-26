@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_glue_job`.
@@ -213,7 +214,7 @@ extension type const GlueJobProvider._(TfArg<String> _)
 final class AwsGlueJob extends Resource {
   AwsGlueJob(
     super.localName, {
-    TfArg<List<String>>? connections,
+    TfArg<List<RefTo<AwsGlueConnection>>>? connections,
     TfArg<Map<String, String>>? defaultArguments,
     TfArg<String>? description,
     GlueJobExecutionClass? executionClass,
@@ -243,7 +244,7 @@ final class AwsGlueJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connections': ?connections,
+           'connections': ?connections?.encodeAs('name'),
            'default_arguments': ?defaultArguments,
            'description': ?description,
            'execution_class': ?executionClass,

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_ec2_transit_gateway_route_table.dart'
+    show AwsEc2TransitGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_default_route_table_propagation`.
 const Set<String> _awsEc2TransitGatewayDefaultRouteTablePropagationSensitive =
     <String>{};
@@ -11,8 +15,8 @@ final class AwsEc2TransitGatewayDefaultRouteTablePropagation extends Resource {
   AwsEc2TransitGatewayDefaultRouteTablePropagation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> transitGatewayId,
-    required TfArg<String> transitGatewayRouteTableId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayId,
+    required RefTo<AwsEc2TransitGatewayRouteTable> transitGatewayRouteTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,8 +25,9 @@ final class AwsEc2TransitGatewayDefaultRouteTablePropagation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'transit_gateway_id': transitGatewayId,
-           'transit_gateway_route_table_id': transitGatewayRouteTableId,
+           'transit_gateway_id': transitGatewayId.encodeAs('id'),
+           'transit_gateway_route_table_id': transitGatewayRouteTableId
+               .encodeAs('id'),
          },
        );
 

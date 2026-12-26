@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_device.dart'
+    show AwsNetworkmanagerDevice;
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+import '../networkmanager/aws_networkmanager_link.dart'
+    show AwsNetworkmanagerLink;
+
 /// Sensitive field paths for `aws_networkmanager_connection`.
 const Set<String> _awsNetworkmanagerConnectionSensitive = <String>{};
 
@@ -9,12 +16,12 @@ const Set<String> _awsNetworkmanagerConnectionSensitive = <String>{};
 final class AwsNetworkmanagerConnection extends Resource {
   AwsNetworkmanagerConnection(
     super.localName, {
-    required TfArg<String> connectedDeviceId,
-    TfArg<String>? connectedLinkId,
+    required RefTo<AwsNetworkmanagerDevice> connectedDeviceId,
+    RefTo<AwsNetworkmanagerLink>? connectedLinkId,
     TfArg<String>? description,
-    required TfArg<String> deviceId,
-    required TfArg<String> globalNetworkId,
-    TfArg<String>? linkId,
+    required RefTo<AwsNetworkmanagerDevice> deviceId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
+    RefTo<AwsNetworkmanagerLink>? linkId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -23,12 +30,12 @@ final class AwsNetworkmanagerConnection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connected_device_id': connectedDeviceId,
-           'connected_link_id': ?connectedLinkId,
+           'connected_device_id': connectedDeviceId.encodeAs('id'),
+           'connected_link_id': ?connectedLinkId?.encodeAs('id'),
            'description': ?description,
-           'device_id': deviceId,
-           'global_network_id': globalNetworkId,
-           'link_id': ?linkId,
+           'device_id': deviceId.encodeAs('id'),
+           'global_network_id': globalNetworkId.encodeAs('id'),
+           'link_id': ?linkId?.encodeAs('id'),
            'tags': ?tags,
          },
        );

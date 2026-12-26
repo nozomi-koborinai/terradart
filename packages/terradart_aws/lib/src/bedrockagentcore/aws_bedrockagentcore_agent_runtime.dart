@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -458,7 +459,7 @@ final class BedrockagentcoreAgentRuntimeManagedVpcResource {
 
   final TfArg<Map<String, String>>? tags;
 
-  final TfArg<String> vpcIdentifier;
+  final RefTo<AwsVpc> vpcIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
@@ -467,7 +468,7 @@ final class BedrockagentcoreAgentRuntimeManagedVpcResource {
     'security_group_ids': ?securityGroupIds?.encodeAs('id').toTfJson(),
     'subnet_ids': subnetIds.encodeAs('id').toTfJson(),
     'tags': ?tags?.toTfJson(),
-    'vpc_identifier': vpcIdentifier.toTfJson(),
+    'vpc_identifier': vpcIdentifier.encodeAs('id').toTfJson(),
   };
 }
 

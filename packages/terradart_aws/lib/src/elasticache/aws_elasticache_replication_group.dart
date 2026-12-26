@@ -4,6 +4,12 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../elasticache/aws_elasticache_parameter_group.dart'
+    show AwsElasticacheParameterGroup;
+import '../elasticache/aws_elasticache_subnet_group.dart'
+    show AwsElasticacheSubnetGroup;
+import '../elasticache/aws_elasticache_user_group.dart'
+    show AwsElasticacheUserGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_elasticache_replication_group`.
@@ -211,7 +217,7 @@ sealed class ElasticacheReplicationGroupAuth {
 
   /// Sets `user_group_ids`.
   const factory ElasticacheReplicationGroupAuth.userGroupIds(
-    TfArg<List<String>> userGroupIds,
+    TfArg<List<RefTo<AwsElasticacheUserGroup>>> userGroupIds,
   ) = ElasticacheReplicationGroupAuthUserGroupIds;
 
   /// The Terraform argument this choice sets.
@@ -272,7 +278,7 @@ final class ElasticacheReplicationGroupAuthUserGroupIds
     extends ElasticacheReplicationGroupAuth {
   const ElasticacheReplicationGroupAuthUserGroupIds(this.userGroupIds);
 
-  final TfArg<List<String>> userGroupIds;
+  final TfArg<List<RefTo<AwsElasticacheUserGroup>>> userGroupIds;
 
   @internal
   @override
@@ -280,11 +286,15 @@ final class ElasticacheReplicationGroupAuthUserGroupIds
 
   @internal
   @override
-  Map<String, Object?> encode() => {'user_group_ids': userGroupIds.toTfJson()};
+  Map<String, Object?> encode() => {
+    'user_group_ids': userGroupIds.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'user_group_ids': userGroupIds};
+  Map<String, TfArg<Object?>> get argMap => {
+    'user_group_ids': userGroupIds.encodeAs('id'),
+  };
 }
 
 /// At most one of `node_group_configuration`, `preferred_cache_cluster_azs` on `aws_elasticache_replication_group`: the provider rejects
@@ -539,7 +549,7 @@ final class AwsElasticacheReplicationGroup extends Resource {
     TfArg<String>? notificationTopicArn,
     TfArg<num>? numCacheClusters,
     TfArg<num>? numNodeGroups,
-    TfArg<String>? parameterGroupName,
+    RefTo<AwsElasticacheParameterGroup>? parameterGroupName,
     TfArg<num>? port,
     ElasticacheReplicationGroupTopology? topology,
     TfArg<String>? region,
@@ -551,7 +561,7 @@ final class AwsElasticacheReplicationGroup extends Resource {
     TfArg<String>? snapshotName,
     TfArg<num>? snapshotRetentionLimit,
     TfArg<String>? snapshotWindow,
-    TfArg<String>? subnetGroupName,
+    RefTo<AwsElasticacheSubnetGroup>? subnetGroupName,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? transitEncryptionEnabled,
     ElasticacheReplicationGroupTransitEncryptionMode? transitEncryptionMode,
@@ -588,7 +598,7 @@ final class AwsElasticacheReplicationGroup extends Resource {
            'notification_topic_arn': ?notificationTopicArn,
            'num_cache_clusters': ?numCacheClusters,
            'num_node_groups': ?numNodeGroups,
-           'parameter_group_name': ?parameterGroupName,
+           'parameter_group_name': ?parameterGroupName?.encodeAs('name'),
            'port': ?port,
            ...?topology?.argMap,
            'region': ?region,
@@ -600,7 +610,7 @@ final class AwsElasticacheReplicationGroup extends Resource {
            'snapshot_name': ?snapshotName,
            'snapshot_retention_limit': ?snapshotRetentionLimit,
            'snapshot_window': ?snapshotWindow,
-           'subnet_group_name': ?subnetGroupName,
+           'subnet_group_name': ?subnetGroupName?.encodeAs('name'),
            'tags': ?tags,
            'transit_encryption_enabled': ?transitEncryptionEnabled,
            'transit_encryption_mode': ?transitEncryptionMode,

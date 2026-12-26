@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+
 /// Sensitive field paths for `aws_drs_replication_configuration_template`.
 const Set<String> _awsDrsReplicationConfigurationTemplateSensitive = <String>{};
 
@@ -174,8 +177,9 @@ final class AwsDrsReplicationConfigurationTemplate extends Resource {
     TfArg<String>? ebsEncryptionKeyArn,
     TfArg<String>? region,
     required TfArg<String> replicationServerInstanceType,
-    required TfArg<List<String>> replicationServersSecurityGroupsIds,
-    required TfArg<String> stagingAreaSubnetId,
+    required TfArg<List<RefTo<AwsSecurityGroup>>>
+    replicationServersSecurityGroupsIds,
+    required RefTo<AwsSubnet> stagingAreaSubnetId,
     required TfArg<Map<String, String>> stagingAreaTags,
     TfArg<Map<String, String>>? tags,
     required TfArg<bool> useDedicatedReplicationServer,
@@ -198,8 +202,8 @@ final class AwsDrsReplicationConfigurationTemplate extends Resource {
            'region': ?region,
            'replication_server_instance_type': replicationServerInstanceType,
            'replication_servers_security_groups_ids':
-               replicationServersSecurityGroupsIds,
-           'staging_area_subnet_id': stagingAreaSubnetId,
+               replicationServersSecurityGroupsIds.encodeAs('id'),
+           'staging_area_subnet_id': stagingAreaSubnetId.encodeAs('id'),
            'staging_area_tags': stagingAreaTags,
            'tags': ?tags,
            'use_dedicated_replication_server': useDedicatedReplicationServer,

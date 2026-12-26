@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../notifications/aws_notifications_notification_configuration.dart'
+    show AwsNotificationsNotificationConfiguration;
+
 /// Sensitive field paths for `aws_notifications_organizational_unit_association`.
 const Set<String> _awsNotificationsOrganizationalUnitAssociationSensitive =
     <String>{};
@@ -10,7 +13,8 @@ const Set<String> _awsNotificationsOrganizationalUnitAssociationSensitive =
 final class AwsNotificationsOrganizationalUnitAssociation extends Resource {
   AwsNotificationsOrganizationalUnitAssociation(
     super.localName, {
-    required TfArg<String> notificationConfigurationArn,
+    required RefTo<AwsNotificationsNotificationConfiguration>
+    notificationConfigurationArn,
     required TfArg<String> organizationalUnitId,
     super.lifecycle,
     super.dependsOn,
@@ -19,7 +23,8 @@ final class AwsNotificationsOrganizationalUnitAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'notification_configuration_arn': notificationConfigurationArn,
+           'notification_configuration_arn': notificationConfigurationArn
+               .encodeAs('arn'),
            'organizational_unit_id': organizationalUnitId,
          },
        );

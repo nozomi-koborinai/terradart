@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+
 /// Sensitive field paths for `aws_efs_access_point`.
 const Set<String> _awsEfsAccessPointSensitive = <String>{};
 
@@ -75,7 +77,7 @@ final class EfsAccessPointCreationInfo {
 final class AwsEfsAccessPoint extends Resource {
   AwsEfsAccessPoint(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsEfsFileSystem> fileSystemId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     EfsAccessPointPosixUser? posixUser,
@@ -87,7 +89,7 @@ final class AwsEfsAccessPoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
            if (posixUser != null)

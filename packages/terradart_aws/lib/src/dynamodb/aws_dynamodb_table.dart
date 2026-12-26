@@ -106,7 +106,7 @@ sealed class DynamodbTableSource {
 
   /// Sets `restore_source_table_arn`.
   const factory DynamodbTableSource.restoreSourceTableArn(
-    TfArg<String> restoreSourceTableArn,
+    RefTo<AwsDynamodbTable> restoreSourceTableArn,
   ) = DynamodbTableSourceRestoreSourceTableArn;
 
   /// The Terraform argument this choice sets.
@@ -194,7 +194,7 @@ final class DynamodbTableSourceRestoreSourceTableArn
     extends DynamodbTableSource {
   const DynamodbTableSourceRestoreSourceTableArn(this.restoreSourceTableArn);
 
-  final TfArg<String> restoreSourceTableArn;
+  final RefTo<AwsDynamodbTable> restoreSourceTableArn;
 
   @internal
   @override
@@ -203,13 +203,15 @@ final class DynamodbTableSourceRestoreSourceTableArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'restore_source_table_arn': restoreSourceTableArn.toTfJson(),
+    'restore_source_table_arn': restoreSourceTableArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'restore_source_table_arn': restoreSourceTableArn,
+    'restore_source_table_arn': restoreSourceTableArn.encodeAs('arn'),
   };
 }
 

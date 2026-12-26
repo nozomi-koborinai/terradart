@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oam/aws_oam_sink.dart' show AwsOamSink;
+
 /// Sensitive field paths for `aws_oam_sink_policy`.
 const Set<String> _awsOamSinkPolicySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsOamSinkPolicy extends Resource {
     super.localName, {
     required TfArg<String> policy,
     TfArg<String>? region,
-    required TfArg<String> sinkIdentifier,
+    required RefTo<AwsOamSink> sinkIdentifier,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsOamSinkPolicy extends Resource {
          argMap: {
            'policy': policy,
            'region': ?region,
-           'sink_identifier': sinkIdentifier,
+           'sink_identifier': sinkIdentifier.encodeAs('arn'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../msk/aws_msk_cluster.dart' show AwsMskCluster;
+
 /// Sensitive field paths for `aws_msk_broker_nodes`.
 const Set<String> _awsMskBrokerNodesSensitive = <String>{};
 
@@ -9,14 +11,14 @@ const Set<String> _awsMskBrokerNodesSensitive = <String>{};
 final class DataAwsMskBrokerNodes extends Data {
   DataAwsMskBrokerNodes(
     super.localName, {
-    required TfArg<String> clusterArn,
+    required RefTo<AwsMskCluster> clusterArn,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cluster_arn': clusterArn, 'region': ?region},
+         argMap: {'cluster_arn': clusterArn.encodeAs('arn'), 'region': ?region},
        );
 
   static const String tfType = 'aws_msk_broker_nodes';

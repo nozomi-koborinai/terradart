@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_config_config_rule`.
 const Set<String> _awsConfigConfigRuleSensitive = <String>{};
 
@@ -110,7 +112,7 @@ final class ConfigConfigRuleSource {
 
   final ConfigConfigRuleOwner owner;
 
-  final TfArg<String>? sourceIdentifier;
+  final RefTo<AwsLambdaFunction>? sourceIdentifier;
 
   final ConfigConfigRuleCustomPolicyDetails? customPolicyDetails;
 
@@ -119,7 +121,7 @@ final class ConfigConfigRuleSource {
   @internal
   Map<String, Object?> encode() => {
     'owner': owner.toTfJson(),
-    'source_identifier': ?sourceIdentifier?.toTfJson(),
+    'source_identifier': ?sourceIdentifier?.encodeAs('arn').toTfJson(),
     'custom_policy_details': ?customPolicyDetails?.encode(),
     if (sourceDetail != null)
       'source_detail': [for (final e in sourceDetail!) e.encode()],

@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../ses/aws_ses_configuration_set.dart' show AwsSesConfigurationSet;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_ses_event_destination`.
@@ -224,12 +227,12 @@ final class SesEventDestinationKinesisDestination {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> streamArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> streamArn;
 
   @internal
   Map<String, Object?> encode() => {
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'stream_arn': streamArn.toTfJson(),
+    'stream_arn': streamArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -251,7 +254,7 @@ final class SesEventDestinationSnsDestination {
 final class AwsSesEventDestination extends Resource {
   AwsSesEventDestination(
     super.localName, {
-    required TfArg<String> configurationSetName,
+    required RefTo<AwsSesConfigurationSet> configurationSetName,
     TfArg<bool>? enabled,
     required EnumList<SesEventDestinationMatchingTypes> matchingTypes,
     required TfArg<String> name,
@@ -264,7 +267,7 @@ final class AwsSesEventDestination extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_set_name': configurationSetName,
+           'configuration_set_name': configurationSetName.encodeAs('name'),
            'enabled': ?enabled,
            'matching_types': matchingTypes,
            'name': name,

@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../osis/aws_osis_pipeline.dart' show AwsOsisPipeline;
 
 /// Sensitive field paths for `aws_osis_pipeline_endpoint`.
 const Set<String> _awsOsisPipelineEndpointSensitive = <String>{};
@@ -33,7 +34,7 @@ final class OsisPipelineEndpointVpcOptions {
 final class AwsOsisPipelineEndpoint extends Resource {
   AwsOsisPipelineEndpoint(
     super.localName, {
-    required TfArg<String> pipelineArn,
+    required RefTo<AwsOsisPipeline> pipelineArn,
     TfArg<String>? region,
     List<OsisPipelineEndpointVpcOptions>? vpcOptions,
     super.lifecycle,
@@ -43,7 +44,7 @@ final class AwsOsisPipelineEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'pipeline_arn': pipelineArn,
+           'pipeline_arn': pipelineArn.encodeAs('pipeline_arn'),
            'region': ?region,
            if (vpcOptions != null)
              'vpc_options': TfArg.literal([

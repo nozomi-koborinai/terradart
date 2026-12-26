@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 import '../connect/aws_connect_vocabulary.dart';
 
 /// Sensitive field paths for `aws_connect_vocabulary`.
@@ -11,7 +12,7 @@ const Set<String> _awsConnectVocabularySensitive = <String>{};
 final class DataAwsConnectVocabulary extends Data {
   DataAwsConnectVocabulary(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -22,7 +23,7 @@ final class DataAwsConnectVocabulary extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': ?name,
            'region': ?region,
            'tags': ?tags,

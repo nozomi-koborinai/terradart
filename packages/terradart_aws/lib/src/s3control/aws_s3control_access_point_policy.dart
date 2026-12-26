@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_access_point.dart' show AwsS3AccessPoint;
+
 /// Sensitive field paths for `aws_s3control_access_point_policy`.
 const Set<String> _awsS3controlAccessPointPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsS3controlAccessPointPolicySensitive = <String>{};
 final class AwsS3controlAccessPointPolicy extends Resource {
   AwsS3controlAccessPointPolicy(
     super.localName, {
-    required TfArg<String> accessPointArn,
+    required RefTo<AwsS3AccessPoint> accessPointArn,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsS3controlAccessPointPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_point_arn': accessPointArn,
+           'access_point_arn': accessPointArn.encodeAs('arn'),
            'policy': policy,
            'region': ?region,
          },

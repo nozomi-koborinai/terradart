@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+import '../transfer/aws_transfer_profile.dart' show AwsTransferProfile;
+import '../vpclattice/aws_vpclattice_resource_configuration.dart'
+    show AwsVpclatticeResourceConfiguration;
+
 /// Sensitive field paths for `aws_transfer_connector`.
 const Set<String> _awsTransferConnectorSensitive = <String>{};
 
@@ -25,7 +32,7 @@ final class TransferConnectorAs2Config {
 
   final TransferConnectorEncryptionAlgorithm encryptionAlgorithm;
 
-  final TfArg<String> localProfileId;
+  final RefTo<AwsTransferProfile> localProfileId;
 
   final TransferConnectorMdnResponse mdnResponse;
 
@@ -33,7 +40,7 @@ final class TransferConnectorAs2Config {
 
   final TfArg<String>? messageSubject;
 
-  final TfArg<String> partnerProfileId;
+  final RefTo<AwsTransferProfile> partnerProfileId;
 
   final TransferConnectorSigningAlgorithm signingAlgorithm;
 
@@ -41,11 +48,11 @@ final class TransferConnectorAs2Config {
   Map<String, Object?> encode() => {
     'compression': compression.toTfJson(),
     'encryption_algorithm': encryptionAlgorithm.toTfJson(),
-    'local_profile_id': localProfileId.toTfJson(),
+    'local_profile_id': localProfileId.encodeAs('profile_id').toTfJson(),
     'mdn_response': mdnResponse.toTfJson(),
     'mdn_signing_algorithm': ?mdnSigningAlgorithm?.toTfJson(),
     'message_subject': ?messageSubject?.toTfJson(),
-    'partner_profile_id': partnerProfileId.toTfJson(),
+    'partner_profile_id': partnerProfileId.encodeAs('profile_id').toTfJson(),
     'signing_algorithm': signingAlgorithm.toTfJson(),
   };
 }
@@ -210,12 +217,14 @@ final class TransferConnectorVpcLattice {
 
   final TfArg<num>? portNumber;
 
-  final TfArg<String> resourceConfigurationArn;
+  final RefTo<AwsVpclatticeResourceConfiguration> resourceConfigurationArn;
 
   @internal
   Map<String, Object?> encode() => {
     'port_number': ?portNumber?.toTfJson(),
-    'resource_configuration_arn': resourceConfigurationArn.toTfJson(),
+    'resource_configuration_arn': resourceConfigurationArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -227,12 +236,12 @@ final class TransferConnectorSftpConfig {
 
   final TfArg<List<String>>? trustedHostKeys;
 
-  final TfArg<String>? userSecretId;
+  final RefTo<AwsSecretsmanagerSecret>? userSecretId;
 
   @internal
   Map<String, Object?> encode() => {
     'trusted_host_keys': ?trustedHostKeys?.toTfJson(),
-    'user_secret_id': ?userSecretId?.toTfJson(),
+    'user_secret_id': ?userSecretId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -240,7 +249,7 @@ final class TransferConnectorSftpConfig {
 final class AwsTransferConnector extends Resource {
   AwsTransferConnector(
     super.localName, {
-    required TfArg<String> accessRole,
+    required RefTo<AwsIamRole> accessRole,
     TfArg<String>? loggingRole,
     TfArg<String>? region,
     TfArg<String>? securityPolicyName,
@@ -256,7 +265,7 @@ final class AwsTransferConnector extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_role': accessRole,
+           'access_role': accessRole.encodeAs('arn'),
            'logging_role': ?loggingRole,
            'region': ?region,
            'security_policy_name': ?securityPolicyName,

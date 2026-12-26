@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workmail/aws_workmail_organization.dart'
+    show AwsWorkmailOrganization;
+
 /// Sensitive field paths for `aws_workmail_user`.
 const Set<String> _awsWorkmailUserSensitive = <String>{'password'};
 
@@ -44,7 +47,7 @@ final class AwsWorkmailUser extends Resource {
     TfArg<String>? lastName,
     required TfArg<String> name,
     TfArg<String>? office,
-    required TfArg<String> organizationId,
+    required RefTo<AwsWorkmailOrganization> organizationId,
     Sensitive<String>? password,
     TfArg<String>? region,
     TfArg<String>? street,
@@ -72,7 +75,7 @@ final class AwsWorkmailUser extends Resource {
            'last_name': ?lastName,
            'name': name,
            'office': ?office,
-           'organization_id': organizationId,
+           'organization_id': organizationId.encodeAs('organization_id'),
            'password': ?password,
            'region': ?region,
            'street': ?street,

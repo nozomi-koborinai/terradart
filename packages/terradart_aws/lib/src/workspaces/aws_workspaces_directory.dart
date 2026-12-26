@@ -3,7 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+import '../workspaces/aws_workspaces_ip_group.dart' show AwsWorkspacesIpGroup;
 
 /// Sensitive field paths for `aws_workspaces_directory`.
 const Set<String> _awsWorkspacesDirectorySensitive = <String>{};
@@ -85,12 +92,14 @@ final class WorkspacesDirectoryActiveDirectoryConfig {
 
   final TfArg<String> domainName;
 
-  final TfArg<String> serviceAccountSecretArn;
+  final RefTo<AwsSecretsmanagerSecret> serviceAccountSecretArn;
 
   @internal
   Map<String, Object?> encode() => {
     'domain_name': domainName.toTfJson(),
-    'service_account_secret_arn': serviceAccountSecretArn.toTfJson(),
+    'service_account_secret_arn': serviceAccountSecretArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -488,12 +497,12 @@ final class WorkspacesDirectoryAccessEndpoints {
 
   final WorkspacesDirectoryAccessEndpointType accessEndpointType;
 
-  final TfArg<String> vpcEndpointId;
+  final RefTo<AwsVpcEndpoint> vpcEndpointId;
 
   @internal
   Map<String, Object?> encode() => {
     'access_endpoint_type': accessEndpointType.toTfJson(),
-    'vpc_endpoint_id': vpcEndpointId.toTfJson(),
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -528,7 +537,7 @@ final class WorkspacesDirectoryWorkspaceCreationProperties {
     this.userEnabledAsLocalAdministrator,
   });
 
-  final TfArg<String>? customSecurityGroupId;
+  final RefTo<AwsSecurityGroup>? customSecurityGroupId;
 
   final TfArg<String>? defaultOu;
 
@@ -540,7 +549,9 @@ final class WorkspacesDirectoryWorkspaceCreationProperties {
 
   @internal
   Map<String, Object?> encode() => {
-    'custom_security_group_id': ?customSecurityGroupId?.toTfJson(),
+    'custom_security_group_id': ?customSecurityGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'default_ou': ?defaultOu?.toTfJson(),
     'enable_internet_access': ?enableInternetAccess?.toTfJson(),
     'enable_maintenance_mode': ?enableMaintenanceMode?.toTfJson(),
@@ -553,8 +564,8 @@ final class WorkspacesDirectoryWorkspaceCreationProperties {
 final class AwsWorkspacesDirectory extends Resource {
   AwsWorkspacesDirectory(
     super.localName, {
-    TfArg<String>? directoryId,
-    TfArg<List<String>>? ipGroupIds,
+    RefTo<AwsDirectoryServiceDirectory>? directoryId,
+    TfArg<List<RefTo<AwsWorkspacesIpGroup>>>? ipGroupIds,
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
     TfArg<Map<String, String>>? tags,
@@ -577,8 +588,8 @@ final class AwsWorkspacesDirectory extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': ?directoryId,
-           'ip_group_ids': ?ipGroupIds,
+           'directory_id': ?directoryId?.encodeAs('id'),
+           'ip_group_ids': ?ipGroupIds?.encodeAs('id'),
            'region': ?region,
            'subnet_ids': ?subnetIds?.encodeAs('id'),
            'tags': ?tags,

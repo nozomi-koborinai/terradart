@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
+
 /// Sensitive field paths for `aws_prometheus_anomaly_detector`.
 const Set<String> _awsPrometheusAnomalyDetectorSensitive = <String>{};
 
@@ -245,7 +248,7 @@ final class AwsPrometheusAnomalyDetector extends Resource {
     TfArg<Map<String, String>>? labels,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsPrometheusWorkspace> workspaceId,
     List<PrometheusAnomalyDetectorConfiguration>? configuration,
     List<PrometheusAnomalyDetectorMissingDataAction>? missingDataAction,
     super.lifecycle,
@@ -260,7 +263,7 @@ final class AwsPrometheusAnomalyDetector extends Resource {
            'labels': ?labels,
            'region': ?region,
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (configuration != null)
              'configuration': TfArg.literal([
                for (final e in configuration) e.encode(),

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_connection.dart'
+    show AwsCloudwatchEventConnection;
+
 /// Sensitive field paths for `aws_cloudwatch_event_api_destination`.
 const Set<String> _awsCloudwatchEventApiDestinationSensitive = <String>{};
 
@@ -52,7 +55,7 @@ extension type const CloudwatchEventApiDestinationHttpMethod._(TfArg<String> _)
 final class AwsCloudwatchEventApiDestination extends Resource {
   AwsCloudwatchEventApiDestination(
     super.localName, {
-    required TfArg<String> connectionArn,
+    required RefTo<AwsCloudwatchEventConnection> connectionArn,
     TfArg<String>? description,
     required CloudwatchEventApiDestinationHttpMethod httpMethod,
     required TfArg<String> invocationEndpoint,
@@ -66,7 +69,7 @@ final class AwsCloudwatchEventApiDestination extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connection_arn': connectionArn,
+           'connection_arn': connectionArn.encodeAs('arn'),
            'description': ?description,
            'http_method': httpMethod,
            'invocation_endpoint': invocationEndpoint,

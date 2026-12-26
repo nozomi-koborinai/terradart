@@ -2018,6 +2018,3160 @@ attribute its `ref` emits, and the inputs that take it.
 
 - `GoogleComputeDisk`, `id`: `TpuV2VmDataDisks.sourceDisk`.
 
+### AWS inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_aws`).** 2031 inputs of `terradart_aws` that took a
+`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
+they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `AwsApigatewayv2Route('get', apiId: AwsApigatewayv2Api('items', ...).id, ...)` | `AwsApigatewayv2Route('get', apiId: AwsApigatewayv2Api('items', ...).ref, ...)` |
+| `AwsApigatewayv2Route('get', apiId: TfArg.variable('api_id'), ...)` | `AwsApigatewayv2Route('get', apiId: .variable('api_id'), ...)` |
+| `AwsApigatewayv2Route('get', apiId: AwsApigatewayv2Api('items', ...).arn, ...)` | `AwsApigatewayv2Route('get', apiId: .arg(AwsApigatewayv2Api('items', ...).arn), ...)` |
+| `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([AwsRoute53Record('cert', ...).fqdn.interpolation]), ...)` | `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([AwsRoute53Record('cert', ...).ref]), ...)` |
+| `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal(['_abc.example.com']), ...)` | `AwsAcmCertificateValidation('site', validationRecordFqdns: .literal([.literal('_abc.example.com')]), ...)` |
+| `const Apigatewayv2DomainNameConfiguration(certificateArn: .literal('arn:aws:acm:...'), endpointType: .regional, securityPolicy: .tls12)` | `Apigatewayv2DomainNameConfiguration(certificateArn: .literal('arn:aws:acm:...'), endpointType: .regional, securityPolicy: .tls12)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_aws/accessanalyzer.dart`
+
+- `AwsAccessanalyzerAnalyzer`, `analyzer_name`:
+  `AwsAccessanalyzerArchiveRule.analyzerName`.
+
+#### `terradart_aws/accountaccess.dart`
+
+- `AwsAccountaccessApplication`, `arn`:
+  `AwsAccountaccessEntitlement.applicationArn`,
+  `DataAwsAccountaccessEntitlements.applicationArn`.
+
+#### `terradart_aws/acm.dart`
+
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `AwsAcmCertificate.certificateAuthorityArn`.
+- `AwsRoute53Record`, `fqdn`:
+  `AwsAcmCertificateValidation.validationRecordFqdns`.
+
+#### `terradart_aws/acmpca.dart`
+
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `AwsAcmpcaCertificate.certificateAuthorityArn`,
+  `AwsAcmpcaCertificateAuthorityCertificate.certificateAuthorityArn`,
+  `AwsAcmpcaPermission.certificateAuthorityArn`,
+  `DataAwsAcmpcaCertificate.certificateAuthorityArn`.
+
+#### `terradart_aws/amplify.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `AmplifyDomainAssociationCertificateSettings.customCertificateArn`.
+- `AwsAmplifyApp`, `id`: `AwsAmplifyBackendEnvironment.appId`,
+  `AwsAmplifyBranch.appId`, `AwsAmplifyDomainAssociation.appId`,
+  `AwsAmplifyWebhook.appId`.
+- `AwsAmplifyBackendEnvironment`, `arn`:
+  `AwsAmplifyBranch.backendEnvironmentArn`.
+- `AwsAmplifyBranch`, `branch_name`:
+  `AmplifyDomainAssociationSubDomain.branchName`,
+  `AwsAmplifyWebhook.branchName`.
+- `AwsIamRole`, `arn`: `AwsAmplifyApp.computeRoleArn`.
+
+#### `terradart_aws/api_gateway.dart`
+
+- `AwsAcmCertificate`, `arn`: `AwsApiGatewayDomainName.certificateArn`,
+  `AwsApiGatewayDomainName.ownershipVerificationCertificateArn`,
+  `AwsApiGatewayDomainName.regionalCertificateArn`.
+- `AwsApiGatewayApiKey`, `id`: `AwsApiGatewayUsagePlanKey.keyId`.
+- `AwsApiGatewayAuthorizer`, `id`: `AwsApiGatewayMethod.authorizerId`.
+- `AwsApiGatewayDeployment`, `id`:
+  `ApiGatewayStageCanarySettings.deploymentId`,
+  `AwsApiGatewayStage.deploymentId`.
+- `AwsApiGatewayDomainName`, `arn`:
+  `AwsApiGatewayDomainNameAccessAssociation.domainNameArn`.
+- `AwsApiGatewayDomainName`, `domain_name`:
+  `AwsApiGatewayBasePathMapping.domainName`.
+- `AwsApiGatewayDomainName`, `domain_name_id`:
+  `AwsApiGatewayBasePathMapping.domainNameId`.
+- `AwsApiGatewayRequestValidator`, `id`:
+  `AwsApiGatewayMethod.requestValidatorId`.
+- `AwsApiGatewayRestApi`, `id`: `ApiGatewayUsagePlanApiStages.apiId`,
+  `AwsApiGatewayAuthorizer.restApiId`, `AwsApiGatewayBasePathMapping.apiId`,
+  `AwsApiGatewayDeployment.restApiId`,
+  `AwsApiGatewayDocumentationPart.restApiId`,
+  `AwsApiGatewayDocumentationVersion.restApiId`,
+  `AwsApiGatewayGatewayResponse.restApiId`,
+  `AwsApiGatewayIntegration.restApiId`,
+  `AwsApiGatewayIntegrationResponse.restApiId`,
+  `AwsApiGatewayMethod.restApiId`, `AwsApiGatewayMethodResponse.restApiId`,
+  `AwsApiGatewayMethodSettings.restApiId`, `AwsApiGatewayModel.restApiId`,
+  `AwsApiGatewayRequestValidator.restApiId`, `AwsApiGatewayResource.restApiId`,
+  `AwsApiGatewayRestApiPolicy.restApiId`, `AwsApiGatewayRestApiPut.restApiId`,
+  `AwsApiGatewayStage.restApiId`, `DataAwsApiGatewayAuthorizer.restApiId`,
+  `DataAwsApiGatewayAuthorizers.restApiId`,
+  `DataAwsApiGatewayExport.restApiId`, `DataAwsApiGatewayResource.restApiId`,
+  `DataAwsApiGatewaySdk.restApiId`.
+- `AwsApiGatewayStage`, `stage_name`: `ApiGatewayUsagePlanApiStages.stage`,
+  `AwsApiGatewayBasePathMapping.stageName`,
+  `AwsApiGatewayMethodSettings.stageName`, `DataAwsApiGatewayExport.stageName`,
+  `DataAwsApiGatewaySdk.stageName`.
+- `AwsApiGatewayUsagePlan`, `id`: `AwsApiGatewayUsagePlanKey.usagePlanId`.
+- `AwsCognitoUserPool`, `arn`: `AwsApiGatewayAuthorizer.providerArns`.
+- `AwsIamRole`, `arn`: `AwsApiGatewayAccount.cloudwatchRoleArn`,
+  `AwsApiGatewayAuthorizer.authorizerCredentials`,
+  `AwsApiGatewayIntegration.credentials`.
+- `AwsLambdaFunction`, `invoke_arn`: `AwsApiGatewayAuthorizer.authorizerUri`.
+- `AwsLb`, `arn`: `AwsApiGatewayIntegration.integrationTarget`.
+- `AwsS3Object`, `version_id`:
+  `ApiGatewayDomainNameMutualTlsAuthentication.truststoreVersion`.
+- `AwsVpcEndpoint`, `id`:
+  `ApiGatewayRestApiEndpointConfiguration.vpcEndpointIds`,
+  `AwsApiGatewayDomainNameAccessAssociation.accessAssociationSource`.
+
+#### `terradart_aws/apigatewayv2.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `Apigatewayv2DomainNameConfiguration.certificateArn`,
+  `Apigatewayv2DomainNameConfiguration.ownershipVerificationCertificateArn`.
+- `AwsApiGatewayClientCertificate`, `id`:
+  `AwsApigatewayv2Stage.clientCertificateId`.
+- `AwsApiGatewayRestApi`, `id`: `Apigatewayv2RoutingRuleInvokeApi.apiId`.
+- `AwsApiGatewayStage`, `stage_name`: `Apigatewayv2RoutingRuleInvokeApi.stage`.
+- `AwsApigatewayv2Api`, `id`: `AwsApigatewayv2ApiMapping.apiId`,
+  `AwsApigatewayv2Authorizer.apiId`, `AwsApigatewayv2Deployment.apiId`,
+  `AwsApigatewayv2Integration.apiId`,
+  `AwsApigatewayv2IntegrationResponse.apiId`, `AwsApigatewayv2Model.apiId`,
+  `AwsApigatewayv2Route.apiId`, `AwsApigatewayv2RouteResponse.apiId`,
+  `AwsApigatewayv2Stage.apiId`, `DataAwsApigatewayv2Export.apiId`.
+- `AwsApigatewayv2Authorizer`, `id`: `AwsApigatewayv2Route.authorizerId`.
+- `AwsApigatewayv2Deployment`, `id`: `AwsApigatewayv2Stage.deploymentId`.
+- `AwsApigatewayv2DomainName`, `id`: `AwsApigatewayv2ApiMapping.domainName`.
+- `AwsApigatewayv2Integration`, `id`:
+  `AwsApigatewayv2IntegrationResponse.integrationId`.
+- `AwsApigatewayv2Route`, `id`: `AwsApigatewayv2RouteResponse.routeId`.
+- `AwsApigatewayv2Route`, `route_key`:
+  `Apigatewayv2StageRouteSettings.routeKey`.
+- `AwsApigatewayv2Stage`, `id`: `AwsApigatewayv2ApiMapping.stage`.
+- `AwsApigatewayv2Stage`, `name`: `DataAwsApigatewayv2Export.stageName`.
+- `AwsCloudwatchLogGroup`, `arn`:
+  `Apigatewayv2StageAccessLogSettings.destinationArn`.
+- `AwsIamRole`, `arn`: `AwsApigatewayv2Authorizer.authorizerCredentialsArn`.
+- `AwsLambdaFunction`, `invoke_arn`: `AwsApigatewayv2Authorizer.authorizerUri`.
+- `AwsS3Object`, `version_id`:
+  `Apigatewayv2DomainNameMutualTlsAuthentication.truststoreVersion`.
+
+#### `terradart_aws/appconfig.dart`
+
+- `AwsAppconfigApplication`, `id`:
+  `AwsAppconfigConfigurationProfile.applicationId`,
+  `AwsAppconfigDeployment.applicationId`,
+  `AwsAppconfigEnvironment.applicationId`,
+  `AwsAppconfigHostedConfigurationVersion.applicationId`,
+  `DataAwsAppconfigConfigurationProfile.applicationId`,
+  `DataAwsAppconfigConfigurationProfiles.applicationId`,
+  `DataAwsAppconfigEnvironment.applicationId`,
+  `DataAwsAppconfigEnvironments.applicationId`.
+- `AwsAppconfigConfigurationProfile`, `configuration_profile_id`:
+  `AwsAppconfigDeployment.configurationProfileId`,
+  `AwsAppconfigHostedConfigurationVersion.configurationProfileId`.
+- `AwsAppconfigDeploymentStrategy`, `id`:
+  `AwsAppconfigDeployment.deploymentStrategyId`.
+- `AwsAppconfigEnvironment`, `environment_id`:
+  `AwsAppconfigDeployment.environmentId`.
+- `AwsAppconfigExtension`, `arn`:
+  `AwsAppconfigExtensionAssociation.extensionArn`.
+- `AwsCloudwatchMetricAlarm`, `arn`: `AppconfigEnvironmentMonitor.alarmArn`.
+- `AwsIamRole`, `arn`: `AppconfigEnvironmentMonitor.alarmRoleArn`.
+
+#### `terradart_aws/appfabric.dart`
+
+- `AwsAppfabricAppAuthorization`, `arn`:
+  `AwsAppfabricAppAuthorizationConnection.appAuthorizationArn`.
+- `AwsAppfabricAppBundle`, `arn`: `AwsAppfabricAppAuthorization.appBundleArn`,
+  `AwsAppfabricAppAuthorizationConnection.appBundleArn`,
+  `AwsAppfabricIngestion.appBundleArn`,
+  `AwsAppfabricIngestionDestination.appBundleArn`.
+- `AwsAppfabricIngestion`, `arn`:
+  `AwsAppfabricIngestionDestination.ingestionArn`.
+- `AwsKinesisFirehoseDeliveryStream`, `name`:
+  `AppfabricIngestionDestinationFirehoseStream.streamName`.
+- `AwsKmsKey`, `arn`: `AwsAppfabricAppBundle.customerManagedKeyArn`.
+
+#### `terradart_aws/appflow.dart`
+
+- `AwsIamRole`, `arn`:
+  `AppflowConnectorProfilePropertiesRedshift.dataApiRoleArn`.
+- `AwsRedshiftCluster`, `cluster_identifier`:
+  `AppflowConnectorProfilePropertiesRedshift.clusterIdentifier`.
+
+#### `terradart_aws/applicationinsights.dart`
+
+- `AwsResourcegroupsGroup`, `name`:
+  `AwsApplicationinsightsApplication.resourceGroupName`.
+
+#### `terradart_aws/appmesh.dart`
+
+- `AwsAcmCertificate`, `arn`: `AppmeshVirtualGatewayAcm.certificateArn`,
+  `AppmeshVirtualNodeAcm.certificateArn`.
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `AppmeshVirtualNodeTrustAcm.certificateAuthorityArns`.
+- `AwsAppmeshMesh`, `id`: `AwsAppmeshRoute.meshName`,
+  `AwsAppmeshVirtualRouter.meshName`, `DataAwsAppmeshRoute.meshName`.
+- `AwsAppmeshMesh`, `name`: `AwsAppmeshGatewayRoute.meshName`,
+  `DataAwsAppmeshGatewayRoute.meshName`,
+  `DataAwsAppmeshVirtualGateway.meshName`,
+  `DataAwsAppmeshVirtualNode.meshName`, `DataAwsAppmeshVirtualRouter.meshName`,
+  `DataAwsAppmeshVirtualService.meshName`.
+- `AwsAppmeshVirtualGateway`, `name`:
+  `AwsAppmeshGatewayRoute.virtualGatewayName`,
+  `DataAwsAppmeshGatewayRoute.virtualGatewayName`.
+- `AwsAppmeshVirtualNode`, `name`: `AppmeshRouteWeightedTarget.virtualNode`,
+  `AppmeshVirtualServiceVirtualNode.virtualNodeName`.
+- `AwsAppmeshVirtualRouter`, `name`:
+  `AppmeshVirtualServiceVirtualRouter.virtualRouterName`,
+  `AwsAppmeshRoute.virtualRouterName`, `DataAwsAppmeshRoute.virtualRouterName`.
+- `AwsAppmeshVirtualService`, `name`:
+  `AppmeshGatewayRouteVirtualService.virtualServiceName`.
+- `AwsServiceDiscoveryHttpNamespace`, `name`:
+  `AppmeshVirtualNodeAwsCloudMap.namespaceName`.
+
+#### `terradart_aws/apprunner.dart`
+
+- `AwsApprunnerAutoScalingConfigurationVersion`, `arn`:
+  `AwsApprunnerDefaultAutoScalingConfigurationVersion.autoScalingConfigurationArn`,
+  `AwsApprunnerService.autoScalingConfigurationArn`.
+- `AwsApprunnerConnection`, `arn`:
+  `ApprunnerServiceAuthenticationConfiguration.connectionArn`.
+- `AwsApprunnerObservabilityConfiguration`, `arn`:
+  `ApprunnerServiceObservabilityConfiguration.observabilityConfigurationArn`.
+- `AwsApprunnerService`, `arn`:
+  `AwsApprunnerCustomDomainAssociation.serviceArn`,
+  `AwsApprunnerDeployment.serviceArn`,
+  `AwsApprunnerVpcIngressConnection.serviceArn`.
+- `AwsApprunnerVpcConnector`, `arn`:
+  `ApprunnerServiceEgressConfiguration.vpcConnectorArn`.
+- `AwsIamRole`, `arn`: `ApprunnerServiceInstanceConfiguration.instanceRoleArn`.
+- `AwsVpcEndpoint`, `id`:
+  `ApprunnerVpcIngressConnectionIngressVpcConfiguration.vpcEndpointId`.
+
+#### `terradart_aws/appstream.dart`
+
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `AppstreamDirectoryConfigCertificateBasedAuthProperties.certificateAuthorityArn`.
+- `AwsAppstreamFleet`, `name`: `AwsAppstreamFleetStackAssociation.fleetName`.
+- `AwsAppstreamStack`, `name`: `AwsAppstreamFleetStackAssociation.stackName`,
+  `AwsAppstreamUserStackAssociation.stackName`.
+- `AwsAppstreamUser`, `user_name`: `AwsAppstreamUserStackAssociation.userName`.
+
+#### `terradart_aws/appsync.dart`
+
+- `AwsAcmCertificate`, `arn`: `AwsAppsyncDomainName.certificateArn`.
+- `AwsAppsyncApi`, `api_id`: `AwsAppsyncChannelNamespace.apiId`.
+- `AwsAppsyncDomainName`, `domain_name`:
+  `AwsAppsyncDomainNameApiAssociation.domainName`.
+- `AwsAppsyncFunction`, `function_id`:
+  `AppsyncResolverPipelineConfig.functions`.
+- `AwsAppsyncGraphqlApi`, `id`:
+  `AppsyncSourceApiAssociationMergedApiId.mergedApiId`,
+  `AppsyncSourceApiAssociationSourceApiId.sourceApiId`,
+  `AwsAppsyncApiCache.apiId`, `AwsAppsyncApiKey.apiId`,
+  `AwsAppsyncDomainNameApiAssociation.apiId`, `AwsAppsyncFunction.apiId`,
+  `AwsAppsyncResolver.apiId`, `AwsAppsyncType.apiId`.
+- `AwsCloudwatchEventBus`, `arn`:
+  `AppsyncDatasourceEventBridgeConfig.eventBusArn`.
+- `AwsCognitoUserPool`, `id`: `AppsyncApiCognitoConfig.userPoolId`,
+  `AppsyncGraphqlApiAdditionalAuthenticationProviderUserPoolConfig.userPoolId`,
+  `AppsyncGraphqlApiUserPoolConfig.userPoolId`.
+- `AwsDynamodbTable`, `name`:
+  `AppsyncDatasourceDeltaSyncConfig.deltaSyncTableName`,
+  `AppsyncDatasourceDynamodbConfig.tableName`.
+- `AwsIamRole`, `arn`: `AppsyncApiLogConfig.cloudwatchLogsRoleArn`,
+  `AppsyncGraphqlApiLogConfig.cloudwatchLogsRoleArn`,
+  `AwsAppsyncGraphqlApi.mergedApiExecutionRoleArn`.
+- `AwsLambdaFunction`, `arn`: `AppsyncApiLambdaAuthorizerConfig.authorizerUri`,
+  `AppsyncGraphqlApiLambdaAuthorizerConfig.authorizerUri`.
+- `AwsRdsCluster`, `id`:
+  `AppsyncDatasourceHttpEndpointConfig.dbClusterIdentifier`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `AppsyncDatasourceHttpEndpointConfig.awsSecretStoreArn`.
+
+#### `terradart_aws/arcregionswitch.dart`
+
+- `AwsArcregionswitchPlan`, `arn`:
+  `DataAwsArcregionswitchRoute53HealthChecks.planArn`.
+- `AwsAutoscalingGroup`, `arn`: `ArcregionswitchPlanAsg.arn`.
+- `AwsEcsCluster`, `arn`: `ArcregionswitchPlanService.clusterArn`.
+- `AwsEcsService`, `arn`: `ArcregionswitchPlanService.serviceArn`.
+- `AwsIamRole`, `arn`:
+  `ArcregionswitchPlanExecutionApprovalConfig.approvalRole`,
+  `AwsArcregionswitchPlan.executionRole`.
+- `AwsLambdaFunction`, `arn`: `ArcregionswitchPlanLambda.arn`.
+- `AwsRoute53Record`, `name`:
+  `ArcregionswitchPlanRoute53HealthCheckConfig.recordName`.
+- `AwsRoute53Zone`, `zone_id`:
+  `ArcregionswitchPlanRoute53HealthCheckConfig.hostedZoneId`.
+- `AwsS3Bucket`, `bucket`: `ArcregionswitchPlanS3Configuration.bucketPath`.
+
+#### `terradart_aws/arczonalshift.dart`
+
+- `AwsCloudwatchMetricAlarm`, `arn`:
+  `ArczonalshiftZonalAutoshiftConfigurationBlockingAlarms.alarmIdentifier`,
+  `ArczonalshiftZonalAutoshiftConfigurationOutcomeAlarms.alarmIdentifier`.
+
+#### `terradart_aws/athena.dart`
+
+- `AwsAthenaDatabase`, `name`: `AwsAthenaNamedQuery.database`.
+- `AwsAthenaWorkgroup`, `id`: `AwsAthenaDatabase.workgroup`,
+  `AwsAthenaNamedQuery.workgroup`, `DataAwsAthenaNamedQuery.workgroup`.
+- `AwsAthenaWorkgroup`, `name`: `AwsAthenaPreparedStatement.workgroup`.
+- `AwsIamRole`, `arn`: `AthenaWorkgroupConfiguration.executionRole`.
+
+#### `terradart_aws/auditmanager.dart`
+
+- `AwsAuditmanagerAssessment`, `id`:
+  `AwsAuditmanagerAssessmentDelegation.assessmentId`,
+  `AwsAuditmanagerAssessmentReport.assessmentId`.
+- `AwsAuditmanagerControl`, `id`: `AuditmanagerFrameworkControls.id`.
+- `AwsAuditmanagerFramework`, `id`: `AwsAuditmanagerAssessment.frameworkId`,
+  `AwsAuditmanagerFrameworkShare.frameworkId`.
+
+#### `terradart_aws/autoscaling.dart`
+
+- `AwsAutoscalingGroup`, `id`: `AwsAutoscalingAttachment.autoscalingGroupName`,
+  `AwsAutoscalingTrafficSourceAttachment.autoscalingGroupName`.
+- `AwsAutoscalingGroup`, `name`: `AwsAutoscalingGroupTag.autoscalingGroupName`,
+  `AwsAutoscalingLifecycleHook.autoscalingGroupName`,
+  `AwsAutoscalingNotification.groupNames`,
+  `AwsAutoscalingPolicy.autoscalingGroupName`,
+  `AwsAutoscalingSchedule.autoscalingGroupName`.
+- `AwsEc2CapacityReservation`, `id`:
+  `AutoscalingGroupCapacityReservationTargetCapacityReservationIds.capacityReservationIds`.
+- `AwsElb`, `id`: `AutoscalingAttachmentTargetElb.elb`.
+- `AwsIamInstanceProfile`, `name`: `AwsLaunchConfiguration.iamInstanceProfile`.
+- `AwsIamRole`, `arn`: `AwsAutoscalingGroup.serviceLinkedRoleArn`.
+- `AwsLaunchConfiguration`, `name`:
+  `AutoscalingGroupInstanceSourceLaunchConfiguration.launchConfiguration`.
+- `AwsLaunchTemplate`, `id`: `AutoscalingGroupIdentifierId.id`,
+  `AutoscalingGroupLaunchTemplateSpecification.launchTemplateId`.
+- `AwsLaunchTemplate`, `name`: `AutoscalingGroupIdentifierName.name`,
+  `AutoscalingGroupLaunchTemplateSpecification.launchTemplateName`.
+- `AwsLbTargetGroup`, `arn`:
+  `AutoscalingAttachmentTargetLbTargetGroupArn.lbTargetGroupArn`,
+  `AwsAutoscalingGroup.targetGroupArns`.
+- `AwsResourcegroupsGroup`, `arn`:
+  `AutoscalingGroupCapacityReservationTargetCapacityReservationResourceGroupArns.capacityReservationResourceGroupArns`.
+- `AwsSqsQueue`, `arn`: `AwsAutoscalingLifecycleHook.notificationTargetArn`.
+- `AwsSubnet`, `id`:
+  `AutoscalingGroupPlacementVpcZoneIdentifier.vpcZoneIdentifier`.
+
+#### `terradart_aws/backup.dart`
+
+- `AwsBackupLogicallyAirGappedVault`, `arn`:
+  `BackupPlanRule.targetLogicallyAirGappedBackupVaultArn`.
+- `AwsBackupPlan`, `id`: `AwsBackupSelection.planId`,
+  `DataAwsBackupSelection.planId`.
+- `AwsBackupRestoreTestingPlan`, `name`:
+  `AwsBackupRestoreTestingSelection.restoreTestingPlanName`.
+- `AwsBackupVault`, `arn`: `BackupPlanCopyAction.destinationVaultArn`.
+- `AwsBackupVault`, `name`: `AwsBackupVaultLockConfiguration.backupVaultName`,
+  `AwsBackupVaultNotifications.backupVaultName`,
+  `AwsBackupVaultPolicy.backupVaultName`, `BackupPlanRule.targetVaultName`.
+- `AwsIamRole`, `arn`: `BackupPlanScanSetting.scannerRoleArn`.
+
+#### `terradart_aws/batch.dart`
+
+- `AwsAmi`, `id`: `BatchComputeEnvironmentComputeResources.imageId`,
+  `BatchComputeEnvironmentEc2Configuration.imageIdOverride`.
+- `AwsBatchComputeEnvironment`, `arn`:
+  `BatchJobQueueComputeEnvironmentOrder.computeEnvironment`.
+- `AwsBatchSchedulingPolicy`, `arn`: `AwsBatchJobQueue.schedulingPolicyArn`.
+- `AwsEksCluster`, `arn`:
+  `BatchComputeEnvironmentEksConfiguration.eksClusterArn`.
+- `AwsIamInstanceProfile`, `arn`:
+  `BatchComputeEnvironmentComputeResources.instanceRole`.
+- `AwsIamRole`, `arn`:
+  `BatchComputeEnvironmentComputeResources.spotIamFleetRole`.
+- `AwsKeyPair`, `id`: `BatchComputeEnvironmentComputeResources.ec2KeyPair`.
+- `AwsLaunchTemplate`, `id`:
+  `BatchComputeEnvironmentIdentifierLaunchTemplateId.launchTemplateId`.
+- `AwsLaunchTemplate`, `name`:
+  `BatchComputeEnvironmentIdentifierLaunchTemplateName.launchTemplateName`.
+- `AwsPlacementGroup`, `name`:
+  `BatchComputeEnvironmentComputeResources.placementGroup`.
+
+#### `terradart_aws/bedrock.dart`
+
+- `AwsBedrockGuardrail`, `guardrail_arn`:
+  `AwsBedrockEnforcedGuardrailConfiguration.guardrailArn`,
+  `AwsBedrockGuardrailVersion.guardrailArn`.
+- `AwsKmsKey`, `arn`: `AwsBedrockCustomModel.customModelKmsKeyId`.
+
+#### `terradart_aws/bedrockagent.dart`
+
+- `AwsBedrockagentAgent`, `agent_id`:
+  `AwsBedrockagentAgentActionGroup.agentId`,
+  `AwsBedrockagentAgentAlias.agentId`,
+  `AwsBedrockagentAgentCollaborator.agentId`,
+  `DataAwsBedrockagentAgentVersions.agentId`.
+- `AwsBedrockagentAgent`, `id`:
+  `AwsBedrockagentAgentKnowledgeBaseAssociation.agentId`.
+- `AwsBedrockagentAgentAlias`, `agent_alias_arn`:
+  `BedrockagentAgentCollaboratorAgentDescriptor.aliasArn`,
+  `BedrockagentPromptAgent.agentIdentifier`.
+- `AwsBedrockagentKnowledgeBase`, `id`:
+  `AwsBedrockagentAgentKnowledgeBaseAssociation.knowledgeBaseId`,
+  `AwsBedrockagentDataSource.knowledgeBaseId`.
+- `AwsBedrockagentPrompt`, `arn`: `BedrockagentFlowResource.promptArn`.
+- `AwsIamRole`, `arn`: `AwsBedrockagentAgent.agentResourceRoleArn`.
+- `AwsKmsKey`, `arn`: `AwsBedrockagentAgent.customerEncryptionKeyArn`,
+  `AwsBedrockagentFlow.customerEncryptionKeyArn`,
+  `AwsBedrockagentPrompt.customerEncryptionKeyArn`.
+- `AwsLambdaFunction`, `arn`: `BedrockagentAgentActionGroupExecutor.lambda`.
+- `AwsNeptunegraphGraph`, `arn`:
+  `BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration.graphArn`.
+- `AwsOpensearchDomain`, `arn`:
+  `BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration.domainArn`.
+- `AwsOpensearchserverlessCollection`, `arn`:
+  `BedrockagentKnowledgeBaseOpensearchServerlessConfiguration.collectionArn`.
+- `AwsRdsCluster`, `arn`:
+  `BedrockagentKnowledgeBaseRdsConfiguration.resourceArn`.
+- `AwsRdsCluster`, `database_name`:
+  `BedrockagentKnowledgeBaseRdsConfiguration.databaseName`.
+- `AwsRedshiftCluster`, `cluster_identifier`:
+  `BedrockagentKnowledgeBaseProvisionedConfiguration.clusterIdentifier`.
+- `AwsRedshiftserverlessWorkgroup`, `arn`:
+  `BedrockagentKnowledgeBaseServerlessConfiguration.workgroupArn`.
+- `AwsS3Object`, `key`: `BedrockagentAgentActionGroupS3.s3ObjectKey`.
+- `AwsS3vectorsIndex`, `index_arn`:
+  `BedrockagentKnowledgeBaseS3VectorsConfiguration.indexArn`.
+- `AwsS3vectorsIndex`, `index_name`:
+  `BedrockagentKnowledgeBaseS3VectorsConfiguration.indexName`.
+- `AwsS3vectorsVectorBucket`, `vector_bucket_arn`:
+  `BedrockagentKnowledgeBaseS3VectorsConfiguration.vectorBucketArn`.
+
+#### `terradart_aws/bedrockagentcore.dart`
+
+- `AwsApiGatewayRestApi`, `id`:
+  `BedrockagentcoreGatewayTargetApiGateway.restApiId`.
+- `AwsApiGatewayStage`, `stage_name`:
+  `BedrockagentcoreGatewayTargetApiGateway.stage`.
+- `AwsBedrockagentcoreAgentRuntime`, `agent_runtime_arn`:
+  `BedrockagentcoreGatewayTargetAgentcoreRuntime.arn`.
+- `AwsBedrockagentcoreAgentRuntime`, `agent_runtime_id`:
+  `AwsBedrockagentcoreAgentRuntimeEndpoint.agentRuntimeId`.
+- `AwsBedrockagentcoreApiKeyCredentialProvider`, `credential_provider_arn`:
+  `BedrockagentcoreGatewayTargetApiKey.providerArn`.
+- `AwsBedrockagentcoreGateway`, `gateway_id`:
+  `AwsBedrockagentcoreGatewayRule.gatewayIdentifier`,
+  `AwsBedrockagentcoreGatewayTarget.gatewayIdentifier`.
+- `AwsBedrockagentcoreGatewayTarget`, `name`:
+  `BedrockagentcoreGatewayRuleStaticRoute.targetName`,
+  `BedrockagentcoreGatewayRuleWeightedRouteTrafficSplit.targetName`.
+- `AwsBedrockagentcoreMemory`, `arn`:
+  `BedrockagentcoreHarnessAgentcoreMemoryConfiguration.arn`.
+- `AwsBedrockagentcoreMemory`, `id`:
+  `AwsBedrockagentcoreMemoryStrategy.memoryId`.
+- `AwsBedrockagentcoreOauth2CredentialProvider`, `credential_provider_arn`:
+  `BedrockagentcoreGatewayTargetOauth.providerArn`.
+- `AwsBedrockagentcorePolicyEngine`, `policy_engine_arn`:
+  `BedrockagentcoreGatewayPolicyEngineConfiguration.arn`.
+- `AwsBedrockagentcorePolicyEngine`, `policy_engine_id`:
+  `AwsBedrockagentcorePolicy.policyEngineId`.
+- `AwsCloudwatchLogGroup`, `name`:
+  `BedrockagentcoreOnlineEvaluationConfigCloudwatchLogs.logGroupNames`.
+- `AwsEfsAccessPoint`, `arn`:
+  `BedrockagentcoreHarnessEfsAccessPoint.accessPointArn`.
+- `AwsIamRole`, `arn`: `AwsBedrockagentcoreMemory.memoryExecutionRoleArn`,
+  `AwsBedrockagentcoreMemoryStrategy.memoryExecutionRoleArn`,
+  `AwsBedrockagentcoreOnlineEvaluationConfig.evaluationExecutionRoleArn`.
+- `AwsKinesisStream`, `arn`: `BedrockagentcoreMemoryKinesis.dataStreamArn`.
+- `AwsLambdaFunction`, `arn`: `BedrockagentcoreGatewayLambda.arn`.
+- `AwsS3Bucket`, `bucket`:
+  `BedrockagentcoreMemoryStrategyInvocationConfiguration.payloadDeliveryBucketName`.
+- `AwsS3filesAccessPoint`, `arn`:
+  `BedrockagentcoreHarnessS3FilesAccessPoint.accessPointArn`.
+- `AwsSecretsmanagerSecret`, `id`:
+  `BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig.secretId`.
+- `AwsSecretsmanagerSecretVersion`, `arn`:
+  `BedrockagentcoreBrowserSecretsManager.secretArn`,
+  `BedrockagentcoreCodeInterpreterSecretsManager.secretArn`.
+- `AwsVpc`, `id`:
+  `BedrockagentcoreAgentRuntimeManagedVpcResource.vpcIdentifier`,
+  `BedrockagentcoreGatewayTargetManagedVpcResource.vpcIdentifier`.
+- `AwsVpclatticeResourceConfiguration`, `arn`:
+  `BedrockagentcoreGatewayTargetSelfManagedLatticeResource.resourceConfigurationIdentifier`.
+
+#### `terradart_aws/bedrockdataautomation.dart`
+
+- `AwsBedrockdataautomationBlueprint`, `arn`:
+  `BedrockdataautomationProjectBlueprint.blueprintArn`.
+- `AwsBedrockdataautomationLibrary`, `arn`:
+  `BedrockdataautomationProjectLibrary.libraryArn`.
+
+#### `terradart_aws/budgets.dart`
+
+- `AwsBudgetsBudget`, `name`: `AwsBudgetsBudgetAction.budgetName`.
+- `AwsSnsTopic`, `arn`: `BudgetsBudgetNotification.subscriberSnsTopicArns`.
+
+#### `terradart_aws/ce.dart`
+
+- `AwsCeAnomalyMonitor`, `arn`: `AwsCeAnomalySubscription.monitorArnList`.
+- `AwsCeCostCategory`, `id`: `CeCostCategorySplitChargeRule.source`.
+
+#### `terradart_aws/chime.dart`
+
+- `AwsChimeVoiceConnector`, `id`:
+  `AwsChimeVoiceConnectorLogging.voiceConnectorId`,
+  `AwsChimeVoiceConnectorOrigination.voiceConnectorId`,
+  `AwsChimeVoiceConnectorStreaming.voiceConnectorId`,
+  `AwsChimeVoiceConnectorTermination.voiceConnectorId`,
+  `AwsChimeVoiceConnectorTerminationCredentials.voiceConnectorId`,
+  `ChimeVoiceConnectorGroupConnector.voiceConnectorId`.
+- `AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration`, `arn`:
+  `ChimeVoiceConnectorStreamingMediaInsightsConfiguration.configurationArn`.
+
+#### `terradart_aws/chimesdkmediapipelines.dart`
+
+- `AwsIamRole`, `arn`:
+  `AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration.resourceAccessRoleArn`,
+  `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationPostCallAnalyticsSettings.dataAccessRoleArn`.
+- `AwsKinesisStream`, `arn`:
+  `ChimesdkmediapipelinesMediaInsightsPipelineConfigurationKinesisDataStreamSinkConfiguration.insightsTarget`.
+
+#### `terradart_aws/chimesdkvoice.dart`
+
+- `AwsChimesdkvoiceSipMediaApplication`, `id`:
+  `ChimesdkvoiceSipRuleTargetApplications.sipMediaApplicationId`.
+- `AwsS3Bucket`, `id`: `ChimesdkvoiceGlobalSettingsVoiceConnector.cdrBucket`.
+
+#### `terradart_aws/cleanrooms.dart`
+
+- `AwsCleanroomsCollaboration`, `id`:
+  `AwsCleanroomsMembership.collaborationId`.
+
+#### `terradart_aws/cloud9.dart`
+
+- `AwsCloud9EnvironmentEc2`, `id`:
+  `AwsCloud9EnvironmentMembership.environmentId`.
+- `AwsIamUser`, `arn`: `AwsCloud9EnvironmentMembership.userArn`.
+
+#### `terradart_aws/cloudformation.dart`
+
+- `AwsCloudformationStackSet`, `arn`:
+  `CloudformationStackSetAutoDeployment.dependsOnStackSets`.
+- `AwsCloudformationStackSet`, `name`:
+  `AwsCloudformationStackInstances.stackSetName`,
+  `AwsCloudformationStackSetInstance.stackSetName`.
+- `AwsIamRole`, `arn`: `AwsCloudformationStackSet.administrationRoleArn`,
+  `CloudformationTypeLoggingConfig.logRoleArn`.
+- `AwsIamRole`, `name`: `AwsCloudformationStackSet.executionRoleName`.
+- `AwsSnsTopic`, `arn`: `AwsCloudformationStack.notificationArns`.
+
+#### `terradart_aws/cloudfront.dart`
+
+- `AwsAcmCertificate`, `arn`: `CloudfrontDistributionTenantCertificate.arn`.
+- `AwsCloudfrontConnectionFunction`, `id`:
+  `CloudfrontDistributionConnectionFunctionAssociation.id`.
+- `AwsCloudfrontContinuousDeploymentPolicy`, `id`:
+  `AwsCloudfrontDistribution.continuousDeploymentPolicyId`.
+- `AwsCloudfrontDistribution`, `domain_name`:
+  `CloudfrontContinuousDeploymentPolicyStagingDistributionDnsNames.items`.
+- `AwsCloudfrontDistribution`, `id`:
+  `AwsCloudfrontMonitoringSubscription.distributionId`.
+- `AwsCloudfrontFieldLevelEncryptionProfile`, `id`:
+  `CloudfrontFieldLevelEncryptionConfigContentTypeProfilesItems.profileId`,
+  `CloudfrontFieldLevelEncryptionConfigQueryArgProfilesItems.profileId`.
+- `AwsCloudfrontFunction`, `arn`:
+  `CloudfrontDistributionFunctionAssociation.functionArn`,
+  `CloudfrontMultitenantDistributionFunctionAssociation.functionArn`.
+- `AwsCloudfrontKeyGroup`, `id`:
+  `CloudfrontDistributionDefaultCacheBehavior.trustedKeyGroups`.
+- `AwsCloudfrontKeyValueStore`, `arn`:
+  `AwsCloudfrontFunction.keyValueStoreAssociations`,
+  `CloudfrontConnectionFunctionKeyValueStoreAssociation.keyValueStoreArn`.
+- `AwsCloudfrontMultitenantDistribution`, `id`:
+  `AwsCloudfrontDistributionTenant.distributionId`.
+- `AwsCloudfrontOriginRequestPolicy`, `id`:
+  `CloudfrontDistributionDefaultCacheBehavior.originRequestPolicyId`,
+  `CloudfrontDistributionOrderedCacheBehavior.originRequestPolicyId`.
+- `AwsCloudfrontPublicKey`, `id`: `AwsCloudfrontKeyGroup.items`,
+  `CloudfrontFieldLevelEncryptionProfileItems.publicKeyId`.
+- `AwsCloudfrontRealtimeLogConfig`, `arn`:
+  `CloudfrontDistributionDefaultCacheBehavior.realtimeLogConfigArn`,
+  `CloudfrontDistributionOrderedCacheBehavior.realtimeLogConfigArn`.
+- `AwsCloudfrontResponseHeadersPolicy`, `id`:
+  `CloudfrontDistributionDefaultCacheBehavior.responseHeadersPolicyId`,
+  `CloudfrontDistributionOrderedCacheBehavior.responseHeadersPolicyId`.
+- `AwsCloudfrontTrustStore`, `id`:
+  `CloudfrontDistributionTrustStoreConfig.trustStoreId`.
+- `AwsCloudfrontVpcOrigin`, `id`:
+  `CloudfrontDistributionVpcOriginConfig.vpcOriginId`.
+- `AwsKinesisStream`, `arn`:
+  `CloudfrontRealtimeLogConfigKinesisStreamConfig.streamArn`.
+- `AwsS3Object`, `key`:
+  `CloudfrontTrustStoreCaCertificatesBundleS3Location.key`.
+- `AwsS3Object`, `version_id`:
+  `CloudfrontTrustStoreCaCertificatesBundleS3Location.version`.
+- `AwsWafv2WebAcl`, `arn`: `AwsCloudfrontDistribution.webAclId`,
+  `CloudfrontDistributionTenantWebAcl.arn`.
+
+#### `terradart_aws/cloudfrontkeyvaluestore.dart`
+
+- `AwsCloudfrontKeyValueStore`, `arn`:
+  `AwsCloudfrontkeyvaluestoreKey.keyValueStoreArn`,
+  `AwsCloudfrontkeyvaluestoreKeysExclusive.keyValueStoreArn`.
+
+#### `terradart_aws/cloudhsm.dart`
+
+- `AwsCloudhsmV2Cluster`, `cluster_id`: `AwsCloudhsmV2Hsm.clusterId`.
+
+#### `terradart_aws/cloudsearch.dart`
+
+- `AwsCloudsearchDomain`, `id`:
+  `AwsCloudsearchDomainServiceAccessPolicy.domainName`.
+
+#### `terradart_aws/cloudtrail.dart`
+
+- `AwsIamRole`, `arn`: `AwsCloudtrail.cloudWatchLogsRoleArn`.
+- `AwsSnsTopic`, `arn`: `AwsCloudtrail.snsTopicName`.
+
+#### `terradart_aws/cloudwatch.dart`
+
+- `AwsBatchJobDefinition`, `arn`:
+  `CloudwatchEventTargetBatchTarget.jobDefinition`.
+- `AwsCloudwatchEventBus`, `arn`: `AwsCloudwatchEventArchive.eventSourceArn`,
+  `CloudwatchEventEndpointEventBus.eventBusArn`.
+- `AwsCloudwatchEventBus`, `name`: `AwsCloudwatchEventBusPolicy.eventBusName`,
+  `AwsCloudwatchEventPermission.eventBusName`,
+  `DataAwsCloudwatchEventBuses.namePrefix`.
+- `AwsCloudwatchEventConnection`, `arn`:
+  `AwsCloudwatchEventApiDestination.connectionArn`.
+- `AwsCloudwatchLogDeliveryDestination`, `arn`:
+  `AwsCloudwatchLogDelivery.deliveryDestinationArn`.
+- `AwsCloudwatchLogDeliveryDestination`, `name`:
+  `AwsCloudwatchLogDeliveryDestinationPolicy.deliveryDestinationName`.
+- `AwsCloudwatchLogDeliverySource`, `name`:
+  `AwsCloudwatchLogDelivery.deliverySourceName`.
+- `AwsCloudwatchLogDestination`, `name`:
+  `AwsCloudwatchLogDestinationPolicy.destinationName`.
+- `AwsCloudwatchLogGroup`, `arn`:
+  `AwsCloudwatchLogAnomalyDetector.logGroupArnList`.
+- `AwsCloudwatchMetricAlarm`, `alarm_name`:
+  `CloudwatchAlarmMuteRuleMuteTargets.alarmNames`,
+  `CloudwatchCompositeAlarmActionsSuppressor.alarm`.
+- `AwsEcsTaskDefinition`, `arn`:
+  `CloudwatchEventTargetEcsTarget.taskDefinitionArn`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `AwsCloudwatchMetricStream.firehoseArn`.
+- `AwsKinesisFirehoseDeliveryStream`, `name`:
+  `DataCloudwatchLogDataProtectionPolicyDocumentFirehose.deliveryStream`.
+- `AwsObservabilityadminS3TableIntegration`, `arn`:
+  `AwsCloudwatchLogS3TableIntegrationSource.integrationArn`.
+- `AwsRoute53HealthCheck`, `arn`: `CloudwatchEventEndpointPrimary.healthCheck`.
+- `AwsSqsQueue`, `arn`: `CloudwatchEventBusDeadLetterConfig.arn`,
+  `CloudwatchEventTargetDeadLetterConfig.arn`.
+- `AwsVpclatticeResourceConfiguration`, `arn`:
+  `CloudwatchEventConnectionResourceParameters.resourceConfigurationArn`.
+
+#### `terradart_aws/cloudwatchomni.dart`
+
+- `AwsCloudwatchomniAccessProfile`, `profile_id`:
+  `AwsCloudwatchomniAlert.profileId`.
+- `AwsCloudwatchomniDomain`, `domain_id`:
+  `AwsCloudwatchomniAccessGrant.domainId`, `AwsCloudwatchomniSpace.domainId`.
+- `AwsCloudwatchomniOrganizationDomain`, `domain_id`:
+  `AwsCloudwatchomniOrganizationAccessGrant.domainId`.
+- `AwsCloudwatchomniSpace`, `space_id`: `AwsCloudwatchomniAccessGrant.spaceId`,
+  `AwsCloudwatchomniAccessProfile.spaceId`, `AwsCloudwatchomniAlert.spaceId`,
+  `AwsCloudwatchomniDashboard.spaceId`.
+- `AwsIamRole`, `arn`:
+  `AwsCloudwatchomniOrganizationDomain.domainAccessRoleArn`,
+  `AwsCloudwatchomniSpace.agentCoreEvaluationRoleArn`,
+  `AwsCloudwatchomniSpace.dataAccessRoleArn`.
+- `AwsSnsTopic`, `arn`: `CloudwatchomniAlertTarget.arn`.
+
+#### `terradart_aws/codeartifact.dart`
+
+- `AwsCodeartifactDomain`, `domain`:
+  `AwsCodeartifactDomainPermissionsPolicy.domain`,
+  `AwsCodeartifactRepositoryPermissionsPolicy.domain`.
+- `AwsCodeartifactRepository`, `repository`:
+  `AwsCodeartifactRepositoryPermissionsPolicy.repository`,
+  `CodeartifactRepositoryUpstream.repositoryName`,
+  `DataAwsCodeartifactRepositoryEndpoint.repository`.
+- `AwsKmsKey`, `arn`: `AwsCodeartifactDomain.encryptionKey`.
+
+#### `terradart_aws/codebuild.dart`
+
+- `AwsCodebuildFleet`, `arn`: `CodebuildProjectFleet.fleetArn`.
+- `AwsCodebuildProject`, `name`: `AwsCodebuildWebhook.projectName`.
+- `AwsIamRole`, `arn`: `AwsCodebuildFleet.fleetServiceRole`,
+  `AwsCodebuildProject.resourceAccessRole`.
+- `AwsKmsKey`, `arn`: `AwsCodebuildProject.encryptionKey`,
+  `CodebuildReportGroupS3Destination.encryptionKey`.
+
+#### `terradart_aws/codecommit.dart`
+
+- `AwsCodecommitApprovalRuleTemplate`, `name`:
+  `AwsCodecommitApprovalRuleTemplateAssociation.approvalRuleTemplateName`.
+- `AwsCodecommitRepository`, `repository_name`:
+  `AwsCodecommitApprovalRuleTemplateAssociation.repositoryName`.
+
+#### `terradart_aws/codeconnections.dart`
+
+- `AwsCodeconnectionsHost`, `arn`: `CodeconnectionsConnectionHostArn.hostArn`.
+
+#### `terradart_aws/codedeploy.dart`
+
+- `AwsAutoscalingGroup`, `name`:
+  `AwsCodedeployDeploymentGroup.autoscalingGroups`.
+- `AwsCodedeployApp`, `name`: `AwsCodedeployDeploymentGroup.appName`.
+- `AwsCodedeployDeploymentConfig`, `id`:
+  `AwsCodedeployDeploymentGroup.deploymentConfigName`.
+- `AwsElb`, `name`: `CodedeployDeploymentGroupElbInfo.name`.
+- `AwsLbListener`, `arn`:
+  `CodedeployDeploymentGroupProdTrafficRoute.listenerArns`.
+- `AwsLbTargetGroup`, `name`: `CodedeployDeploymentGroupTargetGroup.name`.
+- `AwsSnsTopic`, `arn`:
+  `CodedeployDeploymentGroupTriggerConfiguration.triggerTargetArn`.
+
+#### `terradart_aws/codegurureviewer.dart`
+
+- `AwsCodecommitRepository`, `repository_name`:
+  `CodegurureviewerRepositoryAssociationCodecommit.name`.
+
+#### `terradart_aws/codestarconnections.dart`
+
+- `AwsCodestarconnectionsHost`, `arn`:
+  `CodestarconnectionsConnectionHostArn.hostArn`.
+
+#### `terradart_aws/cognito.dart`
+
+- `AwsAcmCertificate`, `arn`: `AwsCognitoUserPoolDomain.certificateArn`.
+- `AwsCognitoIdentityPool`, `id`:
+  `AwsCognitoIdentityPoolProviderPrincipalTag.identityPoolId`,
+  `AwsCognitoIdentityPoolRolesAttachment.identityPoolId`.
+- `AwsCognitoUserGroup`, `name`: `AwsCognitoUserInGroup.groupName`.
+- `AwsCognitoUserPool`, `id`: `AwsCognitoIdentityProvider.userPoolId`,
+  `AwsCognitoLogDeliveryConfiguration.userPoolId`,
+  `AwsCognitoManagedLoginBranding.userPoolId`,
+  `AwsCognitoManagedUserPoolClient.userPoolId`,
+  `AwsCognitoResourceServer.userPoolId`,
+  `AwsCognitoRiskConfiguration.userPoolId`, `AwsCognitoUser.userPoolId`,
+  `AwsCognitoUserGroup.userPoolId`, `AwsCognitoUserInGroup.userPoolId`,
+  `AwsCognitoUserPoolClient.userPoolId`, `AwsCognitoUserPoolDomain.userPoolId`,
+  `AwsCognitoUserPoolUiCustomization.userPoolId`,
+  `DataAwsCognitoUserGroup.userPoolId`, `DataAwsCognitoUserGroups.userPoolId`,
+  `DataAwsCognitoUserPoolClient.userPoolId`,
+  `DataAwsCognitoUserPoolClients.userPoolId`,
+  `DataAwsCognitoUserPoolSigningCertificate.userPoolId`.
+- `AwsCognitoUserPoolClient`, `id`: `AwsCognitoManagedLoginBranding.clientId`,
+  `AwsCognitoRiskConfiguration.clientId`,
+  `AwsCognitoUserPoolUiCustomization.clientId`,
+  `CognitoIdentityPoolCognitoIdentityProviders.clientId`.
+- `AwsIamOpenidConnectProvider`, `arn`:
+  `AwsCognitoIdentityPool.openidConnectProviderArns`.
+- `AwsIamRole`, `arn`: `CognitoUserPoolSmsConfiguration.snsCallerArn`.
+- `AwsIamSamlProvider`, `arn`: `AwsCognitoIdentityPool.samlProviderArns`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `CognitoLogDeliveryConfigurationFirehoseConfiguration.streamArn`.
+- `AwsLambdaFunction`, `arn`:
+  `CognitoUserPoolLambdaConfig.createAuthChallenge`,
+  `CognitoUserPoolLambdaConfig.customMessage`,
+  `CognitoUserPoolLambdaConfig.defineAuthChallenge`,
+  `CognitoUserPoolLambdaConfig.postAuthentication`,
+  `CognitoUserPoolLambdaConfig.postConfirmation`,
+  `CognitoUserPoolLambdaConfig.preAuthentication`,
+  `CognitoUserPoolLambdaConfig.preSignUp`,
+  `CognitoUserPoolLambdaConfig.preTokenGeneration`,
+  `CognitoUserPoolLambdaConfig.userMigration`,
+  `CognitoUserPoolLambdaConfig.verifyAuthChallengeResponse`.
+- `AwsSesConfigurationSet`, `name`:
+  `CognitoUserPoolEmailConfiguration.configurationSet`.
+
+#### `terradart_aws/comprehend.dart`
+
+- `AwsIamRole`, `arn`: `AwsComprehendDocumentClassifier.dataAccessRoleArn`,
+  `AwsComprehendEntityRecognizer.dataAccessRoleArn`.
+
+#### `terradart_aws/config.dart`
+
+- `AwsConfigConfigRule`, `name`:
+  `AwsConfigRemediationConfiguration.configRuleName`.
+- `AwsConfigConfigurationRecorder`, `name`:
+  `AwsConfigConfigurationRecorderStatus.name`.
+- `AwsKmsKey`, `arn`: `AwsConfigDeliveryChannel.s3KmsKeyArn`.
+- `AwsLambdaFunction`, `arn`: `ConfigConfigRuleSource.sourceIdentifier`.
+- `AwsS3Bucket`, `bucket`: `AwsConfigConformancePack.deliveryS3Bucket`.
+- `AwsS3Bucket`, `id`: `AwsConfigOrganizationConformancePack.deliveryS3Bucket`.
+
+#### `terradart_aws/connect.dart`
+
+- `AwsConnectContactFlow`, `contact_flow_id`:
+  `AwsConnectPhoneNumberContactFlowAssociation.contactFlowId`.
+- `AwsConnectHoursOfOperation`, `hours_of_operation_id`:
+  `AwsConnectQueue.hoursOfOperationId`.
+- `AwsConnectInstance`, `arn`: `AwsConnectPhoneNumber.targetArn`.
+- `AwsConnectInstance`, `id`: `AwsConnectBotAssociation.instanceId`,
+  `AwsConnectContactFlow.instanceId`, `AwsConnectContactFlowModule.instanceId`,
+  `AwsConnectHoursOfOperation.instanceId`,
+  `AwsConnectInstanceStorageConfig.instanceId`,
+  `AwsConnectLambdaFunctionAssociation.instanceId`,
+  `AwsConnectPhoneNumberContactFlowAssociation.instanceId`,
+  `AwsConnectQueue.instanceId`, `AwsConnectQuickConnect.instanceId`,
+  `AwsConnectRoutingProfile.instanceId`,
+  `AwsConnectSecurityProfile.instanceId`, `AwsConnectUser.instanceId`,
+  `AwsConnectUserHierarchyGroup.instanceId`,
+  `AwsConnectUserHierarchyStructure.instanceId`,
+  `AwsConnectVocabulary.instanceId`, `DataAwsConnectBotAssociation.instanceId`,
+  `DataAwsConnectContactFlow.instanceId`,
+  `DataAwsConnectContactFlowModule.instanceId`,
+  `DataAwsConnectHoursOfOperation.instanceId`,
+  `DataAwsConnectInstanceStorageConfig.instanceId`,
+  `DataAwsConnectLambdaFunctionAssociation.instanceId`,
+  `DataAwsConnectPrompt.instanceId`, `DataAwsConnectQueue.instanceId`,
+  `DataAwsConnectQuickConnect.instanceId`,
+  `DataAwsConnectRoutingProfile.instanceId`,
+  `DataAwsConnectSecurityProfile.instanceId`, `DataAwsConnectUser.instanceId`,
+  `DataAwsConnectUserHierarchyGroup.instanceId`,
+  `DataAwsConnectUserHierarchyStructure.instanceId`,
+  `DataAwsConnectVocabulary.instanceId`.
+- `AwsConnectPhoneNumber`, `id`:
+  `AwsConnectPhoneNumberContactFlowAssociation.phoneNumberId`.
+- `AwsConnectQueue`, `queue_id`:
+  `AwsConnectRoutingProfile.defaultOutboundQueueId`,
+  `ConnectRoutingProfileQueueConfigs.queueId`.
+- `AwsConnectQuickConnect`, `quick_connect_id`:
+  `AwsConnectQueue.quickConnectIds`.
+- `AwsConnectRoutingProfile`, `routing_profile_id`:
+  `AwsConnectUser.routingProfileId`.
+- `AwsConnectSecurityProfile`, `security_profile_id`:
+  `AwsConnectUser.securityProfileIds`.
+- `AwsConnectUserHierarchyGroup`, `hierarchy_group_id`:
+  `AwsConnectUser.hierarchyGroupId`,
+  `AwsConnectUserHierarchyGroup.parentGroupId`.
+- `AwsDirectoryServiceDirectory`, `id`: `AwsConnectInstance.directoryId`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `ConnectInstanceStorageConfigKinesisFirehoseConfig.firehoseArn`.
+- `AwsKinesisStream`, `arn`:
+  `ConnectInstanceStorageConfigKinesisStreamConfig.streamArn`.
+- `AwsLexBot`, `name`: `ConnectBotAssociationLexBot.name`,
+  `DataConnectBotAssociationLexBot.name`.
+
+#### `terradart_aws/controltower.dart`
+
+- `AwsOrganizationsOrganizationalUnit`, `arn`:
+  `AwsControltowerControl.targetIdentifier`.
+
+#### `terradart_aws/customerprofiles.dart`
+
+- `AwsCustomerprofilesDomain`, `domain_name`:
+  `AwsCustomerprofilesProfile.domainName`.
+- `AwsKmsKey`, `arn`: `AwsCustomerprofilesDomain.defaultEncryptionKey`.
+- `AwsSqsQueue`, `id`: `AwsCustomerprofilesDomain.deadLetterQueueUrl`.
+
+#### `terradart_aws/data.dart`
+
+- `AwsVpcIpam`, `id`: `DataAwsVpcIpams.ipamIds`.
+
+#### `terradart_aws/dataexchange.dart`
+
+- `AwsDataexchangeDataSet`, `id`: `AwsDataexchangeRevision.dataSetId`,
+  `AwsDataexchangeRevisionAssets.dataSetId`,
+  `DataexchangeEventActionRevisionPublished.dataSetId`.
+
+#### `terradart_aws/datapipeline.dart`
+
+- `AwsDatapipelinePipeline`, `id`:
+  `AwsDatapipelinePipelineDefinition.pipelineId`,
+  `DataAwsDatapipelinePipelineDefinition.pipelineId`.
+
+#### `terradart_aws/datasync.dart`
+
+- `AwsDatasyncAgent`, `arn`: `AwsDatasyncLocationAzureBlob.agentArns`,
+  `AwsDatasyncLocationHdfs.agentArns`,
+  `AwsDatasyncLocationObjectStorage.agentArns`,
+  `AwsDatasyncLocationS3.agentArns`, `AwsDatasyncLocationSmb.agentArns`,
+  `DatasyncLocationNfsOnPremConfig.agentArns`.
+- `AwsEfsAccessPoint`, `arn`: `AwsDatasyncLocationEfs.accessPointArn`.
+- `AwsEfsMountTarget`, `file_system_arn`:
+  `AwsDatasyncLocationEfs.efsFileSystemArn`.
+- `AwsFsxLustreFileSystem`, `arn`:
+  `AwsDatasyncLocationFsxLustreFileSystem.fsxFilesystemArn`.
+- `AwsFsxOntapStorageVirtualMachine`, `arn`:
+  `AwsDatasyncLocationFsxOntapFileSystem.storageVirtualMachineArn`.
+- `AwsFsxOpenzfsFileSystem`, `arn`:
+  `AwsDatasyncLocationFsxOpenzfsFileSystem.fsxFilesystemArn`.
+- `AwsFsxWindowsFileSystem`, `arn`:
+  `AwsDatasyncLocationFsxWindowsFileSystem.fsxFilesystemArn`.
+- `AwsIamRole`, `arn`: `DatasyncLocationS3Config.bucketAccessRoleArn`,
+  `DatasyncTaskS3Destination.bucketAccessRoleArn`.
+- `AwsSecurityGroup`, `arn`: `AwsDatasyncAgent.securityGroupArns`,
+  `AwsDatasyncLocationFsxLustreFileSystem.securityGroupArns`,
+  `AwsDatasyncLocationFsxOntapFileSystem.securityGroupArns`,
+  `AwsDatasyncLocationFsxOpenzfsFileSystem.securityGroupArns`,
+  `AwsDatasyncLocationFsxWindowsFileSystem.securityGroupArns`,
+  `DatasyncLocationEfsEc2Config.securityGroupArns`.
+- `AwsSubnet`, `arn`: `AwsDatasyncAgent.subnetArns`,
+  `DatasyncLocationEfsEc2Config.subnetArn`.
+- `AwsVpcEndpoint`, `id`: `AwsDatasyncAgent.vpcEndpointId`.
+
+#### `terradart_aws/datazone.dart`
+
+- `AwsDatazoneDomain`, `id`: `AwsDatazoneAssetType.domainIdentifier`,
+  `AwsDatazoneEnvironment.domainIdentifier`,
+  `AwsDatazoneEnvironmentBlueprintConfiguration.domainId`,
+  `AwsDatazoneEnvironmentProfile.domainIdentifier`,
+  `AwsDatazoneFormType.domainIdentifier`,
+  `AwsDatazoneGlossary.domainIdentifier`,
+  `AwsDatazoneGlossaryTerm.domainIdentifier`,
+  `AwsDatazonePolicyGrant.domainIdentifier`,
+  `AwsDatazoneProject.domainIdentifier`,
+  `AwsDatazoneUserProfile.domainIdentifier`,
+  `DataAwsDatazoneEnvironmentBlueprint.domainId`.
+- `AwsDatazoneEnvironmentBlueprintConfiguration`, `environment_blueprint_id`:
+  `AwsDatazoneEnvironment.blueprintIdentifier`.
+- `AwsDatazoneEnvironmentProfile`, `id`:
+  `AwsDatazoneEnvironment.profileIdentifier`.
+- `AwsDatazoneGlossary`, `id`: `AwsDatazoneGlossaryTerm.glossaryIdentifier`.
+- `AwsDatazoneGlossaryTerm`, `id`: `AwsDatazoneEnvironment.glossaryTerms`,
+  `DatazoneGlossaryTermRelations.classifies`,
+  `DatazoneGlossaryTermRelations.isA`.
+- `AwsDatazoneProject`, `id`: `AwsDatazoneAssetType.owningProjectIdentifier`,
+  `AwsDatazoneEnvironment.projectIdentifier`,
+  `AwsDatazoneEnvironmentProfile.projectIdentifier`,
+  `AwsDatazoneFormType.owningProjectIdentifier`,
+  `AwsDatazoneGlossary.owningProjectIdentifier`,
+  `DatazonePolicyGrantProject.projectIdentifier`.
+- `AwsIamRole`, `arn`: `AwsDatazoneDomain.domainExecutionRole`,
+  `AwsDatazoneEnvironmentBlueprintConfiguration.manageAccessRoleArn`,
+  `AwsDatazoneEnvironmentBlueprintConfiguration.provisioningRoleArn`.
+- `AwsIamUser`, `arn`: `AwsDatazoneUserProfile.userIdentifier`.
+
+#### `terradart_aws/db.dart`
+
+- `AwsDbInstance`, `resource_id`:
+  `DbInstanceRestoreToPointInTime.sourceDbiResourceId`.
+- `AwsDbOptionGroup`, `name`: `AwsDbInstance.optionGroupName`.
+- `AwsDbParameterGroup`, `name`: `AwsDbInstance.parameterGroupName`.
+- `AwsDbProxy`, `name`: `AwsDbProxyDefaultTargetGroup.dbProxyName`,
+  `AwsDbProxyEndpoint.dbProxyName`, `AwsDbProxyTarget.dbProxyName`.
+- `AwsDbProxyDefaultTargetGroup`, `name`: `AwsDbProxyTarget.targetGroupName`.
+- `AwsDbSnapshot`, `db_snapshot_arn`:
+  `AwsDbSnapshotCopy.sourceDbSnapshotIdentifier`.
+- `AwsDbSnapshot`, `id`: `AwsDbInstance.snapshotIdentifier`.
+- `AwsIamRole`, `arn`: `AwsDbInstance.monitoringRoleArn`,
+  `DbInstanceS3Import.ingestionRole`.
+- `AwsIamRole`, `name`: `AwsDbInstance.domainIamRoleName`.
+- `AwsRdsCluster`, `cluster_identifier`:
+  `AwsDbInstance.replicateSourceDbCluster`,
+  `DbProxyTargetDatabaseDbClusterIdentifier.dbClusterIdentifier`.
+- `AwsSecretsmanagerSecret`, `arn`: `DbProxyAuth.secretArn`.
+- `AwsSecretsmanagerSecretVersion`, `arn`: `AwsDbInstance.domainAuthSecretArn`.
+- `AwsSecurityGroup`, `id`: `DbOptionGroupOption.vpcSecurityGroupMemberships`.
+- `AwsSubnet`, `id`: `AwsDbProxy.vpcSubnetIds`,
+  `AwsDbProxyEndpoint.vpcSubnetIds`.
+
+#### `terradart_aws/detective.dart`
+
+- `AwsDetectiveGraph`, `graph_arn`: `AwsDetectiveInvitationAccepter.graphArn`,
+  `AwsDetectiveMember.graphArn`,
+  `AwsDetectiveOrganizationConfiguration.graphArn`.
+
+#### `terradart_aws/devicefarm.dart`
+
+- `AwsDevicefarmProject`, `arn`: `AwsDevicefarmDevicePool.projectArn`,
+  `AwsDevicefarmNetworkProfile.projectArn`, `AwsDevicefarmUpload.projectArn`.
+
+#### `terradart_aws/devopsagent.dart`
+
+- `AwsDevopsagentAgentSpace`, `agent_space_id`:
+  `AwsDevopsagentAsset.agentSpaceId`, `AwsDevopsagentAssetFile.agentSpaceId`.
+- `AwsDevopsagentAsset`, `asset_id`: `AwsDevopsagentAssetFile.assetId`.
+
+#### `terradart_aws/devopsguru.dart`
+
+- `AwsCloudformationStack`, `name`:
+  `DevopsguruResourceCollectionCloudformation.stackNames`.
+
+#### `terradart_aws/directory_service.dart`
+
+- `AwsDirectoryServiceDirectory`, `id`:
+  `AwsDirectoryServiceConditionalForwarder.directoryId`,
+  `AwsDirectoryServiceDirectorySetting.directoryId`,
+  `AwsDirectoryServiceIpRoute.directoryId`,
+  `AwsDirectoryServiceIpRoutesExclusive.directoryId`,
+  `AwsDirectoryServiceLogSubscription.directoryId`,
+  `AwsDirectoryServiceRadiusSettings.directoryId`,
+  `AwsDirectoryServiceRegion.directoryId`,
+  `AwsDirectoryServiceSharedDirectory.directoryId`,
+  `AwsDirectoryServiceTrust.directoryId`.
+- `AwsDirectoryServiceSharedDirectory`, `shared_directory_id`:
+  `AwsDirectoryServiceSharedDirectoryAccepter.sharedDirectoryId`.
+
+#### `terradart_aws/directoryservicedata.dart`
+
+- `AwsDirectoryServiceDirectory`, `id`:
+  `AwsDirectoryservicedataGroup.directoryId`,
+  `AwsDirectoryservicedataUser.directoryId`.
+
+#### `terradart_aws/dlm.dart`
+
+- `AwsKmsKey`, `arn`: `DlmLifecyclePolicyCrossRegionCopyRule.cmkArn`.
+- `AwsSsmDocument`, `arn`: `DlmLifecyclePolicyScripts.executionHandler`.
+
+#### `terradart_aws/dms.dart`
+
+- `AwsDmsCertificate`, `certificate_arn`: `AwsDmsEndpoint.certificateArn`.
+- `AwsDmsDataProvider`, `arn`:
+  `DmsMigrationProjectSourceDataProviderDescriptor.dataProviderArn`,
+  `DmsMigrationProjectTargetDataProviderDescriptor.dataProviderArn`.
+- `AwsDmsEndpoint`, `endpoint_arn`:
+  `AwsDmsReplicationConfig.sourceEndpointArn`,
+  `AwsDmsReplicationConfig.targetEndpointArn`,
+  `AwsDmsReplicationTask.targetEndpointArn`.
+- `AwsDmsInstanceProfile`, `arn`: `AwsDmsMigrationProject.instanceProfileArn`.
+- `AwsDmsReplicationInstance`, `replication_instance_arn`:
+  `AwsDmsReplicationTask.replicationInstanceArn`.
+- `AwsDmsReplicationSubnetGroup`, `id`:
+  `AwsDmsInstanceProfile.subnetGroupIdentifier`.
+- `AwsDmsReplicationSubnetGroup`, `replication_subnet_group_id`:
+  `DmsReplicationConfigComputeConfig.replicationSubnetGroupId`.
+- `AwsIamRole`, `arn`: `AwsDmsEndpoint.secretsManagerAccessRoleArn`,
+  `AwsDmsEndpoint.serviceAccessRole`, `AwsDmsS3Endpoint.serviceAccessRoleArn`,
+  `DmsEndpointElasticsearchSettings.serviceAccessRoleArn`,
+  `DmsEndpointKinesisSettings.serviceAccessRoleArn`,
+  `DmsEndpointPostgresSettings.serviceAccessRoleArn`,
+  `DmsEndpointRedshiftSettings.serviceAccessRoleArn`,
+  `DmsMigrationProjectSchemaConversionApplicationAttributes.s3BucketRoleArn`,
+  `DmsMigrationProjectSourceDataProviderDescriptor.secretsManagerAccessRoleArn`,
+  `DmsMigrationProjectTargetDataProviderDescriptor.secretsManagerAccessRoleArn`,
+  `DmsReplicationInstanceKerberosAuthenticationSettings.keyCacheSecretIamArn`.
+- `AwsKinesisStream`, `arn`: `DmsEndpointKinesisSettings.streamArn`.
+- `AwsKmsKey`, `arn`: `AwsDmsS3Endpoint.serverSideEncryptionKmsKeyId`.
+- `AwsSecretsmanagerSecret`, `id`: `AwsDmsEndpoint.secretsManagerArn`,
+  `DmsReplicationInstanceKerberosAuthenticationSettings.keyCacheSecretId`.
+
+#### `terradart_aws/docdb.dart`
+
+- `AwsDocdbCluster`, `arn`:
+  `DocdbGlobalClusterSourceDbClusterIdentifier.sourceDbClusterIdentifier`.
+- `AwsDocdbCluster`, `cluster_identifier`:
+  `DocdbClusterRestoreToPointInTime.sourceClusterIdentifier`.
+- `AwsDocdbCluster`, `id`: `AwsDocdbClusterInstance.clusterIdentifier`,
+  `AwsDocdbClusterSnapshot.dbClusterIdentifier`.
+- `AwsDocdbGlobalCluster`, `id`: `AwsDocdbCluster.globalClusterIdentifier`.
+- `AwsDocdbSubnetGroup`, `name`: `AwsDocdbCluster.dbSubnetGroupName`.
+
+#### `terradart_aws/drs.dart`
+
+- `AwsSecurityGroup`, `id`:
+  `AwsDrsReplicationConfigurationTemplate.replicationServersSecurityGroupsIds`.
+- `AwsSubnet`, `id`:
+  `AwsDrsReplicationConfigurationTemplate.stagingAreaSubnetId`.
+
+#### `terradart_aws/dsql.dart`
+
+- `AwsDsqlCluster`, `arn`: `AwsDsqlClusterPeering.clusters`.
+- `AwsDsqlCluster`, `identifier`: `AwsDsqlClusterPeering.identifier`,
+  `AwsDsqlClusterPolicy.identifier`, `AwsDsqlStream.clusterIdentifier`.
+- `AwsKinesisStream`, `arn`: `DsqlStreamKinesis.streamArn`.
+- `AwsKmsKey`, `arn`: `AwsDsqlCluster.kmsEncryptionKey`.
+
+#### `terradart_aws/dx.dart`
+
+- `AwsDxConnection`, `id`: `AwsDxConnectionAssociation.connectionId`,
+  `AwsDxHostedTransitVirtualInterface.connectionId`, `AwsDxLag.connectionId`,
+  `AwsDxMacsecKeyAssociation.connectionId`,
+  `AwsDxTransitVirtualInterface.connectionId`.
+- `AwsDxGateway`, `id`: `AwsDxGatewayAssociation.dxGatewayId`,
+  `AwsDxGatewayAssociationProposal.dxGatewayId`,
+  `AwsDxHostedTransitVirtualInterfaceAccepter.dxGatewayId`,
+  `AwsDxTransitVirtualInterface.dxGatewayId`,
+  `DxPrivateVirtualInterfaceDxGatewayId.dxGatewayId`.
+- `AwsDxGateway`, `owner_account_id`:
+  `AwsDxGatewayAssociationProposal.dxGatewayOwnerAccountId`.
+- `AwsDxGatewayAssociationProposal`, `id`:
+  `AwsDxGatewayAssociation.proposalId`.
+- `AwsDxHostedConnection`, `id`: `AwsDxConnectionConfirmation.connectionId`.
+- `AwsDxHostedPrivateVirtualInterface`, `id`:
+  `AwsDxHostedPrivateVirtualInterfaceAccepter.virtualInterfaceId`.
+- `AwsDxHostedPublicVirtualInterface`, `id`:
+  `AwsDxHostedPublicVirtualInterfaceAccepter.virtualInterfaceId`.
+- `AwsDxHostedTransitVirtualInterface`, `id`:
+  `AwsDxHostedTransitVirtualInterfaceAccepter.virtualInterfaceId`.
+- `AwsDxLag`, `id`: `AwsDxConnectionAssociation.lagId`.
+- `AwsDxPrivateVirtualInterface`, `id`: `AwsDxBgpPeer.virtualInterfaceId`.
+- `AwsSecretsmanagerSecret`, `arn`: `AwsDxMacsecKeyAssociation.secretArn`.
+- `AwsVpnGateway`, `id`:
+  `DxHostedPrivateVirtualInterfaceAccepterVpnGatewayId.vpnGatewayId`,
+  `DxPrivateVirtualInterfaceVpnGatewayId.vpnGatewayId`.
+
+#### `terradart_aws/dynamodb.dart`
+
+- `AwsDynamodbTable`, `arn`: `AwsDynamodbTableExport.tableArn`,
+  `AwsDynamodbTableReplica.globalTableArn`,
+  `DynamodbTableSourceRestoreSourceTableArn.restoreSourceTableArn`.
+- `AwsDynamodbTable`, `name`: `AwsDynamodbContributorInsights.tableName`,
+  `AwsDynamodbGlobalSecondaryIndex.tableName`, `AwsDynamodbGlobalTable.name`,
+  `AwsDynamodbKinesisStreamingDestination.tableName`,
+  `AwsDynamodbTableItem.tableName`, `DataAwsDynamodbBackups.tableName`,
+  `DataAwsDynamodbTableItem.tableName`.
+- `AwsKinesisStream`, `arn`:
+  `AwsDynamodbKinesisStreamingDestination.streamArn`.
+- `AwsKmsKey`, `id`: `AwsDynamodbTableExport.s3SseKmsKeyId`.
+
+#### `terradart_aws/ec2.dart`
+
+- `AwsAcmCertificate`, `arn`: `AwsCustomerGateway.certificateArn`,
+  `AwsEc2ClientVpnEndpoint.serverCertificateArn`,
+  `Ec2ClientVpnEndpointAuthenticationOptions.rootCertificateChainArn`.
+- `AwsAlbTargetGroup`, `arn`: `AwsSpotFleetRequest.targetGroupArns`.
+- `AwsAmi`, `id`: `AwsAmiCopy.sourceAmiId`, `AwsLaunchTemplate.imageId`,
+  `AwsSpotInstanceRequest.ami`, `SpotFleetRequestLaunchSpecification.ami`.
+- `AwsAmiCopy`, `id`: `AwsAmiLaunchPermission.imageId`.
+- `AwsCloudwatchLogGroup`, `arn`:
+  `VpnConnectionCloudwatchLogOptions.bgpLogGroupArn`.
+- `AwsCloudwatchLogGroup`, `name`:
+  `Ec2ClientVpnEndpointConnectionLogOptions.cloudwatchLogGroup`.
+- `AwsCloudwatchLogStream`, `name`:
+  `Ec2ClientVpnEndpointConnectionLogOptions.cloudwatchLogStream`.
+- `AwsCustomerGateway`, `id`: `AwsVpnConnection.customerGatewayId`.
+- `AwsDirectoryServiceDirectory`, `id`:
+  `Ec2ClientVpnEndpointAuthenticationOptions.activeDirectoryId`.
+- `AwsDxGateway`, `id`:
+  `DataAwsEc2TransitGatewayDxGatewayAttachment.dxGatewayId`.
+- `AwsEbsSnapshot`, `id`: `AmiEbsBlockDevice.snapshotId`,
+  `AwsEbsFastSnapshotRestore.snapshotId`,
+  `AwsEbsSnapshotCopy.sourceSnapshotId`, `AwsEbsVolume.snapshotId`,
+  `AwsSnapshotCreateVolumePermission.snapshotId`.
+- `AwsEbsVolume`, `id`: `AwsEbsSnapshot.volumeId`,
+  `AwsEbsVolumeCopy.sourceVolumeId`, `AwsVolumeAttachment.volumeId`.
+- `AwsEc2CapacityReservation`, `id`:
+  `InstanceCapacityReservationTargetCapacityReservationId.capacityReservationId`,
+  `LaunchTemplateCapacityReservationTargetCapacityReservationId.capacityReservationId`.
+- `AwsEc2CarrierGateway`, `id`: `DataAwsRoute.carrierGatewayId`,
+  `RouteCarrierIpv6CarrierGatewayId.carrierGatewayId`.
+- `AwsEc2ClientVpnEndpoint`, `id`:
+  `AwsEc2ClientVpnAuthorizationRule.clientVpnEndpointId`,
+  `AwsEc2ClientVpnNetworkAssociation.clientVpnEndpointId`,
+  `AwsEc2ClientVpnRoute.clientVpnEndpointId`.
+- `AwsEc2LocalGatewayRouteTable`, `local_gateway_id`:
+  `DataAwsEc2LocalGatewayVirtualInterfaceGroup.localGatewayId`.
+- `AwsEc2ManagedPrefixList`, `id`: `AwsEc2ManagedPrefixListEntry.prefixListId`,
+  `AwsEc2TransitGatewayPrefixListReference.prefixListId`,
+  `DataAwsRoute.destinationPrefixListId`,
+  `RoutePrefixListEndpointDestinationPrefixListId.destinationPrefixListId`.
+- `AwsEc2NetworkInsightsPath`, `id`:
+  `AwsEc2NetworkInsightsAnalysis.networkInsightsPathId`.
+- `AwsEc2SecondaryNetwork`, `id`: `AwsEc2SecondarySubnet.secondaryNetworkId`.
+- `AwsEc2SecondarySubnet`, `id`:
+  `InstanceSecondaryNetworkInterface.secondarySubnetId`,
+  `LaunchTemplateSecondaryInterfaces.secondarySubnetId`.
+- `AwsEc2TrafficMirrorFilter`, `id`:
+  `AwsEc2TrafficMirrorFilterRule.trafficMirrorFilterId`,
+  `AwsEc2TrafficMirrorSession.trafficMirrorFilterId`.
+- `AwsEc2TrafficMirrorTarget`, `id`:
+  `AwsEc2TrafficMirrorSession.trafficMirrorTargetId`.
+- `AwsEc2TransitGateway`, `association_default_route_table_id`:
+  `AwsEc2TransitGatewayPrefixListReference.transitGatewayRouteTableId`.
+- `AwsEc2TransitGateway`, `id`: `AwsEc2TransitGatewayConnect.transitGatewayId`,
+  `AwsEc2TransitGatewayDefaultRouteTableAssociation.transitGatewayId`,
+  `AwsEc2TransitGatewayDefaultRouteTablePropagation.transitGatewayId`,
+  `AwsEc2TransitGatewayMeteringPolicy.transitGatewayId`,
+  `AwsEc2TransitGatewayMulticastDomain.transitGatewayId`,
+  `AwsEc2TransitGatewayPeeringAttachment.peerTransitGatewayId`,
+  `AwsEc2TransitGatewayPeeringAttachment.transitGatewayId`,
+  `AwsEc2TransitGatewayPolicyTable.transitGatewayId`,
+  `AwsEc2TransitGatewayRouteTable.transitGatewayId`,
+  `AwsEc2TransitGatewayVpcAttachment.transitGatewayId`,
+  `AwsRoute.transitGatewayId`, `AwsVpnConcentrator.transitGatewayId`,
+  `AwsVpnConnection.transitGatewayId`,
+  `DataAwsEc2TransitGatewayVpnAttachment.transitGatewayId`,
+  `DataAwsRoute.transitGatewayId`,
+  `FlowLogSourceTransitGatewayId.transitGatewayId`.
+- `AwsEc2TransitGateway`, `owner_id`:
+  `AwsEc2TransitGatewayPeeringAttachment.peerAccountId`.
+- `AwsEc2TransitGatewayConnect`, `id`:
+  `AwsEc2TransitGatewayConnectPeer.transitGatewayAttachmentId`.
+- `AwsEc2TransitGatewayMeteringPolicy`, `transit_gateway_metering_policy_id`:
+  `AwsEc2TransitGatewayMeteringPolicyEntry.transitGatewayMeteringPolicyId`.
+- `AwsEc2TransitGatewayMulticastDomain`, `id`:
+  `AwsEc2TransitGatewayMulticastDomainAssociation.transitGatewayMulticastDomainId`,
+  `AwsEc2TransitGatewayMulticastGroupMember.transitGatewayMulticastDomainId`,
+  `AwsEc2TransitGatewayMulticastGroupSource.transitGatewayMulticastDomainId`.
+- `AwsEc2TransitGatewayPeeringAttachment`, `id`:
+  `AwsEc2TransitGatewayPeeringAttachmentAccepter.transitGatewayAttachmentId`.
+- `AwsEc2TransitGatewayPolicyTable`, `id`:
+  `AwsEc2TransitGatewayPolicyTableAssociation.transitGatewayPolicyTableId`,
+  `AwsEc2TransitGatewayPolicyTableEntry.transitGatewayPolicyTableId`.
+- `AwsEc2TransitGatewayRouteTable`, `id`:
+  `AwsEc2TransitGatewayDefaultRouteTableAssociation.transitGatewayRouteTableId`,
+  `AwsEc2TransitGatewayDefaultRouteTablePropagation.transitGatewayRouteTableId`,
+  `AwsEc2TransitGatewayPolicyTableEntry.targetRouteTableId`,
+  `AwsEc2TransitGatewayRouteTableAssociation.transitGatewayRouteTableId`,
+  `AwsEc2TransitGatewayRouteTablePropagation.transitGatewayRouteTableId`,
+  `DataAwsEc2TransitGatewayRouteTableAssociations.transitGatewayRouteTableId`,
+  `DataAwsEc2TransitGatewayRouteTablePropagations.transitGatewayRouteTableId`,
+  `DataAwsEc2TransitGatewayRouteTableRoutes.transitGatewayRouteTableId`.
+- `AwsEc2TransitGatewayVpcAttachment`, `id`:
+  `AwsEc2TransitGatewayConnect.transportAttachmentId`,
+  `AwsEc2TransitGatewayMeteringPolicy.middleboxAttachmentIds`,
+  `AwsEc2TransitGatewayMeteringPolicyEntry.destinationTransitGatewayAttachmentId`,
+  `AwsEc2TransitGatewayMeteringPolicyEntry.sourceTransitGatewayAttachmentId`,
+  `AwsEc2TransitGatewayMulticastDomainAssociation.transitGatewayAttachmentId`,
+  `AwsEc2TransitGatewayPrefixListReference.transitGatewayAttachmentId`,
+  `AwsEc2TransitGatewayVpcAttachmentAccepter.transitGatewayAttachmentId`,
+  `DataAwsEc2TransitGatewayAttachment.transitGatewayAttachmentId`,
+  `FlowLogSourceTransitGatewayAttachmentId.transitGatewayAttachmentId`.
+- `AwsEgressOnlyInternetGateway`, `id`: `DataAwsRoute.egressOnlyGatewayId`,
+  `RouteIpv4EgressOnlyGatewayId.egressOnlyGatewayId`.
+- `AwsEip`, `id`: `AwsEipAssociation.allocationId`,
+  `AwsNatGateway.allocationId`, `AwsNatGateway.secondaryAllocationIds`,
+  `AwsNatGatewayEipAssociation.allocationId`,
+  `NatGatewayAvailabilityZoneAddress.allocationIds`.
+- `AwsIamInstanceProfile`, `arn`: `LaunchTemplateIamInstanceProfileArn.arn`,
+  `SpotFleetRequestLaunchSpecification.iamInstanceProfileArn`.
+- `AwsIamInstanceProfile`, `name`: `AwsInstance.iamInstanceProfile`,
+  `AwsSpotInstanceRequest.iamInstanceProfile`,
+  `LaunchTemplateIamInstanceProfileName.name`.
+- `AwsIamRole`, `arn`: `AwsFlowLog.deliverCrossAccountRole`,
+  `AwsSpotFleetRequest.iamFleetRole`.
+- `AwsIamSamlProvider`, `arn`:
+  `Ec2ClientVpnEndpointAuthenticationOptions.samlProviderArn`,
+  `Ec2ClientVpnEndpointAuthenticationOptions.selfServiceSamlProviderArn`.
+- `AwsInstance`, `id`: `AwsAmiFromInstance.sourceInstanceId`,
+  `AwsEc2InstanceState.instanceId`, `AwsEip.instance`,
+  `AwsNetworkInterfaceAttachment.instanceId`, `AwsVolumeAttachment.instanceId`,
+  `NetworkInterfaceAttachment.instance`.
+- `AwsInternetGateway`, `id`: `AwsInternetGatewayAttachment.internetGatewayId`,
+  `DataAwsRouteTable.gatewayId`,
+  `RouteTableAssociationTargetGatewayId.gatewayId`.
+- `AwsKeyPair`, `key_name`: `AwsInstance.keyName`, `AwsLaunchTemplate.keyName`,
+  `AwsSpotInstanceRequest.keyName`,
+  `SpotFleetRequestLaunchSpecification.keyName`.
+- `AwsLaunchTemplate`, `id`:
+  `Ec2FleetLaunchTemplateSpecification.launchTemplateId`,
+  `InstanceIdentifierId.id`, `SpotFleetRequestLaunchTemplateSpecification.id`.
+- `AwsLaunchTemplate`, `name`: `InstanceIdentifierName.name`,
+  `SpotFleetRequestLaunchTemplateSpecification.name`.
+- `AwsLicensemanagerLicenseConfiguration`, `id`:
+  `LaunchTemplateLicenseSpecification.licenseConfigurationArn`.
+- `AwsNatGateway`, `id`: `AwsNatGatewayEipAssociation.natGatewayId`,
+  `AwsRoute.natGatewayId`, `DataAwsRoute.natGatewayId`,
+  `FlowLogSourceRegionalNatGatewayId.regionalNatGatewayId`.
+- `AwsNetworkAcl`, `id`: `AwsNetworkAclRule.networkAclId`.
+- `AwsNetworkInterface`, `id`: `AwsEip.networkInterface`,
+  `AwsNetworkInterfaceAttachment.networkInterfaceId`,
+  `AwsNetworkInterfacePermission.networkInterfaceId`,
+  `EipAssociationTargetNetworkInterfaceId.networkInterfaceId`,
+  `InstanceNetworkInterface.networkInterfaceId`,
+  `InstancePrimaryNetworkInterface.networkInterfaceId`,
+  `LaunchTemplateNetworkInterfaces.networkInterfaceId`,
+  `SpotInstanceRequestNetworkInterface.networkInterfaceId`.
+- `AwsNetworkmanagerTransitGatewayPeering`,
+  `transit_gateway_peering_attachment_id`:
+  `AwsEc2TransitGatewayPolicyTableAssociation.transitGatewayAttachmentId`.
+- `AwsOrganizationsOrganization`, `arn`:
+  `AmiLaunchPermissionGranteeOrganizationArn.organizationArn`.
+- `AwsOrganizationsOrganizationalUnit`, `arn`:
+  `AmiLaunchPermissionGranteeOrganizationalUnitArn.organizationalUnitArn`.
+- `AwsPlacementGroup`, `name`: `InstancePlacementGroup.placementGroup`,
+  `SpotFleetRequestLaunchSpecification.placementGroup`.
+- `AwsPlacementGroup`, `placement_group_id`: `AwsInstance.placementGroupId`,
+  `LaunchTemplateGroupId.groupId`.
+- `AwsResourcegroupsGroup`, `arn`:
+  `LaunchTemplateHostResourceGroupArn.hostResourceGroupArn`.
+- `AwsRouteTable`, `id`: `AwsMainRouteTableAssociation.routeTableId`,
+  `AwsVpcRouteServerPropagation.routeTableId`,
+  `AwsVpnGatewayRoutePropagation.routeTableId`.
+- `AwsS3Object`, `key`: `EbsSnapshotImportUserBucket.s3Key`.
+- `AwsSnsTopic`, `arn`:
+  `AwsVpcEndpointConnectionNotification.connectionNotificationArn`.
+- `AwsSubnet`, `id`: `AwsEc2ClientVpnRoute.targetVpcSubnetId`.
+- `AwsVpc`, `id`: `DataAwsVpnGateway.attachedVpcId`.
+- `AwsVpcDhcpOptions`, `id`: `AwsVpcDhcpOptionsAssociation.dhcpOptionsId`.
+- `AwsVpcEndpoint`, `id`: `AwsVpcEndpointConnectionAccepter.vpcEndpointId`,
+  `AwsVpcEndpointPolicy.vpcEndpointId`,
+  `AwsVpcEndpointPrivateDns.vpcEndpointId`,
+  `AwsVpcEndpointRouteTableAssociation.vpcEndpointId`,
+  `AwsVpcEndpointSecurityGroupAssociation.vpcEndpointId`,
+  `AwsVpcEndpointSubnetAssociation.vpcEndpointId`,
+  `DataAwsVpcEndpointAssociations.vpcEndpointId`,
+  `Ec2TrafficMirrorTargetDestinationGatewayLoadBalancerEndpointId.gatewayLoadBalancerEndpointId`,
+  `RoutePrefixListEndpointVpcEndpointId.vpcEndpointId`.
+- `AwsVpcEndpoint`, `prefix_list_id`:
+  `AwsVpcSecurityGroupIngressRule.prefixListId`.
+- `AwsVpcEndpointService`, `id`:
+  `AwsVpcEndpointConnectionAccepter.vpcEndpointServiceId`,
+  `AwsVpcEndpointServiceAllowedPrincipal.vpcEndpointServiceId`,
+  `AwsVpcEndpointServicePrivateDnsVerification.serviceId`,
+  `VpcEndpointConnectionNotificationVpcEndpointServiceId.vpcEndpointServiceId`.
+- `AwsVpcEndpointService`, `service_name`: `DataAwsVpcEndpoint.serviceName`,
+  `VpcEndpointServiceName.serviceName`.
+- `AwsVpcIpam`, `id`: `AwsVpcIpamResourceDiscoveryAssociation.ipamId`,
+  `AwsVpcIpamScope.ipamId`.
+- `AwsVpcIpamPool`, `id`: `AwsEip.ipamPoolId`, `AwsSubnet.ipv4IpamPoolId`,
+  `AwsSubnet.ipv6IpamPoolId`, `AwsVpc.ipv4IpamPoolId`, `AwsVpc.ipv6IpamPoolId`,
+  `AwsVpcIpamPool.sourceIpamPoolId`, `AwsVpcIpamPoolCidr.ipamPoolId`,
+  `AwsVpcIpamPoolCidrAllocation.ipamPoolId`,
+  `AwsVpcIpamPreviewNextCidr.ipamPoolId`,
+  `AwsVpcIpv4CidrBlockAssociation.ipv4IpamPoolId`,
+  `AwsVpcIpv6CidrBlockAssociation.ipv6IpamPoolId`,
+  `DataAwsVpcIpamPoolCidrs.ipamPoolId`,
+  `DataAwsVpcIpamPreviewNextCidr.ipamPoolId`.
+- `AwsVpcIpamResourceDiscovery`, `id`:
+  `AwsVpcIpamResourceDiscoveryAssociation.ipamResourceDiscoveryId`.
+- `AwsVpcPeeringConnection`, `id`: `AwsRoute.vpcPeeringConnectionId`,
+  `AwsVpcPeeringConnectionAccepter.vpcPeeringConnectionId`,
+  `DataAwsRoute.vpcPeeringConnectionId`.
+- `AwsVpcRouteServer`, `route_server_id`:
+  `AwsVpcRouteServerEndpoint.routeServerId`,
+  `AwsVpcRouteServerPropagation.routeServerId`,
+  `AwsVpcRouteServerVpcAssociation.routeServerId`.
+- `AwsVpcRouteServerEndpoint`, `route_server_endpoint_id`:
+  `AwsVpcRouteServerPeer.routeServerEndpointId`.
+- `AwsVpcSecurityGroupEgressRule`, `id`:
+  `AwsVpcSecurityGroupRulesExclusive.egressRuleIds`.
+- `AwsVpcSecurityGroupIngressRule`, `id`:
+  `AwsVpcSecurityGroupRulesExclusive.ingressRuleIds`,
+  `DataAwsVpcSecurityGroupRule.securityGroupRuleId`.
+- `AwsVpclatticeResourceConfiguration`, `arn`:
+  `VpcEndpointServiceResourceConfigurationArn.resourceConfigurationArn`.
+- `AwsVpclatticeServiceNetwork`, `arn`:
+  `VpcEndpointServiceNetworkArn.serviceNetworkArn`.
+- `AwsVpnConcentrator`, `vpn_concentrator_id`:
+  `AwsVpnConnection.vpnConcentratorId`.
+- `AwsVpnGateway`, `id`: `AwsVpnConnection.vpnGatewayId`,
+  `AwsVpnGatewayAttachment.vpnGatewayId`,
+  `AwsVpnGatewayRoutePropagation.vpnGatewayId`.
+
+#### `terradart_aws/ecr.dart`
+
+- `AwsEcrRepository`, `name`: `DataAwsEcrImages.repositoryName`.
+- `AwsEcrRepository`, `registry_id`: `DataAwsEcrAuthorizationToken.registryId`.
+- `AwsIamRole`, `arn`: `AwsEcrPullThroughCacheRule.customRoleArn`.
+
+#### `terradart_aws/ecrpublic.dart`
+
+- `AwsEcrpublicRepository`, `repository_name`:
+  `AwsEcrpublicRepositoryPolicy.repositoryName`,
+  `DataAwsEcrpublicImages.repositoryName`.
+
+#### `terradart_aws/ecs.dart`
+
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `EcsServiceIssuerCertAuthority.awsPcaAuthorityArn`.
+- `AwsAutoscalingGroup`, `arn`:
+  `EcsCapacityProviderAutoScalingGroupProvider.autoScalingGroupArn`.
+- `AwsCloudwatchLogGroup`, `name`:
+  `EcsClusterLogConfiguration.cloudWatchLogGroupName`.
+- `AwsCloudwatchMetricAlarm`, `alarm_name`: `EcsServiceAlarms.alarmNames`.
+- `AwsEbsSnapshot`, `id`: `EcsServiceManagedEbsVolume.snapshotId`.
+- `AwsEcsCapacityProvider`, `arn`: `AwsEcsDaemon.capacityProviderArns`.
+- `AwsEcsCapacityProvider`, `name`:
+  `AwsEcsClusterCapacityProviders.capacityProviders`,
+  `EcsClusterCapacityProvidersDefaultCapacityProviderStrategy.capacityProvider`,
+  `EcsServiceCapacityProviderStrategy.capacityProvider`,
+  `EcsTaskSetCapacityProviderStrategy.capacityProvider`.
+- `AwsEcsCluster`, `arn`: `AwsEcsDaemon.clusterArn`,
+  `DataAwsEcsService.clusterArn`.
+- `AwsEcsDaemonTaskDefinition`, `arn`: `AwsEcsDaemon.daemonTaskDefinitionArn`.
+- `AwsEcsService`, `id`: `AwsEcsTaskSet.service`.
+- `AwsEcsTaskDefinition`, `arn`: `AwsEcsService.taskDefinition`,
+  `AwsEcsTaskSet.taskDefinition`, `DataAwsEcsTaskExecution.taskDefinition`.
+- `AwsEcsTaskDefinition`, `id`: `DataAwsEcsContainerDefinition.taskDefinition`.
+- `AwsEfsAccessPoint`, `id`:
+  `EcsTaskDefinitionEfsVolumeConfigurationAuthorizationConfig.accessPointId`.
+- `AwsEfsFileSystem`, `id`:
+  `EcsTaskDefinitionEfsVolumeConfiguration.fileSystemId`.
+- `AwsElb`, `id`: `EcsServiceLoadBalancer.elbName`.
+- `AwsFsxWindowsFileSystem`, `id`:
+  `EcsTaskDefinitionFsxWindowsFileServerVolumeConfiguration.fileSystemId`.
+- `AwsIamInstanceProfile`, `arn`:
+  `EcsCapacityProviderInstanceLaunchTemplate.ec2InstanceProfileArn`.
+- `AwsKmsKey`, `arn`:
+  `EcsClusterManagedStorageConfiguration.fargateEphemeralStorageKmsKeyId`.
+- `AwsLambdaFunction`, `arn`: `EcsServiceLifecycleHook.hookTargetArn`.
+- `AwsLbListenerRule`, `arn`:
+  `EcsServiceAdvancedConfiguration.productionListenerRule`,
+  `EcsServiceAdvancedConfiguration.testListenerRule`.
+- `AwsLbTargetGroup`, `arn`:
+  `EcsServiceAdvancedConfiguration.alternateTargetGroupArn`.
+- `AwsS3filesAccessPoint`, `arn`:
+  `EcsTaskDefinitionS3filesVolumeConfiguration.accessPointArn`.
+- `AwsS3filesFileSystem`, `arn`:
+  `EcsTaskDefinitionS3filesVolumeConfiguration.fileSystemArn`.
+- `AwsSecretsmanagerSecret`, `arn`: `EcsDaemonTaskDefinitionSecret.valueFrom`,
+  `EcsExpressGatewayServiceSecret.valueFrom`.
+- `AwsServiceDiscoveryHttpNamespace`, `arn`:
+  `EcsClusterServiceConnectDefaults.namespace`,
+  `EcsServiceConnectConfiguration.namespace`.
+- `AwsServiceDiscoveryService`, `arn`: `EcsServiceRegistries.registryArn`,
+  `EcsTaskSetServiceRegistries.registryArn`.
+- `AwsSsmParameter`, `arn`: `EcsDaemonTaskDefinitionSecretOption.valueFrom`.
+- `AwsVpclatticeTargetGroup`, `arn`:
+  `EcsServiceVpcLatticeConfigurations.targetGroupArn`.
+
+#### `terradart_aws/efs.dart`
+
+- `AwsEfsAccessPoint`, `id`: `DataAwsEfsMountTarget.accessPointId`.
+- `AwsEfsFileSystem`, `id`: `AwsEfsAccessPoint.fileSystemId`,
+  `AwsEfsBackupPolicy.fileSystemId`, `AwsEfsFileSystemPolicy.fileSystemId`,
+  `AwsEfsMountTarget.fileSystemId`,
+  `AwsEfsReplicationConfiguration.sourceFileSystemId`,
+  `DataAwsEfsAccessPoints.fileSystemId`, `DataAwsEfsMountTarget.fileSystemId`,
+  `EfsReplicationConfigurationDestination.fileSystemId`.
+
+#### `terradart_aws/eks.dart`
+
+- `AwsEksCluster`, `name`: `AwsEksAccessEntry.clusterName`,
+  `AwsEksAccessPolicyAssociation.clusterName`, `AwsEksAddon.clusterName`,
+  `AwsEksCapability.clusterName`, `AwsEksFargateProfile.clusterName`,
+  `AwsEksIdentityProviderConfig.clusterName`, `AwsEksNodeGroup.clusterName`,
+  `AwsEksPodIdentityAssociation.clusterName`,
+  `DataAwsEksAccessEntry.clusterName`, `DataAwsEksAddon.clusterName`,
+  `DataAwsEksNodeGroup.clusterName`, `DataAwsEksNodeGroups.clusterName`.
+- `AwsIamRole`, `arn`: `AwsEksAddon.serviceAccountRoleArn`,
+  `AwsEksFargateProfile.podExecutionRoleArn`, `AwsEksNodeGroup.nodeRoleArn`,
+  `AwsEksPodIdentityAssociation.targetRoleArn`,
+  `EksClusterComputeConfig.nodeRoleArn`.
+- `AwsKeyPair`, `key_name`: `EksNodeGroupRemoteAccess.ec2SshKey`.
+- `AwsLaunchTemplate`, `id`: `EksNodeGroupIdentifierId.id`.
+- `AwsLaunchTemplate`, `name`: `EksNodeGroupIdentifierName.name`.
+- `AwsSecurityGroup`, `id`: `EksNodeGroupRemoteAccess.sourceSecurityGroupIds`.
+
+#### `terradart_aws/elastic_beanstalk.dart`
+
+- `AwsElasticBeanstalkApplication`, `name`:
+  `AwsElasticBeanstalkApplicationVersion.application`,
+  `AwsElasticBeanstalkConfigurationTemplate.application`,
+  `AwsElasticBeanstalkEnvironment.application`.
+- `AwsElasticBeanstalkApplicationVersion`, `name`:
+  `AwsElasticBeanstalkEnvironment.versionLabel`.
+- `AwsElasticBeanstalkConfigurationTemplate`, `name`:
+  `ElasticBeanstalkEnvironmentPlatformTemplateName.templateName`.
+- `AwsS3Object`, `key`: `AwsElasticBeanstalkApplicationVersion.key`.
+
+#### `terradart_aws/elasticache.dart`
+
+- `AwsElasticacheCluster`, `cluster_id`:
+  `DataAwsElasticacheServiceUpdateActions.cacheClusterId`.
+- `AwsElasticacheParameterGroup`, `name`:
+  `AwsElasticacheGlobalReplicationGroup.parameterGroupName`,
+  `AwsElasticacheReplicationGroup.parameterGroupName`.
+- `AwsElasticacheReplicationGroup`, `id`:
+  `AwsElasticacheGlobalReplicationGroup.primaryReplicationGroupId`,
+  `ElasticacheClusterSourceReplicationGroupId.replicationGroupId`.
+- `AwsElasticacheReplicationGroup`, `replication_group_id`:
+  `DataAwsElasticacheServiceUpdateActions.replicationGroupId`.
+- `AwsElasticacheSubnetGroup`, `name`: `AwsElasticacheCluster.subnetGroupName`,
+  `AwsElasticacheReplicationGroup.subnetGroupName`.
+- `AwsElasticacheUser`, `user_id`: `AwsElasticacheUserGroup.userIds`,
+  `AwsElasticacheUserGroupAssociation.userId`.
+- `AwsElasticacheUserGroup`, `id`: `AwsElasticacheServerlessCache.userGroupId`,
+  `ElasticacheReplicationGroupAuthUserGroupIds.userGroupIds`.
+- `AwsElasticacheUserGroup`, `user_group_id`:
+  `AwsElasticacheUserGroupAssociation.userGroupId`.
+- `AwsSnsTopic`, `arn`: `AwsElasticacheCluster.notificationTopicArn`.
+
+#### `terradart_aws/elasticsearch.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `ElasticsearchDomainEndpointOptions.customEndpointCertificateArn`.
+- `AwsElasticsearchDomain`, `arn`: `AwsElasticsearchVpcEndpoint.domainArn`.
+- `AwsElasticsearchDomain`, `domain_name`:
+  `AwsElasticsearchDomainPolicy.domainName`,
+  `AwsElasticsearchDomainSamlOptions.domainName`.
+- `AwsIamUser`, `arn`: `ElasticsearchDomainMasterUserOptions.masterUserArn`.
+
+#### `terradart_aws/elastictranscoder.dart`
+
+- `AwsKmsKey`, `arn`: `AwsElastictranscoderPipeline.awsKmsKeyArn`.
+- `AwsS3Bucket`, `bucket`: `AwsElastictranscoderPipeline.outputBucket`.
+- `AwsSnsTopic`, `arn`: `ElastictranscoderPipelineNotifications.completed`,
+  `ElastictranscoderPipelineNotifications.warning`.
+
+#### `terradart_aws/elb.dart`
+
+- `AwsAlbListener`, `arn`: `AwsAlbListenerRule.listenerArn`.
+- `AwsAlbTargetGroup`, `arn`: `AlbListenerRuleAction.targetGroupArn`.
+- `AwsCognitoUserPool`, `arn`: `LbListenerAuthenticateCognito.userPoolArn`,
+  `LbListenerRuleAuthenticateCognito.userPoolArn`.
+- `AwsCognitoUserPoolClient`, `id`:
+  `LbListenerAuthenticateCognito.userPoolClientId`,
+  `LbListenerRuleAuthenticateCognito.userPoolClientId`.
+- `AwsCognitoUserPoolDomain`, `domain`:
+  `LbListenerAuthenticateCognito.userPoolDomain`,
+  `LbListenerRuleAuthenticateCognito.userPoolDomain`.
+- `AwsEip`, `id`: `LbSubnetMapping.allocationId`.
+- `AwsElb`, `id`: `AwsElbAttachment.elb`.
+- `AwsIamServerCertificate`, `arn`: `ElbListener.sslCertificateId`.
+- `AwsInstance`, `id`: `AwsElb.instances`, `AwsElbAttachment.instance`.
+- `AwsLbListener`, `arn`: `AwsLbListenerCertificate.listenerArn`,
+  `AwsLbListenerRule.listenerArn`, `DataAwsLbListenerRule.listenerArn`.
+- `AwsLbTargetGroup`, `arn`: `AwsAlbTargetGroupAttachment.targetGroupArn`,
+  `AwsLbTargetGroupAttachment.targetGroupArn`,
+  `LbListenerRuleAction.targetGroupArn`, `LbListenerRuleTargetGroup.arn`,
+  `LbListenerTargetGroup.arn`.
+- `AwsLbTrustStore`, `arn`: `AwsLbTrustStoreRevocation.trustStoreArn`,
+  `LbListenerMutualAuthentication.trustStoreArn`.
+- `AwsLoadBalancerPolicy`, `policy_name`:
+  `AwsLoadBalancerBackendServerPolicy.policyNames`,
+  `AwsLoadBalancerListenerPolicy.policyNames`.
+- `AwsS3Bucket`, `bucket`: `AwsLbTrustStore.caCertificatesBundleS3Bucket`,
+  `AwsLbTrustStoreRevocation.revocationsS3Bucket`.
+- `AwsS3Object`, `key`: `AwsLbTrustStore.caCertificatesBundleS3Key`,
+  `AwsLbTrustStoreRevocation.revocationsS3Key`.
+- `AwsVpcIpamPool`, `id`: `LbIpamPools.ipv4IpamPoolId`.
+
+#### `terradart_aws/emr.dart`
+
+- `AwsAmi`, `id`: `AwsEmrCluster.customAmiId`.
+- `AwsEmrCluster`, `id`: `AwsEmrInstanceFleet.clusterId`,
+  `AwsEmrInstanceGroup.clusterId`, `AwsEmrManagedScalingPolicy.clusterId`.
+- `AwsEmrSecurityConfiguration`, `name`: `AwsEmrCluster.securityConfiguration`.
+- `AwsEmrStudio`, `id`: `AwsEmrStudioSessionMapping.studioId`.
+- `AwsIamInstanceProfile`, `arn`: `EmrClusterEc2Attributes.instanceProfile`.
+- `AwsIamPolicy`, `arn`: `AwsEmrStudioSessionMapping.sessionPolicyArn`.
+- `AwsIamRole`, `arn`: `AwsEmrCluster.autoscalingRole`,
+  `AwsEmrStudio.userRole`.
+- `AwsKmsKey`, `arn`: `AwsEmrCluster.logEncryptionKmsKeyId`.
+- `AwsSecurityGroup`, `id`: `AwsEmrStudio.engineSecurityGroupId`,
+  `AwsEmrStudio.workspaceSecurityGroupId`,
+  `EmrClusterEc2Attributes.additionalMasterSecurityGroups`,
+  `EmrClusterEc2Attributes.additionalSlaveSecurityGroups`,
+  `EmrClusterEc2Attributes.emrManagedMasterSecurityGroup`,
+  `EmrClusterEc2Attributes.emrManagedSlaveSecurityGroup`,
+  `EmrClusterEc2Attributes.serviceAccessSecurityGroup`.
+
+#### `terradart_aws/evidently.dart`
+
+- `AwsEvidentlyFeature`, `name`: `EvidentlyLaunchGroups.feature`.
+- `AwsEvidentlyProject`, `name`: `AwsEvidentlyFeature.project`,
+  `AwsEvidentlyLaunch.project`.
+- `AwsEvidentlySegment`, `name`: `EvidentlyLaunchSegmentOverrides.segment`.
+
+#### `terradart_aws/finspace.dart`
+
+- `AwsEc2TransitGateway`, `id`:
+  `FinspaceKxEnvironmentTransitGatewayConfiguration.transitGatewayId`.
+- `AwsFinspaceKxDatabase`, `name`: `AwsFinspaceKxDataview.databaseName`,
+  `FinspaceKxClusterDatabase.databaseName`.
+- `AwsFinspaceKxDataview`, `name`: `FinspaceKxClusterDatabase.dataviewName`.
+- `AwsFinspaceKxEnvironment`, `id`: `AwsFinspaceKxCluster.environmentId`,
+  `AwsFinspaceKxDatabase.environmentId`, `AwsFinspaceKxDataview.environmentId`,
+  `AwsFinspaceKxScalingGroup.environmentId`, `AwsFinspaceKxUser.environmentId`,
+  `AwsFinspaceKxVolume.environmentId`.
+- `AwsFinspaceKxScalingGroup`, `name`:
+  `FinspaceKxClusterScalingGroupConfiguration.scalingGroupName`.
+- `AwsFinspaceKxVolume`, `name`:
+  `FinspaceKxClusterSavedownStorageConfiguration.volumeName`,
+  `FinspaceKxClusterTickerplantLogConfiguration.tickerplantLogVolumes`,
+  `FinspaceKxDataviewSegmentConfigurations.volumeName`.
+- `AwsIamRole`, `arn`: `AwsFinspaceKxCluster.executionRole`,
+  `AwsFinspaceKxUser.iamRole`.
+- `AwsS3Object`, `key`: `FinspaceKxClusterCode.s3Key`.
+
+#### `terradart_aws/fis.dart`
+
+- `AwsCloudwatchDashboard`, `dashboard_arn`:
+  `FisExperimentTemplateCloudwatchDashboard.dashboardArn`.
+- `AwsFisExperimentTemplate`, `id`:
+  `AwsFisTargetAccountConfiguration.experimentTemplateId`.
+
+#### `terradart_aws/fms.dart`
+
+- `AwsFmsResourceSet`, `id`: `AwsFmsPolicy.resourceSetIds`.
+
+#### `terradart_aws/fsx.dart`
+
+- `AwsCloudwatchLogGroup`, `arn`:
+  `FsxLustreFileSystemLogConfiguration.destination`,
+  `FsxWindowsFileSystemAuditLogConfiguration.auditLogDestination`.
+- `AwsDirectoryServiceDirectory`, `id`:
+  `FsxWindowsFileSystemActiveDirectoryId.activeDirectoryId`.
+- `AwsDirectoryServiceDirectory`, `name`:
+  `FsxWindowsFileSystemSelfManagedActiveDirectory.domainName`.
+- `AwsFsxBackup`, `id`: `AwsFsxLustreFileSystem.backupId`,
+  `AwsFsxWindowsFileSystem.backupId`.
+- `AwsFsxLustreFileSystem`, `id`:
+  `AwsFsxDataRepositoryAssociation.fileSystemId`.
+- `AwsFsxOntapFileSystem`, `id`:
+  `AwsFsxOntapStorageVirtualMachine.fileSystemId`.
+- `AwsFsxOntapStorageVirtualMachine`, `id`:
+  `AwsFsxOntapVolume.storageVirtualMachineId`.
+- `AwsFsxOntapVolume`, `id`: `AwsFsxBackup.volumeId`,
+  `FsxS3AccessPointAttachmentOntapConfiguration.volumeId`.
+- `AwsFsxOpenzfsVolume`, `id`:
+  `FsxS3AccessPointAttachmentOpenzfsConfiguration.volumeId`.
+- `AwsRouteTable`, `id`: `AwsFsxOntapFileSystem.routeTableIds`,
+  `AwsFsxOpenzfsFileSystem.routeTableIds`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `FsxWindowsFileSystemSelfManagedActiveDirectory.domainJoinServiceAccountSecret`.
+- `AwsSubnet`, `id`: `AwsFsxOntapFileSystem.preferredSubnetId`,
+  `AwsFsxOpenzfsFileSystem.preferredSubnetId`,
+  `AwsFsxWindowsFileSystem.preferredSubnetId`.
+
+#### `terradart_aws/gamelift.dart`
+
+- `AwsGameliftBuild`, `id`: `GameliftFleetArtifactBuildId.buildId`.
+- `AwsGameliftFleet`, `id`: `GameliftAliasRoutingStrategy.fleetId`.
+- `AwsGameliftScript`, `id`: `GameliftFleetArtifactScriptId.scriptId`.
+- `AwsIamRole`, `arn`: `AwsGameliftFleet.instanceRoleArn`.
+- `AwsLaunchTemplate`, `id`: `GameliftGameServerGroupIdentifierId.id`.
+- `AwsLaunchTemplate`, `name`: `GameliftGameServerGroupIdentifierName.name`.
+- `AwsSnsTopic`, `arn`: `AwsGameliftGameSessionQueue.notificationTarget`.
+
+#### `terradart_aws/glacier.dart`
+
+- `AwsGlacierVault`, `name`: `AwsGlacierVaultLock.vaultName`.
+
+#### `terradart_aws/globalaccelerator.dart`
+
+- `AwsGlobalacceleratorAccelerator`, `arn`:
+  `AwsGlobalacceleratorListener.acceleratorArn`.
+- `AwsGlobalacceleratorCrossAccountAttachment`, `arn`:
+  `GlobalacceleratorEndpointGroupEndpointConfiguration.attachmentArn`.
+- `AwsGlobalacceleratorCustomRoutingAccelerator`, `arn`:
+  `AwsGlobalacceleratorCustomRoutingListener.acceleratorArn`.
+- `AwsGlobalacceleratorCustomRoutingListener`, `arn`:
+  `AwsGlobalacceleratorCustomRoutingEndpointGroup.listenerArn`.
+- `AwsGlobalacceleratorListener`, `arn`:
+  `AwsGlobalacceleratorEndpointGroup.listenerArn`.
+- `AwsS3Bucket`, `bucket`:
+  `GlobalacceleratorAcceleratorAttributes.flowLogsS3Bucket`.
+- `AwsSubnet`, `id`:
+  `GlobalacceleratorCustomRoutingEndpointGroupEndpointConfiguration.endpointId`.
+
+#### `terradart_aws/glue.dart`
+
+- `AwsDynamodbTable`, `name`: `GlueCrawlerDynamodbTarget.path`.
+- `AwsGlueCatalogDatabase`, `name`: `AwsGlueCatalogTable.databaseName`,
+  `AwsGlueCatalogTableOptimizer.databaseName`, `AwsGlueCrawler.databaseName`,
+  `AwsGluePartition.databaseName`, `AwsGluePartitionIndex.databaseName`,
+  `AwsGlueUserDefinedFunction.databaseName`,
+  `DataAwsGlueCatalogTable.databaseName`,
+  `GlueCatalogDatabaseTargetDatabase.databaseName`,
+  `GlueCatalogTableTargetTable.databaseName`,
+  `GlueCrawlerCatalogTarget.databaseName`,
+  `GlueDataQualityRulesetTargetTable.databaseName`,
+  `GlueMlTransformInputRecordTables.databaseName`.
+- `AwsGlueCatalogTable`, `name`: `AwsGlueCatalogTableOptimizer.tableName`,
+  `AwsGluePartition.tableName`, `AwsGluePartitionIndex.tableName`,
+  `GlueCatalogTableTargetTable.name`, `GlueCrawlerCatalogTarget.tables`,
+  `GlueDataQualityRulesetTargetTable.tableName`,
+  `GlueMlTransformInputRecordTables.tableName`.
+- `AwsGlueClassifier`, `id`: `AwsGlueCrawler.classifiers`.
+- `AwsGlueConnection`, `name`: `AwsGlueJob.connections`,
+  `GlueCatalogFederatedCatalog.connectionName`,
+  `GlueCatalogFederatedCatalog.identifier`,
+  `GlueCatalogTableRepresentations.validationConnection`,
+  `GlueCrawlerDeltaTarget.connectionName`,
+  `GlueCrawlerHudiTarget.connectionName`,
+  `GlueCrawlerIcebergTarget.connectionName`,
+  `GlueCrawlerJdbcTarget.connectionName`,
+  `GlueCrawlerMongodbTarget.connectionName`,
+  `GlueCrawlerS3Target.connectionName`.
+- `AwsGlueCrawler`, `name`: `GlueTriggerActions.crawlerName`,
+  `GlueTriggerConditions.crawlerName`.
+- `AwsGlueJob`, `name`: `GlueTriggerActions.jobName`,
+  `GlueTriggerConditions.jobName`.
+- `AwsGlueRegistry`, `arn`: `AwsGlueSchema.registryArn`.
+- `AwsGlueSchema`, `arn`: `GlueCatalogTableSchemaIdSchemaArn.schemaArn`.
+- `AwsGlueSchema`, `registry_name`: `GlueCatalogTableSchemaId.registryName`.
+- `AwsGlueSchema`, `schema_name`:
+  `GlueCatalogTableSchemaIdSchemaName.schemaName`.
+- `AwsGlueSecurityConfiguration`, `name`:
+  `AwsGlueCrawler.securityConfiguration`,
+  `AwsGlueDevEndpoint.securityConfiguration`,
+  `GlueTriggerActions.securityConfiguration`.
+- `AwsGlueWorkflow`, `name`: `AwsGlueTrigger.workflowName`.
+- `AwsIamRole`, `arn`: `GlueCatalogDataLakeAccessProperties.dataTransferRole`,
+  `GlueDataCatalogEncryptionSettingsEncryptionAtRest.catalogEncryptionServiceRole`.
+- `AwsKmsKey`, `arn`:
+  `GlueDataCatalogEncryptionSettingsConnectionPasswordEncryption.awsKmsKeyId`,
+  `GlueDataCatalogEncryptionSettingsEncryptionAtRest.sseAwsKmsKeyId`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `GlueConnectionAuthenticationConfiguration.secretArn`.
+- `AwsSecurityGroup`, `id`:
+  `GlueConnectionPhysicalConnectionRequirements.securityGroupIdList`.
+- `AwsSqsQueue`, `arn`: `GlueCrawlerCatalogTarget.dlqEventQueueArn`,
+  `GlueCrawlerCatalogTarget.eventQueueArn`,
+  `GlueCrawlerS3Target.dlqEventQueueArn`, `GlueCrawlerS3Target.eventQueueArn`.
+
+#### `terradart_aws/grafana.dart`
+
+- `AwsEc2ManagedPrefixList`, `id`:
+  `GrafanaWorkspaceNetworkAccessControl.prefixListIds`.
+- `AwsGrafanaWorkspace`, `id`: `AwsGrafanaLicenseAssociation.workspaceId`,
+  `AwsGrafanaRoleAssociation.workspaceId`,
+  `AwsGrafanaWorkspaceApiKey.workspaceId`,
+  `AwsGrafanaWorkspaceSamlConfiguration.workspaceId`,
+  `AwsGrafanaWorkspaceServiceAccount.workspaceId`,
+  `AwsGrafanaWorkspaceServiceAccountToken.workspaceId`.
+- `AwsGrafanaWorkspaceServiceAccount`, `service_account_id`:
+  `AwsGrafanaWorkspaceServiceAccountToken.serviceAccountId`.
+- `AwsOrganizationsOrganizationalUnit`, `id`:
+  `AwsGrafanaWorkspace.organizationalUnits`.
+- `AwsVpcEndpoint`, `id`: `GrafanaWorkspaceNetworkAccessControl.vpceIds`.
+
+#### `terradart_aws/guardduty.dart`
+
+- `AwsGuarddutyDetector`, `id`: `AwsGuarddutyDetectorFeature.detectorId`,
+  `AwsGuarddutyFilter.detectorId`, `AwsGuarddutyInviteAccepter.detectorId`,
+  `AwsGuarddutyIpset.detectorId`, `AwsGuarddutyMember.detectorId`,
+  `AwsGuarddutyMemberDetectorFeature.detectorId`,
+  `AwsGuarddutyOrganizationConfiguration.detectorId`,
+  `AwsGuarddutyOrganizationConfigurationFeature.detectorId`,
+  `AwsGuarddutyPublishingDestination.detectorId`,
+  `AwsGuarddutyThreatintelset.detectorId`,
+  `DataAwsGuarddutyFindingIds.detectorId`.
+
+#### `terradart_aws/iam.dart`
+
+- `AwsIamGroupPolicy`, `name`: `AwsIamGroupPoliciesExclusive.policyNames`.
+- `AwsIamRole`, `arn`: `DataAwsIamSessionContext.arn`.
+- `AwsIamRolePolicy`, `name`: `AwsIamRolePoliciesExclusive.policyNames`.
+- `AwsIamUser`, `arn`: `DataAwsIamPrincipalPolicySimulation.policySourceArn`.
+- `AwsIamUserPolicy`, `name`: `AwsIamUserPoliciesExclusive.policyNames`.
+
+#### `terradart_aws/identitystore.dart`
+
+- `AwsIdentitystoreGroup`, `group_id`:
+  `AwsIdentitystoreGroupMembership.groupId`,
+  `DataAwsIdentitystoreGroupMemberships.groupId`.
+
+#### `terradart_aws/imagebuilder.dart`
+
+- `AwsAmi`, `id`: `ImagebuilderContainerRecipeInstanceConfiguration.image`.
+- `AwsCloudwatchLogGroup`, `name`:
+  `ImagebuilderImagePipelineLoggingConfiguration.imageLogGroupName`,
+  `ImagebuilderImagePipelineLoggingConfiguration.pipelineLogGroupName`.
+- `AwsEbsSnapshot`, `id`: `ImagebuilderContainerRecipeEbs.snapshotId`,
+  `ImagebuilderImageRecipeEbs.snapshotId`.
+- `AwsEcrRepository`, `name`:
+  `ImagebuilderContainerRecipeTargetRepository.repositoryName`,
+  `ImagebuilderImageEcrConfiguration.repositoryName`,
+  `ImagebuilderImagePipelineEcrConfiguration.repositoryName`.
+- `AwsIamInstanceProfile`, `name`:
+  `AwsImagebuilderInfrastructureConfiguration.instanceProfileName`.
+- `AwsIamRole`, `arn`: `AwsImagebuilderImage.executionRole`,
+  `AwsImagebuilderLifecyclePolicy.executionRole`.
+- `AwsImagebuilderComponent`, `arn`:
+  `ImagebuilderContainerRecipeComponent.componentArn`,
+  `ImagebuilderImageRecipeComponent.componentArn`.
+- `AwsImagebuilderContainerRecipe`, `arn`:
+  `ImagebuilderImageContainerRecipeArn.containerRecipeArn`,
+  `ImagebuilderImagePipelineContainerRecipeArn.containerRecipeArn`.
+- `AwsImagebuilderDistributionConfiguration`, `arn`:
+  `AwsImagebuilderImage.distributionConfigurationArn`,
+  `AwsImagebuilderImagePipeline.distributionConfigurationArn`.
+- `AwsImagebuilderImageRecipe`, `arn`:
+  `ImagebuilderImagePipelineImageRecipeArn.imageRecipeArn`,
+  `ImagebuilderImageRecipeArnChoice.imageRecipeArn`.
+- `AwsImagebuilderImageRecipe`, `name`:
+  `ImagebuilderLifecyclePolicyRecipe.name`.
+- `AwsImagebuilderInfrastructureConfiguration`, `arn`:
+  `AwsImagebuilderImage.infrastructureConfigurationArn`,
+  `AwsImagebuilderImagePipeline.infrastructureConfigurationArn`.
+- `AwsImagebuilderWorkflow`, `arn`:
+  `ImagebuilderImagePipelineWorkflow.workflowArn`,
+  `ImagebuilderImageWorkflow.workflowArn`.
+- `AwsKeyPair`, `key_name`:
+  `AwsImagebuilderInfrastructureConfiguration.keyPair`.
+- `AwsLaunchTemplate`, `id`:
+  `ImagebuilderDistributionConfigurationLaunchTemplate.launchTemplateId`,
+  `ImagebuilderDistributionConfigurationLaunchTemplateConfiguration.launchTemplateId`.
+- `AwsLaunchTemplate`, `name`:
+  `ImagebuilderDistributionConfigurationLaunchTemplate.launchTemplateName`.
+- `AwsLicensemanagerLicenseConfiguration`, `id`:
+  `ImagebuilderDistributionConfigurationDistribution.licenseConfigurationArns`.
+- `AwsOrganizationsOrganization`, `arn`:
+  `ImagebuilderDistributionConfigurationLaunchPermission.organizationArns`.
+- `AwsOrganizationsOrganizationalUnit`, `arn`:
+  `ImagebuilderDistributionConfigurationLaunchPermission.organizationalUnitArns`.
+
+#### `terradart_aws/inspector.dart`
+
+- `AwsInspectorAssessmentTarget`, `arn`:
+  `AwsInspectorAssessmentTemplate.targetArn`.
+- `AwsInspectorResourceGroup`, `arn`:
+  `AwsInspectorAssessmentTarget.resourceGroupArn`.
+
+#### `terradart_aws/iot.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `AwsIotDomainConfiguration.serverCertificateArns`.
+- `AwsIamRole`, `arn`: `AwsIotProvisioningTemplate.provisioningRoleArn`.
+- `AwsIotAuthorizer`, `name`:
+  `IotDomainConfigurationAuthorizerConfig.defaultAuthorizerName`.
+- `AwsIotPolicy`, `name`: `AwsIotPolicyAttachment.policy`.
+- `AwsIotThing`, `name`: `AwsIotThingGroupMembership.thingName`,
+  `AwsIotThingPrincipalAttachment.thing`.
+- `AwsIotThingGroup`, `name`: `AwsIotThingGroup.parentGroupName`,
+  `AwsIotThingGroupMembership.thingGroupName`.
+- `AwsIotThingType`, `name`: `AwsIotThing.thingTypeName`.
+- `AwsLambdaFunction`, `arn`: `AwsIotAuthorizer.authorizerFunctionArn`.
+- `AwsSnsTopic`, `arn`: `IotTopicRuleSns.targetArn`.
+
+#### `terradart_aws/ivs.dart`
+
+- `AwsIvsChannel`, `arn`: `DataAwsIvsStreamKey.channelArn`.
+
+#### `terradart_aws/ivschat.dart`
+
+- `AwsIvschatLoggingConfiguration`, `arn`:
+  `AwsIvschatRoom.loggingConfigurationIdentifiers`.
+- `AwsKinesisFirehoseDeliveryStream`, `name`:
+  `IvschatLoggingConfigurationFirehose.deliveryStreamName`.
+
+#### `terradart_aws/kendra.dart`
+
+- `AwsKendraFaq`, `faq_id`:
+  `KendraExperienceContentSourceConfiguration.faqIds`.
+- `AwsKendraIndex`, `id`: `AwsKendraDataSource.indexId`,
+  `AwsKendraExperience.indexId`, `AwsKendraFaq.indexId`,
+  `AwsKendraQuerySuggestionsBlockList.indexId`, `AwsKendraThesaurus.indexId`,
+  `DataAwsKendraExperience.indexId`, `DataAwsKendraFaq.indexId`,
+  `DataAwsKendraQuerySuggestionsBlockList.indexId`,
+  `DataAwsKendraThesaurus.indexId`.
+- `AwsS3Object`, `key`: `KendraFaqS3Path.key`,
+  `KendraQuerySuggestionsBlockListSourceS3Path.key`,
+  `KendraThesaurusSourceS3Path.key`.
+
+#### `terradart_aws/keyspaces.dart`
+
+- `AwsKeyspacesKeyspace`, `name`: `AwsKeyspacesTable.keyspaceName`.
+
+#### `terradart_aws/kinesis.dart`
+
+- `AwsCloudwatchLogStream`, `arn`:
+  `KinesisAnalyticsApplicationCloudwatchLoggingOptions.logStreamArn`.
+- `AwsCloudwatchLogStream`, `name`:
+  `KinesisFirehoseDeliveryStreamCloudwatchLoggingOptions.logStreamName`.
+- `AwsElasticsearchDomain`, `arn`:
+  `KinesisFirehoseDeliveryStreamElasticsearchConfigurationDomainArn.domainArn`.
+- `AwsGlueCatalogDatabase`, `name`:
+  `KinesisFirehoseDeliveryStreamDestinationTableConfiguration.databaseName`.
+- `AwsGlueCatalogTable`, `name`:
+  `KinesisFirehoseDeliveryStreamDestinationTableConfiguration.tableName`,
+  `KinesisFirehoseDeliveryStreamSchemaConfiguration.tableName`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `KinesisAnalyticsApplicationKinesisFirehose.resourceArn`.
+- `AwsKinesisStream`, `arn`: `AwsKinesisStreamConsumer.streamArn`,
+  `DataAwsKinesisStreamConsumer.streamArn`,
+  `KinesisAnalyticsApplicationKinesisStream.resourceArn`,
+  `KinesisFirehoseDeliveryStreamKinesisSourceConfiguration.kinesisStreamArn`.
+- `AwsLambdaFunction`, `arn`: `KinesisAnalyticsApplicationLambda.resourceArn`.
+- `AwsMskServerlessCluster`, `arn`:
+  `KinesisFirehoseDeliveryStreamMskSourceConfiguration.mskClusterArn`.
+- `AwsOpensearchDomain`, `arn`:
+  `KinesisFirehoseDeliveryStreamOpensearchConfigurationDomainArn.domainArn`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `KinesisFirehoseDeliveryStreamSecretsManagerConfiguration.secretArn`.
+
+#### `terradart_aws/kinesisanalyticsv2.dart`
+
+- `AwsCloudwatchLogStream`, `arn`:
+  `Kinesisanalyticsv2ApplicationCloudwatchLoggingOptions.logStreamArn`.
+- `AwsIamRole`, `arn`: `AwsKinesisanalyticsv2Application.serviceExecutionRole`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `Kinesisanalyticsv2ApplicationKinesisFirehoseInput.resourceArn`,
+  `Kinesisanalyticsv2ApplicationKinesisFirehoseOutput.resourceArn`.
+- `AwsKinesisStream`, `arn`:
+  `Kinesisanalyticsv2ApplicationKinesisStreamsInput.resourceArn`,
+  `Kinesisanalyticsv2ApplicationKinesisStreamsOutput.resourceArn`.
+- `AwsKinesisanalyticsv2Application`, `name`:
+  `AwsKinesisanalyticsv2ApplicationSnapshot.applicationName`.
+- `AwsLambdaFunction`, `arn`:
+  `Kinesisanalyticsv2ApplicationInputLambdaProcessor.resourceArn`,
+  `Kinesisanalyticsv2ApplicationLambdaOutput.resourceArn`.
+- `AwsS3Object`, `key`:
+  `Kinesisanalyticsv2ApplicationS3ContentLocation.fileKey`.
+- `AwsS3Object`, `version_id`:
+  `Kinesisanalyticsv2ApplicationS3ContentLocation.objectVersion`.
+
+#### `terradart_aws/kms.dart`
+
+- `AwsKmsExternalKey`, `arn`: `AwsKmsReplicaExternalKey.primaryKeyArn`.
+- `AwsKmsKey`, `arn`: `AwsKmsReplicaKey.primaryKeyArn`.
+
+#### `terradart_aws/lakeformation.dart`
+
+- `AwsGlueCatalogDatabase`, `name`:
+  `DataLakeformationPermissionsDatabase.name`,
+  `DataLakeformationPermissionsTable.databaseName`,
+  `DataLakeformationPermissionsTableWithColumns.databaseName`,
+  `LakeformationDataCellsFilterTableData.databaseName`,
+  `LakeformationOptInDatabase.name`, `LakeformationOptInTable.databaseName`,
+  `LakeformationPermissionsDatabase.name`,
+  `LakeformationPermissionsTable.databaseName`,
+  `LakeformationPermissionsTableWithColumns.databaseName`,
+  `LakeformationResourceLfTagDatabase.name`,
+  `LakeformationResourceLfTagTable.databaseName`,
+  `LakeformationResourceLfTagTableWithColumns.databaseName`,
+  `LakeformationResourceLfTagsDatabase.name`,
+  `LakeformationResourceLfTagsTable.databaseName`,
+  `LakeformationResourceLfTagsTableWithColumns.databaseName`.
+- `AwsGlueCatalogTable`, `name`: `DataLakeformationPermissionsTable.name`,
+  `DataLakeformationPermissionsTableWithColumns.name`,
+  `LakeformationDataCellsFilterTableData.tableName`,
+  `LakeformationOptInTable.name`, `LakeformationPermissionsTable.name`,
+  `LakeformationPermissionsTableWithColumns.name`,
+  `LakeformationResourceLfTagTable.name`,
+  `LakeformationResourceLfTagTableWithColumns.name`,
+  `LakeformationResourceLfTagsTable.name`,
+  `LakeformationResourceLfTagsTableWithColumns.name`.
+- `AwsLakeformationLfTag`, `key`: `DataLakeformationPermissionsExpression.key`,
+  `DataLakeformationPermissionsLfTag.key`,
+  `LakeformationLfTagExpression.tagKey`,
+  `LakeformationPermissionsExpression.key`,
+  `LakeformationPermissionsLfTag.key`, `LakeformationResourceLfTag.key`,
+  `LakeformationResourceLfTagsLfTag.key`.
+
+#### `terradart_aws/lambda.dart`
+
+- `AwsGlueRegistry`, `arn`:
+  `LambdaEventSourceMappingSchemaRegistryConfig.schemaRegistryUri`.
+- `AwsIamRole`, `arn`:
+  `LambdaCapacityProviderPermissionsConfig.capacityProviderOperatorRoleArn`.
+- `AwsLambdaCapacityProvider`, `arn`:
+  `LambdaFunctionLambdaManagedInstancesCapacityProviderConfig.capacityProviderArn`.
+- `AwsLambdaCodeSigningConfig`, `arn`:
+  `AwsLambdaFunction.codeSigningConfigArn`.
+- `AwsLambdaLayerVersion`, `arn`: `AwsLambdaFunction.layers`.
+- `AwsS3Object`, `key`: `AwsLambdaLayerVersion.s3Key`.
+- `AwsSecurityGroup`, `id`: `AwsLambdaFunction.replacementSecurityGroupIds`.
+- `AwsSignerSigningProfile`, `version_arn`:
+  `LambdaCodeSigningConfigAllowedPublishers.signingProfileVersionArns`.
+
+#### `terradart_aws/lambdacore.dart`
+
+- `AwsIamRole`, `arn`: `AwsLambdacoreNetworkConnector.operatorRole`.
+
+#### `terradart_aws/lambdamicrovms.dart`
+
+- `AwsIamRole`, `arn`: `AwsLambdamicrovmsImage.buildRoleArn`.
+- `AwsLambdamicrovmsImage`, `arn`: `AwsLambdamicrovmsMicrovm.imageArn`,
+  `DataAwsLambdamicrovmsImageVersion.imageIdentifier`.
+
+#### `terradart_aws/lambdaweb.dart`
+
+- `AwsLambdawebFunctionRevision`, `revision_id`:
+  `LambdawebFunctionEndpointRevisionWeight.revisionId`.
+- `AwsS3Object`, `key`: `LambdawebFunctionRevisionS3Object.key`.
+
+#### `terradart_aws/lex.dart`
+
+- `AwsLambdaFunction`, `arn`: `LexIntentCodeHook.uri`,
+  `LexIntentDialogCodeHook.uri`.
+- `AwsLexBot`, `name`: `AwsLexBotAlias.botName`, `DataAwsLexBotAlias.botName`.
+- `AwsLexIntent`, `name`: `LexBotIntent.intentName`.
+- `AwsLexSlotType`, `name`: `LexIntentSlot.slotType`.
+
+#### `terradart_aws/lexv2models.dart`
+
+- `AwsKendraIndex`, `arn`:
+  `Lexv2modelsIntentDataSourceConfigurationKendraConfiguration.kendraIndex`.
+- `AwsLexv2modelsBot`, `id`: `AwsLexv2modelsBotLocale.botId`,
+  `AwsLexv2modelsBotVersion.botId`, `AwsLexv2modelsIntent.botId`,
+  `AwsLexv2modelsSlot.botId`, `AwsLexv2modelsSlotType.botId`.
+- `AwsLexv2modelsBotLocale`, `locale_id`: `AwsLexv2modelsIntent.localeId`,
+  `AwsLexv2modelsSlot.localeId`, `AwsLexv2modelsSlotType.localeId`.
+- `AwsLexv2modelsSlotType`, `slot_type_id`:
+  `Lexv2modelsSlotSpecification.slotTypeId`.
+
+#### `terradart_aws/licensemanager.dart`
+
+- `AwsLicensemanagerGrant`, `arn`: `AwsLicensemanagerGrantAccepter.grantArn`.
+
+#### `terradart_aws/lightsail.dart`
+
+- `AwsLightsailBucket`, `id`: `AwsLightsailBucketAccessKey.bucketName`,
+  `AwsLightsailBucketResourceAccess.bucketName`.
+- `AwsLightsailContainerService`, `name`:
+  `AwsLightsailContainerServiceDeploymentVersion.serviceName`.
+- `AwsLightsailDisk`, `name`: `AwsLightsailDiskAttachment.diskName`.
+- `AwsLightsailInstance`, `name`: `AwsLightsailDiskAttachment.instanceName`,
+  `AwsLightsailInstancePublicPorts.instanceName`,
+  `AwsLightsailLbAttachment.instanceName`,
+  `AwsLightsailStaticIpAttachment.instanceName`.
+- `AwsLightsailKeyPair`, `name`: `AwsLightsailInstance.keyPairName`.
+- `AwsLightsailLb`, `id`: `AwsLightsailLbCertificate.lbName`.
+- `AwsLightsailLb`, `name`: `AwsLightsailLbAttachment.lbName`,
+  `AwsLightsailLbCertificateAttachment.lbName`,
+  `AwsLightsailLbHttpsRedirectionPolicy.lbName`,
+  `AwsLightsailLbStickinessPolicy.lbName`.
+- `AwsLightsailLbCertificate`, `name`:
+  `AwsLightsailLbCertificateAttachment.certificateName`.
+- `AwsLightsailStaticIp`, `name`:
+  `AwsLightsailStaticIpAttachment.staticIpName`.
+
+#### `terradart_aws/location.dart`
+
+- `AwsLocationGeofenceCollection`, `collection_arn`:
+  `AwsLocationTrackerAssociation.consumerArn`,
+  `DataAwsLocationTrackerAssociation.consumerArn`.
+- `AwsLocationTracker`, `tracker_name`:
+  `AwsLocationTrackerAssociation.trackerName`,
+  `DataAwsLocationTrackerAssociation.trackerName`,
+  `DataAwsLocationTrackerAssociations.trackerName`.
+
+#### `terradart_aws/m2.dart`
+
+- `AwsEfsFileSystem`, `id`: `M2EnvironmentEfs.fileSystemId`.
+- `AwsFsxLustreFileSystem`, `id`: `M2EnvironmentFsx.fileSystemId`.
+- `AwsM2Application`, `id`: `AwsM2Deployment.applicationId`.
+- `AwsM2Environment`, `id`: `AwsM2Deployment.environmentId`.
+
+#### `terradart_aws/macie2.dart`
+
+- `AwsMacie2CustomDataIdentifier`, `id`:
+  `AwsMacie2ClassificationJob.customDataIdentifierIds`.
+- `AwsS3Bucket`, `bucket`: `Macie2ClassificationJobBucketDefinitions.buckets`.
+
+#### `terradart_aws/mailmanager.dart`
+
+- `AwsMailmanagerRuleSet`, `id`: `AwsMailmanagerIngressPoint.ruleSetId`.
+- `AwsMailmanagerTrafficPolicy`, `id`:
+  `AwsMailmanagerIngressPoint.trafficPolicyId`.
+- `AwsSecretsmanagerSecretVersion`, `arn`:
+  `MailmanagerRelayAuthenticationSecretArn.secretArn`.
+- `AwsVpcEndpoint`, `id`:
+  `MailmanagerIngressPointPrivateNetworkConfiguration.vpcEndpointId`.
+
+#### `terradart_aws/media.dart`
+
+- `AwsMediaStoreContainer`, `name`:
+  `AwsMediaStoreContainerPolicy.containerName`.
+
+#### `terradart_aws/medialive.dart`
+
+- `AwsMedialiveInput`, `id`: `MedialiveChannelInputAttachments.inputId`.
+- `AwsMedialiveInputSecurityGroup`, `id`:
+  `AwsMedialiveInput.inputSecurityGroups`.
+- `AwsMedialiveMultiplex`, `id`: `AwsMedialiveMultiplexProgram.multiplexId`.
+
+#### `terradart_aws/memorydb.dart`
+
+- `AwsMemorydbAcl`, `id`: `AwsMemorydbCluster.aclName`.
+- `AwsMemorydbCluster`, `name`: `AwsMemorydbSnapshot.clusterName`.
+- `AwsMemorydbMultiRegionCluster`, `multi_region_cluster_name`:
+  `AwsMemorydbCluster.multiRegionClusterName`.
+- `AwsMemorydbSnapshot`, `name`: `MemorydbClusterSnapshotName.snapshotName`.
+- `AwsMemorydbSubnetGroup`, `id`: `AwsMemorydbCluster.subnetGroupName`.
+- `AwsMemorydbUser`, `id`: `AwsMemorydbAcl.userNames`.
+
+#### `terradart_aws/mq.dart`
+
+- `AwsMqBroker`, `arn`: `AwsMqBroker.dataReplicationPrimaryBrokerArn`.
+- `AwsMqConfiguration`, `id`: `MqBrokerConfiguration.id`.
+- `AwsRamResourceShare`, `arn`: `AwsMqBroker.resourceShareArns`.
+
+#### `terradart_aws/msk.dart`
+
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `MskClusterTls.certificateAuthorityArns`.
+- `AwsGlueSchema`, `arn`: `MskChannelRecordSchema.gsrArn`.
+- `AwsIamRole`, `arn`: `AwsMskReplicator.serviceExecutionRoleArn`,
+  `MskChannelIcebergDestination.serviceExecutionRoleArn`,
+  `MskChannelS3Destination.serviceExecutionRoleArn`.
+- `AwsKinesisFirehoseDeliveryStream`, `name`:
+  `MskClusterFirehose.deliveryStream`, `MskReplicatorFirehose.deliveryStream`.
+- `AwsKmsKey`, `arn`: `MskClusterEncryptionInfo.encryptionAtRestKmsKeyArn`.
+- `AwsMskCluster`, `arn`: `AwsMskChannel.clusterArn`,
+  `AwsMskScramSecretAssociation.clusterArn`,
+  `AwsMskSingleScramSecretAssociation.clusterArn`, `AwsMskTopic.clusterArn`,
+  `AwsMskVpcConnection.targetClusterArn`,
+  `DataAwsMskBootstrapBrokers.clusterArn`, `DataAwsMskBrokerNodes.clusterArn`,
+  `DataAwsMskTopic.clusterArn`, `MskReplicatorAmazonMskCluster.mskClusterArn`,
+  `MskReplicatorSourceKafkaClusterArn.sourceKafkaClusterArn`,
+  `MskReplicatorTargetKafkaClusterArn.targetKafkaClusterArn`.
+- `AwsMskConfiguration`, `arn`: `MskClusterConfigurationInfo.arn`.
+- `AwsMskTopic`, `arn`: `MskChannelTopicConfiguration.topicArn`.
+- `AwsS3tablesTableBucket`, `arn`: `MskChannelCatalog.warehouseLocation`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `AwsMskScramSecretAssociation.secretArnList`,
+  `AwsMskSingleScramSecretAssociation.secretArn`,
+  `MskReplicatorEncryptionInTransit.rootCaCertificate`,
+  `MskReplicatorSaslScram.secretArn`.
+- `AwsSecurityGroup`, `id`: `MskReplicatorVpcConfig.securityGroupsIds`.
+- `AwsSubnet`, `id`: `AwsMskVpcConnection.clientSubnets`,
+  `MskClusterBrokerNodeGroupInfo.clientSubnets`.
+
+#### `terradart_aws/mskconnect.dart`
+
+- `AwsIamRole`, `arn`: `AwsMskconnectConnector.serviceExecutionRoleArn`.
+- `AwsMskconnectCustomPlugin`, `arn`: `MskconnectConnectorCustomPlugin.arn`.
+- `AwsMskconnectWorkerConfiguration`, `arn`:
+  `MskconnectConnectorWorkerConfiguration.arn`.
+- `AwsS3Object`, `key`: `MskconnectCustomPluginS3.fileKey`.
+- `AwsS3Object`, `version_id`: `MskconnectCustomPluginS3.objectVersion`.
+
+#### `terradart_aws/mwaa.dart`
+
+- `AwsS3Object`, `key`: `AwsMwaaEnvironment.dagS3Path`,
+  `AwsMwaaEnvironment.pluginsS3Path`, `AwsMwaaEnvironment.requirementsS3Path`,
+  `AwsMwaaEnvironment.startupScriptS3Path`.
+- `AwsS3Object`, `version_id`: `AwsMwaaEnvironment.pluginsS3ObjectVersion`.
+
+#### `terradart_aws/neptune.dart`
+
+- `AwsIamRole`, `arn`: `AwsNeptuneCluster.iamRoles`.
+- `AwsNeptuneCluster`, `arn`:
+  `NeptuneGlobalClusterSourceDbClusterIdentifier.sourceDbClusterIdentifier`.
+- `AwsNeptuneCluster`, `cluster_identifier`:
+  `AwsNeptuneClusterEndpoint.clusterIdentifier`.
+- `AwsNeptuneCluster`, `id`: `AwsNeptuneClusterSnapshot.dbClusterIdentifier`.
+- `AwsNeptuneClusterParameterGroup`, `id`:
+  `AwsNeptuneCluster.neptuneClusterParameterGroupName`.
+- `AwsNeptuneClusterSnapshot`, `id`: `AwsNeptuneCluster.snapshotIdentifier`.
+- `AwsNeptuneGlobalCluster`, `id`: `AwsNeptuneCluster.globalClusterIdentifier`.
+- `AwsNeptuneSubnetGroup`, `name`: `AwsNeptuneCluster.neptuneSubnetGroupName`.
+
+#### `terradart_aws/neptunegraph.dart`
+
+- `AwsNeptunegraphGraph`, `id`:
+  `AwsNeptunegraphPrivateGraphEndpoint.graphIdentifier`.
+
+#### `terradart_aws/networkfirewall.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `NetworkfirewallTlsInspectionConfigurationServerCertificate.resourceArn`,
+  `NetworkfirewallTlsInspectionConfigurationServerCertificateConfiguration.certificateAuthorityArn`.
+- `AwsEc2TransitGateway`, `id`:
+  `NetworkfirewallFirewallAttachmentTransitGatewayId.transitGatewayId`.
+- `AwsNetworkfirewallFirewall`, `arn`:
+  `AwsNetworkfirewallLoggingConfiguration.firewallArn`,
+  `AwsNetworkfirewallVpcEndpointAssociation.firewallArn`.
+- `AwsNetworkfirewallFirewallPolicy`, `arn`:
+  `AwsNetworkfirewallFirewall.firewallPolicyArn`.
+- `AwsNetworkfirewallRuleGroup`, `arn`:
+  `NetworkfirewallFirewallPolicyStatefulRuleGroupReference.resourceArn`,
+  `NetworkfirewallFirewallPolicyStatelessRuleGroupReference.resourceArn`.
+- `AwsRoute53ResolverFirewallRuleGroup`, `id`:
+  `NetworkfirewallFirewallPolicyRoute53ResolvedIpValidation.dnsFirewallRuleGroupId`.
+
+#### `terradart_aws/networkflowmonitor.dart`
+
+- `AwsNetworkflowmonitorScope`, `scope_arn`:
+  `AwsNetworkflowmonitorMonitor.scopeArn`.
+
+#### `terradart_aws/networkmanager.dart`
+
+- `AwsCustomerGateway`, `arn`:
+  `AwsNetworkmanagerCustomerGatewayAssociation.customerGatewayArn`.
+- `AwsDxGateway`, `arn`:
+  `AwsNetworkmanagerDxGatewayAttachment.directConnectGatewayArn`.
+- `AwsEc2ManagedPrefixList`, `arn`:
+  `AwsNetworkmanagerPrefixListAssociation.prefixListArn`.
+- `AwsEc2TransitGateway`, `arn`:
+  `AwsNetworkmanagerTransitGatewayPeering.transitGatewayArn`,
+  `AwsNetworkmanagerTransitGatewayRegistration.transitGatewayArn`.
+- `AwsEc2TransitGatewayConnectPeer`, `arn`:
+  `AwsNetworkmanagerTransitGatewayConnectPeerAssociation.transitGatewayConnectPeerArn`.
+- `AwsEc2TransitGatewayRouteTable`, `arn`:
+  `AwsNetworkmanagerTransitGatewayRouteTableAttachment.transitGatewayRouteTableArn`.
+- `AwsNetworkmanagerConnectAttachment`, `id`:
+  `AwsNetworkmanagerConnectPeer.connectAttachmentId`.
+- `AwsNetworkmanagerCoreNetworkPolicyAttachment`, `core_network_id`:
+  `AwsNetworkmanagerDxGatewayAttachment.coreNetworkId`,
+  `AwsNetworkmanagerSiteToSiteVpnAttachment.coreNetworkId`.
+- `AwsNetworkmanagerDevice`, `id`:
+  `AwsNetworkmanagerConnection.connectedDeviceId`,
+  `AwsNetworkmanagerConnection.deviceId`,
+  `AwsNetworkmanagerCustomerGatewayAssociation.deviceId`,
+  `AwsNetworkmanagerLinkAssociation.deviceId`,
+  `AwsNetworkmanagerTransitGatewayConnectPeerAssociation.deviceId`.
+- `AwsNetworkmanagerGlobalNetwork`, `id`:
+  `AwsNetworkmanagerConnection.globalNetworkId`,
+  `AwsNetworkmanagerCoreNetwork.globalNetworkId`,
+  `AwsNetworkmanagerCustomerGatewayAssociation.globalNetworkId`,
+  `AwsNetworkmanagerDevice.globalNetworkId`,
+  `AwsNetworkmanagerLink.globalNetworkId`,
+  `AwsNetworkmanagerLinkAssociation.globalNetworkId`,
+  `AwsNetworkmanagerSite.globalNetworkId`,
+  `AwsNetworkmanagerTransitGatewayConnectPeerAssociation.globalNetworkId`,
+  `AwsNetworkmanagerTransitGatewayRegistration.globalNetworkId`,
+  `DataAwsNetworkmanagerConnection.globalNetworkId`,
+  `DataAwsNetworkmanagerConnections.globalNetworkId`,
+  `DataAwsNetworkmanagerDevice.globalNetworkId`,
+  `DataAwsNetworkmanagerDevices.globalNetworkId`,
+  `DataAwsNetworkmanagerLink.globalNetworkId`,
+  `DataAwsNetworkmanagerLinks.globalNetworkId`,
+  `DataAwsNetworkmanagerSite.globalNetworkId`,
+  `DataAwsNetworkmanagerSites.globalNetworkId`.
+- `AwsNetworkmanagerLink`, `id`: `AwsNetworkmanagerConnection.connectedLinkId`,
+  `AwsNetworkmanagerConnection.linkId`,
+  `AwsNetworkmanagerLinkAssociation.linkId`.
+- `AwsNetworkmanagerSite`, `id`: `AwsNetworkmanagerDevice.siteId`,
+  `AwsNetworkmanagerLink.siteId`.
+- `AwsNetworkmanagerTransitGatewayPeering`, `id`:
+  `AwsNetworkmanagerTransitGatewayRouteTableAttachment.peeringId`.
+- `AwsNetworkmanagerVpcAttachment`, `id`:
+  `AwsNetworkmanagerAttachmentRoutingPolicyLabel.attachmentId`,
+  `AwsNetworkmanagerConnectAttachment.transportAttachmentId`.
+- `AwsSubnet`, `arn`: `AwsNetworkmanagerConnectPeer.subnetArn`,
+  `AwsNetworkmanagerVpcAttachment.subnetArns`,
+  `NetworkmanagerDeviceAwsLocationSubnetArn.subnetArn`.
+- `AwsVpc`, `arn`: `AwsNetworkmanagerVpcAttachment.vpcArn`.
+
+#### `terradart_aws/networkmonitor.dart`
+
+- `AwsNetworkmonitorMonitor`, `monitor_name`:
+  `AwsNetworkmonitorProbe.monitorName`.
+
+#### `terradart_aws/networksecuritymanager.dart`
+
+- `AwsNetworksecuritymanagerPolicy`, `arn`:
+  `AwsNetworksecuritymanagerDeployment.policyArns`.
+- `AwsNetworksecuritymanagerRule`, `arn`:
+  `AwsNetworksecuritymanagerTemplate.ruleArns`,
+  `NetworksecuritymanagerPolicyTemplateOrRuleIdentifier.ruleIdentifier`.
+- `AwsNetworksecuritymanagerScope`, `arn`:
+  `AwsNetworksecuritymanagerDeployment.scopeArn`,
+  `NetworksecuritymanagerPolicySubnetConnectivityOverride.scopeArn`.
+- `AwsOrganizationsOrganizationalUnit`, `id`:
+  `NetworksecuritymanagerAdminAccountIncludeOnly.organizationalUnits`.
+
+#### `terradart_aws/notifications.dart`
+
+- `AwsNotificationsNotificationConfiguration`, `arn`:
+  `AwsNotificationsChannelAssociation.notificationConfigurationArn`,
+  `AwsNotificationsEventRule.notificationConfigurationArn`,
+  `AwsNotificationsOrganizationalUnitAssociation.notificationConfigurationArn`.
+
+#### `terradart_aws/oam.dart`
+
+- `AwsOamSink`, `arn`: `AwsOamLink.sinkIdentifier`,
+  `AwsOamSinkPolicy.sinkIdentifier`.
+
+#### `terradart_aws/observabilityadmin.dart`
+
+- `AwsIamRole`, `arn`:
+  `ObservabilityadminCentralizationRuleForOrganizationTagPropagationConfiguration.destinationRoleArn`.
+
+#### `terradart_aws/odb.dart`
+
+- `AwsOdbCloudExadataInfrastructure`, `arn`:
+  `AwsOdbCloudAutonomousVmCluster.cloudExadataInfrastructureArn`,
+  `AwsOdbCloudVmCluster.cloudExadataInfrastructureArn`.
+- `AwsOdbCloudExadataInfrastructure`, `id`:
+  `AwsOdbCloudAutonomousVmCluster.cloudExadataInfrastructureId`,
+  `AwsOdbCloudVmCluster.cloudExadataInfrastructureId`,
+  `DataAwsOdbDbServer.cloudExadataInfrastructureId`.
+- `AwsOdbCloudVmCluster`, `id`: `DataAwsOdbDbNode.cloudVmClusterId`,
+  `DataAwsOdbDbNodes.cloudVmClusterId`.
+- `AwsOdbNetwork`, `arn`: `AwsOdbCloudAutonomousVmCluster.odbNetworkArn`,
+  `AwsOdbCloudVmCluster.odbNetworkArn`.
+- `AwsOdbNetwork`, `id`: `AwsOdbAutonomousDatabase.odbNetworkId`,
+  `AwsOdbCloudAutonomousVmCluster.odbNetworkId`,
+  `AwsOdbCloudVmCluster.odbNetworkId`.
+- `AwsVpc`, `id`: `AwsOdbNetworkPeeringConnection.peerNetworkId`.
+
+#### `terradart_aws/opensearch.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `OpensearchDomainEndpointOptions.customEndpointCertificateArn`.
+- `AwsCognitoIdentityPool`, `id`:
+  `OpensearchDomainCognitoOptions.identityPoolId`.
+- `AwsCognitoUserPool`, `id`: `OpensearchDomainCognitoOptions.userPoolId`.
+- `AwsIamRole`, `arn`:
+  `OpensearchApplicationIamIdentityCenterOptions.iamRoleForIdentityCenterApplicationArn`.
+- `AwsIamUser`, `arn`: `OpensearchDomainMasterUserOptions.masterUserArn`.
+- `AwsOpensearchDomain`, `arn`: `AwsOpensearchVpcEndpoint.domainArn`,
+  `OpensearchApplicationDataSource.dataSourceArn`.
+- `AwsOpensearchDomain`, `domain_name`:
+  `AwsOpensearchAuthorizeVpcEndpointAccess.domainName`,
+  `AwsOpensearchDomainPolicy.domainName`,
+  `AwsOpensearchDomainSamlOptions.domainName`,
+  `AwsOpensearchPackageAssociation.domainName`,
+  `OpensearchOutboundConnectionLocalDomainInfo.domainName`,
+  `OpensearchOutboundConnectionRemoteDomainInfo.domainName`.
+- `AwsOpensearchOutboundConnection`, `id`:
+  `AwsOpensearchInboundConnectionAccepter.connectionId`.
+- `AwsOpensearchPackage`, `id`: `AwsOpensearchPackageAssociation.packageId`.
+- `AwsS3Object`, `key`: `OpensearchPackageSource.s3Key`.
+
+#### `terradart_aws/opensearchserverless.dart`
+
+- `AwsOpensearchserverlessCollectionGroup`, `name`:
+  `AwsOpensearchserverlessCollection.collectionGroupName`.
+
+#### `terradart_aws/organizations.dart`
+
+- `AwsOrganizationsOrganizationalUnit`, `id`:
+  `DataAwsOrganizationsEntityPath.entityId`.
+- `AwsOrganizationsPolicy`, `id`: `AwsOrganizationsPolicyAttachment.policyId`.
+
+#### `terradart_aws/osis.dart`
+
+- `AwsOsisPipeline`, `pipeline_arn`: `AwsOsisPipelineEndpoint.pipelineArn`.
+
+#### `terradart_aws/paymentcryptography.dart`
+
+- `AwsPaymentcryptographyKey`, `arn`: `AwsPaymentcryptographyKeyAlias.keyArn`.
+
+#### `terradart_aws/pinpoint.dart`
+
+- `AwsIamRole`, `arn`: `AwsPinpointEmailChannel.orchestrationSendingRoleArn`.
+- `AwsKinesisStream`, `arn`: `AwsPinpointEventStream.destinationStreamArn`.
+- `AwsLambdaFunction`, `arn`: `PinpointAppCampaignHook.lambdaFunctionName`.
+- `AwsSesDomainIdentity`, `arn`: `AwsPinpointEmailChannel.identity`.
+
+#### `terradart_aws/pinpointsmsvoicev2.dart`
+
+- `AwsIamRole`, `arn`: `AwsPinpointsmsvoicev2PhoneNumber.twoWayChannelRole`,
+  `AwsPinpointsmsvoicev2Pool.twoWayChannelRole`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `Pinpointsmsvoicev2EventDestinationKinesisFirehoseDestination.deliveryStreamArn`.
+- `AwsPinpointsmsvoicev2ConfigurationSet`, `name`:
+  `AwsPinpointsmsvoicev2ProtectConfigurationAssociation.configurationSetName`.
+- `AwsPinpointsmsvoicev2OptOutList`, `name`:
+  `AwsPinpointsmsvoicev2PhoneNumber.optOutListName`,
+  `AwsPinpointsmsvoicev2Pool.optOutListName`.
+- `AwsPinpointsmsvoicev2PhoneNumber`, `arn`:
+  `AwsPinpointsmsvoicev2Pool.originationIdentities`.
+- `AwsPinpointsmsvoicev2ProtectConfiguration`, `id`:
+  `AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration.protectConfigurationId`,
+  `AwsPinpointsmsvoicev2ProtectConfigurationAssociation.protectConfigurationId`.
+
+#### `terradart_aws/pipes.dart`
+
+- `AwsBatchJobDefinition`, `arn`: `PipesPipeBatchJobParameters.jobDefinition`.
+- `AwsCloudwatchLogStream`, `name`:
+  `PipesPipeCloudwatchLogsParameters.logStreamName`.
+- `AwsEcsTaskDefinition`, `arn`:
+  `PipesPipeEcsTaskParameters.taskDefinitionArn`.
+
+#### `terradart_aws/prometheus.dart`
+
+- `AwsEksCluster`, `arn`: `PrometheusScraperEks.clusterArn`.
+- `AwsIamRole`, `arn`: `PrometheusScraperRoleConfiguration.targetRoleArn`.
+- `AwsOpensearchDomain`, `arn`: `PrometheusScraperOpensearch.domainArn`.
+- `AwsPrometheusScraper`, `id`:
+  `AwsPrometheusScraperLoggingConfiguration.scraperId`.
+- `AwsPrometheusWorkspace`, `arn`: `PrometheusScraperAmp.workspaceArn`.
+- `AwsPrometheusWorkspace`, `id`:
+  `AwsPrometheusAlertManagerDefinition.workspaceId`,
+  `AwsPrometheusAnomalyDetector.workspaceId`,
+  `AwsPrometheusQueryLoggingConfiguration.workspaceId`,
+  `AwsPrometheusResourcePolicy.workspaceId`,
+  `AwsPrometheusRuleGroupNamespace.workspaceId`,
+  `AwsPrometheusWorkspaceConfiguration.workspaceId`.
+
+#### `terradart_aws/qldb.dart`
+
+- `AwsKinesisStream`, `arn`: `QldbStreamKinesisConfiguration.streamArn`.
+- `AwsQldbLedger`, `id`: `AwsQldbStream.ledgerName`.
+
+#### `terradart_aws/quicksight.dart`
+
+- `AwsAthenaWorkgroup`, `name`: `QuicksightDataSourceAthena.workGroup`.
+- `AwsGlueCatalogTable`, `name`: `QuicksightDataSetRelationalTable.name`.
+- `AwsQuicksightCustomPermissions`, `custom_permissions_name`:
+  `AwsQuicksightAccountCustomPermission.customPermissionsName`,
+  `AwsQuicksightRoleCustomPermission.customPermissionsName`,
+  `AwsQuicksightUserCustomPermission.customPermissionsName`.
+- `AwsQuicksightDataSet`, `arn`:
+  `QuicksightAnalysisDataSetIdentifiersDeclarations.dataSetArn`,
+  `QuicksightAnalysisDataSetReferences.dataSetArn`,
+  `QuicksightDashboardDataSetIdentifiersDeclarations.dataSetArn`,
+  `QuicksightDashboardDataSetReferences.dataSetArn`,
+  `QuicksightDataSetSource.dataSetArn`.
+- `AwsQuicksightDataSet`, `data_set_id`: `AwsQuicksightIngestion.dataSetId`,
+  `AwsQuicksightRefreshSchedule.dataSetId`.
+- `AwsQuicksightDataSource`, `arn`:
+  `QuicksightDataSetRelationalTable.dataSourceArn`,
+  `QuicksightDataSetS3Source.dataSourceArn`.
+- `AwsQuicksightFolder`, `arn`: `AwsQuicksightFolder.parentFolderArn`.
+- `AwsQuicksightFolder`, `folder_id`: `AwsQuicksightFolderMembership.folderId`.
+- `AwsQuicksightGroup`, `group_name`: `AwsQuicksightGroupMembership.groupName`.
+- `AwsQuicksightNamespace`, `namespace`: `AwsQuicksightGroup.namespace`,
+  `AwsQuicksightGroupMembership.namespace`, `AwsQuicksightUser.namespace`,
+  `DataAwsQuicksightGroup.namespace`, `DataAwsQuicksightUser.namespace`.
+- `AwsQuicksightTemplate`, `arn`: `QuicksightAnalysisSourceTemplate.arn`,
+  `QuicksightDashboardSourceTemplate.arn`,
+  `QuicksightTemplateSourceTemplate.arn`.
+- `AwsQuicksightTemplate`, `template_id`:
+  `AwsQuicksightTemplateAlias.templateId`.
+- `AwsQuicksightUser`, `arn`:
+  `QuicksightDataSetColumnLevelPermissionRules.principals`.
+- `AwsQuicksightUser`, `user_name`:
+  `AwsQuicksightUserCustomPermission.userName`.
+- `AwsQuicksightVpcConnection`, `arn`:
+  `QuicksightDataSourceVpcConnectionProperties.vpcConnectionArn`.
+- `AwsRdsCluster`, `database_name`: `QuicksightDataSourceRds.database`.
+- `AwsRdsClusterInstance`, `identifier`: `QuicksightDataSourceRds.instanceId`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `QuicksightDataSourceCredentials.secretArn`.
+
+#### `terradart_aws/ram.dart`
+
+- `AwsOrganizationsOrganization`, `arn`:
+  `AwsRamResourceShareAssociationsExclusive.principals`.
+- `AwsRamPrincipalAssociation`, `resource_share_arn`:
+  `AwsRamResourceShareAccepter.shareArn`.
+- `AwsRamResourceShare`, `arn`:
+  `AwsRamResourceShareAssociationsExclusive.resourceShareArn`.
+
+#### `terradart_aws/rds.dart`
+
+- `AwsAmiCopy`, `id`: `AwsRdsCustomDbEngineVersion.sourceImageId`.
+- `AwsDbClusterSnapshot`, `db_cluster_snapshot_arn`:
+  `AwsRdsClusterSnapshotCopy.sourceDbClusterSnapshotIdentifier`.
+- `AwsDbClusterSnapshot`, `id`: `AwsRdsCluster.snapshotIdentifier`.
+- `AwsDbParameterGroup`, `name`: `AwsRdsCluster.dbInstanceParameterGroupName`,
+  `AwsRdsClusterInstance.dbParameterGroupName`.
+- `AwsDbSnapshot`, `db_instance_identifier`:
+  `DataAwsRdsSnapshots.dbInstanceIdentifier`.
+- `AwsDbSubnetGroup`, `name`: `AwsRdsClusterInstance.dbSubnetGroupName`.
+- `AwsIamRole`, `arn`: `AwsRdsCluster.iamRoles`,
+  `AwsRdsCluster.monitoringRoleArn`, `AwsRdsClusterInstance.monitoringRoleArn`.
+- `AwsIamRole`, `name`: `AwsRdsCluster.domainIamRoleName`.
+- `AwsRdsCertificate`, `id`: `AwsRdsCluster.caCertificateIdentifier`.
+- `AwsRdsCluster`, `arn`: `AwsRdsGlobalCluster.sourceDbClusterIdentifier`.
+- `AwsRdsCluster`, `cluster_identifier`:
+  `RdsClusterSourceClusterIdentifier.sourceClusterIdentifier`.
+- `AwsRdsCluster`, `cluster_resource_id`:
+  `RdsClusterSourceClusterResourceId.sourceClusterResourceId`.
+- `AwsRdsCluster`, `id`: `AwsRdsClusterEndpoint.clusterIdentifier`,
+  `AwsRdsClusterRoleAssociation.dbClusterIdentifier`,
+  `AwsRdsShardGroup.dbClusterIdentifier`.
+- `AwsRdsClusterParameterGroup`, `name`:
+  `AwsRdsCluster.dbClusterParameterGroupName`.
+
+#### `terradart_aws/redshift.dart`
+
+- `AwsIamRole`, `arn`: `AwsRedshiftCluster.iamRoles`,
+  `AwsRedshiftClusterIamRoles.iamRoleArns`,
+  `AwsRedshiftScheduledAction.iamRole`.
+- `AwsRedshiftCluster`, `cluster_identifier`:
+  `AwsRedshiftClusterIamRoles.clusterIdentifier`,
+  `AwsRedshiftClusterSnapshot.clusterIdentifier`,
+  `AwsRedshiftEndpointAccess.clusterIdentifier`,
+  `AwsRedshiftEndpointAuthorization.clusterIdentifier`,
+  `AwsRedshiftNamespaceRegistration.provisionedClusterIdentifier`,
+  `DataAwsRedshiftClusterCredentials.clusterIdentifier`.
+- `AwsRedshiftCluster`, `id`: `AwsRedshiftPartner.clusterIdentifier`,
+  `AwsRedshiftSnapshotCopy.clusterIdentifier`,
+  `AwsRedshiftSnapshotScheduleAssociation.clusterIdentifier`,
+  `AwsRedshiftUsageLimit.clusterIdentifier`.
+- `AwsRedshiftClusterSnapshot`, `arn`:
+  `RedshiftClusterSnapshotArn.snapshotArn`.
+- `AwsRedshiftClusterSnapshot`, `id`:
+  `RedshiftClusterSnapshotIdentifier.snapshotIdentifier`.
+- `AwsRedshiftSnapshotSchedule`, `id`:
+  `AwsRedshiftSnapshotScheduleAssociation.scheduleIdentifier`.
+- `AwsRedshiftSubnetGroup`, `id`: `AwsRedshiftEndpointAccess.subnetGroupName`.
+- `AwsRedshiftserverlessWorkgroup`, `workgroup_name`:
+  `AwsRedshiftNamespaceRegistration.serverlessWorkgroupIdentifier`.
+- `AwsSsoadminTrustedTokenIssuer`, `arn`:
+  `RedshiftIdcApplicationAuthorizedTokenIssuer.trustedTokenIssuerArn`.
+- `AwsVpc`, `id`: `AwsRedshiftEndpointAuthorization.vpcIds`.
+
+#### `terradart_aws/redshiftdata.dart`
+
+- `AwsRedshiftCluster`, `cluster_identifier`:
+  `AwsRedshiftdataStatement.clusterIdentifier`.
+- `AwsRedshiftserverlessWorkgroup`, `workgroup_name`:
+  `AwsRedshiftdataStatement.workgroupName`.
+
+#### `terradart_aws/redshiftserverless.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `AwsRedshiftserverlessCustomDomainAssociation.customDomainCertificateArn`.
+- `AwsIamRole`, `arn`: `AwsRedshiftserverlessNamespace.defaultIamRoleArn`,
+  `AwsRedshiftserverlessNamespace.iamRoles`.
+- `AwsRedshiftserverlessNamespace`, `namespace_name`:
+  `AwsRedshiftserverlessSnapshot.namespaceName`,
+  `AwsRedshiftserverlessWorkgroup.namespaceName`.
+- `AwsRedshiftserverlessWorkgroup`, `workgroup_name`:
+  `AwsRedshiftserverlessCustomDomainAssociation.workgroupName`,
+  `AwsRedshiftserverlessEndpointAccess.workgroupName`,
+  `DataAwsRedshiftserverlessCredentials.workgroupName`.
+
+#### `terradart_aws/rekognition.dart`
+
+- `AwsKinesisStream`, `arn`: `RekognitionStreamProcessorKinesisDataStream.arn`.
+- `AwsKinesisVideoStream`, `arn`:
+  `RekognitionStreamProcessorKinesisVideoStream.arn`.
+- `AwsRekognitionCollection`, `id`:
+  `RekognitionStreamProcessorFaceSearch.collectionId`.
+
+#### `terradart_aws/resiliencehubv2.dart`
+
+- `AwsResiliencehubv2Policy`, `arn`: `AwsResiliencehubv2Service.policyArn`,
+  `AwsResiliencehubv2UserJourney.policyArn`.
+- `AwsResiliencehubv2Service`, `arn`: `AwsResiliencehubv2Assertion.serviceArn`,
+  `AwsResiliencehubv2InputSource.serviceArn`,
+  `AwsResiliencehubv2ServiceFunction.serviceArn`.
+- `AwsResiliencehubv2System`, `arn`: `AwsResiliencehubv2UserJourney.systemArn`,
+  `Resiliencehubv2ServiceAssociatedSystem.systemArn`.
+
+#### `terradart_aws/resourcegroups.dart`
+
+- `AwsResourcegroupsGroup`, `arn`: `AwsResourcegroupsResource.groupArn`.
+
+#### `terradart_aws/rolesanywhere.dart`
+
+- `AwsAcmpcaCertificateAuthority`, `arn`:
+  `RolesanywhereTrustAnchorSourceData.acmPcaArn`.
+- `AwsIamRole`, `arn`: `AwsRolesanywhereProfile.roleArns`.
+
+#### `terradart_aws/route53.dart`
+
+- `AwsCloudwatchMetricAlarm`, `alarm_name`:
+  `AwsRoute53HealthCheck.cloudwatchAlarmName`.
+- `AwsElb`, `zone_id`: `Route53RecordsExclusiveAliasTarget.hostedZoneId`.
+- `AwsKmsKey`, `arn`: `AwsRoute53KeySigningKey.keyManagementServiceArn`.
+- `AwsRoute53CidrCollection`, `id`: `AwsRoute53CidrLocation.cidrCollectionId`,
+  `Route53RecordCidrRoutingPolicy.collectionId`.
+- `AwsRoute53DelegationSet`, `id`:
+  `Route53ZoneVisibilityDelegationSetId.delegationSetId`.
+- `AwsRoute53HealthCheck`, `id`: `AwsRoute53Record.healthCheckId`,
+  `Route53RecordsExclusiveResourceRecordSet.healthCheckId`.
+- `AwsRoute53ResolverEndpoint`, `id`:
+  `AwsRoute53ResolverRule.resolverEndpointId`,
+  `DataAwsRoute53ResolverRule.resolverEndpointId`,
+  `DataAwsRoute53ResolverRules.resolverEndpointId`.
+- `AwsRoute53ResolverFirewallDomainList`, `id`:
+  `AwsRoute53ResolverFirewallRule.firewallDomainListId`.
+- `AwsRoute53ResolverFirewallRuleGroup`, `id`:
+  `AwsRoute53ResolverFirewallRule.firewallRuleGroupId`,
+  `AwsRoute53ResolverFirewallRuleGroupAssociation.firewallRuleGroupId`,
+  `DataAwsRoute53ResolverFirewallRules.firewallRuleGroupId`.
+- `AwsRoute53ResolverQueryLogConfig`, `id`:
+  `AwsRoute53ResolverQueryLogConfigAssociation.resolverQueryLogConfigId`.
+- `AwsRoute53ResolverRule`, `id`:
+  `AwsRoute53ResolverRuleAssociation.resolverRuleId`.
+- `AwsRoute53TrafficPolicy`, `id`:
+  `AwsRoute53TrafficPolicyInstance.trafficPolicyId`.
+- `AwsRoute53Zone`, `id`: `AwsRoute53HostedZoneDnssec.hostedZoneId`,
+  `AwsRoute53KeySigningKey.hostedZoneId`.
+- `AwsRoute53Zone`, `zone_id`: `AwsRoute53TrafficPolicyInstance.hostedZoneId`.
+- `AwsRoute53recoverycontrolconfigRoutingControl`, `arn`:
+  `AwsRoute53HealthCheck.routingControlArn`.
+
+#### `terradart_aws/route53domains.dart`
+
+- `AwsRoute53KeySigningKey`, `public_key`:
+  `Route53domainsDelegationSignerRecordSigningAttributes.publicKey`.
+
+#### `terradart_aws/route53profiles.dart`
+
+- `AwsRoute53profilesProfile`, `id`: `AwsRoute53profilesAssociation.profileId`,
+  `AwsRoute53profilesResourceAssociation.profileId`.
+
+#### `terradart_aws/route53recoverycontrolconfig.dart`
+
+- `AwsRoute53recoverycontrolconfigCluster`, `arn`:
+  `AwsRoute53recoverycontrolconfigControlPanel.clusterArn`,
+  `AwsRoute53recoverycontrolconfigRoutingControl.clusterArn`.
+- `AwsRoute53recoverycontrolconfigControlPanel`, `arn`:
+  `AwsRoute53recoverycontrolconfigRoutingControl.controlPanelArn`,
+  `AwsRoute53recoverycontrolconfigSafetyRule.controlPanelArn`.
+- `AwsRoute53recoverycontrolconfigRoutingControl`, `arn`:
+  `AwsRoute53recoverycontrolconfigSafetyRule.targetControls`,
+  `Route53recoverycontrolconfigSafetyRuleAssertedControls.assertedControls`,
+  `Route53recoverycontrolconfigSafetyRuleGatingControls.gatingControls`.
+
+#### `terradart_aws/route53recoveryreadiness.dart`
+
+- `AwsLb`, `arn`: `Route53recoveryreadinessResourceSetNlbResource.arn`.
+- `AwsRoute53recoveryreadinessCell`, `arn`:
+  `AwsRoute53recoveryreadinessRecoveryGroup.cells`.
+- `AwsRoute53recoveryreadinessResourceSet`, `resource_set_name`:
+  `AwsRoute53recoveryreadinessReadinessCheck.resourceSetName`.
+
+#### `terradart_aws/rum.dart`
+
+- `AwsRumAppMonitor`, `name`: `AwsRumMetricsDestination.appMonitorName`.
+
+#### `terradart_aws/s3.dart`
+
+- `AwsKmsKey`, `arn`: `S3BucketDestination.replicaKmsKeyId`,
+  `S3BucketReplicationConfigurationEncryptionConfiguration.replicaKmsKeyId`.
+- `AwsS3AccessPoint`, `arn`: `S3BucketMetricFilter.accessPoint`.
+- `AwsSqsQueue`, `arn`: `S3BucketNotificationQueue.queueArn`.
+
+#### `terradart_aws/s3control.dart`
+
+- `AwsS3AccessPoint`, `arn`: `AwsS3controlAccessPointPolicy.accessPointArn`,
+  `S3controlObjectLambdaAccessPointConfiguration.supportingAccessPoint`.
+- `AwsS3AccessPoint`, `name`:
+  `AwsS3controlDirectoryBucketAccessPointScope.name`.
+- `AwsS3Bucket`, `arn`: `S3controlStorageLensConfigurationExclude.buckets`,
+  `S3controlStorageLensConfigurationInclude.buckets`,
+  `S3controlStorageLensConfigurationS3BucketDestination.arn`.
+- `AwsS3controlAccessGrantsLocation`, `access_grants_location_id`:
+  `AwsS3controlAccessGrant.accessGrantsLocationId`.
+- `AwsS3controlBucket`, `arn`:
+  `AwsS3controlBucketLifecycleConfiguration.bucket`,
+  `AwsS3controlBucketPolicy.bucket`.
+- `AwsS3controlMultiRegionAccessPoint`, `arn`:
+  `AwsS3controlMultiRegionAccessPointRoutes.mrap`.
+- `AwsS3controlObjectLambdaAccessPoint`, `name`:
+  `AwsS3controlObjectLambdaAccessPointPolicy.name`.
+
+#### `terradart_aws/s3files.dart`
+
+- `AwsS3filesFileSystem`, `id`: `AwsS3filesAccessPoint.fileSystemId`,
+  `AwsS3filesFileSystemPolicy.fileSystemId`,
+  `AwsS3filesMountTarget.fileSystemId`,
+  `AwsS3filesSynchronizationConfiguration.fileSystemId`.
+
+#### `terradart_aws/s3tables.dart`
+
+- `AwsS3tablesNamespace`, `namespace`: `AwsS3tablesTable.namespace`.
+- `AwsS3tablesTable`, `arn`: `AwsS3tablesTableReplication.tableArn`.
+- `AwsS3tablesTableBucket`, `arn`: `AwsS3tablesNamespace.tableBucketArn`,
+  `AwsS3tablesTable.tableBucketArn`,
+  `AwsS3tablesTableBucketPolicy.tableBucketArn`,
+  `AwsS3tablesTableBucketReplication.tableBucketArn`,
+  `AwsS3tablesTablePolicy.tableBucketArn`,
+  `S3tablesTableBucketReplicationDestination.destinationTableBucketArn`,
+  `S3tablesTableReplicationDestination.destinationTableBucketArn`.
+
+#### `terradart_aws/s3vectors.dart`
+
+- `AwsS3vectorsVectorBucket`, `vector_bucket_name`:
+  `AwsS3vectorsIndex.vectorBucketName`.
+
+#### `terradart_aws/sagemaker.dart`
+
+- `AwsCloudwatchMetricAlarm`, `alarm_name`:
+  `SagemakerEndpointAlarms.alarmName`,
+  `SagemakerInferenceComponentAlarms.alarmName`.
+- `AwsCognitoUserPool`, `id`: `SagemakerWorkforceCognitoConfig.userPool`,
+  `SagemakerWorkteamCognitoMemberDefinition.userPool`.
+- `AwsCognitoUserPoolClient`, `id`: `SagemakerWorkforceCognitoConfig.clientId`,
+  `SagemakerWorkteamCognitoMemberDefinition.clientId`.
+- `AwsEfsFileSystem`, `id`: `SagemakerDomainEfsFileSystemConfig.fileSystemId`,
+  `SagemakerSpaceEfsFileSystem.fileSystemId`.
+- `AwsGlueCatalogDatabase`, `name`:
+  `SagemakerFeatureGroupDataCatalogConfig.database`.
+- `AwsGlueCatalogTable`, `name`:
+  `SagemakerFeatureGroupDataCatalogConfig.tableName`.
+- `AwsIamRole`, `arn`:
+  `SagemakerAlgorithmValidationSpecification.validationRole`,
+  `SagemakerDomainDefaultSpaceSettings.executionRole`,
+  `SagemakerDomainDefaultUserSettings.executionRole`,
+  `SagemakerDomainEmrSettings.assumableRoleArns`,
+  `SagemakerDomainEmrSettings.executionRoleArns`,
+  `SagemakerDomainGenerativeAiSettings.amazonBedrockRoleArn`,
+  `SagemakerDomainRStudioServerProDomainSettings.domainExecutionRoleArn`,
+  `SagemakerUserProfileUserSettings.executionRole`.
+- `AwsKmsKey`, `arn`:
+  `SagemakerDataQualityJobDefinitionClusterConfig.volumeKmsKeyId`,
+  `SagemakerTrainingJobResourceConfig.volumeKmsKeyId`.
+- `AwsKmsKey`, `key_id`: `SagemakerDomainSharingSettings.s3KmsKeyId`.
+- `AwsSagemakerAlgorithm`, `arn`:
+  `SagemakerHyperParameterTuningJobAlgorithmName.algorithmName`.
+- `AwsSagemakerAppImageConfig`, `app_image_config_name`:
+  `SagemakerDomainCustomImage.appImageConfigName`.
+- `AwsSagemakerCodeRepository`, `code_repository_name`:
+  `AwsSagemakerNotebookInstance.defaultCodeRepository`.
+- `AwsSagemakerDataQualityJobDefinition`, `name`:
+  `SagemakerMonitoringScheduleConfig.monitoringJobDefinitionName`.
+- `AwsSagemakerDeviceFleet`, `device_fleet_name`:
+  `AwsSagemakerDevice.deviceFleetName`.
+- `AwsSagemakerDomain`, `id`: `AwsSagemakerApp.domainId`,
+  `AwsSagemakerSpace.domainId`, `AwsSagemakerUserProfile.domainId`.
+- `AwsSagemakerEndpoint`, `name`:
+  `AwsSagemakerInferenceComponent.endpointName`,
+  `SagemakerDataQualityJobDefinitionEndpointInput.endpointName`,
+  `SagemakerMonitoringScheduleEndpointInput.endpointName`.
+- `AwsSagemakerEndpointConfiguration`, `name`:
+  `AwsSagemakerEndpoint.endpointConfigName`.
+- `AwsSagemakerHub`, `hub_name`: `AwsSagemakerHubContentReference.hubName`,
+  `DataAwsSagemakerHubContent.hubName`.
+- `AwsSagemakerHubContentReference`, `hub_content_name`:
+  `DataAwsSagemakerHubContent.hubContentName`.
+- `AwsSagemakerHubContentReference`, `versioned_hub_content_arn`:
+  `SagemakerModelHubAccessConfig.hubContentArn`.
+- `AwsSagemakerHumanTaskUi`, `arn`:
+  `SagemakerFlowDefinitionHumanLoopConfig.humanTaskUiArn`.
+- `AwsSagemakerHyperParameterTuningJob`, `name`:
+  `SagemakerHyperParameterTuningJobParentHyperParameterTuningJobs.name`.
+- `AwsSagemakerImage`, `arn`:
+  `SagemakerDomainDefaultResourceSpec.sagemakerImageArn`,
+  `SagemakerUserProfileDefaultResourceSpec.sagemakerImageArn`.
+- `AwsSagemakerImage`, `image_name`: `SagemakerDomainCustomImage.imageName`.
+- `AwsSagemakerImageVersion`, `arn`:
+  `SagemakerDomainDefaultResourceSpec.sagemakerImageVersionArn`,
+  `SagemakerSpaceDefaultResourceSpec.sagemakerImageVersionArn`,
+  `SagemakerUserProfileDefaultResourceSpec.sagemakerImageVersionArn`.
+- `AwsSagemakerInferenceComponent`, `name`:
+  `SagemakerInferenceComponentSpecification.baseInferenceComponentName`.
+- `AwsSagemakerMlflowTrackingServer`, `arn`:
+  `SagemakerTrainingJobMlflowConfig.mlflowResourceArn`.
+- `AwsSagemakerModel`, `name`:
+  `SagemakerEndpointConfigurationProductionVariants.modelName`,
+  `SagemakerEndpointConfigurationShadowProductionVariants.modelName`,
+  `SagemakerInferenceComponentSpecification.modelName`,
+  `SagemakerInferenceComponentSpecifications.modelName`.
+- `AwsSagemakerModelCard`, `model_card_name`:
+  `AwsSagemakerModelCardExportJob.modelCardName`.
+- `AwsSagemakerModelPackageGroup`, `arn`:
+  `SagemakerTrainingJobModelPackageConfig.modelPackageGroupArn`.
+- `AwsSagemakerModelPackageGroup`, `model_package_group_name`:
+  `AwsSagemakerModelPackageGroupPolicy.modelPackageGroupName`.
+- `AwsSagemakerNotebookInstanceLifecycleConfiguration`, `name`:
+  `AwsSagemakerNotebookInstance.lifecycleConfigName`.
+- `AwsSagemakerSpace`, `space_name`: `SagemakerAppOwnerSpaceName.spaceName`.
+- `AwsSagemakerStudioLifecycleConfig`, `arn`:
+  `SagemakerAppResourceSpec.lifecycleConfigArn`,
+  `SagemakerDomainDefaultResourceSpec.lifecycleConfigArn`,
+  `SagemakerDomainJupyterLabAppSettings.builtInLifecycleConfigArn`,
+  `SagemakerDomainJupyterLabAppSettings.lifecycleConfigArns`,
+  `SagemakerDomainKernelGatewayAppSettings.lifecycleConfigArns`,
+  `SagemakerSpaceDefaultResourceSpec.lifecycleConfigArn`,
+  `SagemakerSpaceKernelGatewayAppSettings.lifecycleConfigArns`,
+  `SagemakerUserProfileDefaultResourceSpec.lifecycleConfigArn`,
+  `SagemakerUserProfileJupyterServerAppSettings.lifecycleConfigArns`,
+  `SagemakerUserProfileKernelGatewayAppSettings.lifecycleConfigArns`.
+- `AwsSagemakerUserProfile`, `user_profile_name`:
+  `SagemakerAppOwnerUserProfileName.userProfileName`,
+  `SagemakerSpaceOwnershipSettings.ownerUserProfileName`.
+- `AwsSagemakerWorkforce`, `id`: `AwsSagemakerWorkteam.workforceName`.
+- `AwsSagemakerWorkteam`, `arn`:
+  `SagemakerFlowDefinitionHumanLoopConfig.workteamArn`,
+  `SagemakerLabelingJobHumanTaskConfig.workteamArn`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `SagemakerCodeRepositoryGitConfig.secretArn`,
+  `SagemakerDomainIdentityProviderOauthSettings.secretArn`.
+- `AwsServicecatalogProduct`, `id`:
+  `SagemakerProjectServiceCatalogProvisioningDetails.productId`.
+- `AwsSnsTopic`, `arn`:
+  `SagemakerEndpointConfigurationNotificationConfig.errorTopic`,
+  `SagemakerEndpointConfigurationNotificationConfig.successTopic`,
+  `SagemakerWorkteamNotificationConfiguration.notificationTopicArn`.
+
+#### `terradart_aws/scheduler.dart`
+
+- `AwsEcsTaskDefinition`, `arn`:
+  `SchedulerScheduleEcsParameters.taskDefinitionArn`.
+- `AwsSchedulerScheduleGroup`, `name`: `AwsSchedulerSchedule.groupName`.
+
+#### `terradart_aws/schemas.dart`
+
+- `AwsSchemasRegistry`, `name`: `AwsSchemasSchema.registryName`.
+
+#### `terradart_aws/secretsmanager.dart`
+
+- `AwsIamRole`, `arn`:
+  `AwsSecretsmanagerSecretRotation.externalSecretRotationRoleArn`.
+- `AwsLambdaFunction`, `arn`:
+  `AwsSecretsmanagerSecretRotation.rotationLambdaArn`.
+- `AwsSecretsmanagerSecret`, `arn`: `AwsSecretsmanagerSecretPolicy.secretArn`.
+- `AwsSecretsmanagerSecret`, `id`: `AwsSecretsmanagerSecretVersion.secretId`,
+  `AwsSecretsmanagerTag.secretId`,
+  `DataAwsSecretsmanagerSecretVersion.secretId`,
+  `DataAwsSecretsmanagerSecretVersions.secretId`.
+
+#### `terradart_aws/securityhub.dart`
+
+- `AwsConfigConnector`, `arn`:
+  `SecurityhubConnectorV2Azure.awsConfigConnectorArn`.
+- `AwsSecurityhubConfigurationPolicy`, `id`:
+  `AwsSecurityhubConfigurationPolicyAssociation.policyId`.
+- `AwsSecurityhubStandardsSubscription`, `standards_arn`:
+  `AwsSecurityhubStandardsControlAssociation.standardsArn`.
+
+#### `terradart_aws/securitylake.dart`
+
+- `AwsIamRole`, `arn`: `AwsSecuritylakeDataLake.metaStoreManagerRoleArn`,
+  `SecuritylakeSubscriberNotificationHttpsNotificationConfiguration.targetRoleArn`.
+- `AwsSecuritylakeCustomLogSource`, `source_name`:
+  `SecuritylakeSubscriberCustomLogSourceResource.sourceName`.
+- `AwsSecuritylakeSubscriber`, `id`:
+  `AwsSecuritylakeSubscriberNotification.subscriberId`.
+
+#### `terradart_aws/service_discovery.dart`
+
+- `AwsServiceDiscoveryService`, `id`: `AwsServiceDiscoveryInstance.serviceId`.
+- `AwsVpc`, `id`: `AwsServiceDiscoveryPrivateDnsNamespace.vpc`.
+
+#### `terradart_aws/servicecatalog.dart`
+
+- `AwsCloudformationStack`, `id`:
+  `ServicecatalogProductTemplatePhysicalId.templatePhysicalId`,
+  `ServicecatalogProvisioningArtifactTemplatePhysicalId.templatePhysicalId`.
+- `AwsIamRole`, `arn`: `ServicecatalogServiceActionDefinition.assumeRole`.
+- `AwsServicecatalogConstraint`, `portfolio_id`:
+  `DataAwsServicecatalogPortfolioConstraints.portfolioId`.
+- `AwsServicecatalogPortfolio`, `id`:
+  `AwsServicecatalogPortfolioShare.portfolioId`.
+- `AwsServicecatalogProduct`, `id`: `AwsServicecatalogConstraint.productId`,
+  `AwsServicecatalogProductPortfolioAssociation.productId`,
+  `AwsServicecatalogProvisioningArtifact.productId`,
+  `DataAwsServicecatalogLaunchPaths.productId`,
+  `DataAwsServicecatalogProvisioningArtifacts.productId`,
+  `ServicecatalogProvisionedProductIdentifierProductId.productId`.
+- `AwsServicecatalogProduct`, `name`:
+  `ServicecatalogProvisionedProductIdentifierProductName.productName`.
+- `AwsServicecatalogTagOption`, `id`:
+  `AwsServicecatalogTagOptionResourceAssociation.tagOptionId`.
+
+#### `terradart_aws/servicecatalogappregistry.dart`
+
+- `AwsServicecatalogappregistryApplication`, `id`:
+  `AwsServicecatalogappregistryAttributeGroupAssociation.applicationId`.
+- `AwsServicecatalogappregistryAttributeGroup`, `id`:
+  `AwsServicecatalogappregistryAttributeGroupAssociation.attributeGroupId`.
+
+#### `terradart_aws/servicequotas.dart`
+
+- `AwsNotificationsNotificationConfiguration`, `arn`:
+  `AwsServicequotasAutoManagement.notificationArn`.
+
+#### `terradart_aws/ses.dart`
+
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `SesEventDestinationKinesisDestination.streamArn`.
+- `AwsSesConfigurationSet`, `name`:
+  `AwsSesEventDestination.configurationSetName`.
+- `AwsSesReceiptRuleSet`, `rule_set_name`:
+  `AwsSesActiveReceiptRuleSet.ruleSetName`, `AwsSesReceiptRule.ruleSetName`.
+
+#### `terradart_aws/sesv2.dart`
+
+- `AwsCloudwatchEventBus`, `arn`:
+  `Sesv2ConfigurationSetEventDestinationEventBridgeDestination.eventBusArn`.
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `Sesv2ConfigurationSetEventDestinationKinesisFirehoseDestination.deliveryStreamArn`.
+- `AwsPinpointApp`, `arn`:
+  `Sesv2ConfigurationSetEventDestinationPinpointDestination.applicationArn`.
+- `AwsSesv2ConfigurationSet`, `configuration_set_name`:
+  `AwsSesv2ConfigurationSetEventDestination.configurationSetName`,
+  `AwsSesv2EmailIdentity.configurationSetName`.
+- `AwsSesv2DedicatedIpPool`, `pool_name`:
+  `AwsSesv2DedicatedIpAssignment.destinationPoolName`.
+- `AwsSesv2EmailIdentity`, `email_identity`:
+  `AwsSesv2EmailIdentityFeedbackAttributes.emailIdentity`,
+  `AwsSesv2EmailIdentityMailFromAttributes.emailIdentity`,
+  `AwsSesv2EmailIdentityPolicy.emailIdentity`,
+  `DataAwsSesv2EmailIdentityMailFromAttributes.emailIdentity`.
+- `AwsSesv2Tenant`, `tenant_name`:
+  `AwsSesv2TenantResourceAssociation.tenantName`.
+
+#### `terradart_aws/sfn.dart`
+
+- `AwsSfnStateMachine`, `arn`: `DataAwsSfnAlias.statemachineArn`,
+  `DataAwsSfnStateMachineVersions.statemachineArn`.
+
+#### `terradart_aws/shield.dart`
+
+- `AwsRoute53HealthCheck`, `arn`:
+  `AwsShieldProtectionHealthCheckAssociation.healthCheckArn`.
+- `AwsShieldDrtAccessRoleArnAssociation`, `id`:
+  `AwsShieldDrtAccessLogBucketAssociation.roleArnAssociationId`.
+- `AwsShieldProtection`, `id`:
+  `AwsShieldProtectionHealthCheckAssociation.shieldProtectionId`.
+
+#### `terradart_aws/signer.dart`
+
+- `AwsAcmCertificate`, `arn`:
+  `SignerSigningProfileSigningMaterial.certificateArn`.
+- `AwsS3Object`, `key`: `SignerSigningJobSourceS3.key`.
+- `AwsS3Object`, `version_id`: `SignerSigningJobSourceS3.version`.
+- `AwsSignerSigningProfile`, `name`: `AwsSignerSigningJob.profileName`,
+  `AwsSignerSigningProfilePermission.profileName`.
+
+#### `terradart_aws/sns.dart`
+
+- `AwsIamRole`, `arn`: `AwsSnsPlatformApplication.failureFeedbackRoleArn`,
+  `AwsSnsPlatformApplication.successFeedbackRoleArn`,
+  `AwsSnsSmsPreferences.deliveryStatusIamRoleArn`,
+  `AwsSnsTopic.applicationFailureFeedbackRoleArn`,
+  `AwsSnsTopic.applicationSuccessFeedbackRoleArn`,
+  `AwsSnsTopic.firehoseFailureFeedbackRoleArn`,
+  `AwsSnsTopic.firehoseSuccessFeedbackRoleArn`,
+  `AwsSnsTopic.httpFailureFeedbackRoleArn`,
+  `AwsSnsTopic.httpSuccessFeedbackRoleArn`,
+  `AwsSnsTopic.lambdaFailureFeedbackRoleArn`,
+  `AwsSnsTopic.lambdaSuccessFeedbackRoleArn`,
+  `AwsSnsTopic.sqsFailureFeedbackRoleArn`,
+  `AwsSnsTopic.sqsSuccessFeedbackRoleArn`,
+  `AwsSnsTopicSubscription.subscriptionRoleArn`.
+- `AwsSnsTopic`, `arn`:
+  `AwsSnsPlatformApplication.eventDeliveryFailureTopicArn`,
+  `AwsSnsPlatformApplication.eventEndpointCreatedTopicArn`,
+  `AwsSnsPlatformApplication.eventEndpointDeletedTopicArn`,
+  `AwsSnsPlatformApplication.eventEndpointUpdatedTopicArn`,
+  `AwsSnsTopicDataProtectionPolicy.arn`, `AwsSnsTopicPolicy.arn`.
+
+#### `terradart_aws/sqs.dart`
+
+- `AwsSqsQueue`, `id`: `AwsSqsQueuePolicy.queueUrl`,
+  `AwsSqsQueueRedriveAllowPolicy.queueUrl`,
+  `AwsSqsQueueRedrivePolicy.queueUrl`.
+- `AwsSqsQueue`, `name`: `DataAwsSqsQueues.queueNamePrefix`.
+
+#### `terradart_aws/ssm.dart`
+
+- `AwsS3Bucket`, `id`:
+  `SsmMaintenanceWindowTaskRunCommandParameters.outputS3Bucket`.
+- `AwsSnsTopic`, `arn`:
+  `SsmMaintenanceWindowTaskNotificationConfig.notificationArn`.
+- `AwsSsmDocument`, `name`: `AwsSsmAssociation.name`.
+- `AwsSsmMaintenanceWindow`, `id`: `AwsSsmMaintenanceWindowTarget.windowId`,
+  `AwsSsmMaintenanceWindowTask.windowId`.
+- `AwsSsmPatchBaseline`, `id`: `AwsSsmPatchGroup.baselineId`.
+
+#### `terradart_aws/ssmcontacts.dart`
+
+- `AwsSsmcontactsContact`, `arn`: `AwsSsmcontactsContactChannel.contactId`,
+  `AwsSsmcontactsPlan.contactId`, `AwsSsmcontactsRotation.contactIds`,
+  `DataAwsSsmcontactsPlan.contactId`,
+  `SsmcontactsPlanContactTargetInfo.contactId`.
+- `AwsSsmcontactsContactChannel`, `arn`:
+  `SsmcontactsPlanChannelTargetInfo.contactChannelId`.
+
+#### `terradart_aws/ssmincidents.dart`
+
+- `AwsSsmDocument`, `name`:
+  `SsmincidentsResponsePlanSsmAutomation.documentName`.
+
+#### `terradart_aws/ssoadmin.dart`
+
+- `AwsIamPolicy`, `name`:
+  `SsoadminCustomerManagedPolicyAttachmentCustomerManagedPolicyReference.name`,
+  `SsoadminCustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference.name`,
+  `SsoadminPermissionsBoundaryAttachmentCustomerManagedPolicyReference.name`.
+- `AwsSsoadminPermissionSet`, `arn`:
+  `AwsSsoadminAccountAssignment.permissionSetArn`,
+  `AwsSsoadminCustomerManagedPolicyAttachment.permissionSetArn`,
+  `AwsSsoadminCustomerManagedPolicyAttachmentsExclusive.permissionSetArn`,
+  `AwsSsoadminManagedPolicyAttachment.permissionSetArn`,
+  `AwsSsoadminManagedPolicyAttachmentsExclusive.permissionSetArn`,
+  `AwsSsoadminPermissionSetInlinePolicy.permissionSetArn`,
+  `AwsSsoadminPermissionsBoundaryAttachment.permissionSetArn`.
+
+#### `terradart_aws/storagegateway.dart`
+
+- `AwsCloudwatchLogGroup`, `arn`:
+  `AwsStoragegatewaySmbFileShare.auditDestinationArn`.
+- `AwsDirectoryServiceDirectory`, `name`:
+  `StoragegatewayGatewaySmbActiveDirectorySettings.domainName`.
+- `AwsEbsSnapshot`, `id`: `AwsStoragegatewayCachedIscsiVolume.snapshotId`,
+  `AwsStoragegatewayStoredIscsiVolume.snapshotId`.
+- `AwsFsxWindowsFileSystem`, `arn`:
+  `AwsStoragegatewayFileSystemAssociation.locationArn`.
+- `AwsStoragegatewayCachedIscsiVolume`, `arn`:
+  `AwsStoragegatewayCachedIscsiVolume.sourceVolumeArn`.
+- `AwsStoragegatewayGateway`, `arn`: `AwsStoragegatewayCache.gatewayArn`,
+  `AwsStoragegatewayCachedIscsiVolume.gatewayArn`,
+  `AwsStoragegatewayFileSystemAssociation.gatewayArn`,
+  `AwsStoragegatewayNfsFileShare.gatewayArn`,
+  `AwsStoragegatewaySmbFileShare.gatewayArn`,
+  `AwsStoragegatewayStoredIscsiVolume.gatewayArn`,
+  `AwsStoragegatewayUploadBuffer.gatewayArn`,
+  `AwsStoragegatewayWorkingStorage.gatewayArn`,
+  `DataAwsStoragegatewayLocalDisk.gatewayArn`.
+
+#### `terradart_aws/synthetics.dart`
+
+- `AwsS3Object`, `key`: `AwsSyntheticsCanary.s3Key`.
+- `AwsS3Object`, `version_id`: `AwsSyntheticsCanary.s3Version`.
+- `AwsSyntheticsCanary`, `arn`: `AwsSyntheticsGroupAssociation.canaryArn`.
+- `AwsSyntheticsGroup`, `name`: `AwsSyntheticsGroupAssociation.groupName`.
+
+#### `terradart_aws/timestreaminfluxdb.dart`
+
+- `AwsSubnet`, `id`: `AwsTimestreaminfluxdbDbCluster.vpcSubnetIds`,
+  `AwsTimestreaminfluxdbDbInstance.vpcSubnetIds`.
+- `AwsTimestreaminfluxdbDbBackup`, `id`:
+  `TimestreaminfluxdbDbClusterRestore.sourceDbBackupId`,
+  `TimestreaminfluxdbDbInstanceRestore.sourceDbBackupId`.
+- `AwsTimestreaminfluxdbDbInstance`, `id`:
+  `DataAwsTimestreaminfluxdbDbBackups.dbResourceId`.
+
+#### `terradart_aws/transcribe.dart`
+
+- `AwsIamRole`, `arn`:
+  `TranscribeLanguageModelInputDataConfig.dataAccessRoleArn`.
+
+#### `terradart_aws/transfer.dart`
+
+- `AwsAcmCertificate`, `arn`: `AwsTransferServer.certificate`.
+- `AwsDirectoryServiceDirectory`, `id`: `AwsTransferServer.directoryId`.
+- `AwsEfsFileSystem`, `id`: `TransferWorkflowEfsFileLocation.fileSystemId`.
+- `AwsIamRole`, `arn`: `AwsTransferAgreement.accessRole`,
+  `AwsTransferConnector.accessRole`, `AwsTransferServer.invocationRole`,
+  `AwsTransferServer.loggingRole`,
+  `TransferServerOnPartialUpload.executionRole`,
+  `TransferServerOnUpload.executionRole`.
+- `AwsLambdaFunction`, `arn`: `AwsTransferServer.function`,
+  `TransferWorkflowCustomStepDetails.target`.
+- `AwsSecretsmanagerSecret`, `id`: `TransferConnectorSftpConfig.userSecretId`.
+- `AwsTransferCertificate`, `certificate_id`:
+  `AwsTransferProfile.certificateIds`.
+- `AwsTransferProfile`, `profile_id`: `AwsTransferAgreement.localProfileId`,
+  `AwsTransferAgreement.partnerProfileId`,
+  `TransferConnectorAs2Config.localProfileId`,
+  `TransferConnectorAs2Config.partnerProfileId`.
+- `AwsTransferServer`, `id`: `AwsTransferAccess.serverId`,
+  `AwsTransferAgreement.serverId`, `AwsTransferHostKey.serverId`,
+  `AwsTransferSshKey.serverId`, `AwsTransferUser.serverId`.
+- `AwsTransferUser`, `user_name`: `AwsTransferSshKey.userName`.
+- `AwsTransferWebApp`, `web_app_id`: `AwsTransferWebAppCustomization.webAppId`.
+- `AwsTransferWorkflow`, `id`: `TransferServerOnPartialUpload.workflowId`,
+  `TransferServerOnUpload.workflowId`.
+- `AwsVpcEndpoint`, `id`: `TransferServerEndpointDetails.vpcEndpointId`.
+- `AwsVpclatticeResourceConfiguration`, `arn`:
+  `TransferConnectorVpcLattice.resourceConfigurationArn`.
+
+#### `terradart_aws/verifiedaccess.dart`
+
+- `AwsAcmCertificate`, `arn`: `AwsVerifiedaccessEndpoint.domainCertificateArn`.
+- `AwsKinesisFirehoseDeliveryStream`, `name`:
+  `VerifiedaccessInstanceLoggingConfigurationKinesisDataFirehose.deliveryStream`.
+- `AwsNetworkInterface`, `id`:
+  `VerifiedaccessEndpointNetworkInterfaceOptions.networkInterfaceId`.
+- `AwsVerifiedaccessGroup`, `id`:
+  `AwsVerifiedaccessEndpoint.verifiedAccessGroupId`.
+- `AwsVerifiedaccessInstance`, `id`:
+  `AwsVerifiedaccessGroup.verifiedaccessInstanceId`,
+  `AwsVerifiedaccessInstanceLoggingConfiguration.verifiedaccessInstanceId`,
+  `AwsVerifiedaccessInstanceTrustProviderAttachment.verifiedaccessInstanceId`.
+- `AwsVerifiedaccessTrustProvider`, `id`:
+  `AwsVerifiedaccessInstanceTrustProviderAttachment.verifiedaccessTrustProviderId`.
+
+#### `terradart_aws/verifiedpermissions.dart`
+
+- `AwsCognitoUserPool`, `arn`:
+  `VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration.userPoolArn`.
+- `AwsCognitoUserPoolClient`, `id`:
+  `VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration.clientIds`.
+- `AwsVerifiedpermissionsPolicyStore`, `id`:
+  `AwsVerifiedpermissionsIdentitySource.policyStoreId`,
+  `AwsVerifiedpermissionsPolicy.policyStoreId`,
+  `AwsVerifiedpermissionsPolicyTemplate.policyStoreId`.
+- `AwsVerifiedpermissionsPolicyTemplate`, `policy_template_id`:
+  `VerifiedpermissionsPolicyTemplateLinked.policyTemplateId`.
+
+#### `terradart_aws/vpclattice.dart`
+
+- `AwsRdsClusterInstance`, `arn`:
+  `VpclatticeResourceConfigurationArnResource.arn`.
+- `AwsVpc`, `id`: `AwsVpclatticeServiceNetworkVpcAssociation.vpcIdentifier`,
+  `VpclatticeTargetGroupConfig.vpcIdentifier`.
+- `AwsVpclatticeDomainVerification`, `id`:
+  `AwsVpclatticeResourceConfiguration.domainVerificationId`.
+- `AwsVpclatticeResourceConfiguration`, `id`:
+  `AwsVpclatticeServiceNetworkResourceAssociation.resourceConfigurationIdentifier`,
+  `VpclatticeResourceConfigurationParentResourceConfigurationGroupId.resourceConfigurationGroupId`.
+- `AwsVpclatticeResourceGateway`, `id`:
+  `VpclatticeResourceConfigurationParentResourceGatewayIdentifier.resourceGatewayIdentifier`.
+- `AwsVpclatticeService`, `arn`: `AwsVpclatticeListener.serviceArn`.
+- `AwsVpclatticeService`, `id`: `AwsVpclatticeListener.serviceIdentifier`,
+  `DataAwsVpclatticeListener.serviceIdentifier`.
+- `AwsVpclatticeServiceNetwork`, `id`:
+  `AwsVpclatticeServiceNetworkResourceAssociation.serviceNetworkIdentifier`.
+- `AwsVpclatticeTargetGroup`, `id`:
+  `AwsVpclatticeTargetGroupAttachment.targetGroupIdentifier`,
+  `VpclatticeListenerRuleTargetGroups.targetGroupIdentifier`,
+  `VpclatticeListenerTargetGroups.targetGroupIdentifier`.
+
+#### `terradart_aws/waf.dart`
+
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `WafWebAclLoggingConfiguration.logDestination`.
+- `AwsWafRegexPatternSet`, `id`:
+  `WafRegexMatchSetRegexMatchTuple.regexPatternSetId`.
+- `AwsWafRule`, `id`: `WafRuleGroupActivatedRule.ruleId`.
+
+#### `terradart_aws/wafregional.dart`
+
+- `AwsKinesisFirehoseDeliveryStream`, `arn`:
+  `WafregionalWebAclLoggingConfiguration.logDestination`.
+- `AwsWafregionalRegexPatternSet`, `id`:
+  `WafregionalRegexMatchSetRegexMatchTuple.regexPatternSetId`.
+- `AwsWafregionalRule`, `id`: `WafregionalRuleGroupActivatedRule.ruleId`.
+- `AwsWafregionalWebAcl`, `id`: `AwsWafregionalWebAclAssociation.webAclId`.
+
+#### `terradart_aws/wafv2.dart`
+
+- `AwsWafv2IpSet`, `arn`: `Wafv2RuleGroupIpSetReferenceStatement.arn`,
+  `Wafv2WebAclRuleIpSetReferenceStatement.arn`.
+- `AwsWafv2RegexPatternSet`, `arn`:
+  `Wafv2RuleGroupRegexPatternSetReferenceStatement.arn`,
+  `Wafv2WebAclRuleRegexPatternSetReferenceStatement.arn`.
+- `AwsWafv2RuleGroup`, `arn`:
+  `Wafv2WebAclRuleGroupAssociationRuleGroupReference.arn`,
+  `Wafv2WebAclRuleStatementRuleGroupReferenceStatement.arn`.
+- `AwsWafv2WebAcl`, `arn`: `AwsWafv2WebAclAssociation.webAclArn`,
+  `AwsWafv2WebAclRule.webAclArn`,
+  `AwsWafv2WebAclRuleGroupAssociation.webAclArn`.
+
+#### `terradart_aws/workmail.dart`
+
+- `AwsWorkmailOrganization`, `organization_id`:
+  `AwsWorkmailGroup.organizationId`, `AwsWorkmailUser.organizationId`.
+
+#### `terradart_aws/workspaces.dart`
+
+- `AwsDirectoryServiceDirectory`, `id`: `AwsWorkspacesDirectory.directoryId`,
+  `AwsWorkspacesPool.directoryId`, `DataAwsWorkspacesDirectory.directoryId`.
+- `AwsKmsKey`, `arn`: `AwsWorkspacesWorkspace.volumeEncryptionKey`.
+- `AwsSecretsmanagerSecret`, `arn`:
+  `WorkspacesDirectoryActiveDirectoryConfig.serviceAccountSecretArn`.
+- `AwsSecurityGroup`, `id`:
+  `WorkspacesDirectoryWorkspaceCreationProperties.customSecurityGroupId`.
+- `AwsVpcEndpoint`, `id`: `WorkspacesDirectoryAccessEndpoints.vpcEndpointId`.
+- `AwsWorkspacesDirectory`, `id`: `AwsWorkspacesWorkspace.directoryId`,
+  `DataAwsWorkspacesWorkspace.directoryId`.
+- `AwsWorkspacesIpGroup`, `id`: `AwsWorkspacesDirectory.ipGroupIds`.
+
+#### `terradart_aws/workspacesweb.dart`
+
+- `AwsKinesisStream`, `arn`:
+  `AwsWorkspaceswebUserAccessLoggingSettings.kinesisStreamArn`.
+- `AwsKmsKey`, `arn`: `AwsWorkspaceswebBrowserSettings.customerManagedKey`,
+  `AwsWorkspaceswebDataProtectionSettings.customerManagedKey`,
+  `AwsWorkspaceswebIpAccessSettings.customerManagedKey`,
+  `AwsWorkspaceswebPortal.customerManagedKey`,
+  `AwsWorkspaceswebSessionLogger.customerManagedKey`,
+  `AwsWorkspaceswebUserSettings.customerManagedKey`.
+- `AwsWorkspaceswebBrowserSettings`, `browser_settings_arn`:
+  `AwsWorkspaceswebBrowserSettingsAssociation.browserSettingsArn`.
+- `AwsWorkspaceswebDataProtectionSettings`, `data_protection_settings_arn`:
+  `AwsWorkspaceswebDataProtectionSettingsAssociation.dataProtectionSettingsArn`.
+- `AwsWorkspaceswebIpAccessSettings`, `ip_access_settings_arn`:
+  `AwsWorkspaceswebIpAccessSettingsAssociation.ipAccessSettingsArn`.
+- `AwsWorkspaceswebNetworkSettings`, `network_settings_arn`:
+  `AwsWorkspaceswebNetworkSettingsAssociation.networkSettingsArn`.
+- `AwsWorkspaceswebPortal`, `portal_arn`:
+  `AwsWorkspaceswebBrowserSettingsAssociation.portalArn`,
+  `AwsWorkspaceswebDataProtectionSettingsAssociation.portalArn`,
+  `AwsWorkspaceswebIdentityProvider.portalArn`,
+  `AwsWorkspaceswebIpAccessSettingsAssociation.portalArn`,
+  `AwsWorkspaceswebNetworkSettingsAssociation.portalArn`,
+  `AwsWorkspaceswebSessionLoggerAssociation.portalArn`,
+  `AwsWorkspaceswebTrustStoreAssociation.portalArn`,
+  `AwsWorkspaceswebUserAccessLoggingSettingsAssociation.portalArn`,
+  `AwsWorkspaceswebUserSettingsAssociation.portalArn`.
+- `AwsWorkspaceswebSessionLogger`, `session_logger_arn`:
+  `AwsWorkspaceswebSessionLoggerAssociation.sessionLoggerArn`.
+- `AwsWorkspaceswebTrustStore`, `trust_store_arn`:
+  `AwsWorkspaceswebTrustStoreAssociation.trustStoreArn`.
+- `AwsWorkspaceswebUserAccessLoggingSettings`,
+  `user_access_logging_settings_arn`:
+  `AwsWorkspaceswebUserAccessLoggingSettingsAssociation.userAccessLoggingSettingsArn`.
+- `AwsWorkspaceswebUserSettings`, `user_settings_arn`:
+  `AwsWorkspaceswebUserSettingsAssociation.userSettingsArn`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0

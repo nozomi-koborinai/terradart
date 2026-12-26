@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
+
 /// Sensitive field paths for `aws_cloudwatch_event_permission`.
 const Set<String> _awsCloudwatchEventPermissionSensitive = <String>{};
 
@@ -67,7 +69,7 @@ final class AwsCloudwatchEventPermission extends Resource {
   AwsCloudwatchEventPermission(
     super.localName, {
     TfArg<String>? action,
-    TfArg<String>? eventBusName,
+    RefTo<AwsCloudwatchEventBus>? eventBusName,
     required TfArg<String> principal,
     TfArg<String>? region,
     required TfArg<String> statementId,
@@ -80,7 +82,7 @@ final class AwsCloudwatchEventPermission extends Resource {
          terraformType: tfType,
          argMap: {
            'action': ?action,
-           'event_bus_name': ?eventBusName,
+           'event_bus_name': ?eventBusName?.encodeAs('name'),
            'principal': principal,
            'region': ?region,
            'statement_id': statementId,

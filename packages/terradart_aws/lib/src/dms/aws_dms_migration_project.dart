@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_data_provider.dart' show AwsDmsDataProvider;
+import '../dms/aws_dms_instance_profile.dart' show AwsDmsInstanceProfile;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_dms_migration_project`.
 const Set<String> _awsDmsMigrationProjectSensitive = <String>{};
 
@@ -17,12 +21,12 @@ final class DmsMigrationProjectSchemaConversionApplicationAttributes {
 
   final TfArg<String>? s3BucketPath;
 
-  final TfArg<String>? s3BucketRoleArn;
+  final RefTo<AwsIamRole>? s3BucketRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
     's3_bucket_path': ?s3BucketPath?.toTfJson(),
-    's3_bucket_role_arn': ?s3BucketRoleArn?.toTfJson(),
+    's3_bucket_role_arn': ?s3BucketRoleArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -36,16 +40,18 @@ final class DmsMigrationProjectSourceDataProviderDescriptor {
     this.secretsManagerSecretId,
   });
 
-  final TfArg<String> dataProviderArn;
+  final RefTo<AwsDmsDataProvider> dataProviderArn;
 
-  final TfArg<String>? secretsManagerAccessRoleArn;
+  final RefTo<AwsIamRole>? secretsManagerAccessRoleArn;
 
   final TfArg<String>? secretsManagerSecretId;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_provider_arn': dataProviderArn.toTfJson(),
-    'secrets_manager_access_role_arn': ?secretsManagerAccessRoleArn?.toTfJson(),
+    'data_provider_arn': dataProviderArn.encodeAs('arn').toTfJson(),
+    'secrets_manager_access_role_arn': ?secretsManagerAccessRoleArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'secrets_manager_secret_id': ?secretsManagerSecretId?.toTfJson(),
   };
 }
@@ -60,16 +66,18 @@ final class DmsMigrationProjectTargetDataProviderDescriptor {
     this.secretsManagerSecretId,
   });
 
-  final TfArg<String> dataProviderArn;
+  final RefTo<AwsDmsDataProvider> dataProviderArn;
 
-  final TfArg<String>? secretsManagerAccessRoleArn;
+  final RefTo<AwsIamRole>? secretsManagerAccessRoleArn;
 
   final TfArg<String>? secretsManagerSecretId;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_provider_arn': dataProviderArn.toTfJson(),
-    'secrets_manager_access_role_arn': ?secretsManagerAccessRoleArn?.toTfJson(),
+    'data_provider_arn': dataProviderArn.encodeAs('arn').toTfJson(),
+    'secrets_manager_access_role_arn': ?secretsManagerAccessRoleArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'secrets_manager_secret_id': ?secretsManagerSecretId?.toTfJson(),
   };
 }
@@ -79,7 +87,7 @@ final class AwsDmsMigrationProject extends Resource {
   AwsDmsMigrationProject(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> instanceProfileArn,
+    required RefTo<AwsDmsInstanceProfile> instanceProfileArn,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -98,7 +106,7 @@ final class AwsDmsMigrationProject extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'instance_profile_arn': instanceProfileArn,
+           'instance_profile_arn': instanceProfileArn.encodeAs('arn'),
            'name': ?name,
            'region': ?region,
            'tags': ?tags,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_email_identity.dart' show AwsSesv2EmailIdentity;
 import '../sesv2/aws_sesv2_email_identity_mail_from_attributes.dart';
 
 /// Sensitive field paths for `aws_sesv2_email_identity_mail_from_attributes`.
@@ -12,14 +13,17 @@ const Set<String> _awsSesv2EmailIdentityMailFromAttributesSensitive =
 final class DataAwsSesv2EmailIdentityMailFromAttributes extends Data {
   DataAwsSesv2EmailIdentityMailFromAttributes(
     super.localName, {
-    required TfArg<String> emailIdentity,
+    required RefTo<AwsSesv2EmailIdentity> emailIdentity,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'email_identity': emailIdentity, 'region': ?region},
+         argMap: {
+           'email_identity': emailIdentity.encodeAs('email_identity'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_sesv2_email_identity_mail_from_attributes';

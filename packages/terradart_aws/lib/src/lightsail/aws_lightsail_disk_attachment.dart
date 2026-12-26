@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_disk.dart' show AwsLightsailDisk;
+import '../lightsail/aws_lightsail_instance.dart' show AwsLightsailInstance;
+
 /// Sensitive field paths for `aws_lightsail_disk_attachment`.
 const Set<String> _awsLightsailDiskAttachmentSensitive = <String>{};
 
@@ -9,9 +12,9 @@ const Set<String> _awsLightsailDiskAttachmentSensitive = <String>{};
 final class AwsLightsailDiskAttachment extends Resource {
   AwsLightsailDiskAttachment(
     super.localName, {
-    required TfArg<String> diskName,
+    required RefTo<AwsLightsailDisk> diskName,
     required TfArg<String> diskPath,
-    required TfArg<String> instanceName,
+    required RefTo<AwsLightsailInstance> instanceName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,9 +23,9 @@ final class AwsLightsailDiskAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'disk_name': diskName,
+           'disk_name': diskName.encodeAs('name'),
            'disk_path': diskPath,
-           'instance_name': instanceName,
+           'instance_name': instanceName.encodeAs('name'),
            'region': ?region,
          },
        );

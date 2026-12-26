@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../finspace/aws_finspace_kx_environment.dart'
+    show AwsFinspaceKxEnvironment;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_finspace_kx_user`.
 const Set<String> _awsFinspaceKxUserSensitive = <String>{};
 
@@ -9,8 +13,8 @@ const Set<String> _awsFinspaceKxUserSensitive = <String>{};
 final class AwsFinspaceKxUser extends Resource {
   AwsFinspaceKxUser(
     super.localName, {
-    required TfArg<String> environmentId,
-    required TfArg<String> iamRole,
+    required RefTo<AwsFinspaceKxEnvironment> environmentId,
+    required RefTo<AwsIamRole> iamRole,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -21,8 +25,8 @@ final class AwsFinspaceKxUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'environment_id': environmentId,
-           'iam_role': iamRole,
+           'environment_id': environmentId.encodeAs('id'),
+           'iam_role': iamRole.encodeAs('arn'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkflowmonitor/aws_networkflowmonitor_scope.dart'
+    show AwsNetworkflowmonitorScope;
+
 /// Sensitive field paths for `aws_networkflowmonitor_monitor`.
 const Set<String> _awsNetworkflowmonitorMonitorSensitive = <String>{};
 
@@ -128,7 +131,7 @@ final class AwsNetworkflowmonitorMonitor extends Resource {
     super.localName, {
     required TfArg<String> monitorName,
     TfArg<String>? region,
-    required TfArg<String> scopeArn,
+    required RefTo<AwsNetworkflowmonitorScope> scopeArn,
     TfArg<Map<String, String>>? tags,
     List<NetworkflowmonitorMonitorLocalResource>? localResource,
     List<NetworkflowmonitorMonitorRemoteResource>? remoteResource,
@@ -141,7 +144,7 @@ final class AwsNetworkflowmonitorMonitor extends Resource {
          argMap: {
            'monitor_name': monitorName,
            'region': ?region,
-           'scope_arn': scopeArn,
+           'scope_arn': scopeArn.encodeAs('scope_arn'),
            'tags': ?tags,
            if (localResource != null)
              'local_resource': TfArg.literal([

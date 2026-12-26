@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vpclattice/aws_vpclattice_target_group.dart'
+    show AwsVpclatticeTargetGroup;
+
 /// Sensitive field paths for `aws_vpclattice_listener_rule`.
 const Set<String> _awsVpclatticeListenerRuleSensitive = <String>{};
 
@@ -98,13 +101,13 @@ final class VpclatticeListenerRuleTargetGroups {
     this.weight,
   });
 
-  final TfArg<String> targetGroupIdentifier;
+  final RefTo<AwsVpclatticeTargetGroup> targetGroupIdentifier;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
-    'target_group_identifier': targetGroupIdentifier.toTfJson(),
+    'target_group_identifier': targetGroupIdentifier.encodeAs('id').toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }

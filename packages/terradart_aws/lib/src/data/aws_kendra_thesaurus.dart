@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 import '../kendra/aws_kendra_thesaurus.dart';
 
 /// Sensitive field paths for `aws_kendra_thesaurus`.
@@ -11,7 +12,7 @@ const Set<String> _awsKendraThesaurusSensitive = <String>{};
 final class DataAwsKendraThesaurus extends Data {
   DataAwsKendraThesaurus(
     super.localName, {
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> thesaurusId,
@@ -21,7 +22,7 @@ final class DataAwsKendraThesaurus extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
            'thesaurus_id': thesaurusId,

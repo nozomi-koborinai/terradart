@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+
 /// Sensitive field paths for `aws_redshift_cluster_credentials`.
 const Set<String> _awsRedshiftClusterCredentialsSensitive = <String>{
   'db_password',
@@ -12,7 +14,7 @@ final class DataAwsRedshiftClusterCredentials extends Data {
   DataAwsRedshiftClusterCredentials(
     super.localName, {
     TfArg<bool>? autoCreate,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     TfArg<List<String>>? dbGroups,
     TfArg<String>? dbName,
     required TfArg<String> dbUser,
@@ -25,7 +27,9 @@ final class DataAwsRedshiftClusterCredentials extends Data {
          terraformType: tfType,
          argMap: {
            'auto_create': ?autoCreate,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs(
+             'cluster_identifier',
+           ),
            'db_groups': ?dbGroups,
            'db_name': ?dbName,
            'db_user': dbUser,

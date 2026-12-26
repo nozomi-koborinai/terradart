@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
+
 /// Sensitive field paths for `aws_prometheus_workspace_configuration`.
 const Set<String> _awsPrometheusWorkspaceConfigurationSensitive = <String>{};
 
@@ -46,7 +49,7 @@ final class AwsPrometheusWorkspaceConfiguration extends Resource {
     TfArg<String>? region,
     TfArg<num>? retentionPeriodInDays,
     TfArg<num>? ruleQueryOffsetInSeconds,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsPrometheusWorkspace> workspaceId,
     List<PrometheusWorkspaceConfigurationLimitsPerLabelSet>? limitsPerLabelSet,
     super.lifecycle,
     super.dependsOn,
@@ -60,7 +63,7 @@ final class AwsPrometheusWorkspaceConfiguration extends Resource {
            'region': ?region,
            'retention_period_in_days': ?retentionPeriodInDays,
            'rule_query_offset_in_seconds': ?ruleQueryOffsetInSeconds,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (limitsPerLabelSet != null)
              'limits_per_label_set': TfArg.literal([
                for (final e in limitsPerLabelSet) e.encode(),

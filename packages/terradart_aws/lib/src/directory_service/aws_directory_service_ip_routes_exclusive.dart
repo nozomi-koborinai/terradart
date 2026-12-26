@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directory_service_ip_routes_exclusive`.
 const Set<String> _awsDirectoryServiceIpRoutesExclusiveSensitive = <String>{};
 
@@ -34,7 +37,7 @@ final class DirectoryServiceIpRoutesExclusiveIpRoute {
 final class AwsDirectoryServiceIpRoutesExclusive extends Resource {
   AwsDirectoryServiceIpRoutesExclusive(
     super.localName, {
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     TfArg<String>? region,
     TfArg<bool>? updateSecurityGroupForDirectoryControllers,
     List<DirectoryServiceIpRoutesExclusiveIpRoute>? ipRoute,
@@ -45,7 +48,7 @@ final class AwsDirectoryServiceIpRoutesExclusive extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'region': ?region,
            'update_security_group_for_directory_controllers':
                ?updateSecurityGroupForDirectoryControllers,

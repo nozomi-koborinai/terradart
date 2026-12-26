@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_hosted_public_virtual_interface.dart'
+    show AwsDxHostedPublicVirtualInterface;
+
 /// Sensitive field paths for `aws_dx_hosted_public_virtual_interface_accepter`.
 const Set<String> _awsDxHostedPublicVirtualInterfaceAccepterSensitive =
     <String>{};
@@ -12,7 +15,7 @@ final class AwsDxHostedPublicVirtualInterfaceAccepter extends Resource {
     super.localName, {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualInterfaceId,
+    required RefTo<AwsDxHostedPublicVirtualInterface> virtualInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,7 +25,7 @@ final class AwsDxHostedPublicVirtualInterfaceAccepter extends Resource {
          argMap: {
            'region': ?region,
            'tags': ?tags,
-           'virtual_interface_id': virtualInterfaceId,
+           'virtual_interface_id': virtualInterfaceId.encodeAs('id'),
          },
        );
 

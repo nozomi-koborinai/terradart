@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_client_vpn_endpoint.dart' show AwsEc2ClientVpnEndpoint;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
 /// Sensitive field paths for `aws_ec2_client_vpn_network_association`.
@@ -11,7 +12,7 @@ const Set<String> _awsEc2ClientVpnNetworkAssociationSensitive = <String>{};
 final class AwsEc2ClientVpnNetworkAssociation extends Resource {
   AwsEc2ClientVpnNetworkAssociation(
     super.localName, {
-    required TfArg<String> clientVpnEndpointId,
+    required RefTo<AwsEc2ClientVpnEndpoint> clientVpnEndpointId,
     TfArg<String>? region,
     required RefTo<AwsSubnet> subnetId,
     super.lifecycle,
@@ -21,7 +22,7 @@ final class AwsEc2ClientVpnNetworkAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'client_vpn_endpoint_id': clientVpnEndpointId,
+           'client_vpn_endpoint_id': clientVpnEndpointId.encodeAs('id'),
            'region': ?region,
            'subnet_id': subnetId.encodeAs('id'),
          },

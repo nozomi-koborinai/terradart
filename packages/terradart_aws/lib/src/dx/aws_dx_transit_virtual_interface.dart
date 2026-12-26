@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_connection.dart' show AwsDxConnection;
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
+
 /// Sensitive field paths for `aws_dx_transit_virtual_interface`.
 const Set<String> _awsDxTransitVirtualInterfaceSensitive = <String>{};
 
@@ -37,9 +40,9 @@ final class AwsDxTransitVirtualInterface extends Resource {
     TfArg<num>? bgpAsn,
     TfArg<String>? bgpAsnLong,
     TfArg<String>? bgpAuthKey,
-    required TfArg<String> connectionId,
+    required RefTo<AwsDxConnection> connectionId,
     TfArg<String>? customerAddress,
-    required TfArg<String> dxGatewayId,
+    required RefTo<AwsDxGateway> dxGatewayId,
     TfArg<num>? mtu,
     required TfArg<String> name,
     TfArg<num>? prefixPoolAllocatedCountIpv4,
@@ -61,9 +64,9 @@ final class AwsDxTransitVirtualInterface extends Resource {
            'bgp_asn': ?bgpAsn,
            'bgp_asn_long': ?bgpAsnLong,
            'bgp_auth_key': ?bgpAuthKey,
-           'connection_id': connectionId,
+           'connection_id': connectionId.encodeAs('id'),
            'customer_address': ?customerAddress,
-           'dx_gateway_id': dxGatewayId,
+           'dx_gateway_id': dxGatewayId.encodeAs('id'),
            'mtu': ?mtu,
            'name': name,
            'prefix_pool_allocated_count_ipv4': ?prefixPoolAllocatedCountIpv4,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_secretsmanager_secret_version`.
 const Set<String> _awsSecretsmanagerSecretVersionSensitive = <String>{
   'secret_binary',
@@ -116,7 +119,7 @@ final class AwsSecretsmanagerSecretVersion extends Resource {
     super.localName, {
     TfArg<String>? region,
     SecretsmanagerSecretVersionSecret? secret,
-    required TfArg<String> secretId,
+    required RefTo<AwsSecretsmanagerSecret> secretId,
     TfArg<num>? secretStringWoVersion,
     TfArg<List<String>>? versionStages,
     super.lifecycle,
@@ -128,7 +131,7 @@ final class AwsSecretsmanagerSecretVersion extends Resource {
          argMap: {
            'region': ?region,
            ...?secret?.argMap,
-           'secret_id': secretId,
+           'secret_id': secretId.encodeAs('id'),
            'secret_string_wo_version': ?secretStringWoVersion,
            'version_stages': ?versionStages,
          },

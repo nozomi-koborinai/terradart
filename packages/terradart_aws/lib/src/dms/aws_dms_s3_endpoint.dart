@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -288,8 +289,8 @@ final class AwsDmsS3Endpoint extends Resource {
     TfArg<String>? region,
     TfArg<bool>? rfc4180,
     TfArg<num>? rowGroupLength,
-    TfArg<String>? serverSideEncryptionKmsKeyId,
-    required TfArg<String> serviceAccessRoleArn,
+    RefTo<AwsKmsKey>? serverSideEncryptionKmsKeyId,
+    required RefTo<AwsIamRole> serviceAccessRoleArn,
     DmsS3EndpointSslMode? sslMode,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timestampColumnName,
@@ -345,8 +346,9 @@ final class AwsDmsS3Endpoint extends Resource {
            'region': ?region,
            'rfc_4180': ?rfc4180,
            'row_group_length': ?rowGroupLength,
-           'server_side_encryption_kms_key_id': ?serverSideEncryptionKmsKeyId,
-           'service_access_role_arn': serviceAccessRoleArn,
+           'server_side_encryption_kms_key_id': ?serverSideEncryptionKmsKeyId
+               ?.encodeAs('arn'),
+           'service_access_role_arn': serviceAccessRoleArn.encodeAs('arn'),
            'ssl_mode': ?sslMode,
            'tags': ?tags,
            'timestamp_column_name': ?timestampColumnName,

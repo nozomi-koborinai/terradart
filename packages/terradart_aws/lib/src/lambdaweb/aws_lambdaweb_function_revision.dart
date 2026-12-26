@@ -8,6 +8,7 @@ import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_lambdaweb_function_revision`.
 const Set<String> _awsLambdawebFunctionRevisionSensitive = <String>{
@@ -62,14 +63,14 @@ final class LambdawebFunctionRevisionS3Object {
 
   final RefTo<AwsS3Bucket> bucket;
 
-  final TfArg<String> key;
+  final RefTo<AwsS3Object> key;
 
   final TfArg<String>? versionId;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket': bucket.encodeAs('id').toTfJson(),
-    'key': key.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
     'version_id': ?versionId?.toTfJson(),
   };
 }

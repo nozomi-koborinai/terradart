@@ -3,9 +3,21 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
+import '../ec2/aws_ec2_capacity_reservation.dart'
+    show AwsEc2CapacityReservation;
+import '../ec2/aws_ec2_secondary_subnet.dart' show AwsEc2SecondarySubnet;
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../licensemanager/aws_licensemanager_license_configuration.dart'
+    show AwsLicensemanagerLicenseConfiguration;
+import '../resourcegroups/aws_resourcegroups_group.dart'
+    show AwsResourcegroupsGroup;
 
 /// Sensitive field paths for `aws_launch_template`.
 const Set<String> _awsLaunchTemplateSensitive = <String>{};
@@ -499,7 +511,7 @@ sealed class LaunchTemplateCapacityReservationTarget {
 
   /// Sets `capacity_reservation_id`.
   const factory LaunchTemplateCapacityReservationTarget.capacityReservationId(
-    TfArg<String> capacityReservationId,
+    RefTo<AwsEc2CapacityReservation> capacityReservationId,
   ) = LaunchTemplateCapacityReservationTargetCapacityReservationId;
 
   /// Sets `capacity_reservation_resource_group_arn`.
@@ -522,7 +534,7 @@ final class LaunchTemplateCapacityReservationTargetCapacityReservationId
     this.capacityReservationId,
   );
 
-  final TfArg<String> capacityReservationId;
+  final RefTo<AwsEc2CapacityReservation> capacityReservationId;
 
   @internal
   @override
@@ -531,7 +543,7 @@ final class LaunchTemplateCapacityReservationTargetCapacityReservationId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'capacity_reservation_id': capacityReservationId.toTfJson(),
+    'capacity_reservation_id': capacityReservationId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -681,12 +693,14 @@ sealed class LaunchTemplateIamInstanceProfile {
   const LaunchTemplateIamInstanceProfile();
 
   /// Sets `arn`.
-  const factory LaunchTemplateIamInstanceProfile.arn(TfArg<String> arn) =
-      LaunchTemplateIamInstanceProfileArn;
+  const factory LaunchTemplateIamInstanceProfile.arn(
+    RefTo<AwsIamInstanceProfile> arn,
+  ) = LaunchTemplateIamInstanceProfileArn;
 
   /// Sets `name`.
-  const factory LaunchTemplateIamInstanceProfile.name(TfArg<String> name) =
-      LaunchTemplateIamInstanceProfileName;
+  const factory LaunchTemplateIamInstanceProfile.name(
+    RefTo<AwsIamInstanceProfile> name,
+  ) = LaunchTemplateIamInstanceProfileName;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -701,7 +715,7 @@ final class LaunchTemplateIamInstanceProfileArn
     extends LaunchTemplateIamInstanceProfile {
   const LaunchTemplateIamInstanceProfileArn(this.arn);
 
-  final TfArg<String> arn;
+  final RefTo<AwsIamInstanceProfile> arn;
 
   @internal
   @override
@@ -709,7 +723,7 @@ final class LaunchTemplateIamInstanceProfileArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+  Map<String, Object?> encode() => {'arn': arn.encodeAs('arn').toTfJson()};
 }
 
 /// The [LaunchTemplateIamInstanceProfile.name] choice: sets `name`.
@@ -717,7 +731,7 @@ final class LaunchTemplateIamInstanceProfileName
     extends LaunchTemplateIamInstanceProfile {
   const LaunchTemplateIamInstanceProfileName(this.name);
 
-  final TfArg<String> name;
+  final RefTo<AwsIamInstanceProfile> name;
 
   @internal
   @override
@@ -725,7 +739,7 @@ final class LaunchTemplateIamInstanceProfileName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `instance_market_options` block of
@@ -1506,11 +1520,13 @@ final class LaunchTemplateLicenseSpecification {
     required this.licenseConfigurationArn,
   });
 
-  final TfArg<String> licenseConfigurationArn;
+  final RefTo<AwsLicensemanagerLicenseConfiguration> licenseConfigurationArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'license_configuration_arn': licenseConfigurationArn.toTfJson(),
+    'license_configuration_arn': licenseConfigurationArn
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -1729,7 +1745,7 @@ final class LaunchTemplateNetworkInterfaces {
 
   final TfArg<num>? networkCardIndex;
 
-  final TfArg<String>? networkInterfaceId;
+  final RefTo<AwsNetworkInterface>? networkInterfaceId;
 
   final TfArg<String>? primaryIpv6;
 
@@ -1762,7 +1778,7 @@ final class LaunchTemplateNetworkInterfaces {
     'ipv6_prefix_count': ?ipv6PrefixCount?.toTfJson(),
     'ipv6_prefixes': ?ipv6Prefixes?.toTfJson(),
     'network_card_index': ?networkCardIndex?.toTfJson(),
-    'network_interface_id': ?networkInterfaceId?.toTfJson(),
+    'network_interface_id': ?networkInterfaceId?.encodeAs('id').toTfJson(),
     'primary_ipv6': ?primaryIpv6?.toTfJson(),
     'private_ip_address': ?privateIpAddress?.toTfJson(),
     'security_groups': ?securityGroups?.encodeAs('id').toTfJson(),
@@ -1945,7 +1961,7 @@ sealed class LaunchTemplateGroup {
   const LaunchTemplateGroup();
 
   /// Sets `group_id`.
-  const factory LaunchTemplateGroup.groupId(TfArg<String> groupId) =
+  const factory LaunchTemplateGroup.groupId(RefTo<AwsPlacementGroup> groupId) =
       LaunchTemplateGroupId;
 
   /// Sets `group_name`.
@@ -1964,7 +1980,7 @@ sealed class LaunchTemplateGroup {
 final class LaunchTemplateGroupId extends LaunchTemplateGroup {
   const LaunchTemplateGroupId(this.groupId);
 
-  final TfArg<String> groupId;
+  final RefTo<AwsPlacementGroup> groupId;
 
   @internal
   @override
@@ -1972,7 +1988,9 @@ final class LaunchTemplateGroupId extends LaunchTemplateGroup {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'group_id': groupId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'group_id': groupId.encodeAs('placement_group_id').toTfJson(),
+  };
 }
 
 /// The [LaunchTemplateGroup.groupName] choice: sets `group_name`.
@@ -2004,7 +2022,7 @@ sealed class LaunchTemplateHost {
 
   /// Sets `host_resource_group_arn`.
   const factory LaunchTemplateHost.hostResourceGroupArn(
-    TfArg<String> hostResourceGroupArn,
+    RefTo<AwsResourcegroupsGroup> hostResourceGroupArn,
   ) = LaunchTemplateHostResourceGroupArn;
 
   /// The Terraform argument this choice sets.
@@ -2034,7 +2052,7 @@ final class LaunchTemplateHostId extends LaunchTemplateHost {
 final class LaunchTemplateHostResourceGroupArn extends LaunchTemplateHost {
   const LaunchTemplateHostResourceGroupArn(this.hostResourceGroupArn);
 
-  final TfArg<String> hostResourceGroupArn;
+  final RefTo<AwsResourcegroupsGroup> hostResourceGroupArn;
 
   @internal
   @override
@@ -2043,7 +2061,7 @@ final class LaunchTemplateHostResourceGroupArn extends LaunchTemplateHost {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'host_resource_group_arn': hostResourceGroupArn.toTfJson(),
+    'host_resource_group_arn': hostResourceGroupArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -2135,7 +2153,7 @@ final class LaunchTemplateSecondaryInterfaces {
 
   final TfArg<List<String>>? privateIpAddresses;
 
-  final TfArg<String>? secondarySubnetId;
+  final RefTo<AwsEc2SecondarySubnet>? secondarySubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2145,7 +2163,7 @@ final class LaunchTemplateSecondaryInterfaces {
     'network_card_index': ?networkCardIndex?.toTfJson(),
     'private_ip_address_count': ?privateIpAddressCount?.toTfJson(),
     'private_ip_addresses': ?privateIpAddresses?.toTfJson(),
-    'secondary_subnet_id': ?secondarySubnetId?.toTfJson(),
+    'secondary_subnet_id': ?secondarySubnetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -2661,12 +2679,12 @@ final class AwsLaunchTemplate extends Resource {
     TfArg<bool>? disableApiStop,
     TfArg<bool>? disableApiTermination,
     TfArg<String>? ebsOptimized,
-    TfArg<String>? imageId,
+    RefTo<AwsAmi>? imageId,
     LaunchTemplateInstanceInitiatedShutdownBehavior?
     instanceInitiatedShutdownBehavior,
     LaunchTemplateInstance? instance,
     TfArg<String>? kernelId,
-    TfArg<String>? keyName,
+    RefTo<AwsKeyPair>? keyName,
     LaunchTemplateName? name,
     TfArg<String>? ramDiskId,
     TfArg<String>? region,
@@ -2704,12 +2722,12 @@ final class AwsLaunchTemplate extends Resource {
            'disable_api_stop': ?disableApiStop,
            'disable_api_termination': ?disableApiTermination,
            'ebs_optimized': ?ebsOptimized,
-           'image_id': ?imageId,
+           'image_id': ?imageId?.encodeAs('id'),
            'instance_initiated_shutdown_behavior':
                ?instanceInitiatedShutdownBehavior,
            ...?instance?.argMap,
            'kernel_id': ?kernelId,
-           'key_name': ?keyName,
+           'key_name': ?keyName?.encodeAs('key_name'),
            ...?name?.argMap,
            'ram_disk_id': ?ramDiskId,
            'region': ?region,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_email_identity.dart' show AwsSesv2EmailIdentity;
+
 /// Sensitive field paths for `aws_sesv2_email_identity_feedback_attributes`.
 const Set<String> _awsSesv2EmailIdentityFeedbackAttributesSensitive =
     <String>{};
@@ -11,7 +13,7 @@ final class AwsSesv2EmailIdentityFeedbackAttributes extends Resource {
   AwsSesv2EmailIdentityFeedbackAttributes(
     super.localName, {
     TfArg<bool>? emailForwardingEnabled,
-    required TfArg<String> emailIdentity,
+    required RefTo<AwsSesv2EmailIdentity> emailIdentity,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class AwsSesv2EmailIdentityFeedbackAttributes extends Resource {
          terraformType: tfType,
          argMap: {
            'email_forwarding_enabled': ?emailForwardingEnabled,
-           'email_identity': emailIdentity,
+           'email_identity': emailIdentity.encodeAs('email_identity'),
            'region': ?region,
          },
        );

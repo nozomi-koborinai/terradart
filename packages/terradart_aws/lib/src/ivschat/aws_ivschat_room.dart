@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ivschat/aws_ivschat_logging_configuration.dart'
+    show AwsIvschatLoggingConfiguration;
+
 /// Sensitive field paths for `aws_ivschat_room`.
 const Set<String> _awsIvschatRoomSensitive = <String>{};
 
@@ -27,7 +30,8 @@ final class IvschatRoomMessageReviewHandler {
 final class AwsIvschatRoom extends Resource {
   AwsIvschatRoom(
     super.localName, {
-    TfArg<List<String>>? loggingConfigurationIdentifiers,
+    TfArg<List<RefTo<AwsIvschatLoggingConfiguration>>>?
+    loggingConfigurationIdentifiers,
     TfArg<num>? maximumMessageLength,
     TfArg<num>? maximumMessageRatePerSecond,
     TfArg<String>? name,
@@ -41,8 +45,8 @@ final class AwsIvschatRoom extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'logging_configuration_identifiers':
-               ?loggingConfigurationIdentifiers,
+           'logging_configuration_identifiers': ?loggingConfigurationIdentifiers
+               ?.encodeAs('arn'),
            'maximum_message_length': ?maximumMessageLength,
            'maximum_message_rate_per_second': ?maximumMessageRatePerSecond,
            'name': ?name,

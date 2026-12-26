@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_eks_node_group`.
 const Set<String> _awsEksNodeGroupSensitive = <String>{};
@@ -228,11 +233,11 @@ sealed class EksNodeGroupIdentifier {
   const EksNodeGroupIdentifier();
 
   /// Sets `id`.
-  const factory EksNodeGroupIdentifier.id(TfArg<String> id) =
+  const factory EksNodeGroupIdentifier.id(RefTo<AwsLaunchTemplate> id) =
       EksNodeGroupIdentifierId;
 
   /// Sets `name`.
-  const factory EksNodeGroupIdentifier.name(TfArg<String> name) =
+  const factory EksNodeGroupIdentifier.name(RefTo<AwsLaunchTemplate> name) =
       EksNodeGroupIdentifierName;
 
   /// The Terraform argument this choice sets.
@@ -247,7 +252,7 @@ sealed class EksNodeGroupIdentifier {
 final class EksNodeGroupIdentifierId extends EksNodeGroupIdentifier {
   const EksNodeGroupIdentifierId(this.id);
 
-  final TfArg<String> id;
+  final RefTo<AwsLaunchTemplate> id;
 
   @internal
   @override
@@ -255,14 +260,14 @@ final class EksNodeGroupIdentifierId extends EksNodeGroupIdentifier {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// The [EksNodeGroupIdentifier.name] choice: sets `name`.
 final class EksNodeGroupIdentifierName extends EksNodeGroupIdentifier {
   const EksNodeGroupIdentifierName(this.name);
 
-  final TfArg<String> name;
+  final RefTo<AwsLaunchTemplate> name;
 
   @internal
   @override
@@ -270,7 +275,7 @@ final class EksNodeGroupIdentifierName extends EksNodeGroupIdentifier {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `node_repair_config` block of
@@ -493,14 +498,16 @@ extension type const EksNodeGroupRepairAction._(TfArg<String> _)
 final class EksNodeGroupRemoteAccess {
   const EksNodeGroupRemoteAccess({this.ec2SshKey, this.sourceSecurityGroupIds});
 
-  final TfArg<String>? ec2SshKey;
+  final RefTo<AwsKeyPair>? ec2SshKey;
 
-  final TfArg<List<String>>? sourceSecurityGroupIds;
+  final TfArg<List<RefTo<AwsSecurityGroup>>>? sourceSecurityGroupIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'ec2_ssh_key': ?ec2SshKey?.toTfJson(),
-    'source_security_group_ids': ?sourceSecurityGroupIds?.toTfJson(),
+    'ec2_ssh_key': ?ec2SshKey?.encodeAs('key_name').toTfJson(),
+    'source_security_group_ids': ?sourceSecurityGroupIds
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -724,13 +731,13 @@ final class AwsEksNodeGroup extends Resource {
     super.localName, {
     EksNodeGroupAmiType? amiType,
     EksNodeGroupCapacityType? capacityType,
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<num>? diskSize,
     TfArg<bool>? forceUpdateVersion,
     TfArg<List<String>>? instanceTypes,
     TfArg<Map<String, String>>? labels,
     EksNodeGroupName? nodeGroupName,
-    required TfArg<String> nodeRoleArn,
+    required RefTo<AwsIamRole> nodeRoleArn,
     TfArg<String>? region,
     TfArg<String>? releaseVersion,
     required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
@@ -752,13 +759,13 @@ final class AwsEksNodeGroup extends Resource {
          argMap: {
            'ami_type': ?amiType,
            'capacity_type': ?capacityType,
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'disk_size': ?diskSize,
            'force_update_version': ?forceUpdateVersion,
            'instance_types': ?instanceTypes,
            'labels': ?labels,
            ...?nodeGroupName?.argMap,
-           'node_role_arn': nodeRoleArn,
+           'node_role_arn': nodeRoleArn.encodeAs('arn'),
            'region': ?region,
            'release_version': ?releaseVersion,
            'subnet_ids': subnetIds.encodeAs('id'),

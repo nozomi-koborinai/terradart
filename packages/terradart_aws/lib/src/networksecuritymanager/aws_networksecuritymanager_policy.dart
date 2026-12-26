@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networksecuritymanager/aws_networksecuritymanager_rule.dart'
+    show AwsNetworksecuritymanagerRule;
+import '../networksecuritymanager/aws_networksecuritymanager_scope.dart'
+    show AwsNetworksecuritymanagerScope;
+
 /// Sensitive field paths for `aws_networksecuritymanager_policy`.
 const Set<String> _awsNetworksecuritymanagerPolicySensitive = <String>{};
 
@@ -130,12 +135,12 @@ final class NetworksecuritymanagerPolicySubnetConnectivityOverride {
 
   final NetworksecuritymanagerPolicyConnectivityType connectivityType;
 
-  final TfArg<List<String>> scopeArn;
+  final TfArg<List<RefTo<AwsNetworksecuritymanagerScope>>> scopeArn;
 
   @internal
   Map<String, Object?> encode() => {
     'connectivity_type': connectivityType.toTfJson(),
-    'scope_arn': scopeArn.toTfJson(),
+    'scope_arn': scopeArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -259,7 +264,7 @@ sealed class NetworksecuritymanagerPolicyTemplateOrRule {
 
   /// Sets `rule_identifier`.
   const factory NetworksecuritymanagerPolicyTemplateOrRule.ruleIdentifier(
-    TfArg<String> ruleIdentifier,
+    RefTo<AwsNetworksecuritymanagerRule> ruleIdentifier,
   ) = NetworksecuritymanagerPolicyTemplateOrRuleIdentifier;
 
   /// Sets `template_identifier`.
@@ -282,7 +287,7 @@ final class NetworksecuritymanagerPolicyTemplateOrRuleIdentifier
     this.ruleIdentifier,
   );
 
-  final TfArg<String> ruleIdentifier;
+  final RefTo<AwsNetworksecuritymanagerRule> ruleIdentifier;
 
   @internal
   @override
@@ -291,7 +296,7 @@ final class NetworksecuritymanagerPolicyTemplateOrRuleIdentifier
   @internal
   @override
   Map<String, Object?> encode() => {
-    'rule_identifier': ruleIdentifier.toTfJson(),
+    'rule_identifier': ruleIdentifier.encodeAs('arn').toTfJson(),
   };
 }
 

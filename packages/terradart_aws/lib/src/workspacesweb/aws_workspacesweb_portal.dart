@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_workspacesweb_portal`.
 const Set<String> _awsWorkspaceswebPortalSensitive = <String>{};
 
@@ -61,7 +63,7 @@ final class AwsWorkspaceswebPortal extends Resource {
     TfArg<Map<String, String>>? additionalEncryptionContext,
     WorkspaceswebPortalAuthenticationType? authenticationType,
     TfArg<String>? browserSettingsArn,
-    TfArg<String>? customerManagedKey,
+    RefTo<AwsKmsKey>? customerManagedKey,
     TfArg<String>? displayName,
     WorkspaceswebPortalInstanceType? instanceType,
     TfArg<num>? maxConcurrentSessions,
@@ -77,7 +79,7 @@ final class AwsWorkspaceswebPortal extends Resource {
            'additional_encryption_context': ?additionalEncryptionContext,
            'authentication_type': ?authenticationType,
            'browser_settings_arn': ?browserSettingsArn,
-           'customer_managed_key': ?customerManagedKey,
+           'customer_managed_key': ?customerManagedKey?.encodeAs('arn'),
            'display_name': ?displayName,
            'instance_type': ?instanceType,
            'max_concurrent_sessions': ?maxConcurrentSessions,

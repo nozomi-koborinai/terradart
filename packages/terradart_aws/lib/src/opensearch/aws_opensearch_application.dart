@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
 
 /// Sensitive field paths for `aws_opensearch_application`.
 const Set<String> _awsOpensearchApplicationSensitive = <String>{};
@@ -57,13 +59,13 @@ final class OpensearchApplicationDataSource {
     this.dataSourceDescription,
   });
 
-  final TfArg<String>? dataSourceArn;
+  final RefTo<AwsOpensearchDomain>? dataSourceArn;
 
   final TfArg<String>? dataSourceDescription;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_source_arn': ?dataSourceArn?.toTfJson(),
+    'data_source_arn': ?dataSourceArn?.encodeAs('arn').toTfJson(),
     'data_source_description': ?dataSourceDescription?.toTfJson(),
   };
 }
@@ -82,7 +84,7 @@ final class OpensearchApplicationIamIdentityCenterOptions {
 
   final TfArg<String>? iamIdentityCenterInstanceArn;
 
-  final TfArg<String>? iamRoleForIdentityCenterApplicationArn;
+  final RefTo<AwsIamRole>? iamRoleForIdentityCenterApplicationArn;
 
   @internal
   Map<String, Object?> encode() => {
@@ -90,7 +92,7 @@ final class OpensearchApplicationIamIdentityCenterOptions {
     'iam_identity_center_instance_arn': ?iamIdentityCenterInstanceArn
         ?.toTfJson(),
     'iam_role_for_identity_center_application_arn':
-        ?iamRoleForIdentityCenterApplicationArn?.toTfJson(),
+        ?iamRoleForIdentityCenterApplicationArn?.encodeAs('arn').toTfJson(),
   };
 }
 

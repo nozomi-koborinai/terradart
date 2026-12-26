@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_peering_connection.dart' show AwsVpcPeeringConnection;
+
 /// Sensitive field paths for `aws_vpc_peering_connection_accepter`.
 const Set<String> _awsVpcPeeringConnectionAccepterSensitive = <String>{};
 
@@ -45,7 +47,7 @@ final class AwsVpcPeeringConnectionAccepter extends Resource {
     TfArg<bool>? autoAccept,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> vpcPeeringConnectionId,
+    required RefTo<AwsVpcPeeringConnection> vpcPeeringConnectionId,
     VpcPeeringConnectionAccepterAccepter? accepter,
     VpcPeeringConnectionAccepterRequester? requester,
     super.lifecycle,
@@ -58,7 +60,7 @@ final class AwsVpcPeeringConnectionAccepter extends Resource {
            'auto_accept': ?autoAccept,
            'region': ?region,
            'tags': ?tags,
-           'vpc_peering_connection_id': vpcPeeringConnectionId,
+           'vpc_peering_connection_id': vpcPeeringConnectionId.encodeAs('id'),
            if (accepter != null) 'accepter': TfArg.literal(accepter.encode()),
            if (requester != null)
              'requester': TfArg.literal(requester.encode()),

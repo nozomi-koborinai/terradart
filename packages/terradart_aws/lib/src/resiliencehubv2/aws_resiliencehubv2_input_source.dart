@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resiliencehubv2/aws_resiliencehubv2_service.dart'
+    show AwsResiliencehubv2Service;
+
 /// Sensitive field paths for `aws_resiliencehubv2_input_source`.
 const Set<String> _awsResiliencehubv2InputSourceSensitive = <String>{};
 
@@ -164,7 +167,7 @@ final class AwsResiliencehubv2InputSource extends Resource {
   AwsResiliencehubv2InputSource(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> serviceArn,
+    required RefTo<AwsResiliencehubv2Service> serviceArn,
     List<Resiliencehubv2InputSourceResourceConfiguration>?
     resourceConfiguration,
     super.lifecycle,
@@ -175,7 +178,7 @@ final class AwsResiliencehubv2InputSource extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'service_arn': serviceArn,
+           'service_arn': serviceArn.encodeAs('arn'),
            if (resourceConfiguration != null)
              'resource_configuration': TfArg.literal([
                for (final e in resourceConfiguration) e.encode(),

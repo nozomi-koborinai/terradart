@@ -7,6 +7,10 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_code_repository.dart'
+    show AwsSagemakerCodeRepository;
+import '../sagemaker/aws_sagemaker_notebook_instance_lifecycle_configuration.dart'
+    show AwsSagemakerNotebookInstanceLifecycleConfiguration;
 
 /// Sensitive field paths for `aws_sagemaker_notebook_instance`.
 const Set<String> _awsSagemakerNotebookInstanceSensitive = <String>{};
@@ -882,11 +886,12 @@ final class AwsSagemakerNotebookInstance extends Resource {
   AwsSagemakerNotebookInstance(
     super.localName, {
     TfArg<List<String>>? additionalCodeRepositories,
-    TfArg<String>? defaultCodeRepository,
+    RefTo<AwsSagemakerCodeRepository>? defaultCodeRepository,
     SagemakerNotebookInstanceDirectInternetAccess? directInternetAccess,
     required SagemakerNotebookInstanceType instanceType,
     RefTo<AwsKmsKey>? kmsKeyId,
-    TfArg<String>? lifecycleConfigName,
+    RefTo<AwsSagemakerNotebookInstanceLifecycleConfiguration>?
+    lifecycleConfigName,
     required TfArg<String> name,
     TfArg<String>? platformIdentifier,
     TfArg<String>? region,
@@ -906,11 +911,13 @@ final class AwsSagemakerNotebookInstance extends Resource {
          terraformType: tfType,
          argMap: {
            'additional_code_repositories': ?additionalCodeRepositories,
-           'default_code_repository': ?defaultCodeRepository,
+           'default_code_repository': ?defaultCodeRepository?.encodeAs(
+             'code_repository_name',
+           ),
            'direct_internet_access': ?directInternetAccess,
            'instance_type': instanceType,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
-           'lifecycle_config_name': ?lifecycleConfigName,
+           'lifecycle_config_name': ?lifecycleConfigName?.encodeAs('name'),
            'name': name,
            'platform_identifier': ?platformIdentifier,
            'region': ?region,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_field_level_encryption_profile.dart'
+    show AwsCloudfrontFieldLevelEncryptionProfile;
+
 /// Sensitive field paths for `aws_cloudfront_field_level_encryption_config`.
 const Set<String> _awsCloudfrontFieldLevelEncryptionConfigSensitive =
     <String>{};
@@ -60,13 +63,13 @@ final class CloudfrontFieldLevelEncryptionConfigContentTypeProfilesItems {
 
   final TfArg<String> format;
 
-  final TfArg<String>? profileId;
+  final RefTo<AwsCloudfrontFieldLevelEncryptionProfile>? profileId;
 
   @internal
   Map<String, Object?> encode() => {
     'content_type': contentType.toTfJson(),
     'format': format.toTfJson(),
-    'profile_id': ?profileId?.toTfJson(),
+    'profile_id': ?profileId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -114,13 +117,13 @@ final class CloudfrontFieldLevelEncryptionConfigQueryArgProfilesItems {
     required this.queryArg,
   });
 
-  final TfArg<String> profileId;
+  final RefTo<AwsCloudfrontFieldLevelEncryptionProfile> profileId;
 
   final TfArg<String> queryArg;
 
   @internal
   Map<String, Object?> encode() => {
-    'profile_id': profileId.toTfJson(),
+    'profile_id': profileId.encodeAs('id').toTfJson(),
     'query_arg': queryArg.toTfJson(),
   };
 }

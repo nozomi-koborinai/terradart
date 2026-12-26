@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_codebuild_fleet`.
 const Set<String> _awsCodebuildFleetSensitive = <String>{};
@@ -308,7 +309,7 @@ final class AwsCodebuildFleet extends Resource {
     required TfArg<num> baseCapacity,
     required CodebuildFleetComputeType computeType,
     required CodebuildFleetEnvironmentType environmentType,
-    TfArg<String>? fleetServiceRole,
+    RefTo<AwsIamRole>? fleetServiceRole,
     TfArg<String>? imageId,
     required TfArg<String> name,
     CodebuildFleetOverflowBehavior? overflowBehavior,
@@ -327,7 +328,7 @@ final class AwsCodebuildFleet extends Resource {
            'base_capacity': baseCapacity,
            'compute_type': computeType,
            'environment_type': environmentType,
-           'fleet_service_role': ?fleetServiceRole,
+           'fleet_service_role': ?fleetServiceRole?.encodeAs('arn'),
            'image_id': ?imageId,
            'name': name,
            'overflow_behavior': ?overflowBehavior,

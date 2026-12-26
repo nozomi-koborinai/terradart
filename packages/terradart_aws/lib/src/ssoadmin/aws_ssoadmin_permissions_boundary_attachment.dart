@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_policy.dart' show AwsIamPolicy;
+import '../ssoadmin/aws_ssoadmin_permission_set.dart'
+    show AwsSsoadminPermissionSet;
+
 /// Sensitive field paths for `aws_ssoadmin_permissions_boundary_attachment`.
 const Set<String> _awsSsoadminPermissionsBoundaryAttachmentSensitive =
     <String>{};
@@ -38,13 +42,13 @@ final class SsoadminPermissionsBoundaryAttachmentCustomerManagedPolicyReference 
     this.path,
   });
 
-  final TfArg<String> name;
+  final RefTo<AwsIamPolicy> name;
 
   final TfArg<String>? path;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'path': ?path?.toTfJson(),
   };
 }
@@ -54,7 +58,7 @@ final class AwsSsoadminPermissionsBoundaryAttachment extends Resource {
   AwsSsoadminPermissionsBoundaryAttachment(
     super.localName, {
     required TfArg<String> instanceArn,
-    required TfArg<String> permissionSetArn,
+    required RefTo<AwsSsoadminPermissionSet> permissionSetArn,
     TfArg<String>? region,
     required SsoadminPermissionsBoundaryAttachmentPermissionsBoundary
     permissionsBoundary,
@@ -66,7 +70,7 @@ final class AwsSsoadminPermissionsBoundaryAttachment extends Resource {
          terraformType: tfType,
          argMap: {
            'instance_arn': instanceArn,
-           'permission_set_arn': permissionSetArn,
+           'permission_set_arn': permissionSetArn.encodeAs('arn'),
            'region': ?region,
            'permissions_boundary': TfArg.literal(permissionsBoundary.encode()),
          },

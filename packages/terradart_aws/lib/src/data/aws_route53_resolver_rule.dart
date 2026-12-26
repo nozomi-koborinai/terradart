@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_resolver_endpoint.dart'
+    show AwsRoute53ResolverEndpoint;
 import '../route53/aws_route53_resolver_rule.dart';
 
 /// Sensitive field paths for `aws_route53_resolver_rule`.
@@ -14,7 +16,7 @@ final class DataAwsRoute53ResolverRule extends Data {
     TfArg<String>? domainName,
     TfArg<String>? name,
     TfArg<String>? region,
-    TfArg<String>? resolverEndpointId,
+    RefTo<AwsRoute53ResolverEndpoint>? resolverEndpointId,
     TfArg<String>? resolverRuleId,
     TfArg<String>? ruleType,
     TfArg<Map<String, String>>? tags,
@@ -27,7 +29,7 @@ final class DataAwsRoute53ResolverRule extends Data {
            'domain_name': ?domainName,
            'name': ?name,
            'region': ?region,
-           'resolver_endpoint_id': ?resolverEndpointId,
+           'resolver_endpoint_id': ?resolverEndpointId?.encodeAs('id'),
            'resolver_rule_id': ?resolverRuleId,
            'rule_type': ?ruleType,
            'tags': ?tags,

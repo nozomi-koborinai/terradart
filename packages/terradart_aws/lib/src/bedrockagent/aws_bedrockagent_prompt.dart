@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent_alias.dart'
+    show AwsBedrockagentAgentAlias;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_bedrockagent_prompt`.
 const Set<String> _awsBedrockagentPromptSensitive = <String>{};
 
@@ -145,11 +149,11 @@ final class BedrockagentPromptGenAiResource {
 final class BedrockagentPromptAgent {
   const BedrockagentPromptAgent({required this.agentIdentifier});
 
-  final TfArg<String> agentIdentifier;
+  final RefTo<AwsBedrockagentAgentAlias> agentIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
-    'agent_identifier': agentIdentifier.toTfJson(),
+    'agent_identifier': agentIdentifier.encodeAs('agent_alias_arn').toTfJson(),
   };
 }
 
@@ -747,7 +751,7 @@ final class BedrockagentPromptTemplateConfigurationText {
 final class AwsBedrockagentPrompt extends Resource {
   AwsBedrockagentPrompt(
     super.localName, {
-    TfArg<String>? customerEncryptionKeyArn,
+    RefTo<AwsKmsKey>? customerEncryptionKeyArn,
     TfArg<String>? defaultVariant,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -761,7 +765,9 @@ final class AwsBedrockagentPrompt extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer_encryption_key_arn': ?customerEncryptionKeyArn,
+           'customer_encryption_key_arn': ?customerEncryptionKeyArn?.encodeAs(
+             'arn',
+           ),
            'default_variant': ?defaultVariant,
            'description': ?description,
            'name': name,

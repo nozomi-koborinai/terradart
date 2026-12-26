@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_bedrockagentcore_api_key_credential_provider`.
 const Set<String> _awsBedrockagentcoreApiKeyCredentialProviderSensitive =
     <String>{'api_key', 'api_key_wo'};
@@ -151,12 +154,12 @@ final class BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig {
 
   final TfArg<String> jsonKey;
 
-  final TfArg<String> secretId;
+  final RefTo<AwsSecretsmanagerSecret> secretId;
 
   @internal
   Map<String, Object?> encode() => {
     'json_key': jsonKey.toTfJson(),
-    'secret_id': secretId.toTfJson(),
+    'secret_id': secretId.encodeAs('id').toTfJson(),
   };
 }
 

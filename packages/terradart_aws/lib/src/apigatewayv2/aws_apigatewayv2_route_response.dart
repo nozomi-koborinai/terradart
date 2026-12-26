@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+import '../apigatewayv2/aws_apigatewayv2_route.dart' show AwsApigatewayv2Route;
+
 /// Sensitive field paths for `aws_apigatewayv2_route_response`.
 const Set<String> _awsApigatewayv2RouteResponseSensitive = <String>{};
 
@@ -9,11 +12,11 @@ const Set<String> _awsApigatewayv2RouteResponseSensitive = <String>{};
 final class AwsApigatewayv2RouteResponse extends Resource {
   AwsApigatewayv2RouteResponse(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     TfArg<String>? modelSelectionExpression,
     TfArg<String>? region,
     TfArg<Map<String, String>>? responseModels,
-    required TfArg<String> routeId,
+    required RefTo<AwsApigatewayv2Route> routeId,
     required TfArg<String> routeResponseKey,
     super.lifecycle,
     super.dependsOn,
@@ -22,11 +25,11 @@ final class AwsApigatewayv2RouteResponse extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'model_selection_expression': ?modelSelectionExpression,
            'region': ?region,
            'response_models': ?responseModels,
-           'route_id': routeId,
+           'route_id': routeId.encodeAs('id'),
            'route_response_key': routeResponseKey,
          },
        );

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_contact_flow.dart' show AwsConnectContactFlow;
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../connect/aws_connect_phone_number.dart' show AwsConnectPhoneNumber;
+
 /// Sensitive field paths for `aws_connect_phone_number_contact_flow_association`.
 const Set<String> _awsConnectPhoneNumberContactFlowAssociationSensitive =
     <String>{};
@@ -10,9 +14,9 @@ const Set<String> _awsConnectPhoneNumberContactFlowAssociationSensitive =
 final class AwsConnectPhoneNumberContactFlowAssociation extends Resource {
   AwsConnectPhoneNumberContactFlowAssociation(
     super.localName, {
-    required TfArg<String> contactFlowId,
-    required TfArg<String> instanceId,
-    required TfArg<String> phoneNumberId,
+    required RefTo<AwsConnectContactFlow> contactFlowId,
+    required RefTo<AwsConnectInstance> instanceId,
+    required RefTo<AwsConnectPhoneNumber> phoneNumberId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -21,9 +25,9 @@ final class AwsConnectPhoneNumberContactFlowAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'contact_flow_id': contactFlowId,
-           'instance_id': instanceId,
-           'phone_number_id': phoneNumberId,
+           'contact_flow_id': contactFlowId.encodeAs('contact_flow_id'),
+           'instance_id': instanceId.encodeAs('id'),
+           'phone_number_id': phoneNumberId.encodeAs('id'),
            'region': ?region,
          },
        );

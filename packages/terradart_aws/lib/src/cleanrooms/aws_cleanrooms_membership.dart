@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cleanrooms/aws_cleanrooms_collaboration.dart'
+    show AwsCleanroomsCollaboration;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -123,7 +125,7 @@ final class CleanroomsMembershipQueryCompute {
 final class AwsCleanroomsMembership extends Resource {
   AwsCleanroomsMembership(
     super.localName, {
-    required TfArg<String> collaborationId,
+    required RefTo<AwsCleanroomsCollaboration> collaborationId,
     required CleanroomsMembershipQueryLogStatus queryLogStatus,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -137,7 +139,7 @@ final class AwsCleanroomsMembership extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'collaboration_id': collaborationId,
+           'collaboration_id': collaborationId.encodeAs('id'),
            'query_log_status': queryLogStatus,
            'region': ?region,
            'tags': ?tags,

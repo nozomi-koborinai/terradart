@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssmcontacts/aws_ssmcontacts_contact.dart' show AwsSsmcontactsContact;
 import '../ssmcontacts/aws_ssmcontacts_plan.dart';
 
 /// Sensitive field paths for `aws_ssmcontacts_plan`.
@@ -11,14 +12,14 @@ const Set<String> _awsSsmcontactsPlanSensitive = <String>{};
 final class DataAwsSsmcontactsPlan extends Data {
   DataAwsSsmcontactsPlan(
     super.localName, {
-    required TfArg<String> contactId,
+    required RefTo<AwsSsmcontactsContact> contactId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'contact_id': contactId, 'region': ?region},
+         argMap: {'contact_id': contactId.encodeAs('arn'), 'region': ?region},
        );
 
   static const String tfType = 'aws_ssmcontacts_plan';

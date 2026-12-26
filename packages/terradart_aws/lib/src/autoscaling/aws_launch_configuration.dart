@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 
 /// Sensitive field paths for `aws_launch_configuration`.
 const Set<String> _awsLaunchConfigurationSensitive = <String>{};
@@ -332,7 +333,7 @@ final class AwsLaunchConfiguration extends Resource {
     TfArg<bool>? associatePublicIpAddress,
     TfArg<bool>? ebsOptimized,
     TfArg<bool>? enableMonitoring,
-    TfArg<String>? iamInstanceProfile,
+    RefTo<AwsIamInstanceProfile>? iamInstanceProfile,
     required TfArg<String> imageId,
     required TfArg<String> instanceType,
     TfArg<String>? keyName,
@@ -356,7 +357,7 @@ final class AwsLaunchConfiguration extends Resource {
            'associate_public_ip_address': ?associatePublicIpAddress,
            'ebs_optimized': ?ebsOptimized,
            'enable_monitoring': ?enableMonitoring,
-           'iam_instance_profile': ?iamInstanceProfile,
+           'iam_instance_profile': ?iamInstanceProfile?.encodeAs('name'),
            'image_id': imageId,
            'instance_type': instanceType,
            'key_name': ?keyName,

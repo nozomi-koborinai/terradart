@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_glossary.dart' show AwsDatazoneGlossary;
+
 /// Sensitive field paths for `aws_datazone_glossary_term`.
 const Set<String> _awsDatazoneGlossaryTermSensitive = <String>{};
 
@@ -29,14 +32,14 @@ extension type const DatazoneGlossaryTermStatus._(TfArg<String> _)
 final class DatazoneGlossaryTermRelations {
   const DatazoneGlossaryTermRelations({this.classifies, this.isA});
 
-  final TfArg<List<String>>? classifies;
+  final TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? classifies;
 
-  final TfArg<List<String>>? isA;
+  final TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? isA;
 
   @internal
   Map<String, Object?> encode() => {
-    'classifies': ?classifies?.toTfJson(),
-    'is_a': ?isA?.toTfJson(),
+    'classifies': ?classifies?.encodeAs('id').toTfJson(),
+    'is_a': ?isA?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -44,8 +47,8 @@ final class DatazoneGlossaryTermRelations {
 final class AwsDatazoneGlossaryTerm extends Resource {
   AwsDatazoneGlossaryTerm(
     super.localName, {
-    TfArg<String>? domainIdentifier,
-    required TfArg<String> glossaryIdentifier,
+    RefTo<AwsDatazoneDomain>? domainIdentifier,
+    required RefTo<AwsDatazoneGlossary> glossaryIdentifier,
     TfArg<String>? longDescription,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -59,8 +62,8 @@ final class AwsDatazoneGlossaryTerm extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_identifier': ?domainIdentifier,
-           'glossary_identifier': glossaryIdentifier,
+           'domain_identifier': ?domainIdentifier?.encodeAs('id'),
+           'glossary_identifier': glossaryIdentifier.encodeAs('id'),
            'long_description': ?longDescription,
            'name': name,
            'region': ?region,

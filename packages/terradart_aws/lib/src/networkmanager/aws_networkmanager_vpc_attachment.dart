@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc.dart' show AwsVpc;
+
 /// Sensitive field paths for `aws_networkmanager_vpc_attachment`.
 const Set<String> _awsNetworkmanagerVpcAttachmentSensitive = <String>{};
 
@@ -41,9 +44,9 @@ final class AwsNetworkmanagerVpcAttachment extends Resource {
     super.localName, {
     required TfArg<String> coreNetworkId,
     TfArg<String>? routingPolicyLabel,
-    required TfArg<List<String>> subnetArns,
+    required TfArg<List<RefTo<AwsSubnet>>> subnetArns,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> vpcArn,
+    required RefTo<AwsVpc> vpcArn,
     NetworkmanagerVpcAttachmentOptions? options,
     super.lifecycle,
     super.dependsOn,
@@ -54,9 +57,9 @@ final class AwsNetworkmanagerVpcAttachment extends Resource {
          argMap: {
            'core_network_id': coreNetworkId,
            'routing_policy_label': ?routingPolicyLabel,
-           'subnet_arns': subnetArns,
+           'subnet_arns': subnetArns.encodeAs('arn'),
            'tags': ?tags,
-           'vpc_arn': vpcArn,
+           'vpc_arn': vpcArn.encodeAs('arn'),
            if (options != null) 'options': TfArg.literal(options.encode()),
          },
        );

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_container_service.dart'
+    show AwsLightsailContainerService;
+
 /// Sensitive field paths for `aws_lightsail_container_service_deployment_version`.
 const Set<String> _awsLightsailContainerServiceDeploymentVersionSensitive =
     <String>{};
@@ -104,7 +107,7 @@ final class AwsLightsailContainerServiceDeploymentVersion extends Resource {
   AwsLightsailContainerServiceDeploymentVersion(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> serviceName,
+    required RefTo<AwsLightsailContainerService> serviceName,
     required List<LightsailContainerServiceDeploymentVersionContainer>
     container,
     LightsailContainerServiceDeploymentVersionPublicEndpoint? publicEndpoint,
@@ -116,7 +119,7 @@ final class AwsLightsailContainerServiceDeploymentVersion extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('name'),
            'container': TfArg.literal([for (final e in container) e.encode()]),
            if (publicEndpoint != null)
              'public_endpoint': TfArg.literal(publicEndpoint.encode()),

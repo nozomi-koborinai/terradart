@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+
 /// Sensitive field paths for `aws_ami`.
 const Set<String> _awsAmiSensitive = <String>{};
 
@@ -109,7 +111,7 @@ final class AmiEbsBlockDevice {
 
   final TfArg<String>? outpostArn;
 
-  final TfArg<String>? snapshotId;
+  final RefTo<AwsEbsSnapshot>? snapshotId;
 
   final TfArg<num>? throughput;
 
@@ -124,7 +126,7 @@ final class AmiEbsBlockDevice {
     'encrypted': ?encrypted?.toTfJson(),
     'iops': ?iops?.toTfJson(),
     'outpost_arn': ?outpostArn?.toTfJson(),
-    'snapshot_id': ?snapshotId?.toTfJson(),
+    'snapshot_id': ?snapshotId?.encodeAs('id').toTfJson(),
     'throughput': ?throughput?.toTfJson(),
     'volume_size': ?volumeSize?.toTfJson(),
     'volume_type': ?volumeType?.toTfJson(),

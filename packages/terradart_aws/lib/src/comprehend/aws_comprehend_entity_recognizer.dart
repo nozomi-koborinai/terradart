@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_comprehend_entity_recognizer`.
 const Set<String> _awsComprehendEntityRecognizerSensitive = <String>{};
@@ -482,7 +483,7 @@ final class ComprehendEntityRecognizerVpcConfig {
 final class AwsComprehendEntityRecognizer extends Resource {
   AwsComprehendEntityRecognizer(
     super.localName, {
-    required TfArg<String> dataAccessRoleArn,
+    required RefTo<AwsIamRole> dataAccessRoleArn,
     required ComprehendEntityRecognizerLanguageCode languageCode,
     TfArg<String>? modelKmsKeyId,
     required TfArg<String> name,
@@ -499,7 +500,7 @@ final class AwsComprehendEntityRecognizer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_access_role_arn': dataAccessRoleArn,
+           'data_access_role_arn': dataAccessRoleArn.encodeAs('arn'),
            'language_code': languageCode,
            'model_kms_key_id': ?modelKmsKeyId,
            'name': name,

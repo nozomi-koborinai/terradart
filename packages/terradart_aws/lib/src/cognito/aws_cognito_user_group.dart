@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_cognito_user_group`.
@@ -16,7 +17,7 @@ final class AwsCognitoUserGroup extends Resource {
     TfArg<num>? precedence,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -29,7 +30,7 @@ final class AwsCognitoUserGroup extends Resource {
            'precedence': ?precedence,
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_member`.
 const Set<String> _awsGuarddutyMemberSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsGuarddutyMember extends Resource {
   AwsGuarddutyMember(
     super.localName, {
     required TfArg<String> accountId,
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     TfArg<bool>? disableEmailNotification,
     required TfArg<String> email,
     TfArg<String>? invitationMessage,
@@ -24,7 +26,7 @@ final class AwsGuarddutyMember extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId,
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'disable_email_notification': ?disableEmailNotification,
            'email': email,
            'invitation_message': ?invitationMessage,

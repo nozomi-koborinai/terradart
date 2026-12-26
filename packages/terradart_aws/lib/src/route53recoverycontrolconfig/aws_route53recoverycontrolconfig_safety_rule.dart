@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53recoverycontrolconfig/aws_route53recoverycontrolconfig_control_panel.dart'
+    show AwsRoute53recoverycontrolconfigControlPanel;
+import '../route53recoverycontrolconfig/aws_route53recoverycontrolconfig_routing_control.dart'
+    show AwsRoute53recoverycontrolconfigRoutingControl;
+
 /// Sensitive field paths for `aws_route53recoverycontrolconfig_safety_rule`.
 const Set<String> _awsRoute53recoverycontrolconfigSafetyRuleSensitive =
     <String>{};
@@ -16,12 +21,14 @@ sealed class Route53recoverycontrolconfigSafetyRuleControls {
 
   /// Sets `asserted_controls`.
   const factory Route53recoverycontrolconfigSafetyRuleControls.assertedControls(
-    TfArg<List<String>> assertedControls,
+    TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
+    assertedControls,
   ) = Route53recoverycontrolconfigSafetyRuleAssertedControls;
 
   /// Sets `gating_controls`.
   const factory Route53recoverycontrolconfigSafetyRuleControls.gatingControls(
-    TfArg<List<String>> gatingControls,
+    TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
+    gatingControls,
   ) = Route53recoverycontrolconfigSafetyRuleGatingControls;
 
   /// The Terraform argument this choice sets.
@@ -44,7 +51,8 @@ final class Route53recoverycontrolconfigSafetyRuleAssertedControls
     this.assertedControls,
   );
 
-  final TfArg<List<String>> assertedControls;
+  final TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
+  assertedControls;
 
   @internal
   @override
@@ -53,13 +61,13 @@ final class Route53recoverycontrolconfigSafetyRuleAssertedControls
   @internal
   @override
   Map<String, Object?> encode() => {
-    'asserted_controls': assertedControls.toTfJson(),
+    'asserted_controls': assertedControls.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'asserted_controls': assertedControls,
+    'asserted_controls': assertedControls.encodeAs('arn'),
   };
 }
 
@@ -70,7 +78,8 @@ final class Route53recoverycontrolconfigSafetyRuleGatingControls
     this.gatingControls,
   );
 
-  final TfArg<List<String>> gatingControls;
+  final TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
+  gatingControls;
 
   @internal
   @override
@@ -79,12 +88,14 @@ final class Route53recoverycontrolconfigSafetyRuleGatingControls
   @internal
   @override
   Map<String, Object?> encode() => {
-    'gating_controls': gatingControls.toTfJson(),
+    'gating_controls': gatingControls.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'gating_controls': gatingControls};
+  Map<String, TfArg<Object?>> get argMap => {
+    'gating_controls': gatingControls.encodeAs('arn'),
+  };
 }
 
 /// Typed helper for the `rule_config` block of
@@ -145,10 +156,11 @@ final class AwsRoute53recoverycontrolconfigSafetyRule extends Resource {
   AwsRoute53recoverycontrolconfigSafetyRule(
     super.localName, {
     required Route53recoverycontrolconfigSafetyRuleControls controls,
-    required TfArg<String> controlPanelArn,
+    required RefTo<AwsRoute53recoverycontrolconfigControlPanel> controlPanelArn,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<String>>? targetControls,
+    TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>?
+    targetControls,
     required TfArg<num> waitPeriodMs,
     required Route53recoverycontrolconfigSafetyRuleConfig ruleConfig,
     super.lifecycle,
@@ -159,10 +171,10 @@ final class AwsRoute53recoverycontrolconfigSafetyRule extends Resource {
          terraformType: tfType,
          argMap: {
            ...controls.argMap,
-           'control_panel_arn': controlPanelArn,
+           'control_panel_arn': controlPanelArn.encodeAs('arn'),
            'name': name,
            'tags': ?tags,
-           'target_controls': ?targetControls,
+           'target_controls': ?targetControls?.encodeAs('arn'),
            'wait_period_ms': waitPeriodMs,
            'rule_config': TfArg.literal(ruleConfig.encode()),
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../signer/aws_signer_signing_profile.dart' show AwsSignerSigningProfile;
+
 /// Sensitive field paths for `aws_lambda_code_signing_config`.
 const Set<String> _awsLambdaCodeSigningConfigSensitive = <String>{};
 
@@ -14,11 +16,13 @@ final class LambdaCodeSigningConfigAllowedPublishers {
     required this.signingProfileVersionArns,
   });
 
-  final TfArg<List<String>> signingProfileVersionArns;
+  final TfArg<List<RefTo<AwsSignerSigningProfile>>> signingProfileVersionArns;
 
   @internal
   Map<String, Object?> encode() => {
-    'signing_profile_version_arns': signingProfileVersionArns.toTfJson(),
+    'signing_profile_version_arns': signingProfileVersionArns
+        .encodeAs('version_arn')
+        .toTfJson(),
   };
 }
 

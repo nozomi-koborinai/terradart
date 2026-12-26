@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+
 /// Sensitive field paths for `aws_ebs_fast_snapshot_restore`.
 const Set<String> _awsEbsFastSnapshotRestoreSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsEbsFastSnapshotRestore extends Resource {
     super.localName, {
     required TfArg<String> availabilityZone,
     TfArg<String>? region,
-    required TfArg<String> snapshotId,
+    required RefTo<AwsEbsSnapshot> snapshotId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsEbsFastSnapshotRestore extends Resource {
          argMap: {
            'availability_zone': availabilityZone,
            'region': ?region,
-           'snapshot_id': snapshotId,
+           'snapshot_id': snapshotId.encodeAs('id'),
          },
        );
 

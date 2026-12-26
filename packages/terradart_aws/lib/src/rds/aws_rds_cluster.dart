@@ -3,8 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_cluster_snapshot.dart' show AwsDbClusterSnapshot;
+import '../db/aws_db_parameter_group.dart' show AwsDbParameterGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../rds/aws_rds_certificate.dart' show AwsRdsCertificate;
+import '../rds/aws_rds_cluster_parameter_group.dart'
+    show AwsRdsClusterParameterGroup;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_rds_cluster`.
@@ -442,12 +448,12 @@ sealed class RdsClusterSourceCluster {
 
   /// Sets `source_cluster_identifier`.
   const factory RdsClusterSourceCluster.sourceClusterIdentifier(
-    TfArg<String> sourceClusterIdentifier,
+    RefTo<AwsRdsCluster> sourceClusterIdentifier,
   ) = RdsClusterSourceClusterIdentifier;
 
   /// Sets `source_cluster_resource_id`.
   const factory RdsClusterSourceCluster.sourceClusterResourceId(
-    TfArg<String> sourceClusterResourceId,
+    RefTo<AwsRdsCluster> sourceClusterResourceId,
   ) = RdsClusterSourceClusterResourceId;
 
   /// The Terraform argument this choice sets.
@@ -462,7 +468,7 @@ sealed class RdsClusterSourceCluster {
 final class RdsClusterSourceClusterIdentifier extends RdsClusterSourceCluster {
   const RdsClusterSourceClusterIdentifier(this.sourceClusterIdentifier);
 
-  final TfArg<String> sourceClusterIdentifier;
+  final RefTo<AwsRdsCluster> sourceClusterIdentifier;
 
   @internal
   @override
@@ -471,7 +477,9 @@ final class RdsClusterSourceClusterIdentifier extends RdsClusterSourceCluster {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_cluster_identifier': sourceClusterIdentifier.toTfJson(),
+    'source_cluster_identifier': sourceClusterIdentifier
+        .encodeAs('cluster_identifier')
+        .toTfJson(),
   };
 }
 
@@ -479,7 +487,7 @@ final class RdsClusterSourceClusterIdentifier extends RdsClusterSourceCluster {
 final class RdsClusterSourceClusterResourceId extends RdsClusterSourceCluster {
   const RdsClusterSourceClusterResourceId(this.sourceClusterResourceId);
 
-  final TfArg<String> sourceClusterResourceId;
+  final RefTo<AwsRdsCluster> sourceClusterResourceId;
 
   @internal
   @override
@@ -488,7 +496,9 @@ final class RdsClusterSourceClusterResourceId extends RdsClusterSourceCluster {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_cluster_resource_id': sourceClusterResourceId.toTfJson(),
+    'source_cluster_resource_id': sourceClusterResourceId
+        .encodeAs('cluster_resource_id')
+        .toTfJson(),
   };
 }
 
@@ -632,7 +642,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<List<String>>? availabilityZones,
     TfArg<num>? backtrackWindow,
     TfArg<num>? backupRetentionPeriod,
-    TfArg<String>? caCertificateIdentifier,
+    RefTo<AwsRdsCertificate>? caCertificateIdentifier,
     RdsClusterIdentifier? clusterIdentifier,
     TfArg<List<String>>? clusterMembers,
     RdsClusterScalabilityType? clusterScalabilityType,
@@ -640,14 +650,14 @@ final class AwsRdsCluster extends Resource {
     RdsClusterDatabaseInsightsMode? databaseInsightsMode,
     TfArg<String>? databaseName,
     TfArg<String>? dbClusterInstanceClass,
-    TfArg<String>? dbClusterParameterGroupName,
-    TfArg<String>? dbInstanceParameterGroupName,
+    RefTo<AwsRdsClusterParameterGroup>? dbClusterParameterGroupName,
+    RefTo<AwsDbParameterGroup>? dbInstanceParameterGroupName,
     TfArg<String>? dbSubnetGroupName,
     TfArg<String>? dbSystemId,
     TfArg<bool>? deleteAutomatedBackups,
     TfArg<bool>? deletionProtection,
     TfArg<String>? domain,
-    TfArg<String>? domainIamRoleName,
+    RefTo<AwsIamRole>? domainIamRoleName,
     TfArg<bool>? enableGlobalWriteForwarding,
     TfArg<bool>? enableHttpEndpoint,
     TfArg<bool>? enableLocalWriteForwarding,
@@ -660,7 +670,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<String>? finalSnapshotIdentifier,
     TfArg<String>? globalClusterIdentifier,
     TfArg<bool>? iamDatabaseAuthenticationEnabled,
-    TfArg<List<String>>? iamRoles,
+    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
     TfArg<num>? iops,
     RefTo<AwsKmsKey>? kmsKeyId,
     RdsClusterMasterPassword? masterPassword,
@@ -668,7 +678,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<String>? masterUserSecretKmsKeyId,
     TfArg<String>? masterUsername,
     TfArg<num>? monitoringInterval,
-    TfArg<String>? monitoringRoleArn,
+    RefTo<AwsIamRole>? monitoringRoleArn,
     RdsClusterNetworkType? networkType,
     TfArg<bool>? performanceInsightsEnabled,
     RefTo<AwsKmsKey>? performanceInsightsKmsKeyId,
@@ -680,7 +690,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<String>? region,
     TfArg<String>? replicationSourceIdentifier,
     TfArg<bool>? skipFinalSnapshot,
-    TfArg<String>? snapshotIdentifier,
+    RefTo<AwsDbClusterSnapshot>? snapshotIdentifier,
     TfArg<String>? sourceRegion,
     TfArg<bool>? storageEncrypted,
     TfArg<String>? storageType,
@@ -706,7 +716,9 @@ final class AwsRdsCluster extends Resource {
            'availability_zones': ?availabilityZones,
            'backtrack_window': ?backtrackWindow,
            'backup_retention_period': ?backupRetentionPeriod,
-           'ca_certificate_identifier': ?caCertificateIdentifier,
+           'ca_certificate_identifier': ?caCertificateIdentifier?.encodeAs(
+             'id',
+           ),
            ...?clusterIdentifier?.argMap,
            'cluster_members': ?clusterMembers,
            'cluster_scalability_type': ?clusterScalabilityType,
@@ -714,14 +726,16 @@ final class AwsRdsCluster extends Resource {
            'database_insights_mode': ?databaseInsightsMode,
            'database_name': ?databaseName,
            'db_cluster_instance_class': ?dbClusterInstanceClass,
-           'db_cluster_parameter_group_name': ?dbClusterParameterGroupName,
-           'db_instance_parameter_group_name': ?dbInstanceParameterGroupName,
+           'db_cluster_parameter_group_name': ?dbClusterParameterGroupName
+               ?.encodeAs('name'),
+           'db_instance_parameter_group_name': ?dbInstanceParameterGroupName
+               ?.encodeAs('name'),
            'db_subnet_group_name': ?dbSubnetGroupName,
            'db_system_id': ?dbSystemId,
            'delete_automated_backups': ?deleteAutomatedBackups,
            'deletion_protection': ?deletionProtection,
            'domain': ?domain,
-           'domain_iam_role_name': ?domainIamRoleName,
+           'domain_iam_role_name': ?domainIamRoleName?.encodeAs('name'),
            'enable_global_write_forwarding': ?enableGlobalWriteForwarding,
            'enable_http_endpoint': ?enableHttpEndpoint,
            'enable_local_write_forwarding': ?enableLocalWriteForwarding,
@@ -734,7 +748,7 @@ final class AwsRdsCluster extends Resource {
            'global_cluster_identifier': ?globalClusterIdentifier,
            'iam_database_authentication_enabled':
                ?iamDatabaseAuthenticationEnabled,
-           'iam_roles': ?iamRoles,
+           'iam_roles': ?iamRoles?.encodeAs('arn'),
            'iops': ?iops,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            ...?masterPassword?.argMap,
@@ -742,7 +756,7 @@ final class AwsRdsCluster extends Resource {
            'master_user_secret_kms_key_id': ?masterUserSecretKmsKeyId,
            'master_username': ?masterUsername,
            'monitoring_interval': ?monitoringInterval,
-           'monitoring_role_arn': ?monitoringRoleArn,
+           'monitoring_role_arn': ?monitoringRoleArn?.encodeAs('arn'),
            'network_type': ?networkType,
            'performance_insights_enabled': ?performanceInsightsEnabled,
            'performance_insights_kms_key_id': ?performanceInsightsKmsKeyId
@@ -756,7 +770,7 @@ final class AwsRdsCluster extends Resource {
            'region': ?region,
            'replication_source_identifier': ?replicationSourceIdentifier,
            'skip_final_snapshot': ?skipFinalSnapshot,
-           'snapshot_identifier': ?snapshotIdentifier,
+           'snapshot_identifier': ?snapshotIdentifier?.encodeAs('id'),
            'source_region': ?sourceRegion,
            'storage_encrypted': ?storageEncrypted,
            'storage_type': ?storageType,

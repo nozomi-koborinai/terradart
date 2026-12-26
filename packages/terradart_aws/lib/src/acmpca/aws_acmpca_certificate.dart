@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+
 /// Sensitive field paths for `aws_acmpca_certificate`.
 const Set<String> _awsAcmpcaCertificateSensitive = <String>{};
 
@@ -117,7 +120,7 @@ final class AwsAcmpcaCertificate extends Resource {
   AwsAcmpcaCertificate(
     super.localName, {
     TfArg<String>? apiPassthrough,
-    required TfArg<String> certificateAuthorityArn,
+    required RefTo<AwsAcmpcaCertificateAuthority> certificateAuthorityArn,
     required TfArg<String> certificateSigningRequest,
     TfArg<String>? region,
     required AcmpcaCertificateSigningAlgorithm signingAlgorithm,
@@ -131,7 +134,7 @@ final class AwsAcmpcaCertificate extends Resource {
          terraformType: tfType,
          argMap: {
            'api_passthrough': ?apiPassthrough,
-           'certificate_authority_arn': certificateAuthorityArn,
+           'certificate_authority_arn': certificateAuthorityArn.encodeAs('arn'),
            'certificate_signing_request': certificateSigningRequest,
            'region': ?region,
            'signing_algorithm': signingAlgorithm,

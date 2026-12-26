@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+
 /// Sensitive field paths for `aws_opensearch_domain_policy`.
 const Set<String> _awsOpensearchDomainPolicySensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsOpensearchDomainPolicy extends Resource {
   AwsOpensearchDomainPolicy(
     super.localName, {
     required TfArg<String> accessPolicies,
-    required TfArg<String> domainName,
+    required RefTo<AwsOpensearchDomain> domainName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +22,7 @@ final class AwsOpensearchDomainPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'access_policies': accessPolicies,
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'region': ?region,
          },
        );

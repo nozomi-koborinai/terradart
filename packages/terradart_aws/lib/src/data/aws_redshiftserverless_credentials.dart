@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshiftserverless/aws_redshiftserverless_workgroup.dart'
+    show AwsRedshiftserverlessWorkgroup;
+
 /// Sensitive field paths for `aws_redshiftserverless_credentials`.
 const Set<String> _awsRedshiftserverlessCredentialsSensitive = <String>{
   'db_password',
@@ -14,7 +17,7 @@ final class DataAwsRedshiftserverlessCredentials extends Data {
     TfArg<String>? dbName,
     TfArg<num>? durationSeconds,
     TfArg<String>? region,
-    required TfArg<String> workgroupName,
+    required RefTo<AwsRedshiftserverlessWorkgroup> workgroupName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +27,7 @@ final class DataAwsRedshiftserverlessCredentials extends Data {
            'db_name': ?dbName,
            'duration_seconds': ?durationSeconds,
            'region': ?region,
-           'workgroup_name': workgroupName,
+           'workgroup_name': workgroupName.encodeAs('workgroup_name'),
          },
        );
 

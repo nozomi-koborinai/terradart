@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_vpc_endpoint_private_dns`.
 const Set<String> _awsVpcEndpointPrivateDnsSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsVpcEndpointPrivateDns extends Resource {
     super.localName, {
     required TfArg<bool> privateDnsEnabled,
     TfArg<String>? region,
-    required TfArg<String> vpcEndpointId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsVpcEndpointPrivateDns extends Resource {
          argMap: {
            'private_dns_enabled': privateDnsEnabled,
            'region': ?region,
-           'vpc_endpoint_id': vpcEndpointId,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
          },
        );
 

@@ -3,7 +3,9 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../msk/aws_msk_cluster.dart' show AwsMskCluster;
 
 /// Sensitive field paths for `aws_msk_vpc_connection`.
 const Set<String> _awsMskVpcConnectionSensitive = <String>{};
@@ -13,11 +15,11 @@ final class AwsMskVpcConnection extends Resource {
   AwsMskVpcConnection(
     super.localName, {
     required TfArg<String> authentication,
-    required TfArg<List<String>> clientSubnets,
+    required TfArg<List<RefTo<AwsSubnet>>> clientSubnets,
     TfArg<String>? region,
     required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> targetClusterArn,
+    required RefTo<AwsMskCluster> targetClusterArn,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
     super.dependsOn,
@@ -27,11 +29,11 @@ final class AwsMskVpcConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'authentication': authentication,
-           'client_subnets': clientSubnets,
+           'client_subnets': clientSubnets.encodeAs('id'),
            'region': ?region,
            'security_groups': securityGroups.encodeAs('id'),
            'tags': ?tags,
-           'target_cluster_arn': targetClusterArn,
+           'target_cluster_arn': targetClusterArn.encodeAs('arn'),
            'vpc_id': vpcId.encodeAs('id'),
          },
        );

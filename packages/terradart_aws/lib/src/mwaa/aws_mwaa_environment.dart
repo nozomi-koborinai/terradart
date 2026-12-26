@@ -8,6 +8,7 @@ import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_mwaa_environment`.
 const Set<String> _awsMwaaEnvironmentSensitive = <String>{
@@ -251,7 +252,7 @@ final class AwsMwaaEnvironment extends Resource {
     super.localName, {
     Sensitive<Map<String, String>>? airflowConfigurationOptions,
     TfArg<String>? airflowVersion,
-    required TfArg<String> dagS3Path,
+    required RefTo<AwsS3Object> dagS3Path,
     MwaaEnvironmentEndpointManagement? endpointManagement,
     TfArg<String>? environmentClass,
     required RefTo<AwsIamRole> executionRoleArn,
@@ -261,15 +262,15 @@ final class AwsMwaaEnvironment extends Resource {
     TfArg<num>? minWebservers,
     TfArg<num>? minWorkers,
     required TfArg<String> name,
-    TfArg<String>? pluginsS3ObjectVersion,
-    TfArg<String>? pluginsS3Path,
+    RefTo<AwsS3Object>? pluginsS3ObjectVersion,
+    RefTo<AwsS3Object>? pluginsS3Path,
     TfArg<String>? region,
     TfArg<String>? requirementsS3ObjectVersion,
-    TfArg<String>? requirementsS3Path,
+    RefTo<AwsS3Object>? requirementsS3Path,
     TfArg<num>? schedulers,
     required RefTo<AwsS3Bucket> sourceBucketArn,
     TfArg<String>? startupScriptS3ObjectVersion,
-    TfArg<String>? startupScriptS3Path,
+    RefTo<AwsS3Object>? startupScriptS3Path,
     TfArg<Map<String, String>>? tags,
     MwaaEnvironmentWebserverAccessMode? webserverAccessMode,
     TfArg<String>? weeklyMaintenanceWindowStart,
@@ -285,7 +286,7 @@ final class AwsMwaaEnvironment extends Resource {
          argMap: {
            'airflow_configuration_options': ?airflowConfigurationOptions,
            'airflow_version': ?airflowVersion,
-           'dag_s3_path': dagS3Path,
+           'dag_s3_path': dagS3Path.encodeAs('key'),
            'endpoint_management': ?endpointManagement,
            'environment_class': ?environmentClass,
            'execution_role_arn': executionRoleArn.encodeAs('arn'),
@@ -295,15 +296,17 @@ final class AwsMwaaEnvironment extends Resource {
            'min_webservers': ?minWebservers,
            'min_workers': ?minWorkers,
            'name': name,
-           'plugins_s3_object_version': ?pluginsS3ObjectVersion,
-           'plugins_s3_path': ?pluginsS3Path,
+           'plugins_s3_object_version': ?pluginsS3ObjectVersion?.encodeAs(
+             'version_id',
+           ),
+           'plugins_s3_path': ?pluginsS3Path?.encodeAs('key'),
            'region': ?region,
            'requirements_s3_object_version': ?requirementsS3ObjectVersion,
-           'requirements_s3_path': ?requirementsS3Path,
+           'requirements_s3_path': ?requirementsS3Path?.encodeAs('key'),
            'schedulers': ?schedulers,
            'source_bucket_arn': sourceBucketArn.encodeAs('arn'),
            'startup_script_s3_object_version': ?startupScriptS3ObjectVersion,
-           'startup_script_s3_path': ?startupScriptS3Path,
+           'startup_script_s3_path': ?startupScriptS3Path?.encodeAs('key'),
            'tags': ?tags,
            'webserver_access_mode': ?webserverAccessMode,
            'weekly_maintenance_window_start': ?weeklyMaintenanceWindowStart,

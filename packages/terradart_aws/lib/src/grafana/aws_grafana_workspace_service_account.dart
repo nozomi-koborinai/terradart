@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../grafana/aws_grafana_workspace.dart' show AwsGrafanaWorkspace;
+
 /// Sensitive field paths for `aws_grafana_workspace_service_account`.
 const Set<String> _awsGrafanaWorkspaceServiceAccountSensitive = <String>{};
 
@@ -41,7 +43,7 @@ final class AwsGrafanaWorkspaceServiceAccount extends Resource {
     required GrafanaWorkspaceServiceAccountGrafanaRole grafanaRole,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsGrafanaWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -52,7 +54,7 @@ final class AwsGrafanaWorkspaceServiceAccount extends Resource {
            'grafana_role': grafanaRole,
            'name': name,
            'region': ?region,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

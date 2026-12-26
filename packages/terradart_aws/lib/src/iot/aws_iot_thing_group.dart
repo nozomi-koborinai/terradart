@@ -40,7 +40,7 @@ final class AwsIotThingGroup extends Resource {
   AwsIotThingGroup(
     super.localName, {
     required TfArg<String> name,
-    TfArg<String>? parentGroupName,
+    RefTo<AwsIotThingGroup>? parentGroupName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     IotThingGroupProperties? properties,
@@ -52,7 +52,7 @@ final class AwsIotThingGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'parent_group_name': ?parentGroupName,
+           'parent_group_name': ?parentGroupName?.encodeAs('name'),
            'region': ?region,
            'tags': ?tags,
            if (properties != null)

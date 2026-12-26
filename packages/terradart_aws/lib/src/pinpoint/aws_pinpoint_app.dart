@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_pinpoint_app`.
 const Set<String> _awsPinpointAppSensitive = <String>{};
 
@@ -83,7 +85,7 @@ final class PinpointAppCampaignHook {
     this.webUrl,
   });
 
-  final TfArg<String>? lambdaFunctionName;
+  final RefTo<AwsLambdaFunction>? lambdaFunctionName;
 
   final PinpointAppMode? mode;
 
@@ -91,7 +93,7 @@ final class PinpointAppCampaignHook {
 
   @internal
   Map<String, Object?> encode() => {
-    'lambda_function_name': ?lambdaFunctionName?.toTfJson(),
+    'lambda_function_name': ?lambdaFunctionName?.encodeAs('arn').toTfJson(),
     'mode': ?mode?.toTfJson(),
     'web_url': ?webUrl?.toTfJson(),
   };

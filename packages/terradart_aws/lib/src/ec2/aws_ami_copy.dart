@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_ami_copy`.
@@ -39,7 +40,7 @@ final class AwsAmiCopy extends Resource {
     RefTo<AwsKmsKey>? kmsKeyId,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> sourceAmiId,
+    required RefTo<AwsAmi> sourceAmiId,
     required TfArg<String> sourceAmiRegion,
     TfArg<Map<String, String>>? tags,
     List<AmiCopyEbsBlockDevice>? ebsBlockDevice,
@@ -58,7 +59,7 @@ final class AwsAmiCopy extends Resource {
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'name': name,
            'region': ?region,
-           'source_ami_id': sourceAmiId,
+           'source_ami_id': sourceAmiId.encodeAs('id'),
            'source_ami_region': sourceAmiRegion,
            'tags': ?tags,
            if (ebsBlockDevice != null)

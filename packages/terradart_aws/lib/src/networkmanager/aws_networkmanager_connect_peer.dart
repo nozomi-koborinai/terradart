@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../networkmanager/aws_networkmanager_connect_attachment.dart'
+    show AwsNetworkmanagerConnectAttachment;
+
 /// Sensitive field paths for `aws_networkmanager_connect_peer`.
 const Set<String> _awsNetworkmanagerConnectPeerSensitive = <String>{};
 
@@ -22,11 +26,11 @@ final class NetworkmanagerConnectPeerBgpOptions {
 final class AwsNetworkmanagerConnectPeer extends Resource {
   AwsNetworkmanagerConnectPeer(
     super.localName, {
-    required TfArg<String> connectAttachmentId,
+    required RefTo<AwsNetworkmanagerConnectAttachment> connectAttachmentId,
     TfArg<String>? coreNetworkAddress,
     TfArg<List<String>>? insideCidrBlocks,
     required TfArg<String> peerAddress,
-    TfArg<String>? subnetArn,
+    RefTo<AwsSubnet>? subnetArn,
     TfArg<Map<String, String>>? tags,
     NetworkmanagerConnectPeerBgpOptions? bgpOptions,
     super.lifecycle,
@@ -36,11 +40,11 @@ final class AwsNetworkmanagerConnectPeer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connect_attachment_id': connectAttachmentId,
+           'connect_attachment_id': connectAttachmentId.encodeAs('id'),
            'core_network_address': ?coreNetworkAddress,
            'inside_cidr_blocks': ?insideCidrBlocks,
            'peer_address': peerAddress,
-           'subnet_arn': ?subnetArn,
+           'subnet_arn': ?subnetArn?.encodeAs('arn'),
            'tags': ?tags,
            if (bgpOptions != null)
              'bgp_options': TfArg.literal(bgpOptions.encode()),

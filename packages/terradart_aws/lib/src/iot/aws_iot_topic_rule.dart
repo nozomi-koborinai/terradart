@@ -7,6 +7,7 @@ import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_iot_topic_rule`.
 const Set<String> _awsIotTopicRuleSensitive = <String>{};
@@ -656,13 +657,13 @@ final class IotTopicRuleSns {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> targetArn;
+  final RefTo<AwsSnsTopic> targetArn;
 
   @internal
   Map<String, Object?> encode() => {
     'message_format': ?messageFormat?.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'target_arn': targetArn.toTfJson(),
+    'target_arn': targetArn.encodeAs('arn').toTfJson(),
   };
 }
 

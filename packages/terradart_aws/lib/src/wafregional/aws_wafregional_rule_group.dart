@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../wafregional/aws_wafregional_rule.dart' show AwsWafregionalRule;
+
 /// Sensitive field paths for `aws_wafregional_rule_group`.
 const Set<String> _awsWafregionalRuleGroupSensitive = <String>{};
 
@@ -19,7 +21,7 @@ final class WafregionalRuleGroupActivatedRule {
 
   final TfArg<num> priority;
 
-  final TfArg<String> ruleId;
+  final RefTo<AwsWafregionalRule> ruleId;
 
   final TfArg<String>? type;
 
@@ -28,7 +30,7 @@ final class WafregionalRuleGroupActivatedRule {
   @internal
   Map<String, Object?> encode() => {
     'priority': priority.toTfJson(),
-    'rule_id': ruleId.toTfJson(),
+    'rule_id': ruleId.encodeAs('id').toTfJson(),
     'type': ?type?.toTfJson(),
     'action': action.encode(),
   };

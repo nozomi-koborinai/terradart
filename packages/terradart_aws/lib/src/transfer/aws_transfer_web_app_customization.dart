@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../transfer/aws_transfer_web_app.dart' show AwsTransferWebApp;
+
 /// Sensitive field paths for `aws_transfer_web_app_customization`.
 const Set<String> _awsTransferWebAppCustomizationSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsTransferWebAppCustomization extends Resource {
     TfArg<String>? logoFile,
     TfArg<String>? region,
     TfArg<String>? title,
-    required TfArg<String> webAppId,
+    required RefTo<AwsTransferWebApp> webAppId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AwsTransferWebAppCustomization extends Resource {
            'logo_file': ?logoFile,
            'region': ?region,
            'title': ?title,
-           'web_app_id': webAppId,
+           'web_app_id': webAppId.encodeAs('web_app_id'),
          },
        );
 

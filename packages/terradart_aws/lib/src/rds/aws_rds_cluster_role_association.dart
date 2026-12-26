@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
 
 /// Sensitive field paths for `aws_rds_cluster_role_association`.
 const Set<String> _awsRdsClusterRoleAssociationSensitive = <String>{};
@@ -11,7 +12,7 @@ const Set<String> _awsRdsClusterRoleAssociationSensitive = <String>{};
 final class AwsRdsClusterRoleAssociation extends Resource {
   AwsRdsClusterRoleAssociation(
     super.localName, {
-    required TfArg<String> dbClusterIdentifier,
+    required RefTo<AwsRdsCluster> dbClusterIdentifier,
     TfArg<String>? featureName,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
@@ -22,7 +23,7 @@ final class AwsRdsClusterRoleAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'db_cluster_identifier': dbClusterIdentifier,
+           'db_cluster_identifier': dbClusterIdentifier.encodeAs('id'),
            'feature_name': ?featureName,
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),

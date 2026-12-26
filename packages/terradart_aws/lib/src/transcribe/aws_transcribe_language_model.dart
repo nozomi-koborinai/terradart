@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_transcribe_language_model`.
 const Set<String> _awsTranscribeLanguageModelSensitive = <String>{};
 
@@ -522,7 +524,7 @@ final class TranscribeLanguageModelInputDataConfig {
     this.tuningDataS3Uri,
   });
 
-  final TfArg<String> dataAccessRoleArn;
+  final RefTo<AwsIamRole> dataAccessRoleArn;
 
   final TfArg<String> s3Uri;
 
@@ -530,7 +532,7 @@ final class TranscribeLanguageModelInputDataConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_access_role_arn': dataAccessRoleArn.toTfJson(),
+    'data_access_role_arn': dataAccessRoleArn.encodeAs('arn').toTfJson(),
     's3_uri': s3Uri.toTfJson(),
     'tuning_data_s3_uri': ?tuningDataS3Uri?.toTfJson(),
   };

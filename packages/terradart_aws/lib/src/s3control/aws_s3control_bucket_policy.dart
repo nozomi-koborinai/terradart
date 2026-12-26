@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3control/aws_s3control_bucket.dart' show AwsS3controlBucket;
+
 /// Sensitive field paths for `aws_s3control_bucket_policy`.
 const Set<String> _awsS3controlBucketPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsS3controlBucketPolicySensitive = <String>{};
 final class AwsS3controlBucketPolicy extends Resource {
   AwsS3controlBucketPolicy(
     super.localName, {
-    required TfArg<String> bucket,
+    required RefTo<AwsS3controlBucket> bucket,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -18,7 +20,11 @@ final class AwsS3controlBucketPolicy extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'bucket': bucket, 'policy': policy, 'region': ?region},
+         argMap: {
+           'bucket': bucket.encodeAs('arn'),
+           'policy': policy,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_s3control_bucket_policy';

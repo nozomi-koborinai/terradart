@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networksecuritymanager/aws_networksecuritymanager_policy.dart'
+    show AwsNetworksecuritymanagerPolicy;
+import '../networksecuritymanager/aws_networksecuritymanager_scope.dart'
+    show AwsNetworksecuritymanagerScope;
+
 /// Sensitive field paths for `aws_networksecuritymanager_deployment`.
 const Set<String> _awsNetworksecuritymanagerDeploymentSensitive = <String>{};
 
@@ -29,9 +34,9 @@ final class AwsNetworksecuritymanagerDeployment extends Resource {
     TfArg<String>? description,
     TfArg<bool>? isPublished,
     required TfArg<String> name,
-    required TfArg<List<String>> policyArns,
+    required TfArg<List<RefTo<AwsNetworksecuritymanagerPolicy>>> policyArns,
     TfArg<String>? region,
-    required TfArg<String> scopeArn,
+    required RefTo<AwsNetworksecuritymanagerScope> scopeArn,
     TfArg<Map<String, String>>? tags,
     List<NetworksecuritymanagerDeploymentConfiguration>? configuration,
     super.lifecycle,
@@ -44,9 +49,9 @@ final class AwsNetworksecuritymanagerDeployment extends Resource {
            'description': ?description,
            'is_published': ?isPublished,
            'name': name,
-           'policy_arns': policyArns,
+           'policy_arns': policyArns.encodeAs('arn'),
            'region': ?region,
-           'scope_arn': scopeArn,
+           'scope_arn': scopeArn.encodeAs('arn'),
            'tags': ?tags,
            if (configuration != null)
              'configuration': TfArg.literal([

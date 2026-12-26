@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatchomni/aws_cloudwatchomni_organization_domain.dart'
+    show AwsCloudwatchomniOrganizationDomain;
+
 /// Sensitive field paths for `aws_cloudwatchomni_organization_access_grant`.
 const Set<String> _awsCloudwatchomniOrganizationAccessGrantSensitive =
     <String>{};
@@ -111,7 +114,7 @@ final class CloudwatchomniOrganizationAccessGrantPrincipalAttribute {
 final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
   AwsCloudwatchomniOrganizationAccessGrant(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AwsCloudwatchomniOrganizationDomain> domainId,
     required TfArg<String> name,
     required CloudwatchomniOrganizationAccessGrantPermission permission,
     TfArg<String>? region,
@@ -124,7 +127,7 @@ final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('domain_id'),
            'name': name,
            'permission': permission,
            'region': ?region,

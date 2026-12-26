@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_security_group_ingress_rule.dart'
+    show AwsVpcSecurityGroupIngressRule;
+
 /// Sensitive field paths for `aws_vpc_security_group_rule`.
 const Set<String> _awsVpcSecurityGroupRuleSensitive = <String>{};
 
@@ -31,7 +34,7 @@ final class DataAwsVpcSecurityGroupRule extends Data {
   DataAwsVpcSecurityGroupRule(
     super.localName, {
     TfArg<String>? region,
-    TfArg<String>? securityGroupRuleId,
+    RefTo<AwsVpcSecurityGroupIngressRule>? securityGroupRuleId,
     List<DataVpcSecurityGroupRuleFilter>? filter,
     super.dependsOn,
     super.provider,
@@ -40,7 +43,7 @@ final class DataAwsVpcSecurityGroupRule extends Data {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'security_group_rule_id': ?securityGroupRuleId,
+           'security_group_rule_id': ?securityGroupRuleId?.encodeAs('id'),
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },

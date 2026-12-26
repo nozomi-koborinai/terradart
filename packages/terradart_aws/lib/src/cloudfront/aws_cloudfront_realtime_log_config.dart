@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 
 /// Sensitive field paths for `aws_cloudfront_realtime_log_config`.
 const Set<String> _awsCloudfrontRealtimeLogConfigSensitive = <String>{};
@@ -56,12 +57,12 @@ final class CloudfrontRealtimeLogConfigKinesisStreamConfig {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> streamArn;
+  final RefTo<AwsKinesisStream> streamArn;
 
   @internal
   Map<String, Object?> encode() => {
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'stream_arn': streamArn.toTfJson(),
+    'stream_arn': streamArn.encodeAs('arn').toTfJson(),
   };
 }
 

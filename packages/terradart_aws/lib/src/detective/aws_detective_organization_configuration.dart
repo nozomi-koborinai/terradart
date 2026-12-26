@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../detective/aws_detective_graph.dart' show AwsDetectiveGraph;
+
 /// Sensitive field paths for `aws_detective_organization_configuration`.
 const Set<String> _awsDetectiveOrganizationConfigurationSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsDetectiveOrganizationConfiguration extends Resource {
   AwsDetectiveOrganizationConfiguration(
     super.localName, {
     required TfArg<bool> autoEnable,
-    required TfArg<String> graphArn,
+    required RefTo<AwsDetectiveGraph> graphArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +22,7 @@ final class AwsDetectiveOrganizationConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_enable': autoEnable,
-           'graph_arn': graphArn,
+           'graph_arn': graphArn.encodeAs('graph_arn'),
            'region': ?region,
          },
        );

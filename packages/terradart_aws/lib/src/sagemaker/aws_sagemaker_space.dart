@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
+import '../sagemaker/aws_sagemaker_image_version.dart'
+    show AwsSagemakerImageVersion;
+import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
+    show AwsSagemakerStudioLifecycleConfig;
+import '../sagemaker/aws_sagemaker_user_profile.dart'
+    show AwsSagemakerUserProfile;
+
 /// Sensitive field paths for `aws_sagemaker_space`.
 const Set<String> _awsSagemakerSpaceSensitive = <String>{};
 
@@ -12,11 +21,13 @@ const Set<String> _awsSagemakerSpaceSensitive = <String>{};
 final class SagemakerSpaceOwnershipSettings {
   const SagemakerSpaceOwnershipSettings({required this.ownerUserProfileName});
 
-  final TfArg<String> ownerUserProfileName;
+  final RefTo<AwsSagemakerUserProfile> ownerUserProfileName;
 
   @internal
   Map<String, Object?> encode() => {
-    'owner_user_profile_name': ownerUserProfileName.toTfJson(),
+    'owner_user_profile_name': ownerUserProfileName
+        .encodeAs('user_profile_name')
+        .toTfJson(),
   };
 }
 
@@ -167,21 +178,23 @@ final class SagemakerSpaceDefaultResourceSpec {
 
   final SagemakerSpaceInstanceType? instanceType;
 
-  final TfArg<String>? lifecycleConfigArn;
+  final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
   final TfArg<String>? sagemakerImageArn;
 
   final TfArg<String>? sagemakerImageVersionAlias;
 
-  final TfArg<String>? sagemakerImageVersionArn;
+  final RefTo<AwsSagemakerImageVersion>? sagemakerImageVersionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
-    'lifecycle_config_arn': ?lifecycleConfigArn?.toTfJson(),
+    'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
-    'sagemaker_image_version_arn': ?sagemakerImageVersionArn?.toTfJson(),
+    'sagemaker_image_version_arn': ?sagemakerImageVersionArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -919,10 +932,12 @@ final class SagemakerSpaceCustomFileSystem {
 final class SagemakerSpaceEfsFileSystem {
   const SagemakerSpaceEfsFileSystem({required this.fileSystemId});
 
-  final TfArg<String> fileSystemId;
+  final RefTo<AwsEfsFileSystem> fileSystemId;
 
   @internal
-  Map<String, Object?> encode() => {'file_system_id': fileSystemId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'file_system_id': fileSystemId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `space_settings.jupyter_lab_app_settings` block of
@@ -998,7 +1013,8 @@ final class SagemakerSpaceKernelGatewayAppSettings {
     required this.defaultResourceSpec,
   });
 
-  final TfArg<List<String>>? lifecycleConfigArns;
+  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
+  lifecycleConfigArns;
 
   final List<SagemakerSpaceCustomImage>? customImage;
 
@@ -1006,7 +1022,7 @@ final class SagemakerSpaceKernelGatewayAppSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'lifecycle_config_arns': ?lifecycleConfigArns?.toTfJson(),
+    'lifecycle_config_arns': ?lifecycleConfigArns?.encodeAs('arn').toTfJson(),
     if (customImage != null)
       'custom_image': [for (final e in customImage!) e.encode()],
     'default_resource_spec': defaultResourceSpec.encode(),
@@ -1096,7 +1112,7 @@ extension type const SagemakerSpaceSharingType._(TfArg<String> _)
 final class AwsSagemakerSpace extends Resource {
   AwsSagemakerSpace(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AwsSagemakerDomain> domainId,
     TfArg<String>? region,
     TfArg<String>? spaceDisplayName,
     required TfArg<String> spaceName,
@@ -1111,7 +1127,7 @@ final class AwsSagemakerSpace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'region': ?region,
            'space_display_name': ?spaceDisplayName,
            'space_name': spaceName,

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_datasync_task`.
@@ -625,7 +626,7 @@ final class DatasyncTaskS3Destination {
     this.subdirectory,
   });
 
-  final TfArg<String> bucketAccessRoleArn;
+  final RefTo<AwsIamRole> bucketAccessRoleArn;
 
   final RefTo<AwsS3Bucket> s3BucketArn;
 
@@ -633,7 +634,7 @@ final class DatasyncTaskS3Destination {
 
   @internal
   Map<String, Object?> encode() => {
-    'bucket_access_role_arn': bucketAccessRoleArn.toTfJson(),
+    'bucket_access_role_arn': bucketAccessRoleArn.encodeAs('arn').toTfJson(),
     's3_bucket_arn': s3BucketArn.encodeAs('arn').toTfJson(),
     'subdirectory': ?subdirectory?.toTfJson(),
   };

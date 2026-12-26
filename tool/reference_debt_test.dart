@@ -12,6 +12,10 @@ const _catalog = {
   'google_compute_address',
   'google_kms_crypto_key',
   'google_project',
+  'aws_sagemaker_domain',
+  'aws_sagemaker_image',
+  'aws_iam_role',
+  'aws_ssoadmin_region',
 };
 
 void main() {
@@ -23,6 +27,14 @@ void main() {
     expect(named('addresses'), 'google_compute_address');
     expect(named('kms_crypto_key'), 'google_kms_crypto_key');
     expect(named('description'), isNull);
+    expect(
+      namedFactory('aws_sagemaker_domain', 'image_arn', _catalog),
+      'aws_sagemaker_image',
+    );
+    expect(
+      namedFactory('aws_sagemaker_domain', 'iam_role_arn', _catalog),
+      'aws_iam_role',
+    );
   });
 
   test('a string named after a factory is listed, a typed input is not', () {

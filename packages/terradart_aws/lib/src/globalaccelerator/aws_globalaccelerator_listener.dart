@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../globalaccelerator/aws_globalaccelerator_accelerator.dart'
+    show AwsGlobalacceleratorAccelerator;
+
 /// Sensitive field paths for `aws_globalaccelerator_listener`.
 const Set<String> _awsGlobalacceleratorListenerSensitive = <String>{};
 
@@ -65,7 +68,7 @@ final class GlobalacceleratorListenerPortRange {
 final class AwsGlobalacceleratorListener extends Resource {
   AwsGlobalacceleratorListener(
     super.localName, {
-    required TfArg<String> acceleratorArn,
+    required RefTo<AwsGlobalacceleratorAccelerator> acceleratorArn,
     GlobalacceleratorListenerClientAffinity? clientAffinity,
     required GlobalacceleratorListenerProtocol protocol,
     required List<GlobalacceleratorListenerPortRange> portRange,
@@ -76,7 +79,7 @@ final class AwsGlobalacceleratorListener extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'accelerator_arn': acceleratorArn,
+           'accelerator_arn': acceleratorArn.encodeAs('arn'),
            'client_affinity': ?clientAffinity,
            'protocol': protocol,
            'port_range': TfArg.literal([for (final e in portRange) e.encode()]),

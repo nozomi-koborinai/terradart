@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_route_table.dart' show AwsRouteTable;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
@@ -338,9 +339,9 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
     TfArg<Map<String, String>>? finalBackupTags,
     RefTo<AwsKmsKey>? kmsKeyId,
     FsxOpenzfsFileSystemNetworkType? networkType,
-    TfArg<String>? preferredSubnetId,
+    RefTo<AwsSubnet>? preferredSubnetId,
     TfArg<String>? region,
-    TfArg<List<String>>? routeTableIds,
+    TfArg<List<RefTo<AwsRouteTable>>>? routeTableIds,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     TfArg<bool>? skipFinalBackup,
     TfArg<num>? storageCapacity,
@@ -370,9 +371,9 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
            'final_backup_tags': ?finalBackupTags,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'network_type': ?networkType,
-           'preferred_subnet_id': ?preferredSubnetId,
+           'preferred_subnet_id': ?preferredSubnetId?.encodeAs('id'),
            'region': ?region,
-           'route_table_ids': ?routeTableIds,
+           'route_table_ids': ?routeTableIds?.encodeAs('id'),
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'skip_final_backup': ?skipFinalBackup,
            'storage_capacity': ?storageCapacity,

@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
 
 /// Sensitive field paths for `aws_s3_bucket_notification`.
 const Set<String> _awsS3BucketNotificationSensitive = <String>{};
@@ -62,7 +63,7 @@ final class S3BucketNotificationQueue {
 
   final TfArg<String>? id;
 
-  final TfArg<String> queueArn;
+  final RefTo<AwsSqsQueue> queueArn;
 
   @internal
   Map<String, Object?> encode() => {
@@ -70,7 +71,7 @@ final class S3BucketNotificationQueue {
     'filter_prefix': ?filterPrefix?.toTfJson(),
     'filter_suffix': ?filterSuffix?.toTfJson(),
     'id': ?id?.toTfJson(),
-    'queue_arn': queueArn.toTfJson(),
+    'queue_arn': queueArn.encodeAs('arn').toTfJson(),
   };
 }
 

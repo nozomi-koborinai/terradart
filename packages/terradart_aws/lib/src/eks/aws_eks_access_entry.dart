@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+
 /// Sensitive field paths for `aws_eks_access_entry`.
 const Set<String> _awsEksAccessEntrySensitive = <String>{};
 
@@ -36,7 +38,7 @@ extension type const EksAccessEntryType._(TfArg<String> _)
 final class AwsEksAccessEntry extends Resource {
   AwsEksAccessEntry(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<List<String>>? kubernetesGroups,
     required TfArg<String> principalArn,
     TfArg<String>? region,
@@ -50,7 +52,7 @@ final class AwsEksAccessEntry extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'kubernetes_groups': ?kubernetesGroups,
            'principal_arn': principalArn,
            'region': ?region,

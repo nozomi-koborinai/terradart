@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acmpca/aws_acmpca_certificate.dart';
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
 
 /// Sensitive field paths for `aws_acmpca_certificate`.
 const Set<String> _awsAcmpcaCertificateSensitive = <String>{};
@@ -12,7 +14,7 @@ final class DataAwsAcmpcaCertificate extends Data {
   DataAwsAcmpcaCertificate(
     super.localName, {
     required TfArg<String> arn,
-    required TfArg<String> certificateAuthorityArn,
+    required RefTo<AwsAcmpcaCertificateAuthority> certificateAuthorityArn,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class DataAwsAcmpcaCertificate extends Data {
          terraformType: tfType,
          argMap: {
            'arn': arn,
-           'certificate_authority_arn': certificateAuthorityArn,
+           'certificate_authority_arn': certificateAuthorityArn.encodeAs('arn'),
            'region': ?region,
          },
        );

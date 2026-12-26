@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+
 /// Sensitive field paths for `aws_connect_user_hierarchy_group`.
 const Set<String> _awsConnectUserHierarchyGroupSensitive = <String>{};
 
@@ -9,9 +11,9 @@ const Set<String> _awsConnectUserHierarchyGroupSensitive = <String>{};
 final class AwsConnectUserHierarchyGroup extends Resource {
   AwsConnectUserHierarchyGroup(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     required TfArg<String> name,
-    TfArg<String>? parentGroupId,
+    RefTo<AwsConnectUserHierarchyGroup>? parentGroupId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -21,9 +23,9 @@ final class AwsConnectUserHierarchyGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': name,
-           'parent_group_id': ?parentGroupId,
+           'parent_group_id': ?parentGroupId?.encodeAs('hierarchy_group_id'),
            'region': ?region,
            'tags': ?tags,
          },

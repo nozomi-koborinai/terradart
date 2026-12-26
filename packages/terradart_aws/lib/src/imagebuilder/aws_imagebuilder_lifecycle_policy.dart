@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../imagebuilder/aws_imagebuilder_image_recipe.dart'
+    show AwsImagebuilderImageRecipe;
+
 /// Sensitive field paths for `aws_imagebuilder_lifecycle_policy`.
 const Set<String> _awsImagebuilderLifecyclePolicySensitive = <String>{};
 
@@ -300,13 +304,13 @@ final class ImagebuilderLifecyclePolicyRecipe {
     required this.semanticVersion,
   });
 
-  final TfArg<String> name;
+  final RefTo<AwsImagebuilderImageRecipe> name;
 
   final TfArg<String> semanticVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'semantic_version': semanticVersion.toTfJson(),
   };
 }
@@ -316,7 +320,7 @@ final class AwsImagebuilderLifecyclePolicy extends Resource {
   AwsImagebuilderLifecyclePolicy(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> executionRole,
+    required RefTo<AwsIamRole> executionRole,
     required TfArg<String> name,
     TfArg<String>? region,
     required ImagebuilderLifecyclePolicyResourceType resourceType,
@@ -332,7 +336,7 @@ final class AwsImagebuilderLifecyclePolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'execution_role': executionRole,
+           'execution_role': executionRole.encodeAs('arn'),
            'name': name,
            'region': ?region,
            'resource_type': resourceType,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../neptune/aws_neptune_cluster.dart' show AwsNeptuneCluster;
+
 /// Sensitive field paths for `aws_neptune_global_cluster`.
 const Set<String> _awsNeptuneGlobalClusterSensitive = <String>{};
 
@@ -34,7 +36,7 @@ sealed class NeptuneGlobalClusterSource {
 
   /// Sets `source_db_cluster_identifier`.
   const factory NeptuneGlobalClusterSource.sourceDbClusterIdentifier(
-    TfArg<String> sourceDbClusterIdentifier,
+    RefTo<AwsNeptuneCluster> sourceDbClusterIdentifier,
   ) = NeptuneGlobalClusterSourceDbClusterIdentifier;
 
   /// The Terraform argument this choice sets.
@@ -77,7 +79,7 @@ final class NeptuneGlobalClusterSourceDbClusterIdentifier
     this.sourceDbClusterIdentifier,
   );
 
-  final TfArg<String> sourceDbClusterIdentifier;
+  final RefTo<AwsNeptuneCluster> sourceDbClusterIdentifier;
 
   @internal
   @override
@@ -86,13 +88,15 @@ final class NeptuneGlobalClusterSourceDbClusterIdentifier
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_db_cluster_identifier': sourceDbClusterIdentifier.toTfJson(),
+    'source_db_cluster_identifier': sourceDbClusterIdentifier
+        .encodeAs('arn')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'source_db_cluster_identifier': sourceDbClusterIdentifier,
+    'source_db_cluster_identifier': sourceDbClusterIdentifier.encodeAs('arn'),
   };
 }
 

@@ -2,6 +2,14 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_application.dart'
+    show AwsAppconfigApplication;
+import '../appconfig/aws_appconfig_configuration_profile.dart'
+    show AwsAppconfigConfigurationProfile;
+import '../appconfig/aws_appconfig_deployment_strategy.dart'
+    show AwsAppconfigDeploymentStrategy;
+import '../appconfig/aws_appconfig_environment.dart'
+    show AwsAppconfigEnvironment;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_appconfig_deployment`.
@@ -11,12 +19,12 @@ const Set<String> _awsAppconfigDeploymentSensitive = <String>{};
 final class AwsAppconfigDeployment extends Resource {
   AwsAppconfigDeployment(
     super.localName, {
-    required TfArg<String> applicationId,
-    required TfArg<String> configurationProfileId,
+    required RefTo<AwsAppconfigApplication> applicationId,
+    required RefTo<AwsAppconfigConfigurationProfile> configurationProfileId,
     required TfArg<String> configurationVersion,
-    required TfArg<String> deploymentStrategyId,
+    required RefTo<AwsAppconfigDeploymentStrategy> deploymentStrategyId,
     TfArg<String>? description,
-    required TfArg<String> environmentId,
+    required RefTo<AwsAppconfigEnvironment> environmentId,
     RefTo<AwsKmsKey>? kmsKeyIdentifier,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -27,12 +35,14 @@ final class AwsAppconfigDeployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
-           'configuration_profile_id': configurationProfileId,
+           'application_id': applicationId.encodeAs('id'),
+           'configuration_profile_id': configurationProfileId.encodeAs(
+             'configuration_profile_id',
+           ),
            'configuration_version': configurationVersion,
-           'deployment_strategy_id': deploymentStrategyId,
+           'deployment_strategy_id': deploymentStrategyId.encodeAs('id'),
            'description': ?description,
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('environment_id'),
            'kms_key_identifier': ?kmsKeyIdentifier?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,

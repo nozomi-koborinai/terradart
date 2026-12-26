@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_connection.dart' show AwsDxConnection;
+
 /// Sensitive field paths for `aws_dx_lag`.
 const Set<String> _awsDxLagSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsDxLagSensitive = <String>{};
 final class AwsDxLag extends Resource {
   AwsDxLag(
     super.localName, {
-    TfArg<String>? connectionId,
+    RefTo<AwsDxConnection>? connectionId,
     required TfArg<String> connectionsBandwidth,
     TfArg<bool>? forceDestroy,
     required TfArg<String> location,
@@ -24,7 +26,7 @@ final class AwsDxLag extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connection_id': ?connectionId,
+           'connection_id': ?connectionId?.encodeAs('id'),
            'connections_bandwidth': connectionsBandwidth,
            'force_destroy': ?forceDestroy,
            'location': location,

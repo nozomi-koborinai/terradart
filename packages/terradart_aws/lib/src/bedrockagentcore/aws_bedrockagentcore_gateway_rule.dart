@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_gateway.dart'
+    show AwsBedrockagentcoreGateway;
+import '../bedrockagentcore/aws_bedrockagentcore_gateway_target.dart'
+    show AwsBedrockagentcoreGatewayTarget;
+
 /// Sensitive field paths for `aws_bedrockagentcore_gateway_rule`.
 const Set<String> _awsBedrockagentcoreGatewayRuleSensitive = <String>{};
 
@@ -296,10 +301,12 @@ final class BedrockagentcoreGatewayRuleRouteToTargetWeightedRoute
 final class BedrockagentcoreGatewayRuleStaticRoute {
   const BedrockagentcoreGatewayRuleStaticRoute({required this.targetName});
 
-  final TfArg<String> targetName;
+  final RefTo<AwsBedrockagentcoreGatewayTarget> targetName;
 
   @internal
-  Map<String, Object?> encode() => {'target_name': targetName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'target_name': targetName.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `action.route_to_target.weighted_route` block of
@@ -336,7 +343,7 @@ final class BedrockagentcoreGatewayRuleWeightedRouteTrafficSplit {
 
   final TfArg<String> name;
 
-  final TfArg<String> targetName;
+  final RefTo<AwsBedrockagentcoreGatewayTarget> targetName;
 
   final TfArg<num> weight;
 
@@ -345,7 +352,7 @@ final class BedrockagentcoreGatewayRuleWeightedRouteTrafficSplit {
     'description': ?description?.toTfJson(),
     'metadata': ?metadata?.toTfJson(),
     'name': name.toTfJson(),
-    'target_name': targetName.toTfJson(),
+    'target_name': targetName.encodeAs('name').toTfJson(),
     'weight': weight.toTfJson(),
   };
 }
@@ -502,7 +509,7 @@ final class AwsBedrockagentcoreGatewayRule extends Resource {
   AwsBedrockagentcoreGatewayRule(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> gatewayIdentifier,
+    required RefTo<AwsBedrockagentcoreGateway> gatewayIdentifier,
     required TfArg<num> priority,
     TfArg<String>? region,
     List<BedrockagentcoreGatewayRuleAction>? action,
@@ -515,7 +522,7 @@ final class AwsBedrockagentcoreGatewayRule extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'gateway_identifier': gatewayIdentifier,
+           'gateway_identifier': gatewayIdentifier.encodeAs('gateway_id'),
            'priority': priority,
            'region': ?region,
            if (action != null)

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_tenant.dart' show AwsSesv2Tenant;
+
 /// Sensitive field paths for `aws_sesv2_tenant_resource_association`.
 const Set<String> _awsSesv2TenantResourceAssociationSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsSesv2TenantResourceAssociation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> resourceArn,
-    required TfArg<String> tenantName,
+    required RefTo<AwsSesv2Tenant> tenantName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsSesv2TenantResourceAssociation extends Resource {
          argMap: {
            'region': ?region,
            'resource_arn': resourceArn,
-           'tenant_name': tenantName,
+           'tenant_name': tenantName.encodeAs('tenant_name'),
          },
        );
 

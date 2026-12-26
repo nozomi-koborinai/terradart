@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_dynamodb_table_replica`.
@@ -36,7 +37,7 @@ final class AwsDynamodbTableReplica extends Resource {
   AwsDynamodbTableReplica(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
-    required TfArg<String> globalTableArn,
+    required RefTo<AwsDynamodbTable> globalTableArn,
     RefTo<AwsKmsKey>? kmsKeyArn,
     TfArg<bool>? pointInTimeRecovery,
     TfArg<String>? region,
@@ -50,7 +51,7 @@ final class AwsDynamodbTableReplica extends Resource {
          terraformType: tfType,
          argMap: {
            'deletion_protection_enabled': ?deletionProtectionEnabled,
-           'global_table_arn': globalTableArn,
+           'global_table_arn': globalTableArn.encodeAs('arn'),
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            'point_in_time_recovery': ?pointInTimeRecovery,
            'region': ?region,

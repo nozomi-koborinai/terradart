@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_project.dart' show AwsDatazoneProject;
+
 /// Sensitive field paths for `aws_datazone_environment_profile`.
 const Set<String> _awsDatazoneEnvironmentProfileSensitive = <String>{};
 
@@ -30,10 +33,10 @@ final class AwsDatazoneEnvironmentProfile extends Resource {
     TfArg<String>? awsAccountId,
     required TfArg<String> awsAccountRegion,
     TfArg<String>? description,
-    required TfArg<String> domainIdentifier,
+    required RefTo<AwsDatazoneDomain> domainIdentifier,
     required TfArg<String> environmentBlueprintIdentifier,
     required TfArg<String> name,
-    required TfArg<String> projectIdentifier,
+    required RefTo<AwsDatazoneProject> projectIdentifier,
     TfArg<String>? region,
     List<DatazoneEnvironmentProfileUserParameters>? userParameters,
     super.lifecycle,
@@ -46,10 +49,10 @@ final class AwsDatazoneEnvironmentProfile extends Resource {
            'aws_account_id': ?awsAccountId,
            'aws_account_region': awsAccountRegion,
            'description': ?description,
-           'domain_identifier': domainIdentifier,
+           'domain_identifier': domainIdentifier.encodeAs('id'),
            'environment_blueprint_identifier': environmentBlueprintIdentifier,
            'name': name,
-           'project_identifier': projectIdentifier,
+           'project_identifier': projectIdentifier.encodeAs('id'),
            'region': ?region,
            if (userParameters != null)
              'user_parameters': TfArg.literal([

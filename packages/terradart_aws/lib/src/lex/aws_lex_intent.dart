@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lex/aws_lex_slot_type.dart' show AwsLexSlotType;
+
 /// Sensitive field paths for `aws_lex_intent`.
 const Set<String> _awsLexIntentSensitive = <String>{};
 
@@ -163,12 +166,12 @@ final class LexIntentDialogCodeHook {
 
   final TfArg<String> messageVersion;
 
-  final TfArg<String> uri;
+  final RefTo<AwsLambdaFunction> uri;
 
   @internal
   Map<String, Object?> encode() => {
     'message_version': messageVersion.toTfJson(),
-    'uri': uri.toTfJson(),
+    'uri': uri.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -272,12 +275,12 @@ final class LexIntentCodeHook {
 
   final TfArg<String> messageVersion;
 
-  final TfArg<String> uri;
+  final RefTo<AwsLambdaFunction> uri;
 
   @internal
   Map<String, Object?> encode() => {
     'message_version': messageVersion.toTfJson(),
-    'uri': uri.toTfJson(),
+    'uri': uri.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -309,7 +312,7 @@ final class LexIntentSlot {
 
   final LexIntentSlotConstraint slotConstraint;
 
-  final TfArg<String> slotType;
+  final RefTo<AwsLexSlotType> slotType;
 
   final TfArg<String>? slotTypeVersion;
 
@@ -323,7 +326,7 @@ final class LexIntentSlot {
     'response_card': ?responseCard?.toTfJson(),
     'sample_utterances': ?sampleUtterances?.toTfJson(),
     'slot_constraint': slotConstraint.toTfJson(),
-    'slot_type': slotType.toTfJson(),
+    'slot_type': slotType.encodeAs('name').toTfJson(),
     'slot_type_version': ?slotTypeVersion?.toTfJson(),
     'value_elicitation_prompt': ?valueElicitationPrompt?.encode(),
   };

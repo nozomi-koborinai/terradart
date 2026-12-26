@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workmail/aws_workmail_organization.dart'
+    show AwsWorkmailOrganization;
+
 /// Sensitive field paths for `aws_workmail_group`.
 const Set<String> _awsWorkmailGroupSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AwsWorkmailGroup extends Resource {
     required TfArg<String> email,
     TfArg<bool>? hiddenFromGlobalAddressList,
     required TfArg<String> name,
-    required TfArg<String> organizationId,
+    required RefTo<AwsWorkmailOrganization> organizationId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +27,7 @@ final class AwsWorkmailGroup extends Resource {
            'email': email,
            'hidden_from_global_address_list': ?hiddenFromGlobalAddressList,
            'name': name,
-           'organization_id': organizationId,
+           'organization_id': organizationId.encodeAs('organization_id'),
            'region': ?region,
          },
        );

@@ -10883,10 +10883,10 @@ final class QuicksightTemplateDataSetReferences {
 final class QuicksightTemplateSourceTemplate {
   const QuicksightTemplateSourceTemplate({required this.arn});
 
-  final TfArg<String> arn;
+  final RefTo<AwsQuicksightTemplate> arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+  Map<String, Object?> encode() => {'arn': arn.encodeAs('arn').toTfJson()};
 }
 
 /// Factory wrapper for `aws_quicksight_template`.

@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_ecs_express_gateway_service`.
 const Set<String> _awsEcsExpressGatewayServiceSensitive = <String>{};
@@ -124,12 +126,12 @@ final class EcsExpressGatewayServiceSecret {
 
   final TfArg<String> name;
 
-  final TfArg<String> valueFrom;
+  final RefTo<AwsSecretsmanagerSecret> valueFrom;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'value_from': valueFrom.toTfJson(),
+    'value_from': valueFrom.encodeAs('arn').toTfJson(),
   };
 }
 

@@ -5,6 +5,12 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
+import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
+import '../sagemaker/aws_sagemaker_image_version.dart'
+    show AwsSagemakerImageVersion;
+import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
+    show AwsSagemakerStudioLifecycleConfig;
 
 /// Sensitive field paths for `aws_sagemaker_user_profile`.
 const Set<String> _awsSagemakerUserProfileSensitive = <String>{};
@@ -38,7 +44,7 @@ final class SagemakerUserProfileUserSettings {
 
   final TfArg<String>? defaultLandingUri;
 
-  final TfArg<String> executionRole;
+  final RefTo<AwsIamRole> executionRole;
 
   final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
 
@@ -76,7 +82,7 @@ final class SagemakerUserProfileUserSettings {
   Map<String, Object?> encode() => {
     'auto_mount_home_efs': ?autoMountHomeEfs?.toTfJson(),
     'default_landing_uri': ?defaultLandingUri?.toTfJson(),
-    'execution_role': executionRole.toTfJson(),
+    'execution_role': executionRole.encodeAs('arn').toTfJson(),
     'security_groups': ?securityGroups?.encodeAs('id').toTfJson(),
     'studio_web_portal': ?studioWebPortal?.toTfJson(),
     'canvas_app_settings': ?canvasAppSettings?.encode(),
@@ -518,21 +524,23 @@ final class SagemakerUserProfileDefaultResourceSpec {
 
   final SagemakerUserProfileInstanceType? instanceType;
 
-  final TfArg<String>? lifecycleConfigArn;
+  final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
-  final TfArg<String>? sagemakerImageArn;
+  final RefTo<AwsSagemakerImage>? sagemakerImageArn;
 
   final TfArg<String>? sagemakerImageVersionAlias;
 
-  final TfArg<String>? sagemakerImageVersionArn;
+  final RefTo<AwsSagemakerImageVersion>? sagemakerImageVersionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
-    'lifecycle_config_arn': ?lifecycleConfigArn?.toTfJson(),
-    'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
+    'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
+    'sagemaker_image_arn': ?sagemakerImageArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
-    'sagemaker_image_version_arn': ?sagemakerImageVersionArn?.toTfJson(),
+    'sagemaker_image_version_arn': ?sagemakerImageVersionArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -1396,7 +1404,8 @@ final class SagemakerUserProfileJupyterServerAppSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<List<String>>? lifecycleConfigArns;
+  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
+  lifecycleConfigArns;
 
   final List<SagemakerUserProfileCodeRepository>? codeRepository;
 
@@ -1404,7 +1413,7 @@ final class SagemakerUserProfileJupyterServerAppSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'lifecycle_config_arns': ?lifecycleConfigArns?.toTfJson(),
+    'lifecycle_config_arns': ?lifecycleConfigArns?.encodeAs('arn').toTfJson(),
     if (codeRepository != null)
       'code_repository': [for (final e in codeRepository!) e.encode()],
     'default_resource_spec': ?defaultResourceSpec?.encode(),
@@ -1421,7 +1430,8 @@ final class SagemakerUserProfileKernelGatewayAppSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<List<String>>? lifecycleConfigArns;
+  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
+  lifecycleConfigArns;
 
   final List<SagemakerUserProfileCustomImage>? customImage;
 
@@ -1429,7 +1439,7 @@ final class SagemakerUserProfileKernelGatewayAppSettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'lifecycle_config_arns': ?lifecycleConfigArns?.toTfJson(),
+    'lifecycle_config_arns': ?lifecycleConfigArns?.encodeAs('arn').toTfJson(),
     if (customImage != null)
       'custom_image': [for (final e in customImage!) e.encode()],
     'default_resource_spec': ?defaultResourceSpec?.encode(),
@@ -2523,7 +2533,7 @@ final class SagemakerUserProfileTensorBoardAppSettings {
 final class AwsSagemakerUserProfile extends Resource {
   AwsSagemakerUserProfile(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AwsSagemakerDomain> domainId,
     TfArg<String>? region,
     TfArg<String>? singleSignOnUserIdentifier,
     TfArg<String>? singleSignOnUserValue,
@@ -2537,7 +2547,7 @@ final class AwsSagemakerUserProfile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'region': ?region,
            'single_sign_on_user_identifier': ?singleSignOnUserIdentifier,
            'single_sign_on_user_value': ?singleSignOnUserValue,

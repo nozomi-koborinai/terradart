@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc_route_server.dart' show AwsVpcRouteServer;
 
 /// Sensitive field paths for `aws_vpc_route_server_endpoint`.
 const Set<String> _awsVpcRouteServerEndpointSensitive = <String>{};
@@ -12,7 +13,7 @@ final class AwsVpcRouteServerEndpoint extends Resource {
   AwsVpcRouteServerEndpoint(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> routeServerId,
+    required RefTo<AwsVpcRouteServer> routeServerId,
     required RefTo<AwsSubnet> subnetId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -23,7 +24,7 @@ final class AwsVpcRouteServerEndpoint extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'route_server_id': routeServerId,
+           'route_server_id': routeServerId.encodeAs('route_server_id'),
            'subnet_id': subnetId.encodeAs('id'),
            'tags': ?tags,
          },

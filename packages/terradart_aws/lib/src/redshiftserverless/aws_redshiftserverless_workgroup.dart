@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../redshiftserverless/aws_redshiftserverless_namespace.dart'
+    show AwsRedshiftserverlessNamespace;
 
 /// Sensitive field paths for `aws_redshiftserverless_workgroup`.
 const Set<String> _awsRedshiftserverlessWorkgroupSensitive = <String>{};
@@ -56,7 +58,7 @@ final class AwsRedshiftserverlessWorkgroup extends Resource {
     TfArg<num>? baseCapacity,
     TfArg<bool>? enhancedVpcRouting,
     TfArg<num>? maxCapacity,
-    required TfArg<String> namespaceName,
+    required RefTo<AwsRedshiftserverlessNamespace> namespaceName,
     TfArg<num>? port,
     TfArg<bool>? publiclyAccessible,
     TfArg<String>? region,
@@ -77,7 +79,7 @@ final class AwsRedshiftserverlessWorkgroup extends Resource {
            'base_capacity': ?baseCapacity,
            'enhanced_vpc_routing': ?enhancedVpcRouting,
            'max_capacity': ?maxCapacity,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('namespace_name'),
            'port': ?port,
            'publicly_accessible': ?publiclyAccessible,
            'region': ?region,

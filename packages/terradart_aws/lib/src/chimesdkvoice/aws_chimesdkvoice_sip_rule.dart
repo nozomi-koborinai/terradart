@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chimesdkvoice/aws_chimesdkvoice_sip_media_application.dart'
+    show AwsChimesdkvoiceSipMediaApplication;
+
 /// Sensitive field paths for `aws_chimesdkvoice_sip_rule`.
 const Set<String> _awsChimesdkvoiceSipRuleSensitive = <String>{};
 
@@ -42,13 +45,13 @@ final class ChimesdkvoiceSipRuleTargetApplications {
 
   final TfArg<num> priority;
 
-  final TfArg<String> sipMediaApplicationId;
+  final RefTo<AwsChimesdkvoiceSipMediaApplication> sipMediaApplicationId;
 
   @internal
   Map<String, Object?> encode() => {
     'aws_region': awsRegion.toTfJson(),
     'priority': priority.toTfJson(),
-    'sip_media_application_id': sipMediaApplicationId.toTfJson(),
+    'sip_media_application_id': sipMediaApplicationId.encodeAs('id').toTfJson(),
   };
 }
 

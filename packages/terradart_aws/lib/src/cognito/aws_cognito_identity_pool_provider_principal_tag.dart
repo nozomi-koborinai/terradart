@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_identity_pool.dart' show AwsCognitoIdentityPool;
+
 /// Sensitive field paths for `aws_cognito_identity_pool_provider_principal_tag`.
 const Set<String> _awsCognitoIdentityPoolProviderPrincipalTagSensitive =
     <String>{};
@@ -10,7 +12,7 @@ const Set<String> _awsCognitoIdentityPoolProviderPrincipalTagSensitive =
 final class AwsCognitoIdentityPoolProviderPrincipalTag extends Resource {
   AwsCognitoIdentityPoolProviderPrincipalTag(
     super.localName, {
-    required TfArg<String> identityPoolId,
+    required RefTo<AwsCognitoIdentityPool> identityPoolId,
     required TfArg<String> identityProviderName,
     TfArg<Map<String, String>>? principalTags,
     TfArg<String>? region,
@@ -22,7 +24,7 @@ final class AwsCognitoIdentityPoolProviderPrincipalTag extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'identity_pool_id': identityPoolId,
+           'identity_pool_id': identityPoolId.encodeAs('id'),
            'identity_provider_name': identityProviderName,
            'principal_tags': ?principalTags,
            'region': ?region,

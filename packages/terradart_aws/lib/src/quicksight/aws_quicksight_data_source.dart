@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../athena/aws_athena_workgroup.dart' show AwsAthenaWorkgroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../quicksight/aws_quicksight_vpc_connection.dart'
+    show AwsQuicksightVpcConnection;
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+import '../rds/aws_rds_cluster_instance.dart' show AwsRdsClusterInstance;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_quicksight_data_source`.
 const Set<String> _awsQuicksightDataSourceSensitive = <String>{
@@ -153,14 +160,14 @@ final class QuicksightDataSourceCredentials {
 
   final TfArg<String>? copySourceArn;
 
-  final TfArg<String>? secretArn;
+  final RefTo<AwsSecretsmanagerSecret>? secretArn;
 
   final QuicksightDataSourceCredentialPair? credentialPair;
 
   @internal
   Map<String, Object?> encode() => {
     'copy_source_arn': ?copySourceArn?.toTfJson(),
-    'secret_arn': ?secretArn?.toTfJson(),
+    'secret_arn': ?secretArn?.encodeAs('arn').toTfJson(),
     'credential_pair': ?credentialPair?.encode(),
   };
 }
@@ -301,12 +308,12 @@ final class QuicksightDataSourceAthena {
 
   final RefTo<AwsIamRole>? roleArn;
 
-  final TfArg<String>? workGroup;
+  final RefTo<AwsAthenaWorkgroup>? workGroup;
 
   @internal
   Map<String, Object?> encode() => {
     'role_arn': ?roleArn?.encodeAs('arn').toTfJson(),
-    'work_group': ?workGroup?.toTfJson(),
+    'work_group': ?workGroup?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -535,14 +542,14 @@ final class QuicksightDataSourceRds {
     required this.instanceId,
   });
 
-  final TfArg<String> database;
+  final RefTo<AwsRdsCluster> database;
 
-  final TfArg<String> instanceId;
+  final RefTo<AwsRdsClusterInstance> instanceId;
 
   @internal
   Map<String, Object?> encode() => {
-    'database': database.toTfJson(),
-    'instance_id': instanceId.toTfJson(),
+    'database': database.encodeAs('database_name').toTfJson(),
+    'instance_id': instanceId.encodeAs('identifier').toTfJson(),
   };
 }
 
@@ -775,11 +782,11 @@ final class QuicksightDataSourceVpcConnectionProperties {
     required this.vpcConnectionArn,
   });
 
-  final TfArg<String> vpcConnectionArn;
+  final RefTo<AwsQuicksightVpcConnection> vpcConnectionArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'vpc_connection_arn': vpcConnectionArn.toTfJson(),
+    'vpc_connection_arn': vpcConnectionArn.encodeAs('arn').toTfJson(),
   };
 }
 

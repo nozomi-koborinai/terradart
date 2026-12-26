@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3tables/aws_s3tables_table_bucket.dart' show AwsS3tablesTableBucket;
+
 /// Sensitive field paths for `aws_s3tables_table_policy`.
 const Set<String> _awsS3tablesTablePolicySensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsS3tablesTablePolicy extends Resource {
     required TfArg<String> namespace,
     TfArg<String>? region,
     required TfArg<String> resourcePolicy,
-    required TfArg<String> tableBucketArn,
+    required RefTo<AwsS3tablesTableBucket> tableBucketArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AwsS3tablesTablePolicy extends Resource {
            'namespace': namespace,
            'region': ?region,
            'resource_policy': resourcePolicy,
-           'table_bucket_arn': tableBucketArn,
+           'table_bucket_arn': tableBucketArn.encodeAs('arn'),
          },
        );
 

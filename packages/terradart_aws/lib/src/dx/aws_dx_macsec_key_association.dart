@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_connection.dart' show AwsDxConnection;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_dx_macsec_key_association`.
 const Set<String> _awsDxMacsecKeyAssociationSensitive = <String>{
   'cak_wo',
@@ -18,9 +22,9 @@ final class AwsDxMacsecKeyAssociation extends Resource {
     TfArg<String>? ckn,
     Sensitive<String>? cknWo,
     TfArg<num>? cknWoVersion,
-    required TfArg<String> connectionId,
+    required RefTo<AwsDxConnection> connectionId,
     TfArg<String>? region,
-    TfArg<String>? secretArn,
+    RefTo<AwsSecretsmanagerSecret>? secretArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,9 +38,9 @@ final class AwsDxMacsecKeyAssociation extends Resource {
            'ckn': ?ckn,
            'ckn_wo': ?cknWo,
            'ckn_wo_version': ?cknWoVersion,
-           'connection_id': connectionId,
+           'connection_id': connectionId.encodeAs('id'),
            'region': ?region,
-           'secret_arn': ?secretArn,
+           'secret_arn': ?secretArn?.encodeAs('arn'),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resiliencehubv2/aws_resiliencehubv2_service.dart'
+    show AwsResiliencehubv2Service;
+
 /// Sensitive field paths for `aws_resiliencehubv2_assertion`.
 const Set<String> _awsResiliencehubv2AssertionSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsResiliencehubv2Assertion extends Resource {
   AwsResiliencehubv2Assertion(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> serviceArn,
+    required RefTo<AwsResiliencehubv2Service> serviceArn,
     required TfArg<String> text,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +21,11 @@ final class AwsResiliencehubv2Assertion extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'service_arn': serviceArn, 'text': text},
+         argMap: {
+           'region': ?region,
+           'service_arn': serviceArn.encodeAs('arn'),
+           'text': text,
+         },
        );
 
   static const String tfType = 'aws_resiliencehubv2_assertion';

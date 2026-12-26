@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_eip.dart' show AwsEip;
+import '../ec2/aws_nat_gateway.dart' show AwsNatGateway;
+
 /// Sensitive field paths for `aws_nat_gateway_eip_association`.
 const Set<String> _awsNatGatewayEipAssociationSensitive = <String>{};
 
@@ -9,8 +12,8 @@ const Set<String> _awsNatGatewayEipAssociationSensitive = <String>{};
 final class AwsNatGatewayEipAssociation extends Resource {
   AwsNatGatewayEipAssociation(
     super.localName, {
-    required TfArg<String> allocationId,
-    required TfArg<String> natGatewayId,
+    required RefTo<AwsEip> allocationId,
+    required RefTo<AwsNatGateway> natGatewayId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -19,8 +22,8 @@ final class AwsNatGatewayEipAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allocation_id': allocationId,
-           'nat_gateway_id': natGatewayId,
+           'allocation_id': allocationId.encodeAs('id'),
+           'nat_gateway_id': natGatewayId.encodeAs('id'),
            'region': ?region,
          },
        );

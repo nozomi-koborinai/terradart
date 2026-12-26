@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../verifiedpermissions/aws_verifiedpermissions_policy_store.dart'
+    show AwsVerifiedpermissionsPolicyStore;
+import '../verifiedpermissions/aws_verifiedpermissions_policy_template.dart'
+    show AwsVerifiedpermissionsPolicyTemplate;
+
 /// Sensitive field paths for `aws_verifiedpermissions_policy`.
 const Set<String> _awsVerifiedpermissionsPolicySensitive = <String>{};
 
@@ -54,7 +59,7 @@ final class VerifiedpermissionsPolicyTemplateLinked {
     this.resource,
   });
 
-  final TfArg<String> policyTemplateId;
+  final RefTo<AwsVerifiedpermissionsPolicyTemplate> policyTemplateId;
 
   final List<VerifiedpermissionsPolicyPrincipal>? principal;
 
@@ -62,7 +67,9 @@ final class VerifiedpermissionsPolicyTemplateLinked {
 
   @internal
   Map<String, Object?> encode() => {
-    'policy_template_id': policyTemplateId.toTfJson(),
+    'policy_template_id': policyTemplateId
+        .encodeAs('policy_template_id')
+        .toTfJson(),
     if (principal != null)
       'principal': [for (final e in principal!) e.encode()],
     if (resource != null) 'resource': [for (final e in resource!) e.encode()],
@@ -113,7 +120,7 @@ final class VerifiedpermissionsPolicyResource {
 final class AwsVerifiedpermissionsPolicy extends Resource {
   AwsVerifiedpermissionsPolicy(
     super.localName, {
-    required TfArg<String> policyStoreId,
+    required RefTo<AwsVerifiedpermissionsPolicyStore> policyStoreId,
     TfArg<String>? region,
     List<VerifiedpermissionsPolicyDefinition>? definition,
     super.lifecycle,
@@ -123,7 +130,7 @@ final class AwsVerifiedpermissionsPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'policy_store_id': policyStoreId,
+           'policy_store_id': policyStoreId.encodeAs('id'),
            'region': ?region,
            if (definition != null)
              'definition': TfArg.literal([

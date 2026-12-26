@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 
 /// Sensitive field paths for `aws_pinpoint_event_stream`.
 const Set<String> _awsPinpointEventStreamSensitive = <String>{};
@@ -12,7 +13,7 @@ final class AwsPinpointEventStream extends Resource {
   AwsPinpointEventStream(
     super.localName, {
     required TfArg<String> applicationId,
-    required TfArg<String> destinationStreamArn,
+    required RefTo<AwsKinesisStream> destinationStreamArn,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     super.lifecycle,
@@ -23,7 +24,7 @@ final class AwsPinpointEventStream extends Resource {
          terraformType: tfType,
          argMap: {
            'application_id': applicationId,
-           'destination_stream_arn': destinationStreamArn,
+           'destination_stream_arn': destinationStreamArn.encodeAs('arn'),
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
          },

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auditmanager/aws_auditmanager_assessment.dart'
+    show AwsAuditmanagerAssessment;
+
 /// Sensitive field paths for `aws_auditmanager_assessment_report`.
 const Set<String> _awsAuditmanagerAssessmentReportSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsAuditmanagerAssessmentReportSensitive = <String>{};
 final class AwsAuditmanagerAssessmentReport extends Resource {
   AwsAuditmanagerAssessmentReport(
     super.localName, {
-    required TfArg<String> assessmentId,
+    required RefTo<AwsAuditmanagerAssessment> assessmentId,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -20,7 +23,7 @@ final class AwsAuditmanagerAssessmentReport extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'assessment_id': assessmentId,
+           'assessment_id': assessmentId.encodeAs('id'),
            'description': ?description,
            'name': name,
            'region': ?region,

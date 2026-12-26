@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_api_cache`.
 const Set<String> _awsAppsyncApiCacheSensitive = <String>{};
 
@@ -79,7 +81,7 @@ final class AwsAppsyncApiCache extends Resource {
   AwsAppsyncApiCache(
     super.localName, {
     required AppsyncApiCacheApiCachingBehavior apiCachingBehavior,
-    required TfArg<String> apiId,
+    required RefTo<AwsAppsyncGraphqlApi> apiId,
     TfArg<bool>? atRestEncryptionEnabled,
     TfArg<String>? region,
     TfArg<bool>? transitEncryptionEnabled,
@@ -93,7 +95,7 @@ final class AwsAppsyncApiCache extends Resource {
          terraformType: tfType,
          argMap: {
            'api_caching_behavior': apiCachingBehavior,
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'at_rest_encryption_enabled': ?atRestEncryptionEnabled,
            'region': ?region,
            'transit_encryption_enabled': ?transitEncryptionEnabled,

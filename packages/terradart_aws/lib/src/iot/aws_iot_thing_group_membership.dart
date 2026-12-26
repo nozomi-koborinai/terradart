@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iot/aws_iot_thing.dart' show AwsIotThing;
+import '../iot/aws_iot_thing_group.dart' show AwsIotThingGroup;
+
 /// Sensitive field paths for `aws_iot_thing_group_membership`.
 const Set<String> _awsIotThingGroupMembershipSensitive = <String>{};
 
@@ -11,8 +14,8 @@ final class AwsIotThingGroupMembership extends Resource {
     super.localName, {
     TfArg<bool>? overrideDynamicGroup,
     TfArg<String>? region,
-    required TfArg<String> thingGroupName,
-    required TfArg<String> thingName,
+    required RefTo<AwsIotThingGroup> thingGroupName,
+    required RefTo<AwsIotThing> thingName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +25,8 @@ final class AwsIotThingGroupMembership extends Resource {
          argMap: {
            'override_dynamic_group': ?overrideDynamicGroup,
            'region': ?region,
-           'thing_group_name': thingGroupName,
-           'thing_name': thingName,
+           'thing_group_name': thingGroupName.encodeAs('name'),
+           'thing_name': thingName.encodeAs('name'),
          },
        );
 

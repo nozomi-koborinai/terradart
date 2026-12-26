@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_ecr_pull_through_cache_rule`.
 const Set<String> _awsEcrPullThroughCacheRuleSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsEcrPullThroughCacheRule extends Resource {
   AwsEcrPullThroughCacheRule(
     super.localName, {
     TfArg<String>? credentialArn,
-    TfArg<String>? customRoleArn,
+    RefTo<AwsIamRole>? customRoleArn,
     required TfArg<String> ecrRepositoryPrefix,
     TfArg<String>? region,
     required TfArg<String> upstreamRegistryUrl,
@@ -23,7 +25,7 @@ final class AwsEcrPullThroughCacheRule extends Resource {
          terraformType: tfType,
          argMap: {
            'credential_arn': ?credentialArn,
-           'custom_role_arn': ?customRoleArn,
+           'custom_role_arn': ?customRoleArn?.encodeAs('arn'),
            'ecr_repository_prefix': ecrRepositoryPrefix,
            'region': ?region,
            'upstream_registry_url': upstreamRegistryUrl,

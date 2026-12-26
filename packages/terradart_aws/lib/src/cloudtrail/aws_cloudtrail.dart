@@ -3,8 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_cloudtrail`.
 const Set<String> _awsCloudtrailSensitive = <String>{};
@@ -321,7 +323,7 @@ final class AwsCloudtrail extends Resource {
   AwsCloudtrail(
     super.localName, {
     TfArg<String>? cloudWatchLogsGroupArn,
-    TfArg<String>? cloudWatchLogsRoleArn,
+    RefTo<AwsIamRole>? cloudWatchLogsRoleArn,
     TfArg<bool>? enableLogFileValidation,
     TfArg<bool>? enableLogging,
     TfArg<bool>? includeGlobalServiceEvents,
@@ -333,7 +335,7 @@ final class AwsCloudtrail extends Resource {
     TfArg<String>? region,
     required RefTo<AwsS3Bucket> s3BucketName,
     TfArg<String>? s3KeyPrefix,
-    TfArg<String>? snsTopicName,
+    RefTo<AwsSnsTopic>? snsTopicName,
     TfArg<Map<String, String>>? tags,
     CloudtrailSelectors? selectors,
     List<CloudtrailInsightSelector>? insightSelector,
@@ -345,7 +347,7 @@ final class AwsCloudtrail extends Resource {
          terraformType: tfType,
          argMap: {
            'cloud_watch_logs_group_arn': ?cloudWatchLogsGroupArn,
-           'cloud_watch_logs_role_arn': ?cloudWatchLogsRoleArn,
+           'cloud_watch_logs_role_arn': ?cloudWatchLogsRoleArn?.encodeAs('arn'),
            'enable_log_file_validation': ?enableLogFileValidation,
            'enable_logging': ?enableLogging,
            'include_global_service_events': ?includeGlobalServiceEvents,
@@ -357,7 +359,7 @@ final class AwsCloudtrail extends Resource {
            'region': ?region,
            's3_bucket_name': s3BucketName.encodeAs('id'),
            's3_key_prefix': ?s3KeyPrefix,
-           'sns_topic_name': ?snsTopicName,
+           'sns_topic_name': ?snsTopicName?.encodeAs('arn'),
            'tags': ?tags,
            ...?selectors?.argMap,
            if (insightSelector != null)

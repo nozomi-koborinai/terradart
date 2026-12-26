@@ -4,11 +4,22 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../cloudwatch/aws_cloudwatch_log_stream.dart'
+    show AwsCloudwatchLogStream;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../elasticsearch/aws_elasticsearch_domain.dart'
+    show AwsElasticsearchDomain;
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../msk/aws_msk_serverless_cluster.dart' show AwsMskServerlessCluster;
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_kinesis_firehose_delivery_stream`.
 const Set<String> _awsKinesisFirehoseDeliveryStreamSensitive = <String>{
@@ -271,7 +282,7 @@ sealed class KinesisFirehoseDeliveryStreamElasticsearchConfigurationDomain {
 
   /// Sets `domain_arn`.
   const factory KinesisFirehoseDeliveryStreamElasticsearchConfigurationDomain.domainArn(
-    TfArg<String> domainArn,
+    RefTo<AwsElasticsearchDomain> domainArn,
   ) = KinesisFirehoseDeliveryStreamElasticsearchConfigurationDomainArn;
 
   /// The Terraform argument this choice sets.
@@ -309,7 +320,7 @@ final class KinesisFirehoseDeliveryStreamElasticsearchConfigurationDomainArn
     this.domainArn,
   );
 
-  final TfArg<String> domainArn;
+  final RefTo<AwsElasticsearchDomain> domainArn;
 
   @internal
   @override
@@ -317,7 +328,9 @@ final class KinesisFirehoseDeliveryStreamElasticsearchConfigurationDomainArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'domain_arn': domainArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'domain_arn': domainArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// `index_rotation_period` — derived from the provider schema description.
@@ -402,13 +415,13 @@ final class KinesisFirehoseDeliveryStreamCloudwatchLoggingOptions {
 
   final RefTo<AwsCloudwatchLogGroup>? logGroupName;
 
-  final TfArg<String>? logStreamName;
+  final RefTo<AwsCloudwatchLogStream>? logStreamName;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
     'log_group_name': ?logGroupName?.encodeAs('name').toTfJson(),
-    'log_stream_name': ?logStreamName?.toTfJson(),
+    'log_stream_name': ?logStreamName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -1164,7 +1177,7 @@ final class KinesisFirehoseDeliveryStreamSchemaConfiguration {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<String> tableName;
+  final RefTo<AwsGlueCatalogTable> tableName;
 
   final TfArg<String>? versionId;
 
@@ -1174,7 +1187,7 @@ final class KinesisFirehoseDeliveryStreamSchemaConfiguration {
     'database_name': databaseName.toTfJson(),
     'region': ?region?.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
     'version_id': ?versionId?.toTfJson(),
   };
 }
@@ -1403,13 +1416,13 @@ final class KinesisFirehoseDeliveryStreamSecretsManagerConfiguration {
 
   final RefTo<AwsIamRole>? roleArn;
 
-  final TfArg<String>? secretArn;
+  final RefTo<AwsSecretsmanagerSecret>? secretArn;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
     'role_arn': ?roleArn?.encodeAs('arn').toTfJson(),
-    'secret_arn': ?secretArn?.toTfJson(),
+    'secret_arn': ?secretArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -1487,19 +1500,19 @@ final class KinesisFirehoseDeliveryStreamDestinationTableConfiguration {
     this.uniqueKeys,
   });
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
   final TfArg<String>? s3ErrorOutputPrefix;
 
-  final TfArg<String> tableName;
+  final RefTo<AwsGlueCatalogTable> tableName;
 
   final TfArg<List<String>>? uniqueKeys;
 
   @internal
   Map<String, Object?> encode() => {
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     's3_error_output_prefix': ?s3ErrorOutputPrefix?.toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
     'unique_keys': ?uniqueKeys?.toTfJson(),
   };
 }
@@ -1513,13 +1526,13 @@ final class KinesisFirehoseDeliveryStreamKinesisSourceConfiguration {
     required this.roleArn,
   });
 
-  final TfArg<String> kinesisStreamArn;
+  final RefTo<AwsKinesisStream> kinesisStreamArn;
 
   final RefTo<AwsIamRole> roleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'kinesis_stream_arn': kinesisStreamArn.toTfJson(),
+    'kinesis_stream_arn': kinesisStreamArn.encodeAs('arn').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
   };
 }
@@ -1535,7 +1548,7 @@ final class KinesisFirehoseDeliveryStreamMskSourceConfiguration {
     required this.authenticationConfiguration,
   });
 
-  final TfArg<String> mskClusterArn;
+  final RefTo<AwsMskServerlessCluster> mskClusterArn;
 
   final TfArg<String>? readFromTimestamp;
 
@@ -1546,7 +1559,7 @@ final class KinesisFirehoseDeliveryStreamMskSourceConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'msk_cluster_arn': mskClusterArn.toTfJson(),
+    'msk_cluster_arn': mskClusterArn.encodeAs('arn').toTfJson(),
     'read_from_timestamp': ?readFromTimestamp?.toTfJson(),
     'topic_name': topicName.toTfJson(),
     'authentication_configuration': authenticationConfiguration.encode(),
@@ -1684,7 +1697,7 @@ sealed class KinesisFirehoseDeliveryStreamOpensearchConfigurationDomain {
 
   /// Sets `domain_arn`.
   const factory KinesisFirehoseDeliveryStreamOpensearchConfigurationDomain.domainArn(
-    TfArg<String> domainArn,
+    RefTo<AwsOpensearchDomain> domainArn,
   ) = KinesisFirehoseDeliveryStreamOpensearchConfigurationDomainArn;
 
   /// The Terraform argument this choice sets.
@@ -1722,7 +1735,7 @@ final class KinesisFirehoseDeliveryStreamOpensearchConfigurationDomainArn
     this.domainArn,
   );
 
-  final TfArg<String> domainArn;
+  final RefTo<AwsOpensearchDomain> domainArn;
 
   @internal
   @override
@@ -1730,7 +1743,9 @@ final class KinesisFirehoseDeliveryStreamOpensearchConfigurationDomainArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'domain_arn': domainArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'domain_arn': domainArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `opensearch_configuration.document_id_options` block of

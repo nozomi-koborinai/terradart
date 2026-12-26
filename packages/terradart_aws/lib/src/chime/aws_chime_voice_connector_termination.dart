@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chime/aws_chime_voice_connector.dart' show AwsChimeVoiceConnector;
+
 /// Sensitive field paths for `aws_chime_voice_connector_termination`.
 const Set<String> _awsChimeVoiceConnectorTerminationSensitive = <String>{};
 
@@ -15,7 +17,7 @@ final class AwsChimeVoiceConnectorTermination extends Resource {
     TfArg<String>? defaultPhoneNumber,
     TfArg<bool>? disabled,
     TfArg<String>? region,
-    required TfArg<String> voiceConnectorId,
+    required RefTo<AwsChimeVoiceConnector> voiceConnectorId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -29,7 +31,7 @@ final class AwsChimeVoiceConnectorTermination extends Resource {
            'default_phone_number': ?defaultPhoneNumber,
            'disabled': ?disabled,
            'region': ?region,
-           'voice_connector_id': voiceConnectorId,
+           'voice_connector_id': voiceConnectorId.encodeAs('id'),
          },
        );
 

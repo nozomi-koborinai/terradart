@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3files/aws_s3files_file_system.dart' show AwsS3filesFileSystem;
+
 /// Sensitive field paths for `aws_s3files_synchronization_configuration`.
 const Set<String> _awsS3filesSynchronizationConfigurationSensitive = <String>{};
 
@@ -76,7 +78,7 @@ extension type const S3filesSynchronizationConfigurationTrigger._(
 final class AwsS3filesSynchronizationConfiguration extends Resource {
   AwsS3filesSynchronizationConfiguration(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsS3filesFileSystem> fileSystemId,
     TfArg<num>? latestVersionNumber,
     TfArg<String>? region,
     List<S3filesSynchronizationConfigurationExpirationDataRule>?
@@ -89,7 +91,7 @@ final class AwsS3filesSynchronizationConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'latest_version_number': ?latestVersionNumber,
            'region': ?region,
            if (expirationDataRule != null)

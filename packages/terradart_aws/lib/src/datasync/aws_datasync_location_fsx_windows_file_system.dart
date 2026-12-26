@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../fsx/aws_fsx_windows_file_system.dart' show AwsFsxWindowsFileSystem;
+
 /// Sensitive field paths for `aws_datasync_location_fsx_windows_file_system`.
 const Set<String> _awsDatasyncLocationFsxWindowsFileSystemSensitive = <String>{
   'password',
@@ -12,10 +15,10 @@ final class AwsDatasyncLocationFsxWindowsFileSystem extends Resource {
   AwsDatasyncLocationFsxWindowsFileSystem(
     super.localName, {
     TfArg<String>? domain,
-    required TfArg<String> fsxFilesystemArn,
+    required RefTo<AwsFsxWindowsFileSystem> fsxFilesystemArn,
     required Sensitive<String> password,
     TfArg<String>? region,
-    required TfArg<List<String>> securityGroupArns,
+    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns,
     TfArg<String>? subdirectory,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> user,
@@ -27,10 +30,10 @@ final class AwsDatasyncLocationFsxWindowsFileSystem extends Resource {
          terraformType: tfType,
          argMap: {
            'domain': ?domain,
-           'fsx_filesystem_arn': fsxFilesystemArn,
+           'fsx_filesystem_arn': fsxFilesystemArn.encodeAs('arn'),
            'password': password,
            'region': ?region,
-           'security_group_arns': securityGroupArns,
+           'security_group_arns': securityGroupArns.encodeAs('arn'),
            'subdirectory': ?subdirectory,
            'tags': ?tags,
            'user': user,

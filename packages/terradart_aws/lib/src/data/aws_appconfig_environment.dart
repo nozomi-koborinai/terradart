@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_application.dart'
+    show AwsAppconfigApplication;
 import '../appconfig/aws_appconfig_environment.dart';
 
 /// Sensitive field paths for `aws_appconfig_environment`.
@@ -11,7 +13,7 @@ const Set<String> _awsAppconfigEnvironmentSensitive = <String>{};
 final class DataAwsAppconfigEnvironment extends Data {
   DataAwsAppconfigEnvironment(
     super.localName, {
-    required TfArg<String> applicationId,
+    required RefTo<AwsAppconfigApplication> applicationId,
     required TfArg<String> environmentId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -21,7 +23,7 @@ final class DataAwsAppconfigEnvironment extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
+           'application_id': applicationId.encodeAs('id'),
            'environment_id': environmentId,
            'region': ?region,
            'tags': ?tags,

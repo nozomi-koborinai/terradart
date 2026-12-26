@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
+import '../qldb/aws_qldb_ledger.dart' show AwsQldbLedger;
 
 /// Sensitive field paths for `aws_qldb_stream`.
 const Set<String> _awsQldbStreamSensitive = <String>{};
@@ -19,12 +21,12 @@ final class QldbStreamKinesisConfiguration {
 
   final TfArg<bool>? aggregationEnabled;
 
-  final TfArg<String> streamArn;
+  final RefTo<AwsKinesisStream> streamArn;
 
   @internal
   Map<String, Object?> encode() => {
     'aggregation_enabled': ?aggregationEnabled?.toTfJson(),
-    'stream_arn': streamArn.toTfJson(),
+    'stream_arn': streamArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -34,7 +36,7 @@ final class AwsQldbStream extends Resource {
     super.localName, {
     TfArg<String>? exclusiveEndTime,
     required TfArg<String> inclusiveStartTime,
-    required TfArg<String> ledgerName,
+    required RefTo<AwsQldbLedger> ledgerName,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     required TfArg<String> streamName,
@@ -49,7 +51,7 @@ final class AwsQldbStream extends Resource {
          argMap: {
            'exclusive_end_time': ?exclusiveEndTime,
            'inclusive_start_time': inclusiveStartTime,
-           'ledger_name': ledgerName,
+           'ledger_name': ledgerName.encodeAs('id'),
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
            'stream_name': streamName,

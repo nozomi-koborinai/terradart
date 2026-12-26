@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apprunner/aws_apprunner_auto_scaling_configuration_version.dart'
+    show AwsApprunnerAutoScalingConfigurationVersion;
+import '../apprunner/aws_apprunner_connection.dart' show AwsApprunnerConnection;
+import '../apprunner/aws_apprunner_observability_configuration.dart'
+    show AwsApprunnerObservabilityConfiguration;
+import '../apprunner/aws_apprunner_vpc_connector.dart'
+    show AwsApprunnerVpcConnector;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_apprunner_service`.
@@ -84,14 +92,14 @@ final class ApprunnerServiceInstanceConfiguration {
 
   final TfArg<String>? cpu;
 
-  final TfArg<String>? instanceRoleArn;
+  final RefTo<AwsIamRole>? instanceRoleArn;
 
   final TfArg<String>? memory;
 
   @internal
   Map<String, Object?> encode() => {
     'cpu': ?cpu?.toTfJson(),
-    'instance_role_arn': ?instanceRoleArn?.toTfJson(),
+    'instance_role_arn': ?instanceRoleArn?.encodeAs('arn').toTfJson(),
     'memory': ?memory?.toTfJson(),
   };
 }
@@ -148,12 +156,12 @@ final class ApprunnerServiceEgressConfiguration {
 
   final ApprunnerServiceEgressType? egressType;
 
-  final TfArg<String>? vpcConnectorArn;
+  final RefTo<AwsApprunnerVpcConnector>? vpcConnectorArn;
 
   @internal
   Map<String, Object?> encode() => {
     'egress_type': ?egressType?.toTfJson(),
-    'vpc_connector_arn': ?vpcConnectorArn?.toTfJson(),
+    'vpc_connector_arn': ?vpcConnectorArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -197,14 +205,16 @@ final class ApprunnerServiceObservabilityConfiguration {
     required this.observabilityEnabled,
   });
 
-  final TfArg<String>? observabilityConfigurationArn;
+  final RefTo<AwsApprunnerObservabilityConfiguration>?
+  observabilityConfigurationArn;
 
   final TfArg<bool> observabilityEnabled;
 
   @internal
   Map<String, Object?> encode() => {
     'observability_configuration_arn': ?observabilityConfigurationArn
-        ?.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
     'observability_enabled': observabilityEnabled.toTfJson(),
   };
 }
@@ -304,12 +314,12 @@ final class ApprunnerServiceAuthenticationConfiguration {
 
   final TfArg<String>? accessRoleArn;
 
-  final TfArg<String>? connectionArn;
+  final RefTo<AwsApprunnerConnection>? connectionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'access_role_arn': ?accessRoleArn?.toTfJson(),
-    'connection_arn': ?connectionArn?.toTfJson(),
+    'connection_arn': ?connectionArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -573,7 +583,8 @@ final class ApprunnerServiceImageConfiguration {
 final class AwsApprunnerService extends Resource {
   AwsApprunnerService(
     super.localName, {
-    TfArg<String>? autoScalingConfigurationArn,
+    RefTo<AwsApprunnerAutoScalingConfigurationVersion>?
+    autoScalingConfigurationArn,
     TfArg<String>? region,
     required TfArg<String> serviceName,
     TfArg<Map<String, String>>? tags,
@@ -590,7 +601,8 @@ final class AwsApprunnerService extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'auto_scaling_configuration_arn': ?autoScalingConfigurationArn,
+           'auto_scaling_configuration_arn': ?autoScalingConfigurationArn
+               ?.encodeAs('arn'),
            'region': ?region,
            'service_name': serviceName,
            'tags': ?tags,

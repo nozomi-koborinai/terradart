@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockdataautomation/aws_bedrockdataautomation_blueprint.dart'
+    show AwsBedrockdataautomationBlueprint;
+import '../bedrockdataautomation/aws_bedrockdataautomation_library.dart'
+    show AwsBedrockdataautomationLibrary;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_bedrockdataautomation_project`.
@@ -57,7 +61,7 @@ final class BedrockdataautomationProjectBlueprint {
     this.blueprintVersion,
   });
 
-  final TfArg<String> blueprintArn;
+  final RefTo<AwsBedrockdataautomationBlueprint> blueprintArn;
 
   final TfArg<String>? blueprintStage;
 
@@ -65,7 +69,7 @@ final class BedrockdataautomationProjectBlueprint {
 
   @internal
   Map<String, Object?> encode() => {
-    'blueprint_arn': blueprintArn.toTfJson(),
+    'blueprint_arn': blueprintArn.encodeAs('arn').toTfJson(),
     'blueprint_stage': ?blueprintStage?.toTfJson(),
     'blueprint_version': ?blueprintVersion?.toTfJson(),
   };
@@ -134,10 +138,12 @@ final class BedrockdataautomationProjectDataAutomationLibraryConfiguration {
 final class BedrockdataautomationProjectLibrary {
   const BedrockdataautomationProjectLibrary({required this.libraryArn});
 
-  final TfArg<String> libraryArn;
+  final RefTo<AwsBedrockdataautomationLibrary> libraryArn;
 
   @internal
-  Map<String, Object?> encode() => {'library_arn': libraryArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'library_arn': libraryArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `encryption_configuration` block of

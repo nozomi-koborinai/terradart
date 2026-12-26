@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../grafana/aws_grafana_workspace.dart' show AwsGrafanaWorkspace;
+
 /// Sensitive field paths for `aws_grafana_workspace_api_key`.
 const Set<String> _awsGrafanaWorkspaceApiKeySensitive = <String>{'key'};
 
@@ -33,7 +35,7 @@ final class AwsGrafanaWorkspaceApiKey extends Resource {
     required GrafanaWorkspaceApiKeyRole keyRole,
     TfArg<String>? region,
     required TfArg<num> secondsToLive,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsGrafanaWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,7 +47,7 @@ final class AwsGrafanaWorkspaceApiKey extends Resource {
            'key_role': keyRole,
            'region': ?region,
            'seconds_to_live': secondsToLive,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

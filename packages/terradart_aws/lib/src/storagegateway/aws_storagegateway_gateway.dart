@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
 
 /// Sensitive field paths for `aws_storagegateway_gateway`.
 const Set<String> _awsStoragegatewayGatewaySensitive = <String>{
@@ -233,7 +235,7 @@ final class StoragegatewayGatewaySmbActiveDirectorySettings {
 
   final TfArg<List<String>>? domainControllers;
 
-  final TfArg<String> domainName;
+  final RefTo<AwsDirectoryServiceDirectory> domainName;
 
   final TfArg<String>? organizationalUnit;
 
@@ -246,7 +248,7 @@ final class StoragegatewayGatewaySmbActiveDirectorySettings {
   @internal
   Map<String, Object?> encode() => {
     'domain_controllers': ?domainControllers?.toTfJson(),
-    'domain_name': domainName.toTfJson(),
+    'domain_name': domainName.encodeAs('name').toTfJson(),
     'organizational_unit': ?organizationalUnit?.toTfJson(),
     'password': password.toTfJson(),
     'timeout_in_seconds': ?timeoutInSeconds?.toTfJson(),

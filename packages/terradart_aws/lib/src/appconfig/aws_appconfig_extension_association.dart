@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_extension.dart' show AwsAppconfigExtension;
+
 /// Sensitive field paths for `aws_appconfig_extension_association`.
 const Set<String> _awsAppconfigExtensionAssociationSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsAppconfigExtensionAssociationSensitive = <String>{};
 final class AwsAppconfigExtensionAssociation extends Resource {
   AwsAppconfigExtensionAssociation(
     super.localName, {
-    required TfArg<String> extensionArn,
+    required RefTo<AwsAppconfigExtension> extensionArn,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
     required TfArg<String> resourceArn,
@@ -20,7 +22,7 @@ final class AwsAppconfigExtensionAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'extension_arn': extensionArn,
+           'extension_arn': extensionArn.encodeAs('arn'),
            'parameters': ?parameters,
            'region': ?region,
            'resource_arn': resourceArn,

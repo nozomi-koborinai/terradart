@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../memorydb/aws_memorydb_cluster.dart' show AwsMemorydbCluster;
 
 /// Sensitive field paths for `aws_memorydb_snapshot`.
 const Set<String> _awsMemorydbSnapshotSensitive = <String>{};
@@ -79,7 +80,7 @@ final class MemorydbSnapshotNamePrefix extends MemorydbSnapshotName {
 final class AwsMemorydbSnapshot extends Resource {
   AwsMemorydbSnapshot(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsMemorydbCluster> clusterName,
     RefTo<AwsKmsKey>? kmsKeyArn,
     MemorydbSnapshotName? name,
     TfArg<String>? region,
@@ -91,7 +92,7 @@ final class AwsMemorydbSnapshot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            ...?name?.argMap,
            'region': ?region,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_ebs_volume`.
@@ -20,7 +21,7 @@ final class AwsEbsVolume extends Resource {
     TfArg<String>? outpostArn,
     TfArg<String>? region,
     TfArg<num>? size,
-    TfArg<String>? snapshotId,
+    RefTo<AwsEbsSnapshot>? snapshotId,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? throughput,
     TfArg<String>? type,
@@ -41,7 +42,7 @@ final class AwsEbsVolume extends Resource {
            'outpost_arn': ?outpostArn,
            'region': ?region,
            'size': ?size,
-           'snapshot_id': ?snapshotId,
+           'snapshot_id': ?snapshotId?.encodeAs('id'),
            'tags': ?tags,
            'throughput': ?throughput,
            'type': ?type,

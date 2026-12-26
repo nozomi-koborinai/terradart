@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_eks_capability`.
@@ -184,7 +185,7 @@ final class AwsEksCapability extends Resource {
   AwsEksCapability(
     super.localName, {
     required TfArg<String> capabilityName,
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     required EksCapabilityDeletePropagationPolicy deletePropagationPolicy,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
@@ -199,7 +200,7 @@ final class AwsEksCapability extends Resource {
          terraformType: tfType,
          argMap: {
            'capability_name': capabilityName,
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'delete_propagation_policy': deletePropagationPolicy,
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_hub.dart' show AwsSagemakerHub;
+
 /// Sensitive field paths for `aws_sagemaker_hub_content_reference`.
 const Set<String> _awsSagemakerHubContentReferenceSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsSagemakerHubContentReference extends Resource {
   AwsSagemakerHubContentReference(
     super.localName, {
     required TfArg<String> hubContentName,
-    required TfArg<String> hubName,
+    required RefTo<AwsSagemakerHub> hubName,
     TfArg<String>? minVersion,
     TfArg<String>? region,
     required TfArg<String> sagemakerPublicHubContentArn,
@@ -23,7 +25,7 @@ final class AwsSagemakerHubContentReference extends Resource {
          terraformType: tfType,
          argMap: {
            'hub_content_name': hubContentName,
-           'hub_name': hubName,
+           'hub_name': hubName.encodeAs('hub_name'),
            'min_version': ?minVersion,
            'region': ?region,
            'sagemaker_public_hub_content_arn': sagemakerPublicHubContentArn,

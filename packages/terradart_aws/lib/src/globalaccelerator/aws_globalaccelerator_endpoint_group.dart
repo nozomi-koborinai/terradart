@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../globalaccelerator/aws_globalaccelerator_cross_account_attachment.dart'
+    show AwsGlobalacceleratorCrossAccountAttachment;
+import '../globalaccelerator/aws_globalaccelerator_listener.dart'
+    show AwsGlobalacceleratorListener;
+
 /// Sensitive field paths for `aws_globalaccelerator_endpoint_group`.
 const Set<String> _awsGlobalacceleratorEndpointGroupSensitive = <String>{};
 
@@ -43,7 +48,7 @@ final class GlobalacceleratorEndpointGroupEndpointConfiguration {
     this.weight,
   });
 
-  final TfArg<String>? attachmentArn;
+  final RefTo<AwsGlobalacceleratorCrossAccountAttachment>? attachmentArn;
 
   final TfArg<bool>? clientIpPreservationEnabled;
 
@@ -53,7 +58,7 @@ final class GlobalacceleratorEndpointGroupEndpointConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'attachment_arn': ?attachmentArn?.toTfJson(),
+    'attachment_arn': ?attachmentArn?.encodeAs('arn').toTfJson(),
     'client_ip_preservation_enabled': ?clientIpPreservationEnabled?.toTfJson(),
     'endpoint_id': ?endpointId?.toTfJson(),
     'weight': ?weight?.toTfJson(),
@@ -89,7 +94,7 @@ final class AwsGlobalacceleratorEndpointGroup extends Resource {
     TfArg<String>? healthCheckPath,
     TfArg<num>? healthCheckPort,
     GlobalacceleratorEndpointGroupHealthCheckProtocol? healthCheckProtocol,
-    required TfArg<String> listenerArn,
+    required RefTo<AwsGlobalacceleratorListener> listenerArn,
     TfArg<num>? thresholdCount,
     TfArg<num>? trafficDialPercentage,
     List<GlobalacceleratorEndpointGroupEndpointConfiguration>?
@@ -107,7 +112,7 @@ final class AwsGlobalacceleratorEndpointGroup extends Resource {
            'health_check_path': ?healthCheckPath,
            'health_check_port': ?healthCheckPort,
            'health_check_protocol': ?healthCheckProtocol,
-           'listener_arn': listenerArn,
+           'listener_arn': listenerArn.encodeAs('arn'),
            'threshold_count': ?thresholdCount,
            'traffic_dial_percentage': ?trafficDialPercentage,
            if (endpointConfiguration != null)

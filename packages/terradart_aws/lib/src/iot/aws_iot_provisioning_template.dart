@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_iot_provisioning_template`.
 const Set<String> _awsIotProvisioningTemplateSensitive = <String>{};
 
@@ -72,7 +74,7 @@ final class AwsIotProvisioningTemplate extends Resource {
     TfArg<String>? description,
     TfArg<bool>? enabled,
     required TfArg<String> name,
-    required TfArg<String> provisioningRoleArn,
+    required RefTo<AwsIamRole> provisioningRoleArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> templateBody,
@@ -88,7 +90,7 @@ final class AwsIotProvisioningTemplate extends Resource {
            'description': ?description,
            'enabled': ?enabled,
            'name': name,
-           'provisioning_role_arn': provisioningRoleArn,
+           'provisioning_role_arn': provisioningRoleArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'template_body': templateBody,

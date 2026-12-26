@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+
 /// Sensitive field paths for `aws_eks_identity_provider_config`.
 const Set<String> _awsEksIdentityProviderConfigSensitive = <String>{};
 
@@ -54,7 +56,7 @@ final class EksIdentityProviderConfigOidc {
 final class AwsEksIdentityProviderConfig extends Resource {
   AwsEksIdentityProviderConfig(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required EksIdentityProviderConfigOidc oidc,
@@ -65,7 +67,7 @@ final class AwsEksIdentityProviderConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'region': ?region,
            'tags': ?tags,
            'oidc': TfArg.literal(oidc.encode()),

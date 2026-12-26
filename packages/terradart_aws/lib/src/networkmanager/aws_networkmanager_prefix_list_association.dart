@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_managed_prefix_list.dart' show AwsEc2ManagedPrefixList;
+
 /// Sensitive field paths for `aws_networkmanager_prefix_list_association`.
 const Set<String> _awsNetworkmanagerPrefixListAssociationSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsNetworkmanagerPrefixListAssociation extends Resource {
     super.localName, {
     required TfArg<String> coreNetworkId,
     required TfArg<String> prefixListAlias,
-    required TfArg<String> prefixListArn,
+    required RefTo<AwsEc2ManagedPrefixList> prefixListArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsNetworkmanagerPrefixListAssociation extends Resource {
          argMap: {
            'core_network_id': coreNetworkId,
            'prefix_list_alias': prefixListAlias,
-           'prefix_list_arn': prefixListArn,
+           'prefix_list_arn': prefixListArn.encodeAs('arn'),
          },
        );
 

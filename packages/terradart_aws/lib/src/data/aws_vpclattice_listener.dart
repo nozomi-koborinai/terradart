@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../vpclattice/aws_vpclattice_listener.dart';
+import '../vpclattice/aws_vpclattice_service.dart' show AwsVpclatticeService;
 
 /// Sensitive field paths for `aws_vpclattice_listener`.
 const Set<String> _awsVpclatticeListenerSensitive = <String>{};
@@ -13,7 +14,7 @@ final class DataAwsVpclatticeListener extends Data {
     super.localName, {
     required TfArg<String> listenerIdentifier,
     TfArg<String>? region,
-    required TfArg<String> serviceIdentifier,
+    required RefTo<AwsVpclatticeService> serviceIdentifier,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
     super.provider,
@@ -23,7 +24,7 @@ final class DataAwsVpclatticeListener extends Data {
          argMap: {
            'listener_identifier': listenerIdentifier,
            'region': ?region,
-           'service_identifier': serviceIdentifier,
+           'service_identifier': serviceIdentifier.encodeAs('id'),
            'tags': ?tags,
          },
        );

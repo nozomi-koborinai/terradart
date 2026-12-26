@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
+
 /// Sensitive field paths for `aws_ami_from_instance`.
 const Set<String> _awsAmiFromInstanceSensitive = <String>{};
 
@@ -35,7 +37,7 @@ final class AwsAmiFromInstance extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<bool>? snapshotWithoutReboot,
-    required TfArg<String> sourceInstanceId,
+    required RefTo<AwsInstance> sourceInstanceId,
     TfArg<Map<String, String>>? tags,
     List<AmiFromInstanceEbsBlockDevice>? ebsBlockDevice,
     List<AmiFromInstanceEphemeralBlockDevice>? ephemeralBlockDevice,
@@ -51,7 +53,7 @@ final class AwsAmiFromInstance extends Resource {
            'name': name,
            'region': ?region,
            'snapshot_without_reboot': ?snapshotWithoutReboot,
-           'source_instance_id': sourceInstanceId,
+           'source_instance_id': sourceInstanceId.encodeAs('id'),
            'tags': ?tags,
            if (ebsBlockDevice != null)
              'ebs_block_device': TfArg.literal([

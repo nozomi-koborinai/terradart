@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_bucket.dart' show AwsLightsailBucket;
+
 /// Sensitive field paths for `aws_lightsail_bucket_resource_access`.
 const Set<String> _awsLightsailBucketResourceAccessSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsLightsailBucketResourceAccessSensitive = <String>{};
 final class AwsLightsailBucketResourceAccess extends Resource {
   AwsLightsailBucketResourceAccess(
     super.localName, {
-    required TfArg<String> bucketName,
+    required RefTo<AwsLightsailBucket> bucketName,
     TfArg<String>? region,
     required TfArg<String> resourceName,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsLightsailBucketResourceAccess extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('id'),
            'region': ?region,
            'resource_name': resourceName,
          },

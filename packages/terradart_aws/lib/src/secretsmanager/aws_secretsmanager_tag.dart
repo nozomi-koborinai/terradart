@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_secretsmanager_tag`.
 const Set<String> _awsSecretsmanagerTagSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsSecretsmanagerTag extends Resource {
     super.localName, {
     required TfArg<String> key,
     TfArg<String>? region,
-    required TfArg<String> secretId,
+    required RefTo<AwsSecretsmanagerSecret> secretId,
     required TfArg<String> value,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,7 @@ final class AwsSecretsmanagerTag extends Resource {
          argMap: {
            'key': key,
            'region': ?region,
-           'secret_id': secretId,
+           'secret_id': secretId.encodeAs('id'),
            'value': value,
          },
        );

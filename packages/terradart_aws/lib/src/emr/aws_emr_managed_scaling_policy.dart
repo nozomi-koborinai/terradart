@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../emr/aws_emr_cluster.dart' show AwsEmrCluster;
+
 /// Sensitive field paths for `aws_emr_managed_scaling_policy`.
 const Set<String> _awsEmrManagedScalingPolicySensitive = <String>{};
 
@@ -90,7 +92,7 @@ extension type const EmrManagedScalingPolicyUnitType._(TfArg<String> _)
 final class AwsEmrManagedScalingPolicy extends Resource {
   AwsEmrManagedScalingPolicy(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AwsEmrCluster> clusterId,
     TfArg<String>? region,
     EmrManagedScalingPolicyScalingStrategy? scalingStrategy,
     TfArg<num>? utilizationPerformanceIndex,
@@ -102,7 +104,7 @@ final class AwsEmrManagedScalingPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'region': ?region,
            'scaling_strategy': ?scalingStrategy,
            'utilization_performance_index': ?utilizationPerformanceIndex,
