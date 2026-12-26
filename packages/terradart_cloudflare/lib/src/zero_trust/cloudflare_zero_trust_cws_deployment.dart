@@ -60,9 +60,9 @@ final class CloudflareZeroTrustCwsDeployment extends Resource {
     required TfArg<String> name,
     TfArg<String>? description,
     required ZeroTrustCwsDeploymentDefaultMode defaultMode,
-    required TfArg<List<RefTo<CloudflareZeroTrustCwsPolicySet>>> policySetIds,
+    required List<RefTo<CloudflareZeroTrustCwsPolicySet>> policySetIds,
     RefTo<CloudflareZeroTrustCwsDomainAcl>? domainAclId,
-    required TfArg<List<RefTo<CloudflareZeroTrustCwsBasicAuthCredential>>>
+    required List<RefTo<CloudflareZeroTrustCwsBasicAuthCredential>>
     basicAuthCredentialIds,
     ZeroTrustCwsDeploymentOnErrorAction? onErrorAction,
     TfArg<bool>? regoRaiseError,

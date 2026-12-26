@@ -550,6 +550,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZone',
           attribute: 'id',
         ),
@@ -10010,6 +10011,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'D1DatabaseFields',
         ),
         MigrateSlot(
@@ -11260,6 +11262,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareDnsZoneTransfersPeer',
           attribute: 'id',
         ),
@@ -11386,6 +11389,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareDnsZoneTransfersPeer',
           attribute: 'id',
         ),
@@ -15325,6 +15329,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'HealthcheckCheckRegions',
         ),
         MigrateSlot(
@@ -17125,6 +17130,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareLoadBalancerPool',
           attribute: 'id',
         ),
@@ -17964,6 +17970,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'LoadBalancerPoolCheckRegions',
         ),
         MigrateSlot(
@@ -17986,6 +17993,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'LoadBalancerPoolHealthSources',
         ),
         MigrateSlot(
@@ -20087,6 +20095,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'MagicTransitSiteAclProtocols',
         ),
         MigrateSlot(
@@ -22531,6 +22540,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'OauthClientGrantTypes',
         ),
         MigrateSlot(
@@ -22581,6 +22591,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'OauthClientResponseTypes',
         ),
         MigrateSlot(
@@ -28465,6 +28476,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'SecretsStoreSecretScopes',
         ),
         MigrateSlot(
@@ -34442,6 +34454,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'WaitingRoomEnabledOriginCommands',
         ),
         MigrateSlot(
@@ -39222,6 +39235,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustAccessIdentityProvider',
           attribute: 'id',
         ),
@@ -39280,6 +39294,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustAccessCustomPage',
           attribute: 'id',
         ),
@@ -39400,6 +39415,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustAccessTag',
           attribute: 'name',
         ),
@@ -42169,6 +42185,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustCasbIntegration',
           attribute: 'id',
         ),
@@ -42540,6 +42557,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustCasbIntegrationUseCases',
         ),
         MigrateSlot(
@@ -42887,6 +42905,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustCasbIntegration',
           attribute: 'id',
         ),
@@ -43737,6 +43756,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustCwsPolicySet',
           attribute: 'id',
         ),
@@ -43754,6 +43774,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustCwsBasicAuthCredential',
           attribute: 'id',
         ),
@@ -48930,6 +48951,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustDlpDataClass',
           attribute: 'id',
         ),
@@ -48939,6 +48961,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustDlpDataTag',
           attribute: 'id',
         ),
@@ -49272,6 +49295,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustDlpDataTag',
           attribute: 'id',
         ),
@@ -51273,6 +51297,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustDlpSensitivityLevel',
           attribute: 'id',
         ),
@@ -52483,6 +52508,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustGatewayPolicyFilters',
         ),
         MigrateSlot(
@@ -58496,6 +58522,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'AiGatewayCheck',
         ),
         MigrateSlot(
@@ -67192,6 +67219,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'NotificationPolicyAlertTriggerPreferencesOperator',
         ),
         MigrateSlot(
@@ -67277,6 +67305,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'NotificationPolicyIncidentImpact',
         ),
         MigrateSlot(
@@ -67418,6 +67447,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'NotificationPolicySource',
         ),
         MigrateSlot(
@@ -67468,6 +67498,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'NotificationPolicyTrafficExclusions',
         ),
         MigrateSlot(
@@ -69423,6 +69454,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'R2BucketCorsMethods',
         ),
         MigrateSlot(
@@ -69477,6 +69509,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'R2BucketEventNotificationActions',
         ),
         MigrateSlot(
@@ -69967,6 +70000,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'RateLimitMethods',
         ),
         MigrateSlot(
@@ -70159,6 +70193,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'RulesetPhases',
         ),
         MigrateSlot(
@@ -70174,6 +70209,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'RulesetProducts',
         ),
         MigrateSlot(
@@ -70238,6 +70274,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareRuleset',
           attribute: 'id',
         ),
@@ -72529,6 +72566,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareApiShieldOperation',
           attribute: 'id',
         ),
@@ -74538,6 +74576,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'WorkersScriptUsages',
         ),
         MigrateSlot(
@@ -75632,6 +75671,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           positional: true,
           dartType: 'ZeroTrustAccessApplicationAllowedMethods',
         ),
@@ -76447,6 +76487,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessApplicationAllowedAuthenticators',
         ),
         MigrateSlot(
@@ -77314,6 +77355,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType:
               'ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats',
         ),
@@ -77323,6 +77365,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType:
               'ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats',
         ),
@@ -77419,6 +77462,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessApplicationGrantTypes',
         ),
         MigrateSlot(
@@ -77469,6 +77513,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessApplicationScopes',
         ),
         MigrateSlot(
@@ -78850,6 +78895,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessGroupUserRiskScoreUserRiskScore',
         ),
       ],
@@ -80018,6 +80064,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessPolicyAllowedAuthenticators',
         ),
         MigrateSlot(
@@ -80092,6 +80139,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats',
         ),
         MigrateSlot(
@@ -80100,6 +80148,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats',
         ),
       ],
@@ -80393,6 +80442,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustAccessPolicyUserRiskScoreUserRiskScore',
         ),
       ],
@@ -81156,6 +81206,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'CloudflareZeroTrustTunnelCloudflaredVirtualNetwork',
           attribute: 'id',
         ),
@@ -81498,6 +81549,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustDevicePostureRuleAuthState',
         ),
         MigrateSlot(
@@ -81583,6 +81635,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustDevicePostureRuleExtendedKeyUsage',
         ),
         MigrateSlot(
@@ -81807,6 +81860,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustDevicePostureRuleTrustStores',
         ),
       ],
@@ -82717,6 +82771,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustGatewayPolicyFileTypes',
         ),
       ],
@@ -83652,6 +83707,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustOrganizationAllowedAuthenticators',
         ),
         MigrateSlot(
@@ -83707,6 +83763,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ZeroTrustOrganizationSshKeyType',
         ),
         MigrateSlot(
@@ -85163,8 +85220,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'DataApiShieldDiscoveryOperationsOrigin',
       members: <String, String>{
         'ML': 'ml',
-        'SessionIdentifier': 'sessionidentifier',
-        'LabelDiscovery': 'labeldiscovery',
+        'SessionIdentifier': 'sessionIdentifier',
+        'LabelDiscovery': 'labelDiscovery',
       },
     ),
     'DataApiShieldDiscoveryOperationsState': MigrateEnum(
@@ -87055,7 +87112,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     ),
     'EmailSecurityDomainFolder': MigrateEnum(
       name: 'EmailSecurityDomainFolder',
-      members: <String, String>{'AllItems': 'allitems', 'Inbox': 'inbox'},
+      members: <String, String>{'AllItems': 'allItems', 'Inbox': 'inbox'},
     ),
     'EmailSecurityImpersonationRegistryProvenance': MigrateEnum(
       name: 'EmailSecurityImpersonationRegistryProvenance',
@@ -88020,11 +88077,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'R2BucketEventNotificationActions': MigrateEnum(
       name: 'R2BucketEventNotificationActions',
       members: <String, String>{
-        'PutObject': 'putobject',
-        'CopyObject': 'copyobject',
-        'DeleteObject': 'deleteobject',
-        'CompleteMultipartUpload': 'completemultipartupload',
-        'LifecycleDeletion': 'lifecycledeletion',
+        'PutObject': 'putObject',
+        'CopyObject': 'copyObject',
+        'DeleteObject': 'deleteObject',
+        'CompleteMultipartUpload': 'completeMultipartUpload',
+        'LifecycleDeletion': 'lifecycleDeletion',
       },
     ),
     'R2BucketEventNotificationJurisdiction': MigrateEnum(
@@ -88063,7 +88120,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     ),
     'R2BucketLifecycleStorageClass': MigrateEnum(
       name: 'R2BucketLifecycleStorageClass',
-      members: <String, String>{'InfrequentAccess': 'infrequentaccess'},
+      members: <String, String>{'InfrequentAccess': 'infrequentAccess'},
     ),
     'R2BucketLocation': MigrateEnum(
       name: 'R2BucketLocation',
@@ -88117,7 +88174,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'R2BucketStorageClass',
       members: <String, String>{
         'Standard': 'standard',
-        'InfrequentAccess': 'infrequentaccess',
+        'InfrequentAccess': 'infrequentAccess',
       },
     ),
     'R2CustomDomainJurisdiction': MigrateEnum(
@@ -88350,11 +88407,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       members: <String, String>{
         'bic': 'bic',
         'hot': 'hot',
-        'rateLimit': 'ratelimit',
-        'securityLevel': 'securitylevel',
-        'uaBlock': 'uablock',
+        'rateLimit': 'rateLimit',
+        'securityLevel': 'securityLevel',
+        'uaBlock': 'uaBlock',
         'waf': 'waf',
-        'zoneLockdown': 'zonelockdown',
+        'zoneLockdown': 'zoneLockdown',
       },
     ),
     'RulesetRequestBodyBuffering': MigrateEnum(
@@ -89015,10 +89072,10 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'decrypt': 'decrypt',
         'sign': 'sign',
         'verify': 'verify',
-        'deriveKey': 'derivekey',
-        'deriveBits': 'derivebits',
-        'wrapKey': 'wrapkey',
-        'unwrapKey': 'unwrapkey',
+        'deriveKey': 'deriveKey',
+        'deriveBits': 'deriveBits',
+        'wrapKey': 'wrapKey',
+        'unwrapKey': 'unwrapKey',
       },
     ),
     'WorkflowJurisdiction': MigrateEnum(
@@ -89232,7 +89289,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'ZeroTrustAccessIdentityProviderType',
       members: <String, String>{
         'onetimepin': 'onetimepin',
-        'azureAD': 'azuread',
+        'azureAD': 'azureAd',
         'saml': 'saml',
         'centrify': 'centrify',
         'facebook': 'facebook',
@@ -89419,8 +89476,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'ZeroTrustDevicePostureRuleExtendedKeyUsage': MigrateEnum(
       name: 'ZeroTrustDevicePostureRuleExtendedKeyUsage',
       members: <String, String>{
-        'clientAuth': 'clientauth',
-        'emailProtection': 'emailprotection',
+        'clientAuth': 'clientAuth',
+        'emailProtection': 'emailProtection',
       },
     ),
     'ZeroTrustDevicePostureRuleNetworkStatus': MigrateEnum(
