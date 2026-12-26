@@ -34,14 +34,14 @@ extension type const RoleAssignmentPrincipalType._(TfArg<String> _)
 
   static const user = RoleAssignmentPrincipalType._(TfArgLiteral('User'));
   static const group = RoleAssignmentPrincipalType._(TfArgLiteral('Group'));
-  static const serviceprincipal = RoleAssignmentPrincipalType._(
+  static const servicePrincipal = RoleAssignmentPrincipalType._(
     TfArgLiteral('ServicePrincipal'),
   );
 
   static const List<RoleAssignmentPrincipalType> values = [
     user,
     group,
-    serviceprincipal,
+    servicePrincipal,
   ];
 }
 

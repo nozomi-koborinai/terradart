@@ -108,32 +108,32 @@ extension type const IothubSource._(TfArg<String> _) implements TfArg<String> {
   IothubSource.expression(String template) : this._(TfArg.expression(template));
   const IothubSource.arg(TfArg<String> arg) : this._(arg);
 
-  static const deviceconnectionstateevents = IothubSource._(
+  static const deviceConnectionStateEvents = IothubSource._(
     TfArgLiteral('DeviceConnectionStateEvents'),
   );
-  static const devicejoblifecycleevents = IothubSource._(
+  static const deviceJobLifecycleEvents = IothubSource._(
     TfArgLiteral('DeviceJobLifecycleEvents'),
   );
-  static const devicelifecycleevents = IothubSource._(
+  static const deviceLifecycleEvents = IothubSource._(
     TfArgLiteral('DeviceLifecycleEvents'),
   );
-  static const devicemessages = IothubSource._(TfArgLiteral('DeviceMessages'));
-  static const digitaltwinchangeevents = IothubSource._(
+  static const deviceMessages = IothubSource._(TfArgLiteral('DeviceMessages'));
+  static const digitalTwinChangeEvents = IothubSource._(
     TfArgLiteral('DigitalTwinChangeEvents'),
   );
   static const invalid = IothubSource._(TfArgLiteral('Invalid'));
-  static const twinchangeevents = IothubSource._(
+  static const twinChangeEvents = IothubSource._(
     TfArgLiteral('TwinChangeEvents'),
   );
 
   static const List<IothubSource> values = [
-    deviceconnectionstateevents,
-    devicejoblifecycleevents,
-    devicelifecycleevents,
-    devicemessages,
-    digitaltwinchangeevents,
+    deviceConnectionStateEvents,
+    deviceJobLifecycleEvents,
+    deviceLifecycleEvents,
+    deviceMessages,
+    digitalTwinChangeEvents,
     invalid,
-    twinchangeevents,
+    twinChangeEvents,
   ];
 }
 

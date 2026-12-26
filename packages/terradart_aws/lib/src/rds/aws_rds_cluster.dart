@@ -594,16 +594,16 @@ extension type const RdsClusterTimeoutAction._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RdsClusterTimeoutAction.arg(TfArg<String> arg) : this._(arg);
 
-  static const forceapplycapacitychange = RdsClusterTimeoutAction._(
+  static const forceApplyCapacityChange = RdsClusterTimeoutAction._(
     TfArgLiteral('ForceApplyCapacityChange'),
   );
-  static const rollbackcapacitychange = RdsClusterTimeoutAction._(
+  static const rollbackCapacityChange = RdsClusterTimeoutAction._(
     TfArgLiteral('RollbackCapacityChange'),
   );
 
   static const List<RdsClusterTimeoutAction> values = [
-    forceapplycapacitychange,
-    rollbackcapacitychange,
+    forceApplyCapacityChange,
+    rollbackCapacityChange,
   ];
 }
 

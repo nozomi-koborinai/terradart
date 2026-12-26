@@ -26,7 +26,7 @@ extension type const NetworkManagerConnectivityConfigurationConnectedGroupPrivat
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const highscale =
+  static const highScale =
       NetworkManagerConnectivityConfigurationConnectedGroupPrivateEndpointsScale._(
         TfArgLiteral('HighScale'),
       );
@@ -38,7 +38,7 @@ extension type const NetworkManagerConnectivityConfigurationConnectedGroupPrivat
   static const List<
     NetworkManagerConnectivityConfigurationConnectedGroupPrivateEndpointsScale
   >
-  values = [highscale, standard];
+  values = [highScale, standard];
 }
 
 /// Network Manager Connectivity Configuration Connectivity enum for `connectivity_topology`.
@@ -56,7 +56,7 @@ extension type const NetworkManagerConnectivityConfigurationConnectivityTopology
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const hubandspoke =
+  static const hubAndSpoke =
       NetworkManagerConnectivityConfigurationConnectivityTopology._(
         TfArgLiteral('HubAndSpoke'),
       );
@@ -66,7 +66,7 @@ extension type const NetworkManagerConnectivityConfigurationConnectivityTopology
       );
 
   static const List<NetworkManagerConnectivityConfigurationConnectivityTopology>
-  values = [hubandspoke, mesh];
+  values = [hubAndSpoke, mesh];
 }
 
 /// Typed helper for the `applies_to_group` block of
@@ -112,7 +112,7 @@ extension type const NetworkManagerConnectivityConfigurationGroupConnectivity._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const directlyconnected =
+  static const directlyConnected =
       NetworkManagerConnectivityConfigurationGroupConnectivity._(
         TfArgLiteral('DirectlyConnected'),
       );
@@ -122,7 +122,7 @@ extension type const NetworkManagerConnectivityConfigurationGroupConnectivity._(
       );
 
   static const List<NetworkManagerConnectivityConfigurationGroupConnectivity>
-  values = [directlyconnected, none];
+  values = [directlyConnected, none];
 }
 
 /// Typed helper for the `hub` block of

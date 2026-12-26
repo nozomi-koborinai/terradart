@@ -53,7 +53,7 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
       FolderAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Anthos Identity Service'),
       );
-  static const alloydbForPostgresql =
+  static const alloyDbForPostgreSql =
       FolderAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('AlloyDB for PostgreSQL'),
       );
@@ -76,7 +76,7 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
   static const accessTransparency = FolderAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('Access Transparency'),
   );
-  static const bigquery = FolderAccessApprovalSettingsCloudProduct._(
+  static const bigQuery = FolderAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('BigQuery'),
   );
   static const certificateAuthorityService =
@@ -138,7 +138,7 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
       FolderAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Cloud Memorystore for Redis'),
       );
-  static const cloudnetControl = FolderAccessApprovalSettingsCloudProduct._(
+  static const cloudNetControl = FolderAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('CloudNet Control'),
   );
   static const cloudRiptide = FolderAccessApprovalSettingsCloudProduct._(
@@ -235,7 +235,7 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
   static const cloudInterconnect = FolderAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('Cloud Interconnect'),
   );
-  static const cloudNetappVolumes = FolderAccessApprovalSettingsCloudProduct._(
+  static const cloudNetAppVolumes = FolderAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('Cloud NetApp Volumes'),
   );
   static const cloudStorage = FolderAccessApprovalSettingsCloudProduct._(
@@ -488,14 +488,14 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
     ga,
     accessContextManager,
     anthosIdentityService,
-    alloydbForPostgresql,
+    alloyDbForPostgreSql,
     apigee,
     applicationIntegration,
     appHub,
     artifactRegistry,
     anthosServiceMesh,
     accessTransparency,
-    bigquery,
+    bigQuery,
     certificateAuthorityService,
     cloudBigtable,
     ccaiAssistAndKnowledge,
@@ -514,7 +514,7 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
     cloudDns,
     cloudLatency,
     cloudMemorystoreForRedis,
-    cloudnetControl,
+    cloudNetControl,
     cloudRiptide,
     cloudTasks,
     cloudTrace,
@@ -545,7 +545,7 @@ extension type const FolderAccessApprovalSettingsCloudProduct._(TfArg<String> _)
     cloudFunctions2ndGen,
     cloudFilestore,
     cloudInterconnect,
-    cloudNetappVolumes,
+    cloudNetAppVolumes,
     cloudStorage,
     generativeAiAppBuilder,
     googleKubernetesEngine,

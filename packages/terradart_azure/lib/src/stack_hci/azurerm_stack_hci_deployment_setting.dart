@@ -165,13 +165,13 @@ extension type const StackHciDeploymentSettingWitnessType._(TfArg<String> _)
   static const cloud = StackHciDeploymentSettingWitnessType._(
     TfArgLiteral('Cloud'),
   );
-  static const fileshare = StackHciDeploymentSettingWitnessType._(
+  static const fileShare = StackHciDeploymentSettingWitnessType._(
     TfArgLiteral('FileShare'),
   );
 
   static const List<StackHciDeploymentSettingWitnessType> values = [
     cloud,
-    fileshare,
+    fileShare,
   ];
 }
 
@@ -494,17 +494,17 @@ extension type const StackHciDeploymentSettingConfigurationMode._(
   static const express = StackHciDeploymentSettingConfigurationMode._(
     TfArgLiteral('Express'),
   );
-  static const infraonly = StackHciDeploymentSettingConfigurationMode._(
+  static const infraOnly = StackHciDeploymentSettingConfigurationMode._(
     TfArgLiteral('InfraOnly'),
   );
-  static const keepstorage = StackHciDeploymentSettingConfigurationMode._(
+  static const keepStorage = StackHciDeploymentSettingConfigurationMode._(
     TfArgLiteral('KeepStorage'),
   );
 
   static const List<StackHciDeploymentSettingConfigurationMode> values = [
     express,
-    infraonly,
-    keepstorage,
+    infraOnly,
+    keepStorage,
   ];
 }
 

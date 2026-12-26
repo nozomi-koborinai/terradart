@@ -17,10 +17,10 @@ extension type const AppServicePublicCertificateLocation._(TfArg<String> _)
   const AppServicePublicCertificateLocation.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const currentusermy = AppServicePublicCertificateLocation._(
+  static const currentUserMy = AppServicePublicCertificateLocation._(
     TfArgLiteral('CurrentUserMy'),
   );
-  static const localmachinemy = AppServicePublicCertificateLocation._(
+  static const localMachineMy = AppServicePublicCertificateLocation._(
     TfArgLiteral('LocalMachineMy'),
   );
   static const unknown = AppServicePublicCertificateLocation._(
@@ -28,8 +28,8 @@ extension type const AppServicePublicCertificateLocation._(TfArg<String> _)
   );
 
   static const List<AppServicePublicCertificateLocation> values = [
-    currentusermy,
-    localmachinemy,
+    currentUserMy,
+    localMachineMy,
     unknown,
   ];
 }

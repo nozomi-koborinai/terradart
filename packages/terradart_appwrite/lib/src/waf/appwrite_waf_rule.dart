@@ -18,9 +18,9 @@ extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
   const WafRuleKey.arg(TfArg<String> arg) : this._(arg);
 
   static const ip = WafRuleKey._(TfArgLiteral('ip'));
-  static const userid = WafRuleKey._(TfArgLiteral('userId'));
+  static const userId = WafRuleKey._(TfArgLiteral('userId'));
 
-  static const List<WafRuleKey> values = [ip, userid];
+  static const List<WafRuleKey> values = [ip, userId];
 }
 
 /// At most one of `password`, `password_wo` on `appwrite_waf_rule`: the provider rejects

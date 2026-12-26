@@ -21,13 +21,13 @@ extension type const AppServiceCertificateOrderProductType._(TfArg<String> _)
   static const standard = AppServiceCertificateOrderProductType._(
     TfArgLiteral('Standard'),
   );
-  static const wildcard = AppServiceCertificateOrderProductType._(
+  static const wildCard = AppServiceCertificateOrderProductType._(
     TfArgLiteral('WildCard'),
   );
 
   static const List<AppServiceCertificateOrderProductType> values = [
     standard,
-    wildcard,
+    wildCard,
   ];
 }
 

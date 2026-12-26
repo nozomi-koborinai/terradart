@@ -19,14 +19,14 @@ extension type const ServicePlanOsType._(TfArg<String> _)
 
   static const linux = ServicePlanOsType._(TfArgLiteral('Linux'));
   static const windows = ServicePlanOsType._(TfArgLiteral('Windows'));
-  static const windowscontainer = ServicePlanOsType._(
+  static const windowsContainer = ServicePlanOsType._(
     TfArgLiteral('WindowsContainer'),
   );
 
   static const List<ServicePlanOsType> values = [
     linux,
     windows,
-    windowscontainer,
+    windowsContainer,
   ];
 }
 

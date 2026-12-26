@@ -182,10 +182,10 @@ extension type const Lexv2modelsSlotTypeResolutionStrategy._(TfArg<String> _)
   const Lexv2modelsSlotTypeResolutionStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const originalvalue = Lexv2modelsSlotTypeResolutionStrategy._(
+  static const originalValue = Lexv2modelsSlotTypeResolutionStrategy._(
     TfArgLiteral('OriginalValue'),
   );
-  static const topresolution = Lexv2modelsSlotTypeResolutionStrategy._(
+  static const topResolution = Lexv2modelsSlotTypeResolutionStrategy._(
     TfArgLiteral('TopResolution'),
   );
   static const concatenation = Lexv2modelsSlotTypeResolutionStrategy._(
@@ -193,8 +193,8 @@ extension type const Lexv2modelsSlotTypeResolutionStrategy._(TfArg<String> _)
   );
 
   static const List<Lexv2modelsSlotTypeResolutionStrategy> values = [
-    originalvalue,
-    topresolution,
+    originalValue,
+    topResolution,
     concatenation,
   ];
 }
@@ -227,13 +227,13 @@ extension type const Lexv2modelsSlotTypeAudioRecognitionStrategy._(
   const Lexv2modelsSlotTypeAudioRecognitionStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const useslotvaluesascustomvocabulary =
+  static const useSlotValuesAsCustomVocabulary =
       Lexv2modelsSlotTypeAudioRecognitionStrategy._(
         TfArgLiteral('UseSlotValuesAsCustomVocabulary'),
       );
 
   static const List<Lexv2modelsSlotTypeAudioRecognitionStrategy> values = [
-    useslotvaluesascustomvocabulary,
+    useSlotValuesAsCustomVocabulary,
   ];
 }
 

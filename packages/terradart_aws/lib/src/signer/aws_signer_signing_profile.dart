@@ -23,23 +23,23 @@ extension type const SignerSigningProfilePlatformId._(TfArg<String> _)
   static const notationOciSha384Ecdsa = SignerSigningProfilePlatformId._(
     TfArgLiteral('Notation-OCI-SHA384-ECDSA'),
   );
-  static const awsiotdevicemanagementSha256Ecdsa =
+  static const awsioTdeviceManagementSha256Ecdsa =
       SignerSigningProfilePlatformId._(
         TfArgLiteral('AWSIoTDeviceManagement-SHA256-ECDSA'),
       );
-  static const amazonfreertosTiCc3220sf = SignerSigningProfilePlatformId._(
+  static const amazonFreeRtosTiCc3220sf = SignerSigningProfilePlatformId._(
     TfArgLiteral('AmazonFreeRTOS-TI-CC3220SF'),
   );
-  static const amazonfreertosDefault = SignerSigningProfilePlatformId._(
+  static const amazonFreeRtosDefault = SignerSigningProfilePlatformId._(
     TfArgLiteral('AmazonFreeRTOS-Default'),
   );
 
   static const List<SignerSigningProfilePlatformId> values = [
     awslambdaSha384Ecdsa,
     notationOciSha384Ecdsa,
-    awsiotdevicemanagementSha256Ecdsa,
-    amazonfreertosTiCc3220sf,
-    amazonfreertosDefault,
+    awsioTdeviceManagementSha256Ecdsa,
+    amazonFreeRtosTiCc3220sf,
+    amazonFreeRtosDefault,
   ];
 }
 

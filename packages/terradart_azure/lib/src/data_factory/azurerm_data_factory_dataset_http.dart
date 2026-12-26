@@ -47,10 +47,10 @@ extension type const DataFactoryDatasetHttpType._(TfArg<String> _)
   static const byte2 = DataFactoryDatasetHttpType._(TfArgLiteral('Byte[]'));
   static const boolean = DataFactoryDatasetHttpType._(TfArgLiteral('Boolean'));
   static const date = DataFactoryDatasetHttpType._(TfArgLiteral('Date'));
-  static const datetime = DataFactoryDatasetHttpType._(
+  static const dateTime = DataFactoryDatasetHttpType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetHttpType._(
+  static const dateTimeOffset = DataFactoryDatasetHttpType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetHttpType._(TfArgLiteral('Decimal'));
@@ -61,7 +61,7 @@ extension type const DataFactoryDatasetHttpType._(TfArg<String> _)
   static const int64 = DataFactoryDatasetHttpType._(TfArgLiteral('Int64'));
   static const single = DataFactoryDatasetHttpType._(TfArgLiteral('Single'));
   static const string = DataFactoryDatasetHttpType._(TfArgLiteral('String'));
-  static const timespan = DataFactoryDatasetHttpType._(
+  static const timeSpan = DataFactoryDatasetHttpType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -70,8 +70,8 @@ extension type const DataFactoryDatasetHttpType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -80,7 +80,7 @@ extension type const DataFactoryDatasetHttpType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

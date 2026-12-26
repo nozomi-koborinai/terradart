@@ -18,32 +18,32 @@ extension type const SpringCloudBuildPackBindingType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpringCloudBuildPackBindingType.arg(TfArg<String> arg) : this._(arg);
 
-  static const applicationinsights = SpringCloudBuildPackBindingType._(
+  static const applicationInsights = SpringCloudBuildPackBindingType._(
     TfArgLiteral('ApplicationInsights'),
   );
-  static const apacheskywalking = SpringCloudBuildPackBindingType._(
+  static const apacheSkyWalking = SpringCloudBuildPackBindingType._(
     TfArgLiteral('ApacheSkyWalking'),
   );
-  static const appdynamics = SpringCloudBuildPackBindingType._(
+  static const appDynamics = SpringCloudBuildPackBindingType._(
     TfArgLiteral('AppDynamics'),
   );
   static const dynatrace = SpringCloudBuildPackBindingType._(
     TfArgLiteral('Dynatrace'),
   );
-  static const newrelic = SpringCloudBuildPackBindingType._(
+  static const newRelic = SpringCloudBuildPackBindingType._(
     TfArgLiteral('NewRelic'),
   );
-  static const elasticapm = SpringCloudBuildPackBindingType._(
+  static const elasticApm = SpringCloudBuildPackBindingType._(
     TfArgLiteral('ElasticAPM'),
   );
 
   static const List<SpringCloudBuildPackBindingType> values = [
-    applicationinsights,
-    apacheskywalking,
-    appdynamics,
+    applicationInsights,
+    apacheSkyWalking,
+    appDynamics,
     dynatrace,
-    newrelic,
-    elasticapm,
+    newRelic,
+    elasticApm,
   ];
 }
 

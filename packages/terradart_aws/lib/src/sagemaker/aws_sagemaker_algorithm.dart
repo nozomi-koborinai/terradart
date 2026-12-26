@@ -3580,7 +3580,7 @@ extension type const SagemakerAlgorithmSupportedHyperParametersType._(
   static const categorical = SagemakerAlgorithmSupportedHyperParametersType._(
     TfArgLiteral('Categorical'),
   );
-  static const freetext = SagemakerAlgorithmSupportedHyperParametersType._(
+  static const freeText = SagemakerAlgorithmSupportedHyperParametersType._(
     TfArgLiteral('FreeText'),
   );
 
@@ -3588,7 +3588,7 @@ extension type const SagemakerAlgorithmSupportedHyperParametersType._(
     integer,
     continuous,
     categorical,
-    freetext,
+    freeText,
   ];
 }
 
@@ -3807,14 +3807,14 @@ extension type const SagemakerAlgorithmSupportedInputModes._(TfArg<String> _)
   static const file = SagemakerAlgorithmSupportedInputModes._(
     TfArgLiteral('File'),
   );
-  static const fastfile = SagemakerAlgorithmSupportedInputModes._(
+  static const fastFile = SagemakerAlgorithmSupportedInputModes._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerAlgorithmSupportedInputModes> values = [
     pipe,
     file,
-    fastfile,
+    fastFile,
   ];
 }
 
@@ -3925,14 +3925,14 @@ extension type const SagemakerAlgorithmTrainingInputMode._(TfArg<String> _)
   static const file = SagemakerAlgorithmTrainingInputMode._(
     TfArgLiteral('File'),
   );
-  static const fastfile = SagemakerAlgorithmTrainingInputMode._(
+  static const fastFile = SagemakerAlgorithmTrainingInputMode._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerAlgorithmTrainingInputMode> values = [
     pipe,
     file,
-    fastfile,
+    fastFile,
   ];
 }
 
@@ -3989,14 +3989,14 @@ extension type const SagemakerAlgorithmInputMode._(TfArg<String> _)
 
   static const pipe = SagemakerAlgorithmInputMode._(TfArgLiteral('Pipe'));
   static const file = SagemakerAlgorithmInputMode._(TfArgLiteral('File'));
-  static const fastfile = SagemakerAlgorithmInputMode._(
+  static const fastFile = SagemakerAlgorithmInputMode._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerAlgorithmInputMode> values = [
     pipe,
     file,
-    fastfile,
+    fastFile,
   ];
 }
 
@@ -4013,13 +4013,13 @@ extension type const SagemakerAlgorithmRecordWrapperType._(TfArg<String> _)
   static const none = SagemakerAlgorithmRecordWrapperType._(
     TfArgLiteral('None'),
   );
-  static const recordio = SagemakerAlgorithmRecordWrapperType._(
+  static const recordIo = SagemakerAlgorithmRecordWrapperType._(
     TfArgLiteral('RecordIO'),
   );
 
   static const List<SagemakerAlgorithmRecordWrapperType> values = [
     none,
-    recordio,
+    recordIo,
   ];
 }
 
@@ -4105,11 +4105,11 @@ extension type const SagemakerAlgorithmFileSystemType._(TfArg<String> _)
   const SagemakerAlgorithmFileSystemType.arg(TfArg<String> arg) : this._(arg);
 
   static const efs = SagemakerAlgorithmFileSystemType._(TfArgLiteral('EFS'));
-  static const fsxlustre = SagemakerAlgorithmFileSystemType._(
+  static const fsxLustre = SagemakerAlgorithmFileSystemType._(
     TfArgLiteral('FSxLustre'),
   );
 
-  static const List<SagemakerAlgorithmFileSystemType> values = [efs, fsxlustre];
+  static const List<SagemakerAlgorithmFileSystemType> values = [efs, fsxLustre];
 }
 
 /// Typed helper for the `validation_specification.validation_profiles.training_job_definition.input_data_config.data_source.s3_data_source` block of
@@ -4164,16 +4164,16 @@ extension type const SagemakerAlgorithmS3DataDistributionType._(TfArg<String> _)
   const SagemakerAlgorithmS3DataDistributionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fullyreplicated = SagemakerAlgorithmS3DataDistributionType._(
+  static const fullyReplicated = SagemakerAlgorithmS3DataDistributionType._(
     TfArgLiteral('FullyReplicated'),
   );
-  static const shardedbys3key = SagemakerAlgorithmS3DataDistributionType._(
+  static const shardedByS3key = SagemakerAlgorithmS3DataDistributionType._(
     TfArgLiteral('ShardedByS3Key'),
   );
 
   static const List<SagemakerAlgorithmS3DataDistributionType> values = [
-    fullyreplicated,
-    shardedbys3key,
+    fullyReplicated,
+    shardedByS3key,
   ];
 }
 
@@ -4187,13 +4187,13 @@ extension type const SagemakerAlgorithmDataSourceS3DataType._(TfArg<String> _)
   const SagemakerAlgorithmDataSourceS3DataType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const manifestfile = SagemakerAlgorithmDataSourceS3DataType._(
+  static const manifestFile = SagemakerAlgorithmDataSourceS3DataType._(
     TfArgLiteral('ManifestFile'),
   );
   static const s3prefix = SagemakerAlgorithmDataSourceS3DataType._(
     TfArgLiteral('S3Prefix'),
   );
-  static const augmentedmanifestfile = SagemakerAlgorithmDataSourceS3DataType._(
+  static const augmentedManifestFile = SagemakerAlgorithmDataSourceS3DataType._(
     TfArgLiteral('AugmentedManifestFile'),
   );
   static const converse = SagemakerAlgorithmDataSourceS3DataType._(
@@ -4201,9 +4201,9 @@ extension type const SagemakerAlgorithmDataSourceS3DataType._(TfArg<String> _)
   );
 
   static const List<SagemakerAlgorithmDataSourceS3DataType> values = [
-    manifestfile,
+    manifestFile,
     s3prefix,
-    augmentedmanifestfile,
+    augmentedManifestFile,
     converse,
   ];
 }
@@ -5405,16 +5405,16 @@ extension type const SagemakerAlgorithmBatchStrategy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerAlgorithmBatchStrategy.arg(TfArg<String> arg) : this._(arg);
 
-  static const multirecord = SagemakerAlgorithmBatchStrategy._(
+  static const multiRecord = SagemakerAlgorithmBatchStrategy._(
     TfArgLiteral('MultiRecord'),
   );
-  static const singlerecord = SagemakerAlgorithmBatchStrategy._(
+  static const singleRecord = SagemakerAlgorithmBatchStrategy._(
     TfArgLiteral('SingleRecord'),
   );
 
   static const List<SagemakerAlgorithmBatchStrategy> values = [
-    multirecord,
-    singlerecord,
+    multiRecord,
+    singleRecord,
   ];
 }
 
@@ -5458,7 +5458,7 @@ extension type const SagemakerAlgorithmSplitType._(TfArg<String> _)
 
   static const none = SagemakerAlgorithmSplitType._(TfArgLiteral('None'));
   static const line = SagemakerAlgorithmSplitType._(TfArgLiteral('Line'));
-  static const recordio = SagemakerAlgorithmSplitType._(
+  static const recordIo = SagemakerAlgorithmSplitType._(
     TfArgLiteral('RecordIO'),
   );
   static const tfrecord = SagemakerAlgorithmSplitType._(
@@ -5468,7 +5468,7 @@ extension type const SagemakerAlgorithmSplitType._(TfArg<String> _)
   static const List<SagemakerAlgorithmSplitType> values = [
     none,
     line,
-    recordio,
+    recordIo,
     tfrecord,
   ];
 }

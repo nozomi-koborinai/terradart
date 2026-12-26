@@ -287,14 +287,14 @@ extension type const SagemakerEndpointConfigurationCaptureMode._(
   static const output = SagemakerEndpointConfigurationCaptureMode._(
     TfArgLiteral('Output'),
   );
-  static const inputandoutput = SagemakerEndpointConfigurationCaptureMode._(
+  static const inputAndOutput = SagemakerEndpointConfigurationCaptureMode._(
     TfArgLiteral('InputAndOutput'),
   );
 
   static const List<SagemakerEndpointConfigurationCaptureMode> values = [
     input,
     output,
-    inputandoutput,
+    inputAndOutput,
   ];
 }
 

@@ -47,7 +47,7 @@ extension type const WindowsFunctionAppSlotClientCertificateMode._(
   static const optional = WindowsFunctionAppSlotClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser =
+  static const optionalInteractiveUser =
       WindowsFunctionAppSlotClientCertificateMode._(
         TfArgLiteral('OptionalInteractiveUser'),
       );
@@ -57,7 +57,7 @@ extension type const WindowsFunctionAppSlotClientCertificateMode._(
 
   static const List<WindowsFunctionAppSlotClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -308,7 +308,7 @@ extension type const WindowsFunctionAppSlotDefaultProvider._(TfArg<String> _)
   const WindowsFunctionAppSlotDefaultProvider.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureactivedirectory = WindowsFunctionAppSlotDefaultProvider._(
+  static const azureActiveDirectory = WindowsFunctionAppSlotDefaultProvider._(
     TfArgLiteral('AzureActiveDirectory'),
   );
   static const facebook = WindowsFunctionAppSlotDefaultProvider._(
@@ -320,7 +320,7 @@ extension type const WindowsFunctionAppSlotDefaultProvider._(TfArg<String> _)
   static const google = WindowsFunctionAppSlotDefaultProvider._(
     TfArgLiteral('Google'),
   );
-  static const microsoftaccount = WindowsFunctionAppSlotDefaultProvider._(
+  static const microsoftAccount = WindowsFunctionAppSlotDefaultProvider._(
     TfArgLiteral('MicrosoftAccount'),
   );
   static const twitter = WindowsFunctionAppSlotDefaultProvider._(
@@ -328,11 +328,11 @@ extension type const WindowsFunctionAppSlotDefaultProvider._(TfArg<String> _)
   );
 
   static const List<WindowsFunctionAppSlotDefaultProvider> values = [
-    azureactivedirectory,
+    azureActiveDirectory,
     facebook,
     github,
     google,
-    microsoftaccount,
+    microsoftAccount,
     twitter,
   ];
 }
@@ -349,17 +349,17 @@ extension type const WindowsFunctionAppSlotUnauthenticatedClientAction._(
   const WindowsFunctionAppSlotUnauthenticatedClientAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous =
+  static const allowAnonymous =
       WindowsFunctionAppSlotUnauthenticatedClientAction._(
         TfArgLiteral('AllowAnonymous'),
       );
-  static const redirecttologinpage =
+  static const redirectToLoginPage =
       WindowsFunctionAppSlotUnauthenticatedClientAction._(
         TfArgLiteral('RedirectToLoginPage'),
       );
 
   static const List<WindowsFunctionAppSlotUnauthenticatedClientAction> values =
-      [allowanonymous, redirecttologinpage];
+      [allowAnonymous, redirectToLoginPage];
 }
 
 /// Typed helper for the `auth_settings.active_directory` block of
@@ -989,7 +989,7 @@ extension type const WindowsFunctionAppSlotForwardProxyConvention._(
   static const custom = WindowsFunctionAppSlotForwardProxyConvention._(
     TfArgLiteral('Custom'),
   );
-  static const noproxy = WindowsFunctionAppSlotForwardProxyConvention._(
+  static const noProxy = WindowsFunctionAppSlotForwardProxyConvention._(
     TfArgLiteral('NoProxy'),
   );
   static const standard = WindowsFunctionAppSlotForwardProxyConvention._(
@@ -998,7 +998,7 @@ extension type const WindowsFunctionAppSlotForwardProxyConvention._(
 
   static const List<WindowsFunctionAppSlotForwardProxyConvention> values = [
     custom,
-    noproxy,
+    noProxy,
     standard,
   ];
 }
@@ -1015,10 +1015,10 @@ extension type const WindowsFunctionAppSlotUnauthenticatedAction._(
   const WindowsFunctionAppSlotUnauthenticatedAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = WindowsFunctionAppSlotUnauthenticatedAction._(
+  static const allowAnonymous = WindowsFunctionAppSlotUnauthenticatedAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage =
+  static const redirectToLoginPage =
       WindowsFunctionAppSlotUnauthenticatedAction._(
         TfArgLiteral('RedirectToLoginPage'),
       );
@@ -1030,8 +1030,8 @@ extension type const WindowsFunctionAppSlotUnauthenticatedAction._(
   );
 
   static const List<WindowsFunctionAppSlotUnauthenticatedAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
     return401,
     return403,
   ];
@@ -1435,17 +1435,17 @@ extension type const WindowsFunctionAppSlotCookieExpirationConvention._(
   const WindowsFunctionAppSlotCookieExpirationConvention.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fixedtime = WindowsFunctionAppSlotCookieExpirationConvention._(
+  static const fixedTime = WindowsFunctionAppSlotCookieExpirationConvention._(
     TfArgLiteral('FixedTime'),
   );
-  static const identityproviderderived =
+  static const identityProviderDerived =
       WindowsFunctionAppSlotCookieExpirationConvention._(
         TfArgLiteral('IdentityProviderDerived'),
       );
 
   static const List<WindowsFunctionAppSlotCookieExpirationConvention> values = [
-    fixedtime,
-    identityproviderderived,
+    fixedTime,
+    identityProviderDerived,
   ];
 }
 
@@ -1611,28 +1611,28 @@ extension type const WindowsFunctionAppSlotConnectionStringType._(
   const WindowsFunctionAppSlotConnectionStringType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const apihub = WindowsFunctionAppSlotConnectionStringType._(
+  static const apiHub = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
   static const custom = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docdb = WindowsFunctionAppSlotConnectionStringType._(
+  static const docDb = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('DocDb'),
   );
-  static const eventhub = WindowsFunctionAppSlotConnectionStringType._(
+  static const eventHub = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mysql = WindowsFunctionAppSlotConnectionStringType._(
+  static const mySql = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('MySql'),
   );
-  static const notificationhub = WindowsFunctionAppSlotConnectionStringType._(
+  static const notificationHub = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgresql = WindowsFunctionAppSlotConnectionStringType._(
+  static const postgreSql = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const rediscache = WindowsFunctionAppSlotConnectionStringType._(
+  static const redisCache = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
   static const sqlazure = WindowsFunctionAppSlotConnectionStringType._(
@@ -1641,22 +1641,22 @@ extension type const WindowsFunctionAppSlotConnectionStringType._(
   static const sqlserver = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const servicebus = WindowsFunctionAppSlotConnectionStringType._(
+  static const serviceBus = WindowsFunctionAppSlotConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
   static const List<WindowsFunctionAppSlotConnectionStringType> values = [
-    apihub,
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -1846,20 +1846,20 @@ extension type const WindowsFunctionAppSlotFtpsState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsFunctionAppSlotFtpsState.arg(TfArg<String> arg) : this._(arg);
 
-  static const allallowed = WindowsFunctionAppSlotFtpsState._(
+  static const allAllowed = WindowsFunctionAppSlotFtpsState._(
     TfArgLiteral('AllAllowed'),
   );
   static const disabled = WindowsFunctionAppSlotFtpsState._(
     TfArgLiteral('Disabled'),
   );
-  static const ftpsonly = WindowsFunctionAppSlotFtpsState._(
+  static const ftpsOnly = WindowsFunctionAppSlotFtpsState._(
     TfArgLiteral('FtpsOnly'),
   );
 
   static const List<WindowsFunctionAppSlotFtpsState> values = [
-    allallowed,
+    allAllowed,
     disabled,
-    ftpsonly,
+    ftpsOnly,
   ];
 }
 
@@ -1898,32 +1898,32 @@ extension type const WindowsFunctionAppSlotLoadBalancingMode._(TfArg<String> _)
   const WindowsFunctionAppSlotLoadBalancingMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const leastrequests = WindowsFunctionAppSlotLoadBalancingMode._(
+  static const leastRequests = WindowsFunctionAppSlotLoadBalancingMode._(
     TfArgLiteral('LeastRequests'),
   );
-  static const weightedroundrobin = WindowsFunctionAppSlotLoadBalancingMode._(
+  static const weightedRoundRobin = WindowsFunctionAppSlotLoadBalancingMode._(
     TfArgLiteral('WeightedRoundRobin'),
   );
-  static const leastresponsetime = WindowsFunctionAppSlotLoadBalancingMode._(
+  static const leastResponseTime = WindowsFunctionAppSlotLoadBalancingMode._(
     TfArgLiteral('LeastResponseTime'),
   );
-  static const weightedtotaltraffic = WindowsFunctionAppSlotLoadBalancingMode._(
+  static const weightedTotalTraffic = WindowsFunctionAppSlotLoadBalancingMode._(
     TfArgLiteral('WeightedTotalTraffic'),
   );
-  static const requesthash = WindowsFunctionAppSlotLoadBalancingMode._(
+  static const requestHash = WindowsFunctionAppSlotLoadBalancingMode._(
     TfArgLiteral('RequestHash'),
   );
-  static const persiteroundrobin = WindowsFunctionAppSlotLoadBalancingMode._(
+  static const perSiteRoundRobin = WindowsFunctionAppSlotLoadBalancingMode._(
     TfArgLiteral('PerSiteRoundRobin'),
   );
 
   static const List<WindowsFunctionAppSlotLoadBalancingMode> values = [
-    leastrequests,
-    weightedroundrobin,
-    leastresponsetime,
-    weightedtotaltraffic,
-    requesthash,
-    persiteroundrobin,
+    leastRequests,
+    weightedRoundRobin,
+    leastResponseTime,
+    weightedTotalTraffic,
+    requestHash,
+    perSiteRoundRobin,
   ];
 }
 
@@ -2635,12 +2635,12 @@ extension type const WindowsFunctionAppSlotStorageAccountType._(TfArg<String> _)
   const WindowsFunctionAppSlotStorageAccountType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azurefiles = WindowsFunctionAppSlotStorageAccountType._(
+  static const azureFiles = WindowsFunctionAppSlotStorageAccountType._(
     TfArgLiteral('AzureFiles'),
   );
 
   static const List<WindowsFunctionAppSlotStorageAccountType> values = [
-    azurefiles,
+    azureFiles,
   ];
 }
 

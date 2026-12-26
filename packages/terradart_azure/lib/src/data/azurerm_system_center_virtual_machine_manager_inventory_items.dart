@@ -28,15 +28,15 @@ extension type const DataSystemCenterVirtualMachineManagerInventoryItemsInventor
       DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType._(
         TfArgLiteral('Cloud'),
       );
-  static const virtualmachine =
+  static const virtualMachine =
       DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType._(
         TfArgLiteral('VirtualMachine'),
       );
-  static const virtualmachinetemplate =
+  static const virtualMachineTemplate =
       DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType._(
         TfArgLiteral('VirtualMachineTemplate'),
       );
-  static const virtualnetwork =
+  static const virtualNetwork =
       DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType._(
         TfArgLiteral('VirtualNetwork'),
       );
@@ -44,7 +44,7 @@ extension type const DataSystemCenterVirtualMachineManagerInventoryItemsInventor
   static const List<
     DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType
   >
-  values = [cloud, virtualmachine, virtualmachinetemplate, virtualnetwork];
+  values = [cloud, virtualMachine, virtualMachineTemplate, virtualNetwork];
 }
 
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_inventory_items`.

@@ -694,7 +694,7 @@ extension type const CognitoUserPoolAttributeDataType._(TfArg<String> _)
   static const number = CognitoUserPoolAttributeDataType._(
     TfArgLiteral('Number'),
   );
-  static const datetime = CognitoUserPoolAttributeDataType._(
+  static const dateTime = CognitoUserPoolAttributeDataType._(
     TfArgLiteral('DateTime'),
   );
   static const boolean = CognitoUserPoolAttributeDataType._(
@@ -704,7 +704,7 @@ extension type const CognitoUserPoolAttributeDataType._(TfArg<String> _)
   static const List<CognitoUserPoolAttributeDataType> values = [
     string,
     number,
-    datetime,
+    dateTime,
     boolean,
   ];
 }

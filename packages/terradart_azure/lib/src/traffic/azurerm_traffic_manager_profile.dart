@@ -40,7 +40,7 @@ extension type const TrafficManagerProfileTrafficRoutingMethod._(
   static const geographic = TrafficManagerProfileTrafficRoutingMethod._(
     TfArgLiteral('Geographic'),
   );
-  static const multivalue = TrafficManagerProfileTrafficRoutingMethod._(
+  static const multiValue = TrafficManagerProfileTrafficRoutingMethod._(
     TfArgLiteral('MultiValue'),
   );
   static const performance = TrafficManagerProfileTrafficRoutingMethod._(
@@ -58,7 +58,7 @@ extension type const TrafficManagerProfileTrafficRoutingMethod._(
 
   static const List<TrafficManagerProfileTrafficRoutingMethod> values = [
     geographic,
-    multivalue,
+    multiValue,
     performance,
     priority,
     subnet,

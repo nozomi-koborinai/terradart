@@ -23,13 +23,13 @@ extension type const ManagementGroupPolicySetDefinitionPolicyType._(
   const ManagementGroupPolicySetDefinitionPolicyType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const builtin = ManagementGroupPolicySetDefinitionPolicyType._(
+  static const builtIn = ManagementGroupPolicySetDefinitionPolicyType._(
     TfArgLiteral('BuiltIn'),
   );
   static const custom = ManagementGroupPolicySetDefinitionPolicyType._(
     TfArgLiteral('Custom'),
   );
-  static const notspecified = ManagementGroupPolicySetDefinitionPolicyType._(
+  static const notSpecified = ManagementGroupPolicySetDefinitionPolicyType._(
     TfArgLiteral('NotSpecified'),
   );
   static const static = ManagementGroupPolicySetDefinitionPolicyType._(
@@ -37,9 +37,9 @@ extension type const ManagementGroupPolicySetDefinitionPolicyType._(
   );
 
   static const List<ManagementGroupPolicySetDefinitionPolicyType> values = [
-    builtin,
+    builtIn,
     custom,
-    notspecified,
+    notSpecified,
     static,
   ];
 }

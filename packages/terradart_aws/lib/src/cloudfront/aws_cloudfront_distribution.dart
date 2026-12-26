@@ -70,21 +70,21 @@ extension type const CloudfrontDistributionPriceClass._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudfrontDistributionPriceClass.arg(TfArg<String> arg) : this._(arg);
 
-  static const priceclass100 = CloudfrontDistributionPriceClass._(
+  static const priceClass100 = CloudfrontDistributionPriceClass._(
     TfArgLiteral('PriceClass_100'),
   );
-  static const priceclass200 = CloudfrontDistributionPriceClass._(
+  static const priceClass200 = CloudfrontDistributionPriceClass._(
     TfArgLiteral('PriceClass_200'),
   );
-  static const priceclassAll = CloudfrontDistributionPriceClass._(
+  static const priceClassAll = CloudfrontDistributionPriceClass._(
     TfArgLiteral('PriceClass_All'),
   );
   static const none = CloudfrontDistributionPriceClass._(TfArgLiteral('None'));
 
   static const List<CloudfrontDistributionPriceClass> values = [
-    priceclass100,
-    priceclass200,
-    priceclassAll,
+    priceClass100,
+    priceClass200,
+    priceClassAll,
     none,
   ];
 }

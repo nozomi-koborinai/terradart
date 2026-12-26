@@ -25,14 +25,14 @@ extension type const PrivateDnsZoneVirtualNetworkLinkResolutionPolicy._(
   static const defaultCase = PrivateDnsZoneVirtualNetworkLinkResolutionPolicy._(
     TfArgLiteral('Default'),
   );
-  static const nxdomainredirect =
+  static const nxDomainRedirect =
       PrivateDnsZoneVirtualNetworkLinkResolutionPolicy._(
         TfArgLiteral('NxDomainRedirect'),
       );
 
   static const List<PrivateDnsZoneVirtualNetworkLinkResolutionPolicy> values = [
     defaultCase,
-    nxdomainredirect,
+    nxDomainRedirect,
   ];
 }
 

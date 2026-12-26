@@ -27,14 +27,14 @@ extension type const StreamAnalyticsOutputMssqlAuthenticationMode._(
   static const msi = StreamAnalyticsOutputMssqlAuthenticationMode._(
     TfArgLiteral('Msi'),
   );
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsOutputMssqlAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
 
   static const List<StreamAnalyticsOutputMssqlAuthenticationMode> values = [
     msi,
-    connectionstring,
+    connectionString,
   ];
 }
 

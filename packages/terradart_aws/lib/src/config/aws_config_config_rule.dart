@@ -32,7 +32,7 @@ extension type const ConfigConfigRuleMaximumExecutionFrequency._(
   static const twelveHours = ConfigConfigRuleMaximumExecutionFrequency._(
     TfArgLiteral('Twelve_Hours'),
   );
-  static const twentyfourHours = ConfigConfigRuleMaximumExecutionFrequency._(
+  static const twentyFourHours = ConfigConfigRuleMaximumExecutionFrequency._(
     TfArgLiteral('TwentyFour_Hours'),
   );
 
@@ -41,7 +41,7 @@ extension type const ConfigConfigRuleMaximumExecutionFrequency._(
     threeHours,
     sixHours,
     twelveHours,
-    twentyfourHours,
+    twentyFourHours,
   ];
 }
 
@@ -246,13 +246,13 @@ extension type const ConfigConfigRuleSourceDetailMaximumExecutionFrequency._(
       ConfigConfigRuleSourceDetailMaximumExecutionFrequency._(
         TfArgLiteral('Twelve_Hours'),
       );
-  static const twentyfourHours =
+  static const twentyFourHours =
       ConfigConfigRuleSourceDetailMaximumExecutionFrequency._(
         TfArgLiteral('TwentyFour_Hours'),
       );
 
   static const List<ConfigConfigRuleSourceDetailMaximumExecutionFrequency>
-  values = [oneHour, threeHours, sixHours, twelveHours, twentyfourHours];
+  values = [oneHour, threeHours, sixHours, twelveHours, twentyFourHours];
 }
 
 /// `message_type` — derived from the provider schema description.
@@ -264,27 +264,27 @@ extension type const ConfigConfigRuleMessageType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ConfigConfigRuleMessageType.arg(TfArg<String> arg) : this._(arg);
 
-  static const configurationitemchangenotification =
+  static const configurationItemChangeNotification =
       ConfigConfigRuleMessageType._(
         TfArgLiteral('ConfigurationItemChangeNotification'),
       );
-  static const configurationsnapshotdeliverycompleted =
+  static const configurationSnapshotDeliveryCompleted =
       ConfigConfigRuleMessageType._(
         TfArgLiteral('ConfigurationSnapshotDeliveryCompleted'),
       );
-  static const schedulednotification = ConfigConfigRuleMessageType._(
+  static const scheduledNotification = ConfigConfigRuleMessageType._(
     TfArgLiteral('ScheduledNotification'),
   );
-  static const oversizedconfigurationitemchangenotification =
+  static const oversizedConfigurationItemChangeNotification =
       ConfigConfigRuleMessageType._(
         TfArgLiteral('OversizedConfigurationItemChangeNotification'),
       );
 
   static const List<ConfigConfigRuleMessageType> values = [
-    configurationitemchangenotification,
-    configurationsnapshotdeliverycompleted,
-    schedulednotification,
-    oversizedconfigurationitemchangenotification,
+    configurationItemChangeNotification,
+    configurationSnapshotDeliveryCompleted,
+    scheduledNotification,
+    oversizedConfigurationItemChangeNotification,
   ];
 }
 

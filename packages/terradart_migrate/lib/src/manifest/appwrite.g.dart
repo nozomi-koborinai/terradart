@@ -12970,7 +12970,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
     ),
     'WafRuleKey': MigrateEnum(
       name: 'WafRuleKey',
-      members: <String, String>{'ip': 'ip', 'userId': 'userid'},
+      members: <String, String>{'ip': 'ip', 'userId': 'userId'},
     ),
   },
   caseInsensitiveEnums: true,

@@ -20,20 +20,20 @@ extension type const DataProtectionBackupVaultDatastoreType._(TfArg<String> _)
   const DataProtectionBackupVaultDatastoreType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const archivestore = DataProtectionBackupVaultDatastoreType._(
+  static const archiveStore = DataProtectionBackupVaultDatastoreType._(
     TfArgLiteral('ArchiveStore'),
   );
-  static const operationalstore = DataProtectionBackupVaultDatastoreType._(
+  static const operationalStore = DataProtectionBackupVaultDatastoreType._(
     TfArgLiteral('OperationalStore'),
   );
-  static const vaultstore = DataProtectionBackupVaultDatastoreType._(
+  static const vaultStore = DataProtectionBackupVaultDatastoreType._(
     TfArgLiteral('VaultStore'),
   );
 
   static const List<DataProtectionBackupVaultDatastoreType> values = [
-    archivestore,
-    operationalstore,
-    vaultstore,
+    archiveStore,
+    operationalStore,
+    vaultStore,
   ];
 }
 
@@ -74,20 +74,20 @@ extension type const DataProtectionBackupVaultRedundancy._(TfArg<String> _)
   const DataProtectionBackupVaultRedundancy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const georedundant = DataProtectionBackupVaultRedundancy._(
+  static const geoRedundant = DataProtectionBackupVaultRedundancy._(
     TfArgLiteral('GeoRedundant'),
   );
-  static const locallyredundant = DataProtectionBackupVaultRedundancy._(
+  static const locallyRedundant = DataProtectionBackupVaultRedundancy._(
     TfArgLiteral('LocallyRedundant'),
   );
-  static const zoneredundant = DataProtectionBackupVaultRedundancy._(
+  static const zoneRedundant = DataProtectionBackupVaultRedundancy._(
     TfArgLiteral('ZoneRedundant'),
   );
 
   static const List<DataProtectionBackupVaultRedundancy> values = [
-    georedundant,
-    locallyredundant,
-    zoneredundant,
+    geoRedundant,
+    locallyRedundant,
+    zoneRedundant,
   ];
 }
 
@@ -101,14 +101,14 @@ extension type const DataProtectionBackupVaultSoftDelete._(TfArg<String> _)
   const DataProtectionBackupVaultSoftDelete.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const alwayson = DataProtectionBackupVaultSoftDelete._(
+  static const alwaysOn = DataProtectionBackupVaultSoftDelete._(
     TfArgLiteral('AlwaysOn'),
   );
   static const off = DataProtectionBackupVaultSoftDelete._(TfArgLiteral('Off'));
   static const on = DataProtectionBackupVaultSoftDelete._(TfArgLiteral('On'));
 
   static const List<DataProtectionBackupVaultSoftDelete> values = [
-    alwayson,
+    alwaysOn,
     off,
     on,
   ];

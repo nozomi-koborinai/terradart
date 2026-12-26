@@ -44,20 +44,20 @@ extension type const VpnServerConfigurationPolicyGroupType._(TfArg<String> _)
   const VpnServerConfigurationPolicyGroupType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const aadgroupid = VpnServerConfigurationPolicyGroupType._(
+  static const aadgroupId = VpnServerConfigurationPolicyGroupType._(
     TfArgLiteral('AADGroupId'),
   );
-  static const certificategroupid = VpnServerConfigurationPolicyGroupType._(
+  static const certificateGroupId = VpnServerConfigurationPolicyGroupType._(
     TfArgLiteral('CertificateGroupId'),
   );
-  static const radiusazuregroupid = VpnServerConfigurationPolicyGroupType._(
+  static const radiusAzureGroupId = VpnServerConfigurationPolicyGroupType._(
     TfArgLiteral('RadiusAzureGroupId'),
   );
 
   static const List<VpnServerConfigurationPolicyGroupType> values = [
-    aadgroupid,
-    certificategroupid,
-    radiusazuregroupid,
+    aadgroupId,
+    certificateGroupId,
+    radiusAzureGroupId,
   ];
 }
 

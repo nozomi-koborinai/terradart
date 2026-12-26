@@ -195,15 +195,15 @@ extension type const AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBeha
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const setforecastcapacitytomaxcapacity =
+  static const setForecastCapacityToMaxCapacity =
       AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior._(
         TfArgLiteral('SetForecastCapacityToMaxCapacity'),
       );
-  static const setmaxcapacitytoforecastcapacity =
+  static const setMaxCapacityToForecastCapacity =
       AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior._(
         TfArgLiteral('SetMaxCapacityToForecastCapacity'),
       );
-  static const setmaxcapacityaboveforecastcapacity =
+  static const setMaxCapacityAboveForecastCapacity =
       AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior._(
         TfArgLiteral('SetMaxCapacityAboveForecastCapacity'),
       );
@@ -212,9 +212,9 @@ extension type const AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBeha
     AutoscalingplansScalingPlanPredictiveScalingMaxCapacityBehavior
   >
   values = [
-    setforecastcapacitytomaxcapacity,
-    setmaxcapacitytoforecastcapacity,
-    setmaxcapacityaboveforecastcapacity,
+    setForecastCapacityToMaxCapacity,
+    setMaxCapacityToForecastCapacity,
+    setMaxCapacityAboveForecastCapacity,
   ];
 }
 
@@ -230,18 +230,18 @@ extension type const AutoscalingplansScalingPlanPredictiveScalingMode._(
   const AutoscalingplansScalingPlanPredictiveScalingMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const forecastandscale =
+  static const forecastAndScale =
       AutoscalingplansScalingPlanPredictiveScalingMode._(
         TfArgLiteral('ForecastAndScale'),
       );
-  static const forecastonly =
+  static const forecastOnly =
       AutoscalingplansScalingPlanPredictiveScalingMode._(
         TfArgLiteral('ForecastOnly'),
       );
 
   static const List<AutoscalingplansScalingPlanPredictiveScalingMode> values = [
-    forecastandscale,
-    forecastonly,
+    forecastAndScale,
+    forecastOnly,
   ];
 }
 
@@ -257,48 +257,48 @@ extension type const AutoscalingplansScalingPlanScalableDimension._(
   const AutoscalingplansScalingPlanScalableDimension.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const autoscalingAutoscalinggroupDesiredcapacity =
+  static const autoscalingAutoScalingGroupDesiredCapacity =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('autoscaling:autoScalingGroup:DesiredCapacity'),
       );
-  static const ecsServiceDesiredcount =
+  static const ecsServiceDesiredCount =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('ecs:service:DesiredCount'),
       );
-  static const ec2SpotFleetRequestTargetcapacity =
+  static const ec2SpotFleetRequestTargetCapacity =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('ec2:spot-fleet-request:TargetCapacity'),
       );
-  static const rdsClusterReadreplicacount =
+  static const rdsClusterReadReplicaCount =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('rds:cluster:ReadReplicaCount'),
       );
-  static const dynamodbTableReadcapacityunits =
+  static const dynamodbTableReadCapacityUnits =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('dynamodb:table:ReadCapacityUnits'),
       );
-  static const dynamodbTableWritecapacityunits =
+  static const dynamodbTableWriteCapacityUnits =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('dynamodb:table:WriteCapacityUnits'),
       );
-  static const dynamodbIndexReadcapacityunits =
+  static const dynamodbIndexReadCapacityUnits =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('dynamodb:index:ReadCapacityUnits'),
       );
-  static const dynamodbIndexWritecapacityunits =
+  static const dynamodbIndexWriteCapacityUnits =
       AutoscalingplansScalingPlanScalableDimension._(
         TfArgLiteral('dynamodb:index:WriteCapacityUnits'),
       );
 
   static const List<AutoscalingplansScalingPlanScalableDimension> values = [
-    autoscalingAutoscalinggroupDesiredcapacity,
-    ecsServiceDesiredcount,
-    ec2SpotFleetRequestTargetcapacity,
-    rdsClusterReadreplicacount,
-    dynamodbTableReadcapacityunits,
-    dynamodbTableWritecapacityunits,
-    dynamodbIndexReadcapacityunits,
-    dynamodbIndexWritecapacityunits,
+    autoscalingAutoScalingGroupDesiredCapacity,
+    ecsServiceDesiredCount,
+    ec2SpotFleetRequestTargetCapacity,
+    rdsClusterReadReplicaCount,
+    dynamodbTableReadCapacityUnits,
+    dynamodbTableWriteCapacityUnits,
+    dynamodbIndexReadCapacityUnits,
+    dynamodbIndexWriteCapacityUnits,
   ];
 }
 
@@ -316,17 +316,17 @@ extension type const AutoscalingplansScalingPlanScalingPolicyUpdateBehavior._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const keepexternalpolicies =
+  static const keepExternalPolicies =
       AutoscalingplansScalingPlanScalingPolicyUpdateBehavior._(
         TfArgLiteral('KeepExternalPolicies'),
       );
-  static const replaceexternalpolicies =
+  static const replaceExternalPolicies =
       AutoscalingplansScalingPlanScalingPolicyUpdateBehavior._(
         TfArgLiteral('ReplaceExternalPolicies'),
       );
 
   static const List<AutoscalingplansScalingPlanScalingPolicyUpdateBehavior>
-  values = [keepexternalpolicies, replaceexternalpolicies];
+  values = [keepExternalPolicies, replaceExternalPolicies];
 }
 
 /// `service_namespace` — derived from the provider schema description.
@@ -450,29 +450,29 @@ extension type const AutoscalingplansScalingPlanPredefinedLoadMetricType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const asgtotalcpuutilization =
+  static const asgtotalCpuutilization =
       AutoscalingplansScalingPlanPredefinedLoadMetricType._(
         TfArgLiteral('ASGTotalCPUUtilization'),
       );
-  static const asgtotalnetworkin =
+  static const asgtotalNetworkIn =
       AutoscalingplansScalingPlanPredefinedLoadMetricType._(
         TfArgLiteral('ASGTotalNetworkIn'),
       );
-  static const asgtotalnetworkout =
+  static const asgtotalNetworkOut =
       AutoscalingplansScalingPlanPredefinedLoadMetricType._(
         TfArgLiteral('ASGTotalNetworkOut'),
       );
-  static const albtargetgrouprequestcount =
+  static const albtargetGroupRequestCount =
       AutoscalingplansScalingPlanPredefinedLoadMetricType._(
         TfArgLiteral('ALBTargetGroupRequestCount'),
       );
 
   static const List<AutoscalingplansScalingPlanPredefinedLoadMetricType>
   values = [
-    asgtotalcpuutilization,
-    asgtotalnetworkin,
-    asgtotalnetworkout,
-    albtargetgrouprequestcount,
+    asgtotalCpuutilization,
+    asgtotalNetworkIn,
+    asgtotalNetworkOut,
+    albtargetGroupRequestCount,
   ];
 }
 
@@ -580,7 +580,7 @@ extension type const AutoscalingplansScalingPlanCustomizedScalingMetricSpecifica
       AutoscalingplansScalingPlanCustomizedScalingMetricSpecificationStatistic._(
         TfArgLiteral('Maximum'),
       );
-  static const samplecount =
+  static const sampleCount =
       AutoscalingplansScalingPlanCustomizedScalingMetricSpecificationStatistic._(
         TfArgLiteral('SampleCount'),
       );
@@ -592,7 +592,7 @@ extension type const AutoscalingplansScalingPlanCustomizedScalingMetricSpecifica
   static const List<
     AutoscalingplansScalingPlanCustomizedScalingMetricSpecificationStatistic
   >
-  values = [average, minimum, maximum, samplecount, sum];
+  values = [average, minimum, maximum, sampleCount, sum];
 }
 
 /// Typed helper for the `scaling_instruction.target_tracking_configuration.predefined_scaling_metric_specification` block of
@@ -630,74 +630,74 @@ extension type const AutoscalingplansScalingPlanPredefinedScalingMetricType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const asgaveragecpuutilization =
+  static const asgaverageCpuutilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('ASGAverageCPUUtilization'),
       );
-  static const asgaveragenetworkin =
+  static const asgaverageNetworkIn =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('ASGAverageNetworkIn'),
       );
-  static const asgaveragenetworkout =
+  static const asgaverageNetworkOut =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('ASGAverageNetworkOut'),
       );
-  static const dynamodbreadcapacityutilization =
+  static const dynamoDbreadCapacityUtilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('DynamoDBReadCapacityUtilization'),
       );
-  static const dynamodbwritecapacityutilization =
+  static const dynamoDbwriteCapacityUtilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('DynamoDBWriteCapacityUtilization'),
       );
-  static const ecsserviceaveragecpuutilization =
+  static const ecsserviceAverageCpuutilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('ECSServiceAverageCPUUtilization'),
       );
-  static const ecsserviceaveragememoryutilization =
+  static const ecsserviceAverageMemoryUtilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('ECSServiceAverageMemoryUtilization'),
       );
-  static const albrequestcountpertarget =
+  static const albrequestCountPerTarget =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('ALBRequestCountPerTarget'),
       );
-  static const rdsreaderaveragecpuutilization =
+  static const rdsreaderAverageCpuutilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('RDSReaderAverageCPUUtilization'),
       );
-  static const rdsreaderaveragedatabaseconnections =
+  static const rdsreaderAverageDatabaseConnections =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('RDSReaderAverageDatabaseConnections'),
       );
-  static const ec2spotfleetrequestaveragecpuutilization =
+  static const ec2spotFleetRequestAverageCpuutilization =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('EC2SpotFleetRequestAverageCPUUtilization'),
       );
-  static const ec2spotfleetrequestaveragenetworkin =
+  static const ec2spotFleetRequestAverageNetworkIn =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('EC2SpotFleetRequestAverageNetworkIn'),
       );
-  static const ec2spotfleetrequestaveragenetworkout =
+  static const ec2spotFleetRequestAverageNetworkOut =
       AutoscalingplansScalingPlanPredefinedScalingMetricType._(
         TfArgLiteral('EC2SpotFleetRequestAverageNetworkOut'),
       );
 
   static const List<AutoscalingplansScalingPlanPredefinedScalingMetricType>
   values = [
-    asgaveragecpuutilization,
-    asgaveragenetworkin,
-    asgaveragenetworkout,
-    dynamodbreadcapacityutilization,
-    dynamodbwritecapacityutilization,
-    ecsserviceaveragecpuutilization,
-    ecsserviceaveragememoryutilization,
-    albrequestcountpertarget,
-    rdsreaderaveragecpuutilization,
-    rdsreaderaveragedatabaseconnections,
-    ec2spotfleetrequestaveragecpuutilization,
-    ec2spotfleetrequestaveragenetworkin,
-    ec2spotfleetrequestaveragenetworkout,
+    asgaverageCpuutilization,
+    asgaverageNetworkIn,
+    asgaverageNetworkOut,
+    dynamoDbreadCapacityUtilization,
+    dynamoDbwriteCapacityUtilization,
+    ecsserviceAverageCpuutilization,
+    ecsserviceAverageMemoryUtilization,
+    albrequestCountPerTarget,
+    rdsreaderAverageCpuutilization,
+    rdsreaderAverageDatabaseConnections,
+    ec2spotFleetRequestAverageCpuutilization,
+    ec2spotFleetRequestAverageNetworkIn,
+    ec2spotFleetRequestAverageNetworkOut,
   ];
 }
 

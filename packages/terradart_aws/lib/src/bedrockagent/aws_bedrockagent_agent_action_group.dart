@@ -47,11 +47,11 @@ extension type const BedrockagentAgentActionGroupParentActionGroupSignature._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const amazonUserinput =
+  static const amazonUserInput =
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('AMAZON.UserInput'),
       );
-  static const amazonCodeinterpreter =
+  static const amazonCodeInterpreter =
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('AMAZON.CodeInterpreter'),
       );
@@ -63,18 +63,18 @@ extension type const BedrockagentAgentActionGroupParentActionGroupSignature._(
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('ANTHROPIC.Bash'),
       );
-  static const anthropicTexteditor =
+  static const anthropicTextEditor =
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('ANTHROPIC.TextEditor'),
       );
 
   static const List<BedrockagentAgentActionGroupParentActionGroupSignature>
   values = [
-    amazonUserinput,
-    amazonCodeinterpreter,
+    amazonUserInput,
+    amazonCodeInterpreter,
     anthropicComputer,
     anthropicBash,
-    anthropicTexteditor,
+    anthropicTextEditor,
   ];
 }
 

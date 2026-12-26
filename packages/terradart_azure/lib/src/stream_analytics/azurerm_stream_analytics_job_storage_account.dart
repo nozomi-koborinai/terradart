@@ -27,13 +27,13 @@ extension type const StreamAnalyticsJobStorageAccountAuthenticationMode._(
   static const msi = StreamAnalyticsJobStorageAccountAuthenticationMode._(
     TfArgLiteral('Msi'),
   );
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsJobStorageAccountAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
 
   static const List<StreamAnalyticsJobStorageAccountAuthenticationMode> values =
-      [msi, connectionstring];
+      [msi, connectionString];
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_job_storage_account`.

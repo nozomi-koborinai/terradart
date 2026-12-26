@@ -57,10 +57,10 @@ extension type const DataFactoryDatasetCosmosdbSqlapiType._(TfArg<String> _)
   static const date = DataFactoryDatasetCosmosdbSqlapiType._(
     TfArgLiteral('Date'),
   );
-  static const datetime = DataFactoryDatasetCosmosdbSqlapiType._(
+  static const dateTime = DataFactoryDatasetCosmosdbSqlapiType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetCosmosdbSqlapiType._(
+  static const dateTimeOffset = DataFactoryDatasetCosmosdbSqlapiType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetCosmosdbSqlapiType._(
@@ -87,7 +87,7 @@ extension type const DataFactoryDatasetCosmosdbSqlapiType._(TfArg<String> _)
   static const string = DataFactoryDatasetCosmosdbSqlapiType._(
     TfArgLiteral('String'),
   );
-  static const timespan = DataFactoryDatasetCosmosdbSqlapiType._(
+  static const timeSpan = DataFactoryDatasetCosmosdbSqlapiType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -96,8 +96,8 @@ extension type const DataFactoryDatasetCosmosdbSqlapiType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -106,7 +106,7 @@ extension type const DataFactoryDatasetCosmosdbSqlapiType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

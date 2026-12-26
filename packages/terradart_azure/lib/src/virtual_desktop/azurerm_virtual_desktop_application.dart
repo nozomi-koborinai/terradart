@@ -24,7 +24,7 @@ extension type const VirtualDesktopApplicationCommandLineArgumentPolicy._(
   static const allow = VirtualDesktopApplicationCommandLineArgumentPolicy._(
     TfArgLiteral('Allow'),
   );
-  static const donotallow =
+  static const doNotAllow =
       VirtualDesktopApplicationCommandLineArgumentPolicy._(
         TfArgLiteral('DoNotAllow'),
       );
@@ -33,7 +33,7 @@ extension type const VirtualDesktopApplicationCommandLineArgumentPolicy._(
   );
 
   static const List<VirtualDesktopApplicationCommandLineArgumentPolicy> values =
-      [allow, donotallow, require];
+      [allow, doNotAllow, require];
 }
 
 /// Factory wrapper for `azurerm_virtual_desktop_application`.

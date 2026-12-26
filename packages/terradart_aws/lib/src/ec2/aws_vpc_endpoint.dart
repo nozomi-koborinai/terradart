@@ -42,11 +42,11 @@ extension type const VpcEndpointType._(TfArg<String> _)
 
   static const interface = VpcEndpointType._(TfArgLiteral('Interface'));
   static const gateway = VpcEndpointType._(TfArgLiteral('Gateway'));
-  static const gatewayloadbalancer = VpcEndpointType._(
+  static const gatewayLoadBalancer = VpcEndpointType._(
     TfArgLiteral('GatewayLoadBalancer'),
   );
   static const resource = VpcEndpointType._(TfArgLiteral('Resource'));
-  static const servicenetwork = VpcEndpointType._(
+  static const serviceNetwork = VpcEndpointType._(
     TfArgLiteral('ServiceNetwork'),
   );
   static const tunnel = VpcEndpointType._(TfArgLiteral('Tunnel'));
@@ -54,9 +54,9 @@ extension type const VpcEndpointType._(TfArg<String> _)
   static const List<VpcEndpointType> values = [
     interface,
     gateway,
-    gatewayloadbalancer,
+    gatewayLoadBalancer,
     resource,
-    servicenetwork,
+    serviceNetwork,
     tunnel,
   ];
 }

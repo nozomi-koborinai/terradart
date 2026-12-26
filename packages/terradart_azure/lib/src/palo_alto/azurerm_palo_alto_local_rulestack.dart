@@ -20,13 +20,13 @@ extension type const PaloAltoLocalRulestackAntiSpywareProfile._(TfArg<String> _)
   static const custom = PaloAltoLocalRulestackAntiSpywareProfile._(
     TfArgLiteral('Custom'),
   );
-  static const bestpractice = PaloAltoLocalRulestackAntiSpywareProfile._(
+  static const bestPractice = PaloAltoLocalRulestackAntiSpywareProfile._(
     TfArgLiteral('BestPractice'),
   );
 
   static const List<PaloAltoLocalRulestackAntiSpywareProfile> values = [
     custom,
-    bestpractice,
+    bestPractice,
   ];
 }
 
@@ -43,13 +43,13 @@ extension type const PaloAltoLocalRulestackAntiVirusProfile._(TfArg<String> _)
   static const custom = PaloAltoLocalRulestackAntiVirusProfile._(
     TfArgLiteral('Custom'),
   );
-  static const bestpractice = PaloAltoLocalRulestackAntiVirusProfile._(
+  static const bestPractice = PaloAltoLocalRulestackAntiVirusProfile._(
     TfArgLiteral('BestPractice'),
   );
 
   static const List<PaloAltoLocalRulestackAntiVirusProfile> values = [
     custom,
-    bestpractice,
+    bestPractice,
   ];
 }
 
@@ -66,13 +66,13 @@ extension type const PaloAltoLocalRulestackDnsSubscription._(TfArg<String> _)
   static const custom = PaloAltoLocalRulestackDnsSubscription._(
     TfArgLiteral('Custom'),
   );
-  static const bestpractice = PaloAltoLocalRulestackDnsSubscription._(
+  static const bestPractice = PaloAltoLocalRulestackDnsSubscription._(
     TfArgLiteral('BestPractice'),
   );
 
   static const List<PaloAltoLocalRulestackDnsSubscription> values = [
     custom,
-    bestpractice,
+    bestPractice,
   ];
 }
 
@@ -91,13 +91,13 @@ extension type const PaloAltoLocalRulestackFileBlockingProfile._(
   static const custom = PaloAltoLocalRulestackFileBlockingProfile._(
     TfArgLiteral('Custom'),
   );
-  static const bestpractice = PaloAltoLocalRulestackFileBlockingProfile._(
+  static const bestPractice = PaloAltoLocalRulestackFileBlockingProfile._(
     TfArgLiteral('BestPractice'),
   );
 
   static const List<PaloAltoLocalRulestackFileBlockingProfile> values = [
     custom,
-    bestpractice,
+    bestPractice,
   ];
 }
 
@@ -116,13 +116,13 @@ extension type const PaloAltoLocalRulestackUrlFilteringProfile._(
   static const custom = PaloAltoLocalRulestackUrlFilteringProfile._(
     TfArgLiteral('Custom'),
   );
-  static const bestpractice = PaloAltoLocalRulestackUrlFilteringProfile._(
+  static const bestPractice = PaloAltoLocalRulestackUrlFilteringProfile._(
     TfArgLiteral('BestPractice'),
   );
 
   static const List<PaloAltoLocalRulestackUrlFilteringProfile> values = [
     custom,
-    bestpractice,
+    bestPractice,
   ];
 }
 
@@ -141,13 +141,13 @@ extension type const PaloAltoLocalRulestackVulnerabilityProfile._(
   static const custom = PaloAltoLocalRulestackVulnerabilityProfile._(
     TfArgLiteral('Custom'),
   );
-  static const bestpractice = PaloAltoLocalRulestackVulnerabilityProfile._(
+  static const bestPractice = PaloAltoLocalRulestackVulnerabilityProfile._(
     TfArgLiteral('BestPractice'),
   );
 
   static const List<PaloAltoLocalRulestackVulnerabilityProfile> values = [
     custom,
-    bestpractice,
+    bestPractice,
   ];
 }
 

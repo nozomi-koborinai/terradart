@@ -21,35 +21,35 @@ extension type const SagemakerAppType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerAppType.arg(TfArg<String> arg) : this._(arg);
 
-  static const jupyterserver = SagemakerAppType._(
+  static const jupyterServer = SagemakerAppType._(
     TfArgLiteral('JupyterServer'),
   );
-  static const kernelgateway = SagemakerAppType._(
+  static const kernelGateway = SagemakerAppType._(
     TfArgLiteral('KernelGateway'),
   );
-  static const detailedprofiler = SagemakerAppType._(
+  static const detailedProfiler = SagemakerAppType._(
     TfArgLiteral('DetailedProfiler'),
   );
-  static const tensorboard = SagemakerAppType._(TfArgLiteral('TensorBoard'));
-  static const codeeditor = SagemakerAppType._(TfArgLiteral('CodeEditor'));
-  static const jupyterlab = SagemakerAppType._(TfArgLiteral('JupyterLab'));
-  static const rstudioserverpro = SagemakerAppType._(
+  static const tensorBoard = SagemakerAppType._(TfArgLiteral('TensorBoard'));
+  static const codeEditor = SagemakerAppType._(TfArgLiteral('CodeEditor'));
+  static const jupyterLab = SagemakerAppType._(TfArgLiteral('JupyterLab'));
+  static const rstudioServerPro = SagemakerAppType._(
     TfArgLiteral('RStudioServerPro'),
   );
-  static const rsessiongateway = SagemakerAppType._(
+  static const rsessionGateway = SagemakerAppType._(
     TfArgLiteral('RSessionGateway'),
   );
   static const canvas = SagemakerAppType._(TfArgLiteral('Canvas'));
 
   static const List<SagemakerAppType> values = [
-    jupyterserver,
-    kernelgateway,
-    detailedprofiler,
-    tensorboard,
-    codeeditor,
-    jupyterlab,
-    rstudioserverpro,
-    rsessiongateway,
+    jupyterServer,
+    kernelGateway,
+    detailedProfiler,
+    tensorBoard,
+    codeEditor,
+    jupyterLab,
+    rstudioServerPro,
+    rsessionGateway,
     canvas,
   ];
 }

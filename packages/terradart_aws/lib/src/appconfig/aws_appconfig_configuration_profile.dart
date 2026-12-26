@@ -21,7 +21,7 @@ extension type const AppconfigConfigurationProfileType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AppconfigConfigurationProfileType.arg(TfArg<String> arg) : this._(arg);
 
-  static const awsAppconfigFeatureflags = AppconfigConfigurationProfileType._(
+  static const awsAppConfigFeatureFlags = AppconfigConfigurationProfileType._(
     TfArgLiteral('AWS.AppConfig.FeatureFlags'),
   );
   static const awsFreeform = AppconfigConfigurationProfileType._(
@@ -29,7 +29,7 @@ extension type const AppconfigConfigurationProfileType._(TfArg<String> _)
   );
 
   static const List<AppconfigConfigurationProfileType> values = [
-    awsAppconfigFeatureflags,
+    awsAppConfigFeatureFlags,
     awsFreeform,
   ];
 }

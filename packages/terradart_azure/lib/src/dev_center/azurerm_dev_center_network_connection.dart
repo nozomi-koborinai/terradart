@@ -20,10 +20,10 @@ extension type const DevCenterNetworkConnectionDomainJoinType._(TfArg<String> _)
   const DevCenterNetworkConnectionDomainJoinType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureadjoin = DevCenterNetworkConnectionDomainJoinType._(
+  static const azureAdjoin = DevCenterNetworkConnectionDomainJoinType._(
     TfArgLiteral('AzureADJoin'),
   );
-  static const hybridazureadjoin = DevCenterNetworkConnectionDomainJoinType._(
+  static const hybridAzureAdjoin = DevCenterNetworkConnectionDomainJoinType._(
     TfArgLiteral('HybridAzureADJoin'),
   );
   static const none = DevCenterNetworkConnectionDomainJoinType._(
@@ -31,8 +31,8 @@ extension type const DevCenterNetworkConnectionDomainJoinType._(TfArg<String> _)
   );
 
   static const List<DevCenterNetworkConnectionDomainJoinType> values = [
-    azureadjoin,
-    hybridazureadjoin,
+    azureAdjoin,
+    hybridAzureAdjoin,
     none,
   ];
 }

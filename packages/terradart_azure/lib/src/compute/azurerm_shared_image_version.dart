@@ -223,22 +223,22 @@ extension type const SharedImageVersionSignatureTemplateNames._(TfArg<String> _)
   const SharedImageVersionSignatureTemplateNames.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftueficertificateauthoritytemplate =
+  static const microsoftUefiCertificateAuthorityTemplate =
       SharedImageVersionSignatureTemplateNames._(
         TfArgLiteral('MicrosoftUefiCertificateAuthorityTemplate'),
       );
-  static const microsoftwindowstemplate =
+  static const microsoftWindowsTemplate =
       SharedImageVersionSignatureTemplateNames._(
         TfArgLiteral('MicrosoftWindowsTemplate'),
       );
-  static const nosignaturetemplate = SharedImageVersionSignatureTemplateNames._(
+  static const noSignatureTemplate = SharedImageVersionSignatureTemplateNames._(
     TfArgLiteral('NoSignatureTemplate'),
   );
 
   static const List<SharedImageVersionSignatureTemplateNames> values = [
-    microsoftueficertificateauthoritytemplate,
-    microsoftwindowstemplate,
-    nosignaturetemplate,
+    microsoftUefiCertificateAuthorityTemplate,
+    microsoftWindowsTemplate,
+    noSignatureTemplate,
   ];
 }
 

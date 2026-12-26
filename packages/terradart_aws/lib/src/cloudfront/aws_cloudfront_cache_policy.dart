@@ -74,7 +74,7 @@ extension type const CloudfrontCachePolicyCookieBehavior._(TfArg<String> _)
   static const whitelist = CloudfrontCachePolicyCookieBehavior._(
     TfArgLiteral('whitelist'),
   );
-  static const allexcept = CloudfrontCachePolicyCookieBehavior._(
+  static const allExcept = CloudfrontCachePolicyCookieBehavior._(
     TfArgLiteral('allExcept'),
   );
   static const all = CloudfrontCachePolicyCookieBehavior._(TfArgLiteral('all'));
@@ -82,7 +82,7 @@ extension type const CloudfrontCachePolicyCookieBehavior._(TfArg<String> _)
   static const List<CloudfrontCachePolicyCookieBehavior> values = [
     none,
     whitelist,
-    allexcept,
+    allExcept,
     all,
   ];
 }
@@ -187,7 +187,7 @@ extension type const CloudfrontCachePolicyQueryStringBehavior._(TfArg<String> _)
   static const whitelist = CloudfrontCachePolicyQueryStringBehavior._(
     TfArgLiteral('whitelist'),
   );
-  static const allexcept = CloudfrontCachePolicyQueryStringBehavior._(
+  static const allExcept = CloudfrontCachePolicyQueryStringBehavior._(
     TfArgLiteral('allExcept'),
   );
   static const all = CloudfrontCachePolicyQueryStringBehavior._(
@@ -197,7 +197,7 @@ extension type const CloudfrontCachePolicyQueryStringBehavior._(TfArg<String> _)
   static const List<CloudfrontCachePolicyQueryStringBehavior> values = [
     none,
     whitelist,
-    allexcept,
+    allExcept,
     all,
   ];
 }

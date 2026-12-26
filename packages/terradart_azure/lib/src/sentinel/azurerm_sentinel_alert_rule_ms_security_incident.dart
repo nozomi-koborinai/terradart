@@ -33,7 +33,7 @@ extension type const SentinelAlertRuleMsSecurityIncidentProductFilter._(
       SentinelAlertRuleMsSecurityIncidentProductFilter._(
         TfArgLiteral('Azure Security Center'),
       );
-  static const azureSecurityCenterForIot =
+  static const azureSecurityCenterForIoT =
       SentinelAlertRuleMsSecurityIncidentProductFilter._(
         TfArgLiteral('Azure Security Center for IoT'),
       );
@@ -54,7 +54,7 @@ extension type const SentinelAlertRuleMsSecurityIncidentProductFilter._(
     azureActiveDirectoryIdentityProtection,
     azureAdvancedThreatProtection,
     azureSecurityCenter,
-    azureSecurityCenterForIot,
+    azureSecurityCenterForIoT,
     microsoftCloudAppSecurity,
     microsoftDefenderAdvancedThreatProtection,
     office365AdvancedThreatProtection,

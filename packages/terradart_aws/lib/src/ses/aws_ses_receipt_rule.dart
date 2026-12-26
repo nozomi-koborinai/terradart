@@ -125,13 +125,13 @@ extension type const SesReceiptRuleInvocationType._(TfArg<String> _)
   const SesReceiptRuleInvocationType.arg(TfArg<String> arg) : this._(arg);
 
   static const event = SesReceiptRuleInvocationType._(TfArgLiteral('Event'));
-  static const requestresponse = SesReceiptRuleInvocationType._(
+  static const requestResponse = SesReceiptRuleInvocationType._(
     TfArgLiteral('RequestResponse'),
   );
 
   static const List<SesReceiptRuleInvocationType> values = [
     event,
-    requestresponse,
+    requestResponse,
   ];
 }
 
@@ -241,9 +241,9 @@ extension type const SesReceiptRuleScope._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SesReceiptRuleScope.arg(TfArg<String> arg) : this._(arg);
 
-  static const ruleset = SesReceiptRuleScope._(TfArgLiteral('RuleSet'));
+  static const ruleSet = SesReceiptRuleScope._(TfArgLiteral('RuleSet'));
 
-  static const List<SesReceiptRuleScope> values = [ruleset];
+  static const List<SesReceiptRuleScope> values = [ruleSet];
 }
 
 /// Typed helper for the `workmail_action` block of

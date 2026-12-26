@@ -20,11 +20,11 @@ extension type const IotSecuritySolutionEventsToExport._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const IotSecuritySolutionEventsToExport.arg(TfArg<String> arg) : this._(arg);
 
-  static const rawevents = IotSecuritySolutionEventsToExport._(
+  static const rawEvents = IotSecuritySolutionEventsToExport._(
     TfArgLiteral('RawEvents'),
   );
 
-  static const List<IotSecuritySolutionEventsToExport> values = [rawevents];
+  static const List<IotSecuritySolutionEventsToExport> values = [rawEvents];
 }
 
 /// Typed helper for the `additional_workspace` block of

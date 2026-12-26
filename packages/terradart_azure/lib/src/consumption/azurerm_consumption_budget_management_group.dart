@@ -118,21 +118,21 @@ extension type const ConsumptionBudgetManagementGroupOperator._(TfArg<String> _)
   const ConsumptionBudgetManagementGroupOperator.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const equalto = ConsumptionBudgetManagementGroupOperator._(
+  static const equalTo = ConsumptionBudgetManagementGroupOperator._(
     TfArgLiteral('EqualTo'),
   );
-  static const greaterthan = ConsumptionBudgetManagementGroupOperator._(
+  static const greaterThan = ConsumptionBudgetManagementGroupOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequalto =
+  static const greaterThanOrEqualTo =
       ConsumptionBudgetManagementGroupOperator._(
         TfArgLiteral('GreaterThanOrEqualTo'),
       );
 
   static const List<ConsumptionBudgetManagementGroupOperator> values = [
-    equalto,
-    greaterthan,
-    greaterthanorequalto,
+    equalTo,
+    greaterThan,
+    greaterThanOrEqualTo,
   ];
 }
 

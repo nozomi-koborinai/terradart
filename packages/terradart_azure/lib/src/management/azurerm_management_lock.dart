@@ -13,12 +13,12 @@ extension type const ManagementLockLevel._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagementLockLevel.arg(TfArg<String> arg) : this._(arg);
 
-  static const cannotdelete = ManagementLockLevel._(
+  static const canNotDelete = ManagementLockLevel._(
     TfArgLiteral('CanNotDelete'),
   );
-  static const readonly = ManagementLockLevel._(TfArgLiteral('ReadOnly'));
+  static const readOnly = ManagementLockLevel._(TfArgLiteral('ReadOnly'));
 
-  static const List<ManagementLockLevel> values = [cannotdelete, readonly];
+  static const List<ManagementLockLevel> values = [canNotDelete, readOnly];
 }
 
 /// Factory wrapper for `azurerm_management_lock`.

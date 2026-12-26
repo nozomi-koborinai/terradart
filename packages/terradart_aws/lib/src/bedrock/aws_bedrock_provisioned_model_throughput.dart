@@ -19,16 +19,16 @@ extension type const BedrockProvisionedModelThroughputCommitmentDuration._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const onemonth = BedrockProvisionedModelThroughputCommitmentDuration._(
+  static const oneMonth = BedrockProvisionedModelThroughputCommitmentDuration._(
     TfArgLiteral('OneMonth'),
   );
-  static const sixmonths =
+  static const sixMonths =
       BedrockProvisionedModelThroughputCommitmentDuration._(
         TfArgLiteral('SixMonths'),
       );
 
   static const List<BedrockProvisionedModelThroughputCommitmentDuration>
-  values = [onemonth, sixmonths];
+  values = [oneMonth, sixMonths];
 }
 
 /// Factory wrapper for `aws_bedrock_provisioned_model_throughput`.

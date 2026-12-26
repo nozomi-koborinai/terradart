@@ -679,20 +679,20 @@ extension type const WorkersScriptUsages._(TfArg<String> _)
   static const decrypt = WorkersScriptUsages._(TfArgLiteral('decrypt'));
   static const sign = WorkersScriptUsages._(TfArgLiteral('sign'));
   static const verify = WorkersScriptUsages._(TfArgLiteral('verify'));
-  static const derivekey = WorkersScriptUsages._(TfArgLiteral('deriveKey'));
-  static const derivebits = WorkersScriptUsages._(TfArgLiteral('deriveBits'));
-  static const wrapkey = WorkersScriptUsages._(TfArgLiteral('wrapKey'));
-  static const unwrapkey = WorkersScriptUsages._(TfArgLiteral('unwrapKey'));
+  static const deriveKey = WorkersScriptUsages._(TfArgLiteral('deriveKey'));
+  static const deriveBits = WorkersScriptUsages._(TfArgLiteral('deriveBits'));
+  static const wrapKey = WorkersScriptUsages._(TfArgLiteral('wrapKey'));
+  static const unwrapKey = WorkersScriptUsages._(TfArgLiteral('unwrapKey'));
 
   static const List<WorkersScriptUsages> values = [
     encrypt,
     decrypt,
     sign,
     verify,
-    derivekey,
-    derivebits,
-    wrapkey,
-    unwrapkey,
+    deriveKey,
+    deriveBits,
+    wrapKey,
+    unwrapKey,
   ];
 }
 

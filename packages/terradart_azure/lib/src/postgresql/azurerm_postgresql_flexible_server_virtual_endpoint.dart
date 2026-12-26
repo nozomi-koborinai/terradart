@@ -21,12 +21,12 @@ extension type const PostgresqlFlexibleServerVirtualEndpointType._(
   const PostgresqlFlexibleServerVirtualEndpointType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const readwrite = PostgresqlFlexibleServerVirtualEndpointType._(
+  static const readWrite = PostgresqlFlexibleServerVirtualEndpointType._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<PostgresqlFlexibleServerVirtualEndpointType> values = [
-    readwrite,
+    readWrite,
   ];
 }
 

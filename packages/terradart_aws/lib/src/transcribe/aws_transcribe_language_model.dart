@@ -18,16 +18,16 @@ extension type const TranscribeLanguageModelBaseModelName._(TfArg<String> _)
   const TranscribeLanguageModelBaseModelName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const narrowband = TranscribeLanguageModelBaseModelName._(
+  static const narrowBand = TranscribeLanguageModelBaseModelName._(
     TfArgLiteral('NarrowBand'),
   );
-  static const wideband = TranscribeLanguageModelBaseModelName._(
+  static const wideBand = TranscribeLanguageModelBaseModelName._(
     TfArgLiteral('WideBand'),
   );
 
   static const List<TranscribeLanguageModelBaseModelName> values = [
-    narrowband,
-    wideband,
+    narrowBand,
+    wideBand,
   ];
 }
 

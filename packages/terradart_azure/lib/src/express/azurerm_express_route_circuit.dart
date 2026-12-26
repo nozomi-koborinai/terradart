@@ -39,16 +39,16 @@ extension type const ExpressRouteCircuitFamily._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ExpressRouteCircuitFamily.arg(TfArg<String> arg) : this._(arg);
 
-  static const metereddata = ExpressRouteCircuitFamily._(
+  static const meteredData = ExpressRouteCircuitFamily._(
     TfArgLiteral('MeteredData'),
   );
-  static const unlimiteddata = ExpressRouteCircuitFamily._(
+  static const unlimitedData = ExpressRouteCircuitFamily._(
     TfArgLiteral('UnlimitedData'),
   );
 
   static const List<ExpressRouteCircuitFamily> values = [
-    metereddata,
-    unlimiteddata,
+    meteredData,
+    unlimitedData,
   ];
 }
 

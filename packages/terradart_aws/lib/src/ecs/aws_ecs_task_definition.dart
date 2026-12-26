@@ -139,12 +139,12 @@ extension type const EcsTaskDefinitionPlacementConstraintsType._(
   const EcsTaskDefinitionPlacementConstraintsType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const memberof = EcsTaskDefinitionPlacementConstraintsType._(
+  static const memberOf = EcsTaskDefinitionPlacementConstraintsType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<EcsTaskDefinitionPlacementConstraintsType> values = [
-    memberof,
+    memberOf,
   ];
 }
 

@@ -16,9 +16,9 @@ extension type const NatGatewaySkuName._(TfArg<String> _)
   const NatGatewaySkuName.arg(TfArg<String> arg) : this._(arg);
 
   static const standard = NatGatewaySkuName._(TfArgLiteral('Standard'));
-  static const standardv2 = NatGatewaySkuName._(TfArgLiteral('StandardV2'));
+  static const standardV2 = NatGatewaySkuName._(TfArgLiteral('StandardV2'));
 
-  static const List<NatGatewaySkuName> values = [standard, standardv2];
+  static const List<NatGatewaySkuName> values = [standard, standardV2];
 }
 
 /// Factory wrapper for `azurerm_nat_gateway`.

@@ -54,16 +54,16 @@ extension type const FrontdoorCustomHttpsConfigurationCertificateSource._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const azurekeyvault =
+  static const azureKeyVault =
       FrontdoorCustomHttpsConfigurationCertificateSource._(
         TfArgLiteral('AzureKeyVault'),
       );
-  static const frontdoor = FrontdoorCustomHttpsConfigurationCertificateSource._(
+  static const frontDoor = FrontdoorCustomHttpsConfigurationCertificateSource._(
     TfArgLiteral('FrontDoor'),
   );
 
   static const List<FrontdoorCustomHttpsConfigurationCertificateSource> values =
-      [azurekeyvault, frontdoor];
+      [azureKeyVault, frontDoor];
 }
 
 /// Factory wrapper for `azurerm_frontdoor_custom_https_configuration`.

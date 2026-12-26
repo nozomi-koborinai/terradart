@@ -163,36 +163,36 @@ extension type const CloudtrailField._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudtrailField.arg(TfArg<String> arg) : this._(arg);
 
-  static const errorcode = CloudtrailField._(TfArgLiteral('errorCode'));
-  static const eventcategory = CloudtrailField._(TfArgLiteral('eventCategory'));
-  static const eventname = CloudtrailField._(TfArgLiteral('eventName'));
-  static const eventsource = CloudtrailField._(TfArgLiteral('eventSource'));
-  static const eventtype = CloudtrailField._(TfArgLiteral('eventType'));
-  static const readonly = CloudtrailField._(TfArgLiteral('readOnly'));
+  static const errorCode = CloudtrailField._(TfArgLiteral('errorCode'));
+  static const eventCategory = CloudtrailField._(TfArgLiteral('eventCategory'));
+  static const eventName = CloudtrailField._(TfArgLiteral('eventName'));
+  static const eventSource = CloudtrailField._(TfArgLiteral('eventSource'));
+  static const eventType = CloudtrailField._(TfArgLiteral('eventType'));
+  static const readOnly = CloudtrailField._(TfArgLiteral('readOnly'));
   static const resourcesArn = CloudtrailField._(TfArgLiteral('resources.ARN'));
   static const resourcesType = CloudtrailField._(
     TfArgLiteral('resources.type'),
   );
-  static const sessioncredentialfromconsole = CloudtrailField._(
+  static const sessionCredentialFromConsole = CloudtrailField._(
     TfArgLiteral('sessionCredentialFromConsole'),
   );
-  static const useridentityArn = CloudtrailField._(
+  static const userIdentityArn = CloudtrailField._(
     TfArgLiteral('userIdentity.arn'),
   );
-  static const vpcendpointid = CloudtrailField._(TfArgLiteral('vpcEndpointId'));
+  static const vpcEndpointId = CloudtrailField._(TfArgLiteral('vpcEndpointId'));
 
   static const List<CloudtrailField> values = [
-    errorcode,
-    eventcategory,
-    eventname,
-    eventsource,
-    eventtype,
-    readonly,
+    errorCode,
+    eventCategory,
+    eventName,
+    eventSource,
+    eventType,
+    readOnly,
     resourcesArn,
     resourcesType,
-    sessioncredentialfromconsole,
-    useridentityArn,
-    vpcendpointid,
+    sessionCredentialFromConsole,
+    userIdentityArn,
+    vpcEndpointId,
   ];
 }
 
@@ -234,13 +234,13 @@ extension type const CloudtrailReadWriteType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudtrailReadWriteType.arg(TfArg<String> arg) : this._(arg);
 
-  static const readonly = CloudtrailReadWriteType._(TfArgLiteral('ReadOnly'));
-  static const writeonly = CloudtrailReadWriteType._(TfArgLiteral('WriteOnly'));
+  static const readOnly = CloudtrailReadWriteType._(TfArgLiteral('ReadOnly'));
+  static const writeOnly = CloudtrailReadWriteType._(TfArgLiteral('WriteOnly'));
   static const all = CloudtrailReadWriteType._(TfArgLiteral('All'));
 
   static const List<CloudtrailReadWriteType> values = [
-    readonly,
-    writeonly,
+    readOnly,
+    writeOnly,
     all,
   ];
 }
@@ -270,7 +270,7 @@ extension type const CloudtrailType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudtrailType.arg(TfArg<String> arg) : this._(arg);
 
-  static const awsDynamodbTable = CloudtrailType._(
+  static const awsDynamoDbTable = CloudtrailType._(
     TfArgLiteral('AWS::DynamoDB::Table'),
   );
   static const awsLambdaFunction = CloudtrailType._(
@@ -279,7 +279,7 @@ extension type const CloudtrailType._(TfArg<String> _)
   static const awsS3Object = CloudtrailType._(TfArgLiteral('AWS::S3::Object'));
 
   static const List<CloudtrailType> values = [
-    awsDynamodbTable,
+    awsDynamoDbTable,
     awsLambdaFunction,
     awsS3Object,
   ];
@@ -305,16 +305,16 @@ extension type const CloudtrailInsightType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudtrailInsightType.arg(TfArg<String> arg) : this._(arg);
 
-  static const apicallrateinsight = CloudtrailInsightType._(
+  static const apiCallRateInsight = CloudtrailInsightType._(
     TfArgLiteral('ApiCallRateInsight'),
   );
-  static const apierrorrateinsight = CloudtrailInsightType._(
+  static const apiErrorRateInsight = CloudtrailInsightType._(
     TfArgLiteral('ApiErrorRateInsight'),
   );
 
   static const List<CloudtrailInsightType> values = [
-    apicallrateinsight,
-    apierrorrateinsight,
+    apiCallRateInsight,
+    apiErrorRateInsight,
   ];
 }
 

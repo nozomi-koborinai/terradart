@@ -26,29 +26,29 @@ extension type const SpotFleetRequestAllocationStrategy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAllocationStrategy.arg(TfArg<String> arg) : this._(arg);
 
-  static const lowestprice = SpotFleetRequestAllocationStrategy._(
+  static const lowestPrice = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('lowestPrice'),
   );
   static const diversified = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('diversified'),
   );
-  static const capacityoptimized = SpotFleetRequestAllocationStrategy._(
+  static const capacityOptimized = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('capacityOptimized'),
   );
-  static const capacityoptimizedprioritized =
+  static const capacityOptimizedPrioritized =
       SpotFleetRequestAllocationStrategy._(
         TfArgLiteral('capacityOptimizedPrioritized'),
       );
-  static const pricecapacityoptimized = SpotFleetRequestAllocationStrategy._(
+  static const priceCapacityOptimized = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('priceCapacityOptimized'),
   );
 
   static const List<SpotFleetRequestAllocationStrategy> values = [
-    lowestprice,
+    lowestPrice,
     diversified,
-    capacityoptimized,
-    capacityoptimizedprioritized,
-    pricecapacityoptimized,
+    capacityOptimized,
+    capacityOptimizedPrioritized,
+    priceCapacityOptimized,
   ];
 }
 
@@ -67,14 +67,14 @@ extension type const SpotFleetRequestExcessCapacityTerminationPolicy._(
   static const defaultCase = SpotFleetRequestExcessCapacityTerminationPolicy._(
     TfArgLiteral('Default'),
   );
-  static const notermination =
+  static const noTermination =
       SpotFleetRequestExcessCapacityTerminationPolicy._(
         TfArgLiteral('NoTermination'),
       );
 
   static const List<SpotFleetRequestExcessCapacityTerminationPolicy> values = [
     defaultCase,
-    notermination,
+    noTermination,
   ];
 }
 
@@ -139,7 +139,7 @@ extension type const SpotFleetRequestOnDemandAllocationStrategy._(
   const SpotFleetRequestOnDemandAllocationStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const lowestprice = SpotFleetRequestOnDemandAllocationStrategy._(
+  static const lowestPrice = SpotFleetRequestOnDemandAllocationStrategy._(
     TfArgLiteral('lowestPrice'),
   );
   static const prioritized = SpotFleetRequestOnDemandAllocationStrategy._(
@@ -147,7 +147,7 @@ extension type const SpotFleetRequestOnDemandAllocationStrategy._(
   );
 
   static const List<SpotFleetRequestOnDemandAllocationStrategy> values = [
-    lowestprice,
+    lowestPrice,
     prioritized,
   ];
 }

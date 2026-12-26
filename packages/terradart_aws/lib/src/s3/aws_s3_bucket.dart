@@ -51,11 +51,11 @@ extension type const S3BucketRequestPayer._(TfArg<String> _)
   const S3BucketRequestPayer.arg(TfArg<String> arg) : this._(arg);
 
   static const requester = S3BucketRequestPayer._(TfArgLiteral('Requester'));
-  static const bucketowner = S3BucketRequestPayer._(
+  static const bucketOwner = S3BucketRequestPayer._(
     TfArgLiteral('BucketOwner'),
   );
 
-  static const List<S3BucketRequestPayer> values = [requester, bucketowner];
+  static const List<S3BucketRequestPayer> values = [requester, bucketOwner];
 }
 
 /// At most one of `acl`, `grant` on `aws_s3_bucket`: the provider rejects
@@ -362,10 +362,10 @@ extension type const S3BucketType._(TfArg<String> _) implements TfArg<String> {
   S3BucketType.expression(String template) : this._(TfArg.expression(template));
   const S3BucketType.arg(TfArg<String> arg) : this._(arg);
 
-  static const canonicaluser = S3BucketType._(TfArgLiteral('CanonicalUser'));
+  static const canonicalUser = S3BucketType._(TfArgLiteral('CanonicalUser'));
   static const group = S3BucketType._(TfArgLiteral('Group'));
 
-  static const List<S3BucketType> values = [canonicaluser, group];
+  static const List<S3BucketType> values = [canonicalUser, group];
 }
 
 /// Typed helper for the `lifecycle_rule` block of
