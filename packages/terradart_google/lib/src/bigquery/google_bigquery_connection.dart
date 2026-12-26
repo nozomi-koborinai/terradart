@@ -13,6 +13,7 @@ import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 /// Sensitive field paths for `google_bigquery_connection`.
 const Set<String> _googleBigqueryConnectionSensitive = <String>{
   'cloud_sql.credential.password',
+  'cloud_sql.credential.password_wo',
   'configuration.authentication.username_password.password.plaintext',
 };
 
@@ -168,7 +169,7 @@ sealed class BigqueryConnectionCloudSqlPassword {
 
   /// Sets `password_wo` (Terraform 1.11+), which never lands in state.
   const factory BigqueryConnectionCloudSqlPassword.passwordWo(
-    TfArg<String> passwordWo,
+    Sensitive<String> passwordWo,
   ) = BigqueryConnectionCloudSqlPasswordWo;
 
   @internal
@@ -199,7 +200,7 @@ final class BigqueryConnectionCloudSqlPasswordWo
     extends BigqueryConnectionCloudSqlPassword {
   const BigqueryConnectionCloudSqlPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @override
   @internal

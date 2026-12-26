@@ -28,7 +28,6 @@ google_monitoring_slo.windows_based_sli.good_bad_metric_filter: one of four sibl
 google_data_loss_prevention_deidentify_template.deidentify_config.record_transformations.field_transformations.info_type_transformations.transformations.primitive_transformation.crypto_replace_ffx_fpe_config.custom_alphabet: only one of this, 'common_alphabet' or 'radix' must be specified; the value is a custom alphabet string
 
 # The cue lists the values of another input.
-google_sql_user.password_wo: "either CLOUD_IAM_USER or CLOUD_IAM_SERVICE_ACCOUNT" are values of 'type'; this input is a password
 google_compute_ssl_policy.custom_features: the 'COMPATIBLE' ... 'CUSTOM' list describes 'profile'; this input lists SSL feature names
 google_composer_environment.config.maintenance_window.recurrence: the allowed 'FREQ' values constrain one RRULE field; the input is a full RFC 5545 rule
 google_iam_workload_identity_pool_provider.oidc.allowed_audiences: acceptable values for the token's 'aud' claim, which are any audience strings
@@ -114,7 +113,6 @@ google_composer_environment.config.node_config.ip_allocation_policy.services_ipv
 google_composer_environment.config.node_config.ip_allocation_policy.services_secondary_range_name: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_backend_service.cdn_policy.cache_key_policy.query_string_blacklist: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_backend_service.cdn_policy.cache_key_policy.query_string_whitelist: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_disk.disk_encryption_key.rsa_encrypted_key_wo: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_image.raw_disk.source: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_instance.name: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_instance_from_template.name: names sibling inputs of a mutual-exclusion or union group, not values
@@ -122,7 +120,6 @@ google_compute_instance_template.disk.source: names sibling inputs of a mutual-e
 google_compute_node_template.node_type: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_backend_service.cdn_policy.cache_key_policy.query_string_blacklist: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_backend_service.cdn_policy.cache_key_policy.query_string_whitelist: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_region_disk.disk_encryption_key.rsa_encrypted_key_wo: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_instance_template.disk.source: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.default_route_action.url_rewrite.path_template_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.route_rules.match_rules.full_path_match: names sibling inputs of a mutual-exclusion or union group, not values
@@ -197,8 +194,6 @@ google_chronicle_feed.details.trellix_hx_hosts_settings.endpoint: the 'either ..
 google_cloud_scheduler_job.pubsub_target.data: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
 google_cloudbuild_trigger.build.artifacts.maven_artifacts.path: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
 google_cloudbuild_trigger.build.step.timeout: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
-google_compute_disk.disk_encryption_key.raw_key_wo: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
-google_compute_region_disk.disk_encryption_key.raw_key_wo: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
 google_compute_region_url_map.host_rule.hosts: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
 google_compute_url_map.host_rule.hosts: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set
 google_container_cluster.node_version: the 'either ... or' is ordinary prose about the value (alternative forms, or a condition), not a value set

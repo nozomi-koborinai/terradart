@@ -284,7 +284,7 @@ prelude: |
     const factory BigqueryConnectionCloudSqlPassword.password(Sensitive<String> password) = BigqueryConnectionCloudSqlPasswordChoice;
 
     /// Sets `password_wo` (Terraform 1.11+), which never lands in state.
-    const factory BigqueryConnectionCloudSqlPassword.passwordWo(TfArg<String> passwordWo) = BigqueryConnectionCloudSqlPasswordWo;
+    const factory BigqueryConnectionCloudSqlPassword.passwordWo(Sensitive<String> passwordWo) = BigqueryConnectionCloudSqlPasswordWo;
 
     @internal
     String get blockKey;
@@ -314,7 +314,7 @@ prelude: |
       extends BigqueryConnectionCloudSqlPassword {
     const BigqueryConnectionCloudSqlPasswordWo(this.passwordWo);
 
-    final TfArg<String> passwordWo;
+    final Sensitive<String> passwordWo;
 
     @override
     @internal

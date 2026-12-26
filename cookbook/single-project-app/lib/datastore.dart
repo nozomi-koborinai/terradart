@@ -35,12 +35,12 @@ GoogleSqlDatabase buildSqlDatabase(GoogleSqlDatabaseInstance sqlInstance) =>
 
 GoogleSqlUser buildSqlUser(
   GoogleSqlDatabaseInstance sqlInstance,
-  String dbPassword,
+  Sensitive<String> dbPassword,
 ) => GoogleSqlUser(
   'coffee_user',
   name: .literal('coffee_app'),
   instance: sqlInstance.ref,
-  passwordWo: .literal(dbPassword),
+  passwordWo: dbPassword,
   passwordWoVersion: .literal(1),
 );
 
@@ -53,12 +53,12 @@ GoogleSecretManagerSecret buildDbPasswordSecret() => GoogleSecretManagerSecret(
 
 GoogleSecretManagerSecretVersion buildDbPasswordSecretVersion(
   GoogleSecretManagerSecret secret,
-  String dbPassword,
+  Sensitive<String> dbPassword,
 ) => GoogleSecretManagerSecretVersion(
   'db_password_v1',
   secret: secret.ref,
   payload: .writeOnly(
-    secretDataWo: .literal(dbPassword),
+    secretDataWo: dbPassword,
     secretDataWoVersion: .literal('1'),
   ),
 );

@@ -14,11 +14,6 @@ Future<void> main(List<String> args) async {
     );
     exit(64);
   }
-  final dbPassword = Platform.environment['DB_PASSWORD'];
-  if (dbPassword == null || dbPassword.isEmpty) {
-    stderr.writeln('error: set DB_PASSWORD env var');
-    exit(64);
-  }
   final alertEmail = Platform.environment['ALERT_EMAIL'];
   if (alertEmail == null || alertEmail.isEmpty) {
     stderr.writeln(
@@ -28,10 +23,6 @@ Future<void> main(List<String> args) async {
   }
   await runStack(
     args,
-    () => SingleProjectAppStack(
-      projectId: projectId,
-      dbPassword: dbPassword,
-      alertEmail: alertEmail,
-    ),
+    () => SingleProjectAppStack(projectId: projectId, alertEmail: alertEmail),
   );
 }

@@ -248,7 +248,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'AcmCertificateExport',
       'AcmCertificateValidationOption',
     ],
-    sensitiveFields: <String>['private_key'],
+    sensitiveFields: <String>['private_key', 'private_key_wo'],
     docComment: 'Factory wrapper for `aws_acm_certificate`.',
   ),
   CatalogEntry(
@@ -16161,7 +16161,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'DocdbClusterRestoreType',
       'DocdbClusterServerlessV2ScalingConfiguration',
     ],
-    sensitiveFields: <String>['master_password'],
+    sensitiveFields: <String>['master_password', 'master_password_wo'],
     docComment: 'Factory wrapper for `aws_docdb_cluster`.',
   ),
   CatalogEntry(
@@ -41381,7 +41381,11 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
       'RedshiftserverlessNamespaceAdminPasswordAdminUserPasswordWo',
       'RedshiftserverlessNamespaceManageAdminPassword',
     ],
-    sensitiveFields: <String>['admin_user_password', 'admin_username'],
+    sensitiveFields: <String>[
+      'admin_user_password',
+      'admin_user_password_wo',
+      'admin_username',
+    ],
     docComment: 'Factory wrapper for `aws_redshiftserverless_namespace`.',
   ),
   CatalogEntry(

@@ -17,6 +17,7 @@ import '../secret_manager/google_secret_manager_secret.dart'
 const Set<String> _googleSqlDatabaseInstanceSensitive = <String>{
   'replica_configuration.password',
   'root_password',
+  'root_password_wo',
   'server_ca_cert',
 };
 
@@ -1590,7 +1591,7 @@ final class GoogleSqlDatabaseInstance extends Resource {
     TfArg<String>? region,
     SqlDatabaseInstanceSettings? settings,
     Sensitive<String>? rootPassword,
-    TfArg<String>? rootPasswordWo,
+    Sensitive<String>? rootPasswordWo,
     TfArg<String>? rootPasswordWoVersion,
     TfArg<bool>? deletionProtection,
     RefTo<GoogleSqlDatabaseInstance>? masterInstanceName,
