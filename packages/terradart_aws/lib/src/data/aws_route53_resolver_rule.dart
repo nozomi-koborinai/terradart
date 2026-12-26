@@ -9,6 +9,32 @@ import '../route53/aws_route53_resolver_rule.dart';
 /// Sensitive field paths for `aws_route53_resolver_rule`.
 const Set<String> _awsRoute53ResolverRuleSensitive = <String>{};
 
+/// Data Route53 Resolver Rule enum for `rule_type`.
+extension type const DataRoute53ResolverRuleType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRoute53ResolverRuleType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRoute53ResolverRuleType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRoute53ResolverRuleType.arg(TfArg<String> arg) : this._(arg);
+
+  static const forward = DataRoute53ResolverRuleType._(TfArgLiteral('FORWARD'));
+  static const system = DataRoute53ResolverRuleType._(TfArgLiteral('SYSTEM'));
+  static const recursive = DataRoute53ResolverRuleType._(
+    TfArgLiteral('RECURSIVE'),
+  );
+  static const delegate = DataRoute53ResolverRuleType._(
+    TfArgLiteral('DELEGATE'),
+  );
+
+  static const List<DataRoute53ResolverRuleType> values = [
+    forward,
+    system,
+    recursive,
+    delegate,
+  ];
+}
+
 /// Factory wrapper for `aws_route53_resolver_rule`.
 final class DataAwsRoute53ResolverRule extends Data {
   DataAwsRoute53ResolverRule(
@@ -18,7 +44,7 @@ final class DataAwsRoute53ResolverRule extends Data {
     TfArg<String>? region,
     RefTo<AwsRoute53ResolverEndpoint>? resolverEndpointId,
     TfArg<String>? resolverRuleId,
-    TfArg<String>? ruleType,
+    DataRoute53ResolverRuleType? ruleType,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
     super.provider,

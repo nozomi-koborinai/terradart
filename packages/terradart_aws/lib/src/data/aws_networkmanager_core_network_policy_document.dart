@@ -7,6 +7,30 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _awsNetworkmanagerCoreNetworkPolicyDocumentSensitive =
     <String>{};
 
+/// Data Networkmanager Core Network Policy Document enum for `version`.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentVersion._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentVersion.variable(String name)
+    : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentVersion.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentVersion.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const v2021p12 = DataNetworkmanagerCoreNetworkPolicyDocumentVersion._(
+    TfArgLiteral('2021.12'),
+  );
+  static const v2025p11 = DataNetworkmanagerCoreNetworkPolicyDocumentVersion._(
+    TfArgLiteral('2025.11'),
+  );
+
+  static const List<DataNetworkmanagerCoreNetworkPolicyDocumentVersion> values =
+      [v2021p12, v2025p11];
+}
+
 /// Typed helper for the `attachment_policies` block of
 /// `aws_networkmanager_core_network_policy_document` (derived from provider schema).
 @immutable
@@ -19,7 +43,8 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPolicies {
     required this.conditions,
   });
 
-  final TfArg<String>? conditionLogic;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic?
+  conditionLogic;
 
   final TfArg<String>? description;
 
@@ -41,6 +66,33 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPolicies {
   };
 }
 
+/// `condition_logic` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const and =
+      DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic._(
+        TfArgLiteral('and'),
+      );
+  static const or = DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic._(
+    TfArgLiteral('or'),
+  );
+
+  static const List<DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic>
+  values = [and, or];
+}
+
 /// Typed helper for the `attachment_policies.action` block of
 /// `aws_networkmanager_core_network_policy_document` (derived from provider schema).
 @immutable
@@ -55,7 +107,8 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesAction 
 
   final TfArg<String>? addToNetworkFunctionGroup;
 
-  final TfArg<String>? associationMethod;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod?
+  associationMethod;
 
   final TfArg<bool>? requireAcceptance;
 
@@ -73,6 +126,36 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesAction 
   };
 }
 
+/// `association_method` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const tag =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod._(
+        TfArgLiteral('tag'),
+      );
+  static const constant =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod._(
+        TfArgLiteral('constant'),
+      );
+
+  static const List<
+    DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod
+  >
+  values = [tag, constant];
+}
+
 /// Typed helper for the `attachment_policies.conditions` block of
 /// `aws_networkmanager_core_network_policy_document` (derived from provider schema).
 @immutable
@@ -86,9 +169,9 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentConditions {
 
   final TfArg<String>? key;
 
-  final TfArg<String>? operator;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentOperator? operator;
 
-  final TfArg<String> type;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType type;
 
   final TfArg<String>? value;
 
@@ -99,6 +182,102 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentConditions {
     'type': type.toTfJson(),
     'value': ?value?.toTfJson(),
   };
+}
+
+/// `operator` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentOperator._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentOperator.variable(String name)
+    : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentOperator.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentOperator.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const equals = DataNetworkmanagerCoreNetworkPolicyDocumentOperator._(
+    TfArgLiteral('equals'),
+  );
+  static const notEquals =
+      DataNetworkmanagerCoreNetworkPolicyDocumentOperator._(
+        TfArgLiteral('not-equals'),
+      );
+  static const contains = DataNetworkmanagerCoreNetworkPolicyDocumentOperator._(
+    TfArgLiteral('contains'),
+  );
+  static const beginsWith =
+      DataNetworkmanagerCoreNetworkPolicyDocumentOperator._(
+        TfArgLiteral('begins-with'),
+      );
+
+  static const List<DataNetworkmanagerCoreNetworkPolicyDocumentOperator>
+  values = [equals, notEquals, contains, beginsWith];
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const accountId =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('account-id'),
+      );
+  static const any =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('any'),
+      );
+  static const tagValue =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('tag-value'),
+      );
+  static const tagName =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('tag-name'),
+      );
+  static const tagExists =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('tag-exists'),
+      );
+  static const resourceId =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('resource-id'),
+      );
+  static const region =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('region'),
+      );
+  static const attachmentType =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType._(
+        TfArgLiteral('attachment-type'),
+      );
+
+  static const List<
+    DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType
+  >
+  values = [
+    accountId,
+    any,
+    tagValue,
+    tagName,
+    tagExists,
+    resourceId,
+    region,
+    attachmentType,
+  ];
 }
 
 /// Typed helper for the `attachment_routing_policy_rules` block of
@@ -162,7 +341,8 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingConditio
     required this.value,
   });
 
-  final TfArg<String> type;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType
+  type;
 
   final TfArg<String> value;
 
@@ -171,6 +351,32 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingConditio
     'type': type.toTfJson(),
     'value': value.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const routingPolicyLabel =
+      DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType._(
+        TfArgLiteral('routing-policy-label'),
+      );
+
+  static const List<
+    DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType
+  >
+  values = [routingPolicyLabel];
 }
 
 /// Typed helper for the `core_network_configuration` block of
@@ -273,7 +479,8 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicies {
 
   final TfArg<String>? routingPolicyDescription;
 
-  final TfArg<String> routingPolicyDirection;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection
+  routingPolicyDirection;
 
   final TfArg<String> routingPolicyName;
 
@@ -290,6 +497,36 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicies {
     'routing_policy_number': routingPolicyNumber.toTfJson(),
     'routing_policy_rules': [for (final e in routingPolicyRules) e.encode()],
   };
+}
+
+/// `routing_policy_direction` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const inbound =
+      DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection._(
+        TfArgLiteral('inbound'),
+      );
+  static const outbound =
+      DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection._(
+        TfArgLiteral('outbound'),
+      );
+
+  static const List<
+    DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection
+  >
+  values = [inbound, outbound];
 }
 
 /// Typed helper for the `routing_policies.routing_policy_rules` block of
@@ -323,7 +560,8 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinition {
     this.matchConditions,
   });
 
-  final TfArg<String>? conditionLogic;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic?
+  conditionLogic;
 
   final DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinitionAction action;
 
@@ -348,7 +586,7 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinitionAction {
     this.value,
   });
 
-  final TfArg<String> type;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentActionType type;
 
   final TfArg<String>? value;
 
@@ -357,6 +595,73 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinitionAction {
     'type': type.toTfJson(),
     'value': ?value?.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentActionType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentActionType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentActionType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const drop = DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+    TfArgLiteral('drop'),
+  );
+  static const allow = DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+    TfArgLiteral('allow'),
+  );
+  static const summarize =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('summarize'),
+      );
+  static const prependAsnList =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('prepend-asn-list'),
+      );
+  static const removeAsnList =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('remove-asn-list'),
+      );
+  static const replaceAsnList =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('replace-asn-list'),
+      );
+  static const addCommunity =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('add-community'),
+      );
+  static const removeCommunity =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('remove-community'),
+      );
+  static const setMed = DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+    TfArgLiteral('set-med'),
+  );
+  static const setLocalPreference =
+      DataNetworkmanagerCoreNetworkPolicyDocumentActionType._(
+        TfArgLiteral('set-local-preference'),
+      );
+
+  static const List<DataNetworkmanagerCoreNetworkPolicyDocumentActionType>
+  values = [
+    drop,
+    allow,
+    summarize,
+    prependAsnList,
+    removeAsnList,
+    replaceAsnList,
+    addCommunity,
+    removeCommunity,
+    setMed,
+    setLocalPreference,
+  ];
 }
 
 /// Typed helper for the `routing_policies.routing_policy_rules.rule_definition.match_conditions` block of
@@ -368,7 +673,7 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditions {
     required this.value,
   });
 
-  final TfArg<String> type;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType type;
 
   final TfArg<String> value;
 
@@ -377,6 +682,59 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditions {
     'type': type.toTfJson(),
     'value': value.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const prefixEquals =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+        TfArgLiteral('prefix-equals'),
+      );
+  static const prefixInCidr =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+        TfArgLiteral('prefix-in-cidr'),
+      );
+  static const prefixInPrefixList =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+        TfArgLiteral('prefix-in-prefix-list'),
+      );
+  static const asnInAsPath =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+        TfArgLiteral('asn-in-as-path'),
+      );
+  static const communityInList =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+        TfArgLiteral('community-in-list'),
+      );
+  static const medEquals =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType._(
+        TfArgLiteral('med-equals'),
+      );
+
+  static const List<
+    DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType
+  >
+  values = [
+    prefixEquals,
+    prefixInCidr,
+    prefixInPrefixList,
+    asnInAsPath,
+    communityInList,
+    medEquals,
+  ];
 }
 
 /// Typed helper for the `segment_actions` block of
@@ -398,7 +756,7 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActions {
     this.whenSentTo,
   });
 
-  final TfArg<String> action;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction action;
 
   final TfArg<String>? description;
 
@@ -406,7 +764,7 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActions {
 
   final TfArg<List<String>>? destinations;
 
-  final TfArg<String>? mode;
+  final DataNetworkmanagerCoreNetworkPolicyDocumentMode? mode;
 
   final TfArg<List<String>>? routingPolicyNames;
 
@@ -438,6 +796,78 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActions {
     'via': ?via?.encode(),
     'when_sent_to': ?whenSentTo?.encode(),
   };
+}
+
+/// `action` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction.variable(
+    String name,
+  ) : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const share =
+      DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction._(
+        TfArgLiteral('share'),
+      );
+  static const createRoute =
+      DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction._(
+        TfArgLiteral('create-route'),
+      );
+  static const sendVia =
+      DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction._(
+        TfArgLiteral('send-via'),
+      );
+  static const sendTo =
+      DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction._(
+        TfArgLiteral('send-to'),
+      );
+  static const associateRoutingPolicy =
+      DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction._(
+        TfArgLiteral('associate-routing-policy'),
+      );
+
+  static const List<
+    DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction
+  >
+  values = [share, createRoute, sendVia, sendTo, associateRoutingPolicy];
+}
+
+/// `mode` — derived from the provider schema description.
+extension type const DataNetworkmanagerCoreNetworkPolicyDocumentMode._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataNetworkmanagerCoreNetworkPolicyDocumentMode.variable(String name)
+    : this._(TfArg.variable(name));
+  DataNetworkmanagerCoreNetworkPolicyDocumentMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataNetworkmanagerCoreNetworkPolicyDocumentMode.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const attachmentRoute =
+      DataNetworkmanagerCoreNetworkPolicyDocumentMode._(
+        TfArgLiteral('attachment-route'),
+      );
+  static const singleHop = DataNetworkmanagerCoreNetworkPolicyDocumentMode._(
+    TfArgLiteral('single-hop'),
+  );
+  static const dualHop = DataNetworkmanagerCoreNetworkPolicyDocumentMode._(
+    TfArgLiteral('dual-hop'),
+  );
+
+  static const List<DataNetworkmanagerCoreNetworkPolicyDocumentMode> values = [
+    attachmentRoute,
+    singleHop,
+    dualHop,
+  ];
 }
 
 /// Typed helper for the `segment_actions.edge_location_association` block of
@@ -566,7 +996,7 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentSegments {
 final class DataAwsNetworkmanagerCoreNetworkPolicyDocument extends Data {
   DataAwsNetworkmanagerCoreNetworkPolicyDocument(
     super.localName, {
-    TfArg<String>? version,
+    DataNetworkmanagerCoreNetworkPolicyDocumentVersion? version,
     List<DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPolicies>?
     attachmentPolicies,
     List<

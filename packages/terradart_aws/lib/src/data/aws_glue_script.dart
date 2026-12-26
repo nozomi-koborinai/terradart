@@ -6,6 +6,20 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_glue_script`.
 const Set<String> _awsGlueScriptSensitive = <String>{};
 
+/// Data Glue Script enum for `language`.
+extension type const DataGlueScriptLanguage._(TfArg<String> _)
+    implements TfArg<String> {
+  DataGlueScriptLanguage.variable(String name) : this._(TfArg.variable(name));
+  DataGlueScriptLanguage.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataGlueScriptLanguage.arg(TfArg<String> arg) : this._(arg);
+
+  static const python = DataGlueScriptLanguage._(TfArgLiteral('PYTHON'));
+  static const scala = DataGlueScriptLanguage._(TfArgLiteral('SCALA'));
+
+  static const List<DataGlueScriptLanguage> values = [python, scala];
+}
+
 /// Typed helper for the `dag_edge` block of
 /// `aws_glue_script` (derived from provider schema).
 @immutable
@@ -86,7 +100,7 @@ final class DataGlueScriptArgs {
 final class DataAwsGlueScript extends Data {
   DataAwsGlueScript(
     super.localName, {
-    TfArg<String>? language,
+    DataGlueScriptLanguage? language,
     TfArg<String>? region,
     required List<DataGlueScriptDagEdge> dagEdge,
     required List<DataGlueScriptDagNode> dagNode,

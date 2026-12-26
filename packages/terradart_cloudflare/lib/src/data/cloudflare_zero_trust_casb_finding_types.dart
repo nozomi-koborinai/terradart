@@ -76,6 +76,166 @@ extension type const DataZeroTrustCasbFindingTypesOrder._(TfArg<String> _)
   ];
 }
 
+/// Data Zero Trust Casb Finding Types enum for `origins`.
+extension type const DataZeroTrustCasbFindingTypesOrigins._(TfArg<String> _)
+    implements TfArg<String> {
+  DataZeroTrustCasbFindingTypesOrigins.variable(String name)
+    : this._(TfArg.variable(name));
+  DataZeroTrustCasbFindingTypesOrigins.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZeroTrustCasbFindingTypesOrigins.arg(TfArg<String> arg)
+    : this._(arg);
+  DataZeroTrustCasbFindingTypesOrigins.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const custom = DataZeroTrustCasbFindingTypesOrigins._(
+    TfArgLiteral('custom'),
+  );
+  static const system = DataZeroTrustCasbFindingTypesOrigins._(
+    TfArgLiteral('system'),
+  );
+
+  static const List<DataZeroTrustCasbFindingTypesOrigins> values = [
+    custom,
+    system,
+  ];
+}
+
+/// Data Zero Trust Casb Finding Types enum for `severities`.
+extension type const DataZeroTrustCasbFindingTypesSeverities._(TfArg<String> _)
+    implements TfArg<String> {
+  DataZeroTrustCasbFindingTypesSeverities.variable(String name)
+    : this._(TfArg.variable(name));
+  DataZeroTrustCasbFindingTypesSeverities.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZeroTrustCasbFindingTypesSeverities.arg(TfArg<String> arg)
+    : this._(arg);
+  DataZeroTrustCasbFindingTypesSeverities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const critical = DataZeroTrustCasbFindingTypesSeverities._(
+    TfArgLiteral('critical'),
+  );
+  static const high = DataZeroTrustCasbFindingTypesSeverities._(
+    TfArgLiteral('high'),
+  );
+  static const medium = DataZeroTrustCasbFindingTypesSeverities._(
+    TfArgLiteral('medium'),
+  );
+  static const low = DataZeroTrustCasbFindingTypesSeverities._(
+    TfArgLiteral('low'),
+  );
+
+  static const List<DataZeroTrustCasbFindingTypesSeverities> values = [
+    critical,
+    high,
+    medium,
+    low,
+  ];
+}
+
+/// Data Zero Trust Casb Finding enum for `types`.
+extension type const DataZeroTrustCasbFindingTypes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataZeroTrustCasbFindingTypes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataZeroTrustCasbFindingTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZeroTrustCasbFindingTypes.arg(TfArg<String> arg) : this._(arg);
+  DataZeroTrustCasbFindingTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const content = DataZeroTrustCasbFindingTypes._(
+    TfArgLiteral('Content'),
+  );
+  static const posture = DataZeroTrustCasbFindingTypes._(
+    TfArgLiteral('Posture'),
+  );
+
+  static const List<DataZeroTrustCasbFindingTypes> values = [content, posture];
+}
+
+/// Data Zero Trust Casb Finding Types enum for `vendors`.
+extension type const DataZeroTrustCasbFindingTypesVendors._(TfArg<String> _)
+    implements TfArg<String> {
+  DataZeroTrustCasbFindingTypesVendors.variable(String name)
+    : this._(TfArg.variable(name));
+  DataZeroTrustCasbFindingTypesVendors.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZeroTrustCasbFindingTypesVendors.arg(TfArg<String> arg)
+    : this._(arg);
+  DataZeroTrustCasbFindingTypesVendors.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const anthropic = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('ANTHROPIC'),
+  );
+  static const aws = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('AWS'),
+  );
+  static const bitbucket = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('BITBUCKET'),
+  );
+  static const box = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('BOX'),
+  );
+  static const confluence = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('CONFLUENCE'),
+  );
+  static const dropbox = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('DROPBOX'),
+  );
+  static const github = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('GITHUB'),
+  );
+  static const googleCloudPlatform = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('GOOGLE_CLOUD_PLATFORM'),
+  );
+  static const googleWorkspace = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('GOOGLE_WORKSPACE'),
+  );
+  static const jira = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('JIRA'),
+  );
+  static const microsoft = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('MICROSOFT'),
+  );
+  static const openai = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('OPENAI'),
+  );
+  static const salesforce = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('SALESFORCE'),
+  );
+  static const servicenow = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('SERVICENOW'),
+  );
+  static const slack = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('SLACK'),
+  );
+  static const zoom = DataZeroTrustCasbFindingTypesVendors._(
+    TfArgLiteral('ZOOM'),
+  );
+
+  static const List<DataZeroTrustCasbFindingTypesVendors> values = [
+    anthropic,
+    aws,
+    bitbucket,
+    box,
+    confluence,
+    dropbox,
+    github,
+    googleCloudPlatform,
+    googleWorkspace,
+    jira,
+    microsoft,
+    openai,
+    salesforce,
+    servicenow,
+    slack,
+    zoom,
+  ];
+}
+
 /// Factory wrapper for `cloudflare_zero_trust_casb_finding_types`.
 ///
 /// Accepted Permissions
@@ -90,12 +250,12 @@ final class DataCloudflareZeroTrustCasbFindingTypes extends Data {
     TfArg<String>? maxUpdatedAt,
     TfArg<String>? minUpdatedAt,
     DataZeroTrustCasbFindingTypesOrder? order,
-    TfArg<List<String>>? origins,
+    List<DataZeroTrustCasbFindingTypesOrigins>? origins,
     TfArg<bool>? quarantined,
     TfArg<String>? search,
-    TfArg<List<String>>? severities,
-    TfArg<List<String>>? types,
-    TfArg<List<String>>? vendors,
+    List<DataZeroTrustCasbFindingTypesSeverities>? severities,
+    List<DataZeroTrustCasbFindingTypes>? types,
+    List<DataZeroTrustCasbFindingTypesVendors>? vendors,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -108,12 +268,12 @@ final class DataCloudflareZeroTrustCasbFindingTypes extends Data {
            'max_updated_at': ?maxUpdatedAt,
            'min_updated_at': ?minUpdatedAt,
            'order': ?order,
-           'origins': ?origins,
+           'origins': ?origins?.encode(),
            'quarantined': ?quarantined,
            'search': ?search,
-           'severities': ?severities,
-           'types': ?types,
-           'vendors': ?vendors,
+           'severities': ?severities?.encode(),
+           'types': ?types?.encode(),
+           'vendors': ?vendors?.encode(),
          },
        );
 

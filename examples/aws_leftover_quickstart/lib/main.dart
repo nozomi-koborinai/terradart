@@ -15244,7 +15244,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsAccountaccessApplication(
         'd_accountaccess_application',
-        arn: .literal(arn),
+        lookup: .arn(.literal(arn)),
       ),
     );
 
@@ -15252,11 +15252,9 @@ final class AwsLeftoverStack extends Stack {
       DataAwsAccountaccessEntitlements(
         'd_accountaccess_entitlements',
         applicationArn: .literal(arn),
-        filter: [
-          DataAccountaccessEntitlementsFilter(
-            principalRole: [.new(accountId: .literal('123456789012'))],
-          ),
-        ],
+        filter: DataAccountaccessEntitlementsFilter(
+          principalRole: .new(accountId: .literal('123456789012')),
+        ),
       ),
     );
 
@@ -15331,7 +15329,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsApiGatewayExport(
         'd_api_gateway_export',
-        exportType: .literal('oas30'),
+        exportType: .oas30,
         restApiId: .literal(leftover),
         stageName: .literal(leftover),
       ),
@@ -15356,7 +15354,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsApiGatewaySdk(
         'd_api_gateway_sdk',
         restApiId: .literal(leftover),
-        sdkType: .literal('java'),
+        sdkType: .java,
         stageName: .literal(leftover),
       ),
     );
@@ -15378,8 +15376,8 @@ final class AwsLeftoverStack extends Stack {
       DataAwsApigatewayv2Export(
         'd_apigatewayv2_export',
         apiId: .literal(leftover),
-        outputType: .literal('JSON'),
-        specification: .literal('OAS30'),
+        outputType: .json,
+        specification: .oas30,
       ),
     );
 
@@ -15393,7 +15391,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsAppconfigApplication(
         'd_appconfig_application',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -15511,14 +15509,14 @@ final class AwsLeftoverStack extends Stack {
       DataAwsAuditmanagerControl(
         'd_auditmanager_control',
         name: .literal(leftover),
-        type: .literal('Standard'),
+        type: .standard,
       ),
     );
 
     add(
       DataAwsAuditmanagerFramework(
         'd_auditmanager_framework',
-        frameworkType: .literal('Standard'),
+        frameworkType: .standard,
         name: .literal(leftover),
       ),
     );
@@ -15558,7 +15556,12 @@ final class AwsLeftoverStack extends Stack {
       ),
     );
 
-    add(DataAwsBatchJobDefinition('d_batch_job_definition'));
+    add(
+      DataAwsBatchJobDefinition(
+        'd_batch_job_definition',
+        lookup: .arn(.literal(arn)),
+      ),
+    );
 
     add(DataAwsBatchJobQueue('d_batch_job_queue', name: .literal(leftover)));
 
@@ -15675,7 +15678,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsCloudfrontConnectionGroup(
         'd_cloudfront_connection_group',
-        routingEndpoint: .literal(leftover),
+        lookup: .routingEndpoint(.literal(leftover)),
       ),
     );
 
@@ -15689,7 +15692,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsCloudfrontDistributionTenant(
         'd_cloudfront_distribution_tenant',
-        arn: .literal(arn),
+        lookup: .arn(.literal(arn)),
       ),
     );
 
@@ -15697,7 +15700,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsCloudfrontFunction(
         'd_cloudfront_function',
         name: .literal(leftover),
-        stage: .literal('DEVELOPMENT'),
+        stage: .development,
       ),
     );
 
@@ -15730,7 +15733,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsCloudfrontOriginRequestPolicy(
         'd_cloudfront_origin_request_policy',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -15744,7 +15747,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsCloudfrontResponseHeadersPolicy(
         'd_cloudfront_response_headers_policy',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -15831,7 +15834,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsCodeartifactRepositoryEndpoint(
         'd_codeartifact_repository_endpoint',
         domain: .literal(leftover),
-        format: .literal('npm'),
+        format: .npm,
         repository: .literal(leftover),
       ),
     );
@@ -15871,7 +15874,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsCodestarconnectionsConnection(
         'd_codestarconnections_connection',
-        arn: .literal(arn),
+        lookup: .arn(.literal(arn)),
       ),
     );
 
@@ -15941,31 +15944,31 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsConnectContactFlow(
         'd_connect_contact_flow',
+        lookup: .contactFlowId(.literal(leftover)),
         instanceId: .literal('i-0123456789abcdef0'),
-        contactFlowId: .literal(leftover),
       ),
     );
 
     add(
       DataAwsConnectContactFlowModule(
         'd_connect_contact_flow_module',
+        lookup: .contactFlowModuleId(.literal(leftover)),
         instanceId: .literal('i-0123456789abcdef0'),
-        contactFlowModuleId: .literal(leftover),
       ),
     );
 
     add(
       DataAwsConnectHoursOfOperation(
         'd_connect_hours_of_operation',
+        lookup: .hoursOfOperationId(.literal(leftover)),
         instanceId: .literal('i-0123456789abcdef0'),
-        hoursOfOperationId: .literal(leftover),
       ),
     );
 
     add(
       DataAwsConnectInstance(
         'd_connect_instance',
-        instanceAlias: .literal(leftover),
+        lookup: .instanceAlias(.literal(leftover)),
       ),
     );
 
@@ -15974,7 +15977,7 @@ final class AwsLeftoverStack extends Stack {
         'd_connect_instance_storage_config',
         associationId: .literal(leftover),
         instanceId: .literal('i-0123456789abcdef0'),
-        resourceType: .literal('CHAT_TRANSCRIPTS'),
+        resourceType: .chatTranscripts,
       ),
     );
 
@@ -15998,7 +16001,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsConnectQueue(
         'd_connect_queue',
         instanceId: .literal('i-0123456789abcdef0'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -16006,7 +16009,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsConnectQuickConnect(
         'd_connect_quick_connect',
         instanceId: .literal('i-0123456789abcdef0'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -16014,7 +16017,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsConnectRoutingProfile(
         'd_connect_routing_profile',
         instanceId: .literal('i-0123456789abcdef0'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -16022,7 +16025,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsConnectSecurityProfile(
         'd_connect_security_profile',
         instanceId: .literal('i-0123456789abcdef0'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -16030,15 +16033,15 @@ final class AwsLeftoverStack extends Stack {
       DataAwsConnectUser(
         'd_connect_user',
         instanceId: .literal('i-0123456789abcdef0'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
     add(
       DataAwsConnectUserHierarchyGroup(
         'd_connect_user_hierarchy_group',
+        lookup: .hierarchyGroupId(.literal(leftover)),
         instanceId: .literal('i-0123456789abcdef0'),
-        hierarchyGroupId: .literal(leftover),
       ),
     );
 
@@ -16053,7 +16056,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsConnectVocabulary(
         'd_connect_vocabulary',
         instanceId: .literal('i-0123456789abcdef0'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -16128,7 +16131,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsDevopsguruResourceCollection(
         'd_devopsguru_resource_collection',
-        type: .literal('AWS_CLOUD_FORMATION'),
+        type: .awsCloudFormation,
       ),
     );
 
@@ -16433,13 +16436,11 @@ final class AwsLeftoverStack extends Stack {
         rule: [
           DataEcrLifecyclePolicyDocumentRule(
             priority: .literal(200),
-            selection: [
-              .new(
-                countNumber: .literal(200),
-                countType: .literal('imageCountMoreThan'),
-                tagStatus: .literal('any'),
-              ),
-            ],
+            selection: .new(
+              countNumber: .literal(200),
+              countType: .imageCountMoreThan,
+              tagStatus: .any,
+            ),
           ),
         ],
       ),
@@ -16612,9 +16613,9 @@ final class AwsLeftoverStack extends Stack {
       DataAwsElasticacheReservedCacheNodeOffering(
         'd_elasticache_reserved_cache_node_offering',
         cacheNodeType: .literal(leftover),
-        duration: .literal(leftover),
-        offeringType: .literal('Light Utilization'),
-        productDescription: .literal('memcached'),
+        duration: .p1y,
+        offeringType: .lightUtilization,
+        productDescription: .memcached,
       ),
     );
 
@@ -16790,7 +16791,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsIamOpenidConnectProvider(
         'd_iam_openid_connect_provider',
-        arn: .literal(arn),
+        lookup: .arn(.literal(arn)),
       ),
     );
 
@@ -16839,7 +16840,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsIamUserSshKey(
         'd_iam_user_ssh_key',
-        encoding: .literal('SSH'),
+        encoding: .ssh,
         sshPublicKeyId: .literal(leftover),
         username: .literal(leftover),
       ),
@@ -16850,8 +16851,8 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsIdentitystoreGroup(
         'd_identitystore_group',
+        lookup: .groupId(.literal('12345678-1234-1234-1234-123456789012')),
         identityStoreId: .literal(leftover),
-        groupId: .literal('12345678-1234-1234-1234-123456789012'),
       ),
     );
 
@@ -16874,7 +16875,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsIdentitystoreUser(
         'd_identitystore_user',
         identityStoreId: .literal(leftover),
-        userId: .literal('12345678-1234-1234-1234-123456789012'),
+        lookup: .userId(.literal('12345678-1234-1234-1234-123456789012')),
       ),
     );
 
@@ -17167,7 +17168,9 @@ final class AwsLeftoverStack extends Stack {
 
     add(DataAwsLbListener('d_lb_listener'));
 
-    add(DataAwsLbListenerRule('d_lb_listener_rule', arn: .literal(arn)));
+    add(
+      DataAwsLbListenerRule('d_lb_listener_rule', lookup: .arn(.literal(arn))),
+    );
 
     add(DataAwsLbTargetGroup('d_lb_target_group'));
 
@@ -17307,7 +17310,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsMskKafkaVersion(
         'd_msk_kafka_version',
-        preferredVersions: .literal([leftover]),
+        selection: .preferredVersions(.literal([leftover])),
       ),
     );
 
@@ -17593,14 +17596,14 @@ final class AwsLeftoverStack extends Stack {
       DataAwsOpensearchserverlessAccessPolicy(
         'd_opensearchserverless_access_policy',
         name: .literal(leftover),
-        type: .literal('data'),
+        type: .data,
       ),
     );
 
     add(
       DataAwsOpensearchserverlessCollection(
         'd_opensearchserverless_collection',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -17620,7 +17623,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsOpensearchserverlessLifecyclePolicy(
         'd_opensearchserverless_lifecycle_policy',
         name: .literal(leftover),
-        type: .literal('retention'),
+        type: .retention,
       ),
     );
 
@@ -17768,7 +17771,9 @@ final class AwsLeftoverStack extends Stack {
 
     add(DataAwsOutpostsOutposts('d_outposts_outposts'));
 
-    add(DataAwsOutpostsSite('d_outposts_site', name: .literal(leftover)));
+    add(
+      DataAwsOutpostsSite('d_outposts_site', lookup: .name(.literal(leftover))),
+    );
 
     add(DataAwsOutpostsSites('d_outposts_sites'));
 
@@ -17837,12 +17842,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsQuicksightUser('d_quicksight_user', userName: .literal(leftover)),
     );
 
-    add(
-      DataAwsRamResourceShare(
-        'd_ram_resource_share',
-        resourceOwner: .literal('SELF'),
-      ),
-    );
+    add(DataAwsRamResourceShare('d_ram_resource_share', resourceOwner: .self));
 
     add(DataAwsRdsCertificate('d_rds_certificate'));
 
@@ -17888,7 +17888,7 @@ final class AwsLeftoverStack extends Stack {
         dbInstanceClass: .literal(leftover),
         duration: .literal(200),
         multiAz: .literal(true),
-        offeringType: .literal('Partial Upfront'),
+        offeringType: .partialUpfront,
         productDescription: .literal(leftover),
       ),
     );
@@ -18060,7 +18060,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsRoute53profilesProfile(
         'd_route53profiles_profile',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -18174,7 +18174,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsSagemakerPrebuiltEcrImage(
         'd_sagemaker_prebuilt_ecr_image',
-        repositoryName: .literal('autogluon-training'),
+        repositoryName: .autogluonTraining,
       ),
     );
 
@@ -18194,7 +18194,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsSecretsmanagerSecret(
         'd_secretsmanager_secret',
-        arn: .literal(arn),
+        lookup: .arn(.literal(arn)),
       ),
     );
 
@@ -18249,7 +18249,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsServiceDiscoveryDnsNamespace(
         'd_service_discovery_dns_namespace',
         name: .literal(leftover),
-        type: .literal('DNS_PUBLIC'),
+        type: .dnsPublic,
       ),
     );
 
@@ -18327,14 +18327,14 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsServicecatalogappregistryAttributeGroup(
         'd_servicecatalogappregistry_attribute_group',
-        arn: .literal(arn),
+        lookup: .arn(.literal(arn)),
       ),
     );
 
     add(
       DataAwsServicecatalogappregistryAttributeGroupAssociations(
         'd_servicecatalogappregistry_attribute_group_asso',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -18348,15 +18348,15 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsServicequotasServiceQuota(
         'd_servicequotas_service_quota',
+        lookup: .quotaCode(.literal(leftover)),
         serviceCode: .literal(leftover),
-        quotaCode: .literal(leftover),
       ),
     );
 
     add(
       DataAwsServicequotasTemplates(
         'd_servicequotas_templates',
-        awsRegion: .literal('us-east-1'),
+        region: .awsRegion(.literal('us-east-1')),
       ),
     );
 
@@ -18404,7 +18404,7 @@ final class AwsLeftoverStack extends Stack {
       ),
     );
 
-    add(DataAwsSfnActivity('d_sfn_activity', arn: .literal(arn)));
+    add(DataAwsSfnActivity('d_sfn_activity', lookup: .arn(.literal(arn))));
 
     add(
       DataAwsSfnAlias(
@@ -18428,7 +18428,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsShieldProtection(
         'd_shield_protection',
-        protectionId: .literal(leftover),
+        lookup: .protectionId(.literal(leftover)),
       ),
     );
 
@@ -18530,8 +18530,8 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsSsoadminPermissionSet(
         'd_ssoadmin_permission_set',
+        lookup: .arn(.literal(arn)),
         instanceArn: .literal(arn),
-        arn: .literal(arn),
       ),
     );
 
@@ -18547,7 +18547,7 @@ final class AwsLeftoverStack extends Stack {
         'd_ssoadmin_principal_application_assignments',
         instanceArn: .literal(arn),
         principalId: .literal(leftover),
-        principalType: .literal('USER'),
+        principalType: .user,
       ),
     );
 
@@ -18565,8 +18565,8 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsSyntheticsRuntimeVersion(
         'd_synthetics_runtime_version',
+        selection: .latest(.literal(true)),
         prefix: .literal(leftover),
-        latest: .literal(true),
       ),
     );
 
@@ -18676,7 +18676,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsVpclatticeService(
         'd_vpclattice_service',
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
       ),
     );
 
@@ -18690,7 +18690,7 @@ final class AwsLeftoverStack extends Stack {
     add(
       DataAwsVpclatticeServiceNetworkServiceAssociations(
         'd_vpclattice_service_network_service_association',
-        serviceNetworkIdentifier: .literal(leftover),
+        lookup: .serviceNetworkIdentifier(.literal(leftover)),
       ),
     );
 
@@ -18764,7 +18764,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsWafv2IpSet(
         'd_wafv2_ip_set',
         name: .literal(leftover),
-        scope: .literal('CLOUDFRONT'),
+        scope: .cloudfront,
       ),
     );
 
@@ -18772,7 +18772,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsWafv2ManagedRuleGroup(
         'd_wafv2_managed_rule_group',
         name: .literal(leftover),
-        scope: .literal('CLOUDFRONT'),
+        scope: .cloudfront,
         vendorName: .literal(leftover),
       ),
     );
@@ -18781,7 +18781,7 @@ final class AwsLeftoverStack extends Stack {
       DataAwsWafv2RegexPatternSet(
         'd_wafv2_regex_pattern_set',
         name: .literal(leftover),
-        scope: .literal('CLOUDFRONT'),
+        scope: .cloudfront,
       ),
     );
 
@@ -18789,15 +18789,15 @@ final class AwsLeftoverStack extends Stack {
       DataAwsWafv2RuleGroup(
         'd_wafv2_rule_group',
         name: .literal(leftover),
-        scope: .literal('CLOUDFRONT'),
+        scope: .cloudfront,
       ),
     );
 
     add(
       DataAwsWafv2WebAcl(
         'd_wafv2_web_acl',
-        scope: .literal('CLOUDFRONT'),
-        name: .literal(leftover),
+        lookup: .name(.literal(leftover)),
+        scope: .cloudfront,
       ),
     );
 

@@ -9,6 +9,74 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_filter`.
 const Set<String> _cloudflareFilterSensitive = <String>{};
 
+/// Exactly one of `filter_id`, `filter` on `data.cloudflare_filter`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.filterId(...)`.
+sealed class DataFilterLookup {
+  const DataFilterLookup();
+
+  /// Sets `filter_id`.
+  const factory DataFilterLookup.filterId(TfArg<String> filterId) =
+      DataFilterLookupFilterId;
+
+  /// Sets `filter`.
+  const factory DataFilterLookup.filter(DataFilter filter) =
+      DataFilterLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataFilterLookup.filterId] choice: sets `filter_id`.
+final class DataFilterLookupFilterId extends DataFilterLookup {
+  const DataFilterLookupFilterId(this.filterId);
+
+  final TfArg<String> filterId;
+
+  @internal
+  @override
+  String get blockKey => 'filter_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter_id': filterId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'filter_id': filterId};
+}
+
+/// The [DataFilterLookup.filter] choice: sets `filter`.
+final class DataFilterLookupFilter extends DataFilterLookup {
+  const DataFilterLookupFilter(this.filter);
+
+  final DataFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_filter` (derived from provider schema).
 @immutable
@@ -49,19 +117,14 @@ final class DataFilter {
 final class DataCloudflareFilter extends Data {
   DataCloudflareFilter(
     super.localName, {
-    TfArg<String>? filterId,
+    required DataFilterLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'filter_id': ?filterId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_filter';

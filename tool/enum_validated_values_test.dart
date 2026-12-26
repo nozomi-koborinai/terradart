@@ -31,6 +31,9 @@ const _rawEncryption =
 
 const _untypedValidated = {
   'aws': {
+    'data.aws_ec2_spot_price.instance_type':
+        'the provider lists every EC2 instance type of its release, so an enum '
+        'would reject a type that AWS adds later',
     'aws_s3_bucket.object_lock_configuration.object_lock_enabled':
         _rawObjectLock,
     'aws_s3_bucket.object_lock_configuration.rule.default_retention.mode':

@@ -4,6 +4,7 @@
 provider_version: "6.75.0"
 required_blocks:
   - "connector_configuration"
+  - "connector_configuration.azure"
 single_blocks:
   - "connector_configuration"
   - "connector_configuration.azure"

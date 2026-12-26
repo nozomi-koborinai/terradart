@@ -10,6 +10,80 @@ import '../share/cloudflare_share_resource.dart';
 /// Sensitive field paths for `cloudflare_share_resource`.
 const Set<String> _cloudflareShareResourceSensitive = <String>{};
 
+/// Exactly one of `share_resource_id`, `filter` on `data.cloudflare_share_resource`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.shareResourceId(...)`.
+sealed class DataShareResourceLookup {
+  const DataShareResourceLookup();
+
+  /// Sets `share_resource_id`.
+  const factory DataShareResourceLookup.shareResourceId(
+    TfArg<String> shareResourceId,
+  ) = DataShareResourceLookupShareResourceId;
+
+  /// Sets `filter`.
+  const factory DataShareResourceLookup.filter(DataShareResourceFilter filter) =
+      DataShareResourceLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataShareResourceLookup.shareResourceId] choice: sets `share_resource_id`.
+final class DataShareResourceLookupShareResourceId
+    extends DataShareResourceLookup {
+  const DataShareResourceLookupShareResourceId(this.shareResourceId);
+
+  final TfArg<String> shareResourceId;
+
+  @internal
+  @override
+  String get blockKey => 'share_resource_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'share_resource_id': shareResourceId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'share_resource_id': shareResourceId,
+  };
+}
+
+/// The [DataShareResourceLookup.filter] choice: sets `filter`.
+final class DataShareResourceLookupFilter extends DataShareResourceLookup {
+  const DataShareResourceLookupFilter(this.filter);
+
+  final DataShareResourceFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_share_resource` (derived from provider schema).
 @immutable
@@ -101,8 +175,7 @@ final class DataCloudflareShareResource extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required RefTo<CloudflareShare> shareId,
-    TfArg<String>? shareResourceId,
-    DataShareResourceFilter? filter,
+    required DataShareResourceLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -111,8 +184,7 @@ final class DataCloudflareShareResource extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'share_id': shareId.encodeAs('id'),
-           'share_resource_id': ?shareResourceId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
+           ...lookup.argMap,
          },
        );
 

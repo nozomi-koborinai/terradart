@@ -8,9 +8,17 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/aws_servicequotas_service.dart'
     show DataAwsServicequotasService;
 export 'src/data/aws_servicequotas_service_quota.dart'
-    show DataAwsServicequotasServiceQuota;
+    show
+        DataAwsServicequotasServiceQuota,
+        DataServicequotasServiceQuotaLookup,
+        DataServicequotasServiceQuotaLookupQuotaCode,
+        DataServicequotasServiceQuotaLookupQuotaName;
 export 'src/data/aws_servicequotas_templates.dart'
-    show DataAwsServicequotasTemplates;
+    show
+        DataAwsServicequotasTemplates,
+        DataServicequotasTemplatesAwsRegion,
+        DataServicequotasTemplatesRegion,
+        DataServicequotasTemplatesRegionChoice;
 export 'src/servicequotas/aws_servicequotas_auto_management.dart'
     show
         AwsServicequotasAutoManagement,

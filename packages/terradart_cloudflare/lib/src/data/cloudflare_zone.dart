@@ -8,6 +8,74 @@ import '../zone/cloudflare_zone.dart';
 /// Sensitive field paths for `cloudflare_zone`.
 const Set<String> _cloudflareZoneSensitive = <String>{};
 
+/// Exactly one of `zone_id`, `filter` on `data.cloudflare_zone`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.zoneId(...)`.
+sealed class DataZoneLookup {
+  const DataZoneLookup();
+
+  /// Sets `zone_id`.
+  const factory DataZoneLookup.zoneId(TfArg<String> zoneId) =
+      DataZoneLookupZoneId;
+
+  /// Sets `filter`.
+  const factory DataZoneLookup.filter(DataZoneFilter filter) =
+      DataZoneLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZoneLookup.zoneId] choice: sets `zone_id`.
+final class DataZoneLookupZoneId extends DataZoneLookup {
+  const DataZoneLookupZoneId(this.zoneId);
+
+  final TfArg<String> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'zone_id': zoneId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId};
+}
+
+/// The [DataZoneLookup.filter] choice: sets `filter`.
+final class DataZoneLookupFilter extends DataZoneLookup {
+  const DataZoneLookupFilter(this.filter);
+
+  final DataZoneFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zone` (derived from provider schema).
 @immutable
@@ -32,7 +100,7 @@ final class DataZoneFilter {
 
   final DataZoneFilterStatus? status;
 
-  final TfArg<List<String>>? type;
+  final List<DataZoneFilterType>? type;
 
   final DataZoneAccount? account;
 
@@ -120,6 +188,28 @@ extension type const DataZoneFilterStatus._(TfArg<String> _)
   ];
 }
 
+/// `type` — derived from the provider schema description.
+extension type const DataZoneFilterType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataZoneFilterType.variable(String name) : this._(TfArg.variable(name));
+  DataZoneFilterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZoneFilterType.arg(TfArg<String> arg) : this._(arg);
+  DataZoneFilterType.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
+
+  static const full = DataZoneFilterType._(TfArgLiteral('full'));
+  static const partial = DataZoneFilterType._(TfArgLiteral('partial'));
+  static const secondary = DataZoneFilterType._(TfArgLiteral('secondary'));
+  static const internal = DataZoneFilterType._(TfArgLiteral('internal'));
+
+  static const List<DataZoneFilterType> values = [
+    full,
+    partial,
+    secondary,
+    internal,
+  ];
+}
+
 /// Typed helper for the `filter.account` block of
 /// `cloudflare_zone` (derived from provider schema).
 @immutable
@@ -165,18 +255,11 @@ final class DataZoneAccount {
 final class DataCloudflareZone extends Data {
   DataCloudflareZone(
     super.localName, {
-    TfArg<String>? zoneId,
-    DataZoneFilter? filter,
+    required DataZoneLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(
-         terraformType: tfType,
-         argMap: {
-           'zone_id': ?zoneId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
-       );
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'cloudflare_zone';
 

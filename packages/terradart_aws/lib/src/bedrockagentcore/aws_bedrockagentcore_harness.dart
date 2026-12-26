@@ -34,15 +34,14 @@ const Set<String> _awsBedrockagentcoreHarnessSensitive = <String>{
 @immutable
 final class BedrockagentcoreHarnessAuthorizerConfiguration {
   const BedrockagentcoreHarnessAuthorizerConfiguration({
-    this.customJwtAuthorizer,
+    required this.customJwtAuthorizer,
   });
 
-  final BedrockagentcoreHarnessCustomJwtAuthorizer? customJwtAuthorizer;
+  final BedrockagentcoreHarnessCustomJwtAuthorizer customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
+    'custom_jwt_authorizer': [customJwtAuthorizer.encode()],
   };
 }
 
@@ -423,15 +422,16 @@ final class BedrockagentcoreHarnessPrivateEndpointOverrides {
 /// `aws_bedrockagentcore_harness` (derived from provider schema).
 @immutable
 final class BedrockagentcoreHarnessEnvironment {
-  const BedrockagentcoreHarnessEnvironment({this.agentcoreRuntimeEnvironment});
+  const BedrockagentcoreHarnessEnvironment({
+    required this.agentcoreRuntimeEnvironment,
+  });
 
-  final BedrockagentcoreHarnessAgentcoreRuntimeEnvironment?
+  final BedrockagentcoreHarnessAgentcoreRuntimeEnvironment
   agentcoreRuntimeEnvironment;
 
   @internal
   Map<String, Object?> encode() => {
-    if (agentcoreRuntimeEnvironment != null)
-      'agentcore_runtime_environment': [agentcoreRuntimeEnvironment!.encode()],
+    'agentcore_runtime_environment': [agentcoreRuntimeEnvironment.encode()],
   };
 }
 
@@ -669,15 +669,14 @@ final class BedrockagentcoreHarnessNetworkModeConfig {
 @immutable
 final class BedrockagentcoreHarnessEnvironmentArtifact {
   const BedrockagentcoreHarnessEnvironmentArtifact({
-    this.containerConfiguration,
+    required this.containerConfiguration,
   });
 
-  final BedrockagentcoreHarnessContainerConfiguration? containerConfiguration;
+  final BedrockagentcoreHarnessContainerConfiguration containerConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (containerConfiguration != null)
-      'container_configuration': [containerConfiguration!.encode()],
+    'container_configuration': [containerConfiguration.encode()],
   };
 }
 

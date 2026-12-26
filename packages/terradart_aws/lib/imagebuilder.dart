@@ -8,13 +8,17 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/aws_imagebuilder_component.dart'
     show DataAwsImagebuilderComponent;
 export 'src/data/aws_imagebuilder_components.dart'
-    show DataAwsImagebuilderComponents, DataImagebuilderComponentsFilter;
+    show
+        DataAwsImagebuilderComponents,
+        DataImagebuilderComponentsFilter,
+        DataImagebuilderComponentsOwner;
 export 'src/data/aws_imagebuilder_container_recipe.dart'
     show DataAwsImagebuilderContainerRecipe;
 export 'src/data/aws_imagebuilder_container_recipes.dart'
     show
         DataAwsImagebuilderContainerRecipes,
-        DataImagebuilderContainerRecipesFilter;
+        DataImagebuilderContainerRecipesFilter,
+        DataImagebuilderContainerRecipesOwner;
 export 'src/data/aws_imagebuilder_distribution_configuration.dart'
     show DataAwsImagebuilderDistributionConfiguration;
 export 'src/data/aws_imagebuilder_distribution_configurations.dart'
@@ -31,7 +35,10 @@ export 'src/data/aws_imagebuilder_image_pipelines.dart'
 export 'src/data/aws_imagebuilder_image_recipe.dart'
     show DataAwsImagebuilderImageRecipe;
 export 'src/data/aws_imagebuilder_image_recipes.dart'
-    show DataAwsImagebuilderImageRecipes, DataImagebuilderImageRecipesFilter;
+    show
+        DataAwsImagebuilderImageRecipes,
+        DataImagebuilderImageRecipesFilter,
+        DataImagebuilderImageRecipesOwner;
 export 'src/data/aws_imagebuilder_infrastructure_configuration.dart'
     show DataAwsImagebuilderInfrastructureConfiguration;
 export 'src/data/aws_imagebuilder_infrastructure_configurations.dart'

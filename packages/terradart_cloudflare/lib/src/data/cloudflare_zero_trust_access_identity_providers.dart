@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -8,6 +9,82 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_zero_trust_access_identity_providers`.
 const Set<String> _cloudflareZeroTrustAccessIdentityProvidersSensitive =
     <String>{'result.config.client_secret', 'result.scim_config.secret'};
+
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_zero_trust_access_identity_providers`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataZeroTrustAccessIdentityProvidersScope {
+  const DataZeroTrustAccessIdentityProvidersScope();
+
+  /// Sets `account_id`.
+  const factory DataZeroTrustAccessIdentityProvidersScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataZeroTrustAccessIdentityProvidersScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataZeroTrustAccessIdentityProvidersScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = DataZeroTrustAccessIdentityProvidersScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessIdentityProvidersScope.accountId] choice: sets `account_id`.
+final class DataZeroTrustAccessIdentityProvidersScopeAccountId
+    extends DataZeroTrustAccessIdentityProvidersScope {
+  const DataZeroTrustAccessIdentityProvidersScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataZeroTrustAccessIdentityProvidersScope.zoneId] choice: sets `zone_id`.
+final class DataZeroTrustAccessIdentityProvidersScopeZoneId
+    extends DataZeroTrustAccessIdentityProvidersScope {
+  const DataZeroTrustAccessIdentityProvidersScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
 
 /// Factory wrapper for `cloudflare_zero_trust_access_identity_providers`.
 ///
@@ -21,20 +98,18 @@ const Set<String> _cloudflareZeroTrustAccessIdentityProvidersSensitive =
 final class DataCloudflareZeroTrustAccessIdentityProviders extends Data {
   DataCloudflareZeroTrustAccessIdentityProviders(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required DataZeroTrustAccessIdentityProvidersScope scope,
     TfArg<num>? maxItems,
     TfArg<String>? scimEnabled,
-    RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'max_items': ?maxItems,
            'scim_enabled': ?scimEnabled,
-           'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
 

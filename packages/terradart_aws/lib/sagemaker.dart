@@ -8,7 +8,9 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/aws_sagemaker_hub_content.dart'
     show DataAwsSagemakerHubContent, DataSagemakerHubContentType;
 export 'src/data/aws_sagemaker_prebuilt_ecr_image.dart'
-    show DataAwsSagemakerPrebuiltEcrImage;
+    show
+        DataAwsSagemakerPrebuiltEcrImage,
+        DataSagemakerPrebuiltEcrImageRepositoryName;
 export 'src/sagemaker/aws_sagemaker_algorithm.dart'
     show
         AwsSagemakerAlgorithm,

@@ -7,11 +7,26 @@ import '../ssm/aws_ssm_document.dart';
 /// Sensitive field paths for `aws_ssm_document`.
 const Set<String> _awsSsmDocumentSensitive = <String>{};
 
+/// Data Ssm Document enum for `document_format`.
+extension type const DataSsmDocumentFormat._(TfArg<String> _)
+    implements TfArg<String> {
+  DataSsmDocumentFormat.variable(String name) : this._(TfArg.variable(name));
+  DataSsmDocumentFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataSsmDocumentFormat.arg(TfArg<String> arg) : this._(arg);
+
+  static const yaml = DataSsmDocumentFormat._(TfArgLiteral('YAML'));
+  static const json = DataSsmDocumentFormat._(TfArgLiteral('JSON'));
+  static const text = DataSsmDocumentFormat._(TfArgLiteral('TEXT'));
+
+  static const List<DataSsmDocumentFormat> values = [yaml, json, text];
+}
+
 /// Factory wrapper for `aws_ssm_document`.
 final class DataAwsSsmDocument extends Data {
   DataAwsSsmDocument(
     super.localName, {
-    TfArg<String>? documentFormat,
+    DataSsmDocumentFormat? documentFormat,
     TfArg<String>? documentVersion,
     required TfArg<String> name,
     TfArg<String>? region,

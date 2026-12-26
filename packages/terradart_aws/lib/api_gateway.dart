@@ -106,8 +106,13 @@ export 'src/data/aws_api_gateway_authorizers.dart'
     show DataAwsApiGatewayAuthorizers;
 export 'src/data/aws_api_gateway_domain_name.dart'
     show DataAwsApiGatewayDomainName;
-export 'src/data/aws_api_gateway_export.dart' show DataAwsApiGatewayExport;
+export 'src/data/aws_api_gateway_export.dart'
+    show
+        DataApiGatewayExportAccepts,
+        DataApiGatewayExportType,
+        DataAwsApiGatewayExport;
 export 'src/data/aws_api_gateway_resource.dart' show DataAwsApiGatewayResource;
 export 'src/data/aws_api_gateway_rest_api.dart' show DataAwsApiGatewayRestApi;
-export 'src/data/aws_api_gateway_sdk.dart' show DataAwsApiGatewaySdk;
+export 'src/data/aws_api_gateway_sdk.dart'
+    show DataApiGatewaySdkType, DataAwsApiGatewaySdk;
 export 'src/data/aws_api_gateway_vpc_link.dart' show DataAwsApiGatewayVpcLink;

@@ -9,6 +9,81 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_custom_hostname`.
 const Set<String> _cloudflareCustomHostnameSensitive = <String>{};
 
+/// Exactly one of `custom_hostname_id`, `filter` on `data.cloudflare_custom_hostname`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.customHostnameId(...)`.
+sealed class DataCustomHostnameLookup {
+  const DataCustomHostnameLookup();
+
+  /// Sets `custom_hostname_id`.
+  const factory DataCustomHostnameLookup.customHostnameId(
+    TfArg<String> customHostnameId,
+  ) = DataCustomHostnameLookupCustomHostnameId;
+
+  /// Sets `filter`.
+  const factory DataCustomHostnameLookup.filter(
+    DataCustomHostnameFilter filter,
+  ) = DataCustomHostnameLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCustomHostnameLookup.customHostnameId] choice: sets `custom_hostname_id`.
+final class DataCustomHostnameLookupCustomHostnameId
+    extends DataCustomHostnameLookup {
+  const DataCustomHostnameLookupCustomHostnameId(this.customHostnameId);
+
+  final TfArg<String> customHostnameId;
+
+  @internal
+  @override
+  String get blockKey => 'custom_hostname_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'custom_hostname_id': customHostnameId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'custom_hostname_id': customHostnameId,
+  };
+}
+
+/// The [DataCustomHostnameLookup.filter] choice: sets `filter`.
+final class DataCustomHostnameLookupFilter extends DataCustomHostnameLookup {
+  const DataCustomHostnameLookupFilter(this.filter);
+
+  final DataCustomHostnameFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_custom_hostname` (derived from provider schema).
 @immutable
@@ -322,19 +397,14 @@ final class DataCustomHostnameFilterHostname {
 final class DataCloudflareCustomHostname extends Data {
   DataCloudflareCustomHostname(
     super.localName, {
-    TfArg<String>? customHostnameId,
+    required DataCustomHostnameLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataCustomHostnameFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'custom_hostname_id': ?customHostnameId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_custom_hostname';

@@ -69,6 +69,41 @@ const _genericSuffixes = {
   'values',
 };
 
+const _identifierSuffixes = {
+  'alias',
+  'arn',
+  'code',
+  'domain',
+  'endpoint',
+  'id',
+  'identifier',
+  'name',
+  'url',
+};
+
+const _filters = {'filter', 'find_one_by'};
+
+/// The concept of a group of root inputs. A data source finds one object, so
+/// a group of its identifiers, or of one and a filter, is its `lookup`.
+String? deriveRootSealedConcept(
+  WrapperOverrideKind kind,
+  List<String> members,
+) {
+  if (members.length == 2 &&
+      members.contains('account_id') &&
+      members.contains('zone_id')) {
+    return 'scope';
+  }
+  if (kind == WrapperOverrideKind.dataSource &&
+      (members.any(_filters.contains) ||
+          members.every(
+            (m) => _identifierSuffixes.contains(m.split('_').last),
+          ))) {
+    return 'lookup';
+  }
+  return deriveSealedConcept(members);
+}
+
 String? deriveSealedConcept(List<String> members) {
   final split = [for (final m in members) m.split('_')];
   final prefix = _commonRun(split);
@@ -330,6 +365,7 @@ sealJoint(
   required Set<String> taken,
   required String? Function(String concept) slotClash,
   required String? Function(String concept) namedType,
+  String? Function(List<String> members) derive = deriveSealedConcept,
 }) {
   String typeOf(String concept) =>
       namedType(concept) ??
@@ -385,7 +421,7 @@ sealJoint(
   final naming = [jointName.concept, ...joint.shared];
   final outer = name(
     joint.members,
-    derived: deriveSealedConcept(joint.members),
+    derived: derive(joint.members),
     clashes: (c) =>
         slotClash(c) ??
         sealedNameClash(owner, c, naming, taken, named: namedType(c)),
@@ -406,7 +442,7 @@ sealJoint(
     }
     final choice = name(
       part,
-      derived: deriveSealedConcept(part),
+      derived: derive(part),
       clashes: (c) => fields.contains(snakeToDartIdent(c))
           ? 'the field ${snakeToDartIdent(c)} is taken'
           : sealedNameClash(owner, c, part, used, named: namedType(c)),
@@ -449,10 +485,10 @@ sealJoint(
 List<({List<String> members, String concept, List<String> variants})>
 preferredSealedTypes(
   GroupPlacement placement,
-  String? Function(List<String> members) human,
-) {
-  String? conceptOf(List<String> members) =>
-      human(members) ?? deriveSealedConcept(members);
+  String? Function(List<String> members) human, {
+  String? Function(List<String> members) derive = deriveSealedConcept,
+}) {
+  String? conceptOf(List<String> members) => human(members) ?? derive(members);
   return switch (placement) {
     SinglePlacement(:final group) => [
       if (conceptOf(group.members) case final concept?)

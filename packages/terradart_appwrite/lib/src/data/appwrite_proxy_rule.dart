@@ -9,20 +9,20 @@ import '../proxy/appwrite_proxy_rule.dart';
 /// Sensitive field paths for `appwrite_proxy_rule`.
 const Set<String> _appwriteProxyRuleSensitive = <String>{};
 
-/// Exactly one of `domain`, `id` on `data.appwrite_proxy_rule`: the provider rejects
+/// Exactly one of `id`, `domain` on `data.appwrite_proxy_rule`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.domain(...)`.
+/// Pick one with a dot shorthand: `.id(...)`.
 sealed class DataProxyRuleIdentifier {
   const DataProxyRuleIdentifier();
-
-  /// Sets `domain`.
-  const factory DataProxyRuleIdentifier.domain(TfArg<String> domain) =
-      DataProxyRuleIdentifierDomain;
 
   /// Sets `id`.
   const factory DataProxyRuleIdentifier.id(TfArg<String> id) =
       DataProxyRuleIdentifierId;
+
+  /// Sets `domain`.
+  const factory DataProxyRuleIdentifier.domain(TfArg<String> domain) =
+      DataProxyRuleIdentifierDomain;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -35,25 +35,6 @@ sealed class DataProxyRuleIdentifier {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
-}
-
-/// The [DataProxyRuleIdentifier.domain] choice: sets `domain`.
-final class DataProxyRuleIdentifierDomain extends DataProxyRuleIdentifier {
-  const DataProxyRuleIdentifierDomain(this.domain);
-
-  final TfArg<String> domain;
-
-  @internal
-  @override
-  String get blockKey => 'domain';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
 }
 
 /// The [DataProxyRuleIdentifier.id] choice: sets `id`.
@@ -73,6 +54,25 @@ final class DataProxyRuleIdentifierId extends DataProxyRuleIdentifier {
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataProxyRuleIdentifier.domain] choice: sets `domain`.
+final class DataProxyRuleIdentifierDomain extends DataProxyRuleIdentifier {
+  const DataProxyRuleIdentifierDomain(this.domain);
+
+  final TfArg<String> domain;
+
+  @internal
+  @override
+  String get blockKey => 'domain';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
 }
 
 /// Factory wrapper for `appwrite_proxy_rule`.

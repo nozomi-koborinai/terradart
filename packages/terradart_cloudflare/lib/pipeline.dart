@@ -11,6 +11,9 @@ export 'src/data/cloudflare_pipeline_sink.dart'
         DataCloudflarePipelineSink,
         DataPipelineSinkDirection,
         DataPipelineSinkFilter,
+        DataPipelineSinkLookup,
+        DataPipelineSinkLookupFilter,
+        DataPipelineSinkLookupSinkId,
         DataPipelineSinkOrderBy;
 export 'src/data/cloudflare_pipeline_sinks.dart'
     show
@@ -22,6 +25,9 @@ export 'src/data/cloudflare_pipeline_stream.dart'
         DataCloudflarePipelineStream,
         DataPipelineStreamDirection,
         DataPipelineStreamFilter,
+        DataPipelineStreamLookup,
+        DataPipelineStreamLookupFilter,
+        DataPipelineStreamLookupStreamId,
         DataPipelineStreamOrderBy;
 export 'src/data/cloudflare_pipeline_streams.dart'
     show

@@ -9,6 +9,78 @@ import '../zero_trust/cloudflare_zero_trust_device_custom_profile.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_device_custom_profile`.
 const Set<String> _cloudflareZeroTrustDeviceCustomProfileSensitive = <String>{};
 
+/// Exactly one of `policy_id`, `filter` on `data.cloudflare_zero_trust_device_custom_profile`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.policyId(...)`.
+sealed class DataZeroTrustDeviceCustomProfileLookup {
+  const DataZeroTrustDeviceCustomProfileLookup();
+
+  /// Sets `policy_id`.
+  const factory DataZeroTrustDeviceCustomProfileLookup.policyId(
+    TfArg<String> policyId,
+  ) = DataZeroTrustDeviceCustomProfileLookupPolicyId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustDeviceCustomProfileLookup.filter(
+    DataZeroTrustDeviceCustomProfileFilter filter,
+  ) = DataZeroTrustDeviceCustomProfileLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustDeviceCustomProfileLookup.policyId] choice: sets `policy_id`.
+final class DataZeroTrustDeviceCustomProfileLookupPolicyId
+    extends DataZeroTrustDeviceCustomProfileLookup {
+  const DataZeroTrustDeviceCustomProfileLookupPolicyId(this.policyId);
+
+  final TfArg<String> policyId;
+
+  @internal
+  @override
+  String get blockKey => 'policy_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'policy_id': policyId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'policy_id': policyId};
+}
+
+/// The [DataZeroTrustDeviceCustomProfileLookup.filter] choice: sets `filter`.
+final class DataZeroTrustDeviceCustomProfileLookupFilter
+    extends DataZeroTrustDeviceCustomProfileLookup {
+  const DataZeroTrustDeviceCustomProfileLookupFilter(this.filter);
+
+  final DataZeroTrustDeviceCustomProfileFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_device_custom_profile` (derived from provider schema).
 @immutable
@@ -54,18 +126,13 @@ final class DataCloudflareZeroTrustDeviceCustomProfile extends Data {
   DataCloudflareZeroTrustDeviceCustomProfile(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? policyId,
-    DataZeroTrustDeviceCustomProfileFilter? filter,
+    required DataZeroTrustDeviceCustomProfileLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'policy_id': ?policyId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_device_custom_profile';

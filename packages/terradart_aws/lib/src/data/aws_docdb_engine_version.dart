@@ -1,9 +1,86 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `aws_docdb_engine_version`.
 const Set<String> _awsDocdbEngineVersionSensitive = <String>{};
+
+/// At most one of `preferred_versions`, `version` on `data.aws_docdb_engine_version`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.preferredVersions(...)`.
+sealed class DataDocdbEngineVersionSelection {
+  const DataDocdbEngineVersionSelection();
+
+  /// Sets `preferred_versions`.
+  const factory DataDocdbEngineVersionSelection.preferredVersions(
+    TfArg<List<String>> preferredVersions,
+  ) = DataDocdbEngineVersionSelectionPreferredVersions;
+
+  /// Sets `version`.
+  const factory DataDocdbEngineVersionSelection.version(TfArg<String> version) =
+      DataDocdbEngineVersionSelectionVersion;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataDocdbEngineVersionSelection.preferredVersions] choice: sets `preferred_versions`.
+final class DataDocdbEngineVersionSelectionPreferredVersions
+    extends DataDocdbEngineVersionSelection {
+  const DataDocdbEngineVersionSelectionPreferredVersions(
+    this.preferredVersions,
+  );
+
+  final TfArg<List<String>> preferredVersions;
+
+  @internal
+  @override
+  String get blockKey => 'preferred_versions';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'preferred_versions': preferredVersions.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'preferred_versions': preferredVersions,
+  };
+}
+
+/// The [DataDocdbEngineVersionSelection.version] choice: sets `version`.
+final class DataDocdbEngineVersionSelectionVersion
+    extends DataDocdbEngineVersionSelection {
+  const DataDocdbEngineVersionSelectionVersion(this.version);
+
+  final TfArg<String> version;
+
+  @internal
+  @override
+  String get blockKey => 'version';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'version': version.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'version': version};
+}
 
 /// Factory wrapper for `aws_docdb_engine_version`.
 final class DataAwsDocdbEngineVersion extends Data {
@@ -11,9 +88,8 @@ final class DataAwsDocdbEngineVersion extends Data {
     super.localName, {
     TfArg<String>? engine,
     TfArg<String>? parameterGroupFamily,
-    TfArg<List<String>>? preferredVersions,
+    DataDocdbEngineVersionSelection? selection,
     TfArg<String>? region,
-    TfArg<String>? version,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -22,9 +98,8 @@ final class DataAwsDocdbEngineVersion extends Data {
          argMap: {
            'engine': ?engine,
            'parameter_group_family': ?parameterGroupFamily,
-           'preferred_versions': ?preferredVersions,
+           ...?selection?.argMap,
            'region': ?region,
-           'version': ?version,
          },
        );
 

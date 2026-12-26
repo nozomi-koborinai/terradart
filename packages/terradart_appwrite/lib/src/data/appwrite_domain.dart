@@ -8,20 +8,20 @@ import '../domain/appwrite_domain.dart';
 /// Sensitive field paths for `appwrite_domain`.
 const Set<String> _appwriteDomainSensitive = <String>{};
 
-/// Exactly one of `domain`, `id` on `data.appwrite_domain`: the provider rejects
+/// Exactly one of `id`, `domain` on `data.appwrite_domain`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.domain(...)`.
+/// Pick one with a dot shorthand: `.id(...)`.
 sealed class DataDomainIdentifier {
   const DataDomainIdentifier();
-
-  /// Sets `domain`.
-  const factory DataDomainIdentifier.domain(TfArg<String> domain) =
-      DataDomainIdentifierDomain;
 
   /// Sets `id`.
   const factory DataDomainIdentifier.id(TfArg<String> id) =
       DataDomainIdentifierId;
+
+  /// Sets `domain`.
+  const factory DataDomainIdentifier.domain(TfArg<String> domain) =
+      DataDomainIdentifierDomain;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -34,25 +34,6 @@ sealed class DataDomainIdentifier {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
-}
-
-/// The [DataDomainIdentifier.domain] choice: sets `domain`.
-final class DataDomainIdentifierDomain extends DataDomainIdentifier {
-  const DataDomainIdentifierDomain(this.domain);
-
-  final TfArg<String> domain;
-
-  @internal
-  @override
-  String get blockKey => 'domain';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
 }
 
 /// The [DataDomainIdentifier.id] choice: sets `id`.
@@ -72,6 +53,25 @@ final class DataDomainIdentifierId extends DataDomainIdentifier {
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataDomainIdentifier.domain] choice: sets `domain`.
+final class DataDomainIdentifierDomain extends DataDomainIdentifier {
+  const DataDomainIdentifierDomain(this.domain);
+
+  final TfArg<String> domain;
+
+  @internal
+  @override
+  String get blockKey => 'domain';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
 }
 
 /// Factory wrapper for `appwrite_domain`.

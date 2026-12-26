@@ -10,6 +10,75 @@ import '../pipeline/cloudflare_pipeline_stream.dart';
 /// Sensitive field paths for `cloudflare_pipeline_stream`.
 const Set<String> _cloudflarePipelineStreamSensitive = <String>{};
 
+/// Exactly one of `stream_id`, `filter` on `data.cloudflare_pipeline_stream`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.streamId(...)`.
+sealed class DataPipelineStreamLookup {
+  const DataPipelineStreamLookup();
+
+  /// Sets `stream_id`.
+  const factory DataPipelineStreamLookup.streamId(TfArg<String> streamId) =
+      DataPipelineStreamLookupStreamId;
+
+  /// Sets `filter`.
+  const factory DataPipelineStreamLookup.filter(
+    DataPipelineStreamFilter filter,
+  ) = DataPipelineStreamLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataPipelineStreamLookup.streamId] choice: sets `stream_id`.
+final class DataPipelineStreamLookupStreamId extends DataPipelineStreamLookup {
+  const DataPipelineStreamLookupStreamId(this.streamId);
+
+  final TfArg<String> streamId;
+
+  @internal
+  @override
+  String get blockKey => 'stream_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'stream_id': streamId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'stream_id': streamId};
+}
+
+/// The [DataPipelineStreamLookup.filter] choice: sets `filter`.
+final class DataPipelineStreamLookupFilter extends DataPipelineStreamLookup {
+  const DataPipelineStreamLookupFilter(this.filter);
+
+  final DataPipelineStreamFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_pipeline_stream` (derived from provider schema).
 @immutable
@@ -79,18 +148,13 @@ final class DataCloudflarePipelineStream extends Data {
   DataCloudflarePipelineStream(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? streamId,
-    DataPipelineStreamFilter? filter,
+    required DataPipelineStreamLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'stream_id': ?streamId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_pipeline_stream';

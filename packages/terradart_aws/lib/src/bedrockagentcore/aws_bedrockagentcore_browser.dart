@@ -43,13 +43,15 @@ final class BedrockagentcoreBrowserCertificate {
 /// `aws_bedrockagentcore_browser` (derived from provider schema).
 @immutable
 final class BedrockagentcoreBrowserCertificateLocation {
-  const BedrockagentcoreBrowserCertificateLocation({this.secretsManager});
+  const BedrockagentcoreBrowserCertificateLocation({
+    required this.secretsManager,
+  });
 
-  final BedrockagentcoreBrowserSecretsManager? secretsManager;
+  final BedrockagentcoreBrowserSecretsManager secretsManager;
 
   @internal
   Map<String, Object?> encode() => {
-    if (secretsManager != null) 'secrets_manager': [secretsManager!.encode()],
+    'secrets_manager': [secretsManager.encode()],
   };
 }
 
@@ -111,13 +113,13 @@ extension type const BedrockagentcoreBrowserType._(TfArg<String> _)
 /// `aws_bedrockagentcore_browser` (derived from provider schema).
 @immutable
 final class BedrockagentcoreBrowserEnterprisePolicyLocation {
-  const BedrockagentcoreBrowserEnterprisePolicyLocation({this.s3});
+  const BedrockagentcoreBrowserEnterprisePolicyLocation({required this.s3});
 
-  final BedrockagentcoreBrowserS3? s3;
+  final BedrockagentcoreBrowserS3 s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [s3!.encode()],
+    's3': [s3.encode()],
   };
 }
 

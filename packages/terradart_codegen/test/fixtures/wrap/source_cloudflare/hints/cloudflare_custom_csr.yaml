@@ -7,3 +7,5 @@ properties:
     enum_values:
       - "rsa2048"
       - "p256v1"
+exactly_one_of_groups:
+  - ["account_id", "zone_id"]

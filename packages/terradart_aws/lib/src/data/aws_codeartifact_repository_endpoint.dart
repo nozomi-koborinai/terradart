@@ -8,13 +8,60 @@ import '../codeartifact/aws_codeartifact_repository.dart'
 /// Sensitive field paths for `aws_codeartifact_repository_endpoint`.
 const Set<String> _awsCodeartifactRepositoryEndpointSensitive = <String>{};
 
+/// Data Codeartifact Repository Endpoint enum for `format`.
+extension type const DataCodeartifactRepositoryEndpointFormat._(TfArg<String> _)
+    implements TfArg<String> {
+  DataCodeartifactRepositoryEndpointFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  DataCodeartifactRepositoryEndpointFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataCodeartifactRepositoryEndpointFormat.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const npm = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('npm'),
+  );
+  static const pypi = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('pypi'),
+  );
+  static const maven = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('maven'),
+  );
+  static const nuget = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('nuget'),
+  );
+  static const generic = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('generic'),
+  );
+  static const ruby = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('ruby'),
+  );
+  static const swift = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('swift'),
+  );
+  static const cargo = DataCodeartifactRepositoryEndpointFormat._(
+    TfArgLiteral('cargo'),
+  );
+
+  static const List<DataCodeartifactRepositoryEndpointFormat> values = [
+    npm,
+    pypi,
+    maven,
+    nuget,
+    generic,
+    ruby,
+    swift,
+    cargo,
+  ];
+}
+
 /// Factory wrapper for `aws_codeartifact_repository_endpoint`.
 final class DataAwsCodeartifactRepositoryEndpoint extends Data {
   DataAwsCodeartifactRepositoryEndpoint(
     super.localName, {
     required TfArg<String> domain,
     TfArg<String>? domainOwner,
-    required TfArg<String> format,
+    required DataCodeartifactRepositoryEndpointFormat format,
     TfArg<String>? region,
     required RefTo<AwsCodeartifactRepository> repository,
     super.dependsOn,

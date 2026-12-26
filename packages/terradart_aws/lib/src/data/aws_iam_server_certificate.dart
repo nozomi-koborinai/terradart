@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_server_certificate.dart';
@@ -7,13 +8,82 @@ import '../iam/aws_iam_server_certificate.dart';
 /// Sensitive field paths for `aws_iam_server_certificate`.
 const Set<String> _awsIamServerCertificateSensitive = <String>{};
 
+/// At most one of `name`, `name_prefix` on `data.aws_iam_server_certificate`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataIamServerCertificateName {
+  const DataIamServerCertificateName();
+
+  /// Sets `name`.
+  const factory DataIamServerCertificateName.name(TfArg<String> name) =
+      DataIamServerCertificateNameChoice;
+
+  /// Sets `name_prefix`.
+  const factory DataIamServerCertificateName.namePrefix(
+    TfArg<String> namePrefix,
+  ) = DataIamServerCertificateNamePrefix;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataIamServerCertificateName.name] choice: sets `name`.
+final class DataIamServerCertificateNameChoice
+    extends DataIamServerCertificateName {
+  const DataIamServerCertificateNameChoice(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataIamServerCertificateName.namePrefix] choice: sets `name_prefix`.
+final class DataIamServerCertificateNamePrefix
+    extends DataIamServerCertificateName {
+  const DataIamServerCertificateNamePrefix(this.namePrefix);
+
+  final TfArg<String> namePrefix;
+
+  @internal
+  @override
+  String get blockKey => 'name_prefix';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name_prefix': namePrefix.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name_prefix': namePrefix};
+}
+
 /// Factory wrapper for `aws_iam_server_certificate`.
 final class DataAwsIamServerCertificate extends Data {
   DataAwsIamServerCertificate(
     super.localName, {
     TfArg<bool>? latest,
-    TfArg<String>? name,
-    TfArg<String>? namePrefix,
+    DataIamServerCertificateName? name,
     TfArg<String>? pathPrefix,
     super.dependsOn,
     super.provider,
@@ -22,8 +92,7 @@ final class DataAwsIamServerCertificate extends Data {
          terraformType: tfType,
          argMap: {
            'latest': ?latest,
-           'name': ?name,
-           'name_prefix': ?namePrefix,
+           ...?name?.argMap,
            'path_prefix': ?pathPrefix,
          },
        );

@@ -8,6 +8,74 @@ import '../account/cloudflare_api_token.dart';
 /// Sensitive field paths for `cloudflare_api_token`.
 const Set<String> _cloudflareApiTokenSensitive = <String>{};
 
+/// Exactly one of `token_id`, `filter` on `data.cloudflare_api_token`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.tokenId(...)`.
+sealed class DataApiTokenLookup {
+  const DataApiTokenLookup();
+
+  /// Sets `token_id`.
+  const factory DataApiTokenLookup.tokenId(TfArg<String> tokenId) =
+      DataApiTokenLookupTokenId;
+
+  /// Sets `filter`.
+  const factory DataApiTokenLookup.filter(DataApiTokenFilter filter) =
+      DataApiTokenLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataApiTokenLookup.tokenId] choice: sets `token_id`.
+final class DataApiTokenLookupTokenId extends DataApiTokenLookup {
+  const DataApiTokenLookupTokenId(this.tokenId);
+
+  final TfArg<String> tokenId;
+
+  @internal
+  @override
+  String get blockKey => 'token_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'token_id': tokenId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'token_id': tokenId};
+}
+
+/// The [DataApiTokenLookup.filter] choice: sets `filter`.
+final class DataApiTokenLookupFilter extends DataApiTokenLookup {
+  const DataApiTokenLookupFilter(this.filter);
+
+  final DataApiTokenFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_api_token` (derived from provider schema).
 @immutable
@@ -47,18 +115,11 @@ extension type const DataApiTokenDirection._(TfArg<String> _)
 final class DataCloudflareApiToken extends Data {
   DataCloudflareApiToken(
     super.localName, {
-    TfArg<String>? tokenId,
-    DataApiTokenFilter? filter,
+    required DataApiTokenLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(
-         terraformType: tfType,
-         argMap: {
-           'token_id': ?tokenId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
-       );
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'cloudflare_api_token';
 

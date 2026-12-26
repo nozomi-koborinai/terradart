@@ -55,6 +55,18 @@ Set<String> _hintedInputs(String schemaDir, String type) {
   };
 }
 
+Set<String> _pinnedStrings(String overridesRoot, String type) {
+  final file = File(p.join(overridesRoot, 'data_$type.yaml'));
+  if (!file.existsSync()) return const {};
+  final doc = loadYaml(file.readAsStringSync());
+  final types = doc is YamlMap ? doc['dartTypeOverrides'] : null;
+  return {
+    if (types is YamlMap)
+      for (final MapEntry(:key, :value) in types.entries)
+        if (value == 'String') '$key',
+  };
+}
+
 void main() {
   test(
     'a data-source value set the constructor takes as a string is named',
@@ -121,12 +133,15 @@ DataCloudflareAccessRules(super.localName, {
             p.join(lane.outputPackage, 'lib', 'src', 'data', '$type.dart'),
           );
           if (!file.existsSync()) continue;
+          final pinned = _pinnedStrings(lane.overridesRoot, type);
           for (final input in rawValueSetInputs(
             (value as Map<String, dynamic>)['block'] as Map<String, dynamic>,
             file.readAsStringSync(),
             hinted: _hintedInputs(lane.schemaDir, type),
           )) {
-            gaps.add('${lane.name}: $type.$input');
+            if (!pinned.contains(input)) {
+              gaps.add('${lane.name}: $type.$input');
+            }
           }
         }
       }
@@ -135,7 +150,8 @@ DataCloudflareAccessRules(super.localName, {
         isEmpty,
         reason:
             'a data-source input with a fixed value set takes an enum: set '
-            'deriveEnums: true on its override and re-run wrap',
+            'deriveEnums: true on its override and re-run wrap, or pin it to '
+            'String in dartTypeOverrides with the reason',
       );
     },
   );

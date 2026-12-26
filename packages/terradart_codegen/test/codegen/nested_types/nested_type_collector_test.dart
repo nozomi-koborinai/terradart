@@ -2,6 +2,7 @@ import 'package:terradart_codegen/src/codegen/exactly_one_placement.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_collector.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_emitter.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_names.dart';
+import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override.dart';
 import 'package:test/test.dart';
 
 import '../../support/test_helpers.dart';
@@ -522,6 +523,7 @@ void main() {
         blockGroups(const [], const [
           ['configurations', 'configurations_json'],
         ]),
+        kind: WrapperOverrideKind.resource,
       ),
     );
     final core = _blockAt(specs, const [

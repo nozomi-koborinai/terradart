@@ -10,11 +10,39 @@ import '../servicecatalog/aws_servicecatalog_product.dart'
 /// Sensitive field paths for `aws_servicecatalog_portfolio_constraints`.
 const Set<String> _awsServicecatalogPortfolioConstraintsSensitive = <String>{};
 
+/// Data Servicecatalog Portfolio Constraints Accept enum for `accept_language`.
+extension type const DataServicecatalogPortfolioConstraintsAcceptLanguage._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataServicecatalogPortfolioConstraintsAcceptLanguage.variable(String name)
+    : this._(TfArg.variable(name));
+  DataServicecatalogPortfolioConstraintsAcceptLanguage.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataServicecatalogPortfolioConstraintsAcceptLanguage.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const en = DataServicecatalogPortfolioConstraintsAcceptLanguage._(
+    TfArgLiteral('en'),
+  );
+  static const jp = DataServicecatalogPortfolioConstraintsAcceptLanguage._(
+    TfArgLiteral('jp'),
+  );
+  static const zh = DataServicecatalogPortfolioConstraintsAcceptLanguage._(
+    TfArgLiteral('zh'),
+  );
+
+  static const List<DataServicecatalogPortfolioConstraintsAcceptLanguage>
+  values = [en, jp, zh];
+}
+
 /// Factory wrapper for `aws_servicecatalog_portfolio_constraints`.
 final class DataAwsServicecatalogPortfolioConstraints extends Data {
   DataAwsServicecatalogPortfolioConstraints(
     super.localName, {
-    TfArg<String>? acceptLanguage,
+    DataServicecatalogPortfolioConstraintsAcceptLanguage? acceptLanguage,
     required RefTo<AwsServicecatalogConstraint> portfolioId,
     RefTo<AwsServicecatalogProduct>? productId,
     TfArg<String>? region,

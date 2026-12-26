@@ -8,6 +8,60 @@ import '../ram/aws_ram_resource_share.dart';
 /// Sensitive field paths for `aws_ram_resource_share`.
 const Set<String> _awsRamResourceShareSensitive = <String>{};
 
+/// Data Ram Resource Share Resource enum for `resource_owner`.
+extension type const DataRamResourceShareResourceOwner._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRamResourceShareResourceOwner.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRamResourceShareResourceOwner.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRamResourceShareResourceOwner.arg(TfArg<String> arg) : this._(arg);
+
+  static const self = DataRamResourceShareResourceOwner._(TfArgLiteral('SELF'));
+  static const otherAccounts = DataRamResourceShareResourceOwner._(
+    TfArgLiteral('OTHER-ACCOUNTS'),
+  );
+
+  static const List<DataRamResourceShareResourceOwner> values = [
+    self,
+    otherAccounts,
+  ];
+}
+
+/// Data Ram Resource Share Status enum for `resource_share_status`.
+extension type const DataRamResourceShareStatusFilter._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRamResourceShareStatusFilter.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRamResourceShareStatusFilter.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRamResourceShareStatusFilter.arg(TfArg<String> arg) : this._(arg);
+
+  static const pending = DataRamResourceShareStatusFilter._(
+    TfArgLiteral('PENDING'),
+  );
+  static const active = DataRamResourceShareStatusFilter._(
+    TfArgLiteral('ACTIVE'),
+  );
+  static const failed = DataRamResourceShareStatusFilter._(
+    TfArgLiteral('FAILED'),
+  );
+  static const deleting = DataRamResourceShareStatusFilter._(
+    TfArgLiteral('DELETING'),
+  );
+  static const deleted = DataRamResourceShareStatusFilter._(
+    TfArgLiteral('DELETED'),
+  );
+
+  static const List<DataRamResourceShareStatusFilter> values = [
+    pending,
+    active,
+    failed,
+    deleting,
+    deleted,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_ram_resource_share` (derived from provider schema).
 @immutable
@@ -31,8 +85,8 @@ final class DataAwsRamResourceShare extends Data {
     super.localName, {
     TfArg<String>? name,
     TfArg<String>? region,
-    required TfArg<String> resourceOwner,
-    TfArg<String>? resourceShareStatus,
+    required DataRamResourceShareResourceOwner resourceOwner,
+    DataRamResourceShareStatusFilter? resourceShareStatus,
     TfArg<Map<String, String>>? tags,
     List<DataRamResourceShareFilter>? filter,
     super.dependsOn,

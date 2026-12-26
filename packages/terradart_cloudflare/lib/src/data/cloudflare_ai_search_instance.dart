@@ -11,6 +11,76 @@ import '../ai/cloudflare_ai_search_namespace.dart'
 /// Sensitive field paths for `cloudflare_ai_search_instance`.
 const Set<String> _cloudflareAiSearchInstanceSensitive = <String>{};
 
+/// Exactly one of `id`, `filter` on `data.cloudflare_ai_search_instance`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataAiSearchInstanceLookup {
+  const DataAiSearchInstanceLookup();
+
+  /// Sets `id`.
+  const factory DataAiSearchInstanceLookup.id(TfArg<String> id) =
+      DataAiSearchInstanceLookupId;
+
+  /// Sets `filter`.
+  const factory DataAiSearchInstanceLookup.filter(
+    DataAiSearchInstanceFilter filter,
+  ) = DataAiSearchInstanceLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAiSearchInstanceLookup.id] choice: sets `id`.
+final class DataAiSearchInstanceLookupId extends DataAiSearchInstanceLookup {
+  const DataAiSearchInstanceLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataAiSearchInstanceLookup.filter] choice: sets `filter`.
+final class DataAiSearchInstanceLookupFilter
+    extends DataAiSearchInstanceLookup {
+  const DataAiSearchInstanceLookupFilter(this.filter);
+
+  final DataAiSearchInstanceFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_ai_search_instance` (derived from provider schema).
 @immutable
@@ -85,9 +155,8 @@ final class DataCloudflareAiSearchInstance extends Data {
   DataCloudflareAiSearchInstance(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? id,
+    required DataAiSearchInstanceLookup lookup,
     RefTo<CloudflareAiSearchNamespace>? namespace,
-    DataAiSearchInstanceFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -95,9 +164,8 @@ final class DataCloudflareAiSearchInstance extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
-           'id': ?id,
+           ...lookup.argMap,
            'namespace': ?namespace?.encodeAs('name'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
 

@@ -10,6 +10,147 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_custom_csr`.
 const Set<String> _cloudflareCustomCsrSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_custom_csr`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataCustomCsrScope {
+  const DataCustomCsrScope();
+
+  /// Sets `account_id`.
+  const factory DataCustomCsrScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataCustomCsrScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataCustomCsrScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      DataCustomCsrScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCustomCsrScope.accountId] choice: sets `account_id`.
+final class DataCustomCsrScopeAccountId extends DataCustomCsrScope {
+  const DataCustomCsrScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataCustomCsrScope.zoneId] choice: sets `zone_id`.
+final class DataCustomCsrScopeZoneId extends DataCustomCsrScope {
+  const DataCustomCsrScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
+/// Exactly one of `custom_csr_id`, `filter` on `data.cloudflare_custom_csr`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.customCsrId(...)`.
+sealed class DataCustomCsrLookup {
+  const DataCustomCsrLookup();
+
+  /// Sets `custom_csr_id`.
+  const factory DataCustomCsrLookup.customCsrId(TfArg<String> customCsrId) =
+      DataCustomCsrLookupCustomCsrId;
+
+  /// Sets `filter`.
+  const factory DataCustomCsrLookup.filter([DataCustomCsrFilter filter]) =
+      DataCustomCsrLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCustomCsrLookup.customCsrId] choice: sets `custom_csr_id`.
+final class DataCustomCsrLookupCustomCsrId extends DataCustomCsrLookup {
+  const DataCustomCsrLookupCustomCsrId(this.customCsrId);
+
+  final TfArg<String> customCsrId;
+
+  @internal
+  @override
+  String get blockKey => 'custom_csr_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'custom_csr_id': customCsrId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'custom_csr_id': customCsrId};
+}
+
+/// The [DataCustomCsrLookup.filter] choice: sets `filter`.
+final class DataCustomCsrLookupFilter extends DataCustomCsrLookup {
+  const DataCustomCsrLookupFilter([this.filter = const DataCustomCsrFilter()]);
+
+  final DataCustomCsrFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_custom_csr` (derived from provider schema).
 @immutable
@@ -29,21 +170,14 @@ final class DataCustomCsrFilter {
 final class DataCloudflareCustomCsr extends Data {
   DataCloudflareCustomCsr(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? customCsrId,
-    RefTo<CloudflareZone>? zoneId,
-    DataCustomCsrFilter? filter,
+    required DataCustomCsrScope scope,
+    required DataCustomCsrLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'custom_csr_id': ?customCsrId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...scope.argMap, ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_custom_csr';

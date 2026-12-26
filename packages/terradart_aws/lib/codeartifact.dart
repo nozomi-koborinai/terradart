@@ -19,4 +19,6 @@ export 'src/codeartifact/aws_codeartifact_repository_permissions_policy.dart'
 export 'src/data/aws_codeartifact_authorization_token.dart'
     show DataAwsCodeartifactAuthorizationToken;
 export 'src/data/aws_codeartifact_repository_endpoint.dart'
-    show DataAwsCodeartifactRepositoryEndpoint;
+    show
+        DataAwsCodeartifactRepositoryEndpoint,
+        DataCodeartifactRepositoryEndpointFormat;

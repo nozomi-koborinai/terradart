@@ -16,6 +16,7 @@ export 'src/data/aws_lakeformation_permissions.dart'
         DataLakeformationPermissionsExpression,
         DataLakeformationPermissionsLfTag,
         DataLakeformationPermissionsLfTagPolicy,
+        DataLakeformationPermissionsResourceType,
         DataLakeformationPermissionsTable,
         DataLakeformationPermissionsTableWithColumns;
 export 'src/data/aws_lakeformation_resource.dart'

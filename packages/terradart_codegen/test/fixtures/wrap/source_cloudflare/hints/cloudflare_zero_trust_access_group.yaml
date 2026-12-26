@@ -33,3 +33,5 @@ properties:
               - "medium"
               - "high"
               - "unscored"
+exactly_one_of_groups:
+  - ["account_id", "zone_id"]

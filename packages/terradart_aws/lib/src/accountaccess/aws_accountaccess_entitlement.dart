@@ -14,13 +14,13 @@ const Set<String> _awsAccountaccessEntitlementSensitive = <String>{};
 /// `aws_accountaccess_entitlement` (derived from provider schema).
 @immutable
 final class AccountaccessEntitlement {
-  const AccountaccessEntitlement({this.principalRole});
+  const AccountaccessEntitlement({required this.principalRole});
 
-  final AccountaccessEntitlementPrincipalRole? principalRole;
+  final AccountaccessEntitlementPrincipalRole principalRole;
 
   @internal
   Map<String, Object?> encode() => {
-    if (principalRole != null) 'principal_role': [principalRole!.encode()],
+    'principal_role': [principalRole.encode()],
   };
 }
 
@@ -48,13 +48,13 @@ final class AccountaccessEntitlementPrincipalRole {
 /// `aws_accountaccess_entitlement` (derived from provider schema).
 @immutable
 final class AccountaccessEntitlementPrincipal {
-  const AccountaccessEntitlementPrincipal({this.identityCenter});
+  const AccountaccessEntitlementPrincipal({required this.identityCenter});
 
-  final AccountaccessEntitlementIdentityCenter? identityCenter;
+  final AccountaccessEntitlementIdentityCenter identityCenter;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenter != null) 'identity_center': [identityCenter!.encode()],
+    'identity_center': [identityCenter.encode()],
   };
 }
 

@@ -68,7 +68,13 @@ export 'src/data/aws_ce_tags.dart'
         DataCeTagsDimension,
         DataCeTagsFilter,
         DataCeTagsFilterTags,
+        DataCeTagsKey,
+        DataCeTagsMatchOptions,
         DataCeTagsNot,
         DataCeTagsOr,
+        DataCeTagsQuery,
+        DataCeTagsQuerySearchString,
+        DataCeTagsQuerySortBy,
         DataCeTagsSortBy,
+        DataCeTagsSortOrder,
         DataCeTagsTimePeriod;

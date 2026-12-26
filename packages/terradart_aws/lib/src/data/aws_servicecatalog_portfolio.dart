@@ -7,11 +7,40 @@ import '../servicecatalog/aws_servicecatalog_portfolio.dart';
 /// Sensitive field paths for `aws_servicecatalog_portfolio`.
 const Set<String> _awsServicecatalogPortfolioSensitive = <String>{};
 
+/// Data Servicecatalog Portfolio Accept enum for `accept_language`.
+extension type const DataServicecatalogPortfolioAcceptLanguage._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataServicecatalogPortfolioAcceptLanguage.variable(String name)
+    : this._(TfArg.variable(name));
+  DataServicecatalogPortfolioAcceptLanguage.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataServicecatalogPortfolioAcceptLanguage.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const en = DataServicecatalogPortfolioAcceptLanguage._(
+    TfArgLiteral('en'),
+  );
+  static const jp = DataServicecatalogPortfolioAcceptLanguage._(
+    TfArgLiteral('jp'),
+  );
+  static const zh = DataServicecatalogPortfolioAcceptLanguage._(
+    TfArgLiteral('zh'),
+  );
+
+  static const List<DataServicecatalogPortfolioAcceptLanguage> values = [
+    en,
+    jp,
+    zh,
+  ];
+}
+
 /// Factory wrapper for `aws_servicecatalog_portfolio`.
 final class DataAwsServicecatalogPortfolio extends Data {
   DataAwsServicecatalogPortfolio(
     super.localName, {
-    TfArg<String>? acceptLanguage,
+    DataServicecatalogPortfolioAcceptLanguage? acceptLanguage,
     required TfArg<String> id,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,

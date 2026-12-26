@@ -11,6 +11,77 @@ import '../load_balancer/cloudflare_load_balancer_pool.dart';
 /// Sensitive field paths for `cloudflare_load_balancer_pool`.
 const Set<String> _cloudflareLoadBalancerPoolSensitive = <String>{};
 
+/// Exactly one of `pool_id`, `filter` on `data.cloudflare_load_balancer_pool`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.poolId(...)`.
+sealed class DataLoadBalancerPoolLookup {
+  const DataLoadBalancerPoolLookup();
+
+  /// Sets `pool_id`.
+  const factory DataLoadBalancerPoolLookup.poolId(TfArg<String> poolId) =
+      DataLoadBalancerPoolLookupPoolId;
+
+  /// Sets `filter`.
+  const factory DataLoadBalancerPoolLookup.filter(
+    DataLoadBalancerPoolFilter filter,
+  ) = DataLoadBalancerPoolLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataLoadBalancerPoolLookup.poolId] choice: sets `pool_id`.
+final class DataLoadBalancerPoolLookupPoolId
+    extends DataLoadBalancerPoolLookup {
+  const DataLoadBalancerPoolLookupPoolId(this.poolId);
+
+  final TfArg<String> poolId;
+
+  @internal
+  @override
+  String get blockKey => 'pool_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'pool_id': poolId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'pool_id': poolId};
+}
+
+/// The [DataLoadBalancerPoolLookup.filter] choice: sets `filter`.
+final class DataLoadBalancerPoolLookupFilter
+    extends DataLoadBalancerPoolLookup {
+  const DataLoadBalancerPoolLookupFilter(this.filter);
+
+  final DataLoadBalancerPoolFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_load_balancer_pool` (derived from provider schema).
 @immutable
@@ -35,18 +106,13 @@ final class DataCloudflareLoadBalancerPool extends Data {
   DataCloudflareLoadBalancerPool(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? poolId,
-    DataLoadBalancerPoolFilter? filter,
+    required DataLoadBalancerPoolLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'pool_id': ?poolId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_load_balancer_pool';

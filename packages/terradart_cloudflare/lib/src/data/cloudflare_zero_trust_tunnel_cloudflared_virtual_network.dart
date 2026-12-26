@@ -10,6 +10,84 @@ import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.d
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredVirtualNetworkSensitive =
     <String>{};
 
+/// Exactly one of `virtual_network_id`, `filter` on `data.cloudflare_zero_trust_tunnel_cloudflared_virtual_network`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.virtualNetworkId(...)`.
+sealed class DataZeroTrustTunnelCloudflaredVirtualNetworkLookup {
+  const DataZeroTrustTunnelCloudflaredVirtualNetworkLookup();
+
+  /// Sets `virtual_network_id`.
+  const factory DataZeroTrustTunnelCloudflaredVirtualNetworkLookup.virtualNetworkId(
+    TfArg<String> virtualNetworkId,
+  ) = DataZeroTrustTunnelCloudflaredVirtualNetworkLookupVirtualNetworkId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustTunnelCloudflaredVirtualNetworkLookup.filter(
+    DataZeroTrustTunnelCloudflaredVirtualNetworkFilter filter,
+  ) = DataZeroTrustTunnelCloudflaredVirtualNetworkLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustTunnelCloudflaredVirtualNetworkLookup.virtualNetworkId] choice: sets `virtual_network_id`.
+final class DataZeroTrustTunnelCloudflaredVirtualNetworkLookupVirtualNetworkId
+    extends DataZeroTrustTunnelCloudflaredVirtualNetworkLookup {
+  const DataZeroTrustTunnelCloudflaredVirtualNetworkLookupVirtualNetworkId(
+    this.virtualNetworkId,
+  );
+
+  final TfArg<String> virtualNetworkId;
+
+  @internal
+  @override
+  String get blockKey => 'virtual_network_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'virtual_network_id': virtualNetworkId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'virtual_network_id': virtualNetworkId,
+  };
+}
+
+/// The [DataZeroTrustTunnelCloudflaredVirtualNetworkLookup.filter] choice: sets `filter`.
+final class DataZeroTrustTunnelCloudflaredVirtualNetworkLookupFilter
+    extends DataZeroTrustTunnelCloudflaredVirtualNetworkLookup {
+  const DataZeroTrustTunnelCloudflaredVirtualNetworkLookupFilter(this.filter);
+
+  final DataZeroTrustTunnelCloudflaredVirtualNetworkFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_tunnel_cloudflared_virtual_network` (derived from provider schema).
 @immutable
@@ -53,18 +131,13 @@ final class DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork
   DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? virtualNetworkId,
-    DataZeroTrustTunnelCloudflaredVirtualNetworkFilter? filter,
+    required DataZeroTrustTunnelCloudflaredVirtualNetworkLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'virtual_network_id': ?virtualNetworkId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType =

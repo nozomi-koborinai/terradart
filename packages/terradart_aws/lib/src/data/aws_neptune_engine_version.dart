@@ -5,12 +5,28 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_neptune_engine_version`.
 const Set<String> _awsNeptuneEngineVersionSensitive = <String>{};
 
+/// Data Neptune Engine Version enum for `engine`.
+extension type const DataNeptuneEngineVersionEngine._(TfArg<String> _)
+    implements TfArg<String> {
+  DataNeptuneEngineVersionEngine.variable(String name)
+    : this._(TfArg.variable(name));
+  DataNeptuneEngineVersionEngine.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataNeptuneEngineVersionEngine.arg(TfArg<String> arg) : this._(arg);
+
+  static const neptune = DataNeptuneEngineVersionEngine._(
+    TfArgLiteral('neptune'),
+  );
+
+  static const List<DataNeptuneEngineVersionEngine> values = [neptune];
+}
+
 /// Factory wrapper for `aws_neptune_engine_version`.
 final class DataAwsNeptuneEngineVersion extends Data {
   DataAwsNeptuneEngineVersion(
     super.localName, {
     TfArg<bool>? defaultOnly,
-    TfArg<String>? engine,
+    DataNeptuneEngineVersionEngine? engine,
     TfArg<bool>? hasMajorTarget,
     TfArg<bool>? hasMinorTarget,
     TfArg<bool>? latest,

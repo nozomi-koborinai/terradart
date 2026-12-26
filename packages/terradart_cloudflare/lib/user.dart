@@ -9,7 +9,13 @@ export 'src/data/cloudflare_user.dart' show DataCloudflareUser;
 export 'src/data/cloudflare_user_agent_blocking_rules.dart'
     show DataCloudflareUserAgentBlockingRules;
 export 'src/data/cloudflare_user_group.dart'
-    show DataCloudflareUserGroup, DataUserGroupDirection, DataUserGroupFilter;
+    show
+        DataCloudflareUserGroup,
+        DataUserGroupDirection,
+        DataUserGroupFilter,
+        DataUserGroupLookup,
+        DataUserGroupLookupFilter,
+        DataUserGroupLookupUserGroupId;
 export 'src/data/cloudflare_user_group_members.dart'
     show DataCloudflareUserGroupMembers, DataUserGroupMembersDirection;
 export 'src/data/cloudflare_user_groups.dart'

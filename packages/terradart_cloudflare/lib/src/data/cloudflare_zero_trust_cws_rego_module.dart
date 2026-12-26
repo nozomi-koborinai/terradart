@@ -9,22 +9,22 @@ import '../zero_trust/cloudflare_zero_trust_cws_rego_module.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_rego_module`.
 const Set<String> _cloudflareZeroTrustCwsRegoModuleSensitive = <String>{};
 
-/// Exactly one of `filter`, `rego_module_id` on `data.cloudflare_zero_trust_cws_rego_module`: the provider rejects
+/// Exactly one of `rego_module_id`, `filter` on `data.cloudflare_zero_trust_cws_rego_module`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.filter(...)`.
+/// Pick one with a dot shorthand: `.regoModuleId(...)`.
 sealed class DataZeroTrustCwsRegoModuleLookup {
   const DataZeroTrustCwsRegoModuleLookup();
-
-  /// Sets `filter`.
-  const factory DataZeroTrustCwsRegoModuleLookup.filter(
-    DataZeroTrustCwsRegoModuleFilter filter,
-  ) = DataZeroTrustCwsRegoModuleLookupFilter;
 
   /// Sets `rego_module_id`.
   const factory DataZeroTrustCwsRegoModuleLookup.regoModuleId(
     TfArg<String> regoModuleId,
   ) = DataZeroTrustCwsRegoModuleLookupRegoModuleId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsRegoModuleLookup.filter(
+    DataZeroTrustCwsRegoModuleFilter filter,
+  ) = DataZeroTrustCwsRegoModuleLookupFilter;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -37,6 +37,26 @@ sealed class DataZeroTrustCwsRegoModuleLookup {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsRegoModuleLookup.regoModuleId] choice: sets `rego_module_id`.
+final class DataZeroTrustCwsRegoModuleLookupRegoModuleId
+    extends DataZeroTrustCwsRegoModuleLookup {
+  const DataZeroTrustCwsRegoModuleLookupRegoModuleId(this.regoModuleId);
+
+  final TfArg<String> regoModuleId;
+
+  @internal
+  @override
+  String get blockKey => 'rego_module_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'rego_module_id': regoModuleId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'rego_module_id': regoModuleId};
 }
 
 /// The [DataZeroTrustCwsRegoModuleLookup.filter] choice: sets `filter`.
@@ -59,26 +79,6 @@ final class DataZeroTrustCwsRegoModuleLookupFilter
   Map<String, TfArg<Object?>> get argMap => {
     'filter': TfArg.literal(filter.encode()),
   };
-}
-
-/// The [DataZeroTrustCwsRegoModuleLookup.regoModuleId] choice: sets `rego_module_id`.
-final class DataZeroTrustCwsRegoModuleLookupRegoModuleId
-    extends DataZeroTrustCwsRegoModuleLookup {
-  const DataZeroTrustCwsRegoModuleLookupRegoModuleId(this.regoModuleId);
-
-  final TfArg<String> regoModuleId;
-
-  @internal
-  @override
-  String get blockKey => 'rego_module_id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'rego_module_id': regoModuleId.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'rego_module_id': regoModuleId};
 }
 
 /// Typed helper for the `filter` block of

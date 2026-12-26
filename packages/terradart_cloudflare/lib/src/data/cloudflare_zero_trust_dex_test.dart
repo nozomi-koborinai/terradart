@@ -9,6 +9,77 @@ import '../zero_trust/cloudflare_zero_trust_dex_test.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_dex_test`.
 const Set<String> _cloudflareZeroTrustDexTestSensitive = <String>{};
 
+/// Exactly one of `dex_test_id`, `filter` on `data.cloudflare_zero_trust_dex_test`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.dexTestId(...)`.
+sealed class DataZeroTrustDexTestLookup {
+  const DataZeroTrustDexTestLookup();
+
+  /// Sets `dex_test_id`.
+  const factory DataZeroTrustDexTestLookup.dexTestId(TfArg<String> dexTestId) =
+      DataZeroTrustDexTestLookupDexTestId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustDexTestLookup.filter(
+    DataZeroTrustDexTestFilter filter,
+  ) = DataZeroTrustDexTestLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustDexTestLookup.dexTestId] choice: sets `dex_test_id`.
+final class DataZeroTrustDexTestLookupDexTestId
+    extends DataZeroTrustDexTestLookup {
+  const DataZeroTrustDexTestLookupDexTestId(this.dexTestId);
+
+  final TfArg<String> dexTestId;
+
+  @internal
+  @override
+  String get blockKey => 'dex_test_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'dex_test_id': dexTestId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'dex_test_id': dexTestId};
+}
+
+/// The [DataZeroTrustDexTestLookup.filter] choice: sets `filter`.
+final class DataZeroTrustDexTestLookupFilter
+    extends DataZeroTrustDexTestLookup {
+  const DataZeroTrustDexTestLookupFilter(this.filter);
+
+  final DataZeroTrustDexTestFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_dex_test` (derived from provider schema).
 @immutable
@@ -62,8 +133,7 @@ final class DataCloudflareZeroTrustDexTest extends Data {
   DataCloudflareZeroTrustDexTest(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? dexTestId,
-    DataZeroTrustDexTestFilter? filter,
+    required DataZeroTrustDexTestLookup lookup,
     List<DataZeroTrustDexTestTargetPolicies>? targetPolicies,
     super.dependsOn,
     super.provider,
@@ -72,8 +142,7 @@ final class DataCloudflareZeroTrustDexTest extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
-           'dex_test_id': ?dexTestId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
+           ...lookup.argMap,
            if (targetPolicies != null)
              'target_policies': TfArg.literal([
                for (final e in targetPolicies) e.encode(),

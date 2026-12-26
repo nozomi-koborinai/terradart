@@ -4,6 +4,7 @@
 provider_version: "6.75.0"
 required_blocks:
   - "identity_source"
+  - "identity_source.identity_center"
 single_blocks:
   - "identity_source"
   - "identity_source.identity_center"

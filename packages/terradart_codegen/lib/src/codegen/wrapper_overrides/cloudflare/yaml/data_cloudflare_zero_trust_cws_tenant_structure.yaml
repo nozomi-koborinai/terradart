@@ -6,9 +6,3 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
-
-exactlyOneOf:
-  - "filter, structure_id"
-
-sealedNames:
-  "filter, structure_id": lookup

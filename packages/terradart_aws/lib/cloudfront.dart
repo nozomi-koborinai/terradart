@@ -223,14 +223,29 @@ export 'src/cloudfront/aws_cloudfront_vpc_origin.dart'
         CloudfrontVpcOriginProtocolPolicy,
         CloudfrontVpcOriginSslProtocols;
 export 'src/data/aws_cloudfront_cache_policy.dart'
-    show DataAwsCloudfrontCachePolicy;
+    show
+        DataAwsCloudfrontCachePolicy,
+        DataCloudfrontCachePolicyLookup,
+        DataCloudfrontCachePolicyLookupId,
+        DataCloudfrontCachePolicyLookupName;
 export 'src/data/aws_cloudfront_connection_group.dart'
-    show DataAwsCloudfrontConnectionGroup;
+    show
+        DataAwsCloudfrontConnectionGroup,
+        DataCloudfrontConnectionGroupLookup,
+        DataCloudfrontConnectionGroupLookupId,
+        DataCloudfrontConnectionGroupLookupRoutingEndpoint;
 export 'src/data/aws_cloudfront_distribution.dart'
     show DataAwsCloudfrontDistribution;
 export 'src/data/aws_cloudfront_distribution_tenant.dart'
-    show DataAwsCloudfrontDistributionTenant;
-export 'src/data/aws_cloudfront_function.dart' show DataAwsCloudfrontFunction;
+    show
+        DataAwsCloudfrontDistributionTenant,
+        DataCloudfrontDistributionTenantLookup,
+        DataCloudfrontDistributionTenantLookupArn,
+        DataCloudfrontDistributionTenantLookupDomain,
+        DataCloudfrontDistributionTenantLookupId,
+        DataCloudfrontDistributionTenantLookupName;
+export 'src/data/aws_cloudfront_function.dart'
+    show DataAwsCloudfrontFunction, DataCloudfrontFunctionStage;
 export 'src/data/aws_cloudfront_log_delivery_canonical_user_id.dart'
     show DataAwsCloudfrontLogDeliveryCanonicalUserId;
 export 'src/data/aws_cloudfront_origin_access_control.dart'
@@ -240,8 +255,16 @@ export 'src/data/aws_cloudfront_origin_access_identities.dart'
 export 'src/data/aws_cloudfront_origin_access_identity.dart'
     show DataAwsCloudfrontOriginAccessIdentity;
 export 'src/data/aws_cloudfront_origin_request_policy.dart'
-    show DataAwsCloudfrontOriginRequestPolicy;
+    show
+        DataAwsCloudfrontOriginRequestPolicy,
+        DataCloudfrontOriginRequestPolicyLookup,
+        DataCloudfrontOriginRequestPolicyLookupId,
+        DataCloudfrontOriginRequestPolicyLookupName;
 export 'src/data/aws_cloudfront_realtime_log_config.dart'
     show DataAwsCloudfrontRealtimeLogConfig;
 export 'src/data/aws_cloudfront_response_headers_policy.dart'
-    show DataAwsCloudfrontResponseHeadersPolicy;
+    show
+        DataAwsCloudfrontResponseHeadersPolicy,
+        DataCloudfrontResponseHeadersPolicyLookup,
+        DataCloudfrontResponseHeadersPolicyLookupId,
+        DataCloudfrontResponseHeadersPolicyLookupName;

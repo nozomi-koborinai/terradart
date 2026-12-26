@@ -9,6 +9,74 @@ import '../moq/cloudflare_moq_relay.dart';
 /// Sensitive field paths for `cloudflare_moq_relay`.
 const Set<String> _cloudflareMoqRelaySensitive = <String>{};
 
+/// Exactly one of `relay_id`, `filter` on `data.cloudflare_moq_relay`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.relayId(...)`.
+sealed class DataMoqRelayLookup {
+  const DataMoqRelayLookup();
+
+  /// Sets `relay_id`.
+  const factory DataMoqRelayLookup.relayId(TfArg<String> relayId) =
+      DataMoqRelayLookupRelayId;
+
+  /// Sets `filter`.
+  const factory DataMoqRelayLookup.filter(DataMoqRelayFilter filter) =
+      DataMoqRelayLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataMoqRelayLookup.relayId] choice: sets `relay_id`.
+final class DataMoqRelayLookupRelayId extends DataMoqRelayLookup {
+  const DataMoqRelayLookupRelayId(this.relayId);
+
+  final TfArg<String> relayId;
+
+  @internal
+  @override
+  String get blockKey => 'relay_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'relay_id': relayId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'relay_id': relayId};
+}
+
+/// The [DataMoqRelayLookup.filter] choice: sets `filter`.
+final class DataMoqRelayLookupFilter extends DataMoqRelayLookup {
+  const DataMoqRelayLookupFilter(this.filter);
+
+  final DataMoqRelayFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_moq_relay` (derived from provider schema).
 @immutable
@@ -42,18 +110,13 @@ final class DataCloudflareMoqRelay extends Data {
   DataCloudflareMoqRelay(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? relayId,
-    DataMoqRelayFilter? filter,
+    required DataMoqRelayLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'relay_id': ?relayId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_moq_relay';

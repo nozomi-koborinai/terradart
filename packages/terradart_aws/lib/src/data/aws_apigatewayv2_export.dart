@@ -8,16 +8,62 @@ import '../apigatewayv2/aws_apigatewayv2_stage.dart' show AwsApigatewayv2Stage;
 /// Sensitive field paths for `aws_apigatewayv2_export`.
 const Set<String> _awsApigatewayv2ExportSensitive = <String>{};
 
+/// Data Apigatewayv2 Export enum for `export_version`.
+extension type const DataApigatewayv2ExportVersion._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApigatewayv2ExportVersion.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApigatewayv2ExportVersion.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApigatewayv2ExportVersion.arg(TfArg<String> arg) : this._(arg);
+
+  static const v1p0 = DataApigatewayv2ExportVersion._(TfArgLiteral('1.0'));
+
+  static const List<DataApigatewayv2ExportVersion> values = [v1p0];
+}
+
+/// Data Apigatewayv2 Export Output enum for `output_type`.
+extension type const DataApigatewayv2ExportOutputType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApigatewayv2ExportOutputType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApigatewayv2ExportOutputType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApigatewayv2ExportOutputType.arg(TfArg<String> arg) : this._(arg);
+
+  static const json = DataApigatewayv2ExportOutputType._(TfArgLiteral('JSON'));
+  static const yaml = DataApigatewayv2ExportOutputType._(TfArgLiteral('YAML'));
+
+  static const List<DataApigatewayv2ExportOutputType> values = [json, yaml];
+}
+
+/// Data Apigatewayv2 Export enum for `specification`.
+extension type const DataApigatewayv2ExportSpecification._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApigatewayv2ExportSpecification.variable(String name)
+    : this._(TfArg.variable(name));
+  DataApigatewayv2ExportSpecification.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApigatewayv2ExportSpecification.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const oas30 = DataApigatewayv2ExportSpecification._(
+    TfArgLiteral('OAS30'),
+  );
+
+  static const List<DataApigatewayv2ExportSpecification> values = [oas30];
+}
+
 /// Factory wrapper for `aws_apigatewayv2_export`.
 final class DataAwsApigatewayv2Export extends Data {
   DataAwsApigatewayv2Export(
     super.localName, {
     required RefTo<AwsApigatewayv2Api> apiId,
-    TfArg<String>? exportVersion,
+    DataApigatewayv2ExportVersion? exportVersion,
     TfArg<bool>? includeExtensions,
-    required TfArg<String> outputType,
+    required DataApigatewayv2ExportOutputType outputType,
     TfArg<String>? region,
-    required TfArg<String> specification,
+    required DataApigatewayv2ExportSpecification specification,
     RefTo<AwsApigatewayv2Stage>? stageName,
     super.dependsOn,
     super.provider,

@@ -18,4 +18,8 @@ export 'src/codestarconnections/aws_codestarconnections_host.dart'
         CodestarconnectionsHostProviderType,
         CodestarconnectionsHostVpcConfiguration;
 export 'src/data/aws_codestarconnections_connection.dart'
-    show DataAwsCodestarconnectionsConnection;
+    show
+        DataAwsCodestarconnectionsConnection,
+        DataCodestarconnectionsConnectionLookup,
+        DataCodestarconnectionsConnectionLookupArn,
+        DataCodestarconnectionsConnectionLookupName;

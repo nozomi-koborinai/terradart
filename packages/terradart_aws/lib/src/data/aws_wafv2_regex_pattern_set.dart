@@ -7,13 +7,35 @@ import '../wafv2/aws_wafv2_regex_pattern_set.dart';
 /// Sensitive field paths for `aws_wafv2_regex_pattern_set`.
 const Set<String> _awsWafv2RegexPatternSetSensitive = <String>{};
 
+/// Data Wafv2 Regex Pattern Set enum for `scope`.
+extension type const DataWafv2RegexPatternSetScope._(TfArg<String> _)
+    implements TfArg<String> {
+  DataWafv2RegexPatternSetScope.variable(String name)
+    : this._(TfArg.variable(name));
+  DataWafv2RegexPatternSetScope.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataWafv2RegexPatternSetScope.arg(TfArg<String> arg) : this._(arg);
+
+  static const cloudfront = DataWafv2RegexPatternSetScope._(
+    TfArgLiteral('CLOUDFRONT'),
+  );
+  static const regional = DataWafv2RegexPatternSetScope._(
+    TfArgLiteral('REGIONAL'),
+  );
+
+  static const List<DataWafv2RegexPatternSetScope> values = [
+    cloudfront,
+    regional,
+  ];
+}
+
 /// Factory wrapper for `aws_wafv2_regex_pattern_set`.
 final class DataAwsWafv2RegexPatternSet extends Data {
   DataAwsWafv2RegexPatternSet(
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> scope,
+    required DataWafv2RegexPatternSetScope scope,
     super.dependsOn,
     super.provider,
     super.timeouts,

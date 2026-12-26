@@ -39,15 +39,14 @@ extension type const BedrockagentcoreRegistryAuthorizerType._(TfArg<String> _)
 @immutable
 final class BedrockagentcoreRegistryAuthorizerConfiguration {
   const BedrockagentcoreRegistryAuthorizerConfiguration({
-    this.customJwtAuthorizer,
+    required this.customJwtAuthorizer,
   });
 
-  final BedrockagentcoreRegistryCustomJwtAuthorizer? customJwtAuthorizer;
+  final BedrockagentcoreRegistryCustomJwtAuthorizer customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
+    'custom_jwt_authorizer': [customJwtAuthorizer.encode()],
   };
 }
 

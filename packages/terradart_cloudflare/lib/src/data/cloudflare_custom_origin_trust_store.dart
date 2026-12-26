@@ -9,6 +9,84 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_custom_origin_trust_store`.
 const Set<String> _cloudflareCustomOriginTrustStoreSensitive = <String>{};
 
+/// Exactly one of `custom_origin_trust_store_id`, `filter` on `data.cloudflare_custom_origin_trust_store`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.customOriginTrustStoreId(...)`.
+sealed class DataCustomOriginTrustStoreLookup {
+  const DataCustomOriginTrustStoreLookup();
+
+  /// Sets `custom_origin_trust_store_id`.
+  const factory DataCustomOriginTrustStoreLookup.customOriginTrustStoreId(
+    TfArg<String> customOriginTrustStoreId,
+  ) = DataCustomOriginTrustStoreLookupCustomOriginTrustStoreId;
+
+  /// Sets `filter`.
+  const factory DataCustomOriginTrustStoreLookup.filter(
+    DataCustomOriginTrustStoreFilter filter,
+  ) = DataCustomOriginTrustStoreLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCustomOriginTrustStoreLookup.customOriginTrustStoreId] choice: sets `custom_origin_trust_store_id`.
+final class DataCustomOriginTrustStoreLookupCustomOriginTrustStoreId
+    extends DataCustomOriginTrustStoreLookup {
+  const DataCustomOriginTrustStoreLookupCustomOriginTrustStoreId(
+    this.customOriginTrustStoreId,
+  );
+
+  final TfArg<String> customOriginTrustStoreId;
+
+  @internal
+  @override
+  String get blockKey => 'custom_origin_trust_store_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'custom_origin_trust_store_id': customOriginTrustStoreId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'custom_origin_trust_store_id': customOriginTrustStoreId,
+  };
+}
+
+/// The [DataCustomOriginTrustStoreLookup.filter] choice: sets `filter`.
+final class DataCustomOriginTrustStoreLookupFilter
+    extends DataCustomOriginTrustStoreLookup {
+  const DataCustomOriginTrustStoreLookupFilter(this.filter);
+
+  final DataCustomOriginTrustStoreFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_custom_origin_trust_store` (derived from provider schema).
 @immutable
@@ -34,19 +112,14 @@ final class DataCustomOriginTrustStoreFilter {
 final class DataCloudflareCustomOriginTrustStore extends Data {
   DataCloudflareCustomOriginTrustStore(
     super.localName, {
-    TfArg<String>? customOriginTrustStoreId,
+    required DataCustomOriginTrustStoreLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataCustomOriginTrustStoreFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'custom_origin_trust_store_id': ?customOriginTrustStoreId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_custom_origin_trust_store';

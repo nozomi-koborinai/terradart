@@ -7,13 +7,88 @@ import '../ssm/aws_ssm_patch_baseline.dart';
 /// Sensitive field paths for `aws_ssm_patch_baseline`.
 const Set<String> _awsSsmPatchBaselineSensitive = <String>{};
 
+/// Data Ssm Patch Baseline Operating enum for `operating_system`.
+extension type const DataSsmPatchBaselineOperatingSystem._(TfArg<String> _)
+    implements TfArg<String> {
+  DataSsmPatchBaselineOperatingSystem.variable(String name)
+    : this._(TfArg.variable(name));
+  DataSsmPatchBaselineOperatingSystem.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataSsmPatchBaselineOperatingSystem.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const windows = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('WINDOWS'),
+  );
+  static const amazonLinux = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('AMAZON_LINUX'),
+  );
+  static const amazonLinux2 = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('AMAZON_LINUX_2'),
+  );
+  static const amazonLinux2022 = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('AMAZON_LINUX_2022'),
+  );
+  static const ubuntu = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('UBUNTU'),
+  );
+  static const redhatEnterpriseLinux = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('REDHAT_ENTERPRISE_LINUX'),
+  );
+  static const suse = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('SUSE'),
+  );
+  static const centos = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('CENTOS'),
+  );
+  static const oracleLinux = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('ORACLE_LINUX'),
+  );
+  static const debian = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('DEBIAN'),
+  );
+  static const macos = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('MACOS'),
+  );
+  static const raspbian = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('RASPBIAN'),
+  );
+  static const rockyLinux = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('ROCKY_LINUX'),
+  );
+  static const almaLinux = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('ALMA_LINUX'),
+  );
+  static const amazonLinux2023 = DataSsmPatchBaselineOperatingSystem._(
+    TfArgLiteral('AMAZON_LINUX_2023'),
+  );
+
+  static const List<DataSsmPatchBaselineOperatingSystem> values = [
+    windows,
+    amazonLinux,
+    amazonLinux2,
+    amazonLinux2022,
+    ubuntu,
+    redhatEnterpriseLinux,
+    suse,
+    centos,
+    oracleLinux,
+    debian,
+    macos,
+    raspbian,
+    rockyLinux,
+    almaLinux,
+    amazonLinux2023,
+  ];
+}
+
 /// Factory wrapper for `aws_ssm_patch_baseline`.
 final class DataAwsSsmPatchBaseline extends Data {
   DataAwsSsmPatchBaseline(
     super.localName, {
     TfArg<bool>? defaultBaseline,
     TfArg<String>? namePrefix,
-    TfArg<String>? operatingSystem,
+    DataSsmPatchBaselineOperatingSystem? operatingSystem,
     required TfArg<String> owner,
     TfArg<String>? region,
     super.dependsOn,

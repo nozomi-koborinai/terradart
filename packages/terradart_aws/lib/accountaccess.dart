@@ -20,11 +20,17 @@ export 'src/accountaccess/aws_accountaccess_entitlement.dart'
         AccountaccessEntitlementPrincipalRole,
         AwsAccountaccessEntitlement;
 export 'src/data/aws_accountaccess_application.dart'
-    show DataAwsAccountaccessApplication;
+    show
+        DataAccountaccessApplicationLookup,
+        DataAccountaccessApplicationLookupArn,
+        DataAccountaccessApplicationLookupIdentityCenterInstanceArn,
+        DataAwsAccountaccessApplication;
 export 'src/data/aws_accountaccess_entitlements.dart'
     show
         DataAccountaccessEntitlementsFilter,
         DataAccountaccessEntitlementsIdentityCenter,
+        DataAccountaccessEntitlementsIdentityCenterGroupId,
+        DataAccountaccessEntitlementsIdentityCenterUserId,
         DataAccountaccessEntitlementsPrincipal,
         DataAccountaccessEntitlementsPrincipalRole,
         DataAwsAccountaccessEntitlements;

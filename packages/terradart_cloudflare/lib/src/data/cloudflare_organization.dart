@@ -8,6 +8,78 @@ import '../account/cloudflare_organization.dart';
 /// Sensitive field paths for `cloudflare_organization`.
 const Set<String> _cloudflareOrganizationSensitive = <String>{};
 
+/// Exactly one of `organization_id`, `filter` on `data.cloudflare_organization`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.organizationId(...)`.
+sealed class DataOrganizationLookup {
+  const DataOrganizationLookup();
+
+  /// Sets `organization_id`.
+  const factory DataOrganizationLookup.organizationId(
+    TfArg<String> organizationId,
+  ) = DataOrganizationLookupOrganizationId;
+
+  /// Sets `filter`.
+  const factory DataOrganizationLookup.filter(DataOrganizationFilter filter) =
+      DataOrganizationLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataOrganizationLookup.organizationId] choice: sets `organization_id`.
+final class DataOrganizationLookupOrganizationId
+    extends DataOrganizationLookup {
+  const DataOrganizationLookupOrganizationId(this.organizationId);
+
+  final TfArg<String> organizationId;
+
+  @internal
+  @override
+  String get blockKey => 'organization_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'organization_id': organizationId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'organization_id': organizationId};
+}
+
+/// The [DataOrganizationLookup.filter] choice: sets `filter`.
+final class DataOrganizationLookupFilter extends DataOrganizationLookup {
+  const DataOrganizationLookupFilter(this.filter);
+
+  final DataOrganizationFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_organization` (derived from provider schema).
 @immutable
@@ -175,18 +247,11 @@ final class DataOrganizationParent {
 final class DataCloudflareOrganization extends Data {
   DataCloudflareOrganization(
     super.localName, {
-    TfArg<String>? organizationId,
-    DataOrganizationFilter? filter,
+    required DataOrganizationLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(
-         terraformType: tfType,
-         argMap: {
-           'organization_id': ?organizationId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
-       );
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'cloudflare_organization';
 

@@ -10,6 +10,160 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_zero_trust_access_service_token`.
 const Set<String> _cloudflareZeroTrustAccessServiceTokenSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_zero_trust_access_service_token`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataZeroTrustAccessServiceTokenScope {
+  const DataZeroTrustAccessServiceTokenScope();
+
+  /// Sets `account_id`.
+  const factory DataZeroTrustAccessServiceTokenScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataZeroTrustAccessServiceTokenScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataZeroTrustAccessServiceTokenScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = DataZeroTrustAccessServiceTokenScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessServiceTokenScope.accountId] choice: sets `account_id`.
+final class DataZeroTrustAccessServiceTokenScopeAccountId
+    extends DataZeroTrustAccessServiceTokenScope {
+  const DataZeroTrustAccessServiceTokenScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataZeroTrustAccessServiceTokenScope.zoneId] choice: sets `zone_id`.
+final class DataZeroTrustAccessServiceTokenScopeZoneId
+    extends DataZeroTrustAccessServiceTokenScope {
+  const DataZeroTrustAccessServiceTokenScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
+/// Exactly one of `service_token_id`, `filter` on `data.cloudflare_zero_trust_access_service_token`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.serviceTokenId(...)`.
+sealed class DataZeroTrustAccessServiceTokenLookup {
+  const DataZeroTrustAccessServiceTokenLookup();
+
+  /// Sets `service_token_id`.
+  const factory DataZeroTrustAccessServiceTokenLookup.serviceTokenId(
+    TfArg<String> serviceTokenId,
+  ) = DataZeroTrustAccessServiceTokenLookupServiceTokenId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustAccessServiceTokenLookup.filter(
+    DataZeroTrustAccessServiceTokenFilter filter,
+  ) = DataZeroTrustAccessServiceTokenLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessServiceTokenLookup.serviceTokenId] choice: sets `service_token_id`.
+final class DataZeroTrustAccessServiceTokenLookupServiceTokenId
+    extends DataZeroTrustAccessServiceTokenLookup {
+  const DataZeroTrustAccessServiceTokenLookupServiceTokenId(
+    this.serviceTokenId,
+  );
+
+  final TfArg<String> serviceTokenId;
+
+  @internal
+  @override
+  String get blockKey => 'service_token_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'service_token_id': serviceTokenId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'service_token_id': serviceTokenId,
+  };
+}
+
+/// The [DataZeroTrustAccessServiceTokenLookup.filter] choice: sets `filter`.
+final class DataZeroTrustAccessServiceTokenLookupFilter
+    extends DataZeroTrustAccessServiceTokenLookup {
+  const DataZeroTrustAccessServiceTokenLookupFilter(this.filter);
+
+  final DataZeroTrustAccessServiceTokenFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_access_service_token` (derived from provider schema).
 @immutable
@@ -37,21 +191,14 @@ final class DataZeroTrustAccessServiceTokenFilter {
 final class DataCloudflareZeroTrustAccessServiceToken extends Data {
   DataCloudflareZeroTrustAccessServiceToken(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? serviceTokenId,
-    RefTo<CloudflareZone>? zoneId,
-    DataZeroTrustAccessServiceTokenFilter? filter,
+    required DataZeroTrustAccessServiceTokenScope scope,
+    required DataZeroTrustAccessServiceTokenLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'service_token_id': ?serviceTokenId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...scope.argMap, ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_access_service_token';

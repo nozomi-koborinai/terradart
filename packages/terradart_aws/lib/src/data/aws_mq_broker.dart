@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../mq/aws_mq_broker.dart';
@@ -7,12 +8,78 @@ import '../mq/aws_mq_broker.dart';
 /// Sensitive field paths for `aws_mq_broker`.
 const Set<String> _awsMqBrokerSensitive = <String>{};
 
+/// At most one of `broker_id`, `broker_name` on `data.aws_mq_broker`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.brokerId(...)`.
+sealed class DataMqBrokerLookup {
+  const DataMqBrokerLookup();
+
+  /// Sets `broker_id`.
+  const factory DataMqBrokerLookup.brokerId(TfArg<String> brokerId) =
+      DataMqBrokerLookupBrokerId;
+
+  /// Sets `broker_name`.
+  const factory DataMqBrokerLookup.brokerName(TfArg<String> brokerName) =
+      DataMqBrokerLookupBrokerName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataMqBrokerLookup.brokerId] choice: sets `broker_id`.
+final class DataMqBrokerLookupBrokerId extends DataMqBrokerLookup {
+  const DataMqBrokerLookupBrokerId(this.brokerId);
+
+  final TfArg<String> brokerId;
+
+  @internal
+  @override
+  String get blockKey => 'broker_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'broker_id': brokerId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'broker_id': brokerId};
+}
+
+/// The [DataMqBrokerLookup.brokerName] choice: sets `broker_name`.
+final class DataMqBrokerLookupBrokerName extends DataMqBrokerLookup {
+  const DataMqBrokerLookupBrokerName(this.brokerName);
+
+  final TfArg<String> brokerName;
+
+  @internal
+  @override
+  String get blockKey => 'broker_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'broker_name': brokerName.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'broker_name': brokerName};
+}
+
 /// Factory wrapper for `aws_mq_broker`.
 final class DataAwsMqBroker extends Data {
   DataAwsMqBroker(
     super.localName, {
-    TfArg<String>? brokerId,
-    TfArg<String>? brokerName,
+    DataMqBrokerLookup? lookup,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -20,12 +87,7 @@ final class DataAwsMqBroker extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'broker_id': ?brokerId,
-           'broker_name': ?brokerName,
-           'region': ?region,
-           'tags': ?tags,
-         },
+         argMap: {...?lookup?.argMap, 'region': ?region, 'tags': ?tags},
        );
 
   static const String tfType = 'aws_mq_broker';

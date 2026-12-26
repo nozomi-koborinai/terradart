@@ -1231,14 +1231,14 @@ AwsVpclatticeListenerRule.action:
           contains(
             'DataCloudflareRuleset(\n'
             "        'd_ruleset',\n"
-            '        zoneId: .literal(zoneId),\n'
-            "        id: .literal('00000000000000000000000000000001'),\n"
+            '        scope: .accountId(.literal(accountId)),\n'
+            "        lookup: .id(.literal('00000000000000000000000000000001')),\n"
             '      )',
           ),
         );
         expect(rendered.source, isNot(contains('rulesetId:')));
         expect(rendered.source, contains('DataCloudflareAccessRule('));
-        expect(rendered.source, contains('ruleId:'));
+        expect(rendered.source, contains('lookup: .ruleId('));
       },
     );
   });

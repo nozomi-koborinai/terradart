@@ -9,6 +9,77 @@ import '../web_analytics/cloudflare_web_analytics_site.dart';
 /// Sensitive field paths for `cloudflare_web_analytics_site`.
 const Set<String> _cloudflareWebAnalyticsSiteSensitive = <String>{};
 
+/// Exactly one of `site_id`, `filter` on `data.cloudflare_web_analytics_site`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.siteId(...)`.
+sealed class DataWebAnalyticsSiteLookup {
+  const DataWebAnalyticsSiteLookup();
+
+  /// Sets `site_id`.
+  const factory DataWebAnalyticsSiteLookup.siteId(TfArg<String> siteId) =
+      DataWebAnalyticsSiteLookupSiteId;
+
+  /// Sets `filter`.
+  const factory DataWebAnalyticsSiteLookup.filter(
+    DataWebAnalyticsSiteFilter filter,
+  ) = DataWebAnalyticsSiteLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataWebAnalyticsSiteLookup.siteId] choice: sets `site_id`.
+final class DataWebAnalyticsSiteLookupSiteId
+    extends DataWebAnalyticsSiteLookup {
+  const DataWebAnalyticsSiteLookupSiteId(this.siteId);
+
+  final TfArg<String> siteId;
+
+  @internal
+  @override
+  String get blockKey => 'site_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'site_id': siteId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'site_id': siteId};
+}
+
+/// The [DataWebAnalyticsSiteLookup.filter] choice: sets `filter`.
+final class DataWebAnalyticsSiteLookupFilter
+    extends DataWebAnalyticsSiteLookup {
+  const DataWebAnalyticsSiteLookupFilter(this.filter);
+
+  final DataWebAnalyticsSiteFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_web_analytics_site` (derived from provider schema).
 @immutable
@@ -45,18 +116,13 @@ final class DataCloudflareWebAnalyticsSite extends Data {
   DataCloudflareWebAnalyticsSite(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? siteId,
-    DataWebAnalyticsSiteFilter? filter,
+    required DataWebAnalyticsSiteLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'site_id': ?siteId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_web_analytics_site';

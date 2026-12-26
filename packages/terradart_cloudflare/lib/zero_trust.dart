@@ -8,40 +8,81 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/cloudflare_zero_trust_access_ai_controls_mcp_portal.dart'
     show
         DataCloudflareZeroTrustAccessAiControlsMcpPortal,
-        DataZeroTrustAccessAiControlsMcpPortalFilter;
+        DataZeroTrustAccessAiControlsMcpPortalFilter,
+        DataZeroTrustAccessAiControlsMcpPortalLookup,
+        DataZeroTrustAccessAiControlsMcpPortalLookupFilter,
+        DataZeroTrustAccessAiControlsMcpPortalLookupId;
 export 'src/data/cloudflare_zero_trust_access_ai_controls_mcp_portals.dart'
     show DataCloudflareZeroTrustAccessAiControlsMcpPortals;
 export 'src/data/cloudflare_zero_trust_access_ai_controls_mcp_server.dart'
     show
         DataCloudflareZeroTrustAccessAiControlsMcpServer,
-        DataZeroTrustAccessAiControlsMcpServerFilter;
+        DataZeroTrustAccessAiControlsMcpServerFilter,
+        DataZeroTrustAccessAiControlsMcpServerLookup,
+        DataZeroTrustAccessAiControlsMcpServerLookupFilter,
+        DataZeroTrustAccessAiControlsMcpServerLookupId;
 export 'src/data/cloudflare_zero_trust_access_ai_controls_mcp_servers.dart'
     show DataCloudflareZeroTrustAccessAiControlsMcpServers;
 export 'src/data/cloudflare_zero_trust_access_application.dart'
     show
         DataCloudflareZeroTrustAccessApplication,
-        DataZeroTrustAccessApplicationFilter;
+        DataZeroTrustAccessApplicationFilter,
+        DataZeroTrustAccessApplicationLookup,
+        DataZeroTrustAccessApplicationLookupAppId,
+        DataZeroTrustAccessApplicationLookupFilter,
+        DataZeroTrustAccessApplicationScope,
+        DataZeroTrustAccessApplicationScopeAccountId,
+        DataZeroTrustAccessApplicationScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_applications.dart'
-    show DataCloudflareZeroTrustAccessApplications;
+    show
+        DataCloudflareZeroTrustAccessApplications,
+        DataZeroTrustAccessApplicationsScope,
+        DataZeroTrustAccessApplicationsScopeAccountId,
+        DataZeroTrustAccessApplicationsScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_custom_page.dart'
     show DataCloudflareZeroTrustAccessCustomPage;
 export 'src/data/cloudflare_zero_trust_access_custom_pages.dart'
     show DataCloudflareZeroTrustAccessCustomPages;
 export 'src/data/cloudflare_zero_trust_access_group.dart'
-    show DataCloudflareZeroTrustAccessGroup, DataZeroTrustAccessGroupFilter;
+    show
+        DataCloudflareZeroTrustAccessGroup,
+        DataZeroTrustAccessGroupFilter,
+        DataZeroTrustAccessGroupLookup,
+        DataZeroTrustAccessGroupLookupFilter,
+        DataZeroTrustAccessGroupLookupGroupId,
+        DataZeroTrustAccessGroupScope,
+        DataZeroTrustAccessGroupScopeAccountId,
+        DataZeroTrustAccessGroupScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_groups.dart'
-    show DataCloudflareZeroTrustAccessGroups;
+    show
+        DataCloudflareZeroTrustAccessGroups,
+        DataZeroTrustAccessGroupsScope,
+        DataZeroTrustAccessGroupsScopeAccountId,
+        DataZeroTrustAccessGroupsScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_identity_provider.dart'
     show
         DataCloudflareZeroTrustAccessIdentityProvider,
-        DataZeroTrustAccessIdentityProviderFilter;
+        DataZeroTrustAccessIdentityProviderFilter,
+        DataZeroTrustAccessIdentityProviderLookup,
+        DataZeroTrustAccessIdentityProviderLookupFilter,
+        DataZeroTrustAccessIdentityProviderLookupIdentityProviderId,
+        DataZeroTrustAccessIdentityProviderScope,
+        DataZeroTrustAccessIdentityProviderScopeAccountId,
+        DataZeroTrustAccessIdentityProviderScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_identity_providers.dart'
-    show DataCloudflareZeroTrustAccessIdentityProviders;
+    show
+        DataCloudflareZeroTrustAccessIdentityProviders,
+        DataZeroTrustAccessIdentityProvidersScope,
+        DataZeroTrustAccessIdentityProvidersScopeAccountId,
+        DataZeroTrustAccessIdentityProvidersScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_infrastructure_target.dart'
     show
         DataCloudflareZeroTrustAccessInfrastructureTarget,
         DataZeroTrustAccessInfrastructureTargetDirection,
         DataZeroTrustAccessInfrastructureTargetFilter,
+        DataZeroTrustAccessInfrastructureTargetLookup,
+        DataZeroTrustAccessInfrastructureTargetLookupFilter,
+        DataZeroTrustAccessInfrastructureTargetLookupTargetId,
         DataZeroTrustAccessInfrastructureTargetOrder;
 export 'src/data/cloudflare_zero_trust_access_infrastructure_targets.dart'
     show
@@ -51,11 +92,23 @@ export 'src/data/cloudflare_zero_trust_access_infrastructure_targets.dart'
 export 'src/data/cloudflare_zero_trust_access_key_configuration.dart'
     show DataCloudflareZeroTrustAccessKeyConfiguration;
 export 'src/data/cloudflare_zero_trust_access_mtls_certificate.dart'
-    show DataCloudflareZeroTrustAccessMtlsCertificate;
+    show
+        DataCloudflareZeroTrustAccessMtlsCertificate,
+        DataZeroTrustAccessMtlsCertificateScope,
+        DataZeroTrustAccessMtlsCertificateScopeAccountId,
+        DataZeroTrustAccessMtlsCertificateScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_mtls_certificates.dart'
-    show DataCloudflareZeroTrustAccessMtlsCertificates;
+    show
+        DataCloudflareZeroTrustAccessMtlsCertificates,
+        DataZeroTrustAccessMtlsCertificatesScope,
+        DataZeroTrustAccessMtlsCertificatesScopeAccountId,
+        DataZeroTrustAccessMtlsCertificatesScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_mtls_hostname_settings.dart'
-    show DataCloudflareZeroTrustAccessMtlsHostnameSettings;
+    show
+        DataCloudflareZeroTrustAccessMtlsHostnameSettings,
+        DataZeroTrustAccessMtlsHostnameSettingsScope,
+        DataZeroTrustAccessMtlsHostnameSettingsScopeAccountId,
+        DataZeroTrustAccessMtlsHostnameSettingsScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_policies.dart'
     show DataCloudflareZeroTrustAccessPolicies;
 export 'src/data/cloudflare_zero_trust_access_policy.dart'
@@ -63,13 +116,31 @@ export 'src/data/cloudflare_zero_trust_access_policy.dart'
 export 'src/data/cloudflare_zero_trust_access_service_token.dart'
     show
         DataCloudflareZeroTrustAccessServiceToken,
-        DataZeroTrustAccessServiceTokenFilter;
+        DataZeroTrustAccessServiceTokenFilter,
+        DataZeroTrustAccessServiceTokenLookup,
+        DataZeroTrustAccessServiceTokenLookupFilter,
+        DataZeroTrustAccessServiceTokenLookupServiceTokenId,
+        DataZeroTrustAccessServiceTokenScope,
+        DataZeroTrustAccessServiceTokenScopeAccountId,
+        DataZeroTrustAccessServiceTokenScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_service_tokens.dart'
-    show DataCloudflareZeroTrustAccessServiceTokens;
+    show
+        DataCloudflareZeroTrustAccessServiceTokens,
+        DataZeroTrustAccessServiceTokensScope,
+        DataZeroTrustAccessServiceTokensScopeAccountId,
+        DataZeroTrustAccessServiceTokensScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_short_lived_certificate.dart'
-    show DataCloudflareZeroTrustAccessShortLivedCertificate;
+    show
+        DataCloudflareZeroTrustAccessShortLivedCertificate,
+        DataZeroTrustAccessShortLivedCertificateScope,
+        DataZeroTrustAccessShortLivedCertificateScopeAccountId,
+        DataZeroTrustAccessShortLivedCertificateScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_short_lived_certificates.dart'
-    show DataCloudflareZeroTrustAccessShortLivedCertificates;
+    show
+        DataCloudflareZeroTrustAccessShortLivedCertificates,
+        DataZeroTrustAccessShortLivedCertificatesScope,
+        DataZeroTrustAccessShortLivedCertificatesScopeAccountId,
+        DataZeroTrustAccessShortLivedCertificatesScopeZoneId;
 export 'src/data/cloudflare_zero_trust_access_tag.dart'
     show DataCloudflareZeroTrustAccessTag;
 export 'src/data/cloudflare_zero_trust_access_tags.dart'
@@ -82,12 +153,20 @@ export 'src/data/cloudflare_zero_trust_casb_finding_type.dart'
         DataZeroTrustCasbFindingTypeLookup,
         DataZeroTrustCasbFindingTypeLookupFilter,
         DataZeroTrustCasbFindingTypeLookupFindingTypeId,
-        DataZeroTrustCasbFindingTypeOrder;
+        DataZeroTrustCasbFindingTypeOrder,
+        DataZeroTrustCasbFindingTypeOrigins,
+        DataZeroTrustCasbFindingTypeSeverities,
+        DataZeroTrustCasbFindingTypeTypes,
+        DataZeroTrustCasbFindingTypeVendors;
 export 'src/data/cloudflare_zero_trust_casb_finding_types.dart'
     show
         DataCloudflareZeroTrustCasbFindingTypes,
+        DataZeroTrustCasbFindingTypes,
         DataZeroTrustCasbFindingTypesDirection,
-        DataZeroTrustCasbFindingTypesOrder;
+        DataZeroTrustCasbFindingTypesOrder,
+        DataZeroTrustCasbFindingTypesOrigins,
+        DataZeroTrustCasbFindingTypesSeverities,
+        DataZeroTrustCasbFindingTypesVendors;
 export 'src/data/cloudflare_zero_trust_casb_integration.dart'
     show
         DataCloudflareZeroTrustCasbIntegration,
@@ -272,7 +351,10 @@ export 'src/data/cloudflare_zero_trust_device_custom_profile.dart'
     show
         DataCloudflareZeroTrustDeviceCustomProfile,
         DataZeroTrustDeviceCustomProfileFilter,
-        DataZeroTrustDeviceCustomProfileFilterProfileType;
+        DataZeroTrustDeviceCustomProfileFilterProfileType,
+        DataZeroTrustDeviceCustomProfileLookup,
+        DataZeroTrustDeviceCustomProfileLookupFilter,
+        DataZeroTrustDeviceCustomProfileLookupPolicyId;
 export 'src/data/cloudflare_zero_trust_device_custom_profile_local_domain_fallback.dart'
     show DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback;
 export 'src/data/cloudflare_zero_trust_device_custom_profiles.dart'
@@ -292,7 +374,10 @@ export 'src/data/cloudflare_zero_trust_device_deployment_groups_list.dart'
 export 'src/data/cloudflare_zero_trust_device_ip_profile.dart'
     show
         DataCloudflareZeroTrustDeviceIpProfile,
-        DataZeroTrustDeviceIpProfileFilter;
+        DataZeroTrustDeviceIpProfileFilter,
+        DataZeroTrustDeviceIpProfileLookup,
+        DataZeroTrustDeviceIpProfileLookupFilter,
+        DataZeroTrustDeviceIpProfileLookupProfileId;
 export 'src/data/cloudflare_zero_trust_device_ip_profiles.dart'
     show DataCloudflareZeroTrustDeviceIpProfiles;
 export 'src/data/cloudflare_zero_trust_device_managed_networks.dart'
@@ -323,6 +408,9 @@ export 'src/data/cloudflare_zero_trust_dex_test.dart'
         DataCloudflareZeroTrustDexTest,
         DataZeroTrustDexTestFilter,
         DataZeroTrustDexTestKind,
+        DataZeroTrustDexTestLookup,
+        DataZeroTrustDexTestLookupDexTestId,
+        DataZeroTrustDexTestLookupFilter,
         DataZeroTrustDexTestTargetPolicies;
 export 'src/data/cloudflare_zero_trust_dex_tests.dart'
     show DataCloudflareZeroTrustDexTests, DataZeroTrustDexTestsKind;
@@ -387,6 +475,9 @@ export 'src/data/cloudflare_zero_trust_dns_location.dart'
         DataCloudflareZeroTrustDnsLocation,
         DataZeroTrustDnsLocationDirection,
         DataZeroTrustDnsLocationFilter,
+        DataZeroTrustDnsLocationLookup,
+        DataZeroTrustDnsLocationLookupFilter,
+        DataZeroTrustDnsLocationLookupLocationId,
         DataZeroTrustDnsLocationOrderBy;
 export 'src/data/cloudflare_zero_trust_dns_locations.dart'
     show
@@ -419,12 +510,18 @@ export 'src/data/cloudflare_zero_trust_gateway_policy.dart'
         DataCloudflareZeroTrustGatewayPolicy,
         DataZeroTrustGatewayPolicyDirection,
         DataZeroTrustGatewayPolicyFilter,
+        DataZeroTrustGatewayPolicyLookup,
+        DataZeroTrustGatewayPolicyLookupFilter,
+        DataZeroTrustGatewayPolicyLookupRuleId,
         DataZeroTrustGatewayPolicyOrderBy;
 export 'src/data/cloudflare_zero_trust_gateway_proxy_endpoint.dart'
     show
         DataCloudflareZeroTrustGatewayProxyEndpoint,
         DataZeroTrustGatewayProxyEndpointDirection,
         DataZeroTrustGatewayProxyEndpointFilter,
+        DataZeroTrustGatewayProxyEndpointLookup,
+        DataZeroTrustGatewayProxyEndpointLookupFilter,
+        DataZeroTrustGatewayProxyEndpointLookupProxyEndpointId,
         DataZeroTrustGatewayProxyEndpointOrderBy;
 export 'src/data/cloudflare_zero_trust_gateway_proxy_endpoints.dart'
     show
@@ -439,6 +536,9 @@ export 'src/data/cloudflare_zero_trust_list.dart'
         DataZeroTrustListDirection,
         DataZeroTrustListFilter,
         DataZeroTrustListFilterType,
+        DataZeroTrustListLookup,
+        DataZeroTrustListLookupFilter,
+        DataZeroTrustListLookupListId,
         DataZeroTrustListOrderBy;
 export 'src/data/cloudflare_zero_trust_lists.dart'
     show
@@ -449,17 +549,27 @@ export 'src/data/cloudflare_zero_trust_lists.dart'
 export 'src/data/cloudflare_zero_trust_network_hostname_route.dart'
     show
         DataCloudflareZeroTrustNetworkHostnameRoute,
-        DataZeroTrustNetworkHostnameRouteFilter;
+        DataZeroTrustNetworkHostnameRouteFilter,
+        DataZeroTrustNetworkHostnameRouteLookup,
+        DataZeroTrustNetworkHostnameRouteLookupFilter,
+        DataZeroTrustNetworkHostnameRouteLookupHostnameRouteId;
 export 'src/data/cloudflare_zero_trust_network_hostname_routes.dart'
     show DataCloudflareZeroTrustNetworkHostnameRoutes;
 export 'src/data/cloudflare_zero_trust_organization.dart'
-    show DataCloudflareZeroTrustOrganization;
+    show
+        DataCloudflareZeroTrustOrganization,
+        DataZeroTrustOrganizationScope,
+        DataZeroTrustOrganizationScopeAccountId,
+        DataZeroTrustOrganizationScopeZoneId;
 export 'src/data/cloudflare_zero_trust_organization_trust_settings.dart'
     show DataCloudflareZeroTrustOrganizationTrustSettings;
 export 'src/data/cloudflare_zero_trust_resource_library_application.dart'
     show
         DataCloudflareZeroTrustResourceLibraryApplication,
-        DataZeroTrustResourceLibraryApplicationFilter;
+        DataZeroTrustResourceLibraryApplicationFilter,
+        DataZeroTrustResourceLibraryApplicationLookup,
+        DataZeroTrustResourceLibraryApplicationLookupFilter,
+        DataZeroTrustResourceLibraryApplicationLookupId;
 export 'src/data/cloudflare_zero_trust_resource_library_applications.dart'
     show DataCloudflareZeroTrustResourceLibraryApplications;
 export 'src/data/cloudflare_zero_trust_resource_library_categories.dart'
@@ -476,21 +586,33 @@ export 'src/data/cloudflare_zero_trust_tunnel_cloudflared.dart'
     show
         DataCloudflareZeroTrustTunnelCloudflared,
         DataZeroTrustTunnelCloudflaredFilter,
-        DataZeroTrustTunnelCloudflaredFilterStatus;
+        DataZeroTrustTunnelCloudflaredFilterStatus,
+        DataZeroTrustTunnelCloudflaredLookup,
+        DataZeroTrustTunnelCloudflaredLookupFilter,
+        DataZeroTrustTunnelCloudflaredLookupTunnelId;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflared_config.dart'
     show DataCloudflareZeroTrustTunnelCloudflaredConfig;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflared_route.dart'
     show
         DataCloudflareZeroTrustTunnelCloudflaredRoute,
-        DataZeroTrustTunnelCloudflaredRouteFilter;
+        DataZeroTrustTunnelCloudflaredRouteFilter,
+        DataZeroTrustTunnelCloudflaredRouteLookup,
+        DataZeroTrustTunnelCloudflaredRouteLookupFilter,
+        DataZeroTrustTunnelCloudflaredRouteLookupRouteId,
+        DataZeroTrustTunnelCloudflaredRouteTunTypes;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflared_routes.dart'
-    show DataCloudflareZeroTrustTunnelCloudflaredRoutes;
+    show
+        DataCloudflareZeroTrustTunnelCloudflaredRoutes,
+        DataZeroTrustTunnelCloudflaredRoutesTunTypes;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflared_token.dart'
     show DataCloudflareZeroTrustTunnelCloudflaredToken;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.dart'
     show
         DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork,
-        DataZeroTrustTunnelCloudflaredVirtualNetworkFilter;
+        DataZeroTrustTunnelCloudflaredVirtualNetworkFilter,
+        DataZeroTrustTunnelCloudflaredVirtualNetworkLookup,
+        DataZeroTrustTunnelCloudflaredVirtualNetworkLookupFilter,
+        DataZeroTrustTunnelCloudflaredVirtualNetworkLookupVirtualNetworkId;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflared_virtual_networks.dart'
     show DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks;
 export 'src/data/cloudflare_zero_trust_tunnel_cloudflareds.dart'
@@ -501,7 +623,10 @@ export 'src/data/cloudflare_zero_trust_tunnel_warp_connector.dart'
     show
         DataCloudflareZeroTrustTunnelWarpConnector,
         DataZeroTrustTunnelWarpConnectorFilter,
-        DataZeroTrustTunnelWarpConnectorFilterStatus;
+        DataZeroTrustTunnelWarpConnectorFilterStatus,
+        DataZeroTrustTunnelWarpConnectorLookup,
+        DataZeroTrustTunnelWarpConnectorLookupFilter,
+        DataZeroTrustTunnelWarpConnectorLookupTunnelId;
 export 'src/data/cloudflare_zero_trust_tunnel_warp_connector_config.dart'
     show DataCloudflareZeroTrustTunnelWarpConnectorConfig;
 export 'src/data/cloudflare_zero_trust_tunnel_warp_connector_token.dart'
@@ -548,6 +673,7 @@ export 'src/zero_trust/cloudflare_zero_trust_access_application.dart'
         ZeroTrustAccessApplicationCustomAttributes,
         ZeroTrustAccessApplicationCustomAttributesSource,
         ZeroTrustAccessApplicationCustomClaims,
+        ZeroTrustAccessApplicationCustomClaimsScope,
         ZeroTrustAccessApplicationCustomClaimsSource,
         ZeroTrustAccessApplicationDecision,
         ZeroTrustAccessApplicationDestinations,
@@ -603,6 +729,8 @@ export 'src/zero_trust/cloudflare_zero_trust_access_application.dart'
         ZeroTrustAccessApplicationScheme,
         ZeroTrustAccessApplicationScimConfig,
         ZeroTrustAccessApplicationScope,
+        ZeroTrustAccessApplicationScopeAccountId,
+        ZeroTrustAccessApplicationScopeZoneId,
         ZeroTrustAccessApplicationScopes,
         ZeroTrustAccessApplicationServiceToken,
         ZeroTrustAccessApplicationSsh,
@@ -648,6 +776,9 @@ export 'src/zero_trust/cloudflare_zero_trust_access_group.dart'
         ZeroTrustAccessGroupOkta,
         ZeroTrustAccessGroupRequire,
         ZeroTrustAccessGroupSaml,
+        ZeroTrustAccessGroupScope,
+        ZeroTrustAccessGroupScopeAccountId,
+        ZeroTrustAccessGroupScopeZoneId,
         ZeroTrustAccessGroupServiceToken,
         ZeroTrustAccessGroupServiceTokenTag,
         ZeroTrustAccessGroupUserRiskScore,
@@ -660,6 +791,9 @@ export 'src/zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
         ZeroTrustAccessIdentityProviderIdentityUpdateBehavior,
         ZeroTrustAccessIdentityProviderPrompt,
         ZeroTrustAccessIdentityProviderScimConfig,
+        ZeroTrustAccessIdentityProviderScope,
+        ZeroTrustAccessIdentityProviderScopeAccountId,
+        ZeroTrustAccessIdentityProviderScopeZoneId,
         ZeroTrustAccessIdentityProviderType;
 export 'src/zero_trust/cloudflare_zero_trust_access_infrastructure_target.dart'
     show
@@ -670,11 +804,18 @@ export 'src/zero_trust/cloudflare_zero_trust_access_infrastructure_target.dart'
 export 'src/zero_trust/cloudflare_zero_trust_access_key_configuration.dart'
     show CloudflareZeroTrustAccessKeyConfiguration;
 export 'src/zero_trust/cloudflare_zero_trust_access_mtls_certificate.dart'
-    show CloudflareZeroTrustAccessMtlsCertificate;
+    show
+        CloudflareZeroTrustAccessMtlsCertificate,
+        ZeroTrustAccessMtlsCertificateScope,
+        ZeroTrustAccessMtlsCertificateScopeAccountId,
+        ZeroTrustAccessMtlsCertificateScopeZoneId;
 export 'src/zero_trust/cloudflare_zero_trust_access_mtls_hostname_settings.dart'
     show
         CloudflareZeroTrustAccessMtlsHostnameSettings,
-        ZeroTrustAccessMtlsHostnameSettings;
+        ZeroTrustAccessMtlsHostnameSettings,
+        ZeroTrustAccessMtlsHostnameSettingsScope,
+        ZeroTrustAccessMtlsHostnameSettingsScopeAccountId,
+        ZeroTrustAccessMtlsHostnameSettingsScopeZoneId;
 export 'src/zero_trust/cloudflare_zero_trust_access_policy.dart'
     show
         CloudflareZeroTrustAccessPolicy,
@@ -718,9 +859,17 @@ export 'src/zero_trust/cloudflare_zero_trust_access_policy.dart'
         ZeroTrustAccessPolicyUserRiskScore,
         ZeroTrustAccessPolicyUserRiskScoreUserRiskScore;
 export 'src/zero_trust/cloudflare_zero_trust_access_service_token.dart'
-    show CloudflareZeroTrustAccessServiceToken;
+    show
+        CloudflareZeroTrustAccessServiceToken,
+        ZeroTrustAccessServiceTokenScope,
+        ZeroTrustAccessServiceTokenScopeAccountId,
+        ZeroTrustAccessServiceTokenScopeZoneId;
 export 'src/zero_trust/cloudflare_zero_trust_access_short_lived_certificate.dart'
-    show CloudflareZeroTrustAccessShortLivedCertificate;
+    show
+        CloudflareZeroTrustAccessShortLivedCertificate,
+        ZeroTrustAccessShortLivedCertificateScope,
+        ZeroTrustAccessShortLivedCertificateScopeAccountId,
+        ZeroTrustAccessShortLivedCertificateScopeZoneId;
 export 'src/zero_trust/cloudflare_zero_trust_access_tag.dart'
     show CloudflareZeroTrustAccessTag;
 export 'src/zero_trust/cloudflare_zero_trust_casb_finding_type.dart'
@@ -1043,6 +1192,9 @@ export 'src/zero_trust/cloudflare_zero_trust_organization.dart'
         ZeroTrustOrganizationMfaConfig,
         ZeroTrustOrganizationMfaPivKeyRequirements,
         ZeroTrustOrganizationPinPolicy,
+        ZeroTrustOrganizationScope,
+        ZeroTrustOrganizationScopeAccountId,
+        ZeroTrustOrganizationScopeZoneId,
         ZeroTrustOrganizationServiceTokenInactivity,
         ZeroTrustOrganizationSshKeyType,
         ZeroTrustOrganizationTouchPolicy;

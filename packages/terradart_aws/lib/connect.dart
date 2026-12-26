@@ -91,27 +91,78 @@ export 'src/connect/aws_connect_vocabulary.dart'
     show AwsConnectVocabulary, ConnectVocabularyLanguageCode;
 export 'src/data/aws_connect_bot_association.dart'
     show DataAwsConnectBotAssociation, DataConnectBotAssociationLexBot;
-export 'src/data/aws_connect_contact_flow.dart' show DataAwsConnectContactFlow;
+export 'src/data/aws_connect_contact_flow.dart'
+    show
+        DataAwsConnectContactFlow,
+        DataConnectContactFlowLookup,
+        DataConnectContactFlowLookupContactFlowId,
+        DataConnectContactFlowLookupName;
 export 'src/data/aws_connect_contact_flow_module.dart'
-    show DataAwsConnectContactFlowModule;
+    show
+        DataAwsConnectContactFlowModule,
+        DataConnectContactFlowModuleLookup,
+        DataConnectContactFlowModuleLookupContactFlowModuleId,
+        DataConnectContactFlowModuleLookupName;
 export 'src/data/aws_connect_hours_of_operation.dart'
-    show DataAwsConnectHoursOfOperation;
-export 'src/data/aws_connect_instance.dart' show DataAwsConnectInstance;
+    show
+        DataAwsConnectHoursOfOperation,
+        DataConnectHoursOfOperationLookup,
+        DataConnectHoursOfOperationLookupHoursOfOperationId,
+        DataConnectHoursOfOperationLookupName;
+export 'src/data/aws_connect_instance.dart'
+    show
+        DataAwsConnectInstance,
+        DataConnectInstanceLookup,
+        DataConnectInstanceLookupInstanceAlias,
+        DataConnectInstanceLookupInstanceId;
 export 'src/data/aws_connect_instance_storage_config.dart'
-    show DataAwsConnectInstanceStorageConfig;
+    show
+        DataAwsConnectInstanceStorageConfig,
+        DataConnectInstanceStorageConfigResourceType;
 export 'src/data/aws_connect_lambda_function_association.dart'
     show DataAwsConnectLambdaFunctionAssociation;
 export 'src/data/aws_connect_prompt.dart' show DataAwsConnectPrompt;
-export 'src/data/aws_connect_queue.dart' show DataAwsConnectQueue;
+export 'src/data/aws_connect_queue.dart'
+    show
+        DataAwsConnectQueue,
+        DataConnectQueueLookup,
+        DataConnectQueueLookupName,
+        DataConnectQueueLookupQueueId;
 export 'src/data/aws_connect_quick_connect.dart'
-    show DataAwsConnectQuickConnect;
+    show
+        DataAwsConnectQuickConnect,
+        DataConnectQuickConnectLookup,
+        DataConnectQuickConnectLookupName,
+        DataConnectQuickConnectLookupQuickConnectId;
 export 'src/data/aws_connect_routing_profile.dart'
-    show DataAwsConnectRoutingProfile;
+    show
+        DataAwsConnectRoutingProfile,
+        DataConnectRoutingProfileLookup,
+        DataConnectRoutingProfileLookupName,
+        DataConnectRoutingProfileLookupRoutingProfileId;
 export 'src/data/aws_connect_security_profile.dart'
-    show DataAwsConnectSecurityProfile;
-export 'src/data/aws_connect_user.dart' show DataAwsConnectUser;
+    show
+        DataAwsConnectSecurityProfile,
+        DataConnectSecurityProfileLookup,
+        DataConnectSecurityProfileLookupName,
+        DataConnectSecurityProfileLookupSecurityProfileId;
+export 'src/data/aws_connect_user.dart'
+    show
+        DataAwsConnectUser,
+        DataConnectUserLookup,
+        DataConnectUserLookupName,
+        DataConnectUserLookupUserId;
 export 'src/data/aws_connect_user_hierarchy_group.dart'
-    show DataAwsConnectUserHierarchyGroup;
+    show
+        DataAwsConnectUserHierarchyGroup,
+        DataConnectUserHierarchyGroupLookup,
+        DataConnectUserHierarchyGroupLookupHierarchyGroupId,
+        DataConnectUserHierarchyGroupLookupName;
 export 'src/data/aws_connect_user_hierarchy_structure.dart'
     show DataAwsConnectUserHierarchyStructure;
-export 'src/data/aws_connect_vocabulary.dart' show DataAwsConnectVocabulary;
+export 'src/data/aws_connect_vocabulary.dart'
+    show
+        DataAwsConnectVocabulary,
+        DataConnectVocabularyLookup,
+        DataConnectVocabularyLookupName,
+        DataConnectVocabularyLookupVocabularyId;

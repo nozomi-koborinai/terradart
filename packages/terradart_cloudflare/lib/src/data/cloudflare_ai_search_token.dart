@@ -9,6 +9,74 @@ import '../ai/cloudflare_ai_search_token.dart';
 /// Sensitive field paths for `cloudflare_ai_search_token`.
 const Set<String> _cloudflareAiSearchTokenSensitive = <String>{};
 
+/// Exactly one of `id`, `filter` on `data.cloudflare_ai_search_token`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataAiSearchTokenLookup {
+  const DataAiSearchTokenLookup();
+
+  /// Sets `id`.
+  const factory DataAiSearchTokenLookup.id(TfArg<String> id) =
+      DataAiSearchTokenLookupId;
+
+  /// Sets `filter`.
+  const factory DataAiSearchTokenLookup.filter(DataAiSearchTokenFilter filter) =
+      DataAiSearchTokenLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAiSearchTokenLookup.id] choice: sets `id`.
+final class DataAiSearchTokenLookupId extends DataAiSearchTokenLookup {
+  const DataAiSearchTokenLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataAiSearchTokenLookup.filter] choice: sets `filter`.
+final class DataAiSearchTokenLookupFilter extends DataAiSearchTokenLookup {
+  const DataAiSearchTokenLookupFilter(this.filter);
+
+  final DataAiSearchTokenFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_ai_search_token` (derived from provider schema).
 @immutable
@@ -31,18 +99,13 @@ final class DataCloudflareAiSearchToken extends Data {
   DataCloudflareAiSearchToken(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? id,
-    DataAiSearchTokenFilter? filter,
+    required DataAiSearchTokenLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'id': ?id,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_ai_search_token';

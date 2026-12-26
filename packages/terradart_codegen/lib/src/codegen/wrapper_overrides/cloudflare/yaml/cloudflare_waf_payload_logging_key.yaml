@@ -5,12 +5,6 @@ deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
 
-exactlyOneOf:
-  - "account_id, zone_id"
-
-sealedNames:
-  "account_id, zone_id": scope
-
 paramOrder:
   - account_id
   - zone_id

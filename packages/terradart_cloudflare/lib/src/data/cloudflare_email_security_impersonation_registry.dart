@@ -10,6 +10,84 @@ import '../email/cloudflare_email_security_impersonation_registry.dart';
 const Set<String> _cloudflareEmailSecurityImpersonationRegistrySensitive =
     <String>{};
 
+/// Exactly one of `impersonation_registry_id`, `filter` on `data.cloudflare_email_security_impersonation_registry`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.impersonationRegistryId(...)`.
+sealed class DataEmailSecurityImpersonationRegistryLookup {
+  const DataEmailSecurityImpersonationRegistryLookup();
+
+  /// Sets `impersonation_registry_id`.
+  const factory DataEmailSecurityImpersonationRegistryLookup.impersonationRegistryId(
+    TfArg<String> impersonationRegistryId,
+  ) = DataEmailSecurityImpersonationRegistryLookupImpersonationRegistryId;
+
+  /// Sets `filter`.
+  const factory DataEmailSecurityImpersonationRegistryLookup.filter(
+    DataEmailSecurityImpersonationRegistryFilter filter,
+  ) = DataEmailSecurityImpersonationRegistryLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailSecurityImpersonationRegistryLookup.impersonationRegistryId] choice: sets `impersonation_registry_id`.
+final class DataEmailSecurityImpersonationRegistryLookupImpersonationRegistryId
+    extends DataEmailSecurityImpersonationRegistryLookup {
+  const DataEmailSecurityImpersonationRegistryLookupImpersonationRegistryId(
+    this.impersonationRegistryId,
+  );
+
+  final TfArg<String> impersonationRegistryId;
+
+  @internal
+  @override
+  String get blockKey => 'impersonation_registry_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'impersonation_registry_id': impersonationRegistryId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'impersonation_registry_id': impersonationRegistryId,
+  };
+}
+
+/// The [DataEmailSecurityImpersonationRegistryLookup.filter] choice: sets `filter`.
+final class DataEmailSecurityImpersonationRegistryLookupFilter
+    extends DataEmailSecurityImpersonationRegistryLookup {
+  const DataEmailSecurityImpersonationRegistryLookupFilter(this.filter);
+
+  final DataEmailSecurityImpersonationRegistryFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_security_impersonation_registry` (derived from provider schema).
 @immutable
@@ -141,18 +219,13 @@ final class DataCloudflareEmailSecurityImpersonationRegistry extends Data {
   DataCloudflareEmailSecurityImpersonationRegistry(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? impersonationRegistryId,
-    DataEmailSecurityImpersonationRegistryFilter? filter,
+    required DataEmailSecurityImpersonationRegistryLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'impersonation_registry_id': ?impersonationRegistryId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType =

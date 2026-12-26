@@ -898,6 +898,35 @@ void main() {
       expect(deriveSealedConcept(['s3', 'gcs']), isNull);
     });
 
+    test('a data source names its identifiers and filters lookup', () {
+      String? data(List<String> members) =>
+          deriveRootSealedConcept(WrapperOverrideKind.dataSource, members);
+      expect(data(['id', 'name']), 'lookup');
+      expect(data(['rule_id', 'filter']), 'lookup');
+      expect(data(['policy_id', 'find_one_by']), 'lookup');
+      expect(
+        data(['custom_key_store_id', 'custom_key_store_name']),
+        'lookup',
+        reason: 'before the shared prefix',
+      );
+      expect(data(['name', 'name_prefix']), 'name');
+      expect(data(['region', 'aws_region']), isNull);
+      expect(
+        deriveRootSealedConcept(WrapperOverrideKind.resource, ['id', 'name']),
+        isNull,
+        reason: 'a resource looks nothing up',
+      );
+    });
+
+    test('an account or a zone is a scope on both kinds', () {
+      for (final kind in WrapperOverrideKind.values) {
+        expect(
+          deriveRootSealedConcept(kind, ['zone_id', 'account_id']),
+          'scope',
+        );
+      }
+    });
+
     test('a fallback that clashes is an error, not a repeating name', () {
       final resolved = resolveSealedName(
         members: ['a', 'b'],
@@ -2030,6 +2059,7 @@ void main() {
       rootSealedTypeNames(
         'LinuxVirtualMachine',
         blockGroups(_linuxGroups, const []),
+        kind: WrapperOverrideKind.resource,
         sealedNames: _linuxNames,
       ),
       {

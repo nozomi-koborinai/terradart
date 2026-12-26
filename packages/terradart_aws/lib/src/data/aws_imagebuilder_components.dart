@@ -6,6 +6,38 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_imagebuilder_components`.
 const Set<String> _awsImagebuilderComponentsSensitive = <String>{};
 
+/// Data Imagebuilder Components enum for `owner`.
+extension type const DataImagebuilderComponentsOwner._(TfArg<String> _)
+    implements TfArg<String> {
+  DataImagebuilderComponentsOwner.variable(String name)
+    : this._(TfArg.variable(name));
+  DataImagebuilderComponentsOwner.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataImagebuilderComponentsOwner.arg(TfArg<String> arg) : this._(arg);
+
+  static const self = DataImagebuilderComponentsOwner._(TfArgLiteral('Self'));
+  static const shared = DataImagebuilderComponentsOwner._(
+    TfArgLiteral('Shared'),
+  );
+  static const amazon = DataImagebuilderComponentsOwner._(
+    TfArgLiteral('Amazon'),
+  );
+  static const thirdParty = DataImagebuilderComponentsOwner._(
+    TfArgLiteral('ThirdParty'),
+  );
+  static const awsmarketplace = DataImagebuilderComponentsOwner._(
+    TfArgLiteral('AWSMarketplace'),
+  );
+
+  static const List<DataImagebuilderComponentsOwner> values = [
+    self,
+    shared,
+    amazon,
+    thirdParty,
+    awsmarketplace,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_imagebuilder_components` (derived from provider schema).
 @immutable
@@ -30,7 +62,7 @@ final class DataImagebuilderComponentsFilter {
 final class DataAwsImagebuilderComponents extends Data {
   DataAwsImagebuilderComponents(
     super.localName, {
-    TfArg<String>? owner,
+    DataImagebuilderComponentsOwner? owner,
     TfArg<String>? region,
     List<DataImagebuilderComponentsFilter>? filter,
     super.dependsOn,

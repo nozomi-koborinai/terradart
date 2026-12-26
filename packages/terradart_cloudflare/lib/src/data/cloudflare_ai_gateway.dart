@@ -9,6 +9,74 @@ import '../ai/cloudflare_ai_gateway.dart';
 /// Sensitive field paths for `cloudflare_ai_gateway`.
 const Set<String> _cloudflareAiGatewaySensitive = <String>{};
 
+/// Exactly one of `id`, `filter` on `data.cloudflare_ai_gateway`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataAiGatewayLookup {
+  const DataAiGatewayLookup();
+
+  /// Sets `id`.
+  const factory DataAiGatewayLookup.id(TfArg<String> id) =
+      DataAiGatewayLookupId;
+
+  /// Sets `filter`.
+  const factory DataAiGatewayLookup.filter(DataAiGatewayFilter filter) =
+      DataAiGatewayLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAiGatewayLookup.id] choice: sets `id`.
+final class DataAiGatewayLookupId extends DataAiGatewayLookup {
+  const DataAiGatewayLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataAiGatewayLookup.filter] choice: sets `filter`.
+final class DataAiGatewayLookupFilter extends DataAiGatewayLookup {
+  const DataAiGatewayLookupFilter(this.filter);
+
+  final DataAiGatewayFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_ai_gateway` (derived from provider schema).
 @immutable
@@ -31,18 +99,13 @@ final class DataCloudflareAiGateway extends Data {
   DataCloudflareAiGateway(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? id,
-    DataAiGatewayFilter? filter,
+    required DataAiGatewayLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'id': ?id,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_ai_gateway';

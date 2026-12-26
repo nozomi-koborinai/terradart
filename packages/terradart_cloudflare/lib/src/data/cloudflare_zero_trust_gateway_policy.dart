@@ -9,6 +9,77 @@ import '../zero_trust/cloudflare_zero_trust_gateway_policy.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_gateway_policy`.
 const Set<String> _cloudflareZeroTrustGatewayPolicySensitive = <String>{};
 
+/// Exactly one of `rule_id`, `filter` on `data.cloudflare_zero_trust_gateway_policy`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.ruleId(...)`.
+sealed class DataZeroTrustGatewayPolicyLookup {
+  const DataZeroTrustGatewayPolicyLookup();
+
+  /// Sets `rule_id`.
+  const factory DataZeroTrustGatewayPolicyLookup.ruleId(TfArg<String> ruleId) =
+      DataZeroTrustGatewayPolicyLookupRuleId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustGatewayPolicyLookup.filter(
+    DataZeroTrustGatewayPolicyFilter filter,
+  ) = DataZeroTrustGatewayPolicyLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustGatewayPolicyLookup.ruleId] choice: sets `rule_id`.
+final class DataZeroTrustGatewayPolicyLookupRuleId
+    extends DataZeroTrustGatewayPolicyLookup {
+  const DataZeroTrustGatewayPolicyLookupRuleId(this.ruleId);
+
+  final TfArg<String> ruleId;
+
+  @internal
+  @override
+  String get blockKey => 'rule_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'rule_id': ruleId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'rule_id': ruleId};
+}
+
+/// The [DataZeroTrustGatewayPolicyLookup.filter] choice: sets `filter`.
+final class DataZeroTrustGatewayPolicyLookupFilter
+    extends DataZeroTrustGatewayPolicyLookup {
+  const DataZeroTrustGatewayPolicyLookupFilter(this.filter);
+
+  final DataZeroTrustGatewayPolicyFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_gateway_policy` (derived from provider schema).
 @immutable
@@ -92,18 +163,13 @@ final class DataCloudflareZeroTrustGatewayPolicy extends Data {
   DataCloudflareZeroTrustGatewayPolicy(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? ruleId,
-    DataZeroTrustGatewayPolicyFilter? filter,
+    required DataZeroTrustGatewayPolicyLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'rule_id': ?ruleId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_gateway_policy';

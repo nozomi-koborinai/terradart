@@ -9,6 +9,82 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_zero_trust_organization`.
 const Set<String> _cloudflareZeroTrustOrganizationSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_zero_trust_organization`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class ZeroTrustOrganizationScope {
+  const ZeroTrustOrganizationScope();
+
+  /// Sets `account_id`.
+  const factory ZeroTrustOrganizationScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = ZeroTrustOrganizationScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory ZeroTrustOrganizationScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = ZeroTrustOrganizationScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustOrganizationScope.accountId] choice: sets `account_id`.
+final class ZeroTrustOrganizationScopeAccountId
+    extends ZeroTrustOrganizationScope {
+  const ZeroTrustOrganizationScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [ZeroTrustOrganizationScope.zoneId] choice: sets `zone_id`.
+final class ZeroTrustOrganizationScopeZoneId
+    extends ZeroTrustOrganizationScope {
+  const ZeroTrustOrganizationScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Typed helper for the `custom_pages` block of
 /// `cloudflare_zero_trust_organization` (derived from provider schema).
 @immutable
@@ -280,7 +356,7 @@ extension type const ZeroTrustOrganizationAction._(TfArg<String> _)
 final class CloudflareZeroTrustOrganization extends Resource {
   CloudflareZeroTrustOrganization(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required ZeroTrustOrganizationScope scope,
     TfArg<bool>? allowAuthenticateViaWarp,
     TfArg<String>? authDomain,
     TfArg<bool>? autoRedirectToIdentity,
@@ -297,7 +373,6 @@ final class CloudflareZeroTrustOrganization extends Resource {
     TfArg<String>? userSeatExpirationInactiveTime,
     TfArg<bool>? warpAuthNonBrowser401,
     TfArg<String>? warpAuthSessionDuration,
-    RefTo<CloudflareZone>? zoneId,
     ZeroTrustOrganizationCustomPages? customPages,
     ZeroTrustOrganizationLoginDesign? loginDesign,
     ZeroTrustOrganizationMfaConfig? mfaConfig,
@@ -310,7 +385,7 @@ final class CloudflareZeroTrustOrganization extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'allow_authenticate_via_warp': ?allowAuthenticateViaWarp,
            'auth_domain': ?authDomain,
            'auto_redirect_to_identity': ?autoRedirectToIdentity,
@@ -329,7 +404,6 @@ final class CloudflareZeroTrustOrganization extends Resource {
                ?userSeatExpirationInactiveTime,
            'warp_auth_non_browser_401': ?warpAuthNonBrowser401,
            'warp_auth_session_duration': ?warpAuthSessionDuration,
-           'zone_id': ?zoneId?.encodeAs('id'),
            if (customPages != null)
              'custom_pages': TfArg.literal(customPages.encode()),
            if (loginDesign != null)

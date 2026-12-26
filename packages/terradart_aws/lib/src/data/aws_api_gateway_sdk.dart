@@ -8,6 +8,31 @@ import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
 /// Sensitive field paths for `aws_api_gateway_sdk`.
 const Set<String> _awsApiGatewaySdkSensitive = <String>{};
 
+/// Data Api Gateway Sdk enum for `sdk_type`.
+extension type const DataApiGatewaySdkType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataApiGatewaySdkType.variable(String name) : this._(TfArg.variable(name));
+  DataApiGatewaySdkType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataApiGatewaySdkType.arg(TfArg<String> arg) : this._(arg);
+
+  static const java = DataApiGatewaySdkType._(TfArgLiteral('java'));
+  static const javascript = DataApiGatewaySdkType._(TfArgLiteral('javascript'));
+  static const android = DataApiGatewaySdkType._(TfArgLiteral('android'));
+  static const objectivec = DataApiGatewaySdkType._(TfArgLiteral('objectivec'));
+  static const swift = DataApiGatewaySdkType._(TfArgLiteral('swift'));
+  static const ruby = DataApiGatewaySdkType._(TfArgLiteral('ruby'));
+
+  static const List<DataApiGatewaySdkType> values = [
+    java,
+    javascript,
+    android,
+    objectivec,
+    swift,
+    ruby,
+  ];
+}
+
 /// Factory wrapper for `aws_api_gateway_sdk`.
 final class DataAwsApiGatewaySdk extends Data {
   DataAwsApiGatewaySdk(
@@ -15,7 +40,7 @@ final class DataAwsApiGatewaySdk extends Data {
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
     required RefTo<AwsApiGatewayRestApi> restApiId,
-    required TfArg<String> sdkType,
+    required DataApiGatewaySdkType sdkType,
     required RefTo<AwsApiGatewayStage> stageName,
     super.dependsOn,
     super.provider,

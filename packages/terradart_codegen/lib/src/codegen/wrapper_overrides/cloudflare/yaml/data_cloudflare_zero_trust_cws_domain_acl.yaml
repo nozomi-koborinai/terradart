@@ -6,9 +6,3 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
-
-exactlyOneOf:
-  - "domain_acl_id, filter"
-
-sealedNames:
-  "domain_acl_id, filter": lookup

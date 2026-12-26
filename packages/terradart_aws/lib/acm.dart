@@ -20,4 +20,5 @@ export 'src/acm/aws_acm_certificate.dart'
         AwsAcmCertificate;
 export 'src/acm/aws_acm_certificate_validation.dart'
     show AwsAcmCertificateValidation;
-export 'src/data/aws_acm_certificate.dart' show DataAwsAcmCertificate;
+export 'src/data/aws_acm_certificate.dart'
+    show DataAcmCertificateKeyTypes, DataAwsAcmCertificate;

@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -176,6 +177,82 @@ extension type const DataLogpushDatasetFieldDatasetId._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_logpush_dataset_field`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataLogpushDatasetFieldScope {
+  const DataLogpushDatasetFieldScope();
+
+  /// Sets `account_id`.
+  const factory DataLogpushDatasetFieldScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataLogpushDatasetFieldScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataLogpushDatasetFieldScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = DataLogpushDatasetFieldScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataLogpushDatasetFieldScope.accountId] choice: sets `account_id`.
+final class DataLogpushDatasetFieldScopeAccountId
+    extends DataLogpushDatasetFieldScope {
+  const DataLogpushDatasetFieldScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataLogpushDatasetFieldScope.zoneId] choice: sets `zone_id`.
+final class DataLogpushDatasetFieldScopeZoneId
+    extends DataLogpushDatasetFieldScope {
+  const DataLogpushDatasetFieldScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Factory wrapper for `cloudflare_logpush_dataset_field`.
 ///
 /// Accepted Permissions
@@ -184,19 +261,14 @@ extension type const DataLogpushDatasetFieldDatasetId._(TfArg<String> _)
 final class DataCloudflareLogpushDatasetField extends Data {
   DataCloudflareLogpushDatasetField(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required DataLogpushDatasetFieldScope scope,
     DataLogpushDatasetFieldDatasetId? datasetId,
-    RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'dataset_id': ?datasetId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-         },
+         argMap: {...scope.argMap, 'dataset_id': ?datasetId},
        );
 
   static const String tfType = 'cloudflare_logpush_dataset_field';

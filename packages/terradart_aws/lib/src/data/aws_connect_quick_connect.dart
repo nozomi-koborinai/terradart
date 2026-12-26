@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
@@ -8,13 +9,85 @@ import '../connect/aws_connect_quick_connect.dart';
 /// Sensitive field paths for `aws_connect_quick_connect`.
 const Set<String> _awsConnectQuickConnectSensitive = <String>{};
 
+/// Exactly one of `name`, `quick_connect_id` on `data.aws_connect_quick_connect`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataConnectQuickConnectLookup {
+  const DataConnectQuickConnectLookup();
+
+  /// Sets `name`.
+  const factory DataConnectQuickConnectLookup.name(TfArg<String> name) =
+      DataConnectQuickConnectLookupName;
+
+  /// Sets `quick_connect_id`.
+  const factory DataConnectQuickConnectLookup.quickConnectId(
+    TfArg<String> quickConnectId,
+  ) = DataConnectQuickConnectLookupQuickConnectId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectQuickConnectLookup.name] choice: sets `name`.
+final class DataConnectQuickConnectLookupName
+    extends DataConnectQuickConnectLookup {
+  const DataConnectQuickConnectLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataConnectQuickConnectLookup.quickConnectId] choice: sets `quick_connect_id`.
+final class DataConnectQuickConnectLookupQuickConnectId
+    extends DataConnectQuickConnectLookup {
+  const DataConnectQuickConnectLookupQuickConnectId(this.quickConnectId);
+
+  final TfArg<String> quickConnectId;
+
+  @internal
+  @override
+  String get blockKey => 'quick_connect_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'quick_connect_id': quickConnectId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'quick_connect_id': quickConnectId,
+  };
+}
+
 /// Factory wrapper for `aws_connect_quick_connect`.
 final class DataAwsConnectQuickConnect extends Data {
   DataAwsConnectQuickConnect(
     super.localName, {
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
-    TfArg<String>? quickConnectId,
+    required DataConnectQuickConnectLookup lookup,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -24,8 +97,7 @@ final class DataAwsConnectQuickConnect extends Data {
          terraformType: tfType,
          argMap: {
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
-           'quick_connect_id': ?quickConnectId,
+           ...lookup.argMap,
            'region': ?region,
            'tags': ?tags,
          },

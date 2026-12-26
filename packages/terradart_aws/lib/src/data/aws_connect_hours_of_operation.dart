@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_hours_of_operation.dart';
@@ -8,13 +9,87 @@ import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 /// Sensitive field paths for `aws_connect_hours_of_operation`.
 const Set<String> _awsConnectHoursOfOperationSensitive = <String>{};
 
+/// Exactly one of `hours_of_operation_id`, `name` on `data.aws_connect_hours_of_operation`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.hoursOfOperationId(...)`.
+sealed class DataConnectHoursOfOperationLookup {
+  const DataConnectHoursOfOperationLookup();
+
+  /// Sets `hours_of_operation_id`.
+  const factory DataConnectHoursOfOperationLookup.hoursOfOperationId(
+    TfArg<String> hoursOfOperationId,
+  ) = DataConnectHoursOfOperationLookupHoursOfOperationId;
+
+  /// Sets `name`.
+  const factory DataConnectHoursOfOperationLookup.name(TfArg<String> name) =
+      DataConnectHoursOfOperationLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectHoursOfOperationLookup.hoursOfOperationId] choice: sets `hours_of_operation_id`.
+final class DataConnectHoursOfOperationLookupHoursOfOperationId
+    extends DataConnectHoursOfOperationLookup {
+  const DataConnectHoursOfOperationLookupHoursOfOperationId(
+    this.hoursOfOperationId,
+  );
+
+  final TfArg<String> hoursOfOperationId;
+
+  @internal
+  @override
+  String get blockKey => 'hours_of_operation_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'hours_of_operation_id': hoursOfOperationId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'hours_of_operation_id': hoursOfOperationId,
+  };
+}
+
+/// The [DataConnectHoursOfOperationLookup.name] choice: sets `name`.
+final class DataConnectHoursOfOperationLookupName
+    extends DataConnectHoursOfOperationLookup {
+  const DataConnectHoursOfOperationLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_connect_hours_of_operation`.
 final class DataAwsConnectHoursOfOperation extends Data {
   DataAwsConnectHoursOfOperation(
     super.localName, {
-    TfArg<String>? hoursOfOperationId,
+    required DataConnectHoursOfOperationLookup lookup,
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -23,9 +98,8 @@ final class DataAwsConnectHoursOfOperation extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hours_of_operation_id': ?hoursOfOperationId,
+           ...lookup.argMap,
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
            'region': ?region,
            'tags': ?tags,
          },

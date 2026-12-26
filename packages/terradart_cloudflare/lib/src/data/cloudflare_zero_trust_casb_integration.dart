@@ -9,21 +9,21 @@ import '../zero_trust/cloudflare_zero_trust_casb_integration.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_casb_integration`.
 const Set<String> _cloudflareZeroTrustCasbIntegrationSensitive = <String>{};
 
-/// Exactly one of `filter`, `id` on `data.cloudflare_zero_trust_casb_integration`: the provider rejects
+/// Exactly one of `id`, `filter` on `data.cloudflare_zero_trust_casb_integration`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.filter(...)`.
+/// Pick one with a dot shorthand: `.id(...)`.
 sealed class DataZeroTrustCasbIntegrationLookup {
   const DataZeroTrustCasbIntegrationLookup();
+
+  /// Sets `id`.
+  const factory DataZeroTrustCasbIntegrationLookup.id(TfArg<String> id) =
+      DataZeroTrustCasbIntegrationLookupId;
 
   /// Sets `filter`.
   const factory DataZeroTrustCasbIntegrationLookup.filter(
     DataZeroTrustCasbIntegrationFilter filter,
   ) = DataZeroTrustCasbIntegrationLookupFilter;
-
-  /// Sets `id`.
-  const factory DataZeroTrustCasbIntegrationLookup.id(TfArg<String> id) =
-      DataZeroTrustCasbIntegrationLookupId;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -36,6 +36,26 @@ sealed class DataZeroTrustCasbIntegrationLookup {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCasbIntegrationLookup.id] choice: sets `id`.
+final class DataZeroTrustCasbIntegrationLookupId
+    extends DataZeroTrustCasbIntegrationLookup {
+  const DataZeroTrustCasbIntegrationLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
 }
 
 /// The [DataZeroTrustCasbIntegrationLookup.filter] choice: sets `filter`.
@@ -58,26 +78,6 @@ final class DataZeroTrustCasbIntegrationLookupFilter
   Map<String, TfArg<Object?>> get argMap => {
     'filter': TfArg.literal(filter.encode()),
   };
-}
-
-/// The [DataZeroTrustCasbIntegrationLookup.id] choice: sets `id`.
-final class DataZeroTrustCasbIntegrationLookupId
-    extends DataZeroTrustCasbIntegrationLookup {
-  const DataZeroTrustCasbIntegrationLookupId(this.id);
-
-  final TfArg<String> id;
-
-  @internal
-  @override
-  String get blockKey => 'id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'id': id};
 }
 
 /// Typed helper for the `filter` block of

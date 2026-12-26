@@ -47,7 +47,7 @@ final class AwsLambdaStack extends Stack {
       'lambda_trust',
       statement: [
         DataIamPolicyDocumentStatement(
-          effect: .literal('Allow'),
+          effect: .allow,
           actions: .literal(['sts:AssumeRole']),
           principals: [
             .new(

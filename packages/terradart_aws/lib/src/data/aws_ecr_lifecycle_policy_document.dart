@@ -14,24 +14,23 @@ final class DataEcrLifecyclePolicyDocumentRule {
     this.description,
     required this.priority,
     this.action,
-    this.selection,
+    required this.selection,
   });
 
   final TfArg<String>? description;
 
   final TfArg<num> priority;
 
-  final List<DataEcrLifecyclePolicyDocumentAction>? action;
+  final DataEcrLifecyclePolicyDocumentAction? action;
 
-  final List<DataEcrLifecyclePolicyDocumentSelection>? selection;
+  final DataEcrLifecyclePolicyDocumentSelection selection;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'priority': priority.toTfJson(),
-    if (action != null) 'action': [for (final e in action!) e.encode()],
-    if (selection != null)
-      'selection': [for (final e in selection!) e.encode()],
+    if (action != null) 'action': [action!.encode()],
+    'selection': [selection.encode()],
   };
 }
 
@@ -44,15 +43,58 @@ final class DataEcrLifecyclePolicyDocumentAction {
     required this.type,
   });
 
-  final TfArg<String>? targetStorageClass;
+  final DataEcrLifecyclePolicyDocumentTargetStorageClass? targetStorageClass;
 
-  final TfArg<String> type;
+  final DataEcrLifecyclePolicyDocumentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'target_storage_class': ?targetStorageClass?.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `target_storage_class` — derived from the provider schema description.
+extension type const DataEcrLifecyclePolicyDocumentTargetStorageClass._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataEcrLifecyclePolicyDocumentTargetStorageClass.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcrLifecyclePolicyDocumentTargetStorageClass.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcrLifecyclePolicyDocumentTargetStorageClass.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const archive = DataEcrLifecyclePolicyDocumentTargetStorageClass._(
+    TfArgLiteral('archive'),
+  );
+
+  static const List<DataEcrLifecyclePolicyDocumentTargetStorageClass> values = [
+    archive,
+  ];
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataEcrLifecyclePolicyDocumentType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEcrLifecyclePolicyDocumentType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcrLifecyclePolicyDocumentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcrLifecyclePolicyDocumentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const expire = DataEcrLifecyclePolicyDocumentType._(
+    TfArgLiteral('expire'),
+  );
+  static const transition = DataEcrLifecyclePolicyDocumentType._(
+    TfArgLiteral('transition'),
+  );
+
+  static const List<DataEcrLifecyclePolicyDocumentType> values = [
+    expire,
+    transition,
+  ];
 }
 
 /// Typed helper for the `rule.selection` block of
@@ -71,17 +113,17 @@ final class DataEcrLifecyclePolicyDocumentSelection {
 
   final TfArg<num> countNumber;
 
-  final TfArg<String> countType;
+  final DataEcrLifecyclePolicyDocumentCountType countType;
 
   final TfArg<String>? countUnit;
 
-  final TfArg<String>? storageClass;
+  final DataEcrLifecyclePolicyDocumentStorageClass? storageClass;
 
   final TfArg<List<String>>? tagPatternList;
 
   final TfArg<List<String>>? tagPrefixList;
 
-  final TfArg<String> tagStatus;
+  final DataEcrLifecyclePolicyDocumentTagStatus tagStatus;
 
   @internal
   Map<String, Object?> encode() => {
@@ -95,19 +137,102 @@ final class DataEcrLifecyclePolicyDocumentSelection {
   };
 }
 
+/// `count_type` — derived from the provider schema description.
+extension type const DataEcrLifecyclePolicyDocumentCountType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEcrLifecyclePolicyDocumentCountType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcrLifecyclePolicyDocumentCountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcrLifecyclePolicyDocumentCountType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const imageCountMoreThan = DataEcrLifecyclePolicyDocumentCountType._(
+    TfArgLiteral('imageCountMoreThan'),
+  );
+  static const sinceImagePulled = DataEcrLifecyclePolicyDocumentCountType._(
+    TfArgLiteral('sinceImagePulled'),
+  );
+  static const sinceImagePushed = DataEcrLifecyclePolicyDocumentCountType._(
+    TfArgLiteral('sinceImagePushed'),
+  );
+  static const sinceImageTransitioned =
+      DataEcrLifecyclePolicyDocumentCountType._(
+        TfArgLiteral('sinceImageTransitioned'),
+      );
+
+  static const List<DataEcrLifecyclePolicyDocumentCountType> values = [
+    imageCountMoreThan,
+    sinceImagePulled,
+    sinceImagePushed,
+    sinceImageTransitioned,
+  ];
+}
+
+/// `storage_class` — derived from the provider schema description.
+extension type const DataEcrLifecyclePolicyDocumentStorageClass._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataEcrLifecyclePolicyDocumentStorageClass.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcrLifecyclePolicyDocumentStorageClass.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcrLifecyclePolicyDocumentStorageClass.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const archive = DataEcrLifecyclePolicyDocumentStorageClass._(
+    TfArgLiteral('archive'),
+  );
+  static const standard = DataEcrLifecyclePolicyDocumentStorageClass._(
+    TfArgLiteral('standard'),
+  );
+
+  static const List<DataEcrLifecyclePolicyDocumentStorageClass> values = [
+    archive,
+    standard,
+  ];
+}
+
+/// `tag_status` — derived from the provider schema description.
+extension type const DataEcrLifecyclePolicyDocumentTagStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  DataEcrLifecyclePolicyDocumentTagStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  DataEcrLifecyclePolicyDocumentTagStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataEcrLifecyclePolicyDocumentTagStatus.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const any = DataEcrLifecyclePolicyDocumentTagStatus._(
+    TfArgLiteral('any'),
+  );
+  static const tagged = DataEcrLifecyclePolicyDocumentTagStatus._(
+    TfArgLiteral('tagged'),
+  );
+  static const untagged = DataEcrLifecyclePolicyDocumentTagStatus._(
+    TfArgLiteral('untagged'),
+  );
+
+  static const List<DataEcrLifecyclePolicyDocumentTagStatus> values = [
+    any,
+    tagged,
+    untagged,
+  ];
+}
+
 /// Factory wrapper for `aws_ecr_lifecycle_policy_document`.
 final class DataAwsEcrLifecyclePolicyDocument extends Data {
   DataAwsEcrLifecyclePolicyDocument(
     super.localName, {
-    List<DataEcrLifecyclePolicyDocumentRule>? rule,
+    required List<DataEcrLifecyclePolicyDocumentRule> rule,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
 

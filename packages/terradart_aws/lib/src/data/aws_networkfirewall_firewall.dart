@@ -7,12 +7,34 @@ import '../networkfirewall/aws_networkfirewall_firewall.dart';
 /// Sensitive field paths for `aws_networkfirewall_firewall`.
 const Set<String> _awsNetworkfirewallFirewallSensitive = <String>{};
 
+/// Data Networkfirewall Firewall enum for `firewall_type`.
+extension type const DataNetworkfirewallFirewallType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataNetworkfirewallFirewallType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataNetworkfirewallFirewallType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataNetworkfirewallFirewallType.arg(TfArg<String> arg) : this._(arg);
+
+  static const firewall = DataNetworkfirewallFirewallType._(
+    TfArgLiteral('FIREWALL'),
+  );
+  static const igwFirewall = DataNetworkfirewallFirewallType._(
+    TfArgLiteral('IGW_FIREWALL'),
+  );
+
+  static const List<DataNetworkfirewallFirewallType> values = [
+    firewall,
+    igwFirewall,
+  ];
+}
+
 /// Factory wrapper for `aws_networkfirewall_firewall`.
 final class DataAwsNetworkfirewallFirewall extends Data {
   DataAwsNetworkfirewallFirewall(
     super.localName, {
     TfArg<String>? arn,
-    TfArg<String>? firewallType,
+    DataNetworkfirewallFirewallType? firewallType,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,

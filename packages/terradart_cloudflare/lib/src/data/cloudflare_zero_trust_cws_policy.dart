@@ -11,21 +11,21 @@ import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart'
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy`.
 const Set<String> _cloudflareZeroTrustCwsPolicySensitive = <String>{};
 
-/// Exactly one of `find_one_by`, `policy_id` on `data.cloudflare_zero_trust_cws_policy`: the provider rejects
+/// Exactly one of `policy_id`, `find_one_by` on `data.cloudflare_zero_trust_cws_policy`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.findOneBy(...)`.
+/// Pick one with a dot shorthand: `.policyId(...)`.
 sealed class DataZeroTrustCwsPolicyLookup {
   const DataZeroTrustCwsPolicyLookup();
+
+  /// Sets `policy_id`.
+  const factory DataZeroTrustCwsPolicyLookup.policyId(TfArg<String> policyId) =
+      DataZeroTrustCwsPolicyLookupPolicyId;
 
   /// Sets `find_one_by`.
   const factory DataZeroTrustCwsPolicyLookup.findOneBy(
     DataZeroTrustCwsPolicyFindOneBy findOneBy,
   ) = DataZeroTrustCwsPolicyLookupFindOneBy;
-
-  /// Sets `policy_id`.
-  const factory DataZeroTrustCwsPolicyLookup.policyId(TfArg<String> policyId) =
-      DataZeroTrustCwsPolicyLookupPolicyId;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -38,6 +38,26 @@ sealed class DataZeroTrustCwsPolicyLookup {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsPolicyLookup.policyId] choice: sets `policy_id`.
+final class DataZeroTrustCwsPolicyLookupPolicyId
+    extends DataZeroTrustCwsPolicyLookup {
+  const DataZeroTrustCwsPolicyLookupPolicyId(this.policyId);
+
+  final TfArg<String> policyId;
+
+  @internal
+  @override
+  String get blockKey => 'policy_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'policy_id': policyId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'policy_id': policyId};
 }
 
 /// The [DataZeroTrustCwsPolicyLookup.findOneBy] choice: sets `find_one_by`.
@@ -60,26 +80,6 @@ final class DataZeroTrustCwsPolicyLookupFindOneBy
   Map<String, TfArg<Object?>> get argMap => {
     'find_one_by': TfArg.literal(findOneBy.encode()),
   };
-}
-
-/// The [DataZeroTrustCwsPolicyLookup.policyId] choice: sets `policy_id`.
-final class DataZeroTrustCwsPolicyLookupPolicyId
-    extends DataZeroTrustCwsPolicyLookup {
-  const DataZeroTrustCwsPolicyLookupPolicyId(this.policyId);
-
-  final TfArg<String> policyId;
-
-  @internal
-  @override
-  String get blockKey => 'policy_id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'policy_id': policyId.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'policy_id': policyId};
 }
 
 /// Typed helper for the `find_one_by` block of

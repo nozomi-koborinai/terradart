@@ -1820,8 +1820,8 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'domain': 'DataDomainIdentifierDomain',
             'id': 'DataDomainIdentifierId',
+            'domain': 'DataDomainIdentifierDomain',
           },
         ),
         MigrateSlot(
@@ -9430,8 +9430,8 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'domain': 'DataProxyRuleIdentifierDomain',
             'id': 'DataProxyRuleIdentifierId',
+            'domain': 'DataProxyRuleIdentifierDomain',
           },
         ),
         MigrateSlot(

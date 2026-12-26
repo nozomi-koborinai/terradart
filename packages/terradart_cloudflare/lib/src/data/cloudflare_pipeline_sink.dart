@@ -10,6 +10,74 @@ import '../pipeline/cloudflare_pipeline_sink.dart';
 /// Sensitive field paths for `cloudflare_pipeline_sink`.
 const Set<String> _cloudflarePipelineSinkSensitive = <String>{};
 
+/// Exactly one of `sink_id`, `filter` on `data.cloudflare_pipeline_sink`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.sinkId(...)`.
+sealed class DataPipelineSinkLookup {
+  const DataPipelineSinkLookup();
+
+  /// Sets `sink_id`.
+  const factory DataPipelineSinkLookup.sinkId(TfArg<String> sinkId) =
+      DataPipelineSinkLookupSinkId;
+
+  /// Sets `filter`.
+  const factory DataPipelineSinkLookup.filter(DataPipelineSinkFilter filter) =
+      DataPipelineSinkLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataPipelineSinkLookup.sinkId] choice: sets `sink_id`.
+final class DataPipelineSinkLookupSinkId extends DataPipelineSinkLookup {
+  const DataPipelineSinkLookupSinkId(this.sinkId);
+
+  final TfArg<String> sinkId;
+
+  @internal
+  @override
+  String get blockKey => 'sink_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'sink_id': sinkId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'sink_id': sinkId};
+}
+
+/// The [DataPipelineSinkLookup.filter] choice: sets `filter`.
+final class DataPipelineSinkLookupFilter extends DataPipelineSinkLookup {
+  const DataPipelineSinkLookupFilter(this.filter);
+
+  final DataPipelineSinkFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_pipeline_sink` (derived from provider schema).
 @immutable
@@ -78,18 +146,13 @@ final class DataCloudflarePipelineSink extends Data {
   DataCloudflarePipelineSink(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? sinkId,
-    DataPipelineSinkFilter? filter,
+    required DataPipelineSinkLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'sink_id': ?sinkId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_pipeline_sink';

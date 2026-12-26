@@ -75,6 +75,8 @@ exactly_one_of_groups:
   - ["filesystem_configuration.efs_access_point", "filesystem_configuration.s3_files_access_point", "filesystem_configuration.session_storage"]
 required_blocks:
   - "agent_runtime_artifact"
+  - "agent_runtime_artifact.code_configuration.code.s3"
+  - "authorizer_configuration.custom_jwt_authorizer"
   - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value"
   - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value.claim_match_value"
   - "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint"

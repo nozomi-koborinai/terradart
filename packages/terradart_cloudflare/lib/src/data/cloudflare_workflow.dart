@@ -9,6 +9,74 @@ import '../workflow/cloudflare_workflow.dart';
 /// Sensitive field paths for `cloudflare_workflow`.
 const Set<String> _cloudflareWorkflowSensitive = <String>{};
 
+/// Exactly one of `workflow_name`, `filter` on `data.cloudflare_workflow`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.workflowName(...)`.
+sealed class DataWorkflowLookup {
+  const DataWorkflowLookup();
+
+  /// Sets `workflow_name`.
+  const factory DataWorkflowLookup.workflowName(TfArg<String> workflowName) =
+      DataWorkflowLookupWorkflowName;
+
+  /// Sets `filter`.
+  const factory DataWorkflowLookup.filter(DataWorkflowFilter filter) =
+      DataWorkflowLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataWorkflowLookup.workflowName] choice: sets `workflow_name`.
+final class DataWorkflowLookupWorkflowName extends DataWorkflowLookup {
+  const DataWorkflowLookupWorkflowName(this.workflowName);
+
+  final TfArg<String> workflowName;
+
+  @internal
+  @override
+  String get blockKey => 'workflow_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'workflow_name': workflowName.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'workflow_name': workflowName};
+}
+
+/// The [DataWorkflowLookup.filter] choice: sets `filter`.
+final class DataWorkflowLookupFilter extends DataWorkflowLookup {
+  const DataWorkflowLookupFilter(this.filter);
+
+  final DataWorkflowFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_workflow` (derived from provider schema).
 @immutable
@@ -34,18 +102,13 @@ final class DataCloudflareWorkflow extends Data {
   DataCloudflareWorkflow(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? workflowName,
-    DataWorkflowFilter? filter,
+    required DataWorkflowLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'workflow_name': ?workflowName,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_workflow';

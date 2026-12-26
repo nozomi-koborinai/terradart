@@ -6,7 +6,12 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/cloudflare_workflow.dart'
-    show DataCloudflareWorkflow, DataWorkflowFilter;
+    show
+        DataCloudflareWorkflow,
+        DataWorkflowFilter,
+        DataWorkflowLookup,
+        DataWorkflowLookupFilter,
+        DataWorkflowLookupWorkflowName;
 export 'src/workflow/cloudflare_workflow.dart'
     show
         CloudflareWorkflow,

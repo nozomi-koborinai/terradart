@@ -8,6 +8,100 @@ import '../ec2/aws_vpc_endpoint_service.dart';
 /// Sensitive field paths for `aws_vpc_endpoint_service`.
 const Set<String> _awsVpcEndpointServiceSensitive = <String>{};
 
+/// Data Vpc Endpoint Service enum for `service_type`.
+extension type const DataVpcEndpointServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataVpcEndpointServiceType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataVpcEndpointServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataVpcEndpointServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const interface = DataVpcEndpointServiceType._(
+    TfArgLiteral('Interface'),
+  );
+  static const gateway = DataVpcEndpointServiceType._(TfArgLiteral('Gateway'));
+  static const gatewayLoadBalancer = DataVpcEndpointServiceType._(
+    TfArgLiteral('GatewayLoadBalancer'),
+  );
+
+  static const List<DataVpcEndpointServiceType> values = [
+    interface,
+    gateway,
+    gatewayLoadBalancer,
+  ];
+}
+
+/// At most one of `service`, `service_name` on `data.aws_vpc_endpoint_service`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.service(...)`.
+sealed class DataVpcEndpointServiceLookup {
+  const DataVpcEndpointServiceLookup();
+
+  /// Sets `service`.
+  const factory DataVpcEndpointServiceLookup.service(TfArg<String> service) =
+      DataVpcEndpointServiceLookupService;
+
+  /// Sets `service_name`.
+  const factory DataVpcEndpointServiceLookup.serviceName(
+    TfArg<String> serviceName,
+  ) = DataVpcEndpointServiceLookupServiceName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataVpcEndpointServiceLookup.service] choice: sets `service`.
+final class DataVpcEndpointServiceLookupService
+    extends DataVpcEndpointServiceLookup {
+  const DataVpcEndpointServiceLookupService(this.service);
+
+  final TfArg<String> service;
+
+  @internal
+  @override
+  String get blockKey => 'service';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'service': service.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'service': service};
+}
+
+/// The [DataVpcEndpointServiceLookup.serviceName] choice: sets `service_name`.
+final class DataVpcEndpointServiceLookupServiceName
+    extends DataVpcEndpointServiceLookup {
+  const DataVpcEndpointServiceLookupServiceName(this.serviceName);
+
+  final TfArg<String> serviceName;
+
+  @internal
+  @override
+  String get blockKey => 'service_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'service_name': serviceName.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'service_name': serviceName};
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_vpc_endpoint_service` (derived from provider schema).
 @immutable
@@ -32,10 +126,9 @@ final class DataVpcEndpointServiceFilter {
 final class DataAwsVpcEndpointService extends Data {
   DataAwsVpcEndpointService(
     super.localName, {
-    TfArg<String>? service,
-    TfArg<String>? serviceName,
+    DataVpcEndpointServiceLookup? lookup,
     TfArg<List<String>>? serviceRegions,
-    TfArg<String>? serviceType,
+    DataVpcEndpointServiceType? serviceType,
     TfArg<Map<String, String>>? tags,
     List<DataVpcEndpointServiceFilter>? filter,
     super.dependsOn,
@@ -44,8 +137,7 @@ final class DataAwsVpcEndpointService extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'service': ?service,
-           'service_name': ?serviceName,
+           ...?lookup?.argMap,
            'service_regions': ?serviceRegions,
            'service_type': ?serviceType,
            'tags': ?tags,
