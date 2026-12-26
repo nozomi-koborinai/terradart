@@ -10,7 +10,7 @@ Per-package changelogs live alongside each package and are the system of record 
 
 Lockstep release across the thirteen packages, and the first beta. The API shape is settled, and CI checks the [beta criteria](https://terradart.dev/docs/status/#beta-criteria) on every pull request.
 
-**Breaking** for the Dart APIs of `terradart_core`, `terradart_google`, `terradart_google_beta`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare` and `terradart_appwrite`. Most Stacks need edits. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example, and [MIGRATING.md](MIGRATING.md#039x--0400) lists every changed input. The other six packages have no breaking changes.
+**Breaking** for the Dart APIs of `terradart_core`, `terradart_google`, `terradart_google_beta`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare` and `terradart_appwrite`. Most Stacks need edits. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example, and [MIGRATING.md](MIGRATING.md#039x--0400) lists every changed input. GitHub does not render a file of that size, so open it with **Raw** and search for the name of your argument. The other six packages have no breaking changes.
 
 What to change, in short:
 
