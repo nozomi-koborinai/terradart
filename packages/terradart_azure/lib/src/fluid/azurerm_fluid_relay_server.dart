@@ -60,13 +60,38 @@ final class FluidRelayServerIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final FluidRelayServerType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const FluidRelayServerType._(TfArg<String> _)
+    implements TfArg<String> {
+  FluidRelayServerType.variable(String name) : this._(TfArg.variable(name));
+  FluidRelayServerType.expression(String template)
+    : this._(TfArg.expression(template));
+  const FluidRelayServerType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = FluidRelayServerType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = FluidRelayServerType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = FluidRelayServerType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<FluidRelayServerType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_fluid_relay_server`.

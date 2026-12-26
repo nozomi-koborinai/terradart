@@ -274,13 +274,38 @@ final class NginxDeploymentIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final NginxDeploymentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const NginxDeploymentType._(TfArg<String> _)
+    implements TfArg<String> {
+  NginxDeploymentType.variable(String name) : this._(TfArg.variable(name));
+  NginxDeploymentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const NginxDeploymentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = NginxDeploymentType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = NginxDeploymentType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = NginxDeploymentType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<NginxDeploymentType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_interface` block of

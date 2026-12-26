@@ -24,13 +24,39 @@ final class MachineLearningSynapseSparkIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningSynapseSparkType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningSynapseSparkType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningSynapseSparkType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningSynapseSparkType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningSynapseSparkType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MachineLearningSynapseSparkType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningSynapseSparkType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MachineLearningSynapseSparkType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MachineLearningSynapseSparkType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_machine_learning_synapse_spark`.

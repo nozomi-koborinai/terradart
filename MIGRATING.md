@@ -12657,6 +12657,175 @@ attribute its `ref` emits, and the inputs that take it.
 - `AzurermSpringCloudStorage`, `name`:
   `SpringCloudAppCustomPersistentDisk.storageName`.
 
+### Azure managed identity `identity.type` inputs are enums
+
+**Breaking (`terradart_azure`).** `identity.type` now takes a generated enum
+instead of `TfArg<String>` on 126 Azure resource and data-source identity
+blocks whose schema comes from `commonschema.*Identity*` in `go-azure-helpers`
+(and `PurviewAccountIdentity`, which narrows that helper). The combined value
+`SystemAssigned, UserAssigned` is `.systemAssignedUserAssigned`. Pass a member
+with a dot shorthand (`.systemAssigned`, `.userAssigned`,
+`.systemAssignedUserAssigned`). A value the enum does not list goes through
+`.arg(.literal(...))`; `.variable(...)` and `.expression(...)` still work.
+The synthesized Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `StorageAccountIdentity(type: .literal('SystemAssigned, UserAssigned'))` | `StorageAccountIdentity(type: .systemAssignedUserAssigned)` |
+| `PurviewAccountIdentity(type: .literal('SystemAssigned'))` | `PurviewAccountIdentity(type: .systemAssigned)` |
+
+Adding an `identity.type` enum on resources that already had a `type` enum
+disambiguates seven existing enum types:
+
+- `ContainerRegistryTaskType` → `ContainerRegistryTaskBaseImageTriggerType`
+  (`ContainerRegistryTaskBaseImageTrigger.type`)
+- `CosmosdbAccountType` → `CosmosdbAccountBackupType`
+  (`CosmosdbAccountBackup.type`)
+- `DataFactoryType` → `DataFactoryGlobalParameterType`
+  (`DataFactoryGlobalParameter.type`)
+- `FunctionAppFlexConsumptionType` →
+  `FunctionAppFlexConsumptionConnectionStringType`
+  (`FunctionAppFlexConsumptionConnectionString.type`)
+- `LoadTestEncryptionIdentity.type`: `LoadTestType` → `LoadTestIdentityType`
+  (`LoadTestIdentity.type` now takes `LoadTestType`)
+- `LogicAppStandardType` → `LogicAppStandardConnectionStringType`
+  (`LogicAppStandardConnectionString.type`)
+- `MonitorDataCollectionRuleColumn.type`: `MonitorDataCollectionRuleType` →
+  `MonitorDataCollectionRuleColumnType` (members `.boolean`, `.datetime`,
+  `.dynamic`, `.int`, `.long`, `.real`, `.string` moved from
+  `MonitorDataCollectionRuleType` to `MonitorDataCollectionRuleColumnType`;
+  `MonitorDataCollectionRuleIdentity.type` now takes
+  `MonitorDataCollectionRuleType`)
+
+The inputs and their enum types:
+
+- `AiFoundryIdentity.type` → `AiFoundryType`
+- `AiFoundryProjectIdentity.type` → `AiFoundryProjectType`
+- `ApiManagementIdentity.type` → `ApiManagementType`
+- `AppConfigurationIdentity.type` → `AppConfigurationType`
+- `ApplicationGatewayIdentity.type` → `ApplicationGatewayType`
+- `ApplicationInsightsWorkbookIdentity.type` → `ApplicationInsightsWorkbookType`
+- `ArcKubernetesClusterExtensionIdentity.type` → `ArcKubernetesClusterExtensionIdentityType`
+- `ArcKubernetesClusterIdentity.type` → `ArcKubernetesClusterType`
+- `ArcKubernetesProvisionedClusterIdentity.type` → `ArcKubernetesProvisionedClusterType`
+- `ArcMachineIdentity.type` → `ArcMachineType`
+- `ArcResourceBridgeApplianceIdentity.type` → `ArcResourceBridgeApplianceType`
+- `AutomationAccountIdentity.type` → `AutomationAccountType`
+- `BatchAccountIdentity.type` → `BatchAccountType`
+- `BatchPoolIdentity.type` → `BatchPoolType`
+- `BlueprintAssignmentIdentity.type` → `BlueprintAssignmentIdentityType`
+- `CdnFrontdoorProfileIdentity.type` → `CdnFrontdoorProfileType`
+- `ChaosStudioExperimentIdentity.type` → `ChaosStudioExperimentType`
+- `CognitiveAccountIdentity.type` → `CognitiveAccountType`
+- `CognitiveAccountProjectIdentity.type` → `CognitiveAccountProjectType`
+- `ContainerAppEnvironmentIdentity.type` → `ContainerAppEnvironmentType`
+- `ContainerAppIdentity.type` → `ContainerAppType`
+- `ContainerAppJobIdentity.type` → `ContainerAppJobType`
+- `ContainerGroupIdentity.type` → `ContainerGroupType`
+- `ContainerRegistryCredentialSetIdentity.type` → `ContainerRegistryCredentialSetType`
+- `ContainerRegistryIdentity.type` → `ContainerRegistryType`
+- `ContainerRegistryTaskIdentity.type` → `ContainerRegistryTaskIdentityType`
+- `CosmosdbAccountIdentity.type` → `CosmosdbAccountIdentityType`
+- `CosmosdbCassandraClusterIdentity.type` → `CosmosdbCassandraClusterType`
+- `DashboardGrafanaIdentity.type` → `DashboardGrafanaType`
+- `DataDashboardGrafanaIdentity.type` → `DataDashboardGrafanaType`
+- `DataFactoryIdentity.type` → `DataFactoryIdentityType`
+- `DataNetappAccountIdentity.type` → `DataNetappAccountType`
+- `DataProtectionBackupVaultIdentity.type` → `DataProtectionBackupVaultType`
+- `DataShareAccountIdentity.type` → `DataShareAccountType`
+- `DatabricksAccessConnectorIdentity.type` → `DatabricksAccessConnectorType`
+- `DatadogMonitorIdentity.type` → `DatadogMonitorType`
+- `DevCenterIdentity.type` → `DevCenterType`
+- `DevCenterProjectEnvironmentTypeIdentity.type` → `DevCenterProjectEnvironmentType`
+- `DevCenterProjectIdentity.type` → `DevCenterProjectType`
+- `DigitalTwinsInstanceIdentity.type` → `DigitalTwinsInstanceType`
+- `DiskEncryptionSetIdentity.type` → `DiskEncryptionSetType`
+- `DynatraceMonitorIdentity.type` → `DynatraceMonitorType`
+- `ElasticSanVolumeGroupIdentity.type` → `ElasticSanVolumeGroupType`
+- `EventgridDomainIdentity.type` → `EventgridDomainType`
+- `EventgridNamespaceIdentity.type` → `EventgridNamespaceType`
+- `EventgridSystemTopicIdentity.type` → `EventgridSystemTopicIdentityType`
+- `EventgridTopicIdentity.type` → `EventgridTopicType`
+- `EventhubNamespaceIdentity.type` → `EventhubNamespaceType`
+- `ExpressRoutePortIdentity.type` → `ExpressRoutePortType`
+- `FirewallPolicyIdentity.type` → `FirewallPolicyType`
+- `FluidRelayServerIdentity.type` → `FluidRelayServerType`
+- `FunctionAppFlexConsumptionIdentity.type` → `FunctionAppFlexConsumptionIdentityType`
+- `HealthcareDicomServiceIdentity.type` → `HealthcareDicomServiceType`
+- `HealthcareFhirServiceIdentity.type` → `HealthcareFhirServiceType`
+- `HealthcareMedtechServiceIdentity.type` → `HealthcareMedtechServiceType`
+- `HealthcareServiceIdentity.type` → `HealthcareServiceType`
+- `HorizondbClusterIdentity.type` → `HorizondbClusterType`
+- `IotcentralApplicationIdentity.type` → `IotcentralApplicationType`
+- `IothubDeviceUpdateAccountIdentity.type` → `IothubDeviceUpdateAccountType`
+- `IothubIdentity.type` → `IothubIdentityType`
+- `KubernetesAutomaticClusterIdentity.type` → `KubernetesAutomaticClusterType`
+- `KubernetesClusterIdentity.type` → `KubernetesClusterType`
+- `KustoClusterIdentity.type` → `KustoClusterType`
+- `LinuxFunctionAppIdentity.type` → `LinuxFunctionAppIdentityType`
+- `LinuxFunctionAppSlotIdentity.type` → `LinuxFunctionAppSlotIdentityType`
+- `LinuxVirtualMachineIdentity.type` → `LinuxVirtualMachineType`
+- `LinuxVirtualMachineScaleSetIdentity.type` → `LinuxVirtualMachineScaleSetType`
+- `LinuxWebAppIdentity.type` → `LinuxWebAppIdentityType`
+- `LinuxWebAppSlotIdentity.type` → `LinuxWebAppSlotIdentityType`
+- `LoadTestIdentity.type` → `LoadTestType`
+- `LogAnalyticsClusterIdentity.type` → `LogAnalyticsClusterType`
+- `LogAnalyticsWorkspaceIdentity.type` → `LogAnalyticsWorkspaceType`
+- `LogicAppStandardIdentity.type` → `LogicAppStandardIdentityType`
+- `LogicAppWorkflowIdentity.type` → `LogicAppWorkflowType`
+- `MachineLearningComputeClusterIdentity.type` → `MachineLearningComputeClusterType`
+- `MachineLearningComputeInstanceIdentity.type` → `MachineLearningComputeInstanceType`
+- `MachineLearningInferenceClusterIdentity.type` → `MachineLearningInferenceClusterType`
+- `MachineLearningRegistryIdentity.type` → `MachineLearningRegistryType`
+- `MachineLearningSynapseSparkIdentity.type` → `MachineLearningSynapseSparkType`
+- `MachineLearningWorkspaceIdentity.type` → `MachineLearningWorkspaceType`
+- `ManagedApplicationIdentity.type` → `ManagedApplicationType`
+- `ManagedDevopsPoolIdentity.type` → `ManagedDevopsPoolType`
+- `ManagedLustreFileSystemIdentity.type` → `ManagedLustreFileSystemType`
+- `ManagedRedisIdentity.type` → `ManagedRedisType`
+- `MapsAccountIdentity.type` → `MapsAccountType`
+- `MongoClusterIdentity.type` → `MongoClusterType`
+- `MonitorDataCollectionRuleIdentity.type` → `MonitorDataCollectionRuleType`
+- `MonitorScheduledQueryRulesAlertV2Identity.type` → `MonitorScheduledQueryRulesAlertV2Type`
+- `MssqlDatabaseIdentity.type` → `MssqlDatabaseType`
+- `MssqlJobAgentIdentity.type` → `MssqlJobAgentType`
+- `MssqlManagedInstanceIdentity.type` → `MssqlManagedInstanceType`
+- `MssqlServerIdentity.type` → `MssqlServerType`
+- `MysqlFlexibleServerIdentity.type` → `MysqlFlexibleServerType`
+- `NetappAccountIdentity.type` → `NetappAccountType`
+- `NewRelicMonitorIdentity.type` → `NewRelicMonitorType`
+- `NginxDeploymentIdentity.type` → `NginxDeploymentType`
+- `OrchestratedVirtualMachineScaleSetIdentity.type` → `OrchestratedVirtualMachineScaleSetType`
+- `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerIdentity.type` → `PaloAltoNextGenerationFirewallVirtualHubStrataCloudManagerType`
+- `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerIdentity.type` → `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerType`
+- `PostgresqlFlexibleServerIdentity.type` → `PostgresqlFlexibleServerType`
+- `PurviewAccountIdentity.type` → `PurviewAccountType`
+- `RecoveryServicesVaultIdentity.type` → `RecoveryServicesVaultType`
+- `RedisCacheIdentity.type` → `RedisCacheType`
+- `SearchServiceIdentity.type` → `SearchServiceType`
+- `ServicebusNamespaceIdentity.type` → `ServicebusNamespaceType`
+- `SignalrServiceIdentity.type` → `SignalrServiceType`
+- `SpringCloudAppIdentity.type` → `SpringCloudAppType`
+- `StackHciClusterIdentity.type` → `StackHciClusterType`
+- `StaticWebAppIdentity.type` → `StaticWebAppType`
+- `StorageAccountIdentity.type` → `StorageAccountType`
+- `StreamAnalyticsJobIdentity.type` → `StreamAnalyticsJobIdentityType`
+- `SynapseWorkspaceIdentity.type` → `SynapseWorkspaceType`
+- `VideoIndexerAccountIdentity.type` → `VideoIndexerAccountType`
+- `VirtualMachineIdentity.type` → `VirtualMachineType`
+- `VirtualMachineScaleSetIdentity.type` → `VirtualMachineScaleSetType`
+- `WebPubsubIdentity.type` → `WebPubsubType`
+- `WebPubsubSocketioIdentity.type` → `WebPubsubSocketioType`
+- `WindowsFunctionAppIdentity.type` → `WindowsFunctionAppIdentityType`
+- `WindowsFunctionAppSlotIdentity.type` → `WindowsFunctionAppSlotIdentityType`
+- `WindowsVirtualMachineIdentity.type` → `WindowsVirtualMachineType`
+- `WindowsVirtualMachineScaleSetIdentity.type` → `WindowsVirtualMachineScaleSetType`
+- `WindowsWebAppIdentity.type` → `WindowsWebAppIdentityType`
+- `WindowsWebAppSlotIdentity.type` → `WindowsWebAppSlotIdentityType`
+- `WorkloadsSapDiscoveryVirtualInstanceIdentity.type` → `WorkloadsSapDiscoveryVirtualInstanceType`
+- `WorkloadsSapSingleNodeVirtualInstanceIdentity.type` → `WorkloadsSapSingleNodeVirtualInstanceType`
+- `WorkloadsSapThreeTierVirtualInstanceIdentity.type` → `WorkloadsSapThreeTierVirtualInstanceType`
+
 ### More Google inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_google`, `terradart_google_beta`).** 33 more inputs of

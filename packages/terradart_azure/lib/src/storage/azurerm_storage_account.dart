@@ -569,13 +569,38 @@ final class StorageAccountIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final StorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const StorageAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  StorageAccountType.variable(String name) : this._(TfArg.variable(name));
+  StorageAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const StorageAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = StorageAccountType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = StorageAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = StorageAccountType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<StorageAccountType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `immutability_policy` block of

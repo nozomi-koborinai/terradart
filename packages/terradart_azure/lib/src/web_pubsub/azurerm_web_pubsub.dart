@@ -42,13 +42,26 @@ final class WebPubsubIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final WebPubsubType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WebPubsubType._(TfArg<String> _) implements TfArg<String> {
+  WebPubsubType.variable(String name) : this._(TfArg.variable(name));
+  WebPubsubType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WebPubsubType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WebPubsubType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = WebPubsubType._(TfArgLiteral('SystemAssigned'));
+
+  static const List<WebPubsubType> values = [userAssigned, systemAssigned];
 }
 
 /// Typed helper for the `live_trace` block of

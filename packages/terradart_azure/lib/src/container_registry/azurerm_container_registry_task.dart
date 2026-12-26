@@ -231,7 +231,7 @@ final class ContainerRegistryTaskBaseImageTrigger {
 
   final TfArg<String> name;
 
-  final ContainerRegistryTaskType type;
+  final ContainerRegistryTaskBaseImageTriggerType type;
 
   final Sensitive<String>? updateTriggerEndpoint;
 
@@ -248,18 +248,28 @@ final class ContainerRegistryTaskBaseImageTrigger {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const ContainerRegistryTaskType._(TfArg<String> _)
+extension type const ContainerRegistryTaskBaseImageTriggerType._(
+  TfArg<String> _
+)
     implements TfArg<String> {
-  ContainerRegistryTaskType.variable(String name)
+  ContainerRegistryTaskBaseImageTriggerType.variable(String name)
     : this._(TfArg.variable(name));
-  ContainerRegistryTaskType.expression(String template)
+  ContainerRegistryTaskBaseImageTriggerType.expression(String template)
     : this._(TfArg.expression(template));
-  const ContainerRegistryTaskType.arg(TfArg<String> arg) : this._(arg);
+  const ContainerRegistryTaskBaseImageTriggerType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const all = ContainerRegistryTaskType._(TfArgLiteral('All'));
-  static const runtime = ContainerRegistryTaskType._(TfArgLiteral('Runtime'));
+  static const all = ContainerRegistryTaskBaseImageTriggerType._(
+    TfArgLiteral('All'),
+  );
+  static const runtime = ContainerRegistryTaskBaseImageTriggerType._(
+    TfArgLiteral('Runtime'),
+  );
 
-  static const List<ContainerRegistryTaskType> values = [all, runtime];
+  static const List<ContainerRegistryTaskBaseImageTriggerType> values = [
+    all,
+    runtime,
+  ];
 }
 
 /// `update_trigger_payload_type` — derived from the provider schema description.
@@ -415,13 +425,39 @@ final class ContainerRegistryTaskIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerRegistryTaskIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerRegistryTaskIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerRegistryTaskIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  ContainerRegistryTaskIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerRegistryTaskIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerRegistryTaskIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerRegistryTaskIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerRegistryTaskIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerRegistryTaskIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `platform` block of

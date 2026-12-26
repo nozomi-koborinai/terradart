@@ -123,10 +123,25 @@ extension type const HealthcareServiceAllowedMethods._(TfArg<String> _)
 final class HealthcareServiceIdentity {
   const HealthcareServiceIdentity({required this.type});
 
-  final TfArg<String> type;
+  final HealthcareServiceType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const HealthcareServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  HealthcareServiceType.variable(String name) : this._(TfArg.variable(name));
+  HealthcareServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const HealthcareServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = HealthcareServiceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<HealthcareServiceType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_healthcare_service`.

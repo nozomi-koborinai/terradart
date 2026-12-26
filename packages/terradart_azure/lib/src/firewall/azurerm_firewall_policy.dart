@@ -116,13 +116,38 @@ final class FirewallPolicyIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final FirewallPolicyType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const FirewallPolicyType._(TfArg<String> _)
+    implements TfArg<String> {
+  FirewallPolicyType.variable(String name) : this._(TfArg.variable(name));
+  FirewallPolicyType.expression(String template)
+    : this._(TfArg.expression(template));
+  const FirewallPolicyType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = FirewallPolicyType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = FirewallPolicyType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = FirewallPolicyType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<FirewallPolicyType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `insights` block of

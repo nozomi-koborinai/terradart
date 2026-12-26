@@ -139,13 +139,35 @@ final class HealthcareFhirServiceIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final HealthcareFhirServiceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const HealthcareFhirServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  HealthcareFhirServiceType.variable(String name)
+    : this._(TfArg.variable(name));
+  HealthcareFhirServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const HealthcareFhirServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = HealthcareFhirServiceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = HealthcareFhirServiceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<HealthcareFhirServiceType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `oci_artifact` block of

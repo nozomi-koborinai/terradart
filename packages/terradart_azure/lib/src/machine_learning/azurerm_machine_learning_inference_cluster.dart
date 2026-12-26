@@ -51,13 +51,41 @@ final class MachineLearningInferenceClusterIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningInferenceClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningInferenceClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningInferenceClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningInferenceClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningInferenceClusterType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = MachineLearningInferenceClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningInferenceClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned =
+      MachineLearningInferenceClusterType._(
+        TfArgLiteral('SystemAssigned, UserAssigned'),
+      );
+
+  static const List<MachineLearningInferenceClusterType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `ssl` block of

@@ -18,13 +18,38 @@ final class DigitalTwinsInstanceIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final DigitalTwinsInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DigitalTwinsInstanceType._(TfArg<String> _)
+    implements TfArg<String> {
+  DigitalTwinsInstanceType.variable(String name) : this._(TfArg.variable(name));
+  DigitalTwinsInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DigitalTwinsInstanceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DigitalTwinsInstanceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DigitalTwinsInstanceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = DigitalTwinsInstanceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<DigitalTwinsInstanceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_digital_twins_instance`.

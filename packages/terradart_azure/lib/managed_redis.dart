@@ -26,7 +26,8 @@ export 'src/managed_redis/azurerm_managed_redis.dart'
         ManagedRedisPersistenceAppendOnlyFileBackupFrequency,
         ManagedRedisPersistenceRedisDatabaseBackupFrequency,
         ManagedRedisPublicNetworkAccess,
-        ManagedRedisSkuName;
+        ManagedRedisSkuName,
+        ManagedRedisType;
 export 'src/managed_redis/azurerm_managed_redis_access_policy_assignment.dart'
     show AzurermManagedRedisAccessPolicyAssignment;
 export 'src/managed_redis/azurerm_managed_redis_geo_replication.dart'

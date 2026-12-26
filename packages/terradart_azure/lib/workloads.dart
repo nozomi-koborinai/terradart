@@ -11,7 +11,8 @@ export 'src/workloads/azurerm_workloads_sap_discovery_virtual_instance.dart'
         WorkloadsSapDiscoveryVirtualInstanceEnvironment,
         WorkloadsSapDiscoveryVirtualInstanceIdentity,
         WorkloadsSapDiscoveryVirtualInstanceManagedResourcesNetworkAccessType,
-        WorkloadsSapDiscoveryVirtualInstanceSapProduct;
+        WorkloadsSapDiscoveryVirtualInstanceSapProduct,
+        WorkloadsSapDiscoveryVirtualInstanceType;
 export 'src/workloads/azurerm_workloads_sap_single_node_virtual_instance.dart'
     show
         AzurermWorkloadsSapSingleNodeVirtualInstance,
@@ -28,6 +29,7 @@ export 'src/workloads/azurerm_workloads_sap_single_node_virtual_instance.dart'
         WorkloadsSapSingleNodeVirtualInstanceSapProduct,
         WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration,
         WorkloadsSapSingleNodeVirtualInstanceSkuName,
+        WorkloadsSapSingleNodeVirtualInstanceType,
         WorkloadsSapSingleNodeVirtualInstanceVirtualMachineConfiguration,
         WorkloadsSapSingleNodeVirtualInstanceVirtualMachineResourceNames,
         WorkloadsSapSingleNodeVirtualInstanceVolumeName;
@@ -62,5 +64,6 @@ export 'src/workloads/azurerm_workloads_sap_three_tier_virtual_instance.dart'
         WorkloadsSapThreeTierVirtualInstanceSkuName,
         WorkloadsSapThreeTierVirtualInstanceThreeTierConfiguration,
         WorkloadsSapThreeTierVirtualInstanceTransportCreateAndMount,
+        WorkloadsSapThreeTierVirtualInstanceType,
         WorkloadsSapThreeTierVirtualInstanceVirtualMachineConfiguration,
         WorkloadsSapThreeTierVirtualInstanceVolumeName;

@@ -193,13 +193,38 @@ final class IothubIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final IothubIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const IothubIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  IothubIdentityType.variable(String name) : this._(TfArg.variable(name));
+  IothubIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const IothubIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = IothubIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = IothubIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = IothubIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<IothubIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_rule_set` block of

@@ -71,13 +71,39 @@ final class ContainerAppEnvironmentIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerAppEnvironmentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerAppEnvironmentType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerAppEnvironmentType.variable(String name)
+    : this._(TfArg.variable(name));
+  ContainerAppEnvironmentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerAppEnvironmentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerAppEnvironmentType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerAppEnvironmentType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerAppEnvironmentType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerAppEnvironmentType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `workload_profile` block of

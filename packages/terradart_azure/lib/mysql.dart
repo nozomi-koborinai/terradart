@@ -24,6 +24,7 @@ export 'src/mysql/azurerm_mysql_flexible_server.dart'
         MysqlFlexibleServerPublicNetworkAccess,
         MysqlFlexibleServerReplicationRole,
         MysqlFlexibleServerStorage,
+        MysqlFlexibleServerType,
         MysqlFlexibleServerVersion;
 export 'src/mysql/azurerm_mysql_flexible_server_active_directory_administrator.dart'
     show AzurermMysqlFlexibleServerActiveDirectoryAdministrator;

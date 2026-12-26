@@ -204,13 +204,38 @@ final class SynapseWorkspaceIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final SynapseWorkspaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SynapseWorkspaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  SynapseWorkspaceType.variable(String name) : this._(TfArg.variable(name));
+  SynapseWorkspaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SynapseWorkspaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SynapseWorkspaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = SynapseWorkspaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = SynapseWorkspaceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<SynapseWorkspaceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_synapse_workspace`.

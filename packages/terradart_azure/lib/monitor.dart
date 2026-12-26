@@ -157,6 +157,7 @@ export 'src/monitor/azurerm_monitor_data_collection_rule.dart'
         AzurermMonitorDataCollectionRule,
         MonitorDataCollectionRuleAzureMonitorMetrics,
         MonitorDataCollectionRuleColumn,
+        MonitorDataCollectionRuleColumnType,
         MonitorDataCollectionRuleDataFlow,
         MonitorDataCollectionRuleDataImport,
         MonitorDataCollectionRuleDataSources,
@@ -255,6 +256,7 @@ export 'src/monitor/azurerm_monitor_scheduled_query_rules_alert_v2.dart'
         MonitorScheduledQueryRulesAlertV2Operator,
         MonitorScheduledQueryRulesAlertV2QueryTimeRangeOverride,
         MonitorScheduledQueryRulesAlertV2TimeAggregationMethod,
+        MonitorScheduledQueryRulesAlertV2Type,
         MonitorScheduledQueryRulesAlertV2WindowDuration;
 export 'src/monitor/azurerm_monitor_scheduled_query_rules_log.dart'
     show

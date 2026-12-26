@@ -16,7 +16,8 @@ export 'src/redis/azurerm_redis_cache.dart'
         RedisCachePatchSchedule,
         RedisCacheRedisConfiguration,
         RedisCacheRedisVersion,
-        RedisCacheSkuName;
+        RedisCacheSkuName,
+        RedisCacheType;
 export 'src/redis/azurerm_redis_cache_access_policy.dart'
     show AzurermRedisCacheAccessPolicy;
 export 'src/redis/azurerm_redis_cache_access_policy_assignment.dart'

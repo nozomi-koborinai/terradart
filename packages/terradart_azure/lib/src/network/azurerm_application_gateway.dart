@@ -531,13 +531,38 @@ final class ApplicationGatewayIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ApplicationGatewayType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ApplicationGatewayType._(TfArg<String> _)
+    implements TfArg<String> {
+  ApplicationGatewayType.variable(String name) : this._(TfArg.variable(name));
+  ApplicationGatewayType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApplicationGatewayType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ApplicationGatewayType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ApplicationGatewayType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ApplicationGatewayType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ApplicationGatewayType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `listener` block of

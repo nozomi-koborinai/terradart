@@ -22,13 +22,39 @@ final class DevCenterProjectEnvironmentTypeIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final DevCenterProjectEnvironmentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DevCenterProjectEnvironmentType._(TfArg<String> _)
+    implements TfArg<String> {
+  DevCenterProjectEnvironmentType.variable(String name)
+    : this._(TfArg.variable(name));
+  DevCenterProjectEnvironmentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DevCenterProjectEnvironmentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DevCenterProjectEnvironmentType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DevCenterProjectEnvironmentType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = DevCenterProjectEnvironmentType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<DevCenterProjectEnvironmentType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `user_role_assignment` block of

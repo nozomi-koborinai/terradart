@@ -56,13 +56,31 @@ final class SignalrServiceIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final SignalrServiceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SignalrServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  SignalrServiceType.variable(String name) : this._(TfArg.variable(name));
+  SignalrServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SignalrServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SignalrServiceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = SignalrServiceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<SignalrServiceType> values = [userAssigned, systemAssigned];
 }
 
 /// Typed helper for the `live_trace` block of

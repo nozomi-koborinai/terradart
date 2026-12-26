@@ -204,13 +204,28 @@ final class ManagedDevopsPoolIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final ManagedDevopsPoolType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ManagedDevopsPoolType._(TfArg<String> _)
+    implements TfArg<String> {
+  ManagedDevopsPoolType.variable(String name) : this._(TfArg.variable(name));
+  ManagedDevopsPoolType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ManagedDevopsPoolType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ManagedDevopsPoolType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<ManagedDevopsPoolType> values = [userAssigned];
 }
 
 /// Typed helper for the `stateful_agent` block of

@@ -66,7 +66,7 @@ final class AzureLeftoverStack extends Stack {
         storageAccountId: .literal(
           '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue',
         ),
-        identity: AiFoundryIdentity(type: .literal('UserAssigned')),
+        identity: AiFoundryIdentity(type: .userAssigned),
       ),
     );
 
@@ -950,9 +950,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: ArcKubernetesClusterIdentity(
-          type: .literal('SystemAssigned'),
-        ),
+        identity: ArcKubernetesClusterIdentity(type: .systemAssigned),
       ),
     );
 
@@ -964,9 +962,7 @@ final class AzureLeftoverStack extends Stack {
         ),
         extensionType: .literal(leftover),
         name: .literal(leftover),
-        identity: ArcKubernetesClusterExtensionIdentity(
-          type: .literal('SystemAssigned'),
-        ),
+        identity: ArcKubernetesClusterExtensionIdentity(type: .systemAssigned),
       ),
     );
 
@@ -1001,7 +997,7 @@ final class AzureLeftoverStack extends Stack {
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
         identity: ArcKubernetesProvisionedClusterIdentity(
-          type: .literal('SystemAssigned'),
+          type: .systemAssigned,
         ),
       ),
     );
@@ -1058,9 +1054,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: ArcResourceBridgeApplianceIdentity(
-          type: .literal('SystemAssigned'),
-        ),
+        identity: ArcResourceBridgeApplianceIdentity(type: .systemAssigned),
       ),
     );
 
@@ -1911,9 +1905,7 @@ final class AzureLeftoverStack extends Stack {
         ),
         location: .literal(location),
         name: .literal(leftover),
-        identity: CognitiveAccountProjectIdentity(
-          type: .literal('UserAssigned'),
-        ),
+        identity: CognitiveAccountProjectIdentity(type: .userAssigned),
       ),
     );
 
@@ -3225,7 +3217,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: DataShareAccountIdentity(type: .literal('SystemAssigned')),
+        identity: DataShareAccountIdentity(type: .systemAssigned),
       ),
     );
 
@@ -3830,7 +3822,7 @@ final class AzureLeftoverStack extends Stack {
         marketplaceSubscription: .active,
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: DynatraceMonitorIdentity(type: .literal('SystemAssigned')),
+        identity: DynatraceMonitorIdentity(type: .systemAssigned),
         plan: DynatraceMonitorPlan(plan: .literal(leftover)),
         user: DynatraceMonitorUser(
           email: .literal('leftover@example.com'),
@@ -5006,9 +4998,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: KubernetesAutomaticClusterIdentity(
-          type: .literal('UserAssigned'),
-        ),
+        identity: KubernetesAutomaticClusterIdentity(type: .userAssigned),
       ),
     );
 
@@ -5463,7 +5453,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: LogAnalyticsClusterIdentity(type: .literal('UserAssigned')),
+        identity: LogAnalyticsClusterIdentity(type: .userAssigned),
       ),
     );
 
@@ -5797,9 +5787,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: MachineLearningRegistryIdentity(
-          type: .literal('UserAssigned'),
-        ),
+        identity: MachineLearningRegistryIdentity(type: .userAssigned),
       ),
     );
 
@@ -5818,9 +5806,7 @@ final class AzureLeftoverStack extends Stack {
         storageAccountId: .literal(
           '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue',
         ),
-        identity: MachineLearningWorkspaceIdentity(
-          type: .literal('UserAssigned'),
-        ),
+        identity: MachineLearningWorkspaceIdentity(type: .userAssigned),
       ),
     );
 
@@ -8103,7 +8089,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: PurviewAccountIdentity(type: .literal('SystemAssigned')),
+        identity: PurviewAccountIdentity(type: .systemAssigned),
       ),
     );
 
@@ -10784,7 +10770,7 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
-        identity: VideoIndexerAccountIdentity(type: .literal('UserAssigned')),
+        identity: VideoIndexerAccountIdentity(type: .userAssigned),
         storage: VideoIndexerAccountStorage(
           storageAccountId: .literal(
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue',

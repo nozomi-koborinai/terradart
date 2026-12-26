@@ -563,13 +563,39 @@ final class WindowsVirtualMachineIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final WindowsVirtualMachineType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WindowsVirtualMachineType._(TfArg<String> _)
+    implements TfArg<String> {
+  WindowsVirtualMachineType.variable(String name)
+    : this._(TfArg.variable(name));
+  WindowsVirtualMachineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WindowsVirtualMachineType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WindowsVirtualMachineType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = WindowsVirtualMachineType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = WindowsVirtualMachineType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<WindowsVirtualMachineType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `os_disk` block of

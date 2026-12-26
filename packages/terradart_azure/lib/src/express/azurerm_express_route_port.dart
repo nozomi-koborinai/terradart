@@ -56,13 +56,38 @@ final class ExpressRoutePortIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ExpressRoutePortType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ExpressRoutePortType._(TfArg<String> _)
+    implements TfArg<String> {
+  ExpressRoutePortType.variable(String name) : this._(TfArg.variable(name));
+  ExpressRoutePortType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ExpressRoutePortType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ExpressRoutePortType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ExpressRoutePortType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ExpressRoutePortType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ExpressRoutePortType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `link1` block of

@@ -23,7 +23,8 @@ export 'src/eventgrid/azurerm_eventgrid_domain.dart'
         EventgridDomainInputMappingDefaultValues,
         EventgridDomainInputMappingFields,
         EventgridDomainInputSchema,
-        EventgridDomainMinimumTlsVersion;
+        EventgridDomainMinimumTlsVersion,
+        EventgridDomainType;
 export 'src/eventgrid/azurerm_eventgrid_domain_topic.dart'
     show AzurermEventgridDomainTopic;
 export 'src/eventgrid/azurerm_eventgrid_event_subscription.dart'
@@ -72,7 +73,8 @@ export 'src/eventgrid/azurerm_eventgrid_namespace.dart'
         EventgridNamespacePublicNetworkAccess,
         EventgridNamespaceSku,
         EventgridNamespaceStaticRoutingEnrichment,
-        EventgridNamespaceTopicSpacesConfiguration;
+        EventgridNamespaceTopicSpacesConfiguration,
+        EventgridNamespaceType;
 export 'src/eventgrid/azurerm_eventgrid_namespace_topic.dart'
     show AzurermEventgridNamespaceTopic;
 export 'src/eventgrid/azurerm_eventgrid_partner_configuration.dart'
@@ -89,7 +91,10 @@ export 'src/eventgrid/azurerm_eventgrid_partner_namespace.dart'
 export 'src/eventgrid/azurerm_eventgrid_partner_registration.dart'
     show AzurermEventgridPartnerRegistration;
 export 'src/eventgrid/azurerm_eventgrid_system_topic.dart'
-    show AzurermEventgridSystemTopic, EventgridSystemTopicIdentity;
+    show
+        AzurermEventgridSystemTopic,
+        EventgridSystemTopicIdentity,
+        EventgridSystemTopicIdentityType;
 export 'src/eventgrid/azurerm_eventgrid_system_topic_event_subscription.dart'
     show
         AzurermEventgridSystemTopicEventSubscription,
@@ -133,4 +138,5 @@ export 'src/eventgrid/azurerm_eventgrid_topic.dart'
         EventgridTopicInputMappingDefaultValues,
         EventgridTopicInputMappingFields,
         EventgridTopicInputSchema,
-        EventgridTopicMinimumTlsVersion;
+        EventgridTopicMinimumTlsVersion,
+        EventgridTopicType;

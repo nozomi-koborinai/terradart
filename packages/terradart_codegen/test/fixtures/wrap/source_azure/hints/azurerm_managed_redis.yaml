@@ -40,6 +40,13 @@ properties:
           - "12h"
           - "1h"
           - "6h"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: public_network_access
     enum_values:
       - "Disabled"

@@ -1049,13 +1049,34 @@ final class KubernetesClusterIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final KubernetesClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const KubernetesClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  KubernetesClusterType.variable(String name) : this._(TfArg.variable(name));
+  KubernetesClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const KubernetesClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = KubernetesClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = KubernetesClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<KubernetesClusterType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `ingress_application_gateway` block of

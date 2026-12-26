@@ -22,13 +22,39 @@ final class ApplicationInsightsWorkbookIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ApplicationInsightsWorkbookType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ApplicationInsightsWorkbookType._(TfArg<String> _)
+    implements TfArg<String> {
+  ApplicationInsightsWorkbookType.variable(String name)
+    : this._(TfArg.variable(name));
+  ApplicationInsightsWorkbookType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApplicationInsightsWorkbookType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ApplicationInsightsWorkbookType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ApplicationInsightsWorkbookType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ApplicationInsightsWorkbookType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ApplicationInsightsWorkbookType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_application_insights_workbook`.

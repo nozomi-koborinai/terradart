@@ -19,13 +19,34 @@ final class DataDashboardGrafanaIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final DataDashboardGrafanaType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataDashboardGrafanaType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataDashboardGrafanaType.variable(String name) : this._(TfArg.variable(name));
+  DataDashboardGrafanaType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataDashboardGrafanaType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DataDashboardGrafanaType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DataDashboardGrafanaType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<DataDashboardGrafanaType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_dashboard_grafana`.

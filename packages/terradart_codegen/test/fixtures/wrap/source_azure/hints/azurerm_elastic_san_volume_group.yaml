@@ -7,6 +7,12 @@ properties:
     enum_values:
       - "EncryptionAtRestWithCustomerManagedKey"
       - "EncryptionAtRestWithPlatformKey"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: network_rule
     properties:
       - api_name: action

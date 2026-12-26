@@ -103,13 +103,39 @@ final class MachineLearningRegistryIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningRegistryType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningRegistryType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningRegistryType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningRegistryType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningRegistryType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MachineLearningRegistryType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningRegistryType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MachineLearningRegistryType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MachineLearningRegistryType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `replication_region` block of

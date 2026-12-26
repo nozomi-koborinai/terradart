@@ -55,13 +55,38 @@ final class EventhubNamespaceIdentity {
 
   final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final EventhubNamespaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EventhubNamespaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  EventhubNamespaceType.variable(String name) : this._(TfArg.variable(name));
+  EventhubNamespaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EventhubNamespaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = EventhubNamespaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = EventhubNamespaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = EventhubNamespaceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<EventhubNamespaceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_eventhub_namespace`.
