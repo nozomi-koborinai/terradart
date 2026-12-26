@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_certificate.dart'
+    show AwsLightsailCertificate;
+
 /// Sensitive field paths for `aws_lightsail_distribution`.
 const Set<String> _awsLightsailDistributionSensitive = <String>{};
 
@@ -195,7 +198,7 @@ final class AwsLightsailDistribution extends Resource {
   AwsLightsailDistribution(
     super.localName, {
     required TfArg<String> bundleId,
-    TfArg<String>? certificateName,
+    RefTo<AwsLightsailCertificate>? certificateName,
     TfArg<String>? ipAddressType,
     TfArg<bool>? isEnabled,
     required TfArg<String> name,
@@ -213,7 +216,7 @@ final class AwsLightsailDistribution extends Resource {
          terraformType: tfType,
          argMap: {
            'bundle_id': bundleId,
-           'certificate_name': ?certificateName,
+           'certificate_name': ?certificateName?.encodeAs('name'),
            'ip_address_type': ?ipAddressType,
            'is_enabled': ?isEnabled,
            'name': name,

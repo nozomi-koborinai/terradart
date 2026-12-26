@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sagemaker/aws_sagemaker_app_image_config.dart'
+    show AwsSagemakerAppImageConfig;
 import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
 import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
 import '../sagemaker/aws_sagemaker_image_version.dart'
@@ -495,16 +497,18 @@ final class SagemakerUserProfileCustomImage {
     this.imageVersionNumber,
   });
 
-  final TfArg<String> appImageConfigName;
+  final RefTo<AwsSagemakerAppImageConfig> appImageConfigName;
 
-  final TfArg<String> imageName;
+  final RefTo<AwsSagemakerImage> imageName;
 
   final TfArg<num>? imageVersionNumber;
 
   @internal
   Map<String, Object?> encode() => {
-    'app_image_config_name': appImageConfigName.toTfJson(),
-    'image_name': imageName.toTfJson(),
+    'app_image_config_name': appImageConfigName
+        .encodeAs('app_image_config_name')
+        .toTfJson(),
+    'image_name': imageName.encodeAs('image_name').toTfJson(),
     'image_version_number': ?imageVersionNumber?.toTfJson(),
   };
 }

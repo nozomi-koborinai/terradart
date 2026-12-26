@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cloudfront/aws_cloudfront_anycast_ip_list.dart'
+    show AwsCloudfrontAnycastIpList;
 import '../cloudfront/aws_cloudfront_cache_policy.dart'
     show AwsCloudfrontCachePolicy;
 import '../cloudfront/aws_cloudfront_connection_function.dart'
@@ -14,6 +16,8 @@ import '../cloudfront/aws_cloudfront_function.dart' show AwsCloudfrontFunction;
 import '../cloudfront/aws_cloudfront_key_group.dart' show AwsCloudfrontKeyGroup;
 import '../cloudfront/aws_cloudfront_origin_access_control.dart'
     show AwsCloudfrontOriginAccessControl;
+import '../cloudfront/aws_cloudfront_origin_access_identity.dart'
+    show AwsCloudfrontOriginAccessIdentity;
 import '../cloudfront/aws_cloudfront_origin_request_policy.dart'
     show AwsCloudfrontOriginRequestPolicy;
 import '../cloudfront/aws_cloudfront_realtime_log_config.dart'
@@ -827,11 +831,13 @@ final class CloudfrontDistributionS3OriginConfig {
     required this.originAccessIdentity,
   });
 
-  final TfArg<String> originAccessIdentity;
+  final RefTo<AwsCloudfrontOriginAccessIdentity> originAccessIdentity;
 
   @internal
   Map<String, Object?> encode() => {
-    'origin_access_identity': originAccessIdentity.toTfJson(),
+    'origin_access_identity': originAccessIdentity
+        .encodeAs('cloudfront_access_identity_path')
+        .toTfJson(),
   };
 }
 
@@ -1157,7 +1163,7 @@ final class AwsCloudfrontDistribution extends Resource {
   AwsCloudfrontDistribution(
     super.localName, {
     TfArg<List<String>>? aliases,
-    TfArg<String>? anycastIpListId,
+    RefTo<AwsCloudfrontAnycastIpList>? anycastIpListId,
     TfArg<String>? comment,
     RefTo<AwsCloudfrontContinuousDeploymentPolicy>?
     continuousDeploymentPolicyId,
@@ -1191,7 +1197,7 @@ final class AwsCloudfrontDistribution extends Resource {
          terraformType: tfType,
          argMap: {
            'aliases': ?aliases,
-           'anycast_ip_list_id': ?anycastIpListId,
+           'anycast_ip_list_id': ?anycastIpListId?.encodeAs('id'),
            'comment': ?comment,
            'continuous_deployment_policy_id': ?continuousDeploymentPolicyId
                ?.encodeAs('id'),

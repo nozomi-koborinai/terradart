@@ -298,7 +298,7 @@ final class SpotFleetRequestLaunchSpecification {
 
   final TfArg<bool>? ebsOptimized;
 
-  final TfArg<String>? iamInstanceProfile;
+  final RefTo<AwsIamInstanceProfile>? iamInstanceProfile;
 
   final RefTo<AwsIamInstanceProfile>? iamInstanceProfileArn;
 
@@ -336,7 +336,7 @@ final class SpotFleetRequestLaunchSpecification {
     'associate_public_ip_address': ?associatePublicIpAddress?.toTfJson(),
     'availability_zone': ?availabilityZone?.toTfJson(),
     'ebs_optimized': ?ebsOptimized?.toTfJson(),
-    'iam_instance_profile': ?iamInstanceProfile?.toTfJson(),
+    'iam_instance_profile': ?iamInstanceProfile?.encodeAs('name').toTfJson(),
     'iam_instance_profile_arn': ?iamInstanceProfileArn
         ?.encodeAs('arn')
         .toTfJson(),

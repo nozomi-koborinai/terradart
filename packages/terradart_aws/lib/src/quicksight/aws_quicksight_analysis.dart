@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../quicksight/aws_quicksight_data_set.dart' show AwsQuicksightDataSet;
 import '../quicksight/aws_quicksight_template.dart' show AwsQuicksightTemplate;
+import '../quicksight/aws_quicksight_theme.dart' show AwsQuicksightTheme;
 
 /// Sensitive field paths for `aws_quicksight_analysis`.
 const Set<String> _awsQuicksightAnalysisSensitive = <String>{};
@@ -10889,7 +10890,7 @@ final class AwsQuicksightAnalysis extends Resource {
     TfArg<num>? recoveryWindowInDays,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? themeArn,
+    RefTo<AwsQuicksightTheme>? themeArn,
     QuicksightAnalysisDefinition? definition,
     QuicksightAnalysisParameters? parameters,
     List<QuicksightAnalysisPermissions>? permissions,
@@ -10907,7 +10908,7 @@ final class AwsQuicksightAnalysis extends Resource {
            'recovery_window_in_days': ?recoveryWindowInDays,
            'region': ?region,
            'tags': ?tags,
-           'theme_arn': ?themeArn,
+           'theme_arn': ?themeArn?.encodeAs('arn'),
            if (definition != null)
              'definition': TfArg.literal(definition.encode()),
            if (parameters != null)

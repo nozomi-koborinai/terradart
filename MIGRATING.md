@@ -11375,6 +11375,439 @@ attribute its `ref` emits, and the inputs that take it.
   `WorkloadsSapSingleNodeVirtualInstanceIdentity.identityIds`,
   `WorkloadsSapThreeTierVirtualInstanceIdentity.identityIds`.
 
+### More AWS inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_aws`).** 162 more inputs of `terradart_aws` (171 schema
+paths) that took a `TfArg<String>` or a `TfArg<List<String>>` now take the
+`ref` of the resource they name, or of the data source that reads it. To
+rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).name)` | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).ref)` |
+| `AwsDbInstance('db', dbSubnetGroupName: TfArg.variable('subnet_group'), ...)` | `AwsDbInstance('db', dbSubnetGroupName: .variable('subnet_group'), ...)` |
+| `AwsInstance('web', ami: AwsAmi('img', ...).id, ...)` | `AwsInstance('web', ami: AwsAmi('img', ...).ref, ...)` |
+| `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal(['/aws/app']), ...)` | `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal([.literal('/aws/app')]), ...)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_aws/api_gateway.dart`
+
+- `AwsApiGatewayClientCertificate`, `id`:
+  `AwsApiGatewayStage.clientCertificateId`.
+- `AwsApiGatewayDocumentationVersion`, `version`:
+  `AwsApiGatewayStage.documentationVersion`.
+
+#### `terradart_aws/appflow.dart`
+
+- `AwsAppflowConnectorProfile`, `name`:
+  `AppflowFlowDestinationFlowConfig.connectorProfileName`,
+  `AppflowFlowSourceFlowConfig.connectorProfileName`.
+
+#### `terradart_aws/appmesh.dart`
+
+- `AwsAppmeshMesh`, `name`: `AwsAppmeshVirtualGateway.meshName`,
+  `AwsAppmeshVirtualNode.meshName`, `AwsAppmeshVirtualService.meshName`.
+- `AwsAppmeshVirtualService`, `name`:
+  `AppmeshVirtualNodeVirtualService.virtualServiceName`.
+- `AwsServiceDiscoveryService`, `name`:
+  `AppmeshVirtualNodeAwsCloudMap.serviceName`.
+
+#### `terradart_aws/autoscaling.dart`
+
+- `AwsPlacementGroup`, `name`: `AwsAutoscalingGroup.placementGroup`.
+
+#### `terradart_aws/autoscalingplans.dart`
+
+- `AwsCloudformationStack`, `id`:
+  `AutoscalingplansScalingPlanApplicationSourceSelectorCloudformationStackArn.cloudformationStackArn`.
+
+#### `terradart_aws/backup.dart`
+
+- `AwsBackupFramework`, `arn`: `BackupReportPlanReportSetting.frameworkArns`.
+
+#### `terradart_aws/bedrock.dart`
+
+- `AwsBedrockGuardrailVersion`, `version`:
+  `AwsBedrockEnforcedGuardrailConfiguration.guardrailVersion`.
+
+#### `terradart_aws/bedrockagent.dart`
+
+- `AwsBedrockagentAgentAlias`, `agent_alias_arn`:
+  `BedrockagentFlowAgent.agentAliasArn`.
+- `AwsBedrockagentKnowledgeBase`, `id`:
+  `BedrockagentFlowKnowledgeBase.knowledgeBaseId`.
+- `AwsKendraIndex`, `arn`:
+  `BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration.kendraIndexArn`.
+
+#### `terradart_aws/bedrockagentcore.dart`
+
+- `AwsBedrockagentcoreBrowser`, `browser_arn`:
+  `BedrockagentcoreHarnessAgentcoreBrowser.browserArn`.
+- `AwsBedrockagentcoreCodeInterpreter`, `code_interpreter_arn`:
+  `BedrockagentcoreHarnessAgentcoreCodeInterpreter.codeInterpreterArn`.
+- `AwsBedrockagentcoreEvaluator`, `evaluator_id`:
+  `BedrockagentcoreOnlineEvaluationConfigEvaluator.evaluatorId`.
+- `AwsBedrockagentcoreGateway`, `gateway_arn`:
+  `BedrockagentcoreHarnessAgentcoreGateway.gatewayArn`.
+- `AwsBedrockagentcoreWorkloadIdentity`, `name`:
+  `BedrockagentcoreAgentRuntimeAllowedWorkloadConfiguration.workloadIdentities`,
+  `BedrockagentcoreGatewayAllowedWorkloadConfiguration.workloadIdentities`,
+  `BedrockagentcoreHarnessAllowedWorkloadConfiguration.workloadIdentities`,
+  `BedrockagentcoreRegistryAllowedWorkloadConfiguration.workloadIdentities`.
+
+#### `terradart_aws/bedrockdataautomation.dart`
+
+- `AwsBedrockdataautomationBlueprint`, `arn`:
+  `BedrockdataautomationProjectFallbackBlueprint.blueprintArn`.
+
+#### `terradart_aws/budgets.dart`
+
+- `AwsBillingView`, `arn`: `AwsBudgetsBudget.billingViewArn`.
+
+#### `terradart_aws/cleanrooms.dart`
+
+- `AwsGlueCatalogTable`, `name`: `CleanroomsConfiguredTableReference.tableName`.
+
+#### `terradart_aws/cloudfront.dart`
+
+- `AwsCloudfrontAnycastIpList`, `id`:
+  `AwsCloudfrontConnectionGroup.anycastIpListId`,
+  `AwsCloudfrontDistribution.anycastIpListId`.
+- `AwsCloudfrontConnectionGroup`, `id`:
+  `AwsCloudfrontDistributionTenant.connectionGroupId`.
+- `AwsCloudfrontOriginAccessIdentity`, `cloudfront_access_identity_path`:
+  `CloudfrontDistributionS3OriginConfig.originAccessIdentity`.
+- `AwsCloudfrontOriginRequestPolicy`, `id`:
+  `CloudfrontMultitenantDistributionCacheBehavior.originRequestPolicyId`,
+  `CloudfrontMultitenantDistributionDefaultCacheBehavior.originRequestPolicyId`.
+- `AwsCloudfrontRealtimeLogConfig`, `arn`:
+  `CloudfrontMultitenantDistributionCacheBehavior.realtimeLogConfigArn`,
+  `CloudfrontMultitenantDistributionDefaultCacheBehavior.realtimeLogConfigArn`.
+- `AwsCloudfrontResponseHeadersPolicy`, `id`:
+  `CloudfrontMultitenantDistributionCacheBehavior.responseHeadersPolicyId`,
+  `CloudfrontMultitenantDistributionDefaultCacheBehavior.responseHeadersPolicyId`.
+- `AwsCloudfrontVpcOrigin`, `id`:
+  `CloudfrontMultitenantDistributionVpcOriginConfig.vpcOriginId`.
+
+#### `terradart_aws/cloudwatch.dart`
+
+- `AwsCloudwatchEventBus`, `name`: `AwsCloudwatchEventRule.eventBusName`.
+- `AwsCloudwatchEventRule`, `name`: `AwsCloudwatchEventTarget.rule`.
+- `AwsCloudwatchLogGroup`, `name`: `AwsCloudwatchQueryDefinition.logGroupNames`.
+
+#### `terradart_aws/codecatalyst.dart`
+
+- `AwsCodecatalystProject`, `name`: `AwsCodecatalystDevEnvironment.projectName`,
+  `AwsCodecatalystSourceRepository.projectName`.
+
+#### `terradart_aws/codecommit.dart`
+
+- `AwsCodecommitRepository`, `repository_name`:
+  `AwsCodecommitTrigger.repositoryName`.
+
+#### `terradart_aws/connect.dart`
+
+- `AwsConnectContactFlow`, `contact_flow_id`:
+  `ConnectQuickConnectQueueConfig.contactFlowId`,
+  `ConnectQuickConnectUserConfig.contactFlowId`.
+- `AwsConnectQueue`, `queue_id`: `ConnectQuickConnectQueueConfig.queueId`.
+- `AwsConnectUser`, `user_id`: `ConnectQuickConnectUserConfig.userId`.
+
+#### `terradart_aws/data.dart`
+
+- `AwsCodecatalystProject`, `name`:
+  `DataAwsCodecatalystDevEnvironment.projectName`.
+- `AwsEc2LocalGatewayRouteTable`, `local_gateway_route_table_id`:
+  `DataAwsEc2CoipPool.localGatewayRouteTableId`.
+- `AwsEcsCapacityProvider`, `name`:
+  `DataEcsTaskExecutionCapacityProviderStrategy.capacityProvider`.
+- `AwsNetworkmanagerDevice`, `id`: `DataAwsNetworkmanagerConnections.deviceId`.
+- `AwsNetworkmanagerSite`, `id`: `DataAwsNetworkmanagerDevices.siteId`,
+  `DataAwsNetworkmanagerLinks.siteId`.
+- `AwsOdbCloudExadataInfrastructure`, `id`:
+  `DataAwsOdbDbServers.cloudExadataInfrastructureId`.
+- `AwsOdbNetwork`, `arn`: `DataAwsRoute.odbNetworkArn`.
+- `AwsRoute53HealthCheck`, `id`:
+  `DataRoute53TrafficPolicyDocumentGeoProximityLocation.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentItems.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentLocation.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentPrimary.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentRegion.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentSecondary.healthCheck`.
+- `AwsServicecatalogProduct`, `id`:
+  `DataAwsServicecatalogPortfolioConstraints.productId`.
+
+#### `terradart_aws/datazone.dart`
+
+- `AwsDatazoneGlossaryTerm`, `id`: `AwsDatazoneProject.glossaryTerms`.
+
+#### `terradart_aws/dax.dart`
+
+- `AwsDaxParameterGroup`, `name`: `AwsDaxCluster.parameterGroupName`.
+- `AwsDaxSubnetGroup`, `name`: `AwsDaxCluster.subnetGroupName`.
+
+#### `terradart_aws/db.dart`
+
+- `AwsDbOptionGroup`, `name`: `AwsDbSnapshotCopy.optionGroupName`.
+- `AwsDbSubnetGroup`, `name`: `AwsDbInstance.dbSubnetGroupName`.
+
+#### `terradart_aws/dms.dart`
+
+- `AwsDmsCertificate`, `certificate_arn`: `AwsDmsS3Endpoint.certificateArn`,
+  `DmsDataProviderDocDbSettings.certificateArn`,
+  `DmsDataProviderIbmDb2LuwSettings.certificateArn`,
+  `DmsDataProviderIbmDb2ZosSettings.certificateArn`,
+  `DmsDataProviderMariaDbSettings.certificateArn`,
+  `DmsDataProviderMicrosoftSqlServerSettings.certificateArn`,
+  `DmsDataProviderMongoDbSettings.certificateArn`,
+  `DmsDataProviderMysqlSettings.certificateArn`,
+  `DmsDataProviderOracleSettings.certificateArn`,
+  `DmsDataProviderPostgresqlSettings.certificateArn`,
+  `DmsDataProviderSybaseAseSettings.certificateArn`.
+- `AwsDmsReplicationSubnetGroup`, `replication_subnet_group_id`:
+  `AwsDmsReplicationInstance.replicationSubnetGroupId`.
+
+#### `terradart_aws/dsql.dart`
+
+- `AwsDsqlCluster`, `arn`: `DsqlClusterMultiRegionProperties.clusters`.
+
+#### `terradart_aws/dx.dart`
+
+- `AwsDxGateway`, `id`:
+  `DxHostedPrivateVirtualInterfaceAccepterDxGatewayId.dxGatewayId`.
+
+#### `terradart_aws/ec2.dart`
+
+- `AwsAmi`, `id`: `AwsInstance.ami`.
+- `AwsEc2TransitGateway`, `id`:
+  `Ec2ClientVpnEndpointTransitGatewayConfiguration.transitGatewayId`.
+- `AwsIamInstanceProfile`, `name`:
+  `SpotFleetRequestLaunchSpecification.iamInstanceProfile`.
+- `AwsLaunchTemplate`, `name`:
+  `Ec2FleetLaunchTemplateSpecification.launchTemplateName`.
+- `AwsOdbNetwork`, `arn`: `AwsRoute.odbNetworkArn`.
+- `AwsPlacementGroup`, `arn`: `AwsEc2CapacityReservation.placementGroupArn`.
+- `AwsPlacementGroup`, `name`:
+  `SpotInstanceRequestPlacementGroup.placementGroup`.
+- `AwsPlacementGroup`, `placement_group_id`:
+  `SpotInstanceRequestPlacementGroupId.placementGroupId`.
+- `AwsSecurityGroup`, `name`:
+  `LaunchTemplateSecurityGroupsSecurityGroupNames.securityGroupNames`.
+- `AwsVpcEndpoint`, `id`:
+  `VpcEndpointConnectionNotificationVpcEndpointId.vpcEndpointId`.
+
+#### `terradart_aws/ecs.dart`
+
+- `AwsIamRole`, `arn`: `AwsEcsService.iamRole`.
+
+#### `terradart_aws/elastic_beanstalk.dart`
+
+- `AwsElasticBeanstalkEnvironment`, `id`:
+  `AwsElasticBeanstalkConfigurationTemplate.environmentId`.
+
+#### `terradart_aws/elasticache.dart`
+
+- `AwsElasticacheGlobalReplicationGroup`, `global_replication_group_id`:
+  `AwsElasticacheReplicationGroup.globalReplicationGroupId`.
+- `AwsElasticacheParameterGroup`, `name`:
+  `AwsElasticacheCluster.parameterGroupName`.
+
+#### `terradart_aws/elb.dart`
+
+- `AwsAlbListener`, `arn`: `AwsAlbListenerCertificate.listenerArn`.
+- `AwsAlbTargetGroup`, `arn`: `AlbListenerDefaultAction.targetGroupArn`.
+- `AwsLbTargetGroup`, `arn`: `LbListenerDefaultAction.targetGroupArn`.
+
+#### `terradart_aws/fsx.dart`
+
+- `AwsFsxBackup`, `id`: `AwsFsxOpenzfsFileSystem.backupId`.
+- `AwsFsxOpenzfsSnapshot`, `arn`: `FsxOpenzfsVolumeOriginSnapshot.snapshotArn`.
+
+#### `terradart_aws/glue.dart`
+
+- `AwsGlueConnection`, `name`:
+  `GlueCatalogDatabaseFederatedDatabase.connectionName`,
+  `GlueCrawlerCatalogTarget.connectionName`,
+  `GlueMlTransformInputRecordTables.connectionName`.
+- `AwsGlueSecurityConfiguration`, `name`: `AwsGlueJob.securityConfiguration`.
+
+#### `terradart_aws/ivs.dart`
+
+- `AwsIvsRecordingConfiguration`, `arn`:
+  `AwsIvsChannel.recordingConfigurationArn`.
+
+#### `terradart_aws/kendra.dart`
+
+- `AwsKendraDataSource`, `data_source_id`:
+  `KendraExperienceContentSourceConfiguration.dataSourceIds`.
+
+#### `terradart_aws/kms.dart`
+
+- `AwsKmsCustomKeyStore`, `id`: `AwsKmsKey.customKeyStoreId`.
+
+#### `terradart_aws/lexv2models.dart`
+
+- `AwsKendraIndex`, `arn`: `Lexv2modelsIntentKendraConfiguration.kendraIndex`.
+- `AwsLexv2modelsIntent`, `intent_id`: `AwsLexv2modelsSlot.intentId`.
+- `AwsLexv2modelsSlotType`, `slot_type_id`: `AwsLexv2modelsSlot.slotTypeId`,
+  `Lexv2modelsSlotTypeSubSlots.slotTypeId`.
+
+#### `terradart_aws/licensemanager.dart`
+
+- `AwsLicensemanagerLicenseConfiguration`, `arn`:
+  `AwsLicensemanagerAssociation.licenseConfigurationArn`.
+
+#### `terradart_aws/lightsail.dart`
+
+- `AwsLightsailCertificate`, `name`: `AwsLightsailDistribution.certificateName`,
+  `LightsailContainerServiceCertificate.certificateName`.
+- `AwsLightsailDomain`, `domain_name`: `AwsLightsailDomainEntry.domainName`.
+
+#### `terradart_aws/mailmanager.dart`
+
+- `AwsMailmanagerRelay`, `id`: `MailmanagerRuleSetRelay.relay`.
+
+#### `terradart_aws/medialive.dart`
+
+- `AwsMediaPackageChannel`, `channel_id`:
+  `MedialiveChannelMediaPackageSettings.channelId`.
+- `AwsMedialiveMultiplex`, `id`:
+  `MedialiveChannelMultiplexSettings.multiplexId`.
+
+#### `terradart_aws/memorydb.dart`
+
+- `AwsMemorydbParameterGroup`, `name`: `AwsMemorydbCluster.parameterGroupName`.
+
+#### `terradart_aws/neptune.dart`
+
+- `AwsNeptuneSubnetGroup`, `name`:
+  `AwsNeptuneClusterInstance.neptuneSubnetGroupName`.
+
+#### `terradart_aws/networkfirewall.dart`
+
+- `AwsNetworkfirewallTlsInspectionConfiguration`, `arn`:
+  `NetworkfirewallFirewallPolicy.tlsInspectionConfigurationArn`.
+
+#### `terradart_aws/networkmanager.dart`
+
+- `AwsNetworkmanagerLink`, `id`:
+  `AwsNetworkmanagerCustomerGatewayAssociation.linkId`,
+  `AwsNetworkmanagerTransitGatewayConnectPeerAssociation.linkId`.
+
+#### `terradart_aws/odb.dart`
+
+- `AwsOdbNetwork`, `arn`: `AwsOdbNetworkPeeringConnection.odbNetworkArn`.
+- `AwsOdbNetwork`, `id`: `AwsOdbNetworkPeeringConnection.odbNetworkId`.
+
+#### `terradart_aws/outposts.dart`
+
+- `AwsInstance`, `id`: `OutpostsCapacityTaskInstancesToExclude.instances`.
+
+#### `terradart_aws/pinpointsmsvoicev2.dart`
+
+- `AwsPinpointsmsvoicev2ConfigurationSet`, `name`:
+  `AwsPinpointsmsvoicev2EventDestination.configurationSetName`.
+
+#### `terradart_aws/quicksight.dart`
+
+- `AwsQuicksightDataSet`, `arn`:
+  `QuicksightTemplateDataSetReferences.dataSetArn`.
+- `AwsQuicksightDataSource`, `arn`: `QuicksightDataSetCustomSql.dataSourceArn`.
+- `AwsQuicksightGroup`, `group_name`:
+  `QuicksightIamPolicyAssignmentIdentities.group`.
+- `AwsQuicksightNamespace`, `namespace`:
+  `AwsQuicksightIamPolicyAssignment.namespace`,
+  `AwsQuicksightRoleCustomPermission.namespace`,
+  `AwsQuicksightRoleMembership.namespace`,
+  `AwsQuicksightUserCustomPermission.namespace`,
+  `QuicksightDataSetRowLevelPermissionDataSet.namespace`.
+- `AwsQuicksightTheme`, `arn`: `AwsQuicksightAnalysis.themeArn`,
+  `AwsQuicksightDashboard.themeArn`.
+
+#### `terradart_aws/ram.dart`
+
+- `AwsRamPermission`, `arn`: `AwsRamResourceShare.permissionArns`.
+
+#### `terradart_aws/rds.dart`
+
+- `AwsDbSubnetGroup`, `name`: `AwsRdsCluster.dbSubnetGroupName`.
+
+#### `terradart_aws/redshift.dart`
+
+- `AwsRedshiftSnapshotCopyGrant`, `snapshot_copy_grant_name`:
+  `AwsRedshiftSnapshotCopy.snapshotCopyGrantName`.
+
+#### `terradart_aws/resiliencehubv2.dart`
+
+- `AwsResiliencehubv2UserJourney`, `user_journey_id`:
+  `Resiliencehubv2ServiceAssociatedSystem.userJourneyIds`.
+
+#### `terradart_aws/route53.dart`
+
+- `AwsRoute53TrafficPolicyInstance`, `id`:
+  `Route53RecordsExclusiveResourceRecordSet.trafficPolicyInstanceId`.
+
+#### `terradart_aws/s3tables.dart`
+
+- `AwsS3tablesNamespace`, `namespace`: `AwsS3tablesTablePolicy.namespace`.
+
+#### `terradart_aws/s3vectors.dart`
+
+- `AwsS3vectorsVectorBucket`, `vector_bucket_arn`:
+  `AwsS3vectorsVectorBucketPolicy.vectorBucketArn`.
+
+#### `terradart_aws/sagemaker.dart`
+
+- `AwsIotThing`, `name`: `SagemakerDevice.iotThingName`.
+- `AwsSagemakerAlgorithm`, `arn`:
+  `SagemakerTrainingJobAlgorithmSpecification.algorithmName`.
+- `AwsSagemakerAppImageConfig`, `app_image_config_name`:
+  `SagemakerSpaceCustomImage.appImageConfigName`,
+  `SagemakerUserProfileCustomImage.appImageConfigName`.
+- `AwsSagemakerHumanTaskUi`, `arn`:
+  `SagemakerLabelingJobUiConfig.humanTaskUiArn`.
+- `AwsSagemakerImage`, `arn`: `SagemakerAppResourceSpec.sagemakerImageArn`,
+  `SagemakerSpaceDefaultResourceSpec.sagemakerImageArn`.
+- `AwsSagemakerImage`, `image_name`: `AwsSagemakerImageVersion.imageName`,
+  `SagemakerSpaceCustomImage.imageName`,
+  `SagemakerUserProfileCustomImage.imageName`.
+- `AwsSagemakerImageVersion`, `arn`:
+  `SagemakerAppResourceSpec.sagemakerImageVersionArn`.
+
+#### `terradart_aws/schemas.dart`
+
+- `AwsSchemasRegistry`, `name`: `AwsSchemasRegistryPolicy.registryName`.
+
+#### `terradart_aws/servicecatalog.dart`
+
+- `AwsServicecatalogProvisioningArtifact`, `provisioning_artifact_id`:
+  `ServicecatalogProvisionedProductProvisioningArtifactId.provisioningArtifactId`.
+
+#### `terradart_aws/ssm.dart`
+
+- `AwsIamRole`, `name`: `AwsSsmActivation.iamRole`.
+
+#### `terradart_aws/workmail.dart`
+
+- `AwsWorkmailOrganization`, `organization_id`:
+  `AwsWorkmailDefaultDomain.organizationId`, `AwsWorkmailDomain.organizationId`.
+
+#### `terradart_aws/workspacesweb.dart`
+
+- `AwsWorkspaceswebBrowserSettings`, `browser_settings_arn`:
+  `AwsWorkspaceswebPortal.browserSettingsArn`.
+
 ### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_cloudflare`, `terradart_appwrite`).** 91 more inputs of
@@ -11397,7 +11830,7 @@ they name, or of the data source that reads it. To rewrite a call:
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: TfArg.variable('bucket_name'))` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .variable('bucket_name'))` |
 | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).id)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .arg(CloudflareR2Bucket('assets', ...).id))` |
 | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal([.literal('peer-1')]), zoneId: .literal('z'))` |
-| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` |
+| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .a, value: .literal('203.0.113.10'))` |
 | `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: .literal([.literal('email')]), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
@@ -11624,6 +12057,53 @@ attribute its `ref` emits, and the inputs that take it.
 - `AppwriteVectorsdbCollection`, `id`:
   `AppwriteVectorsdbDocument.collectionId`,
   `AppwriteVectorsdbIndex.collectionId`.
+
+### More Appwrite inputs with a fixed value set are enums
+
+**Breaking (`terradart_appwrite`).** 22 inputs across 13 resources now take a
+generated enum instead of a raw `String` (or `EnumList` instead of
+`TfArg<List<String>>` on `AppwriteProjectEnvironment.resources`), after the
+provider-hint extractor was taught to read non-literal `stringvalidator.OneOf`
+value sets and stop computed type names from overwriting literal ones.
+
+Pass a member with a dot shorthand (`.site`, `.a`, `.deny`). A value the enum
+does not list goes through `.arg(.literal(...))`. Single values still take
+`.variable(...)` and `.expression(...)`. For `AppwriteProjectEnvironment.resources`,
+wrap enum members in `.literal([...])`; whole-list `.variable(...)` and
+`.expression(...)` compile unchanged. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .literal('site'))` | `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .site)` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal(['user', 'database']))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal([.user, .database]))` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` |
+| `AppwriteWafRule('block', name: .literal('block'), type: .literal('deny'))` | `AppwriteWafRule('block', name: .literal('block'), type: .deny)` |
+| `AppwriteProjectOauthProvider('gh', providerId: .literal('github'))` | `AppwriteProjectOauthProvider('gh', providerId: .github)` |
+
+The inputs and their enum types:
+
+- `AppwriteAnalyticsProperty.type` → `AnalyticsPropertyType`
+- `AppwriteApp.type` → `AppType`
+- `AppwriteAuthUserTarget.providerType` → `AuthUserTargetProviderType`
+- `AppwriteDomainRecord.type` → `DomainRecordType`
+- `AppwriteMonitor.method` → `MonitorMethod`
+- `AppwriteMonitor.record` → `MonitorRecord`
+- `AppwriteMonitor.severity` → `MonitorSeverity`
+- `AppwriteMonitor.tlsMode` → `MonitorTlsMode`
+- `AppwriteMonitor.type` → `MonitorType`
+- `AppwriteProjectEmailTemplate.locale` → `ProjectEmailTemplateLocale`
+- `AppwriteProjectEmailTemplate.type` → `ProjectEmailTemplateType`
+- `AppwriteProjectEnvironment.resources` → `EnumList<ProjectEnvironmentResources>`
+- `AppwriteProjectLdap.encryption` → `ProjectLdapEncryption`
+- `AppwriteProjectOauthProvider.providerId` → `ProjectOauthProviderName`
+- `AppwriteProjectPlatform.type` → `ProjectPlatformType`
+- `AppwriteProjectSmtp.secure` → `ProjectSmtpSecure`
+- `AppwriteProxyRule.redirectResourceType` → `ProxyRuleRedirectResourceType`
+- `AppwriteProxyRule.type` → `ProxyRuleType`
+- `AppwriteWafRule.challengeType` → `WafRuleChallengeType`
+- `AppwriteWafRule.resourceType` → `WafRuleResourceType`
+- `AppwriteWafRule.strategy` → `WafRuleStrategy`
+- `AppwriteWafRule.type` → `WafRuleAction`
 
 ### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
 
@@ -12010,6 +12490,156 @@ attribute its `ref` emits, and the inputs that take it.
 
 - `AzurermSpringCloudStorage`, `name`:
   `SpringCloudAppCustomPersistentDisk.storageName`.
+
+### More Google inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_google`, `terradart_google_beta`).** 33 more inputs of
+`terradart_google` and 2 more inputs of `terradart_google_beta` that took a
+`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
+they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).domainName, ...)` | `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).ref, ...)` |
+| `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).selfLink, ...)` | `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).ref, ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).id.interpolation]), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).ref]), ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal(['projects/p/locations/global/meshes/app']), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([.literal('projects/p/locations/global/meshes/app')]), ...)` |
+| `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).selfLink)` | `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).ref)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_google/active_directory.dart`
+
+- `GoogleActiveDirectoryDomain`, `domain_name`:
+  `GoogleActiveDirectoryDomainTrust.domain`.
+
+#### `terradart_google/apigee.dart`
+
+- `GoogleApigeeEnvironment`, `name`:
+  `GoogleApigeeApiProduct.environments`.
+
+#### `terradart_google/backup_dr.dart`
+
+- `GoogleBackupDrBackupVault`, `backup_vault_id`:
+  `DataGoogleBackupDrDataSources.backupVaultId`.
+
+#### `terradart_google/ces.dart`
+
+- `GoogleCesGuardrail`, `id`:
+  `GoogleCesApp.guardrails`.
+
+#### `terradart_google/chronicle.dart`
+
+- `GoogleChronicleDashboardChart`, `name`:
+  `ChronicleNativeDashboardCharts.dashboardChart`.
+
+#### `terradart_google/cloud_run.dart`
+
+- `GoogleSqlDatabaseInstance`, `connection_name`:
+  `CloudRunV2InstanceCloudSqlInstance.instances`.
+
+#### `terradart_google/cloud_sql.dart`
+
+- `GoogleSqlDatabase`, `name`:
+  `SqlDatabaseInstanceClone.databaseNames`.
+
+#### `terradart_google/clouddeploy.dart`
+
+- `GoogleClouddeployTarget`, `name`:
+  `ClouddeployTargetMultiTarget.targetIds`.
+
+#### `terradart_google/compute.dart`
+
+- `GoogleComputeInterconnect`, `id`:
+  `ComputeInterconnectGroupInterconnects.interconnect`,
+  `ComputeWireGroupInterconnects.interconnect`.
+- `GoogleComputeInterconnectAttachment`, `self_link`:
+  `ComputeInterconnectAttachmentGroupAttachments.attachment`,
+  `GoogleComputeRouterInterface.interconnectAttachment`.
+- `GoogleComputeInterconnectGroup`, `id`:
+  `GoogleComputeInterconnectAttachmentGroup.interconnectGroup`.
+- `GoogleComputeResourcePolicy`, `id`:
+  `ComputeInstanceFromTemplateInitializeParams.resourcePolicies`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `GoogleComputeInstanceFromTemplate.resourcePolicies`.
+- `GoogleComputeSnapshot`, `name`:
+  `ComputeInstanceFromTemplateInitializeParams.snapshot`.
+- `GoogleComputeStoragePool`, `id`:
+  `ComputeInstanceFromTemplateInitializeParams.storagePool`.
+
+#### `terradart_google/database_migration.dart`
+
+- `GoogleAlloydbCluster`, `cluster_id`:
+  `DatabaseMigrationServiceConnectionProfilePostgresql.alloydbClusterId`.
+
+#### `terradart_google/dataproc.dart`
+
+- `GoogleDataprocCluster`, `id`:
+  `DataprocClusterSparkHistoryServerConfig.dataprocCluster`.
+
+#### `terradart_google/design.dart`
+
+- `GoogleDesignCenterSpace`, `space_id`:
+  `GoogleDesignCenterApplication.space`.
+
+#### `terradart_google/dialogflow.dart`
+
+- `GoogleDialogflowCxSecuritySettings`, `id`:
+  `GoogleDialogflowCxWebhook.securitySettings`.
+
+#### `terradart_google/discovery_engine.dart`
+
+- `GoogleDiscoveryEngineDataStore`, `name`:
+  `DiscoveryEngineControlBoostAction.dataStore`,
+  `DiscoveryEngineControlFilterAction.dataStore`,
+  `DiscoveryEngineControlPromoteAction.dataStore`.
+
+#### `terradart_google/dlp.dart`
+
+- `GoogleDataLossPreventionDeidentifyTemplate`, `id`:
+  `DataLossPreventionJobTriggerTransformationConfig.deidentifyTemplate`.
+
+#### `terradart_google/network.dart`
+
+- `GoogleNetworkConnectivityGroup`, `id`:
+  `GoogleNetworkConnectivitySpoke.group`.
+- `GoogleNetworkConnectivityHub`, `id`:
+  `GoogleNetworkConnectivityTransport.hub`.
+- `GoogleNetworkSecurityTlsInspectionPolicy`, `id`:
+  `GoogleNetworkSecurityFirewallEndpointAssociation.tlsInspectionPolicy`.
+- `GoogleNetworkServicesGateway`, `id`:
+  `GoogleNetworkServicesGrpcRoute.gateways`.
+- `GoogleNetworkServicesMesh`, `id`:
+  `GoogleNetworkServicesGrpcRoute.meshes`.
+
+#### `terradart_google/oracle.dart`
+
+- `GoogleOracleDatabaseAutonomousDatabase`, `name`:
+  `OracleDatabaseAutonomousDatabaseSourceConfig.autonomousDatabase`.
+- `GoogleOracleDatabaseCloudVmCluster`, `cloud_vm_cluster_id`:
+  `DataGoogleOracleDatabaseDbNodes.cloudVmCluster`.
+
+#### `terradart_google/vertex_ai.dart`
+
+- `GoogleVertexAiPersistentResource`, `name`:
+  `VertexAiCustomJobSpec.persistentResourceId`.
+
+#### `terradart_google_beta/compute.dart`
+
+- `GoogleComputeRegionSecurityPolicy`, `self_link`:
+  `ComputeInstanceFromMachineImageNetworkInterface.securityPolicy`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `GoogleComputeInstanceFromMachineImage.resourcePolicies`.
 
 ## 0.38.x → 0.39.0
 

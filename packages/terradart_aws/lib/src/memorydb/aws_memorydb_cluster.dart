@@ -8,6 +8,8 @@ import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../memorydb/aws_memorydb_acl.dart' show AwsMemorydbAcl;
 import '../memorydb/aws_memorydb_multi_region_cluster.dart'
     show AwsMemorydbMultiRegionCluster;
+import '../memorydb/aws_memorydb_parameter_group.dart'
+    show AwsMemorydbParameterGroup;
 import '../memorydb/aws_memorydb_snapshot.dart' show AwsMemorydbSnapshot;
 import '../memorydb/aws_memorydb_subnet_group.dart' show AwsMemorydbSubnetGroup;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
@@ -226,7 +228,7 @@ final class AwsMemorydbCluster extends Resource {
     required TfArg<String> nodeType,
     TfArg<num>? numReplicasPerShard,
     TfArg<num>? numShards,
-    TfArg<String>? parameterGroupName,
+    RefTo<AwsMemorydbParameterGroup>? parameterGroupName,
     TfArg<num>? port,
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
@@ -262,7 +264,7 @@ final class AwsMemorydbCluster extends Resource {
            'node_type': nodeType,
            'num_replicas_per_shard': ?numReplicasPerShard,
            'num_shards': ?numShards,
-           'parameter_group_name': ?parameterGroupName,
+           'parameter_group_name': ?parameterGroupName?.encodeAs('name'),
            'port': ?port,
            'region': ?region,
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),

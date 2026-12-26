@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appflow/aws_appflow_connector_profile.dart'
+    show AwsAppflowConnectorProfile;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
@@ -23,7 +25,7 @@ final class AppflowFlowDestinationFlowConfig {
 
   final TfArg<String>? apiVersion;
 
-  final TfArg<String>? connectorProfileName;
+  final RefTo<AwsAppflowConnectorProfile>? connectorProfileName;
 
   final AppflowFlowConnectorType connectorType;
 
@@ -33,7 +35,9 @@ final class AppflowFlowDestinationFlowConfig {
   @internal
   Map<String, Object?> encode() => {
     'api_version': ?apiVersion?.toTfJson(),
-    'connector_profile_name': ?connectorProfileName?.toTfJson(),
+    'connector_profile_name': ?connectorProfileName
+        ?.encodeAs('name')
+        .toTfJson(),
     'connector_type': connectorType.toTfJson(),
     'destination_connector_properties': destinationConnectorProperties.encode(),
   };
@@ -883,7 +887,7 @@ final class AppflowFlowSourceFlowConfig {
 
   final TfArg<String>? apiVersion;
 
-  final TfArg<String>? connectorProfileName;
+  final RefTo<AwsAppflowConnectorProfile>? connectorProfileName;
 
   final AppflowFlowConnectorType connectorType;
 
@@ -894,7 +898,9 @@ final class AppflowFlowSourceFlowConfig {
   @internal
   Map<String, Object?> encode() => {
     'api_version': ?apiVersion?.toTfJson(),
-    'connector_profile_name': ?connectorProfileName?.toTfJson(),
+    'connector_profile_name': ?connectorProfileName
+        ?.encodeAs('name')
+        .toTfJson(),
     'connector_type': connectorType.toTfJson(),
     'incremental_pull_config': ?incrementalPullConfig?.encode(),
     'source_connector_properties': sourceConnectorProperties.encode(),

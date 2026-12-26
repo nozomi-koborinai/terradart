@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3tables/aws_s3tables_namespace.dart' show AwsS3tablesNamespace;
 import '../s3tables/aws_s3tables_table_bucket.dart' show AwsS3tablesTableBucket;
 
 /// Sensitive field paths for `aws_s3tables_table_policy`.
@@ -12,7 +13,7 @@ final class AwsS3tablesTablePolicy extends Resource {
   AwsS3tablesTablePolicy(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespace,
+    required RefTo<AwsS3tablesNamespace> namespace,
     TfArg<String>? region,
     required TfArg<String> resourcePolicy,
     required RefTo<AwsS3tablesTableBucket> tableBucketArn,
@@ -24,7 +25,7 @@ final class AwsS3tablesTablePolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace': namespace,
+           'namespace': namespace.encodeAs('namespace'),
            'region': ?region,
            'resource_policy': resourcePolicy,
            'table_bucket_arn': tableBucketArn.encodeAs('arn'),

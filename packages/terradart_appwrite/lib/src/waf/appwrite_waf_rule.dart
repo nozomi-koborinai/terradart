@@ -11,6 +11,20 @@ const Set<String> _appwriteWafRuleSensitive = <String>{
   'password_wo',
 };
 
+/// Waf Rule Challenge enum for `challenge_type`.
+extension type const WafRuleChallengeType._(TfArg<String> _)
+    implements TfArg<String> {
+  WafRuleChallengeType.variable(String name) : this._(TfArg.variable(name));
+  WafRuleChallengeType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleChallengeType.arg(TfArg<String> arg) : this._(arg);
+
+  static const compute = WafRuleChallengeType._(TfArgLiteral('compute'));
+  static const password = WafRuleChallengeType._(TfArgLiteral('password'));
+
+  static const List<WafRuleChallengeType> values = [compute, password];
+}
+
 /// Waf Rule enum for `key`.
 extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
   WafRuleKey.variable(String name) : this._(TfArg.variable(name));
@@ -21,6 +35,62 @@ extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
   static const userId = WafRuleKey._(TfArgLiteral('userId'));
 
   static const List<WafRuleKey> values = [ip, userId];
+}
+
+/// Waf Rule Resource enum for `resource_type`.
+extension type const WafRuleResourceType._(TfArg<String> _)
+    implements TfArg<String> {
+  WafRuleResourceType.variable(String name) : this._(TfArg.variable(name));
+  WafRuleResourceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleResourceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const api = WafRuleResourceType._(TfArgLiteral('api'));
+  static const functions = WafRuleResourceType._(TfArgLiteral('functions'));
+  static const sites = WafRuleResourceType._(TfArgLiteral('sites'));
+
+  static const List<WafRuleResourceType> values = [api, functions, sites];
+}
+
+/// Waf Rule enum for `strategy`.
+extension type const WafRuleStrategy._(TfArg<String> _)
+    implements TfArg<String> {
+  WafRuleStrategy.variable(String name) : this._(TfArg.variable(name));
+  WafRuleStrategy.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleStrategy.arg(TfArg<String> arg) : this._(arg);
+
+  static const fixedwindow = WafRuleStrategy._(TfArgLiteral('fixedWindow'));
+  static const slidingwindow = WafRuleStrategy._(TfArgLiteral('slidingWindow'));
+  static const tokenbucket = WafRuleStrategy._(TfArgLiteral('tokenBucket'));
+
+  static const List<WafRuleStrategy> values = [
+    fixedwindow,
+    slidingwindow,
+    tokenbucket,
+  ];
+}
+
+/// Waf Rule enum for `type`.
+extension type const WafRuleAction._(TfArg<String> _) implements TfArg<String> {
+  WafRuleAction.variable(String name) : this._(TfArg.variable(name));
+  WafRuleAction.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleAction.arg(TfArg<String> arg) : this._(arg);
+
+  static const bypass = WafRuleAction._(TfArgLiteral('bypass'));
+  static const challenge = WafRuleAction._(TfArgLiteral('challenge'));
+  static const deny = WafRuleAction._(TfArgLiteral('deny'));
+  static const ratelimit = WafRuleAction._(TfArgLiteral('rateLimit'));
+  static const redirect = WafRuleAction._(TfArgLiteral('redirect'));
+
+  static const List<WafRuleAction> values = [
+    bypass,
+    challenge,
+    deny,
+    ratelimit,
+    redirect,
+  ];
 }
 
 /// At most one of `password`, `password_wo` on `appwrite_waf_rule`: the provider rejects
@@ -98,7 +168,7 @@ final class AppwriteWafRule extends Resource {
     super.localName, {
     TfArg<num>? attempts,
     TfArg<num>? attemptsInterval,
-    TfArg<String>? challengeType,
+    WafRuleChallengeType? challengeType,
     TfArg<List<String>>? conditions,
     TfArg<String>? description,
     TfArg<num>? difficulty,
@@ -114,11 +184,11 @@ final class AppwriteWafRule extends Resource {
     TfArg<num>? priority,
     RefTo<AppwriteProject>? projectId,
     TfArg<String>? resourceId,
-    TfArg<String>? resourceType,
+    WafRuleResourceType? resourceType,
     TfArg<num>? statusCode,
-    TfArg<String>? strategy,
+    WafRuleStrategy? strategy,
     TfArg<num>? ttl,
-    required TfArg<String> type,
+    required WafRuleAction type,
     super.lifecycle,
     super.dependsOn,
     super.provider,

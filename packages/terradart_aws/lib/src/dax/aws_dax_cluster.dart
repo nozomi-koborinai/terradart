@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dax/aws_dax_parameter_group.dart' show AwsDaxParameterGroup;
+import '../dax/aws_dax_subnet_group.dart' show AwsDaxSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
@@ -48,11 +50,11 @@ final class AwsDaxCluster extends Resource {
     TfArg<String>? maintenanceWindow,
     required TfArg<String> nodeType,
     TfArg<String>? notificationTopicArn,
-    TfArg<String>? parameterGroupName,
+    RefTo<AwsDaxParameterGroup>? parameterGroupName,
     TfArg<String>? region,
     required TfArg<num> replicationFactor,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
-    TfArg<String>? subnetGroupName,
+    RefTo<AwsDaxSubnetGroup>? subnetGroupName,
     TfArg<Map<String, String>>? tags,
     DaxClusterServerSideEncryption? serverSideEncryption,
     super.lifecycle,
@@ -70,11 +72,11 @@ final class AwsDaxCluster extends Resource {
            'maintenance_window': ?maintenanceWindow,
            'node_type': nodeType,
            'notification_topic_arn': ?notificationTopicArn,
-           'parameter_group_name': ?parameterGroupName,
+           'parameter_group_name': ?parameterGroupName?.encodeAs('name'),
            'region': ?region,
            'replication_factor': replicationFactor,
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
-           'subnet_group_name': ?subnetGroupName,
+           'subnet_group_name': ?subnetGroupName?.encodeAs('name'),
            'tags': ?tags,
            if (serverSideEncryption != null)
              'server_side_encryption': TfArg.literal(

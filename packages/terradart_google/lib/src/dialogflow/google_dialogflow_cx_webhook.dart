@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../dialogflow/google_dialogflow_cx_agent.dart'
     show GoogleDialogflowCxAgent;
+import '../dialogflow/google_dialogflow_cx_security_settings.dart'
+    show GoogleDialogflowCxSecuritySettings;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_dialogflow_cx_webhook`.
@@ -263,7 +265,7 @@ final class GoogleDialogflowCxWebhook extends Resource {
     TfArg<bool>? disabled,
     TfArg<bool>? enableStackdriverLogging,
     TfArg<bool>? enableSpellCorrection,
-    TfArg<String>? securitySettings,
+    RefTo<GoogleDialogflowCxSecuritySettings>? securitySettings,
     DialogflowCxWebhookGenericWebService? genericWebService,
     DialogflowCxWebhookServiceDirectory? serviceDirectory,
     TfArg<String>? deletionPolicy,
@@ -280,7 +282,7 @@ final class GoogleDialogflowCxWebhook extends Resource {
            'disabled': ?disabled,
            'enable_stackdriver_logging': ?enableStackdriverLogging,
            'enable_spell_correction': ?enableSpellCorrection,
-           'security_settings': ?securitySettings,
+           'security_settings': ?securitySettings?.encodeAs('id'),
            if (genericWebService != null)
              'generic_web_service': TfArg.literal(genericWebService.encode()),
            if (serviceDirectory != null)

@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
+import '../dlp/google_data_loss_prevention_deidentify_template.dart'
+    show GoogleDataLossPreventionDeidentifyTemplate;
 import '../dlp/google_data_loss_prevention_inspect_template.dart'
     show GoogleDataLossPreventionInspectTemplate;
 import '../dlp/google_data_loss_prevention_stored_info_type.dart'
@@ -186,7 +188,7 @@ final class DataLossPreventionJobTriggerTransformationConfig {
     this.structuredDeidentifyTemplate,
   });
 
-  final TfArg<String>? deidentifyTemplate;
+  final RefTo<GoogleDataLossPreventionDeidentifyTemplate>? deidentifyTemplate;
 
   final TfArg<String>? imageRedactTemplate;
 
@@ -194,7 +196,7 @@ final class DataLossPreventionJobTriggerTransformationConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'deidentify_template': ?deidentifyTemplate?.toTfJson(),
+    'deidentify_template': ?deidentifyTemplate?.encodeAs('id').toTfJson(),
     'image_redact_template': ?imageRedactTemplate?.toTfJson(),
     'structured_deidentify_template': ?structuredDeidentifyTemplate?.toTfJson(),
   };

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_evaluator.dart'
+    show AwsBedrockagentcoreEvaluator;
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
@@ -83,10 +85,12 @@ final class BedrockagentcoreOnlineEvaluationConfigEvaluator {
     required this.evaluatorId,
   });
 
-  final TfArg<String> evaluatorId;
+  final RefTo<AwsBedrockagentcoreEvaluator> evaluatorId;
 
   @internal
-  Map<String, Object?> encode() => {'evaluator_id': evaluatorId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'evaluator_id': evaluatorId.encodeAs('evaluator_id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `rule` block of

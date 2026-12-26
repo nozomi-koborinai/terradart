@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+import '../sagemaker/aws_sagemaker_app_image_config.dart'
+    show AwsSagemakerAppImageConfig;
 import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
+import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
 import '../sagemaker/aws_sagemaker_image_version.dart'
     show AwsSagemakerImageVersion;
 import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
@@ -180,7 +183,7 @@ final class SagemakerSpaceDefaultResourceSpec {
 
   final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
-  final TfArg<String>? sagemakerImageArn;
+  final RefTo<AwsSagemakerImage>? sagemakerImageArn;
 
   final TfArg<String>? sagemakerImageVersionAlias;
 
@@ -190,7 +193,7 @@ final class SagemakerSpaceDefaultResourceSpec {
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
     'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
-    'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
+    'sagemaker_image_arn': ?sagemakerImageArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
     'sagemaker_image_version_arn': ?sagemakerImageVersionArn
         ?.encodeAs('arn')
@@ -1039,16 +1042,18 @@ final class SagemakerSpaceCustomImage {
     this.imageVersionNumber,
   });
 
-  final TfArg<String> appImageConfigName;
+  final RefTo<AwsSagemakerAppImageConfig> appImageConfigName;
 
-  final TfArg<String> imageName;
+  final RefTo<AwsSagemakerImage> imageName;
 
   final TfArg<num>? imageVersionNumber;
 
   @internal
   Map<String, Object?> encode() => {
-    'app_image_config_name': appImageConfigName.toTfJson(),
-    'image_name': imageName.toTfJson(),
+    'app_image_config_name': appImageConfigName
+        .encodeAs('app_image_config_name')
+        .toTfJson(),
+    'image_name': imageName.encodeAs('image_name').toTfJson(),
     'image_version_number': ?imageVersionNumber?.toTfJson(),
   };
 }

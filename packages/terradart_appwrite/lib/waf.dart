@@ -9,7 +9,11 @@ export 'src/data/appwrite_waf_rule.dart' show DataAppwriteWafRule;
 export 'src/waf/appwrite_waf_rule.dart'
     show
         AppwriteWafRule,
+        WafRuleAction,
+        WafRuleChallengeType,
         WafRuleKey,
         WafRulePassword,
         WafRulePasswordChoice,
-        WafRulePasswordWo;
+        WafRulePasswordWo,
+        WafRuleResourceType,
+        WafRuleStrategy;

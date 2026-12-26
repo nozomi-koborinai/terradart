@@ -8,6 +8,7 @@ import '../autoscaling/aws_launch_configuration.dart'
 import '../ec2/aws_ec2_capacity_reservation.dart'
     show AwsEc2CapacityReservation;
 import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -1612,7 +1613,7 @@ final class AwsAutoscalingGroup extends Resource {
     TfArg<num>? minElbCapacity,
     required TfArg<num> minSize,
     AutoscalingGroupName? name,
-    TfArg<String>? placementGroup,
+    RefTo<AwsPlacementGroup>? placementGroup,
     TfArg<bool>? protectFromScaleIn,
     TfArg<String>? region,
     RefTo<AwsIamRole>? serviceLinkedRoleArn,
@@ -1659,7 +1660,7 @@ final class AwsAutoscalingGroup extends Resource {
            'min_elb_capacity': ?minElbCapacity,
            'min_size': minSize,
            ...?name?.argMap,
-           'placement_group': ?placementGroup,
+           'placement_group': ?placementGroup?.encodeAs('name'),
            'protect_from_scale_in': ?protectFromScaleIn,
            'region': ?region,
            'service_linked_role_arn': ?serviceLinkedRoleArn?.encodeAs('arn'),

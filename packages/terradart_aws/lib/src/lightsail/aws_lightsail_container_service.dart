@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_certificate.dart'
+    show AwsLightsailCertificate;
+
 /// Sensitive field paths for `aws_lightsail_container_service`.
 const Set<String> _awsLightsailContainerServiceSensitive = <String>{};
 
@@ -57,13 +60,13 @@ final class LightsailContainerServiceCertificate {
     required this.domainNames,
   });
 
-  final TfArg<String> certificateName;
+  final RefTo<AwsLightsailCertificate> certificateName;
 
   final TfArg<List<String>> domainNames;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_name': certificateName.toTfJson(),
+    'certificate_name': certificateName.encodeAs('name').toTfJson(),
     'domain_names': domainNames.toTfJson(),
   };
 }

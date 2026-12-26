@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codecommit/aws_codecommit_repository.dart'
+    show AwsCodecommitRepository;
+
 /// Sensitive field paths for `aws_codecommit_trigger`.
 const Set<String> _awsCodecommitTriggerSensitive = <String>{};
 
@@ -70,7 +73,7 @@ final class AwsCodecommitTrigger extends Resource {
   AwsCodecommitTrigger(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> repositoryName,
+    required RefTo<AwsCodecommitRepository> repositoryName,
     required List<CodecommitTrigger> trigger,
     super.lifecycle,
     super.dependsOn,
@@ -80,7 +83,7 @@ final class AwsCodecommitTrigger extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'repository_name': repositoryName,
+           'repository_name': repositoryName.encodeAs('repository_name'),
            'trigger': TfArg.literal([for (final e in trigger) e.encode()]),
          },
        );

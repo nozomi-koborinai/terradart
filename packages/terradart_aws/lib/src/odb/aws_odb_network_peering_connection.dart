@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
 
 /// Sensitive field paths for `aws_odb_network_peering_connection`.
 const Set<String> _awsOdbNetworkPeeringConnectionSensitive = <String>{};
@@ -15,8 +16,8 @@ final class AwsOdbNetworkPeeringConnection extends Resource {
   AwsOdbNetworkPeeringConnection(
     super.localName, {
     required TfArg<String> displayName,
-    TfArg<String>? odbNetworkArn,
-    TfArg<String>? odbNetworkId,
+    RefTo<AwsOdbNetwork>? odbNetworkArn,
+    RefTo<AwsOdbNetwork>? odbNetworkId,
     TfArg<List<String>>? peerNetworkCidrs,
     required RefTo<AwsVpc> peerNetworkId,
     TfArg<String>? region,
@@ -29,8 +30,8 @@ final class AwsOdbNetworkPeeringConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'odb_network_arn': ?odbNetworkArn,
-           'odb_network_id': ?odbNetworkId,
+           'odb_network_arn': ?odbNetworkArn?.encodeAs('arn'),
+           'odb_network_id': ?odbNetworkId?.encodeAs('id'),
            'peer_network_cidrs': ?peerNetworkCidrs,
            'peer_network_id': peerNetworkId.encodeAs('id'),
            'region': ?region,

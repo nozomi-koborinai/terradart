@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_domain.dart' show AwsLightsailDomain;
+
 /// Sensitive field paths for `aws_lightsail_domain_entry`.
 const Set<String> _awsLightsailDomainEntrySensitive = <String>{};
 
@@ -38,7 +40,7 @@ extension type const LightsailDomainEntryType._(TfArg<String> _)
 final class AwsLightsailDomainEntry extends Resource {
   AwsLightsailDomainEntry(
     super.localName, {
-    required TfArg<String> domainName,
+    required RefTo<AwsLightsailDomain> domainName,
     TfArg<bool>? isAlias,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -51,7 +53,7 @@ final class AwsLightsailDomainEntry extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'is_alias': ?isAlias,
            'name': name,
            'region': ?region,

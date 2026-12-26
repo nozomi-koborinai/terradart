@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
+
 /// Sensitive field paths for `aws_ec2_capacity_reservation`.
 const Set<String> _awsEc2CapacityReservationSensitive = <String>{};
 
@@ -184,7 +186,7 @@ final class AwsEc2CapacityReservation extends Resource {
     required Ec2CapacityReservationInstancePlatform instancePlatform,
     required TfArg<String> instanceType,
     TfArg<String>? outpostArn,
-    TfArg<String>? placementGroupArn,
+    RefTo<AwsPlacementGroup>? placementGroupArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     Ec2CapacityReservationTenancy? tenancy,
@@ -205,7 +207,7 @@ final class AwsEc2CapacityReservation extends Resource {
            'instance_platform': instancePlatform,
            'instance_type': instanceType,
            'outpost_arn': ?outpostArn,
-           'placement_group_arn': ?placementGroupArn,
+           'placement_group_arn': ?placementGroupArn?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'tenancy': ?tenancy,

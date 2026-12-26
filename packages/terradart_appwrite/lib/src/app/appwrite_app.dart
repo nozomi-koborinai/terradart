@@ -8,6 +8,18 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_app`.
 const Set<String> _appwriteAppSensitive = <String>{};
 
+/// App enum for `type`.
+extension type const AppType._(TfArg<String> _) implements TfArg<String> {
+  AppType.variable(String name) : this._(TfArg.variable(name));
+  AppType.expression(String template) : this._(TfArg.expression(template));
+  const AppType.arg(TfArg<String> arg) : this._(arg);
+
+  static const confidential = AppType._(TfArgLiteral('confidential'));
+  static const public = AppType._(TfArgLiteral('public'));
+
+  static const List<AppType> values = [confidential, public];
+}
+
 /// Factory wrapper for `appwrite_app`.
 ///
 /// Manages an app on an Appwrite Cloud project: an OAuth2 client the project's
@@ -36,7 +48,7 @@ final class AppwriteApp extends Resource {
     TfArg<List<String>>? tags,
     RefTo<AppwriteAuthTeam>? teamId,
     TfArg<String>? termsUrl,
-    TfArg<String>? type,
+    AppType? type,
     super.lifecycle,
     super.dependsOn,
     super.provider,

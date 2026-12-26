@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_cloudwatch_event_rule`.
@@ -171,7 +172,7 @@ final class AwsCloudwatchEventRule extends Resource {
   AwsCloudwatchEventRule(
     super.localName, {
     TfArg<String>? description,
-    TfArg<String>? eventBusName,
+    RefTo<AwsCloudwatchEventBus>? eventBusName,
     TfArg<String>? eventPattern,
     TfArg<bool>? forceDestroy,
     CloudwatchEventRuleStatus? status,
@@ -188,7 +189,7 @@ final class AwsCloudwatchEventRule extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'event_bus_name': ?eventBusName,
+           'event_bus_name': ?eventBusName?.encodeAs('name'),
            'event_pattern': ?eventPattern,
            'force_destroy': ?forceDestroy,
            ...?status?.argMap,

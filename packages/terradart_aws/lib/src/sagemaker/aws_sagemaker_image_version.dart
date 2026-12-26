@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
+
 /// Sensitive field paths for `aws_sagemaker_image_version`.
 const Set<String> _awsSagemakerImageVersionSensitive = <String>{};
 
@@ -84,7 +86,7 @@ final class AwsSagemakerImageVersion extends Resource {
     TfArg<List<String>>? aliases,
     required TfArg<String> baseImage,
     TfArg<bool>? horovod,
-    required TfArg<String> imageName,
+    required RefTo<AwsSagemakerImage> imageName,
     SagemakerImageVersionJobType? jobType,
     TfArg<String>? mlFramework,
     SagemakerImageVersionProcessor? processor,
@@ -102,7 +104,7 @@ final class AwsSagemakerImageVersion extends Resource {
            'aliases': ?aliases,
            'base_image': baseImage,
            'horovod': ?horovod,
-           'image_name': imageName,
+           'image_name': imageName.encodeAs('image_name'),
            'job_type': ?jobType,
            'ml_framework': ?mlFramework,
            'processor': ?processor,

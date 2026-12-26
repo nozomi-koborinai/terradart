@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codecatalyst/aws_codecatalyst_project.dart'
+    show AwsCodecatalystProject;
+
 /// Sensitive field paths for `aws_codecatalyst_source_repository`.
 const Set<String> _awsCodecatalystSourceRepositorySensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsCodecatalystSourceRepository extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> projectName,
+    required RefTo<AwsCodecatalystProject> projectName,
     TfArg<String>? region,
     required TfArg<String> spaceName,
     super.lifecycle,
@@ -23,7 +26,7 @@ final class AwsCodecatalystSourceRepository extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'project_name': projectName,
+           'project_name': projectName.encodeAs('name'),
            'region': ?region,
            'space_name': spaceName,
          },

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cloudfront/aws_cloudfront_connection_group.dart'
+    show AwsCloudfrontConnectionGroup;
 import '../cloudfront/aws_cloudfront_multitenant_distribution.dart'
     show AwsCloudfrontMultitenantDistribution;
 import '../wafv2/aws_wafv2_web_acl.dart' show AwsWafv2WebAcl;
@@ -254,7 +256,7 @@ final class CloudfrontDistributionTenantParameter {
 final class AwsCloudfrontDistributionTenant extends Resource {
   AwsCloudfrontDistributionTenant(
     super.localName, {
-    TfArg<String>? connectionGroupId,
+    RefTo<AwsCloudfrontConnectionGroup>? connectionGroupId,
     required RefTo<AwsCloudfrontMultitenantDistribution> distributionId,
     TfArg<bool>? enabled,
     required TfArg<String> name,
@@ -272,7 +274,7 @@ final class AwsCloudfrontDistributionTenant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connection_group_id': ?connectionGroupId,
+           'connection_group_id': ?connectionGroupId?.encodeAs('id'),
            'distribution_id': distributionId.encodeAs('id'),
            'enabled': ?enabled,
            'name': name,
