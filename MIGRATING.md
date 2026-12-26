@@ -5337,6 +5337,40 @@ attribute its `ref` emits, and the inputs that take it.
 
 - `GoogleComputeDisk`, `id`: `TpuV2VmDataDisks.sourceDisk`.
 
+### Curated Google backlog factories
+
+**Breaking (`terradart_google`).** Curating the backlog factories tightens
+exclusive groups, fixed value sets, and required parents on five types:
+
+- `ApihubAddonGatewayPluginConfigs`: `apigeeEdgeConfig`, `apigeeOpdkConfig`,
+  and `apigeeXHybridConfig` are replaced by the required sealed `gateway`
+  (`ApihubAddonGateway`: `.apigeeEdgeConfig(...)`, `.apigeeOpdkConfig(...)`,
+  `.apigeeXHybridConfig(...)`).
+- `CloudRunV2InstanceEnv`: `value` and `valueSource` are replaced by the
+  required sealed `source` (`CloudRunV2InstanceEnvSource`: `.value(...)`,
+  `.valueSource(...)`), matching `CloudRunV2WorkerPoolEnvSource`.
+- `CloudRunV2InstanceVolumes`: `cloudSqlInstance`, `emptyDir`, `gcs`, `nfs`,
+  and `secret` are replaced by the required sealed `source`
+  (`CloudRunV2InstanceSource`: `.cloudSqlInstance(...)`, `.emptyDir(...)`,
+  `.gcs(...)`, `.nfs(...)`, `.secret(...)`), matching
+  `CloudRunV2WorkerPoolSource`.
+- `GoogleDataflowFlexTemplateJob`: `onDelete` takes
+  `DataflowFlexTemplateJobOnDelete` (`.cancel`, `.drain`) instead of
+  `TfArg<String>`.
+- `GoogleDataformRepositoryReleaseConfig` and
+  `GoogleDataformRepositoryWorkflowConfig`: `repository` is now required.
+
+The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `ApihubAddonGatewayPluginConfigs(pluginInstance: .literal('projects/p/locations/us-central1/plugins/p/instances/i'), apigeeEdgeConfig: ApihubAddonApigeeEdgeConfig())` | `ApihubAddonGatewayPluginConfigs(pluginInstance: .literal('projects/p/locations/us-central1/plugins/p/instances/i'), gateway: .apigeeEdgeConfig(ApihubAddonApigeeEdgeConfig()))` |
+| `CloudRunV2InstanceEnv(name: .literal('PORT'), value: .literal('8080'))` | `CloudRunV2InstanceEnv(name: .literal('PORT'), source: .value(.literal('8080')))` |
+| `CloudRunV2InstanceVolumes(name: .literal('tmp'), emptyDir: CloudRunV2InstanceEmptyDir())` | `CloudRunV2InstanceVolumes(name: .literal('tmp'), source: .emptyDir(CloudRunV2InstanceEmptyDir()))` |
+| `GoogleDataflowFlexTemplateJob('job', name: .literal('job'), containerSpecGcsPath: .literal('gs://b/t.json'), onDelete: .literal('cancel'))` | `GoogleDataflowFlexTemplateJob('job', name: .literal('job'), containerSpecGcsPath: .literal('gs://b/t.json'), onDelete: .cancel)` |
+| `GoogleDataformRepositoryReleaseConfig('prod', name: .literal('prod'), gitCommitish: .literal('main'))` | `GoogleDataformRepositoryReleaseConfig('prod', name: .literal('prod'), repository: .literal('repo'), gitCommitish: .literal('main'))` |
+| `GoogleDataformRepositoryWorkflowConfig('nightly', name: .literal('nightly'), releaseConfig: .literal('prod'))` | `GoogleDataformRepositoryWorkflowConfig('nightly', name: .literal('nightly'), repository: .literal('repo'), releaseConfig: .literal('prod'))` |
+
 ### AWS inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_aws`).** 2031 inputs of `terradart_aws` that took a
