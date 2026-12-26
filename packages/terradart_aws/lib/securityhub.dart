@@ -102,7 +102,8 @@ export 'src/securityhub/aws_securityhub_configuration_policy.dart'
         SecurityhubConfigurationPolicySecurityControlCustomParameter,
         SecurityhubConfigurationPolicySecurityControlsConfiguration,
         SecurityhubConfigurationPolicyString,
-        SecurityhubConfigurationPolicyStringList;
+        SecurityhubConfigurationPolicyStringList,
+        SecurityhubConfigurationPolicyValueType;
 export 'src/securityhub/aws_securityhub_configuration_policy_association.dart'
     show AwsSecurityhubConfigurationPolicyAssociation;
 export 'src/securityhub/aws_securityhub_connector_v2.dart'
@@ -110,6 +111,9 @@ export 'src/securityhub/aws_securityhub_connector_v2.dart'
         AwsSecurityhubConnectorV2,
         SecurityhubConnectorV2Azure,
         SecurityhubConnectorV2ConnectorProvider,
+        SecurityhubConnectorV2ConnectorProviderAzure,
+        SecurityhubConnectorV2ConnectorProviderJiraCloud,
+        SecurityhubConnectorV2ConnectorProviderServiceNow,
         SecurityhubConnectorV2JiraCloud,
         SecurityhubConnectorV2ScopeConfiguration,
         SecurityhubConnectorV2ScopeType,

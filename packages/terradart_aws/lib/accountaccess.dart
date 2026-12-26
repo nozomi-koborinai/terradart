@@ -14,6 +14,8 @@ export 'src/accountaccess/aws_accountaccess_entitlement.dart'
     show
         AccountaccessEntitlement,
         AccountaccessEntitlementIdentityCenter,
+        AccountaccessEntitlementIdentityCenterGroupId,
+        AccountaccessEntitlementIdentityCenterUserId,
         AccountaccessEntitlementPrincipal,
         AccountaccessEntitlementPrincipalRole,
         AwsAccountaccessEntitlement;

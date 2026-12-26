@@ -29,7 +29,7 @@ extension type const DatazoneDomainVersion._(TfArg<String> _)
 final class DatazoneDomainSingleSignOn {
   const DatazoneDomainSingleSignOn({this.type, this.userAssignment});
 
-  final TfArg<String>? type;
+  final DatazoneDomainType? type;
 
   final DatazoneDomainUserAssignment? userAssignment;
 
@@ -38,6 +38,20 @@ final class DatazoneDomainSingleSignOn {
     'type': ?type?.toTfJson(),
     'user_assignment': ?userAssignment?.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DatazoneDomainType._(TfArg<String> _)
+    implements TfArg<String> {
+  DatazoneDomainType.variable(String name) : this._(TfArg.variable(name));
+  DatazoneDomainType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DatazoneDomainType.arg(TfArg<String> arg) : this._(arg);
+
+  static const iamIdc = DatazoneDomainType._(TfArgLiteral('IAM_IDC'));
+  static const disabled = DatazoneDomainType._(TfArgLiteral('DISABLED'));
+
+  static const List<DatazoneDomainType> values = [iamIdc, disabled];
 }
 
 /// `user_assignment` — derived from the provider schema description.

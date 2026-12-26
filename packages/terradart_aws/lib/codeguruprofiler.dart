@@ -8,6 +8,7 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/codeguruprofiler/aws_codeguruprofiler_profiling_group.dart'
     show
         AwsCodeguruprofilerProfilingGroup,
-        CodeguruprofilerProfilingGroupAgentOrchestrationConfig;
+        CodeguruprofilerProfilingGroupAgentOrchestrationConfig,
+        CodeguruprofilerProfilingGroupComputePlatform;
 export 'src/data/aws_codeguruprofiler_profiling_group.dart'
     show DataAwsCodeguruprofilerProfilingGroup;

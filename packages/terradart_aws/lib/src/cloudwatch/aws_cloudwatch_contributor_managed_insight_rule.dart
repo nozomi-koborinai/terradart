@@ -6,13 +6,38 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _awsCloudwatchContributorManagedInsightRuleSensitive =
     <String>{};
 
+/// Cloudwatch Contributor Managed Insight Rule enum for `state`.
+extension type const CloudwatchContributorManagedInsightRuleState._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  CloudwatchContributorManagedInsightRuleState.variable(String name)
+    : this._(TfArg.variable(name));
+  CloudwatchContributorManagedInsightRuleState.expression(String template)
+    : this._(TfArg.expression(template));
+  const CloudwatchContributorManagedInsightRuleState.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const enabled = CloudwatchContributorManagedInsightRuleState._(
+    TfArgLiteral('ENABLED'),
+  );
+  static const disabled = CloudwatchContributorManagedInsightRuleState._(
+    TfArgLiteral('DISABLED'),
+  );
+
+  static const List<CloudwatchContributorManagedInsightRuleState> values = [
+    enabled,
+    disabled,
+  ];
+}
+
 /// Factory wrapper for `aws_cloudwatch_contributor_managed_insight_rule`.
 final class AwsCloudwatchContributorManagedInsightRule extends Resource {
   AwsCloudwatchContributorManagedInsightRule(
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> resourceArn,
-    TfArg<String>? state,
+    CloudwatchContributorManagedInsightRuleState? state,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> templateName,
     super.lifecycle,

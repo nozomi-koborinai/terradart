@@ -49,4 +49,5 @@ export 'src/directory_service/aws_directory_service_trust.dart'
     show
         AwsDirectoryServiceTrust,
         DirectoryServiceTrustDirection,
-        DirectoryServiceTrustSelectiveAuth;
+        DirectoryServiceTrustSelectiveAuth,
+        DirectoryServiceTrustType;

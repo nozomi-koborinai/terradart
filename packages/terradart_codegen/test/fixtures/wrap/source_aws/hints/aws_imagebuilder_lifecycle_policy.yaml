@@ -40,3 +40,7 @@ properties:
     enum_values:
       - "AMI_IMAGE"
       - "CONTAINER_IMAGE"
+  - api_name: status
+    enum_values:
+      - "DISABLED"
+      - "ENABLED"

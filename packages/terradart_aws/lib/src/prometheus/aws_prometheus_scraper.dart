@@ -14,21 +14,64 @@ import '../prometheus/aws_prometheus_workspace.dart'
 /// Sensitive field paths for `aws_prometheus_scraper`.
 const Set<String> _awsPrometheusScraperSensitive = <String>{};
 
-/// Typed helper for the `destination` block of
-/// `aws_prometheus_scraper` (derived from provider schema).
-@immutable
-final class PrometheusScraperDestination {
-  const PrometheusScraperDestination({this.amp, this.cloudwatch});
+/// Exactly one of `amp`, `cloudwatch` on the `destination` block of `aws_prometheus_scraper`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.amp(...)`.
+sealed class PrometheusScraperDestination {
+  const PrometheusScraperDestination();
 
-  final List<PrometheusScraperAmp>? amp;
+  /// Sets `amp`.
+  const factory PrometheusScraperDestination.amp(
+    List<PrometheusScraperAmp> amp,
+  ) = PrometheusScraperDestinationAmp;
 
-  final List<PrometheusScraperCloudwatch>? cloudwatch;
+  /// Sets `cloudwatch`.
+  const factory PrometheusScraperDestination.cloudwatch(
+    List<PrometheusScraperCloudwatch> cloudwatch,
+  ) = PrometheusScraperDestinationCloudwatch;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [PrometheusScraperDestination.amp] choice: sets `amp`.
+final class PrometheusScraperDestinationAmp
+    extends PrometheusScraperDestination {
+  const PrometheusScraperDestinationAmp(this.amp);
+
+  final List<PrometheusScraperAmp> amp;
+
+  @internal
+  @override
+  String get blockKey => 'amp';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (amp != null) 'amp': [for (final e in amp!) e.encode()],
-    if (cloudwatch != null)
-      'cloudwatch': [for (final e in cloudwatch!) e.encode()],
+    'amp': [for (final e in amp) e.encode()],
+  };
+}
+
+/// The [PrometheusScraperDestination.cloudwatch] choice: sets `cloudwatch`.
+final class PrometheusScraperDestinationCloudwatch
+    extends PrometheusScraperDestination {
+  const PrometheusScraperDestinationCloudwatch(this.cloudwatch);
+
+  final List<PrometheusScraperCloudwatch> cloudwatch;
+
+  @internal
+  @override
+  String get blockKey => 'cloudwatch';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'cloudwatch': [for (final e in cloudwatch) e.encode()],
   };
 }
 
@@ -107,20 +150,60 @@ final class PrometheusScraperRoleConfiguration {
   };
 }
 
-/// Typed helper for the `source` block of
-/// `aws_prometheus_scraper` (derived from provider schema).
-@immutable
-final class PrometheusScraperSource {
-  const PrometheusScraperSource({this.eks, this.vpc});
+/// Exactly one of `eks`, `vpc` on the `source` block of `aws_prometheus_scraper`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.eks(...)`.
+sealed class PrometheusScraperSource {
+  const PrometheusScraperSource();
 
-  final List<PrometheusScraperEks>? eks;
+  /// Sets `eks`.
+  const factory PrometheusScraperSource.eks(List<PrometheusScraperEks> eks) =
+      PrometheusScraperSourceEks;
 
-  final List<PrometheusScraperVpc>? vpc;
+  /// Sets `vpc`.
+  const factory PrometheusScraperSource.vpc(List<PrometheusScraperVpc> vpc) =
+      PrometheusScraperSourceVpc;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [PrometheusScraperSource.eks] choice: sets `eks`.
+final class PrometheusScraperSourceEks extends PrometheusScraperSource {
+  const PrometheusScraperSourceEks(this.eks);
+
+  final List<PrometheusScraperEks> eks;
+
+  @internal
+  @override
+  String get blockKey => 'eks';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (eks != null) 'eks': [for (final e in eks!) e.encode()],
-    if (vpc != null) 'vpc': [for (final e in vpc!) e.encode()],
+    'eks': [for (final e in eks) e.encode()],
+  };
+}
+
+/// The [PrometheusScraperSource.vpc] choice: sets `vpc`.
+final class PrometheusScraperSourceVpc extends PrometheusScraperSource {
+  const PrometheusScraperSourceVpc(this.vpc);
+
+  final List<PrometheusScraperVpc> vpc;
+
+  @internal
+  @override
+  String get blockKey => 'vpc';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'vpc': [for (final e in vpc) e.encode()],
   };
 }
 

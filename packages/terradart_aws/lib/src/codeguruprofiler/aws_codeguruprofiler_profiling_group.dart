@@ -6,6 +6,31 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_codeguruprofiler_profiling_group`.
 const Set<String> _awsCodeguruprofilerProfilingGroupSensitive = <String>{};
 
+/// Codeguruprofiler Profiling Group Compute enum for `compute_platform`.
+extension type const CodeguruprofilerProfilingGroupComputePlatform._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  CodeguruprofilerProfilingGroupComputePlatform.variable(String name)
+    : this._(TfArg.variable(name));
+  CodeguruprofilerProfilingGroupComputePlatform.expression(String template)
+    : this._(TfArg.expression(template));
+  const CodeguruprofilerProfilingGroupComputePlatform.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const defaultCase = CodeguruprofilerProfilingGroupComputePlatform._(
+    TfArgLiteral('Default'),
+  );
+  static const awslambda = CodeguruprofilerProfilingGroupComputePlatform._(
+    TfArgLiteral('AWSLambda'),
+  );
+
+  static const List<CodeguruprofilerProfilingGroupComputePlatform> values = [
+    defaultCase,
+    awslambda,
+  ];
+}
+
 /// Typed helper for the `agent_orchestration_config` block of
 /// `aws_codeguruprofiler_profiling_group` (derived from provider schema).
 @immutable
@@ -26,7 +51,7 @@ final class CodeguruprofilerProfilingGroupAgentOrchestrationConfig {
 final class AwsCodeguruprofilerProfilingGroup extends Resource {
   AwsCodeguruprofilerProfilingGroup(
     super.localName, {
-    TfArg<String>? computePlatform,
+    CodeguruprofilerProfilingGroupComputePlatform? computePlatform,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
