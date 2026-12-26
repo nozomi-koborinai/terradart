@@ -2,7 +2,7 @@
 
 ## 0.40.0 - 2026-12-26
 
-- First beta release. No command or flag changes. The bundled agent skill covers `terradart_supabase`, and `terradart migrate` translates Supabase modules.
+- First beta release. No command or flag changes. The bundled agent skill covers `terradart_supabase` and the new argument forms, and `terradart migrate` translates Supabase modules.
 
 ## 0.39.0 - 2026-12-24
 

@@ -7,37 +7,67 @@ Read this page before every **minor** bump. Breaking changes land only on minor 
 
 ## 0.39.x → 0.40.0
 
-0.40.0 is the first beta. About 5,300 inputs that name another resource take that resource's `ref` instead of a string, on every provider package except `terradart_supabase` and `terradart_time`. No provider pin moves, and the Terraform JSON stays the same when the attribute you passed is the one the `ref` emits.
+0.40.0 is the first beta, and most Stacks need edits. The compiler finds every place: raise the version, then work through its errors with the steps below. `terradart_supabase` and `terradart_time` have no breaking changes. No provider pin moves.
 
 1. **Raise every Terradart constraint to `^0.40.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` for the new command.
-2. **Pass the `ref` where the compiler reports a `TfArg<String>`.** [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md#039x--0400) lists every input with the attribute its `ref` emits. To keep another attribute, or to pass a module output, wrap the value in `.arg(...)`.
-3. **Give each string in a list its own `.literal(...)`**, and drop a `const` around a helper that holds a literal at one of these inputs.
-4. **Read `terradart plan` before you apply.** It shows any input whose `ref` emits a different attribute than the one you passed.
+2. **Pass the `ref` of a resource** where you passed its `id`, `name` or `arn`. About 5,700 inputs that took a string now take a `RefTo<R>`. To keep another attribute, or to pass a module output, wrap the value in `.arg(...)`. Drop a `const` around a helper that holds a `.literal(...)` at one of these inputs.
+3. **Write a list of references, enum members, principals or permissions as a plain Dart list**, and drop the `.literal(...)` around it. Each string in a list of references needs its own `.literal(...)`. A whole list that Terraform resolves, such as a variable, goes in as `[.allOf(handle)]`. Write `List<E>` for the removed `EnumList<E>`. A list of strings or numbers still takes `.literal([...])`.
+4. **Rename enum members to their new spelling.** They keep the word breaks of the Terraform value: `.secureString`, not `.securestring`.
+5. **Pass write-only secrets from a sensitive variable.** Inputs such as `passwordWo` take a `Sensitive<T>`, so a `.literal(...)` no longer compiles there.
+6. **On AWS, drop the list around a block that the provider takes once**, and pass the blocks that are now `required`: `expiration: .new(...)`, not `expiration: [.new(...)]`.
+7. **Use the enum member or the sealed variant** where the compiler reports a string or an argument that is gone: `type: .systemAssigned` on an Azure `identity`, `scope: .accountId(...)` on a Cloudflare factory.
+8. **Read `terradart plan` before you apply.** The Terraform JSON changes only where a `ref` emits another attribute than the one you passed, or where a secret moved to a variable.
+
+This Stack uses the new forms of steps 2 to 5:
 
 ```dart
-// lib/items_stack.dart
-import 'package:terradart_aws/apigatewayv2.dart';
+// lib/worker_stack.dart
+import 'package:terradart_aws/iam.dart';
+import 'package:terradart_aws/lambda.dart';
 import 'package:terradart_aws/provider.dart';
+import 'package:terradart_aws/ssm.dart';
 
-final class ItemsStack extends Stack {
-  ItemsStack() : super(providers: [AwsProvider(region: 'ap-northeast-1')]) {
-    final api = add(
-      AwsApigatewayv2Api(
-        'items',
-        name: .literal('items'),
-        protocolType: .http,
+final class WorkerStack extends Stack {
+  WorkerStack({required AwsIamRole role})
+    : super(providers: [AwsProvider(region: 'ap-northeast-1')]) {
+    final subnetIds = variable<List<String>>('subnet_ids');
+    final dbPassword = variable<String>('db_password', sensitive: true);
+    add(role);
+
+    final worker = add(
+      AwsLambdaFunction(
+        'worker',
+        functionName: .literal('worker'),
+        role: role.ref,
+        code: .filename(.literal('build/worker.zip')),
+        architectures: [.arm64], // was .literal([.arm64])
+        vpcConfig: LambdaFunctionVpcConfig(
+          subnetIds: [.allOf(subnetIds)], // was .variable('subnet_ids')
+          securityGroupIds: [.literal('sg-0a1b')],
+        ),
       ),
     );
     add(
-      AwsApigatewayv2Route(
-        'get',
-        apiId: api.ref, // was api.id
-        routeKey: .literal('GET /items'),
+      AwsLambdaAlias(
+        'live',
+        name: .literal('live'),
+        functionName: worker.ref, // was worker.functionName
+        functionVersion: .literal('1'),
+      ),
+    );
+    add(
+      AwsSsmParameter(
+        'db_password',
+        name: .literal('/worker/db_password'),
+        type: .secureString, // was .securestring
+        value: .valueWo(dbPassword), // a .literal(...) no longer compiles
       ),
     );
   }
 }
 ```
+
+[MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md#039x--0400) lists every changed input, by package and library, with the attribute that its `ref` emits. The file is too large for GitHub to render, so open it with **Raw** and search it for the name of your argument.
 
 0.36.0 through 0.39.0 also have breaking changes. When you upgrade across them, read their sections in [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md) too.
 

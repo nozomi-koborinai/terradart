@@ -2,8 +2,14 @@
 
 ## 0.40.0 - 2026-12-26
 
-- First beta release. No provider pin moves (`hashicorp/aws` 6.75.0).
-- **Breaking:** 2,031 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#aws-inputs-that-name-another-resource-take-reftor).
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`hashicorp/aws` 6.75.0).
+- **Breaking:** 2,193 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#aws-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking:** 1,641 blocks that the provider takes once take one helper, not a list, and 378 blocks that it requires are `required`. See [MIGRATING.md](../../MIGRATING.md#aws-blocks-that-take-one-helper-and-blocks-that-are-required).
+- **Breaking:** more fixed value sets are enums, and more exclusive inputs are one sealed argument. See [MIGRATING.md](../../MIGRATING.md#more-aws-inputs-are-enums-or-sealed-choices).
+- **Breaking:** `functionName` of the `AwsLambdaweb*` factories takes an `AwsLambdawebFunction`, not an `AwsLambdaFunction`. See [MIGRATING.md](../../MIGRATING.md#curated-aws-backlog-overrides-and-lambda-web-function-references).
+- **Breaking:** write-only inputs, such as `passwordWo`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
 
 ## 0.39.0 - 2026-12-24
 

@@ -4,6 +4,7 @@
 
 - First beta release.
 - Adds the `supabase` lane, with the schema, hints and overrides of `supabase/supabase` 1.13.0.
+- Every `write_only` input takes `Sensitive<T>`, a list of references or enum members is a plain Dart list, and an enum member name keeps the word breaks of its value.
 - `tool/reference_targets.yaml` takes an `inputs:` map that names the target and the attribute of one input. The loader rejects a pattern that asks for a literal backslash.
 - `lint-override` fails on a provider input that no constructor writes and that `tool/dropped_input_debt.yaml` does not list.
 

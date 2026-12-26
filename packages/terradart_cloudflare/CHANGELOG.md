@@ -2,8 +2,11 @@
 
 ## 0.40.0 - 2026-12-26
 
-- First beta release. No provider pin moves (`cloudflare/cloudflare` 5.30.0).
-- **Breaking:** 91 more inputs that name another resource take its `RefTo<R>` instead of a string, `bucketName` on the R2 bucket resources among them. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`cloudflare/cloudflare` 5.30.0).
+- **Breaking:** 218 more inputs that name another resource take its `RefTo<R>` instead of a string, `bucketName` on the R2 bucket resources among them. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking:** 17 factories take one sealed `scope`, `vendor` or `lookup` in place of exclusive optional arguments. See [MIGRATING.md](../../MIGRATING.md#cloudflare-exclusive-groups-are-one-sealed-argument).
 
 ## 0.39.0 - 2026-12-24
 

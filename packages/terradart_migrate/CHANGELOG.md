@@ -4,7 +4,8 @@
 
 - First beta release.
 - The new `supabase` manifest covers every factory of `terradart_supabase`, so a Supabase module migrates to Dart.
-- On an input that now takes a `RefTo<R>`, the migrated code passes the `ref` of a resource in the same module.
+- The migrated code uses the 0.40.0 forms: the `ref` of a resource in the same module on every input that takes a `RefTo<R>`, plain Dart lists, one helper for a single AWS block, and the new enum members.
+- A literal in a write-only input, such as a password, is not copied to Dart.
 - A splat, `for`, `values`, `element`, `one` or `concat` over a literal `count` / `for_each` is written as the `ref` of each instance (`.literal([web0.ref, web1.ref])`) in an argument that names other resources, instead of an `.expression`.
 - An Appwrite permission that interpolates the ID of a migrated team or user is written with its `ref`: `.write(.team(editors.ref))`.
 - An attribute read in brackets (`aws_vpc.main["id"]`) is written like `aws_vpc.main.id`. It was written as `pinned('["id"]')`, which synthesized an invalid expression.
