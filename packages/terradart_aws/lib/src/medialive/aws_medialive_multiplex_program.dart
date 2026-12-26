@@ -23,18 +23,17 @@ final class MedialiveMultiplexProgramSettings {
 
   final TfArg<num> programNumber;
 
-  final List<MedialiveMultiplexProgramServiceDescriptor>? serviceDescriptor;
+  final MedialiveMultiplexProgramServiceDescriptor? serviceDescriptor;
 
-  final List<MedialiveMultiplexProgramVideoSettings>? videoSettings;
+  final MedialiveMultiplexProgramVideoSettings? videoSettings;
 
   @internal
   Map<String, Object?> encode() => {
     'preferred_channel_pipeline': preferredChannelPipeline.toTfJson(),
     'program_number': programNumber.toTfJson(),
     if (serviceDescriptor != null)
-      'service_descriptor': [for (final e in serviceDescriptor!) e.encode()],
-    if (videoSettings != null)
-      'video_settings': [for (final e in videoSettings!) e.encode()],
+      'service_descriptor': [serviceDescriptor!.encode()],
+    if (videoSettings != null) 'video_settings': [videoSettings!.encode()],
   };
 }
 
@@ -69,13 +68,13 @@ final class MedialiveMultiplexProgramVideoSettings {
 
   final TfArg<num>? constantBitrate;
 
-  final List<MedialiveMultiplexProgramStatmuxSettings>? statmuxSettings;
+  final MedialiveMultiplexProgramStatmuxSettings? statmuxSettings;
 
   @internal
   Map<String, Object?> encode() => {
     'constant_bitrate': ?constantBitrate?.toTfJson(),
     if (statmuxSettings != null)
-      'statmux_settings': [for (final e in statmuxSettings!) e.encode()],
+      'statmux_settings': [statmuxSettings!.encode()],
   };
 }
 
@@ -110,7 +109,7 @@ final class AwsMedialiveMultiplexProgram extends Resource {
     required RefTo<AwsMedialiveMultiplex> multiplexId,
     required TfArg<String> programName,
     TfArg<String>? region,
-    List<MedialiveMultiplexProgramSettings>? multiplexProgramSettings,
+    MedialiveMultiplexProgramSettings? multiplexProgramSettings,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -123,7 +122,7 @@ final class AwsMedialiveMultiplexProgram extends Resource {
            'region': ?region,
            if (multiplexProgramSettings != null)
              'multiplex_program_settings': TfArg.literal([
-               for (final e in multiplexProgramSettings) e.encode(),
+               multiplexProgramSettings.encode(),
              ]),
          },
        );

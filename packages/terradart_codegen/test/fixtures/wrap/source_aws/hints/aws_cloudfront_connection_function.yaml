@@ -9,3 +9,8 @@ properties:
         enum_values:
           - "cloudfront-js-1.0"
           - "cloudfront-js-2.0"
+required_blocks:
+  - "connection_function_config"
+single_blocks:
+  - "connection_function_config"
+  - "connection_function_config.key_value_store_association"

@@ -295,8 +295,7 @@ final class SsmMaintenanceWindowTaskNotificationConfig {
 
   final RefTo<AwsSnsTopic>? notificationArn;
 
-  final EnumList<SsmMaintenanceWindowTaskNotificationEvents>?
-  notificationEvents;
+  final List<SsmMaintenanceWindowTaskNotificationEvents>? notificationEvents;
 
   final SsmMaintenanceWindowTaskNotificationType? notificationType;
 
@@ -319,6 +318,8 @@ extension type const SsmMaintenanceWindowTaskNotificationEvents._(
     : this._(TfArg.expression(template));
   const SsmMaintenanceWindowTaskNotificationEvents.arg(TfArg<String> arg)
     : this._(arg);
+  SsmMaintenanceWindowTaskNotificationEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('All'),

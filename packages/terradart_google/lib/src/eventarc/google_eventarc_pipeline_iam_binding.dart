@@ -45,7 +45,7 @@ final class GoogleEventarcPipelineIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleEventarcPipeline> pipeline,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     EventarcPipelineIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleEventarcPipelineIamBinding extends Resource {
          argMap: {
            'pipeline_id': pipeline.encodeAs('pipeline_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? pipeline.alsoAs('location')),

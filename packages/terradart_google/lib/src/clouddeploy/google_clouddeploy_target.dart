@@ -128,7 +128,7 @@ final class ClouddeployTargetExecutionConfigs {
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
-  final EnumList<ClouddeployTargetUsages> usages;
+  final List<ClouddeployTargetUsages> usages;
 
   final TfArg<bool>? verbose;
 
@@ -158,6 +158,8 @@ extension type const ClouddeployTargetUsages._(TfArg<String> _)
   ClouddeployTargetUsages.expression(String template)
     : this._(TfArg.expression(template));
   const ClouddeployTargetUsages.arg(TfArg<String> arg) : this._(arg);
+  ClouddeployTargetUsages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const render = ClouddeployTargetUsages._(TfArgLiteral('RENDER'));
   static const deploy = ClouddeployTargetUsages._(TfArgLiteral('DEPLOY'));
@@ -256,7 +258,7 @@ final class ClouddeployTargetGke {
 final class ClouddeployTargetMultiTarget {
   const ClouddeployTargetMultiTarget({required this.targetIds});
 
-  final TfArg<List<RefTo<GoogleClouddeployTarget>>> targetIds;
+  final List<RefTo<GoogleClouddeployTarget>> targetIds;
 
   @internal
   Map<String, Object?> encode() => {

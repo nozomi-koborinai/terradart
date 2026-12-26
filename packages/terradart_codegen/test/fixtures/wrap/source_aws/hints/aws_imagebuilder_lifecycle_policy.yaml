@@ -44,3 +44,16 @@ properties:
     enum_values:
       - "DISABLED"
       - "ENABLED"
+required_blocks:
+  - "policy_detail"
+  - "policy_detail.action"
+  - "policy_detail.filter"
+  - "resource_selection"
+single_blocks:
+  - "policy_detail.action"
+  - "policy_detail.action.include_resources"
+  - "policy_detail.exclusion_rules"
+  - "policy_detail.exclusion_rules.amis"
+  - "policy_detail.exclusion_rules.amis.last_launched"
+  - "policy_detail.filter"
+  - "resource_selection"

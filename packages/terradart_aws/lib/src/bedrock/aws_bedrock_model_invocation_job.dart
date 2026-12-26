@@ -14,14 +14,15 @@ const Set<String> _awsBedrockModelInvocationJobSensitive = <String>{};
 /// `aws_bedrock_model_invocation_job` (derived from provider schema).
 @immutable
 final class BedrockModelInvocationJobInputDataConfig {
-  const BedrockModelInvocationJobInputDataConfig({this.s3InputDataConfig});
+  const BedrockModelInvocationJobInputDataConfig({
+    required this.s3InputDataConfig,
+  });
 
-  final List<BedrockModelInvocationJobS3InputDataConfig>? s3InputDataConfig;
+  final BedrockModelInvocationJobS3InputDataConfig s3InputDataConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3InputDataConfig != null)
-      's3_input_data_config': [for (final e in s3InputDataConfig!) e.encode()],
+    's3_input_data_config': [s3InputDataConfig.encode()],
   };
 }
 
@@ -70,16 +71,15 @@ extension type const BedrockModelInvocationJobS3InputFormat._(TfArg<String> _)
 /// `aws_bedrock_model_invocation_job` (derived from provider schema).
 @immutable
 final class BedrockModelInvocationJobOutputDataConfig {
-  const BedrockModelInvocationJobOutputDataConfig({this.s3OutputDataConfig});
+  const BedrockModelInvocationJobOutputDataConfig({
+    required this.s3OutputDataConfig,
+  });
 
-  final List<BedrockModelInvocationJobS3OutputDataConfig>? s3OutputDataConfig;
+  final BedrockModelInvocationJobS3OutputDataConfig s3OutputDataConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3OutputDataConfig != null)
-      's3_output_data_config': [
-        for (final e in s3OutputDataConfig!) e.encode(),
-      ],
+    's3_output_data_config': [s3OutputDataConfig.encode()],
   };
 }
 
@@ -116,9 +116,9 @@ final class BedrockModelInvocationJobVpcConfig {
     required this.subnetIds,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -137,9 +137,9 @@ final class AwsBedrockModelInvocationJob extends Resource {
     required RefTo<AwsIamRole> roleArn,
     TfArg<bool>? skipDestroy,
     TfArg<num>? timeoutDurationInHours,
-    List<BedrockModelInvocationJobInputDataConfig>? inputDataConfig,
-    List<BedrockModelInvocationJobOutputDataConfig>? outputDataConfig,
-    List<BedrockModelInvocationJobVpcConfig>? vpcConfig,
+    required BedrockModelInvocationJobInputDataConfig inputDataConfig,
+    required BedrockModelInvocationJobOutputDataConfig outputDataConfig,
+    BedrockModelInvocationJobVpcConfig? vpcConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -153,18 +153,10 @@ final class AwsBedrockModelInvocationJob extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
            'skip_destroy': ?skipDestroy,
            'timeout_duration_in_hours': ?timeoutDurationInHours,
-           if (inputDataConfig != null)
-             'input_data_config': TfArg.literal([
-               for (final e in inputDataConfig) e.encode(),
-             ]),
-           if (outputDataConfig != null)
-             'output_data_config': TfArg.literal([
-               for (final e in outputDataConfig) e.encode(),
-             ]),
+           'input_data_config': TfArg.literal([inputDataConfig.encode()]),
+           'output_data_config': TfArg.literal([outputDataConfig.encode()]),
            if (vpcConfig != null)
-             'vpc_config': TfArg.literal([
-               for (final e in vpcConfig) e.encode(),
-             ]),
+             'vpc_config': TfArg.literal([vpcConfig.encode()]),
          },
        );
 

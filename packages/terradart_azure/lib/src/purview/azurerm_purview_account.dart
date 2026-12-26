@@ -19,15 +19,36 @@ const Set<String> _azurermPurviewAccountSensitive = <String>{
 final class PurviewAccountIdentity {
   const PurviewAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final PurviewAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const PurviewAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  PurviewAccountType.variable(String name) : this._(TfArg.variable(name));
+  PurviewAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const PurviewAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = PurviewAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = PurviewAccountType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<PurviewAccountType> values = [
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_purview_account`.

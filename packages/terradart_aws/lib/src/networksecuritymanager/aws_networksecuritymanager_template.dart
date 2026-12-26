@@ -42,7 +42,7 @@ final class AwsNetworksecuritymanagerTemplate extends Resource {
     TfArg<bool>? isPublished,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsNetworksecuritymanagerRule>>> ruleArns,
+    required List<RefTo<AwsNetworksecuritymanagerRule>> ruleArns,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,

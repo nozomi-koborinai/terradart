@@ -47,7 +47,7 @@ final class GoogleWorkbenchInstanceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleWorkbenchInstance> instance,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     TfArg<String>? project,
     WorkbenchInstanceIamBindingCondition? condition,
@@ -60,7 +60,7 @@ final class GoogleWorkbenchInstanceIamBinding extends Resource {
          argMap: {
            'name': instance.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? instance.alsoAs('location')),
            'project': ?(project ?? instance.alsoAs('project')),
            if (condition != null)

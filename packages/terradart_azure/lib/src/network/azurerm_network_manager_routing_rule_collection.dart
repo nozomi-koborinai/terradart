@@ -18,8 +18,7 @@ final class AzurermNetworkManagerRoutingRuleCollection extends Resource {
     TfArg<bool>? bgpRoutePropagationEnabled,
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkManagerNetworkGroup>>>
-    networkGroupIds,
+    required List<RefTo<AzurermNetworkManagerNetworkGroup>> networkGroupIds,
     required RefTo<AzurermNetworkManagerRoutingConfiguration>
     routingConfigurationId,
     super.lifecycle,

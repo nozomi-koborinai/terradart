@@ -149,7 +149,7 @@ final class VertexAiFeatureOnlineStoreFeatureviewFeatureGroups {
 
   final RefTo<GoogleVertexAiFeatureGroup> featureGroupId;
 
-  final TfArg<List<RefTo<GoogleVertexAiFeatureGroupFeature>>> featureIds;
+  final List<RefTo<GoogleVertexAiFeatureGroupFeature>> featureIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -255,7 +255,7 @@ final class VertexAiFeatureOnlineStoreFeatureviewSyncConfigContinuous
 ///       featureGroups: [
 ///         .new(
 ///           featureGroupId: .literal('terradart_customer_features'),
-///           featureIds: .literal([.literal('feature_score')]),
+///           featureIds: [.literal('feature_score')],
 ///         ),
 ///       ],
 ///     ),

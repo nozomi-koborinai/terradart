@@ -263,7 +263,7 @@ final class AwsLexv2modelsSlotType extends Resource {
     List<Lexv2modelsSlotTypeCompositeSlotTypeSetting>? compositeSlotTypeSetting,
     List<Lexv2modelsSlotTypeExternalSourceSetting>? externalSourceSetting,
     List<Lexv2modelsSlotTypeValues>? slotTypeValues,
-    List<Lexv2modelsSlotTypeValueSelectionSetting>? valueSelectionSetting,
+    Lexv2modelsSlotTypeValueSelectionSetting? valueSelectionSetting,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -292,7 +292,7 @@ final class AwsLexv2modelsSlotType extends Resource {
              ]),
            if (valueSelectionSetting != null)
              'value_selection_setting': TfArg.literal([
-               for (final e in valueSelectionSetting) e.encode(),
+               valueSelectionSetting.encode(),
              ]),
          },
        );

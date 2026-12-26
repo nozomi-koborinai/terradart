@@ -20,7 +20,7 @@ final class CloudflareDnsZoneTransfersIncoming extends Resource {
     super.localName, {
     TfArg<num>? autoRefreshSeconds,
     required TfArg<String> name,
-    required TfArg<List<RefTo<CloudflareDnsZoneTransfersPeer>>> peers,
+    required List<RefTo<CloudflareDnsZoneTransfersPeer>> peers,
     required RefTo<CloudflareZone> zoneId,
     super.lifecycle,
     super.dependsOn,

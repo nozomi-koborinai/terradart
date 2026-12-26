@@ -47,7 +47,7 @@ final class SentinelAlertRuleFusionSubType {
 
   final TfArg<String> name;
 
-  final EnumList<SentinelAlertRuleFusionSeveritiesAllowed> severitiesAllowed;
+  final List<SentinelAlertRuleFusionSeveritiesAllowed> severitiesAllowed;
 
   @internal
   Map<String, Object?> encode() => {
@@ -66,6 +66,8 @@ extension type const SentinelAlertRuleFusionSeveritiesAllowed._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleFusionSeveritiesAllowed.arg(TfArg<String> arg)
     : this._(arg);
+  SentinelAlertRuleFusionSeveritiesAllowed.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const high = SentinelAlertRuleFusionSeveritiesAllowed._(
     TfArgLiteral('High'),

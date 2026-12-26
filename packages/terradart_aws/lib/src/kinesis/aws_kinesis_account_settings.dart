@@ -44,7 +44,7 @@ final class AwsKinesisAccountSettings extends Resource {
   AwsKinesisAccountSettings(
     super.localName, {
     TfArg<String>? region,
-    List<KinesisAccountSettingsMinimumThroughputBillingCommitment>?
+    KinesisAccountSettingsMinimumThroughputBillingCommitment?
     minimumThroughputBillingCommitment,
     super.lifecycle,
     super.dependsOn,
@@ -56,7 +56,7 @@ final class AwsKinesisAccountSettings extends Resource {
            'region': ?region,
            if (minimumThroughputBillingCommitment != null)
              'minimum_throughput_billing_commitment': TfArg.literal([
-               for (final e in minimumThroughputBillingCommitment) e.encode(),
+               minimumThroughputBillingCommitment.encode(),
              ]),
          },
        );

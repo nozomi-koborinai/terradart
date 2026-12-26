@@ -78,7 +78,8 @@ export 'src/synapse/azurerm_synapse_workspace.dart'
         SynapseWorkspaceGithubRepo,
         SynapseWorkspaceGithubRepoChoice,
         SynapseWorkspaceIdentity,
-        SynapseWorkspaceRepo;
+        SynapseWorkspaceRepo,
+        SynapseWorkspaceType;
 export 'src/synapse/azurerm_synapse_workspace_aad_admin.dart'
     show AzurermSynapseWorkspaceAadAdmin;
 export 'src/synapse/azurerm_synapse_workspace_extended_auditing_policy.dart'

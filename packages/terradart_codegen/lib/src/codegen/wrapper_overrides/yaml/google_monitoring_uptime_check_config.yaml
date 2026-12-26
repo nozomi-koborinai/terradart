@@ -81,7 +81,7 @@ curatedDoc: |-
   ///       matcher: .containsString,
   ///     ),
   ///   ],
-  ///   selectedRegions: .literal([.usa, .europe, .asiaPacific]),
+  ///   selectedRegions: [.usa, .europe, .asiaPacific],
   /// );
   /// ```
 
@@ -172,6 +172,7 @@ prelude: |
     MonitoringUptimeCheckRegion.variable(String name) : this._(TfArg.variable(name));
     MonitoringUptimeCheckRegion.expression(String template) : this._(TfArg.expression(template));
     const MonitoringUptimeCheckRegion.arg(TfArg<String> arg) : this._(arg);
+    MonitoringUptimeCheckRegion.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
     static const usa = MonitoringUptimeCheckRegion._(TfArgLiteral('USA'));
     static const usaOregon = MonitoringUptimeCheckRegion._(TfArgLiteral('USA_OREGON'));
@@ -323,5 +324,5 @@ prelude: |
 
 customSlots:
   selected_regions:
-    paramDeclaration: 'EnumList<MonitoringUptimeCheckRegion>? selectedRegions'
-    argMapEntry: "'selected_regions': ?selectedRegions,"
+    paramDeclaration: 'List<MonitoringUptimeCheckRegion>? selectedRegions'
+    argMapEntry: "'selected_regions': ?selectedRegions?.encode(),"

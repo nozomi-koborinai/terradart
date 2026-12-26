@@ -28,7 +28,7 @@ final class AwsSagemakerModelCardExportJob extends Resource {
     required RefTo<AwsSagemakerModelCard> modelCardName,
     TfArg<num>? modelCardVersion,
     TfArg<String>? region,
-    List<SagemakerModelCardExportJobOutputConfig>? outputConfig,
+    required SagemakerModelCardExportJobOutputConfig outputConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -40,10 +40,7 @@ final class AwsSagemakerModelCardExportJob extends Resource {
            'model_card_name': modelCardName.encodeAs('model_card_name'),
            'model_card_version': ?modelCardVersion,
            'region': ?region,
-           if (outputConfig != null)
-             'output_config': TfArg.literal([
-               for (final e in outputConfig) e.encode(),
-             ]),
+           'output_config': TfArg.literal([outputConfig.encode()]),
          },
        );
 

@@ -28,9 +28,9 @@ const Set<String> _googleResourceManagerBoundaryConfigSensitive = <String>{};
 final class GoogleResourceManagerBoundaryConfig extends Resource {
   GoogleResourceManagerBoundaryConfig(
     super.localName, {
-    TfArg<String>? deletionPolicy,
     required TfArg<String> parent,
     required RefTo<GoogleTagsTagKey> tagKey,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -38,9 +38,9 @@ final class GoogleResourceManagerBoundaryConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
            'parent': parent,
            'tag_key': tagKey.encodeAs('namespaced_name'),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

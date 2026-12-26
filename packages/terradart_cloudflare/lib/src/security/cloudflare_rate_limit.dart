@@ -127,7 +127,7 @@ extension type const RateLimitOp._(TfArg<String> _) implements TfArg<String> {
 final class RateLimitRequest {
   const RateLimitRequest({this.methods, this.schemes, this.url});
 
-  final EnumList<RateLimitMethods>? methods;
+  final List<RateLimitMethods>? methods;
 
   final TfArg<List<String>>? schemes;
 
@@ -148,6 +148,7 @@ extension type const RateLimitMethods._(TfArg<String> _)
   RateLimitMethods.expression(String template)
     : this._(TfArg.expression(template));
   const RateLimitMethods.arg(TfArg<String> arg) : this._(arg);
+  RateLimitMethods.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const get = RateLimitMethods._(TfArgLiteral('GET'));
   static const post = RateLimitMethods._(TfArgLiteral('POST'));

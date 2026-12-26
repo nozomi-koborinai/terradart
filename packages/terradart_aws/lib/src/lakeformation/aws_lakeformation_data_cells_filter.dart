@@ -20,7 +20,7 @@ final class LakeformationDataCellsFilterTableData {
     required this.tableCatalogId,
     required this.tableName,
     this.versionId,
-    this.rowFilter,
+    required this.rowFilter,
   });
 
   final LakeformationDataCellsFilterColumn column;
@@ -35,7 +35,7 @@ final class LakeformationDataCellsFilterTableData {
 
   final TfArg<String>? versionId;
 
-  final List<LakeformationDataCellsFilterRowFilter>? rowFilter;
+  final LakeformationDataCellsFilterRowFilter rowFilter;
 
   @internal
   Map<String, Object?> encode() => {
@@ -45,8 +45,7 @@ final class LakeformationDataCellsFilterTableData {
     'table_catalog_id': tableCatalogId.toTfJson(),
     'table_name': tableName.encodeAs('name').toTfJson(),
     'version_id': ?versionId?.toTfJson(),
-    if (rowFilter != null)
-      'row_filter': [for (final e in rowFilter!) e.encode()],
+    'row_filter': [rowFilter.encode()],
   };
 }
 
@@ -64,7 +63,7 @@ sealed class LakeformationDataCellsFilterColumn {
 
   /// Sets `column_wildcard`.
   const factory LakeformationDataCellsFilterColumn.columnWildcard(
-    List<LakeformationDataCellsFilterColumnWildcard> columnWildcard,
+    LakeformationDataCellsFilterColumnWildcard columnWildcard,
   ) = LakeformationDataCellsFilterColumnWildcardChoice;
 
   /// The Terraform argument this choice sets.
@@ -96,7 +95,7 @@ final class LakeformationDataCellsFilterColumnWildcardChoice
     extends LakeformationDataCellsFilterColumn {
   const LakeformationDataCellsFilterColumnWildcardChoice(this.columnWildcard);
 
-  final List<LakeformationDataCellsFilterColumnWildcard> columnWildcard;
+  final LakeformationDataCellsFilterColumnWildcard columnWildcard;
 
   @internal
   @override
@@ -105,7 +104,7 @@ final class LakeformationDataCellsFilterColumnWildcardChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'column_wildcard': [for (final e in columnWildcard) e.encode()],
+    'column_wildcard': [columnWildcard.encode()],
   };
 }
 
@@ -131,9 +130,9 @@ sealed class LakeformationDataCellsFilterRowFilter {
   const LakeformationDataCellsFilterRowFilter();
 
   /// Sets `all_rows_wildcard`.
-  const factory LakeformationDataCellsFilterRowFilter.allRowsWildcard(
-    List<LakeformationDataCellsFilterAllRowsWildcard> allRowsWildcard,
-  ) = LakeformationDataCellsFilterRowFilterAllRowsWildcard;
+  const factory LakeformationDataCellsFilterRowFilter.allRowsWildcard([
+    LakeformationDataCellsFilterAllRowsWildcard allRowsWildcard,
+  ]) = LakeformationDataCellsFilterRowFilterAllRowsWildcard;
 
   /// Sets `filter_expression`.
   const factory LakeformationDataCellsFilterRowFilter.filterExpression(
@@ -151,11 +150,11 @@ sealed class LakeformationDataCellsFilterRowFilter {
 /// The [LakeformationDataCellsFilterRowFilter.allRowsWildcard] choice: sets `all_rows_wildcard`.
 final class LakeformationDataCellsFilterRowFilterAllRowsWildcard
     extends LakeformationDataCellsFilterRowFilter {
-  const LakeformationDataCellsFilterRowFilterAllRowsWildcard(
-    this.allRowsWildcard,
-  );
+  const LakeformationDataCellsFilterRowFilterAllRowsWildcard([
+    this.allRowsWildcard = const LakeformationDataCellsFilterAllRowsWildcard(),
+  ]);
 
-  final List<LakeformationDataCellsFilterAllRowsWildcard> allRowsWildcard;
+  final LakeformationDataCellsFilterAllRowsWildcard allRowsWildcard;
 
   @internal
   @override
@@ -164,7 +163,7 @@ final class LakeformationDataCellsFilterRowFilterAllRowsWildcard
   @internal
   @override
   Map<String, Object?> encode() => {
-    'all_rows_wildcard': [for (final e in allRowsWildcard) e.encode()],
+    'all_rows_wildcard': [allRowsWildcard.encode()],
   };
 }
 
@@ -201,7 +200,7 @@ final class AwsLakeformationDataCellsFilter extends Resource {
   AwsLakeformationDataCellsFilter(
     super.localName, {
     TfArg<String>? region,
-    List<LakeformationDataCellsFilterTableData>? tableData,
+    required LakeformationDataCellsFilterTableData tableData,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -210,10 +209,7 @@ final class AwsLakeformationDataCellsFilter extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (tableData != null)
-             'table_data': TfArg.literal([
-               for (final e in tableData) e.encode(),
-             ]),
+           'table_data': TfArg.literal([tableData.encode()]),
          },
        );
 

@@ -32,9 +32,9 @@ extension type const DatazoneGlossaryTermStatus._(TfArg<String> _)
 final class DatazoneGlossaryTermRelations {
   const DatazoneGlossaryTermRelations({this.classifies, this.isA});
 
-  final TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? classifies;
+  final List<RefTo<AwsDatazoneGlossaryTerm>>? classifies;
 
-  final TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? isA;
+  final List<RefTo<AwsDatazoneGlossaryTerm>>? isA;
 
   @internal
   Map<String, Object?> encode() => {
@@ -54,7 +54,7 @@ final class AwsDatazoneGlossaryTerm extends Resource {
     TfArg<String>? region,
     TfArg<String>? shortDescription,
     DatazoneGlossaryTermStatus? status,
-    List<DatazoneGlossaryTermRelations>? termRelations,
+    DatazoneGlossaryTermRelations? termRelations,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -70,9 +70,7 @@ final class AwsDatazoneGlossaryTerm extends Resource {
            'short_description': ?shortDescription,
            'status': ?status,
            if (termRelations != null)
-             'term_relations': TfArg.literal([
-               for (final e in termRelations) e.encode(),
-             ]),
+             'term_relations': TfArg.literal([termRelations.encode()]),
          },
        );
 

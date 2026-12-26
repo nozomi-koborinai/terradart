@@ -90,7 +90,7 @@ void main() {
             projectId: const TfArg.literal('p'),
             datasetId: RefTo.literal('shared'),
           ),
-          targetTypes: const .literal([.views]),
+          targetTypes: const [.views],
         ),
       );
       expect(

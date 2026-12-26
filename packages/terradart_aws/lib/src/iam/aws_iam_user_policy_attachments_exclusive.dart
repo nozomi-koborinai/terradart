@@ -11,7 +11,7 @@ const Set<String> _awsIamUserPolicyAttachmentsExclusiveSensitive = <String>{};
 final class AwsIamUserPolicyAttachmentsExclusive extends Resource {
   AwsIamUserPolicyAttachmentsExclusive(
     super.localName, {
-    required TfArg<List<RefTo<AwsIamPolicy>>> policyArns,
+    required List<RefTo<AwsIamPolicy>> policyArns,
     required TfArg<String> userName,
     super.lifecycle,
     super.dependsOn,

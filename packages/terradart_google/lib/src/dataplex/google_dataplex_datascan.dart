@@ -364,7 +364,7 @@ final class DataplexDatascanDataDocumentationSpec {
 
   final TfArg<bool>? catalogPublishingEnabled;
 
-  final EnumList<DataplexDatascanGenerationScopes>? generationScopes;
+  final List<DataplexDatascanGenerationScopes>? generationScopes;
 
   final DataplexDatascanSqlDialect? sqlDialect;
 
@@ -384,6 +384,8 @@ extension type const DataplexDatascanGenerationScopes._(TfArg<String> _)
   DataplexDatascanGenerationScopes.expression(String template)
     : this._(TfArg.expression(template));
   const DataplexDatascanGenerationScopes.arg(TfArg<String> arg) : this._(arg);
+  DataplexDatascanGenerationScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = DataplexDatascanGenerationScopes._(TfArgLiteral('ALL'));
   static const tableAndColumnDescriptions = DataplexDatascanGenerationScopes._(

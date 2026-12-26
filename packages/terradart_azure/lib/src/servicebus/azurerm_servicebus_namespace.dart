@@ -83,15 +83,40 @@ final class ServicebusNamespaceCustomerManagedKey {
 final class ServicebusNamespaceIdentity {
   const ServicebusNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ServicebusNamespaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ServicebusNamespaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  ServicebusNamespaceType.variable(String name) : this._(TfArg.variable(name));
+  ServicebusNamespaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ServicebusNamespaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ServicebusNamespaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ServicebusNamespaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ServicebusNamespaceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ServicebusNamespaceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_rule_set` block of

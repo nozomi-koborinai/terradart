@@ -206,7 +206,7 @@ sealed class ZeroTrustAccessApplicationMethods {
 
   /// Sets `allowed_methods`.
   const factory ZeroTrustAccessApplicationMethods.allowedMethods(
-    EnumList<ZeroTrustAccessApplicationAllowedMethods> allowedMethods,
+    List<ZeroTrustAccessApplicationAllowedMethods> allowedMethods,
   ) = ZeroTrustAccessApplicationAllowedMethodsChoice;
 
   /// The Terraform argument this choice sets.
@@ -240,7 +240,7 @@ final class ZeroTrustAccessApplicationAllowedMethodsChoice
     extends ZeroTrustAccessApplicationMethods {
   const ZeroTrustAccessApplicationAllowedMethodsChoice(this.allowedMethods);
 
-  final EnumList<ZeroTrustAccessApplicationAllowedMethods> allowedMethods;
+  final List<ZeroTrustAccessApplicationAllowedMethods> allowedMethods;
 
   @internal
   @override
@@ -389,6 +389,8 @@ extension type const ZeroTrustAccessApplicationAllowedMethods._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationAllowedMethods.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessApplicationAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = ZeroTrustAccessApplicationAllowedMethods._(
     TfArgLiteral('GET'),
@@ -649,7 +651,7 @@ final class ZeroTrustAccessApplicationMfaConfig {
     this.sessionDuration,
   });
 
-  final EnumList<ZeroTrustAccessApplicationAllowedAuthenticators>?
+  final List<ZeroTrustAccessApplicationAllowedAuthenticators>?
   allowedAuthenticators;
 
   final TfArg<bool>? mfaDisabled;
@@ -675,6 +677,9 @@ extension type const ZeroTrustAccessApplicationAllowedAuthenticators._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationAllowedAuthenticators.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessApplicationAllowedAuthenticators.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const totp = ZeroTrustAccessApplicationAllowedAuthenticators._(
     TfArgLiteral('totp'),
@@ -937,14 +942,10 @@ final class ZeroTrustAccessApplicationRdp {
     this.allowedClipboardRemoteToLocalFormats,
   });
 
-  final EnumList<
-    ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats
-  >?
+  final List<ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats>?
   allowedClipboardLocalToRemoteFormats;
 
-  final EnumList<
-    ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats
-  >?
+  final List<ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats>?
   allowedClipboardRemoteToLocalFormats;
 
   @internal
@@ -970,6 +971,9 @@ extension type const ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteForm
   const ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats._(
@@ -1000,6 +1004,9 @@ extension type const ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalForm
   const ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats._(
@@ -1787,7 +1794,7 @@ final class ZeroTrustAccessApplicationSaasApp {
 
   final TfArg<String>? defaultRelayState;
 
-  final EnumList<ZeroTrustAccessApplicationGrantTypes>? grantTypes;
+  final List<ZeroTrustAccessApplicationGrantTypes>? grantTypes;
 
   final TfArg<String>? groupFilterRegex;
 
@@ -1801,7 +1808,7 @@ final class ZeroTrustAccessApplicationSaasApp {
 
   final TfArg<String>? samlAttributeTransformJsonata;
 
-  final EnumList<ZeroTrustAccessApplicationScopes>? scopes;
+  final List<ZeroTrustAccessApplicationScopes>? scopes;
 
   final TfArg<String>? spEntityId;
 
@@ -1873,6 +1880,8 @@ extension type const ZeroTrustAccessApplicationGrantTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationGrantTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessApplicationGrantTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const authorizationCode = ZeroTrustAccessApplicationGrantTypes._(
     TfArgLiteral('authorization_code'),
@@ -1931,6 +1940,8 @@ extension type const ZeroTrustAccessApplicationScopes._(TfArg<String> _)
   ZeroTrustAccessApplicationScopes.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationScopes.arg(TfArg<String> arg) : this._(arg);
+  ZeroTrustAccessApplicationScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const openid = ZeroTrustAccessApplicationScopes._(
     TfArgLiteral('openid'),
@@ -2491,7 +2502,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     RefTo<CloudflareAccount>? accountId,
     TfArg<bool>? allowAuthenticateViaWarp,
     TfArg<bool>? allowIframe,
-    TfArg<List<RefTo<CloudflareZeroTrustAccessIdentityProvider>>>? allowedIdps,
+    List<RefTo<CloudflareZeroTrustAccessIdentityProvider>>? allowedIdps,
     TfArg<String>? appLauncherLogoUrl,
     TfArg<bool>? appLauncherVisible,
     TfArg<bool>? autoRedirectToIdentity,
@@ -2499,7 +2510,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<String>? customDenyMessage,
     TfArg<String>? customDenyUrl,
     TfArg<String>? customNonIdentityDenyUrl,
-    TfArg<List<RefTo<CloudflareZeroTrustAccessCustomPage>>>? customPages,
+    List<RefTo<CloudflareZeroTrustAccessCustomPage>>? customPages,
     TfArg<String>? domain,
     TfArg<bool>? enableBindingCookie,
     TfArg<String>? headerBgColor,
@@ -2515,7 +2526,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<String>? sessionDuration,
     TfArg<bool>? skipAppLauncherLoginPage,
     TfArg<bool>? skipInterstitial,
-    TfArg<List<RefTo<CloudflareZeroTrustAccessTag>>>? tags,
+    List<RefTo<CloudflareZeroTrustAccessTag>>? tags,
     ZeroTrustAccessApplicationType? type,
     RefTo<CloudflareZone>? zoneId,
     ZeroTrustAccessApplicationCorsHeaders? corsHeaders,

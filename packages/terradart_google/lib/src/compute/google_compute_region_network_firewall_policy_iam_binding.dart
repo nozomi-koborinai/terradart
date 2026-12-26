@@ -48,7 +48,7 @@ final class GoogleComputeRegionNetworkFirewallPolicyIamBinding
     super.localName, {
     required RefTo<GoogleComputeRegionNetworkFirewallPolicy> firewallPolicy,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeRegionNetworkFirewallPolicyIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -61,7 +61,7 @@ final class GoogleComputeRegionNetworkFirewallPolicyIamBinding
          argMap: {
            'name': firewallPolicy.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?(region ?? firewallPolicy.alsoAs('region')),

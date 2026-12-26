@@ -313,7 +313,7 @@ func (r *rule) Schema(_ context.Context, _ resource.SchemaRequest, resp *resourc
       });
       expect(scan.unresolvedSites, ['demo_proxy_rule dynamic']);
       expect(unresolvedSiteErrors(scan.unresolvedSites, const {}), [
-        contains('unresolved value-set validator: demo_proxy_rule dynamic'),
+        contains('unresolved validator: demo_proxy_rule dynamic'),
       ]);
       expect(
         unresolvedSiteErrors(scan.unresolvedSites, {
@@ -843,6 +843,39 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
         {'optional_choice.alpha,optional_choice.beta'},
       );
     });
+
+    test('reads block limits, also when the annotation has no quotes', () {
+      writeProvider();
+      write('internal/service/widget/gizmo.go', '''
+package widget
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+)
+
+// @FrameworkResource(aws_widget_gizmo, name="Gizmo")
+func newGizmoResource(context.Context) (resource.ResourceWithConfigure, error) {
+	return &gizmoResource{}, nil
+}
+
+func (r *gizmoResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Blocks: map[string]schema.Block{
+			"rule": schema.ListNestedBlock{
+				Validators: []validator.List{listvalidator.IsRequired()},
+			},
+		},
+	}
+}
+''');
+      final scan = scanAwsProvider(root, sdkDir: sdkDir);
+      expect(scan.blockLimits, {
+        'aws_widget_gadget': isEmpty,
+        'aws_widget_gizmo': {
+          'rule': (required: true, single: false, unread: null),
+        },
+      });
+    });
   });
 
   test('resourceTypeName reads the TypeName suffix', () {
@@ -936,6 +969,20 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
     expect(doc['at_most_one_of_groups'], [
       ['d', 'c'],
     ]);
+  });
+
+  test('renderHintsYaml writes the block limits in path order', () {
+    final yaml = renderHintsYaml(
+      repo: 'hashicorp/terraform-provider-aws',
+      version: '1.0.0',
+      sourcePath: 'internal/service/thing/thing.go',
+      hints: const [],
+      requiredBlocks: const ['rule.filter', 'rule'],
+      singleBlocks: const ['rule'],
+    );
+    final doc = loadYaml(yaml) as YamlMap;
+    expect(doc['required_blocks'], ['rule', 'rule.filter']);
+    expect(doc['single_blocks'], ['rule']);
   });
 
   test('groupSkipReason keeps sibling inputs that schema.json declares', () {
@@ -1083,6 +1130,48 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
       expect(values('x_lookup', resource, 'mode'), isNull);
     });
 
+    test('writes the limits of list blocks and reports the others', () {
+      final report = writeProviderHints(
+        schemaDir: dir.path,
+        repo: 'example/terraform-provider-x',
+        version: '1.0.0',
+        found: (
+          resources: {'x_widget': typeHints(const {})},
+          dataSources: const {},
+        ),
+        blockLimits: const {
+          'x_widget': {
+            'rule': (required: true, single: true, unread: null),
+            'free': (required: false, single: false, unread: null),
+            'gone': (required: false, single: true, unread: null),
+          },
+        },
+        schemas: (
+          resources: {
+            'x_widget': {
+              'block_types': {
+                for (final name in ['rule', 'free'])
+                  name: {'nesting_mode': 'list', 'block': <String, dynamic>{}},
+              },
+            },
+          },
+          dataSources: const {},
+        ),
+        readme: 'readme\n',
+      );
+      final hints =
+          loadYaml(
+                File(
+                  p.join(dir.path, 'hints', 'x_widget.yaml'),
+                ).readAsStringSync(),
+              )
+              as YamlMap;
+      expect(hints['required_blocks'], ['rule']);
+      expect(hints['single_blocks'], ['rule']);
+      expect((report.requiredBlocks, report.singleBlocks), (1, 1));
+      expect(report.skipped, ['x_widget.gone (no list or set block)']);
+    });
+
     test('rejects a data source hint on a non-string input and keeps no '
         'hints', () {
       expect(
@@ -1190,7 +1279,7 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
         {'azurerm_a x': 'computed at run time', 'azurerm_c z': 'gone'},
       ),
       [
-        contains('unresolved value-set validator: azurerm_b y'),
+        contains('unresolved validator: azurerm_b y'),
         contains(
           'stale tool/provider_hints_unresolved.yaml entry: azurerm_c z',
         ),
@@ -1202,7 +1291,13 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
     );
   });
 
-  for (final provider in ['appwrite', 'azurerm', 'cloudflare', 'supabase']) {
+  for (final provider in [
+    'appwrite',
+    'aws',
+    'azurerm',
+    'cloudflare',
+    'supabase',
+  ]) {
     test('the $provider unresolved ledger gives every entry a reason', () {
       final ledger = readUnresolvedLedger(provider);
       expect(ledger.values.where((r) => r.trim().length < 20), isEmpty);

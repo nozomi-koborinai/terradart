@@ -46,7 +46,7 @@ final class GoogleNetworkConnectivityHubIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleNetworkConnectivityHub> hub,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     NetworkConnectivityHubIamBindingCondition? condition,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleNetworkConnectivityHubIamBinding extends Resource {
          argMap: {
            'hub': hub.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?project,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

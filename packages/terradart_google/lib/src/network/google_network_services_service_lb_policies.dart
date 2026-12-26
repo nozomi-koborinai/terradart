@@ -76,16 +76,16 @@ final class NetworkServicesServiceLbPoliciesFailoverConfig {
 final class GoogleNetworkServicesServiceLbPolicies extends Resource {
   GoogleNetworkServicesServiceLbPolicies(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
-    TfArg<Map<String, String>>? labels,
+    required TfArg<String> name,
+    required TfArg<String> location,
     NetworkServicesServiceLbPoliciesLoadBalancingAlgorithm?
     loadBalancingAlgorithm,
-    required TfArg<String> location,
-    required TfArg<String> name,
-    TfArg<String>? project,
     NetworkServicesServiceLbPoliciesAutoCapacityDrain? autoCapacityDrain,
     NetworkServicesServiceLbPoliciesFailoverConfig? failoverConfig,
+    TfArg<String>? description,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -93,17 +93,17 @@ final class GoogleNetworkServicesServiceLbPolicies extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'labels': ?labels,
-           'load_balancing_algorithm': ?loadBalancingAlgorithm,
-           'location': location,
            'name': name,
-           'project': ?project,
+           'location': location,
+           'load_balancing_algorithm': ?loadBalancingAlgorithm,
            if (autoCapacityDrain != null)
              'auto_capacity_drain': TfArg.literal(autoCapacityDrain.encode()),
            if (failoverConfig != null)
              'failover_config': TfArg.literal(failoverConfig.encode()),
+           'description': ?description,
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

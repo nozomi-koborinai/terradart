@@ -5,3 +5,16 @@ provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["destination.amp", "destination.cloudwatch"]
   - ["source.eks", "source.vpc"]
+required_blocks:
+  - "destination"
+  - "exporter.opensearch"
+single_blocks:
+  - "destination"
+  - "destination.amp"
+  - "destination.cloudwatch"
+  - "exporter"
+  - "exporter.opensearch"
+  - "role_configuration"
+  - "source"
+  - "source.eks"
+  - "source.vpc"

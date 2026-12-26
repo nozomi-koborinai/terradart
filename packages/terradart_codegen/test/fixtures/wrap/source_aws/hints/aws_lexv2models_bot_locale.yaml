@@ -11,3 +11,5 @@ properties:
           - "neural"
           - "long-form"
           - "generative"
+single_blocks:
+  - "voice_settings"

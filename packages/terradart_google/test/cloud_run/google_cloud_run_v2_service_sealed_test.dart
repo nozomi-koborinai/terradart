@@ -40,9 +40,7 @@ void main() {
       final variants = <String, CloudRunV2ServiceSource>{
         'secret': .secret(CloudRunV2ServiceSecret(secret: .literal('s'))),
         'cloud_sql_instance': .cloudSqlInstance(
-          CloudRunV2ServiceCloudSqlInstance(
-            instances: .literal([.literal('p:r:i')]),
-          ),
+          CloudRunV2ServiceCloudSqlInstance(instances: [.literal('p:r:i')]),
         ),
         'empty_dir': const .emptyDir(
           CloudRunV2ServiceEmptyDir(sizeLimit: .literal('500Mi')),

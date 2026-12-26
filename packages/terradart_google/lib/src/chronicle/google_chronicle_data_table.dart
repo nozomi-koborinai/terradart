@@ -73,7 +73,7 @@ extension type const ChronicleDataTableColumnType._(TfArg<String> _)
 final class ChronicleDataTableScopeInfo {
   const ChronicleDataTableScopeInfo({required this.dataAccessScopes});
 
-  final TfArg<List<RefTo<GoogleChronicleDataAccessScope>>> dataAccessScopes;
+  final List<RefTo<GoogleChronicleDataAccessScope>> dataAccessScopes;
 
   @internal
   Map<String, Object?> encode() => {

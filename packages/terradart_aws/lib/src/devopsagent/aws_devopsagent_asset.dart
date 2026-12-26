@@ -17,16 +17,16 @@ sealed class DevopsagentAssetContent {
   const DevopsagentAssetContent();
 
   /// Sets `file`.
-  const factory DevopsagentAssetContent.file(List<DevopsagentAssetFile> file) =
+  const factory DevopsagentAssetContent.file(DevopsagentAssetFile file) =
       DevopsagentAssetContentFile;
 
   /// Sets `source_url`.
   const factory DevopsagentAssetContent.sourceUrl(
-    List<DevopsagentAssetSourceUrl> sourceUrl,
+    DevopsagentAssetSourceUrl sourceUrl,
   ) = DevopsagentAssetContentSourceUrl;
 
   /// Sets `zip`.
-  const factory DevopsagentAssetContent.zip(List<DevopsagentAssetZip> zip) =
+  const factory DevopsagentAssetContent.zip(DevopsagentAssetZip zip) =
       DevopsagentAssetContentZip;
 
   /// The Terraform argument this choice sets.
@@ -41,7 +41,7 @@ sealed class DevopsagentAssetContent {
 final class DevopsagentAssetContentFile extends DevopsagentAssetContent {
   const DevopsagentAssetContentFile(this.file);
 
-  final List<DevopsagentAssetFile> file;
+  final DevopsagentAssetFile file;
 
   @internal
   @override
@@ -50,7 +50,7 @@ final class DevopsagentAssetContentFile extends DevopsagentAssetContent {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'file': [for (final e in file) e.encode()],
+    'file': [file.encode()],
   };
 }
 
@@ -58,7 +58,7 @@ final class DevopsagentAssetContentFile extends DevopsagentAssetContent {
 final class DevopsagentAssetContentSourceUrl extends DevopsagentAssetContent {
   const DevopsagentAssetContentSourceUrl(this.sourceUrl);
 
-  final List<DevopsagentAssetSourceUrl> sourceUrl;
+  final DevopsagentAssetSourceUrl sourceUrl;
 
   @internal
   @override
@@ -67,7 +67,7 @@ final class DevopsagentAssetContentSourceUrl extends DevopsagentAssetContent {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_url': [for (final e in sourceUrl) e.encode()],
+    'source_url': [sourceUrl.encode()],
   };
 }
 
@@ -75,7 +75,7 @@ final class DevopsagentAssetContentSourceUrl extends DevopsagentAssetContent {
 final class DevopsagentAssetContentZip extends DevopsagentAssetContent {
   const DevopsagentAssetContentZip(this.zip);
 
-  final List<DevopsagentAssetZip> zip;
+  final DevopsagentAssetZip zip;
 
   @internal
   @override
@@ -84,7 +84,7 @@ final class DevopsagentAssetContentZip extends DevopsagentAssetContent {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'zip': [for (final e in zip) e.encode()],
+    'zip': [zip.encode()],
   };
 }
 
@@ -92,19 +92,23 @@ final class DevopsagentAssetContentZip extends DevopsagentAssetContent {
 /// `aws_devopsagent_asset` (derived from provider schema).
 @immutable
 final class DevopsagentAssetFile {
-  const DevopsagentAssetFile({this.metadata, required this.path, this.body});
+  const DevopsagentAssetFile({
+    this.metadata,
+    required this.path,
+    required this.body,
+  });
 
   final TfArg<String>? metadata;
 
   final TfArg<String> path;
 
-  final List<DevopsagentAssetBody>? body;
+  final DevopsagentAssetBody body;
 
   @internal
   Map<String, Object?> encode() => {
     'metadata': ?metadata?.toTfJson(),
     'path': path.toTfJson(),
-    if (body != null) 'body': [for (final e in body!) e.encode()],
+    'body': [body.encode()],
   };
 }
 
@@ -197,7 +201,7 @@ final class AwsDevopsagentAsset extends Resource {
     required TfArg<String> assetType,
     TfArg<String>? metadata,
     TfArg<String>? region,
-    List<DevopsagentAssetContent>? content,
+    required DevopsagentAssetContent content,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -209,8 +213,7 @@ final class AwsDevopsagentAsset extends Resource {
            'asset_type': assetType,
            'metadata': ?metadata,
            'region': ?region,
-           if (content != null)
-             'content': TfArg.literal([for (final e in content) e.encode()]),
+           'content': TfArg.literal([content.encode()]),
          },
        );
 

@@ -170,7 +170,7 @@ sealed class AlbSubnet {
       AlbSubnetMappingChoice;
 
   /// Sets `subnets`.
-  const factory AlbSubnet.subnets(TfArg<List<RefTo<AwsSubnet>>> subnets) =
+  const factory AlbSubnet.subnets(List<RefTo<AwsSubnet>> subnets) =
       AlbSubnetSubnets;
 
   /// The Terraform argument this choice sets.
@@ -215,7 +215,7 @@ final class AlbSubnetMappingChoice extends AlbSubnet {
 final class AlbSubnetSubnets extends AlbSubnet {
   const AlbSubnetSubnets(this.subnets);
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   @override
@@ -438,7 +438,7 @@ final class AwsAlb extends Resource {
     TfArg<bool>? preserveHostHeader,
     TfArg<String>? region,
     TfArg<num>? secondaryIpsAutoAssignedPerSubnet,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     required AlbSubnet subnet,
     TfArg<Map<String, String>>? tags,
     AlbXffHeaderProcessingMode? xffHeaderProcessingMode,

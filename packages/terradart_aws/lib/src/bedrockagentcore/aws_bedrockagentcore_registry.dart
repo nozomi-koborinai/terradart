@@ -42,14 +42,12 @@ final class BedrockagentcoreRegistryAuthorizerConfiguration {
     this.customJwtAuthorizer,
   });
 
-  final List<BedrockagentcoreRegistryCustomJwtAuthorizer>? customJwtAuthorizer;
+  final BedrockagentcoreRegistryCustomJwtAuthorizer? customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
     if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [
-        for (final e in customJwtAuthorizer!) e.encode(),
-      ],
+      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
   };
 }
 
@@ -76,12 +74,12 @@ final class BedrockagentcoreRegistryCustomJwtAuthorizer {
 
   final TfArg<String> discoveryUrl;
 
-  final List<BedrockagentcoreRegistryAllowedWorkloadConfiguration>?
+  final BedrockagentcoreRegistryAllowedWorkloadConfiguration?
   allowedWorkloadConfiguration;
 
   final List<BedrockagentcoreRegistryCustomClaim>? customClaim;
 
-  final List<BedrockagentcoreRegistryPrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreRegistryPrivateEndpoint? privateEndpoint;
 
   final List<BedrockagentcoreRegistryPrivateEndpointOverrides>?
   privateEndpointOverrides;
@@ -94,12 +92,12 @@ final class BedrockagentcoreRegistryCustomJwtAuthorizer {
     'discovery_url': discoveryUrl.toTfJson(),
     if (allowedWorkloadConfiguration != null)
       'allowed_workload_configuration': [
-        for (final e in allowedWorkloadConfiguration!) e.encode(),
+        allowedWorkloadConfiguration!.encode(),
       ],
     if (customClaim != null)
       'custom_claim': [for (final e in customClaim!) e.encode()],
     if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+      'private_endpoint': [privateEndpoint!.encode()],
     if (privateEndpointOverrides != null)
       'private_endpoint_overrides': [
         for (final e in privateEndpointOverrides!) e.encode(),
@@ -116,8 +114,7 @@ final class BedrockagentcoreRegistryAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
-  workloadIdentities;
+  final List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>? workloadIdentities;
 
   final List<BedrockagentcoreRegistryHostingEnvironment>? hostingEnvironment;
 
@@ -148,7 +145,7 @@ final class BedrockagentcoreRegistryCustomClaim {
   const BedrockagentcoreRegistryCustomClaim({
     required this.inboundTokenClaimName,
     required this.inboundTokenClaimValueType,
-    this.authorizingClaimMatchValue,
+    required this.authorizingClaimMatchValue,
   });
 
   final TfArg<String> inboundTokenClaimName;
@@ -156,17 +153,14 @@ final class BedrockagentcoreRegistryCustomClaim {
   final BedrockagentcoreRegistryInboundTokenClaimValueType
   inboundTokenClaimValueType;
 
-  final List<BedrockagentcoreRegistryAuthorizingClaimMatchValue>?
+  final BedrockagentcoreRegistryAuthorizingClaimMatchValue
   authorizingClaimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'inbound_token_claim_name': inboundTokenClaimName.toTfJson(),
     'inbound_token_claim_value_type': inboundTokenClaimValueType.toTfJson(),
-    if (authorizingClaimMatchValue != null)
-      'authorizing_claim_match_value': [
-        for (final e in authorizingClaimMatchValue!) e.encode(),
-      ],
+    'authorizing_claim_match_value': [authorizingClaimMatchValue.encode()],
   };
 }
 
@@ -201,18 +195,17 @@ extension type const BedrockagentcoreRegistryInboundTokenClaimValueType._(
 final class BedrockagentcoreRegistryAuthorizingClaimMatchValue {
   const BedrockagentcoreRegistryAuthorizingClaimMatchValue({
     required this.claimMatchOperator,
-    this.claimMatchValue,
+    required this.claimMatchValue,
   });
 
   final BedrockagentcoreRegistryClaimMatchOperator claimMatchOperator;
 
-  final List<BedrockagentcoreRegistryClaimMatchValue>? claimMatchValue;
+  final BedrockagentcoreRegistryClaimMatchValue claimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_match_operator': claimMatchOperator.toTfJson(),
-    if (claimMatchValue != null)
-      'claim_match_value': [for (final e in claimMatchValue!) e.encode()],
+    'claim_match_value': [claimMatchValue.encode()],
   };
 }
 
@@ -274,12 +267,12 @@ sealed class BedrockagentcoreRegistryPrivateEndpoint {
 
   /// Sets `managed_vpc_resource`.
   const factory BedrockagentcoreRegistryPrivateEndpoint.managedVpcResource(
-    List<BedrockagentcoreRegistryManagedVpcResource> managedVpcResource,
+    BedrockagentcoreRegistryManagedVpcResource managedVpcResource,
   ) = BedrockagentcoreRegistryPrivateEndpointManagedVpcResource;
 
   /// Sets `self_managed_lattice_resource`.
   const factory BedrockagentcoreRegistryPrivateEndpoint.selfManagedLatticeResource(
-    List<BedrockagentcoreRegistrySelfManagedLatticeResource>
+    BedrockagentcoreRegistrySelfManagedLatticeResource
     selfManagedLatticeResource,
   ) = BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource;
 
@@ -298,7 +291,7 @@ final class BedrockagentcoreRegistryPrivateEndpointManagedVpcResource
     this.managedVpcResource,
   );
 
-  final List<BedrockagentcoreRegistryManagedVpcResource> managedVpcResource;
+  final BedrockagentcoreRegistryManagedVpcResource managedVpcResource;
 
   @internal
   @override
@@ -307,7 +300,7 @@ final class BedrockagentcoreRegistryPrivateEndpointManagedVpcResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_vpc_resource': [for (final e in managedVpcResource) e.encode()],
+    'managed_vpc_resource': [managedVpcResource.encode()],
   };
 }
 
@@ -318,7 +311,7 @@ final class BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource
     this.selfManagedLatticeResource,
   );
 
-  final List<BedrockagentcoreRegistrySelfManagedLatticeResource>
+  final BedrockagentcoreRegistrySelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
@@ -328,9 +321,7 @@ final class BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'self_managed_lattice_resource': [
-      for (final e in selfManagedLatticeResource) e.encode(),
-    ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -352,9 +343,9 @@ final class BedrockagentcoreRegistryManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -420,18 +411,17 @@ final class BedrockagentcoreRegistrySelfManagedLatticeResource {
 final class BedrockagentcoreRegistryPrivateEndpointOverrides {
   const BedrockagentcoreRegistryPrivateEndpointOverrides({
     required this.domain,
-    this.privateEndpoint,
+    required this.privateEndpoint,
   });
 
   final TfArg<String> domain;
 
-  final List<BedrockagentcoreRegistryPrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreRegistryPrivateEndpoint privateEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+    'private_endpoint': [privateEndpoint.encode()],
   };
 }
 
@@ -444,8 +434,7 @@ final class AwsBedrockagentcoreRegistry extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<BedrockagentcoreRegistryAuthorizerConfiguration>?
-    authorizerConfiguration,
+    BedrockagentcoreRegistryAuthorizerConfiguration? authorizerConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -460,7 +449,7 @@ final class AwsBedrockagentcoreRegistry extends Resource {
            'region': ?region,
            if (authorizerConfiguration != null)
              'authorizer_configuration': TfArg.literal([
-               for (final e in authorizerConfiguration) e.encode(),
+               authorizerConfiguration.encode(),
              ]),
          },
        );

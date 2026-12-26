@@ -149,8 +149,8 @@ final class AwsLambdawebFunctionEndpoint extends Resource {
     TfArg<String>? region,
     TfArg<List<String>>? regions,
     List<LambdawebFunctionEndpointRevisionWeight>? revisionWeight,
-    List<LambdawebFunctionEndpointScalingConfig>? scalingConfig,
-    List<LambdawebFunctionEndpointThrottleConfig>? throttleConfig,
+    LambdawebFunctionEndpointScalingConfig? scalingConfig,
+    LambdawebFunctionEndpointThrottleConfig? throttleConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -171,13 +171,9 @@ final class AwsLambdawebFunctionEndpoint extends Resource {
                for (final e in revisionWeight) e.encode(),
              ]),
            if (scalingConfig != null)
-             'scaling_config': TfArg.literal([
-               for (final e in scalingConfig) e.encode(),
-             ]),
+             'scaling_config': TfArg.literal([scalingConfig.encode()]),
            if (throttleConfig != null)
-             'throttle_config': TfArg.literal([
-               for (final e in throttleConfig) e.encode(),
-             ]),
+             'throttle_config': TfArg.literal([throttleConfig.encode()]),
          },
        );
 

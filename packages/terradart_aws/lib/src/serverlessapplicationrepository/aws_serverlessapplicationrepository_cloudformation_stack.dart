@@ -20,6 +20,9 @@ extension type const ServerlessapplicationrepositoryCloudformationStackCapabilit
   const ServerlessapplicationrepositoryCloudformationStackCapabilities.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ServerlessapplicationrepositoryCloudformationStackCapabilities.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const capabilityIam =
       ServerlessapplicationrepositoryCloudformationStackCapabilities._(
@@ -55,7 +58,7 @@ final class AwsServerlessapplicationrepositoryCloudformationStack
   AwsServerlessapplicationrepositoryCloudformationStack(
     super.localName, {
     required TfArg<String> applicationId,
-    EnumList<ServerlessapplicationrepositoryCloudformationStackCapabilities>?
+    List<ServerlessapplicationrepositoryCloudformationStackCapabilities>?
     capabilities,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
@@ -70,7 +73,7 @@ final class AwsServerlessapplicationrepositoryCloudformationStack
          terraformType: tfType,
          argMap: {
            'application_id': applicationId,
-           'capabilities': ?capabilities,
+           'capabilities': ?capabilities?.encode(),
            'name': name,
            'parameters': ?parameters,
            'region': ?region,

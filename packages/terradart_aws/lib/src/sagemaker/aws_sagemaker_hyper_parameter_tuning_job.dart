@@ -51,7 +51,7 @@ final class SagemakerHyperParameterTuningJobConfig {
     this.trainingJobEarlyStoppingType,
     this.objective,
     this.parameterRanges,
-    this.resourceLimits,
+    required this.resourceLimits,
     this.strategyConfig,
     this.tuningJobCompletionCriteria,
   });
@@ -63,15 +63,15 @@ final class SagemakerHyperParameterTuningJobConfig {
   final SagemakerHyperParameterTuningJobTrainingJobEarlyStoppingType?
   trainingJobEarlyStoppingType;
 
-  final List<SagemakerHyperParameterTuningJobObjective>? objective;
+  final SagemakerHyperParameterTuningJobObjective? objective;
 
-  final List<SagemakerHyperParameterTuningJobParameterRanges>? parameterRanges;
+  final SagemakerHyperParameterTuningJobParameterRanges? parameterRanges;
 
-  final List<SagemakerHyperParameterTuningJobResourceLimits>? resourceLimits;
+  final SagemakerHyperParameterTuningJobResourceLimits resourceLimits;
 
-  final List<SagemakerHyperParameterTuningJobStrategyConfig>? strategyConfig;
+  final SagemakerHyperParameterTuningJobStrategyConfig? strategyConfig;
 
-  final List<SagemakerHyperParameterTuningJobCompletionCriteria>?
+  final SagemakerHyperParameterTuningJobCompletionCriteria?
   tuningJobCompletionCriteria;
 
   @internal
@@ -80,18 +80,13 @@ final class SagemakerHyperParameterTuningJobConfig {
     'strategy': strategy.toTfJson(),
     'training_job_early_stopping_type': ?trainingJobEarlyStoppingType
         ?.toTfJson(),
-    if (objective != null)
-      'objective': [for (final e in objective!) e.encode()],
+    if (objective != null) 'objective': [objective!.encode()],
     if (parameterRanges != null)
-      'parameter_ranges': [for (final e in parameterRanges!) e.encode()],
-    if (resourceLimits != null)
-      'resource_limits': [for (final e in resourceLimits!) e.encode()],
-    if (strategyConfig != null)
-      'strategy_config': [for (final e in strategyConfig!) e.encode()],
+      'parameter_ranges': [parameterRanges!.encode()],
+    'resource_limits': [resourceLimits.encode()],
+    if (strategyConfig != null) 'strategy_config': [strategyConfig!.encode()],
     if (tuningJobCompletionCriteria != null)
-      'tuning_job_completion_criteria': [
-        for (final e in tuningJobCompletionCriteria!) e.encode(),
-      ],
+      'tuning_job_completion_criteria': [tuningJobCompletionCriteria!.encode()],
   };
 }
 
@@ -406,15 +401,13 @@ final class SagemakerHyperParameterTuningJobStrategyConfig {
     this.hyperbandStrategyConfig,
   });
 
-  final List<SagemakerHyperParameterTuningJobHyperbandStrategyConfig>?
+  final SagemakerHyperParameterTuningJobHyperbandStrategyConfig?
   hyperbandStrategyConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (hyperbandStrategyConfig != null)
-      'hyperband_strategy_config': [
-        for (final e in hyperbandStrategyConfig!) e.encode(),
-      ],
+      'hyperband_strategy_config': [hyperbandStrategyConfig!.encode()],
   };
 }
 
@@ -450,23 +443,19 @@ final class SagemakerHyperParameterTuningJobCompletionCriteria {
 
   final TfArg<num>? targetObjectiveMetricValue;
 
-  final List<SagemakerHyperParameterTuningJobBestObjectiveNotImproving>?
+  final SagemakerHyperParameterTuningJobBestObjectiveNotImproving?
   bestObjectiveNotImproving;
 
-  final List<SagemakerHyperParameterTuningJobConvergenceDetected>?
+  final SagemakerHyperParameterTuningJobConvergenceDetected?
   convergenceDetected;
 
   @internal
   Map<String, Object?> encode() => {
     'target_objective_metric_value': ?targetObjectiveMetricValue?.toTfJson(),
     if (bestObjectiveNotImproving != null)
-      'best_objective_not_improving': [
-        for (final e in bestObjectiveNotImproving!) e.encode(),
-      ],
+      'best_objective_not_improving': [bestObjectiveNotImproving!.encode()],
     if (convergenceDetected != null)
-      'convergence_detected': [
-        for (final e in convergenceDetected!) e.encode(),
-      ],
+      'convergence_detected': [convergenceDetected!.encode()],
   };
 }
 
@@ -544,13 +533,13 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinition {
     this.retryStrategy,
     required this.roleArn,
     this.staticHyperParameters,
-    this.algorithmSpecification,
+    required this.algorithmSpecification,
     this.checkpointConfig,
     this.hyperParameterRanges,
     this.resources,
     this.inputDataConfig,
-    this.outputDataConfig,
-    this.stoppingCondition,
+    required this.outputDataConfig,
+    required this.stoppingCondition,
     this.tuningObjective,
     this.vpcConfig,
   });
@@ -571,13 +560,12 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinition {
 
   final TfArg<Map<String, String>>? staticHyperParameters;
 
-  final List<SagemakerHyperParameterTuningJobAlgorithmSpecification>?
+  final SagemakerHyperParameterTuningJobAlgorithmSpecification
   algorithmSpecification;
 
-  final List<SagemakerHyperParameterTuningJobCheckpointConfig>?
-  checkpointConfig;
+  final SagemakerHyperParameterTuningJobCheckpointConfig? checkpointConfig;
 
-  final List<SagemakerHyperParameterTuningJobHyperParameterRanges>?
+  final SagemakerHyperParameterTuningJobHyperParameterRanges?
   hyperParameterRanges;
 
   final SagemakerHyperParameterTuningJobTrainingJobDefinitionResources?
@@ -585,15 +573,13 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinition {
 
   final List<SagemakerHyperParameterTuningJobInputDataConfig>? inputDataConfig;
 
-  final List<SagemakerHyperParameterTuningJobOutputDataConfig>?
-  outputDataConfig;
+  final SagemakerHyperParameterTuningJobOutputDataConfig outputDataConfig;
 
-  final List<SagemakerHyperParameterTuningJobStoppingCondition>?
-  stoppingCondition;
+  final SagemakerHyperParameterTuningJobStoppingCondition stoppingCondition;
 
-  final List<SagemakerHyperParameterTuningJobTuningObjective>? tuningObjective;
+  final SagemakerHyperParameterTuningJobTuningObjective? tuningObjective;
 
-  final List<SagemakerHyperParameterTuningJobVpcConfig>? vpcConfig;
+  final SagemakerHyperParameterTuningJobVpcConfig? vpcConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -606,27 +592,19 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinition {
     'retry_strategy': ?retryStrategy?.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
     'static_hyper_parameters': ?staticHyperParameters?.toTfJson(),
-    if (algorithmSpecification != null)
-      'algorithm_specification': [
-        for (final e in algorithmSpecification!) e.encode(),
-      ],
+    'algorithm_specification': [algorithmSpecification.encode()],
     if (checkpointConfig != null)
-      'checkpoint_config': [for (final e in checkpointConfig!) e.encode()],
+      'checkpoint_config': [checkpointConfig!.encode()],
     if (hyperParameterRanges != null)
-      'hyper_parameter_ranges': [
-        for (final e in hyperParameterRanges!) e.encode(),
-      ],
+      'hyper_parameter_ranges': [hyperParameterRanges!.encode()],
     ...?resources?.encode(),
     if (inputDataConfig != null)
       'input_data_config': [for (final e in inputDataConfig!) e.encode()],
-    if (outputDataConfig != null)
-      'output_data_config': [for (final e in outputDataConfig!) e.encode()],
-    if (stoppingCondition != null)
-      'stopping_condition': [for (final e in stoppingCondition!) e.encode()],
+    'output_data_config': [outputDataConfig.encode()],
+    'stopping_condition': [stoppingCondition.encode()],
     if (tuningObjective != null)
-      'tuning_objective': [for (final e in tuningObjective!) e.encode()],
-    if (vpcConfig != null)
-      'vpc_config': [for (final e in vpcConfig!) e.encode()],
+      'tuning_objective': [tuningObjective!.encode()],
+    if (vpcConfig != null) 'vpc_config': [vpcConfig!.encode()],
   };
 }
 
@@ -640,13 +618,13 @@ sealed class SagemakerHyperParameterTuningJobTrainingJobDefinitionResources {
 
   /// Sets `hyper_parameter_tuning_resource_config`.
   const factory SagemakerHyperParameterTuningJobTrainingJobDefinitionResources.hyperParameterTuningResourceConfig(
-    List<SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig>
+    SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig
     hyperParameterTuningResourceConfig,
   ) = SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesHyperParameterTuningResourceConfig;
 
   /// Sets `resource_config`.
   const factory SagemakerHyperParameterTuningJobTrainingJobDefinitionResources.resourceConfig(
-    List<SagemakerHyperParameterTuningJobResourceConfig> resourceConfig,
+    SagemakerHyperParameterTuningJobResourceConfig resourceConfig,
   ) = SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesResourceConfig;
 
   /// The Terraform argument this choice sets.
@@ -664,7 +642,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesHyperP
     this.hyperParameterTuningResourceConfig,
   );
 
-  final List<SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig>
+  final SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig
   hyperParameterTuningResourceConfig;
 
   @internal
@@ -675,7 +653,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesHyperP
   @override
   Map<String, Object?> encode() => {
     'hyper_parameter_tuning_resource_config': [
-      for (final e in hyperParameterTuningResourceConfig) e.encode(),
+      hyperParameterTuningResourceConfig.encode(),
     ],
   };
 }
@@ -687,7 +665,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesResour
     this.resourceConfig,
   );
 
-  final List<SagemakerHyperParameterTuningJobResourceConfig> resourceConfig;
+  final SagemakerHyperParameterTuningJobResourceConfig resourceConfig;
 
   @internal
   @override
@@ -696,7 +674,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionResourcesResour
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource_config': [for (final e in resourceConfig) e.encode()],
+    'resource_config': [resourceConfig.encode()],
   };
 }
 
@@ -1939,7 +1917,7 @@ final class SagemakerHyperParameterTuningJobInputDataConfig {
     this.contentType,
     this.inputMode,
     this.recordWrapperType,
-    this.dataSource,
+    required this.dataSource,
     this.shuffleConfig,
   });
 
@@ -1954,9 +1932,9 @@ final class SagemakerHyperParameterTuningJobInputDataConfig {
 
   final SagemakerHyperParameterTuningJobRecordWrapperType? recordWrapperType;
 
-  final List<SagemakerHyperParameterTuningJobDataSource>? dataSource;
+  final SagemakerHyperParameterTuningJobDataSource dataSource;
 
-  final List<SagemakerHyperParameterTuningJobShuffleConfig>? shuffleConfig;
+  final SagemakerHyperParameterTuningJobShuffleConfig? shuffleConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1965,10 +1943,8 @@ final class SagemakerHyperParameterTuningJobInputDataConfig {
     'content_type': ?contentType?.toTfJson(),
     'input_mode': ?inputMode?.toTfJson(),
     'record_wrapper_type': ?recordWrapperType?.toTfJson(),
-    if (dataSource != null)
-      'data_source': [for (final e in dataSource!) e.encode()],
-    if (shuffleConfig != null)
-      'shuffle_config': [for (final e in shuffleConfig!) e.encode()],
+    'data_source': [dataSource.encode()],
+    if (shuffleConfig != null) 'shuffle_config': [shuffleConfig!.encode()],
   };
 }
 
@@ -2064,19 +2040,16 @@ final class SagemakerHyperParameterTuningJobDataSource {
     this.s3DataSource,
   });
 
-  final List<SagemakerHyperParameterTuningJobFileSystemDataSource>?
+  final SagemakerHyperParameterTuningJobFileSystemDataSource?
   fileSystemDataSource;
 
-  final List<SagemakerHyperParameterTuningJobS3DataSource>? s3DataSource;
+  final SagemakerHyperParameterTuningJobS3DataSource? s3DataSource;
 
   @internal
   Map<String, Object?> encode() => {
     if (fileSystemDataSource != null)
-      'file_system_data_source': [
-        for (final e in fileSystemDataSource!) e.encode(),
-      ],
-    if (s3DataSource != null)
-      's3_data_source': [for (final e in s3DataSource!) e.encode()],
+      'file_system_data_source': [fileSystemDataSource!.encode()],
+    if (s3DataSource != null) 's3_data_source': [s3DataSource!.encode()],
   };
 }
 
@@ -2186,10 +2159,9 @@ final class SagemakerHyperParameterTuningJobS3DataSource {
 
   final TfArg<String> s3Uri;
 
-  final List<SagemakerHyperParameterTuningJobHubAccessConfig>? hubAccessConfig;
+  final SagemakerHyperParameterTuningJobHubAccessConfig? hubAccessConfig;
 
-  final List<SagemakerHyperParameterTuningJobModelAccessConfig>?
-  modelAccessConfig;
+  final SagemakerHyperParameterTuningJobModelAccessConfig? modelAccessConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2199,9 +2171,9 @@ final class SagemakerHyperParameterTuningJobS3DataSource {
     's3_data_type': s3DataType.toTfJson(),
     's3_uri': s3Uri.toTfJson(),
     if (hubAccessConfig != null)
-      'hub_access_config': [for (final e in hubAccessConfig!) e.encode()],
+      'hub_access_config': [hubAccessConfig!.encode()],
     if (modelAccessConfig != null)
-      'model_access_config': [for (final e in modelAccessConfig!) e.encode()],
+      'model_access_config': [modelAccessConfig!.encode()],
   };
 }
 
@@ -2397,7 +2369,7 @@ final class SagemakerHyperParameterTuningJobResourceConfig {
 
   final List<SagemakerHyperParameterTuningJobInstanceGroups>? instanceGroups;
 
-  final List<SagemakerHyperParameterTuningJobInstancePlacementConfig>?
+  final SagemakerHyperParameterTuningJobInstancePlacementConfig?
   instancePlacementConfig;
 
   @internal
@@ -2411,9 +2383,7 @@ final class SagemakerHyperParameterTuningJobResourceConfig {
     if (instanceGroups != null)
       'instance_groups': [for (final e in instanceGroups!) e.encode()],
     if (instancePlacementConfig != null)
-      'instance_placement_config': [
-        for (final e in instancePlacementConfig!) e.encode(),
-      ],
+      'instance_placement_config': [instancePlacementConfig!.encode()],
   };
 }
 
@@ -2544,9 +2514,9 @@ final class SagemakerHyperParameterTuningJobVpcConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2568,13 +2538,13 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitions {
     this.retryStrategy,
     required this.roleArn,
     this.staticHyperParameters,
-    this.algorithmSpecification,
+    required this.algorithmSpecification,
     this.checkpointConfig,
     this.hyperParameterRanges,
     this.resources,
     this.inputDataConfig,
-    this.outputDataConfig,
-    this.stoppingCondition,
+    required this.outputDataConfig,
+    required this.stoppingCondition,
     this.tuningObjective,
     this.vpcConfig,
   });
@@ -2595,13 +2565,12 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitions {
 
   final TfArg<Map<String, String>>? staticHyperParameters;
 
-  final List<SagemakerHyperParameterTuningJobAlgorithmSpecification>?
+  final SagemakerHyperParameterTuningJobAlgorithmSpecification
   algorithmSpecification;
 
-  final List<SagemakerHyperParameterTuningJobCheckpointConfig>?
-  checkpointConfig;
+  final SagemakerHyperParameterTuningJobCheckpointConfig? checkpointConfig;
 
-  final List<SagemakerHyperParameterTuningJobHyperParameterRanges>?
+  final SagemakerHyperParameterTuningJobHyperParameterRanges?
   hyperParameterRanges;
 
   final SagemakerHyperParameterTuningJobTrainingJobDefinitionsResources?
@@ -2609,15 +2578,13 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitions {
 
   final List<SagemakerHyperParameterTuningJobInputDataConfig>? inputDataConfig;
 
-  final List<SagemakerHyperParameterTuningJobOutputDataConfig>?
-  outputDataConfig;
+  final SagemakerHyperParameterTuningJobOutputDataConfig outputDataConfig;
 
-  final List<SagemakerHyperParameterTuningJobStoppingCondition>?
-  stoppingCondition;
+  final SagemakerHyperParameterTuningJobStoppingCondition stoppingCondition;
 
-  final List<SagemakerHyperParameterTuningJobTuningObjective>? tuningObjective;
+  final SagemakerHyperParameterTuningJobTuningObjective? tuningObjective;
 
-  final List<SagemakerHyperParameterTuningJobVpcConfig>? vpcConfig;
+  final SagemakerHyperParameterTuningJobVpcConfig? vpcConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2630,27 +2597,19 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitions {
     'retry_strategy': ?retryStrategy?.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
     'static_hyper_parameters': ?staticHyperParameters?.toTfJson(),
-    if (algorithmSpecification != null)
-      'algorithm_specification': [
-        for (final e in algorithmSpecification!) e.encode(),
-      ],
+    'algorithm_specification': [algorithmSpecification.encode()],
     if (checkpointConfig != null)
-      'checkpoint_config': [for (final e in checkpointConfig!) e.encode()],
+      'checkpoint_config': [checkpointConfig!.encode()],
     if (hyperParameterRanges != null)
-      'hyper_parameter_ranges': [
-        for (final e in hyperParameterRanges!) e.encode(),
-      ],
+      'hyper_parameter_ranges': [hyperParameterRanges!.encode()],
     ...?resources?.encode(),
     if (inputDataConfig != null)
       'input_data_config': [for (final e in inputDataConfig!) e.encode()],
-    if (outputDataConfig != null)
-      'output_data_config': [for (final e in outputDataConfig!) e.encode()],
-    if (stoppingCondition != null)
-      'stopping_condition': [for (final e in stoppingCondition!) e.encode()],
+    'output_data_config': [outputDataConfig.encode()],
+    'stopping_condition': [stoppingCondition.encode()],
     if (tuningObjective != null)
-      'tuning_objective': [for (final e in tuningObjective!) e.encode()],
-    if (vpcConfig != null)
-      'vpc_config': [for (final e in vpcConfig!) e.encode()],
+      'tuning_objective': [tuningObjective!.encode()],
+    if (vpcConfig != null) 'vpc_config': [vpcConfig!.encode()],
   };
 }
 
@@ -2664,13 +2623,13 @@ sealed class SagemakerHyperParameterTuningJobTrainingJobDefinitionsResources {
 
   /// Sets `hyper_parameter_tuning_resource_config`.
   const factory SagemakerHyperParameterTuningJobTrainingJobDefinitionsResources.hyperParameterTuningResourceConfig(
-    List<SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig>
+    SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig
     hyperParameterTuningResourceConfig,
   ) = SagemakerHyperParameterTuningJobTrainingJobDefinitionsResourcesHyperParameterTuningResourceConfig;
 
   /// Sets `resource_config`.
   const factory SagemakerHyperParameterTuningJobTrainingJobDefinitionsResources.resourceConfig(
-    List<SagemakerHyperParameterTuningJobResourceConfig> resourceConfig,
+    SagemakerHyperParameterTuningJobResourceConfig resourceConfig,
   ) = SagemakerHyperParameterTuningJobTrainingJobDefinitionsResourcesResourceConfig;
 
   /// The Terraform argument this choice sets.
@@ -2688,7 +2647,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionsResourcesHyper
     this.hyperParameterTuningResourceConfig,
   );
 
-  final List<SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig>
+  final SagemakerHyperParameterTuningJobHyperParameterTuningResourceConfig
   hyperParameterTuningResourceConfig;
 
   @internal
@@ -2699,7 +2658,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionsResourcesHyper
   @override
   Map<String, Object?> encode() => {
     'hyper_parameter_tuning_resource_config': [
-      for (final e in hyperParameterTuningResourceConfig) e.encode(),
+      hyperParameterTuningResourceConfig.encode(),
     ],
   };
 }
@@ -2711,7 +2670,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionsResourcesResou
     this.resourceConfig,
   );
 
-  final List<SagemakerHyperParameterTuningJobResourceConfig> resourceConfig;
+  final SagemakerHyperParameterTuningJobResourceConfig resourceConfig;
 
   @internal
   @override
@@ -2720,7 +2679,7 @@ final class SagemakerHyperParameterTuningJobTrainingJobDefinitionsResourcesResou
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource_config': [for (final e in resourceConfig) e.encode()],
+    'resource_config': [resourceConfig.encode()],
   };
 }
 
@@ -2796,13 +2755,13 @@ final class AwsSagemakerHyperParameterTuningJob extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<SagemakerHyperParameterTuningJobAutotune>? autotune,
-    List<SagemakerHyperParameterTuningJobConfig>? config,
-    List<SagemakerHyperParameterTuningJobTrainingJobDefinition>?
+    SagemakerHyperParameterTuningJobAutotune? autotune,
+    required SagemakerHyperParameterTuningJobConfig config,
+    SagemakerHyperParameterTuningJobTrainingJobDefinition?
     trainingJobDefinition,
     List<SagemakerHyperParameterTuningJobTrainingJobDefinitions>?
     trainingJobDefinitions,
-    List<SagemakerHyperParameterTuningJobWarmStartConfig>? warmStartConfig,
+    SagemakerHyperParameterTuningJobWarmStartConfig? warmStartConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -2813,22 +2772,18 @@ final class AwsSagemakerHyperParameterTuningJob extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (autotune != null)
-             'autotune': TfArg.literal([for (final e in autotune) e.encode()]),
-           if (config != null)
-             'config': TfArg.literal([for (final e in config) e.encode()]),
+           if (autotune != null) 'autotune': TfArg.literal([autotune.encode()]),
+           'config': TfArg.literal([config.encode()]),
            if (trainingJobDefinition != null)
              'training_job_definition': TfArg.literal([
-               for (final e in trainingJobDefinition) e.encode(),
+               trainingJobDefinition.encode(),
              ]),
            if (trainingJobDefinitions != null)
              'training_job_definitions': TfArg.literal([
                for (final e in trainingJobDefinitions) e.encode(),
              ]),
            if (warmStartConfig != null)
-             'warm_start_config': TfArg.literal([
-               for (final e in warmStartConfig) e.encode(),
-             ]),
+             'warm_start_config': TfArg.literal([warmStartConfig.encode()]),
          },
        );
 

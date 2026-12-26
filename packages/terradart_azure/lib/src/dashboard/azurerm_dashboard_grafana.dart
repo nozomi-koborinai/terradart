@@ -96,15 +96,36 @@ final class DashboardGrafanaAzureMonitorWorkspaceIntegrations {
 final class DashboardGrafanaIdentity {
   const DashboardGrafanaIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final DashboardGrafanaType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DashboardGrafanaType._(TfArg<String> _)
+    implements TfArg<String> {
+  DashboardGrafanaType.variable(String name) : this._(TfArg.variable(name));
+  DashboardGrafanaType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DashboardGrafanaType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DashboardGrafanaType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DashboardGrafanaType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<DashboardGrafanaType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `smtp` block of

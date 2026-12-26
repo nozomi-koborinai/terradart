@@ -17,15 +17,41 @@ const Set<String> _azurermCognitiveAccountProjectSensitive = <String>{};
 final class CognitiveAccountProjectIdentity {
   const CognitiveAccountProjectIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final CognitiveAccountProjectType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CognitiveAccountProjectType._(TfArg<String> _)
+    implements TfArg<String> {
+  CognitiveAccountProjectType.variable(String name)
+    : this._(TfArg.variable(name));
+  CognitiveAccountProjectType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CognitiveAccountProjectType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = CognitiveAccountProjectType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = CognitiveAccountProjectType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = CognitiveAccountProjectType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<CognitiveAccountProjectType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_cognitive_account_project`.

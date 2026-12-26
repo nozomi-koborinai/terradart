@@ -9,3 +9,5 @@ properties:
         enum_values:
           - "opensearchDashboards.dashboardAdmin.users"
           - "opensearchDashboards.dashboardAdmin.groups"
+single_blocks:
+  - "iam_identity_center_options"

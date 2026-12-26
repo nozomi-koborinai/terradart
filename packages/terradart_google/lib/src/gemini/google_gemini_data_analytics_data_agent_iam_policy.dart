@@ -11,17 +11,17 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamPolicySensitive =
 
 /// Factory wrapper for `google_gemini_data_analytics_data_agent_iam_policy`.
 ///
-/// Authoritative IAM policy.
+/// Authoritative IAM policy for a Gemini Data Analytics data agent.
 ///
-/// Replaces the entire IAM policy, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_gemini_data_analytics_data_agent_iam_member` for single grants.
+/// `policy_data` replaces the entire IAM policy, also grants made outside
+/// this stack. Prefer [GoogleGeminiDataAnalyticsDataAgentIamMember] for
+/// single-principal grants.
 final class GoogleGeminiDataAnalyticsDataAgentIamPolicy extends Resource {
   GoogleGeminiDataAnalyticsDataAgentIamPolicy(
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
-    TfArg<String>? location,
     required TfArg<String> policyData,
+    TfArg<String>? location,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -31,8 +31,8 @@ final class GoogleGeminiDataAnalyticsDataAgentIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'data_agent_id': dataAgent.encodeAs('data_agent_id'),
-           'location': ?(location ?? dataAgent.alsoAs('location')),
            'policy_data': policyData,
+           'location': ?(location ?? dataAgent.alsoAs('location')),
            'project': ?(project ?? dataAgent.alsoAs('project')),
          },
        );

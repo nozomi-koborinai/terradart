@@ -15,21 +15,20 @@ final class QuicksightRefreshSchedule {
   const QuicksightRefreshSchedule({
     required this.refreshType,
     this.startAfterDateTime,
-    this.scheduleFrequency,
+    required this.scheduleFrequency,
   });
 
   final QuicksightRefreshScheduleRefreshType refreshType;
 
   final TfArg<String>? startAfterDateTime;
 
-  final List<QuicksightRefreshScheduleFrequency>? scheduleFrequency;
+  final QuicksightRefreshScheduleFrequency scheduleFrequency;
 
   @internal
   Map<String, Object?> encode() => {
     'refresh_type': refreshType.toTfJson(),
     'start_after_date_time': ?startAfterDateTime?.toTfJson(),
-    if (scheduleFrequency != null)
-      'schedule_frequency': [for (final e in scheduleFrequency!) e.encode()],
+    'schedule_frequency': [scheduleFrequency.encode()],
   };
 }
 
@@ -73,15 +72,14 @@ final class QuicksightRefreshScheduleFrequency {
 
   final TfArg<String>? timezone;
 
-  final List<QuicksightRefreshScheduleRefreshOnDay>? refreshOnDay;
+  final QuicksightRefreshScheduleRefreshOnDay? refreshOnDay;
 
   @internal
   Map<String, Object?> encode() => {
     'interval': interval.toTfJson(),
     'time_of_the_day': ?timeOfTheDay?.toTfJson(),
     'timezone': ?timezone?.toTfJson(),
-    if (refreshOnDay != null)
-      'refresh_on_day': [for (final e in refreshOnDay!) e.encode()],
+    if (refreshOnDay != null) 'refresh_on_day': [refreshOnDay!.encode()],
   };
 }
 
@@ -231,7 +229,7 @@ final class AwsQuicksightRefreshSchedule extends Resource {
     required RefTo<AwsQuicksightDataSet> dataSetId,
     TfArg<String>? region,
     required TfArg<String> scheduleId,
-    List<QuicksightRefreshSchedule>? schedule,
+    required QuicksightRefreshSchedule schedule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -243,8 +241,7 @@ final class AwsQuicksightRefreshSchedule extends Resource {
            'data_set_id': dataSetId.encodeAs('data_set_id'),
            'region': ?region,
            'schedule_id': scheduleId,
-           if (schedule != null)
-             'schedule': TfArg.literal([for (final e in schedule) e.encode()]),
+           'schedule': TfArg.literal([schedule.encode()]),
          },
        );
 

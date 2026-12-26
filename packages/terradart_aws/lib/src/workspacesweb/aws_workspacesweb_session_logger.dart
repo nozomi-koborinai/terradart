@@ -17,13 +17,13 @@ sealed class WorkspaceswebSessionLoggerEventFilter {
   const WorkspaceswebSessionLoggerEventFilter();
 
   /// Sets `all`.
-  const factory WorkspaceswebSessionLoggerEventFilter.all(
-    List<WorkspaceswebSessionLoggerAll> all,
-  ) = WorkspaceswebSessionLoggerEventFilterAll;
+  const factory WorkspaceswebSessionLoggerEventFilter.all([
+    WorkspaceswebSessionLoggerAll all,
+  ]) = WorkspaceswebSessionLoggerEventFilterAll;
 
   /// Sets `include`.
   const factory WorkspaceswebSessionLoggerEventFilter.include(
-    EnumList<WorkspaceswebSessionLoggerInclude> include,
+    List<WorkspaceswebSessionLoggerInclude> include,
   ) = WorkspaceswebSessionLoggerEventFilterInclude;
 
   /// The Terraform argument this choice sets.
@@ -37,9 +37,11 @@ sealed class WorkspaceswebSessionLoggerEventFilter {
 /// The [WorkspaceswebSessionLoggerEventFilter.all] choice: sets `all`.
 final class WorkspaceswebSessionLoggerEventFilterAll
     extends WorkspaceswebSessionLoggerEventFilter {
-  const WorkspaceswebSessionLoggerEventFilterAll(this.all);
+  const WorkspaceswebSessionLoggerEventFilterAll([
+    this.all = const WorkspaceswebSessionLoggerAll(),
+  ]);
 
-  final List<WorkspaceswebSessionLoggerAll> all;
+  final WorkspaceswebSessionLoggerAll all;
 
   @internal
   @override
@@ -48,7 +50,7 @@ final class WorkspaceswebSessionLoggerEventFilterAll
   @internal
   @override
   Map<String, Object?> encode() => {
-    'all': [for (final e in all) e.encode()],
+    'all': [all.encode()],
   };
 }
 
@@ -57,7 +59,7 @@ final class WorkspaceswebSessionLoggerEventFilterInclude
     extends WorkspaceswebSessionLoggerEventFilter {
   const WorkspaceswebSessionLoggerEventFilterInclude(this.include);
 
-  final EnumList<WorkspaceswebSessionLoggerInclude> include;
+  final List<WorkspaceswebSessionLoggerInclude> include;
 
   @internal
   @override
@@ -76,6 +78,8 @@ extension type const WorkspaceswebSessionLoggerInclude._(TfArg<String> _)
   WorkspaceswebSessionLoggerInclude.expression(String template)
     : this._(TfArg.expression(template));
   const WorkspaceswebSessionLoggerInclude.arg(TfArg<String> arg) : this._(arg);
+  WorkspaceswebSessionLoggerInclude.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const websiteInteract = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('WebsiteInteract'),
@@ -171,11 +175,11 @@ final class WorkspaceswebSessionLoggerAll {
 final class WorkspaceswebSessionLoggerLogConfiguration {
   const WorkspaceswebSessionLoggerLogConfiguration({this.s3});
 
-  final List<WorkspaceswebSessionLoggerS3>? s3;
+  final WorkspaceswebSessionLoggerS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -268,8 +272,8 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
     TfArg<String>? displayName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<WorkspaceswebSessionLoggerEventFilter>? eventFilter,
-    List<WorkspaceswebSessionLoggerLogConfiguration>? logConfiguration,
+    required WorkspaceswebSessionLoggerEventFilter eventFilter,
+    required WorkspaceswebSessionLoggerLogConfiguration logConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -282,14 +286,8 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
            'display_name': ?displayName,
            'region': ?region,
            'tags': ?tags,
-           if (eventFilter != null)
-             'event_filter': TfArg.literal([
-               for (final e in eventFilter) e.encode(),
-             ]),
-           if (logConfiguration != null)
-             'log_configuration': TfArg.literal([
-               for (final e in logConfiguration) e.encode(),
-             ]),
+           'event_filter': TfArg.literal([eventFilter.encode()]),
+           'log_configuration': TfArg.literal([logConfiguration.encode()]),
          },
        );
 

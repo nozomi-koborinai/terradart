@@ -375,7 +375,7 @@ final class Macie2ClassificationJobBucketDefinitions {
 
   final TfArg<String> accountId;
 
-  final TfArg<List<RefTo<AwsS3Bucket>>> buckets;
+  final List<RefTo<AwsS3Bucket>> buckets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -735,7 +735,7 @@ final class Macie2ClassificationJobScheduleFrequencyWeeklySchedule
 final class AwsMacie2ClassificationJob extends Resource {
   AwsMacie2ClassificationJob(
     super.localName, {
-    TfArg<List<RefTo<AwsMacie2CustomDataIdentifier>>>? customDataIdentifierIds,
+    List<RefTo<AwsMacie2CustomDataIdentifier>>? customDataIdentifierIds,
     TfArg<String>? description,
     TfArg<bool>? initialRun,
     Macie2ClassificationJobStatus? jobStatus,

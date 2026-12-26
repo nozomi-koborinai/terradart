@@ -19,3 +19,16 @@ properties:
 exactly_one_of_groups:
   - ["evaluator_config.code_based", "evaluator_config.llm_as_a_judge"]
   - ["evaluator_config.llm_as_a_judge.rating_scale.categorical", "evaluator_config.llm_as_a_judge.rating_scale.numerical"]
+required_blocks:
+  - "evaluator_config"
+  - "evaluator_config.llm_as_a_judge.model_config"
+  - "evaluator_config.llm_as_a_judge.rating_scale"
+single_blocks:
+  - "evaluator_config"
+  - "evaluator_config.code_based"
+  - "evaluator_config.code_based.lambda_config"
+  - "evaluator_config.llm_as_a_judge"
+  - "evaluator_config.llm_as_a_judge.model_config"
+  - "evaluator_config.llm_as_a_judge.model_config.bedrock_evaluator_model_config"
+  - "evaluator_config.llm_as_a_judge.model_config.bedrock_evaluator_model_config.inference_config"
+  - "evaluator_config.llm_as_a_judge.rating_scale"

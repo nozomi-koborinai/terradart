@@ -31,7 +31,7 @@ final class AwsRamResourceShare extends Resource {
     super.localName, {
     TfArg<bool>? allowExternalPrincipals,
     required TfArg<String> name,
-    TfArg<List<RefTo<AwsRamPermission>>>? permissionArns,
+    List<RefTo<AwsRamPermission>>? permissionArns,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     RamResourceShareConfiguration? resourceShareConfiguration,

@@ -73,6 +73,13 @@ properties:
     enum_values:
       - "Default"
       - "Restore"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: kind
     enum_values:
       - "GlobalDocumentDB"

@@ -36,7 +36,7 @@ final class AwsCloudwatchLogS3TableIntegrationSource extends Resource {
     super.localName, {
     required RefTo<AwsObservabilityadminS3TableIntegration> integrationArn,
     TfArg<String>? region,
-    List<CloudwatchLogS3TableIntegrationSourceDataSource>? dataSource,
+    required CloudwatchLogS3TableIntegrationSourceDataSource dataSource,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -46,10 +46,7 @@ final class AwsCloudwatchLogS3TableIntegrationSource extends Resource {
          argMap: {
            'integration_arn': integrationArn.encodeAs('arn'),
            'region': ?region,
-           if (dataSource != null)
-             'data_source': TfArg.literal([
-               for (final e in dataSource) e.encode(),
-             ]),
+           'data_source': TfArg.literal([dataSource.encode()]),
          },
        );
 

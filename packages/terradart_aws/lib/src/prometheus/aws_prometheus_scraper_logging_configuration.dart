@@ -23,6 +23,9 @@ extension type const PrometheusScraperLoggingConfigurationScraperComponents._(
   const PrometheusScraperLoggingConfigurationScraperComponents.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  PrometheusScraperLoggingConfigurationScraperComponents.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const serviceDiscovery =
       PrometheusScraperLoggingConfigurationScraperComponents._(
@@ -46,16 +49,14 @@ extension type const PrometheusScraperLoggingConfigurationScraperComponents._(
 @immutable
 final class PrometheusScraperLoggingConfigurationLoggingDestination {
   const PrometheusScraperLoggingConfigurationLoggingDestination({
-    this.cloudwatchLogs,
+    required this.cloudwatchLogs,
   });
 
-  final List<PrometheusScraperLoggingConfigurationCloudwatchLogs>?
-  cloudwatchLogs;
+  final PrometheusScraperLoggingConfigurationCloudwatchLogs cloudwatchLogs;
 
   @internal
   Map<String, Object?> encode() => {
-    if (cloudwatchLogs != null)
-      'cloudwatch_logs': [for (final e in cloudwatchLogs!) e.encode()],
+    'cloudwatch_logs': [cloudwatchLogs.encode()],
   };
 }
 
@@ -80,10 +81,10 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
   AwsPrometheusScraperLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
-    EnumList<PrometheusScraperLoggingConfigurationScraperComponents>?
+    List<PrometheusScraperLoggingConfigurationScraperComponents>?
     scraperComponents,
     required RefTo<AwsPrometheusScraper> scraperId,
-    List<PrometheusScraperLoggingConfigurationLoggingDestination>?
+    required PrometheusScraperLoggingConfigurationLoggingDestination
     loggingDestination,
     super.lifecycle,
     super.dependsOn,
@@ -93,12 +94,9 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'scraper_components': ?scraperComponents,
+           'scraper_components': ?scraperComponents?.encode(),
            'scraper_id': scraperId.encodeAs('id'),
-           if (loggingDestination != null)
-             'logging_destination': TfArg.literal([
-               for (final e in loggingDestination) e.encode(),
-             ]),
+           'logging_destination': TfArg.literal([loggingDestination.encode()]),
          },
        );
 

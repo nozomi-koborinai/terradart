@@ -106,11 +106,11 @@ final class AwsDevopsguruServiceIntegration extends Resource {
   AwsDevopsguruServiceIntegration(
     super.localName, {
     TfArg<String>? region,
-    List<DevopsguruServiceIntegrationKmsServerSideEncryption>?
+    required DevopsguruServiceIntegrationKmsServerSideEncryption
     kmsServerSideEncryption,
-    List<DevopsguruServiceIntegrationLogsAnomalyDetection>?
+    required DevopsguruServiceIntegrationLogsAnomalyDetection
     logsAnomalyDetection,
-    List<DevopsguruServiceIntegrationOpsCenter>? opsCenter,
+    required DevopsguruServiceIntegrationOpsCenter opsCenter,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -119,18 +119,13 @@ final class AwsDevopsguruServiceIntegration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (kmsServerSideEncryption != null)
-             'kms_server_side_encryption': TfArg.literal([
-               for (final e in kmsServerSideEncryption) e.encode(),
-             ]),
-           if (logsAnomalyDetection != null)
-             'logs_anomaly_detection': TfArg.literal([
-               for (final e in logsAnomalyDetection) e.encode(),
-             ]),
-           if (opsCenter != null)
-             'ops_center': TfArg.literal([
-               for (final e in opsCenter) e.encode(),
-             ]),
+           'kms_server_side_encryption': TfArg.literal([
+             kmsServerSideEncryption.encode(),
+           ]),
+           'logs_anomaly_detection': TfArg.literal([
+             logsAnomalyDetection.encode(),
+           ]),
+           'ops_center': TfArg.literal([opsCenter.encode()]),
          },
        );
 

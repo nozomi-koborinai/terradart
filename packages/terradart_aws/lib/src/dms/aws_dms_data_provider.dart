@@ -67,55 +67,49 @@ final class DmsDataProviderSettings {
     this.sybaseAseSettings,
   });
 
-  final List<DmsDataProviderDocDbSettings>? docDbSettings;
+  final DmsDataProviderDocDbSettings? docDbSettings;
 
-  final List<DmsDataProviderIbmDb2LuwSettings>? ibmDb2LuwSettings;
+  final DmsDataProviderIbmDb2LuwSettings? ibmDb2LuwSettings;
 
-  final List<DmsDataProviderIbmDb2ZosSettings>? ibmDb2ZosSettings;
+  final DmsDataProviderIbmDb2ZosSettings? ibmDb2ZosSettings;
 
-  final List<DmsDataProviderMariaDbSettings>? mariaDbSettings;
+  final DmsDataProviderMariaDbSettings? mariaDbSettings;
 
-  final List<DmsDataProviderMicrosoftSqlServerSettings>?
-  microsoftSqlServerSettings;
+  final DmsDataProviderMicrosoftSqlServerSettings? microsoftSqlServerSettings;
 
-  final List<DmsDataProviderMongoDbSettings>? mongoDbSettings;
+  final DmsDataProviderMongoDbSettings? mongoDbSettings;
 
-  final List<DmsDataProviderMysqlSettings>? mysqlSettings;
+  final DmsDataProviderMysqlSettings? mysqlSettings;
 
-  final List<DmsDataProviderOracleSettings>? oracleSettings;
+  final DmsDataProviderOracleSettings? oracleSettings;
 
-  final List<DmsDataProviderPostgresqlSettings>? postgresqlSettings;
+  final DmsDataProviderPostgresqlSettings? postgresqlSettings;
 
-  final List<DmsDataProviderRedshiftSettings>? redshiftSettings;
+  final DmsDataProviderRedshiftSettings? redshiftSettings;
 
-  final List<DmsDataProviderSybaseAseSettings>? sybaseAseSettings;
+  final DmsDataProviderSybaseAseSettings? sybaseAseSettings;
 
   @internal
   Map<String, Object?> encode() => {
-    if (docDbSettings != null)
-      'doc_db_settings': [for (final e in docDbSettings!) e.encode()],
+    if (docDbSettings != null) 'doc_db_settings': [docDbSettings!.encode()],
     if (ibmDb2LuwSettings != null)
-      'ibm_db2_luw_settings': [for (final e in ibmDb2LuwSettings!) e.encode()],
+      'ibm_db2_luw_settings': [ibmDb2LuwSettings!.encode()],
     if (ibmDb2ZosSettings != null)
-      'ibm_db2_zos_settings': [for (final e in ibmDb2ZosSettings!) e.encode()],
+      'ibm_db2_zos_settings': [ibmDb2ZosSettings!.encode()],
     if (mariaDbSettings != null)
-      'maria_db_settings': [for (final e in mariaDbSettings!) e.encode()],
+      'maria_db_settings': [mariaDbSettings!.encode()],
     if (microsoftSqlServerSettings != null)
-      'microsoft_sql_server_settings': [
-        for (final e in microsoftSqlServerSettings!) e.encode(),
-      ],
+      'microsoft_sql_server_settings': [microsoftSqlServerSettings!.encode()],
     if (mongoDbSettings != null)
-      'mongo_db_settings': [for (final e in mongoDbSettings!) e.encode()],
-    if (mysqlSettings != null)
-      'mysql_settings': [for (final e in mysqlSettings!) e.encode()],
-    if (oracleSettings != null)
-      'oracle_settings': [for (final e in oracleSettings!) e.encode()],
+      'mongo_db_settings': [mongoDbSettings!.encode()],
+    if (mysqlSettings != null) 'mysql_settings': [mysqlSettings!.encode()],
+    if (oracleSettings != null) 'oracle_settings': [oracleSettings!.encode()],
     if (postgresqlSettings != null)
-      'postgresql_settings': [for (final e in postgresqlSettings!) e.encode()],
+      'postgresql_settings': [postgresqlSettings!.encode()],
     if (redshiftSettings != null)
-      'redshift_settings': [for (final e in redshiftSettings!) e.encode()],
+      'redshift_settings': [redshiftSettings!.encode()],
     if (sybaseAseSettings != null)
-      'sybase_ase_settings': [for (final e in sybaseAseSettings!) e.encode()],
+      'sybase_ase_settings': [sybaseAseSettings!.encode()],
   };
 }
 
@@ -617,7 +611,7 @@ final class AwsDmsDataProvider extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtual,
-    List<DmsDataProviderSettings>? settings,
+    required DmsDataProviderSettings settings,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -631,8 +625,7 @@ final class AwsDmsDataProvider extends Resource {
            'region': ?region,
            'tags': ?tags,
            'virtual': ?virtual,
-           if (settings != null)
-             'settings': TfArg.literal([for (final e in settings) e.encode()]),
+           'settings': TfArg.literal([settings.encode()]),
          },
        );
 

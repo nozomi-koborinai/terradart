@@ -197,7 +197,7 @@ final class CodebuildProjectRestrictions {
     this.maximumBuildsAllowed,
   });
 
-  final EnumList<CodebuildProjectComputeTypesAllowed>? computeTypesAllowed;
+  final List<CodebuildProjectComputeTypesAllowed>? computeTypesAllowed;
 
   final TfArg<num>? maximumBuildsAllowed;
 
@@ -217,6 +217,8 @@ extension type const CodebuildProjectComputeTypesAllowed._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CodebuildProjectComputeTypesAllowed.arg(TfArg<String> arg)
     : this._(arg);
+  CodebuildProjectComputeTypesAllowed.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const buildGeneral1Small = CodebuildProjectComputeTypesAllowed._(
     TfArgLiteral('BUILD_GENERAL1_SMALL'),
@@ -286,7 +288,7 @@ final class CodebuildProjectCache {
 
   final TfArg<String>? location;
 
-  final EnumList<CodebuildProjectModes>? modes;
+  final List<CodebuildProjectModes>? modes;
 
   final CodebuildProjectCacheType? type;
 
@@ -306,6 +308,8 @@ extension type const CodebuildProjectModes._(TfArg<String> _)
   CodebuildProjectModes.expression(String template)
     : this._(TfArg.expression(template));
   const CodebuildProjectModes.arg(TfArg<String> arg) : this._(arg);
+  CodebuildProjectModes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const localDockerLayerCache = CodebuildProjectModes._(
     TfArgLiteral('LOCAL_DOCKER_LAYER_CACHE'),
@@ -583,7 +587,7 @@ final class CodebuildProjectDockerServer {
 
   final CodebuildProjectComputeType computeType;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1140,9 +1144,9 @@ final class CodebuildProjectVpcConfig {
     required this.vpcId,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   final RefTo<AwsVpc> vpcId;
 

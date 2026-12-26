@@ -11,3 +11,9 @@ properties:
             enum_values:
               - "POST"
               - "PUT"
+required_blocks:
+  - "configuration"
+single_blocks:
+  - "configuration"
+  - "configuration.https_notification_configuration"
+  - "configuration.sqs_notification_configuration"

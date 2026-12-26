@@ -16,13 +16,13 @@ const Set<String> _awsAppfabricIngestionDestinationSensitive = <String>{};
 /// `aws_appfabric_ingestion_destination` (derived from provider schema).
 @immutable
 final class AppfabricIngestionDestinationConfiguration {
-  const AppfabricIngestionDestinationConfiguration({this.auditLog});
+  const AppfabricIngestionDestinationConfiguration({required this.auditLog});
 
-  final List<AppfabricIngestionDestinationConfigurationAuditLog>? auditLog;
+  final AppfabricIngestionDestinationConfigurationAuditLog auditLog;
 
   @internal
   Map<String, Object?> encode() => {
-    if (auditLog != null) 'audit_log': [for (final e in auditLog!) e.encode()],
+    'audit_log': [auditLog.encode()],
   };
 }
 
@@ -30,14 +30,15 @@ final class AppfabricIngestionDestinationConfiguration {
 /// `aws_appfabric_ingestion_destination` (derived from provider schema).
 @immutable
 final class AppfabricIngestionDestinationConfigurationAuditLog {
-  const AppfabricIngestionDestinationConfigurationAuditLog({this.destination});
+  const AppfabricIngestionDestinationConfigurationAuditLog({
+    required this.destination,
+  });
 
-  final List<AppfabricIngestionDestination>? destination;
+  final AppfabricIngestionDestination destination;
 
   @internal
   Map<String, Object?> encode() => {
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
+    'destination': [destination.encode()],
   };
 }
 
@@ -47,15 +48,14 @@ final class AppfabricIngestionDestinationConfigurationAuditLog {
 final class AppfabricIngestionDestination {
   const AppfabricIngestionDestination({this.firehoseStream, this.s3Bucket});
 
-  final List<AppfabricIngestionDestinationFirehoseStream>? firehoseStream;
+  final AppfabricIngestionDestinationFirehoseStream? firehoseStream;
 
-  final List<AppfabricIngestionDestinationS3Bucket>? s3Bucket;
+  final AppfabricIngestionDestinationS3Bucket? s3Bucket;
 
   @internal
   Map<String, Object?> encode() => {
-    if (firehoseStream != null)
-      'firehose_stream': [for (final e in firehoseStream!) e.encode()],
-    if (s3Bucket != null) 's3_bucket': [for (final e in s3Bucket!) e.encode()],
+    if (firehoseStream != null) 'firehose_stream': [firehoseStream!.encode()],
+    if (s3Bucket != null) 's3_bucket': [s3Bucket!.encode()],
   };
 }
 
@@ -97,14 +97,15 @@ final class AppfabricIngestionDestinationS3Bucket {
 /// `aws_appfabric_ingestion_destination` (derived from provider schema).
 @immutable
 final class AppfabricIngestionDestinationProcessingConfiguration {
-  const AppfabricIngestionDestinationProcessingConfiguration({this.auditLog});
+  const AppfabricIngestionDestinationProcessingConfiguration({
+    required this.auditLog,
+  });
 
-  final List<AppfabricIngestionDestinationProcessingConfigurationAuditLog>?
-  auditLog;
+  final AppfabricIngestionDestinationProcessingConfigurationAuditLog auditLog;
 
   @internal
   Map<String, Object?> encode() => {
-    if (auditLog != null) 'audit_log': [for (final e in auditLog!) e.encode()],
+    'audit_log': [auditLog.encode()],
   };
 }
 
@@ -177,8 +178,9 @@ final class AwsAppfabricIngestionDestination extends Resource {
     required RefTo<AwsAppfabricIngestion> ingestionArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AppfabricIngestionDestinationConfiguration>? destinationConfiguration,
-    List<AppfabricIngestionDestinationProcessingConfiguration>?
+    required AppfabricIngestionDestinationConfiguration
+    destinationConfiguration,
+    required AppfabricIngestionDestinationProcessingConfiguration
     processingConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -191,14 +193,12 @@ final class AwsAppfabricIngestionDestination extends Resource {
            'ingestion_arn': ingestionArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
-           if (destinationConfiguration != null)
-             'destination_configuration': TfArg.literal([
-               for (final e in destinationConfiguration) e.encode(),
-             ]),
-           if (processingConfiguration != null)
-             'processing_configuration': TfArg.literal([
-               for (final e in processingConfiguration) e.encode(),
-             ]),
+           'destination_configuration': TfArg.literal([
+             destinationConfiguration.encode(),
+           ]),
+           'processing_configuration': TfArg.literal([
+             processingConfiguration.encode(),
+           ]),
          },
        );
 

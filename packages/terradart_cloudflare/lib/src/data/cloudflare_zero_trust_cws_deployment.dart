@@ -9,6 +9,78 @@ import '../zero_trust/cloudflare_zero_trust_cws_deployment.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_deployment`.
 const Set<String> _cloudflareZeroTrustCwsDeploymentSensitive = <String>{};
 
+/// Exactly one of `deployment_id`, `filter` on `data.cloudflare_zero_trust_cws_deployment`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.deploymentId(...)`.
+sealed class DataZeroTrustCwsDeploymentLookup {
+  const DataZeroTrustCwsDeploymentLookup();
+
+  /// Sets `deployment_id`.
+  const factory DataZeroTrustCwsDeploymentLookup.deploymentId(
+    TfArg<String> deploymentId,
+  ) = DataZeroTrustCwsDeploymentLookupDeploymentId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsDeploymentLookup.filter(
+    DataZeroTrustCwsDeploymentFilter filter,
+  ) = DataZeroTrustCwsDeploymentLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsDeploymentLookup.deploymentId] choice: sets `deployment_id`.
+final class DataZeroTrustCwsDeploymentLookupDeploymentId
+    extends DataZeroTrustCwsDeploymentLookup {
+  const DataZeroTrustCwsDeploymentLookupDeploymentId(this.deploymentId);
+
+  final TfArg<String> deploymentId;
+
+  @internal
+  @override
+  String get blockKey => 'deployment_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'deployment_id': deploymentId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'deployment_id': deploymentId};
+}
+
+/// The [DataZeroTrustCwsDeploymentLookup.filter] choice: sets `filter`.
+final class DataZeroTrustCwsDeploymentLookupFilter
+    extends DataZeroTrustCwsDeploymentLookup {
+  const DataZeroTrustCwsDeploymentLookupFilter(this.filter);
+
+  final DataZeroTrustCwsDeploymentFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_cws_deployment` (derived from provider schema).
 @immutable
@@ -80,18 +152,13 @@ final class DataCloudflareZeroTrustCwsDeployment extends Data {
   DataCloudflareZeroTrustCwsDeployment(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? deploymentId,
-    DataZeroTrustCwsDeploymentFilter? filter,
+    required DataZeroTrustCwsDeploymentLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'deployment_id': ?deploymentId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_cws_deployment';

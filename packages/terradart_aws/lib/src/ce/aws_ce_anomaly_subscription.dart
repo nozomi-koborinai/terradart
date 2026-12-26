@@ -214,7 +214,7 @@ final class CeAnomalySubscriptionCostCategory {
 
   final TfArg<String>? key;
 
-  final EnumList<CeAnomalySubscriptionMatchOptions>? matchOptions;
+  final List<CeAnomalySubscriptionMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -234,6 +234,8 @@ extension type const CeAnomalySubscriptionMatchOptions._(TfArg<String> _)
   CeAnomalySubscriptionMatchOptions.expression(String template)
     : this._(TfArg.expression(template));
   const CeAnomalySubscriptionMatchOptions.arg(TfArg<String> arg) : this._(arg);
+  CeAnomalySubscriptionMatchOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const equals = CeAnomalySubscriptionMatchOptions._(
     TfArgLiteral('EQUALS'),
@@ -284,7 +286,7 @@ final class CeAnomalySubscriptionDimension {
 
   final CeAnomalySubscriptionKey? key;
 
-  final EnumList<CeAnomalySubscriptionMatchOptions>? matchOptions;
+  final List<CeAnomalySubscriptionMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -497,7 +499,7 @@ final class CeAnomalySubscriptionThresholdExpressionTags {
 
   final TfArg<String>? key;
 
-  final EnumList<CeAnomalySubscriptionMatchOptions>? matchOptions;
+  final List<CeAnomalySubscriptionMatchOptions>? matchOptions;
 
   final TfArg<List<String>>? values;
 
@@ -515,7 +517,7 @@ final class AwsCeAnomalySubscription extends Resource {
     super.localName, {
     TfArg<String>? accountId,
     required CeAnomalySubscriptionFrequency frequency,
-    required TfArg<List<RefTo<AwsCeAnomalyMonitor>>> monitorArnList,
+    required List<RefTo<AwsCeAnomalyMonitor>> monitorArnList,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     required List<CeAnomalySubscriptionSubscriber> subscriber,

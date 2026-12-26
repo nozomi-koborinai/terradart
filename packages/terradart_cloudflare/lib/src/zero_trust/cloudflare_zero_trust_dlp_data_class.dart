@@ -43,7 +43,7 @@ final class CloudflareZeroTrustDlpDataClass extends Resource {
   CloudflareZeroTrustDlpDataClass(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<List<RefTo<CloudflareZeroTrustDlpDataTag>>> dataTags,
+    required List<RefTo<CloudflareZeroTrustDlpDataTag>> dataTags,
     TfArg<String>? description,
     required TfArg<String> expression,
     required TfArg<String> name,

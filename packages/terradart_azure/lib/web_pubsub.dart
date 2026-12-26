@@ -9,7 +9,12 @@ export 'src/data/azurerm_web_pubsub.dart' show DataAzurermWebPubsub;
 export 'src/data/azurerm_web_pubsub_private_link_resource.dart'
     show DataAzurermWebPubsubPrivateLinkResource;
 export 'src/web_pubsub/azurerm_web_pubsub.dart'
-    show AzurermWebPubsub, WebPubsubIdentity, WebPubsubLiveTrace, WebPubsubSku;
+    show
+        AzurermWebPubsub,
+        WebPubsubIdentity,
+        WebPubsubLiveTrace,
+        WebPubsubSku,
+        WebPubsubType;
 export 'src/web_pubsub/azurerm_web_pubsub_custom_certificate.dart'
     show AzurermWebPubsubCustomCertificate;
 export 'src/web_pubsub/azurerm_web_pubsub_custom_domain.dart'
@@ -42,4 +47,5 @@ export 'src/web_pubsub/azurerm_web_pubsub_socketio.dart'
         WebPubsubSocketioPublicNetworkAccess,
         WebPubsubSocketioServiceMode,
         WebPubsubSocketioSku,
-        WebPubsubSocketioSkuName;
+        WebPubsubSocketioSkuName,
+        WebPubsubSocketioType;

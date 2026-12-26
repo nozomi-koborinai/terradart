@@ -13,8 +13,8 @@ final class AwsApprunnerVpcConnector extends Resource {
   AwsApprunnerVpcConnector(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups,
-    required TfArg<List<RefTo<AwsSubnet>>> subnets,
+    required List<RefTo<AwsSecurityGroup>> securityGroups,
+    required List<RefTo<AwsSubnet>> subnets,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> vpcConnectorName,
     super.lifecycle,

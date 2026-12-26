@@ -565,7 +565,7 @@ final class CloudflareLoadBalancer extends Resource {
   CloudflareLoadBalancer(
     super.localName, {
     TfArg<Map<String, List<String>>>? countryPools,
-    required TfArg<List<RefTo<CloudflareLoadBalancerPool>>> defaultPools,
+    required List<RefTo<CloudflareLoadBalancerPool>> defaultPools,
     TfArg<String>? description,
     TfArg<bool>? enabled,
     required RefTo<CloudflareLoadBalancerPool> fallbackPool,

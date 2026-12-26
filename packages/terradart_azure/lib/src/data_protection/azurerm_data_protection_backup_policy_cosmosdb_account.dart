@@ -47,12 +47,11 @@ final class DataProtectionBackupPolicyCosmosdbAccountMonthlyRetentionRule {
     this.weeksOfMonth,
   });
 
-  final EnumList<DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek>?
-  daysOfWeek;
+  final List<DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek>? daysOfWeek;
 
   final TfArg<String> duration;
 
-  final EnumList<DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth>?
+  final List<DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -76,6 +75,9 @@ extension type const DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek._(
   const DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday = DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek._(
     TfArgLiteral('Friday'),
@@ -117,6 +119,9 @@ extension type const DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth._(
   const DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first = DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth._(
     TfArgLiteral('First'),
@@ -147,8 +152,7 @@ final class DataProtectionBackupPolicyCosmosdbAccountWeeklyRetentionRule {
     required this.duration,
   });
 
-  final EnumList<DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek>?
-  daysOfWeek;
+  final List<DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek>? daysOfWeek;
 
   final TfArg<String> duration;
 
@@ -170,15 +174,14 @@ final class DataProtectionBackupPolicyCosmosdbAccountYearlyRetentionRule {
     this.weeksOfMonth,
   });
 
-  final EnumList<DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek>?
-  daysOfWeek;
+  final List<DataProtectionBackupPolicyCosmosdbAccountDaysOfWeek>? daysOfWeek;
 
   final TfArg<String> duration;
 
-  final EnumList<DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear>?
+  final List<DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear>?
   monthsOfYear;
 
-  final EnumList<DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth>?
+  final List<DataProtectionBackupPolicyCosmosdbAccountWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -203,6 +206,9 @@ extension type const DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear._(
   const DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const april = DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear._(
     TfArgLiteral('April'),

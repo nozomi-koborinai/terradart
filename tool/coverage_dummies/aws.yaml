@@ -165,9 +165,6 @@ AwsCloudwatchLogStorageTierPolicy.storageTier: 'STANDARD'
 AwsCloudwatchMetricStream.outputFormat: 'json'
 AwsCloudwatchomniAccessGrant.domainId: 'd-leftover'
 AwsCloudwatchomniAccessGrant.spaceId: '12345678-1234-1234-1234-123456789012'
-AwsCloudwatchomniAlert.rule:
-  include: true
-  why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert: Block rule must have a configuration value as the provider has marked it as required'
 AwsCloudwatchomniAlert.spaceId:
   value: '12345678-1234-1234-1234-123456789012'
   why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert.space_id rejected leftover: Attribute space_id must be a space ID, got: leftover (sibling AwsCloudwatchomniAccessGrant.spaceId)'
@@ -180,9 +177,6 @@ AwsCloudwatchomniDashboard.spaceId:
 AwsCloudwatchomniOrganizationAccessGrant.domainId:
   value: 'd-leftover'
   why: 'aws_cloudwatchomni_organization_access_grant.cloudwatchomni_organization_access_grant.domain_id rejected leftover: Attribute domain_id must be a CloudWatch Omni domain ID, got: leftover (sibling AwsCloudwatchomniAccessGrant.domainId)'
-AwsCloudwatchomniOrganizationAccessGrant.principal:
-  include: true
-  why: 'aws_cloudwatchomni_organization_access_grant.cloudwatchomni_organization_access_grant: Block principal must have a configuration value as the provider has marked it as required'
 AwsCloudwatchomniView.name:
   value: 'view.leftover'
   why: 'A view name starts with `view.` and then a lowercase letter or digit.'
@@ -220,9 +214,6 @@ AwsConnectInstanceStorageConfig.resourceType: 'CHAT_TRANSCRIPTS'
 AwsConnectPhoneNumber.countryCode: 'AF'
 AwsConnectPhoneNumber.type: 'TOLL_FREE'
 AwsConnectVocabulary.languageCode: 'ar-AE'
-AwsContinuumIntegration.providerConfiguration:
-  include: true
-  why: 'aws_continuum_integration.continuum_integration: Block provider_configuration must have a configuration value as the provider has marked it as required'
 AwsControltowerControl.controlIdentifier: '${arn}'
 AwsControltowerControl.targetIdentifier: '${arn}'
 AwsControltowerLandingZone.manifestJson: '${policy}'
@@ -241,12 +232,6 @@ AwsDatazoneProject.domainIdentifier: 'dzd-xRc'
 AwsDbEventSubscription.snsTopic: '${arn}'
 AwsDbProxy.engineFamily: 'MYSQL'
 AwsDevicefarmUpload.type: 'ANDROID_APP'
-AwsDevopsagentAsset.content:
-  dart: '[.file([DevopsagentAssetFile(path: .literal(''leftover.md''), body: [.text(.literal(leftover))])])]'
-  why: 'aws_devopsagent_asset.devopsagent_asset: Block content[0].file[0].body must have a configuration value as the provider has marked it as required'
-AwsDevopsagentAssetFile.content:
-  include: true
-  why: 'aws_devopsagent_asset_file.devopsagent_asset_file: Block content must have a configuration value as the provider has marked it as required'
 AwsDevopsguruResourceCollection.type: 'AWS_CLOUD_FORMATION'
 AwsDirectoryServiceConditionalForwarder.remoteDomainName: 'example.com'
 AwsDirectoryServiceDirectory.name: 'example.com'
@@ -416,10 +401,6 @@ AwsLambdaFunctionRecursionConfig.recursiveLoop: 'Allow'
 AwsLambdaFunctionScalingConfig.qualifier: '1'
 AwsLambdaInvocation.input: '${policy}'
 AwsLambdacoreNetworkConnector.operatorRole: '${arn}'
-AwsLambdawebFunctionRevision.buildConfig:
-  include: true
-AwsLambdawebFunctionRevision.serviceConfig:
-  include: true
 AwsLexBotAlias.botVersion: '$LATEST'
 AwsLexv2modelsBotVersion.localeSpecification:
   dart: '{''en_US'': {''source_bot_version'': ''DRAFT''}}'
@@ -460,8 +441,6 @@ AwsNetworksecuritymanagerAdminAccount.priority:
   value: 1
   why: 'aws_networksecuritymanager_admin_account.networksecuritymanager_admin_account.priority rejected 200: Attribute priority value must be between 1 and 10, got: 200 (sibling AwsVpclatticeListenerRule.priority)'
 AwsNetworksecuritymanagerRule.configuration: '{"DefaultAction":{"Allow":{}}}'
-AwsNetworksecuritymanagerScope.scopeConfiguration:
-  include: true
 AwsNotificationsEventRule.source: 'awsO1avdq40u4icn'
 AwsNotificationsManagedNotificationAccountContactAssociation.contactIdentifier: 'ACCOUNT_PRIMARY'
 AwsOamLink.resourceTypes: ['AWS::CloudWatch::Metric']
@@ -644,7 +623,7 @@ AwsWafv2RuleGroup.scope: 'REGIONAL'
 AwsWafv2WebAcl.scope: 'REGIONAL'
 AwsWafv2WebAclLoggingConfiguration.logDestinationConfigs: ['${arn}']
 AwsWafv2WebAclRule.statement:
-  dart: '[Wafv2WebAclRuleStatement(asnMatchStatement: [Wafv2WebAclRuleAsnMatchStatement(asnList: .literal([64512]))])]'
+  dart: 'Wafv2WebAclRuleStatement(asnMatchStatement: Wafv2WebAclRuleAsnMatchStatement(asnList: .literal([64512])))'
   why: 'aws_wafv2_web_acl_rule.wafv2_web_acl_rule: Attribute statement[0].and_statement[0].statement list must contain at least 2 elements, got: 1. A single ASN match statement needs no nesting.'
 AwsWorkspacesPool.bundleId: 'wsb-leftover1'
 AwsWorkspacesPool.directoryId: 'wsd-leftover1'
@@ -709,18 +688,6 @@ CloudwatchomniAlertCondition.criticalThreshold:
 CloudwatchomniAlertEvaluation.intervalSeconds:
   value: 60
   why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert.rule[0].telemetry_rule[0].evaluation[0].interval_seconds rejected 200: Attribute rule[0].telemetry_rule[0].evaluation[0].interval_seconds value must be one of: ["30" "60" "120" "300" "600" "900" "1800" "3600"], got: 200'
-CloudwatchomniAlertTelemetryRule.condition:
-  include: true
-  why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert: Block rule[0].telemetry_rule[0].condition must have a configuration value as the provider has marked it as required'
-CloudwatchomniAlertTelemetryRule.evaluation:
-  include: true
-  why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert: Block rule[0].telemetry_rule[0].evaluation must have a configuration value as the provider has marked it as required'
-CloudwatchomniAlertTelemetryRule.noData:
-  include: true
-  why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert: Block rule[0].telemetry_rule[0].no_data must have a configuration value as the provider has marked it as required'
-CloudwatchomniAlertTelemetryRule.query:
-  include: true
-  why: 'aws_cloudwatchomni_alert.cloudwatchomni_alert: Block rule[0].telemetry_rule[0].query must have a configuration value as the provider has marked it as required'
 CloudwatchomniOrganizationAccessGrantPrincipal.principalId:
   include: true
   why: 'aws_cloudwatchomni_organization_access_grant.cloudwatchomni_organization_access_grant: At least one of [principal[0].principal_attribute,principal[0].principal_id] must be configured. No attribute configured.'
@@ -750,9 +717,6 @@ ConnectQuickConnectConfig.quickConnectType: 'USER'
 ConnectRoutingProfileMediaConcurrencies.channel: 'VOICE'
 ConnectRoutingProfileMediaConcurrencies.concurrency: 1
 ConnectUserPhoneConfig.phoneType: 'SOFT_PHONE'
-ContinuumIntegrationGithub.authorization:
-  include: true
-  why: 'aws_continuum_integration.continuum_integration: Block provider_configuration[0].github[0].authorization must have a configuration value as the provider has marked it as required'
 DataAwsApiGatewayExport.exportType: 'oas30'
 DataAwsApiGatewaySdk.sdkType: 'java'
 DataAwsApigatewayv2Export.outputType: 'JSON'
@@ -854,12 +818,6 @@ IotIndexingConfigurationThingGroupIndexingConfiguration.thingGroupIndexingMode: 
 IotIndexingConfigurationThingIndexingConfiguration.thingIndexingMode: 'OFF'
 LambdaCodeSigningConfigAllowedPublishers.signingProfileVersionArns: ['${arn}']
 LambdacoreNetworkConnectorVpcEgressConfiguration.associatedComputeResourceTypes: ['MicroVm']
-LambdawebFunctionRevisionBuildConfig.codeConfig:
-  include: true
-  why: 'aws_lambdaweb_function_revision.lambdaweb_function_revision: Block build_config[0].code_config must have a configuration value as the provider has marked it as required'
-LambdawebFunctionRevisionBuildConfig.runtimeConfig:
-  include: true
-  why: 'aws_lambdaweb_function_revision.lambdaweb_function_revision: Block build_config[0].runtime_config must have a configuration value as the provider has marked it as required'
 LbListenerDefaultAction.type: 'forward'
 LbListenerRuleAction.type: 'forward'
 LexBotIntent.intentVersion: '$LATEST'
@@ -891,9 +849,6 @@ NetworkflowmonitorMonitorLocalResource.type: 'AWS::EC2::VPC'
 NetworkflowmonitorScopeTargetId.accountId: '123456789012'
 NetworkflowmonitorScopeTargetIdentifier.targetType: 'ACCOUNT'
 NetworkmanagerConnectAttachmentOptions.protocol: 'GRE'
-NetworksecuritymanagerScopeConfiguration.resourceScope:
-  include: true
-  why: 'aws_networksecuritymanager_scope.networksecuritymanager_scope: Block scope_configuration[0].resource_scope must have a configuration value as the provider has marked it as required'
 ObservabilityadminCentralizationRuleForOrganizationDestination.account: '123456789012'
 ObservabilityadminCentralizationRuleForOrganizationSource.regions: ['us-east-1']
 ObservabilityadminS3TableIntegrationEncryption.sseAlgorithm: 'aws:kms'

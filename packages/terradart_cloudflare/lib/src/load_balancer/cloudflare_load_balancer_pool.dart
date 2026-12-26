@@ -22,6 +22,8 @@ extension type const LoadBalancerPoolCheckRegions._(TfArg<String> _)
   LoadBalancerPoolCheckRegions.expression(String template)
     : this._(TfArg.expression(template));
   const LoadBalancerPoolCheckRegions.arg(TfArg<String> arg) : this._(arg);
+  LoadBalancerPoolCheckRegions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const wnam = LoadBalancerPoolCheckRegions._(TfArgLiteral('WNAM'));
   static const enam = LoadBalancerPoolCheckRegions._(TfArgLiteral('ENAM'));
@@ -68,6 +70,8 @@ extension type const LoadBalancerPoolHealthSources._(TfArg<String> _)
   LoadBalancerPoolHealthSources.expression(String template)
     : this._(TfArg.expression(template));
   const LoadBalancerPoolHealthSources.arg(TfArg<String> arg) : this._(arg);
+  LoadBalancerPoolHealthSources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const local = LoadBalancerPoolHealthSources._(TfArgLiteral('local'));
   static const regional = LoadBalancerPoolHealthSources._(
@@ -294,10 +298,10 @@ final class CloudflareLoadBalancerPool extends Resource {
   CloudflareLoadBalancerPool(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    EnumList<LoadBalancerPoolCheckRegions>? checkRegions,
+    List<LoadBalancerPoolCheckRegions>? checkRegions,
     TfArg<String>? description,
     TfArg<bool>? enabled,
-    EnumList<LoadBalancerPoolHealthSources>? healthSources,
+    List<LoadBalancerPoolHealthSources>? healthSources,
     TfArg<num>? latitude,
     TfArg<num>? longitude,
     TfArg<num>? minimumOrigins,
@@ -317,10 +321,10 @@ final class CloudflareLoadBalancerPool extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'check_regions': ?checkRegions,
+           'check_regions': ?checkRegions?.encode(),
            'description': ?description,
            'enabled': ?enabled,
-           'health_sources': ?healthSources,
+           'health_sources': ?healthSources?.encode(),
            'latitude': ?latitude,
            'longitude': ?longitude,
            'minimum_origins': ?minimumOrigins,

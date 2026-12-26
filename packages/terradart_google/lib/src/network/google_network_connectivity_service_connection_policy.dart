@@ -28,7 +28,7 @@ final class NetworkConnectivityServiceConnectionPolicyPscConfig {
   final NetworkConnectivityServiceConnectionPolicyProducerInstanceLocation?
   producerInstanceLocation;
 
-  final TfArg<List<RefTo<GoogleComputeSubnetwork>>> subnetworks;
+  final List<RefTo<GoogleComputeSubnetwork>> subnetworks;
 
   @internal
   Map<String, Object?> encode() => {

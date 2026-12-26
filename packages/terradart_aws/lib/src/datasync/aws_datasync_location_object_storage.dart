@@ -39,7 +39,7 @@ final class AwsDatasyncLocationObjectStorage extends Resource {
   AwsDatasyncLocationObjectStorage(
     super.localName, {
     TfArg<String>? accessKey,
-    TfArg<List<RefTo<AwsDatasyncAgent>>>? agentArns,
+    List<RefTo<AwsDatasyncAgent>>? agentArns,
     required TfArg<String> bucketName,
     TfArg<String>? region,
     Sensitive<String>? secretKey,

@@ -191,87 +191,63 @@ final class BedrockagentcoreOauth2CredentialProviderOauth2ProviderConfig {
     this.slackOauth2ProviderConfig,
   });
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderAtlassianOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderAtlassianOauth2ProviderConfig?
   atlassianOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig?
   customOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderGithubOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderGithubOauth2ProviderConfig?
   githubOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderGoogleOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderGoogleOauth2ProviderConfig?
   googleOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderIncludedOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderIncludedOauth2ProviderConfig?
   includedOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderLinkedinOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderLinkedinOauth2ProviderConfig?
   linkedinOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderMicrosoftOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderMicrosoftOauth2ProviderConfig?
   microsoftOauth2ProviderConfig;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderSalesforceOauth2ProviderConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderSalesforceOauth2ProviderConfig?
   salesforceOauth2ProviderConfig;
 
-  final List<BedrockagentcoreOauth2CredentialProviderSlackOauth2ProviderConfig>?
+  final BedrockagentcoreOauth2CredentialProviderSlackOauth2ProviderConfig?
   slackOauth2ProviderConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (atlassianOauth2ProviderConfig != null)
       'atlassian_oauth2_provider_config': [
-        for (final e in atlassianOauth2ProviderConfig!) e.encode(),
+        atlassianOauth2ProviderConfig!.encode(),
       ],
     if (customOauth2ProviderConfig != null)
-      'custom_oauth2_provider_config': [
-        for (final e in customOauth2ProviderConfig!) e.encode(),
-      ],
+      'custom_oauth2_provider_config': [customOauth2ProviderConfig!.encode()],
     if (githubOauth2ProviderConfig != null)
-      'github_oauth2_provider_config': [
-        for (final e in githubOauth2ProviderConfig!) e.encode(),
-      ],
+      'github_oauth2_provider_config': [githubOauth2ProviderConfig!.encode()],
     if (googleOauth2ProviderConfig != null)
-      'google_oauth2_provider_config': [
-        for (final e in googleOauth2ProviderConfig!) e.encode(),
-      ],
+      'google_oauth2_provider_config': [googleOauth2ProviderConfig!.encode()],
     if (includedOauth2ProviderConfig != null)
       'included_oauth2_provider_config': [
-        for (final e in includedOauth2ProviderConfig!) e.encode(),
+        includedOauth2ProviderConfig!.encode(),
       ],
     if (linkedinOauth2ProviderConfig != null)
       'linkedin_oauth2_provider_config': [
-        for (final e in linkedinOauth2ProviderConfig!) e.encode(),
+        linkedinOauth2ProviderConfig!.encode(),
       ],
     if (microsoftOauth2ProviderConfig != null)
       'microsoft_oauth2_provider_config': [
-        for (final e in microsoftOauth2ProviderConfig!) e.encode(),
+        microsoftOauth2ProviderConfig!.encode(),
       ],
     if (salesforceOauth2ProviderConfig != null)
       'salesforce_oauth2_provider_config': [
-        for (final e in salesforceOauth2ProviderConfig!) e.encode(),
+        salesforceOauth2ProviderConfig!.encode(),
       ],
     if (slackOauth2ProviderConfig != null)
-      'slack_oauth2_provider_config': [
-        for (final e in slackOauth2ProviderConfig!) e.encode(),
-      ],
+      'slack_oauth2_provider_config': [slackOauth2ProviderConfig!.encode()],
   };
 }
 
@@ -301,7 +277,7 @@ final class BedrockagentcoreOauth2CredentialProviderAtlassianOauth2ProviderConfi
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -313,7 +289,7 @@ final class BedrockagentcoreOauth2CredentialProviderAtlassianOauth2ProviderConfi
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -351,7 +327,7 @@ final class BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig {
     this.clientSecretSource,
     this.clientSecretWo,
     this.clientSecretConfig,
-    this.oauthDiscovery,
+    required this.oauthDiscovery,
     this.onBehalfOfTokenExchangeConfig,
     this.privateEndpoint,
     this.privateEndpointOverride,
@@ -373,24 +349,21 @@ final class BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig {
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
-  final List<BedrockagentcoreOauth2CredentialProviderOauthDiscovery>?
-  oauthDiscovery;
+  final BedrockagentcoreOauth2CredentialProviderOauthDiscovery oauthDiscovery;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderOnBehalfOfTokenExchangeConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderOnBehalfOfTokenExchangeConfig?
   onBehalfOfTokenExchangeConfig;
 
-  final List<BedrockagentcoreOauth2CredentialProviderPrivateEndpoint>?
+  final BedrockagentcoreOauth2CredentialProviderPrivateEndpoint?
   privateEndpoint;
 
   final List<BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride>?
   privateEndpointOverride;
 
-  final List<BedrockagentcoreOauth2CredentialProviderPrivateKeyJwtConfig>?
+  final BedrockagentcoreOauth2CredentialProviderPrivateKeyJwtConfig?
   privateKeyJwtConfig;
 
   @internal
@@ -403,23 +376,20 @@ final class BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig {
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
-    if (oauthDiscovery != null)
-      'oauth_discovery': [for (final e in oauthDiscovery!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
+    'oauth_discovery': [oauthDiscovery.encode()],
     if (onBehalfOfTokenExchangeConfig != null)
       'on_behalf_of_token_exchange_config': [
-        for (final e in onBehalfOfTokenExchangeConfig!) e.encode(),
+        onBehalfOfTokenExchangeConfig!.encode(),
       ],
     if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+      'private_endpoint': [privateEndpoint!.encode()],
     if (privateEndpointOverride != null)
       'private_endpoint_override': [
         for (final e in privateEndpointOverride!) e.encode(),
       ],
     if (privateKeyJwtConfig != null)
-      'private_key_jwt_config': [
-        for (final e in privateKeyJwtConfig!) e.encode(),
-      ],
+      'private_key_jwt_config': [privateKeyJwtConfig!.encode()],
   };
 }
 
@@ -475,7 +445,7 @@ sealed class BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
 
   /// Sets `authorization_server_metadata`.
   const factory BedrockagentcoreOauth2CredentialProviderOauthDiscovery.authorizationServerMetadata(
-    List<BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata>
+    BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
     authorizationServerMetadata,
   ) = BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata;
 
@@ -499,9 +469,7 @@ final class BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationS
     this.authorizationServerMetadata,
   );
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
-  >
+  final BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
   authorizationServerMetadata;
 
   @internal
@@ -511,9 +479,7 @@ final class BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationS
   @internal
   @override
   Map<String, Object?> encode() => {
-    'authorization_server_metadata': [
-      for (final e in authorizationServerMetadata) e.encode(),
-    ],
+    'authorization_server_metadata': [authorizationServerMetadata.encode()],
   };
 }
 
@@ -578,9 +544,7 @@ final class BedrockagentcoreOauth2CredentialProviderOnBehalfOfTokenExchangeConfi
 
   final BedrockagentcoreOauth2CredentialProviderGrantType grantType;
 
-  final List<
-    BedrockagentcoreOauth2CredentialProviderTokenExchangeGrantTypeConfig
-  >?
+  final BedrockagentcoreOauth2CredentialProviderTokenExchangeGrantTypeConfig?
   tokenExchangeGrantTypeConfig;
 
   @internal
@@ -588,7 +552,7 @@ final class BedrockagentcoreOauth2CredentialProviderOnBehalfOfTokenExchangeConfi
     'grant_type': grantType.toTfJson(),
     if (tokenExchangeGrantTypeConfig != null)
       'token_exchange_grant_type_config': [
-        for (final e in tokenExchangeGrantTypeConfig!) e.encode(),
+        tokenExchangeGrantTypeConfig!.encode(),
       ],
   };
 }
@@ -680,13 +644,13 @@ sealed class BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
 
   /// Sets `managed_vpc_resource`.
   const factory BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.managedVpcResource(
-    List<BedrockagentcoreOauth2CredentialProviderManagedVpcResource>
+    BedrockagentcoreOauth2CredentialProviderManagedVpcResource
     managedVpcResource,
   ) = BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource;
 
   /// Sets `self_managed_lattice_resource`.
   const factory BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.selfManagedLatticeResource(
-    List<BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource>
+    BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource
     selfManagedLatticeResource,
   ) = BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource;
 
@@ -705,7 +669,7 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcRes
     this.managedVpcResource,
   );
 
-  final List<BedrockagentcoreOauth2CredentialProviderManagedVpcResource>
+  final BedrockagentcoreOauth2CredentialProviderManagedVpcResource
   managedVpcResource;
 
   @internal
@@ -715,7 +679,7 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcRes
   @internal
   @override
   Map<String, Object?> encode() => {
-    'managed_vpc_resource': [for (final e in managedVpcResource) e.encode()],
+    'managed_vpc_resource': [managedVpcResource.encode()],
   };
 }
 
@@ -726,7 +690,7 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLa
     this.selfManagedLatticeResource,
   );
 
-  final List<BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource>
+  final BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
@@ -736,9 +700,7 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLa
   @internal
   @override
   Map<String, Object?> encode() => {
-    'self_managed_lattice_resource': [
-      for (final e in selfManagedLatticeResource) e.encode(),
-    ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -761,9 +723,9 @@ final class BedrockagentcoreOauth2CredentialProviderManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -834,19 +796,17 @@ final class BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource {
 final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride {
   const BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride({
     required this.domain,
-    this.privateEndpoint,
+    required this.privateEndpoint,
   });
 
   final TfArg<String> domain;
 
-  final List<BedrockagentcoreOauth2CredentialProviderPrivateEndpoint>?
-  privateEndpoint;
+  final BedrockagentcoreOauth2CredentialProviderPrivateEndpoint privateEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+    'private_endpoint': [privateEndpoint.encode()],
   };
 }
 
@@ -868,7 +828,7 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateKeyJwtConfig {
   final BedrockagentcoreOauth2CredentialProviderSigningAlgorithm?
   signingAlgorithm;
 
-  final List<BedrockagentcoreOauth2CredentialProviderPrivateKeySource>?
+  final BedrockagentcoreOauth2CredentialProviderPrivateKeySource?
   privateKeySource;
 
   @internal
@@ -877,7 +837,7 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateKeyJwtConfig {
     'additional_payload_claims': ?additionalPayloadClaims?.toTfJson(),
     'signing_algorithm': ?signingAlgorithm?.toTfJson(),
     if (privateKeySource != null)
-      'private_key_source': [for (final e in privateKeySource!) e.encode()],
+      'private_key_source': [privateKeySource!.encode()],
   };
 }
 
@@ -920,13 +880,11 @@ final class BedrockagentcoreOauth2CredentialProviderPrivateKeySource {
     this.kmsKeySource,
   });
 
-  final List<BedrockagentcoreOauth2CredentialProviderKmsKeySource>?
-  kmsKeySource;
+  final BedrockagentcoreOauth2CredentialProviderKmsKeySource? kmsKeySource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (kmsKeySource != null)
-      'kms_key_source': [for (final e in kmsKeySource!) e.encode()],
+    if (kmsKeySource != null) 'kms_key_source': [kmsKeySource!.encode()],
   };
 }
 
@@ -972,7 +930,7 @@ final class BedrockagentcoreOauth2CredentialProviderGithubOauth2ProviderConfig {
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -984,7 +942,7 @@ final class BedrockagentcoreOauth2CredentialProviderGithubOauth2ProviderConfig {
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1014,7 +972,7 @@ final class BedrockagentcoreOauth2CredentialProviderGoogleOauth2ProviderConfig {
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -1026,7 +984,7 @@ final class BedrockagentcoreOauth2CredentialProviderGoogleOauth2ProviderConfig {
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1065,7 +1023,7 @@ final class BedrockagentcoreOauth2CredentialProviderIncludedOauth2ProviderConfig
 
   final TfArg<String>? tokenEndpoint;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -1080,7 +1038,7 @@ final class BedrockagentcoreOauth2CredentialProviderIncludedOauth2ProviderConfig
     'issuer': ?issuer?.toTfJson(),
     'token_endpoint': ?tokenEndpoint?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1110,7 +1068,7 @@ final class BedrockagentcoreOauth2CredentialProviderLinkedinOauth2ProviderConfig
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -1122,7 +1080,7 @@ final class BedrockagentcoreOauth2CredentialProviderLinkedinOauth2ProviderConfig
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1158,7 +1116,7 @@ final class BedrockagentcoreOauth2CredentialProviderMicrosoftOauth2ProviderConfi
 
   final TfArg<num>? tenantIdWoVersion;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -1172,7 +1130,7 @@ final class BedrockagentcoreOauth2CredentialProviderMicrosoftOauth2ProviderConfi
     ...?tenantId?.encode(),
     'tenant_id_wo_version': ?tenantIdWoVersion?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1260,7 +1218,7 @@ final class BedrockagentcoreOauth2CredentialProviderSalesforceOauth2ProviderConf
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -1272,7 +1230,7 @@ final class BedrockagentcoreOauth2CredentialProviderSalesforceOauth2ProviderConf
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1302,7 +1260,7 @@ final class BedrockagentcoreOauth2CredentialProviderSlackOauth2ProviderConfig {
 
   final Sensitive<String>? clientSecretWo;
 
-  final List<BedrockagentcoreOauth2CredentialProviderClientSecretConfig>?
+  final BedrockagentcoreOauth2CredentialProviderClientSecretConfig?
   clientSecretConfig;
 
   @internal
@@ -1314,7 +1272,7 @@ final class BedrockagentcoreOauth2CredentialProviderSlackOauth2ProviderConfig {
     'client_secret_source': ?clientSecretSource?.toTfJson(),
     'client_secret_wo': ?clientSecretWo?.toTfJson(),
     if (clientSecretConfig != null)
-      'client_secret_config': [for (final e in clientSecretConfig!) e.encode()],
+      'client_secret_config': [clientSecretConfig!.encode()],
   };
 }
 
@@ -1327,7 +1285,7 @@ final class AwsBedrockagentcoreOauth2CredentialProvider extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentcoreOauth2CredentialProviderOauth2ProviderConfig>?
+    required BedrockagentcoreOauth2CredentialProviderOauth2ProviderConfig
     oauth2ProviderConfig,
     super.lifecycle,
     super.dependsOn,
@@ -1340,10 +1298,9 @@ final class AwsBedrockagentcoreOauth2CredentialProvider extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (oauth2ProviderConfig != null)
-             'oauth2_provider_config': TfArg.literal([
-               for (final e in oauth2ProviderConfig) e.encode(),
-             ]),
+           'oauth2_provider_config': TfArg.literal([
+             oauth2ProviderConfig.encode(),
+           ]),
          },
        );
 

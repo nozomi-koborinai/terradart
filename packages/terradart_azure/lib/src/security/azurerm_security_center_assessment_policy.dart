@@ -14,6 +14,8 @@ extension type const SecurityCenterAssessmentPolicyCategories._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SecurityCenterAssessmentPolicyCategories.arg(TfArg<String> arg)
     : this._(arg);
+  SecurityCenterAssessmentPolicyCategories.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const unknown = SecurityCenterAssessmentPolicyCategories._(
     TfArgLiteral('Unknown'),
@@ -53,6 +55,8 @@ extension type const SecurityCenterAssessmentPolicyThreats._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SecurityCenterAssessmentPolicyThreats.arg(TfArg<String> arg)
     : this._(arg);
+  SecurityCenterAssessmentPolicyThreats.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const accountBreach = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('AccountBreach'),
@@ -97,13 +101,13 @@ extension type const SecurityCenterAssessmentPolicyThreats._(TfArg<String> _)
 final class AzurermSecurityCenterAssessmentPolicy extends Resource {
   AzurermSecurityCenterAssessmentPolicy(
     super.localName, {
-    EnumList<SecurityCenterAssessmentPolicyCategories>? categories,
+    List<SecurityCenterAssessmentPolicyCategories>? categories,
     required TfArg<String> description,
     required TfArg<String> displayName,
     TfArg<String>? implementationEffort,
     TfArg<String>? remediationDescription,
     TfArg<String>? severity,
-    EnumList<SecurityCenterAssessmentPolicyThreats>? threats,
+    List<SecurityCenterAssessmentPolicyThreats>? threats,
     TfArg<String>? userImpact,
     super.lifecycle,
     super.dependsOn,
@@ -112,13 +116,13 @@ final class AzurermSecurityCenterAssessmentPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'categories': ?categories,
+           'categories': ?categories?.encode(),
            'description': description,
            'display_name': displayName,
            'implementation_effort': ?implementationEffort,
            'remediation_description': ?remediationDescription,
            'severity': ?severity,
-           'threats': ?threats,
+           'threats': ?threats?.encode(),
            'user_impact': ?userImpact,
          },
        );

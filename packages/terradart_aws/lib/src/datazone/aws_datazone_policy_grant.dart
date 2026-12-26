@@ -121,75 +121,75 @@ sealed class DatazonePolicyGrantDetail {
 
   /// Sets `add_to_project_member_pool`.
   const factory DatazonePolicyGrantDetail.addToProjectMemberPool(
-    List<DatazonePolicyGrantAddToProjectMemberPool> addToProjectMemberPool,
+    DatazonePolicyGrantAddToProjectMemberPool addToProjectMemberPool,
   ) = DatazonePolicyGrantDetailAddToProjectMemberPool;
 
   /// Sets `create_asset_type`.
   const factory DatazonePolicyGrantDetail.createAssetType(
-    List<DatazonePolicyGrantCreateAssetType> createAssetType,
+    DatazonePolicyGrantCreateAssetType createAssetType,
   ) = DatazonePolicyGrantDetailCreateAssetType;
 
   /// Sets `create_domain_unit`.
   const factory DatazonePolicyGrantDetail.createDomainUnit(
-    List<DatazonePolicyGrantCreateDomainUnit> createDomainUnit,
+    DatazonePolicyGrantCreateDomainUnit createDomainUnit,
   ) = DatazonePolicyGrantDetailCreateDomainUnit;
 
   /// Sets `create_environment`.
-  const factory DatazonePolicyGrantDetail.createEnvironment(
-    List<DatazonePolicyGrantCreateEnvironment> createEnvironment,
-  ) = DatazonePolicyGrantDetailCreateEnvironment;
+  const factory DatazonePolicyGrantDetail.createEnvironment([
+    DatazonePolicyGrantCreateEnvironment createEnvironment,
+  ]) = DatazonePolicyGrantDetailCreateEnvironment;
 
   /// Sets `create_environment_from_blueprint`.
-  const factory DatazonePolicyGrantDetail.createEnvironmentFromBlueprint(
-    List<DatazonePolicyGrantCreateEnvironmentFromBlueprint>
+  const factory DatazonePolicyGrantDetail.createEnvironmentFromBlueprint([
+    DatazonePolicyGrantCreateEnvironmentFromBlueprint
     createEnvironmentFromBlueprint,
-  ) = DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint;
+  ]) = DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint;
 
   /// Sets `create_environment_profile`.
   const factory DatazonePolicyGrantDetail.createEnvironmentProfile(
-    List<DatazonePolicyGrantCreateEnvironmentProfile> createEnvironmentProfile,
+    DatazonePolicyGrantCreateEnvironmentProfile createEnvironmentProfile,
   ) = DatazonePolicyGrantDetailCreateEnvironmentProfile;
 
   /// Sets `create_form_type`.
   const factory DatazonePolicyGrantDetail.createFormType(
-    List<DatazonePolicyGrantCreateFormType> createFormType,
+    DatazonePolicyGrantCreateFormType createFormType,
   ) = DatazonePolicyGrantDetailCreateFormType;
 
   /// Sets `create_glossary`.
   const factory DatazonePolicyGrantDetail.createGlossary(
-    List<DatazonePolicyGrantCreateGlossary> createGlossary,
+    DatazonePolicyGrantCreateGlossary createGlossary,
   ) = DatazonePolicyGrantDetailCreateGlossary;
 
   /// Sets `create_project`.
   const factory DatazonePolicyGrantDetail.createProject(
-    List<DatazonePolicyGrantCreateProject> createProject,
+    DatazonePolicyGrantCreateProject createProject,
   ) = DatazonePolicyGrantDetailCreateProject;
 
   /// Sets `create_project_from_project_profile`.
   const factory DatazonePolicyGrantDetail.createProjectFromProjectProfile(
-    List<DatazonePolicyGrantCreateProjectFromProjectProfile>
+    DatazonePolicyGrantCreateProjectFromProjectProfile
     createProjectFromProjectProfile,
   ) = DatazonePolicyGrantDetailCreateProjectFromProjectProfile;
 
   /// Sets `delegate_create_environment_profile`.
-  const factory DatazonePolicyGrantDetail.delegateCreateEnvironmentProfile(
-    List<DatazonePolicyGrantDelegateCreateEnvironmentProfile>
+  const factory DatazonePolicyGrantDetail.delegateCreateEnvironmentProfile([
+    DatazonePolicyGrantDelegateCreateEnvironmentProfile
     delegateCreateEnvironmentProfile,
-  ) = DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile;
+  ]) = DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile;
 
   /// Sets `override_domain_unit_owners`.
   const factory DatazonePolicyGrantDetail.overrideDomainUnitOwners(
-    List<DatazonePolicyGrantOverrideDomainUnitOwners> overrideDomainUnitOwners,
+    DatazonePolicyGrantOverrideDomainUnitOwners overrideDomainUnitOwners,
   ) = DatazonePolicyGrantDetailOverrideDomainUnitOwners;
 
   /// Sets `override_project_owners`.
   const factory DatazonePolicyGrantDetail.overrideProjectOwners(
-    List<DatazonePolicyGrantOverrideProjectOwners> overrideProjectOwners,
+    DatazonePolicyGrantOverrideProjectOwners overrideProjectOwners,
   ) = DatazonePolicyGrantDetailOverrideProjectOwners;
 
   /// Sets `use_asset_type`.
   const factory DatazonePolicyGrantDetail.useAssetType(
-    List<DatazonePolicyGrantUseAssetType> useAssetType,
+    DatazonePolicyGrantUseAssetType useAssetType,
   ) = DatazonePolicyGrantDetailUseAssetType;
 
   /// The Terraform argument this choice sets.
@@ -207,7 +207,7 @@ final class DatazonePolicyGrantDetailAddToProjectMemberPool
     this.addToProjectMemberPool,
   );
 
-  final List<DatazonePolicyGrantAddToProjectMemberPool> addToProjectMemberPool;
+  final DatazonePolicyGrantAddToProjectMemberPool addToProjectMemberPool;
 
   @internal
   @override
@@ -216,9 +216,7 @@ final class DatazonePolicyGrantDetailAddToProjectMemberPool
   @internal
   @override
   Map<String, Object?> encode() => {
-    'add_to_project_member_pool': [
-      for (final e in addToProjectMemberPool) e.encode(),
-    ],
+    'add_to_project_member_pool': [addToProjectMemberPool.encode()],
   };
 }
 
@@ -227,7 +225,7 @@ final class DatazonePolicyGrantDetailCreateAssetType
     extends DatazonePolicyGrantDetail {
   const DatazonePolicyGrantDetailCreateAssetType(this.createAssetType);
 
-  final List<DatazonePolicyGrantCreateAssetType> createAssetType;
+  final DatazonePolicyGrantCreateAssetType createAssetType;
 
   @internal
   @override
@@ -236,7 +234,7 @@ final class DatazonePolicyGrantDetailCreateAssetType
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_asset_type': [for (final e in createAssetType) e.encode()],
+    'create_asset_type': [createAssetType.encode()],
   };
 }
 
@@ -245,7 +243,7 @@ final class DatazonePolicyGrantDetailCreateDomainUnit
     extends DatazonePolicyGrantDetail {
   const DatazonePolicyGrantDetailCreateDomainUnit(this.createDomainUnit);
 
-  final List<DatazonePolicyGrantCreateDomainUnit> createDomainUnit;
+  final DatazonePolicyGrantCreateDomainUnit createDomainUnit;
 
   @internal
   @override
@@ -254,16 +252,18 @@ final class DatazonePolicyGrantDetailCreateDomainUnit
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_domain_unit': [for (final e in createDomainUnit) e.encode()],
+    'create_domain_unit': [createDomainUnit.encode()],
   };
 }
 
 /// The [DatazonePolicyGrantDetail.createEnvironment] choice: sets `create_environment`.
 final class DatazonePolicyGrantDetailCreateEnvironment
     extends DatazonePolicyGrantDetail {
-  const DatazonePolicyGrantDetailCreateEnvironment(this.createEnvironment);
+  const DatazonePolicyGrantDetailCreateEnvironment([
+    this.createEnvironment = const DatazonePolicyGrantCreateEnvironment(),
+  ]);
 
-  final List<DatazonePolicyGrantCreateEnvironment> createEnvironment;
+  final DatazonePolicyGrantCreateEnvironment createEnvironment;
 
   @internal
   @override
@@ -272,18 +272,19 @@ final class DatazonePolicyGrantDetailCreateEnvironment
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_environment': [for (final e in createEnvironment) e.encode()],
+    'create_environment': [createEnvironment.encode()],
   };
 }
 
 /// The [DatazonePolicyGrantDetail.createEnvironmentFromBlueprint] choice: sets `create_environment_from_blueprint`.
 final class DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint
     extends DatazonePolicyGrantDetail {
-  const DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint(
-    this.createEnvironmentFromBlueprint,
-  );
+  const DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint([
+    this.createEnvironmentFromBlueprint =
+        const DatazonePolicyGrantCreateEnvironmentFromBlueprint(),
+  ]);
 
-  final List<DatazonePolicyGrantCreateEnvironmentFromBlueprint>
+  final DatazonePolicyGrantCreateEnvironmentFromBlueprint
   createEnvironmentFromBlueprint;
 
   @internal
@@ -294,7 +295,7 @@ final class DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint
   @override
   Map<String, Object?> encode() => {
     'create_environment_from_blueprint': [
-      for (final e in createEnvironmentFromBlueprint) e.encode(),
+      createEnvironmentFromBlueprint.encode(),
     ],
   };
 }
@@ -306,8 +307,7 @@ final class DatazonePolicyGrantDetailCreateEnvironmentProfile
     this.createEnvironmentProfile,
   );
 
-  final List<DatazonePolicyGrantCreateEnvironmentProfile>
-  createEnvironmentProfile;
+  final DatazonePolicyGrantCreateEnvironmentProfile createEnvironmentProfile;
 
   @internal
   @override
@@ -316,9 +316,7 @@ final class DatazonePolicyGrantDetailCreateEnvironmentProfile
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_environment_profile': [
-      for (final e in createEnvironmentProfile) e.encode(),
-    ],
+    'create_environment_profile': [createEnvironmentProfile.encode()],
   };
 }
 
@@ -327,7 +325,7 @@ final class DatazonePolicyGrantDetailCreateFormType
     extends DatazonePolicyGrantDetail {
   const DatazonePolicyGrantDetailCreateFormType(this.createFormType);
 
-  final List<DatazonePolicyGrantCreateFormType> createFormType;
+  final DatazonePolicyGrantCreateFormType createFormType;
 
   @internal
   @override
@@ -336,7 +334,7 @@ final class DatazonePolicyGrantDetailCreateFormType
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_form_type': [for (final e in createFormType) e.encode()],
+    'create_form_type': [createFormType.encode()],
   };
 }
 
@@ -345,7 +343,7 @@ final class DatazonePolicyGrantDetailCreateGlossary
     extends DatazonePolicyGrantDetail {
   const DatazonePolicyGrantDetailCreateGlossary(this.createGlossary);
 
-  final List<DatazonePolicyGrantCreateGlossary> createGlossary;
+  final DatazonePolicyGrantCreateGlossary createGlossary;
 
   @internal
   @override
@@ -354,7 +352,7 @@ final class DatazonePolicyGrantDetailCreateGlossary
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_glossary': [for (final e in createGlossary) e.encode()],
+    'create_glossary': [createGlossary.encode()],
   };
 }
 
@@ -363,7 +361,7 @@ final class DatazonePolicyGrantDetailCreateProject
     extends DatazonePolicyGrantDetail {
   const DatazonePolicyGrantDetailCreateProject(this.createProject);
 
-  final List<DatazonePolicyGrantCreateProject> createProject;
+  final DatazonePolicyGrantCreateProject createProject;
 
   @internal
   @override
@@ -372,7 +370,7 @@ final class DatazonePolicyGrantDetailCreateProject
   @internal
   @override
   Map<String, Object?> encode() => {
-    'create_project': [for (final e in createProject) e.encode()],
+    'create_project': [createProject.encode()],
   };
 }
 
@@ -383,7 +381,7 @@ final class DatazonePolicyGrantDetailCreateProjectFromProjectProfile
     this.createProjectFromProjectProfile,
   );
 
-  final List<DatazonePolicyGrantCreateProjectFromProjectProfile>
+  final DatazonePolicyGrantCreateProjectFromProjectProfile
   createProjectFromProjectProfile;
 
   @internal
@@ -394,7 +392,7 @@ final class DatazonePolicyGrantDetailCreateProjectFromProjectProfile
   @override
   Map<String, Object?> encode() => {
     'create_project_from_project_profile': [
-      for (final e in createProjectFromProjectProfile) e.encode(),
+      createProjectFromProjectProfile.encode(),
     ],
   };
 }
@@ -402,11 +400,12 @@ final class DatazonePolicyGrantDetailCreateProjectFromProjectProfile
 /// The [DatazonePolicyGrantDetail.delegateCreateEnvironmentProfile] choice: sets `delegate_create_environment_profile`.
 final class DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile
     extends DatazonePolicyGrantDetail {
-  const DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile(
-    this.delegateCreateEnvironmentProfile,
-  );
+  const DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile([
+    this.delegateCreateEnvironmentProfile =
+        const DatazonePolicyGrantDelegateCreateEnvironmentProfile(),
+  ]);
 
-  final List<DatazonePolicyGrantDelegateCreateEnvironmentProfile>
+  final DatazonePolicyGrantDelegateCreateEnvironmentProfile
   delegateCreateEnvironmentProfile;
 
   @internal
@@ -417,7 +416,7 @@ final class DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile
   @override
   Map<String, Object?> encode() => {
     'delegate_create_environment_profile': [
-      for (final e in delegateCreateEnvironmentProfile) e.encode(),
+      delegateCreateEnvironmentProfile.encode(),
     ],
   };
 }
@@ -429,8 +428,7 @@ final class DatazonePolicyGrantDetailOverrideDomainUnitOwners
     this.overrideDomainUnitOwners,
   );
 
-  final List<DatazonePolicyGrantOverrideDomainUnitOwners>
-  overrideDomainUnitOwners;
+  final DatazonePolicyGrantOverrideDomainUnitOwners overrideDomainUnitOwners;
 
   @internal
   @override
@@ -439,9 +437,7 @@ final class DatazonePolicyGrantDetailOverrideDomainUnitOwners
   @internal
   @override
   Map<String, Object?> encode() => {
-    'override_domain_unit_owners': [
-      for (final e in overrideDomainUnitOwners) e.encode(),
-    ],
+    'override_domain_unit_owners': [overrideDomainUnitOwners.encode()],
   };
 }
 
@@ -452,7 +448,7 @@ final class DatazonePolicyGrantDetailOverrideProjectOwners
     this.overrideProjectOwners,
   );
 
-  final List<DatazonePolicyGrantOverrideProjectOwners> overrideProjectOwners;
+  final DatazonePolicyGrantOverrideProjectOwners overrideProjectOwners;
 
   @internal
   @override
@@ -461,9 +457,7 @@ final class DatazonePolicyGrantDetailOverrideProjectOwners
   @internal
   @override
   Map<String, Object?> encode() => {
-    'override_project_owners': [
-      for (final e in overrideProjectOwners) e.encode(),
-    ],
+    'override_project_owners': [overrideProjectOwners.encode()],
   };
 }
 
@@ -472,7 +466,7 @@ final class DatazonePolicyGrantDetailUseAssetType
     extends DatazonePolicyGrantDetail {
   const DatazonePolicyGrantDetailUseAssetType(this.useAssetType);
 
-  final List<DatazonePolicyGrantUseAssetType> useAssetType;
+  final DatazonePolicyGrantUseAssetType useAssetType;
 
   @internal
   @override
@@ -481,7 +475,7 @@ final class DatazonePolicyGrantDetailUseAssetType
   @internal
   @override
   Map<String, Object?> encode() => {
-    'use_asset_type': [for (final e in useAssetType) e.encode()],
+    'use_asset_type': [useAssetType.encode()],
   };
 }
 
@@ -690,22 +684,22 @@ sealed class DatazonePolicyGrantPrincipal {
 
   /// Sets `domain_unit`.
   const factory DatazonePolicyGrantPrincipal.domainUnit(
-    List<DatazonePolicyGrantDomainUnit> domainUnit,
+    DatazonePolicyGrantDomainUnit domainUnit,
   ) = DatazonePolicyGrantPrincipalDomainUnit;
 
   /// Sets `group`.
   const factory DatazonePolicyGrantPrincipal.group(
-    List<DatazonePolicyGrantGroup> group,
+    DatazonePolicyGrantGroup group,
   ) = DatazonePolicyGrantPrincipalGroup;
 
   /// Sets `project`.
   const factory DatazonePolicyGrantPrincipal.project(
-    List<DatazonePolicyGrantProject> project,
+    DatazonePolicyGrantProject project,
   ) = DatazonePolicyGrantPrincipalProject;
 
   /// Sets `user`.
   const factory DatazonePolicyGrantPrincipal.user(
-    List<DatazonePolicyGrantUser> user,
+    DatazonePolicyGrantUser user,
   ) = DatazonePolicyGrantPrincipalUser;
 
   /// The Terraform argument this choice sets.
@@ -721,7 +715,7 @@ final class DatazonePolicyGrantPrincipalDomainUnit
     extends DatazonePolicyGrantPrincipal {
   const DatazonePolicyGrantPrincipalDomainUnit(this.domainUnit);
 
-  final List<DatazonePolicyGrantDomainUnit> domainUnit;
+  final DatazonePolicyGrantDomainUnit domainUnit;
 
   @internal
   @override
@@ -730,7 +724,7 @@ final class DatazonePolicyGrantPrincipalDomainUnit
   @internal
   @override
   Map<String, Object?> encode() => {
-    'domain_unit': [for (final e in domainUnit) e.encode()],
+    'domain_unit': [domainUnit.encode()],
   };
 }
 
@@ -739,7 +733,7 @@ final class DatazonePolicyGrantPrincipalGroup
     extends DatazonePolicyGrantPrincipal {
   const DatazonePolicyGrantPrincipalGroup(this.group);
 
-  final List<DatazonePolicyGrantGroup> group;
+  final DatazonePolicyGrantGroup group;
 
   @internal
   @override
@@ -748,7 +742,7 @@ final class DatazonePolicyGrantPrincipalGroup
   @internal
   @override
   Map<String, Object?> encode() => {
-    'group': [for (final e in group) e.encode()],
+    'group': [group.encode()],
   };
 }
 
@@ -757,7 +751,7 @@ final class DatazonePolicyGrantPrincipalProject
     extends DatazonePolicyGrantPrincipal {
   const DatazonePolicyGrantPrincipalProject(this.project);
 
-  final List<DatazonePolicyGrantProject> project;
+  final DatazonePolicyGrantProject project;
 
   @internal
   @override
@@ -766,7 +760,7 @@ final class DatazonePolicyGrantPrincipalProject
   @internal
   @override
   Map<String, Object?> encode() => {
-    'project': [for (final e in project) e.encode()],
+    'project': [project.encode()],
   };
 }
 
@@ -775,7 +769,7 @@ final class DatazonePolicyGrantPrincipalUser
     extends DatazonePolicyGrantPrincipal {
   const DatazonePolicyGrantPrincipalUser(this.user);
 
-  final List<DatazonePolicyGrantUser> user;
+  final DatazonePolicyGrantUser user;
 
   @internal
   @override
@@ -784,7 +778,7 @@ final class DatazonePolicyGrantPrincipalUser
   @internal
   @override
   Map<String, Object?> encode() => {
-    'user': [for (final e in user) e.encode()],
+    'user': [user.encode()],
   };
 }
 
@@ -802,17 +796,14 @@ final class DatazonePolicyGrantDomainUnit {
 
   final TfArg<String>? domainUnitIdentifier;
 
-  final List<DatazonePolicyGrantAllDomainUnitsGrantFilter>?
-  allDomainUnitsGrantFilter;
+  final DatazonePolicyGrantAllDomainUnitsGrantFilter? allDomainUnitsGrantFilter;
 
   @internal
   Map<String, Object?> encode() => {
     'domain_unit_designation': domainUnitDesignation.toTfJson(),
     'domain_unit_identifier': ?domainUnitIdentifier?.toTfJson(),
     if (allDomainUnitsGrantFilter != null)
-      'all_domain_units_grant_filter': [
-        for (final e in allDomainUnitsGrantFilter!) e.encode(),
-      ],
+      'all_domain_units_grant_filter': [allDomainUnitsGrantFilter!.encode()],
   };
 }
 
@@ -871,14 +862,14 @@ final class DatazonePolicyGrantProject {
 
   final RefTo<AwsDatazoneProject>? projectIdentifier;
 
-  final List<DatazonePolicyGrantDomainUnitFilter>? domainUnitFilter;
+  final DatazonePolicyGrantDomainUnitFilter? domainUnitFilter;
 
   @internal
   Map<String, Object?> encode() => {
     'project_designation': projectDesignation.toTfJson(),
     'project_identifier': ?projectIdentifier?.encodeAs('id').toTfJson(),
     if (domainUnitFilter != null)
-      'domain_unit_filter': [for (final e in domainUnitFilter!) e.encode()],
+      'domain_unit_filter': [domainUnitFilter!.encode()],
   };
 }
 
@@ -944,15 +935,13 @@ final class DatazonePolicyGrantUser {
 
   final TfArg<String>? userIdentifier;
 
-  final List<DatazonePolicyGrantAllUsersGrantFilter>? allUsersGrantFilter;
+  final DatazonePolicyGrantAllUsersGrantFilter? allUsersGrantFilter;
 
   @internal
   Map<String, Object?> encode() => {
     'user_identifier': ?userIdentifier?.toTfJson(),
     if (allUsersGrantFilter != null)
-      'all_users_grant_filter': [
-        for (final e in allUsersGrantFilter!) e.encode(),
-      ],
+      'all_users_grant_filter': [allUsersGrantFilter!.encode()],
   };
 }
 
@@ -975,8 +964,8 @@ final class AwsDatazonePolicyGrant extends Resource {
     required DatazonePolicyGrantEntityType entityType,
     required DatazonePolicyGrantPolicyType policyType,
     TfArg<String>? region,
-    List<DatazonePolicyGrantDetail>? detail,
-    List<DatazonePolicyGrantPrincipal>? principal,
+    required DatazonePolicyGrantDetail detail,
+    required DatazonePolicyGrantPrincipal principal,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -989,12 +978,8 @@ final class AwsDatazonePolicyGrant extends Resource {
            'entity_type': entityType,
            'policy_type': policyType,
            'region': ?region,
-           if (detail != null)
-             'detail': TfArg.literal([for (final e in detail) e.encode()]),
-           if (principal != null)
-             'principal': TfArg.literal([
-               for (final e in principal) e.encode(),
-             ]),
+           'detail': TfArg.literal([detail.encode()]),
+           'principal': TfArg.literal([principal.encode()]),
          },
        );
 

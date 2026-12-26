@@ -32,3 +32,10 @@ properties:
                   - "SATURDAY"
 at_most_one_of_groups:
   - ["schedule.schedule_frequency.refresh_on_day.day_of_month", "schedule.schedule_frequency.refresh_on_day.day_of_week"]
+required_blocks:
+  - "schedule"
+  - "schedule.schedule_frequency"
+single_blocks:
+  - "schedule"
+  - "schedule.schedule_frequency"
+  - "schedule.schedule_frequency.refresh_on_day"

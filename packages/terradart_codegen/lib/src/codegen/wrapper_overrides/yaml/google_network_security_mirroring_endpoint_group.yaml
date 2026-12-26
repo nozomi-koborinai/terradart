@@ -66,7 +66,7 @@ prelude: |
 
     /// Match one or more deployment groups (BROKER endpoint groups).
     const factory NetworkSecurityMirroringEndpointGroupDeploymentLink.broker(
-      TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>> mirroringDeploymentGroups,
+      List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>> mirroringDeploymentGroups,
     ) = NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink;
 
     /// argMap key (`mirroring_deployment_group` or
@@ -108,7 +108,7 @@ prelude: |
       this.mirroringDeploymentGroups,
     );
 
-    final TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>> mirroringDeploymentGroups;
+    final List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>> mirroringDeploymentGroups;
 
     @override
     @internal

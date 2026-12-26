@@ -48,7 +48,7 @@ final class GoogleBeyondcorpSecurityGatewayApplicationIamBinding
     TfArg<String>? securityGatewayId,
     required RefTo<GoogleBeyondcorpSecurityGatewayApplication> application,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BeyondcorpSecurityGatewayApplicationIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -63,7 +63,7 @@ final class GoogleBeyondcorpSecurityGatewayApplicationIamBinding
                application.alsoAs('security_gateway_id')),
            'application_id': application.encodeAs('application_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? application.alsoAs('project')),

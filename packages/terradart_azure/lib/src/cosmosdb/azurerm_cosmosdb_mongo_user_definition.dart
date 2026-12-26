@@ -17,7 +17,7 @@ final class AzurermCosmosdbMongoUserDefinition extends Resource {
   AzurermCosmosdbMongoUserDefinition(
     super.localName, {
     required RefTo<AzurermCosmosdbMongoDatabase> cosmosMongoDatabaseId,
-    TfArg<List<RefTo<AzurermCosmosdbMongoRoleDefinition>>>? inheritedRoleNames,
+    List<RefTo<AzurermCosmosdbMongoRoleDefinition>>? inheritedRoleNames,
     required Sensitive<String> password,
     required TfArg<String> username,
     super.lifecycle,

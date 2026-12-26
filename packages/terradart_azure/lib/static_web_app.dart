@@ -13,7 +13,8 @@ export 'src/static_web_app/azurerm_static_web_app.dart'
         StaticWebAppEnvironments,
         StaticWebAppIdentity,
         StaticWebAppSkuSize,
-        StaticWebAppSkuTier;
+        StaticWebAppSkuTier,
+        StaticWebAppType;
 export 'src/static_web_app/azurerm_static_web_app_custom_domain.dart'
     show
         AzurermStaticWebAppCustomDomain,

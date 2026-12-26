@@ -16,6 +16,7 @@ export 'src/dynatrace/azurerm_dynatrace_monitor.dart'
         DynatraceMonitorIdentity,
         DynatraceMonitorMarketplaceSubscription,
         DynatraceMonitorPlan,
+        DynatraceMonitorType,
         DynatraceMonitorUsageType,
         DynatraceMonitorUser;
 export 'src/dynatrace/azurerm_dynatrace_tag_rules.dart'

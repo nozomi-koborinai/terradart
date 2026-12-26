@@ -15,17 +15,17 @@ const Set<String> _awsPrometheusWorkspaceConfigurationSensitive = <String>{};
 final class PrometheusWorkspaceConfigurationLimitsPerLabelSet {
   const PrometheusWorkspaceConfigurationLimitsPerLabelSet({
     required this.labelSet,
-    this.limits,
+    required this.limits,
   });
 
   final TfArg<Map<String, String>> labelSet;
 
-  final List<PrometheusWorkspaceConfigurationLimits>? limits;
+  final PrometheusWorkspaceConfigurationLimits limits;
 
   @internal
   Map<String, Object?> encode() => {
     'label_set': labelSet.toTfJson(),
-    if (limits != null) 'limits': [for (final e in limits!) e.encode()],
+    'limits': [limits.encode()],
   };
 }
 

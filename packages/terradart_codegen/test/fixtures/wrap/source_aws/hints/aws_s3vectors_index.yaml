@@ -10,3 +10,5 @@ properties:
     enum_values:
       - "euclidean"
       - "cosine"
+single_blocks:
+  - "metadata_configuration"

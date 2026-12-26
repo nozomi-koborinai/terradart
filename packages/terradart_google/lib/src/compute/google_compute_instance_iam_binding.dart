@@ -45,7 +45,7 @@ final class GoogleComputeInstanceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeInstanceIamBindingCondition? condition,
     TfArg<String>? zone,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleComputeInstanceIamBinding extends Resource {
          argMap: {
            'instance_name': instance.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'zone': ?(zone ?? instance.alsoAs('zone')),

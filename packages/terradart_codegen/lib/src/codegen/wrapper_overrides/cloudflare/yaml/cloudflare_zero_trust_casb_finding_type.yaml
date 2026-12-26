@@ -4,3 +4,18 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [integrationIds] is required when [appliesToAllIntegrations] is false and must
+  /// be left out when it is true. Changing [expression] replaces the finding type.
+
+paramOrder:
+  - account_id
+  - name
+  - description
+  - asset_vendor
+  - asset_class
+  - severity
+  - expression
+  - applies_to_all_integrations
+  - integration_ids

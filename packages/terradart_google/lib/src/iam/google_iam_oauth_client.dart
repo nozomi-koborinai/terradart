@@ -13,6 +13,8 @@ extension type const IamOauthClientAllowedGrantTypes._(TfArg<String> _)
   IamOauthClientAllowedGrantTypes.expression(String template)
     : this._(TfArg.expression(template));
   const IamOauthClientAllowedGrantTypes.arg(TfArg<String> arg) : this._(arg);
+  IamOauthClientAllowedGrantTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const authorizationCodeGrant = IamOauthClientAllowedGrantTypes._(
     TfArgLiteral('AUTHORIZATION_CODE_GRANT'),
@@ -76,7 +78,7 @@ extension type const IamOauthClientType._(TfArg<String> _)
 ///   'demo',
 ///   oauthClientId: TfArg.literal('terradart-oauth'),
 ///   location: TfArg.literal('global'),
-///   allowedGrantTypes: .literal([.authorizationCodeGrant]),
+///   allowedGrantTypes: [.authorizationCodeGrant],
 ///   allowedRedirectUris: TfArg.literal(['https://www.example.com']),
 ///   allowedScopes: TfArg.literal(['openid']),
 ///   clientType: .publicClient,
@@ -88,7 +90,7 @@ final class GoogleIamOauthClient extends Resource {
     super.localName, {
     required TfArg<String> oauthClientId,
     required TfArg<String> location,
-    required EnumList<IamOauthClientAllowedGrantTypes> allowedGrantTypes,
+    required List<IamOauthClientAllowedGrantTypes> allowedGrantTypes,
     required TfArg<List<String>> allowedRedirectUris,
     required TfArg<List<String>> allowedScopes,
     IamOauthClientType? clientType,
@@ -106,7 +108,7 @@ final class GoogleIamOauthClient extends Resource {
          argMap: {
            'oauth_client_id': oauthClientId,
            'location': location,
-           'allowed_grant_types': allowedGrantTypes,
+           'allowed_grant_types': allowedGrantTypes.encode(),
            'allowed_redirect_uris': allowedRedirectUris,
            'allowed_scopes': allowedScopes,
            'client_type': ?clientType,

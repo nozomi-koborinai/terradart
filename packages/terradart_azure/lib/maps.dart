@@ -12,4 +12,5 @@ export 'src/maps/azurerm_maps_account.dart'
         MapsAccountCors,
         MapsAccountDataStore,
         MapsAccountIdentity,
-        MapsAccountSkuName;
+        MapsAccountSkuName,
+        MapsAccountType;

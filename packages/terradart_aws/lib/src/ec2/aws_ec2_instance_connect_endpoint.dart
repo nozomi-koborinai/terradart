@@ -42,7 +42,7 @@ final class AwsEc2InstanceConnectEndpoint extends Resource {
     Ec2InstanceConnectEndpointIpAddressType? ipAddressType,
     TfArg<bool>? preserveClientIp,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     required RefTo<AwsSubnet> subnetId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,

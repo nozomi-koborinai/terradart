@@ -39,7 +39,7 @@ final class AwsEmrStudio extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     required RefTo<AwsIamRole> serviceRole,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     RefTo<AwsIamRole>? userRole,
     required RefTo<AwsVpc> vpcId,

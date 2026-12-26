@@ -529,15 +529,40 @@ final class ApplicationGatewayHttpListener {
 final class ApplicationGatewayIdentity {
   const ApplicationGatewayIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ApplicationGatewayType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ApplicationGatewayType._(TfArg<String> _)
+    implements TfArg<String> {
+  ApplicationGatewayType.variable(String name) : this._(TfArg.variable(name));
+  ApplicationGatewayType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApplicationGatewayType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ApplicationGatewayType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ApplicationGatewayType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ApplicationGatewayType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ApplicationGatewayType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `listener` block of
@@ -1213,9 +1238,9 @@ final class ApplicationGatewaySslPolicy {
     this.policyType,
   });
 
-  final EnumList<ApplicationGatewayCipherSuites>? cipherSuites;
+  final List<ApplicationGatewayCipherSuites>? cipherSuites;
 
-  final EnumList<ApplicationGatewayDisabledProtocols>? disabledProtocols;
+  final List<ApplicationGatewayDisabledProtocols>? disabledProtocols;
 
   final ApplicationGatewayMinProtocolVersion? minProtocolVersion;
 
@@ -1241,6 +1266,8 @@ extension type const ApplicationGatewayCipherSuites._(TfArg<String> _)
   ApplicationGatewayCipherSuites.expression(String template)
     : this._(TfArg.expression(template));
   const ApplicationGatewayCipherSuites.arg(TfArg<String> arg) : this._(arg);
+  ApplicationGatewayCipherSuites.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsDheDssWithAes128CbcSha = ApplicationGatewayCipherSuites._(
     TfArgLiteral('TLS_DHE_DSS_WITH_AES_128_CBC_SHA'),
@@ -1376,6 +1403,8 @@ extension type const ApplicationGatewayDisabledProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApplicationGatewayDisabledProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  ApplicationGatewayDisabledProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsv11 = ApplicationGatewayDisabledProtocols._(
     TfArgLiteral('TLSv1_1'),

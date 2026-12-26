@@ -170,7 +170,7 @@ final class CloudwatchomniAccessGrantResource {
 
   final TfArg<String> resourceType;
 
-  final EnumList<CloudwatchomniAccessGrantSignalTypes>? signalTypes;
+  final List<CloudwatchomniAccessGrantSignalTypes>? signalTypes;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -196,6 +196,8 @@ extension type const CloudwatchomniAccessGrantSignalTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudwatchomniAccessGrantSignalTypes.arg(TfArg<String> arg)
     : this._(arg);
+  CloudwatchomniAccessGrantSignalTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const logs = CloudwatchomniAccessGrantSignalTypes._(
     TfArgLiteral('LOGS'),
@@ -214,13 +216,13 @@ extension type const CloudwatchomniAccessGrantSignalTypes._(TfArg<String> _)
 /// `aws_cloudwatchomni_access_grant` (derived from provider schema).
 @immutable
 final class CloudwatchomniAccessGrantRowScopeGroup {
-  const CloudwatchomniAccessGrantRowScopeGroup({this.rowScope});
+  const CloudwatchomniAccessGrantRowScopeGroup({required this.rowScope});
 
-  final List<CloudwatchomniAccessGrantRowScope>? rowScope;
+  final List<CloudwatchomniAccessGrantRowScope> rowScope;
 
   @internal
   Map<String, Object?> encode() => {
-    if (rowScope != null) 'row_scope': [for (final e in rowScope!) e.encode()],
+    'row_scope': [for (final e in rowScope) e.encode()],
   };
 }
 
@@ -276,7 +278,7 @@ final class AwsCloudwatchomniAccessGrant extends Resource {
     TfArg<String>? region,
     required RefTo<AwsCloudwatchomniSpace> spaceId,
     TfArg<Map<String, String>>? tags,
-    List<CloudwatchomniAccessGrantPrincipal>? principal,
+    required CloudwatchomniAccessGrantPrincipal principal,
     List<CloudwatchomniAccessGrantScopedAction>? scopedAction,
     super.lifecycle,
     super.dependsOn,
@@ -291,10 +293,7 @@ final class AwsCloudwatchomniAccessGrant extends Resource {
            'region': ?region,
            'space_id': spaceId.encodeAs('space_id'),
            'tags': ?tags,
-           if (principal != null)
-             'principal': TfArg.literal([
-               for (final e in principal) e.encode(),
-             ]),
+           'principal': TfArg.literal([principal.encode()]),
            if (scopedAction != null)
              'scoped_action': TfArg.literal([
                for (final e in scopedAction) e.encode(),

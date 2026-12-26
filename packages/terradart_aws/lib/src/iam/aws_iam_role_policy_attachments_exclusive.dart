@@ -12,7 +12,7 @@ const Set<String> _awsIamRolePolicyAttachmentsExclusiveSensitive = <String>{};
 final class AwsIamRolePolicyAttachmentsExclusive extends Resource {
   AwsIamRolePolicyAttachmentsExclusive(
     super.localName, {
-    required TfArg<List<RefTo<AwsIamPolicy>>> policyArns,
+    required List<RefTo<AwsIamPolicy>> policyArns,
     required RefTo<AwsIamRole> roleName,
     super.lifecycle,
     super.dependsOn,

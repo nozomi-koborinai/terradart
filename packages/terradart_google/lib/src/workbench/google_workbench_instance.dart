@@ -389,7 +389,7 @@ final class WorkbenchInstanceDataDisks {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKey;
 
-  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
+  final List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies;
 
   @internal
   Map<String, Object?> encode() => {

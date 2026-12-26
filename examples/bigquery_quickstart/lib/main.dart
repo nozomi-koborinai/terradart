@@ -330,7 +330,7 @@ final class AnalyticsStack extends Stack {
         'add_one_binding',
         routine: addOneRoutine.ref,
         role: .literal('roles/bigquery.dataEditor'),
-        members: .literal([reader.principal]),
+        members: [reader.principal],
         dependsOn: [addOneRoutine],
       ),
     );

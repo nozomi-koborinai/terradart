@@ -12,11 +12,11 @@ final class CloudflareZeroTrustCwsPolicy extends Resource {
   CloudflareZeroTrustCwsPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? description,
-    required TfArg<String> entrypoint,
-    required TfArg<String> filter,
     required TfArg<String> name,
+    TfArg<String>? description,
+    required TfArg<String> filter,
     required TfArg<String> regoSource,
+    required TfArg<String> entrypoint,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -26,11 +26,11 @@ final class CloudflareZeroTrustCwsPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'description': ?description,
-           'entrypoint': entrypoint,
-           'filter': filter,
            'name': name,
+           'description': ?description,
+           'filter': filter,
            'rego_source': regoSource,
+           'entrypoint': entrypoint,
            'tags': ?tags,
          },
        );

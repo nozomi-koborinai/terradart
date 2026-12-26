@@ -52,10 +52,10 @@ final class GoogleResourceManagerBoundary extends Resource {
   GoogleResourceManagerBoundary(
     super.localName, {
     required TfArg<String> boundaryId,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? displayName,
     required TfArg<String> parent,
+    TfArg<String>? displayName,
     ResourceManagerBoundaryResourceFilter? resourceFilter,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -64,11 +64,11 @@ final class GoogleResourceManagerBoundary extends Resource {
          terraformType: tfType,
          argMap: {
            'boundary_id': boundaryId,
-           'deletion_policy': ?deletionPolicy,
-           'display_name': ?displayName,
            'parent': parent,
+           'display_name': ?displayName,
            if (resourceFilter != null)
              'resource_filter': TfArg.literal(resourceFilter.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

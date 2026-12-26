@@ -41,6 +41,8 @@ extension type const ComputeRouterBgpAdvertisedGroup._(TfArg<String> _)
   ComputeRouterBgpAdvertisedGroup.expression(String template)
     : this._(TfArg.expression(template));
   const ComputeRouterBgpAdvertisedGroup.arg(TfArg<String> arg) : this._(arg);
+  ComputeRouterBgpAdvertisedGroup.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   /// Every subnet of the router's VPC network.
   static const allSubnets = ComputeRouterBgpAdvertisedGroup._(
@@ -67,7 +69,7 @@ class ComputeRouterBgp {
 
   /// Prefix groups to advertise when [advertiseMode] is
   /// [ComputeRouterBgpAdvertiseMode.custom].
-  final EnumList<ComputeRouterBgpAdvertisedGroup>? advertisedGroups;
+  final List<ComputeRouterBgpAdvertisedGroup>? advertisedGroups;
 
   /// Local BGP ASN (RFC6996 private range).
   final TfArg<int>? asn;

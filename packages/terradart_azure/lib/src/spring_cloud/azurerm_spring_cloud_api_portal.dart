@@ -59,7 +59,7 @@ final class AzurermSpringCloudApiPortal extends Resource {
   AzurermSpringCloudApiPortal(
     super.localName, {
     TfArg<bool>? apiTryOutEnabled,
-    TfArg<List<RefTo<AzurermSpringCloudGateway>>>? gatewayIds,
+    List<RefTo<AzurermSpringCloudGateway>>? gatewayIds,
     TfArg<bool>? httpsOnlyEnabled,
     TfArg<num>? instanceCount,
     required SpringCloudApiPortalName name,

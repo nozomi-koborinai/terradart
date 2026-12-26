@@ -167,7 +167,7 @@ final class ContactCenterInsightsQaQuestionTuningMetadata {
     this.tuningError,
   });
 
-  final EnumList<ContactCenterInsightsQaQuestionDatasetValidationWarnings>?
+  final List<ContactCenterInsightsQaQuestionDatasetValidationWarnings>?
   datasetValidationWarnings;
 
   final TfArg<String>? totalValidLabelCount;
@@ -195,6 +195,9 @@ extension type const ContactCenterInsightsQaQuestionDatasetValidationWarnings._(
   const ContactCenterInsightsQaQuestionDatasetValidationWarnings.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ContactCenterInsightsQaQuestionDatasetValidationWarnings.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const tooManyInvalidFeedbackLabels =
       ContactCenterInsightsQaQuestionDatasetValidationWarnings._(

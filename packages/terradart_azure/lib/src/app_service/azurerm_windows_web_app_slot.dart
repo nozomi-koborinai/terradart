@@ -1485,15 +1485,41 @@ extension type const WindowsWebAppSlotConnectionStringType._(TfArg<String> _)
 final class WindowsWebAppSlotIdentity {
   const WindowsWebAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final WindowsWebAppSlotIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WindowsWebAppSlotIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  WindowsWebAppSlotIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  WindowsWebAppSlotIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WindowsWebAppSlotIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WindowsWebAppSlotIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = WindowsWebAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = WindowsWebAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<WindowsWebAppSlotIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `logs` block of

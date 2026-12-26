@@ -7,3 +7,7 @@ properties:
     enum_values:
       - "Default"
       - "AWSLambda"
+required_blocks:
+  - "agent_orchestration_config"
+single_blocks:
+  - "agent_orchestration_config"

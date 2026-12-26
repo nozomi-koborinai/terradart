@@ -145,15 +145,37 @@ extension type const StreamAnalyticsJobType._(TfArg<String> _)
 final class StreamAnalyticsJobIdentity {
   const StreamAnalyticsJobIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final StreamAnalyticsJobIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const StreamAnalyticsJobIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  StreamAnalyticsJobIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  StreamAnalyticsJobIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const StreamAnalyticsJobIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = StreamAnalyticsJobIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = StreamAnalyticsJobIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<StreamAnalyticsJobIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `job_storage_account` block of

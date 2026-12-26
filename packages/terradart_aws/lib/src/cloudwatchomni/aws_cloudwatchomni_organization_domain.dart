@@ -19,6 +19,9 @@ extension type const CloudwatchomniOrganizationDomainIdentityProviders._(
     : this._(TfArg.expression(template));
   const CloudwatchomniOrganizationDomainIdentityProviders.arg(TfArg<String> arg)
     : this._(arg);
+  CloudwatchomniOrganizationDomainIdentityProviders.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const iam = CloudwatchomniOrganizationDomainIdentityProviders._(
     TfArgLiteral('IAM'),
@@ -36,18 +39,15 @@ extension type const CloudwatchomniOrganizationDomainIdentityProviders._(
 @immutable
 final class CloudwatchomniOrganizationDomainIdentityProviderConfiguration {
   const CloudwatchomniOrganizationDomainIdentityProviderConfiguration({
-    this.identityCenterConfiguration,
+    required this.identityCenterConfiguration,
   });
 
-  final List<CloudwatchomniOrganizationDomainIdentityCenterConfiguration>?
+  final CloudwatchomniOrganizationDomainIdentityCenterConfiguration
   identityCenterConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenterConfiguration != null)
-      'identity_center_configuration': [
-        for (final e in identityCenterConfiguration!) e.encode(),
-      ],
+    'identity_center_configuration': [identityCenterConfiguration.encode()],
   };
 }
 
@@ -77,12 +77,12 @@ final class AwsCloudwatchomniOrganizationDomain extends Resource {
   AwsCloudwatchomniOrganizationDomain(
     super.localName, {
     required RefTo<AwsIamRole> domainAccessRoleArn,
-    required EnumList<CloudwatchomniOrganizationDomainIdentityProviders>
+    required List<CloudwatchomniOrganizationDomainIdentityProviders>
     identityProviders,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<CloudwatchomniOrganizationDomainIdentityProviderConfiguration>?
+    CloudwatchomniOrganizationDomainIdentityProviderConfiguration?
     identityProviderConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -92,13 +92,13 @@ final class AwsCloudwatchomniOrganizationDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'domain_access_role_arn': domainAccessRoleArn.encodeAs('arn'),
-           'identity_providers': identityProviders,
+           'identity_providers': identityProviders.encode(),
            'name': name,
            'region': ?region,
            'tags': ?tags,
            if (identityProviderConfiguration != null)
              'identity_provider_configuration': TfArg.literal([
-               for (final e in identityProviderConfiguration) e.encode(),
+               identityProviderConfiguration.encode(),
              ]),
          },
        );

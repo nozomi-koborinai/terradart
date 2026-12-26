@@ -43,7 +43,7 @@ final class GoogleBillingAccountIamBinding extends Resource {
     super.localName, {
     required TfArg<String> billingAccountId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BillingAccountIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -54,7 +54,7 @@ final class GoogleBillingAccountIamBinding extends Resource {
          argMap: {
            'billing_account_id': billingAccountId,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

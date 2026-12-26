@@ -7,6 +7,7 @@ import 'migrate_api_coverage.dart';
 
 const _enum = '''
 extension type const Tier._(TfArg<String> _) implements TfArg<String> {
+  Tier.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
   static const basic = Tier._(TfArgLiteral('BASIC'));
   static const premium = Tier._(TfArgLiteral('PREMIUM'));
   static const List<Tier> values = [basic, premium];
@@ -147,6 +148,7 @@ const _tiersSlot = MigrateSlot(
   kind: MigrateSlotKind.enumValue,
   required: false,
   repeated: true,
+  wrapped: false,
   dartType: 'Tier',
 );
 
@@ -169,7 +171,7 @@ const _networkSlot = MigrateSlot(
 );
 
 const _params =
-    'Tier? tier, EnumList<Tier>? tiers, required Source source, '
+    'Tier? tier, List<Tier>? tiers, required Source source, '
     'RefTo<GoogleComputeNetwork>? network';
 
 List<String> _findings(
@@ -179,6 +181,7 @@ List<String> _findings(
   Map<String, String>? tier,
   Map<String, String> debt = const {},
   Set<String>? usedDebt,
+  String extraSource = '',
 }) => coverageFindings(
   getters == null && tier == null
       ? _manifest(slots)
@@ -195,7 +198,7 @@ List<String> _findings(
               ],
           tier: tier ?? const {'BASIC': 'basic', 'PREMIUM': 'premium'},
         ),
-  WrapperApi.parse([_enum, _sealed, _helpers, _factory(params)]),
+  WrapperApi.parse([_enum, _sealed, _helpers, _factory(params), extraSource]),
   debt: debt,
   usedDebt: usedDebt,
 );
@@ -278,7 +281,7 @@ void main() {
       expect(findings.single, contains('GoogleThing.tier (Tier?): an enum'));
     });
 
-    test('an EnumList input the manifest builds as a bare list', () {
+    test('an enum list the manifest builds as one wrapped argument', () {
       final findings = _findings(_params, [
         _tierSlot,
         const MigrateSlot(
@@ -287,22 +290,51 @@ void main() {
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
-          wrapped: false,
           dartType: 'Tier',
         ),
         _sourceSlot,
         _networkSlot,
       ]);
-      expect(findings.single, contains('an EnumList'));
+      expect(findings.single, contains('a list of enum members'));
     });
 
-    test('a bare List of enum members in the package', () {
+    test('a TfArg over a list of arguments in the package', () {
+      for (final element in const [
+        'Tier',
+        'RefTo<GoogleComputeNetwork>',
+        'IamPrincipal',
+      ]) {
+        final findings = _findings(
+          _params.replaceFirst('List<Tier>', 'TfArg<List<$element>>'),
+          slots,
+        );
+        expect(findings.single, contains('type it List<$element>'));
+      }
+    });
+
+    test('a list of an enum without allOf', () {
       final findings = _findings(
-        'Tier? tier, List<Tier>? tiers, required Source source, '
-        'RefTo<GoogleComputeNetwork>? network',
-        slots,
+        '$_params, List<Bare>? bares',
+        [
+          ...slots,
+          const MigrateSlot(
+            tfName: 'bares',
+            dartName: 'bares',
+            kind: MigrateSlotKind.enumValue,
+            required: false,
+            repeated: true,
+            wrapped: false,
+            dartType: 'Bare',
+          ),
+        ],
+        extraSource: '''
+extension type const Bare._(TfArg<String> _) implements TfArg<String> {
+  static const one = Bare._(TfArgLiteral('ONE'));
+  static const List<Bare> values = [one];
+}
+''',
       );
-      expect(findings.single, contains('a bare List of enum members'));
+      expect(findings, contains(contains('declares no `allOf`')));
     });
 
     test('a sealed choice missing a variant', () {
@@ -339,18 +371,17 @@ void main() {
     });
 
     test('an IAM principal list the manifest builds as a string list', () {
-      final findings =
-          _findings('$_params, TfArg<List<IamPrincipal>>? members', [
-            ...slots,
-            const MigrateSlot(
-              tfName: 'members',
-              dartName: 'members',
-              kind: MigrateSlotKind.scalar,
-              required: false,
-              repeated: true,
-              dartType: 'String',
-            ),
-          ]);
+      final findings = _findings('$_params, List<IamPrincipal>? members', [
+        ...slots,
+        const MigrateSlot(
+          tfName: 'members',
+          dartName: 'members',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          repeated: true,
+          dartType: 'String',
+        ),
+      ]);
       expect(findings.single, contains('an IAM principal (IamPrincipal)'));
     });
 

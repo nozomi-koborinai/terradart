@@ -46,7 +46,7 @@ final class GoogleContainerAnalysisNoteIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleContainerAnalysisNote> note,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ContainerAnalysisNoteIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleContainerAnalysisNoteIamBinding extends Resource {
          argMap: {
            'note': note.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? note.alsoAs('project')),

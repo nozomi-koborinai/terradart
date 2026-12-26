@@ -13,14 +13,13 @@ const Set<String> _awsApigatewayv2RoutingRuleSensitive = <String>{};
 /// `aws_apigatewayv2_routing_rule` (derived from provider schema).
 @immutable
 final class Apigatewayv2RoutingRuleAction {
-  const Apigatewayv2RoutingRuleAction({this.invokeApi});
+  const Apigatewayv2RoutingRuleAction({required this.invokeApi});
 
-  final List<Apigatewayv2RoutingRuleInvokeApi>? invokeApi;
+  final Apigatewayv2RoutingRuleInvokeApi invokeApi;
 
   @internal
   Map<String, Object?> encode() => {
-    if (invokeApi != null)
-      'invoke_api': [for (final e in invokeApi!) e.encode()],
+    'invoke_api': [invokeApi.encode()],
   };
 }
 
@@ -57,12 +56,12 @@ sealed class Apigatewayv2RoutingRuleCondition {
 
   /// Sets `match_base_paths`.
   const factory Apigatewayv2RoutingRuleCondition.matchBasePaths(
-    List<Apigatewayv2RoutingRuleMatchBasePaths> matchBasePaths,
+    Apigatewayv2RoutingRuleMatchBasePaths matchBasePaths,
   ) = Apigatewayv2RoutingRuleConditionMatchBasePaths;
 
   /// Sets `match_headers`.
   const factory Apigatewayv2RoutingRuleCondition.matchHeaders(
-    List<Apigatewayv2RoutingRuleMatchHeaders> matchHeaders,
+    Apigatewayv2RoutingRuleMatchHeaders matchHeaders,
   ) = Apigatewayv2RoutingRuleConditionMatchHeaders;
 
   /// The Terraform argument this choice sets.
@@ -78,7 +77,7 @@ final class Apigatewayv2RoutingRuleConditionMatchBasePaths
     extends Apigatewayv2RoutingRuleCondition {
   const Apigatewayv2RoutingRuleConditionMatchBasePaths(this.matchBasePaths);
 
-  final List<Apigatewayv2RoutingRuleMatchBasePaths> matchBasePaths;
+  final Apigatewayv2RoutingRuleMatchBasePaths matchBasePaths;
 
   @internal
   @override
@@ -87,7 +86,7 @@ final class Apigatewayv2RoutingRuleConditionMatchBasePaths
   @internal
   @override
   Map<String, Object?> encode() => {
-    'match_base_paths': [for (final e in matchBasePaths) e.encode()],
+    'match_base_paths': [matchBasePaths.encode()],
   };
 }
 
@@ -96,7 +95,7 @@ final class Apigatewayv2RoutingRuleConditionMatchHeaders
     extends Apigatewayv2RoutingRuleCondition {
   const Apigatewayv2RoutingRuleConditionMatchHeaders(this.matchHeaders);
 
-  final List<Apigatewayv2RoutingRuleMatchHeaders> matchHeaders;
+  final Apigatewayv2RoutingRuleMatchHeaders matchHeaders;
 
   @internal
   @override
@@ -105,7 +104,7 @@ final class Apigatewayv2RoutingRuleConditionMatchHeaders
   @internal
   @override
   Map<String, Object?> encode() => {
-    'match_headers': [for (final e in matchHeaders) e.encode()],
+    'match_headers': [matchHeaders.encode()],
   };
 }
 
@@ -125,13 +124,13 @@ final class Apigatewayv2RoutingRuleMatchBasePaths {
 /// `aws_apigatewayv2_routing_rule` (derived from provider schema).
 @immutable
 final class Apigatewayv2RoutingRuleMatchHeaders {
-  const Apigatewayv2RoutingRuleMatchHeaders({this.anyOf});
+  const Apigatewayv2RoutingRuleMatchHeaders({required this.anyOf});
 
-  final List<Apigatewayv2RoutingRuleAnyOf>? anyOf;
+  final Apigatewayv2RoutingRuleAnyOf anyOf;
 
   @internal
   Map<String, Object?> encode() => {
-    if (anyOf != null) 'any_of': [for (final e in anyOf!) e.encode()],
+    'any_of': [anyOf.encode()],
   };
 }
 
@@ -162,8 +161,8 @@ final class AwsApigatewayv2RoutingRule extends Resource {
     required TfArg<String> domainName,
     required TfArg<num> priority,
     TfArg<String>? region,
-    List<Apigatewayv2RoutingRuleAction>? action,
-    List<Apigatewayv2RoutingRuleCondition>? condition,
+    required List<Apigatewayv2RoutingRuleAction> action,
+    required List<Apigatewayv2RoutingRuleCondition> condition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -174,12 +173,8 @@ final class AwsApigatewayv2RoutingRule extends Resource {
            'domain_name': domainName,
            'priority': priority,
            'region': ?region,
-           if (action != null)
-             'action': TfArg.literal([for (final e in action) e.encode()]),
-           if (condition != null)
-             'condition': TfArg.literal([
-               for (final e in condition) e.encode(),
-             ]),
+           'action': TfArg.literal([for (final e in action) e.encode()]),
+           'condition': TfArg.literal([for (final e in condition) e.encode()]),
          },
        );
 

@@ -19,6 +19,8 @@ extension type const LambdamicrovmsImageAdditionalOsCapabilities._(
     : this._(TfArg.expression(template));
   const LambdamicrovmsImageAdditionalOsCapabilities.arg(TfArg<String> arg)
     : this._(arg);
+  LambdamicrovmsImageAdditionalOsCapabilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = LambdamicrovmsImageAdditionalOsCapabilities._(
     TfArgLiteral('ALL'),
@@ -71,8 +73,7 @@ extension type const LambdamicrovmsImageArchitecture._(TfArg<String> _)
 final class AwsLambdamicrovmsImage extends Resource {
   AwsLambdamicrovmsImage(
     super.localName, {
-    EnumList<LambdamicrovmsImageAdditionalOsCapabilities>?
-    additionalOsCapabilities,
+    List<LambdamicrovmsImageAdditionalOsCapabilities>? additionalOsCapabilities,
     required TfArg<String> baseImageArn,
     TfArg<String>? baseImageVersion,
     required RefTo<AwsIamRole> buildRoleArn,
@@ -82,7 +83,7 @@ final class AwsLambdamicrovmsImage extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<LambdamicrovmsImageCodeArtifact>? codeArtifact,
+    required LambdamicrovmsImageCodeArtifact codeArtifact,
     List<LambdamicrovmsImageCpuConfiguration>? cpuConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -91,7 +92,7 @@ final class AwsLambdamicrovmsImage extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'additional_os_capabilities': ?additionalOsCapabilities,
+           'additional_os_capabilities': ?additionalOsCapabilities?.encode(),
            'base_image_arn': baseImageArn,
            'base_image_version': ?baseImageVersion,
            'build_role_arn': buildRoleArn.encodeAs('arn'),
@@ -101,10 +102,7 @@ final class AwsLambdamicrovmsImage extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (codeArtifact != null)
-             'code_artifact': TfArg.literal([
-               for (final e in codeArtifact) e.encode(),
-             ]),
+           'code_artifact': TfArg.literal([codeArtifact.encode()]),
            if (cpuConfiguration != null)
              'cpu_configuration': TfArg.literal([
                for (final e in cpuConfiguration) e.encode(),

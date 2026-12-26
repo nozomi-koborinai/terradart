@@ -46,7 +46,7 @@ final class GoogleIapWebTypeAppEngineIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleAppEngineApplication> appId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapWebTypeAppEngineIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleIapWebTypeAppEngineIamBinding extends Resource {
          argMap: {
            'app_id': appId.encodeAs('app_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

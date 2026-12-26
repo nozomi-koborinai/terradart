@@ -15,7 +15,7 @@ final class AwsMskScramSecretAssociation extends Resource {
     super.localName, {
     required RefTo<AwsMskCluster> clusterArn,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecretsmanagerSecret>>> secretArnList,
+    required List<RefTo<AwsSecretsmanagerSecret>> secretArnList,
     super.lifecycle,
     super.dependsOn,
     super.provider,

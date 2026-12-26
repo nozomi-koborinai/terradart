@@ -62,7 +62,7 @@ curatedDoc: |-
   ///   networks: [
   ///     FilestoreInstanceNetworks(
   ///       network: vpc.ref,
-  ///       modes: .literal([.modeIpv4]),
+  ///       modes: [.modeIpv4],
   ///     ),
   ///   ],
   /// );

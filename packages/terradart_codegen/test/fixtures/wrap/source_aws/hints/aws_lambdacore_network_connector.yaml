@@ -15,3 +15,8 @@ properties:
             enum_values:
               - "IPv4"
               - "DualStack"
+required_blocks:
+  - "configuration"
+single_blocks:
+  - "configuration"
+  - "configuration.vpc_egress_configuration"

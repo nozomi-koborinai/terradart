@@ -12,12 +12,11 @@ const Set<String> _awsSesv2MultiRegionEndpointSensitive = <String>{};
 final class Sesv2MultiRegionEndpointDetails {
   const Sesv2MultiRegionEndpointDetails({this.routesDetails});
 
-  final List<Sesv2MultiRegionEndpointRoutesDetails>? routesDetails;
+  final Sesv2MultiRegionEndpointRoutesDetails? routesDetails;
 
   @internal
   Map<String, Object?> encode() => {
-    if (routesDetails != null)
-      'routes_details': [for (final e in routesDetails!) e.encode()],
+    if (routesDetails != null) 'routes_details': [routesDetails!.encode()],
   };
 }
 
@@ -40,7 +39,7 @@ final class AwsSesv2MultiRegionEndpoint extends Resource {
     required TfArg<String> endpointName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<Sesv2MultiRegionEndpointDetails>? details,
+    Sesv2MultiRegionEndpointDetails? details,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -51,8 +50,7 @@ final class AwsSesv2MultiRegionEndpoint extends Resource {
            'endpoint_name': endpointName,
            'region': ?region,
            'tags': ?tags,
-           if (details != null)
-             'details': TfArg.literal([for (final e in details) e.encode()]),
+           if (details != null) 'details': TfArg.literal([details.encode()]),
          },
        );
 

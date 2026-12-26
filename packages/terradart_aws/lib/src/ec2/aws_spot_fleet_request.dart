@@ -320,7 +320,7 @@ final class SpotFleetRequestLaunchSpecification {
 
   final TfArg<String>? userData;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds;
 
   final TfArg<String>? weightedCapacity;
 
@@ -639,12 +639,12 @@ final class SpotFleetRequestInstanceRequirements {
     this.vcpuCount,
   });
 
-  final EnumList<SpotFleetRequestAcceleratorManufacturers>?
+  final List<SpotFleetRequestAcceleratorManufacturers>?
   acceleratorManufacturers;
 
-  final EnumList<SpotFleetRequestAcceleratorNames>? acceleratorNames;
+  final List<SpotFleetRequestAcceleratorNames>? acceleratorNames;
 
-  final EnumList<SpotFleetRequestAcceleratorTypes>? acceleratorTypes;
+  final List<SpotFleetRequestAcceleratorTypes>? acceleratorTypes;
 
   final TfArg<List<String>>? allowedInstanceTypes;
 
@@ -652,15 +652,15 @@ final class SpotFleetRequestInstanceRequirements {
 
   final SpotFleetRequestBurstablePerformance? burstablePerformance;
 
-  final EnumList<SpotFleetRequestCpuManufacturers>? cpuManufacturers;
+  final List<SpotFleetRequestCpuManufacturers>? cpuManufacturers;
 
   final TfArg<List<String>>? excludedInstanceTypes;
 
-  final EnumList<SpotFleetRequestInstanceGenerations>? instanceGenerations;
+  final List<SpotFleetRequestInstanceGenerations>? instanceGenerations;
 
   final SpotFleetRequestLocalStorage? localStorage;
 
-  final EnumList<SpotFleetRequestLocalStorageTypes>? localStorageTypes;
+  final List<SpotFleetRequestLocalStorageTypes>? localStorageTypes;
 
   final TfArg<num>? onDemandMaxPricePercentageOverLowestPrice;
 
@@ -725,6 +725,8 @@ extension type const SpotFleetRequestAcceleratorManufacturers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAcceleratorManufacturers.arg(TfArg<String> arg)
     : this._(arg);
+  SpotFleetRequestAcceleratorManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonWebServices = SpotFleetRequestAcceleratorManufacturers._(
     TfArgLiteral('amazon-web-services'),
@@ -759,6 +761,8 @@ extension type const SpotFleetRequestAcceleratorNames._(TfArg<String> _)
   SpotFleetRequestAcceleratorNames.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAcceleratorNames.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestAcceleratorNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const a100 = SpotFleetRequestAcceleratorNames._(TfArgLiteral('a100'));
   static const inferentia = SpotFleetRequestAcceleratorNames._(
@@ -823,6 +827,8 @@ extension type const SpotFleetRequestAcceleratorTypes._(TfArg<String> _)
   SpotFleetRequestAcceleratorTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAcceleratorTypes.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestAcceleratorTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const gpu = SpotFleetRequestAcceleratorTypes._(TfArgLiteral('gpu'));
   static const fpga = SpotFleetRequestAcceleratorTypes._(TfArgLiteral('fpga'));
@@ -896,6 +902,8 @@ extension type const SpotFleetRequestCpuManufacturers._(TfArg<String> _)
   SpotFleetRequestCpuManufacturers.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestCpuManufacturers.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestCpuManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const intel = SpotFleetRequestCpuManufacturers._(
     TfArgLiteral('intel'),
@@ -925,6 +933,8 @@ extension type const SpotFleetRequestInstanceGenerations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpotFleetRequestInstanceGenerations.arg(TfArg<String> arg)
     : this._(arg);
+  SpotFleetRequestInstanceGenerations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const current = SpotFleetRequestInstanceGenerations._(
     TfArgLiteral('current'),
@@ -973,6 +983,8 @@ extension type const SpotFleetRequestLocalStorageTypes._(TfArg<String> _)
   SpotFleetRequestLocalStorageTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestLocalStorageTypes.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestLocalStorageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hdd = SpotFleetRequestLocalStorageTypes._(TfArgLiteral('hdd'));
   static const ssd = SpotFleetRequestLocalStorageTypes._(TfArgLiteral('ssd'));
@@ -1207,7 +1219,7 @@ final class AwsSpotFleetRequest extends Resource {
     TfArg<Map<String, String>>? tags,
     required TfArg<num> targetCapacity,
     SpotFleetRequestTargetCapacityUnitType? targetCapacityUnitType,
-    TfArg<List<RefTo<AwsAlbTargetGroup>>>? targetGroupArns,
+    List<RefTo<AwsAlbTargetGroup>>? targetGroupArns,
     TfArg<String>? terminateInstancesOnDelete,
     TfArg<bool>? terminateInstancesWithExpiration,
     TfArg<String>? validFrom,

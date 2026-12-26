@@ -37,7 +37,7 @@ final class AwsAppfabricAppAuthorizationConnection extends Resource {
     required RefTo<AwsAppfabricAppAuthorization> appAuthorizationArn,
     required RefTo<AwsAppfabricAppBundle> appBundleArn,
     TfArg<String>? region,
-    List<AppfabricAppAuthorizationConnectionAuthRequest>? authRequest,
+    AppfabricAppAuthorizationConnectionAuthRequest? authRequest,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,9 +49,7 @@ final class AwsAppfabricAppAuthorizationConnection extends Resource {
            'app_bundle_arn': appBundleArn.encodeAs('arn'),
            'region': ?region,
            if (authRequest != null)
-             'auth_request': TfArg.literal([
-               for (final e in authRequest) e.encode(),
-             ]),
+             'auth_request': TfArg.literal([authRequest.encode()]),
          },
        );
 

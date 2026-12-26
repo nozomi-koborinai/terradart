@@ -11,6 +11,7 @@ export 'src/cosmosdb/azurerm_cosmosdb_account.dart'
         CosmosdbAccountAllowedMethods,
         CosmosdbAccountAnalyticalStorage,
         CosmosdbAccountBackup,
+        CosmosdbAccountBackupType,
         CosmosdbAccountCapabilities,
         CosmosdbAccountCapabilitiesName,
         CosmosdbAccountCapacity,
@@ -22,6 +23,7 @@ export 'src/cosmosdb/azurerm_cosmosdb_account.dart'
         CosmosdbAccountGeoLocation,
         CosmosdbAccountGremlinDatabase,
         CosmosdbAccountIdentity,
+        CosmosdbAccountIdentityType,
         CosmosdbAccountKind,
         CosmosdbAccountMinimalTlsVersion,
         CosmosdbAccountMongoServerVersion,
@@ -30,13 +32,13 @@ export 'src/cosmosdb/azurerm_cosmosdb_account.dart'
         CosmosdbAccountSchemaType,
         CosmosdbAccountStorageRedundancy,
         CosmosdbAccountTier,
-        CosmosdbAccountType,
         CosmosdbAccountVirtualNetworkRule;
 export 'src/cosmosdb/azurerm_cosmosdb_cassandra_cluster.dart'
     show
         AzurermCosmosdbCassandraCluster,
         CosmosdbCassandraClusterAuthenticationMethod,
         CosmosdbCassandraClusterIdentity,
+        CosmosdbCassandraClusterType,
         CosmosdbCassandraClusterVersion;
 export 'src/cosmosdb/azurerm_cosmosdb_cassandra_datacenter.dart'
     show AzurermCosmosdbCassandraDatacenter;

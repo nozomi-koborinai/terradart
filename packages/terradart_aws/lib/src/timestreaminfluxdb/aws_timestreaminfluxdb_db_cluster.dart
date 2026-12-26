@@ -234,12 +234,12 @@ final class TimestreaminfluxdbDbClusterLogDeliveryConfiguration {
     this.s3Configuration,
   });
 
-  final List<TimestreaminfluxdbDbClusterS3Configuration>? s3Configuration;
+  final TimestreaminfluxdbDbClusterS3Configuration? s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
     if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+      's3_configuration': [s3Configuration!.encode()],
   };
 }
 
@@ -350,14 +350,14 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    TfArg<List<RefTo<AwsSubnet>>>? vpcSubnetIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSubnet>>? vpcSubnetIds,
     List<TimestreaminfluxdbDbClusterDbBackupConfiguration>?
     dbBackupConfiguration,
-    List<TimestreaminfluxdbDbClusterLogDeliveryConfiguration>?
+    TimestreaminfluxdbDbClusterLogDeliveryConfiguration?
     logDeliveryConfiguration,
-    List<TimestreaminfluxdbDbClusterMaintenanceSchedule>? maintenanceSchedule,
-    List<TimestreaminfluxdbDbClusterRestore>? restore,
+    TimestreaminfluxdbDbClusterMaintenanceSchedule? maintenanceSchedule,
+    TimestreaminfluxdbDbClusterRestore? restore,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -389,14 +389,13 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
              ]),
            if (logDeliveryConfiguration != null)
              'log_delivery_configuration': TfArg.literal([
-               for (final e in logDeliveryConfiguration) e.encode(),
+               logDeliveryConfiguration.encode(),
              ]),
            if (maintenanceSchedule != null)
              'maintenance_schedule': TfArg.literal([
-               for (final e in maintenanceSchedule) e.encode(),
+               maintenanceSchedule.encode(),
              ]),
-           if (restore != null)
-             'restore': TfArg.literal([for (final e in restore) e.encode()]),
+           if (restore != null) 'restore': TfArg.literal([restore.encode()]),
          },
        );
 

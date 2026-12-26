@@ -62,7 +62,7 @@ final class AwsObservabilityadminS3TableIntegration extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
-    List<ObservabilityadminS3TableIntegrationEncryption>? encryption,
+    required ObservabilityadminS3TableIntegrationEncryption encryption,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -73,10 +73,7 @@ final class AwsObservabilityadminS3TableIntegration extends Resource {
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
            'tags': ?tags,
-           if (encryption != null)
-             'encryption': TfArg.literal([
-               for (final e in encryption) e.encode(),
-             ]),
+           'encryption': TfArg.literal([encryption.encode()]),
          },
        );
 

@@ -47,7 +47,7 @@ final class GoogleHealthcareConsentStoreIamBinding extends Resource {
     required RefTo<GoogleHealthcareConsentStore> consentStore,
     TfArg<String>? dataset,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     HealthcareConsentStoreIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -59,7 +59,7 @@ final class GoogleHealthcareConsentStoreIamBinding extends Resource {
            'consent_store_id': consentStore.encodeAs('name'),
            'dataset': ?(dataset ?? consentStore.alsoAs('dataset')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

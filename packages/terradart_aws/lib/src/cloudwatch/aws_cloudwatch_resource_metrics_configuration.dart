@@ -29,8 +29,7 @@ final class AwsCloudwatchResourceMetricsConfiguration extends Resource {
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> resourceArn,
-    List<CloudwatchResourceMetricsConfigurationMetricSelection>?
-    metricSelection,
+    CloudwatchResourceMetricsConfigurationMetricSelection? metricSelection,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -41,9 +40,7 @@ final class AwsCloudwatchResourceMetricsConfiguration extends Resource {
            'region': ?region,
            'resource_arn': resourceArn,
            if (metricSelection != null)
-             'metric_selection': TfArg.literal([
-               for (final e in metricSelection) e.encode(),
-             ]),
+             'metric_selection': TfArg.literal([metricSelection.encode()]),
          },
        );
 

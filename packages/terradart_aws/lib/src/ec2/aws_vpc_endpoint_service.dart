@@ -16,6 +16,8 @@ extension type const VpcEndpointServiceSupportedIpAddressTypes._(
     : this._(TfArg.expression(template));
   const VpcEndpointServiceSupportedIpAddressTypes.arg(TfArg<String> arg)
     : this._(arg);
+  VpcEndpointServiceSupportedIpAddressTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ipv4 = VpcEndpointServiceSupportedIpAddressTypes._(
     TfArgLiteral('ipv4'),
@@ -40,8 +42,7 @@ final class AwsVpcEndpointService extends Resource {
     TfArg<List<String>>? networkLoadBalancerArns,
     TfArg<String>? privateDnsName,
     TfArg<String>? region,
-    EnumList<VpcEndpointServiceSupportedIpAddressTypes>?
-    supportedIpAddressTypes,
+    List<VpcEndpointServiceSupportedIpAddressTypes>? supportedIpAddressTypes,
     TfArg<List<String>>? supportedRegions,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -57,7 +58,7 @@ final class AwsVpcEndpointService extends Resource {
            'network_load_balancer_arns': ?networkLoadBalancerArns,
            'private_dns_name': ?privateDnsName,
            'region': ?region,
-           'supported_ip_address_types': ?supportedIpAddressTypes,
+           'supported_ip_address_types': ?supportedIpAddressTypes?.encode(),
            'supported_regions': ?supportedRegions,
            'tags': ?tags,
          },

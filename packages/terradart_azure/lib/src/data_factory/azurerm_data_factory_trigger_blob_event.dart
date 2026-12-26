@@ -19,6 +19,8 @@ extension type const DataFactoryTriggerBlobEventEvents._(TfArg<String> _)
   DataFactoryTriggerBlobEventEvents.expression(String template)
     : this._(TfArg.expression(template));
   const DataFactoryTriggerBlobEventEvents.arg(TfArg<String> arg) : this._(arg);
+  DataFactoryTriggerBlobEventEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const microsoftStorageBlobCreated =
       DataFactoryTriggerBlobEventEvents._(
@@ -68,7 +70,7 @@ final class AzurermDataFactoryTriggerBlobEvent extends Resource {
     TfArg<String>? blobPathEndsWith,
     required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
-    required EnumList<DataFactoryTriggerBlobEventEvents> events,
+    required List<DataFactoryTriggerBlobEventEvents> events,
     TfArg<bool>? ignoreEmptyBlobs,
     required TfArg<String> name,
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -87,7 +89,7 @@ final class AzurermDataFactoryTriggerBlobEvent extends Resource {
            'blob_path_ends_with': ?blobPathEndsWith,
            'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
-           'events': events,
+           'events': events.encode(),
            'ignore_empty_blobs': ?ignoreEmptyBlobs,
            'name': name,
            'storage_account_id': storageAccountId.encodeAs('id'),

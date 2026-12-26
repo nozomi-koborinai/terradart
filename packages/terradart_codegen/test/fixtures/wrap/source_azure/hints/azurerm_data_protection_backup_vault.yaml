@@ -8,6 +8,13 @@ properties:
       - "ArchiveStore"
       - "OperationalStore"
       - "VaultStore"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: immutability
     enum_values:
       - "Disabled"

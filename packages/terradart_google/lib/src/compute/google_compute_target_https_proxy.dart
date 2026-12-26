@@ -73,7 +73,7 @@ sealed class ComputeTargetHttpsProxyCertificates {
 
   /// Sets `certificate_manager_certificates`.
   const factory ComputeTargetHttpsProxyCertificates.certificateManagerCertificates(
-    TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+    List<RefTo<GoogleCertificateManagerCertificate>>
     certificateManagerCertificates,
   ) = ComputeTargetHttpsProxyCertificateManagerCertificates;
 
@@ -102,7 +102,7 @@ final class ComputeTargetHttpsProxyCertificateManagerCertificates
     this.certificateManagerCertificates,
   );
 
-  final TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+  final List<RefTo<GoogleCertificateManagerCertificate>>
   certificateManagerCertificates;
 
   @internal

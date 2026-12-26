@@ -240,15 +240,40 @@ final class VirtualMachineBootDiagnostics {
 final class VirtualMachineIdentity {
   const VirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final VirtualMachineType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const VirtualMachineType._(TfArg<String> _)
+    implements TfArg<String> {
+  VirtualMachineType.variable(String name) : this._(TfArg.variable(name));
+  VirtualMachineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const VirtualMachineType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = VirtualMachineType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = VirtualMachineType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = VirtualMachineType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<VirtualMachineType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `os_profile` block of
@@ -747,7 +772,7 @@ final class AzurermVirtualMachine extends Resource {
     VirtualMachineLicenseType? licenseType,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
+    required List<RefTo<AzurermNetworkInterface>> networkInterfaceIds,
     RefTo<AzurermNetworkInterface>? primaryNetworkInterfaceId,
     RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     required RefTo<AzurermResourceGroup> resourceGroupName,

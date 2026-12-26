@@ -283,7 +283,7 @@ final class AwsElasticacheCluster extends Resource {
     TfArg<List<String>>? preferredAvailabilityZones,
     TfArg<String>? preferredOutpostArn,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     TfArg<List<String>>? snapshotArns,
     TfArg<String>? snapshotName,
     TfArg<num>? snapshotRetentionLimit,

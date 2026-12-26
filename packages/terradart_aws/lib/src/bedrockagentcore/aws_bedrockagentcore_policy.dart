@@ -36,13 +36,13 @@ extension type const BedrockagentcorePolicyValidationMode._(TfArg<String> _)
 /// `aws_bedrockagentcore_policy` (derived from provider schema).
 @immutable
 final class BedrockagentcorePolicyDefinition {
-  const BedrockagentcorePolicyDefinition({this.cedar});
+  const BedrockagentcorePolicyDefinition({required this.cedar});
 
-  final List<BedrockagentcorePolicyCedar>? cedar;
+  final BedrockagentcorePolicyCedar cedar;
 
   @internal
   Map<String, Object?> encode() => {
-    if (cedar != null) 'cedar': [for (final e in cedar!) e.encode()],
+    'cedar': [cedar.encode()],
   };
 }
 
@@ -67,7 +67,7 @@ final class AwsBedrockagentcorePolicy extends Resource {
     required RefTo<AwsBedrockagentcorePolicyEngine> policyEngineId,
     TfArg<String>? region,
     BedrockagentcorePolicyValidationMode? validationMode,
-    List<BedrockagentcorePolicyDefinition>? definition,
+    required BedrockagentcorePolicyDefinition definition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -80,10 +80,7 @@ final class AwsBedrockagentcorePolicy extends Resource {
            'policy_engine_id': policyEngineId.encodeAs('policy_engine_id'),
            'region': ?region,
            'validation_mode': ?validationMode,
-           if (definition != null)
-             'definition': TfArg.literal([
-               for (final e in definition) e.encode(),
-             ]),
+           'definition': TfArg.literal([definition.encode()]),
          },
        );
 

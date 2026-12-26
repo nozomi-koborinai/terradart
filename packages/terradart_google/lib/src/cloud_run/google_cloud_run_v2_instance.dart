@@ -189,24 +189,73 @@ final class CloudRunV2InstanceContainers {
 /// `google_cloud_run_v2_instance` (derived from provider schema).
 @immutable
 final class CloudRunV2InstanceEnv {
-  const CloudRunV2InstanceEnv({
-    required this.name,
-    this.value,
-    this.valueSource,
-  });
+  const CloudRunV2InstanceEnv({required this.name, required this.source});
 
   final TfArg<String> name;
 
-  final TfArg<String>? value;
-
-  final CloudRunV2InstanceValueSource? valueSource;
+  final CloudRunV2InstanceEnvSource source;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'value': ?value?.toTfJson(),
-    'value_source': ?valueSource?.encode(),
+    ...source.encode(),
   };
+}
+
+/// Exactly one of `value`, `value_source` on the `containers.env` block of `google_cloud_run_v2_instance`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.value(...)`.
+sealed class CloudRunV2InstanceEnvSource {
+  const CloudRunV2InstanceEnvSource();
+
+  /// Sets `value`.
+  const factory CloudRunV2InstanceEnvSource.value(TfArg<String> value) =
+      CloudRunV2InstanceEnvSourceValue;
+
+  /// Sets `value_source`.
+  const factory CloudRunV2InstanceEnvSource.valueSource(
+    CloudRunV2InstanceValueSource valueSource,
+  ) = CloudRunV2InstanceEnvValueSource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [CloudRunV2InstanceEnvSource.value] choice: sets `value`.
+final class CloudRunV2InstanceEnvSourceValue
+    extends CloudRunV2InstanceEnvSource {
+  const CloudRunV2InstanceEnvSourceValue(this.value);
+
+  final TfArg<String> value;
+
+  @internal
+  @override
+  String get blockKey => 'value';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'value': value.toTfJson()};
+}
+
+/// The [CloudRunV2InstanceEnvSource.valueSource] choice: sets `value_source`.
+final class CloudRunV2InstanceEnvValueSource
+    extends CloudRunV2InstanceEnvSource {
+  const CloudRunV2InstanceEnvValueSource(this.valueSource);
+
+  final CloudRunV2InstanceValueSource valueSource;
+
+  @internal
+  @override
+  String get blockKey => 'value_source';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'value_source': valueSource.encode()};
 }
 
 /// Typed helper for the `containers.env.value_source` block of
@@ -533,36 +582,133 @@ final class CloudRunV2InstanceTemplatesEnv {
 /// `google_cloud_run_v2_instance` (derived from provider schema).
 @immutable
 final class CloudRunV2InstanceVolumes {
-  const CloudRunV2InstanceVolumes({
-    required this.name,
-    this.cloudSqlInstance,
-    this.emptyDir,
-    this.gcs,
-    this.nfs,
-    this.secret,
-  });
+  const CloudRunV2InstanceVolumes({required this.name, required this.source});
 
   final TfArg<String> name;
 
-  final CloudRunV2InstanceCloudSqlInstance? cloudSqlInstance;
-
-  final CloudRunV2InstanceEmptyDir? emptyDir;
-
-  final CloudRunV2InstanceGcs? gcs;
-
-  final CloudRunV2InstanceNfs? nfs;
-
-  final CloudRunV2InstanceSecret? secret;
+  final CloudRunV2InstanceSource source;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'cloud_sql_instance': ?cloudSqlInstance?.encode(),
-    'empty_dir': ?emptyDir?.encode(),
-    'gcs': ?gcs?.encode(),
-    'nfs': ?nfs?.encode(),
-    'secret': ?secret?.encode(),
+    ...source.encode(),
   };
+}
+
+/// Exactly one of `cloud_sql_instance`, `empty_dir`, `gcs`, `nfs`, `secret` on the `volumes` block of `google_cloud_run_v2_instance`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.cloudSqlInstance(...)`.
+sealed class CloudRunV2InstanceSource {
+  const CloudRunV2InstanceSource();
+
+  /// Sets `cloud_sql_instance`.
+  const factory CloudRunV2InstanceSource.cloudSqlInstance(
+    CloudRunV2InstanceCloudSqlInstance cloudSqlInstance,
+  ) = CloudRunV2InstanceSourceCloudSqlInstance;
+
+  /// Sets `empty_dir`.
+  const factory CloudRunV2InstanceSource.emptyDir(
+    CloudRunV2InstanceEmptyDir emptyDir,
+  ) = CloudRunV2InstanceSourceEmptyDir;
+
+  /// Sets `gcs`.
+  const factory CloudRunV2InstanceSource.gcs(CloudRunV2InstanceGcs gcs) =
+      CloudRunV2InstanceSourceGcs;
+
+  /// Sets `nfs`.
+  const factory CloudRunV2InstanceSource.nfs(CloudRunV2InstanceNfs nfs) =
+      CloudRunV2InstanceSourceNfs;
+
+  /// Sets `secret`.
+  const factory CloudRunV2InstanceSource.secret(
+    CloudRunV2InstanceSecret secret,
+  ) = CloudRunV2InstanceSourceSecret;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [CloudRunV2InstanceSource.cloudSqlInstance] choice: sets `cloud_sql_instance`.
+final class CloudRunV2InstanceSourceCloudSqlInstance
+    extends CloudRunV2InstanceSource {
+  const CloudRunV2InstanceSourceCloudSqlInstance(this.cloudSqlInstance);
+
+  final CloudRunV2InstanceCloudSqlInstance cloudSqlInstance;
+
+  @internal
+  @override
+  String get blockKey => 'cloud_sql_instance';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'cloud_sql_instance': cloudSqlInstance.encode(),
+  };
+}
+
+/// The [CloudRunV2InstanceSource.emptyDir] choice: sets `empty_dir`.
+final class CloudRunV2InstanceSourceEmptyDir extends CloudRunV2InstanceSource {
+  const CloudRunV2InstanceSourceEmptyDir(this.emptyDir);
+
+  final CloudRunV2InstanceEmptyDir emptyDir;
+
+  @internal
+  @override
+  String get blockKey => 'empty_dir';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'empty_dir': emptyDir.encode()};
+}
+
+/// The [CloudRunV2InstanceSource.gcs] choice: sets `gcs`.
+final class CloudRunV2InstanceSourceGcs extends CloudRunV2InstanceSource {
+  const CloudRunV2InstanceSourceGcs(this.gcs);
+
+  final CloudRunV2InstanceGcs gcs;
+
+  @internal
+  @override
+  String get blockKey => 'gcs';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'gcs': gcs.encode()};
+}
+
+/// The [CloudRunV2InstanceSource.nfs] choice: sets `nfs`.
+final class CloudRunV2InstanceSourceNfs extends CloudRunV2InstanceSource {
+  const CloudRunV2InstanceSourceNfs(this.nfs);
+
+  final CloudRunV2InstanceNfs nfs;
+
+  @internal
+  @override
+  String get blockKey => 'nfs';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'nfs': nfs.encode()};
+}
+
+/// The [CloudRunV2InstanceSource.secret] choice: sets `secret`.
+final class CloudRunV2InstanceSourceSecret extends CloudRunV2InstanceSource {
+  const CloudRunV2InstanceSourceSecret(this.secret);
+
+  final CloudRunV2InstanceSecret secret;
+
+  @internal
+  @override
+  String get blockKey => 'secret';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'secret': secret.encode()};
 }
 
 /// Typed helper for the `volumes.cloud_sql_instance` block of
@@ -571,7 +717,7 @@ final class CloudRunV2InstanceVolumes {
 final class CloudRunV2InstanceCloudSqlInstance {
   const CloudRunV2InstanceCloudSqlInstance({this.instances});
 
-  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
+  final List<RefTo<GoogleSqlDatabaseInstance>>? instances;
 
   @internal
   Map<String, Object?> encode() => {
@@ -708,27 +854,27 @@ final class CloudRunV2InstanceItems {
 final class GoogleCloudRunV2Instance extends Resource {
   GoogleCloudRunV2Instance(
     super.localName, {
-    TfArg<Map<String, String>>? annotations,
-    TfArg<String>? client,
-    TfArg<String>? clientVersion,
+    required TfArg<String> name,
+    required TfArg<String> location,
+    required List<CloudRunV2InstanceContainers> containers,
+    List<CloudRunV2InstanceVolumes>? volumes,
+    CloudRunV2InstanceSandboxes? sandboxes,
+    RefTo<GoogleServiceAccount>? serviceAccount,
+    CloudRunV2InstanceIngress? ingress,
+    CloudRunV2InstanceLaunchStage? launchStage,
+    CloudRunV2InstanceRestartPolicy? restartPolicy,
+    TfArg<bool>? invokerIamDisabled,
     TfArg<bool>? defaultUriDisabled,
-    TfArg<String>? deletionPolicy,
     TfArg<String>? encryptionKey,
     CloudRunV2InstanceEncryptionKeyRevocationAction?
     encryptionKeyRevocationAction,
     TfArg<String>? encryptionKeyShutdownDuration,
-    CloudRunV2InstanceIngress? ingress,
-    TfArg<bool>? invokerIamDisabled,
     TfArg<Map<String, String>>? labels,
-    CloudRunV2InstanceLaunchStage? launchStage,
-    required TfArg<String> location,
-    required TfArg<String> name,
+    TfArg<Map<String, String>>? annotations,
+    TfArg<String>? client,
+    TfArg<String>? clientVersion,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
-    CloudRunV2InstanceRestartPolicy? restartPolicy,
-    RefTo<GoogleServiceAccount>? serviceAccount,
-    required List<CloudRunV2InstanceContainers> containers,
-    CloudRunV2InstanceSandboxes? sandboxes,
-    List<CloudRunV2InstanceVolumes>? volumes,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -736,30 +882,30 @@ final class GoogleCloudRunV2Instance extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'client': ?client,
-           'client_version': ?clientVersion,
-           'default_uri_disabled': ?defaultUriDisabled,
-           'deletion_policy': ?deletionPolicy,
-           'encryption_key': ?encryptionKey,
-           'encryption_key_revocation_action': ?encryptionKeyRevocationAction,
-           'encryption_key_shutdown_duration': ?encryptionKeyShutdownDuration,
-           'ingress': ?ingress,
-           'invoker_iam_disabled': ?invokerIamDisabled,
-           'labels': ?labels,
-           'launch_stage': ?launchStage,
-           'location': location,
            'name': name,
-           'project': ?project,
-           'restart_policy': ?restartPolicy,
-           'service_account': ?serviceAccount?.encodeAs('email'),
+           'location': location,
            'containers': TfArg.literal([
              for (final e in containers) e.encode(),
            ]),
-           if (sandboxes != null)
-             'sandboxes': TfArg.literal(sandboxes.encode()),
            if (volumes != null)
              'volumes': TfArg.literal([for (final e in volumes) e.encode()]),
+           if (sandboxes != null)
+             'sandboxes': TfArg.literal(sandboxes.encode()),
+           'service_account': ?serviceAccount?.encodeAs('email'),
+           'ingress': ?ingress,
+           'launch_stage': ?launchStage,
+           'restart_policy': ?restartPolicy,
+           'invoker_iam_disabled': ?invokerIamDisabled,
+           'default_uri_disabled': ?defaultUriDisabled,
+           'encryption_key': ?encryptionKey,
+           'encryption_key_revocation_action': ?encryptionKeyRevocationAction,
+           'encryption_key_shutdown_duration': ?encryptionKeyShutdownDuration,
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'client': ?client,
+           'client_version': ?clientVersion,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

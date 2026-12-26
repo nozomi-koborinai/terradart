@@ -165,7 +165,7 @@ sealed class ContainerGroupAddress {
 
   /// Sets `subnet_ids`.
   const factory ContainerGroupAddress.subnetIds(
-    TfArg<List<RefTo<AzurermSubnet>>> subnetIds,
+    List<RefTo<AzurermSubnet>> subnetIds,
   ) = ContainerGroupAddressSubnetIds;
 
   /// The Terraform argument this choice sets.
@@ -204,7 +204,7 @@ final class ContainerGroupAddressDnsNameLabel extends ContainerGroupAddress {
 final class ContainerGroupAddressSubnetIds extends ContainerGroupAddress {
   const ContainerGroupAddressSubnetIds(this.subnetIds);
 
-  final TfArg<List<RefTo<AzurermSubnet>>> subnetIds;
+  final List<RefTo<AzurermSubnet>> subnetIds;
 
   @internal
   @override
@@ -625,15 +625,40 @@ final class ContainerGroupDnsConfig {
 final class ContainerGroupIdentity {
   const ContainerGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerGroupType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerGroupType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerGroupType.variable(String name) : this._(TfArg.variable(name));
+  ContainerGroupType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerGroupType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerGroupType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerGroupType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerGroupType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerGroupType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `image_registry_credential` block of

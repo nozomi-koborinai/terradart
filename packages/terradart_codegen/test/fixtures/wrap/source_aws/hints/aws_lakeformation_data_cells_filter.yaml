@@ -5,3 +5,11 @@ provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["table_data.column_names", "table_data.column_wildcard"]
   - ["table_data.row_filter.all_rows_wildcard", "table_data.row_filter.filter_expression"]
+required_blocks:
+  - "table_data"
+  - "table_data.row_filter"
+single_blocks:
+  - "table_data"
+  - "table_data.column_wildcard"
+  - "table_data.row_filter"
+  - "table_data.row_filter.all_rows_wildcard"

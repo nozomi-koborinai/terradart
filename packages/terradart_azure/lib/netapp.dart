@@ -6,7 +6,10 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/azurerm_netapp_account.dart'
-    show DataAzurermNetappAccount, DataNetappAccountIdentity;
+    show
+        DataAzurermNetappAccount,
+        DataNetappAccountIdentity,
+        DataNetappAccountType;
 export 'src/data/azurerm_netapp_account_encryption.dart'
     show DataAzurermNetappAccountEncryption;
 export 'src/data/azurerm_netapp_backup_policy.dart'
@@ -33,7 +36,8 @@ export 'src/netapp/azurerm_netapp_account.dart'
         AzurermNetappAccount,
         NetappAccountActiveDirectory,
         NetappAccountIdentity,
-        NetappAccountLdapSearchScope;
+        NetappAccountLdapSearchScope,
+        NetappAccountType;
 export 'src/netapp/azurerm_netapp_account_encryption.dart'
     show
         AzurermNetappAccountEncryption,

@@ -776,7 +776,7 @@ final class ComputeUrlMapRetryPolicy {
 
   final TfArg<num>? numRetries;
 
-  final EnumList<ComputeUrlMapRetryConditions>? retryConditions;
+  final List<ComputeUrlMapRetryConditions>? retryConditions;
 
   final ComputeUrlMapPerTryTimeout? perTryTimeout;
 
@@ -796,6 +796,8 @@ extension type const ComputeUrlMapRetryConditions._(TfArg<String> _)
   ComputeUrlMapRetryConditions.expression(String template)
     : this._(TfArg.expression(template));
   const ComputeUrlMapRetryConditions.arg(TfArg<String> arg) : this._(arg);
+  ComputeUrlMapRetryConditions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const v5xx = ComputeUrlMapRetryConditions._(TfArgLiteral('5xx'));
   static const gatewayError = ComputeUrlMapRetryConditions._(
@@ -1596,7 +1598,7 @@ final class ComputeUrlMapPathRuleRetryPolicy {
 
   final TfArg<num>? numRetries;
 
-  final EnumList<ComputeUrlMapRetryConditions>? retryConditions;
+  final List<ComputeUrlMapRetryConditions>? retryConditions;
 
   final ComputeUrlMapRetryPolicyPerTryTimeout? perTryTimeout;
 
@@ -2029,7 +2031,7 @@ final class ComputeUrlMapRouteRulesRetryPolicy {
 
   final TfArg<num> numRetries;
 
-  final EnumList<ComputeUrlMapRetryConditions>? retryConditions;
+  final List<ComputeUrlMapRetryConditions>? retryConditions;
 
   final ComputeUrlMapRetryPolicyPerTryTimeout? perTryTimeout;
 

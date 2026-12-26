@@ -45,7 +45,7 @@ final class GoogleSpannerDatabaseIamBinding extends Resource {
     TfArg<String>? instance,
     required RefTo<GoogleSpannerDatabase> database,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     SpannerDatabaseIamBindingCondition? condition,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleSpannerDatabaseIamBinding extends Resource {
            'instance': ?(instance ?? database.alsoAs('instance')),
            'database': database.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? database.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

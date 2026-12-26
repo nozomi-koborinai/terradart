@@ -45,7 +45,7 @@ final class GoogleComputeSubnetworkIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeSubnetwork> subnetwork,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeSubnetworkIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleComputeSubnetworkIamBinding extends Resource {
          argMap: {
            'subnetwork': subnetwork.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?region,

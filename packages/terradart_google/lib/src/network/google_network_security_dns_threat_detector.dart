@@ -60,7 +60,7 @@ final class GoogleNetworkSecurityDnsThreatDetector extends Resource {
     required TfArg<String> name,
     TfArg<String>? location,
     NetworkSecurityDnsThreatDetectorProvider? threatDetectorProvider,
-    TfArg<List<RefTo<GoogleComputeNetwork>>>? excludedNetworks,
+    List<RefTo<GoogleComputeNetwork>>? excludedNetworks,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,

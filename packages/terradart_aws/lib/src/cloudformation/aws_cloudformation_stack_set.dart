@@ -36,6 +36,8 @@ extension type const CloudformationStackSetCapabilities._(TfArg<String> _)
   CloudformationStackSetCapabilities.expression(String template)
     : this._(TfArg.expression(template));
   const CloudformationStackSetCapabilities.arg(TfArg<String> arg) : this._(arg);
+  CloudformationStackSetCapabilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const capabilityIam = CloudformationStackSetCapabilities._(
     TfArgLiteral('CAPABILITY_IAM'),
@@ -158,7 +160,7 @@ final class CloudformationStackSetAutoDeployment {
     this.retainStacksOnAccountRemoval,
   });
 
-  final TfArg<List<RefTo<AwsCloudformationStackSet>>>? dependsOnStackSets;
+  final List<RefTo<AwsCloudformationStackSet>>? dependsOnStackSets;
 
   final TfArg<bool>? enabled;
 
@@ -372,7 +374,7 @@ final class AwsCloudformationStackSet extends Resource {
     super.localName, {
     RefTo<AwsIamRole>? administrationRoleArn,
     CloudformationStackSetCallAs? callAs,
-    EnumList<CloudformationStackSetCapabilities>? capabilities,
+    List<CloudformationStackSetCapabilities>? capabilities,
     TfArg<String>? description,
     RefTo<AwsIamRole>? executionRoleName,
     required TfArg<String> name,
@@ -393,7 +395,7 @@ final class AwsCloudformationStackSet extends Resource {
          argMap: {
            'administration_role_arn': ?administrationRoleArn?.encodeAs('arn'),
            'call_as': ?callAs,
-           'capabilities': ?capabilities,
+           'capabilities': ?capabilities?.encode(),
            'description': ?description,
            'execution_role_name': ?executionRoleName?.encodeAs('name'),
            'name': name,

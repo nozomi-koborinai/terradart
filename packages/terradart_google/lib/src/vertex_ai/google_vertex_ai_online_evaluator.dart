@@ -406,14 +406,14 @@ final class VertexAiOnlineEvaluatorMetricSources {
 final class GoogleVertexAiOnlineEvaluator extends Resource {
   GoogleVertexAiOnlineEvaluator(
     super.localName, {
-    required RefTo<GoogleVertexAiReasoningEngine> agentResource,
-    TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
-    TfArg<String>? project,
     TfArg<String>? region,
+    required RefTo<GoogleVertexAiReasoningEngine> agentResource,
     required VertexAiOnlineEvaluatorCloudObservability cloudObservability,
-    required VertexAiOnlineEvaluatorConfig config,
     required List<VertexAiOnlineEvaluatorMetricSources> metricSources,
+    required VertexAiOnlineEvaluatorConfig config,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -421,16 +421,16 @@ final class GoogleVertexAiOnlineEvaluator extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_resource': agentResource.encodeAs('id'),
-           'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
-           'project': ?project,
            'region': ?region,
+           'agent_resource': agentResource.encodeAs('id'),
            'cloud_observability': TfArg.literal(cloudObservability.encode()),
-           'config': TfArg.literal(config.encode()),
            'metric_sources': TfArg.literal([
              for (final e in metricSources) e.encode(),
            ]),
+           'config': TfArg.literal(config.encode()),
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

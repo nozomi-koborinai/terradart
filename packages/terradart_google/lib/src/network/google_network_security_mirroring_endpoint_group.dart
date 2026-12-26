@@ -48,7 +48,7 @@ sealed class NetworkSecurityMirroringEndpointGroupDeploymentLink {
 
   /// Match one or more deployment groups (BROKER endpoint groups).
   const factory NetworkSecurityMirroringEndpointGroupDeploymentLink.broker(
-    TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>>
+    List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>
     mirroringDeploymentGroups,
   ) = NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink;
 
@@ -92,7 +92,7 @@ final class NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink
     this.mirroringDeploymentGroups,
   );
 
-  final TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>>
+  final List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>
   mirroringDeploymentGroups;
 
   @override

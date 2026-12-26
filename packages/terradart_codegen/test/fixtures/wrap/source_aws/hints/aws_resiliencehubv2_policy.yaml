@@ -21,3 +21,8 @@ properties:
           - "WARM_STANDBY"
           - "PILOT_LIGHT"
           - "BACKUP_AND_RESTORE"
+single_blocks:
+  - "availability_slo"
+  - "data_recovery"
+  - "multi_az"
+  - "multi_region"

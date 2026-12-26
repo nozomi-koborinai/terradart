@@ -13,14 +13,13 @@ const Set<String> _awsPrometheusAnomalyDetectorSensitive = <String>{};
 /// `aws_prometheus_anomaly_detector` (derived from provider schema).
 @immutable
 final class PrometheusAnomalyDetectorConfiguration {
-  const PrometheusAnomalyDetectorConfiguration({this.randomCutForest});
+  const PrometheusAnomalyDetectorConfiguration({required this.randomCutForest});
 
-  final List<PrometheusAnomalyDetectorRandomCutForest>? randomCutForest;
+  final PrometheusAnomalyDetectorRandomCutForest randomCutForest;
 
   @internal
   Map<String, Object?> encode() => {
-    if (randomCutForest != null)
-      'random_cut_forest': [for (final e in randomCutForest!) e.encode()],
+    'random_cut_forest': [randomCutForest.encode()],
   };
 }
 
@@ -42,10 +41,10 @@ final class PrometheusAnomalyDetectorRandomCutForest {
 
   final TfArg<num>? shingleSize;
 
-  final List<PrometheusAnomalyDetectorIgnoreNearExpectedFromAbove>?
+  final PrometheusAnomalyDetectorIgnoreNearExpectedFromAbove?
   ignoreNearExpectedFromAbove;
 
-  final List<PrometheusAnomalyDetectorIgnoreNearExpectedFromBelow>?
+  final PrometheusAnomalyDetectorIgnoreNearExpectedFromBelow?
   ignoreNearExpectedFromBelow;
 
   @internal
@@ -55,11 +54,11 @@ final class PrometheusAnomalyDetectorRandomCutForest {
     'shingle_size': ?shingleSize?.toTfJson(),
     if (ignoreNearExpectedFromAbove != null)
       'ignore_near_expected_from_above': [
-        for (final e in ignoreNearExpectedFromAbove!) e.encode(),
+        ignoreNearExpectedFromAbove!.encode(),
       ],
     if (ignoreNearExpectedFromBelow != null)
       'ignore_near_expected_from_below': [
-        for (final e in ignoreNearExpectedFromBelow!) e.encode(),
+        ignoreNearExpectedFromBelow!.encode(),
       ],
   };
 }
@@ -249,8 +248,8 @@ final class AwsPrometheusAnomalyDetector extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsPrometheusWorkspace> workspaceId,
-    List<PrometheusAnomalyDetectorConfiguration>? configuration,
-    List<PrometheusAnomalyDetectorMissingDataAction>? missingDataAction,
+    required PrometheusAnomalyDetectorConfiguration configuration,
+    required PrometheusAnomalyDetectorMissingDataAction missingDataAction,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -264,14 +263,8 @@ final class AwsPrometheusAnomalyDetector extends Resource {
            'region': ?region,
            'tags': ?tags,
            'workspace_id': workspaceId.encodeAs('id'),
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
-           if (missingDataAction != null)
-             'missing_data_action': TfArg.literal([
-               for (final e in missingDataAction) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
+           'missing_data_action': TfArg.literal([missingDataAction.encode()]),
          },
        );
 

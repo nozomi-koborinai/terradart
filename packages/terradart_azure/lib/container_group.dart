@@ -33,5 +33,6 @@ export 'src/container_group/azurerm_container_group.dart'
         ContainerGroupScheme,
         ContainerGroupSecurity,
         ContainerGroupSku,
+        ContainerGroupType,
         ContainerGroupVolume;
 export 'src/data/azurerm_container_group.dart' show DataAzurermContainerGroup;

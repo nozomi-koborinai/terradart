@@ -89,7 +89,7 @@ final class VertexAiIndexEndpointDeployedIndexAuthProvider {
     this.audiences,
   });
 
-  final TfArg<List<RefTo<GoogleServiceAccount>>>? allowedIssuers;
+  final List<RefTo<GoogleServiceAccount>>? allowedIssuers;
 
   final TfArg<List<String>>? audiences;
 

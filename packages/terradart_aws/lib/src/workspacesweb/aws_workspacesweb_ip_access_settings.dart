@@ -38,7 +38,7 @@ final class AwsWorkspaceswebIpAccessSettings extends Resource {
     required TfArg<String> displayName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<WorkspaceswebIpAccessSettingsIpRule>? ipRule,
+    required List<WorkspaceswebIpAccessSettingsIpRule> ipRule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -52,8 +52,7 @@ final class AwsWorkspaceswebIpAccessSettings extends Resource {
            'display_name': displayName,
            'region': ?region,
            'tags': ?tags,
-           if (ipRule != null)
-             'ip_rule': TfArg.literal([for (final e in ipRule) e.encode()]),
+           'ip_rule': TfArg.literal([for (final e in ipRule) e.encode()]),
          },
        );
 

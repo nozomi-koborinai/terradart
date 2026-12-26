@@ -25,7 +25,8 @@ export 'src/kusto/azurerm_kusto_cluster.dart'
         KustoClusterOptimizedAutoScale,
         KustoClusterPublicIpType,
         KustoClusterSku,
-        KustoClusterSkuName;
+        KustoClusterSkuName,
+        KustoClusterType;
 export 'src/kusto/azurerm_kusto_cluster_customer_managed_key.dart'
     show
         AzurermKustoClusterCustomerManagedKey,

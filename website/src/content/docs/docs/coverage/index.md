@@ -9,10 +9,10 @@ Each provider package wraps its provider's catalog at the pinned release. Its pa
 
 | Provider | Package | Resources | Data sources | In an example |
 | --- | --- | ---: | ---: | ---: |
-| [Google Cloud](/docs/coverage/google/) | `terradart_google` | 1422 | 476 | 1293 |
+| [Google Cloud](/docs/coverage/google/) | `terradart_google` | 1422 | 476 | 1349 |
 | [Google Cloud (beta-only)](/docs/coverage/google-beta/) | `terradart_google_beta` | 99 | 0 | 99 |
 | [AWS](/docs/coverage/aws/) | `terradart_aws` | 1775 | 690 | 2465 |
-| [Azure](/docs/coverage/azure/) | `terradart_azure` | 1115 | 399 | 1313 |
+| [Azure](/docs/coverage/azure/) | `terradart_azure` | 1115 | 399 | 1315 |
 | [Cloudflare](/docs/coverage/cloudflare/) | `terradart_cloudflare` | 292 | 502 | 793 |
 | [Appwrite](/docs/coverage/appwrite/) | `terradart_appwrite` | 78 | 35 | 111 |
 | [Supabase](/docs/coverage/supabase/) | `terradart_supabase` | 7 | 4 | 11 |

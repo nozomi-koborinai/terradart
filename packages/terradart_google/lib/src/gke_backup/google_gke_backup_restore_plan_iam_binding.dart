@@ -48,7 +48,7 @@ final class GoogleGkeBackupRestorePlanIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleGkeBackupRestorePlan> restorePlan,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     GkeBackupRestorePlanIamBindingCondition? condition,
     TfArg<String>? project,
@@ -61,7 +61,7 @@ final class GoogleGkeBackupRestorePlanIamBinding extends Resource {
          argMap: {
            'name': restorePlan.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? restorePlan.alsoAs('location')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

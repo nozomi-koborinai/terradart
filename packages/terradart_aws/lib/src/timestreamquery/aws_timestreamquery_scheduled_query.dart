@@ -16,15 +16,14 @@ const Set<String> _awsTimestreamqueryScheduledQuerySensitive = <String>{};
 @immutable
 final class TimestreamqueryScheduledQueryErrorReportConfiguration {
   const TimestreamqueryScheduledQueryErrorReportConfiguration({
-    this.s3Configuration,
+    required this.s3Configuration,
   });
 
-  final List<TimestreamqueryScheduledQueryS3Configuration>? s3Configuration;
+  final TimestreamqueryScheduledQueryS3Configuration s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+    's3_configuration': [s3Configuration.encode()],
   };
 }
 
@@ -222,15 +221,14 @@ final class TimestreamqueryScheduledQueryTemporalRange {
 @immutable
 final class TimestreamqueryScheduledQueryNotificationConfiguration {
   const TimestreamqueryScheduledQueryNotificationConfiguration({
-    this.snsConfiguration,
+    required this.snsConfiguration,
   });
 
-  final List<TimestreamqueryScheduledQuerySnsConfiguration>? snsConfiguration;
+  final TimestreamqueryScheduledQuerySnsConfiguration snsConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (snsConfiguration != null)
-      'sns_configuration': [for (final e in snsConfiguration!) e.encode()],
+    'sns_configuration': [snsConfiguration.encode()],
   };
 }
 
@@ -302,18 +300,15 @@ final class TimestreamqueryScheduledQueryScheduleConfiguration {
 @immutable
 final class TimestreamqueryScheduledQueryTargetConfiguration {
   const TimestreamqueryScheduledQueryTargetConfiguration({
-    this.timestreamConfiguration,
+    required this.timestreamConfiguration,
   });
 
-  final List<TimestreamqueryScheduledQueryTimestreamConfiguration>?
+  final TimestreamqueryScheduledQueryTimestreamConfiguration
   timestreamConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (timestreamConfiguration != null)
-      'timestream_configuration': [
-        for (final e in timestreamConfiguration!) e.encode(),
-      ],
+    'timestream_configuration': [timestreamConfiguration.encode()],
   };
 }
 
@@ -326,7 +321,7 @@ final class TimestreamqueryScheduledQueryTimestreamConfiguration {
     this.measureNameColumn,
     required this.tableName,
     required this.timeColumn,
-    this.dimensionMapping,
+    required this.dimensionMapping,
     this.mixedMeasureMapping,
     this.multiMeasureMappings,
   });
@@ -339,13 +334,12 @@ final class TimestreamqueryScheduledQueryTimestreamConfiguration {
 
   final TfArg<String> timeColumn;
 
-  final List<TimestreamqueryScheduledQueryDimensionMapping>? dimensionMapping;
+  final List<TimestreamqueryScheduledQueryDimensionMapping> dimensionMapping;
 
   final List<TimestreamqueryScheduledQueryMixedMeasureMapping>?
   mixedMeasureMapping;
 
-  final List<TimestreamqueryScheduledQueryMultiMeasureMappings>?
-  multiMeasureMappings;
+  final TimestreamqueryScheduledQueryMultiMeasureMappings? multiMeasureMappings;
 
   @internal
   Map<String, Object?> encode() => {
@@ -353,16 +347,13 @@ final class TimestreamqueryScheduledQueryTimestreamConfiguration {
     'measure_name_column': ?measureNameColumn?.toTfJson(),
     'table_name': tableName.toTfJson(),
     'time_column': timeColumn.toTfJson(),
-    if (dimensionMapping != null)
-      'dimension_mapping': [for (final e in dimensionMapping!) e.encode()],
+    'dimension_mapping': [for (final e in dimensionMapping) e.encode()],
     if (mixedMeasureMapping != null)
       'mixed_measure_mapping': [
         for (final e in mixedMeasureMapping!) e.encode(),
       ],
     if (multiMeasureMappings != null)
-      'multi_measure_mappings': [
-        for (final e in multiMeasureMappings!) e.encode(),
-      ],
+      'multi_measure_mappings': [multiMeasureMappings!.encode()],
   };
 }
 
@@ -555,21 +546,20 @@ extension type const TimestreamqueryScheduledQueryMultiMeasureAttributeMappingMe
 final class TimestreamqueryScheduledQueryMultiMeasureMappings {
   const TimestreamqueryScheduledQueryMultiMeasureMappings({
     this.targetMultiMeasureName,
-    this.multiMeasureAttributeMapping,
+    required this.multiMeasureAttributeMapping,
   });
 
   final TfArg<String>? targetMultiMeasureName;
 
-  final List<TimestreamqueryScheduledQueryMultiMeasureAttributeMapping>?
+  final List<TimestreamqueryScheduledQueryMultiMeasureAttributeMapping>
   multiMeasureAttributeMapping;
 
   @internal
   Map<String, Object?> encode() => {
     'target_multi_measure_name': ?targetMultiMeasureName?.toTfJson(),
-    if (multiMeasureAttributeMapping != null)
-      'multi_measure_attribute_mapping': [
-        for (final e in multiMeasureAttributeMapping!) e.encode(),
-      ],
+    'multi_measure_attribute_mapping': [
+      for (final e in multiMeasureAttributeMapping) e.encode(),
+    ],
   };
 }
 
@@ -583,15 +573,16 @@ final class AwsTimestreamqueryScheduledQuery extends Resource {
     required TfArg<String> queryString,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<TimestreamqueryScheduledQueryErrorReportConfiguration>?
+    required TimestreamqueryScheduledQueryErrorReportConfiguration
     errorReportConfiguration,
     List<TimestreamqueryScheduledQueryLastRunSummary>? lastRunSummary,
-    List<TimestreamqueryScheduledQueryNotificationConfiguration>?
+    required TimestreamqueryScheduledQueryNotificationConfiguration
     notificationConfiguration,
     List<TimestreamqueryScheduledQueryRecentlyFailedRuns>? recentlyFailedRuns,
-    List<TimestreamqueryScheduledQueryScheduleConfiguration>?
+    required TimestreamqueryScheduledQueryScheduleConfiguration
     scheduleConfiguration,
-    List<TimestreamqueryScheduledQueryTargetConfiguration>? targetConfiguration,
+    required TimestreamqueryScheduledQueryTargetConfiguration
+    targetConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -605,30 +596,26 @@ final class AwsTimestreamqueryScheduledQuery extends Resource {
            'query_string': queryString,
            'region': ?region,
            'tags': ?tags,
-           if (errorReportConfiguration != null)
-             'error_report_configuration': TfArg.literal([
-               for (final e in errorReportConfiguration) e.encode(),
-             ]),
+           'error_report_configuration': TfArg.literal([
+             errorReportConfiguration.encode(),
+           ]),
            if (lastRunSummary != null)
              'last_run_summary': TfArg.literal([
                for (final e in lastRunSummary) e.encode(),
              ]),
-           if (notificationConfiguration != null)
-             'notification_configuration': TfArg.literal([
-               for (final e in notificationConfiguration) e.encode(),
-             ]),
+           'notification_configuration': TfArg.literal([
+             notificationConfiguration.encode(),
+           ]),
            if (recentlyFailedRuns != null)
              'recently_failed_runs': TfArg.literal([
                for (final e in recentlyFailedRuns) e.encode(),
              ]),
-           if (scheduleConfiguration != null)
-             'schedule_configuration': TfArg.literal([
-               for (final e in scheduleConfiguration) e.encode(),
-             ]),
-           if (targetConfiguration != null)
-             'target_configuration': TfArg.literal([
-               for (final e in targetConfiguration) e.encode(),
-             ]),
+           'schedule_configuration': TfArg.literal([
+             scheduleConfiguration.encode(),
+           ]),
+           'target_configuration': TfArg.literal([
+             targetConfiguration.encode(),
+           ]),
          },
        );
 

@@ -62,7 +62,7 @@ final class GoogleApigeeDeveloperApp extends Resource {
     required TfArg<String> orgId,
     required RefTo<GoogleApigeeDeveloper> developerEmail,
     required TfArg<String> callbackUrl,
-    TfArg<List<RefTo<GoogleApigeeApiProduct>>>? apiProducts,
+    List<RefTo<GoogleApigeeApiProduct>>? apiProducts,
     TfArg<List<String>>? scopes,
     TfArg<String>? keyExpiresIn,
     TfArg<String>? consumerKey,

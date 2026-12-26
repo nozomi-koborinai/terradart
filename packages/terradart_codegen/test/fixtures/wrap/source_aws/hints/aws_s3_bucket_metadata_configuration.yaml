@@ -31,3 +31,15 @@ properties:
                 enum_values:
                   - "ENABLED"
                   - "DISABLED"
+required_blocks:
+  - "metadata_configuration"
+  - "metadata_configuration.inventory_table_configuration"
+  - "metadata_configuration.journal_table_configuration"
+  - "metadata_configuration.journal_table_configuration.record_expiration"
+single_blocks:
+  - "metadata_configuration"
+  - "metadata_configuration.inventory_table_configuration"
+  - "metadata_configuration.inventory_table_configuration.encryption_configuration"
+  - "metadata_configuration.journal_table_configuration"
+  - "metadata_configuration.journal_table_configuration.encryption_configuration"
+  - "metadata_configuration.journal_table_configuration.record_expiration"

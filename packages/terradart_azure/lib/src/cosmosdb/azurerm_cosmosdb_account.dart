@@ -180,7 +180,7 @@ final class CosmosdbAccountBackup {
 
   final CosmosdbAccountTier? tier;
 
-  final CosmosdbAccountType type;
+  final CosmosdbAccountBackupType type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -236,17 +236,20 @@ extension type const CosmosdbAccountTier._(TfArg<String> _)
 }
 
 /// `type` — derived from the provider schema description.
-extension type const CosmosdbAccountType._(TfArg<String> _)
+extension type const CosmosdbAccountBackupType._(TfArg<String> _)
     implements TfArg<String> {
-  CosmosdbAccountType.variable(String name) : this._(TfArg.variable(name));
-  CosmosdbAccountType.expression(String template)
+  CosmosdbAccountBackupType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbAccountBackupType.expression(String template)
     : this._(TfArg.expression(template));
-  const CosmosdbAccountType.arg(TfArg<String> arg) : this._(arg);
+  const CosmosdbAccountBackupType.arg(TfArg<String> arg) : this._(arg);
 
-  static const continuous = CosmosdbAccountType._(TfArgLiteral('Continuous'));
-  static const periodic = CosmosdbAccountType._(TfArgLiteral('Periodic'));
+  static const continuous = CosmosdbAccountBackupType._(
+    TfArgLiteral('Continuous'),
+  );
+  static const periodic = CosmosdbAccountBackupType._(TfArgLiteral('Periodic'));
 
-  static const List<CosmosdbAccountType> values = [continuous, periodic];
+  static const List<CosmosdbAccountBackupType> values = [continuous, periodic];
 }
 
 /// Typed helper for the `capabilities` block of
@@ -445,7 +448,7 @@ final class CosmosdbAccountCorsRule {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<CosmosdbAccountAllowedMethods> allowedMethods;
+  final List<CosmosdbAccountAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -471,6 +474,8 @@ extension type const CosmosdbAccountAllowedMethods._(TfArg<String> _)
   CosmosdbAccountAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const CosmosdbAccountAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  CosmosdbAccountAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = CosmosdbAccountAllowedMethods._(TfArgLiteral('DELETE'));
   static const get = CosmosdbAccountAllowedMethods._(TfArgLiteral('GET'));
@@ -525,15 +530,41 @@ final class CosmosdbAccountGeoLocation {
 final class CosmosdbAccountIdentity {
   const CosmosdbAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final CosmosdbAccountIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CosmosdbAccountIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  CosmosdbAccountIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbAccountIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CosmosdbAccountIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<CosmosdbAccountIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `restore` block of
@@ -552,7 +583,7 @@ final class CosmosdbAccountRestore {
 
   final TfArg<String> sourceCosmosdbAccountId;
 
-  final TfArg<List<RefTo<AzurermCosmosdbTable>>>? tablesToRestore;
+  final List<RefTo<AzurermCosmosdbTable>>? tablesToRestore;
 
   final List<CosmosdbAccountDatabase>? database;
 
@@ -575,7 +606,7 @@ final class CosmosdbAccountRestore {
 final class CosmosdbAccountDatabase {
   const CosmosdbAccountDatabase({this.collectionNames, required this.name});
 
-  final TfArg<List<RefTo<AzurermCosmosdbMongoCollection>>>? collectionNames;
+  final List<RefTo<AzurermCosmosdbMongoCollection>>? collectionNames;
 
   final TfArg<String> name;
 
@@ -592,7 +623,7 @@ final class CosmosdbAccountDatabase {
 final class CosmosdbAccountGremlinDatabase {
   const CosmosdbAccountGremlinDatabase({this.graphNames, required this.name});
 
-  final TfArg<List<RefTo<AzurermCosmosdbGremlinGraph>>>? graphNames;
+  final List<RefTo<AzurermCosmosdbGremlinGraph>>? graphNames;
 
   final RefTo<AzurermCosmosdbGremlinDatabase> name;
 

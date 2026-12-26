@@ -74,7 +74,7 @@ final class BetaLeftoverStack extends Stack {
         'api_gateway_api_config_iam_binding',
         api: .literal('terradart-leftover'),
         apiConfig: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -99,7 +99,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleApiGatewayApiIamBinding(
         'api_gateway_api_iam_binding',
         api: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -129,7 +129,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleApiGatewayGatewayIamBinding(
         'api_gateway_gateway_iam_binding',
         gateway: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -186,7 +186,7 @@ final class BetaLeftoverStack extends Stack {
     add(
       GoogleComputeBackendBucketIamBinding(
         'compute_backend_bucket_iam_binding',
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         backendBucket: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -209,7 +209,7 @@ final class BetaLeftoverStack extends Stack {
     add(
       GoogleComputeBackendServiceIamBinding(
         'compute_backend_service_iam_binding',
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         backendService: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -257,7 +257,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleComputeMachineImageIamBinding(
         'compute_machine_image_iam_binding',
         machineImage: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -300,7 +300,7 @@ final class BetaLeftoverStack extends Stack {
     add(
       GoogleComputeRegionBackendBucketIamBinding(
         'compute_region_backend_bucket_iam_binding',
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         backendBucket: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -323,7 +323,7 @@ final class BetaLeftoverStack extends Stack {
     add(
       GoogleComputeRegionBackendServiceIamBinding(
         'compute_region_backend_service_iam_binding',
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         backendService: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -549,7 +549,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleRuntimeconfigConfigIamBinding(
         'runtimeconfig_config_iam_binding',
         config: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -616,7 +616,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleVertexAiEndpointIamBinding(
         'vertex_ai_endpoint_iam_binding',
         endpoint: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -639,7 +639,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleVertexAiFeatureGroupIamBinding(
         'vertex_ai_feature_group_iam_binding',
         featureGroup: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -663,7 +663,7 @@ final class BetaLeftoverStack extends Stack {
         'vertex_ai_feature_online_store_featureview_iam_binding',
         featureOnlineStore: .literal('terradart-leftover'),
         featureView: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -688,7 +688,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleVertexAiFeatureOnlineStoreIamBinding(
         'vertex_ai_feature_online_store_iam_binding',
         featureOnlineStore: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -712,7 +712,7 @@ final class BetaLeftoverStack extends Stack {
         'vertex_ai_featurestore_entitytype_iam_binding',
         entitytype: .literal('terradart-leftover'),
         featurestore: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );
@@ -737,7 +737,7 @@ final class BetaLeftoverStack extends Stack {
       GoogleVertexAiFeaturestoreIamBinding(
         'vertex_ai_featurestore_iam_binding',
         featurestore: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         role: .literal('roles/viewer'),
       ),
     );

@@ -237,15 +237,22 @@ final class DataLineageOpenLineageJobFieldInput {
 }
 
 /// Factory wrapper for `google_data_lineage_open_lineage_job`.
+///
+/// Declares static lineage between datasets in OpenLineage format and
+/// publishes it through the Data Lineage API.
+///
+/// Each create and each update sends one `COMPLETE` run event, so an update
+/// adds a run to the process. If another system also sends runs for that
+/// process, a refresh stores the latest one. The resource cannot be imported.
 final class GoogleDataLineageOpenLineageJob extends Resource {
   GoogleDataLineageOpenLineageJob(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
-    required TfArg<String> name,
     required TfArg<String> namespace,
+    required TfArg<String> name,
+    TfArg<String>? description,
     List<DataLineageOpenLineageJobInput>? input,
     List<DataLineageOpenLineageJobOutput>? output,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -253,14 +260,14 @@ final class GoogleDataLineageOpenLineageJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'name': name,
            'namespace': namespace,
+           'name': name,
+           'description': ?description,
            if (input != null)
              'input': TfArg.literal([for (final e in input) e.encode()]),
            if (output != null)
              'output': TfArg.literal([for (final e in output) e.encode()]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

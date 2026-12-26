@@ -48,7 +48,7 @@ final class GoogleSecretManagerRegionalSecretIamBinding extends Resource {
     required RefTo<GoogleSecretManagerRegionalSecret> secret,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     SecretManagerRegionalSecretIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -61,7 +61,7 @@ final class GoogleSecretManagerRegionalSecretIamBinding extends Resource {
            'secret_id': secret.encodeAs('secret_id'),
            'location': ?(location ?? secret.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? secret.alsoAs('project')),

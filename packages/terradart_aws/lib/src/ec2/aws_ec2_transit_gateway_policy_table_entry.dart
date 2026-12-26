@@ -34,7 +34,7 @@ final class Ec2TransitGatewayPolicyTableEntryPolicyRule {
 
   final TfArg<String>? sourcePortRange;
 
-  final List<Ec2TransitGatewayPolicyTableEntryMetadata>? metadata;
+  final Ec2TransitGatewayPolicyTableEntryMetadata? metadata;
 
   @internal
   Map<String, Object?> encode() => {
@@ -43,7 +43,7 @@ final class Ec2TransitGatewayPolicyTableEntryPolicyRule {
     'protocol': ?protocol?.toTfJson(),
     'source_cidr_block': ?sourceCidrBlock?.toTfJson(),
     'source_port_range': ?sourcePortRange?.toTfJson(),
-    if (metadata != null) 'metadata': [for (final e in metadata!) e.encode()],
+    if (metadata != null) 'metadata': [metadata!.encode()],
   };
 }
 
@@ -72,7 +72,7 @@ final class AwsEc2TransitGatewayPolicyTableEntry extends Resource {
     TfArg<String>? region,
     required RefTo<AwsEc2TransitGatewayRouteTable> targetRouteTableId,
     required RefTo<AwsEc2TransitGatewayPolicyTable> transitGatewayPolicyTableId,
-    List<Ec2TransitGatewayPolicyTableEntryPolicyRule>? policyRule,
+    Ec2TransitGatewayPolicyTableEntryPolicyRule? policyRule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -86,9 +86,7 @@ final class AwsEc2TransitGatewayPolicyTableEntry extends Resource {
            'transit_gateway_policy_table_id': transitGatewayPolicyTableId
                .encodeAs('id'),
            if (policyRule != null)
-             'policy_rule': TfArg.literal([
-               for (final e in policyRule) e.encode(),
-             ]),
+             'policy_rule': TfArg.literal([policyRule.encode()]),
          },
        );
 

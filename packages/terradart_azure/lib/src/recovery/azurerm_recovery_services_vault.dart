@@ -115,15 +115,41 @@ final class RecoveryServicesVaultEncryption {
 final class RecoveryServicesVaultIdentity {
   const RecoveryServicesVaultIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final RecoveryServicesVaultType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const RecoveryServicesVaultType._(TfArg<String> _)
+    implements TfArg<String> {
+  RecoveryServicesVaultType.variable(String name)
+    : this._(TfArg.variable(name));
+  RecoveryServicesVaultType.expression(String template)
+    : this._(TfArg.expression(template));
+  const RecoveryServicesVaultType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = RecoveryServicesVaultType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = RecoveryServicesVaultType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = RecoveryServicesVaultType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<RecoveryServicesVaultType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `monitoring` block of

@@ -92,17 +92,20 @@ extension type const ManagedKafkaAclBindingPermissionType._(TfArg<String> _)
 /// configurations can each own one grant on the same ACL without clobbering
 /// each other's entries on `apply`. Apache Kafka is a trademark owned by the
 /// Apache Software Foundation.
+///
+/// Do not manage the same ACL with [GoogleManagedKafkaAcl] too: it is
+/// authoritative and removes the entry of this resource on its next apply.
 final class GoogleManagedKafkaAclBinding extends Resource {
   GoogleManagedKafkaAclBinding(
     super.localName, {
     required RefTo<GoogleManagedKafkaAcl> aclId,
     required RefTo<GoogleManagedKafkaCluster> cluster,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? host,
     required TfArg<String> location,
+    required TfArg<String> principal,
     required ManagedKafkaAclBindingOperation operation,
     ManagedKafkaAclBindingPermissionType? permissionType,
-    required TfArg<String> principal,
+    TfArg<String>? host,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -113,12 +116,12 @@ final class GoogleManagedKafkaAclBinding extends Resource {
          argMap: {
            'acl_id': aclId.encodeAs('acl_id'),
            'cluster': cluster.encodeAs('cluster_id'),
-           'deletion_policy': ?deletionPolicy,
-           'host': ?host,
            'location': location,
+           'principal': principal,
            'operation': operation,
            'permission_type': ?permissionType,
-           'principal': principal,
+           'host': ?host,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

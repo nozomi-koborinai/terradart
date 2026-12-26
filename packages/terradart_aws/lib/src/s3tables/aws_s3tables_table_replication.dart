@@ -14,14 +14,13 @@ const Set<String> _awsS3tablesTableReplicationSensitive = <String>{};
 /// `aws_s3tables_table_replication` (derived from provider schema).
 @immutable
 final class S3tablesTableReplicationRule {
-  const S3tablesTableReplicationRule({this.destination});
+  const S3tablesTableReplicationRule({required this.destination});
 
-  final List<S3tablesTableReplicationDestination>? destination;
+  final List<S3tablesTableReplicationDestination> destination;
 
   @internal
   Map<String, Object?> encode() => {
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
+    'destination': [for (final e in destination) e.encode()],
   };
 }
 
@@ -50,7 +49,7 @@ final class AwsS3tablesTableReplication extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> role,
     required RefTo<AwsS3tablesTable> tableArn,
-    List<S3tablesTableReplicationRule>? rule,
+    S3tablesTableReplicationRule? rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -61,8 +60,7 @@ final class AwsS3tablesTableReplication extends Resource {
            'region': ?region,
            'role': role.encodeAs('arn'),
            'table_arn': tableArn.encodeAs('arn'),
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           if (rule != null) 'rule': TfArg.literal([rule.encode()]),
          },
        );
 

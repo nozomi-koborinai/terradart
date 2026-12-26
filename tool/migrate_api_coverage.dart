@@ -21,6 +21,7 @@ final class WrapperApi {
   final Map<String, Map<String, ({String attribute, String type})>> getters =
       {};
   final Set<String> principalGetters = {};
+  final Set<String> wholeListEnums = {};
   final Map<String, Map<String, String>> refAttributes = {};
   final Map<String, Map<String, String?>> encodedUnder = {};
   final Map<String, ({String? tfType, CatalogKind kind})> factories = {};
@@ -205,6 +206,11 @@ final class WrapperApi {
     final rep = ctor.formalParameters.parameters.firstOrNull;
     if (rep?.type?.toSource() != 'TfArg<String>') return;
     final name = ctor.typeName.lexeme;
+    if (d.body.members.whereType<ConstructorDeclaration>().any(
+      (c) => c.name?.lexeme == 'allOf',
+    )) {
+      wholeListEnums.add(name);
+    }
     final members = <String, String>{};
     for (final m in d.body.members.whereType<FieldDeclaration>()) {
       if (!m.isStatic) continue;
@@ -316,20 +322,26 @@ sealed class InputShape {
     if (principalTypes.containsKey(t)) {
       return PrincipalInput(t, repeated: false);
     }
-    if (listOf('TfArg<List<') case final c?
-        when principalTypes.containsKey(c)) {
-      return PrincipalInput(c, repeated: true);
-    }
     if (api.enums.containsKey(t)) return EnumInput(t);
     if (api.sealed.containsKey(t)) return SealedInput(t, repeated: false);
     if (inner('RefTo<') case final c?) return RefInput(c, repeated: false);
-    if (listOf('TfArg<List<RefTo<') case final c? when c.endsWith('>')) {
-      return RefInput(c.substring(0, c.length - 1), repeated: true);
+    if (listOf('TfArg<List<') case final e?
+        when e.startsWith('RefTo<') ||
+            principalTypes.containsKey(e) ||
+            api.enums.containsKey(e)) {
+      return WrappedArgListInput(e);
     }
-    final e = inner('EnumList<') ?? listOf('TfArg<List<');
-    if (e != null && api.enums.containsKey(e)) return EnumListInput(e);
     if (inner('List<') case final e?) {
-      if (api.enums.containsKey(e)) return BareEnumListInput(e);
+      if (api.enums.containsKey(e)) return EnumListInput(e);
+      if (principalTypes.containsKey(e)) {
+        return PrincipalInput(e, repeated: true);
+      }
+      if (e.startsWith('RefTo<') && e.endsWith('>')) {
+        return RefInput(
+          e.substring('RefTo<'.length, e.length - 1),
+          repeated: true,
+        );
+      }
       if (api.sealed.containsKey(e)) return SealedInput(e, repeated: true);
       if (api.inputs.containsKey(e)) return HelperInput(e, repeated: true);
       if (!_passthrough.contains(t)) {
@@ -409,8 +421,8 @@ final class EnumListInput extends InputShape {
   final String type;
 }
 
-final class BareEnumListInput extends InputShape {
-  const BareEnumListInput(this.type);
+final class WrappedArgListInput extends InputShape {
+  const WrappedArgListInput(this.type);
   final String type;
 }
 
@@ -708,16 +720,19 @@ String? _mismatch(
           ? null
           : 'an enum, the manifest builds ${got()}';
     case EnumListInput(:final type):
+      if (!api.wholeListEnums.contains(type)) {
+        return 'a list of $type, which declares no `allOf`: a whole-list '
+            'variable or expression has no spelling';
+      }
       return slot.kind == MigrateSlotKind.enumValue &&
               slot.repeated &&
-              slot.wrapped &&
+              !slot.wrapped &&
               slot.dartType == type &&
               manifest.enums.containsKey(type)
           ? null
-          : 'an EnumList, the manifest builds ${got()}';
-    case BareEnumListInput():
-      return 'a bare List of enum members: a whole-list variable or '
-          'expression has no slot; type it EnumList';
+          : 'a list of enum members, the manifest builds ${got()}';
+    case WrappedArgListInput(:final type):
+      return 'a TfArg over a list of arguments; type it List<$type>';
     case SealedInput(:final type, :final repeated):
       if (slot.kind != MigrateSlotKind.sealed || slot.repeated != repeated) {
         return 'a sealed choice, the manifest builds ${got()}';
@@ -766,6 +781,7 @@ String? _mismatch(
     case PrincipalInput(:final type, :final repeated):
       return slot.kind == MigrateSlotKind.principal &&
               slot.repeated == repeated &&
+              slot.wrapped == !repeated &&
               slot.dartType == type
           ? null
           : 'an IAM principal ($type), the manifest builds ${got()}';
@@ -788,6 +804,7 @@ String? _mismatch(
     case RefInput(:final type, :final repeated):
       if (slot.kind != MigrateSlotKind.reference ||
           slot.repeated != repeated ||
+          slot.wrapped == repeated ||
           slot.dartType != type) {
         return 'a RefTo<$type>, the manifest builds ${got()}';
       }

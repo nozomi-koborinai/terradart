@@ -9,3 +9,8 @@ properties:
       - "bluage"
 exactly_one_of_groups:
   - ["storage_configuration.efs", "storage_configuration.fsx"]
+single_blocks:
+  - "high_availability_config"
+  - "storage_configuration"
+  - "storage_configuration.efs"
+  - "storage_configuration.fsx"

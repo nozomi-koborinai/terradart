@@ -80,7 +80,9 @@ final class AwsNetworkfirewallContainerAssociation extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required NetworkfirewallContainerAssociationType type,
-    List<NetworkfirewallContainerAssociationContainerMonitoringConfiguration>?
+    required List<
+      NetworkfirewallContainerAssociationContainerMonitoringConfiguration
+    >
     containerMonitoringConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -94,10 +96,9 @@ final class AwsNetworkfirewallContainerAssociation extends Resource {
            'region': ?region,
            'tags': ?tags,
            'type': type,
-           if (containerMonitoringConfiguration != null)
-             'container_monitoring_configuration': TfArg.literal([
-               for (final e in containerMonitoringConfiguration) e.encode(),
-             ]),
+           'container_monitoring_configuration': TfArg.literal([
+             for (final e in containerMonitoringConfiguration) e.encode(),
+           ]),
          },
        );
 

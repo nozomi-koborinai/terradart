@@ -14,6 +14,8 @@ extension type const Pinpointsmsvoicev2SenderIdMessageTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const Pinpointsmsvoicev2SenderIdMessageTypes.arg(TfArg<String> arg)
     : this._(arg);
+  Pinpointsmsvoicev2SenderIdMessageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const transactional = Pinpointsmsvoicev2SenderIdMessageTypes._(
     TfArgLiteral('TRANSACTIONAL'),
@@ -34,7 +36,7 @@ final class AwsPinpointsmsvoicev2SenderId extends Resource {
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
     required TfArg<String> isoCountryCode,
-    EnumList<Pinpointsmsvoicev2SenderIdMessageTypes>? messageTypes,
+    List<Pinpointsmsvoicev2SenderIdMessageTypes>? messageTypes,
     TfArg<String>? region,
     required TfArg<String> senderId,
     TfArg<Map<String, String>>? tags,
@@ -47,7 +49,7 @@ final class AwsPinpointsmsvoicev2SenderId extends Resource {
          argMap: {
            'deletion_protection_enabled': ?deletionProtectionEnabled,
            'iso_country_code': isoCountryCode,
-           'message_types': ?messageTypes,
+           'message_types': ?messageTypes?.encode(),
            'region': ?region,
            'sender_id': senderId,
            'tags': ?tags,

@@ -58,17 +58,17 @@ sealed class RedshiftIdcApplicationServiceIntegration {
 
   /// Sets `lake_formation`.
   const factory RedshiftIdcApplicationServiceIntegration.lakeFormation(
-    List<RedshiftIdcApplicationLakeFormation> lakeFormation,
+    RedshiftIdcApplicationLakeFormation lakeFormation,
   ) = RedshiftIdcApplicationServiceIntegrationLakeFormation;
 
   /// Sets `redshift`.
   const factory RedshiftIdcApplicationServiceIntegration.redshift(
-    List<RedshiftIdcApplicationRedshift> redshift,
+    RedshiftIdcApplicationRedshift redshift,
   ) = RedshiftIdcApplicationServiceIntegrationRedshift;
 
   /// Sets `s3_access_grants`.
   const factory RedshiftIdcApplicationServiceIntegration.s3AccessGrants(
-    List<RedshiftIdcApplicationS3AccessGrants> s3AccessGrants,
+    RedshiftIdcApplicationS3AccessGrants s3AccessGrants,
   ) = RedshiftIdcApplicationServiceIntegrationS3AccessGrants;
 
   /// The Terraform argument this choice sets.
@@ -86,7 +86,7 @@ final class RedshiftIdcApplicationServiceIntegrationLakeFormation
     this.lakeFormation,
   );
 
-  final List<RedshiftIdcApplicationLakeFormation> lakeFormation;
+  final RedshiftIdcApplicationLakeFormation lakeFormation;
 
   @internal
   @override
@@ -95,7 +95,7 @@ final class RedshiftIdcApplicationServiceIntegrationLakeFormation
   @internal
   @override
   Map<String, Object?> encode() => {
-    'lake_formation': [for (final e in lakeFormation) e.encode()],
+    'lake_formation': [lakeFormation.encode()],
   };
 }
 
@@ -104,7 +104,7 @@ final class RedshiftIdcApplicationServiceIntegrationRedshift
     extends RedshiftIdcApplicationServiceIntegration {
   const RedshiftIdcApplicationServiceIntegrationRedshift(this.redshift);
 
-  final List<RedshiftIdcApplicationRedshift> redshift;
+  final RedshiftIdcApplicationRedshift redshift;
 
   @internal
   @override
@@ -113,7 +113,7 @@ final class RedshiftIdcApplicationServiceIntegrationRedshift
   @internal
   @override
   Map<String, Object?> encode() => {
-    'redshift': [for (final e in redshift) e.encode()],
+    'redshift': [redshift.encode()],
   };
 }
 
@@ -124,7 +124,7 @@ final class RedshiftIdcApplicationServiceIntegrationS3AccessGrants
     this.s3AccessGrants,
   );
 
-  final List<RedshiftIdcApplicationS3AccessGrants> s3AccessGrants;
+  final RedshiftIdcApplicationS3AccessGrants s3AccessGrants;
 
   @internal
   @override
@@ -133,7 +133,7 @@ final class RedshiftIdcApplicationServiceIntegrationS3AccessGrants
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3_access_grants': [for (final e in s3AccessGrants) e.encode()],
+    's3_access_grants': [s3AccessGrants.encode()],
   };
 }
 
@@ -143,12 +143,12 @@ final class RedshiftIdcApplicationServiceIntegrationS3AccessGrants
 final class RedshiftIdcApplicationLakeFormation {
   const RedshiftIdcApplicationLakeFormation({this.lakeFormationQuery});
 
-  final List<RedshiftIdcApplicationLakeFormationQuery>? lakeFormationQuery;
+  final RedshiftIdcApplicationLakeFormationQuery? lakeFormationQuery;
 
   @internal
   Map<String, Object?> encode() => {
     if (lakeFormationQuery != null)
-      'lake_formation_query': [for (final e in lakeFormationQuery!) e.encode()],
+      'lake_formation_query': [lakeFormationQuery!.encode()],
   };
 }
 
@@ -193,11 +193,11 @@ extension type const RedshiftIdcApplicationAuthorization._(TfArg<String> _)
 final class RedshiftIdcApplicationRedshift {
   const RedshiftIdcApplicationRedshift({this.connect});
 
-  final List<RedshiftIdcApplicationConnect>? connect;
+  final RedshiftIdcApplicationConnect? connect;
 
   @internal
   Map<String, Object?> encode() => {
-    if (connect != null) 'connect': [for (final e in connect!) e.encode()],
+    if (connect != null) 'connect': [connect!.encode()],
   };
 }
 
@@ -219,12 +219,12 @@ final class RedshiftIdcApplicationConnect {
 final class RedshiftIdcApplicationS3AccessGrants {
   const RedshiftIdcApplicationS3AccessGrants({this.readWriteAccess});
 
-  final List<RedshiftIdcApplicationReadWriteAccess>? readWriteAccess;
+  final RedshiftIdcApplicationReadWriteAccess? readWriteAccess;
 
   @internal
   Map<String, Object?> encode() => {
     if (readWriteAccess != null)
-      'read_write_access': [for (final e in readWriteAccess!) e.encode()],
+      'read_write_access': [readWriteAccess!.encode()],
   };
 }
 
@@ -252,7 +252,7 @@ final class AwsRedshiftIdcApplication extends Resource {
     required TfArg<String> redshiftIdcApplicationName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<RedshiftIdcApplicationAuthorizedTokenIssuer>? authorizedTokenIssuer,
+    RedshiftIdcApplicationAuthorizedTokenIssuer? authorizedTokenIssuer,
     List<RedshiftIdcApplicationServiceIntegration>? serviceIntegration,
     super.lifecycle,
     super.dependsOn,
@@ -271,7 +271,7 @@ final class AwsRedshiftIdcApplication extends Resource {
            'tags': ?tags,
            if (authorizedTokenIssuer != null)
              'authorized_token_issuer': TfArg.literal([
-               for (final e in authorizedTokenIssuer) e.encode(),
+               authorizedTokenIssuer.encode(),
              ]),
            if (serviceIntegration != null)
              'service_integration': TfArg.literal([

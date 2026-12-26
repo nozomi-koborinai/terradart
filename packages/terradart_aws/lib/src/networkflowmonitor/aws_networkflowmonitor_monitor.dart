@@ -133,7 +133,7 @@ final class AwsNetworkflowmonitorMonitor extends Resource {
     TfArg<String>? region,
     required RefTo<AwsNetworkflowmonitorScope> scopeArn,
     TfArg<Map<String, String>>? tags,
-    List<NetworkflowmonitorMonitorLocalResource>? localResource,
+    required List<NetworkflowmonitorMonitorLocalResource> localResource,
     List<NetworkflowmonitorMonitorRemoteResource>? remoteResource,
     super.lifecycle,
     super.dependsOn,
@@ -146,10 +146,9 @@ final class AwsNetworkflowmonitorMonitor extends Resource {
            'region': ?region,
            'scope_arn': scopeArn.encodeAs('scope_arn'),
            'tags': ?tags,
-           if (localResource != null)
-             'local_resource': TfArg.literal([
-               for (final e in localResource) e.encode(),
-             ]),
+           'local_resource': TfArg.literal([
+             for (final e in localResource) e.encode(),
+           ]),
            if (remoteResource != null)
              'remote_resource': TfArg.literal([
                for (final e in remoteResource) e.encode(),

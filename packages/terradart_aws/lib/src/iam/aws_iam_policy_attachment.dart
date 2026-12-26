@@ -15,7 +15,7 @@ final class AwsIamPolicyAttachment extends Resource {
     TfArg<List<String>>? groups,
     required TfArg<String> name,
     required RefTo<AwsIamPolicy> policyArn,
-    TfArg<List<RefTo<AwsIamRole>>>? roles,
+    List<RefTo<AwsIamRole>>? roles,
     TfArg<List<String>>? users,
     super.lifecycle,
     super.dependsOn,

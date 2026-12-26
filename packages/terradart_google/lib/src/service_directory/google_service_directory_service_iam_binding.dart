@@ -47,7 +47,7 @@ final class GoogleServiceDirectoryServiceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleServiceDirectoryService> service,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ServiceDirectoryServiceIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -58,7 +58,7 @@ final class GoogleServiceDirectoryServiceIamBinding extends Resource {
          argMap: {
            'name': service.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

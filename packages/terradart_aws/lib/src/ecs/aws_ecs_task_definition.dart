@@ -73,6 +73,8 @@ extension type const EcsTaskDefinitionRequiresCompatibilities._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsTaskDefinitionRequiresCompatibilities.arg(TfArg<String> arg)
     : this._(arg);
+  EcsTaskDefinitionRequiresCompatibilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ec2 = EcsTaskDefinitionRequiresCompatibilities._(
     TfArgLiteral('EC2'),
@@ -547,7 +549,7 @@ final class AwsEcsTaskDefinition extends Resource {
     EcsTaskDefinitionNetworkMode? networkMode,
     EcsTaskDefinitionPidMode? pidMode,
     TfArg<String>? region,
-    EnumList<EcsTaskDefinitionRequiresCompatibilities>? requiresCompatibilities,
+    List<EcsTaskDefinitionRequiresCompatibilities>? requiresCompatibilities,
     TfArg<bool>? skipDestroy,
     TfArg<Map<String, String>>? tags,
     RefTo<AwsIamRole>? taskRoleArn,
@@ -574,7 +576,7 @@ final class AwsEcsTaskDefinition extends Resource {
            'network_mode': ?networkMode,
            'pid_mode': ?pidMode,
            'region': ?region,
-           'requires_compatibilities': ?requiresCompatibilities,
+           'requires_compatibilities': ?requiresCompatibilities?.encode(),
            'skip_destroy': ?skipDestroy,
            'tags': ?tags,
            'task_role_arn': ?taskRoleArn?.encodeAs('arn'),

@@ -19,3 +19,6 @@ properties:
     enum_values:
       - "ENABLED"
       - "DISABLED"
+single_blocks:
+  - "portal_options"
+  - "portal_options.sign_in_options"

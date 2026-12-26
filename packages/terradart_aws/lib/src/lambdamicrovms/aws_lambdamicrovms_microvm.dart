@@ -44,13 +44,13 @@ sealed class LambdamicrovmsMicrovmLogging {
 
   /// Sets `cloudwatch`.
   const factory LambdamicrovmsMicrovmLogging.cloudwatch(
-    List<LambdamicrovmsMicrovmCloudwatch> cloudwatch,
+    LambdamicrovmsMicrovmCloudwatch cloudwatch,
   ) = LambdamicrovmsMicrovmLoggingCloudwatch;
 
   /// Sets `disabled`.
-  const factory LambdamicrovmsMicrovmLogging.disabled(
-    List<LambdamicrovmsMicrovmDisabled> disabled,
-  ) = LambdamicrovmsMicrovmLoggingDisabled;
+  const factory LambdamicrovmsMicrovmLogging.disabled([
+    LambdamicrovmsMicrovmDisabled disabled,
+  ]) = LambdamicrovmsMicrovmLoggingDisabled;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -65,7 +65,7 @@ final class LambdamicrovmsMicrovmLoggingCloudwatch
     extends LambdamicrovmsMicrovmLogging {
   const LambdamicrovmsMicrovmLoggingCloudwatch(this.cloudwatch);
 
-  final List<LambdamicrovmsMicrovmCloudwatch> cloudwatch;
+  final LambdamicrovmsMicrovmCloudwatch cloudwatch;
 
   @internal
   @override
@@ -74,16 +74,18 @@ final class LambdamicrovmsMicrovmLoggingCloudwatch
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cloudwatch': [for (final e in cloudwatch) e.encode()],
+    'cloudwatch': [cloudwatch.encode()],
   };
 }
 
 /// The [LambdamicrovmsMicrovmLogging.disabled] choice: sets `disabled`.
 final class LambdamicrovmsMicrovmLoggingDisabled
     extends LambdamicrovmsMicrovmLogging {
-  const LambdamicrovmsMicrovmLoggingDisabled(this.disabled);
+  const LambdamicrovmsMicrovmLoggingDisabled([
+    this.disabled = const LambdamicrovmsMicrovmDisabled(),
+  ]);
 
-  final List<LambdamicrovmsMicrovmDisabled> disabled;
+  final LambdamicrovmsMicrovmDisabled disabled;
 
   @internal
   @override
@@ -92,7 +94,7 @@ final class LambdamicrovmsMicrovmLoggingDisabled
   @internal
   @override
   Map<String, Object?> encode() => {
-    'disabled': [for (final e in disabled) e.encode()],
+    'disabled': [disabled.encode()],
   };
 }
 
@@ -135,8 +137,8 @@ final class AwsLambdamicrovmsMicrovm extends Resource {
     TfArg<num>? maximumDurationInSeconds,
     TfArg<String>? region,
     TfArg<String>? runHookPayload,
-    List<LambdamicrovmsMicrovmIdlePolicy>? idlePolicy,
-    List<LambdamicrovmsMicrovmLogging>? logging,
+    LambdamicrovmsMicrovmIdlePolicy? idlePolicy,
+    LambdamicrovmsMicrovmLogging? logging,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -153,11 +155,8 @@ final class AwsLambdamicrovmsMicrovm extends Resource {
            'region': ?region,
            'run_hook_payload': ?runHookPayload,
            if (idlePolicy != null)
-             'idle_policy': TfArg.literal([
-               for (final e in idlePolicy) e.encode(),
-             ]),
-           if (logging != null)
-             'logging': TfArg.literal([for (final e in logging) e.encode()]),
+             'idle_policy': TfArg.literal([idlePolicy.encode()]),
+           if (logging != null) 'logging': TfArg.literal([logging.encode()]),
          },
        );
 

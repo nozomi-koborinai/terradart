@@ -22,7 +22,7 @@ final class StorageAccountQueuePropertiesCorsRule {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<StorageAccountQueuePropertiesAllowedMethods> allowedMethods;
+  final List<StorageAccountQueuePropertiesAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -51,6 +51,8 @@ extension type const StorageAccountQueuePropertiesAllowedMethods._(
     : this._(TfArg.expression(template));
   const StorageAccountQueuePropertiesAllowedMethods.arg(TfArg<String> arg)
     : this._(arg);
+  StorageAccountQueuePropertiesAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = StorageAccountQueuePropertiesAllowedMethods._(
     TfArgLiteral('DELETE'),

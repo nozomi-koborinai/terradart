@@ -13,7 +13,7 @@ const Set<String> _awsRoute53recoveryreadinessRecoveryGroupSensitive =
 final class AwsRoute53recoveryreadinessRecoveryGroup extends Resource {
   AwsRoute53recoveryreadinessRecoveryGroup(
     super.localName, {
-    TfArg<List<RefTo<AwsRoute53recoveryreadinessCell>>>? cells,
+    List<RefTo<AwsRoute53recoveryreadinessCell>>? cells,
     required TfArg<String> recoveryGroupName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,

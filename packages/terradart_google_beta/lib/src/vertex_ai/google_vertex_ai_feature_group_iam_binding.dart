@@ -42,7 +42,7 @@ final class GoogleVertexAiFeatureGroupIamBinding extends Resource {
   GoogleVertexAiFeatureGroupIamBinding(
     super.localName, {
     required RefTo<GoogleVertexAiFeatureGroup> featureGroup,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     TfArg<String>? region,
     required TfArg<String> role,
@@ -55,7 +55,7 @@ final class GoogleVertexAiFeatureGroupIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'feature_group': featureGroup.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? featureGroup.alsoAs('project')),
            'region': ?(region ?? featureGroup.alsoAs('region')),
            'role': role,

@@ -22,3 +22,17 @@ properties:
                   - "DEBUG"
                   - "INFO"
                   - "WARN"
+required_blocks:
+  - "build_config"
+  - "build_config.code_config"
+  - "build_config.code_config.s3_object"
+  - "build_config.runtime_config"
+  - "service_config"
+single_blocks:
+  - "build_config"
+  - "build_config.code_config"
+  - "build_config.code_config.s3_object"
+  - "build_config.runtime_config"
+  - "service_config"
+  - "service_config.telemetry_config"
+  - "service_config.telemetry_config.logging_config"

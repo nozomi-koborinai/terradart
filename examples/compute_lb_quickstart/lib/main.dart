@@ -322,7 +322,7 @@ final class ComputeLbStack extends Stack {
       provisioning: .managed(
         .new(
           domains: .literal(['app.example.com']),
-          dnsAuthorizations: .literal([cmDnsAuth.ref]),
+          dnsAuthorizations: [cmDnsAuth.ref],
         ),
       ),
       dependsOn: [cmDnsAuth],
@@ -344,7 +344,7 @@ final class ComputeLbStack extends Stack {
         match: CertificateManagerCertificateMapEntryMatch.hostname(
           .literal('app.example.com'),
         ),
-        certificates: .literal([cmCert.ref]),
+        certificates: [cmCert.ref],
         dependsOn: [cmMap, cmCert],
       ),
     );
@@ -564,7 +564,7 @@ final class ComputeLbStack extends Stack {
         region: .literal(region),
         connectionPreference: .acceptAutomatic,
         enableProxyProtocol: .literal(false),
-        natSubnets: .literal([lbSubnet.ref]),
+        natSubnets: [lbSubnet.ref],
         targetService: lbBackend.selfLink,
       ),
     );
@@ -844,7 +844,7 @@ final class ComputeLbStack extends Stack {
         name: .literal('app-regional-https-proxy'),
         region: .literal(region),
         urlMap: regionUrlMap.ref,
-        certificates: .sslCertificates(.literal([regionalSslCert.ref])),
+        certificates: .sslCertificates([regionalSslCert.ref]),
         sslPolicy: regionalSslPolicy.ref,
         dependsOn: [regionalSslCert, regionalSslPolicy],
       ),
@@ -940,7 +940,7 @@ final class ComputeLbStack extends Stack {
         'lb_iap_binding',
         webBackendService: lbBackend.ref,
         role: .literal('roles/iap.httpsResourceAccessor'),
-        members: .literal([.group('platform-admins@example.com')]),
+        members: [.group('platform-admins@example.com')],
         dependsOn: [lbBackend, apiIap],
       ),
     );

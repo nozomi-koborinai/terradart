@@ -9,21 +9,21 @@ final class _EnumListStack extends Stack {
       AwsCloudformationStack(
         'literal',
         name: const .literal('app'),
-        capabilities: const .literal([.capabilityIam, .capabilityNamedIam]),
+        capabilities: const [.capabilityIam, .capabilityNamedIam],
       ),
     );
     add(
       AwsCloudformationStack(
         'variable',
         name: const .literal('app'),
-        capabilities: .variable('capabilities'),
+        capabilities: [.allOf(.variable('capabilities'))],
       ),
     );
     add(
       AwsCloudformationStack(
         'expression',
         name: const .literal('app'),
-        capabilities: .expression(r'${tolist(var.capabilities)}'),
+        capabilities: [.allOf(.expression(r'${tolist(var.capabilities)}'))],
       ),
     );
   }

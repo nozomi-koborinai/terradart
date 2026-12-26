@@ -67,7 +67,7 @@ curatedDoc: |-
   ///   name: TfArg.literal('lb-https-proxy'),
   ///   urlMap: regionUrlMap.ref,
   ///   region: TfArg.literal('us-central1'),
-  ///   certificates: .sslCertificates(.literal([cert.ref])),
+  ///   certificates: .sslCertificates([cert.ref]),
   ///   sslPolicy: regionSslPolicy.ref,
   /// );
   /// ```

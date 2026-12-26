@@ -47,7 +47,7 @@ final class GoogleClouddeployDeliveryPipelineIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleClouddeployDeliveryPipeline> deliveryPipeline,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ClouddeployDeliveryPipelineIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -60,7 +60,7 @@ final class GoogleClouddeployDeliveryPipelineIamBinding extends Resource {
          argMap: {
            'name': deliveryPipeline.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? deliveryPipeline.alsoAs('location')),

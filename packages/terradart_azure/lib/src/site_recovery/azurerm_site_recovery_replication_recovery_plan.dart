@@ -52,8 +52,7 @@ final class SiteRecoveryReplicationRecoveryPlanBootRecoveryGroup {
     this.preAction,
   });
 
-  final TfArg<List<RefTo<AzurermSiteRecoveryReplicatedVm>>>?
-  replicatedProtectedItems;
+  final List<RefTo<AzurermSiteRecoveryReplicatedVm>>? replicatedProtectedItems;
 
   final List<SiteRecoveryReplicationRecoveryPlanPostAction>? postAction;
 

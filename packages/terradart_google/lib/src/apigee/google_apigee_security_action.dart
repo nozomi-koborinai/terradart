@@ -234,7 +234,7 @@ final class ApigeeSecurityActionConditionConfig {
 
   final TfArg<List<String>>? developers;
 
-  final EnumList<ApigeeSecurityActionHttpMethods>? httpMethods;
+  final List<ApigeeSecurityActionHttpMethods>? httpMethods;
 
   final TfArg<List<String>>? ipAddressRanges;
 
@@ -266,6 +266,8 @@ extension type const ApigeeSecurityActionHttpMethods._(TfArg<String> _)
   ApigeeSecurityActionHttpMethods.expression(String template)
     : this._(TfArg.expression(template));
   const ApigeeSecurityActionHttpMethods.arg(TfArg<String> arg) : this._(arg);
+  ApigeeSecurityActionHttpMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = ApigeeSecurityActionHttpMethods._(TfArgLiteral('GET'));
   static const head = ApigeeSecurityActionHttpMethods._(TfArgLiteral('HEAD'));
@@ -355,7 +357,7 @@ final class ApigeeSecurityActionHeaders {
 final class GoogleApigeeSecurityAction extends Resource {
   GoogleApigeeSecurityAction(
     super.localName, {
-    TfArg<List<RefTo<GoogleApigeeApi>>>? apiProxies,
+    List<RefTo<GoogleApigeeApi>>? apiProxies,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     required RefTo<GoogleApigeeEnvironment> envId,

@@ -66,15 +66,36 @@ extension type const WebPubsubSocketioServiceMode._(TfArg<String> _)
 final class WebPubsubSocketioIdentity {
   const WebPubsubSocketioIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final WebPubsubSocketioType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WebPubsubSocketioType._(TfArg<String> _)
+    implements TfArg<String> {
+  WebPubsubSocketioType.variable(String name) : this._(TfArg.variable(name));
+  WebPubsubSocketioType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WebPubsubSocketioType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WebPubsubSocketioType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = WebPubsubSocketioType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<WebPubsubSocketioType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `sku` block of

@@ -440,7 +440,7 @@ final class StorageAccountCorsRule {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<StorageAccountAllowedMethods> allowedMethods;
+  final List<StorageAccountAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -466,6 +466,8 @@ extension type const StorageAccountAllowedMethods._(TfArg<String> _)
   StorageAccountAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = StorageAccountAllowedMethods._(TfArgLiteral('DELETE'));
   static const get = StorageAccountAllowedMethods._(TfArgLiteral('GET'));
@@ -565,15 +567,40 @@ final class StorageAccountCustomerManagedKey {
 final class StorageAccountIdentity {
   const StorageAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final StorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const StorageAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  StorageAccountType.variable(String name) : this._(TfArg.variable(name));
+  StorageAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const StorageAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = StorageAccountType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = StorageAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = StorageAccountType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<StorageAccountType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `immutability_policy` block of
@@ -627,13 +654,13 @@ final class StorageAccountNetworkRules {
     this.privateLinkAccess,
   });
 
-  final EnumList<StorageAccountBypass>? bypass;
+  final List<StorageAccountBypass>? bypass;
 
   final StorageAccountDefaultAction defaultAction;
 
   final TfArg<List<String>>? ipRules;
 
-  final TfArg<List<RefTo<AzurermSubnet>>>? virtualNetworkSubnetIds;
+  final List<RefTo<AzurermSubnet>>? virtualNetworkSubnetIds;
 
   final List<StorageAccountPrivateLinkAccess>? privateLinkAccess;
 
@@ -657,6 +684,8 @@ extension type const StorageAccountBypass._(TfArg<String> _)
   StorageAccountBypass.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountBypass.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountBypass.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const azureServices = StorageAccountBypass._(
     TfArgLiteral('AzureServices'),
@@ -836,16 +865,16 @@ final class StorageAccountSmb {
     this.versions,
   });
 
-  final EnumList<StorageAccountAuthenticationTypes>? authenticationTypes;
+  final List<StorageAccountAuthenticationTypes>? authenticationTypes;
 
-  final EnumList<StorageAccountChannelEncryptionType>? channelEncryptionType;
+  final List<StorageAccountChannelEncryptionType>? channelEncryptionType;
 
-  final EnumList<StorageAccountKerberosTicketEncryptionType>?
+  final List<StorageAccountKerberosTicketEncryptionType>?
   kerberosTicketEncryptionType;
 
   final TfArg<bool>? multichannelEnabled;
 
-  final EnumList<StorageAccountVersions>? versions;
+  final List<StorageAccountVersions>? versions;
 
   @internal
   Map<String, Object?> encode() => {
@@ -866,6 +895,8 @@ extension type const StorageAccountAuthenticationTypes._(TfArg<String> _)
   StorageAccountAuthenticationTypes.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountAuthenticationTypes.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountAuthenticationTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const kerberos = StorageAccountAuthenticationTypes._(
     TfArgLiteral('Kerberos'),
@@ -889,6 +920,8 @@ extension type const StorageAccountChannelEncryptionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageAccountChannelEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
+  StorageAccountChannelEncryptionType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aes128Ccm = StorageAccountChannelEncryptionType._(
     TfArgLiteral('AES-128-CCM'),
@@ -918,6 +951,8 @@ extension type const StorageAccountKerberosTicketEncryptionType._(
     : this._(TfArg.expression(template));
   const StorageAccountKerberosTicketEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
+  StorageAccountKerberosTicketEncryptionType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aes256 = StorageAccountKerberosTicketEncryptionType._(
     TfArgLiteral('AES-256'),
@@ -939,6 +974,8 @@ extension type const StorageAccountVersions._(TfArg<String> _)
   StorageAccountVersions.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountVersions.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountVersions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const smb2p1 = StorageAccountVersions._(TfArgLiteral('SMB2.1'));
   static const smb3p0 = StorageAccountVersions._(TfArgLiteral('SMB3.0'));

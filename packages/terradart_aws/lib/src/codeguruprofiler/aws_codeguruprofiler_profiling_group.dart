@@ -55,7 +55,7 @@ final class AwsCodeguruprofilerProfilingGroup extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<CodeguruprofilerProfilingGroupAgentOrchestrationConfig>?
+    required CodeguruprofilerProfilingGroupAgentOrchestrationConfig
     agentOrchestrationConfig,
     super.lifecycle,
     super.dependsOn,
@@ -68,10 +68,9 @@ final class AwsCodeguruprofilerProfilingGroup extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (agentOrchestrationConfig != null)
-             'agent_orchestration_config': TfArg.literal([
-               for (final e in agentOrchestrationConfig) e.encode(),
-             ]),
+           'agent_orchestration_config': TfArg.literal([
+             agentOrchestrationConfig.encode(),
+           ]),
          },
        );
 

@@ -579,6 +579,60 @@ providers:
       );
     });
 
+    test('a lane with two coverage stacks renders both rows and ledgers', () {
+      final i = ReportInputs(
+        state: const {'current': '8.12.0', 'latest': '8.13.0'},
+        wrapCheckStdout: '',
+        wrapCheckExitCode: 0,
+        gatesStdout: '',
+        gatesExitCode: 0,
+        schemaDiff: const {'added_resources': <String>[]},
+        coverages: const [
+          CoverageGreen(
+            slug: 'google_leftover',
+            dummiesPath: 'tool/coverage_dummies/google_leftover.yaml',
+            covers: {FactoryKind.resource},
+            engine: 'tofu 1.13.1',
+            providers: {'hashicorp/google': '8.13.0'},
+            learned: [],
+            excluded: [
+              ExcludedFactory(
+                className: 'GoogleFoo',
+                tfType: 'google_foo',
+                kind: FactoryKind.resource,
+                cause: ProviderRejected(
+                  'google_foo.foo.bar',
+                  'leftover',
+                  'bad',
+                ),
+              ),
+            ],
+            pruned: [],
+          ),
+          CoverageGreen(
+            slug: 'data_source_leftover',
+            covers: {FactoryKind.dataSource},
+            engine: 'tofu 1.13.1',
+            providers: {'hashicorp/google': '8.13.0'},
+            learned: [],
+            excluded: [],
+            pruned: [],
+          ),
+        ],
+      );
+      expect(coverageBlockers(i), [
+        '1 factory left the coverage stack `google_leftover`: the provider '
+            'rejects its dummy value',
+      ]);
+      final section = buildCoverageSection(i)!;
+      expect(section, contains('## ⚠️ Coverage stack `google_leftover`'));
+      expect(section, contains('`tool/coverage_dummies/google_leftover.yaml`'));
+      expect(section, contains('## ✅ Coverage stack `data_source_leftover`'));
+      final table = buildSummaryTable(i);
+      expect(table, contains('| coverage stack `google_leftover` | ⚠️ '));
+      expect(table, contains('| coverage stack `data_source_leftover` | ✅ '));
+    });
+
     test('readInputs reads coverage_stack.json', () {
       final dir = Directory.systemTemp.createTempSync('drift');
       addTearDown(() => dir.deleteSync(recursive: true));
@@ -620,6 +674,14 @@ providers:
         ],
         'pruned': <Object>[],
       });
+      put(
+        'coverage_stack.json',
+        jsonEncode(encodeVerdicts([_validated, awsGreen(const [])])),
+      );
+      expect(readInputs(dir.path).coverages.map((v) => v.slug), [
+        'data_source_leftover',
+        'aws_leftover',
+      ]);
     });
   });
 }

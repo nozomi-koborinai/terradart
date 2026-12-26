@@ -70,7 +70,7 @@ final class R2BucketCorsAllowed {
 
   final TfArg<List<String>>? headers;
 
-  final EnumList<R2BucketCorsMethods> methods;
+  final List<R2BucketCorsMethods> methods;
 
   final TfArg<List<String>> origins;
 
@@ -89,6 +89,8 @@ extension type const R2BucketCorsMethods._(TfArg<String> _)
   R2BucketCorsMethods.expression(String template)
     : this._(TfArg.expression(template));
   const R2BucketCorsMethods.arg(TfArg<String> arg) : this._(arg);
+  R2BucketCorsMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = R2BucketCorsMethods._(TfArgLiteral('GET'));
   static const put = R2BucketCorsMethods._(TfArgLiteral('PUT'));

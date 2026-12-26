@@ -6,7 +6,11 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/cloudflare_log_explorer_datasets.dart'
-    show DataCloudflareLogExplorerDatasets;
+    show
+        DataCloudflareLogExplorerDatasets,
+        DataLogExplorerDatasetsScope,
+        DataLogExplorerDatasetsScopeAccountId,
+        DataLogExplorerDatasetsScopeZoneId;
 export 'src/data/cloudflare_logpull_retention.dart'
     show DataCloudflareLogpullRetention;
 export 'src/data/cloudflare_logpush_job.dart' show DataCloudflareLogpushJob;

@@ -32,15 +32,28 @@ extension type const MssqlJobAgentSku._(TfArg<String> _)
 final class MssqlJobAgentIdentity {
   const MssqlJobAgentIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final MssqlJobAgentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MssqlJobAgentType._(TfArg<String> _)
+    implements TfArg<String> {
+  MssqlJobAgentType.variable(String name) : this._(TfArg.variable(name));
+  MssqlJobAgentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MssqlJobAgentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MssqlJobAgentType._(TfArgLiteral('UserAssigned'));
+
+  static const List<MssqlJobAgentType> values = [userAssigned];
 }
 
 /// Factory wrapper for `azurerm_mssql_job_agent`.

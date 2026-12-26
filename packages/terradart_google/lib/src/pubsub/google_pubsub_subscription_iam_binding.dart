@@ -45,7 +45,7 @@ final class GooglePubsubSubscriptionIamBinding extends Resource {
     super.localName, {
     required RefTo<GooglePubsubSubscription> subscription,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     PubsubSubscriptionIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -57,7 +57,7 @@ final class GooglePubsubSubscriptionIamBinding extends Resource {
          argMap: {
            'subscription': subscription.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? subscription.alsoAs('project')),

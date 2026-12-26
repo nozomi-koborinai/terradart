@@ -140,7 +140,7 @@ final class NetworkServicesGrpcRouteRetryPolicy {
 
   final TfArg<num>? numRetries;
 
-  final EnumList<NetworkServicesGrpcRouteRetryConditions>? retryConditions;
+  final List<NetworkServicesGrpcRouteRetryConditions>? retryConditions;
 
   @internal
   Map<String, Object?> encode() => {
@@ -158,6 +158,8 @@ extension type const NetworkServicesGrpcRouteRetryConditions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkServicesGrpcRouteRetryConditions.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesGrpcRouteRetryConditions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connectFailure = NetworkServicesGrpcRouteRetryConditions._(
     TfArgLiteral('connect-failure'),
@@ -318,8 +320,8 @@ final class GoogleNetworkServicesGrpcRoute extends Resource {
     required TfArg<String> name,
     required TfArg<List<String>> hostnames,
     required List<NetworkServicesGrpcRouteRules> rules,
-    TfArg<List<RefTo<GoogleNetworkServicesMesh>>>? meshes,
-    TfArg<List<RefTo<GoogleNetworkServicesGateway>>>? gateways,
+    List<RefTo<GoogleNetworkServicesMesh>>? meshes,
+    List<RefTo<GoogleNetworkServicesGateway>>? gateways,
     TfArg<String>? location,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,

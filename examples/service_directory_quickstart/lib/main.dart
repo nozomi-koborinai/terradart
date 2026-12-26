@@ -103,7 +103,7 @@ final class RegistryStack extends Stack {
         'namespace_viewer_binding',
         namespace: namespace.ref,
         role: .literal('roles/servicedirectory.viewer'),
-        members: .literal([consumer.principal]),
+        members: [consumer.principal],
         dependsOn: [namespace, namespaceViewer],
       ),
     );
@@ -139,7 +139,7 @@ final class RegistryStack extends Stack {
         'service_editor_binding',
         service: service.ref,
         role: .literal('roles/servicedirectory.editor'),
-        members: .literal([consumer.principal]),
+        members: [consumer.principal],
         dependsOn: [service, serviceEditor],
       ),
     );

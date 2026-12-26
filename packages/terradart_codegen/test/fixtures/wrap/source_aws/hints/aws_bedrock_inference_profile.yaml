@@ -10,3 +10,5 @@ properties:
     enum_values:
       - "SYSTEM_DEFINED"
       - "APPLICATION"
+single_blocks:
+  - "model_source"

@@ -609,15 +609,28 @@ final class MssqlDatabaseServiceConfigurationMaintenanceConfigurationName
 final class MssqlDatabaseIdentity {
   const MssqlDatabaseIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final MssqlDatabaseType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MssqlDatabaseType._(TfArg<String> _)
+    implements TfArg<String> {
+  MssqlDatabaseType.variable(String name) : this._(TfArg.variable(name));
+  MssqlDatabaseType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MssqlDatabaseType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MssqlDatabaseType._(TfArgLiteral('UserAssigned'));
+
+  static const List<MssqlDatabaseType> values = [userAssigned];
 }
 
 /// Typed helper for the `import` block of
@@ -761,7 +774,7 @@ final class MssqlDatabaseThreatDetectionPolicy {
     this.storageEndpoint,
   });
 
-  final EnumList<MssqlDatabaseDisabledAlerts>? disabledAlerts;
+  final List<MssqlDatabaseDisabledAlerts>? disabledAlerts;
 
   final TfArg<bool>? emailAccountAdminsEnabled;
 
@@ -797,6 +810,8 @@ extension type const MssqlDatabaseDisabledAlerts._(TfArg<String> _)
   MssqlDatabaseDisabledAlerts.expression(String template)
     : this._(TfArg.expression(template));
   const MssqlDatabaseDisabledAlerts.arg(TfArg<String> arg) : this._(arg);
+  MssqlDatabaseDisabledAlerts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sqlInjection = MssqlDatabaseDisabledAlerts._(
     TfArgLiteral('Sql_Injection'),

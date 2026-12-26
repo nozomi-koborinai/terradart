@@ -37,13 +37,13 @@ final class DataIamPolicyAuditLogConfigs {
     required this.logType,
   });
 
-  final TfArg<List<IamPrincipal>>? exemptedMembers;
+  final List<IamPrincipal>? exemptedMembers;
 
   final TfArg<String> logType;
 
   @internal
   Map<String, Object?> encode() => {
-    'exempted_members': ?exemptedMembers?.toTfJson(),
+    'exempted_members': ?exemptedMembers?.encode().toTfJson(),
     'log_type': logType.toTfJson(),
   };
 }
@@ -58,7 +58,7 @@ final class DataIamPolicyBinding {
     this.condition,
   });
 
-  final TfArg<List<IamPrincipal>> members;
+  final List<IamPrincipal> members;
 
   final TfArg<String> role;
 
@@ -66,7 +66,7 @@ final class DataIamPolicyBinding {
 
   @internal
   Map<String, Object?> encode() => {
-    'members': members.toTfJson(),
+    'members': members.encode().toTfJson(),
     'role': role.toTfJson(),
     'condition': ?condition?.encode(),
   };

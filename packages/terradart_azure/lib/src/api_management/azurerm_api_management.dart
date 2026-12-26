@@ -400,15 +400,38 @@ final class ApiManagementScm {
 final class ApiManagementIdentity {
   const ApiManagementIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ApiManagementType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ApiManagementType._(TfArg<String> _)
+    implements TfArg<String> {
+  ApiManagementType.variable(String name) : this._(TfArg.variable(name));
+  ApiManagementType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApiManagementType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ApiManagementType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = ApiManagementType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ApiManagementType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ApiManagementType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `protocols` block of

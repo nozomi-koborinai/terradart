@@ -23,24 +23,18 @@ final class SecuritylakeDataLakeConfiguration {
 
   final TfArg<String> region;
 
-  final List<SecuritylakeDataLakeLifecycleConfiguration>?
-  lifecycleConfiguration;
+  final SecuritylakeDataLakeLifecycleConfiguration? lifecycleConfiguration;
 
-  final List<SecuritylakeDataLakeReplicationConfiguration>?
-  replicationConfiguration;
+  final SecuritylakeDataLakeReplicationConfiguration? replicationConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'encryption_configuration': ?encryptionConfiguration?.toTfJson(),
     'region': region.toTfJson(),
     if (lifecycleConfiguration != null)
-      'lifecycle_configuration': [
-        for (final e in lifecycleConfiguration!) e.encode(),
-      ],
+      'lifecycle_configuration': [lifecycleConfiguration!.encode()],
     if (replicationConfiguration != null)
-      'replication_configuration': [
-        for (final e in replicationConfiguration!) e.encode(),
-      ],
+      'replication_configuration': [replicationConfiguration!.encode()],
   };
 }
 
@@ -53,14 +47,13 @@ final class SecuritylakeDataLakeLifecycleConfiguration {
     this.transition,
   });
 
-  final List<SecuritylakeDataLakeExpiration>? expiration;
+  final SecuritylakeDataLakeExpiration? expiration;
 
   final List<SecuritylakeDataLakeTransition>? transition;
 
   @internal
   Map<String, Object?> encode() => {
-    if (expiration != null)
-      'expiration': [for (final e in expiration!) e.encode()],
+    if (expiration != null) 'expiration': [expiration!.encode()],
     if (transition != null)
       'transition': [for (final e in transition!) e.encode()],
   };
@@ -122,7 +115,7 @@ final class AwsSecuritylakeDataLake extends Resource {
     required RefTo<AwsIamRole> metaStoreManagerRoleArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<SecuritylakeDataLakeConfiguration>? configuration,
+    required SecuritylakeDataLakeConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -135,10 +128,7 @@ final class AwsSecuritylakeDataLake extends Resource {
            ),
            'region': ?region,
            'tags': ?tags,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

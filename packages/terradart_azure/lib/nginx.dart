@@ -37,4 +37,5 @@ export 'src/nginx/azurerm_nginx_deployment.dart'
         NginxDeploymentScale,
         NginxDeploymentScaleAutoScaleProfile,
         NginxDeploymentScaleCapacity,
+        NginxDeploymentType,
         NginxDeploymentWebApplicationFirewall;
