@@ -39,13 +39,13 @@ final class EcsDaemonDeploymentConfiguration {
 
   final TfArg<num>? drainPercent;
 
-  final List<EcsDaemonAlarms>? alarms;
+  final EcsDaemonAlarms? alarms;
 
   @internal
   Map<String, Object?> encode() => {
     'bake_time_in_minutes': ?bakeTimeInMinutes?.toTfJson(),
     'drain_percent': ?drainPercent?.toTfJson(),
-    if (alarms != null) 'alarms': [for (final e in alarms!) e.encode()],
+    if (alarms != null) 'alarms': [alarms!.encode()],
   };
 }
 
@@ -79,7 +79,7 @@ final class AwsEcsDaemon extends Resource {
     EcsDaemonPropagateTags? propagateTags,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<EcsDaemonDeploymentConfiguration>? deploymentConfiguration,
+    EcsDaemonDeploymentConfiguration? deploymentConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -100,7 +100,7 @@ final class AwsEcsDaemon extends Resource {
            'tags': ?tags,
            if (deploymentConfiguration != null)
              'deployment_configuration': TfArg.literal([
-               for (final e in deploymentConfiguration) e.encode(),
+               deploymentConfiguration.encode(),
              ]),
          },
        );

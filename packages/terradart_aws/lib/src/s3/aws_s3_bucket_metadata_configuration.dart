@@ -14,26 +14,20 @@ const Set<String> _awsS3BucketMetadataConfigurationSensitive = <String>{};
 @immutable
 final class S3BucketMetadataConfiguration {
   const S3BucketMetadataConfiguration({
-    this.inventoryTableConfiguration,
-    this.journalTableConfiguration,
+    required this.inventoryTableConfiguration,
+    required this.journalTableConfiguration,
   });
 
-  final List<S3BucketMetadataConfigurationInventoryTableConfiguration>?
+  final S3BucketMetadataConfigurationInventoryTableConfiguration
   inventoryTableConfiguration;
 
-  final List<S3BucketMetadataConfigurationJournalTableConfiguration>?
+  final S3BucketMetadataConfigurationJournalTableConfiguration
   journalTableConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (inventoryTableConfiguration != null)
-      'inventory_table_configuration': [
-        for (final e in inventoryTableConfiguration!) e.encode(),
-      ],
-    if (journalTableConfiguration != null)
-      'journal_table_configuration': [
-        for (final e in journalTableConfiguration!) e.encode(),
-      ],
+    'inventory_table_configuration': [inventoryTableConfiguration.encode()],
+    'journal_table_configuration': [journalTableConfiguration.encode()],
   };
 }
 
@@ -48,16 +42,14 @@ final class S3BucketMetadataConfigurationInventoryTableConfiguration {
 
   final S3BucketMetadataConfigurationState configurationState;
 
-  final List<S3BucketMetadataConfigurationEncryptionConfiguration>?
+  final S3BucketMetadataConfigurationEncryptionConfiguration?
   encryptionConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'configuration_state': configurationState.toTfJson(),
     if (encryptionConfiguration != null)
-      'encryption_configuration': [
-        for (final e in encryptionConfiguration!) e.encode(),
-      ],
+      'encryption_configuration': [encryptionConfiguration!.encode()],
   };
 }
 
@@ -135,22 +127,19 @@ extension type const S3BucketMetadataConfigurationSseAlgorithm._(
 final class S3BucketMetadataConfigurationJournalTableConfiguration {
   const S3BucketMetadataConfigurationJournalTableConfiguration({
     this.encryptionConfiguration,
-    this.recordExpiration,
+    required this.recordExpiration,
   });
 
-  final List<S3BucketMetadataConfigurationEncryptionConfiguration>?
+  final S3BucketMetadataConfigurationEncryptionConfiguration?
   encryptionConfiguration;
 
-  final List<S3BucketMetadataConfigurationRecordExpiration>? recordExpiration;
+  final S3BucketMetadataConfigurationRecordExpiration recordExpiration;
 
   @internal
   Map<String, Object?> encode() => {
     if (encryptionConfiguration != null)
-      'encryption_configuration': [
-        for (final e in encryptionConfiguration!) e.encode(),
-      ],
-    if (recordExpiration != null)
-      'record_expiration': [for (final e in recordExpiration!) e.encode()],
+      'encryption_configuration': [encryptionConfiguration!.encode()],
+    'record_expiration': [recordExpiration.encode()],
   };
 }
 
@@ -204,7 +193,7 @@ final class AwsS3BucketMetadataConfiguration extends Resource {
     required RefTo<AwsS3Bucket> bucket,
     TfArg<String>? expectedBucketOwner,
     TfArg<String>? region,
-    List<S3BucketMetadataConfiguration>? metadataConfiguration,
+    required S3BucketMetadataConfiguration metadataConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -215,10 +204,9 @@ final class AwsS3BucketMetadataConfiguration extends Resource {
            'bucket': bucket.encodeAs('id'),
            'expected_bucket_owner': ?expectedBucketOwner,
            'region': ?region,
-           if (metadataConfiguration != null)
-             'metadata_configuration': TfArg.literal([
-               for (final e in metadataConfiguration) e.encode(),
-             ]),
+           'metadata_configuration': TfArg.literal([
+             metadataConfiguration.encode(),
+           ]),
          },
        );
 

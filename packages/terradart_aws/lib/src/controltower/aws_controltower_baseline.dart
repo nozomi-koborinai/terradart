@@ -35,7 +35,7 @@ final class AwsControltowerBaseline extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> targetIdentifier,
-    List<ControltowerBaselineParameters>? parameters,
+    ControltowerBaselineParameters? parameters,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,9 +49,7 @@ final class AwsControltowerBaseline extends Resource {
            'tags': ?tags,
            'target_identifier': targetIdentifier,
            if (parameters != null)
-             'parameters': TfArg.literal([
-               for (final e in parameters) e.encode(),
-             ]),
+             'parameters': TfArg.literal([parameters.encode()]),
          },
        );
 

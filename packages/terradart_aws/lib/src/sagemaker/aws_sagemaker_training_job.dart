@@ -44,7 +44,7 @@ final class SagemakerTrainingJobAlgorithmSpecification {
 
   final List<SagemakerTrainingJobMetricDefinitions>? metricDefinitions;
 
-  final List<SagemakerTrainingJobTrainingImageConfig>? trainingImageConfig;
+  final SagemakerTrainingJobTrainingImageConfig? trainingImageConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -58,9 +58,7 @@ final class SagemakerTrainingJobAlgorithmSpecification {
     if (metricDefinitions != null)
       'metric_definitions': [for (final e in metricDefinitions!) e.encode()],
     if (trainingImageConfig != null)
-      'training_image_config': [
-        for (final e in trainingImageConfig!) e.encode(),
-      ],
+      'training_image_config': [trainingImageConfig!.encode()],
   };
 }
 
@@ -122,7 +120,7 @@ final class SagemakerTrainingJobTrainingImageConfig {
 
   final TfArg<String>? trainingRepositoryAccessMode;
 
-  final List<SagemakerTrainingJobTrainingRepositoryAuthConfig>?
+  final SagemakerTrainingJobTrainingRepositoryAuthConfig?
   trainingRepositoryAuthConfig;
 
   @internal
@@ -131,7 +129,7 @@ final class SagemakerTrainingJobTrainingImageConfig {
         ?.toTfJson(),
     if (trainingRepositoryAuthConfig != null)
       'training_repository_auth_config': [
-        for (final e in trainingRepositoryAuthConfig!) e.encode(),
+        trainingRepositoryAuthConfig!.encode(),
       ],
   };
 }
@@ -1386,9 +1384,9 @@ final class SagemakerTrainingJobInputDataConfig {
 
   final SagemakerTrainingJobRecordWrapperType? recordWrapperType;
 
-  final List<SagemakerTrainingJobDataSource>? dataSource;
+  final SagemakerTrainingJobDataSource? dataSource;
 
-  final List<SagemakerTrainingJobShuffleConfig>? shuffleConfig;
+  final SagemakerTrainingJobShuffleConfig? shuffleConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1397,10 +1395,8 @@ final class SagemakerTrainingJobInputDataConfig {
     'content_type': ?contentType?.toTfJson(),
     'input_mode': ?inputMode?.toTfJson(),
     'record_wrapper_type': ?recordWrapperType?.toTfJson(),
-    if (dataSource != null)
-      'data_source': [for (final e in dataSource!) e.encode()],
-    if (shuffleConfig != null)
-      'shuffle_config': [for (final e in shuffleConfig!) e.encode()],
+    if (dataSource != null) 'data_source': [dataSource!.encode()],
+    if (shuffleConfig != null) 'shuffle_config': [shuffleConfig!.encode()],
   };
 }
 
@@ -1482,18 +1478,15 @@ final class SagemakerTrainingJobDataSource {
     this.s3DataSource,
   });
 
-  final List<SagemakerTrainingJobFileSystemDataSource>? fileSystemDataSource;
+  final SagemakerTrainingJobFileSystemDataSource? fileSystemDataSource;
 
-  final List<SagemakerTrainingJobS3DataSource>? s3DataSource;
+  final SagemakerTrainingJobS3DataSource? s3DataSource;
 
   @internal
   Map<String, Object?> encode() => {
     if (fileSystemDataSource != null)
-      'file_system_data_source': [
-        for (final e in fileSystemDataSource!) e.encode(),
-      ],
-    if (s3DataSource != null)
-      's3_data_source': [for (final e in s3DataSource!) e.encode()],
+      'file_system_data_source': [fileSystemDataSource!.encode()],
+    if (s3DataSource != null) 's3_data_source': [s3DataSource!.encode()],
   };
 }
 
@@ -1589,9 +1582,9 @@ final class SagemakerTrainingJobS3DataSource {
 
   final TfArg<String> s3Uri;
 
-  final List<SagemakerTrainingJobHubAccessConfig>? hubAccessConfig;
+  final SagemakerTrainingJobHubAccessConfig? hubAccessConfig;
 
-  final List<SagemakerTrainingJobModelAccessConfig>? modelAccessConfig;
+  final SagemakerTrainingJobModelAccessConfig? modelAccessConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1601,9 +1594,9 @@ final class SagemakerTrainingJobS3DataSource {
     's3_data_type': s3DataType.toTfJson(),
     's3_uri': s3Uri.toTfJson(),
     if (hubAccessConfig != null)
-      'hub_access_config': [for (final e in hubAccessConfig!) e.encode()],
+      'hub_access_config': [hubAccessConfig!.encode()],
     if (modelAccessConfig != null)
-      'model_access_config': [for (final e in modelAccessConfig!) e.encode()],
+      'model_access_config': [modelAccessConfig!.encode()],
   };
 }
 
@@ -1905,8 +1898,7 @@ final class SagemakerTrainingJobResourceConfig {
 
   final List<SagemakerTrainingJobInstanceGroups>? instanceGroups;
 
-  final List<SagemakerTrainingJobInstancePlacementConfig>?
-  instancePlacementConfig;
+  final SagemakerTrainingJobInstancePlacementConfig? instancePlacementConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1919,9 +1911,7 @@ final class SagemakerTrainingJobResourceConfig {
     if (instanceGroups != null)
       'instance_groups': [for (final e in instanceGroups!) e.encode()],
     if (instancePlacementConfig != null)
-      'instance_placement_config': [
-        for (final e in instancePlacementConfig!) e.encode(),
-      ],
+      'instance_placement_config': [instancePlacementConfig!.encode()],
   };
 }
 
@@ -3194,27 +3184,27 @@ final class AwsSagemakerTrainingJob extends Resource {
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> trainingJobName,
-    List<SagemakerTrainingJobAlgorithmSpecification>? algorithmSpecification,
-    List<SagemakerTrainingJobCheckpointConfig>? checkpointConfig,
-    List<SagemakerTrainingJobDebugHookConfig>? debugHookConfig,
+    SagemakerTrainingJobAlgorithmSpecification? algorithmSpecification,
+    SagemakerTrainingJobCheckpointConfig? checkpointConfig,
+    SagemakerTrainingJobDebugHookConfig? debugHookConfig,
     List<SagemakerTrainingJobDebugRuleConfigurations>? debugRuleConfigurations,
-    List<SagemakerTrainingJobExperimentConfig>? experimentConfig,
-    List<SagemakerTrainingJobInfraCheckConfig>? infraCheckConfig,
+    SagemakerTrainingJobExperimentConfig? experimentConfig,
+    SagemakerTrainingJobInfraCheckConfig? infraCheckConfig,
     List<SagemakerTrainingJobInputDataConfig>? inputDataConfig,
-    List<SagemakerTrainingJobMlflowConfig>? mlflowConfig,
-    List<SagemakerTrainingJobModelPackageConfig>? modelPackageConfig,
-    List<SagemakerTrainingJobOutputDataConfig>? outputDataConfig,
-    List<SagemakerTrainingJobProfilerConfig>? profilerConfig,
+    SagemakerTrainingJobMlflowConfig? mlflowConfig,
+    SagemakerTrainingJobModelPackageConfig? modelPackageConfig,
+    SagemakerTrainingJobOutputDataConfig? outputDataConfig,
+    SagemakerTrainingJobProfilerConfig? profilerConfig,
     List<SagemakerTrainingJobProfilerRuleConfigurations>?
     profilerRuleConfigurations,
-    List<SagemakerTrainingJobRemoteDebugConfig>? remoteDebugConfig,
-    List<SagemakerTrainingJobResourceConfig>? resourceConfig,
-    List<SagemakerTrainingJobRetryStrategy>? retryStrategy,
-    List<SagemakerTrainingJobServerlessJobConfig>? serverlessJobConfig,
-    List<SagemakerTrainingJobSessionChainingConfig>? sessionChainingConfig,
-    List<SagemakerTrainingJobStoppingCondition>? stoppingCondition,
-    List<SagemakerTrainingJobTensorBoardOutputConfig>? tensorBoardOutputConfig,
-    List<SagemakerTrainingJobVpcConfig>? vpcConfig,
+    SagemakerTrainingJobRemoteDebugConfig? remoteDebugConfig,
+    SagemakerTrainingJobResourceConfig? resourceConfig,
+    SagemakerTrainingJobRetryStrategy? retryStrategy,
+    SagemakerTrainingJobServerlessJobConfig? serverlessJobConfig,
+    SagemakerTrainingJobSessionChainingConfig? sessionChainingConfig,
+    SagemakerTrainingJobStoppingCondition? stoppingCondition,
+    SagemakerTrainingJobTensorBoardOutputConfig? tensorBoardOutputConfig,
+    SagemakerTrainingJobVpcConfig? vpcConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -3236,84 +3226,60 @@ final class AwsSagemakerTrainingJob extends Resource {
            'training_job_name': trainingJobName,
            if (algorithmSpecification != null)
              'algorithm_specification': TfArg.literal([
-               for (final e in algorithmSpecification) e.encode(),
+               algorithmSpecification.encode(),
              ]),
            if (checkpointConfig != null)
-             'checkpoint_config': TfArg.literal([
-               for (final e in checkpointConfig) e.encode(),
-             ]),
+             'checkpoint_config': TfArg.literal([checkpointConfig.encode()]),
            if (debugHookConfig != null)
-             'debug_hook_config': TfArg.literal([
-               for (final e in debugHookConfig) e.encode(),
-             ]),
+             'debug_hook_config': TfArg.literal([debugHookConfig.encode()]),
            if (debugRuleConfigurations != null)
              'debug_rule_configurations': TfArg.literal([
                for (final e in debugRuleConfigurations) e.encode(),
              ]),
            if (experimentConfig != null)
-             'experiment_config': TfArg.literal([
-               for (final e in experimentConfig) e.encode(),
-             ]),
+             'experiment_config': TfArg.literal([experimentConfig.encode()]),
            if (infraCheckConfig != null)
-             'infra_check_config': TfArg.literal([
-               for (final e in infraCheckConfig) e.encode(),
-             ]),
+             'infra_check_config': TfArg.literal([infraCheckConfig.encode()]),
            if (inputDataConfig != null)
              'input_data_config': TfArg.literal([
                for (final e in inputDataConfig) e.encode(),
              ]),
            if (mlflowConfig != null)
-             'mlflow_config': TfArg.literal([
-               for (final e in mlflowConfig) e.encode(),
-             ]),
+             'mlflow_config': TfArg.literal([mlflowConfig.encode()]),
            if (modelPackageConfig != null)
              'model_package_config': TfArg.literal([
-               for (final e in modelPackageConfig) e.encode(),
+               modelPackageConfig.encode(),
              ]),
            if (outputDataConfig != null)
-             'output_data_config': TfArg.literal([
-               for (final e in outputDataConfig) e.encode(),
-             ]),
+             'output_data_config': TfArg.literal([outputDataConfig.encode()]),
            if (profilerConfig != null)
-             'profiler_config': TfArg.literal([
-               for (final e in profilerConfig) e.encode(),
-             ]),
+             'profiler_config': TfArg.literal([profilerConfig.encode()]),
            if (profilerRuleConfigurations != null)
              'profiler_rule_configurations': TfArg.literal([
                for (final e in profilerRuleConfigurations) e.encode(),
              ]),
            if (remoteDebugConfig != null)
-             'remote_debug_config': TfArg.literal([
-               for (final e in remoteDebugConfig) e.encode(),
-             ]),
+             'remote_debug_config': TfArg.literal([remoteDebugConfig.encode()]),
            if (resourceConfig != null)
-             'resource_config': TfArg.literal([
-               for (final e in resourceConfig) e.encode(),
-             ]),
+             'resource_config': TfArg.literal([resourceConfig.encode()]),
            if (retryStrategy != null)
-             'retry_strategy': TfArg.literal([
-               for (final e in retryStrategy) e.encode(),
-             ]),
+             'retry_strategy': TfArg.literal([retryStrategy.encode()]),
            if (serverlessJobConfig != null)
              'serverless_job_config': TfArg.literal([
-               for (final e in serverlessJobConfig) e.encode(),
+               serverlessJobConfig.encode(),
              ]),
            if (sessionChainingConfig != null)
              'session_chaining_config': TfArg.literal([
-               for (final e in sessionChainingConfig) e.encode(),
+               sessionChainingConfig.encode(),
              ]),
            if (stoppingCondition != null)
-             'stopping_condition': TfArg.literal([
-               for (final e in stoppingCondition) e.encode(),
-             ]),
+             'stopping_condition': TfArg.literal([stoppingCondition.encode()]),
            if (tensorBoardOutputConfig != null)
              'tensor_board_output_config': TfArg.literal([
-               for (final e in tensorBoardOutputConfig) e.encode(),
+               tensorBoardOutputConfig.encode(),
              ]),
            if (vpcConfig != null)
-             'vpc_config': TfArg.literal([
-               for (final e in vpcConfig) e.encode(),
-             ]),
+             'vpc_config': TfArg.literal([vpcConfig.encode()]),
          },
        );
 

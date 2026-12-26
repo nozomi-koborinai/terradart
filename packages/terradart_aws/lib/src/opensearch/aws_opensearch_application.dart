@@ -106,8 +106,7 @@ final class AwsOpensearchApplication extends Resource {
     TfArg<Map<String, String>>? tags,
     List<OpensearchApplicationAppConfig>? appConfig,
     List<OpensearchApplicationDataSource>? dataSource,
-    List<OpensearchApplicationIamIdentityCenterOptions>?
-    iamIdentityCenterOptions,
+    OpensearchApplicationIamIdentityCenterOptions? iamIdentityCenterOptions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -129,7 +128,7 @@ final class AwsOpensearchApplication extends Resource {
              ]),
            if (iamIdentityCenterOptions != null)
              'iam_identity_center_options': TfArg.literal([
-               for (final e in iamIdentityCenterOptions) e.encode(),
+               iamIdentityCenterOptions.encode(),
              ]),
          },
        );

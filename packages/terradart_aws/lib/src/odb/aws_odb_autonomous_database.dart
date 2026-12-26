@@ -53,7 +53,7 @@ sealed class OdbAutonomousDatabaseAdminPassword {
 
   /// Sets `admin_password_source`.
   const factory OdbAutonomousDatabaseAdminPassword.adminPasswordSource(
-    List<OdbAutonomousDatabaseAdminPasswordSource> adminPasswordSource,
+    OdbAutonomousDatabaseAdminPasswordSource adminPasswordSource,
   ) = OdbAutonomousDatabaseAdminPasswordSourceChoice;
 
   /// Sets `admin_password_wo`.
@@ -101,7 +101,7 @@ final class OdbAutonomousDatabaseAdminPasswordSourceChoice
     this.adminPasswordSource,
   );
 
-  final List<OdbAutonomousDatabaseAdminPasswordSource> adminPasswordSource;
+  final OdbAutonomousDatabaseAdminPasswordSource adminPasswordSource;
 
   @internal
   @override
@@ -110,15 +110,13 @@ final class OdbAutonomousDatabaseAdminPasswordSourceChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'admin_password_source': [for (final e in adminPasswordSource) e.encode()],
+    'admin_password_source': [adminPasswordSource.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'admin_password_source': TfArg.literal([
-      for (final e in adminPasswordSource) e.encode(),
-    ]),
+    'admin_password_source': TfArg.literal([adminPasswordSource.encode()]),
   };
 }
 
@@ -154,15 +152,12 @@ final class OdbAutonomousDatabaseAdminPasswordSource {
     this.customerManagedAwsSecret,
   });
 
-  final List<OdbAutonomousDatabaseCustomerManagedAwsSecret>?
-  customerManagedAwsSecret;
+  final OdbAutonomousDatabaseCustomerManagedAwsSecret? customerManagedAwsSecret;
 
   @internal
   Map<String, Object?> encode() => {
     if (customerManagedAwsSecret != null)
-      'customer_managed_aws_secret': [
-        for (final e in customerManagedAwsSecret!) e.encode(),
-      ],
+      'customer_managed_aws_secret': [customerManagedAwsSecret!.encode()],
   };
 }
 
@@ -418,39 +413,32 @@ final class OdbAutonomousDatabaseSourceConfiguration {
     this.restoreFromBackup,
   });
 
-  final List<OdbAutonomousDatabaseCloneToRefreshable>? cloneToRefreshable;
+  final OdbAutonomousDatabaseCloneToRefreshable? cloneToRefreshable;
 
-  final List<OdbAutonomousDatabaseCrossRegionDataGuard>? crossRegionDataGuard;
+  final OdbAutonomousDatabaseCrossRegionDataGuard? crossRegionDataGuard;
 
-  final List<OdbAutonomousDatabaseCrossRegionDisasterRecovery>?
+  final OdbAutonomousDatabaseCrossRegionDisasterRecovery?
   crossRegionDisasterRecovery;
 
-  final List<OdbAutonomousDatabaseClone>? databaseClone;
+  final OdbAutonomousDatabaseClone? databaseClone;
 
-  final List<OdbAutonomousDatabasePointInTimeRestore>? pointInTimeRestore;
+  final OdbAutonomousDatabasePointInTimeRestore? pointInTimeRestore;
 
-  final List<OdbAutonomousDatabaseRestoreFromBackup>? restoreFromBackup;
+  final OdbAutonomousDatabaseRestoreFromBackup? restoreFromBackup;
 
   @internal
   Map<String, Object?> encode() => {
     if (cloneToRefreshable != null)
-      'clone_to_refreshable': [for (final e in cloneToRefreshable!) e.encode()],
+      'clone_to_refreshable': [cloneToRefreshable!.encode()],
     if (crossRegionDataGuard != null)
-      'cross_region_data_guard': [
-        for (final e in crossRegionDataGuard!) e.encode(),
-      ],
+      'cross_region_data_guard': [crossRegionDataGuard!.encode()],
     if (crossRegionDisasterRecovery != null)
-      'cross_region_disaster_recovery': [
-        for (final e in crossRegionDisasterRecovery!) e.encode(),
-      ],
-    if (databaseClone != null)
-      'database_clone': [for (final e in databaseClone!) e.encode()],
+      'cross_region_disaster_recovery': [crossRegionDisasterRecovery!.encode()],
+    if (databaseClone != null) 'database_clone': [databaseClone!.encode()],
     if (pointInTimeRestore != null)
-      'point_in_time_restore': [
-        for (final e in pointInTimeRestore!) e.encode(),
-      ],
+      'point_in_time_restore': [pointInTimeRestore!.encode()],
     if (restoreFromBackup != null)
-      'restore_from_backup': [for (final e in restoreFromBackup!) e.encode()],
+      'restore_from_backup': [restoreFromBackup!.encode()],
   };
 }
 
@@ -776,11 +764,11 @@ final class AwsOdbAutonomousDatabase extends Resource {
     List<OdbAutonomousDatabaseCustomerContactsToSendToOci>?
     customerContactsToSendToOci,
     List<OdbAutonomousDatabaseDbToolsDetails>? dbToolsDetails,
-    List<OdbAutonomousDatabaseLongTermBackupSchedule>? longTermBackupSchedule,
-    List<OdbAutonomousDatabaseResourcePoolSummary>? resourcePoolSummary,
+    OdbAutonomousDatabaseLongTermBackupSchedule? longTermBackupSchedule,
+    OdbAutonomousDatabaseResourcePoolSummary? resourcePoolSummary,
     List<OdbAutonomousDatabaseScheduledOperations>? scheduledOperations,
-    List<OdbAutonomousDatabaseSourceConfiguration>? sourceConfiguration,
-    List<OdbAutonomousDatabaseTransportableTablespace>? transportableTablespace,
+    OdbAutonomousDatabaseSourceConfiguration? sourceConfiguration,
+    OdbAutonomousDatabaseTransportableTablespace? transportableTablespace,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -843,11 +831,11 @@ final class AwsOdbAutonomousDatabase extends Resource {
              ]),
            if (longTermBackupSchedule != null)
              'long_term_backup_schedule': TfArg.literal([
-               for (final e in longTermBackupSchedule) e.encode(),
+               longTermBackupSchedule.encode(),
              ]),
            if (resourcePoolSummary != null)
              'resource_pool_summary': TfArg.literal([
-               for (final e in resourcePoolSummary) e.encode(),
+               resourcePoolSummary.encode(),
              ]),
            if (scheduledOperations != null)
              'scheduled_operations': TfArg.literal([
@@ -855,11 +843,11 @@ final class AwsOdbAutonomousDatabase extends Resource {
              ]),
            if (sourceConfiguration != null)
              'source_configuration': TfArg.literal([
-               for (final e in sourceConfiguration) e.encode(),
+               sourceConfiguration.encode(),
              ]),
            if (transportableTablespace != null)
              'transportable_tablespace': TfArg.literal([
-               for (final e in transportableTablespace) e.encode(),
+               transportableTablespace.encode(),
              ]),
          },
        );

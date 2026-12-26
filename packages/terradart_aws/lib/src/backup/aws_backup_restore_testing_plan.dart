@@ -95,7 +95,7 @@ final class AwsBackupRestoreTestingPlan extends Resource {
     TfArg<String>? scheduleExpressionTimezone,
     TfArg<num>? startWindowHours,
     TfArg<Map<String, String>>? tags,
-    List<BackupRestoreTestingPlanRecoveryPointSelection>?
+    required BackupRestoreTestingPlanRecoveryPointSelection
     recoveryPointSelection,
     super.lifecycle,
     super.dependsOn,
@@ -110,10 +110,9 @@ final class AwsBackupRestoreTestingPlan extends Resource {
            'schedule_expression_timezone': ?scheduleExpressionTimezone,
            'start_window_hours': ?startWindowHours,
            'tags': ?tags,
-           if (recoveryPointSelection != null)
-             'recovery_point_selection': TfArg.literal([
-               for (final e in recoveryPointSelection) e.encode(),
-             ]),
+           'recovery_point_selection': TfArg.literal([
+             recoveryPointSelection.encode(),
+           ]),
          },
        );
 

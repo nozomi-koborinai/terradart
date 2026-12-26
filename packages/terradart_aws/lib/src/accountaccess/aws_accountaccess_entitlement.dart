@@ -16,12 +16,11 @@ const Set<String> _awsAccountaccessEntitlementSensitive = <String>{};
 final class AccountaccessEntitlement {
   const AccountaccessEntitlement({this.principalRole});
 
-  final List<AccountaccessEntitlementPrincipalRole>? principalRole;
+  final AccountaccessEntitlementPrincipalRole? principalRole;
 
   @internal
   Map<String, Object?> encode() => {
-    if (principalRole != null)
-      'principal_role': [for (final e in principalRole!) e.encode()],
+    if (principalRole != null) 'principal_role': [principalRole!.encode()],
   };
 }
 
@@ -31,18 +30,17 @@ final class AccountaccessEntitlement {
 final class AccountaccessEntitlementPrincipalRole {
   const AccountaccessEntitlementPrincipalRole({
     required this.roleArn,
-    this.principal,
+    required this.principal,
   });
 
   final RefTo<AwsIamRole> roleArn;
 
-  final List<AccountaccessEntitlementPrincipal>? principal;
+  final AccountaccessEntitlementPrincipal principal;
 
   @internal
   Map<String, Object?> encode() => {
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
-    if (principal != null)
-      'principal': [for (final e in principal!) e.encode()],
+    'principal': [principal.encode()],
   };
 }
 
@@ -52,12 +50,11 @@ final class AccountaccessEntitlementPrincipalRole {
 final class AccountaccessEntitlementPrincipal {
   const AccountaccessEntitlementPrincipal({this.identityCenter});
 
-  final List<AccountaccessEntitlementIdentityCenter>? identityCenter;
+  final AccountaccessEntitlementIdentityCenter? identityCenter;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenter != null)
-      'identity_center': [for (final e in identityCenter!) e.encode()],
+    if (identityCenter != null) 'identity_center': [identityCenter!.encode()],
   };
 }
 
@@ -84,7 +81,7 @@ final class AwsAccountaccessEntitlement extends Resource {
     super.localName, {
     required RefTo<AwsAccountaccessApplication> applicationArn,
     TfArg<String>? region,
-    List<AccountaccessEntitlement>? entitlement,
+    required AccountaccessEntitlement entitlement,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -94,10 +91,7 @@ final class AwsAccountaccessEntitlement extends Resource {
          argMap: {
            'application_arn': applicationArn.encodeAs('arn'),
            'region': ?region,
-           if (entitlement != null)
-             'entitlement': TfArg.literal([
-               for (final e in entitlement) e.encode(),
-             ]),
+           'entitlement': TfArg.literal([entitlement.encode()]),
          },
        );
 

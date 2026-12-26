@@ -89,7 +89,7 @@ final class AwsM2Application extends Resource {
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
     TfArg<Map<String, String>>? tags,
-    List<M2ApplicationDefinition>? definition,
+    required M2ApplicationDefinition definition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -104,10 +104,7 @@ final class AwsM2Application extends Resource {
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),
            'tags': ?tags,
-           if (definition != null)
-             'definition': TfArg.literal([
-               for (final e in definition) e.encode(),
-             ]),
+           'definition': TfArg.literal([definition.encode()]),
          },
        );
 

@@ -58,11 +58,11 @@ extension type const BedrockagentcoreMemoryType._(TfArg<String> _)
 final class BedrockagentcoreMemoryStreamDeliveryResources {
   const BedrockagentcoreMemoryStreamDeliveryResources({this.resource});
 
-  final List<BedrockagentcoreMemoryResource>? resource;
+  final BedrockagentcoreMemoryResource? resource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (resource != null) 'resource': [for (final e in resource!) e.encode()],
+    if (resource != null) 'resource': [resource!.encode()],
   };
 }
 
@@ -72,11 +72,11 @@ final class BedrockagentcoreMemoryStreamDeliveryResources {
 final class BedrockagentcoreMemoryResource {
   const BedrockagentcoreMemoryResource({this.kinesis});
 
-  final List<BedrockagentcoreMemoryKinesis>? kinesis;
+  final BedrockagentcoreMemoryKinesis? kinesis;
 
   @internal
   Map<String, Object?> encode() => {
-    if (kinesis != null) 'kinesis': [for (final e in kinesis!) e.encode()],
+    if (kinesis != null) 'kinesis': [kinesis!.encode()],
   };
 }
 
@@ -86,20 +86,17 @@ final class BedrockagentcoreMemoryResource {
 final class BedrockagentcoreMemoryKinesis {
   const BedrockagentcoreMemoryKinesis({
     required this.dataStreamArn,
-    this.contentConfiguration,
+    required this.contentConfiguration,
   });
 
   final RefTo<AwsKinesisStream> dataStreamArn;
 
-  final List<BedrockagentcoreMemoryContentConfiguration>? contentConfiguration;
+  final BedrockagentcoreMemoryContentConfiguration contentConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'data_stream_arn': dataStreamArn.encodeAs('arn').toTfJson(),
-    if (contentConfiguration != null)
-      'content_configuration': [
-        for (final e in contentConfiguration!) e.encode(),
-      ],
+    'content_configuration': [contentConfiguration.encode()],
   };
 }
 
@@ -178,8 +175,7 @@ final class AwsBedrockagentcoreMemory extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<BedrockagentcoreMemoryIndexedKey>? indexedKey,
-    List<BedrockagentcoreMemoryStreamDeliveryResources>?
-    streamDeliveryResources,
+    BedrockagentcoreMemoryStreamDeliveryResources? streamDeliveryResources,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -202,7 +198,7 @@ final class AwsBedrockagentcoreMemory extends Resource {
              ]),
            if (streamDeliveryResources != null)
              'stream_delivery_resources': TfArg.literal([
-               for (final e in streamDeliveryResources) e.encode(),
+               streamDeliveryResources.encode(),
              ]),
          },
        );

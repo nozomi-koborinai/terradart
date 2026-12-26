@@ -60,14 +60,14 @@ final class S3BucketLifecycleConfigurationRule {
 
   final S3BucketLifecycleConfigurationStatus status;
 
-  final List<S3BucketLifecycleConfigurationAbortIncompleteMultipartUpload>?
+  final S3BucketLifecycleConfigurationAbortIncompleteMultipartUpload?
   abortIncompleteMultipartUpload;
 
-  final List<S3BucketLifecycleConfigurationExpiration>? expiration;
+  final S3BucketLifecycleConfigurationExpiration? expiration;
 
-  final List<S3BucketLifecycleConfigurationFilter>? filter;
+  final S3BucketLifecycleConfigurationFilter? filter;
 
-  final List<S3BucketLifecycleConfigurationNoncurrentVersionExpiration>?
+  final S3BucketLifecycleConfigurationNoncurrentVersionExpiration?
   noncurrentVersionExpiration;
 
   final List<S3BucketLifecycleConfigurationNoncurrentVersionTransition>?
@@ -82,15 +82,12 @@ final class S3BucketLifecycleConfigurationRule {
     'status': status.toTfJson(),
     if (abortIncompleteMultipartUpload != null)
       'abort_incomplete_multipart_upload': [
-        for (final e in abortIncompleteMultipartUpload!) e.encode(),
+        abortIncompleteMultipartUpload!.encode(),
       ],
-    if (expiration != null)
-      'expiration': [for (final e in expiration!) e.encode()],
-    if (filter != null) 'filter': [for (final e in filter!) e.encode()],
+    if (expiration != null) 'expiration': [expiration!.encode()],
+    if (filter != null) 'filter': [filter!.encode()],
     if (noncurrentVersionExpiration != null)
-      'noncurrent_version_expiration': [
-        for (final e in noncurrentVersionExpiration!) e.encode(),
-      ],
+      'noncurrent_version_expiration': [noncurrentVersionExpiration!.encode()],
     if (noncurrentVersionTransition != null)
       'noncurrent_version_transition': [
         for (final e in noncurrentVersionTransition!) e.encode(),
@@ -181,17 +178,17 @@ final class S3BucketLifecycleConfigurationFilter {
 
   final TfArg<String>? prefix;
 
-  final List<S3BucketLifecycleConfigurationAnd>? and;
+  final S3BucketLifecycleConfigurationAnd? and;
 
-  final List<S3BucketLifecycleConfigurationTag>? tag;
+  final S3BucketLifecycleConfigurationTag? tag;
 
   @internal
   Map<String, Object?> encode() => {
     'object_size_greater_than': ?objectSizeGreaterThan?.toTfJson(),
     'object_size_less_than': ?objectSizeLessThan?.toTfJson(),
     'prefix': ?prefix?.toTfJson(),
-    if (and != null) 'and': [for (final e in and!) e.encode()],
-    if (tag != null) 'tag': [for (final e in tag!) e.encode()],
+    if (and != null) 'and': [and!.encode()],
+    if (tag != null) 'tag': [tag!.encode()],
   };
 }
 

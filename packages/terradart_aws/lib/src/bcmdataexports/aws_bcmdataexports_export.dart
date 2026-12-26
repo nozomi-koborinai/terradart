@@ -265,7 +265,7 @@ final class AwsBcmdataexportsExport extends Resource {
   AwsBcmdataexportsExport(
     super.localName, {
     TfArg<Map<String, String>>? tags,
-    List<BcmdataexportsExport>? export,
+    BcmdataexportsExport? export,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -274,8 +274,7 @@ final class AwsBcmdataexportsExport extends Resource {
          terraformType: tfType,
          argMap: {
            'tags': ?tags,
-           if (export != null)
-             'export': TfArg.literal([for (final e in export) e.encode()]),
+           if (export != null) 'export': TfArg.literal([export.encode()]),
          },
        );
 

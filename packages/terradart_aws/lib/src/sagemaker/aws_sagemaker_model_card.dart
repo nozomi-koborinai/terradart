@@ -54,7 +54,7 @@ final class AwsSagemakerModelCard extends Resource {
     required SagemakerModelCardStatus modelCardStatus,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<SagemakerModelCardSecurityConfig>? securityConfig,
+    SagemakerModelCardSecurityConfig? securityConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -68,9 +68,7 @@ final class AwsSagemakerModelCard extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (securityConfig != null)
-             'security_config': TfArg.literal([
-               for (final e in securityConfig) e.encode(),
-             ]),
+             'security_config': TfArg.literal([securityConfig.encode()]),
          },
        );
 

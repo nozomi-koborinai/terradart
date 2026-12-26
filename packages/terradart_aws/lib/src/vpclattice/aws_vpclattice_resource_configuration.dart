@@ -132,22 +132,22 @@ sealed class VpclatticeResourceConfigurationDefinition {
 
   /// Sets `arn_resource`.
   const factory VpclatticeResourceConfigurationDefinition.arnResource(
-    List<VpclatticeResourceConfigurationArnResource> arnResource,
+    VpclatticeResourceConfigurationArnResource arnResource,
   ) = VpclatticeResourceConfigurationDefinitionArnResource;
 
   /// Sets `cidr_resource`.
   const factory VpclatticeResourceConfigurationDefinition.cidrResource(
-    List<VpclatticeResourceConfigurationCidrResource> cidrResource,
+    VpclatticeResourceConfigurationCidrResource cidrResource,
   ) = VpclatticeResourceConfigurationDefinitionCidrResource;
 
   /// Sets `dns_resource`.
   const factory VpclatticeResourceConfigurationDefinition.dnsResource(
-    List<VpclatticeResourceConfigurationDnsResource> dnsResource,
+    VpclatticeResourceConfigurationDnsResource dnsResource,
   ) = VpclatticeResourceConfigurationDefinitionDnsResource;
 
   /// Sets `ip_resource`.
   const factory VpclatticeResourceConfigurationDefinition.ipResource(
-    List<VpclatticeResourceConfigurationIpResource> ipResource,
+    VpclatticeResourceConfigurationIpResource ipResource,
   ) = VpclatticeResourceConfigurationDefinitionIpResource;
 
   /// The Terraform argument this choice sets.
@@ -163,7 +163,7 @@ final class VpclatticeResourceConfigurationDefinitionArnResource
     extends VpclatticeResourceConfigurationDefinition {
   const VpclatticeResourceConfigurationDefinitionArnResource(this.arnResource);
 
-  final List<VpclatticeResourceConfigurationArnResource> arnResource;
+  final VpclatticeResourceConfigurationArnResource arnResource;
 
   @internal
   @override
@@ -172,7 +172,7 @@ final class VpclatticeResourceConfigurationDefinitionArnResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'arn_resource': [for (final e in arnResource) e.encode()],
+    'arn_resource': [arnResource.encode()],
   };
 }
 
@@ -183,7 +183,7 @@ final class VpclatticeResourceConfigurationDefinitionCidrResource
     this.cidrResource,
   );
 
-  final List<VpclatticeResourceConfigurationCidrResource> cidrResource;
+  final VpclatticeResourceConfigurationCidrResource cidrResource;
 
   @internal
   @override
@@ -192,7 +192,7 @@ final class VpclatticeResourceConfigurationDefinitionCidrResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cidr_resource': [for (final e in cidrResource) e.encode()],
+    'cidr_resource': [cidrResource.encode()],
   };
 }
 
@@ -201,7 +201,7 @@ final class VpclatticeResourceConfigurationDefinitionDnsResource
     extends VpclatticeResourceConfigurationDefinition {
   const VpclatticeResourceConfigurationDefinitionDnsResource(this.dnsResource);
 
-  final List<VpclatticeResourceConfigurationDnsResource> dnsResource;
+  final VpclatticeResourceConfigurationDnsResource dnsResource;
 
   @internal
   @override
@@ -210,7 +210,7 @@ final class VpclatticeResourceConfigurationDefinitionDnsResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dns_resource': [for (final e in dnsResource) e.encode()],
+    'dns_resource': [dnsResource.encode()],
   };
 }
 
@@ -219,7 +219,7 @@ final class VpclatticeResourceConfigurationDefinitionIpResource
     extends VpclatticeResourceConfigurationDefinition {
   const VpclatticeResourceConfigurationDefinitionIpResource(this.ipResource);
 
-  final List<VpclatticeResourceConfigurationIpResource> ipResource;
+  final VpclatticeResourceConfigurationIpResource ipResource;
 
   @internal
   @override
@@ -228,7 +228,7 @@ final class VpclatticeResourceConfigurationDefinitionIpResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'ip_resource': [for (final e in ipResource) e.encode()],
+    'ip_resource': [ipResource.encode()],
   };
 }
 
@@ -327,8 +327,7 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
     required VpclatticeResourceConfigurationParent parent,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? type,
-    List<VpclatticeResourceConfigurationDefinition>?
-    resourceConfigurationDefinition,
+    VpclatticeResourceConfigurationDefinition? resourceConfigurationDefinition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -349,7 +348,7 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
            'type': ?type,
            if (resourceConfigurationDefinition != null)
              'resource_configuration_definition': TfArg.literal([
-               for (final e in resourceConfigurationDefinition) e.encode(),
+               resourceConfigurationDefinition.encode(),
              ]),
          },
        );

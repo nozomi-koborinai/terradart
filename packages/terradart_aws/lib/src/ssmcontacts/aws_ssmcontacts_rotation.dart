@@ -79,13 +79,12 @@ final class SsmcontactsRotationMonthlySettings {
 
   final TfArg<num> dayOfMonth;
 
-  final List<SsmcontactsRotationHandOffTime>? handOffTime;
+  final SsmcontactsRotationHandOffTime? handOffTime;
 
   @internal
   Map<String, Object?> encode() => {
     'day_of_month': dayOfMonth.toTfJson(),
-    if (handOffTime != null)
-      'hand_off_time': [for (final e in handOffTime!) e.encode()],
+    if (handOffTime != null) 'hand_off_time': [handOffTime!.encode()],
   };
 }
 
@@ -116,18 +115,17 @@ final class SsmcontactsRotationHandOffTime {
 final class SsmcontactsRotationShiftCoverages {
   const SsmcontactsRotationShiftCoverages({
     required this.mapBlockKey,
-    this.coverageTimes,
+    required this.coverageTimes,
   });
 
   final SsmcontactsRotationMapBlockKey mapBlockKey;
 
-  final List<SsmcontactsRotationCoverageTimes>? coverageTimes;
+  final List<SsmcontactsRotationCoverageTimes> coverageTimes;
 
   @internal
   Map<String, Object?> encode() => {
     'map_block_key': mapBlockKey.toTfJson(),
-    if (coverageTimes != null)
-      'coverage_times': [for (final e in coverageTimes!) e.encode()],
+    'coverage_times': [for (final e in coverageTimes) e.encode()],
   };
 }
 
@@ -165,14 +163,14 @@ extension type const SsmcontactsRotationMapBlockKey._(TfArg<String> _)
 final class SsmcontactsRotationCoverageTimes {
   const SsmcontactsRotationCoverageTimes({this.end, this.start});
 
-  final List<SsmcontactsRotationEnd>? end;
+  final SsmcontactsRotationEnd? end;
 
-  final List<SsmcontactsRotationStart>? start;
+  final SsmcontactsRotationStart? start;
 
   @internal
   Map<String, Object?> encode() => {
-    if (end != null) 'end': [for (final e in end!) e.encode()],
-    if (start != null) 'start': [for (final e in start!) e.encode()],
+    if (end != null) 'end': [end!.encode()],
+    if (start != null) 'start': [start!.encode()],
   };
 }
 
@@ -227,13 +225,12 @@ final class SsmcontactsRotationWeeklySettings {
 
   final SsmcontactsRotationDayOfWeek dayOfWeek;
 
-  final List<SsmcontactsRotationHandOffTime>? handOffTime;
+  final SsmcontactsRotationHandOffTime? handOffTime;
 
   @internal
   Map<String, Object?> encode() => {
     'day_of_week': dayOfWeek.toTfJson(),
-    if (handOffTime != null)
-      'hand_off_time': [for (final e in handOffTime!) e.encode()],
+    if (handOffTime != null) 'hand_off_time': [handOffTime!.encode()],
   };
 }
 
@@ -275,7 +272,7 @@ final class AwsSsmcontactsRotation extends Resource {
     TfArg<String>? startTime,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> timeZoneId,
-    List<SsmcontactsRotationRecurrence>? recurrence,
+    required SsmcontactsRotationRecurrence recurrence,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -289,10 +286,7 @@ final class AwsSsmcontactsRotation extends Resource {
            'start_time': ?startTime,
            'tags': ?tags,
            'time_zone_id': timeZoneId,
-           if (recurrence != null)
-             'recurrence': TfArg.literal([
-               for (final e in recurrence) e.encode(),
-             ]),
+           'recurrence': TfArg.literal([recurrence.encode()]),
          },
        );
 

@@ -95,7 +95,7 @@ final class MailmanagerIngressPointConfiguration {
 
   final TfArg<num>? smtpPasswordWoVersion;
 
-  final List<MailmanagerIngressPointTlsAuthConfiguration>? tlsAuthConfiguration;
+  final MailmanagerIngressPointTlsAuthConfiguration? tlsAuthConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -103,9 +103,7 @@ final class MailmanagerIngressPointConfiguration {
     'smtp_password_wo': ?smtpPasswordWo?.toTfJson(),
     'smtp_password_wo_version': ?smtpPasswordWoVersion?.toTfJson(),
     if (tlsAuthConfiguration != null)
-      'tls_auth_configuration': [
-        for (final e in tlsAuthConfiguration!) e.encode(),
-      ],
+      'tls_auth_configuration': [tlsAuthConfiguration!.encode()],
   };
 }
 
@@ -115,12 +113,11 @@ final class MailmanagerIngressPointConfiguration {
 final class MailmanagerIngressPointTlsAuthConfiguration {
   const MailmanagerIngressPointTlsAuthConfiguration({this.trustStore});
 
-  final List<MailmanagerIngressPointTrustStore>? trustStore;
+  final MailmanagerIngressPointTrustStore? trustStore;
 
   @internal
   Map<String, Object?> encode() => {
-    if (trustStore != null)
-      'trust_store': [for (final e in trustStore!) e.encode()],
+    if (trustStore != null) 'trust_store': [trustStore!.encode()],
   };
 }
 
@@ -157,22 +154,18 @@ final class MailmanagerIngressPointNetworkConfiguration {
     this.publicNetworkConfiguration,
   });
 
-  final List<MailmanagerIngressPointPrivateNetworkConfiguration>?
+  final MailmanagerIngressPointPrivateNetworkConfiguration?
   privateNetworkConfiguration;
 
-  final List<MailmanagerIngressPointPublicNetworkConfiguration>?
+  final MailmanagerIngressPointPublicNetworkConfiguration?
   publicNetworkConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (privateNetworkConfiguration != null)
-      'private_network_configuration': [
-        for (final e in privateNetworkConfiguration!) e.encode(),
-      ],
+      'private_network_configuration': [privateNetworkConfiguration!.encode()],
     if (publicNetworkConfiguration != null)
-      'public_network_configuration': [
-        for (final e in publicNetworkConfiguration!) e.encode(),
-      ],
+      'public_network_configuration': [publicNetworkConfiguration!.encode()],
   };
 }
 
@@ -235,8 +228,8 @@ final class AwsMailmanagerIngressPoint extends Resource {
     MailmanagerIngressPointTlsPolicy? tlsPolicy,
     required RefTo<AwsMailmanagerTrafficPolicy> trafficPolicyId,
     required MailmanagerIngressPointType type,
-    List<MailmanagerIngressPointConfiguration>? ingressPointConfiguration,
-    List<MailmanagerIngressPointNetworkConfiguration>? networkConfiguration,
+    MailmanagerIngressPointConfiguration? ingressPointConfiguration,
+    MailmanagerIngressPointNetworkConfiguration? networkConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -254,11 +247,11 @@ final class AwsMailmanagerIngressPoint extends Resource {
            'type': type,
            if (ingressPointConfiguration != null)
              'ingress_point_configuration': TfArg.literal([
-               for (final e in ingressPointConfiguration) e.encode(),
+               ingressPointConfiguration.encode(),
              ]),
            if (networkConfiguration != null)
              'network_configuration': TfArg.literal([
-               for (final e in networkConfiguration) e.encode(),
+               networkConfiguration.encode(),
              ]),
          },
        );

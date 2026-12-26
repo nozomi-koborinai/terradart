@@ -12,12 +12,11 @@ const Set<String> _awsAccountaccessApplicationSensitive = <String>{};
 final class AccountaccessApplicationIdentitySource {
   const AccountaccessApplicationIdentitySource({this.identityCenter});
 
-  final List<AccountaccessApplicationIdentityCenter>? identityCenter;
+  final AccountaccessApplicationIdentityCenter? identityCenter;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenter != null)
-      'identity_center': [for (final e in identityCenter!) e.encode()],
+    if (identityCenter != null) 'identity_center': [identityCenter!.encode()],
   };
 }
 
@@ -39,7 +38,7 @@ final class AwsAccountaccessApplication extends Resource {
     super.localName, {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AccountaccessApplicationIdentitySource>? identitySource,
+    required AccountaccessApplicationIdentitySource identitySource,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,10 +48,7 @@ final class AwsAccountaccessApplication extends Resource {
          argMap: {
            'region': ?region,
            'tags': ?tags,
-           if (identitySource != null)
-             'identity_source': TfArg.literal([
-               for (final e in identitySource) e.encode(),
-             ]),
+           'identity_source': TfArg.literal([identitySource.encode()]),
          },
        );
 

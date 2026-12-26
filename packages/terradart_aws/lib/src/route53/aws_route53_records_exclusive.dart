@@ -52,13 +52,13 @@ final class Route53RecordsExclusiveResourceRecordSet {
 
   final TfArg<num>? weight;
 
-  final List<Route53RecordsExclusiveAliasTarget>? aliasTarget;
+  final Route53RecordsExclusiveAliasTarget? aliasTarget;
 
-  final List<Route53RecordsExclusiveCidrRoutingConfig>? cidrRoutingConfig;
+  final Route53RecordsExclusiveCidrRoutingConfig? cidrRoutingConfig;
 
-  final List<Route53RecordsExclusiveGeolocation>? geolocation;
+  final Route53RecordsExclusiveGeolocation? geolocation;
 
-  final List<Route53RecordsExclusiveGeoproximityLocation>? geoproximityLocation;
+  final Route53RecordsExclusiveGeoproximityLocation? geoproximityLocation;
 
   final List<Route53RecordsExclusiveResourceRecords>? resourceRecords;
 
@@ -74,16 +74,12 @@ final class Route53RecordsExclusiveResourceRecordSet {
     'ttl': ?ttl?.toTfJson(),
     'type': ?type?.toTfJson(),
     'weight': ?weight?.toTfJson(),
-    if (aliasTarget != null)
-      'alias_target': [for (final e in aliasTarget!) e.encode()],
+    if (aliasTarget != null) 'alias_target': [aliasTarget!.encode()],
     if (cidrRoutingConfig != null)
-      'cidr_routing_config': [for (final e in cidrRoutingConfig!) e.encode()],
-    if (geolocation != null)
-      'geolocation': [for (final e in geolocation!) e.encode()],
+      'cidr_routing_config': [cidrRoutingConfig!.encode()],
+    if (geolocation != null) 'geolocation': [geolocation!.encode()],
     if (geoproximityLocation != null)
-      'geoproximity_location': [
-        for (final e in geoproximityLocation!) e.encode(),
-      ],
+      'geoproximity_location': [geoproximityLocation!.encode()],
     if (resourceRecords != null)
       'resource_records': [for (final e in resourceRecords!) e.encode()],
   };
@@ -414,15 +410,14 @@ final class Route53RecordsExclusiveGeoproximityLocation {
 
   final TfArg<String>? localZoneGroup;
 
-  final List<Route53RecordsExclusiveCoordinates>? coordinates;
+  final Route53RecordsExclusiveCoordinates? coordinates;
 
   @internal
   Map<String, Object?> encode() => {
     'aws_region': ?awsRegion?.toTfJson(),
     'bias': ?bias?.toTfJson(),
     'local_zone_group': ?localZoneGroup?.toTfJson(),
-    if (coordinates != null)
-      'coordinates': [for (final e in coordinates!) e.encode()],
+    if (coordinates != null) 'coordinates': [coordinates!.encode()],
   };
 }
 

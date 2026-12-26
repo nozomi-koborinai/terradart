@@ -10,17 +10,18 @@ const Set<String> _awsDevopsguruEventSourcesConfigSensitive = <String>{};
 /// `aws_devopsguru_event_sources_config` (derived from provider schema).
 @immutable
 final class DevopsguruEventSourcesConfigEventSources {
-  const DevopsguruEventSourcesConfigEventSources({this.amazonCodeGuruProfiler});
+  const DevopsguruEventSourcesConfigEventSources({
+    required this.amazonCodeGuruProfiler,
+  });
 
-  final List<DevopsguruEventSourcesConfigAmazonCodeGuruProfiler>?
+  final List<DevopsguruEventSourcesConfigAmazonCodeGuruProfiler>
   amazonCodeGuruProfiler;
 
   @internal
   Map<String, Object?> encode() => {
-    if (amazonCodeGuruProfiler != null)
-      'amazon_code_guru_profiler': [
-        for (final e in amazonCodeGuruProfiler!) e.encode(),
-      ],
+    'amazon_code_guru_profiler': [
+      for (final e in amazonCodeGuruProfiler) e.encode(),
+    ],
   };
 }
 
@@ -65,7 +66,7 @@ final class AwsDevopsguruEventSourcesConfig extends Resource {
   AwsDevopsguruEventSourcesConfig(
     super.localName, {
     TfArg<String>? region,
-    List<DevopsguruEventSourcesConfigEventSources>? eventSources,
+    required List<DevopsguruEventSourcesConfigEventSources> eventSources,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -74,10 +75,9 @@ final class AwsDevopsguruEventSourcesConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (eventSources != null)
-             'event_sources': TfArg.literal([
-               for (final e in eventSources) e.encode(),
-             ]),
+           'event_sources': TfArg.literal([
+             for (final e in eventSources) e.encode(),
+           ]),
          },
        );
 

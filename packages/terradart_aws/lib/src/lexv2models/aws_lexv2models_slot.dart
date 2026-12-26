@@ -105,7 +105,7 @@ final class Lexv2modelsSlotSpecificationValueElicitationSetting {
   final List<Lexv2modelsSlotDefaultValueSpecification>?
   defaultValueSpecification;
 
-  final List<Lexv2modelsSlotPromptSpecification>? promptSpecification;
+  final Lexv2modelsSlotPromptSpecification? promptSpecification;
 
   final List<Lexv2modelsSlotSampleUtterance>? sampleUtterance;
 
@@ -119,9 +119,7 @@ final class Lexv2modelsSlotSpecificationValueElicitationSetting {
         for (final e in defaultValueSpecification!) e.encode(),
       ],
     if (promptSpecification != null)
-      'prompt_specification': [
-        for (final e in promptSpecification!) e.encode(),
-      ],
+      'prompt_specification': [promptSpecification!.encode()],
     if (sampleUtterance != null)
       'sample_utterance': [for (final e in sampleUtterance!) e.encode()],
     if (waitAndContinueSpecification != null)
@@ -136,14 +134,15 @@ final class Lexv2modelsSlotSpecificationValueElicitationSetting {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class Lexv2modelsSlotDefaultValueSpecification {
-  const Lexv2modelsSlotDefaultValueSpecification({this.defaultValueList});
+  const Lexv2modelsSlotDefaultValueSpecification({
+    required this.defaultValueList,
+  });
 
-  final List<Lexv2modelsSlotDefaultValueList>? defaultValueList;
+  final List<Lexv2modelsSlotDefaultValueList> defaultValueList;
 
   @internal
   Map<String, Object?> encode() => {
-    if (defaultValueList != null)
-      'default_value_list': [for (final e in defaultValueList!) e.encode()],
+    'default_value_list': [for (final e in defaultValueList) e.encode()],
   };
 }
 
@@ -205,13 +204,13 @@ final class Lexv2modelsSlotPromptSpecification {
 final class Lexv2modelsSlotMessageGroup {
   const Lexv2modelsSlotMessageGroup({this.message, this.variation});
 
-  final List<Lexv2modelsSlotMessage>? message;
+  final Lexv2modelsSlotMessage? message;
 
   final List<Lexv2modelsSlotVariation>? variation;
 
   @internal
   Map<String, Object?> encode() => {
-    if (message != null) 'message': [for (final e in message!) e.encode()],
+    if (message != null) 'message': [message!.encode()],
     if (variation != null)
       'variation': [for (final e in variation!) e.encode()],
   };
@@ -229,24 +228,22 @@ final class Lexv2modelsSlotMessage {
     this.ssmlMessage,
   });
 
-  final List<Lexv2modelsSlotCustomPayload>? customPayload;
+  final Lexv2modelsSlotCustomPayload? customPayload;
 
-  final List<Lexv2modelsSlotImageResponseCard>? imageResponseCard;
+  final Lexv2modelsSlotImageResponseCard? imageResponseCard;
 
-  final List<Lexv2modelsSlotPlainTextMessage>? plainTextMessage;
+  final Lexv2modelsSlotPlainTextMessage? plainTextMessage;
 
-  final List<Lexv2modelsSlotSsmlMessage>? ssmlMessage;
+  final Lexv2modelsSlotSsmlMessage? ssmlMessage;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customPayload != null)
-      'custom_payload': [for (final e in customPayload!) e.encode()],
+    if (customPayload != null) 'custom_payload': [customPayload!.encode()],
     if (imageResponseCard != null)
-      'image_response_card': [for (final e in imageResponseCard!) e.encode()],
+      'image_response_card': [imageResponseCard!.encode()],
     if (plainTextMessage != null)
-      'plain_text_message': [for (final e in plainTextMessage!) e.encode()],
-    if (ssmlMessage != null)
-      'ssml_message': [for (final e in ssmlMessage!) e.encode()],
+      'plain_text_message': [plainTextMessage!.encode()],
+    if (ssmlMessage != null) 'ssml_message': [ssmlMessage!.encode()],
   };
 }
 
@@ -348,24 +345,22 @@ final class Lexv2modelsSlotVariation {
     this.ssmlMessage,
   });
 
-  final List<Lexv2modelsSlotCustomPayload>? customPayload;
+  final Lexv2modelsSlotCustomPayload? customPayload;
 
-  final List<Lexv2modelsSlotImageResponseCard>? imageResponseCard;
+  final Lexv2modelsSlotImageResponseCard? imageResponseCard;
 
-  final List<Lexv2modelsSlotPlainTextMessage>? plainTextMessage;
+  final Lexv2modelsSlotPlainTextMessage? plainTextMessage;
 
-  final List<Lexv2modelsSlotSsmlMessage>? ssmlMessage;
+  final Lexv2modelsSlotSsmlMessage? ssmlMessage;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customPayload != null)
-      'custom_payload': [for (final e in customPayload!) e.encode()],
+    if (customPayload != null) 'custom_payload': [customPayload!.encode()],
     if (imageResponseCard != null)
-      'image_response_card': [for (final e in imageResponseCard!) e.encode()],
+      'image_response_card': [imageResponseCard!.encode()],
     if (plainTextMessage != null)
-      'plain_text_message': [for (final e in plainTextMessage!) e.encode()],
-    if (ssmlMessage != null)
-      'ssml_message': [for (final e in ssmlMessage!) e.encode()],
+      'plain_text_message': [plainTextMessage!.encode()],
+    if (ssmlMessage != null) 'ssml_message': [ssmlMessage!.encode()],
   };
 }
 
@@ -386,27 +381,25 @@ final class Lexv2modelsSlotPromptAttemptsSpecification {
 
   final TfArg<String> mapBlockKey;
 
-  final List<Lexv2modelsSlotAllowedInputTypes>? allowedInputTypes;
+  final Lexv2modelsSlotAllowedInputTypes? allowedInputTypes;
 
-  final List<Lexv2modelsSlotAudioAndDtmfInputSpecification>?
+  final Lexv2modelsSlotAudioAndDtmfInputSpecification?
   audioAndDtmfInputSpecification;
 
-  final List<Lexv2modelsSlotTextInputSpecification>? textInputSpecification;
+  final Lexv2modelsSlotTextInputSpecification? textInputSpecification;
 
   @internal
   Map<String, Object?> encode() => {
     'allow_interrupt': ?allowInterrupt?.toTfJson(),
     'map_block_key': mapBlockKey.toTfJson(),
     if (allowedInputTypes != null)
-      'allowed_input_types': [for (final e in allowedInputTypes!) e.encode()],
+      'allowed_input_types': [allowedInputTypes!.encode()],
     if (audioAndDtmfInputSpecification != null)
       'audio_and_dtmf_input_specification': [
-        for (final e in audioAndDtmfInputSpecification!) e.encode(),
+        audioAndDtmfInputSpecification!.encode(),
       ],
     if (textInputSpecification != null)
-      'text_input_specification': [
-        for (final e in textInputSpecification!) e.encode(),
-      ],
+      'text_input_specification': [textInputSpecification!.encode()],
   };
 }
 
@@ -444,17 +437,17 @@ final class Lexv2modelsSlotAudioAndDtmfInputSpecification {
 
   final TfArg<num> startTimeoutMs;
 
-  final List<Lexv2modelsSlotAudioSpecification>? audioSpecification;
+  final Lexv2modelsSlotAudioSpecification? audioSpecification;
 
-  final List<Lexv2modelsSlotDtmfSpecification>? dtmfSpecification;
+  final Lexv2modelsSlotDtmfSpecification? dtmfSpecification;
 
   @internal
   Map<String, Object?> encode() => {
     'start_timeout_ms': startTimeoutMs.toTfJson(),
     if (audioSpecification != null)
-      'audio_specification': [for (final e in audioSpecification!) e.encode()],
+      'audio_specification': [audioSpecification!.encode()],
     if (dtmfSpecification != null)
-      'dtmf_specification': [for (final e in dtmfSpecification!) e.encode()],
+      'dtmf_specification': [dtmfSpecification!.encode()],
   };
 }
 
@@ -662,7 +655,7 @@ final class Lexv2modelsSlotValueElicitationSetting {
   final List<Lexv2modelsSlotDefaultValueSpecification>?
   defaultValueSpecification;
 
-  final List<Lexv2modelsSlotPromptSpecification>? promptSpecification;
+  final Lexv2modelsSlotPromptSpecification? promptSpecification;
 
   final List<Lexv2modelsSlotSampleUtterance>? sampleUtterance;
 
@@ -679,9 +672,7 @@ final class Lexv2modelsSlotValueElicitationSetting {
         for (final e in defaultValueSpecification!) e.encode(),
       ],
     if (promptSpecification != null)
-      'prompt_specification': [
-        for (final e in promptSpecification!) e.encode(),
-      ],
+      'prompt_specification': [promptSpecification!.encode()],
     if (sampleUtterance != null)
       'sample_utterance': [for (final e in sampleUtterance!) e.encode()],
     if (slotResolutionSetting != null)
@@ -725,8 +716,8 @@ final class AwsLexv2modelsSlot extends Resource {
     TfArg<String>? slotTypeId,
     List<Lexv2modelsSlotMultipleValuesSetting>? multipleValuesSetting,
     List<Lexv2modelsSlotObfuscationSetting>? obfuscationSetting,
-    List<Lexv2modelsSlotSubSlotSetting>? subSlotSetting,
-    List<Lexv2modelsSlotValueElicitationSetting>? valueElicitationSetting,
+    Lexv2modelsSlotSubSlotSetting? subSlotSetting,
+    required Lexv2modelsSlotValueElicitationSetting valueElicitationSetting,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -751,13 +742,10 @@ final class AwsLexv2modelsSlot extends Resource {
                for (final e in obfuscationSetting) e.encode(),
              ]),
            if (subSlotSetting != null)
-             'sub_slot_setting': TfArg.literal([
-               for (final e in subSlotSetting) e.encode(),
-             ]),
-           if (valueElicitationSetting != null)
-             'value_elicitation_setting': TfArg.literal([
-               for (final e in valueElicitationSetting) e.encode(),
-             ]),
+             'sub_slot_setting': TfArg.literal([subSlotSetting.encode()]),
+           'value_elicitation_setting': TfArg.literal([
+             valueElicitationSetting.encode(),
+           ]),
          },
        );
 

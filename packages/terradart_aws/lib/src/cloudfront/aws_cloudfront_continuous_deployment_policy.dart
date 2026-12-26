@@ -42,19 +42,19 @@ final class CloudfrontContinuousDeploymentPolicyTrafficConfig {
 
   final CloudfrontContinuousDeploymentPolicyType type;
 
-  final List<CloudfrontContinuousDeploymentPolicySingleHeaderConfig>?
+  final CloudfrontContinuousDeploymentPolicySingleHeaderConfig?
   singleHeaderConfig;
 
-  final List<CloudfrontContinuousDeploymentPolicySingleWeightConfig>?
+  final CloudfrontContinuousDeploymentPolicySingleWeightConfig?
   singleWeightConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
     if (singleHeaderConfig != null)
-      'single_header_config': [for (final e in singleHeaderConfig!) e.encode()],
+      'single_header_config': [singleHeaderConfig!.encode()],
     if (singleWeightConfig != null)
-      'single_weight_config': [for (final e in singleWeightConfig!) e.encode()],
+      'single_weight_config': [singleWeightConfig!.encode()],
   };
 }
 
@@ -112,16 +112,14 @@ final class CloudfrontContinuousDeploymentPolicySingleWeightConfig {
 
   final TfArg<num> weight;
 
-  final List<CloudfrontContinuousDeploymentPolicySessionStickinessConfig>?
+  final CloudfrontContinuousDeploymentPolicySessionStickinessConfig?
   sessionStickinessConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'weight': weight.toTfJson(),
     if (sessionStickinessConfig != null)
-      'session_stickiness_config': [
-        for (final e in sessionStickinessConfig!) e.encode(),
-      ],
+      'session_stickiness_config': [sessionStickinessConfig!.encode()],
   };
 }
 
@@ -150,9 +148,9 @@ final class AwsCloudfrontContinuousDeploymentPolicy extends Resource {
   AwsCloudfrontContinuousDeploymentPolicy(
     super.localName, {
     required TfArg<bool> enabled,
-    List<CloudfrontContinuousDeploymentPolicyStagingDistributionDnsNames>?
+    required CloudfrontContinuousDeploymentPolicyStagingDistributionDnsNames
     stagingDistributionDnsNames,
-    List<CloudfrontContinuousDeploymentPolicyTrafficConfig>? trafficConfig,
+    CloudfrontContinuousDeploymentPolicyTrafficConfig? trafficConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -161,14 +159,11 @@ final class AwsCloudfrontContinuousDeploymentPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'enabled': enabled,
-           if (stagingDistributionDnsNames != null)
-             'staging_distribution_dns_names': TfArg.literal([
-               for (final e in stagingDistributionDnsNames) e.encode(),
-             ]),
+           'staging_distribution_dns_names': TfArg.literal([
+             stagingDistributionDnsNames.encode(),
+           ]),
            if (trafficConfig != null)
-             'traffic_config': TfArg.literal([
-               for (final e in trafficConfig) e.encode(),
-             ]),
+             'traffic_config': TfArg.literal([trafficConfig.encode()]),
          },
        );
 

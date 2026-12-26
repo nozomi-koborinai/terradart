@@ -218,12 +218,12 @@ final class TimestreaminfluxdbDbInstanceLogDeliveryConfiguration {
     this.s3Configuration,
   });
 
-  final List<TimestreaminfluxdbDbInstanceS3Configuration>? s3Configuration;
+  final TimestreaminfluxdbDbInstanceS3Configuration? s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
     if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+      's3_configuration': [s3Configuration!.encode()],
   };
 }
 
@@ -337,10 +337,10 @@ final class AwsTimestreaminfluxdbDbInstance extends Resource {
     TfArg<List<RefTo<AwsSubnet>>>? vpcSubnetIds,
     List<TimestreaminfluxdbDbInstanceDbBackupConfiguration>?
     dbBackupConfiguration,
-    List<TimestreaminfluxdbDbInstanceLogDeliveryConfiguration>?
+    TimestreaminfluxdbDbInstanceLogDeliveryConfiguration?
     logDeliveryConfiguration,
-    List<TimestreaminfluxdbDbInstanceMaintenanceSchedule>? maintenanceSchedule,
-    List<TimestreaminfluxdbDbInstanceRestore>? restore,
+    TimestreaminfluxdbDbInstanceMaintenanceSchedule? maintenanceSchedule,
+    TimestreaminfluxdbDbInstanceRestore? restore,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -371,14 +371,13 @@ final class AwsTimestreaminfluxdbDbInstance extends Resource {
              ]),
            if (logDeliveryConfiguration != null)
              'log_delivery_configuration': TfArg.literal([
-               for (final e in logDeliveryConfiguration) e.encode(),
+               logDeliveryConfiguration.encode(),
              ]),
            if (maintenanceSchedule != null)
              'maintenance_schedule': TfArg.literal([
-               for (final e in maintenanceSchedule) e.encode(),
+               maintenanceSchedule.encode(),
              ]),
-           if (restore != null)
-             'restore': TfArg.literal([for (final e in restore) e.encode()]),
+           if (restore != null) 'restore': TfArg.literal([restore.encode()]),
          },
        );
 

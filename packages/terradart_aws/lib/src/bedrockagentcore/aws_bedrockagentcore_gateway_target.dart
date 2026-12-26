@@ -35,29 +35,24 @@ final class BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
     this.oauth,
   });
 
-  final List<BedrockagentcoreGatewayTargetApiKey>? apiKey;
+  final BedrockagentcoreGatewayTargetApiKey? apiKey;
 
-  final List<BedrockagentcoreGatewayTargetCallerIamCredentials>?
-  callerIamCredentials;
+  final BedrockagentcoreGatewayTargetCallerIamCredentials? callerIamCredentials;
 
-  final List<BedrockagentcoreGatewayTargetGatewayIamRole>? gatewayIamRole;
+  final BedrockagentcoreGatewayTargetGatewayIamRole? gatewayIamRole;
 
-  final List<BedrockagentcoreGatewayTargetJwtPassthrough>? jwtPassthrough;
+  final BedrockagentcoreGatewayTargetJwtPassthrough? jwtPassthrough;
 
-  final List<BedrockagentcoreGatewayTargetOauth>? oauth;
+  final BedrockagentcoreGatewayTargetOauth? oauth;
 
   @internal
   Map<String, Object?> encode() => {
-    if (apiKey != null) 'api_key': [for (final e in apiKey!) e.encode()],
+    if (apiKey != null) 'api_key': [apiKey!.encode()],
     if (callerIamCredentials != null)
-      'caller_iam_credentials': [
-        for (final e in callerIamCredentials!) e.encode(),
-      ],
-    if (gatewayIamRole != null)
-      'gateway_iam_role': [for (final e in gatewayIamRole!) e.encode()],
-    if (jwtPassthrough != null)
-      'jwt_passthrough': [for (final e in jwtPassthrough!) e.encode()],
-    if (oauth != null) 'oauth': [for (final e in oauth!) e.encode()],
+      'caller_iam_credentials': [callerIamCredentials!.encode()],
+    if (gatewayIamRole != null) 'gateway_iam_role': [gatewayIamRole!.encode()],
+    if (jwtPassthrough != null) 'jwt_passthrough': [jwtPassthrough!.encode()],
+    if (oauth != null) 'oauth': [oauth!.encode()],
   };
 }
 
@@ -257,20 +252,17 @@ final class BedrockagentcoreGatewayTargetPrivateEndpoint {
     this.selfManagedLatticeResource,
   });
 
-  final List<BedrockagentcoreGatewayTargetManagedVpcResource>?
-  managedVpcResource;
+  final BedrockagentcoreGatewayTargetManagedVpcResource? managedVpcResource;
 
-  final List<BedrockagentcoreGatewayTargetSelfManagedLatticeResource>?
+  final BedrockagentcoreGatewayTargetSelfManagedLatticeResource?
   selfManagedLatticeResource;
 
   @internal
   Map<String, Object?> encode() => {
     if (managedVpcResource != null)
-      'managed_vpc_resource': [for (final e in managedVpcResource!) e.encode()],
+      'managed_vpc_resource': [managedVpcResource!.encode()],
     if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [
-        for (final e in selfManagedLatticeResource!) e.encode(),
-      ],
+      'self_managed_lattice_resource': [selfManagedLatticeResource!.encode()],
   };
 }
 
@@ -364,18 +356,17 @@ final class BedrockagentcoreGatewayTargetConfiguration {
     this.mcp,
   });
 
-  final List<BedrockagentcoreGatewayTargetHttp>? http;
+  final BedrockagentcoreGatewayTargetHttp? http;
 
-  final List<BedrockagentcoreGatewayTargetInference>? inference;
+  final BedrockagentcoreGatewayTargetInference? inference;
 
-  final List<BedrockagentcoreGatewayTargetMcp>? mcp;
+  final BedrockagentcoreGatewayTargetMcp? mcp;
 
   @internal
   Map<String, Object?> encode() => {
-    if (http != null) 'http': [for (final e in http!) e.encode()],
-    if (inference != null)
-      'inference': [for (final e in inference!) e.encode()],
-    if (mcp != null) 'mcp': [for (final e in mcp!) e.encode()],
+    if (http != null) 'http': [http!.encode()],
+    if (inference != null) 'inference': [inference!.encode()],
+    if (mcp != null) 'mcp': [mcp!.encode()],
   };
 }
 
@@ -388,16 +379,15 @@ final class BedrockagentcoreGatewayTargetHttp {
     this.passthrough,
   });
 
-  final List<BedrockagentcoreGatewayTargetAgentcoreRuntime>? agentcoreRuntime;
+  final BedrockagentcoreGatewayTargetAgentcoreRuntime? agentcoreRuntime;
 
-  final List<BedrockagentcoreGatewayTargetPassthrough>? passthrough;
+  final BedrockagentcoreGatewayTargetPassthrough? passthrough;
 
   @internal
   Map<String, Object?> encode() => {
     if (agentcoreRuntime != null)
-      'agentcore_runtime': [for (final e in agentcoreRuntime!) e.encode()],
-    if (passthrough != null)
-      'passthrough': [for (final e in passthrough!) e.encode()],
+      'agentcore_runtime': [agentcoreRuntime!.encode()],
+    if (passthrough != null) 'passthrough': [passthrough!.encode()],
   };
 }
 
@@ -415,13 +405,13 @@ final class BedrockagentcoreGatewayTargetAgentcoreRuntime {
 
   final TfArg<String>? qualifier;
 
-  final List<BedrockagentcoreGatewayTargetSchema>? schema;
+  final BedrockagentcoreGatewayTargetSchema? schema;
 
   @internal
   Map<String, Object?> encode() => {
     'arn': arn.encodeAs('agent_runtime_arn').toTfJson(),
     'qualifier': ?qualifier?.toTfJson(),
-    if (schema != null) 'schema': [for (final e in schema!) e.encode()],
+    if (schema != null) 'schema': [schema!.encode()],
   };
 }
 
@@ -430,13 +420,13 @@ final class BedrockagentcoreGatewayTargetAgentcoreRuntime {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class BedrockagentcoreGatewayTargetSchema {
-  const BedrockagentcoreGatewayTargetSchema({this.source});
+  const BedrockagentcoreGatewayTargetSchema({required this.source});
 
-  final List<BedrockagentcoreGatewayTargetSchemaSource>? source;
+  final BedrockagentcoreGatewayTargetSchemaSource source;
 
   @internal
   Map<String, Object?> encode() => {
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -450,15 +440,14 @@ final class BedrockagentcoreGatewayTargetSchemaSource {
     this.s3,
   });
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload>? inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
 
-  final List<BedrockagentcoreGatewayTargetS3>? s3;
+  final BedrockagentcoreGatewayTargetS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (inlinePayload != null)
-      'inline_payload': [for (final e in inlinePayload!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -515,9 +504,9 @@ final class BedrockagentcoreGatewayTargetPassthrough {
 
   final TfArg<Map<String, String>>? staticQueryParameters;
 
-  final List<BedrockagentcoreGatewayTargetSchema>? schema;
+  final BedrockagentcoreGatewayTargetSchema? schema;
 
-  final List<BedrockagentcoreGatewayTargetStickinessConfiguration>?
+  final BedrockagentcoreGatewayTargetStickinessConfiguration?
   stickinessConfiguration;
 
   @internal
@@ -527,11 +516,9 @@ final class BedrockagentcoreGatewayTargetPassthrough {
     'static_query_parameter_conflict_resolution':
         ?staticQueryParameterConflictResolution?.toTfJson(),
     'static_query_parameters': ?staticQueryParameters?.toTfJson(),
-    if (schema != null) 'schema': [for (final e in schema!) e.encode()],
+    if (schema != null) 'schema': [schema!.encode()],
     if (stickinessConfiguration != null)
-      'stickiness_configuration': [
-        for (final e in stickinessConfiguration!) e.encode(),
-      ],
+      'stickiness_configuration': [stickinessConfiguration!.encode()],
   };
 }
 
@@ -628,15 +615,14 @@ final class BedrockagentcoreGatewayTargetStickinessConfiguration {
 final class BedrockagentcoreGatewayTargetInference {
   const BedrockagentcoreGatewayTargetInference({this.connector, this.provider});
 
-  final List<BedrockagentcoreGatewayTargetInferenceConnector>? connector;
+  final BedrockagentcoreGatewayTargetInferenceConnector? connector;
 
-  final List<BedrockagentcoreGatewayTargetProvider>? provider;
+  final BedrockagentcoreGatewayTargetProvider? provider;
 
   @internal
   Map<String, Object?> encode() => {
-    if (connector != null)
-      'connector': [for (final e in connector!) e.encode()],
-    if (provider != null) 'provider': [for (final e in provider!) e.encode()],
+    if (connector != null) 'connector': [connector!.encode()],
+    if (provider != null) 'provider': [provider!.encode()],
   };
 }
 
@@ -644,13 +630,13 @@ final class BedrockagentcoreGatewayTargetInference {
 /// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
 @immutable
 final class BedrockagentcoreGatewayTargetInferenceConnector {
-  const BedrockagentcoreGatewayTargetInferenceConnector({this.source});
+  const BedrockagentcoreGatewayTargetInferenceConnector({required this.source});
 
-  final List<BedrockagentcoreGatewayTargetInferenceSource>? source;
+  final BedrockagentcoreGatewayTargetInferenceSource source;
 
   @internal
   Map<String, Object?> encode() => {
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -680,15 +666,14 @@ final class BedrockagentcoreGatewayTargetProvider {
 
   final TfArg<String> endpoint;
 
-  final List<BedrockagentcoreGatewayTargetModelMapping>? modelMapping;
+  final BedrockagentcoreGatewayTargetModelMapping? modelMapping;
 
   final List<BedrockagentcoreGatewayTargetOperation>? operation;
 
   @internal
   Map<String, Object?> encode() => {
     'endpoint': endpoint.toTfJson(),
-    if (modelMapping != null)
-      'model_mapping': [for (final e in modelMapping!) e.encode()],
+    if (modelMapping != null) 'model_mapping': [modelMapping!.encode()],
     if (operation != null)
       'operation': [for (final e in operation!) e.encode()],
   };
@@ -700,12 +685,11 @@ final class BedrockagentcoreGatewayTargetProvider {
 final class BedrockagentcoreGatewayTargetModelMapping {
   const BedrockagentcoreGatewayTargetModelMapping({this.providerPrefix});
 
-  final List<BedrockagentcoreGatewayTargetProviderPrefix>? providerPrefix;
+  final BedrockagentcoreGatewayTargetProviderPrefix? providerPrefix;
 
   @internal
   Map<String, Object?> encode() => {
-    if (providerPrefix != null)
-      'provider_prefix': [for (final e in providerPrefix!) e.encode()],
+    if (providerPrefix != null) 'provider_prefix': [providerPrefix!.encode()],
   };
 }
 
@@ -778,31 +762,26 @@ final class BedrockagentcoreGatewayTargetMcp {
     this.smithyModel,
   });
 
-  final List<BedrockagentcoreGatewayTargetApiGateway>? apiGateway;
+  final BedrockagentcoreGatewayTargetApiGateway? apiGateway;
 
-  final List<BedrockagentcoreGatewayTargetMcpConnector>? connector;
+  final BedrockagentcoreGatewayTargetMcpConnector? connector;
 
-  final List<BedrockagentcoreGatewayTargetLambda>? lambda;
+  final BedrockagentcoreGatewayTargetLambda? lambda;
 
-  final List<BedrockagentcoreGatewayTargetMcpServer>? mcpServer;
+  final BedrockagentcoreGatewayTargetMcpServer? mcpServer;
 
-  final List<BedrockagentcoreGatewayTargetOpenApiSchema>? openApiSchema;
+  final BedrockagentcoreGatewayTargetOpenApiSchema? openApiSchema;
 
-  final List<BedrockagentcoreGatewayTargetSmithyModel>? smithyModel;
+  final BedrockagentcoreGatewayTargetSmithyModel? smithyModel;
 
   @internal
   Map<String, Object?> encode() => {
-    if (apiGateway != null)
-      'api_gateway': [for (final e in apiGateway!) e.encode()],
-    if (connector != null)
-      'connector': [for (final e in connector!) e.encode()],
-    if (lambda != null) 'lambda': [for (final e in lambda!) e.encode()],
-    if (mcpServer != null)
-      'mcp_server': [for (final e in mcpServer!) e.encode()],
-    if (openApiSchema != null)
-      'open_api_schema': [for (final e in openApiSchema!) e.encode()],
-    if (smithyModel != null)
-      'smithy_model': [for (final e in smithyModel!) e.encode()],
+    if (apiGateway != null) 'api_gateway': [apiGateway!.encode()],
+    if (connector != null) 'connector': [connector!.encode()],
+    if (lambda != null) 'lambda': [lambda!.encode()],
+    if (mcpServer != null) 'mcp_server': [mcpServer!.encode()],
+    if (openApiSchema != null) 'open_api_schema': [openApiSchema!.encode()],
+    if (smithyModel != null) 'smithy_model': [smithyModel!.encode()],
   };
 }
 
@@ -820,7 +799,7 @@ final class BedrockagentcoreGatewayTargetApiGateway {
 
   final RefTo<AwsApiGatewayStage> stage;
 
-  final List<BedrockagentcoreGatewayTargetApiGatewayToolConfiguration>?
+  final BedrockagentcoreGatewayTargetApiGatewayToolConfiguration?
   apiGatewayToolConfiguration;
 
   @internal
@@ -828,9 +807,7 @@ final class BedrockagentcoreGatewayTargetApiGateway {
     'rest_api_id': restApiId.encodeAs('id').toTfJson(),
     'stage': stage.encodeAs('stage_name').toTfJson(),
     if (apiGatewayToolConfiguration != null)
-      'api_gateway_tool_configuration': [
-        for (final e in apiGatewayToolConfiguration!) e.encode(),
-      ],
+      'api_gateway_tool_configuration': [apiGatewayToolConfiguration!.encode()],
   };
 }
 
@@ -992,23 +969,21 @@ extension type const BedrockagentcoreGatewayTargetMethod._(TfArg<String> _)
 final class BedrockagentcoreGatewayTargetMcpConnector {
   const BedrockagentcoreGatewayTargetMcpConnector({
     this.enabled,
-    this.configuration,
-    this.source,
+    required this.configuration,
+    required this.source,
   });
 
   final TfArg<List<String>>? enabled;
 
-  final List<BedrockagentcoreGatewayTargetConnectorConfiguration>?
-  configuration;
+  final List<BedrockagentcoreGatewayTargetConnectorConfiguration> configuration;
 
-  final List<BedrockagentcoreGatewayTargetMcpSource>? source;
+  final BedrockagentcoreGatewayTargetMcpSource source;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
-    if (configuration != null)
-      'configuration': [for (final e in configuration!) e.encode()],
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'configuration': [for (final e in configuration) e.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -1091,18 +1066,17 @@ final class BedrockagentcoreGatewayTargetMcpSource {
 final class BedrockagentcoreGatewayTargetLambda {
   const BedrockagentcoreGatewayTargetLambda({
     required this.lambdaArn,
-    this.toolSchema,
+    required this.toolSchema,
   });
 
   final RefTo<AwsLambdaFunction> lambdaArn;
 
-  final List<BedrockagentcoreGatewayTargetToolSchema>? toolSchema;
+  final BedrockagentcoreGatewayTargetToolSchema toolSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'lambda_arn': lambdaArn.encodeAs('arn').toTfJson(),
-    if (toolSchema != null)
-      'tool_schema': [for (final e in toolSchema!) e.encode()],
+    'tool_schema': [toolSchema.encode()],
   };
 }
 
@@ -1115,13 +1089,13 @@ final class BedrockagentcoreGatewayTargetToolSchema {
   final List<BedrockagentcoreGatewayTargetToolSchemaInlinePayload>?
   inlinePayload;
 
-  final List<BedrockagentcoreGatewayTargetS3>? s3;
+  final BedrockagentcoreGatewayTargetS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
     if (inlinePayload != null)
       'inline_payload': [for (final e in inlinePayload!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -1132,7 +1106,7 @@ final class BedrockagentcoreGatewayTargetToolSchemaInlinePayload {
   const BedrockagentcoreGatewayTargetToolSchemaInlinePayload({
     required this.description,
     required this.name,
-    this.inputSchema,
+    required this.inputSchema,
     this.outputSchema,
   });
 
@@ -1140,18 +1114,16 @@ final class BedrockagentcoreGatewayTargetToolSchemaInlinePayload {
 
   final TfArg<String> name;
 
-  final List<BedrockagentcoreGatewayTargetInputSchema>? inputSchema;
+  final BedrockagentcoreGatewayTargetInputSchema inputSchema;
 
-  final List<BedrockagentcoreGatewayTargetOutputSchema>? outputSchema;
+  final BedrockagentcoreGatewayTargetOutputSchema? outputSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'description': description.toTfJson(),
     'name': name.toTfJson(),
-    if (inputSchema != null)
-      'input_schema': [for (final e in inputSchema!) e.encode()],
-    if (outputSchema != null)
-      'output_schema': [for (final e in outputSchema!) e.encode()],
+    'input_schema': [inputSchema.encode()],
+    if (outputSchema != null) 'output_schema': [outputSchema!.encode()],
   };
 }
 
@@ -1170,7 +1142,7 @@ final class BedrockagentcoreGatewayTargetInputSchema {
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final List<BedrockagentcoreGatewayTargetItems>? items;
+  final BedrockagentcoreGatewayTargetItems? items;
 
   final List<BedrockagentcoreGatewayTargetProperty>? property;
 
@@ -1178,7 +1150,7 @@ final class BedrockagentcoreGatewayTargetInputSchema {
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [for (final e in items!) e.encode()],
+    if (items != null) 'items': [items!.encode()],
     if (property != null) 'property': [for (final e in property!) e.encode()],
   };
 }
@@ -1237,7 +1209,7 @@ final class BedrockagentcoreGatewayTargetItems {
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final List<BedrockagentcoreGatewayTargetItemsItems>? items;
+  final BedrockagentcoreGatewayTargetItemsItems? items;
 
   final List<BedrockagentcoreGatewayTargetItemsProperty>? property;
 
@@ -1245,7 +1217,7 @@ final class BedrockagentcoreGatewayTargetItems {
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [for (final e in items!) e.encode()],
+    if (items != null) 'items': [items!.encode()],
     if (property != null) 'property': [for (final e in property!) e.encode()],
   };
 }
@@ -1338,7 +1310,7 @@ final class BedrockagentcoreGatewayTargetProperty {
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final List<BedrockagentcoreGatewayTargetItems>? items;
+  final BedrockagentcoreGatewayTargetItems? items;
 
   final List<BedrockagentcoreGatewayTargetItemsProperty>? property;
 
@@ -1348,7 +1320,7 @@ final class BedrockagentcoreGatewayTargetProperty {
     'name': name.toTfJson(),
     'required': ?required?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [for (final e in items!) e.encode()],
+    if (items != null) 'items': [items!.encode()],
     if (property != null) 'property': [for (final e in property!) e.encode()],
   };
 }
@@ -1368,7 +1340,7 @@ final class BedrockagentcoreGatewayTargetOutputSchema {
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final List<BedrockagentcoreGatewayTargetItems>? items;
+  final BedrockagentcoreGatewayTargetItems? items;
 
   final List<BedrockagentcoreGatewayTargetProperty>? property;
 
@@ -1376,7 +1348,7 @@ final class BedrockagentcoreGatewayTargetOutputSchema {
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [for (final e in items!) e.encode()],
+    if (items != null) 'items': [items!.encode()],
     if (property != null) 'property': [for (final e in property!) e.encode()],
   };
 }
@@ -1398,15 +1370,14 @@ final class BedrockagentcoreGatewayTargetMcpServer {
 
   final TfArg<num>? resourcePriority;
 
-  final List<BedrockagentcoreGatewayTargetMcpToolSchema>? mcpToolSchema;
+  final BedrockagentcoreGatewayTargetMcpToolSchema? mcpToolSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'endpoint': endpoint.toTfJson(),
     'listing_mode': ?listingMode?.toTfJson(),
     'resource_priority': ?resourcePriority?.toTfJson(),
-    if (mcpToolSchema != null)
-      'mcp_tool_schema': [for (final e in mcpToolSchema!) e.encode()],
+    if (mcpToolSchema != null) 'mcp_tool_schema': [mcpToolSchema!.encode()],
   };
 }
 
@@ -1442,15 +1413,14 @@ final class BedrockagentcoreGatewayTargetMcpToolSchema {
     this.s3,
   });
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload>? inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
 
-  final List<BedrockagentcoreGatewayTargetMcpToolSchemaS3>? s3;
+  final BedrockagentcoreGatewayTargetMcpToolSchemaS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (inlinePayload != null)
-      'inline_payload': [for (final e in inlinePayload!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -1483,15 +1453,14 @@ final class BedrockagentcoreGatewayTargetOpenApiSchema {
     this.s3,
   });
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload>? inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
 
-  final List<BedrockagentcoreGatewayTargetS3>? s3;
+  final BedrockagentcoreGatewayTargetS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (inlinePayload != null)
-      'inline_payload': [for (final e in inlinePayload!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -1501,15 +1470,14 @@ final class BedrockagentcoreGatewayTargetOpenApiSchema {
 final class BedrockagentcoreGatewayTargetSmithyModel {
   const BedrockagentcoreGatewayTargetSmithyModel({this.inlinePayload, this.s3});
 
-  final List<BedrockagentcoreGatewayTargetInlinePayload>? inlinePayload;
+  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
 
-  final List<BedrockagentcoreGatewayTargetS3>? s3;
+  final BedrockagentcoreGatewayTargetS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (inlinePayload != null)
-      'inline_payload': [for (final e in inlinePayload!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -1521,12 +1489,11 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
     required RefTo<AwsBedrockagentcoreGateway> gatewayIdentifier,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<BedrockagentcoreGatewayTargetCredentialProviderConfiguration>?
+    BedrockagentcoreGatewayTargetCredentialProviderConfiguration?
     credentialProviderConfiguration,
-    List<BedrockagentcoreGatewayTargetMetadataConfiguration>?
-    metadataConfiguration,
-    List<BedrockagentcoreGatewayTargetPrivateEndpoint>? privateEndpoint,
-    List<BedrockagentcoreGatewayTargetConfiguration>? targetConfiguration,
+    BedrockagentcoreGatewayTargetMetadataConfiguration? metadataConfiguration,
+    BedrockagentcoreGatewayTargetPrivateEndpoint? privateEndpoint,
+    required BedrockagentcoreGatewayTargetConfiguration targetConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1540,20 +1507,17 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
            'region': ?region,
            if (credentialProviderConfiguration != null)
              'credential_provider_configuration': TfArg.literal([
-               for (final e in credentialProviderConfiguration) e.encode(),
+               credentialProviderConfiguration.encode(),
              ]),
            if (metadataConfiguration != null)
              'metadata_configuration': TfArg.literal([
-               for (final e in metadataConfiguration) e.encode(),
+               metadataConfiguration.encode(),
              ]),
            if (privateEndpoint != null)
-             'private_endpoint': TfArg.literal([
-               for (final e in privateEndpoint) e.encode(),
-             ]),
-           if (targetConfiguration != null)
-             'target_configuration': TfArg.literal([
-               for (final e in targetConfiguration) e.encode(),
-             ]),
+             'private_endpoint': TfArg.literal([privateEndpoint.encode()]),
+           'target_configuration': TfArg.literal([
+             targetConfiguration.encode(),
+           ]),
          },
        );
 

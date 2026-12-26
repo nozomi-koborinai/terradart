@@ -132,10 +132,10 @@ final class AwsResiliencehubv2Policy extends Resource {
     TfArg<String>? region,
     TfArg<bool>? sharingEnabled,
     TfArg<Map<String, String>>? tags,
-    List<Resiliencehubv2PolicyAvailabilitySlo>? availabilitySlo,
-    List<Resiliencehubv2PolicyDataRecovery>? dataRecovery,
-    List<Resiliencehubv2PolicyMultiAz>? multiAz,
-    List<Resiliencehubv2PolicyMultiRegion>? multiRegion,
+    Resiliencehubv2PolicyAvailabilitySlo? availabilitySlo,
+    Resiliencehubv2PolicyDataRecovery? dataRecovery,
+    Resiliencehubv2PolicyMultiAz? multiAz,
+    Resiliencehubv2PolicyMultiRegion? multiRegion,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -150,19 +150,12 @@ final class AwsResiliencehubv2Policy extends Resource {
            'sharing_enabled': ?sharingEnabled,
            'tags': ?tags,
            if (availabilitySlo != null)
-             'availability_slo': TfArg.literal([
-               for (final e in availabilitySlo) e.encode(),
-             ]),
+             'availability_slo': TfArg.literal([availabilitySlo.encode()]),
            if (dataRecovery != null)
-             'data_recovery': TfArg.literal([
-               for (final e in dataRecovery) e.encode(),
-             ]),
-           if (multiAz != null)
-             'multi_az': TfArg.literal([for (final e in multiAz) e.encode()]),
+             'data_recovery': TfArg.literal([dataRecovery.encode()]),
+           if (multiAz != null) 'multi_az': TfArg.literal([multiAz.encode()]),
            if (multiRegion != null)
-             'multi_region': TfArg.literal([
-               for (final e in multiRegion) e.encode(),
-             ]),
+             'multi_region': TfArg.literal([multiRegion.encode()]),
          },
        );
 

@@ -23,17 +23,17 @@ final class ContinuumIntegrationProviderConfiguration {
     this.s3,
   });
 
-  final List<ContinuumIntegrationGithub>? github;
+  final ContinuumIntegrationGithub? github;
 
-  final List<ContinuumIntegrationGitlab>? gitlab;
+  final ContinuumIntegrationGitlab? gitlab;
 
-  final List<ContinuumIntegrationS3>? s3;
+  final ContinuumIntegrationS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (github != null) 'github': [for (final e in github!) e.encode()],
-    if (gitlab != null) 'gitlab': [for (final e in gitlab!) e.encode()],
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (github != null) 'github': [github!.encode()],
+    if (gitlab != null) 'gitlab': [gitlab!.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -41,17 +41,19 @@ final class ContinuumIntegrationProviderConfiguration {
 /// `aws_continuum_integration` (derived from provider schema).
 @immutable
 final class ContinuumIntegrationGithub {
-  const ContinuumIntegrationGithub({this.organizationName, this.authorization});
+  const ContinuumIntegrationGithub({
+    this.organizationName,
+    required this.authorization,
+  });
 
   final TfArg<String>? organizationName;
 
-  final List<ContinuumIntegrationAuthorization>? authorization;
+  final ContinuumIntegrationAuthorization authorization;
 
   @internal
   Map<String, Object?> encode() => {
     'organization_name': ?organizationName?.toTfJson(),
-    if (authorization != null)
-      'authorization': [for (final e in authorization!) e.encode()],
+    'authorization': [authorization.encode()],
   };
 }
 
@@ -154,7 +156,7 @@ final class AwsContinuumIntegration extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    List<ContinuumIntegrationProviderConfiguration>? providerConfiguration,
+    required ContinuumIntegrationProviderConfiguration providerConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -164,10 +166,9 @@ final class AwsContinuumIntegration extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           if (providerConfiguration != null)
-             'provider_configuration': TfArg.literal([
-               for (final e in providerConfiguration) e.encode(),
-             ]),
+           'provider_configuration': TfArg.literal([
+             providerConfiguration.encode(),
+           ]),
          },
        );
 

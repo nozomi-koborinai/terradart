@@ -36,12 +36,12 @@ sealed class FsxS3AccessPointAttachmentVolume {
 
   /// Sets `ontap_configuration`.
   const factory FsxS3AccessPointAttachmentVolume.ontapConfiguration(
-    List<FsxS3AccessPointAttachmentOntapConfiguration> ontapConfiguration,
+    FsxS3AccessPointAttachmentOntapConfiguration ontapConfiguration,
   ) = FsxS3AccessPointAttachmentVolumeOntapConfiguration;
 
   /// Sets `openzfs_configuration`.
   const factory FsxS3AccessPointAttachmentVolume.openzfsConfiguration(
-    List<FsxS3AccessPointAttachmentOpenzfsConfiguration> openzfsConfiguration,
+    FsxS3AccessPointAttachmentOpenzfsConfiguration openzfsConfiguration,
   ) = FsxS3AccessPointAttachmentVolumeOpenzfsConfiguration;
 
   /// The Terraform argument this choice sets.
@@ -64,7 +64,7 @@ final class FsxS3AccessPointAttachmentVolumeOntapConfiguration
     this.ontapConfiguration,
   );
 
-  final List<FsxS3AccessPointAttachmentOntapConfiguration> ontapConfiguration;
+  final FsxS3AccessPointAttachmentOntapConfiguration ontapConfiguration;
 
   @internal
   @override
@@ -73,15 +73,13 @@ final class FsxS3AccessPointAttachmentVolumeOntapConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'ontap_configuration': [for (final e in ontapConfiguration) e.encode()],
+    'ontap_configuration': [ontapConfiguration.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'ontap_configuration': TfArg.literal([
-      for (final e in ontapConfiguration) e.encode(),
-    ]),
+    'ontap_configuration': TfArg.literal([ontapConfiguration.encode()]),
   };
 }
 
@@ -92,8 +90,7 @@ final class FsxS3AccessPointAttachmentVolumeOpenzfsConfiguration
     this.openzfsConfiguration,
   );
 
-  final List<FsxS3AccessPointAttachmentOpenzfsConfiguration>
-  openzfsConfiguration;
+  final FsxS3AccessPointAttachmentOpenzfsConfiguration openzfsConfiguration;
 
   @internal
   @override
@@ -102,15 +99,13 @@ final class FsxS3AccessPointAttachmentVolumeOpenzfsConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'openzfs_configuration': [for (final e in openzfsConfiguration) e.encode()],
+    'openzfs_configuration': [openzfsConfiguration.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'openzfs_configuration': TfArg.literal([
-      for (final e in openzfsConfiguration) e.encode(),
-    ]),
+    'openzfs_configuration': TfArg.literal([openzfsConfiguration.encode()]),
   };
 }
 
@@ -120,19 +115,18 @@ final class FsxS3AccessPointAttachmentVolumeOpenzfsConfiguration
 final class FsxS3AccessPointAttachmentOntapConfiguration {
   const FsxS3AccessPointAttachmentOntapConfiguration({
     required this.volumeId,
-    this.fileSystemIdentity,
+    required this.fileSystemIdentity,
   });
 
   final RefTo<AwsFsxOntapVolume> volumeId;
 
-  final List<FsxS3AccessPointAttachmentOntapConfigurationFileSystemIdentity>?
+  final FsxS3AccessPointAttachmentOntapConfigurationFileSystemIdentity
   fileSystemIdentity;
 
   @internal
   Map<String, Object?> encode() => {
     'volume_id': volumeId.encodeAs('id').toTfJson(),
-    if (fileSystemIdentity != null)
-      'file_system_identity': [for (final e in fileSystemIdentity!) e.encode()],
+    'file_system_identity': [fileSystemIdentity.encode()],
   };
 }
 
@@ -162,12 +156,12 @@ sealed class FsxS3AccessPointAttachmentUser {
 
   /// Sets `unix_user`.
   const factory FsxS3AccessPointAttachmentUser.unixUser(
-    List<FsxS3AccessPointAttachmentUnixUser> unixUser,
+    FsxS3AccessPointAttachmentUnixUser unixUser,
   ) = FsxS3AccessPointAttachmentUnixUserChoice;
 
   /// Sets `windows_user`.
   const factory FsxS3AccessPointAttachmentUser.windowsUser(
-    List<FsxS3AccessPointAttachmentWindowsUser> windowsUser,
+    FsxS3AccessPointAttachmentWindowsUser windowsUser,
   ) = FsxS3AccessPointAttachmentWindowsUserChoice;
 
   /// The Terraform argument this choice sets.
@@ -183,7 +177,7 @@ final class FsxS3AccessPointAttachmentUnixUserChoice
     extends FsxS3AccessPointAttachmentUser {
   const FsxS3AccessPointAttachmentUnixUserChoice(this.unixUser);
 
-  final List<FsxS3AccessPointAttachmentUnixUser> unixUser;
+  final FsxS3AccessPointAttachmentUnixUser unixUser;
 
   @internal
   @override
@@ -192,7 +186,7 @@ final class FsxS3AccessPointAttachmentUnixUserChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'unix_user': [for (final e in unixUser) e.encode()],
+    'unix_user': [unixUser.encode()],
   };
 }
 
@@ -201,7 +195,7 @@ final class FsxS3AccessPointAttachmentWindowsUserChoice
     extends FsxS3AccessPointAttachmentUser {
   const FsxS3AccessPointAttachmentWindowsUserChoice(this.windowsUser);
 
-  final List<FsxS3AccessPointAttachmentWindowsUser> windowsUser;
+  final FsxS3AccessPointAttachmentWindowsUser windowsUser;
 
   @internal
   @override
@@ -210,7 +204,7 @@ final class FsxS3AccessPointAttachmentWindowsUserChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'windows_user': [for (final e in windowsUser) e.encode()],
+    'windows_user': [windowsUser.encode()],
   };
 }
 
@@ -269,19 +263,18 @@ final class FsxS3AccessPointAttachmentWindowsUser {
 final class FsxS3AccessPointAttachmentOpenzfsConfiguration {
   const FsxS3AccessPointAttachmentOpenzfsConfiguration({
     required this.volumeId,
-    this.fileSystemIdentity,
+    required this.fileSystemIdentity,
   });
 
   final RefTo<AwsFsxOpenzfsVolume> volumeId;
 
-  final List<FsxS3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity>?
+  final FsxS3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity
   fileSystemIdentity;
 
   @internal
   Map<String, Object?> encode() => {
     'volume_id': volumeId.encodeAs('id').toTfJson(),
-    if (fileSystemIdentity != null)
-      'file_system_identity': [for (final e in fileSystemIdentity!) e.encode()],
+    'file_system_identity': [fileSystemIdentity.encode()],
   };
 }
 
@@ -296,13 +289,12 @@ final class FsxS3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity {
 
   final FsxS3AccessPointAttachmentOpenzfsConfigurationType type;
 
-  final List<FsxS3AccessPointAttachmentPosixUser>? posixUser;
+  final FsxS3AccessPointAttachmentPosixUser? posixUser;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (posixUser != null)
-      'posix_user': [for (final e in posixUser!) e.encode()],
+    if (posixUser != null) 'posix_user': [posixUser!.encode()],
   };
 }
 
@@ -362,13 +354,13 @@ final class FsxS3AccessPointAttachmentS3AccessPoint {
 
   final TfArg<String>? policy;
 
-  final List<FsxS3AccessPointAttachmentVpcConfiguration>? vpcConfiguration;
+  final FsxS3AccessPointAttachmentVpcConfiguration? vpcConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'policy': ?policy?.toTfJson(),
     if (vpcConfiguration != null)
-      'vpc_configuration': [for (final e in vpcConfiguration!) e.encode()],
+      'vpc_configuration': [vpcConfiguration!.encode()],
   };
 }
 
@@ -394,7 +386,7 @@ final class AwsFsxS3AccessPointAttachment extends Resource {
     TfArg<String>? region,
     required FsxS3AccessPointAttachmentType type,
     required FsxS3AccessPointAttachmentVolume volume,
-    List<FsxS3AccessPointAttachmentS3AccessPoint>? s3AccessPoint,
+    FsxS3AccessPointAttachmentS3AccessPoint? s3AccessPoint,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -407,9 +399,7 @@ final class AwsFsxS3AccessPointAttachment extends Resource {
            'type': type,
            ...volume.argMap,
            if (s3AccessPoint != null)
-             's3_access_point': TfArg.literal([
-               for (final e in s3AccessPoint) e.encode(),
-             ]),
+             's3_access_point': TfArg.literal([s3AccessPoint.encode()]),
          },
        );
 

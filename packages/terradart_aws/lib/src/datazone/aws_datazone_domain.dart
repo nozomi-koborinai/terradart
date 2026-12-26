@@ -70,7 +70,7 @@ final class AwsDatazoneDomain extends Resource {
     RefTo<AwsIamRole>? serviceRole,
     TfArg<bool>? skipDeletionCheck,
     TfArg<Map<String, String>>? tags,
-    List<DatazoneDomainSingleSignOn>? singleSignOn,
+    DatazoneDomainSingleSignOn? singleSignOn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -88,9 +88,7 @@ final class AwsDatazoneDomain extends Resource {
            'skip_deletion_check': ?skipDeletionCheck,
            'tags': ?tags,
            if (singleSignOn != null)
-             'single_sign_on': TfArg.literal([
-               for (final e in singleSignOn) e.encode(),
-             ]),
+             'single_sign_on': TfArg.literal([singleSignOn.encode()]),
          },
        );
 

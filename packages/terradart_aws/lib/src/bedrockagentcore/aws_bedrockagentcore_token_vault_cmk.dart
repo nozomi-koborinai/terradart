@@ -57,7 +57,7 @@ final class AwsBedrockagentcoreTokenVaultCmk extends Resource {
     super.localName, {
     TfArg<String>? region,
     TfArg<String>? tokenVaultId,
-    List<BedrockagentcoreTokenVaultCmkKmsConfiguration>? kmsConfiguration,
+    required BedrockagentcoreTokenVaultCmkKmsConfiguration kmsConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -67,10 +67,7 @@ final class AwsBedrockagentcoreTokenVaultCmk extends Resource {
          argMap: {
            'region': ?region,
            'token_vault_id': ?tokenVaultId,
-           if (kmsConfiguration != null)
-             'kms_configuration': TfArg.literal([
-               for (final e in kmsConfiguration) e.encode(),
-             ]),
+           'kms_configuration': TfArg.literal([kmsConfiguration.encode()]),
          },
        );
 

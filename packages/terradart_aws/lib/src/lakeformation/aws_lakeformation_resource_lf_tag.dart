@@ -20,17 +20,17 @@ sealed class LakeformationResourceLfTagResource {
 
   /// Sets `database`.
   const factory LakeformationResourceLfTagResource.database(
-    List<LakeformationResourceLfTagDatabase> database,
+    LakeformationResourceLfTagDatabase database,
   ) = LakeformationResourceLfTagResourceDatabase;
 
   /// Sets `table`.
   const factory LakeformationResourceLfTagResource.table(
-    List<LakeformationResourceLfTagTable> table,
+    LakeformationResourceLfTagTable table,
   ) = LakeformationResourceLfTagResourceTable;
 
   /// Sets `table_with_columns`.
   const factory LakeformationResourceLfTagResource.tableWithColumns(
-    List<LakeformationResourceLfTagTableWithColumns> tableWithColumns,
+    LakeformationResourceLfTagTableWithColumns tableWithColumns,
   ) = LakeformationResourceLfTagResourceTableWithColumns;
 
   /// The Terraform argument this choice sets.
@@ -51,7 +51,7 @@ final class LakeformationResourceLfTagResourceDatabase
     extends LakeformationResourceLfTagResource {
   const LakeformationResourceLfTagResourceDatabase(this.database);
 
-  final List<LakeformationResourceLfTagDatabase> database;
+  final LakeformationResourceLfTagDatabase database;
 
   @internal
   @override
@@ -60,13 +60,13 @@ final class LakeformationResourceLfTagResourceDatabase
   @internal
   @override
   Map<String, Object?> encode() => {
-    'database': [for (final e in database) e.encode()],
+    'database': [database.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'database': TfArg.literal([for (final e in database) e.encode()]),
+    'database': TfArg.literal([database.encode()]),
   };
 }
 
@@ -75,7 +75,7 @@ final class LakeformationResourceLfTagResourceTable
     extends LakeformationResourceLfTagResource {
   const LakeformationResourceLfTagResourceTable(this.table);
 
-  final List<LakeformationResourceLfTagTable> table;
+  final LakeformationResourceLfTagTable table;
 
   @internal
   @override
@@ -84,13 +84,13 @@ final class LakeformationResourceLfTagResourceTable
   @internal
   @override
   Map<String, Object?> encode() => {
-    'table': [for (final e in table) e.encode()],
+    'table': [table.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'table': TfArg.literal([for (final e in table) e.encode()]),
+    'table': TfArg.literal([table.encode()]),
   };
 }
 
@@ -101,7 +101,7 @@ final class LakeformationResourceLfTagResourceTableWithColumns
     this.tableWithColumns,
   );
 
-  final List<LakeformationResourceLfTagTableWithColumns> tableWithColumns;
+  final LakeformationResourceLfTagTableWithColumns tableWithColumns;
 
   @internal
   @override
@@ -110,15 +110,13 @@ final class LakeformationResourceLfTagResourceTableWithColumns
   @internal
   @override
   Map<String, Object?> encode() => {
-    'table_with_columns': [for (final e in tableWithColumns) e.encode()],
+    'table_with_columns': [tableWithColumns.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'table_with_columns': TfArg.literal([
-      for (final e in tableWithColumns) e.encode(),
-    ]),
+    'table_with_columns': TfArg.literal([tableWithColumns.encode()]),
   };
 }
 
@@ -214,7 +212,7 @@ final class LakeformationResourceLfTagTableWithColumns {
 
   final RefTo<AwsGlueCatalogTable> name;
 
-  final List<LakeformationResourceLfTagColumnWildcard>? columnWildcard;
+  final LakeformationResourceLfTagColumnWildcard? columnWildcard;
 
   @internal
   Map<String, Object?> encode() => {
@@ -222,8 +220,7 @@ final class LakeformationResourceLfTagTableWithColumns {
     'column_names': ?columnNames?.toTfJson(),
     'database_name': databaseName.encodeAs('name').toTfJson(),
     'name': name.encodeAs('name').toTfJson(),
-    if (columnWildcard != null)
-      'column_wildcard': [for (final e in columnWildcard!) e.encode()],
+    if (columnWildcard != null) 'column_wildcard': [columnWildcard!.encode()],
   };
 }
 
@@ -248,7 +245,7 @@ final class AwsLakeformationResourceLfTag extends Resource {
     TfArg<String>? catalogId,
     TfArg<String>? region,
     required LakeformationResourceLfTagResource resource,
-    List<LakeformationResourceLfTag>? lfTag,
+    required LakeformationResourceLfTag lfTag,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -259,8 +256,7 @@ final class AwsLakeformationResourceLfTag extends Resource {
            'catalog_id': ?catalogId,
            'region': ?region,
            ...resource.argMap,
-           if (lfTag != null)
-             'lf_tag': TfArg.literal([for (final e in lfTag) e.encode()]),
+           'lf_tag': TfArg.literal([lfTag.encode()]),
          },
        );
 

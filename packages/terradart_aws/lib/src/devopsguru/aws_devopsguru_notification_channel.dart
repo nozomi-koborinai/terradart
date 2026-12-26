@@ -111,8 +111,8 @@ final class AwsDevopsguruNotificationChannel extends Resource {
   AwsDevopsguruNotificationChannel(
     super.localName, {
     TfArg<String>? region,
-    List<DevopsguruNotificationChannelFilters>? filters,
-    List<DevopsguruNotificationChannelSns>? sns,
+    DevopsguruNotificationChannelFilters? filters,
+    required DevopsguruNotificationChannelSns sns,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -121,10 +121,8 @@ final class AwsDevopsguruNotificationChannel extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (filters != null)
-             'filters': TfArg.literal([for (final e in filters) e.encode()]),
-           if (sns != null)
-             'sns': TfArg.literal([for (final e in sns) e.encode()]),
+           if (filters != null) 'filters': TfArg.literal([filters.encode()]),
+           'sns': TfArg.literal([sns.encode()]),
          },
        );
 

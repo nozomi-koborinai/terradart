@@ -25,7 +25,7 @@ final class AwsIotBillingGroup extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<IotBillingGroupProperties>? properties,
+    IotBillingGroupProperties? properties,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -37,9 +37,7 @@ final class AwsIotBillingGroup extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (properties != null)
-             'properties': TfArg.literal([
-               for (final e in properties) e.encode(),
-             ]),
+             'properties': TfArg.literal([properties.encode()]),
          },
        );
 

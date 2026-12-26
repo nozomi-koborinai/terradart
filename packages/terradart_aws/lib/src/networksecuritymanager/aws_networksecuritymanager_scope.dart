@@ -34,19 +34,17 @@ extension type const NetworksecuritymanagerScopeSpecializedScopeType._(
 final class NetworksecuritymanagerScopeConfiguration {
   const NetworksecuritymanagerScopeConfiguration({
     this.accountFilter,
-    this.resourceScope,
+    required this.resourceScope,
   });
 
-  final List<NetworksecuritymanagerScopeAccountFilter>? accountFilter;
+  final NetworksecuritymanagerScopeAccountFilter? accountFilter;
 
-  final List<NetworksecuritymanagerScopeResourceScope>? resourceScope;
+  final List<NetworksecuritymanagerScopeResourceScope> resourceScope;
 
   @internal
   Map<String, Object?> encode() => {
-    if (accountFilter != null)
-      'account_filter': [for (final e in accountFilter!) e.encode()],
-    if (resourceScope != null)
-      'resource_scope': [for (final e in resourceScope!) e.encode()],
+    if (accountFilter != null) 'account_filter': [accountFilter!.encode()],
+    'resource_scope': [for (final e in resourceScope) e.encode()],
   };
 }
 
@@ -62,15 +60,15 @@ final class NetworksecuritymanagerScopeAccountFilter {
 
   final TfArg<bool>? includeAll;
 
-  final List<NetworksecuritymanagerScopeAccountFilterExclude>? exclude;
+  final NetworksecuritymanagerScopeAccountFilterExclude? exclude;
 
-  final List<NetworksecuritymanagerScopeAccountFilterInclude>? include;
+  final NetworksecuritymanagerScopeAccountFilterInclude? include;
 
   @internal
   Map<String, Object?> encode() => {
     'include_all': ?includeAll?.toTfJson(),
-    if (exclude != null) 'exclude': [for (final e in exclude!) e.encode()],
-    if (include != null) 'include': [for (final e in include!) e.encode()],
+    if (exclude != null) 'exclude': [exclude!.encode()],
+    if (include != null) 'include': [include!.encode()],
   };
 }
 
@@ -129,16 +127,16 @@ final class NetworksecuritymanagerScopeResourceScope {
 
   final NetworksecuritymanagerScopeResourceType resourceType;
 
-  final List<NetworksecuritymanagerScopeResourceScopeExclude>? exclude;
+  final NetworksecuritymanagerScopeResourceScopeExclude? exclude;
 
-  final List<NetworksecuritymanagerScopeResourceScopeInclude>? include;
+  final NetworksecuritymanagerScopeResourceScopeInclude? include;
 
   @internal
   Map<String, Object?> encode() => {
     'include_all': ?includeAll?.toTfJson(),
     'resource_type': resourceType.toTfJson(),
-    if (exclude != null) 'exclude': [for (final e in exclude!) e.encode()],
-    if (include != null) 'include': [for (final e in include!) e.encode()],
+    if (exclude != null) 'exclude': [exclude!.encode()],
+    if (include != null) 'include': [include!.encode()],
   };
 }
 
@@ -199,13 +197,12 @@ final class NetworksecuritymanagerScopeResourceScopeExclude {
 
   final TfArg<List<String>>? explicitArns;
 
-  final List<NetworksecuritymanagerScopeExpression>? expression;
+  final NetworksecuritymanagerScopeExpression? expression;
 
   @internal
   Map<String, Object?> encode() => {
     'explicit_arns': ?explicitArns?.toTfJson(),
-    if (expression != null)
-      'expression': [for (final e in expression!) e.encode()],
+    if (expression != null) 'expression': [expression!.encode()],
   };
 }
 
@@ -223,17 +220,17 @@ final class NetworksecuritymanagerScopeExpression {
 
   final List<NetworksecuritymanagerScopeAnd>? and;
 
-  final List<NetworksecuritymanagerScopeCriteria>? criteria;
+  final NetworksecuritymanagerScopeCriteria? criteria;
 
-  final List<NetworksecuritymanagerScopeNot>? not;
+  final NetworksecuritymanagerScopeNot? not;
 
   final List<NetworksecuritymanagerScopeOr>? or;
 
   @internal
   Map<String, Object?> encode() => {
     if (and != null) 'and': [for (final e in and!) e.encode()],
-    if (criteria != null) 'criteria': [for (final e in criteria!) e.encode()],
-    if (not != null) 'not': [for (final e in not!) e.encode()],
+    if (criteria != null) 'criteria': [criteria!.encode()],
+    if (not != null) 'not': [not!.encode()],
     if (or != null) 'or': [for (final e in or!) e.encode()],
   };
 }
@@ -247,13 +244,12 @@ final class NetworksecuritymanagerScopeAnd {
 
   final TfArg<Map<String, String>>? tags;
 
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final NetworksecuritymanagerScopeAlbConfig? albConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    if (albConfig != null) 'alb_config': [albConfig!.encode()],
   };
 }
 
@@ -334,13 +330,12 @@ final class NetworksecuritymanagerScopeCriteria {
 
   final TfArg<Map<String, String>>? tags;
 
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final NetworksecuritymanagerScopeAlbConfig? albConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    if (albConfig != null) 'alb_config': [albConfig!.encode()],
   };
 }
 
@@ -353,13 +348,12 @@ final class NetworksecuritymanagerScopeNot {
 
   final TfArg<Map<String, String>>? tags;
 
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final NetworksecuritymanagerScopeAlbConfig? albConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    if (albConfig != null) 'alb_config': [albConfig!.encode()],
   };
 }
 
@@ -372,13 +366,12 @@ final class NetworksecuritymanagerScopeOr {
 
   final TfArg<Map<String, String>>? tags;
 
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final NetworksecuritymanagerScopeAlbConfig? albConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    if (albConfig != null) 'alb_config': [albConfig!.encode()],
   };
 }
 
@@ -393,13 +386,12 @@ final class NetworksecuritymanagerScopeResourceScopeInclude {
 
   final TfArg<List<String>>? explicitArns;
 
-  final List<NetworksecuritymanagerScopeExpression>? expression;
+  final NetworksecuritymanagerScopeExpression? expression;
 
   @internal
   Map<String, Object?> encode() => {
     'explicit_arns': ?explicitArns?.toTfJson(),
-    if (expression != null)
-      'expression': [for (final e in expression!) e.encode()],
+    if (expression != null) 'expression': [expression!.encode()],
   };
 }
 
@@ -413,7 +405,7 @@ final class AwsNetworksecuritymanagerScope extends Resource {
     TfArg<String>? region,
     NetworksecuritymanagerScopeSpecializedScopeType? specializedScopeType,
     TfArg<Map<String, String>>? tags,
-    List<NetworksecuritymanagerScopeConfiguration>? scopeConfiguration,
+    required NetworksecuritymanagerScopeConfiguration scopeConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -427,10 +419,7 @@ final class AwsNetworksecuritymanagerScope extends Resource {
            'region': ?region,
            'specialized_scope_type': ?specializedScopeType,
            'tags': ?tags,
-           if (scopeConfiguration != null)
-             'scope_configuration': TfArg.literal([
-               for (final e in scopeConfiguration) e.encode(),
-             ]),
+           'scope_configuration': TfArg.literal([scopeConfiguration.encode()]),
          },
        );
 

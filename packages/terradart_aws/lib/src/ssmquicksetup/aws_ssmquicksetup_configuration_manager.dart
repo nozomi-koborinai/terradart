@@ -48,7 +48,7 @@ final class AwsSsmquicksetupConfigurationManager extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<SsmquicksetupConfigurationManagerConfigurationDefinition>?
+    required List<SsmquicksetupConfigurationManagerConfigurationDefinition>
     configurationDefinition,
     super.lifecycle,
     super.dependsOn,
@@ -61,10 +61,9 @@ final class AwsSsmquicksetupConfigurationManager extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (configurationDefinition != null)
-             'configuration_definition': TfArg.literal([
-               for (final e in configurationDefinition) e.encode(),
-             ]),
+           'configuration_definition': TfArg.literal([
+             for (final e in configurationDefinition) e.encode(),
+           ]),
          },
        );
 

@@ -32,11 +32,11 @@ final class BedrockagentPromptVariant {
 
   final BedrockagentPromptTemplateType templateType;
 
-  final List<BedrockagentPromptInferenceConfiguration>? inferenceConfiguration;
+  final BedrockagentPromptInferenceConfiguration? inferenceConfiguration;
 
   final List<BedrockagentPromptMetadata>? metadata;
 
-  final List<BedrockagentPromptTemplateConfiguration>? templateConfiguration;
+  final BedrockagentPromptTemplateConfiguration? templateConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -46,14 +46,10 @@ final class BedrockagentPromptVariant {
     'name': name.toTfJson(),
     'template_type': templateType.toTfJson(),
     if (inferenceConfiguration != null)
-      'inference_configuration': [
-        for (final e in inferenceConfiguration!) e.encode(),
-      ],
+      'inference_configuration': [inferenceConfiguration!.encode()],
     if (metadata != null) 'metadata': [for (final e in metadata!) e.encode()],
     if (templateConfiguration != null)
-      'template_configuration': [
-        for (final e in templateConfiguration!) e.encode(),
-      ],
+      'template_configuration': [templateConfiguration!.encode()],
   };
 }
 
@@ -66,7 +62,7 @@ sealed class BedrockagentPromptModel {
 
   /// Sets `gen_ai_resource`.
   const factory BedrockagentPromptModel.genAiResource(
-    List<BedrockagentPromptGenAiResource> genAiResource,
+    BedrockagentPromptGenAiResource genAiResource,
   ) = BedrockagentPromptModelGenAiResource;
 
   /// Sets `model_id`.
@@ -86,7 +82,7 @@ final class BedrockagentPromptModelGenAiResource
     extends BedrockagentPromptModel {
   const BedrockagentPromptModelGenAiResource(this.genAiResource);
 
-  final List<BedrockagentPromptGenAiResource> genAiResource;
+  final BedrockagentPromptGenAiResource genAiResource;
 
   @internal
   @override
@@ -95,7 +91,7 @@ final class BedrockagentPromptModelGenAiResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'gen_ai_resource': [for (final e in genAiResource) e.encode()],
+    'gen_ai_resource': [genAiResource.encode()],
   };
 }
 
@@ -135,11 +131,11 @@ extension type const BedrockagentPromptTemplateType._(TfArg<String> _)
 final class BedrockagentPromptGenAiResource {
   const BedrockagentPromptGenAiResource({this.agent});
 
-  final List<BedrockagentPromptAgent>? agent;
+  final BedrockagentPromptAgent? agent;
 
   @internal
   Map<String, Object?> encode() => {
-    if (agent != null) 'agent': [for (final e in agent!) e.encode()],
+    if (agent != null) 'agent': [agent!.encode()],
   };
 }
 
@@ -163,11 +159,11 @@ final class BedrockagentPromptAgent {
 final class BedrockagentPromptInferenceConfiguration {
   const BedrockagentPromptInferenceConfiguration({this.text});
 
-  final List<BedrockagentPromptInferenceConfigurationText>? text;
+  final BedrockagentPromptInferenceConfigurationText? text;
 
   @internal
   Map<String, Object?> encode() => {
-    if (text != null) 'text': [for (final e in text!) e.encode()],
+    if (text != null) 'text': [text!.encode()],
   };
 }
 
@@ -225,12 +221,12 @@ sealed class BedrockagentPromptTemplateConfiguration {
 
   /// Sets `chat`.
   const factory BedrockagentPromptTemplateConfiguration.chat(
-    List<BedrockagentPromptChat> chat,
+    BedrockagentPromptChat chat,
   ) = BedrockagentPromptTemplateConfigurationChat;
 
   /// Sets `text`.
   const factory BedrockagentPromptTemplateConfiguration.text(
-    List<BedrockagentPromptTemplateConfigurationText> text,
+    BedrockagentPromptTemplateConfigurationText text,
   ) = BedrockagentPromptTemplateConfigurationTextChoice;
 
   /// The Terraform argument this choice sets.
@@ -246,7 +242,7 @@ final class BedrockagentPromptTemplateConfigurationChat
     extends BedrockagentPromptTemplateConfiguration {
   const BedrockagentPromptTemplateConfigurationChat(this.chat);
 
-  final List<BedrockagentPromptChat> chat;
+  final BedrockagentPromptChat chat;
 
   @internal
   @override
@@ -255,7 +251,7 @@ final class BedrockagentPromptTemplateConfigurationChat
   @internal
   @override
   Map<String, Object?> encode() => {
-    'chat': [for (final e in chat) e.encode()],
+    'chat': [chat.encode()],
   };
 }
 
@@ -264,7 +260,7 @@ final class BedrockagentPromptTemplateConfigurationTextChoice
     extends BedrockagentPromptTemplateConfiguration {
   const BedrockagentPromptTemplateConfigurationTextChoice(this.text);
 
-  final List<BedrockagentPromptTemplateConfigurationText> text;
+  final BedrockagentPromptTemplateConfigurationText text;
 
   @internal
   @override
@@ -273,7 +269,7 @@ final class BedrockagentPromptTemplateConfigurationTextChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'text': [for (final e in text) e.encode()],
+    'text': [text.encode()],
   };
 }
 
@@ -283,27 +279,27 @@ final class BedrockagentPromptTemplateConfigurationTextChoice
 final class BedrockagentPromptChat {
   const BedrockagentPromptChat({
     this.inputVariable,
-    this.message,
+    required this.message,
     this.system,
     this.toolConfiguration,
   });
 
   final List<BedrockagentPromptInputVariable>? inputVariable;
 
-  final List<BedrockagentPromptMessage>? message;
+  final List<BedrockagentPromptMessage> message;
 
   final List<BedrockagentPromptSystem>? system;
 
-  final List<BedrockagentPromptToolConfiguration>? toolConfiguration;
+  final BedrockagentPromptToolConfiguration? toolConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (inputVariable != null)
       'input_variable': [for (final e in inputVariable!) e.encode()],
-    if (message != null) 'message': [for (final e in message!) e.encode()],
+    'message': [for (final e in message) e.encode()],
     if (system != null) 'system': [for (final e in system!) e.encode()],
     if (toolConfiguration != null)
-      'tool_configuration': [for (final e in toolConfiguration!) e.encode()],
+      'tool_configuration': [toolConfiguration!.encode()],
   };
 }
 
@@ -328,12 +324,12 @@ final class BedrockagentPromptMessage {
 
   final BedrockagentPromptRole role;
 
-  final List<BedrockagentPromptContent>? content;
+  final BedrockagentPromptContent? content;
 
   @internal
   Map<String, Object?> encode() => {
     'role': role.toTfJson(),
-    if (content != null) 'content': [for (final e in content!) e.encode()],
+    if (content != null) 'content': [content!.encode()],
   };
 }
 
@@ -360,7 +356,7 @@ sealed class BedrockagentPromptContent {
 
   /// Sets `cache_point`.
   const factory BedrockagentPromptContent.cachePoint(
-    List<BedrockagentPromptCachePoint> cachePoint,
+    BedrockagentPromptCachePoint cachePoint,
   ) = BedrockagentPromptContentCachePoint;
 
   /// Sets `text`.
@@ -380,7 +376,7 @@ final class BedrockagentPromptContentCachePoint
     extends BedrockagentPromptContent {
   const BedrockagentPromptContentCachePoint(this.cachePoint);
 
-  final List<BedrockagentPromptCachePoint> cachePoint;
+  final BedrockagentPromptCachePoint cachePoint;
 
   @internal
   @override
@@ -389,7 +385,7 @@ final class BedrockagentPromptContentCachePoint
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cache_point': [for (final e in cachePoint) e.encode()],
+    'cache_point': [cachePoint.encode()],
   };
 }
 
@@ -443,7 +439,7 @@ sealed class BedrockagentPromptSystem {
 
   /// Sets `cache_point`.
   const factory BedrockagentPromptSystem.cachePoint(
-    List<BedrockagentPromptCachePoint> cachePoint,
+    BedrockagentPromptCachePoint cachePoint,
   ) = BedrockagentPromptSystemCachePoint;
 
   /// Sets `text`.
@@ -463,7 +459,7 @@ final class BedrockagentPromptSystemCachePoint
     extends BedrockagentPromptSystem {
   const BedrockagentPromptSystemCachePoint(this.cachePoint);
 
-  final List<BedrockagentPromptCachePoint> cachePoint;
+  final BedrockagentPromptCachePoint cachePoint;
 
   @internal
   @override
@@ -472,7 +468,7 @@ final class BedrockagentPromptSystemCachePoint
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cache_point': [for (final e in cachePoint) e.encode()],
+    'cache_point': [cachePoint.encode()],
   };
 }
 
@@ -499,13 +495,12 @@ final class BedrockagentPromptToolConfiguration {
 
   final List<BedrockagentPromptTool>? tool;
 
-  final List<BedrockagentPromptToolChoice>? toolChoice;
+  final BedrockagentPromptToolChoice? toolChoice;
 
   @internal
   Map<String, Object?> encode() => {
     if (tool != null) 'tool': [for (final e in tool!) e.encode()],
-    if (toolChoice != null)
-      'tool_choice': [for (final e in toolChoice!) e.encode()],
+    if (toolChoice != null) 'tool_choice': [toolChoice!.encode()],
   };
 }
 
@@ -518,12 +513,12 @@ sealed class BedrockagentPromptTool {
 
   /// Sets `cache_point`.
   const factory BedrockagentPromptTool.cachePoint(
-    List<BedrockagentPromptCachePoint> cachePoint,
+    BedrockagentPromptCachePoint cachePoint,
   ) = BedrockagentPromptToolCachePoint;
 
   /// Sets `tool_spec`.
   const factory BedrockagentPromptTool.toolSpec(
-    List<BedrockagentPromptToolSpec> toolSpec,
+    BedrockagentPromptToolSpec toolSpec,
   ) = BedrockagentPromptToolSpecChoice;
 
   /// The Terraform argument this choice sets.
@@ -538,7 +533,7 @@ sealed class BedrockagentPromptTool {
 final class BedrockagentPromptToolCachePoint extends BedrockagentPromptTool {
   const BedrockagentPromptToolCachePoint(this.cachePoint);
 
-  final List<BedrockagentPromptCachePoint> cachePoint;
+  final BedrockagentPromptCachePoint cachePoint;
 
   @internal
   @override
@@ -547,7 +542,7 @@ final class BedrockagentPromptToolCachePoint extends BedrockagentPromptTool {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cache_point': [for (final e in cachePoint) e.encode()],
+    'cache_point': [cachePoint.encode()],
   };
 }
 
@@ -555,7 +550,7 @@ final class BedrockagentPromptToolCachePoint extends BedrockagentPromptTool {
 final class BedrockagentPromptToolSpecChoice extends BedrockagentPromptTool {
   const BedrockagentPromptToolSpecChoice(this.toolSpec);
 
-  final List<BedrockagentPromptToolSpec> toolSpec;
+  final BedrockagentPromptToolSpec toolSpec;
 
   @internal
   @override
@@ -564,7 +559,7 @@ final class BedrockagentPromptToolSpecChoice extends BedrockagentPromptTool {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'tool_spec': [for (final e in toolSpec) e.encode()],
+    'tool_spec': [toolSpec.encode()],
   };
 }
 
@@ -582,14 +577,13 @@ final class BedrockagentPromptToolSpec {
 
   final TfArg<String> name;
 
-  final List<BedrockagentPromptInputSchema>? inputSchema;
+  final BedrockagentPromptInputSchema? inputSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'name': name.toTfJson(),
-    if (inputSchema != null)
-      'input_schema': [for (final e in inputSchema!) e.encode()],
+    if (inputSchema != null) 'input_schema': [inputSchema!.encode()],
   };
 }
 
@@ -613,18 +607,17 @@ sealed class BedrockagentPromptToolChoice {
   const BedrockagentPromptToolChoice();
 
   /// Sets `any`.
-  const factory BedrockagentPromptToolChoice.any(
-    List<BedrockagentPromptAny> any,
-  ) = BedrockagentPromptToolChoiceAny;
+  const factory BedrockagentPromptToolChoice.any([BedrockagentPromptAny any]) =
+      BedrockagentPromptToolChoiceAny;
 
   /// Sets `auto`.
-  const factory BedrockagentPromptToolChoice.auto(
-    List<BedrockagentPromptAuto> auto,
-  ) = BedrockagentPromptToolChoiceAuto;
+  const factory BedrockagentPromptToolChoice.auto([
+    BedrockagentPromptAuto auto,
+  ]) = BedrockagentPromptToolChoiceAuto;
 
   /// Sets `tool`.
   const factory BedrockagentPromptToolChoice.tool(
-    List<BedrockagentPromptToolChoiceTool> tool,
+    BedrockagentPromptToolChoiceTool tool,
   ) = BedrockagentPromptToolChoiceToolOption;
 
   /// The Terraform argument this choice sets.
@@ -638,9 +631,11 @@ sealed class BedrockagentPromptToolChoice {
 /// The [BedrockagentPromptToolChoice.any] choice: sets `any`.
 final class BedrockagentPromptToolChoiceAny
     extends BedrockagentPromptToolChoice {
-  const BedrockagentPromptToolChoiceAny(this.any);
+  const BedrockagentPromptToolChoiceAny([
+    this.any = const BedrockagentPromptAny(),
+  ]);
 
-  final List<BedrockagentPromptAny> any;
+  final BedrockagentPromptAny any;
 
   @internal
   @override
@@ -649,16 +644,18 @@ final class BedrockagentPromptToolChoiceAny
   @internal
   @override
   Map<String, Object?> encode() => {
-    'any': [for (final e in any) e.encode()],
+    'any': [any.encode()],
   };
 }
 
 /// The [BedrockagentPromptToolChoice.auto] choice: sets `auto`.
 final class BedrockagentPromptToolChoiceAuto
     extends BedrockagentPromptToolChoice {
-  const BedrockagentPromptToolChoiceAuto(this.auto);
+  const BedrockagentPromptToolChoiceAuto([
+    this.auto = const BedrockagentPromptAuto(),
+  ]);
 
-  final List<BedrockagentPromptAuto> auto;
+  final BedrockagentPromptAuto auto;
 
   @internal
   @override
@@ -667,7 +664,7 @@ final class BedrockagentPromptToolChoiceAuto
   @internal
   @override
   Map<String, Object?> encode() => {
-    'auto': [for (final e in auto) e.encode()],
+    'auto': [auto.encode()],
   };
 }
 
@@ -676,7 +673,7 @@ final class BedrockagentPromptToolChoiceToolOption
     extends BedrockagentPromptToolChoice {
   const BedrockagentPromptToolChoiceToolOption(this.tool);
 
-  final List<BedrockagentPromptToolChoiceTool> tool;
+  final BedrockagentPromptToolChoiceTool tool;
 
   @internal
   @override
@@ -685,7 +682,7 @@ final class BedrockagentPromptToolChoiceToolOption
   @internal
   @override
   Map<String, Object?> encode() => {
-    'tool': [for (final e in tool) e.encode()],
+    'tool': [tool.encode()],
   };
 }
 
@@ -733,15 +730,14 @@ final class BedrockagentPromptTemplateConfigurationText {
 
   final TfArg<String> text;
 
-  final List<BedrockagentPromptCachePoint>? cachePoint;
+  final BedrockagentPromptCachePoint? cachePoint;
 
   final List<BedrockagentPromptInputVariable>? inputVariable;
 
   @internal
   Map<String, Object?> encode() => {
     'text': text.toTfJson(),
-    if (cachePoint != null)
-      'cache_point': [for (final e in cachePoint!) e.encode()],
+    if (cachePoint != null) 'cache_point': [cachePoint!.encode()],
     if (inputVariable != null)
       'input_variable': [for (final e in inputVariable!) e.encode()],
   };

@@ -378,19 +378,18 @@ extension type const ComputeoptimizerRecommendationPreferencesScopeName._(
 final class ComputeoptimizerRecommendationPreferencesUtilizationPreference {
   const ComputeoptimizerRecommendationPreferencesUtilizationPreference({
     required this.metricName,
-    this.metricParameters,
+    required this.metricParameters,
   });
 
   final ComputeoptimizerRecommendationPreferencesMetricName metricName;
 
-  final List<ComputeoptimizerRecommendationPreferencesMetricParameters>?
+  final ComputeoptimizerRecommendationPreferencesMetricParameters
   metricParameters;
 
   @internal
   Map<String, Object?> encode() => {
     'metric_name': metricName.toTfJson(),
-    if (metricParameters != null)
-      'metric_parameters': [for (final e in metricParameters!) e.encode()],
+    'metric_parameters': [metricParameters.encode()],
   };
 }
 
@@ -510,11 +509,11 @@ final class AwsComputeoptimizerRecommendationPreferences extends Resource {
     required ComputeoptimizerRecommendationPreferencesResourceType resourceType,
     ComputeoptimizerRecommendationPreferencesSavingsEstimationMode?
     savingsEstimationMode,
-    List<ComputeoptimizerRecommendationPreferencesExternalMetricsPreference>?
+    ComputeoptimizerRecommendationPreferencesExternalMetricsPreference?
     externalMetricsPreference,
     List<ComputeoptimizerRecommendationPreferencesPreferredResource>?
     preferredResource,
-    List<ComputeoptimizerRecommendationPreferencesScope>? scope,
+    required ComputeoptimizerRecommendationPreferencesScope scope,
     List<ComputeoptimizerRecommendationPreferencesUtilizationPreference>?
     utilizationPreference,
     super.lifecycle,
@@ -532,14 +531,13 @@ final class AwsComputeoptimizerRecommendationPreferences extends Resource {
            'savings_estimation_mode': ?savingsEstimationMode,
            if (externalMetricsPreference != null)
              'external_metrics_preference': TfArg.literal([
-               for (final e in externalMetricsPreference) e.encode(),
+               externalMetricsPreference.encode(),
              ]),
            if (preferredResource != null)
              'preferred_resource': TfArg.literal([
                for (final e in preferredResource) e.encode(),
              ]),
-           if (scope != null)
-             'scope': TfArg.literal([for (final e in scope) e.encode()]),
+           'scope': TfArg.literal([scope.encode()]),
            if (utilizationPreference != null)
              'utilization_preference': TfArg.literal([
                for (final e in utilizationPreference) e.encode(),

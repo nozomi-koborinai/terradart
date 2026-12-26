@@ -59,7 +59,7 @@ final class AwsOdbCloudVmCluster extends Resource {
     required TfArg<List<String>> sshPublicKeys,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timezone,
-    List<OdbCloudVmClusterDataCollectionOptions>? dataCollectionOptions,
+    required OdbCloudVmClusterDataCollectionOptions dataCollectionOptions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -90,10 +90,9 @@ final class AwsOdbCloudVmCluster extends Resource {
            'ssh_public_keys': sshPublicKeys,
            'tags': ?tags,
            'timezone': ?timezone,
-           if (dataCollectionOptions != null)
-             'data_collection_options': TfArg.literal([
-               for (final e in dataCollectionOptions) e.encode(),
-             ]),
+           'data_collection_options': TfArg.literal([
+             dataCollectionOptions.encode(),
+           ]),
          },
        );
 

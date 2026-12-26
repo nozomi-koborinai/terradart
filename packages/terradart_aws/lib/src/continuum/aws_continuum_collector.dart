@@ -51,7 +51,7 @@ final class AwsContinuumCollector extends Resource {
     super.localName, {
     TfArg<String>? region,
     ContinuumCollectorType? type,
-    List<ContinuumCollectorKubernetesClusterRole>? kubernetesClusterRole,
+    ContinuumCollectorKubernetesClusterRole? kubernetesClusterRole,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -63,7 +63,7 @@ final class AwsContinuumCollector extends Resource {
            'type': ?type,
            if (kubernetesClusterRole != null)
              'kubernetes_cluster_role': TfArg.literal([
-               for (final e in kubernetesClusterRole) e.encode(),
+               kubernetesClusterRole.encode(),
              ]),
          },
        );

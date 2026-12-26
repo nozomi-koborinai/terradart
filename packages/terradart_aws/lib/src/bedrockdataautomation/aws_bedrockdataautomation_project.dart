@@ -40,14 +40,13 @@ final class BedrockdataautomationProjectCustomOutputConfiguration {
 
   final List<BedrockdataautomationProjectBlueprint>? blueprint;
 
-  final List<BedrockdataautomationProjectCustomOutputConfigurationDocument>?
-  document;
+  final BedrockdataautomationProjectCustomOutputConfigurationDocument? document;
 
   @internal
   Map<String, Object?> encode() => {
     if (blueprint != null)
       'blueprint': [for (final e in blueprint!) e.encode()],
-    if (document != null) 'document': [for (final e in document!) e.encode()],
+    if (document != null) 'document': [document!.encode()],
   };
 }
 
@@ -124,11 +123,11 @@ final class BedrockdataautomationProjectDataAutomationLibraryConfiguration {
     this.library,
   });
 
-  final List<BedrockdataautomationProjectLibrary>? library;
+  final BedrockdataautomationProjectLibrary? library;
 
   @internal
   Map<String, Object?> encode() => {
-    if (library != null) 'library': [for (final e in library!) e.encode()],
+    if (library != null) 'library': [library!.encode()],
   };
 }
 
@@ -178,25 +177,24 @@ final class BedrockdataautomationProjectOverrideConfiguration {
     this.video,
   });
 
-  final List<BedrockdataautomationProjectOverrideConfigurationAudio>? audio;
+  final BedrockdataautomationProjectOverrideConfigurationAudio? audio;
 
-  final List<BedrockdataautomationProjectOverrideConfigurationDocument>?
-  document;
+  final BedrockdataautomationProjectOverrideConfigurationDocument? document;
 
-  final List<BedrockdataautomationProjectOverrideConfigurationImage>? image;
+  final BedrockdataautomationProjectOverrideConfigurationImage? image;
 
-  final List<BedrockdataautomationProjectModalityRouting>? modalityRouting;
+  final BedrockdataautomationProjectModalityRouting? modalityRouting;
 
-  final List<BedrockdataautomationProjectOverrideConfigurationVideo>? video;
+  final BedrockdataautomationProjectOverrideConfigurationVideo? video;
 
   @internal
   Map<String, Object?> encode() => {
-    if (audio != null) 'audio': [for (final e in audio!) e.encode()],
-    if (document != null) 'document': [for (final e in document!) e.encode()],
-    if (image != null) 'image': [for (final e in image!) e.encode()],
+    if (audio != null) 'audio': [audio!.encode()],
+    if (document != null) 'document': [document!.encode()],
+    if (image != null) 'image': [image!.encode()],
     if (modalityRouting != null)
-      'modality_routing': [for (final e in modalityRouting!) e.encode()],
-    if (video != null) 'video': [for (final e in video!) e.encode()],
+      'modality_routing': [modalityRouting!.encode()],
+    if (video != null) 'video': [video!.encode()],
   };
 }
 
@@ -210,27 +208,22 @@ final class BedrockdataautomationProjectOverrideConfigurationAudio {
     this.sensitiveDataConfiguration,
   });
 
-  final List<BedrockdataautomationProjectLanguageConfiguration>?
+  final BedrockdataautomationProjectLanguageConfiguration?
   languageConfiguration;
 
-  final List<BedrockdataautomationProjectModalityProcessing>?
-  modalityProcessing;
+  final BedrockdataautomationProjectModalityProcessing? modalityProcessing;
 
-  final List<BedrockdataautomationProjectSensitiveDataConfiguration>?
+  final BedrockdataautomationProjectSensitiveDataConfiguration?
   sensitiveDataConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (languageConfiguration != null)
-      'language_configuration': [
-        for (final e in languageConfiguration!) e.encode(),
-      ],
+      'language_configuration': [languageConfiguration!.encode()],
     if (modalityProcessing != null)
-      'modality_processing': [for (final e in modalityProcessing!) e.encode()],
+      'modality_processing': [modalityProcessing!.encode()],
     if (sensitiveDataConfiguration != null)
-      'sensitive_data_configuration': [
-        for (final e in sensitiveDataConfiguration!) e.encode(),
-      ],
+      'sensitive_data_configuration': [sensitiveDataConfiguration!.encode()],
   };
 }
 
@@ -374,7 +367,7 @@ final class BedrockdataautomationProjectSensitiveDataConfiguration {
 
   final TfArg<List<String>>? detectionScope;
 
-  final List<BedrockdataautomationProjectPiiEntitiesConfiguration>?
+  final BedrockdataautomationProjectPiiEntitiesConfiguration?
   piiEntitiesConfiguration;
 
   @internal
@@ -382,9 +375,7 @@ final class BedrockdataautomationProjectSensitiveDataConfiguration {
     'detection_mode': detectionMode.toTfJson(),
     'detection_scope': ?detectionScope?.toTfJson(),
     if (piiEntitiesConfiguration != null)
-      'pii_entities_configuration': [
-        for (final e in piiEntitiesConfiguration!) e.encode(),
-      ],
+      'pii_entities_configuration': [piiEntitiesConfiguration!.encode()],
   };
 }
 
@@ -419,23 +410,20 @@ final class BedrockdataautomationProjectOverrideConfigurationDocument {
     this.splitter,
   });
 
-  final List<BedrockdataautomationProjectModalityProcessing>?
-  modalityProcessing;
+  final BedrockdataautomationProjectModalityProcessing? modalityProcessing;
 
-  final List<BedrockdataautomationProjectSensitiveDataConfiguration>?
+  final BedrockdataautomationProjectSensitiveDataConfiguration?
   sensitiveDataConfiguration;
 
-  final List<BedrockdataautomationProjectSplitter>? splitter;
+  final BedrockdataautomationProjectSplitter? splitter;
 
   @internal
   Map<String, Object?> encode() => {
     if (modalityProcessing != null)
-      'modality_processing': [for (final e in modalityProcessing!) e.encode()],
+      'modality_processing': [modalityProcessing!.encode()],
     if (sensitiveDataConfiguration != null)
-      'sensitive_data_configuration': [
-        for (final e in sensitiveDataConfiguration!) e.encode(),
-      ],
-    if (splitter != null) 'splitter': [for (final e in splitter!) e.encode()],
+      'sensitive_data_configuration': [sensitiveDataConfiguration!.encode()],
+    if (splitter != null) 'splitter': [splitter!.encode()],
   };
 }
 
@@ -460,20 +448,17 @@ final class BedrockdataautomationProjectOverrideConfigurationImage {
     this.sensitiveDataConfiguration,
   });
 
-  final List<BedrockdataautomationProjectModalityProcessing>?
-  modalityProcessing;
+  final BedrockdataautomationProjectModalityProcessing? modalityProcessing;
 
-  final List<BedrockdataautomationProjectSensitiveDataConfiguration>?
+  final BedrockdataautomationProjectSensitiveDataConfiguration?
   sensitiveDataConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (modalityProcessing != null)
-      'modality_processing': [for (final e in modalityProcessing!) e.encode()],
+      'modality_processing': [modalityProcessing!.encode()],
     if (sensitiveDataConfiguration != null)
-      'sensitive_data_configuration': [
-        for (final e in sensitiveDataConfiguration!) e.encode(),
-      ],
+      'sensitive_data_configuration': [sensitiveDataConfiguration!.encode()],
   };
 }
 
@@ -616,20 +601,17 @@ final class BedrockdataautomationProjectOverrideConfigurationVideo {
     this.sensitiveDataConfiguration,
   });
 
-  final List<BedrockdataautomationProjectModalityProcessing>?
-  modalityProcessing;
+  final BedrockdataautomationProjectModalityProcessing? modalityProcessing;
 
-  final List<BedrockdataautomationProjectSensitiveDataConfiguration>?
+  final BedrockdataautomationProjectSensitiveDataConfiguration?
   sensitiveDataConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (modalityProcessing != null)
-      'modality_processing': [for (final e in modalityProcessing!) e.encode()],
+      'modality_processing': [modalityProcessing!.encode()],
     if (sensitiveDataConfiguration != null)
-      'sensitive_data_configuration': [
-        for (final e in sensitiveDataConfiguration!) e.encode(),
-      ],
+      'sensitive_data_configuration': [sensitiveDataConfiguration!.encode()],
   };
 }
 
@@ -644,24 +626,21 @@ final class BedrockdataautomationProjectStandardOutputConfiguration {
     this.video,
   });
 
-  final List<BedrockdataautomationProjectStandardOutputConfigurationAudio>?
-  audio;
+  final BedrockdataautomationProjectStandardOutputConfigurationAudio? audio;
 
-  final List<BedrockdataautomationProjectStandardOutputConfigurationDocument>?
+  final BedrockdataautomationProjectStandardOutputConfigurationDocument?
   document;
 
-  final List<BedrockdataautomationProjectStandardOutputConfigurationImage>?
-  image;
+  final BedrockdataautomationProjectStandardOutputConfigurationImage? image;
 
-  final List<BedrockdataautomationProjectStandardOutputConfigurationVideo>?
-  video;
+  final BedrockdataautomationProjectStandardOutputConfigurationVideo? video;
 
   @internal
   Map<String, Object?> encode() => {
-    if (audio != null) 'audio': [for (final e in audio!) e.encode()],
-    if (document != null) 'document': [for (final e in document!) e.encode()],
-    if (image != null) 'image': [for (final e in image!) e.encode()],
-    if (video != null) 'video': [for (final e in video!) e.encode()],
+    if (audio != null) 'audio': [audio!.encode()],
+    if (document != null) 'document': [document!.encode()],
+    if (image != null) 'image': [image!.encode()],
+    if (video != null) 'video': [video!.encode()],
   };
 }
 
@@ -674,16 +653,15 @@ final class BedrockdataautomationProjectStandardOutputConfigurationAudio {
     this.generativeField,
   });
 
-  final List<BedrockdataautomationProjectAudioExtraction>? extraction;
+  final BedrockdataautomationProjectAudioExtraction? extraction;
 
-  final List<BedrockdataautomationProjectAudioGenerativeField>? generativeField;
+  final BedrockdataautomationProjectAudioGenerativeField? generativeField;
 
   @internal
   Map<String, Object?> encode() => {
-    if (extraction != null)
-      'extraction': [for (final e in extraction!) e.encode()],
+    if (extraction != null) 'extraction': [extraction!.encode()],
     if (generativeField != null)
-      'generative_field': [for (final e in generativeField!) e.encode()],
+      'generative_field': [generativeField!.encode()],
   };
 }
 
@@ -691,13 +669,13 @@ final class BedrockdataautomationProjectStandardOutputConfigurationAudio {
 /// `aws_bedrockdataautomation_project` (derived from provider schema).
 @immutable
 final class BedrockdataautomationProjectAudioExtraction {
-  const BedrockdataautomationProjectAudioExtraction({this.category});
+  const BedrockdataautomationProjectAudioExtraction({required this.category});
 
-  final List<BedrockdataautomationProjectAudioCategory>? category;
+  final BedrockdataautomationProjectAudioCategory category;
 
   @internal
   Map<String, Object?> encode() => {
-    if (category != null) 'category': [for (final e in category!) e.encode()],
+    'category': [category.encode()],
   };
 }
 
@@ -716,14 +694,14 @@ final class BedrockdataautomationProjectAudioCategory {
   final EnumList<BedrockdataautomationProjectAudioExtractionCategoryTypes>?
   types;
 
-  final List<BedrockdataautomationProjectTypeConfiguration>? typeConfiguration;
+  final BedrockdataautomationProjectTypeConfiguration? typeConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'state': state.toTfJson(),
     'types': ?types?.toTfJson(),
     if (typeConfiguration != null)
-      'type_configuration': [for (final e in typeConfiguration!) e.encode()],
+      'type_configuration': [typeConfiguration!.encode()],
   };
 }
 
@@ -764,12 +742,11 @@ extension type const BedrockdataautomationProjectAudioExtractionCategoryTypes._(
 final class BedrockdataautomationProjectTypeConfiguration {
   const BedrockdataautomationProjectTypeConfiguration({this.transcript});
 
-  final List<BedrockdataautomationProjectTranscript>? transcript;
+  final BedrockdataautomationProjectTranscript? transcript;
 
   @internal
   Map<String, Object?> encode() => {
-    if (transcript != null)
-      'transcript': [for (final e in transcript!) e.encode()],
+    if (transcript != null) 'transcript': [transcript!.encode()],
   };
 }
 
@@ -782,16 +759,16 @@ final class BedrockdataautomationProjectTranscript {
     this.speakerLabeling,
   });
 
-  final List<BedrockdataautomationProjectChannelLabeling>? channelLabeling;
+  final BedrockdataautomationProjectChannelLabeling? channelLabeling;
 
-  final List<BedrockdataautomationProjectSpeakerLabeling>? speakerLabeling;
+  final BedrockdataautomationProjectSpeakerLabeling? speakerLabeling;
 
   @internal
   Map<String, Object?> encode() => {
     if (channelLabeling != null)
-      'channel_labeling': [for (final e in channelLabeling!) e.encode()],
+      'channel_labeling': [channelLabeling!.encode()],
     if (speakerLabeling != null)
-      'speaker_labeling': [for (final e in speakerLabeling!) e.encode()],
+      'speaker_labeling': [speakerLabeling!.encode()],
   };
 }
 
@@ -876,21 +853,18 @@ final class BedrockdataautomationProjectStandardOutputConfigurationDocument {
     this.outputFormat,
   });
 
-  final List<BedrockdataautomationProjectDocumentExtraction>? extraction;
+  final BedrockdataautomationProjectDocumentExtraction? extraction;
 
-  final List<BedrockdataautomationProjectDocumentGenerativeField>?
-  generativeField;
+  final BedrockdataautomationProjectDocumentGenerativeField? generativeField;
 
-  final List<BedrockdataautomationProjectOutputFormat>? outputFormat;
+  final BedrockdataautomationProjectOutputFormat? outputFormat;
 
   @internal
   Map<String, Object?> encode() => {
-    if (extraction != null)
-      'extraction': [for (final e in extraction!) e.encode()],
+    if (extraction != null) 'extraction': [extraction!.encode()],
     if (generativeField != null)
-      'generative_field': [for (final e in generativeField!) e.encode()],
-    if (outputFormat != null)
-      'output_format': [for (final e in outputFormat!) e.encode()],
+      'generative_field': [generativeField!.encode()],
+    if (outputFormat != null) 'output_format': [outputFormat!.encode()],
   };
 }
 
@@ -899,20 +873,18 @@ final class BedrockdataautomationProjectStandardOutputConfigurationDocument {
 @immutable
 final class BedrockdataautomationProjectDocumentExtraction {
   const BedrockdataautomationProjectDocumentExtraction({
-    this.boundingBox,
-    this.granularity,
+    required this.boundingBox,
+    required this.granularity,
   });
 
-  final List<BedrockdataautomationProjectBoundingBox>? boundingBox;
+  final BedrockdataautomationProjectBoundingBox boundingBox;
 
-  final List<BedrockdataautomationProjectGranularity>? granularity;
+  final BedrockdataautomationProjectGranularity granularity;
 
   @internal
   Map<String, Object?> encode() => {
-    if (boundingBox != null)
-      'bounding_box': [for (final e in boundingBox!) e.encode()],
-    if (granularity != null)
-      'granularity': [for (final e in granularity!) e.encode()],
+    'bounding_box': [boundingBox.encode()],
+    'granularity': [granularity.encode()],
   };
 }
 
@@ -997,23 +969,18 @@ final class BedrockdataautomationProjectDocumentGenerativeField {
 @immutable
 final class BedrockdataautomationProjectOutputFormat {
   const BedrockdataautomationProjectOutputFormat({
-    this.additionalFileFormat,
-    this.textFormat,
+    required this.additionalFileFormat,
+    required this.textFormat,
   });
 
-  final List<BedrockdataautomationProjectAdditionalFileFormat>?
-  additionalFileFormat;
+  final BedrockdataautomationProjectAdditionalFileFormat additionalFileFormat;
 
-  final List<BedrockdataautomationProjectTextFormat>? textFormat;
+  final BedrockdataautomationProjectTextFormat textFormat;
 
   @internal
   Map<String, Object?> encode() => {
-    if (additionalFileFormat != null)
-      'additional_file_format': [
-        for (final e in additionalFileFormat!) e.encode(),
-      ],
-    if (textFormat != null)
-      'text_format': [for (final e in textFormat!) e.encode()],
+    'additional_file_format': [additionalFileFormat.encode()],
+    'text_format': [textFormat.encode()],
   };
 }
 
@@ -1083,16 +1050,15 @@ final class BedrockdataautomationProjectStandardOutputConfigurationImage {
     this.generativeField,
   });
 
-  final List<BedrockdataautomationProjectImageExtraction>? extraction;
+  final BedrockdataautomationProjectImageExtraction? extraction;
 
-  final List<BedrockdataautomationProjectImageGenerativeField>? generativeField;
+  final BedrockdataautomationProjectImageGenerativeField? generativeField;
 
   @internal
   Map<String, Object?> encode() => {
-    if (extraction != null)
-      'extraction': [for (final e in extraction!) e.encode()],
+    if (extraction != null) 'extraction': [extraction!.encode()],
     if (generativeField != null)
-      'generative_field': [for (final e in generativeField!) e.encode()],
+      'generative_field': [generativeField!.encode()],
   };
 }
 
@@ -1101,19 +1067,18 @@ final class BedrockdataautomationProjectStandardOutputConfigurationImage {
 @immutable
 final class BedrockdataautomationProjectImageExtraction {
   const BedrockdataautomationProjectImageExtraction({
-    this.boundingBox,
-    this.category,
+    required this.boundingBox,
+    required this.category,
   });
 
-  final List<BedrockdataautomationProjectBoundingBox>? boundingBox;
+  final BedrockdataautomationProjectBoundingBox boundingBox;
 
-  final List<BedrockdataautomationProjectImageCategory>? category;
+  final BedrockdataautomationProjectImageCategory category;
 
   @internal
   Map<String, Object?> encode() => {
-    if (boundingBox != null)
-      'bounding_box': [for (final e in boundingBox!) e.encode()],
-    if (category != null) 'category': [for (final e in category!) e.encode()],
+    'bounding_box': [boundingBox.encode()],
+    'category': [category.encode()],
   };
 }
 
@@ -1221,16 +1186,15 @@ final class BedrockdataautomationProjectStandardOutputConfigurationVideo {
     this.generativeField,
   });
 
-  final List<BedrockdataautomationProjectVideoExtraction>? extraction;
+  final BedrockdataautomationProjectVideoExtraction? extraction;
 
-  final List<BedrockdataautomationProjectVideoGenerativeField>? generativeField;
+  final BedrockdataautomationProjectVideoGenerativeField? generativeField;
 
   @internal
   Map<String, Object?> encode() => {
-    if (extraction != null)
-      'extraction': [for (final e in extraction!) e.encode()],
+    if (extraction != null) 'extraction': [extraction!.encode()],
     if (generativeField != null)
-      'generative_field': [for (final e in generativeField!) e.encode()],
+      'generative_field': [generativeField!.encode()],
   };
 }
 
@@ -1239,19 +1203,18 @@ final class BedrockdataautomationProjectStandardOutputConfigurationVideo {
 @immutable
 final class BedrockdataautomationProjectVideoExtraction {
   const BedrockdataautomationProjectVideoExtraction({
-    this.boundingBox,
-    this.category,
+    required this.boundingBox,
+    required this.category,
   });
 
-  final List<BedrockdataautomationProjectBoundingBox>? boundingBox;
+  final BedrockdataautomationProjectBoundingBox boundingBox;
 
-  final List<BedrockdataautomationProjectVideoCategory>? category;
+  final BedrockdataautomationProjectVideoCategory category;
 
   @internal
   Map<String, Object?> encode() => {
-    if (boundingBox != null)
-      'bounding_box': [for (final e in boundingBox!) e.encode()],
-    if (category != null) 'category': [for (final e in category!) e.encode()],
+    'bounding_box': [boundingBox.encode()],
+    'category': [category.encode()],
   };
 }
 
@@ -1367,15 +1330,14 @@ final class AwsBedrockdataautomationProject extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     BedrockdataautomationProjectType? type,
-    List<BedrockdataautomationProjectCustomOutputConfiguration>?
+    BedrockdataautomationProjectCustomOutputConfiguration?
     customOutputConfiguration,
-    List<BedrockdataautomationProjectDataAutomationLibraryConfiguration>?
+    BedrockdataautomationProjectDataAutomationLibraryConfiguration?
     dataAutomationLibraryConfiguration,
-    List<BedrockdataautomationProjectEncryptionConfiguration>?
+    BedrockdataautomationProjectEncryptionConfiguration?
     encryptionConfiguration,
-    List<BedrockdataautomationProjectOverrideConfiguration>?
-    overrideConfiguration,
-    List<BedrockdataautomationProjectStandardOutputConfiguration>?
+    BedrockdataautomationProjectOverrideConfiguration? overrideConfiguration,
+    BedrockdataautomationProjectStandardOutputConfiguration?
     standardOutputConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -1391,23 +1353,23 @@ final class AwsBedrockdataautomationProject extends Resource {
            'type': ?type,
            if (customOutputConfiguration != null)
              'custom_output_configuration': TfArg.literal([
-               for (final e in customOutputConfiguration) e.encode(),
+               customOutputConfiguration.encode(),
              ]),
            if (dataAutomationLibraryConfiguration != null)
              'data_automation_library_configuration': TfArg.literal([
-               for (final e in dataAutomationLibraryConfiguration) e.encode(),
+               dataAutomationLibraryConfiguration.encode(),
              ]),
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
            if (overrideConfiguration != null)
              'override_configuration': TfArg.literal([
-               for (final e in overrideConfiguration) e.encode(),
+               overrideConfiguration.encode(),
              ]),
            if (standardOutputConfiguration != null)
              'standard_output_configuration': TfArg.literal([
-               for (final e in standardOutputConfiguration) e.encode(),
+               standardOutputConfiguration.encode(),
              ]),
          },
        );

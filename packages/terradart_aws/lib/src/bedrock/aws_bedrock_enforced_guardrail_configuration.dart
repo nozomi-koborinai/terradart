@@ -106,9 +106,8 @@ final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
     required RefTo<AwsBedrockGuardrail> guardrailArn,
     required TfArg<String> guardrailVersion,
     TfArg<String>? region,
-    List<BedrockEnforcedGuardrailConfigurationModelEnforcement>?
-    modelEnforcement,
-    List<BedrockEnforcedGuardrailConfigurationSelectiveContentGuarding>?
+    BedrockEnforcedGuardrailConfigurationModelEnforcement? modelEnforcement,
+    BedrockEnforcedGuardrailConfigurationSelectiveContentGuarding?
     selectiveContentGuarding,
     super.lifecycle,
     super.dependsOn,
@@ -121,12 +120,10 @@ final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
            'guardrail_version': guardrailVersion,
            'region': ?region,
            if (modelEnforcement != null)
-             'model_enforcement': TfArg.literal([
-               for (final e in modelEnforcement) e.encode(),
-             ]),
+             'model_enforcement': TfArg.literal([modelEnforcement.encode()]),
            if (selectiveContentGuarding != null)
              'selective_content_guarding': TfArg.literal([
-               for (final e in selectiveContentGuarding) e.encode(),
+               selectiveContentGuarding.encode(),
              ]),
          },
        );

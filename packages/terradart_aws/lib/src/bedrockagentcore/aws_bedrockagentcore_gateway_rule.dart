@@ -20,12 +20,12 @@ sealed class BedrockagentcoreGatewayRuleAction {
 
   /// Sets `configuration_bundle`.
   const factory BedrockagentcoreGatewayRuleAction.configurationBundle(
-    List<BedrockagentcoreGatewayRuleConfigurationBundle> configurationBundle,
+    BedrockagentcoreGatewayRuleConfigurationBundle configurationBundle,
   ) = BedrockagentcoreGatewayRuleActionConfigurationBundle;
 
   /// Sets `route_to_target`.
   const factory BedrockagentcoreGatewayRuleAction.routeToTarget(
-    List<BedrockagentcoreGatewayRuleRouteToTarget> routeToTarget,
+    BedrockagentcoreGatewayRuleRouteToTarget routeToTarget,
   ) = BedrockagentcoreGatewayRuleActionRouteToTarget;
 
   /// The Terraform argument this choice sets.
@@ -43,8 +43,7 @@ final class BedrockagentcoreGatewayRuleActionConfigurationBundle
     this.configurationBundle,
   );
 
-  final List<BedrockagentcoreGatewayRuleConfigurationBundle>
-  configurationBundle;
+  final BedrockagentcoreGatewayRuleConfigurationBundle configurationBundle;
 
   @internal
   @override
@@ -53,7 +52,7 @@ final class BedrockagentcoreGatewayRuleActionConfigurationBundle
   @internal
   @override
   Map<String, Object?> encode() => {
-    'configuration_bundle': [for (final e in configurationBundle) e.encode()],
+    'configuration_bundle': [configurationBundle.encode()],
   };
 }
 
@@ -62,7 +61,7 @@ final class BedrockagentcoreGatewayRuleActionRouteToTarget
     extends BedrockagentcoreGatewayRuleAction {
   const BedrockagentcoreGatewayRuleActionRouteToTarget(this.routeToTarget);
 
-  final List<BedrockagentcoreGatewayRuleRouteToTarget> routeToTarget;
+  final BedrockagentcoreGatewayRuleRouteToTarget routeToTarget;
 
   @internal
   @override
@@ -71,7 +70,7 @@ final class BedrockagentcoreGatewayRuleActionRouteToTarget
   @internal
   @override
   Map<String, Object?> encode() => {
-    'route_to_target': [for (final e in routeToTarget) e.encode()],
+    'route_to_target': [routeToTarget.encode()],
   };
 }
 
@@ -84,12 +83,12 @@ sealed class BedrockagentcoreGatewayRuleConfigurationBundle {
 
   /// Sets `static_override`.
   const factory BedrockagentcoreGatewayRuleConfigurationBundle.staticOverride(
-    List<BedrockagentcoreGatewayRuleStaticOverride> staticOverride,
+    BedrockagentcoreGatewayRuleStaticOverride staticOverride,
   ) = BedrockagentcoreGatewayRuleConfigurationBundleStaticOverride;
 
   /// Sets `weighted_override`.
   const factory BedrockagentcoreGatewayRuleConfigurationBundle.weightedOverride(
-    List<BedrockagentcoreGatewayRuleWeightedOverride> weightedOverride,
+    BedrockagentcoreGatewayRuleWeightedOverride weightedOverride,
   ) = BedrockagentcoreGatewayRuleConfigurationBundleWeightedOverride;
 
   /// The Terraform argument this choice sets.
@@ -107,7 +106,7 @@ final class BedrockagentcoreGatewayRuleConfigurationBundleStaticOverride
     this.staticOverride,
   );
 
-  final List<BedrockagentcoreGatewayRuleStaticOverride> staticOverride;
+  final BedrockagentcoreGatewayRuleStaticOverride staticOverride;
 
   @internal
   @override
@@ -116,7 +115,7 @@ final class BedrockagentcoreGatewayRuleConfigurationBundleStaticOverride
   @internal
   @override
   Map<String, Object?> encode() => {
-    'static_override': [for (final e in staticOverride) e.encode()],
+    'static_override': [staticOverride.encode()],
   };
 }
 
@@ -127,7 +126,7 @@ final class BedrockagentcoreGatewayRuleConfigurationBundleWeightedOverride
     this.weightedOverride,
   );
 
-  final List<BedrockagentcoreGatewayRuleWeightedOverride> weightedOverride;
+  final BedrockagentcoreGatewayRuleWeightedOverride weightedOverride;
 
   @internal
   @override
@@ -136,7 +135,7 @@ final class BedrockagentcoreGatewayRuleConfigurationBundleWeightedOverride
   @internal
   @override
   Map<String, Object?> encode() => {
-    'weighted_override': [for (final e in weightedOverride) e.encode()],
+    'weighted_override': [weightedOverride.encode()],
   };
 }
 
@@ -196,7 +195,7 @@ final class BedrockagentcoreGatewayRuleWeightedOverrideTrafficSplit {
 
   final TfArg<num> weight;
 
-  final List<BedrockagentcoreGatewayRuleTrafficSplitConfigurationBundle>?
+  final BedrockagentcoreGatewayRuleTrafficSplitConfigurationBundle?
   configurationBundle;
 
   @internal
@@ -206,9 +205,7 @@ final class BedrockagentcoreGatewayRuleWeightedOverrideTrafficSplit {
     'name': name.toTfJson(),
     'weight': weight.toTfJson(),
     if (configurationBundle != null)
-      'configuration_bundle': [
-        for (final e in configurationBundle!) e.encode(),
-      ],
+      'configuration_bundle': [configurationBundle!.encode()],
   };
 }
 
@@ -241,12 +238,12 @@ sealed class BedrockagentcoreGatewayRuleRouteToTarget {
 
   /// Sets `static_route`.
   const factory BedrockagentcoreGatewayRuleRouteToTarget.staticRoute(
-    List<BedrockagentcoreGatewayRuleStaticRoute> staticRoute,
+    BedrockagentcoreGatewayRuleStaticRoute staticRoute,
   ) = BedrockagentcoreGatewayRuleRouteToTargetStaticRoute;
 
   /// Sets `weighted_route`.
   const factory BedrockagentcoreGatewayRuleRouteToTarget.weightedRoute(
-    List<BedrockagentcoreGatewayRuleWeightedRoute> weightedRoute,
+    BedrockagentcoreGatewayRuleWeightedRoute weightedRoute,
   ) = BedrockagentcoreGatewayRuleRouteToTargetWeightedRoute;
 
   /// The Terraform argument this choice sets.
@@ -262,7 +259,7 @@ final class BedrockagentcoreGatewayRuleRouteToTargetStaticRoute
     extends BedrockagentcoreGatewayRuleRouteToTarget {
   const BedrockagentcoreGatewayRuleRouteToTargetStaticRoute(this.staticRoute);
 
-  final List<BedrockagentcoreGatewayRuleStaticRoute> staticRoute;
+  final BedrockagentcoreGatewayRuleStaticRoute staticRoute;
 
   @internal
   @override
@@ -271,7 +268,7 @@ final class BedrockagentcoreGatewayRuleRouteToTargetStaticRoute
   @internal
   @override
   Map<String, Object?> encode() => {
-    'static_route': [for (final e in staticRoute) e.encode()],
+    'static_route': [staticRoute.encode()],
   };
 }
 
@@ -282,7 +279,7 @@ final class BedrockagentcoreGatewayRuleRouteToTargetWeightedRoute
     this.weightedRoute,
   );
 
-  final List<BedrockagentcoreGatewayRuleWeightedRoute> weightedRoute;
+  final BedrockagentcoreGatewayRuleWeightedRoute weightedRoute;
 
   @internal
   @override
@@ -291,7 +288,7 @@ final class BedrockagentcoreGatewayRuleRouteToTargetWeightedRoute
   @internal
   @override
   Map<String, Object?> encode() => {
-    'weighted_route': [for (final e in weightedRoute) e.encode()],
+    'weighted_route': [weightedRoute.encode()],
   };
 }
 
@@ -366,12 +363,12 @@ sealed class BedrockagentcoreGatewayRuleCondition {
 
   /// Sets `match_paths`.
   const factory BedrockagentcoreGatewayRuleCondition.matchPaths(
-    List<BedrockagentcoreGatewayRuleMatchPaths> matchPaths,
+    BedrockagentcoreGatewayRuleMatchPaths matchPaths,
   ) = BedrockagentcoreGatewayRuleConditionMatchPaths;
 
   /// Sets `match_principals`.
   const factory BedrockagentcoreGatewayRuleCondition.matchPrincipals(
-    List<BedrockagentcoreGatewayRuleMatchPrincipals> matchPrincipals,
+    BedrockagentcoreGatewayRuleMatchPrincipals matchPrincipals,
   ) = BedrockagentcoreGatewayRuleConditionMatchPrincipals;
 
   /// The Terraform argument this choice sets.
@@ -387,7 +384,7 @@ final class BedrockagentcoreGatewayRuleConditionMatchPaths
     extends BedrockagentcoreGatewayRuleCondition {
   const BedrockagentcoreGatewayRuleConditionMatchPaths(this.matchPaths);
 
-  final List<BedrockagentcoreGatewayRuleMatchPaths> matchPaths;
+  final BedrockagentcoreGatewayRuleMatchPaths matchPaths;
 
   @internal
   @override
@@ -396,7 +393,7 @@ final class BedrockagentcoreGatewayRuleConditionMatchPaths
   @internal
   @override
   Map<String, Object?> encode() => {
-    'match_paths': [for (final e in matchPaths) e.encode()],
+    'match_paths': [matchPaths.encode()],
   };
 }
 
@@ -407,7 +404,7 @@ final class BedrockagentcoreGatewayRuleConditionMatchPrincipals
     this.matchPrincipals,
   );
 
-  final List<BedrockagentcoreGatewayRuleMatchPrincipals> matchPrincipals;
+  final BedrockagentcoreGatewayRuleMatchPrincipals matchPrincipals;
 
   @internal
   @override
@@ -416,7 +413,7 @@ final class BedrockagentcoreGatewayRuleConditionMatchPrincipals
   @internal
   @override
   Map<String, Object?> encode() => {
-    'match_principals': [for (final e in matchPrincipals) e.encode()],
+    'match_principals': [matchPrincipals.encode()],
   };
 }
 
@@ -450,14 +447,13 @@ final class BedrockagentcoreGatewayRuleMatchPrincipals {
 /// `aws_bedrockagentcore_gateway_rule` (derived from provider schema).
 @immutable
 final class BedrockagentcoreGatewayRuleAnyOf {
-  const BedrockagentcoreGatewayRuleAnyOf({this.iamPrincipal});
+  const BedrockagentcoreGatewayRuleAnyOf({required this.iamPrincipal});
 
-  final List<BedrockagentcoreGatewayRuleIamPrincipal>? iamPrincipal;
+  final BedrockagentcoreGatewayRuleIamPrincipal iamPrincipal;
 
   @internal
   Map<String, Object?> encode() => {
-    if (iamPrincipal != null)
-      'iam_principal': [for (final e in iamPrincipal!) e.encode()],
+    'iam_principal': [iamPrincipal.encode()],
   };
 }
 

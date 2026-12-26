@@ -19,19 +19,17 @@ final class SecurityhubConnectorV2ConnectorProvider {
     this.serviceNow,
   });
 
-  final List<SecurityhubConnectorV2Azure>? azure;
+  final SecurityhubConnectorV2Azure? azure;
 
-  final List<SecurityhubConnectorV2JiraCloud>? jiraCloud;
+  final SecurityhubConnectorV2JiraCloud? jiraCloud;
 
-  final List<SecurityhubConnectorV2ServiceNow>? serviceNow;
+  final SecurityhubConnectorV2ServiceNow? serviceNow;
 
   @internal
   Map<String, Object?> encode() => {
-    if (azure != null) 'azure': [for (final e in azure!) e.encode()],
-    if (jiraCloud != null)
-      'jira_cloud': [for (final e in jiraCloud!) e.encode()],
-    if (serviceNow != null)
-      'service_now': [for (final e in serviceNow!) e.encode()],
+    if (azure != null) 'azure': [azure!.encode()],
+    if (jiraCloud != null) 'jira_cloud': [jiraCloud!.encode()],
+    if (serviceNow != null) 'service_now': [serviceNow!.encode()],
   };
 }
 
@@ -42,14 +40,14 @@ final class SecurityhubConnectorV2Azure {
   const SecurityhubConnectorV2Azure({
     required this.awsConfigConnectorArn,
     required this.azureRegions,
-    this.scopeConfiguration,
+    required this.scopeConfiguration,
   });
 
   final RefTo<AwsConfigConnector> awsConfigConnectorArn;
 
   final TfArg<List<String>> azureRegions;
 
-  final List<SecurityhubConnectorV2ScopeConfiguration>? scopeConfiguration;
+  final SecurityhubConnectorV2ScopeConfiguration scopeConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -57,8 +55,7 @@ final class SecurityhubConnectorV2Azure {
         .encodeAs('arn')
         .toTfJson(),
     'azure_regions': azureRegions.toTfJson(),
-    if (scopeConfiguration != null)
-      'scope_configuration': [for (final e in scopeConfiguration!) e.encode()],
+    'scope_configuration': [scopeConfiguration.encode()],
   };
 }
 
@@ -145,7 +142,7 @@ final class AwsSecurityhubConnectorV2 extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<SecurityhubConnectorV2ConnectorProvider>? connectorProvider,
+    required SecurityhubConnectorV2ConnectorProvider connectorProvider,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -158,10 +155,7 @@ final class AwsSecurityhubConnectorV2 extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (connectorProvider != null)
-             'connector_provider': TfArg.literal([
-               for (final e in connectorProvider) e.encode(),
-             ]),
+           'connector_provider': TfArg.literal([connectorProvider.encode()]),
          },
        );
 

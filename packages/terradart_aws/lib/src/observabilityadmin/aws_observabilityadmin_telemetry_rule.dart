@@ -39,7 +39,7 @@ final class ObservabilityadminTelemetryRule {
 
   final ObservabilityadminTelemetryRuleTelemetryType telemetryType;
 
-  final List<ObservabilityadminTelemetryRuleDestinationConfiguration>?
+  final ObservabilityadminTelemetryRuleDestinationConfiguration?
   destinationConfiguration;
 
   @internal
@@ -53,9 +53,7 @@ final class ObservabilityadminTelemetryRule {
     'telemetry_source_types': ?telemetrySourceTypes?.toTfJson(),
     'telemetry_type': telemetryType.toTfJson(),
     if (destinationConfiguration != null)
-      'destination_configuration': [
-        for (final e in destinationConfiguration!) e.encode(),
-      ],
+      'destination_configuration': [destinationConfiguration!.encode()],
   };
 }
 
@@ -294,22 +292,22 @@ final class ObservabilityadminTelemetryRuleDestinationConfiguration {
 
   final TfArg<num>? retentionInDays;
 
-  final List<ObservabilityadminTelemetryRuleCloudtrailParameters>?
+  final ObservabilityadminTelemetryRuleCloudtrailParameters?
   cloudtrailParameters;
 
-  final List<ObservabilityadminTelemetryRuleElbLoadBalancerLoggingParameters>?
+  final ObservabilityadminTelemetryRuleElbLoadBalancerLoggingParameters?
   elbLoadBalancerLoggingParameters;
 
-  final List<ObservabilityadminTelemetryRuleLogDeliveryParameters>?
+  final ObservabilityadminTelemetryRuleLogDeliveryParameters?
   logDeliveryParameters;
 
-  final List<ObservabilityadminTelemetryRuleMskMonitoringParameters>?
+  final ObservabilityadminTelemetryRuleMskMonitoringParameters?
   mskMonitoringParameters;
 
-  final List<ObservabilityadminTelemetryRuleVpcFlowLogParameters>?
+  final ObservabilityadminTelemetryRuleVpcFlowLogParameters?
   vpcFlowLogParameters;
 
-  final List<ObservabilityadminTelemetryRuleWafLoggingParameters>?
+  final ObservabilityadminTelemetryRuleWafLoggingParameters?
   wafLoggingParameters;
 
   @internal
@@ -318,29 +316,19 @@ final class ObservabilityadminTelemetryRuleDestinationConfiguration {
     'destination_type': ?destinationType?.toTfJson(),
     'retention_in_days': ?retentionInDays?.toTfJson(),
     if (cloudtrailParameters != null)
-      'cloudtrail_parameters': [
-        for (final e in cloudtrailParameters!) e.encode(),
-      ],
+      'cloudtrail_parameters': [cloudtrailParameters!.encode()],
     if (elbLoadBalancerLoggingParameters != null)
       'elb_load_balancer_logging_parameters': [
-        for (final e in elbLoadBalancerLoggingParameters!) e.encode(),
+        elbLoadBalancerLoggingParameters!.encode(),
       ],
     if (logDeliveryParameters != null)
-      'log_delivery_parameters': [
-        for (final e in logDeliveryParameters!) e.encode(),
-      ],
+      'log_delivery_parameters': [logDeliveryParameters!.encode()],
     if (mskMonitoringParameters != null)
-      'msk_monitoring_parameters': [
-        for (final e in mskMonitoringParameters!) e.encode(),
-      ],
+      'msk_monitoring_parameters': [mskMonitoringParameters!.encode()],
     if (vpcFlowLogParameters != null)
-      'vpc_flow_log_parameters': [
-        for (final e in vpcFlowLogParameters!) e.encode(),
-      ],
+      'vpc_flow_log_parameters': [vpcFlowLogParameters!.encode()],
     if (wafLoggingParameters != null)
-      'waf_logging_parameters': [
-        for (final e in wafLoggingParameters!) e.encode(),
-      ],
+      'waf_logging_parameters': [wafLoggingParameters!.encode()],
   };
 }
 
@@ -639,15 +627,14 @@ final class ObservabilityadminTelemetryRuleWafLoggingParameters {
 
   final ObservabilityadminTelemetryRuleLogType? logType;
 
-  final List<ObservabilityadminTelemetryRuleLoggingFilter>? loggingFilter;
+  final ObservabilityadminTelemetryRuleLoggingFilter? loggingFilter;
 
   final List<ObservabilityadminTelemetryRuleRedactedFields>? redactedFields;
 
   @internal
   Map<String, Object?> encode() => {
     'log_type': ?logType?.toTfJson(),
-    if (loggingFilter != null)
-      'logging_filter': [for (final e in loggingFilter!) e.encode()],
+    if (loggingFilter != null) 'logging_filter': [loggingFilter!.encode()],
     if (redactedFields != null)
       'redacted_fields': [for (final e in redactedFields!) e.encode()],
   };
@@ -797,17 +784,16 @@ final class ObservabilityadminTelemetryRuleConditions {
     this.labelNameCondition,
   });
 
-  final List<ObservabilityadminTelemetryRuleActionCondition>? actionCondition;
+  final ObservabilityadminTelemetryRuleActionCondition? actionCondition;
 
-  final List<ObservabilityadminTelemetryRuleLabelNameCondition>?
-  labelNameCondition;
+  final ObservabilityadminTelemetryRuleLabelNameCondition? labelNameCondition;
 
   @internal
   Map<String, Object?> encode() => {
     if (actionCondition != null)
-      'action_condition': [for (final e in actionCondition!) e.encode()],
+      'action_condition': [actionCondition!.encode()],
     if (labelNameCondition != null)
-      'label_name_condition': [for (final e in labelNameCondition!) e.encode()],
+      'label_name_condition': [labelNameCondition!.encode()],
   };
 }
 
@@ -891,15 +877,14 @@ final class ObservabilityadminTelemetryRuleRedactedFields {
 
   final TfArg<String>? uriPath;
 
-  final List<ObservabilityadminTelemetryRuleSingleHeader>? singleHeader;
+  final ObservabilityadminTelemetryRuleSingleHeader? singleHeader;
 
   @internal
   Map<String, Object?> encode() => {
     'method': ?method?.toTfJson(),
     'query_string': ?queryString?.toTfJson(),
     'uri_path': ?uriPath?.toTfJson(),
-    if (singleHeader != null)
-      'single_header': [for (final e in singleHeader!) e.encode()],
+    if (singleHeader != null) 'single_header': [singleHeader!.encode()],
   };
 }
 
@@ -922,7 +907,7 @@ final class AwsObservabilityadminTelemetryRule extends Resource {
     TfArg<String>? region,
     required TfArg<String> ruleName,
     TfArg<Map<String, String>>? tags,
-    List<ObservabilityadminTelemetryRule>? rule,
+    required ObservabilityadminTelemetryRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -933,8 +918,7 @@ final class AwsObservabilityadminTelemetryRule extends Resource {
            'region': ?region,
            'rule_name': ruleName,
            'tags': ?tags,
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

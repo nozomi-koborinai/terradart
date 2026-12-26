@@ -21,21 +21,21 @@ final class SecuritylakeSubscriberNotificationConfiguration {
     this.sqsNotificationConfiguration,
   });
 
-  final List<SecuritylakeSubscriberNotificationHttpsNotificationConfiguration>?
+  final SecuritylakeSubscriberNotificationHttpsNotificationConfiguration?
   httpsNotificationConfiguration;
 
-  final List<SecuritylakeSubscriberNotificationSqsNotificationConfiguration>?
+  final SecuritylakeSubscriberNotificationSqsNotificationConfiguration?
   sqsNotificationConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (httpsNotificationConfiguration != null)
       'https_notification_configuration': [
-        for (final e in httpsNotificationConfiguration!) e.encode(),
+        httpsNotificationConfiguration!.encode(),
       ],
     if (sqsNotificationConfiguration != null)
       'sqs_notification_configuration': [
-        for (final e in sqsNotificationConfiguration!) e.encode(),
+        sqsNotificationConfiguration!.encode(),
       ],
   };
 }
@@ -113,7 +113,7 @@ final class AwsSecuritylakeSubscriberNotification extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsSecuritylakeSubscriber> subscriberId,
-    List<SecuritylakeSubscriberNotificationConfiguration>? configuration,
+    required SecuritylakeSubscriberNotificationConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -123,10 +123,7 @@ final class AwsSecuritylakeSubscriberNotification extends Resource {
          argMap: {
            'region': ?region,
            'subscriber_id': subscriberId.encodeAs('id'),
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

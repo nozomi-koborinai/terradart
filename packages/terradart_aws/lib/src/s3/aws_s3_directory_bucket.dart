@@ -33,7 +33,7 @@ final class AwsS3DirectoryBucket extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? type,
-    List<S3DirectoryBucketLocation>? location,
+    required S3DirectoryBucketLocation location,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -47,8 +47,7 @@ final class AwsS3DirectoryBucket extends Resource {
            'region': ?region,
            'tags': ?tags,
            'type': ?type,
-           if (location != null)
-             'location': TfArg.literal([for (final e in location) e.encode()]),
+           'location': TfArg.literal([location.encode()]),
          },
        );
 

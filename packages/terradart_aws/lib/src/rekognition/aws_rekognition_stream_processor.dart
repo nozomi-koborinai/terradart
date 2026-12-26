@@ -31,14 +31,13 @@ final class RekognitionStreamProcessorDataSharingPreference {
 /// `aws_rekognition_stream_processor` (derived from provider schema).
 @immutable
 final class RekognitionStreamProcessorInput {
-  const RekognitionStreamProcessorInput({this.kinesisVideoStream});
+  const RekognitionStreamProcessorInput({required this.kinesisVideoStream});
 
-  final List<RekognitionStreamProcessorKinesisVideoStream>? kinesisVideoStream;
+  final RekognitionStreamProcessorKinesisVideoStream kinesisVideoStream;
 
   @internal
   Map<String, Object?> encode() => {
-    if (kinesisVideoStream != null)
-      'kinesis_video_stream': [for (final e in kinesisVideoStream!) e.encode()],
+    'kinesis_video_stream': [kinesisVideoStream.encode()],
   };
 }
 
@@ -68,22 +67,34 @@ final class RekognitionStreamProcessorNotificationChannel {
   };
 }
 
+/// Typed helper for the `output` block of
+/// `aws_rekognition_stream_processor` (derived from provider schema).
+@immutable
+final class RekognitionStreamProcessorOutput {
+  const RekognitionStreamProcessorOutput({this.destination});
+
+  final RekognitionStreamProcessorOutputDestination? destination;
+
+  @internal
+  Map<String, Object?> encode() => {...?destination?.encode()};
+}
+
 /// At most one of `kinesis_data_stream`, `s3_destination` on the `output` block of `aws_rekognition_stream_processor`: the provider rejects
 /// more than one, so each variant sets one of them and a
 /// null choice sets none.
 ///
 /// Pick one with a dot shorthand: `.kinesisDataStream(...)`.
-sealed class RekognitionStreamProcessorOutput {
-  const RekognitionStreamProcessorOutput();
+sealed class RekognitionStreamProcessorOutputDestination {
+  const RekognitionStreamProcessorOutputDestination();
 
   /// Sets `kinesis_data_stream`.
-  const factory RekognitionStreamProcessorOutput.kinesisDataStream(
-    List<RekognitionStreamProcessorKinesisDataStream> kinesisDataStream,
-  ) = RekognitionStreamProcessorOutputKinesisDataStream;
+  const factory RekognitionStreamProcessorOutputDestination.kinesisDataStream(
+    RekognitionStreamProcessorKinesisDataStream kinesisDataStream,
+  ) = RekognitionStreamProcessorOutputDestinationKinesisDataStream;
 
   /// Sets `s3_destination`.
-  const factory RekognitionStreamProcessorOutput.s3Destination(
-    List<RekognitionStreamProcessorS3Destination> s3Destination,
+  const factory RekognitionStreamProcessorOutputDestination.s3Destination(
+    RekognitionStreamProcessorS3Destination s3Destination,
   ) = RekognitionStreamProcessorOutputS3Destination;
 
   /// The Terraform argument this choice sets.
@@ -94,14 +105,14 @@ sealed class RekognitionStreamProcessorOutput {
   Map<String, Object?> encode();
 }
 
-/// The [RekognitionStreamProcessorOutput.kinesisDataStream] choice: sets `kinesis_data_stream`.
-final class RekognitionStreamProcessorOutputKinesisDataStream
-    extends RekognitionStreamProcessorOutput {
-  const RekognitionStreamProcessorOutputKinesisDataStream(
+/// The [RekognitionStreamProcessorOutputDestination.kinesisDataStream] choice: sets `kinesis_data_stream`.
+final class RekognitionStreamProcessorOutputDestinationKinesisDataStream
+    extends RekognitionStreamProcessorOutputDestination {
+  const RekognitionStreamProcessorOutputDestinationKinesisDataStream(
     this.kinesisDataStream,
   );
 
-  final List<RekognitionStreamProcessorKinesisDataStream> kinesisDataStream;
+  final RekognitionStreamProcessorKinesisDataStream kinesisDataStream;
 
   @internal
   @override
@@ -110,16 +121,16 @@ final class RekognitionStreamProcessorOutputKinesisDataStream
   @internal
   @override
   Map<String, Object?> encode() => {
-    'kinesis_data_stream': [for (final e in kinesisDataStream) e.encode()],
+    'kinesis_data_stream': [kinesisDataStream.encode()],
   };
 }
 
-/// The [RekognitionStreamProcessorOutput.s3Destination] choice: sets `s3_destination`.
+/// The [RekognitionStreamProcessorOutputDestination.s3Destination] choice: sets `s3_destination`.
 final class RekognitionStreamProcessorOutputS3Destination
-    extends RekognitionStreamProcessorOutput {
+    extends RekognitionStreamProcessorOutputDestination {
   const RekognitionStreamProcessorOutputS3Destination(this.s3Destination);
 
-  final List<RekognitionStreamProcessorS3Destination> s3Destination;
+  final RekognitionStreamProcessorS3Destination s3Destination;
 
   @internal
   @override
@@ -128,7 +139,7 @@ final class RekognitionStreamProcessorOutputS3Destination
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3_destination': [for (final e in s3Destination) e.encode()],
+    's3_destination': [s3Destination.encode()],
   };
 }
 
@@ -171,7 +182,7 @@ sealed class RekognitionStreamProcessorRegionsOfInterest {
 
   /// Sets `bounding_box`.
   const factory RekognitionStreamProcessorRegionsOfInterest.boundingBox(
-    List<RekognitionStreamProcessorBoundingBox> boundingBox,
+    RekognitionStreamProcessorBoundingBox boundingBox,
   ) = RekognitionStreamProcessorRegionsOfInterestBoundingBox;
 
   /// Sets `polygon`.
@@ -194,7 +205,7 @@ final class RekognitionStreamProcessorRegionsOfInterestBoundingBox
     this.boundingBox,
   );
 
-  final List<RekognitionStreamProcessorBoundingBox> boundingBox;
+  final RekognitionStreamProcessorBoundingBox boundingBox;
 
   @internal
   @override
@@ -203,7 +214,7 @@ final class RekognitionStreamProcessorRegionsOfInterestBoundingBox
   @internal
   @override
   Map<String, Object?> encode() => {
-    'bounding_box': [for (final e in boundingBox) e.encode()],
+    'bounding_box': [boundingBox.encode()],
   };
 }
 
@@ -267,23 +278,35 @@ final class RekognitionStreamProcessorPolygon {
   Map<String, Object?> encode() => {'x': ?x?.toTfJson(), 'y': ?y?.toTfJson()};
 }
 
+/// Typed helper for the `settings` block of
+/// `aws_rekognition_stream_processor` (derived from provider schema).
+@immutable
+final class RekognitionStreamProcessorSettings {
+  const RekognitionStreamProcessorSettings({this.analysis});
+
+  final RekognitionStreamProcessorSettingsAnalysis? analysis;
+
+  @internal
+  Map<String, Object?> encode() => {...?analysis?.encode()};
+}
+
 /// At most one of `connected_home`, `face_search` on the `settings` block of `aws_rekognition_stream_processor`: the provider rejects
 /// more than one, so each variant sets one of them and a
 /// null choice sets none.
 ///
 /// Pick one with a dot shorthand: `.connectedHome(...)`.
-sealed class RekognitionStreamProcessorSettings {
-  const RekognitionStreamProcessorSettings();
+sealed class RekognitionStreamProcessorSettingsAnalysis {
+  const RekognitionStreamProcessorSettingsAnalysis();
 
   /// Sets `connected_home`.
-  const factory RekognitionStreamProcessorSettings.connectedHome(
-    List<RekognitionStreamProcessorConnectedHome> connectedHome,
-  ) = RekognitionStreamProcessorSettingsConnectedHome;
+  const factory RekognitionStreamProcessorSettingsAnalysis.connectedHome(
+    RekognitionStreamProcessorConnectedHome connectedHome,
+  ) = RekognitionStreamProcessorSettingsAnalysisConnectedHome;
 
   /// Sets `face_search`.
-  const factory RekognitionStreamProcessorSettings.faceSearch(
-    List<RekognitionStreamProcessorFaceSearch> faceSearch,
-  ) = RekognitionStreamProcessorSettingsFaceSearch;
+  const factory RekognitionStreamProcessorSettingsAnalysis.faceSearch(
+    RekognitionStreamProcessorFaceSearch faceSearch,
+  ) = RekognitionStreamProcessorSettingsAnalysisFaceSearch;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -293,12 +316,14 @@ sealed class RekognitionStreamProcessorSettings {
   Map<String, Object?> encode();
 }
 
-/// The [RekognitionStreamProcessorSettings.connectedHome] choice: sets `connected_home`.
-final class RekognitionStreamProcessorSettingsConnectedHome
-    extends RekognitionStreamProcessorSettings {
-  const RekognitionStreamProcessorSettingsConnectedHome(this.connectedHome);
+/// The [RekognitionStreamProcessorSettingsAnalysis.connectedHome] choice: sets `connected_home`.
+final class RekognitionStreamProcessorSettingsAnalysisConnectedHome
+    extends RekognitionStreamProcessorSettingsAnalysis {
+  const RekognitionStreamProcessorSettingsAnalysisConnectedHome(
+    this.connectedHome,
+  );
 
-  final List<RekognitionStreamProcessorConnectedHome> connectedHome;
+  final RekognitionStreamProcessorConnectedHome connectedHome;
 
   @internal
   @override
@@ -307,16 +332,16 @@ final class RekognitionStreamProcessorSettingsConnectedHome
   @internal
   @override
   Map<String, Object?> encode() => {
-    'connected_home': [for (final e in connectedHome) e.encode()],
+    'connected_home': [connectedHome.encode()],
   };
 }
 
-/// The [RekognitionStreamProcessorSettings.faceSearch] choice: sets `face_search`.
-final class RekognitionStreamProcessorSettingsFaceSearch
-    extends RekognitionStreamProcessorSettings {
-  const RekognitionStreamProcessorSettingsFaceSearch(this.faceSearch);
+/// The [RekognitionStreamProcessorSettingsAnalysis.faceSearch] choice: sets `face_search`.
+final class RekognitionStreamProcessorSettingsAnalysisFaceSearch
+    extends RekognitionStreamProcessorSettingsAnalysis {
+  const RekognitionStreamProcessorSettingsAnalysisFaceSearch(this.faceSearch);
 
-  final List<RekognitionStreamProcessorFaceSearch> faceSearch;
+  final RekognitionStreamProcessorFaceSearch faceSearch;
 
   @internal
   @override
@@ -325,7 +350,7 @@ final class RekognitionStreamProcessorSettingsFaceSearch
   @internal
   @override
   Map<String, Object?> encode() => {
-    'face_search': [for (final e in faceSearch) e.encode()],
+    'face_search': [faceSearch.encode()],
   };
 }
 
@@ -404,13 +429,12 @@ final class AwsRekognitionStreamProcessor extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
-    List<RekognitionStreamProcessorDataSharingPreference>?
-    dataSharingPreference,
-    List<RekognitionStreamProcessorInput>? input,
-    List<RekognitionStreamProcessorNotificationChannel>? notificationChannel,
-    List<RekognitionStreamProcessorOutput>? output,
+    RekognitionStreamProcessorDataSharingPreference? dataSharingPreference,
+    required RekognitionStreamProcessorInput input,
+    RekognitionStreamProcessorNotificationChannel? notificationChannel,
+    required RekognitionStreamProcessorOutput output,
     List<RekognitionStreamProcessorRegionsOfInterest>? regionsOfInterest,
-    List<RekognitionStreamProcessorSettings>? settings,
+    required RekognitionStreamProcessorSettings settings,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -425,22 +449,19 @@ final class AwsRekognitionStreamProcessor extends Resource {
            'tags': ?tags,
            if (dataSharingPreference != null)
              'data_sharing_preference': TfArg.literal([
-               for (final e in dataSharingPreference) e.encode(),
+               dataSharingPreference.encode(),
              ]),
-           if (input != null)
-             'input': TfArg.literal([for (final e in input) e.encode()]),
+           'input': TfArg.literal([input.encode()]),
            if (notificationChannel != null)
              'notification_channel': TfArg.literal([
-               for (final e in notificationChannel) e.encode(),
+               notificationChannel.encode(),
              ]),
-           if (output != null)
-             'output': TfArg.literal([for (final e in output) e.encode()]),
+           'output': TfArg.literal([output.encode()]),
            if (regionsOfInterest != null)
              'regions_of_interest': TfArg.literal([
                for (final e in regionsOfInterest) e.encode(),
              ]),
-           if (settings != null)
-             'settings': TfArg.literal([for (final e in settings) e.encode()]),
+           'settings': TfArg.literal([settings.encode()]),
          },
        );
 

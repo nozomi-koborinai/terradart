@@ -67,7 +67,7 @@ final class AwsS3vectorsIndex extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsS3vectorsVectorBucket> vectorBucketName,
-    List<S3vectorsIndexMetadataConfiguration>? metadataConfiguration,
+    S3vectorsIndexMetadataConfiguration? metadataConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -87,7 +87,7 @@ final class AwsS3vectorsIndex extends Resource {
            ),
            if (metadataConfiguration != null)
              'metadata_configuration': TfArg.literal([
-               for (final e in metadataConfiguration) e.encode(),
+               metadataConfiguration.encode(),
              ]),
          },
        );

@@ -82,7 +82,7 @@ final class AwsLambdamicrovmsImage extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<LambdamicrovmsImageCodeArtifact>? codeArtifact,
+    required LambdamicrovmsImageCodeArtifact codeArtifact,
     List<LambdamicrovmsImageCpuConfiguration>? cpuConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -101,10 +101,7 @@ final class AwsLambdamicrovmsImage extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (codeArtifact != null)
-             'code_artifact': TfArg.literal([
-               for (final e in codeArtifact) e.encode(),
-             ]),
+           'code_artifact': TfArg.literal([codeArtifact.encode()]),
            if (cpuConfiguration != null)
              'cpu_configuration': TfArg.literal([
                for (final e in cpuConfiguration) e.encode(),
