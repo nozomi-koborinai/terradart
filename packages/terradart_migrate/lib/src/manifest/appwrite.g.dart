@@ -1449,6 +1449,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -1555,6 +1556,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -8058,6 +8060,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'ProjectEnvironmentResources',
         ),
       ],
@@ -10221,6 +10224,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -10400,6 +10404,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -10862,6 +10867,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwriteTablesdbColumn',
           attribute: 'key',
         ),
@@ -10978,6 +10984,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -11066,6 +11073,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -11299,6 +11307,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
@@ -11405,6 +11414,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'AppwritePermission',
         ),
         MigrateSlot(
