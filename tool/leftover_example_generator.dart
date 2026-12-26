@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:path/path.dart' as p;
+
 import 'catalog_class_names.dart';
 import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
@@ -1295,9 +1297,9 @@ Set<String> _coveredInOtherQuickstarts(String ownSlug, Set<String> classNames) {
   final ownDir = '${ownSlug}_quickstart';
   final found = <String>{};
   for (final entity in examples.listSync().whereType<Directory>()) {
-    final name = entity.path.split('/').last;
+    final name = p.basename(entity.path);
     if (!name.endsWith('_quickstart') || name == ownDir) continue;
-    final lib = Directory('${entity.path}/lib');
+    final lib = Directory(p.join(entity.path, 'lib'));
     if (!lib.existsSync()) continue;
     for (final file in lib.listSync(recursive: true).whereType<File>()) {
       if (!file.path.endsWith('.dart')) continue;
