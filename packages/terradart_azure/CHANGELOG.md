@@ -7,7 +7,7 @@
 - **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
 - **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
 - **Breaking:** `type` of every managed `identity` block is an enum, such as `.systemAssigned`. So are 87 more inputs, and four exclusive pairs are one sealed argument. See [MIGRATING.md](../../MIGRATING.md#azure-managed-identity-identitytype-inputs-are-enums) and [MIGRATING.md](../../MIGRATING.md#azure-delegated-schema-enums-and-sealed-groups).
-- **Breaking:** write-only inputs, such as `passwordWo`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
+- **Breaking:** write-only inputs, such as `valueWo` on `KeyVaultSecretValue`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
 
 ## 0.39.0 - 2026-12-24
 

@@ -6,7 +6,7 @@
 - **Breaking:** 1,014 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#google-inputs-that-name-another-resource-take-reftor).
 - **Breaking:** a list of references, enum members or principals is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
 - **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
-- **Breaking:** write-only inputs, such as `passwordWo`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
+- **Breaking:** write-only inputs, such as `passwordWo` on `GoogleSqlUser`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
 - **Breaking:** six types take an enum, a sealed argument or a required parent, among them `CloudRunV2InstanceEnv` and `GoogleDataflowFlexTemplateJob`. See [MIGRATING.md](../../MIGRATING.md#curated-google-backlog-factories).
 - 397 inputs that no constructor took are optional arguments, on 288 resources and one data source. The Terraform JSON of an existing Stack does not change.
   - 208 of them are `deletionPolicy`.

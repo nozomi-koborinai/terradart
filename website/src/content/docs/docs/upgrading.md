@@ -11,17 +11,18 @@ Read this page before every **minor** bump. Breaking changes land only on minor 
 
 1. **Raise every Terradart constraint to `^0.40.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` for the new command.
 2. **Pass the `ref` of a resource** where you passed its `id`, `name` or `arn`. About 5,700 inputs that took a string now take a `RefTo<R>`. To keep another attribute, or to pass a module output, wrap the value in `.arg(...)`. Drop a `const` around a helper that holds a `.literal(...)` at one of these inputs.
-3. **Write a list of references, enum members, principals or permissions as a plain Dart list**, and drop the `.literal(...)` around it. Each string in a list of references needs its own `.literal(...)`. A whole list that Terraform resolves, such as a variable, goes in as `[.allOf(handle)]`. Write `List<E>` for the removed `EnumList<E>`. A list of strings or numbers still takes `.literal([...])`.
+3. **Write a list of references, enum members, principals or permissions as a plain Dart list**, and drop the `.literal(...)` around it. Each string in a list of references needs its own `.literal(...)`. A whole list that Terraform resolves, such as a variable, goes in as `[.allOf(handle)]`. In your own signatures, write `List<E>` where you had the enum list type of 0.39. A list of strings or numbers still takes `.literal([...])`.
 4. **Rename enum members to their new spelling.** They keep the word breaks of the Terraform value: `.secureString`, not `.securestring`.
 5. **Pass write-only secrets from a sensitive variable.** Inputs such as `passwordWo` take a `Sensitive<T>`, so a `.literal(...)` no longer compiles there.
-6. **On AWS, drop the list around a block that the provider takes once**, and pass the blocks that are now `required`: `expiration: .new(...)`, not `expiration: [.new(...)]`.
-7. **Use the enum member or the sealed variant** where the compiler reports a string or an argument that is gone: `type: .systemAssigned` on an Azure `identity`, `scope: .accountId(...)` on a Cloudflare factory.
+6. **On AWS, drop the list around a block that the provider takes once**, and pass the blocks that are now `required`. The block that stood inside the list stays as it was.
+7. **Use the enum member or the sealed variant** where the compiler reports a string or an argument that is gone. An Azure `identity` takes the enum member `.systemAssigned` as its `type`, and 17 Cloudflare factories take one `scope`, `vendor` or `lookup`.
 8. **Read `terradart plan` before you apply.** The Terraform JSON changes only where a `ref` emits another attribute than the one you passed, or where a secret moved to a variable.
 
-This Stack uses the new forms of steps 2 to 5:
+This Stack uses the new forms of steps 2 to 4:
 
 ```dart
 // lib/worker_stack.dart
+import 'package:terradart_aws/cloudwatch.dart';
 import 'package:terradart_aws/iam.dart';
 import 'package:terradart_aws/lambda.dart';
 import 'package:terradart_aws/provider.dart';
@@ -47,12 +48,17 @@ final class WorkerStack extends Stack {
         ),
       ),
     );
+    final nightly = add(
+      AwsCloudwatchEventRule(
+        'nightly',
+        scheduleExpression: .literal('cron(0 18 * * ? *)'),
+      ),
+    );
     add(
-      AwsLambdaAlias(
-        'live',
-        name: .literal('live'),
-        functionName: worker.ref, // was worker.functionName
-        functionVersion: .literal('1'),
+      AwsCloudwatchEventTarget(
+        'worker',
+        rule: nightly.ref, // was nightly.name
+        arn: worker.arn,
       ),
     );
     add(
@@ -60,7 +66,7 @@ final class WorkerStack extends Stack {
         'db_password',
         name: .literal('/worker/db_password'),
         type: .secureString, // was .securestring
-        value: .valueWo(dbPassword), // a .literal(...) no longer compiles
+        value: .value(dbPassword),
       ),
     );
   }

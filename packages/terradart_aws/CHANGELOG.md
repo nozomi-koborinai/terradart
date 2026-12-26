@@ -9,7 +9,7 @@
 - **Breaking:** 1,641 blocks that the provider takes once take one helper, not a list, and 378 blocks that it requires are `required`. See [MIGRATING.md](../../MIGRATING.md#aws-blocks-that-take-one-helper-and-blocks-that-are-required).
 - **Breaking:** more fixed value sets are enums, and more exclusive inputs are one sealed argument. See [MIGRATING.md](../../MIGRATING.md#more-aws-inputs-are-enums-or-sealed-choices).
 - **Breaking:** `functionName` of the `AwsLambdaweb*` factories takes an `AwsLambdawebFunction`, not an `AwsLambdaFunction`. See [MIGRATING.md](../../MIGRATING.md#curated-aws-backlog-overrides-and-lambda-web-function-references).
-- **Breaking:** write-only inputs, such as `passwordWo`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
+- **Breaking:** write-only inputs, such as `masterPasswordWo` on `DocdbClusterMasterPassword`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
 
 ## 0.39.0 - 2026-12-24
 
