@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. No provider pin moves (`hashicorp/aws` 6.75.0).
+- **Breaking:** 2,031 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#aws-inputs-that-name-another-resource-take-reftor).
+
 ## 0.39.0 - 2026-12-24
 
 - Follows `hashicorp/aws` 6.75.0 (was 6.74.0), and synth output pins that version. Adds `AwsContinuumCollector`, `AwsContinuumIntegration`, `AwsEventbridgev2EventBus`, `AwsTimestreaminfluxdbDbBackup` and `DataAwsTimestreaminfluxdbDbBackups` (1775 resources + 690 data sources).

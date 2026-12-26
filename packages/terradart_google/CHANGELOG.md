@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.40.0 - 2026-12-26
 
+- First beta release. No provider pin moves (`hashicorp/google` 8.12.0).
+- **Breaking:** 981 inputs that name another resource take its `RefTo<R>` instead of a string. Six of them name a subnetwork. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#google-inputs-that-name-another-resource-take-reftor).
 - 397 inputs that no constructor took are optional arguments, on 288 resources and one data source. The Terraform JSON of an existing Stack does not change.
   - 208 of them are `deletionPolicy`.
   - The other 189 follow the types of the package: an enum where the provider or the Google API lists the values (`accessMode` on `GoogleComputeDisk`), a `RefTo` where the input names another resource (`customerManagedKey` on `GoogleRedisInstance` takes a `GoogleKmsCryptoKey`), and `TfArg` otherwise.

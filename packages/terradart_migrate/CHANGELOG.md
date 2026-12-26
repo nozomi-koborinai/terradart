@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.40.0 - 2026-12-26
 
+- First beta release.
+- The new `supabase` manifest covers every factory of `terradart_supabase`, so a Supabase module migrates to Dart.
+- On an input that now takes a `RefTo<R>`, the migrated code passes the `ref` of a resource in the same module.
 - The `google` manifest covers the 397 inputs that `terradart_google` now takes, so a `google` resource that sets one of them, such as `deletion_policy`, is migrated to Dart instead of staying in Terraform.
 
 ## 0.39.0 - 2026-12-24

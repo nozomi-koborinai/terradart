@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.40.0 - 2026-12-26
 
+- First beta release. No provider pin moves (`appwrite/appwrite` 2.9.0).
+- **Breaking:** 27 more inputs that name another resource take its `RefTo<R>` instead of a string, `domainId` on `AppwriteDomainRecord` among them. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
 - `MessagingProviderType` gains `ses` and `appwrite`, the two types of `AppwriteMessagingProvider` it lacked. The provider has accepted both since 2.6.0.
 
 ## 0.39.0 - 2026-12-24

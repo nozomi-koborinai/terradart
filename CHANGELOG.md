@@ -6,9 +6,33 @@ Per-package changelogs live alongside each package and are the system of record 
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-26
+
+Lockstep release across the thirteen packages, and the first beta. The API shape is settled, and CI checks the [beta criteria](https://terradart.dev/docs/status/#beta-criteria) on every pull request. About 5,300 inputs that name another resource take that resource's `ref` instead of a string.
+
+**Breaking** for the Dart APIs of `terradart_google`, `terradart_google_beta`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare` and `terradart_appwrite`. Read [MIGRATING.md](MIGRATING.md#039x--0400) before bumping. The other seven packages have no breaking changes. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits.
+
+No provider pin moves, and no catalog changes. Some reference inputs still take a string, each with its reason in [`tool/reference_debt.yaml`](tool/reference_debt.yaml).
+
 ### Added
 
-- **397 Google inputs that no constructor took** (`terradart_google`), on 288 resources and one data source. 208 of them are `deletionPolicy`, for example on `GooglePubsubTopic`, `GoogleStorageBucket` and `GoogleSqlDatabaseInstance`. The other 189 include `customerManagedKey` and `redisConfigs` on `GoogleRedisInstance`, `sourceDisk` and `provisionedIops` on `GoogleComputeDisk`, and `labels` on Dataplex types. Every argument is optional, so existing code compiles unchanged and the Terraform JSON stays the same.
+- **`terradart_supabase`** (#1097, #1098). A factory for each of the 7 resources and 4 data sources of `supabase/supabase` 1.13.0. Its 0.39.0 went to pub.dev after the 0.39.0 release of the other packages, so this is its first lockstep release. `terradart migrate` translates Supabase modules.
+- **397 Google inputs that no constructor took** (`terradart_google`, #1114), on 288 resources and one data source. 208 of them are `deletionPolicy`, for example on `GooglePubsubTopic`, `GoogleStorageBucket` and `GoogleSqlDatabaseInstance`. The other 189 include `customerManagedKey` and `redisConfigs` on `GoogleRedisInstance`, `sourceDisk` and `provisionedIops` on `GoogleComputeDisk`, and `labels` on Dataplex types. Every argument is optional, so existing code compiles unchanged and the Terraform JSON stays the same.
+- **Two messaging provider types** (`terradart_appwrite`, #1105). `MessagingProviderType` gains `ses` and `appwrite`.
+
+### Changed
+
+- **Breaking: Google inputs that name another resource take `RefTo<R>`** (`terradart_google`, `terradart_google_beta`, #1122, #1123, #1125). 981 inputs of `terradart_google`, six of them subnetwork inputs, and 31 of `terradart_google_beta`. See [MIGRATING.md](MIGRATING.md#google-inputs-that-name-another-resource-take-reftor).
+- **Breaking: AWS inputs that name another resource take `RefTo<R>`** (`terradart_aws`, #1127). 2,031 inputs. See [MIGRATING.md](MIGRATING.md#aws-inputs-that-name-another-resource-take-reftor).
+- **Breaking: Azure inputs that name another resource take `RefTo<R>`** (`terradart_azure`, #1118, #1122, #1129). 2,190 inputs, inside nested blocks too. See [MIGRATING.md](MIGRATING.md#more-azure-inputs-that-name-another-resource-take-reftor).
+- **Breaking: Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`** (`terradart_cloudflare`, `terradart_appwrite`, #1134). 91 and 27 inputs. See [MIGRATING.md](MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
+- **Tooling** (`tool/`). CI fails on a string input that is named after a resource and has no reason in `tool/reference_debt.yaml` (#1125, #1127, #1129, #1134), on a provider input that no constructor takes (#1109), and on a breaking API change without a `MIGRATING.md` entry (#1106). New commands check the release and write its notes (#1108, #1112).
+
+### Docs
+
+- The README, the website and the package READMEs describe Terradart as beta. [Status](https://terradart.dev/docs/status/) lists the beta criteria and what they leave out, and [Upgrading](https://terradart.dev/docs/upgrading/) covers 0.40.0.
+- Rewrote the README, the website docs and the pub.dev descriptions for readability (#1128), and spelled the product name Terradart (#1124).
+- Added a Managed Service for Apache Kafka quickstart (#1119) and a Supabase quickstart (#1098).
 
 ## [0.39.0] - 2026-12-24
 

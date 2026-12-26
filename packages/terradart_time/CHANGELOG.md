@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. No API changes and no provider pin moves.
+
 ## 0.39.0 - 2026-12-24
 
 - No API changes. Lockstep release with the provider updates of `terradart_aws`, `terradart_azure`, `terradart_cloudflare` and `terradart_appwrite`. No provider pin moves.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release.
+- Adds the `supabase` lane, with the schema, hints and overrides of `supabase/supabase` 1.13.0.
+- `tool/reference_targets.yaml` takes an `inputs:` map that names the target and the attribute of one input. The loader rejects a pattern that asks for a literal backslash.
+- `lint-override` fails on a provider input that no constructor writes and that `tool/dropped_input_debt.yaml` does not list.
+
 ## 0.39.0 - 2026-12-24
 
 - A generated data source takes an optional `id` when the provider schema declares it as a lookup key. The generator used to skip every `id` that was not required. The synthetic `id` that Terraform SDKv2 adds to each data source stays a getter only.

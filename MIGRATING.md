@@ -1,6 +1,6 @@
 # Migrating terradart
 
-## Unreleased
+## 0.39.x → 0.40.0
 
 ### Azure inputs that name another resource take `RefTo<R>`
 

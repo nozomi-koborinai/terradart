@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. No API or synth changes. The doc comments of `TfArg` and `RefTo` show how to put a reference inside a string.
+
 ## 0.39.0 - 2026-12-24
 
 - `Data` gains the protected method `refAs`, which generated data sources call to build their `ref` getter. Code that uses a data source keeps reading `ref`.

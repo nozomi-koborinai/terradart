@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. No provider pin moves (`hashicorp/google-beta` 8.12.0).
+- **Breaking:** 31 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#google-inputs-that-name-another-resource-take-reftor).
+
 ## 0.39.0 - 2026-12-24
 
 - No API changes and no provider pin moves (`hashicorp/google-beta` 8.12.0). The generated files are reordered and carry no `// ignore:` comments.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. No provider pin moves (`hashicorp/azurerm` 5.16.0).
+- **Breaking:** 2,190 inputs that name another resource, inside nested blocks too, take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, give each string in a list its own `.literal(...)`, and wrap any other `TfArg<String>` in `.arg(...)`. The Terraform JSON stays the same for a Stack that passed the attribute the `ref` emits. See [MIGRATING.md](../../MIGRATING.md#azure-inputs-that-name-another-resource-take-reftor). The [second section](../../MIGRATING.md#more-azure-inputs-that-name-another-resource-take-reftor) lists 2,000 of them.
+
 ## 0.39.0 - 2026-12-24
 
 - **Breaking (provider 5.16.0):** `AzurermOracleCloudVmCluster.licenseModel` takes `OracleCloudVmClusterLicenseModel`, and `OracleExadataInfrastructureMaintenanceWindow.patchingMode` takes `OracleExadataInfrastructurePatchingMode`, instead of a string. The Terraform JSON for the same values is unchanged. See [MIGRATING.md](../../MIGRATING.md#azure-provider-5160).
