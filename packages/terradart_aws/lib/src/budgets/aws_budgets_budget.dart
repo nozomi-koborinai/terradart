@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../billing/aws_billing_view.dart' show AwsBillingView;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_budgets_budget`.
@@ -1085,7 +1086,7 @@ final class AwsBudgetsBudget extends Resource {
   AwsBudgetsBudget(
     super.localName, {
     TfArg<String>? accountId,
-    TfArg<String>? billingViewArn,
+    RefTo<AwsBillingView>? billingViewArn,
     required BudgetsBudgetType budgetType,
     TfArg<String>? limitAmount,
     TfArg<String>? limitUnit,
@@ -1107,7 +1108,7 @@ final class AwsBudgetsBudget extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId,
-           'billing_view_arn': ?billingViewArn,
+           'billing_view_arn': ?billingViewArn?.encodeAs('arn'),
            'budget_type': budgetType,
            'limit_amount': ?limitAmount,
            'limit_unit': ?limitUnit,

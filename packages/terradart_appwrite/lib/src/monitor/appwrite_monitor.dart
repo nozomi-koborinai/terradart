@@ -8,6 +8,96 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_monitor`.
 const Set<String> _appwriteMonitorSensitive = <String>{'headers'};
 
+/// Monitor enum for `method`.
+extension type const MonitorMethod._(TfArg<String> _) implements TfArg<String> {
+  MonitorMethod.variable(String name) : this._(TfArg.variable(name));
+  MonitorMethod.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorMethod.arg(TfArg<String> arg) : this._(arg);
+
+  static const get = MonitorMethod._(TfArgLiteral('GET'));
+  static const head = MonitorMethod._(TfArgLiteral('HEAD'));
+  static const post = MonitorMethod._(TfArgLiteral('POST'));
+  static const put = MonitorMethod._(TfArgLiteral('PUT'));
+  static const patch = MonitorMethod._(TfArgLiteral('PATCH'));
+  static const delete = MonitorMethod._(TfArgLiteral('DELETE'));
+  static const options = MonitorMethod._(TfArgLiteral('OPTIONS'));
+
+  static const List<MonitorMethod> values = [
+    get,
+    head,
+    post,
+    put,
+    patch,
+    delete,
+    options,
+  ];
+}
+
+/// Monitor enum for `record`.
+extension type const MonitorRecord._(TfArg<String> _) implements TfArg<String> {
+  MonitorRecord.variable(String name) : this._(TfArg.variable(name));
+  MonitorRecord.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorRecord.arg(TfArg<String> arg) : this._(arg);
+
+  static const a = MonitorRecord._(TfArgLiteral('A'));
+  static const aaaa = MonitorRecord._(TfArgLiteral('AAAA'));
+  static const cname = MonitorRecord._(TfArgLiteral('CNAME'));
+  static const mx = MonitorRecord._(TfArgLiteral('MX'));
+  static const txt = MonitorRecord._(TfArgLiteral('TXT'));
+  static const ns = MonitorRecord._(TfArgLiteral('NS'));
+
+  static const List<MonitorRecord> values = [a, aaaa, cname, mx, txt, ns];
+}
+
+/// Monitor enum for `severity`.
+extension type const MonitorSeverity._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorSeverity.variable(String name) : this._(TfArg.variable(name));
+  MonitorSeverity.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorSeverity.arg(TfArg<String> arg) : this._(arg);
+
+  static const info = MonitorSeverity._(TfArgLiteral('info'));
+  static const warning = MonitorSeverity._(TfArgLiteral('warning'));
+  static const error = MonitorSeverity._(TfArgLiteral('error'));
+  static const critical = MonitorSeverity._(TfArgLiteral('critical'));
+
+  static const List<MonitorSeverity> values = [info, warning, error, critical];
+}
+
+/// Monitor Tls enum for `tls_mode`.
+extension type const MonitorTlsMode._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorTlsMode.variable(String name) : this._(TfArg.variable(name));
+  MonitorTlsMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorTlsMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const auto = MonitorTlsMode._(TfArgLiteral('auto'));
+  static const none = MonitorTlsMode._(TfArgLiteral('none'));
+  static const starttls = MonitorTlsMode._(TfArgLiteral('starttls'));
+  static const implicit = MonitorTlsMode._(TfArgLiteral('implicit'));
+
+  static const List<MonitorTlsMode> values = [auto, none, starttls, implicit];
+}
+
+/// Monitor enum for `type`.
+extension type const MonitorType._(TfArg<String> _) implements TfArg<String> {
+  MonitorType.variable(String name) : this._(TfArg.variable(name));
+  MonitorType.expression(String template) : this._(TfArg.expression(template));
+  const MonitorType.arg(TfArg<String> arg) : this._(arg);
+
+  static const http = MonitorType._(TfArgLiteral('http'));
+  static const dns = MonitorType._(TfArgLiteral('dns'));
+  static const tcp = MonitorType._(TfArgLiteral('tcp'));
+  static const smtp = MonitorType._(TfArgLiteral('smtp'));
+  static const usage = MonitorType._(TfArgLiteral('usage'));
+
+  static const List<MonitorType> values = [http, dns, tcp, smtp, usage];
+}
+
 /// Factory wrapper for `appwrite_monitor`.
 ///
 /// Manages a monitor on an Appwrite project: an HTTP, DNS, TCP or SMTP probe of
@@ -24,18 +114,18 @@ final class AppwriteMonitor extends Resource {
     Sensitive<Map<String, String>>? headers,
     TfArg<String>? host,
     TfArg<num>? interval,
-    TfArg<String>? method,
+    MonitorMethod? method,
     required TfArg<String> name,
     TfArg<List<String>>? notify,
     TfArg<num>? port,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? record,
+    MonitorRecord? record,
     TfArg<String>? resolver,
     TfArg<List<String>>? rules,
-    TfArg<String>? severity,
+    MonitorSeverity? severity,
     TfArg<num>? timeout,
-    TfArg<String>? tlsMode,
-    required TfArg<String> type,
+    MonitorTlsMode? tlsMode,
+    required MonitorType type,
     TfArg<String>? url,
     TfArg<num>? window,
     super.lifecycle,

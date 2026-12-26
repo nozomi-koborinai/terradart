@@ -7,6 +7,45 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_proxy_rule`.
 const Set<String> _appwriteProxyRuleSensitive = <String>{};
 
+/// Proxy Rule Redirect Resource enum for `redirect_resource_type`.
+extension type const ProxyRuleRedirectResourceType._(TfArg<String> _)
+    implements TfArg<String> {
+  ProxyRuleRedirectResourceType.variable(String name)
+    : this._(TfArg.variable(name));
+  ProxyRuleRedirectResourceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProxyRuleRedirectResourceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const site = ProxyRuleRedirectResourceType._(TfArgLiteral('site'));
+  static const function = ProxyRuleRedirectResourceType._(
+    TfArgLiteral('function'),
+  );
+
+  static const List<ProxyRuleRedirectResourceType> values = [site, function];
+}
+
+/// Proxy Rule enum for `type`.
+extension type const ProxyRuleType._(TfArg<String> _) implements TfArg<String> {
+  ProxyRuleType.variable(String name) : this._(TfArg.variable(name));
+  ProxyRuleType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProxyRuleType.arg(TfArg<String> arg) : this._(arg);
+
+  static const site = ProxyRuleType._(TfArgLiteral('site'));
+  static const function = ProxyRuleType._(TfArgLiteral('function'));
+  static const api = ProxyRuleType._(TfArgLiteral('api'));
+  static const redirect = ProxyRuleType._(TfArgLiteral('redirect'));
+  static const smtp = ProxyRuleType._(TfArgLiteral('smtp'));
+
+  static const List<ProxyRuleType> values = [
+    site,
+    function,
+    api,
+    redirect,
+    smtp,
+  ];
+}
+
 /// Factory wrapper for `appwrite_proxy_rule`.
 ///
 /// Manages a custom domain proxy rule: serving an Appwrite site, function or
@@ -18,11 +57,11 @@ final class AppwriteProxyRule extends Resource {
     TfArg<String>? branch,
     required TfArg<String> domain,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? redirectResourceType,
+    ProxyRuleRedirectResourceType? redirectResourceType,
     TfArg<num>? redirectStatusCode,
     TfArg<String>? redirectUrl,
     TfArg<String>? resourceId,
-    required TfArg<String> type,
+    required ProxyRuleType type,
     super.lifecycle,
     super.dependsOn,
     super.provider,

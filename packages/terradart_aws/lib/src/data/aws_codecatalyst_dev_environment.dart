@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../codecatalyst/aws_codecatalyst_dev_environment.dart';
+import '../codecatalyst/aws_codecatalyst_project.dart'
+    show AwsCodecatalystProject;
 
 /// Sensitive field paths for `aws_codecatalyst_dev_environment`.
 const Set<String> _awsCodecatalystDevEnvironmentSensitive = <String>{};
@@ -25,7 +27,7 @@ final class DataAwsCodecatalystDevEnvironment extends Data {
     TfArg<String>? alias,
     TfArg<String>? creatorId,
     required TfArg<String> envId,
-    required TfArg<String> projectName,
+    required RefTo<AwsCodecatalystProject> projectName,
     TfArg<String>? region,
     required TfArg<String> spaceName,
     TfArg<Map<String, String>>? tags,
@@ -39,7 +41,7 @@ final class DataAwsCodecatalystDevEnvironment extends Data {
            'alias': ?alias,
            'creator_id': ?creatorId,
            'env_id': envId,
-           'project_name': projectName,
+           'project_name': projectName.encodeAs('name'),
            'region': ?region,
            'space_name': spaceName,
            'tags': ?tags,

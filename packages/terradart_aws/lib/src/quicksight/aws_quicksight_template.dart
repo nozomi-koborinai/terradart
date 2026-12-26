@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_data_set.dart' show AwsQuicksightDataSet;
+
 /// Sensitive field paths for `aws_quicksight_template`.
 const Set<String> _awsQuicksightTemplateSensitive = <String>{};
 
@@ -10866,13 +10868,13 @@ final class QuicksightTemplateDataSetReferences {
     required this.dataSetPlaceholder,
   });
 
-  final TfArg<String> dataSetArn;
+  final RefTo<AwsQuicksightDataSet> dataSetArn;
 
   final TfArg<String> dataSetPlaceholder;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_set_arn': dataSetArn.toTfJson(),
+    'data_set_arn': dataSetArn.encodeAs('arn').toTfJson(),
     'data_set_placeholder': dataSetPlaceholder.toTfJson(),
   };
 }

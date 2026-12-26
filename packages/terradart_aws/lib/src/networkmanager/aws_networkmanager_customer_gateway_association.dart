@@ -7,6 +7,8 @@ import '../networkmanager/aws_networkmanager_device.dart'
     show AwsNetworkmanagerDevice;
 import '../networkmanager/aws_networkmanager_global_network.dart'
     show AwsNetworkmanagerGlobalNetwork;
+import '../networkmanager/aws_networkmanager_link.dart'
+    show AwsNetworkmanagerLink;
 
 /// Sensitive field paths for `aws_networkmanager_customer_gateway_association`.
 const Set<String> _awsNetworkmanagerCustomerGatewayAssociationSensitive =
@@ -19,7 +21,7 @@ final class AwsNetworkmanagerCustomerGatewayAssociation extends Resource {
     required RefTo<AwsCustomerGateway> customerGatewayArn,
     required RefTo<AwsNetworkmanagerDevice> deviceId,
     required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
-    TfArg<String>? linkId,
+    RefTo<AwsNetworkmanagerLink>? linkId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,7 +32,7 @@ final class AwsNetworkmanagerCustomerGatewayAssociation extends Resource {
            'customer_gateway_arn': customerGatewayArn.encodeAs('arn'),
            'device_id': deviceId.encodeAs('id'),
            'global_network_id': globalNetworkId.encodeAs('id'),
-           'link_id': ?linkId,
+           'link_id': ?linkId?.encodeAs('id'),
          },
        );
 

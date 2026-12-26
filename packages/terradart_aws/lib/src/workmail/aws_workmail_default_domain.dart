@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workmail/aws_workmail_organization.dart'
+    show AwsWorkmailOrganization;
+
 /// Sensitive field paths for `aws_workmail_default_domain`.
 const Set<String> _awsWorkmailDefaultDomainSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsWorkmailDefaultDomain extends Resource {
   AwsWorkmailDefaultDomain(
     super.localName, {
     required TfArg<String> domainName,
-    required TfArg<String> organizationId,
+    required RefTo<AwsWorkmailOrganization> organizationId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AwsWorkmailDefaultDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'domain_name': domainName,
-           'organization_id': organizationId,
+           'organization_id': organizationId.encodeAs('organization_id'),
            'region': ?region,
          },
        );

@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../quicksight/aws_quicksight_data_set.dart' show AwsQuicksightDataSet;
 import '../quicksight/aws_quicksight_template.dart' show AwsQuicksightTemplate;
+import '../quicksight/aws_quicksight_theme.dart' show AwsQuicksightTheme;
 
 /// Sensitive field paths for `aws_quicksight_dashboard`.
 const Set<String> _awsQuicksightDashboardSensitive = <String>{};
@@ -10990,7 +10991,7 @@ final class AwsQuicksightDashboard extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? themeArn,
+    RefTo<AwsQuicksightTheme>? themeArn,
     required TfArg<String> versionDescription,
     QuicksightDashboardPublishOptions? dashboardPublishOptions,
     QuicksightDashboardDefinition? definition,
@@ -11009,7 +11010,7 @@ final class AwsQuicksightDashboard extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           'theme_arn': ?themeArn,
+           'theme_arn': ?themeArn?.encodeAs('arn'),
            'version_description': versionDescription,
            if (dashboardPublishOptions != null)
              'dashboard_publish_options': TfArg.literal(
