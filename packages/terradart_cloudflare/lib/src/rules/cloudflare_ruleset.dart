@@ -459,7 +459,7 @@ final class RulesetActionParameters {
 
   final Ruleset? ruleset;
 
-  final TfArg<List<String>>? rulesets;
+  final TfArg<List<RefTo<CloudflareRuleset>>>? rulesets;
 
   final RulesetSecurityLevel? securityLevel;
 
@@ -586,7 +586,7 @@ final class RulesetActionParameters {
     'rocket_loader': ?rocketLoader?.toTfJson(),
     'rules': ?rules?.toTfJson(),
     'ruleset': ?ruleset?.toTfJson(),
-    'rulesets': ?rulesets?.toTfJson(),
+    'rulesets': ?rulesets?.encodeAs('id').toTfJson(),
     'security_level': ?securityLevel?.toTfJson(),
     'server_side_excludes': ?serverSideExcludes?.toTfJson(),
     'ssl': ?ssl?.toTfJson(),

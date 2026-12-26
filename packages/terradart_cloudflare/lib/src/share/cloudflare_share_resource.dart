@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../share/cloudflare_share.dart' show CloudflareShare;
 
 /// Sensitive field paths for `cloudflare_share_resource`.
 const Set<String> _cloudflareShareResourceSensitive = <String>{};
@@ -58,7 +59,7 @@ final class CloudflareShareResource extends Resource {
     required TfArg<String> resourceAccountId,
     required TfArg<String> resourceId,
     required ShareResourceResourceType resourceType,
-    required TfArg<String> shareId,
+    required RefTo<CloudflareShare> shareId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -71,7 +72,7 @@ final class CloudflareShareResource extends Resource {
            'resource_account_id': resourceAccountId,
            'resource_id': resourceId,
            'resource_type': resourceType,
-           'share_id': shareId,
+           'share_id': shareId.encodeAs('id'),
          },
        );
 

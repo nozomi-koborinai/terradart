@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
 
 /// Sensitive field paths for `cloudflare_workers_deployments`.
 const Set<String> _cloudflareWorkersDeploymentsSensitive = <String>{};
@@ -21,7 +22,7 @@ final class DataCloudflareWorkersDeployments extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     TfArg<num>? maxItems,
-    required TfArg<String> scriptName,
+    required RefTo<CloudflareWorker> scriptName,
     TfArg<String>? since,
     TfArg<String>? until,
     super.dependsOn,
@@ -32,7 +33,7 @@ final class DataCloudflareWorkersDeployments extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'max_items': ?maxItems,
-           'script_name': scriptName,
+           'script_name': scriptName.encodeAs('name'),
            'since': ?since,
            'until': ?until,
          },

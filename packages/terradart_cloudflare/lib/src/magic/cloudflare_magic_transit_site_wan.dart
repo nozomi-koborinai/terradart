@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_site.dart'
+    show CloudflareMagicTransitSite;
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_wan`.
 const Set<String> _cloudflareMagicTransitSiteWanSensitive = <String>{};
@@ -75,7 +77,7 @@ final class CloudflareMagicTransitSiteWan extends Resource {
     TfArg<num>? priority,
     TfArg<num>? provisionedDownloadKbps,
     TfArg<num>? provisionedUploadKbps,
-    required TfArg<String> siteId,
+    required RefTo<CloudflareMagicTransitSite> siteId,
     TfArg<num>? vlanTag,
     MagicTransitSiteWanStaticAddressing? staticAddressing,
     super.lifecycle,
@@ -93,7 +95,7 @@ final class CloudflareMagicTransitSiteWan extends Resource {
            'priority': ?priority,
            'provisioned_download_kbps': ?provisionedDownloadKbps,
            'provisioned_upload_kbps': ?provisionedUploadKbps,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('id'),
            'vlan_tag': ?vlanTag,
            if (staticAddressing != null)
              'static_addressing': TfArg.literal(staticAddressing.encode()),

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssl/cloudflare_custom_csr.dart' show CloudflareCustomCsr;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_ssl`.
@@ -94,7 +95,7 @@ final class CloudflareCustomSsl extends Resource {
     super.localName, {
     CustomSslBundleMethod? bundleMethod,
     required TfArg<String> certificate,
-    TfArg<String>? customCsrId,
+    RefTo<CloudflareCustomCsr>? customCsrId,
     CustomSslDeploy? deploy,
     TfArg<String>? policy,
     Sensitive<String>? privateKey,
@@ -110,7 +111,7 @@ final class CloudflareCustomSsl extends Resource {
          argMap: {
            'bundle_method': ?bundleMethod,
            'certificate': certificate,
-           'custom_csr_id': ?customCsrId,
+           'custom_csr_id': ?customCsrId?.encodeAs('id'),
            'deploy': ?deploy,
            'policy': ?policy,
            'private_key': ?privateKey,

@@ -127,7 +127,7 @@ final class DataCloudflareAccountDnsSettingsInternalViews extends Data {
     TfArg<num>? maxItems,
     DataAccountDnsSettingsInternalViewsOrder? order,
     RefTo<CloudflareZone>? zoneId,
-    TfArg<String>? zoneName,
+    RefTo<CloudflareZone>? zoneName,
     DataAccountDnsSettingsInternalViewsName? name,
     super.dependsOn,
     super.provider,
@@ -141,7 +141,7 @@ final class DataCloudflareAccountDnsSettingsInternalViews extends Data {
            'max_items': ?maxItems,
            'order': ?order,
            'zone_id': ?zoneId?.encodeAs('id'),
-           'zone_name': ?zoneName,
+           'zone_name': ?zoneName?.encodeAs('name'),
            if (name != null) 'name': TfArg.literal(name.encode()),
          },
        );

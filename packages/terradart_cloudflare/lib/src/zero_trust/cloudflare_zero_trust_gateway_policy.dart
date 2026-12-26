@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../account/cloudflare_account_dns_settings_internal_view.dart'
     show CloudflareAccountDnsSettingsInternalView;
+import '../workers/cloudflare_worker.dart' show CloudflareWorker;
 
 /// Sensitive field paths for `cloudflare_zero_trust_gateway_policy`.
 const Set<String> _cloudflareZeroTrustGatewayPolicySensitive = <String>{};
@@ -627,10 +628,12 @@ final class ZeroTrustGatewayPolicyForensicCopy {
 final class ZeroTrustGatewayPolicyForward {
   const ZeroTrustGatewayPolicyForward({required this.workerId});
 
-  final TfArg<String> workerId;
+  final RefTo<CloudflareWorker> workerId;
 
   @internal
-  Map<String, Object?> encode() => {'worker_id': workerId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'worker_id': workerId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `rule_settings.l4override` block of

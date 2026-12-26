@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../pipeline/cloudflare_pipeline.dart' show CloudflarePipeline;
 import '../pipeline/cloudflare_pipeline_stream.dart';
 
 /// Sensitive field paths for `cloudflare_pipeline_stream`.
@@ -26,14 +27,14 @@ final class DataPipelineStreamFilter {
 
   final DataPipelineStreamOrderBy? orderBy;
 
-  final TfArg<String>? pipelineId;
+  final RefTo<CloudflarePipeline>? pipelineId;
 
   @internal
   Map<String, Object?> encode() => {
     'direction': ?direction?.toTfJson(),
     'name': ?name?.toTfJson(),
     'order_by': ?orderBy?.toTfJson(),
-    'pipeline_id': ?pipelineId?.toTfJson(),
+    'pipeline_id': ?pipelineId?.encodeAs('id').toTfJson(),
   };
 }
 

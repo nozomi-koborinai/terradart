@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_casb_integration.dart'
+    show CloudflareZeroTrustCasbIntegration;
 
 /// Sensitive field paths for `cloudflare_zero_trust_casb_finding_type`.
 const Set<String> _cloudflareZeroTrustCasbFindingTypeSensitive = <String>{};
@@ -122,7 +124,7 @@ final class CloudflareZeroTrustCasbFindingType extends Resource {
     required ZeroTrustCasbFindingTypeAssetVendor assetVendor,
     required TfArg<String> description,
     required TfArg<String> expression,
-    TfArg<List<String>>? integrationIds,
+    TfArg<List<RefTo<CloudflareZeroTrustCasbIntegration>>>? integrationIds,
     required TfArg<String> name,
     required ZeroTrustCasbFindingTypeSeverity severity,
     super.lifecycle,
@@ -138,7 +140,7 @@ final class CloudflareZeroTrustCasbFindingType extends Resource {
            'asset_vendor': assetVendor,
            'description': description,
            'expression': expression,
-           'integration_ids': ?integrationIds,
+           'integration_ids': ?integrationIds?.encodeAs('id'),
            'name': name,
            'severity': severity,
          },

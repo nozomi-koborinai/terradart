@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_policy.dart'
+    show CloudflareZeroTrustCwsPolicy;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy_set`.
 const Set<String> _cloudflareZeroTrustCwsPolicySetSensitive = <String>{};
@@ -16,12 +18,12 @@ final class ZeroTrustCwsPolicySetPolicies {
 
   final TfArg<bool>? enforce;
 
-  final TfArg<String> policyId;
+  final RefTo<CloudflareZeroTrustCwsPolicy> policyId;
 
   @internal
   Map<String, Object?> encode() => {
     'enforce': ?enforce?.toTfJson(),
-    'policy_id': policyId.toTfJson(),
+    'policy_id': policyId.encodeAs('id').toTfJson(),
   };
 }
 

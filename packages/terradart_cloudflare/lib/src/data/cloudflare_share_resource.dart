@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../share/cloudflare_share.dart' show CloudflareShare;
 import '../share/cloudflare_share_resource.dart';
 
 /// Sensitive field paths for `cloudflare_share_resource`.
@@ -99,7 +100,7 @@ final class DataCloudflareShareResource extends Data {
   DataCloudflareShareResource(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> shareId,
+    required RefTo<CloudflareShare> shareId,
     TfArg<String>? shareResourceId,
     DataShareResourceFilter? filter,
     super.dependsOn,
@@ -109,7 +110,7 @@ final class DataCloudflareShareResource extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'share_id': shareId,
+           'share_id': shareId.encodeAs('id'),
            'share_resource_id': ?shareResourceId,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },

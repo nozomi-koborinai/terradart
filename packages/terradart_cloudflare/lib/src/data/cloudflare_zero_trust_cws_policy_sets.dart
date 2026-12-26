@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_deployment.dart'
+    show CloudflareZeroTrustCwsDeployment;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy_sets`.
 const Set<String> _cloudflareZeroTrustCwsPolicySetsSensitive = <String>{};
@@ -54,7 +56,7 @@ final class DataCloudflareZeroTrustCwsPolicySets extends Data {
   DataCloudflareZeroTrustCwsPolicySets(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? deploymentId,
+    RefTo<CloudflareZeroTrustCwsDeployment>? deploymentId,
     DataZeroTrustCwsPolicySetsDirection? direction,
     TfArg<num>? maxItems,
     TfArg<String>? name,
@@ -66,7 +68,7 @@ final class DataCloudflareZeroTrustCwsPolicySets extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'deployment_id': ?deploymentId,
+           'deployment_id': ?deploymentId?.encodeAs('id'),
            'direction': ?direction,
            'max_items': ?maxItems,
            'name': ?name,

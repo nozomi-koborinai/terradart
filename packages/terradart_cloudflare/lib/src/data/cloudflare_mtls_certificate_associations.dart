@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ssl/cloudflare_mtls_certificate.dart' show CloudflareMtlsCertificate;
 
 /// Sensitive field paths for `cloudflare_mtls_certificate_associations`.
 const Set<String> _cloudflareMtlsCertificateAssociationsSensitive = <String>{};
@@ -17,7 +18,7 @@ final class DataCloudflareMtlsCertificateAssociations extends Data {
   DataCloudflareMtlsCertificateAssociations(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> mtlsCertificateId,
+    required RefTo<CloudflareMtlsCertificate> mtlsCertificateId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +26,7 @@ final class DataCloudflareMtlsCertificateAssociations extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'mtls_certificate_id': mtlsCertificateId,
+           'mtls_certificate_id': mtlsCertificateId.encodeAs('id'),
          },
        );
 
