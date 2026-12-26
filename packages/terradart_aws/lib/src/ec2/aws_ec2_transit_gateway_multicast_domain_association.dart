@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_multicast_domain.dart'
+    show AwsEc2TransitGatewayMulticastDomain;
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
 /// Sensitive field paths for `aws_ec2_transit_gateway_multicast_domain_association`.
@@ -14,8 +18,10 @@ final class AwsEc2TransitGatewayMulticastDomainAssociation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsSubnet> subnetId,
-    required TfArg<String> transitGatewayAttachmentId,
-    required TfArg<String> transitGatewayMulticastDomainId,
+    required RefTo<AwsEc2TransitGatewayVpcAttachment>
+    transitGatewayAttachmentId,
+    required RefTo<AwsEc2TransitGatewayMulticastDomain>
+    transitGatewayMulticastDomainId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,9 +31,11 @@ final class AwsEc2TransitGatewayMulticastDomainAssociation extends Resource {
          argMap: {
            'region': ?region,
            'subnet_id': subnetId.encodeAs('id'),
-           'transit_gateway_attachment_id': transitGatewayAttachmentId,
+           'transit_gateway_attachment_id': transitGatewayAttachmentId.encodeAs(
+             'id',
+           ),
            'transit_gateway_multicast_domain_id':
-               transitGatewayMulticastDomainId,
+               transitGatewayMulticastDomainId.encodeAs('id'),
          },
        );
 

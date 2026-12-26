@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../odb/aws_odb_cloud_exadata_infrastructure.dart'
+    show AwsOdbCloudExadataInfrastructure;
+
 /// Sensitive field paths for `aws_odb_db_server`.
 const Set<String> _awsOdbDbServerSensitive = <String>{};
 
@@ -9,7 +12,8 @@ const Set<String> _awsOdbDbServerSensitive = <String>{};
 final class DataAwsOdbDbServer extends Data {
   DataAwsOdbDbServer(
     super.localName, {
-    required TfArg<String> cloudExadataInfrastructureId,
+    required RefTo<AwsOdbCloudExadataInfrastructure>
+    cloudExadataInfrastructureId,
     required TfArg<String> id,
     TfArg<String>? region,
     super.dependsOn,
@@ -18,7 +22,8 @@ final class DataAwsOdbDbServer extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cloud_exadata_infrastructure_id': cloudExadataInfrastructureId,
+           'cloud_exadata_infrastructure_id': cloudExadataInfrastructureId
+               .encodeAs('id'),
            'id': id,
            'region': ?region,
          },

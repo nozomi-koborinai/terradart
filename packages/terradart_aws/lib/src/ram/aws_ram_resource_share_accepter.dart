@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ram/aws_ram_principal_association.dart'
+    show AwsRamPrincipalAssociation;
+
 /// Sensitive field paths for `aws_ram_resource_share_accepter`.
 const Set<String> _awsRamResourceShareAccepterSensitive = <String>{};
 
@@ -10,14 +13,17 @@ final class AwsRamResourceShareAccepter extends Resource {
   AwsRamResourceShareAccepter(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> shareArn,
+    required RefTo<AwsRamPrincipalAssociation> shareArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'share_arn': shareArn},
+         argMap: {
+           'region': ?region,
+           'share_arn': shareArn.encodeAs('resource_share_arn'),
+         },
        );
 
   static const String tfType = 'aws_ram_resource_share_accepter';

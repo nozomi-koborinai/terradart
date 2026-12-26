@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../msk/aws_msk_cluster.dart' show AwsMskCluster;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_msk_single_scram_secret_association`.
 const Set<String> _awsMskSingleScramSecretAssociationSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _awsMskSingleScramSecretAssociationSensitive = <String>{};
 final class AwsMskSingleScramSecretAssociation extends Resource {
   AwsMskSingleScramSecretAssociation(
     super.localName, {
-    required TfArg<String> clusterArn,
+    required RefTo<AwsMskCluster> clusterArn,
     TfArg<String>? region,
-    required TfArg<String> secretArn,
+    required RefTo<AwsSecretsmanagerSecret> secretArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AwsMskSingleScramSecretAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_arn': clusterArn,
+           'cluster_arn': clusterArn.encodeAs('arn'),
            'region': ?region,
-           'secret_arn': secretArn,
+           'secret_arn': secretArn.encodeAs('arn'),
          },
        );
 

@@ -3,9 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_ecs_capacity_provider`.
@@ -22,7 +24,7 @@ final class EcsCapacityProviderAutoScalingGroupProvider {
     this.managedScaling,
   });
 
-  final TfArg<String> autoScalingGroupArn;
+  final RefTo<AwsAutoscalingGroup> autoScalingGroupArn;
 
   final EcsCapacityProviderManagedDraining? managedDraining;
 
@@ -33,7 +35,7 @@ final class EcsCapacityProviderAutoScalingGroupProvider {
 
   @internal
   Map<String, Object?> encode() => {
-    'auto_scaling_group_arn': autoScalingGroupArn.toTfJson(),
+    'auto_scaling_group_arn': autoScalingGroupArn.encodeAs('arn').toTfJson(),
     'managed_draining': ?managedDraining?.toTfJson(),
     'managed_termination_protection': ?managedTerminationProtection?.toTfJson(),
     'managed_scaling': ?managedScaling?.encode(),
@@ -254,7 +256,7 @@ final class EcsCapacityProviderInstanceLaunchTemplate {
 
   final EcsCapacityProviderCapacityOptionType? capacityOptionType;
 
-  final TfArg<String> ec2InstanceProfileArn;
+  final RefTo<AwsIamInstanceProfile> ec2InstanceProfileArn;
 
   final EcsCapacityProviderMonitoring? monitoring;
 
@@ -271,7 +273,9 @@ final class EcsCapacityProviderInstanceLaunchTemplate {
   @internal
   Map<String, Object?> encode() => {
     'capacity_option_type': ?capacityOptionType?.toTfJson(),
-    'ec2_instance_profile_arn': ec2InstanceProfileArn.toTfJson(),
+    'ec2_instance_profile_arn': ec2InstanceProfileArn
+        .encodeAs('arn')
+        .toTfJson(),
     'monitoring': ?monitoring?.toTfJson(),
     'capacity_reservations': ?capacityReservations?.encode(),
     'instance_requirements': ?instanceRequirements?.encode(),

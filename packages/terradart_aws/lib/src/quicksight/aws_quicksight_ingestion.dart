@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_data_set.dart' show AwsQuicksightDataSet;
+
 /// Sensitive field paths for `aws_quicksight_ingestion`.
 const Set<String> _awsQuicksightIngestionSensitive = <String>{};
 
@@ -31,7 +33,7 @@ final class AwsQuicksightIngestion extends Resource {
   AwsQuicksightIngestion(
     super.localName, {
     TfArg<String>? awsAccountId,
-    required TfArg<String> dataSetId,
+    required RefTo<AwsQuicksightDataSet> dataSetId,
     required TfArg<String> ingestionId,
     required QuicksightIngestionType ingestionType,
     TfArg<String>? region,
@@ -43,7 +45,7 @@ final class AwsQuicksightIngestion extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_account_id': ?awsAccountId,
-           'data_set_id': dataSetId,
+           'data_set_id': dataSetId.encodeAs('data_set_id'),
            'ingestion_id': ingestionId,
            'ingestion_type': ingestionType,
            'region': ?region,

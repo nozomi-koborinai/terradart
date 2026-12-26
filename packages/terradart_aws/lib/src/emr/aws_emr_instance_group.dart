@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../emr/aws_emr_cluster.dart' show AwsEmrCluster;
+
 /// Sensitive field paths for `aws_emr_instance_group`.
 const Set<String> _awsEmrInstanceGroupSensitive = <String>{};
 
@@ -40,7 +42,7 @@ final class AwsEmrInstanceGroup extends Resource {
     super.localName, {
     TfArg<String>? autoscalingPolicy,
     TfArg<String>? bidPrice,
-    required TfArg<String> clusterId,
+    required RefTo<AwsEmrCluster> clusterId,
     TfArg<String>? configurationsJson,
     TfArg<bool>? ebsOptimized,
     TfArg<num>? instanceCount,
@@ -57,7 +59,7 @@ final class AwsEmrInstanceGroup extends Resource {
          argMap: {
            'autoscaling_policy': ?autoscalingPolicy,
            'bid_price': ?bidPrice,
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'configurations_json': ?configurationsJson,
            'ebs_optimized': ?ebsOptimized,
            'instance_count': ?instanceCount,

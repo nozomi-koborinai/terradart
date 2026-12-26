@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_appflow_connector_profile`.
@@ -1132,9 +1133,9 @@ final class AppflowConnectorProfilePropertiesRedshift {
 
   final TfArg<String>? bucketPrefix;
 
-  final TfArg<String>? clusterIdentifier;
+  final RefTo<AwsRedshiftCluster>? clusterIdentifier;
 
-  final TfArg<String>? dataApiRoleArn;
+  final RefTo<AwsIamRole>? dataApiRoleArn;
 
   final TfArg<String>? databaseName;
 
@@ -1146,8 +1147,10 @@ final class AppflowConnectorProfilePropertiesRedshift {
   Map<String, Object?> encode() => {
     'bucket_name': bucketName.encodeAs('id').toTfJson(),
     'bucket_prefix': ?bucketPrefix?.toTfJson(),
-    'cluster_identifier': ?clusterIdentifier?.toTfJson(),
-    'data_api_role_arn': ?dataApiRoleArn?.toTfJson(),
+    'cluster_identifier': ?clusterIdentifier
+        ?.encodeAs('cluster_identifier')
+        .toTfJson(),
+    'data_api_role_arn': ?dataApiRoleArn?.encodeAs('arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
     'database_url': ?databaseUrl?.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),

@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_customer_gateway.dart' show AwsCustomerGateway;
+import '../networkmanager/aws_networkmanager_device.dart'
+    show AwsNetworkmanagerDevice;
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+
 /// Sensitive field paths for `aws_networkmanager_customer_gateway_association`.
 const Set<String> _awsNetworkmanagerCustomerGatewayAssociationSensitive =
     <String>{};
@@ -10,9 +16,9 @@ const Set<String> _awsNetworkmanagerCustomerGatewayAssociationSensitive =
 final class AwsNetworkmanagerCustomerGatewayAssociation extends Resource {
   AwsNetworkmanagerCustomerGatewayAssociation(
     super.localName, {
-    required TfArg<String> customerGatewayArn,
-    required TfArg<String> deviceId,
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsCustomerGateway> customerGatewayArn,
+    required RefTo<AwsNetworkmanagerDevice> deviceId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<String>? linkId,
     super.lifecycle,
     super.dependsOn,
@@ -21,9 +27,9 @@ final class AwsNetworkmanagerCustomerGatewayAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer_gateway_arn': customerGatewayArn,
-           'device_id': deviceId,
-           'global_network_id': globalNetworkId,
+           'customer_gateway_arn': customerGatewayArn.encodeAs('arn'),
+           'device_id': deviceId.encodeAs('id'),
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'link_id': ?linkId,
          },
        );

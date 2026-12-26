@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3files/aws_s3files_file_system.dart' show AwsS3filesFileSystem;
+
 /// Sensitive field paths for `aws_s3files_access_point`.
 const Set<String> _awsS3filesAccessPointSensitive = <String>{};
 
@@ -78,7 +80,7 @@ final class S3filesAccessPointCreationPermissions {
 final class AwsS3filesAccessPoint extends Resource {
   AwsS3filesAccessPoint(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsS3filesFileSystem> fileSystemId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<S3filesAccessPointPosixUser>? posixUser,
@@ -90,7 +92,7 @@ final class AwsS3filesAccessPoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
            if (posixUser != null)

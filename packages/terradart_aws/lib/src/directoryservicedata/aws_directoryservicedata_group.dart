@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directoryservicedata_group`.
 const Set<String> _awsDirectoryservicedataGroupSensitive = <String>{};
 
@@ -61,7 +64,7 @@ extension type const DirectoryservicedataGroupType._(TfArg<String> _)
 final class AwsDirectoryservicedataGroup extends Resource {
   AwsDirectoryservicedataGroup(
     super.localName, {
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     DirectoryservicedataGroupScope? groupScope,
     DirectoryservicedataGroupType? groupType,
     TfArg<String>? region,
@@ -73,7 +76,7 @@ final class AwsDirectoryservicedataGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'group_scope': ?groupScope,
            'group_type': ?groupType,
            'region': ?region,

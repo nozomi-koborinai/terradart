@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -152,10 +156,12 @@ final class ConnectInstanceStorageConfigKinesisFirehoseConfig {
     required this.firehoseArn,
   });
 
-  final TfArg<String> firehoseArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> firehoseArn;
 
   @internal
-  Map<String, Object?> encode() => {'firehose_arn': firehoseArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'firehose_arn': firehoseArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `storage_config.kinesis_stream_config` block of
@@ -166,10 +172,12 @@ final class ConnectInstanceStorageConfigKinesisStreamConfig {
     required this.streamArn,
   });
 
-  final TfArg<String> streamArn;
+  final RefTo<AwsKinesisStream> streamArn;
 
   @internal
-  Map<String, Object?> encode() => {'stream_arn': streamArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'stream_arn': streamArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `storage_config.kinesis_video_stream_config` block of
@@ -264,7 +272,7 @@ final class ConnectInstanceStorageConfigS3Config {
 final class AwsConnectInstanceStorageConfig extends Resource {
   AwsConnectInstanceStorageConfig(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? region,
     required ConnectInstanceStorageConfigResourceType resourceType,
     required ConnectInstanceStorageConfig storageConfig,
@@ -275,7 +283,7 @@ final class AwsConnectInstanceStorageConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
            'resource_type': resourceType,
            'storage_config': TfArg.literal(storageConfig.encode()),

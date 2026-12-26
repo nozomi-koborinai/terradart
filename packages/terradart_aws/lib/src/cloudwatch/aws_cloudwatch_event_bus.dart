@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
 
 /// Sensitive field paths for `aws_cloudwatch_event_bus`.
 const Set<String> _awsCloudwatchEventBusSensitive = <String>{};
@@ -14,10 +15,10 @@ const Set<String> _awsCloudwatchEventBusSensitive = <String>{};
 final class CloudwatchEventBusDeadLetterConfig {
   const CloudwatchEventBusDeadLetterConfig({this.arn});
 
-  final TfArg<String>? arn;
+  final RefTo<AwsSqsQueue>? arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': ?arn?.toTfJson()};
+  Map<String, Object?> encode() => {'arn': ?arn?.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `log_config` block of

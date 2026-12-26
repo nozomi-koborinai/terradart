@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../workspaces/aws_workspaces_directory.dart'
+    show AwsWorkspacesDirectory;
+
 /// Sensitive field paths for `aws_workspaces_workspace`.
 const Set<String> _awsWorkspacesWorkspaceSensitive = <String>{};
 
@@ -188,13 +192,13 @@ final class AwsWorkspacesWorkspace extends Resource {
   AwsWorkspacesWorkspace(
     super.localName, {
     required TfArg<String> bundleId,
-    required TfArg<String> directoryId,
+    required RefTo<AwsWorkspacesDirectory> directoryId,
     TfArg<String>? region,
     TfArg<bool>? rootVolumeEncryptionEnabled,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> userName,
     TfArg<bool>? userVolumeEncryptionEnabled,
-    TfArg<String>? volumeEncryptionKey,
+    RefTo<AwsKmsKey>? volumeEncryptionKey,
     WorkspacesWorkspaceProperties? workspaceProperties,
     super.lifecycle,
     super.dependsOn,
@@ -204,13 +208,13 @@ final class AwsWorkspacesWorkspace extends Resource {
          terraformType: tfType,
          argMap: {
            'bundle_id': bundleId,
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'region': ?region,
            'root_volume_encryption_enabled': ?rootVolumeEncryptionEnabled,
            'tags': ?tags,
            'user_name': userName,
            'user_volume_encryption_enabled': ?userVolumeEncryptionEnabled,
-           'volume_encryption_key': ?volumeEncryptionKey,
+           'volume_encryption_key': ?volumeEncryptionKey?.encodeAs('arn'),
            if (workspaceProperties != null)
              'workspace_properties': TfArg.literal(
                workspaceProperties.encode(),

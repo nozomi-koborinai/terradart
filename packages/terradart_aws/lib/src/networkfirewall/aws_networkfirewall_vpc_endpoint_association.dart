@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../networkfirewall/aws_networkfirewall_firewall.dart'
+    show AwsNetworkfirewallFirewall;
 
 /// Sensitive field paths for `aws_networkfirewall_vpc_endpoint_association`.
 const Set<String> _awsNetworkfirewallVpcEndpointAssociationSensitive =
@@ -62,7 +64,7 @@ final class AwsNetworkfirewallVpcEndpointAssociation extends Resource {
   AwsNetworkfirewallVpcEndpointAssociation(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> firewallArn,
+    required RefTo<AwsNetworkfirewallFirewall> firewallArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcId,
@@ -75,7 +77,7 @@ final class AwsNetworkfirewallVpcEndpointAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'firewall_arn': firewallArn,
+           'firewall_arn': firewallArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'vpc_id': vpcId.encodeAs('id'),

@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../ses/aws_ses_domain_identity.dart' show AwsSesDomainIdentity;
 
 /// Sensitive field paths for `aws_pinpoint_email_channel`.
 const Set<String> _awsPinpointEmailChannelSensitive = <String>{};
@@ -15,8 +16,8 @@ final class AwsPinpointEmailChannel extends Resource {
     TfArg<String>? configurationSet,
     TfArg<bool>? enabled,
     required TfArg<String> fromAddress,
-    required TfArg<String> identity,
-    TfArg<String>? orchestrationSendingRoleArn,
+    required RefTo<AwsSesDomainIdentity> identity,
+    RefTo<AwsIamRole>? orchestrationSendingRoleArn,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
     super.lifecycle,
@@ -30,8 +31,9 @@ final class AwsPinpointEmailChannel extends Resource {
            'configuration_set': ?configurationSet,
            'enabled': ?enabled,
            'from_address': fromAddress,
-           'identity': identity,
-           'orchestration_sending_role_arn': ?orchestrationSendingRoleArn,
+           'identity': identity.encodeAs('arn'),
+           'orchestration_sending_role_arn': ?orchestrationSendingRoleArn
+               ?.encodeAs('arn'),
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),
          },

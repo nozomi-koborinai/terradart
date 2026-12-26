@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53recoveryreadiness/aws_route53recoveryreadiness_resource_set.dart'
+    show AwsRoute53recoveryreadinessResourceSet;
+
 /// Sensitive field paths for `aws_route53recoveryreadiness_readiness_check`.
 const Set<String> _awsRoute53recoveryreadinessReadinessCheckSensitive =
     <String>{};
@@ -11,7 +14,7 @@ final class AwsRoute53recoveryreadinessReadinessCheck extends Resource {
   AwsRoute53recoveryreadinessReadinessCheck(
     super.localName, {
     required TfArg<String> readinessCheckName,
-    required TfArg<String> resourceSetName,
+    required RefTo<AwsRoute53recoveryreadinessResourceSet> resourceSetName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +24,7 @@ final class AwsRoute53recoveryreadinessReadinessCheck extends Resource {
          terraformType: tfType,
          argMap: {
            'readiness_check_name': readinessCheckName,
-           'resource_set_name': resourceSetName,
+           'resource_set_name': resourceSetName.encodeAs('resource_set_name'),
            'tags': ?tags,
          },
        );

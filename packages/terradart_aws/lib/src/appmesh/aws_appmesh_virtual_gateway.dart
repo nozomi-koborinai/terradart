@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+
 /// Sensitive field paths for `aws_appmesh_virtual_gateway`.
 const Set<String> _awsAppmeshVirtualGatewaySensitive = <String>{};
 
@@ -566,11 +568,11 @@ final class AppmeshVirtualGatewayCertificate {
 final class AppmeshVirtualGatewayAcm {
   const AppmeshVirtualGatewayAcm({required this.certificateArn});
 
-  final TfArg<String> certificateArn;
+  final RefTo<AwsAcmCertificate> certificateArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': certificateArn.toTfJson(),
+    'certificate_arn': certificateArn.encodeAs('arn').toTfJson(),
   };
 }
 

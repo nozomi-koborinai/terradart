@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+
 /// Sensitive field paths for `aws_lakeformation_opt_in`.
 const Set<String> _awsLakeformationOptInSensitive = <String>{};
 
@@ -322,12 +325,12 @@ final class LakeformationOptInDatabase {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogDatabase> name;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 
@@ -413,17 +416,17 @@ final class LakeformationOptInTable {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String>? name;
+  final RefTo<AwsGlueCatalogTable>? name;
 
   final TfArg<bool>? wildcard;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'name': ?name?.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'name': ?name?.encodeAs('name').toTfJson(),
     'wildcard': ?wildcard?.toTfJson(),
   };
 }

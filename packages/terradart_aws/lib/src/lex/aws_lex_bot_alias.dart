@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../lex/aws_lex_bot.dart' show AwsLexBot;
 
 /// Sensitive field paths for `aws_lex_bot_alias`.
 const Set<String> _awsLexBotAliasSensitive = <String>{};
@@ -62,7 +63,7 @@ final class LexBotAliasLogSettings {
 final class AwsLexBotAlias extends Resource {
   AwsLexBotAlias(
     super.localName, {
-    required TfArg<String> botName,
+    required RefTo<AwsLexBot> botName,
     required TfArg<String> botVersion,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -75,7 +76,7 @@ final class AwsLexBotAlias extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bot_name': botName,
+           'bot_name': botName.encodeAs('name'),
            'bot_version': botVersion,
            'description': ?description,
            'name': name,

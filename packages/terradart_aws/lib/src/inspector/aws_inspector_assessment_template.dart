@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../inspector/aws_inspector_assessment_target.dart'
+    show AwsInspectorAssessmentTarget;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_inspector_assessment_template`.
@@ -71,7 +73,7 @@ final class AwsInspectorAssessmentTemplate extends Resource {
     TfArg<String>? region,
     required TfArg<List<String>> rulesPackageArns,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> targetArn,
+    required RefTo<AwsInspectorAssessmentTarget> targetArn,
     List<InspectorAssessmentTemplateEventSubscription>? eventSubscription,
     super.lifecycle,
     super.dependsOn,
@@ -85,7 +87,7 @@ final class AwsInspectorAssessmentTemplate extends Resource {
            'region': ?region,
            'rules_package_arns': rulesPackageArns,
            'tags': ?tags,
-           'target_arn': targetArn,
+           'target_arn': targetArn.encodeAs('arn'),
            if (eventSubscription != null)
              'event_subscription': TfArg.literal([
                for (final e in eventSubscription) e.encode(),

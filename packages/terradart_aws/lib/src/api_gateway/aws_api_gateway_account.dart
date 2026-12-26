@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_api_gateway_account`.
 const Set<String> _awsApiGatewayAccountSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsApiGatewayAccountSensitive = <String>{};
 final class AwsApiGatewayAccount extends Resource {
   AwsApiGatewayAccount(
     super.localName, {
-    TfArg<String>? cloudwatchRoleArn,
+    RefTo<AwsIamRole>? cloudwatchRoleArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +19,10 @@ final class AwsApiGatewayAccount extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cloudwatch_role_arn': ?cloudwatchRoleArn, 'region': ?region},
+         argMap: {
+           'cloudwatch_role_arn': ?cloudwatchRoleArn?.encodeAs('arn'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_api_gateway_account';

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ivs/aws_ivs_channel.dart' show AwsIvsChannel;
+
 /// Sensitive field paths for `aws_ivs_stream_key`.
 const Set<String> _awsIvsStreamKeySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsIvsStreamKeySensitive = <String>{};
 final class DataAwsIvsStreamKey extends Data {
   DataAwsIvsStreamKey(
     super.localName, {
-    required TfArg<String> channelArn,
+    required RefTo<AwsIvsChannel> channelArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -17,7 +19,11 @@ final class DataAwsIvsStreamKey extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'channel_arn': channelArn, 'region': ?region, 'tags': ?tags},
+         argMap: {
+           'channel_arn': channelArn.encodeAs('arn'),
+           'region': ?region,
+           'tags': ?tags,
+         },
        );
 
   static const String tfType = 'aws_ivs_stream_key';

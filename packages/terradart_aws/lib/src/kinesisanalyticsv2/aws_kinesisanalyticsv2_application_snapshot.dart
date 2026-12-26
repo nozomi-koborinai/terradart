@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kinesisanalyticsv2/aws_kinesisanalyticsv2_application.dart'
+    show AwsKinesisanalyticsv2Application;
+
 /// Sensitive field paths for `aws_kinesisanalyticsv2_application_snapshot`.
 const Set<String> _awsKinesisanalyticsv2ApplicationSnapshotSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsKinesisanalyticsv2ApplicationSnapshotSensitive =
 final class AwsKinesisanalyticsv2ApplicationSnapshot extends Resource {
   AwsKinesisanalyticsv2ApplicationSnapshot(
     super.localName, {
-    required TfArg<String> applicationName,
+    required RefTo<AwsKinesisanalyticsv2Application> applicationName,
     TfArg<String>? region,
     required TfArg<String> snapshotName,
     super.lifecycle,
@@ -20,7 +23,7 @@ final class AwsKinesisanalyticsv2ApplicationSnapshot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_name': applicationName,
+           'application_name': applicationName.encodeAs('name'),
            'region': ?region,
            'snapshot_name': snapshotName,
          },

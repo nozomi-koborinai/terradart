@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_opensearch_package`.
 const Set<String> _awsOpensearchPackageSensitive = <String>{};
@@ -46,12 +47,12 @@ final class OpensearchPackageSource {
 
   final RefTo<AwsS3Bucket> s3BucketName;
 
-  final TfArg<String> s3Key;
+  final RefTo<AwsS3Object> s3Key;
 
   @internal
   Map<String, Object?> encode() => {
     's3_bucket_name': s3BucketName.encodeAs('id').toTfJson(),
-    's3_key': s3Key.toTfJson(),
+    's3_key': s3Key.encodeAs('key').toTfJson(),
   };
 }
 

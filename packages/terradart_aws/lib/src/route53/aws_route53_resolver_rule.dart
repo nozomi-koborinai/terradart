@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_resolver_endpoint.dart'
+    show AwsRoute53ResolverEndpoint;
+
 /// Sensitive field paths for `aws_route53_resolver_rule`.
 const Set<String> _awsRoute53ResolverRuleSensitive = <String>{};
 
@@ -80,7 +83,7 @@ final class AwsRoute53ResolverRule extends Resource {
     required TfArg<String> domainName,
     TfArg<String>? name,
     TfArg<String>? region,
-    TfArg<String>? resolverEndpointId,
+    RefTo<AwsRoute53ResolverEndpoint>? resolverEndpointId,
     required Route53ResolverRuleType ruleType,
     TfArg<Map<String, String>>? tags,
     List<Route53ResolverRuleTargetIp>? targetIp,
@@ -94,7 +97,7 @@ final class AwsRoute53ResolverRule extends Resource {
            'domain_name': domainName,
            'name': ?name,
            'region': ?region,
-           'resolver_endpoint_id': ?resolverEndpointId,
+           'resolver_endpoint_id': ?resolverEndpointId?.encodeAs('id'),
            'rule_type': ruleType,
            'tags': ?tags,
            if (targetIp != null)

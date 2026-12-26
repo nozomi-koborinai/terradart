@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_sagemaker_code_repository`.
 const Set<String> _awsSagemakerCodeRepositorySensitive = <String>{};
 
@@ -20,13 +23,13 @@ final class SagemakerCodeRepositoryGitConfig {
 
   final TfArg<String> repositoryUrl;
 
-  final TfArg<String>? secretArn;
+  final RefTo<AwsSecretsmanagerSecret>? secretArn;
 
   @internal
   Map<String, Object?> encode() => {
     'branch': ?branch?.toTfJson(),
     'repository_url': repositoryUrl.toTfJson(),
-    'secret_arn': ?secretArn?.toTfJson(),
+    'secret_arn': ?secretArn?.encodeAs('arn').toTfJson(),
   };
 }
 

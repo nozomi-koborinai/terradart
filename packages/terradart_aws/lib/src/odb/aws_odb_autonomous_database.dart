@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
 
 /// Sensitive field paths for `aws_odb_autonomous_database`.
 const Set<String> _awsOdbAutonomousDatabaseSensitive = <String>{
@@ -759,7 +760,7 @@ final class AwsOdbAutonomousDatabase extends Resource {
     TfArg<String>? licenseModel,
     TfArg<num>? localAdgAutoFailoverMaxDataLossLimit,
     TfArg<String>? ncharacterSet,
-    TfArg<String>? odbNetworkId,
+    RefTo<AwsOdbNetwork>? odbNetworkId,
     TfArg<String>? openMode,
     TfArg<String>? permissionLevel,
     TfArg<String>? privateEndpointIp,
@@ -819,7 +820,7 @@ final class AwsOdbAutonomousDatabase extends Resource {
            'local_adg_auto_failover_max_data_loss_limit':
                ?localAdgAutoFailoverMaxDataLossLimit,
            'ncharacter_set': ?ncharacterSet,
-           'odb_network_id': ?odbNetworkId,
+           'odb_network_id': ?odbNetworkId?.encodeAs('id'),
            'open_mode': ?openMode,
            'permission_level': ?permissionLevel,
            'private_endpoint_ip': ?privateEndpointIp,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datasync/aws_datasync_agent.dart' show AwsDatasyncAgent;
+
 /// Sensitive field paths for `aws_datasync_location_azure_blob`.
 const Set<String> _awsDatasyncLocationAzureBlobSensitive = <String>{};
 
@@ -87,7 +89,7 @@ final class AwsDatasyncLocationAzureBlob extends Resource {
   AwsDatasyncLocationAzureBlob(
     super.localName, {
     DatasyncLocationAzureBlobAccessTier? accessTier,
-    required TfArg<List<String>> agentArns,
+    required TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns,
     required DatasyncLocationAzureBlobAuthenticationType authenticationType,
     DatasyncLocationAzureBlobType? blobType,
     required TfArg<String> containerUrl,
@@ -103,7 +105,7 @@ final class AwsDatasyncLocationAzureBlob extends Resource {
          terraformType: tfType,
          argMap: {
            'access_tier': ?accessTier,
-           'agent_arns': agentArns,
+           'agent_arns': agentArns.encodeAs('arn'),
            'authentication_type': authenticationType,
            'blob_type': ?blobType,
            'container_url': containerUrl,

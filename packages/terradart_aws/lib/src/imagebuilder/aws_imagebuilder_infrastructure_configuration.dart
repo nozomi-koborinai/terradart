@@ -3,8 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -207,9 +209,9 @@ final class AwsImagebuilderInfrastructureConfiguration extends Resource {
   AwsImagebuilderInfrastructureConfiguration(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> instanceProfileName,
+    required RefTo<AwsIamInstanceProfile> instanceProfileName,
     TfArg<List<String>>? instanceTypes,
-    TfArg<String>? keyPair,
+    RefTo<AwsKeyPair>? keyPair,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? resourceTags,
@@ -230,9 +232,9 @@ final class AwsImagebuilderInfrastructureConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'instance_profile_name': instanceProfileName,
+           'instance_profile_name': instanceProfileName.encodeAs('name'),
            'instance_types': ?instanceTypes,
-           'key_pair': ?keyPair,
+           'key_pair': ?keyPair?.encodeAs('key_name'),
            'name': name,
            'region': ?region,
            'resource_tags': ?resourceTags,

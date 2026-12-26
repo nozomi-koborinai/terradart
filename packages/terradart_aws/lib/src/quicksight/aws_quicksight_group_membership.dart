@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_group.dart' show AwsQuicksightGroup;
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
+
 /// Sensitive field paths for `aws_quicksight_group_membership`.
 const Set<String> _awsQuicksightGroupMembershipSensitive = <String>{};
 
@@ -10,9 +14,9 @@ final class AwsQuicksightGroupMembership extends Resource {
   AwsQuicksightGroupMembership(
     super.localName, {
     TfArg<String>? awsAccountId,
-    required TfArg<String> groupName,
+    required RefTo<AwsQuicksightGroup> groupName,
     required TfArg<String> memberName,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,9 +26,9 @@ final class AwsQuicksightGroupMembership extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_account_id': ?awsAccountId,
-           'group_name': groupName,
+           'group_name': groupName.encodeAs('group_name'),
            'member_name': memberName,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'region': ?region,
          },
        );

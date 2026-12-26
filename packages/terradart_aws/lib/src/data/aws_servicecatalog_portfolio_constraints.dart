@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_constraint.dart'
+    show AwsServicecatalogConstraint;
+
 /// Sensitive field paths for `aws_servicecatalog_portfolio_constraints`.
 const Set<String> _awsServicecatalogPortfolioConstraintsSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class DataAwsServicecatalogPortfolioConstraints extends Data {
   DataAwsServicecatalogPortfolioConstraints(
     super.localName, {
     TfArg<String>? acceptLanguage,
-    required TfArg<String> portfolioId,
+    required RefTo<AwsServicecatalogConstraint> portfolioId,
     TfArg<String>? productId,
     TfArg<String>? region,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class DataAwsServicecatalogPortfolioConstraints extends Data {
          terraformType: tfType,
          argMap: {
            'accept_language': ?acceptLanguage,
-           'portfolio_id': portfolioId,
+           'portfolio_id': portfolioId.encodeAs('portfolio_id'),
            'product_id': ?productId,
            'region': ?region,
          },

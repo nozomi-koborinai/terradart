@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appfabric/aws_appfabric_app_bundle.dart' show AwsAppfabricAppBundle;
+
 /// Sensitive field paths for `aws_appfabric_app_authorization`.
 const Set<String> _awsAppfabricAppAuthorizationSensitive = <String>{
   'credential.api_key_credential.api_key',
@@ -110,7 +112,7 @@ final class AwsAppfabricAppAuthorization extends Resource {
   AwsAppfabricAppAuthorization(
     super.localName, {
     required TfArg<String> app,
-    required TfArg<String> appBundleArn,
+    required RefTo<AwsAppfabricAppBundle> appBundleArn,
     required AppfabricAppAuthorizationAuthType authType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -124,7 +126,7 @@ final class AwsAppfabricAppAuthorization extends Resource {
          terraformType: tfType,
          argMap: {
            'app': app,
-           'app_bundle_arn': appBundleArn,
+           'app_bundle_arn': appBundleArn.encodeAs('arn'),
            'auth_type': authType,
            'region': ?region,
            'tags': ?tags,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codecommit/aws_codecommit_repository.dart'
+    show AwsCodecommitRepository;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -116,10 +118,12 @@ final class CodegurureviewerRepositoryAssociationBitbucket {
 final class CodegurureviewerRepositoryAssociationCodecommit {
   const CodegurureviewerRepositoryAssociationCodecommit({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<AwsCodecommitRepository> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {
+    'name': name.encodeAs('repository_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `repository.github_enterprise_server` block of

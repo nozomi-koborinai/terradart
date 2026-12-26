@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+import '../fsx/aws_fsx_lustre_file_system.dart' show AwsFsxLustreFileSystem;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_m2_environment`.
@@ -110,13 +112,13 @@ final class M2EnvironmentEfs {
     required this.mountPoint,
   });
 
-  final TfArg<String> fileSystemId;
+  final RefTo<AwsEfsFileSystem> fileSystemId;
 
   final TfArg<String> mountPoint;
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_id': fileSystemId.toTfJson(),
+    'file_system_id': fileSystemId.encodeAs('id').toTfJson(),
     'mount_point': mountPoint.toTfJson(),
   };
 }
@@ -130,13 +132,13 @@ final class M2EnvironmentFsx {
     required this.mountPoint,
   });
 
-  final TfArg<String> fileSystemId;
+  final RefTo<AwsFsxLustreFileSystem> fileSystemId;
 
   final TfArg<String> mountPoint;
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_id': fileSystemId.toTfJson(),
+    'file_system_id': fileSystemId.encodeAs('id').toTfJson(),
     'mount_point': mountPoint.toTfJson(),
   };
 }

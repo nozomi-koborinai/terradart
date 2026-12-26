@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chime/aws_chime_voice_connector.dart' show AwsChimeVoiceConnector;
+
 /// Sensitive field paths for `aws_chime_voice_connector_origination`.
 const Set<String> _awsChimeVoiceConnectorOriginationSensitive = <String>{};
 
@@ -64,7 +66,7 @@ final class AwsChimeVoiceConnectorOrigination extends Resource {
     super.localName, {
     TfArg<bool>? disabled,
     TfArg<String>? region,
-    required TfArg<String> voiceConnectorId,
+    required RefTo<AwsChimeVoiceConnector> voiceConnectorId,
     required List<ChimeVoiceConnectorOriginationRoute> route,
     super.lifecycle,
     super.dependsOn,
@@ -75,7 +77,7 @@ final class AwsChimeVoiceConnectorOrigination extends Resource {
          argMap: {
            'disabled': ?disabled,
            'region': ?region,
-           'voice_connector_id': voiceConnectorId,
+           'voice_connector_id': voiceConnectorId.encodeAs('id'),
            'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );

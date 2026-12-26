@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_endpoint.dart' show AwsDmsEndpoint;
+import '../dms/aws_dms_replication_subnet_group.dart'
+    show AwsDmsReplicationSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
@@ -64,7 +67,7 @@ final class DmsReplicationConfigComputeConfig {
 
   final TfArg<String>? preferredMaintenanceWindow;
 
-  final TfArg<String> replicationSubnetGroupId;
+  final RefTo<AwsDmsReplicationSubnetGroup> replicationSubnetGroupId;
 
   final TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds;
 
@@ -77,7 +80,9 @@ final class DmsReplicationConfigComputeConfig {
     'min_capacity_units': ?minCapacityUnits?.toTfJson(),
     'multi_az': ?multiAz?.toTfJson(),
     'preferred_maintenance_window': ?preferredMaintenanceWindow?.toTfJson(),
-    'replication_subnet_group_id': replicationSubnetGroupId.toTfJson(),
+    'replication_subnet_group_id': replicationSubnetGroupId
+        .encodeAs('replication_subnet_group_id')
+        .toTfJson(),
     'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id').toTfJson(),
   };
 }
@@ -91,12 +96,12 @@ final class AwsDmsReplicationConfig extends Resource {
     TfArg<String>? replicationSettings,
     required DmsReplicationConfigReplicationType replicationType,
     TfArg<String>? resourceIdentifier,
-    required TfArg<String> sourceEndpointArn,
+    required RefTo<AwsDmsEndpoint> sourceEndpointArn,
     TfArg<bool>? startReplication,
     TfArg<String>? supplementalSettings,
     required TfArg<String> tableMappings,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> targetEndpointArn,
+    required RefTo<AwsDmsEndpoint> targetEndpointArn,
     required DmsReplicationConfigComputeConfig computeConfig,
     super.lifecycle,
     super.dependsOn,
@@ -110,12 +115,12 @@ final class AwsDmsReplicationConfig extends Resource {
            'replication_settings': ?replicationSettings,
            'replication_type': replicationType,
            'resource_identifier': ?resourceIdentifier,
-           'source_endpoint_arn': sourceEndpointArn,
+           'source_endpoint_arn': sourceEndpointArn.encodeAs('endpoint_arn'),
            'start_replication': ?startReplication,
            'supplemental_settings': ?supplementalSettings,
            'table_mappings': tableMappings,
            'tags': ?tags,
-           'target_endpoint_arn': targetEndpointArn,
+           'target_endpoint_arn': targetEndpointArn.encodeAs('endpoint_arn'),
            'compute_config': TfArg.literal(computeConfig.encode()),
          },
        );

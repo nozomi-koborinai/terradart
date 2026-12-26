@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_policy_table.dart'
+    show AwsEc2TransitGatewayPolicyTable;
+import '../networkmanager/aws_networkmanager_transit_gateway_peering.dart'
+    show AwsNetworkmanagerTransitGatewayPeering;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_policy_table_association`.
 const Set<String> _awsEc2TransitGatewayPolicyTableAssociationSensitive =
     <String>{};
@@ -11,8 +16,9 @@ final class AwsEc2TransitGatewayPolicyTableAssociation extends Resource {
   AwsEc2TransitGatewayPolicyTableAssociation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> transitGatewayAttachmentId,
-    required TfArg<String> transitGatewayPolicyTableId,
+    required RefTo<AwsNetworkmanagerTransitGatewayPeering>
+    transitGatewayAttachmentId,
+    required RefTo<AwsEc2TransitGatewayPolicyTable> transitGatewayPolicyTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,8 +27,11 @@ final class AwsEc2TransitGatewayPolicyTableAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'transit_gateway_attachment_id': transitGatewayAttachmentId,
-           'transit_gateway_policy_table_id': transitGatewayPolicyTableId,
+           'transit_gateway_attachment_id': transitGatewayAttachmentId.encodeAs(
+             'transit_gateway_peering_attachment_id',
+           ),
+           'transit_gateway_policy_table_id': transitGatewayPolicyTableId
+               .encodeAs('id'),
          },
        );
 

@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_connect_peer.dart'
+    show AwsEc2TransitGatewayConnectPeer;
+import '../networkmanager/aws_networkmanager_device.dart'
+    show AwsNetworkmanagerDevice;
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+
 /// Sensitive field paths for `aws_networkmanager_transit_gateway_connect_peer_association`.
 const Set<String>
 _awsNetworkmanagerTransitGatewayConnectPeerAssociationSensitive = <String>{};
@@ -11,10 +18,11 @@ final class AwsNetworkmanagerTransitGatewayConnectPeerAssociation
     extends Resource {
   AwsNetworkmanagerTransitGatewayConnectPeerAssociation(
     super.localName, {
-    required TfArg<String> deviceId,
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsNetworkmanagerDevice> deviceId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<String>? linkId,
-    required TfArg<String> transitGatewayConnectPeerArn,
+    required RefTo<AwsEc2TransitGatewayConnectPeer>
+    transitGatewayConnectPeerArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,10 +30,11 @@ final class AwsNetworkmanagerTransitGatewayConnectPeerAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'device_id': deviceId,
-           'global_network_id': globalNetworkId,
+           'device_id': deviceId.encodeAs('id'),
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'link_id': ?linkId,
-           'transit_gateway_connect_peer_arn': transitGatewayConnectPeerArn,
+           'transit_gateway_connect_peer_arn': transitGatewayConnectPeerArn
+               .encodeAs('arn'),
          },
        );
 

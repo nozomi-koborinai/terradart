@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../athena/aws_athena_database.dart' show AwsAthenaDatabase;
+import '../athena/aws_athena_workgroup.dart' show AwsAthenaWorkgroup;
+
 /// Sensitive field paths for `aws_athena_named_query`.
 const Set<String> _awsAthenaNamedQuerySensitive = <String>{};
 
@@ -9,12 +12,12 @@ const Set<String> _awsAthenaNamedQuerySensitive = <String>{};
 final class AwsAthenaNamedQuery extends Resource {
   AwsAthenaNamedQuery(
     super.localName, {
-    required TfArg<String> database,
+    required RefTo<AwsAthenaDatabase> database,
     TfArg<String>? description,
     required TfArg<String> name,
     required TfArg<String> query,
     TfArg<String>? region,
-    TfArg<String>? workgroup,
+    RefTo<AwsAthenaWorkgroup>? workgroup,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,12 +25,12 @@ final class AwsAthenaNamedQuery extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database': database,
+           'database': database.encodeAs('name'),
            'description': ?description,
            'name': name,
            'query': query,
            'region': ?region,
-           'workgroup': ?workgroup,
+           'workgroup': ?workgroup?.encodeAs('id'),
          },
        );
 

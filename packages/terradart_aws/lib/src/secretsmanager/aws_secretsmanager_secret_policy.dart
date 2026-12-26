@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+
 /// Sensitive field paths for `aws_secretsmanager_secret_policy`.
 const Set<String> _awsSecretsmanagerSecretPolicySensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AwsSecretsmanagerSecretPolicy extends Resource {
     TfArg<bool>? blockPublicPolicy,
     required TfArg<String> policy,
     TfArg<String>? region,
-    required TfArg<String> secretArn,
+    required RefTo<AwsSecretsmanagerSecret> secretArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +26,7 @@ final class AwsSecretsmanagerSecretPolicy extends Resource {
            'block_public_policy': ?blockPublicPolicy,
            'policy': policy,
            'region': ?region,
-           'secret_arn': secretArn,
+           'secret_arn': secretArn.encodeAs('arn'),
          },
        );
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_vpc_attachment_accepter`.
 const Set<String> _awsEc2TransitGatewayVpcAttachmentAccepterSensitive =
     <String>{};
@@ -12,7 +15,8 @@ final class AwsEc2TransitGatewayVpcAttachmentAccepter extends Resource {
     super.localName, {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> transitGatewayAttachmentId,
+    required RefTo<AwsEc2TransitGatewayVpcAttachment>
+    transitGatewayAttachmentId,
     TfArg<bool>? transitGatewayDefaultRouteTableAssociation,
     TfArg<bool>? transitGatewayDefaultRouteTablePropagation,
     super.lifecycle,
@@ -24,7 +28,9 @@ final class AwsEc2TransitGatewayVpcAttachmentAccepter extends Resource {
          argMap: {
            'region': ?region,
            'tags': ?tags,
-           'transit_gateway_attachment_id': transitGatewayAttachmentId,
+           'transit_gateway_attachment_id': transitGatewayAttachmentId.encodeAs(
+             'id',
+           ),
            'transit_gateway_default_route_table_association':
                ?transitGatewayDefaultRouteTableAssociation,
            'transit_gateway_default_route_table_propagation':

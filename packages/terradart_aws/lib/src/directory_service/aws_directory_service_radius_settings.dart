@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directory_service_radius_settings`.
 const Set<String> _awsDirectoryServiceRadiusSettingsSensitive = <String>{
   'shared_secret',
@@ -46,7 +49,7 @@ final class AwsDirectoryServiceRadiusSettings extends Resource {
     super.localName, {
     required DirectoryServiceRadiusSettingsAuthenticationProtocol
     authenticationProtocol,
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     required TfArg<String> displayLabel,
     required TfArg<num> radiusPort,
     required TfArg<num> radiusRetries,
@@ -63,7 +66,7 @@ final class AwsDirectoryServiceRadiusSettings extends Resource {
          terraformType: tfType,
          argMap: {
            'authentication_protocol': authenticationProtocol,
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'display_label': displayLabel,
            'radius_port': radiusPort,
            'radius_retries': radiusRetries,

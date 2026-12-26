@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecrpublic/aws_ecrpublic_repository.dart' show AwsEcrpublicRepository;
+
 /// Sensitive field paths for `aws_ecrpublic_repository_policy`.
 const Set<String> _awsEcrpublicRepositoryPolicySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsEcrpublicRepositoryPolicy extends Resource {
     super.localName, {
     required TfArg<String> policy,
     TfArg<String>? region,
-    required TfArg<String> repositoryName,
+    required RefTo<AwsEcrpublicRepository> repositoryName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsEcrpublicRepositoryPolicy extends Resource {
          argMap: {
            'policy': policy,
            'region': ?region,
-           'repository_name': repositoryName,
+           'repository_name': repositoryName.encodeAs('repository_name'),
          },
        );
 

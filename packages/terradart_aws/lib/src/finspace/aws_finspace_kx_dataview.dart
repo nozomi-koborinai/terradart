@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../finspace/aws_finspace_kx_database.dart' show AwsFinspaceKxDatabase;
+import '../finspace/aws_finspace_kx_environment.dart'
+    show AwsFinspaceKxEnvironment;
+import '../finspace/aws_finspace_kx_volume.dart' show AwsFinspaceKxVolume;
+
 /// Sensitive field paths for `aws_finspace_kx_dataview`.
 const Set<String> _awsFinspaceKxDataviewSensitive = <String>{};
 
@@ -34,13 +39,13 @@ final class FinspaceKxDataviewSegmentConfigurations {
 
   final TfArg<bool>? onDemand;
 
-  final TfArg<String> volumeName;
+  final RefTo<AwsFinspaceKxVolume> volumeName;
 
   @internal
   Map<String, Object?> encode() => {
     'db_paths': dbPaths.toTfJson(),
     'on_demand': ?onDemand?.toTfJson(),
-    'volume_name': volumeName.toTfJson(),
+    'volume_name': volumeName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -52,9 +57,9 @@ final class AwsFinspaceKxDataview extends Resource {
     TfArg<String>? availabilityZoneId,
     required FinspaceKxDataviewAzMode azMode,
     TfArg<String>? changesetId,
-    required TfArg<String> databaseName,
+    required RefTo<AwsFinspaceKxDatabase> databaseName,
     TfArg<String>? description,
-    required TfArg<String> environmentId,
+    required RefTo<AwsFinspaceKxEnvironment> environmentId,
     required TfArg<String> name,
     TfArg<bool>? readWrite,
     TfArg<String>? region,
@@ -71,9 +76,9 @@ final class AwsFinspaceKxDataview extends Resource {
            'availability_zone_id': ?availabilityZoneId,
            'az_mode': azMode,
            'changeset_id': ?changesetId,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'description': ?description,
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('id'),
            'name': name,
            'read_write': ?readWrite,
            'region': ?region,

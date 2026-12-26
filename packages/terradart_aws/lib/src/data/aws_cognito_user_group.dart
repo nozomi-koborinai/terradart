@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cognito/aws_cognito_user_group.dart';
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
 
 /// Sensitive field paths for `aws_cognito_user_group`.
 const Set<String> _awsCognitoUserGroupSensitive = <String>{};
@@ -13,13 +14,17 @@ final class DataAwsCognitoUserGroup extends Data {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'region': ?region, 'user_pool_id': userPoolId},
+         argMap: {
+           'name': name,
+           'region': ?region,
+           'user_pool_id': userPoolId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'aws_cognito_user_group';

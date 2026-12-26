@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+import '../redshift/aws_redshift_subnet_group.dart' show AwsRedshiftSubnetGroup;
 
 /// Sensitive field paths for `aws_redshift_endpoint_access`.
 const Set<String> _awsRedshiftEndpointAccessSensitive = <String>{};
@@ -11,11 +13,11 @@ const Set<String> _awsRedshiftEndpointAccessSensitive = <String>{};
 final class AwsRedshiftEndpointAccess extends Resource {
   AwsRedshiftEndpointAccess(
     super.localName, {
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     required TfArg<String> endpointName,
     TfArg<String>? region,
     TfArg<String>? resourceOwner,
-    required TfArg<String> subnetGroupName,
+    required RefTo<AwsRedshiftSubnetGroup> subnetGroupName,
     TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
     super.lifecycle,
     super.dependsOn,
@@ -24,11 +26,13 @@ final class AwsRedshiftEndpointAccess extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs(
+             'cluster_identifier',
+           ),
            'endpoint_name': endpointName,
            'region': ?region,
            'resource_owner': ?resourceOwner,
-           'subnet_group_name': subnetGroupName,
+           'subnet_group_name': subnetGroupName.encodeAs('id'),
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },
        );

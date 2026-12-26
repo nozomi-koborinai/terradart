@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+
 /// Sensitive field paths for `aws_cloudwatch_alarm_mute_rule`.
 const Set<String> _awsCloudwatchAlarmMuteRuleSensitive = <String>{};
 
@@ -12,10 +15,12 @@ const Set<String> _awsCloudwatchAlarmMuteRuleSensitive = <String>{};
 final class CloudwatchAlarmMuteRuleMuteTargets {
   const CloudwatchAlarmMuteRuleMuteTargets({required this.alarmNames});
 
-  final TfArg<List<String>> alarmNames;
+  final TfArg<List<RefTo<AwsCloudwatchMetricAlarm>>> alarmNames;
 
   @internal
-  Map<String, Object?> encode() => {'alarm_names': alarmNames.toTfJson()};
+  Map<String, Object?> encode() => {
+    'alarm_names': alarmNames.encodeAs('alarm_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `rule` block of

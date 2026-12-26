@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../securityhub/aws_securityhub_configuration_policy.dart'
+    show AwsSecurityhubConfigurationPolicy;
+
 /// Sensitive field paths for `aws_securityhub_configuration_policy_association`.
 const Set<String> _awsSecurityhubConfigurationPolicyAssociationSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsSecurityhubConfigurationPolicyAssociationSensitive =
 final class AwsSecurityhubConfigurationPolicyAssociation extends Resource {
   AwsSecurityhubConfigurationPolicyAssociation(
     super.localName, {
-    required TfArg<String> policyId,
+    required RefTo<AwsSecurityhubConfigurationPolicy> policyId,
     TfArg<String>? region,
     required TfArg<String> targetId,
     super.lifecycle,
@@ -20,7 +23,7 @@ final class AwsSecurityhubConfigurationPolicyAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'policy_id': policyId,
+           'policy_id': policyId.encodeAs('id'),
            'region': ?region,
            'target_id': targetId,
          },

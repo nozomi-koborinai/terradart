@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
+import '../sagemaker/aws_sagemaker_space.dart' show AwsSagemakerSpace;
+import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
+    show AwsSagemakerStudioLifecycleConfig;
+import '../sagemaker/aws_sagemaker_user_profile.dart'
+    show AwsSagemakerUserProfile;
+
 /// Sensitive field paths for `aws_sagemaker_app`.
 const Set<String> _awsSagemakerAppSensitive = <String>{};
 
@@ -55,12 +62,13 @@ sealed class SagemakerAppOwner {
   const SagemakerAppOwner();
 
   /// Sets `space_name`.
-  const factory SagemakerAppOwner.spaceName(TfArg<String> spaceName) =
-      SagemakerAppOwnerSpaceName;
+  const factory SagemakerAppOwner.spaceName(
+    RefTo<AwsSagemakerSpace> spaceName,
+  ) = SagemakerAppOwnerSpaceName;
 
   /// Sets `user_profile_name`.
   const factory SagemakerAppOwner.userProfileName(
-    TfArg<String> userProfileName,
+    RefTo<AwsSagemakerUserProfile> userProfileName,
   ) = SagemakerAppOwnerUserProfileName;
 
   /// The Terraform argument this choice sets.
@@ -80,7 +88,7 @@ sealed class SagemakerAppOwner {
 final class SagemakerAppOwnerSpaceName extends SagemakerAppOwner {
   const SagemakerAppOwnerSpaceName(this.spaceName);
 
-  final TfArg<String> spaceName;
+  final RefTo<AwsSagemakerSpace> spaceName;
 
   @internal
   @override
@@ -88,18 +96,22 @@ final class SagemakerAppOwnerSpaceName extends SagemakerAppOwner {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'space_name': spaceName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'space_name': spaceName.encodeAs('space_name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'space_name': spaceName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'space_name': spaceName.encodeAs('space_name'),
+  };
 }
 
 /// The [SagemakerAppOwner.userProfileName] choice: sets `user_profile_name`.
 final class SagemakerAppOwnerUserProfileName extends SagemakerAppOwner {
   const SagemakerAppOwnerUserProfileName(this.userProfileName);
 
-  final TfArg<String> userProfileName;
+  final RefTo<AwsSagemakerUserProfile> userProfileName;
 
   @internal
   @override
@@ -108,13 +120,15 @@ final class SagemakerAppOwnerUserProfileName extends SagemakerAppOwner {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'user_profile_name': userProfileName.toTfJson(),
+    'user_profile_name': userProfileName
+        .encodeAs('user_profile_name')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'user_profile_name': userProfileName,
+    'user_profile_name': userProfileName.encodeAs('user_profile_name'),
   };
 }
 
@@ -132,7 +146,7 @@ final class SagemakerAppResourceSpec {
 
   final SagemakerAppInstanceType? instanceType;
 
-  final TfArg<String>? lifecycleConfigArn;
+  final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
   final TfArg<String>? sagemakerImageArn;
 
@@ -143,7 +157,7 @@ final class SagemakerAppResourceSpec {
   @internal
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
-    'lifecycle_config_arn': ?lifecycleConfigArn?.toTfJson(),
+    'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
     'sagemaker_image_version_arn': ?sagemakerImageVersionArn?.toTfJson(),
@@ -871,7 +885,7 @@ final class AwsSagemakerApp extends Resource {
     super.localName, {
     required TfArg<String> appName,
     required SagemakerAppType appType,
-    required TfArg<String> domainId,
+    required RefTo<AwsSagemakerDomain> domainId,
     TfArg<String>? region,
     required SagemakerAppOwner owner,
     TfArg<Map<String, String>>? tags,
@@ -885,7 +899,7 @@ final class AwsSagemakerApp extends Resource {
          argMap: {
            'app_name': appName,
            'app_type': appType,
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'region': ?region,
            ...owner.argMap,
            'tags': ?tags,

@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_lambda_capacity_provider`.
@@ -18,11 +19,12 @@ final class LambdaCapacityProviderPermissionsConfig {
     required this.capacityProviderOperatorRoleArn,
   });
 
-  final TfArg<String> capacityProviderOperatorRoleArn;
+  final RefTo<AwsIamRole> capacityProviderOperatorRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
     'capacity_provider_operator_role_arn': capacityProviderOperatorRoleArn
+        .encodeAs('arn')
         .toTfJson(),
   };
 }

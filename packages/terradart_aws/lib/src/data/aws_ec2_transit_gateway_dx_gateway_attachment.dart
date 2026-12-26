@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_dx_gateway_attachment`.
 const Set<String> _awsEc2TransitGatewayDxGatewayAttachmentSensitive =
     <String>{};
@@ -31,7 +33,7 @@ final class DataEc2TransitGatewayDxGatewayAttachmentFilter {
 final class DataAwsEc2TransitGatewayDxGatewayAttachment extends Data {
   DataAwsEc2TransitGatewayDxGatewayAttachment(
     super.localName, {
-    TfArg<String>? dxGatewayId,
+    RefTo<AwsDxGateway>? dxGatewayId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? transitGatewayId,
@@ -42,7 +44,7 @@ final class DataAwsEc2TransitGatewayDxGatewayAttachment extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dx_gateway_id': ?dxGatewayId,
+           'dx_gateway_id': ?dxGatewayId?.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
            'transit_gateway_id': ?transitGatewayId,

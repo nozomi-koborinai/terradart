@@ -4,6 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../elasticache/aws_elasticache_replication_group.dart'
+    show AwsElasticacheReplicationGroup;
+import '../elasticache/aws_elasticache_subnet_group.dart'
+    show AwsElasticacheSubnetGroup;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_elasticache_cluster`.
 const Set<String> _awsElasticacheClusterSensitive = <String>{};
@@ -111,7 +116,7 @@ sealed class ElasticacheClusterSource {
 
   /// Sets `replication_group_id`.
   const factory ElasticacheClusterSource.replicationGroupId(
-    TfArg<String> replicationGroupId,
+    RefTo<AwsElasticacheReplicationGroup> replicationGroupId,
   ) = ElasticacheClusterSourceReplicationGroupId;
 
   /// The Terraform argument this choice sets.
@@ -151,7 +156,7 @@ final class ElasticacheClusterSourceReplicationGroupId
     extends ElasticacheClusterSource {
   const ElasticacheClusterSourceReplicationGroupId(this.replicationGroupId);
 
-  final TfArg<String> replicationGroupId;
+  final RefTo<AwsElasticacheReplicationGroup> replicationGroupId;
 
   @internal
   @override
@@ -160,13 +165,13 @@ final class ElasticacheClusterSourceReplicationGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'replication_group_id': replicationGroupId.toTfJson(),
+    'replication_group_id': replicationGroupId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'replication_group_id': replicationGroupId,
+    'replication_group_id': replicationGroupId.encodeAs('id'),
   };
 }
 
@@ -268,7 +273,7 @@ final class AwsElasticacheCluster extends Resource {
     TfArg<String>? maintenanceWindow,
     ElasticacheClusterNetworkType? networkType,
     TfArg<String>? nodeType,
-    TfArg<String>? notificationTopicArn,
+    RefTo<AwsSnsTopic>? notificationTopicArn,
     TfArg<num>? numCacheNodes,
     ElasticacheClusterOutpostMode? outpostMode,
     TfArg<String>? parameterGroupName,
@@ -281,7 +286,7 @@ final class AwsElasticacheCluster extends Resource {
     TfArg<String>? snapshotName,
     TfArg<num>? snapshotRetentionLimit,
     TfArg<String>? snapshotWindow,
-    TfArg<String>? subnetGroupName,
+    RefTo<AwsElasticacheSubnetGroup>? subnetGroupName,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? transitEncryptionEnabled,
     List<ElasticacheClusterLogDeliveryConfiguration>? logDeliveryConfiguration,
@@ -304,7 +309,7 @@ final class AwsElasticacheCluster extends Resource {
            'maintenance_window': ?maintenanceWindow,
            'network_type': ?networkType,
            'node_type': ?nodeType,
-           'notification_topic_arn': ?notificationTopicArn,
+           'notification_topic_arn': ?notificationTopicArn?.encodeAs('arn'),
            'num_cache_nodes': ?numCacheNodes,
            'outpost_mode': ?outpostMode,
            'parameter_group_name': ?parameterGroupName,
@@ -317,7 +322,7 @@ final class AwsElasticacheCluster extends Resource {
            'snapshot_name': ?snapshotName,
            'snapshot_retention_limit': ?snapshotRetentionLimit,
            'snapshot_window': ?snapshotWindow,
-           'subnet_group_name': ?subnetGroupName,
+           'subnet_group_name': ?subnetGroupName?.encodeAs('name'),
            'tags': ?tags,
            'transit_encryption_enabled': ?transitEncryptionEnabled,
            if (logDeliveryConfiguration != null)

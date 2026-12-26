@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../transfer/aws_transfer_server.dart' show AwsTransferServer;
+import '../transfer/aws_transfer_user.dart' show AwsTransferUser;
+
 /// Sensitive field paths for `aws_transfer_ssh_key`.
 const Set<String> _awsTransferSshKeySensitive = <String>{};
 
@@ -11,8 +14,8 @@ final class AwsTransferSshKey extends Resource {
     super.localName, {
     required TfArg<String> body,
     TfArg<String>? region,
-    required TfArg<String> serverId,
-    required TfArg<String> userName,
+    required RefTo<AwsTransferServer> serverId,
+    required RefTo<AwsTransferUser> userName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +25,8 @@ final class AwsTransferSshKey extends Resource {
          argMap: {
            'body': body,
            'region': ?region,
-           'server_id': serverId,
-           'user_name': userName,
+           'server_id': serverId.encodeAs('id'),
+           'user_name': userName.encodeAs('user_name'),
          },
        );
 

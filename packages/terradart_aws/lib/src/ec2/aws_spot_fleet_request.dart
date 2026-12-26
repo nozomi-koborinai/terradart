@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../elb/aws_alb_target_group.dart' show AwsAlbTargetGroup;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_spot_fleet_request`.
@@ -283,7 +290,7 @@ final class SpotFleetRequestLaunchSpecification {
     this.rootBlockDevice,
   });
 
-  final TfArg<String> ami;
+  final RefTo<AwsAmi> ami;
 
   final TfArg<bool>? associatePublicIpAddress;
 
@@ -293,15 +300,15 @@ final class SpotFleetRequestLaunchSpecification {
 
   final TfArg<String>? iamInstanceProfile;
 
-  final TfArg<String>? iamInstanceProfileArn;
+  final RefTo<AwsIamInstanceProfile>? iamInstanceProfileArn;
 
   final TfArg<String> instanceType;
 
-  final TfArg<String>? keyName;
+  final RefTo<AwsKeyPair>? keyName;
 
   final TfArg<bool>? monitoring;
 
-  final TfArg<String>? placementGroup;
+  final RefTo<AwsPlacementGroup>? placementGroup;
 
   final SpotFleetRequestPlacementTenancy? placementTenancy;
 
@@ -325,16 +332,18 @@ final class SpotFleetRequestLaunchSpecification {
 
   @internal
   Map<String, Object?> encode() => {
-    'ami': ami.toTfJson(),
+    'ami': ami.encodeAs('id').toTfJson(),
     'associate_public_ip_address': ?associatePublicIpAddress?.toTfJson(),
     'availability_zone': ?availabilityZone?.toTfJson(),
     'ebs_optimized': ?ebsOptimized?.toTfJson(),
     'iam_instance_profile': ?iamInstanceProfile?.toTfJson(),
-    'iam_instance_profile_arn': ?iamInstanceProfileArn?.toTfJson(),
+    'iam_instance_profile_arn': ?iamInstanceProfileArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'instance_type': instanceType.toTfJson(),
-    'key_name': ?keyName?.toTfJson(),
+    'key_name': ?keyName?.encodeAs('key_name').toTfJson(),
     'monitoring': ?monitoring?.toTfJson(),
-    'placement_group': ?placementGroup?.toTfJson(),
+    'placement_group': ?placementGroup?.encodeAs('name').toTfJson(),
     'placement_tenancy': ?placementTenancy?.toTfJson(),
     'spot_price': ?spotPrice?.toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
@@ -546,16 +555,16 @@ final class SpotFleetRequestLaunchTemplateSpecification {
     this.version,
   });
 
-  final TfArg<String>? id;
+  final RefTo<AwsLaunchTemplate>? id;
 
-  final TfArg<String>? name;
+  final RefTo<AwsLaunchTemplate>? name;
 
   final TfArg<String>? version;
 
   @internal
   Map<String, Object?> encode() => {
-    'id': ?id?.toTfJson(),
-    'name': ?name?.toTfJson(),
+    'id': ?id?.encodeAs('id').toTfJson(),
+    'name': ?name?.encodeAs('name').toTfJson(),
     'version': ?version?.toTfJson(),
   };
 }
@@ -1184,7 +1193,7 @@ final class AwsSpotFleetRequest extends Resource {
     SpotFleetRequestExcessCapacityTerminationPolicy?
     excessCapacityTerminationPolicy,
     SpotFleetRequestFleetType? fleetType,
-    required TfArg<String> iamFleetRole,
+    required RefTo<AwsIamRole> iamFleetRole,
     SpotFleetRequestInstanceInterruptionBehaviour?
     instanceInterruptionBehaviour,
     TfArg<num>? instancePoolsToUseCount,
@@ -1198,7 +1207,7 @@ final class AwsSpotFleetRequest extends Resource {
     TfArg<Map<String, String>>? tags,
     required TfArg<num> targetCapacity,
     SpotFleetRequestTargetCapacityUnitType? targetCapacityUnitType,
-    TfArg<List<String>>? targetGroupArns,
+    TfArg<List<RefTo<AwsAlbTargetGroup>>>? targetGroupArns,
     TfArg<String>? terminateInstancesOnDelete,
     TfArg<bool>? terminateInstancesWithExpiration,
     TfArg<String>? validFrom,
@@ -1218,7 +1227,7 @@ final class AwsSpotFleetRequest extends Resource {
            'excess_capacity_termination_policy':
                ?excessCapacityTerminationPolicy,
            'fleet_type': ?fleetType,
-           'iam_fleet_role': iamFleetRole,
+           'iam_fleet_role': iamFleetRole.encodeAs('arn'),
            'instance_interruption_behaviour': ?instanceInterruptionBehaviour,
            'instance_pools_to_use_count': ?instancePoolsToUseCount,
            'load_balancers': ?loadBalancers,
@@ -1231,7 +1240,7 @@ final class AwsSpotFleetRequest extends Resource {
            'tags': ?tags,
            'target_capacity': targetCapacity,
            'target_capacity_unit_type': ?targetCapacityUnitType,
-           'target_group_arns': ?targetGroupArns,
+           'target_group_arns': ?targetGroupArns?.encodeAs('arn'),
            'terminate_instances_on_delete': ?terminateInstancesOnDelete,
            'terminate_instances_with_expiration':
                ?terminateInstancesWithExpiration,

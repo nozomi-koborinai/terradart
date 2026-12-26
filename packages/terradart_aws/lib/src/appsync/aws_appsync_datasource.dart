@@ -3,8 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_appsync_datasource`.
 const Set<String> _awsAppsyncDatasourceSensitive = <String>{};
@@ -66,7 +71,7 @@ final class AppsyncDatasourceDynamodbConfig {
 
   final TfArg<String>? region;
 
-  final TfArg<String> tableName;
+  final RefTo<AwsDynamodbTable> tableName;
 
   final TfArg<bool>? useCallerCredentials;
 
@@ -77,7 +82,7 @@ final class AppsyncDatasourceDynamodbConfig {
   @internal
   Map<String, Object?> encode() => {
     'region': ?region?.toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
     'use_caller_credentials': ?useCallerCredentials?.toTfJson(),
     'versioned': ?versioned?.toTfJson(),
     'delta_sync_config': ?deltaSyncConfig?.encode(),
@@ -96,14 +101,14 @@ final class AppsyncDatasourceDeltaSyncConfig {
 
   final TfArg<num>? baseTableTtl;
 
-  final TfArg<String> deltaSyncTableName;
+  final RefTo<AwsDynamodbTable> deltaSyncTableName;
 
   final TfArg<num>? deltaSyncTableTtl;
 
   @internal
   Map<String, Object?> encode() => {
     'base_table_ttl': ?baseTableTtl?.toTfJson(),
-    'delta_sync_table_name': deltaSyncTableName.toTfJson(),
+    'delta_sync_table_name': deltaSyncTableName.encodeAs('name').toTfJson(),
     'delta_sync_table_ttl': ?deltaSyncTableTtl?.toTfJson(),
   };
 }
@@ -134,10 +139,12 @@ final class AppsyncDatasourceElasticsearchConfig {
 final class AppsyncDatasourceEventBridgeConfig {
   const AppsyncDatasourceEventBridgeConfig({required this.eventBusArn});
 
-  final TfArg<String> eventBusArn;
+  final RefTo<AwsCloudwatchEventBus> eventBusArn;
 
   @internal
-  Map<String, Object?> encode() => {'event_bus_arn': eventBusArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'event_bus_arn': eventBusArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `http_config` block of
@@ -298,11 +305,11 @@ final class AppsyncDatasourceHttpEndpointConfig {
     this.schema,
   });
 
-  final TfArg<String> awsSecretStoreArn;
+  final RefTo<AwsSecretsmanagerSecret> awsSecretStoreArn;
 
   final TfArg<String>? databaseName;
 
-  final TfArg<String> dbClusterIdentifier;
+  final RefTo<AwsRdsCluster> dbClusterIdentifier;
 
   final TfArg<String>? region;
 
@@ -310,9 +317,9 @@ final class AppsyncDatasourceHttpEndpointConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'aws_secret_store_arn': awsSecretStoreArn.toTfJson(),
+    'aws_secret_store_arn': awsSecretStoreArn.encodeAs('arn').toTfJson(),
     'database_name': ?databaseName?.toTfJson(),
-    'db_cluster_identifier': dbClusterIdentifier.toTfJson(),
+    'db_cluster_identifier': dbClusterIdentifier.encodeAs('id').toTfJson(),
     'region': ?region?.toTfJson(),
     'schema': ?schema?.toTfJson(),
   };

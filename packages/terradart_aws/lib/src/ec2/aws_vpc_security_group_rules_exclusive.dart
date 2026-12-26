@@ -3,6 +3,10 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_vpc_security_group_egress_rule.dart'
+    show AwsVpcSecurityGroupEgressRule;
+import '../ec2/aws_vpc_security_group_ingress_rule.dart'
+    show AwsVpcSecurityGroupIngressRule;
 
 /// Sensitive field paths for `aws_vpc_security_group_rules_exclusive`.
 const Set<String> _awsVpcSecurityGroupRulesExclusiveSensitive = <String>{};
@@ -11,8 +15,8 @@ const Set<String> _awsVpcSecurityGroupRulesExclusiveSensitive = <String>{};
 final class AwsVpcSecurityGroupRulesExclusive extends Resource {
   AwsVpcSecurityGroupRulesExclusive(
     super.localName, {
-    required TfArg<List<String>> egressRuleIds,
-    required TfArg<List<String>> ingressRuleIds,
+    required TfArg<List<RefTo<AwsVpcSecurityGroupEgressRule>>> egressRuleIds,
+    required TfArg<List<RefTo<AwsVpcSecurityGroupIngressRule>>> ingressRuleIds,
     TfArg<String>? region,
     required RefTo<AwsSecurityGroup> securityGroupId,
     super.lifecycle,
@@ -22,8 +26,8 @@ final class AwsVpcSecurityGroupRulesExclusive extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'egress_rule_ids': egressRuleIds,
-           'ingress_rule_ids': ingressRuleIds,
+           'egress_rule_ids': egressRuleIds.encodeAs('id'),
+           'ingress_rule_ids': ingressRuleIds.encodeAs('id'),
            'region': ?region,
            'security_group_id': securityGroupId.encodeAs('id'),
          },

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../wafv2/aws_wafv2_ip_set.dart' show AwsWafv2IpSet;
+import '../wafv2/aws_wafv2_regex_pattern_set.dart' show AwsWafv2RegexPatternSet;
+
 /// Sensitive field paths for `aws_wafv2_rule_group`.
 const Set<String> _awsWafv2RuleGroupSensitive = <String>{};
 
@@ -1197,13 +1200,13 @@ final class Wafv2RuleGroupIpSetReferenceStatement {
     this.ipSetForwardedIpConfig,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsWafv2IpSet> arn;
 
   final Wafv2RuleGroupIpSetForwardedIpConfig? ipSetForwardedIpConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'ip_set_forwarded_ip_config': ?ipSetForwardedIpConfig?.encode(),
   };
 }
@@ -1299,7 +1302,7 @@ final class Wafv2RuleGroupRegexPatternSetReferenceStatement {
     required this.textTransformation,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsWafv2RegexPatternSet> arn;
 
   final Wafv2RuleGroupFieldToMatch? fieldToMatch;
 
@@ -1310,7 +1313,7 @@ final class Wafv2RuleGroupRegexPatternSetReferenceStatement {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'field_to_match': ?fieldToMatch?.encode(),
     if (preParseTextTransformation != null)
       'pre_parse_text_transformation': [

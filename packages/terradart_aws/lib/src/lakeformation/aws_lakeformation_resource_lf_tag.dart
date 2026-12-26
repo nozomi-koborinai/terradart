@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+import '../lakeformation/aws_lakeformation_lf_tag.dart'
+    show AwsLakeformationLfTag;
+
 /// Sensitive field paths for `aws_lakeformation_resource_lf_tag`.
 const Set<String> _awsLakeformationResourceLfTagSensitive = <String>{};
 
@@ -128,12 +133,12 @@ final class LakeformationResourceLfTagDatabase {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogDatabase> name;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 
@@ -149,14 +154,14 @@ final class LakeformationResourceLfTag {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> key;
+  final RefTo<AwsLakeformationLfTag> key;
 
   final TfArg<String> value;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'key': key.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
     'value': value.toTfJson(),
   };
 }
@@ -174,17 +179,17 @@ final class LakeformationResourceLfTagTable {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String>? name;
+  final RefTo<AwsGlueCatalogTable>? name;
 
   final TfArg<bool>? wildcard;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'name': ?name?.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'name': ?name?.encodeAs('name').toTfJson(),
     'wildcard': ?wildcard?.toTfJson(),
   };
 }
@@ -205,9 +210,9 @@ final class LakeformationResourceLfTagTableWithColumns {
 
   final TfArg<List<String>>? columnNames;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogTable> name;
 
   final List<LakeformationResourceLfTagColumnWildcard>? columnWildcard;
 
@@ -215,8 +220,8 @@ final class LakeformationResourceLfTagTableWithColumns {
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
     'column_names': ?columnNames?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'name': name.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     if (columnWildcard != null)
       'column_wildcard': [for (final e in columnWildcard!) e.encode()],
   };

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_group.dart' show AwsCognitoUserGroup;
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+
 /// Sensitive field paths for `aws_cognito_user_in_group`.
 const Set<String> _awsCognitoUserInGroupSensitive = <String>{};
 
@@ -9,9 +12,9 @@ const Set<String> _awsCognitoUserInGroupSensitive = <String>{};
 final class AwsCognitoUserInGroup extends Resource {
   AwsCognitoUserInGroup(
     super.localName, {
-    required TfArg<String> groupName,
+    required RefTo<AwsCognitoUserGroup> groupName,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     required TfArg<String> username,
     super.lifecycle,
     super.dependsOn,
@@ -20,9 +23,9 @@ final class AwsCognitoUserInGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'group_name': groupName,
+           'group_name': groupName.encodeAs('name'),
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            'username': username,
          },
        );

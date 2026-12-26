@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
+
 /// Sensitive field paths for `aws_lb_target_group_attachment`.
 const Set<String> _awsLbTargetGroupAttachmentSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsLbTargetGroupAttachment extends Resource {
     TfArg<num>? port,
     TfArg<String>? quicServerId,
     TfArg<String>? region,
-    required TfArg<String> targetGroupArn,
+    required RefTo<AwsLbTargetGroup> targetGroupArn,
     required TfArg<String> targetId,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +28,7 @@ final class AwsLbTargetGroupAttachment extends Resource {
            'port': ?port,
            'quic_server_id': ?quicServerId,
            'region': ?region,
-           'target_group_arn': targetGroupArn,
+           'target_group_arn': targetGroupArn.encodeAs('arn'),
            'target_id': targetId,
          },
        );

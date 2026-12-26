@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_agent.dart' show AwsBedrockagentAgent;
+
 /// Sensitive field paths for `aws_bedrockagent_agent_alias`.
 const Set<String> _awsBedrockagentAgentAliasSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsBedrockagentAgentAlias extends Resource {
   AwsBedrockagentAgentAlias(
     super.localName, {
     required TfArg<String> agentAliasName,
-    required TfArg<String> agentId,
+    required RefTo<AwsBedrockagentAgent> agentId,
     TfArg<String>? description,
     TfArg<String>? region,
     TfArg<List<Map<String, Object?>>>? routingConfiguration,
@@ -23,7 +25,7 @@ final class AwsBedrockagentAgentAlias extends Resource {
          terraformType: tfType,
          argMap: {
            'agent_alias_name': agentAliasName,
-           'agent_id': agentId,
+           'agent_id': agentId.encodeAs('agent_id'),
            'description': ?description,
            'region': ?region,
            'routing_configuration': ?routingConfiguration,

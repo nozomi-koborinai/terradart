@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../devopsagent/aws_devopsagent_agent_space.dart'
+    show AwsDevopsagentAgentSpace;
+
 /// Sensitive field paths for `aws_devopsagent_asset`.
 const Set<String> _awsDevopsagentAssetSensitive = <String>{};
 
@@ -186,7 +189,7 @@ final class DevopsagentAssetZip {
 final class AwsDevopsagentAsset extends Resource {
   AwsDevopsagentAsset(
     super.localName, {
-    required TfArg<String> agentSpaceId,
+    required RefTo<AwsDevopsagentAgentSpace> agentSpaceId,
     required TfArg<String> assetType,
     TfArg<String>? metadata,
     TfArg<String>? region,
@@ -198,7 +201,7 @@ final class AwsDevopsagentAsset extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_space_id': agentSpaceId,
+           'agent_space_id': agentSpaceId.encodeAs('agent_space_id'),
            'asset_type': assetType,
            'metadata': ?metadata,
            'region': ?region,

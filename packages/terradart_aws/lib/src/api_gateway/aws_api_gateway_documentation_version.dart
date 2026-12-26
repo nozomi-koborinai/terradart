@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_documentation_version`.
 const Set<String> _awsApiGatewayDocumentationVersionSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsApiGatewayDocumentationVersion extends Resource {
     super.localName, {
     TfArg<String>? description,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     required TfArg<String> version,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +24,7 @@ final class AwsApiGatewayDocumentationVersion extends Resource {
          argMap: {
            'description': ?description,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'version': version,
          },
        );

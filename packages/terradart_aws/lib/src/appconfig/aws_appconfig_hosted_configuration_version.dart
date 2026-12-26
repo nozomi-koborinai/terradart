@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appconfig/aws_appconfig_application.dart'
+    show AwsAppconfigApplication;
+import '../appconfig/aws_appconfig_configuration_profile.dart'
+    show AwsAppconfigConfigurationProfile;
+
 /// Sensitive field paths for `aws_appconfig_hosted_configuration_version`.
 const Set<String> _awsAppconfigHostedConfigurationVersionSensitive = <String>{
   'content',
@@ -11,8 +16,8 @@ const Set<String> _awsAppconfigHostedConfigurationVersionSensitive = <String>{
 final class AwsAppconfigHostedConfigurationVersion extends Resource {
   AwsAppconfigHostedConfigurationVersion(
     super.localName, {
-    required TfArg<String> applicationId,
-    required TfArg<String> configurationProfileId,
+    required RefTo<AwsAppconfigApplication> applicationId,
+    required RefTo<AwsAppconfigConfigurationProfile> configurationProfileId,
     required Sensitive<String> content,
     required TfArg<String> contentType,
     TfArg<String>? description,
@@ -25,8 +30,10 @@ final class AwsAppconfigHostedConfigurationVersion extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
-           'configuration_profile_id': configurationProfileId,
+           'application_id': applicationId.encodeAs('id'),
+           'configuration_profile_id': configurationProfileId.encodeAs(
+             'configuration_profile_id',
+           ),
            'content': content,
            'content_type': contentType,
            'description': ?description,

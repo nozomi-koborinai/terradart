@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../medialive/aws_medialive_input.dart' show AwsMedialiveInput;
 
 /// Sensitive field paths for `aws_medialive_channel`.
 const Set<String> _awsMedialiveChannelSensitive = <String>{};
@@ -3598,7 +3599,7 @@ final class MedialiveChannelInputAttachments {
 
   final TfArg<String> inputAttachmentName;
 
-  final TfArg<String> inputId;
+  final RefTo<AwsMedialiveInput> inputId;
 
   final MedialiveChannelAutomaticInputFailoverSettings?
   automaticInputFailoverSettings;
@@ -3608,7 +3609,7 @@ final class MedialiveChannelInputAttachments {
   @internal
   Map<String, Object?> encode() => {
     'input_attachment_name': inputAttachmentName.toTfJson(),
-    'input_id': inputId.toTfJson(),
+    'input_id': inputId.encodeAs('id').toTfJson(),
     'automatic_input_failover_settings': ?automaticInputFailoverSettings
         ?.encode(),
     'input_settings': ?inputSettings?.encode(),

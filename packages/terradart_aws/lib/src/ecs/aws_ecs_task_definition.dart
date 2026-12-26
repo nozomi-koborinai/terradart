@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_access_point.dart' show AwsEfsAccessPoint;
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+import '../fsx/aws_fsx_windows_file_system.dart' show AwsFsxWindowsFileSystem;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../s3files/aws_s3files_access_point.dart' show AwsS3filesAccessPoint;
+import '../s3files/aws_s3files_file_system.dart' show AwsS3filesFileSystem;
 
 /// Sensitive field paths for `aws_ecs_task_definition`.
 const Set<String> _awsEcsTaskDefinitionSensitive = <String>{};
@@ -378,7 +383,7 @@ final class EcsTaskDefinitionEfsVolumeConfiguration {
     this.authorizationConfig,
   });
 
-  final TfArg<String> fileSystemId;
+  final RefTo<AwsEfsFileSystem> fileSystemId;
 
   final TfArg<String>? rootDirectory;
 
@@ -391,7 +396,7 @@ final class EcsTaskDefinitionEfsVolumeConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_id': fileSystemId.toTfJson(),
+    'file_system_id': fileSystemId.encodeAs('id').toTfJson(),
     'root_directory': ?rootDirectory?.toTfJson(),
     'transit_encryption': ?transitEncryption?.toTfJson(),
     'transit_encryption_port': ?transitEncryptionPort?.toTfJson(),
@@ -430,13 +435,13 @@ final class EcsTaskDefinitionEfsVolumeConfigurationAuthorizationConfig {
     this.iam,
   });
 
-  final TfArg<String>? accessPointId;
+  final RefTo<AwsEfsAccessPoint>? accessPointId;
 
   final EcsTaskDefinitionIam? iam;
 
   @internal
   Map<String, Object?> encode() => {
-    'access_point_id': ?accessPointId?.toTfJson(),
+    'access_point_id': ?accessPointId?.encodeAs('id').toTfJson(),
     'iam': ?iam?.toTfJson(),
   };
 }
@@ -465,7 +470,7 @@ final class EcsTaskDefinitionFsxWindowsFileServerVolumeConfiguration {
     required this.authorizationConfig,
   });
 
-  final TfArg<String> fileSystemId;
+  final RefTo<AwsFsxWindowsFileSystem> fileSystemId;
 
   final TfArg<String> rootDirectory;
 
@@ -474,7 +479,7 @@ final class EcsTaskDefinitionFsxWindowsFileServerVolumeConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_id': fileSystemId.toTfJson(),
+    'file_system_id': fileSystemId.encodeAs('id').toTfJson(),
     'root_directory': rootDirectory.toTfJson(),
     'authorization_config': authorizationConfig.encode(),
   };
@@ -511,9 +516,9 @@ final class EcsTaskDefinitionS3filesVolumeConfiguration {
     this.transitEncryptionPort,
   });
 
-  final TfArg<String>? accessPointArn;
+  final RefTo<AwsS3filesAccessPoint>? accessPointArn;
 
-  final TfArg<String> fileSystemArn;
+  final RefTo<AwsS3filesFileSystem> fileSystemArn;
 
   final TfArg<String>? rootDirectory;
 
@@ -521,8 +526,8 @@ final class EcsTaskDefinitionS3filesVolumeConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'access_point_arn': ?accessPointArn?.toTfJson(),
-    'file_system_arn': fileSystemArn.toTfJson(),
+    'access_point_arn': ?accessPointArn?.encodeAs('arn').toTfJson(),
+    'file_system_arn': fileSystemArn.encodeAs('arn').toTfJson(),
     'root_directory': ?rootDirectory?.toTfJson(),
     'transit_encryption_port': ?transitEncryptionPort?.toTfJson(),
   };

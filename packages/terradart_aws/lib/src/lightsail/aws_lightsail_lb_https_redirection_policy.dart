@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_lb.dart' show AwsLightsailLb;
+
 /// Sensitive field paths for `aws_lightsail_lb_https_redirection_policy`.
 const Set<String> _awsLightsailLbHttpsRedirectionPolicySensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsLightsailLbHttpsRedirectionPolicy extends Resource {
   AwsLightsailLbHttpsRedirectionPolicy(
     super.localName, {
     required TfArg<bool> enabled,
-    required TfArg<String> lbName,
+    required RefTo<AwsLightsailLb> lbName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +20,11 @@ final class AwsLightsailLbHttpsRedirectionPolicy extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'enabled': enabled, 'lb_name': lbName, 'region': ?region},
+         argMap: {
+           'enabled': enabled,
+           'lb_name': lbName.encodeAs('name'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_lightsail_lb_https_redirection_policy';

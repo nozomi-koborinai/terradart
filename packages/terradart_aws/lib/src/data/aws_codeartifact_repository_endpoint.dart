@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codeartifact/aws_codeartifact_repository.dart'
+    show AwsCodeartifactRepository;
+
 /// Sensitive field paths for `aws_codeartifact_repository_endpoint`.
 const Set<String> _awsCodeartifactRepositoryEndpointSensitive = <String>{};
 
@@ -13,7 +16,7 @@ final class DataAwsCodeartifactRepositoryEndpoint extends Data {
     TfArg<String>? domainOwner,
     required TfArg<String> format,
     TfArg<String>? region,
-    required TfArg<String> repository,
+    required RefTo<AwsCodeartifactRepository> repository,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +27,7 @@ final class DataAwsCodeartifactRepositoryEndpoint extends Data {
            'domain_owner': ?domainOwner,
            'format': format,
            'region': ?region,
-           'repository': repository,
+           'repository': repository.encodeAs('repository'),
          },
        );
 

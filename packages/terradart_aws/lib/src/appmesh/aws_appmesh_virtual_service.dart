@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_virtual_node.dart' show AwsAppmeshVirtualNode;
+import '../appmesh/aws_appmesh_virtual_router.dart'
+    show AwsAppmeshVirtualRouter;
+
 /// Sensitive field paths for `aws_appmesh_virtual_service`.
 const Set<String> _awsAppmeshVirtualServiceSensitive = <String>{};
 
@@ -82,11 +86,11 @@ final class AppmeshVirtualServiceProviderVirtualRouter
 final class AppmeshVirtualServiceVirtualNode {
   const AppmeshVirtualServiceVirtualNode({required this.virtualNodeName});
 
-  final TfArg<String> virtualNodeName;
+  final RefTo<AwsAppmeshVirtualNode> virtualNodeName;
 
   @internal
   Map<String, Object?> encode() => {
-    'virtual_node_name': virtualNodeName.toTfJson(),
+    'virtual_node_name': virtualNodeName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -96,11 +100,11 @@ final class AppmeshVirtualServiceVirtualNode {
 final class AppmeshVirtualServiceVirtualRouter {
   const AppmeshVirtualServiceVirtualRouter({required this.virtualRouterName});
 
-  final TfArg<String> virtualRouterName;
+  final RefTo<AwsAppmeshVirtualRouter> virtualRouterName;
 
   @internal
   Map<String, Object?> encode() => {
-    'virtual_router_name': virtualRouterName.toTfJson(),
+    'virtual_router_name': virtualRouterName.encodeAs('name').toTfJson(),
   };
 }
 

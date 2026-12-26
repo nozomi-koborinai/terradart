@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+import '../service_discovery/aws_service_discovery_http_namespace.dart'
+    show AwsServiceDiscoveryHttpNamespace;
+
 /// Sensitive field paths for `aws_appmesh_virtual_node`.
 const Set<String> _awsAppmeshVirtualNodeSensitive = <String>{};
 
@@ -239,11 +245,14 @@ final class AppmeshVirtualNodeValidationTrust {
 final class AppmeshVirtualNodeTrustAcm {
   const AppmeshVirtualNodeTrustAcm({required this.certificateAuthorityArns});
 
-  final TfArg<List<String>> certificateAuthorityArns;
+  final TfArg<List<RefTo<AwsAcmpcaCertificateAuthority>>>
+  certificateAuthorityArns;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_authority_arns': certificateAuthorityArns.toTfJson(),
+    'certificate_authority_arns': certificateAuthorityArns
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -750,11 +759,11 @@ final class AppmeshVirtualNodeCertificate {
 final class AppmeshVirtualNodeAcm {
   const AppmeshVirtualNodeAcm({required this.certificateArn});
 
-  final TfArg<String> certificateArn;
+  final RefTo<AwsAcmCertificate> certificateArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': certificateArn.toTfJson(),
+    'certificate_arn': certificateArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -940,14 +949,14 @@ final class AppmeshVirtualNodeAwsCloudMap {
 
   final TfArg<Map<String, String>>? attributes;
 
-  final TfArg<String> namespaceName;
+  final RefTo<AwsServiceDiscoveryHttpNamespace> namespaceName;
 
   final TfArg<String> serviceName;
 
   @internal
   Map<String, Object?> encode() => {
     'attributes': ?attributes?.toTfJson(),
-    'namespace_name': namespaceName.toTfJson(),
+    'namespace_name': namespaceName.encodeAs('name').toTfJson(),
     'service_name': serviceName.toTfJson(),
   };
 }

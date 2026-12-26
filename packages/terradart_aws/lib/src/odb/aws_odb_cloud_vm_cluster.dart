@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../odb/aws_odb_cloud_exadata_infrastructure.dart'
+    show AwsOdbCloudExadataInfrastructure;
+import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
+
 /// Sensitive field paths for `aws_odb_cloud_vm_cluster`.
 const Set<String> _awsOdbCloudVmClusterSensitive = <String>{};
 
@@ -34,8 +38,8 @@ final class OdbCloudVmClusterDataCollectionOptions {
 final class AwsOdbCloudVmCluster extends Resource {
   AwsOdbCloudVmCluster(
     super.localName, {
-    TfArg<String>? cloudExadataInfrastructureArn,
-    TfArg<String>? cloudExadataInfrastructureId,
+    RefTo<AwsOdbCloudExadataInfrastructure>? cloudExadataInfrastructureArn,
+    RefTo<AwsOdbCloudExadataInfrastructure>? cloudExadataInfrastructureId,
     TfArg<String>? clusterName,
     required TfArg<num> cpuCoreCount,
     required TfArg<num> dataStorageSizeInTbs,
@@ -48,8 +52,8 @@ final class AwsOdbCloudVmCluster extends Resource {
     TfArg<bool>? isSparseDiskgroupEnabled,
     TfArg<String>? licenseModel,
     TfArg<num>? memorySizeInGbs,
-    TfArg<String>? odbNetworkArn,
-    TfArg<String>? odbNetworkId,
+    RefTo<AwsOdbNetwork>? odbNetworkArn,
+    RefTo<AwsOdbNetwork>? odbNetworkId,
     TfArg<String>? region,
     TfArg<num>? scanListenerPortTcp,
     required TfArg<List<String>> sshPublicKeys,
@@ -63,8 +67,10 @@ final class AwsOdbCloudVmCluster extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cloud_exadata_infrastructure_arn': ?cloudExadataInfrastructureArn,
-           'cloud_exadata_infrastructure_id': ?cloudExadataInfrastructureId,
+           'cloud_exadata_infrastructure_arn': ?cloudExadataInfrastructureArn
+               ?.encodeAs('arn'),
+           'cloud_exadata_infrastructure_id': ?cloudExadataInfrastructureId
+               ?.encodeAs('id'),
            'cluster_name': ?clusterName,
            'cpu_core_count': cpuCoreCount,
            'data_storage_size_in_tbs': dataStorageSizeInTbs,
@@ -77,8 +83,8 @@ final class AwsOdbCloudVmCluster extends Resource {
            'is_sparse_diskgroup_enabled': ?isSparseDiskgroupEnabled,
            'license_model': ?licenseModel,
            'memory_size_in_gbs': ?memorySizeInGbs,
-           'odb_network_arn': ?odbNetworkArn,
-           'odb_network_id': ?odbNetworkId,
+           'odb_network_arn': ?odbNetworkArn?.encodeAs('arn'),
+           'odb_network_id': ?odbNetworkId?.encodeAs('id'),
            'region': ?region,
            'scan_listener_port_tcp': ?scanListenerPortTcp,
            'ssh_public_keys': sshPublicKeys,

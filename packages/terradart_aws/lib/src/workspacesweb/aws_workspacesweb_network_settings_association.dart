@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_network_settings.dart'
+    show AwsWorkspaceswebNetworkSettings;
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+
 /// Sensitive field paths for `aws_workspacesweb_network_settings_association`.
 const Set<String> _awsWorkspaceswebNetworkSettingsAssociationSensitive =
     <String>{};
@@ -10,8 +15,8 @@ const Set<String> _awsWorkspaceswebNetworkSettingsAssociationSensitive =
 final class AwsWorkspaceswebNetworkSettingsAssociation extends Resource {
   AwsWorkspaceswebNetworkSettingsAssociation(
     super.localName, {
-    required TfArg<String> networkSettingsArn,
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebNetworkSettings> networkSettingsArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,8 +25,10 @@ final class AwsWorkspaceswebNetworkSettingsAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'network_settings_arn': networkSettingsArn,
-           'portal_arn': portalArn,
+           'network_settings_arn': networkSettingsArn.encodeAs(
+             'network_settings_arn',
+           ),
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
          },
        );

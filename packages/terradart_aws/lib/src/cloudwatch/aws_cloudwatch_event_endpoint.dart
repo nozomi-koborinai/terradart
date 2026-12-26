@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
 
 /// Sensitive field paths for `aws_cloudwatch_event_endpoint`.
 const Set<String> _awsCloudwatchEventEndpointSensitive = <String>{};
@@ -14,10 +16,12 @@ const Set<String> _awsCloudwatchEventEndpointSensitive = <String>{};
 final class CloudwatchEventEndpointEventBus {
   const CloudwatchEventEndpointEventBus({required this.eventBusArn});
 
-  final TfArg<String> eventBusArn;
+  final RefTo<AwsCloudwatchEventBus> eventBusArn;
 
   @internal
-  Map<String, Object?> encode() => {'event_bus_arn': eventBusArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'event_bus_arn': eventBusArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `replication_config` block of
@@ -89,10 +93,12 @@ final class CloudwatchEventEndpointFailoverConfig {
 final class CloudwatchEventEndpointPrimary {
   const CloudwatchEventEndpointPrimary({this.healthCheck});
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   @internal
-  Map<String, Object?> encode() => {'health_check': ?healthCheck?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'health_check': ?healthCheck?.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `routing_config.failover_config.secondary` block of

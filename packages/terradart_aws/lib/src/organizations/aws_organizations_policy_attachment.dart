@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../organizations/aws_organizations_policy.dart'
+    show AwsOrganizationsPolicy;
+
 /// Sensitive field paths for `aws_organizations_policy_attachment`.
 const Set<String> _awsOrganizationsPolicyAttachmentSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsOrganizationsPolicyAttachmentSensitive = <String>{};
 final class AwsOrganizationsPolicyAttachment extends Resource {
   AwsOrganizationsPolicyAttachment(
     super.localName, {
-    required TfArg<String> policyId,
+    required RefTo<AwsOrganizationsPolicy> policyId,
     TfArg<bool>? skipDestroy,
     required TfArg<String> targetId,
     super.lifecycle,
@@ -19,7 +22,7 @@ final class AwsOrganizationsPolicyAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'policy_id': policyId,
+           'policy_id': policyId.encodeAs('id'),
            'skip_destroy': ?skipDestroy,
            'target_id': targetId,
          },

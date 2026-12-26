@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+
 /// Sensitive field paths for `aws_network_interface_permission`.
 const Set<String> _awsNetworkInterfacePermissionSensitive = <String>{};
 
@@ -32,7 +34,7 @@ final class AwsNetworkInterfacePermission extends Resource {
   AwsNetworkInterfacePermission(
     super.localName, {
     required TfArg<String> awsAccountId,
-    required TfArg<String> networkInterfaceId,
+    required RefTo<AwsNetworkInterface> networkInterfaceId,
     required NetworkInterfacePermission permission,
     TfArg<String>? region,
     super.lifecycle,
@@ -43,7 +45,7 @@ final class AwsNetworkInterfacePermission extends Resource {
          terraformType: tfType,
          argMap: {
            'aws_account_id': awsAccountId,
-           'network_interface_id': networkInterfaceId,
+           'network_interface_id': networkInterfaceId.encodeAs('id'),
            'permission': permission,
            'region': ?region,
          },

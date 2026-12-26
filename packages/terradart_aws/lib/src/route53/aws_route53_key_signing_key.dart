@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
+
 /// Sensitive field paths for `aws_route53_key_signing_key`.
 const Set<String> _awsRoute53KeySigningKeySensitive = <String>{};
 
@@ -26,8 +29,8 @@ extension type const Route53KeySigningKeyStatus._(TfArg<String> _)
 final class AwsRoute53KeySigningKey extends Resource {
   AwsRoute53KeySigningKey(
     super.localName, {
-    required TfArg<String> hostedZoneId,
-    required TfArg<String> keyManagementServiceArn,
+    required RefTo<AwsRoute53Zone> hostedZoneId,
+    required RefTo<AwsKmsKey> keyManagementServiceArn,
     required TfArg<String> name,
     Route53KeySigningKeyStatus? status,
     super.lifecycle,
@@ -37,8 +40,10 @@ final class AwsRoute53KeySigningKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hosted_zone_id': hostedZoneId,
-           'key_management_service_arn': keyManagementServiceArn,
+           'hosted_zone_id': hostedZoneId.encodeAs('id'),
+           'key_management_service_arn': keyManagementServiceArn.encodeAs(
+             'arn',
+           ),
            'name': name,
            'status': ?status,
          },

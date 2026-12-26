@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../athena/aws_athena_named_query.dart';
+import '../athena/aws_athena_workgroup.dart' show AwsAthenaWorkgroup;
 
 /// Sensitive field paths for `aws_athena_named_query`.
 const Set<String> _awsAthenaNamedQuerySensitive = <String>{};
@@ -13,13 +14,17 @@ final class DataAwsAthenaNamedQuery extends Data {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<String>? workgroup,
+    RefTo<AwsAthenaWorkgroup>? workgroup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'region': ?region, 'workgroup': ?workgroup},
+         argMap: {
+           'name': name,
+           'region': ?region,
+           'workgroup': ?workgroup?.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'aws_athena_named_query';

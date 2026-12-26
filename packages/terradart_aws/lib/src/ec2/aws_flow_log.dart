@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
+import '../ec2/aws_nat_gateway.dart' show AwsNatGateway;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -60,7 +64,7 @@ sealed class FlowLogSource {
 
   /// Sets `regional_nat_gateway_id`.
   const factory FlowLogSource.regionalNatGatewayId(
-    TfArg<String> regionalNatGatewayId,
+    RefTo<AwsNatGateway> regionalNatGatewayId,
   ) = FlowLogSourceRegionalNatGatewayId;
 
   /// Sets `subnet_id`.
@@ -69,12 +73,13 @@ sealed class FlowLogSource {
 
   /// Sets `transit_gateway_attachment_id`.
   const factory FlowLogSource.transitGatewayAttachmentId(
-    TfArg<String> transitGatewayAttachmentId,
+    RefTo<AwsEc2TransitGatewayVpcAttachment> transitGatewayAttachmentId,
   ) = FlowLogSourceTransitGatewayAttachmentId;
 
   /// Sets `transit_gateway_id`.
-  const factory FlowLogSource.transitGatewayId(TfArg<String> transitGatewayId) =
-      FlowLogSourceTransitGatewayId;
+  const factory FlowLogSource.transitGatewayId(
+    RefTo<AwsEc2TransitGateway> transitGatewayId,
+  ) = FlowLogSourceTransitGatewayId;
 
   /// Sets `vpc_id`.
   const factory FlowLogSource.vpcId(RefTo<AwsVpc> vpcId) = FlowLogSourceVpcId;
@@ -115,7 +120,7 @@ final class FlowLogSourceEniId extends FlowLogSource {
 final class FlowLogSourceRegionalNatGatewayId extends FlowLogSource {
   const FlowLogSourceRegionalNatGatewayId(this.regionalNatGatewayId);
 
-  final TfArg<String> regionalNatGatewayId;
+  final RefTo<AwsNatGateway> regionalNatGatewayId;
 
   @internal
   @override
@@ -124,13 +129,13 @@ final class FlowLogSourceRegionalNatGatewayId extends FlowLogSource {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'regional_nat_gateway_id': regionalNatGatewayId.toTfJson(),
+    'regional_nat_gateway_id': regionalNatGatewayId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'regional_nat_gateway_id': regionalNatGatewayId,
+    'regional_nat_gateway_id': regionalNatGatewayId.encodeAs('id'),
   };
 }
 
@@ -163,7 +168,7 @@ final class FlowLogSourceTransitGatewayAttachmentId extends FlowLogSource {
     this.transitGatewayAttachmentId,
   );
 
-  final TfArg<String> transitGatewayAttachmentId;
+  final RefTo<AwsEc2TransitGatewayVpcAttachment> transitGatewayAttachmentId;
 
   @internal
   @override
@@ -172,13 +177,15 @@ final class FlowLogSourceTransitGatewayAttachmentId extends FlowLogSource {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'transit_gateway_attachment_id': transitGatewayAttachmentId.toTfJson(),
+    'transit_gateway_attachment_id': transitGatewayAttachmentId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'transit_gateway_attachment_id': transitGatewayAttachmentId,
+    'transit_gateway_attachment_id': transitGatewayAttachmentId.encodeAs('id'),
   };
 }
 
@@ -186,7 +193,7 @@ final class FlowLogSourceTransitGatewayAttachmentId extends FlowLogSource {
 final class FlowLogSourceTransitGatewayId extends FlowLogSource {
   const FlowLogSourceTransitGatewayId(this.transitGatewayId);
 
-  final TfArg<String> transitGatewayId;
+  final RefTo<AwsEc2TransitGateway> transitGatewayId;
 
   @internal
   @override
@@ -195,13 +202,13 @@ final class FlowLogSourceTransitGatewayId extends FlowLogSource {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'transit_gateway_id': transitGatewayId.toTfJson(),
+    'transit_gateway_id': transitGatewayId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'transit_gateway_id': transitGatewayId,
+    'transit_gateway_id': transitGatewayId.encodeAs('id'),
   };
 }
 
@@ -309,7 +316,7 @@ extension type const FlowLogResourceType._(TfArg<String> _)
 final class AwsFlowLog extends Resource {
   AwsFlowLog(
     super.localName, {
-    TfArg<String>? deliverCrossAccountRole,
+    RefTo<AwsIamRole>? deliverCrossAccountRole,
     required FlowLogSource source,
     RefTo<AwsIamRole>? iamRoleArn,
     TfArg<String>? logDestination,
@@ -328,7 +335,9 @@ final class AwsFlowLog extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deliver_cross_account_role': ?deliverCrossAccountRole,
+           'deliver_cross_account_role': ?deliverCrossAccountRole?.encodeAs(
+             'arn',
+           ),
            ...source.argMap,
            'iam_role_arn': ?iamRoleArn?.encodeAs('arn'),
            'log_destination': ?logDestination,

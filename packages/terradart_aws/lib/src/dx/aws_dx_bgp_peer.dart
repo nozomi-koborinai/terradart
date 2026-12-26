@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_private_virtual_interface.dart'
+    show AwsDxPrivateVirtualInterface;
+
 /// Sensitive field paths for `aws_dx_bgp_peer`.
 const Set<String> _awsDxBgpPeerSensitive = <String>{};
 
@@ -30,7 +33,7 @@ final class AwsDxBgpPeer extends Resource {
     TfArg<String>? bgpAuthKey,
     TfArg<String>? customerAddress,
     TfArg<String>? region,
-    required TfArg<String> virtualInterfaceId,
+    required RefTo<AwsDxPrivateVirtualInterface> virtualInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,7 +48,7 @@ final class AwsDxBgpPeer extends Resource {
            'bgp_auth_key': ?bgpAuthKey,
            'customer_address': ?customerAddress,
            'region': ?region,
-           'virtual_interface_id': virtualInterfaceId,
+           'virtual_interface_id': virtualInterfaceId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_configuration_set.dart'
+    show AwsSesv2ConfigurationSet;
+
 /// Sensitive field paths for `aws_sesv2_email_identity`.
 const Set<String> _awsSesv2EmailIdentitySensitive = <String>{
   'dkim_signing_attributes.domain_signing_private_key',
@@ -59,7 +62,7 @@ extension type const Sesv2EmailIdentityNextSigningKeyLength._(TfArg<String> _)
 final class AwsSesv2EmailIdentity extends Resource {
   AwsSesv2EmailIdentity(
     super.localName, {
-    TfArg<String>? configurationSetName,
+    RefTo<AwsSesv2ConfigurationSet>? configurationSetName,
     required TfArg<String> emailIdentity,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -71,7 +74,9 @@ final class AwsSesv2EmailIdentity extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_set_name': ?configurationSetName,
+           'configuration_set_name': ?configurationSetName?.encodeAs(
+             'configuration_set_name',
+           ),
            'email_identity': emailIdentity,
            'region': ?region,
            'tags': ?tags,

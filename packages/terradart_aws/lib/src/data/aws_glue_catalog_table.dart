@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
 import '../glue/aws_glue_catalog_table.dart';
 
 /// Sensitive field paths for `aws_glue_catalog_table`.
@@ -12,7 +13,7 @@ final class DataAwsGlueCatalogTable extends Data {
   DataAwsGlueCatalogTable(
     super.localName, {
     TfArg<String>? catalogId,
-    required TfArg<String> databaseName,
+    required RefTo<AwsGlueCatalogDatabase> databaseName,
     required TfArg<String> name,
     TfArg<String>? queryAsOfTime,
     TfArg<String>? region,
@@ -24,7 +25,7 @@ final class DataAwsGlueCatalogTable extends Data {
          terraformType: tfType,
          argMap: {
            'catalog_id': ?catalogId,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'name': name,
            'query_as_of_time': ?queryAsOfTime,
            'region': ?region,

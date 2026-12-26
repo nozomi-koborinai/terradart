@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
+
 /// Sensitive field paths for `aws_sqs_queues`.
 const Set<String> _awsSqsQueuesSensitive = <String>{};
 
@@ -9,14 +11,17 @@ const Set<String> _awsSqsQueuesSensitive = <String>{};
 final class DataAwsSqsQueues extends Data {
   DataAwsSqsQueues(
     super.localName, {
-    TfArg<String>? queueNamePrefix,
+    RefTo<AwsSqsQueue>? queueNamePrefix,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'queue_name_prefix': ?queueNamePrefix, 'region': ?region},
+         argMap: {
+           'queue_name_prefix': ?queueNamePrefix?.encodeAs('name'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_sqs_queues';

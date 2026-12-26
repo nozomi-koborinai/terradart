@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+
 /// Sensitive field paths for `aws_cognito_managed_login_branding`.
 const Set<String> _awsCognitoManagedLoginBrandingSensitive = <String>{};
 
@@ -255,10 +259,10 @@ extension type const CognitoManagedLoginBrandingExtension._(TfArg<String> _)
 final class AwsCognitoManagedLoginBranding extends Resource {
   AwsCognitoManagedLoginBranding(
     super.localName, {
-    required TfArg<String> clientId,
+    required RefTo<AwsCognitoUserPoolClient> clientId,
     TfArg<String>? region,
     required CognitoManagedLoginBrandingStyle style,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     List<CognitoManagedLoginBrandingAsset>? asset,
     super.lifecycle,
     super.dependsOn,
@@ -267,10 +271,10 @@ final class AwsCognitoManagedLoginBranding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'client_id': clientId,
+           'client_id': clientId.encodeAs('id'),
            'region': ?region,
            ...style.argMap,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            if (asset != null)
              'asset': TfArg.literal([for (final e in asset) e.encode()]),
          },

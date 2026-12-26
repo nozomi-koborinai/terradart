@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+
 /// Sensitive field paths for `aws_cognito_user_pool_ui_customization`.
 const Set<String> _awsCognitoUserPoolUiCustomizationSensitive = <String>{};
 
@@ -9,11 +13,11 @@ const Set<String> _awsCognitoUserPoolUiCustomizationSensitive = <String>{};
 final class AwsCognitoUserPoolUiCustomization extends Resource {
   AwsCognitoUserPoolUiCustomization(
     super.localName, {
-    TfArg<String>? clientId,
+    RefTo<AwsCognitoUserPoolClient>? clientId,
     TfArg<String>? css,
     TfArg<String>? imageFile,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,11 +25,11 @@ final class AwsCognitoUserPoolUiCustomization extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'client_id': ?clientId,
+           'client_id': ?clientId?.encodeAs('id'),
            'css': ?css,
            'image_file': ?imageFile,
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
          },
        );
 

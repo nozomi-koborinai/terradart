@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+
 /// Sensitive field paths for `aws_acmpca_permission`.
 const Set<String> _awsAcmpcaPermissionSensitive = <String>{};
 
@@ -51,7 +54,7 @@ final class AwsAcmpcaPermission extends Resource {
   AwsAcmpcaPermission(
     super.localName, {
     required EnumList<AcmpcaPermissionActions> actions,
-    required TfArg<String> certificateAuthorityArn,
+    required RefTo<AwsAcmpcaCertificateAuthority> certificateAuthorityArn,
     required AcmpcaPermissionPrincipal principal,
     TfArg<String>? region,
     TfArg<String>? sourceAccount,
@@ -63,7 +66,7 @@ final class AwsAcmpcaPermission extends Resource {
          terraformType: tfType,
          argMap: {
            'actions': actions,
-           'certificate_authority_arn': certificateAuthorityArn,
+           'certificate_authority_arn': certificateAuthorityArn.encodeAs('arn'),
            'principal': principal,
            'region': ?region,
            'source_account': ?sourceAccount,

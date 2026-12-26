@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 import '../secretsmanager/aws_secretsmanager_secret_version.dart';
 
 /// Sensitive field paths for `aws_secretsmanager_secret_version`.
@@ -15,7 +17,7 @@ final class DataAwsSecretsmanagerSecretVersion extends Data {
   DataAwsSecretsmanagerSecretVersion(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> secretId,
+    required RefTo<AwsSecretsmanagerSecret> secretId,
     TfArg<String>? versionId,
     TfArg<String>? versionStage,
     super.dependsOn,
@@ -25,7 +27,7 @@ final class DataAwsSecretsmanagerSecretVersion extends Data {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'secret_id': secretId,
+           'secret_id': secretId.encodeAs('id'),
            'version_id': ?versionId,
            'version_stage': ?versionStage,
          },

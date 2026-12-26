@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_dynamodb_table_export`.
@@ -121,8 +123,8 @@ final class AwsDynamodbTableExport extends Resource {
     TfArg<String>? s3BucketOwner,
     TfArg<String>? s3Prefix,
     DynamodbTableExportS3SseAlgorithm? s3SseAlgorithm,
-    TfArg<String>? s3SseKmsKeyId,
-    required TfArg<String> tableArn,
+    RefTo<AwsKmsKey>? s3SseKmsKeyId,
+    required RefTo<AwsDynamodbTable> tableArn,
     DynamodbTableExportIncrementalExportSpecification?
     incrementalExportSpecification,
     super.lifecycle,
@@ -140,8 +142,8 @@ final class AwsDynamodbTableExport extends Resource {
            's3_bucket_owner': ?s3BucketOwner,
            's3_prefix': ?s3Prefix,
            's3_sse_algorithm': ?s3SseAlgorithm,
-           's3_sse_kms_key_id': ?s3SseKmsKeyId,
-           'table_arn': tableArn,
+           's3_sse_kms_key_id': ?s3SseKmsKeyId?.encodeAs('id'),
+           'table_arn': tableArn.encodeAs('arn'),
            if (incrementalExportSpecification != null)
              'incremental_export_specification': TfArg.literal(
                incrementalExportSpecification.encode(),

@@ -4,7 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_elastictranscoder_pipeline`.
 const Set<String> _awsElastictranscoderPipelineSensitive = <String>{};
@@ -142,20 +144,20 @@ final class ElastictranscoderPipelineNotifications {
     this.warning,
   });
 
-  final TfArg<String>? completed;
+  final RefTo<AwsSnsTopic>? completed;
 
   final TfArg<String>? error;
 
   final TfArg<String>? progressing;
 
-  final TfArg<String>? warning;
+  final RefTo<AwsSnsTopic>? warning;
 
   @internal
   Map<String, Object?> encode() => {
-    'completed': ?completed?.toTfJson(),
+    'completed': ?completed?.encodeAs('arn').toTfJson(),
     'error': ?error?.toTfJson(),
     'progressing': ?progressing?.toTfJson(),
-    'warning': ?warning?.toTfJson(),
+    'warning': ?warning?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -207,10 +209,10 @@ final class ElastictranscoderPipelineThumbnailConfigPermissions {
 final class AwsElastictranscoderPipeline extends Resource {
   AwsElastictranscoderPipeline(
     super.localName, {
-    TfArg<String>? awsKmsKeyArn,
+    RefTo<AwsKmsKey>? awsKmsKeyArn,
     required TfArg<String> inputBucket,
     TfArg<String>? name,
-    TfArg<String>? outputBucket,
+    RefTo<AwsS3Bucket>? outputBucket,
     TfArg<String>? region,
     required RefTo<AwsIamRole> role,
     ElastictranscoderPipelineContentConfig? contentConfig,
@@ -227,10 +229,10 @@ final class AwsElastictranscoderPipeline extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'aws_kms_key_arn': ?awsKmsKeyArn,
+           'aws_kms_key_arn': ?awsKmsKeyArn?.encodeAs('arn'),
            'input_bucket': inputBucket,
            'name': ?name,
-           'output_bucket': ?outputBucket,
+           'output_bucket': ?outputBucket?.encodeAs('bucket'),
            'region': ?region,
            'role': role.encodeAs('arn'),
            if (contentConfig != null)

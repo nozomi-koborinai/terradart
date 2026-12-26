@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_dsql_cluster`.
 const Set<String> _awsDsqlClusterSensitive = <String>{};
 
@@ -29,7 +31,7 @@ final class AwsDsqlCluster extends Resource {
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
     TfArg<bool>? forceDestroy,
-    TfArg<String>? kmsEncryptionKey,
+    RefTo<AwsKmsKey>? kmsEncryptionKey,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<DsqlClusterMultiRegionProperties>? multiRegionProperties,
@@ -42,7 +44,7 @@ final class AwsDsqlCluster extends Resource {
          argMap: {
            'deletion_protection_enabled': ?deletionProtectionEnabled,
            'force_destroy': ?forceDestroy,
-           'kms_encryption_key': ?kmsEncryptionKey,
+           'kms_encryption_key': ?kmsEncryptionKey?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            if (multiRegionProperties != null)

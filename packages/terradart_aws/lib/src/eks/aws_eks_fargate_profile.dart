@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_eks_fargate_profile`.
 const Set<String> _awsEksFargateProfileSensitive = <String>{};
@@ -29,9 +31,9 @@ final class EksFargateProfileSelector {
 final class AwsEksFargateProfile extends Resource {
   AwsEksFargateProfile(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     required TfArg<String> fargateProfileName,
-    required TfArg<String> podExecutionRoleArn,
+    required RefTo<AwsIamRole> podExecutionRoleArn,
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
     TfArg<Map<String, String>>? tags,
@@ -43,9 +45,9 @@ final class AwsEksFargateProfile extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'fargate_profile_name': fargateProfileName,
-           'pod_execution_role_arn': podExecutionRoleArn,
+           'pod_execution_role_arn': podExecutionRoleArn.encodeAs('arn'),
            'region': ?region,
            'subnet_ids': ?subnetIds?.encodeAs('id'),
            'tags': ?tags,

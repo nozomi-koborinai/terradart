@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
+
 /// Sensitive field paths for `aws_workspacesweb_user_access_logging_settings`.
 const Set<String> _awsWorkspaceswebUserAccessLoggingSettingsSensitive =
     <String>{};
@@ -10,7 +12,7 @@ const Set<String> _awsWorkspaceswebUserAccessLoggingSettingsSensitive =
 final class AwsWorkspaceswebUserAccessLoggingSettings extends Resource {
   AwsWorkspaceswebUserAccessLoggingSettings(
     super.localName, {
-    required TfArg<String> kinesisStreamArn,
+    required RefTo<AwsKinesisStream> kinesisStreamArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -20,7 +22,7 @@ final class AwsWorkspaceswebUserAccessLoggingSettings extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'kinesis_stream_arn': kinesisStreamArn,
+           'kinesis_stream_arn': kinesisStreamArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

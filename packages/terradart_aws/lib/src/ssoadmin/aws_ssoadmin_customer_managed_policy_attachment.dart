@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_policy.dart' show AwsIamPolicy;
+import '../ssoadmin/aws_ssoadmin_permission_set.dart'
+    show AwsSsoadminPermissionSet;
+
 /// Sensitive field paths for `aws_ssoadmin_customer_managed_policy_attachment`.
 const Set<String> _awsSsoadminCustomerManagedPolicyAttachmentSensitive =
     <String>{};
@@ -16,13 +20,13 @@ final class SsoadminCustomerManagedPolicyAttachmentCustomerManagedPolicyReferenc
     this.path,
   });
 
-  final TfArg<String> name;
+  final RefTo<AwsIamPolicy> name;
 
   final TfArg<String>? path;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'path': ?path?.toTfJson(),
   };
 }
@@ -32,7 +36,7 @@ final class AwsSsoadminCustomerManagedPolicyAttachment extends Resource {
   AwsSsoadminCustomerManagedPolicyAttachment(
     super.localName, {
     required TfArg<String> instanceArn,
-    required TfArg<String> permissionSetArn,
+    required RefTo<AwsSsoadminPermissionSet> permissionSetArn,
     TfArg<String>? region,
     required SsoadminCustomerManagedPolicyAttachmentCustomerManagedPolicyReference
     customerManagedPolicyReference,
@@ -44,7 +48,7 @@ final class AwsSsoadminCustomerManagedPolicyAttachment extends Resource {
          terraformType: tfType,
          argMap: {
            'instance_arn': instanceArn,
-           'permission_set_arn': permissionSetArn,
+           'permission_set_arn': permissionSetArn.encodeAs('arn'),
            'region': ?region,
            'customer_managed_policy_reference': TfArg.literal(
              customerManagedPolicyReference.encode(),

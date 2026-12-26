@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../location/aws_location_geofence_collection.dart'
+    show AwsLocationGeofenceCollection;
+import '../location/aws_location_tracker.dart' show AwsLocationTracker;
+
 /// Sensitive field paths for `aws_location_tracker_association`.
 const Set<String> _awsLocationTrackerAssociationSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _awsLocationTrackerAssociationSensitive = <String>{};
 final class AwsLocationTrackerAssociation extends Resource {
   AwsLocationTrackerAssociation(
     super.localName, {
-    required TfArg<String> consumerArn,
+    required RefTo<AwsLocationGeofenceCollection> consumerArn,
     TfArg<String>? region,
-    required TfArg<String> trackerName,
+    required RefTo<AwsLocationTracker> trackerName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AwsLocationTrackerAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'consumer_arn': consumerArn,
+           'consumer_arn': consumerArn.encodeAs('collection_arn'),
            'region': ?region,
-           'tracker_name': trackerName,
+           'tracker_name': trackerName.encodeAs('tracker_name'),
          },
        );
 

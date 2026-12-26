@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elasticache/aws_elasticache_cluster.dart' show AwsElasticacheCluster;
+import '../elasticache/aws_elasticache_replication_group.dart'
+    show AwsElasticacheReplicationGroup;
+
 /// Sensitive field paths for `aws_elasticache_service_update_actions`.
 const Set<String> _awsElasticacheServiceUpdateActionsSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _awsElasticacheServiceUpdateActionsSensitive = <String>{};
 final class DataAwsElasticacheServiceUpdateActions extends Data {
   DataAwsElasticacheServiceUpdateActions(
     super.localName, {
-    TfArg<String>? cacheClusterId,
+    RefTo<AwsElasticacheCluster>? cacheClusterId,
     TfArg<String>? region,
-    TfArg<String>? replicationGroupId,
+    RefTo<AwsElasticacheReplicationGroup>? replicationGroupId,
     TfArg<List<String>>? serviceUpdateStatus,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,11 @@ final class DataAwsElasticacheServiceUpdateActions extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cache_cluster_id': ?cacheClusterId,
+           'cache_cluster_id': ?cacheClusterId?.encodeAs('cluster_id'),
            'region': ?region,
-           'replication_group_id': ?replicationGroupId,
+           'replication_group_id': ?replicationGroupId?.encodeAs(
+             'replication_group_id',
+           ),
            'service_update_status': ?serviceUpdateStatus,
          },
        );

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+
 /// Sensitive field paths for `aws_dynamodb_contributor_insights`.
 const Set<String> _awsDynamodbContributorInsightsSensitive = <String>{};
 
@@ -34,7 +36,7 @@ final class AwsDynamodbContributorInsights extends Resource {
     TfArg<String>? indexName,
     DynamodbContributorInsightsMode? mode,
     TfArg<String>? region,
-    required TfArg<String> tableName,
+    required RefTo<AwsDynamodbTable> tableName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,7 +47,7 @@ final class AwsDynamodbContributorInsights extends Resource {
            'index_name': ?indexName,
            'mode': ?mode,
            'region': ?region,
-           'table_name': tableName,
+           'table_name': tableName.encodeAs('name'),
          },
        );
 

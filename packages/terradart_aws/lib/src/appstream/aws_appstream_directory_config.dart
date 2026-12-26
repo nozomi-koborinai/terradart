@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
+
 /// Sensitive field paths for `aws_appstream_directory_config`.
 const Set<String> _awsAppstreamDirectoryConfigSensitive = <String>{
   'service_account_credentials.account_password',
@@ -17,13 +20,15 @@ final class AppstreamDirectoryConfigCertificateBasedAuthProperties {
     this.status,
   });
 
-  final TfArg<String>? certificateAuthorityArn;
+  final RefTo<AwsAcmpcaCertificateAuthority>? certificateAuthorityArn;
 
   final AppstreamDirectoryConfigStatus? status;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_authority_arn': ?certificateAuthorityArn?.toTfJson(),
+    'certificate_authority_arn': ?certificateAuthorityArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'status': ?status?.toTfJson(),
   };
 }

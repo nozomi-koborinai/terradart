@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+
 /// Sensitive field paths for `aws_networkmanager_core_network`.
 const Set<String> _awsNetworkmanagerCoreNetworkSensitive = <String>{};
 
@@ -92,7 +95,7 @@ final class AwsNetworkmanagerCoreNetwork extends Resource {
     NetworkmanagerCoreNetworkBasePolicy? basePolicy,
     TfArg<bool>? createBasePolicy,
     TfArg<String>? description,
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -104,7 +107,7 @@ final class AwsNetworkmanagerCoreNetwork extends Resource {
            ...?basePolicy?.argMap,
            'create_base_policy': ?createBasePolicy,
            'description': ?description,
-           'global_network_id': globalNetworkId,
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'tags': ?tags,
          },
        );

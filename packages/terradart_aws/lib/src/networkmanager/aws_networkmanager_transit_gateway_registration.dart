@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+
 /// Sensitive field paths for `aws_networkmanager_transit_gateway_registration`.
 const Set<String> _awsNetworkmanagerTransitGatewayRegistrationSensitive =
     <String>{};
@@ -10,8 +14,8 @@ const Set<String> _awsNetworkmanagerTransitGatewayRegistrationSensitive =
 final class AwsNetworkmanagerTransitGatewayRegistration extends Resource {
   AwsNetworkmanagerTransitGatewayRegistration(
     super.localName, {
-    required TfArg<String> globalNetworkId,
-    required TfArg<String> transitGatewayArn,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,8 +23,8 @@ final class AwsNetworkmanagerTransitGatewayRegistration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'global_network_id': globalNetworkId,
-           'transit_gateway_arn': transitGatewayArn,
+           'global_network_id': globalNetworkId.encodeAs('id'),
+           'transit_gateway_arn': transitGatewayArn.encodeAs('arn'),
          },
        );
 

@@ -3,8 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_eip.dart' show AwsEip;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_lb`.
@@ -361,11 +363,11 @@ final class LbHealthCheckLogs {
 final class LbIpamPools {
   const LbIpamPools({required this.ipv4IpamPoolId});
 
-  final TfArg<String> ipv4IpamPoolId;
+  final RefTo<AwsVpcIpamPool> ipv4IpamPoolId;
 
   @internal
   Map<String, Object?> encode() => {
-    'ipv4_ipam_pool_id': ipv4IpamPoolId.toTfJson(),
+    'ipv4_ipam_pool_id': ipv4IpamPoolId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -392,7 +394,7 @@ final class LbSubnetMapping {
     required this.subnetId,
   });
 
-  final TfArg<String>? allocationId;
+  final RefTo<AwsEip>? allocationId;
 
   final TfArg<String>? ipv6Address;
 
@@ -402,7 +404,7 @@ final class LbSubnetMapping {
 
   @internal
   Map<String, Object?> encode() => {
-    'allocation_id': ?allocationId?.toTfJson(),
+    'allocation_id': ?allocationId?.encodeAs('id').toTfJson(),
     'ipv6_address': ?ipv6Address?.toTfJson(),
     'private_ipv4_address': ?privateIpv4Address?.toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),

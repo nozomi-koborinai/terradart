@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+
 /// Sensitive field paths for `aws_redshift_snapshot_copy`.
 const Set<String> _awsRedshiftSnapshotCopySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsRedshiftSnapshotCopySensitive = <String>{};
 final class AwsRedshiftSnapshotCopy extends Resource {
   AwsRedshiftSnapshotCopy(
     super.localName, {
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     required TfArg<String> destinationRegion,
     TfArg<num>? manualSnapshotRetentionPeriod,
     TfArg<String>? region,
@@ -22,7 +24,7 @@ final class AwsRedshiftSnapshotCopy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('id'),
            'destination_region': destinationRegion,
            'manual_snapshot_retention_period': ?manualSnapshotRetentionPeriod,
            'region': ?region,

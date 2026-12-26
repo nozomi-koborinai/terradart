@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ecs/aws_ecs_capacity_provider.dart' show AwsEcsCapacityProvider;
+import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
+import '../ecs/aws_ecs_daemon_task_definition.dart'
+    show AwsEcsDaemonTaskDefinition;
+
 /// Sensitive field paths for `aws_ecs_daemon`.
 const Set<String> _awsEcsDaemonSensitive = <String>{};
 
@@ -65,9 +70,9 @@ final class EcsDaemonAlarms {
 final class AwsEcsDaemon extends Resource {
   AwsEcsDaemon(
     super.localName, {
-    required TfArg<List<String>> capacityProviderArns,
-    TfArg<String>? clusterArn,
-    required TfArg<String> daemonTaskDefinitionArn,
+    required TfArg<List<RefTo<AwsEcsCapacityProvider>>> capacityProviderArns,
+    RefTo<AwsEcsCluster>? clusterArn,
+    required RefTo<AwsEcsDaemonTaskDefinition> daemonTaskDefinitionArn,
     TfArg<bool>? enableEcsManagedTags,
     TfArg<bool>? enableExecuteCommand,
     required TfArg<String> name,
@@ -82,9 +87,11 @@ final class AwsEcsDaemon extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'capacity_provider_arns': capacityProviderArns,
-           'cluster_arn': ?clusterArn,
-           'daemon_task_definition_arn': daemonTaskDefinitionArn,
+           'capacity_provider_arns': capacityProviderArns.encodeAs('arn'),
+           'cluster_arn': ?clusterArn?.encodeAs('arn'),
+           'daemon_task_definition_arn': daemonTaskDefinitionArn.encodeAs(
+             'arn',
+           ),
            'enable_ecs_managed_tags': ?enableEcsManagedTags,
            'enable_execute_command': ?enableExecuteCommand,
            'name': name,

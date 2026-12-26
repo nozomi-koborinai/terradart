@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
+
 /// Sensitive field paths for `aws_vpc_endpoint_service_allowed_principal`.
 const Set<String> _awsVpcEndpointServiceAllowedPrincipalSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsVpcEndpointServiceAllowedPrincipal extends Resource {
     super.localName, {
     required TfArg<String> principalArn,
     TfArg<String>? region,
-    required TfArg<String> vpcEndpointServiceId,
+    required RefTo<AwsVpcEndpointService> vpcEndpointServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsVpcEndpointServiceAllowedPrincipal extends Resource {
          argMap: {
            'principal_arn': principalArn,
            'region': ?region,
-           'vpc_endpoint_service_id': vpcEndpointServiceId,
+           'vpc_endpoint_service_id': vpcEndpointServiceId.encodeAs('id'),
          },
        );
 

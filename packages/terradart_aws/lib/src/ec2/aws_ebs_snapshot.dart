@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_volume.dart' show AwsEbsVolume;
+
 /// Sensitive field paths for `aws_ebs_snapshot`.
 const Set<String> _awsEbsSnapshotSensitive = <String>{};
 
@@ -16,7 +18,7 @@ final class AwsEbsSnapshot extends Resource {
     TfArg<String>? storageTier,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? temporaryRestoreDays,
-    required TfArg<String> volumeId,
+    required RefTo<AwsEbsVolume> volumeId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -31,7 +33,7 @@ final class AwsEbsSnapshot extends Resource {
            'storage_tier': ?storageTier,
            'tags': ?tags,
            'temporary_restore_days': ?temporaryRestoreDays,
-           'volume_id': volumeId,
+           'volume_id': volumeId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../shield/aws_shield_drt_access_role_arn_association.dart'
+    show AwsShieldDrtAccessRoleArnAssociation;
 
 /// Sensitive field paths for `aws_shield_drt_access_log_bucket_association`.
 const Set<String> _awsShieldDrtAccessLogBucketAssociationSensitive = <String>{};
@@ -12,7 +14,7 @@ final class AwsShieldDrtAccessLogBucketAssociation extends Resource {
   AwsShieldDrtAccessLogBucketAssociation(
     super.localName, {
     required RefTo<AwsS3Bucket> logBucket,
-    required TfArg<String> roleArnAssociationId,
+    required RefTo<AwsShieldDrtAccessRoleArnAssociation> roleArnAssociationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsShieldDrtAccessLogBucketAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'log_bucket': logBucket.encodeAs('id'),
-           'role_arn_association_id': roleArnAssociationId,
+           'role_arn_association_id': roleArnAssociationId.encodeAs('id'),
          },
        );
 

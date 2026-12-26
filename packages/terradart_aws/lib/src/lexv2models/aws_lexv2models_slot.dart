@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lexv2models/aws_lexv2models_bot.dart' show AwsLexv2modelsBot;
+import '../lexv2models/aws_lexv2models_bot_locale.dart'
+    show AwsLexv2modelsBotLocale;
+import '../lexv2models/aws_lexv2models_slot_type.dart'
+    show AwsLexv2modelsSlotType;
+
 /// Sensitive field paths for `aws_lexv2models_slot`.
 const Set<String> _awsLexv2modelsSlotSensitive = <String>{};
 
@@ -69,7 +75,7 @@ final class Lexv2modelsSlotSpecification {
 
   final TfArg<String> mapBlockKey;
 
-  final TfArg<String> slotTypeId;
+  final RefTo<AwsLexv2modelsSlotType> slotTypeId;
 
   final List<Lexv2modelsSlotSpecificationValueElicitationSetting>?
   valueElicitationSetting;
@@ -77,7 +83,7 @@ final class Lexv2modelsSlotSpecification {
   @internal
   Map<String, Object?> encode() => {
     'map_block_key': mapBlockKey.toTfJson(),
-    'slot_type_id': slotTypeId.toTfJson(),
+    'slot_type_id': slotTypeId.encodeAs('slot_type_id').toTfJson(),
     if (valueElicitationSetting != null)
       'value_elicitation_setting': [
         for (final e in valueElicitationSetting!) e.encode(),
@@ -709,11 +715,11 @@ final class Lexv2modelsSlotResolutionSetting {
 final class AwsLexv2modelsSlot extends Resource {
   AwsLexv2modelsSlot(
     super.localName, {
-    required TfArg<String> botId,
+    required RefTo<AwsLexv2modelsBot> botId,
     required TfArg<String> botVersion,
     TfArg<String>? description,
     required TfArg<String> intentId,
-    required TfArg<String> localeId,
+    required RefTo<AwsLexv2modelsBotLocale> localeId,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<String>? slotTypeId,
@@ -728,11 +734,11 @@ final class AwsLexv2modelsSlot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bot_id': botId,
+           'bot_id': botId.encodeAs('id'),
            'bot_version': botVersion,
            'description': ?description,
            'intent_id': intentId,
-           'locale_id': localeId,
+           'locale_id': localeId.encodeAs('locale_id'),
            'name': name,
            'region': ?region,
            'slot_type_id': ?slotTypeId,

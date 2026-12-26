@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../api_gateway/aws_api_gateway_authorizer.dart';
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
 
 /// Sensitive field paths for `aws_api_gateway_authorizer`.
 const Set<String> _awsApiGatewayAuthorizerSensitive = <String>{};
@@ -13,7 +14,7 @@ final class DataAwsApiGatewayAuthorizer extends Data {
     super.localName, {
     required TfArg<String> authorizerId,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -22,7 +23,7 @@ final class DataAwsApiGatewayAuthorizer extends Data {
          argMap: {
            'authorizer_id': authorizerId,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
          },
        );
 

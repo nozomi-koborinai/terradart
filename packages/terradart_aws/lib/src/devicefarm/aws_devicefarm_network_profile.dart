@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../devicefarm/aws_devicefarm_project.dart' show AwsDevicefarmProject;
+
 /// Sensitive field paths for `aws_devicefarm_network_profile`.
 const Set<String> _awsDevicefarmNetworkProfileSensitive = <String>{};
 
@@ -34,7 +36,7 @@ final class AwsDevicefarmNetworkProfile extends Resource {
     TfArg<num>? downlinkJitterMs,
     TfArg<num>? downlinkLossPercent,
     required TfArg<String> name,
-    required TfArg<String> projectArn,
+    required RefTo<AwsDevicefarmProject> projectArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     DevicefarmNetworkProfileType? type,
@@ -55,7 +57,7 @@ final class AwsDevicefarmNetworkProfile extends Resource {
            'downlink_jitter_ms': ?downlinkJitterMs,
            'downlink_loss_percent': ?downlinkLossPercent,
            'name': name,
-           'project_arn': projectArn,
+           'project_arn': projectArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            'type': ?type,

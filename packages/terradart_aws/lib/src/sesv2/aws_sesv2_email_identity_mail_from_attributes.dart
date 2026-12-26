@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_email_identity.dart' show AwsSesv2EmailIdentity;
+
 /// Sensitive field paths for `aws_sesv2_email_identity_mail_from_attributes`.
 const Set<String> _awsSesv2EmailIdentityMailFromAttributesSensitive =
     <String>{};
@@ -39,7 +41,7 @@ final class AwsSesv2EmailIdentityMailFromAttributes extends Resource {
     super.localName, {
     Sesv2EmailIdentityMailFromAttributesBehaviorOnMxFailure?
     behaviorOnMxFailure,
-    required TfArg<String> emailIdentity,
+    required RefTo<AwsSesv2EmailIdentity> emailIdentity,
     TfArg<String>? mailFromDomain,
     TfArg<String>? region,
     super.lifecycle,
@@ -50,7 +52,7 @@ final class AwsSesv2EmailIdentityMailFromAttributes extends Resource {
          terraformType: tfType,
          argMap: {
            'behavior_on_mx_failure': ?behaviorOnMxFailure,
-           'email_identity': emailIdentity,
+           'email_identity': emailIdentity.encodeAs('email_identity'),
            'mail_from_domain': ?mailFromDomain,
            'region': ?region,
          },

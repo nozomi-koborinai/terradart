@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acmpca/aws_acmpca_certificate_authority.dart'
+    show AwsAcmpcaCertificateAuthority;
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../msk/aws_msk_configuration.dart' show AwsMskConfiguration;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_msk_cluster`.
@@ -69,7 +76,7 @@ final class MskClusterBrokerNodeGroupInfo {
 
   final MskClusterAzDistribution? azDistribution;
 
-  final TfArg<List<String>> clientSubnets;
+  final TfArg<List<RefTo<AwsSubnet>>> clientSubnets;
 
   final TfArg<String> instanceType;
 
@@ -82,7 +89,7 @@ final class MskClusterBrokerNodeGroupInfo {
   @internal
   Map<String, Object?> encode() => {
     'az_distribution': ?azDistribution?.toTfJson(),
-    'client_subnets': clientSubnets.toTfJson(),
+    'client_subnets': clientSubnets.encodeAs('id').toTfJson(),
     'instance_type': instanceType.toTfJson(),
     'security_groups': securityGroups.encodeAs('id').toTfJson(),
     'connectivity_info': ?connectivityInfo?.encode(),
@@ -298,11 +305,14 @@ final class MskClusterClientAuthentication {
 final class MskClusterTls {
   const MskClusterTls({this.certificateAuthorityArns});
 
-  final TfArg<List<String>>? certificateAuthorityArns;
+  final TfArg<List<RefTo<AwsAcmpcaCertificateAuthority>>>?
+  certificateAuthorityArns;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_authority_arns': ?certificateAuthorityArns?.toTfJson(),
+    'certificate_authority_arns': ?certificateAuthorityArns
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -315,13 +325,13 @@ final class MskClusterConfigurationInfo {
     required this.revision,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsMskConfiguration> arn;
 
   final TfArg<num> revision;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'revision': revision.toTfJson(),
   };
 }
@@ -335,13 +345,15 @@ final class MskClusterEncryptionInfo {
     this.encryptionInTransit,
   });
 
-  final TfArg<String>? encryptionAtRestKmsKeyArn;
+  final RefTo<AwsKmsKey>? encryptionAtRestKmsKeyArn;
 
   final MskClusterEncryptionInTransit? encryptionInTransit;
 
   @internal
   Map<String, Object?> encode() => {
-    'encryption_at_rest_kms_key_arn': ?encryptionAtRestKmsKeyArn?.toTfJson(),
+    'encryption_at_rest_kms_key_arn': ?encryptionAtRestKmsKeyArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     'encryption_in_transit': ?encryptionInTransit?.encode(),
   };
 }
@@ -439,13 +451,13 @@ final class MskClusterCloudwatchLogs {
 final class MskClusterFirehose {
   const MskClusterFirehose({this.deliveryStream, required this.enabled});
 
-  final TfArg<String>? deliveryStream;
+  final RefTo<AwsKinesisFirehoseDeliveryStream>? deliveryStream;
 
   final TfArg<bool> enabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream': ?deliveryStream?.toTfJson(),
+    'delivery_stream': ?deliveryStream?.encodeAs('name').toTfJson(),
     'enabled': enabled.toTfJson(),
   };
 }

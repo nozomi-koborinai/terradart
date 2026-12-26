@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../securitylake/aws_securitylake_custom_log_source.dart'
+    show AwsSecuritylakeCustomLogSource;
+
 /// Sensitive field paths for `aws_securitylake_subscriber`.
 const Set<String> _awsSecuritylakeSubscriberSensitive = <String>{};
 
@@ -126,13 +129,13 @@ final class SecuritylakeSubscriberCustomLogSourceResource {
     this.sourceVersion,
   });
 
-  final TfArg<String> sourceName;
+  final RefTo<AwsSecuritylakeCustomLogSource> sourceName;
 
   final TfArg<String>? sourceVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'source_name': sourceName.toTfJson(),
+    'source_name': sourceName.encodeAs('source_name').toTfJson(),
     'source_version': ?sourceVersion?.toTfJson(),
   };
 }

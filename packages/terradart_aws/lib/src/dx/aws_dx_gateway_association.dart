@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
+import '../dx/aws_dx_gateway_association_proposal.dart'
+    show AwsDxGatewayAssociationProposal;
+
 /// Sensitive field paths for `aws_dx_gateway_association`.
 const Set<String> _awsDxGatewayAssociationSensitive = <String>{};
 
@@ -12,8 +16,8 @@ final class AwsDxGatewayAssociation extends Resource {
     TfArg<List<String>>? allowedPrefixes,
     TfArg<String>? associatedGatewayId,
     TfArg<String>? associatedGatewayOwnerAccountId,
-    required TfArg<String> dxGatewayId,
-    TfArg<String>? proposalId,
+    required RefTo<AwsDxGateway> dxGatewayId,
+    RefTo<AwsDxGatewayAssociationProposal>? proposalId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -26,8 +30,8 @@ final class AwsDxGatewayAssociation extends Resource {
            'associated_gateway_id': ?associatedGatewayId,
            'associated_gateway_owner_account_id':
                ?associatedGatewayOwnerAccountId,
-           'dx_gateway_id': dxGatewayId,
-           'proposal_id': ?proposalId,
+           'dx_gateway_id': dxGatewayId.encodeAs('id'),
+           'proposal_id': ?proposalId?.encodeAs('id'),
            'region': ?region,
          },
        );

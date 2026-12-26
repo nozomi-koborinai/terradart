@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
+import '../ecs/aws_ecs_service.dart' show AwsEcsService;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../route53/aws_route53_record.dart' show AwsRoute53Record;
+import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+
 /// Sensitive field paths for `aws_arcregionswitch_plan`.
 const Set<String> _awsArcregionswitchPlanSensitive = <String>{
   'workflow.step.custom_action_lambda_config.lambda.payload',
@@ -127,12 +136,12 @@ final class ArcregionswitchPlanS3Configuration {
 
   final TfArg<String> bucketOwner;
 
-  final TfArg<String> bucketPath;
+  final RefTo<AwsS3Bucket> bucketPath;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket_owner': bucketOwner.toTfJson(),
-    'bucket_path': bucketPath.toTfJson(),
+    'bucket_path': bucketPath.encodeAs('bucket').toTfJson(),
   };
 }
 
@@ -778,7 +787,7 @@ final class ArcregionswitchPlanLambda {
     this.payload,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsLambdaFunction> arn;
 
   final TfArg<String>? crossAccountRole;
 
@@ -788,7 +797,7 @@ final class ArcregionswitchPlanLambda {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'cross_account_role': ?crossAccountRole?.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
     'payload': ?payload?.toTfJson(),
@@ -1035,7 +1044,7 @@ final class ArcregionswitchPlanAsg {
     this.externalId,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsAutoscalingGroup> arn;
 
   final TfArg<String>? crossAccountRole;
 
@@ -1043,7 +1052,7 @@ final class ArcregionswitchPlanAsg {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'cross_account_role': ?crossAccountRole?.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
   };
@@ -1148,20 +1157,20 @@ final class ArcregionswitchPlanService {
     required this.serviceArn,
   });
 
-  final TfArg<String> clusterArn;
+  final RefTo<AwsEcsCluster> clusterArn;
 
   final TfArg<String>? crossAccountRole;
 
   final TfArg<String>? externalId;
 
-  final TfArg<String> serviceArn;
+  final RefTo<AwsEcsService> serviceArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'cluster_arn': clusterArn.toTfJson(),
+    'cluster_arn': clusterArn.encodeAs('arn').toTfJson(),
     'cross_account_role': ?crossAccountRole?.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
-    'service_arn': serviceArn.toTfJson(),
+    'service_arn': serviceArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -1347,13 +1356,13 @@ final class ArcregionswitchPlanExecutionApprovalConfig {
     this.timeoutMinutes,
   });
 
-  final TfArg<String> approvalRole;
+  final RefTo<AwsIamRole> approvalRole;
 
   final TfArg<num>? timeoutMinutes;
 
   @internal
   Map<String, Object?> encode() => {
-    'approval_role': approvalRole.toTfJson(),
+    'approval_role': approvalRole.encodeAs('arn').toTfJson(),
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
   };
 }
@@ -1877,9 +1886,9 @@ final class ArcregionswitchPlanRoute53HealthCheckConfig {
 
   final TfArg<String>? externalId;
 
-  final TfArg<String> hostedZoneId;
+  final RefTo<AwsRoute53Zone> hostedZoneId;
 
-  final TfArg<String> recordName;
+  final RefTo<AwsRoute53Record> recordName;
 
   final TfArg<num>? timeoutMinutes;
 
@@ -1889,8 +1898,8 @@ final class ArcregionswitchPlanRoute53HealthCheckConfig {
   Map<String, Object?> encode() => {
     'cross_account_role': ?crossAccountRole?.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
-    'hosted_zone_id': hostedZoneId.toTfJson(),
-    'record_name': recordName.toTfJson(),
+    'hosted_zone_id': hostedZoneId.encodeAs('zone_id').toTfJson(),
+    'record_name': recordName.encodeAs('name').toTfJson(),
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
     if (recordSet != null)
       'record_set': [for (final e in recordSet!) e.encode()],
@@ -1923,7 +1932,7 @@ final class AwsArcregionswitchPlan extends Resource {
   AwsArcregionswitchPlan(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> executionRole,
+    required RefTo<AwsIamRole> executionRole,
     required TfArg<String> name,
     TfArg<String>? primaryRegion,
     required ArcregionswitchPlanRecoveryApproach recoveryApproach,
@@ -1944,7 +1953,7 @@ final class AwsArcregionswitchPlan extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'execution_role': executionRole,
+           'execution_role': executionRole.encodeAs('arn'),
            'name': name,
            'primary_region': ?primaryRegion,
            'recovery_approach': recoveryApproach,

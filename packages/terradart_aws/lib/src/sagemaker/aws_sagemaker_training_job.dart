@@ -7,6 +7,10 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_mlflow_tracking_server.dart'
+    show AwsSagemakerMlflowTrackingServer;
+import '../sagemaker/aws_sagemaker_model_package_group.dart'
+    show AwsSagemakerModelPackageGroup;
 
 /// Sensitive field paths for `aws_sagemaker_training_job`.
 const Set<String> _awsSagemakerTrainingJobSensitive = <String>{};
@@ -1708,14 +1712,14 @@ final class SagemakerTrainingJobMlflowConfig {
 
   final TfArg<String>? mlflowExperimentName;
 
-  final TfArg<String> mlflowResourceArn;
+  final RefTo<AwsSagemakerMlflowTrackingServer> mlflowResourceArn;
 
   final TfArg<String>? mlflowRunName;
 
   @internal
   Map<String, Object?> encode() => {
     'mlflow_experiment_name': ?mlflowExperimentName?.toTfJson(),
-    'mlflow_resource_arn': mlflowResourceArn.toTfJson(),
+    'mlflow_resource_arn': mlflowResourceArn.encodeAs('arn').toTfJson(),
     'mlflow_run_name': ?mlflowRunName?.toTfJson(),
   };
 }
@@ -1729,13 +1733,13 @@ final class SagemakerTrainingJobModelPackageConfig {
     this.sourceModelPackageArn,
   });
 
-  final TfArg<String> modelPackageGroupArn;
+  final RefTo<AwsSagemakerModelPackageGroup> modelPackageGroupArn;
 
   final TfArg<String>? sourceModelPackageArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'model_package_group_arn': modelPackageGroupArn.toTfJson(),
+    'model_package_group_arn': modelPackageGroupArn.encodeAs('arn').toTfJson(),
     'source_model_package_arn': ?sourceModelPackageArn?.toTfJson(),
   };
 }
@@ -1895,7 +1899,7 @@ final class SagemakerTrainingJobResourceConfig {
 
   final TfArg<String>? trainingPlanArn;
 
-  final TfArg<String>? volumeKmsKeyId;
+  final RefTo<AwsKmsKey>? volumeKmsKeyId;
 
   final TfArg<num>? volumeSizeInGb;
 
@@ -1910,7 +1914,7 @@ final class SagemakerTrainingJobResourceConfig {
     'instance_type': ?instanceType?.toTfJson(),
     'keep_alive_period_in_seconds': ?keepAlivePeriodInSeconds?.toTfJson(),
     'training_plan_arn': ?trainingPlanArn?.toTfJson(),
-    'volume_kms_key_id': ?volumeKmsKeyId?.toTfJson(),
+    'volume_kms_key_id': ?volumeKmsKeyId?.encodeAs('arn').toTfJson(),
     'volume_size_in_gb': ?volumeSizeInGb?.toTfJson(),
     if (instanceGroups != null)
       'instance_groups': [for (final e in instanceGroups!) e.encode()],

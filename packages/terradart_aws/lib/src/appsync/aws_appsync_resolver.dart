@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_function.dart' show AwsAppsyncFunction;
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_resolver`.
 const Set<String> _awsAppsyncResolverSensitive = <String>{};
 
@@ -114,10 +117,12 @@ final class AppsyncResolverCachingConfig {
 final class AppsyncResolverPipelineConfig {
   const AppsyncResolverPipelineConfig({this.functions});
 
-  final TfArg<List<String>>? functions;
+  final TfArg<List<RefTo<AwsAppsyncFunction>>>? functions;
 
   @internal
-  Map<String, Object?> encode() => {'functions': ?functions?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'functions': ?functions?.encodeAs('function_id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `runtime` block of
@@ -242,7 +247,7 @@ final class AppsyncResolverLambdaConflictHandlerConfig {
 final class AwsAppsyncResolver extends Resource {
   AwsAppsyncResolver(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsAppsyncGraphqlApi> apiId,
     TfArg<String>? code,
     AppsyncResolverBackend? backend,
     required TfArg<String> field,
@@ -262,7 +267,7 @@ final class AwsAppsyncResolver extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'code': ?code,
            ...?backend?.argMap,
            'field': field,

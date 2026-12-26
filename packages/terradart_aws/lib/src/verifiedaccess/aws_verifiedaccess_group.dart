@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../verifiedaccess/aws_verifiedaccess_instance.dart'
+    show AwsVerifiedaccessInstance;
 
 /// Sensitive field paths for `aws_verifiedaccess_group`.
 const Set<String> _awsVerifiedaccessGroupSensitive = <String>{};
@@ -36,7 +38,7 @@ final class AwsVerifiedaccessGroup extends Resource {
     TfArg<String>? policyDocument,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> verifiedaccessInstanceId,
+    required RefTo<AwsVerifiedaccessInstance> verifiedaccessInstanceId,
     VerifiedaccessGroupSseConfiguration? sseConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -49,7 +51,9 @@ final class AwsVerifiedaccessGroup extends Resource {
            'policy_document': ?policyDocument,
            'region': ?region,
            'tags': ?tags,
-           'verifiedaccess_instance_id': verifiedaccessInstanceId,
+           'verifiedaccess_instance_id': verifiedaccessInstanceId.encodeAs(
+             'id',
+           ),
            if (sseConfiguration != null)
              'sse_configuration': TfArg.literal(sseConfiguration.encode()),
          },

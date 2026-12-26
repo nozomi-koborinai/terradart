@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../prometheus/aws_prometheus_scraper.dart' show AwsPrometheusScraper;
 
 /// Sensitive field paths for `aws_prometheus_scraper_logging_configuration`.
 const Set<String> _awsPrometheusScraperLoggingConfigurationSensitive =
@@ -81,7 +82,7 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
     TfArg<String>? region,
     EnumList<PrometheusScraperLoggingConfigurationScraperComponents>?
     scraperComponents,
-    required TfArg<String> scraperId,
+    required RefTo<AwsPrometheusScraper> scraperId,
     List<PrometheusScraperLoggingConfigurationLoggingDestination>?
     loggingDestination,
     super.lifecycle,
@@ -93,7 +94,7 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
          argMap: {
            'region': ?region,
            'scraper_components': ?scraperComponents,
-           'scraper_id': scraperId,
+           'scraper_id': scraperId.encodeAs('id'),
            if (loggingDestination != null)
              'logging_destination': TfArg.literal([
                for (final e in loggingDestination) e.encode(),

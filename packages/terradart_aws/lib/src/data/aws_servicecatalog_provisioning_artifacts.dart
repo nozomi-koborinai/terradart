@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_product.dart'
+    show AwsServicecatalogProduct;
+
 /// Sensitive field paths for `aws_servicecatalog_provisioning_artifacts`.
 const Set<String> _awsServicecatalogProvisioningArtifactsSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class DataAwsServicecatalogProvisioningArtifacts extends Data {
   DataAwsServicecatalogProvisioningArtifacts(
     super.localName, {
     TfArg<String>? acceptLanguage,
-    required TfArg<String> productId,
+    required RefTo<AwsServicecatalogProduct> productId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -19,7 +22,7 @@ final class DataAwsServicecatalogProvisioningArtifacts extends Data {
          terraformType: tfType,
          argMap: {
            'accept_language': ?acceptLanguage,
-           'product_id': productId,
+           'product_id': productId.encodeAs('id'),
            'region': ?region,
          },
        );

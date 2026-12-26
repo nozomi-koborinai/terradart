@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../medialive/aws_medialive_input_security_group.dart'
+    show AwsMedialiveInputSecurityGroup;
 
 /// Sensitive field paths for `aws_medialive_input`.
 const Set<String> _awsMedialiveInputSensitive = <String>{};
@@ -142,7 +144,7 @@ final class MedialiveInputVpc {
 final class AwsMedialiveInput extends Resource {
   AwsMedialiveInput(
     super.localName, {
-    TfArg<List<String>>? inputSecurityGroups,
+    TfArg<List<RefTo<AwsMedialiveInputSecurityGroup>>>? inputSecurityGroups,
     required TfArg<String> name,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
@@ -160,7 +162,7 @@ final class AwsMedialiveInput extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'input_security_groups': ?inputSecurityGroups,
+           'input_security_groups': ?inputSecurityGroups?.encodeAs('id'),
            'name': name,
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),

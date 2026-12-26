@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../media/aws_media_store_container.dart' show AwsMediaStoreContainer;
+
 /// Sensitive field paths for `aws_media_store_container_policy`.
 const Set<String> _awsMediaStoreContainerPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsMediaStoreContainerPolicySensitive = <String>{};
 final class AwsMediaStoreContainerPolicy extends Resource {
   AwsMediaStoreContainerPolicy(
     super.localName, {
-    required TfArg<String> containerName,
+    required RefTo<AwsMediaStoreContainer> containerName,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsMediaStoreContainerPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_name': containerName,
+           'container_name': containerName.encodeAs('name'),
            'policy': policy,
            'region': ?region,
          },

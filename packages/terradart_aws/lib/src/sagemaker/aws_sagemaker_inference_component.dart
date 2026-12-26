@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+import '../sagemaker/aws_sagemaker_endpoint.dart' show AwsSagemakerEndpoint;
+import '../sagemaker/aws_sagemaker_model.dart' show AwsSagemakerModel;
+
 /// Sensitive field paths for `aws_sagemaker_inference_component`.
 const Set<String> _awsSagemakerInferenceComponentSensitive = <String>{};
 
@@ -134,10 +139,12 @@ final class SagemakerInferenceComponentAutoRollbackConfiguration {
 final class SagemakerInferenceComponentAlarms {
   const SagemakerInferenceComponentAlarms({required this.alarmName});
 
-  final TfArg<String> alarmName;
+  final RefTo<AwsCloudwatchMetricAlarm> alarmName;
 
   @internal
-  Map<String, Object?> encode() => {'alarm_name': alarmName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'alarm_name': alarmName.encodeAs('alarm_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `deployment_config.rolling_update_policy` block of
@@ -263,11 +270,11 @@ final class SagemakerInferenceComponentSpecification {
     this.startupParameters,
   });
 
-  final TfArg<String>? baseInferenceComponentName;
+  final RefTo<AwsSagemakerInferenceComponent>? baseInferenceComponentName;
 
   final SagemakerInferenceComponentInstanceType? instanceType;
 
-  final TfArg<String>? modelName;
+  final RefTo<AwsSagemakerModel>? modelName;
 
   final List<SagemakerInferenceComponentComputeResourceRequirements>?
   computeResourceRequirements;
@@ -282,9 +289,11 @@ final class SagemakerInferenceComponentSpecification {
 
   @internal
   Map<String, Object?> encode() => {
-    'base_inference_component_name': ?baseInferenceComponentName?.toTfJson(),
+    'base_inference_component_name': ?baseInferenceComponentName
+        ?.encodeAs('name')
+        .toTfJson(),
     'instance_type': ?instanceType?.toTfJson(),
-    'model_name': ?modelName?.toTfJson(),
+    'model_name': ?modelName?.encodeAs('name').toTfJson(),
     if (computeResourceRequirements != null)
       'compute_resource_requirements': [
         for (final e in computeResourceRequirements!) e.encode(),
@@ -1675,7 +1684,7 @@ final class SagemakerInferenceComponentSpecifications {
 
   final SagemakerInferenceComponentInstanceType? instanceType;
 
-  final TfArg<String>? modelName;
+  final RefTo<AwsSagemakerModel>? modelName;
 
   final List<SagemakerInferenceComponentComputeResourceRequirements>?
   computeResourceRequirements;
@@ -1692,7 +1701,7 @@ final class SagemakerInferenceComponentSpecifications {
   Map<String, Object?> encode() => {
     'base_inference_component_name': ?baseInferenceComponentName?.toTfJson(),
     'instance_type': ?instanceType?.toTfJson(),
-    'model_name': ?modelName?.toTfJson(),
+    'model_name': ?modelName?.encodeAs('name').toTfJson(),
     if (computeResourceRequirements != null)
       'compute_resource_requirements': [
         for (final e in computeResourceRequirements!) e.encode(),
@@ -1712,7 +1721,7 @@ final class SagemakerInferenceComponentSpecifications {
 final class AwsSagemakerInferenceComponent extends Resource {
   AwsSagemakerInferenceComponent(
     super.localName, {
-    required TfArg<String> endpointName,
+    required RefTo<AwsSagemakerEndpoint> endpointName,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -1727,7 +1736,7 @@ final class AwsSagemakerInferenceComponent extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'endpoint_name': endpointName,
+           'endpoint_name': endpointName.encodeAs('name'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

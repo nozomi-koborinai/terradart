@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../config/aws_config_config_rule.dart' show AwsConfigConfigRule;
+
 /// Sensitive field paths for `aws_config_remediation_configuration`.
 const Set<String> _awsConfigRemediationConfigurationSensitive = <String>{};
 
@@ -91,7 +93,7 @@ final class AwsConfigRemediationConfiguration extends Resource {
   AwsConfigRemediationConfiguration(
     super.localName, {
     TfArg<bool>? automatic,
-    required TfArg<String> configRuleName,
+    required RefTo<AwsConfigConfigRule> configRuleName,
     TfArg<num>? maximumAutomaticAttempts,
     TfArg<String>? region,
     TfArg<String>? resourceType,
@@ -109,7 +111,7 @@ final class AwsConfigRemediationConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'automatic': ?automatic,
-           'config_rule_name': configRuleName,
+           'config_rule_name': configRuleName.encodeAs('name'),
            'maximum_automatic_attempts': ?maximumAutomaticAttempts,
            'region': ?region,
            'resource_type': ?resourceType,

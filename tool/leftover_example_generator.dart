@@ -889,10 +889,15 @@ final class _LeftoverRenderer {
       }
       if (json is List) {
         if (!element.startsWith('RefTo<')) return dart;
-        return dart.replaceAllMapped(
-          RegExp(r"'[^']*'"),
-          (m) => 'RefTo.literal(${m[0]})',
-        );
+        final items = [
+          for (final item in json)
+            switch (value) {
+              LiteralDummy() => LiteralDummy(item as Object).dart,
+              BoundDummy() => BoundDummy(item as Object).dart,
+              DartDummy() || IncludeDummy() => '$item',
+            },
+        ];
+        return '[${items.map((e) => 'RefTo.literal($e)').join(', ')}]';
       }
       if (json is! String) return null;
       if (element == 'String') return '[$dart]';

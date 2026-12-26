@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
+
 /// Sensitive field paths for `aws_api_gateway_domain_name`.
 const Set<String> _awsApiGatewayDomainNameSensitive = <String>{
   'certificate_private_key',
@@ -211,12 +214,12 @@ final class ApiGatewayDomainNameMutualTlsAuthentication {
 
   final TfArg<String> truststoreUri;
 
-  final TfArg<String>? truststoreVersion;
+  final RefTo<AwsS3Object>? truststoreVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'truststore_uri': truststoreUri.toTfJson(),
-    'truststore_version': ?truststoreVersion?.toTfJson(),
+    'truststore_version': ?truststoreVersion?.encodeAs('version_id').toTfJson(),
   };
 }
 
@@ -224,17 +227,17 @@ final class ApiGatewayDomainNameMutualTlsAuthentication {
 final class AwsApiGatewayDomainName extends Resource {
   AwsApiGatewayDomainName(
     super.localName, {
-    TfArg<String>? certificateArn,
+    RefTo<AwsAcmCertificate>? certificateArn,
     TfArg<String>? certificateBody,
     TfArg<String>? certificateChain,
     TfArg<String>? certificateName,
     Sensitive<String>? certificatePrivateKey,
     required TfArg<String> domainName,
     ApiGatewayDomainNameEndpointAccessMode? endpointAccessMode,
-    TfArg<String>? ownershipVerificationCertificateArn,
+    RefTo<AwsAcmCertificate>? ownershipVerificationCertificateArn,
     TfArg<String>? policy,
     TfArg<String>? region,
-    TfArg<String>? regionalCertificateArn,
+    RefTo<AwsAcmCertificate>? regionalCertificateArn,
     TfArg<String>? regionalCertificateName,
     ApiGatewayDomainNameRoutingMode? routingMode,
     ApiGatewayDomainNameSecurityPolicy? securityPolicy,
@@ -248,7 +251,7 @@ final class AwsApiGatewayDomainName extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_arn': ?certificateArn,
+           'certificate_arn': ?certificateArn?.encodeAs('arn'),
            'certificate_body': ?certificateBody,
            'certificate_chain': ?certificateChain,
            'certificate_name': ?certificateName,
@@ -256,10 +259,10 @@ final class AwsApiGatewayDomainName extends Resource {
            'domain_name': domainName,
            'endpoint_access_mode': ?endpointAccessMode,
            'ownership_verification_certificate_arn':
-               ?ownershipVerificationCertificateArn,
+               ?ownershipVerificationCertificateArn?.encodeAs('arn'),
            'policy': ?policy,
            'region': ?region,
-           'regional_certificate_arn': ?regionalCertificateArn,
+           'regional_certificate_arn': ?regionalCertificateArn?.encodeAs('arn'),
            'regional_certificate_name': ?regionalCertificateName,
            'routing_mode': ?routingMode,
            'security_policy': ?securityPolicy,

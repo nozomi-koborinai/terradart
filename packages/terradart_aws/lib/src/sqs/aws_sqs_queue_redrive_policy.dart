@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
+
 /// Sensitive field paths for `aws_sqs_queue_redrive_policy`.
 const Set<String> _awsSqsQueueRedrivePolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsSqsQueueRedrivePolicySensitive = <String>{};
 final class AwsSqsQueueRedrivePolicy extends Resource {
   AwsSqsQueueRedrivePolicy(
     super.localName, {
-    required TfArg<String> queueUrl,
+    required RefTo<AwsSqsQueue> queueUrl,
     required TfArg<String> redrivePolicy,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsSqsQueueRedrivePolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'queue_url': queueUrl,
+           'queue_url': queueUrl.encodeAs('id'),
            'redrive_policy': redrivePolicy,
            'region': ?region,
          },

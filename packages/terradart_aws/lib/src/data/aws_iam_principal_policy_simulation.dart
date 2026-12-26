@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_user.dart' show AwsIamUser;
+
 /// Sensitive field paths for `aws_iam_principal_policy_simulation`.
 const Set<String> _awsIamPrincipalPolicySimulationSensitive = <String>{};
 
@@ -38,7 +40,7 @@ final class DataAwsIamPrincipalPolicySimulation extends Data {
     TfArg<List<String>>? additionalPoliciesJson,
     TfArg<String>? callerArn,
     TfArg<List<String>>? permissionsBoundaryPoliciesJson,
-    required TfArg<String> policySourceArn,
+    required RefTo<AwsIamUser> policySourceArn,
     TfArg<List<String>>? resourceArns,
     TfArg<String>? resourceHandlingOption,
     TfArg<String>? resourceOwnerAccountId,
@@ -55,7 +57,7 @@ final class DataAwsIamPrincipalPolicySimulation extends Data {
            'caller_arn': ?callerArn,
            'permissions_boundary_policies_json':
                ?permissionsBoundaryPoliciesJson,
-           'policy_source_arn': policySourceArn,
+           'policy_source_arn': policySourceArn.encodeAs('arn'),
            'resource_arns': ?resourceArns,
            'resource_handling_option': ?resourceHandlingOption,
            'resource_owner_account_id': ?resourceOwnerAccountId,

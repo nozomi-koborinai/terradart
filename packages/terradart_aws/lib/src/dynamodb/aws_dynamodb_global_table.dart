@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+
 /// Sensitive field paths for `aws_dynamodb_global_table`.
 const Set<String> _awsDynamodbGlobalTableSensitive = <String>{};
 
@@ -22,7 +24,7 @@ final class DynamodbGlobalTableReplica {
 final class AwsDynamodbGlobalTable extends Resource {
   AwsDynamodbGlobalTable(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<AwsDynamodbTable> name,
     TfArg<String>? region,
     required List<DynamodbGlobalTableReplica> replica,
     super.lifecycle,
@@ -32,7 +34,7 @@ final class AwsDynamodbGlobalTable extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'name': name,
+           'name': name.encodeAs('name'),
            'region': ?region,
            'replica': TfArg.literal([for (final e in replica) e.encode()]),
          },

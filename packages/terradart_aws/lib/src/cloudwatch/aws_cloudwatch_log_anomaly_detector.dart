@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_cloudwatch_log_anomaly_detector`.
@@ -58,7 +59,7 @@ final class AwsCloudwatchLogAnomalyDetector extends Resource {
     CloudwatchLogAnomalyDetectorEvaluationFrequency? evaluationFrequency,
     TfArg<String>? filterPattern,
     RefTo<AwsKmsKey>? kmsKeyId,
-    required TfArg<List<String>> logGroupArnList,
+    required TfArg<List<RefTo<AwsCloudwatchLogGroup>>> logGroupArnList,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -74,7 +75,7 @@ final class AwsCloudwatchLogAnomalyDetector extends Resource {
            'evaluation_frequency': ?evaluationFrequency,
            'filter_pattern': ?filterPattern,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
-           'log_group_arn_list': logGroupArnList,
+           'log_group_arn_list': logGroupArnList.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

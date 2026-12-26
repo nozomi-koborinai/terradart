@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../connect/aws_connect_routing_profile.dart'
+    show AwsConnectRoutingProfile;
+import '../connect/aws_connect_security_profile.dart'
+    show AwsConnectSecurityProfile;
+import '../connect/aws_connect_user_hierarchy_group.dart'
+    show AwsConnectUserHierarchyGroup;
+
 /// Sensitive field paths for `aws_connect_user`.
 const Set<String> _awsConnectUserSensitive = <String>{'password'};
 
@@ -81,13 +89,13 @@ final class AwsConnectUser extends Resource {
   AwsConnectUser(
     super.localName, {
     TfArg<String>? directoryUserId,
-    TfArg<String>? hierarchyGroupId,
-    required TfArg<String> instanceId,
+    RefTo<AwsConnectUserHierarchyGroup>? hierarchyGroupId,
+    required RefTo<AwsConnectInstance> instanceId,
     required TfArg<String> name,
     Sensitive<String>? password,
     TfArg<String>? region,
-    required TfArg<String> routingProfileId,
-    required TfArg<List<String>> securityProfileIds,
+    required RefTo<AwsConnectRoutingProfile> routingProfileId,
+    required TfArg<List<RefTo<AwsConnectSecurityProfile>>> securityProfileIds,
     TfArg<Map<String, String>>? tags,
     ConnectUserIdentityInfo? identityInfo,
     required ConnectUserPhoneConfig phoneConfig,
@@ -99,13 +107,19 @@ final class AwsConnectUser extends Resource {
          terraformType: tfType,
          argMap: {
            'directory_user_id': ?directoryUserId,
-           'hierarchy_group_id': ?hierarchyGroupId,
-           'instance_id': instanceId,
+           'hierarchy_group_id': ?hierarchyGroupId?.encodeAs(
+             'hierarchy_group_id',
+           ),
+           'instance_id': instanceId.encodeAs('id'),
            'name': name,
            'password': ?password,
            'region': ?region,
-           'routing_profile_id': routingProfileId,
-           'security_profile_ids': securityProfileIds,
+           'routing_profile_id': routingProfileId.encodeAs(
+             'routing_profile_id',
+           ),
+           'security_profile_ids': securityProfileIds.encodeAs(
+             'security_profile_id',
+           ),
            'tags': ?tags,
            if (identityInfo != null)
              'identity_info': TfArg.literal(identityInfo.encode()),

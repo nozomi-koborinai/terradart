@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3tables/aws_s3tables_namespace.dart' show AwsS3tablesNamespace;
+import '../s3tables/aws_s3tables_table_bucket.dart' show AwsS3tablesTableBucket;
+
 /// Sensitive field paths for `aws_s3tables_table`.
 const Set<String> _awsS3tablesTableSensitive = <String>{};
 
@@ -96,9 +99,9 @@ final class AwsS3tablesTable extends Resource {
     required S3tablesTableFormat format,
     TfArg<Map<String, Object?>>? maintenanceConfiguration,
     required TfArg<String> name,
-    required TfArg<String> namespace,
+    required RefTo<AwsS3tablesNamespace> namespace,
     TfArg<String>? region,
-    required TfArg<String> tableBucketArn,
+    required RefTo<AwsS3tablesTableBucket> tableBucketArn,
     TfArg<Map<String, String>>? tags,
     List<S3tablesTableMetadata>? metadata,
     super.lifecycle,
@@ -112,9 +115,9 @@ final class AwsS3tablesTable extends Resource {
            'format': format,
            'maintenance_configuration': ?maintenanceConfiguration,
            'name': name,
-           'namespace': namespace,
+           'namespace': namespace.encodeAs('namespace'),
            'region': ?region,
-           'table_bucket_arn': tableBucketArn,
+           'table_bucket_arn': tableBucketArn.encodeAs('arn'),
            'tags': ?tags,
            if (metadata != null)
              'metadata': TfArg.literal([for (final e in metadata) e.encode()]),

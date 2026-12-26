@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud9/aws_cloud9_environment_ec2.dart' show AwsCloud9EnvironmentEc2;
+import '../iam/aws_iam_user.dart' show AwsIamUser;
+
 /// Sensitive field paths for `aws_cloud9_environment_membership`.
 const Set<String> _awsCloud9EnvironmentMembershipSensitive = <String>{};
 
@@ -36,10 +39,10 @@ extension type const Cloud9EnvironmentMembershipPermissions._(TfArg<String> _)
 final class AwsCloud9EnvironmentMembership extends Resource {
   AwsCloud9EnvironmentMembership(
     super.localName, {
-    required TfArg<String> environmentId,
+    required RefTo<AwsCloud9EnvironmentEc2> environmentId,
     required Cloud9EnvironmentMembershipPermissions permissions,
     TfArg<String>? region,
-    required TfArg<String> userArn,
+    required RefTo<AwsIamUser> userArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -47,10 +50,10 @@ final class AwsCloud9EnvironmentMembership extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('id'),
            'permissions': permissions,
            'region': ?region,
-           'user_arn': userArn,
+           'user_arn': userArn.encodeAs('arn'),
          },
        );
 

@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apprunner/aws_apprunner_service.dart' show AwsApprunnerService;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 
 /// Sensitive field paths for `aws_apprunner_vpc_ingress_connection`.
 const Set<String> _awsApprunnerVpcIngressConnectionSensitive = <String>{};
@@ -17,13 +19,13 @@ final class ApprunnerVpcIngressConnectionIngressVpcConfiguration {
     this.vpcId,
   });
 
-  final TfArg<String>? vpcEndpointId;
+  final RefTo<AwsVpcEndpoint>? vpcEndpointId;
 
   final RefTo<AwsVpc>? vpcId;
 
   @internal
   Map<String, Object?> encode() => {
-    'vpc_endpoint_id': ?vpcEndpointId?.toTfJson(),
+    'vpc_endpoint_id': ?vpcEndpointId?.encodeAs('id').toTfJson(),
     'vpc_id': ?vpcId?.encodeAs('id').toTfJson(),
   };
 }
@@ -34,7 +36,7 @@ final class AwsApprunnerVpcIngressConnection extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> serviceArn,
+    required RefTo<AwsApprunnerService> serviceArn,
     TfArg<Map<String, String>>? tags,
     required ApprunnerVpcIngressConnectionIngressVpcConfiguration
     ingressVpcConfiguration,
@@ -47,7 +49,7 @@ final class AwsApprunnerVpcIngressConnection extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           'service_arn': serviceArn,
+           'service_arn': serviceArn.encodeAs('arn'),
            'tags': ?tags,
            'ingress_vpc_configuration': TfArg.literal(
              ingressVpcConfiguration.encode(),

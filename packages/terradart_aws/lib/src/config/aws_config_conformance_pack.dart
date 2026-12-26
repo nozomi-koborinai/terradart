@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+
 /// Sensitive field paths for `aws_config_conformance_pack`.
 const Set<String> _awsConfigConformancePackSensitive = <String>{};
 
@@ -30,7 +32,7 @@ final class ConfigConformancePackInputParameter {
 final class AwsConfigConformancePack extends Resource {
   AwsConfigConformancePack(
     super.localName, {
-    TfArg<String>? deliveryS3Bucket,
+    RefTo<AwsS3Bucket>? deliveryS3Bucket,
     TfArg<String>? deliveryS3KeyPrefix,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -44,7 +46,7 @@ final class AwsConfigConformancePack extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'delivery_s3_bucket': ?deliveryS3Bucket,
+           'delivery_s3_bucket': ?deliveryS3Bucket?.encodeAs('bucket'),
            'delivery_s3_key_prefix': ?deliveryS3KeyPrefix,
            'name': name,
            'region': ?region,

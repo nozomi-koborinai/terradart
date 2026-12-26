@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_lb.dart' show AwsLightsailLb;
+import '../lightsail/aws_lightsail_lb_certificate.dart'
+    show AwsLightsailLbCertificate;
+
 /// Sensitive field paths for `aws_lightsail_lb_certificate_attachment`.
 const Set<String> _awsLightsailLbCertificateAttachmentSensitive = <String>{};
 
@@ -9,8 +13,8 @@ const Set<String> _awsLightsailLbCertificateAttachmentSensitive = <String>{};
 final class AwsLightsailLbCertificateAttachment extends Resource {
   AwsLightsailLbCertificateAttachment(
     super.localName, {
-    required TfArg<String> certificateName,
-    required TfArg<String> lbName,
+    required RefTo<AwsLightsailLbCertificate> certificateName,
+    required RefTo<AwsLightsailLb> lbName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -19,8 +23,8 @@ final class AwsLightsailLbCertificateAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_name': certificateName,
-           'lb_name': lbName,
+           'certificate_name': certificateName.encodeAs('name'),
+           'lb_name': lbName.encodeAs('name'),
            'region': ?region,
          },
        );

@@ -5,6 +5,9 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_human_task_ui.dart'
+    show AwsSagemakerHumanTaskUi;
+import '../sagemaker/aws_sagemaker_workteam.dart' show AwsSagemakerWorkteam;
 
 /// Sensitive field paths for `aws_sagemaker_flow_definition`.
 const Set<String> _awsSagemakerFlowDefinitionSensitive = <String>{};
@@ -60,7 +63,7 @@ final class SagemakerFlowDefinitionHumanLoopConfig {
     this.publicWorkforceTaskPrice,
   });
 
-  final TfArg<String> humanTaskUiArn;
+  final RefTo<AwsSagemakerHumanTaskUi> humanTaskUiArn;
 
   final TfArg<num>? taskAvailabilityLifetimeInSeconds;
 
@@ -74,14 +77,14 @@ final class SagemakerFlowDefinitionHumanLoopConfig {
 
   final TfArg<String> taskTitle;
 
-  final TfArg<String> workteamArn;
+  final RefTo<AwsSagemakerWorkteam> workteamArn;
 
   final SagemakerFlowDefinitionPublicWorkforceTaskPrice?
   publicWorkforceTaskPrice;
 
   @internal
   Map<String, Object?> encode() => {
-    'human_task_ui_arn': humanTaskUiArn.toTfJson(),
+    'human_task_ui_arn': humanTaskUiArn.encodeAs('arn').toTfJson(),
     'task_availability_lifetime_in_seconds': ?taskAvailabilityLifetimeInSeconds
         ?.toTfJson(),
     'task_count': taskCount.toTfJson(),
@@ -89,7 +92,7 @@ final class SagemakerFlowDefinitionHumanLoopConfig {
     'task_keywords': ?taskKeywords?.toTfJson(),
     'task_time_limit_in_seconds': ?taskTimeLimitInSeconds?.toTfJson(),
     'task_title': taskTitle.toTfJson(),
-    'workteam_arn': workteamArn.toTfJson(),
+    'workteam_arn': workteamArn.encodeAs('arn').toTfJson(),
     'public_workforce_task_price': ?publicWorkforceTaskPrice?.encode(),
   };
 }

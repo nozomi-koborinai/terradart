@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../medialive/aws_medialive_multiplex.dart' show AwsMedialiveMultiplex;
+
 /// Sensitive field paths for `aws_medialive_multiplex_program`.
 const Set<String> _awsMedialiveMultiplexProgramSensitive = <String>{};
 
@@ -105,7 +107,7 @@ final class MedialiveMultiplexProgramStatmuxSettings {
 final class AwsMedialiveMultiplexProgram extends Resource {
   AwsMedialiveMultiplexProgram(
     super.localName, {
-    required TfArg<String> multiplexId,
+    required RefTo<AwsMedialiveMultiplex> multiplexId,
     required TfArg<String> programName,
     TfArg<String>? region,
     List<MedialiveMultiplexProgramSettings>? multiplexProgramSettings,
@@ -116,7 +118,7 @@ final class AwsMedialiveMultiplexProgram extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'multiplex_id': multiplexId,
+           'multiplex_id': multiplexId.encodeAs('id'),
            'program_name': programName,
            'region': ?region,
            if (multiplexProgramSettings != null)

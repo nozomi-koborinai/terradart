@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_iot_authorizer`.
 const Set<String> _awsIotAuthorizerSensitive = <String>{
   'token_signing_public_keys',
@@ -25,7 +27,7 @@ extension type const IotAuthorizerStatus._(TfArg<String> _)
 final class AwsIotAuthorizer extends Resource {
   AwsIotAuthorizer(
     super.localName, {
-    required TfArg<String> authorizerFunctionArn,
+    required RefTo<AwsLambdaFunction> authorizerFunctionArn,
     TfArg<bool>? enableCachingForHttp,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -41,7 +43,7 @@ final class AwsIotAuthorizer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'authorizer_function_arn': authorizerFunctionArn,
+           'authorizer_function_arn': authorizerFunctionArn.encodeAs('arn'),
            'enable_caching_for_http': ?enableCachingForHttp,
            'name': name,
            'region': ?region,

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_s3_bucket`.
 const Set<String> _awsS3BucketSensitive = <String>{};
@@ -656,7 +657,7 @@ final class S3BucketDestination {
 
   final RefTo<AwsS3Bucket> bucket;
 
-  final TfArg<String>? replicaKmsKeyId;
+  final RefTo<AwsKmsKey>? replicaKmsKeyId;
 
   final S3BucketDestinationStorageClass? storageClass;
 
@@ -670,7 +671,7 @@ final class S3BucketDestination {
   Map<String, Object?> encode() => {
     'account_id': ?accountId?.toTfJson(),
     'bucket': bucket.encodeAs('arn').toTfJson(),
-    'replica_kms_key_id': ?replicaKmsKeyId?.toTfJson(),
+    'replica_kms_key_id': ?replicaKmsKeyId?.encodeAs('arn').toTfJson(),
     'storage_class': ?storageClass?.toTfJson(),
     'access_control_translation': ?accessControlTranslation?.encode(),
     'metrics': ?metrics?.encode(),

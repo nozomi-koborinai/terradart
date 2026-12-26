@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami_copy.dart' show AwsAmiCopy;
+import '../organizations/aws_organizations_organization.dart'
+    show AwsOrganizationsOrganization;
+import '../organizations/aws_organizations_organizational_unit.dart'
+    show AwsOrganizationsOrganizationalUnit;
+
 /// Sensitive field paths for `aws_ami_launch_permission`.
 const Set<String> _awsAmiLaunchPermissionSensitive = <String>{};
 
@@ -37,12 +43,12 @@ sealed class AmiLaunchPermissionGrantee {
 
   /// Sets `organization_arn`.
   const factory AmiLaunchPermissionGrantee.organizationArn(
-    TfArg<String> organizationArn,
+    RefTo<AwsOrganizationsOrganization> organizationArn,
   ) = AmiLaunchPermissionGranteeOrganizationArn;
 
   /// Sets `organizational_unit_arn`.
   const factory AmiLaunchPermissionGrantee.organizationalUnitArn(
-    TfArg<String> organizationalUnitArn,
+    RefTo<AwsOrganizationsOrganizationalUnit> organizationalUnitArn,
   ) = AmiLaunchPermissionGranteeOrganizationalUnitArn;
 
   /// The Terraform argument this choice sets.
@@ -102,7 +108,7 @@ final class AmiLaunchPermissionGranteeOrganizationArn
     extends AmiLaunchPermissionGrantee {
   const AmiLaunchPermissionGranteeOrganizationArn(this.organizationArn);
 
-  final TfArg<String> organizationArn;
+  final RefTo<AwsOrganizationsOrganization> organizationArn;
 
   @internal
   @override
@@ -111,13 +117,13 @@ final class AmiLaunchPermissionGranteeOrganizationArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'organization_arn': organizationArn.toTfJson(),
+    'organization_arn': organizationArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'organization_arn': organizationArn,
+    'organization_arn': organizationArn.encodeAs('arn'),
   };
 }
 
@@ -128,7 +134,7 @@ final class AmiLaunchPermissionGranteeOrganizationalUnitArn
     this.organizationalUnitArn,
   );
 
-  final TfArg<String> organizationalUnitArn;
+  final RefTo<AwsOrganizationsOrganizationalUnit> organizationalUnitArn;
 
   @internal
   @override
@@ -137,13 +143,13 @@ final class AmiLaunchPermissionGranteeOrganizationalUnitArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'organizational_unit_arn': organizationalUnitArn.toTfJson(),
+    'organizational_unit_arn': organizationalUnitArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'organizational_unit_arn': organizationalUnitArn,
+    'organizational_unit_arn': organizationalUnitArn.encodeAs('arn'),
   };
 }
 
@@ -152,7 +158,7 @@ final class AwsAmiLaunchPermission extends Resource {
   AwsAmiLaunchPermission(
     super.localName, {
     required AmiLaunchPermissionGrantee grantee,
-    required TfArg<String> imageId,
+    required RefTo<AwsAmiCopy> imageId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -160,7 +166,11 @@ final class AwsAmiLaunchPermission extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {...grantee.argMap, 'image_id': imageId, 'region': ?region},
+         argMap: {
+           ...grantee.argMap,
+           'image_id': imageId.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_ami_launch_permission';

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elasticache/aws_elasticache_parameter_group.dart'
+    show AwsElasticacheParameterGroup;
+import '../elasticache/aws_elasticache_replication_group.dart'
+    show AwsElasticacheReplicationGroup;
+
 /// Sensitive field paths for `aws_elasticache_global_replication_group`.
 const Set<String> _awsElasticacheGlobalReplicationGroupSensitive = <String>{};
 
@@ -39,8 +44,8 @@ final class AwsElasticacheGlobalReplicationGroup extends Resource {
     TfArg<String>? globalReplicationGroupDescription,
     required TfArg<String> globalReplicationGroupIdSuffix,
     TfArg<num>? numNodeGroups,
-    TfArg<String>? parameterGroupName,
-    required TfArg<String> primaryReplicationGroupId,
+    RefTo<AwsElasticacheParameterGroup>? parameterGroupName,
+    required RefTo<AwsElasticacheReplicationGroup> primaryReplicationGroupId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -58,8 +63,10 @@ final class AwsElasticacheGlobalReplicationGroup extends Resource {
                ?globalReplicationGroupDescription,
            'global_replication_group_id_suffix': globalReplicationGroupIdSuffix,
            'num_node_groups': ?numNodeGroups,
-           'parameter_group_name': ?parameterGroupName,
-           'primary_replication_group_id': primaryReplicationGroupId,
+           'parameter_group_name': ?parameterGroupName?.encodeAs('name'),
+           'primary_replication_group_id': primaryReplicationGroupId.encodeAs(
+             'id',
+           ),
            'region': ?region,
            'tags': ?tags,
          },

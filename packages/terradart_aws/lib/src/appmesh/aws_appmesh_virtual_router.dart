@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
+
 /// Sensitive field paths for `aws_appmesh_virtual_router`.
 const Set<String> _awsAppmeshVirtualRouterSensitive = <String>{};
 
@@ -78,7 +80,7 @@ extension type const AppmeshVirtualRouterProtocol._(TfArg<String> _)
 final class AwsAppmeshVirtualRouter extends Resource {
   AwsAppmeshVirtualRouter(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -91,7 +93,7 @@ final class AwsAppmeshVirtualRouter extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('id'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,

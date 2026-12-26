@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 
@@ -294,14 +295,14 @@ final class NetworkInterfaceAttachment {
 
   final TfArg<num> deviceIndex;
 
-  final TfArg<String> instance;
+  final RefTo<AwsInstance> instance;
 
   final TfArg<num>? networkCardIndex;
 
   @internal
   Map<String, Object?> encode() => {
     'device_index': deviceIndex.toTfJson(),
-    'instance': instance.toTfJson(),
+    'instance': instance.encodeAs('id').toTfJson(),
     'network_card_index': ?networkCardIndex?.toTfJson(),
   };
 }

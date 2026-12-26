@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpn_gateway.dart' show AwsVpnGateway;
 
 /// Sensitive field paths for `aws_vpn_gateway_attachment`.
 const Set<String> _awsVpnGatewayAttachmentSensitive = <String>{};
@@ -13,7 +14,7 @@ final class AwsVpnGatewayAttachment extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsVpc> vpcId,
-    required TfArg<String> vpnGatewayId,
+    required RefTo<AwsVpnGateway> vpnGatewayId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +24,7 @@ final class AwsVpnGatewayAttachment extends Resource {
          argMap: {
            'region': ?region,
            'vpc_id': vpcId.encodeAs('id'),
-           'vpn_gateway_id': vpnGatewayId,
+           'vpn_gateway_id': vpnGatewayId.encodeAs('id'),
          },
        );
 

@@ -4,6 +4,18 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../ecr/aws_ecr_repository.dart' show AwsEcrRepository;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../imagebuilder/aws_imagebuilder_container_recipe.dart'
+    show AwsImagebuilderContainerRecipe;
+import '../imagebuilder/aws_imagebuilder_distribution_configuration.dart'
+    show AwsImagebuilderDistributionConfiguration;
+import '../imagebuilder/aws_imagebuilder_image_recipe.dart'
+    show AwsImagebuilderImageRecipe;
+import '../imagebuilder/aws_imagebuilder_infrastructure_configuration.dart'
+    show AwsImagebuilderInfrastructureConfiguration;
+import '../imagebuilder/aws_imagebuilder_workflow.dart'
+    show AwsImagebuilderWorkflow;
 
 /// Sensitive field paths for `aws_imagebuilder_image`.
 const Set<String> _awsImagebuilderImageSensitive = <String>{};
@@ -17,12 +29,12 @@ sealed class ImagebuilderImageRecipeArn {
 
   /// Sets `container_recipe_arn`.
   const factory ImagebuilderImageRecipeArn.containerRecipeArn(
-    TfArg<String> containerRecipeArn,
+    RefTo<AwsImagebuilderContainerRecipe> containerRecipeArn,
   ) = ImagebuilderImageContainerRecipeArn;
 
   /// Sets `image_recipe_arn`.
   const factory ImagebuilderImageRecipeArn.imageRecipeArn(
-    TfArg<String> imageRecipeArn,
+    RefTo<AwsImagebuilderImageRecipe> imageRecipeArn,
   ) = ImagebuilderImageRecipeArnChoice;
 
   /// The Terraform argument this choice sets.
@@ -43,7 +55,7 @@ final class ImagebuilderImageContainerRecipeArn
     extends ImagebuilderImageRecipeArn {
   const ImagebuilderImageContainerRecipeArn(this.containerRecipeArn);
 
-  final TfArg<String> containerRecipeArn;
+  final RefTo<AwsImagebuilderContainerRecipe> containerRecipeArn;
 
   @internal
   @override
@@ -52,13 +64,13 @@ final class ImagebuilderImageContainerRecipeArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'container_recipe_arn': containerRecipeArn.toTfJson(),
+    'container_recipe_arn': containerRecipeArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'container_recipe_arn': containerRecipeArn,
+    'container_recipe_arn': containerRecipeArn.encodeAs('arn'),
   };
 }
 
@@ -67,7 +79,7 @@ final class ImagebuilderImageRecipeArnChoice
     extends ImagebuilderImageRecipeArn {
   const ImagebuilderImageRecipeArnChoice(this.imageRecipeArn);
 
-  final TfArg<String> imageRecipeArn;
+  final RefTo<AwsImagebuilderImageRecipe> imageRecipeArn;
 
   @internal
   @override
@@ -76,13 +88,13 @@ final class ImagebuilderImageRecipeArnChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'image_recipe_arn': imageRecipeArn.toTfJson(),
+    'image_recipe_arn': imageRecipeArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'image_recipe_arn': imageRecipeArn,
+    'image_recipe_arn': imageRecipeArn.encodeAs('arn'),
   };
 }
 
@@ -117,12 +129,12 @@ final class ImagebuilderImageEcrConfiguration {
 
   final TfArg<List<String>>? containerTags;
 
-  final TfArg<String>? repositoryName;
+  final RefTo<AwsEcrRepository>? repositoryName;
 
   @internal
   Map<String, Object?> encode() => {
     'container_tags': ?containerTags?.toTfJson(),
-    'repository_name': ?repositoryName?.toTfJson(),
+    'repository_name': ?repositoryName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -175,7 +187,7 @@ final class ImagebuilderImageWorkflow {
 
   final TfArg<String>? parallelGroup;
 
-  final TfArg<String> workflowArn;
+  final RefTo<AwsImagebuilderWorkflow> workflowArn;
 
   final List<ImagebuilderImageParameter>? parameter;
 
@@ -183,7 +195,7 @@ final class ImagebuilderImageWorkflow {
   Map<String, Object?> encode() => {
     'on_failure': ?onFailure?.toTfJson(),
     'parallel_group': ?parallelGroup?.toTfJson(),
-    'workflow_arn': workflowArn.toTfJson(),
+    'workflow_arn': workflowArn.encodeAs('arn').toTfJson(),
     if (parameter != null)
       'parameter': [for (final e in parameter!) e.encode()],
   };
@@ -228,10 +240,12 @@ final class AwsImagebuilderImage extends Resource {
   AwsImagebuilderImage(
     super.localName, {
     required ImagebuilderImageRecipeArn recipeArn,
-    TfArg<String>? distributionConfigurationArn,
+    RefTo<AwsImagebuilderDistributionConfiguration>?
+    distributionConfigurationArn,
     TfArg<bool>? enhancedImageMetadataEnabled,
-    TfArg<String>? executionRole,
-    required TfArg<String> infrastructureConfigurationArn,
+    RefTo<AwsIamRole>? executionRole,
+    required RefTo<AwsImagebuilderInfrastructureConfiguration>
+    infrastructureConfigurationArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     ImagebuilderImageScanningConfiguration? imageScanningConfiguration,
@@ -246,10 +260,12 @@ final class AwsImagebuilderImage extends Resource {
          terraformType: tfType,
          argMap: {
            ...recipeArn.argMap,
-           'distribution_configuration_arn': ?distributionConfigurationArn,
+           'distribution_configuration_arn': ?distributionConfigurationArn
+               ?.encodeAs('arn'),
            'enhanced_image_metadata_enabled': ?enhancedImageMetadataEnabled,
-           'execution_role': ?executionRole,
-           'infrastructure_configuration_arn': infrastructureConfigurationArn,
+           'execution_role': ?executionRole?.encodeAs('arn'),
+           'infrastructure_configuration_arn': infrastructureConfigurationArn
+               .encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            if (imageScanningConfiguration != null)

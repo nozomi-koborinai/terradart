@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+
 /// Sensitive field paths for `aws_connect_phone_number`.
 const Set<String> _awsConnectPhoneNumberSensitive = <String>{};
 
@@ -533,7 +535,7 @@ final class AwsConnectPhoneNumber extends Resource {
     TfArg<String>? prefix,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> targetArn,
+    required RefTo<AwsConnectInstance> targetArn,
     required ConnectPhoneNumberType type,
     super.lifecycle,
     super.dependsOn,
@@ -547,7 +549,7 @@ final class AwsConnectPhoneNumber extends Resource {
            'prefix': ?prefix,
            'region': ?region,
            'tags': ?tags,
-           'target_arn': targetArn,
+           'target_arn': targetArn.encodeAs('arn'),
            'type': type,
          },
        );

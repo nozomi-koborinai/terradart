@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_eks_pod_identity_association`.
@@ -11,7 +12,7 @@ const Set<String> _awsEksPodIdentityAssociationSensitive = <String>{};
 final class AwsEksPodIdentityAssociation extends Resource {
   AwsEksPodIdentityAssociation(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<bool>? disableSessionTags,
     required TfArg<String> namespace,
     TfArg<String>? policy,
@@ -19,7 +20,7 @@ final class AwsEksPodIdentityAssociation extends Resource {
     required RefTo<AwsIamRole> roleArn,
     required TfArg<String> serviceAccount,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? targetRoleArn,
+    RefTo<AwsIamRole>? targetRoleArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,7 +28,7 @@ final class AwsEksPodIdentityAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'disable_session_tags': ?disableSessionTags,
            'namespace': namespace,
            'policy': ?policy,
@@ -35,7 +36,7 @@ final class AwsEksPodIdentityAssociation extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
            'service_account': serviceAccount,
            'tags': ?tags,
-           'target_role_arn': ?targetRoleArn,
+           'target_role_arn': ?targetRoleArn?.encodeAs('arn'),
          },
        );
 

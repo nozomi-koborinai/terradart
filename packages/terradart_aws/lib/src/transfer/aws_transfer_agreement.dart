@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../transfer/aws_transfer_profile.dart' show AwsTransferProfile;
+import '../transfer/aws_transfer_server.dart' show AwsTransferServer;
+
 /// Sensitive field paths for `aws_transfer_agreement`.
 const Set<String> _awsTransferAgreementSensitive = <String>{};
 
@@ -9,13 +13,13 @@ const Set<String> _awsTransferAgreementSensitive = <String>{};
 final class AwsTransferAgreement extends Resource {
   AwsTransferAgreement(
     super.localName, {
-    required TfArg<String> accessRole,
+    required RefTo<AwsIamRole> accessRole,
     required TfArg<String> baseDirectory,
     TfArg<String>? description,
-    required TfArg<String> localProfileId,
-    required TfArg<String> partnerProfileId,
+    required RefTo<AwsTransferProfile> localProfileId,
+    required RefTo<AwsTransferProfile> partnerProfileId,
     TfArg<String>? region,
-    required TfArg<String> serverId,
+    required RefTo<AwsTransferServer> serverId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -24,13 +28,13 @@ final class AwsTransferAgreement extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_role': accessRole,
+           'access_role': accessRole.encodeAs('arn'),
            'base_directory': baseDirectory,
            'description': ?description,
-           'local_profile_id': localProfileId,
-           'partner_profile_id': partnerProfileId,
+           'local_profile_id': localProfileId.encodeAs('profile_id'),
+           'partner_profile_id': partnerProfileId.encodeAs('profile_id'),
            'region': ?region,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'tags': ?tags,
          },
        );

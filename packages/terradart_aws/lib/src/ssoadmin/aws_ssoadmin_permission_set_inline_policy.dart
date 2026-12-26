@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssoadmin/aws_ssoadmin_permission_set.dart'
+    show AwsSsoadminPermissionSet;
+
 /// Sensitive field paths for `aws_ssoadmin_permission_set_inline_policy`.
 const Set<String> _awsSsoadminPermissionSetInlinePolicySensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsSsoadminPermissionSetInlinePolicy extends Resource {
     super.localName, {
     required TfArg<String> inlinePolicy,
     required TfArg<String> instanceArn,
-    required TfArg<String> permissionSetArn,
+    required RefTo<AwsSsoadminPermissionSet> permissionSetArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,7 @@ final class AwsSsoadminPermissionSetInlinePolicy extends Resource {
          argMap: {
            'inline_policy': inlinePolicy,
            'instance_arn': instanceArn,
-           'permission_set_arn': permissionSetArn,
+           'permission_set_arn': permissionSetArn.encodeAs('arn'),
            'region': ?region,
          },
        );

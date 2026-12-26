@@ -62,7 +62,7 @@ final class AwsDatazoneDomain extends Resource {
   AwsDatazoneDomain(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> domainExecutionRole,
+    required RefTo<AwsIamRole> domainExecutionRole,
     DatazoneDomainVersion? domainVersion,
     RefTo<AwsKmsKey>? kmsKeyIdentifier,
     required TfArg<String> name,
@@ -79,7 +79,7 @@ final class AwsDatazoneDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'domain_execution_role': domainExecutionRole,
+           'domain_execution_role': domainExecutionRole.encodeAs('arn'),
            'domain_version': ?domainVersion,
            'kms_key_identifier': ?kmsKeyIdentifier?.encodeAs('arn'),
            'name': name,

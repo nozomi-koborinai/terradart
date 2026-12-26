@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_parameter_group.dart' show AwsDbParameterGroup;
+import '../db/aws_db_subnet_group.dart' show AwsDbSubnetGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_rds_cluster_instance`.
@@ -94,15 +97,15 @@ final class AwsRdsClusterInstance extends Resource {
     required TfArg<String> clusterIdentifier,
     TfArg<bool>? copyTagsToSnapshot,
     TfArg<String>? customIamInstanceProfile,
-    TfArg<String>? dbParameterGroupName,
-    TfArg<String>? dbSubnetGroupName,
+    RefTo<AwsDbParameterGroup>? dbParameterGroupName,
+    RefTo<AwsDbSubnetGroup>? dbSubnetGroupName,
     required TfArg<String> engine,
     TfArg<String>? engineVersion,
     TfArg<bool>? forceDestroy,
     RdsClusterInstanceIdentifier? identifier,
     required TfArg<String> instanceClass,
     TfArg<num>? monitoringInterval,
-    TfArg<String>? monitoringRoleArn,
+    RefTo<AwsIamRole>? monitoringRoleArn,
     TfArg<bool>? performanceInsightsEnabled,
     RefTo<AwsKmsKey>? performanceInsightsKmsKeyId,
     TfArg<num>? performanceInsightsRetentionPeriod,
@@ -127,15 +130,15 @@ final class AwsRdsClusterInstance extends Resource {
            'cluster_identifier': clusterIdentifier,
            'copy_tags_to_snapshot': ?copyTagsToSnapshot,
            'custom_iam_instance_profile': ?customIamInstanceProfile,
-           'db_parameter_group_name': ?dbParameterGroupName,
-           'db_subnet_group_name': ?dbSubnetGroupName,
+           'db_parameter_group_name': ?dbParameterGroupName?.encodeAs('name'),
+           'db_subnet_group_name': ?dbSubnetGroupName?.encodeAs('name'),
            'engine': engine,
            'engine_version': ?engineVersion,
            'force_destroy': ?forceDestroy,
            ...?identifier?.argMap,
            'instance_class': instanceClass,
            'monitoring_interval': ?monitoringInterval,
-           'monitoring_role_arn': ?monitoringRoleArn,
+           'monitoring_role_arn': ?monitoringRoleArn?.encodeAs('arn'),
            'performance_insights_enabled': ?performanceInsightsEnabled,
            'performance_insights_kms_key_id': ?performanceInsightsKmsKeyId
                ?.encodeAs('arn'),

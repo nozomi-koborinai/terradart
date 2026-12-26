@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_api_key.dart' show AwsApiGatewayApiKey;
+import '../api_gateway/aws_api_gateway_usage_plan.dart'
+    show AwsApiGatewayUsagePlan;
+
 /// Sensitive field paths for `aws_api_gateway_usage_plan_key`.
 const Set<String> _awsApiGatewayUsagePlanKeySensitive = <String>{};
 
@@ -9,10 +13,10 @@ const Set<String> _awsApiGatewayUsagePlanKeySensitive = <String>{};
 final class AwsApiGatewayUsagePlanKey extends Resource {
   AwsApiGatewayUsagePlanKey(
     super.localName, {
-    required TfArg<String> keyId,
+    required RefTo<AwsApiGatewayApiKey> keyId,
     required TfArg<String> keyType,
     TfArg<String>? region,
-    required TfArg<String> usagePlanId,
+    required RefTo<AwsApiGatewayUsagePlan> usagePlanId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,10 +24,10 @@ final class AwsApiGatewayUsagePlanKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'key_id': keyId,
+           'key_id': keyId.encodeAs('id'),
            'key_type': keyType,
            'region': ?region,
-           'usage_plan_id': usagePlanId,
+           'usage_plan_id': usagePlanId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
+
 /// Sensitive field paths for `aws_vpc_ipam_pool_cidrs`.
 const Set<String> _awsVpcIpamPoolCidrsSensitive = <String>{};
 
@@ -27,7 +29,7 @@ final class DataVpcIpamPoolCidrsFilter {
 final class DataAwsVpcIpamPoolCidrs extends Data {
   DataAwsVpcIpamPoolCidrs(
     super.localName, {
-    required TfArg<String> ipamPoolId,
+    required RefTo<AwsVpcIpamPool> ipamPoolId,
     TfArg<String>? region,
     List<DataVpcIpamPoolCidrsFilter>? filter,
     super.dependsOn,
@@ -36,7 +38,7 @@ final class DataAwsVpcIpamPoolCidrs extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ipam_pool_id': ipamPoolId,
+           'ipam_pool_id': ipamPoolId.encodeAs('id'),
            'region': ?region,
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_volume.dart' show AwsEbsVolume;
+
 /// Sensitive field paths for `aws_ebs_volume_copy`.
 const Set<String> _awsEbsVolumeCopySensitive = <String>{};
 
@@ -39,7 +41,7 @@ final class AwsEbsVolumeCopy extends Resource {
     TfArg<num>? iops,
     TfArg<String>? region,
     TfArg<num>? size,
-    required TfArg<String> sourceVolumeId,
+    required RefTo<AwsEbsVolume> sourceVolumeId,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? throughput,
     EbsVolumeCopyVolumeType? volumeType,
@@ -53,7 +55,7 @@ final class AwsEbsVolumeCopy extends Resource {
            'iops': ?iops,
            'region': ?region,
            'size': ?size,
-           'source_volume_id': sourceVolumeId,
+           'source_volume_id': sourceVolumeId.encodeAs('id'),
            'tags': ?tags,
            'throughput': ?throughput,
            'volume_type': ?volumeType,

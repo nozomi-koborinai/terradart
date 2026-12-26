@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apprunner/aws_apprunner_service.dart' show AwsApprunnerService;
+
 /// Sensitive field paths for `aws_apprunner_deployment`.
 const Set<String> _awsApprunnerDeploymentSensitive = <String>{};
 
@@ -10,14 +12,14 @@ final class AwsApprunnerDeployment extends Resource {
   AwsApprunnerDeployment(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> serviceArn,
+    required RefTo<AwsApprunnerService> serviceArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'service_arn': serviceArn},
+         argMap: {'region': ?region, 'service_arn': serviceArn.encodeAs('arn')},
        );
 
   static const String tfType = 'aws_apprunner_deployment';

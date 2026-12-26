@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+
 /// Sensitive field paths for `aws_datazone_environment_blueprint`.
 const Set<String> _awsDatazoneEnvironmentBlueprintSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsDatazoneEnvironmentBlueprintSensitive = <String>{};
 final class DataAwsDatazoneEnvironmentBlueprint extends Data {
   DataAwsDatazoneEnvironmentBlueprint(
     super.localName, {
-    required TfArg<String> domainId,
+    required RefTo<AwsDatazoneDomain> domainId,
     required TfArg<bool> managed,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -19,7 +21,7 @@ final class DataAwsDatazoneEnvironmentBlueprint extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_id': domainId,
+           'domain_id': domainId.encodeAs('id'),
            'managed': managed,
            'name': name,
            'region': ?region,

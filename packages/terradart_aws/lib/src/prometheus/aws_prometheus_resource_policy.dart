@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
+
 /// Sensitive field paths for `aws_prometheus_resource_policy`.
 const Set<String> _awsPrometheusResourcePolicySensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AwsPrometheusResourcePolicy extends Resource {
     required TfArg<String> policyDocument,
     TfArg<String>? region,
     TfArg<String>? revisionId,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsPrometheusWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +26,7 @@ final class AwsPrometheusResourcePolicy extends Resource {
            'policy_document': policyDocument,
            'region': ?region,
            'revision_id': ?revisionId,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

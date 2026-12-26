@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../fsx/aws_fsx_openzfs_file_system.dart' show AwsFsxOpenzfsFileSystem;
+
 /// Sensitive field paths for `aws_datasync_location_fsx_openzfs_file_system`.
 const Set<String> _awsDatasyncLocationFsxOpenzfsFileSystemSensitive =
     <String>{};
@@ -84,9 +87,9 @@ extension type const DatasyncLocationFsxOpenzfsFileSystemVersion._(
 final class AwsDatasyncLocationFsxOpenzfsFileSystem extends Resource {
   AwsDatasyncLocationFsxOpenzfsFileSystem(
     super.localName, {
-    required TfArg<String> fsxFilesystemArn,
+    required RefTo<AwsFsxOpenzfsFileSystem> fsxFilesystemArn,
     TfArg<String>? region,
-    required TfArg<List<String>> securityGroupArns,
+    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns,
     TfArg<String>? subdirectory,
     TfArg<Map<String, String>>? tags,
     required DatasyncLocationFsxOpenzfsFileSystemProtocol protocol,
@@ -97,9 +100,9 @@ final class AwsDatasyncLocationFsxOpenzfsFileSystem extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'fsx_filesystem_arn': fsxFilesystemArn,
+           'fsx_filesystem_arn': fsxFilesystemArn.encodeAs('arn'),
            'region': ?region,
-           'security_group_arns': securityGroupArns,
+           'security_group_arns': securityGroupArns.encodeAs('arn'),
            'subdirectory': ?subdirectory,
            'tags': ?tags,
            'protocol': TfArg.literal(protocol.encode()),

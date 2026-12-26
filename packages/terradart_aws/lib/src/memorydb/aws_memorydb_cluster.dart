@@ -5,6 +5,11 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../memorydb/aws_memorydb_acl.dart' show AwsMemorydbAcl;
+import '../memorydb/aws_memorydb_multi_region_cluster.dart'
+    show AwsMemorydbMultiRegionCluster;
+import '../memorydb/aws_memorydb_snapshot.dart' show AwsMemorydbSnapshot;
+import '../memorydb/aws_memorydb_subnet_group.dart' show AwsMemorydbSubnetGroup;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_memorydb_cluster`.
@@ -143,7 +148,7 @@ sealed class MemorydbClusterSnapshot {
 
   /// Sets `snapshot_name`.
   const factory MemorydbClusterSnapshot.snapshotName(
-    TfArg<String> snapshotName,
+    RefTo<AwsMemorydbSnapshot> snapshotName,
   ) = MemorydbClusterSnapshotName;
 
   /// The Terraform argument this choice sets.
@@ -182,7 +187,7 @@ final class MemorydbClusterSnapshotArns extends MemorydbClusterSnapshot {
 final class MemorydbClusterSnapshotName extends MemorydbClusterSnapshot {
   const MemorydbClusterSnapshotName(this.snapshotName);
 
-  final TfArg<String> snapshotName;
+  final RefTo<AwsMemorydbSnapshot> snapshotName;
 
   @internal
   @override
@@ -190,18 +195,22 @@ final class MemorydbClusterSnapshotName extends MemorydbClusterSnapshot {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'snapshot_name': snapshotName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'snapshot_name': snapshotName.encodeAs('name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'snapshot_name': snapshotName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'snapshot_name': snapshotName.encodeAs('name'),
+  };
 }
 
 /// Factory wrapper for `aws_memorydb_cluster`.
 final class AwsMemorydbCluster extends Resource {
   AwsMemorydbCluster(
     super.localName, {
-    required TfArg<String> aclName,
+    required RefTo<AwsMemorydbAcl> aclName,
     TfArg<bool>? autoMinorVersionUpgrade,
     TfArg<bool>? dataTiering,
     TfArg<String>? description,
@@ -211,7 +220,7 @@ final class AwsMemorydbCluster extends Resource {
     MemorydbClusterIpDiscovery? ipDiscovery,
     RefTo<AwsKmsKey>? kmsKeyArn,
     TfArg<String>? maintenanceWindow,
-    TfArg<String>? multiRegionClusterName,
+    RefTo<AwsMemorydbMultiRegionCluster>? multiRegionClusterName,
     MemorydbClusterName? name,
     MemorydbClusterNetworkType? networkType,
     required TfArg<String> nodeType,
@@ -225,7 +234,7 @@ final class AwsMemorydbCluster extends Resource {
     TfArg<num>? snapshotRetentionLimit,
     TfArg<String>? snapshotWindow,
     RefTo<AwsSnsTopic>? snsTopicArn,
-    TfArg<String>? subnetGroupName,
+    RefTo<AwsMemorydbSubnetGroup>? subnetGroupName,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? tlsEnabled,
     super.lifecycle,
@@ -235,7 +244,7 @@ final class AwsMemorydbCluster extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'acl_name': aclName,
+           'acl_name': aclName.encodeAs('id'),
            'auto_minor_version_upgrade': ?autoMinorVersionUpgrade,
            'data_tiering': ?dataTiering,
            'description': ?description,
@@ -245,7 +254,9 @@ final class AwsMemorydbCluster extends Resource {
            'ip_discovery': ?ipDiscovery,
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            'maintenance_window': ?maintenanceWindow,
-           'multi_region_cluster_name': ?multiRegionClusterName,
+           'multi_region_cluster_name': ?multiRegionClusterName?.encodeAs(
+             'multi_region_cluster_name',
+           ),
            ...?name?.argMap,
            'network_type': ?networkType,
            'node_type': nodeType,
@@ -259,7 +270,7 @@ final class AwsMemorydbCluster extends Resource {
            'snapshot_retention_limit': ?snapshotRetentionLimit,
            'snapshot_window': ?snapshotWindow,
            'sns_topic_arn': ?snsTopicArn?.encodeAs('arn'),
-           'subnet_group_name': ?subnetGroupName,
+           'subnet_group_name': ?subnetGroupName?.encodeAs('id'),
            'tags': ?tags,
            'tls_enabled': ?tlsEnabled,
          },

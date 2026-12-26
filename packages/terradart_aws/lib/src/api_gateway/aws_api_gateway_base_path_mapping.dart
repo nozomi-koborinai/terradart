@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_domain_name.dart'
+    show AwsApiGatewayDomainName;
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
+
 /// Sensitive field paths for `aws_api_gateway_base_path_mapping`.
 const Set<String> _awsApiGatewayBasePathMappingSensitive = <String>{};
 
@@ -9,12 +14,12 @@ const Set<String> _awsApiGatewayBasePathMappingSensitive = <String>{};
 final class AwsApiGatewayBasePathMapping extends Resource {
   AwsApiGatewayBasePathMapping(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApiGatewayRestApi> apiId,
     TfArg<String>? basePath,
-    required TfArg<String> domainName,
-    TfArg<String>? domainNameId,
+    required RefTo<AwsApiGatewayDomainName> domainName,
+    RefTo<AwsApiGatewayDomainName>? domainNameId,
     TfArg<String>? region,
-    TfArg<String>? stageName,
+    RefTo<AwsApiGatewayStage>? stageName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,12 +27,12 @@ final class AwsApiGatewayBasePathMapping extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'base_path': ?basePath,
-           'domain_name': domainName,
-           'domain_name_id': ?domainNameId,
+           'domain_name': domainName.encodeAs('domain_name'),
+           'domain_name_id': ?domainNameId?.encodeAs('domain_name_id'),
            'region': ?region,
-           'stage_name': ?stageName,
+           'stage_name': ?stageName?.encodeAs('stage_name'),
          },
        );
 

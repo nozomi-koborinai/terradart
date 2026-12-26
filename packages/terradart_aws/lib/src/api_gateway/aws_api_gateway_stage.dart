@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_deployment.dart'
+    show AwsApiGatewayDeployment;
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_stage`.
 const Set<String> _awsApiGatewayStageSensitive = <String>{};
 
@@ -67,7 +71,7 @@ final class ApiGatewayStageCanarySettings {
     this.useStageCache,
   });
 
-  final TfArg<String> deploymentId;
+  final RefTo<AwsApiGatewayDeployment> deploymentId;
 
   final TfArg<num>? percentTraffic;
 
@@ -77,7 +81,7 @@ final class ApiGatewayStageCanarySettings {
 
   @internal
   Map<String, Object?> encode() => {
-    'deployment_id': deploymentId.toTfJson(),
+    'deployment_id': deploymentId.encodeAs('id').toTfJson(),
     'percent_traffic': ?percentTraffic?.toTfJson(),
     'stage_variable_overrides': ?stageVariableOverrides?.toTfJson(),
     'use_stage_cache': ?useStageCache?.toTfJson(),
@@ -91,11 +95,11 @@ final class AwsApiGatewayStage extends Resource {
     TfArg<bool>? cacheClusterEnabled,
     ApiGatewayStageCacheClusterSize? cacheClusterSize,
     TfArg<String>? clientCertificateId,
-    required TfArg<String> deploymentId,
+    required RefTo<AwsApiGatewayDeployment> deploymentId,
     TfArg<String>? description,
     TfArg<String>? documentationVersion,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     required TfArg<String> stageName,
     TfArg<Map<String, String>>? tags,
     TfArg<Map<String, String>>? variables,
@@ -112,11 +116,11 @@ final class AwsApiGatewayStage extends Resource {
            'cache_cluster_enabled': ?cacheClusterEnabled,
            'cache_cluster_size': ?cacheClusterSize,
            'client_certificate_id': ?clientCertificateId,
-           'deployment_id': deploymentId,
+           'deployment_id': deploymentId.encodeAs('id'),
            'description': ?description,
            'documentation_version': ?documentationVersion,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'stage_name': stageName,
            'tags': ?tags,
            'variables': ?variables,

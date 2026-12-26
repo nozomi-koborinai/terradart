@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_filter`.
 const Set<String> _awsGuarddutyFilterSensitive = <String>{};
 
@@ -88,7 +90,7 @@ final class AwsGuarddutyFilter extends Resource {
     super.localName, {
     required GuarddutyFilterAction action,
     TfArg<String>? description,
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     required TfArg<String> name,
     required TfArg<num> rank,
     TfArg<String>? region,
@@ -103,7 +105,7 @@ final class AwsGuarddutyFilter extends Resource {
          argMap: {
            'action': action,
            'description': ?description,
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'name': name,
            'rank': rank,
            'region': ?region,

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../organizations/aws_organizations_organization.dart'
+    show AwsOrganizationsOrganization;
+import '../ram/aws_ram_resource_share.dart' show AwsRamResourceShare;
+
 /// Sensitive field paths for `aws_ram_resource_share_associations_exclusive`.
 const Set<String> _awsRamResourceShareAssociationsExclusiveSensitive =
     <String>{};
@@ -10,10 +14,10 @@ const Set<String> _awsRamResourceShareAssociationsExclusiveSensitive =
 final class AwsRamResourceShareAssociationsExclusive extends Resource {
   AwsRamResourceShareAssociationsExclusive(
     super.localName, {
-    TfArg<List<String>>? principals,
+    TfArg<List<RefTo<AwsOrganizationsOrganization>>>? principals,
     TfArg<String>? region,
     TfArg<List<String>>? resourceArns,
-    required TfArg<String> resourceShareArn,
+    required RefTo<AwsRamResourceShare> resourceShareArn,
     TfArg<List<String>>? sources,
     super.lifecycle,
     super.dependsOn,
@@ -22,10 +26,10 @@ final class AwsRamResourceShareAssociationsExclusive extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'principals': ?principals,
+           'principals': ?principals?.encodeAs('arn'),
            'region': ?region,
            'resource_arns': ?resourceArns,
-           'resource_share_arn': resourceShareArn,
+           'resource_share_arn': resourceShareArn.encodeAs('arn'),
            'sources': ?sources,
          },
        );

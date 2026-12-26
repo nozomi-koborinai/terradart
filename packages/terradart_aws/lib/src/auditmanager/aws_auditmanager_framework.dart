@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auditmanager/aws_auditmanager_control.dart'
+    show AwsAuditmanagerControl;
+
 /// Sensitive field paths for `aws_auditmanager_framework`.
 const Set<String> _awsAuditmanagerFrameworkSensitive = <String>{};
 
@@ -29,10 +32,10 @@ final class AuditmanagerFrameworkControlSets {
 final class AuditmanagerFrameworkControls {
   const AuditmanagerFrameworkControls({required this.id});
 
-  final TfArg<String> id;
+  final RefTo<AwsAuditmanagerControl> id;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `aws_auditmanager_framework`.

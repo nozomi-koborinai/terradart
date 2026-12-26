@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_endpoint.dart' show AwsDmsEndpoint;
+import '../dms/aws_dms_replication_instance.dart'
+    show AwsDmsReplicationInstance;
+
 /// Sensitive field paths for `aws_dms_replication_task`.
 const Set<String> _awsDmsReplicationTaskSensitive = <String>{};
 
@@ -111,7 +115,7 @@ final class AwsDmsReplicationTask extends Resource {
     DmsReplicationTaskCdcStart? cdcStart,
     required DmsReplicationTaskMigrationType migrationType,
     TfArg<String>? region,
-    required TfArg<String> replicationInstanceArn,
+    required RefTo<AwsDmsReplicationInstance> replicationInstanceArn,
     required TfArg<String> replicationTaskId,
     TfArg<String>? replicationTaskSettings,
     TfArg<String>? resourceIdentifier,
@@ -119,7 +123,7 @@ final class AwsDmsReplicationTask extends Resource {
     TfArg<bool>? startReplicationTask,
     required TfArg<String> tableMappings,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> targetEndpointArn,
+    required RefTo<AwsDmsEndpoint> targetEndpointArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -130,7 +134,9 @@ final class AwsDmsReplicationTask extends Resource {
            ...?cdcStart?.argMap,
            'migration_type': migrationType,
            'region': ?region,
-           'replication_instance_arn': replicationInstanceArn,
+           'replication_instance_arn': replicationInstanceArn.encodeAs(
+             'replication_instance_arn',
+           ),
            'replication_task_id': replicationTaskId,
            'replication_task_settings': ?replicationTaskSettings,
            'resource_identifier': ?resourceIdentifier,
@@ -138,7 +144,7 @@ final class AwsDmsReplicationTask extends Resource {
            'start_replication_task': ?startReplicationTask,
            'table_mappings': tableMappings,
            'tags': ?tags,
-           'target_endpoint_arn': targetEndpointArn,
+           'target_endpoint_arn': targetEndpointArn.encodeAs('endpoint_arn'),
          },
        );
 

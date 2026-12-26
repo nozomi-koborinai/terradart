@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+
 /// Sensitive field paths for `aws_eks_access_policy_association`.
 const Set<String> _awsEksAccessPolicyAssociationSensitive = <String>{};
 
@@ -30,7 +32,7 @@ final class EksAccessPolicyAssociationAccessScope {
 final class AwsEksAccessPolicyAssociation extends Resource {
   AwsEksAccessPolicyAssociation(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     required TfArg<String> policyArn,
     required TfArg<String> principalArn,
     TfArg<String>? region,
@@ -42,7 +44,7 @@ final class AwsEksAccessPolicyAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'policy_arn': policyArn,
            'principal_arn': principalArn,
            'region': ?region,

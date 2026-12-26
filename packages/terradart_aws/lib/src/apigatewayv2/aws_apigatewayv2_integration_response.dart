@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+import '../apigatewayv2/aws_apigatewayv2_integration.dart'
+    show AwsApigatewayv2Integration;
+
 /// Sensitive field paths for `aws_apigatewayv2_integration_response`.
 const Set<String> _awsApigatewayv2IntegrationResponseSensitive = <String>{};
 
@@ -36,10 +40,10 @@ extension type const Apigatewayv2IntegrationResponseContentHandlingStrategy._(
 final class AwsApigatewayv2IntegrationResponse extends Resource {
   AwsApigatewayv2IntegrationResponse(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     Apigatewayv2IntegrationResponseContentHandlingStrategy?
     contentHandlingStrategy,
-    required TfArg<String> integrationId,
+    required RefTo<AwsApigatewayv2Integration> integrationId,
     required TfArg<String> integrationResponseKey,
     TfArg<String>? region,
     TfArg<Map<String, String>>? responseTemplates,
@@ -51,9 +55,9 @@ final class AwsApigatewayv2IntegrationResponse extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'content_handling_strategy': ?contentHandlingStrategy,
-           'integration_id': integrationId,
+           'integration_id': integrationId.encodeAs('id'),
            'integration_response_key': integrationResponseKey,
            'region': ?region,
            'response_templates': ?responseTemplates,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../notifications/aws_notifications_notification_configuration.dart'
+    show AwsNotificationsNotificationConfiguration;
+
 /// Sensitive field paths for `aws_servicequotas_auto_management`.
 const Set<String> _awsServicequotasAutoManagementSensitive = <String>{};
 
@@ -50,7 +53,7 @@ final class AwsServicequotasAutoManagement extends Resource {
   AwsServicequotasAutoManagement(
     super.localName, {
     TfArg<Map<String, List<String>>>? exclusionList,
-    TfArg<String>? notificationArn,
+    RefTo<AwsNotificationsNotificationConfiguration>? notificationArn,
     required ServicequotasAutoManagementOptInLevel optInLevel,
     required ServicequotasAutoManagementOptInType optInType,
     TfArg<String>? region,
@@ -62,7 +65,7 @@ final class AwsServicequotasAutoManagement extends Resource {
          terraformType: tfType,
          argMap: {
            'exclusion_list': ?exclusionList,
-           'notification_arn': ?notificationArn,
+           'notification_arn': ?notificationArn?.encodeAs('arn'),
            'opt_in_level': optInLevel,
            'opt_in_type': optInType,
            'region': ?region,

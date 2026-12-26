@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../s3/aws_s3_access_point.dart' show AwsS3AccessPoint;
 
 /// Sensitive field paths for `aws_s3control_object_lambda_access_point`.
 const Set<String> _awsS3controlObjectLambdaAccessPointSensitive = <String>{};
@@ -24,7 +25,7 @@ final class S3controlObjectLambdaAccessPointConfiguration {
 
   final TfArg<bool>? cloudWatchMetricsEnabled;
 
-  final TfArg<String> supportingAccessPoint;
+  final RefTo<AwsS3AccessPoint> supportingAccessPoint;
 
   final List<S3controlObjectLambdaAccessPointTransformationConfiguration>
   transformationConfiguration;
@@ -33,7 +34,7 @@ final class S3controlObjectLambdaAccessPointConfiguration {
   Map<String, Object?> encode() => {
     'allowed_features': ?allowedFeatures?.toTfJson(),
     'cloud_watch_metrics_enabled': ?cloudWatchMetricsEnabled?.toTfJson(),
-    'supporting_access_point': supportingAccessPoint.toTfJson(),
+    'supporting_access_point': supportingAccessPoint.encodeAs('arn').toTfJson(),
     'transformation_configuration': [
       for (final e in transformationConfiguration) e.encode(),
     ],

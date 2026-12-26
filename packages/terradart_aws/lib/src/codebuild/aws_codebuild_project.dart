@@ -3,10 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codebuild/aws_codebuild_fleet.dart' show AwsCodebuildFleet;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_codebuild_project`.
 const Set<String> _awsCodebuildProjectSensitive = <String>{};
@@ -647,10 +649,12 @@ extension type const CodebuildProjectEnvironmentVariableType._(TfArg<String> _)
 final class CodebuildProjectFleet {
   const CodebuildProjectFleet({this.fleetArn});
 
-  final TfArg<String>? fleetArn;
+  final RefTo<AwsCodebuildFleet>? fleetArn;
 
   @internal
-  Map<String, Object?> encode() => {'fleet_arn': ?fleetArn?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'fleet_arn': ?fleetArn?.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `environment.registry_credential` block of
@@ -1159,12 +1163,12 @@ final class AwsCodebuildProject extends Resource {
     TfArg<num>? buildTimeout,
     TfArg<num>? concurrentBuildLimit,
     TfArg<String>? description,
-    TfArg<String>? encryptionKey,
+    RefTo<AwsKmsKey>? encryptionKey,
     required TfArg<String> name,
     CodebuildProjectVisibility? projectVisibility,
     TfArg<num>? queuedTimeout,
     TfArg<String>? region,
-    TfArg<String>? resourceAccessRole,
+    RefTo<AwsIamRole>? resourceAccessRole,
     required RefTo<AwsIamRole> serviceRole,
     TfArg<String>? sourceVersion,
     TfArg<Map<String, String>>? tags,
@@ -1191,12 +1195,12 @@ final class AwsCodebuildProject extends Resource {
            'build_timeout': ?buildTimeout,
            'concurrent_build_limit': ?concurrentBuildLimit,
            'description': ?description,
-           'encryption_key': ?encryptionKey,
+           'encryption_key': ?encryptionKey?.encodeAs('arn'),
            'name': name,
            'project_visibility': ?projectVisibility,
            'queued_timeout': ?queuedTimeout,
            'region': ?region,
-           'resource_access_role': ?resourceAccessRole,
+           'resource_access_role': ?resourceAccessRole?.encodeAs('arn'),
            'service_role': serviceRole.encodeAs('arn'),
            'source_version': ?sourceVersion,
            'tags': ?tags,

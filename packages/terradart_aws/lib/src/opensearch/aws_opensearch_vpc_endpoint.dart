@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
 
 /// Sensitive field paths for `aws_opensearch_vpc_endpoint`.
 const Set<String> _awsOpensearchVpcEndpointSensitive = <String>{};
@@ -33,7 +34,7 @@ final class OpensearchVpcEndpointVpcOptions {
 final class AwsOpensearchVpcEndpoint extends Resource {
   AwsOpensearchVpcEndpoint(
     super.localName, {
-    required TfArg<String> domainArn,
+    required RefTo<AwsOpensearchDomain> domainArn,
     TfArg<String>? region,
     required OpensearchVpcEndpointVpcOptions vpcOptions,
     super.lifecycle,
@@ -43,7 +44,7 @@ final class AwsOpensearchVpcEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_arn': domainArn,
+           'domain_arn': domainArn.encodeAs('arn'),
            'region': ?region,
            'vpc_options': TfArg.literal(vpcOptions.encode()),
          },

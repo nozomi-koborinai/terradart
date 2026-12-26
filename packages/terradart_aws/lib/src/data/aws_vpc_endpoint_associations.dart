@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_vpc_endpoint_associations`.
 const Set<String> _awsVpcEndpointAssociationsSensitive = <String>{};
 
@@ -10,13 +12,16 @@ final class DataAwsVpcEndpointAssociations extends Data {
   DataAwsVpcEndpointAssociations(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> vpcEndpointId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'vpc_endpoint_id': vpcEndpointId},
+         argMap: {
+           'region': ?region,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'aws_vpc_endpoint_associations';

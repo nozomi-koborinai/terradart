@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_network_insights_path.dart'
+    show AwsEc2NetworkInsightsPath;
+
 /// Sensitive field paths for `aws_ec2_network_insights_analysis`.
 const Set<String> _awsEc2NetworkInsightsAnalysisSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsEc2NetworkInsightsAnalysis extends Resource {
   AwsEc2NetworkInsightsAnalysis(
     super.localName, {
     TfArg<List<String>>? filterInArns,
-    required TfArg<String> networkInsightsPathId,
+    required RefTo<AwsEc2NetworkInsightsPath> networkInsightsPathId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? waitForCompletion,
@@ -22,7 +25,7 @@ final class AwsEc2NetworkInsightsAnalysis extends Resource {
          terraformType: tfType,
          argMap: {
            'filter_in_arns': ?filterInArns,
-           'network_insights_path_id': networkInsightsPathId,
+           'network_insights_path_id': networkInsightsPathId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
            'wait_for_completion': ?waitForCompletion,

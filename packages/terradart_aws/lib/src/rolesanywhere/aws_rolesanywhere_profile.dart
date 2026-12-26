@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_policy.dart' show AwsIamPolicy;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_rolesanywhere_profile`.
 const Set<String> _awsRolesanywhereProfileSensitive = <String>{};
@@ -17,7 +18,7 @@ final class AwsRolesanywhereProfile extends Resource {
     TfArg<List<RefTo<AwsIamPolicy>>>? managedPolicyArns,
     required TfArg<String> name,
     TfArg<bool>? requireInstanceProperties,
-    TfArg<List<String>>? roleArns,
+    TfArg<List<RefTo<AwsIamRole>>>? roleArns,
     TfArg<String>? sessionPolicy,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -33,7 +34,7 @@ final class AwsRolesanywhereProfile extends Resource {
            'managed_policy_arns': ?managedPolicyArns?.encodeAs('arn'),
            'name': name,
            'require_instance_properties': ?requireInstanceProperties,
-           'role_arns': ?roleArns,
+           'role_arns': ?roleArns?.encodeAs('arn'),
            'session_policy': ?sessionPolicy,
            'tags': ?tags,
          },

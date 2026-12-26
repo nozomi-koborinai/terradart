@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+
 /// Sensitive field paths for `aws_snapshot_create_volume_permission`.
 const Set<String> _awsSnapshotCreateVolumePermissionSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsSnapshotCreateVolumePermission extends Resource {
     super.localName, {
     required TfArg<String> accountId,
     TfArg<String>? region,
-    required TfArg<String> snapshotId,
+    required RefTo<AwsEbsSnapshot> snapshotId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsSnapshotCreateVolumePermission extends Resource {
          argMap: {
            'account_id': accountId,
            'region': ?region,
-           'snapshot_id': snapshotId,
+           'snapshot_id': snapshotId.encodeAs('id'),
          },
        );
 

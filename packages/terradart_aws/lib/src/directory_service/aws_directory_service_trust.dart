@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directory_service_trust`.
 const Set<String> _awsDirectoryServiceTrustSensitive = <String>{};
 
@@ -59,7 +62,7 @@ final class AwsDirectoryServiceTrust extends Resource {
     super.localName, {
     TfArg<List<String>>? conditionalForwarderIpAddrs,
     TfArg<bool>? deleteAssociatedConditionalForwarder,
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     TfArg<String>? region,
     required TfArg<String> remoteDomainName,
     DirectoryServiceTrustSelectiveAuth? selectiveAuth,
@@ -76,7 +79,7 @@ final class AwsDirectoryServiceTrust extends Resource {
            'conditional_forwarder_ip_addrs': ?conditionalForwarderIpAddrs,
            'delete_associated_conditional_forwarder':
                ?deleteAssociatedConditionalForwarder,
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'region': ?region,
            'remote_domain_name': remoteDomainName,
            'selective_auth': ?selectiveAuth,

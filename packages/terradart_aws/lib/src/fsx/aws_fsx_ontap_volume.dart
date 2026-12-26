@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_ontap_storage_virtual_machine.dart'
+    show AwsFsxOntapStorageVirtualMachine;
+
 /// Sensitive field paths for `aws_fsx_ontap_volume`.
 const Set<String> _awsFsxOntapVolumeSensitive = <String>{};
 
@@ -472,7 +475,7 @@ final class AwsFsxOntapVolume extends Resource {
     TfArg<bool>? skipFinalBackup,
     TfArg<String>? snapshotPolicy,
     TfArg<bool>? storageEfficiencyEnabled,
-    required TfArg<String> storageVirtualMachineId,
+    required RefTo<AwsFsxOntapStorageVirtualMachine> storageVirtualMachineId,
     TfArg<Map<String, String>>? tags,
     FsxOntapVolumeStyle? volumeStyle,
     FsxOntapVolumeType? volumeType,
@@ -499,7 +502,7 @@ final class AwsFsxOntapVolume extends Resource {
            'skip_final_backup': ?skipFinalBackup,
            'snapshot_policy': ?snapshotPolicy,
            'storage_efficiency_enabled': ?storageEfficiencyEnabled,
-           'storage_virtual_machine_id': storageVirtualMachineId,
+           'storage_virtual_machine_id': storageVirtualMachineId.encodeAs('id'),
            'tags': ?tags,
            'volume_style': ?volumeStyle,
            'volume_type': ?volumeType,

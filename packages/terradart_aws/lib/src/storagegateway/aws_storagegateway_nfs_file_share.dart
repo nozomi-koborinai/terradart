@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../storagegateway/aws_storagegateway_gateway.dart'
+    show AwsStoragegatewayGateway;
 
 /// Sensitive field paths for `aws_storagegateway_nfs_file_share`.
 const Set<String> _awsStoragegatewayNfsFileShareSensitive = <String>{};
@@ -165,7 +167,7 @@ final class AwsStoragegatewayNfsFileShare extends Resource {
     required TfArg<List<String>> clientList,
     StoragegatewayNfsFileShareDefaultStorageClass? defaultStorageClass,
     TfArg<String>? fileShareName,
-    required TfArg<String> gatewayArn,
+    required RefTo<AwsStoragegatewayGateway> gatewayArn,
     TfArg<bool>? guessMimeTypeEnabled,
     TfArg<bool>? kmsEncrypted,
     RefTo<AwsKmsKey>? kmsKeyArn,
@@ -193,7 +195,7 @@ final class AwsStoragegatewayNfsFileShare extends Resource {
            'client_list': clientList,
            'default_storage_class': ?defaultStorageClass,
            'file_share_name': ?fileShareName,
-           'gateway_arn': gatewayArn,
+           'gateway_arn': gatewayArn.encodeAs('arn'),
            'guess_mime_type_enabled': ?guessMimeTypeEnabled,
            'kms_encrypted': ?kmsEncrypted,
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),

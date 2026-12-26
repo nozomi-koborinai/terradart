@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_mskconnect_custom_plugin`.
 const Set<String> _awsMskconnectCustomPluginSensitive = <String>{};
@@ -47,15 +48,15 @@ final class MskconnectCustomPluginS3 {
 
   final RefTo<AwsS3Bucket> bucketArn;
 
-  final TfArg<String> fileKey;
+  final RefTo<AwsS3Object> fileKey;
 
-  final TfArg<String>? objectVersion;
+  final RefTo<AwsS3Object>? objectVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket_arn': bucketArn.encodeAs('arn').toTfJson(),
-    'file_key': fileKey.toTfJson(),
-    'object_version': ?objectVersion?.toTfJson(),
+    'file_key': fileKey.encodeAs('key').toTfJson(),
+    'object_version': ?objectVersion?.encodeAs('version_id').toTfJson(),
   };
 }
 

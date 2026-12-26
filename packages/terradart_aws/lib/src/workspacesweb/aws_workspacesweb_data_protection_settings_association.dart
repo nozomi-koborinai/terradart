@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_data_protection_settings.dart'
+    show AwsWorkspaceswebDataProtectionSettings;
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+
 /// Sensitive field paths for `aws_workspacesweb_data_protection_settings_association`.
 const Set<String> _awsWorkspaceswebDataProtectionSettingsAssociationSensitive =
     <String>{};
@@ -10,8 +15,9 @@ const Set<String> _awsWorkspaceswebDataProtectionSettingsAssociationSensitive =
 final class AwsWorkspaceswebDataProtectionSettingsAssociation extends Resource {
   AwsWorkspaceswebDataProtectionSettingsAssociation(
     super.localName, {
-    required TfArg<String> dataProtectionSettingsArn,
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebDataProtectionSettings>
+    dataProtectionSettingsArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,8 +26,10 @@ final class AwsWorkspaceswebDataProtectionSettingsAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_protection_settings_arn': dataProtectionSettingsArn,
-           'portal_arn': portalArn,
+           'data_protection_settings_arn': dataProtectionSettingsArn.encodeAs(
+             'data_protection_settings_arn',
+           ),
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
          },
        );

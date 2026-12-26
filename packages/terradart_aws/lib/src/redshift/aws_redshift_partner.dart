@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+
 /// Sensitive field paths for `aws_redshift_partner`.
 const Set<String> _awsRedshiftPartnerSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsRedshiftPartner extends Resource {
   AwsRedshiftPartner(
     super.localName, {
     required TfArg<String> accountId,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     required TfArg<String> databaseName,
     required TfArg<String> partnerName,
     TfArg<String>? region,
@@ -22,7 +24,7 @@ final class AwsRedshiftPartner extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('id'),
            'database_name': databaseName,
            'partner_name': partnerName,
            'region': ?region,

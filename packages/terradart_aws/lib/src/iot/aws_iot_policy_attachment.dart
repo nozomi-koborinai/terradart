@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iot/aws_iot_policy.dart' show AwsIotPolicy;
+
 /// Sensitive field paths for `aws_iot_policy_attachment`.
 const Set<String> _awsIotPolicyAttachmentSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsIotPolicyAttachmentSensitive = <String>{};
 final class AwsIotPolicyAttachment extends Resource {
   AwsIotPolicyAttachment(
     super.localName, {
-    required TfArg<String> policy,
+    required RefTo<AwsIotPolicy> policy,
     TfArg<String>? region,
     required TfArg<String> target,
     super.lifecycle,
@@ -18,7 +20,11 @@ final class AwsIotPolicyAttachment extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'policy': policy, 'region': ?region, 'target': target},
+         argMap: {
+           'policy': policy.encodeAs('name'),
+           'region': ?region,
+           'target': target,
+         },
        );
 
   static const String tfType = 'aws_iot_policy_attachment';

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 import '../connect/aws_connect_instance_storage_config.dart';
 
 /// Sensitive field paths for `aws_connect_instance_storage_config`.
@@ -12,7 +13,7 @@ final class DataAwsConnectInstanceStorageConfig extends Data {
   DataAwsConnectInstanceStorageConfig(
     super.localName, {
     required TfArg<String> associationId,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? region,
     required TfArg<String> resourceType,
     super.dependsOn,
@@ -22,7 +23,7 @@ final class DataAwsConnectInstanceStorageConfig extends Data {
          terraformType: tfType,
          argMap: {
            'association_id': associationId,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
            'resource_type': resourceType,
          },

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+
 /// Sensitive field paths for `aws_efs_access_points`.
 const Set<String> _awsEfsAccessPointsSensitive = <String>{};
 
@@ -9,14 +11,17 @@ const Set<String> _awsEfsAccessPointsSensitive = <String>{};
 final class DataAwsEfsAccessPoints extends Data {
   DataAwsEfsAccessPoints(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsEfsFileSystem> fileSystemId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'file_system_id': fileSystemId, 'region': ?region},
+         argMap: {
+           'file_system_id': fileSystemId.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_efs_access_points';

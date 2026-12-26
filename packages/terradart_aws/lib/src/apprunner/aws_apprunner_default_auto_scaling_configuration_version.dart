@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apprunner/aws_apprunner_auto_scaling_configuration_version.dart'
+    show AwsApprunnerAutoScalingConfigurationVersion;
+
 /// Sensitive field paths for `aws_apprunner_default_auto_scaling_configuration_version`.
 const Set<String> _awsApprunnerDefaultAutoScalingConfigurationVersionSensitive =
     <String>{};
@@ -11,7 +14,8 @@ final class AwsApprunnerDefaultAutoScalingConfigurationVersion
     extends Resource {
   AwsApprunnerDefaultAutoScalingConfigurationVersion(
     super.localName, {
-    required TfArg<String> autoScalingConfigurationArn,
+    required RefTo<AwsApprunnerAutoScalingConfigurationVersion>
+    autoScalingConfigurationArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +24,8 @@ final class AwsApprunnerDefaultAutoScalingConfigurationVersion
   }) : super(
          terraformType: tfType,
          argMap: {
-           'auto_scaling_configuration_arn': autoScalingConfigurationArn,
+           'auto_scaling_configuration_arn': autoScalingConfigurationArn
+               .encodeAs('arn'),
            'region': ?region,
          },
        );

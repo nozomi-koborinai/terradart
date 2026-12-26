@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3files/aws_s3files_file_system.dart' show AwsS3filesFileSystem;
+
 /// Sensitive field paths for `aws_s3files_file_system_policy`.
 const Set<String> _awsS3filesFileSystemPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsS3filesFileSystemPolicySensitive = <String>{};
 final class AwsS3filesFileSystemPolicy extends Resource {
   AwsS3filesFileSystemPolicy(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsS3filesFileSystem> fileSystemId,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsS3filesFileSystemPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'policy': policy,
            'region': ?region,
          },

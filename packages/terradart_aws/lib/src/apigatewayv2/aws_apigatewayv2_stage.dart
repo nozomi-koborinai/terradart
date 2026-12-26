@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_client_certificate.dart'
+    show AwsApiGatewayClientCertificate;
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+import '../apigatewayv2/aws_apigatewayv2_deployment.dart'
+    show AwsApigatewayv2Deployment;
+import '../apigatewayv2/aws_apigatewayv2_route.dart' show AwsApigatewayv2Route;
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+
 /// Sensitive field paths for `aws_apigatewayv2_stage`.
 const Set<String> _awsApigatewayv2StageSensitive = <String>{};
 
@@ -15,13 +23,13 @@ final class Apigatewayv2StageAccessLogSettings {
     required this.format,
   });
 
-  final TfArg<String> destinationArn;
+  final RefTo<AwsCloudwatchLogGroup> destinationArn;
 
   final TfArg<String> format;
 
   @internal
   Map<String, Object?> encode() => {
-    'destination_arn': destinationArn.toTfJson(),
+    'destination_arn': destinationArn.encodeAs('arn').toTfJson(),
     'format': format.toTfJson(),
   };
 }
@@ -93,7 +101,7 @@ final class Apigatewayv2StageRouteSettings {
 
   final Apigatewayv2StageLoggingLevel? loggingLevel;
 
-  final TfArg<String> routeKey;
+  final RefTo<AwsApigatewayv2Route> routeKey;
 
   final TfArg<num>? throttlingBurstLimit;
 
@@ -104,7 +112,7 @@ final class Apigatewayv2StageRouteSettings {
     'data_trace_enabled': ?dataTraceEnabled?.toTfJson(),
     'detailed_metrics_enabled': ?detailedMetricsEnabled?.toTfJson(),
     'logging_level': ?loggingLevel?.toTfJson(),
-    'route_key': routeKey.toTfJson(),
+    'route_key': routeKey.encodeAs('route_key').toTfJson(),
     'throttling_burst_limit': ?throttlingBurstLimit?.toTfJson(),
     'throttling_rate_limit': ?throttlingRateLimit?.toTfJson(),
   };
@@ -114,10 +122,10 @@ final class Apigatewayv2StageRouteSettings {
 final class AwsApigatewayv2Stage extends Resource {
   AwsApigatewayv2Stage(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     TfArg<bool>? autoDeploy,
-    TfArg<String>? clientCertificateId,
-    TfArg<String>? deploymentId,
+    RefTo<AwsApiGatewayClientCertificate>? clientCertificateId,
+    RefTo<AwsApigatewayv2Deployment>? deploymentId,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -133,10 +141,10 @@ final class AwsApigatewayv2Stage extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'auto_deploy': ?autoDeploy,
-           'client_certificate_id': ?clientCertificateId,
-           'deployment_id': ?deploymentId,
+           'client_certificate_id': ?clientCertificateId?.encodeAs('id'),
+           'deployment_id': ?deploymentId?.encodeAs('id'),
            'description': ?description,
            'name': name,
            'region': ?region,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../accessanalyzer/aws_accessanalyzer_analyzer.dart'
+    show AwsAccessanalyzerAnalyzer;
+
 /// Sensitive field paths for `aws_accessanalyzer_archive_rule`.
 const Set<String> _awsAccessanalyzerArchiveRuleSensitive = <String>{};
 
@@ -42,7 +45,7 @@ final class AccessanalyzerArchiveRuleFilter {
 final class AwsAccessanalyzerArchiveRule extends Resource {
   AwsAccessanalyzerArchiveRule(
     super.localName, {
-    required TfArg<String> analyzerName,
+    required RefTo<AwsAccessanalyzerAnalyzer> analyzerName,
     TfArg<String>? region,
     required TfArg<String> ruleName,
     required List<AccessanalyzerArchiveRuleFilter> filter,
@@ -53,7 +56,7 @@ final class AwsAccessanalyzerArchiveRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'analyzer_name': analyzerName,
+           'analyzer_name': analyzerName.encodeAs('analyzer_name'),
            'region': ?region,
            'rule_name': ruleName,
            'filter': TfArg.literal([for (final e in filter) e.encode()]),

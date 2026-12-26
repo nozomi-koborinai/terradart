@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
+
 /// Sensitive field paths for `aws_dynamodb_kinesis_streaming_destination`.
 const Set<String> _awsDynamodbKinesisStreamingDestinationSensitive = <String>{};
 
@@ -42,8 +45,8 @@ final class AwsDynamodbKinesisStreamingDestination extends Resource {
     DynamodbKinesisStreamingDestinationApproximateCreationDateTimePrecision?
     approximateCreationDateTimePrecision,
     TfArg<String>? region,
-    required TfArg<String> streamArn,
-    required TfArg<String> tableName,
+    required RefTo<AwsKinesisStream> streamArn,
+    required RefTo<AwsDynamodbTable> tableName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -54,8 +57,8 @@ final class AwsDynamodbKinesisStreamingDestination extends Resource {
            'approximate_creation_date_time_precision':
                ?approximateCreationDateTimePrecision,
            'region': ?region,
-           'stream_arn': streamArn,
-           'table_name': tableName,
+           'stream_arn': streamArn.encodeAs('arn'),
+           'table_name': tableName.encodeAs('name'),
          },
        );
 

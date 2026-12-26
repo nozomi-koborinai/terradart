@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_vpc.dart' show AwsVpc;
 
 /// Sensitive field paths for `aws_vpclattice_service_network_vpc_association`.
 const Set<String> _awsVpclatticeServiceNetworkVpcAssociationSensitive =
@@ -80,7 +81,7 @@ final class AwsVpclatticeServiceNetworkVpcAssociation extends Resource {
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     required TfArg<String> serviceNetworkIdentifier,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> vpcIdentifier,
+    required RefTo<AwsVpc> vpcIdentifier,
     VpclatticeServiceNetworkVpcAssociationDnsOptions? dnsOptions,
     super.lifecycle,
     super.dependsOn,
@@ -94,7 +95,7 @@ final class AwsVpclatticeServiceNetworkVpcAssociation extends Resource {
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'service_network_identifier': serviceNetworkIdentifier,
            'tags': ?tags,
-           'vpc_identifier': vpcIdentifier,
+           'vpc_identifier': vpcIdentifier.encodeAs('id'),
            if (dnsOptions != null)
              'dns_options': TfArg.literal(dnsOptions.encode()),
          },

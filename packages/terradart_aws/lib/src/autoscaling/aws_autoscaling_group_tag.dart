@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+
 /// Sensitive field paths for `aws_autoscaling_group_tag`.
 const Set<String> _awsAutoscalingGroupTagSensitive = <String>{};
 
@@ -34,7 +36,7 @@ final class AutoscalingGroupTagTag {
 final class AwsAutoscalingGroupTag extends Resource {
   AwsAutoscalingGroupTag(
     super.localName, {
-    required TfArg<String> autoscalingGroupName,
+    required RefTo<AwsAutoscalingGroup> autoscalingGroupName,
     TfArg<String>? region,
     required AutoscalingGroupTagTag tag,
     super.lifecycle,
@@ -44,7 +46,7 @@ final class AwsAutoscalingGroupTag extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'autoscaling_group_name': autoscalingGroupName,
+           'autoscaling_group_name': autoscalingGroupName.encodeAs('name'),
            'region': ?region,
            'tag': TfArg.literal(tag.encode()),
          },

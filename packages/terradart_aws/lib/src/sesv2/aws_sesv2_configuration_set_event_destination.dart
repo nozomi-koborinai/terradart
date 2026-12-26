@@ -3,7 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../pinpoint/aws_pinpoint_app.dart' show AwsPinpointApp;
+import '../sesv2/aws_sesv2_configuration_set.dart'
+    show AwsSesv2ConfigurationSet;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_sesv2_configuration_set_event_destination`.
@@ -333,10 +339,12 @@ final class Sesv2ConfigurationSetEventDestinationEventBridgeDestination {
     required this.eventBusArn,
   });
 
-  final TfArg<String> eventBusArn;
+  final RefTo<AwsCloudwatchEventBus> eventBusArn;
 
   @internal
-  Map<String, Object?> encode() => {'event_bus_arn': eventBusArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'event_bus_arn': eventBusArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `event_destination.kinesis_firehose_destination` block of
@@ -348,13 +356,13 @@ final class Sesv2ConfigurationSetEventDestinationKinesisFirehoseDestination {
     required this.iamRoleArn,
   });
 
-  final TfArg<String> deliveryStreamArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> deliveryStreamArn;
 
   final RefTo<AwsIamRole> iamRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream_arn': deliveryStreamArn.toTfJson(),
+    'delivery_stream_arn': deliveryStreamArn.encodeAs('arn').toTfJson(),
     'iam_role_arn': iamRoleArn.encodeAs('arn').toTfJson(),
   };
 }
@@ -367,11 +375,11 @@ final class Sesv2ConfigurationSetEventDestinationPinpointDestination {
     required this.applicationArn,
   });
 
-  final TfArg<String> applicationArn;
+  final RefTo<AwsPinpointApp> applicationArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'application_arn': applicationArn.toTfJson(),
+    'application_arn': applicationArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -395,7 +403,7 @@ final class Sesv2ConfigurationSetEventDestinationSnsDestination {
 final class AwsSesv2ConfigurationSetEventDestination extends Resource {
   AwsSesv2ConfigurationSetEventDestination(
     super.localName, {
-    required TfArg<String> configurationSetName,
+    required RefTo<AwsSesv2ConfigurationSet> configurationSetName,
     required TfArg<String> eventDestinationName,
     TfArg<String>? region,
     required Sesv2ConfigurationSetEventDestination eventDestination,
@@ -406,7 +414,9 @@ final class AwsSesv2ConfigurationSetEventDestination extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_set_name': configurationSetName,
+           'configuration_set_name': configurationSetName.encodeAs(
+             'configuration_set_name',
+           ),
            'event_destination_name': eventDestinationName,
            'region': ?region,
            'event_destination': TfArg.literal(eventDestination.encode()),

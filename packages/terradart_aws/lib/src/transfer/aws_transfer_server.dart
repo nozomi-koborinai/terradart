@@ -3,9 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../transfer/aws_transfer_workflow.dart' show AwsTransferWorkflow;
 
 /// Sensitive field paths for `aws_transfer_server`.
 const Set<String> _awsTransferServerSensitive = <String>{
@@ -266,7 +273,7 @@ final class TransferServerEndpointDetails {
 
   final TfArg<List<RefTo<AwsSubnet>>>? subnetIds;
 
-  final TfArg<String>? vpcEndpointId;
+  final RefTo<AwsVpcEndpoint>? vpcEndpointId;
 
   final RefTo<AwsVpc>? vpcId;
 
@@ -275,7 +282,7 @@ final class TransferServerEndpointDetails {
     'address_allocation_ids': ?addressAllocationIds?.toTfJson(),
     'security_group_ids': ?securityGroupIds?.encodeAs('id').toTfJson(),
     'subnet_ids': ?subnetIds?.encodeAs('id').toTfJson(),
-    'vpc_endpoint_id': ?vpcEndpointId?.toTfJson(),
+    'vpc_endpoint_id': ?vpcEndpointId?.encodeAs('id').toTfJson(),
     'vpc_id': ?vpcId?.encodeAs('id').toTfJson(),
   };
 }
@@ -437,14 +444,14 @@ final class TransferServerOnPartialUpload {
     required this.workflowId,
   });
 
-  final TfArg<String> executionRole;
+  final RefTo<AwsIamRole> executionRole;
 
-  final TfArg<String> workflowId;
+  final RefTo<AwsTransferWorkflow> workflowId;
 
   @internal
   Map<String, Object?> encode() => {
-    'execution_role': executionRole.toTfJson(),
-    'workflow_id': workflowId.toTfJson(),
+    'execution_role': executionRole.encodeAs('arn').toTfJson(),
+    'workflow_id': workflowId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -457,14 +464,14 @@ final class TransferServerOnUpload {
     required this.workflowId,
   });
 
-  final TfArg<String> executionRole;
+  final RefTo<AwsIamRole> executionRole;
 
-  final TfArg<String> workflowId;
+  final RefTo<AwsTransferWorkflow> workflowId;
 
   @internal
   Map<String, Object?> encode() => {
-    'execution_role': executionRole.toTfJson(),
-    'workflow_id': workflowId.toTfJson(),
+    'execution_role': executionRole.encodeAs('arn').toTfJson(),
+    'workflow_id': workflowId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -472,17 +479,17 @@ final class TransferServerOnUpload {
 final class AwsTransferServer extends Resource {
   AwsTransferServer(
     super.localName, {
-    TfArg<String>? certificate,
-    TfArg<String>? directoryId,
+    RefTo<AwsAcmCertificate>? certificate,
+    RefTo<AwsDirectoryServiceDirectory>? directoryId,
     TransferServerDomain? domain,
     TransferServerEndpointType? endpointType,
     TfArg<bool>? forceDestroy,
-    TfArg<String>? function,
+    RefTo<AwsLambdaFunction>? function,
     Sensitive<String>? hostKey,
     TransferServerIdentityProviderType? identityProviderType,
-    TfArg<String>? invocationRole,
+    RefTo<AwsIamRole>? invocationRole,
     TransferServerIpAddressType? ipAddressType,
-    TfArg<String>? loggingRole,
+    RefTo<AwsIamRole>? loggingRole,
     Sensitive<String>? postAuthenticationLoginBanner,
     Sensitive<String>? preAuthenticationLoginBanner,
     EnumList<TransferServerProtocols>? protocols,
@@ -503,17 +510,17 @@ final class AwsTransferServer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate': ?certificate,
-           'directory_id': ?directoryId,
+           'certificate': ?certificate?.encodeAs('arn'),
+           'directory_id': ?directoryId?.encodeAs('id'),
            'domain': ?domain,
            'endpoint_type': ?endpointType,
            'force_destroy': ?forceDestroy,
-           'function': ?function,
+           'function': ?function?.encodeAs('arn'),
            'host_key': ?hostKey,
            'identity_provider_type': ?identityProviderType,
-           'invocation_role': ?invocationRole,
+           'invocation_role': ?invocationRole?.encodeAs('arn'),
            'ip_address_type': ?ipAddressType,
-           'logging_role': ?loggingRole,
+           'logging_role': ?loggingRole?.encodeAs('arn'),
            'post_authentication_login_banner': ?postAuthenticationLoginBanner,
            'pre_authentication_login_banner': ?preAuthenticationLoginBanner,
            'protocols': ?protocols,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudformation/aws_cloudformation_stack_set.dart'
+    show AwsCloudformationStackSet;
+
 /// Sensitive field paths for `aws_cloudformation_stack_set_instance`.
 const Set<String> _awsCloudformationStackSetInstanceSensitive = <String>{};
 
@@ -438,7 +441,7 @@ final class AwsCloudformationStackSetInstance extends Resource {
     TfArg<Map<String, String>>? parameterOverrides,
     CloudformationStackSetInstanceTargetRegion? targetRegion,
     TfArg<bool>? retainStack,
-    required TfArg<String> stackSetName,
+    required RefTo<AwsCloudformationStackSet> stackSetName,
     CloudformationStackSetInstanceOperationPreferences? operationPreferences,
     super.lifecycle,
     super.dependsOn,
@@ -452,7 +455,7 @@ final class AwsCloudformationStackSetInstance extends Resource {
            'parameter_overrides': ?parameterOverrides,
            ...?targetRegion?.argMap,
            'retain_stack': ?retainStack,
-           'stack_set_name': stackSetName,
+           'stack_set_name': stackSetName.encodeAs('name'),
            if (operationPreferences != null)
              'operation_preferences': TfArg.literal(
                operationPreferences.encode(),

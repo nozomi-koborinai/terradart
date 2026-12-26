@@ -3,8 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../storagegateway/aws_storagegateway_gateway.dart'
+    show AwsStoragegatewayGateway;
 
 /// Sensitive field paths for `aws_storagegateway_smb_file_share`.
 const Set<String> _awsStoragegatewaySmbFileShareSensitive = <String>{};
@@ -156,13 +159,13 @@ final class AwsStoragegatewaySmbFileShare extends Resource {
     super.localName, {
     TfArg<bool>? accessBasedEnumeration,
     TfArg<List<String>>? adminUserList,
-    TfArg<String>? auditDestinationArn,
+    RefTo<AwsCloudwatchLogGroup>? auditDestinationArn,
     StoragegatewaySmbFileShareAuthentication? authentication,
     TfArg<String>? bucketRegion,
     StoragegatewaySmbFileShareCaseSensitivity? caseSensitivity,
     StoragegatewaySmbFileShareDefaultStorageClass? defaultStorageClass,
     TfArg<String>? fileShareName,
-    required TfArg<String> gatewayArn,
+    required RefTo<AwsStoragegatewayGateway> gatewayArn,
     TfArg<bool>? guessMimeTypeEnabled,
     TfArg<List<String>>? invalidUserList,
     TfArg<bool>? kmsEncrypted,
@@ -189,13 +192,13 @@ final class AwsStoragegatewaySmbFileShare extends Resource {
          argMap: {
            'access_based_enumeration': ?accessBasedEnumeration,
            'admin_user_list': ?adminUserList,
-           'audit_destination_arn': ?auditDestinationArn,
+           'audit_destination_arn': ?auditDestinationArn?.encodeAs('arn'),
            'authentication': ?authentication,
            'bucket_region': ?bucketRegion,
            'case_sensitivity': ?caseSensitivity,
            'default_storage_class': ?defaultStorageClass,
            'file_share_name': ?fileShareName,
-           'gateway_arn': gatewayArn,
+           'gateway_arn': gatewayArn.encodeAs('arn'),
            'guess_mime_type_enabled': ?guessMimeTypeEnabled,
            'invalid_user_list': ?invalidUserList,
            'kms_encrypted': ?kmsEncrypted,

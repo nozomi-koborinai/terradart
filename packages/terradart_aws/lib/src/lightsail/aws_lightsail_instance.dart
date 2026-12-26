@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lightsail/aws_lightsail_key_pair.dart' show AwsLightsailKeyPair;
+
 /// Sensitive field paths for `aws_lightsail_instance`.
 const Set<String> _awsLightsailInstanceSensitive = <String>{};
 
@@ -52,7 +54,7 @@ final class AwsLightsailInstance extends Resource {
     required TfArg<String> blueprintId,
     required TfArg<String> bundleId,
     TfArg<String>? ipAddressType,
-    TfArg<String>? keyPairName,
+    RefTo<AwsLightsailKeyPair>? keyPairName,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -69,7 +71,7 @@ final class AwsLightsailInstance extends Resource {
            'blueprint_id': blueprintId,
            'bundle_id': bundleId,
            'ip_address_type': ?ipAddressType,
-           'key_pair_name': ?keyPairName,
+           'key_pair_name': ?keyPairName?.encodeAs('name'),
            'name': name,
            'region': ?region,
            'tags': ?tags,

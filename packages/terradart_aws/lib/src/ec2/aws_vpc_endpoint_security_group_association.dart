@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 
 /// Sensitive field paths for `aws_vpc_endpoint_security_group_association`.
 const Set<String> _awsVpcEndpointSecurityGroupAssociationSensitive = <String>{};
@@ -14,7 +15,7 @@ final class AwsVpcEndpointSecurityGroupAssociation extends Resource {
     TfArg<String>? region,
     TfArg<bool>? replaceDefaultAssociation,
     required RefTo<AwsSecurityGroup> securityGroupId,
-    required TfArg<String> vpcEndpointId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +26,7 @@ final class AwsVpcEndpointSecurityGroupAssociation extends Resource {
            'region': ?region,
            'replace_default_association': ?replaceDefaultAssociation,
            'security_group_id': securityGroupId.encodeAs('id'),
-           'vpc_endpoint_id': vpcEndpointId,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
          },
        );
 

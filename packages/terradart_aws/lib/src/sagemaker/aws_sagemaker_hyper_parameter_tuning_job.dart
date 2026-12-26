@@ -7,6 +7,7 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_algorithm.dart' show AwsSagemakerAlgorithm;
 
 /// Sensitive field paths for `aws_sagemaker_hyper_parameter_tuning_job`.
 const Set<String> _awsSagemakerHyperParameterTuningJobSensitive = <String>{};
@@ -736,7 +737,7 @@ sealed class SagemakerHyperParameterTuningJobAlgorithm {
 
   /// Sets `algorithm_name`.
   const factory SagemakerHyperParameterTuningJobAlgorithm.algorithmName(
-    TfArg<String> algorithmName,
+    RefTo<AwsSagemakerAlgorithm> algorithmName,
   ) = SagemakerHyperParameterTuningJobAlgorithmName;
 
   /// Sets `training_image`.
@@ -757,7 +758,7 @@ final class SagemakerHyperParameterTuningJobAlgorithmName
     extends SagemakerHyperParameterTuningJobAlgorithm {
   const SagemakerHyperParameterTuningJobAlgorithmName(this.algorithmName);
 
-  final TfArg<String> algorithmName;
+  final RefTo<AwsSagemakerAlgorithm> algorithmName;
 
   @internal
   @override
@@ -765,7 +766,9 @@ final class SagemakerHyperParameterTuningJobAlgorithmName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'algorithm_name': algorithmName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'algorithm_name': algorithmName.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// The [SagemakerHyperParameterTuningJobAlgorithm.trainingImage] choice: sets `training_image`.
@@ -2781,10 +2784,10 @@ final class SagemakerHyperParameterTuningJobParentHyperParameterTuningJobs {
     required this.name,
   });
 
-  final TfArg<String> name;
+  final RefTo<AwsSagemakerHyperParameterTuningJob> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Factory wrapper for `aws_sagemaker_hyper_parameter_tuning_job`.

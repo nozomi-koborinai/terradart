@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 
 /// Sensitive field paths for `aws_cloudwatch_metric_stream`.
 const Set<String> _awsCloudwatchMetricStreamSensitive = <String>{};
@@ -271,7 +273,7 @@ final class CloudwatchMetricStreamIncludeMetric {
 final class AwsCloudwatchMetricStream extends Resource {
   AwsCloudwatchMetricStream(
     super.localName, {
-    required TfArg<String> firehoseArn,
+    required RefTo<AwsKinesisFirehoseDeliveryStream> firehoseArn,
     TfArg<bool>? includeLinkedAccountsMetrics,
     CloudwatchMetricStreamName? name,
     required CloudwatchMetricStreamOutputFormat outputFormat,
@@ -288,7 +290,7 @@ final class AwsCloudwatchMetricStream extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'firehose_arn': firehoseArn,
+           'firehose_arn': firehoseArn.encodeAs('arn'),
            'include_linked_accounts_metrics': ?includeLinkedAccountsMetrics,
            ...?name?.argMap,
            'output_format': outputFormat,

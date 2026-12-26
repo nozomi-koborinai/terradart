@@ -184,7 +184,7 @@ final class AwsServerlessApiStack extends Stack {
     final integration = add(
       AwsApigatewayv2Integration(
         'items',
-        apiId: api.id,
+        apiId: api.ref,
         integrationType: .awsProxy,
         integrationUri: fn.invokeArn,
         payloadFormatVersion: .v2p0,
@@ -196,7 +196,7 @@ final class AwsServerlessApiStack extends Stack {
         add(
           AwsApigatewayv2Route(
             method.toLowerCase(),
-            apiId: api.id,
+            apiId: api.ref,
             routeKey: .literal('$method /items/{id}'),
             target: .expression('integrations/${integration.id.interpolation}'),
             authorizationType: .none,
@@ -207,7 +207,7 @@ final class AwsServerlessApiStack extends Stack {
     final stage = add(
       AwsApigatewayv2Stage(
         'default',
-        apiId: api.id,
+        apiId: api.ref,
         name: .literal(r'$default'),
         autoDeploy: .literal(true),
         dependsOn: routes,

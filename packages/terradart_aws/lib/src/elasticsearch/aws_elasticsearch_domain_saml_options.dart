@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elasticsearch/aws_elasticsearch_domain.dart'
+    show AwsElasticsearchDomain;
+
 /// Sensitive field paths for `aws_elasticsearch_domain_saml_options`.
 const Set<String> _awsElasticsearchDomainSamlOptionsSensitive = <String>{
   'saml_options.master_user_name',
@@ -72,7 +75,7 @@ final class ElasticsearchDomainSamlOptionsIdp {
 final class AwsElasticsearchDomainSamlOptions extends Resource {
   AwsElasticsearchDomainSamlOptions(
     super.localName, {
-    required TfArg<String> domainName,
+    required RefTo<AwsElasticsearchDomain> domainName,
     TfArg<String>? region,
     ElasticsearchDomainSamlOptions? samlOptions,
     super.lifecycle,
@@ -82,7 +85,7 @@ final class AwsElasticsearchDomainSamlOptions extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'region': ?region,
            if (samlOptions != null)
              'saml_options': TfArg.literal(samlOptions.encode()),

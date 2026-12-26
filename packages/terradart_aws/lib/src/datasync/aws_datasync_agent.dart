@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_datasync_agent`.
 const Set<String> _awsDatasyncAgentSensitive = <String>{};
 
@@ -14,10 +18,10 @@ final class AwsDatasyncAgent extends Resource {
     TfArg<String>? name,
     TfArg<String>? privateLinkEndpoint,
     TfArg<String>? region,
-    TfArg<List<String>>? securityGroupArns,
-    TfArg<List<String>>? subnetArns,
+    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupArns,
+    TfArg<List<RefTo<AwsSubnet>>>? subnetArns,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? vpcEndpointId,
+    RefTo<AwsVpcEndpoint>? vpcEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,10 +34,10 @@ final class AwsDatasyncAgent extends Resource {
            'name': ?name,
            'private_link_endpoint': ?privateLinkEndpoint,
            'region': ?region,
-           'security_group_arns': ?securityGroupArns,
-           'subnet_arns': ?subnetArns,
+           'security_group_arns': ?securityGroupArns?.encodeAs('arn'),
+           'subnet_arns': ?subnetArns?.encodeAs('arn'),
            'tags': ?tags,
-           'vpc_endpoint_id': ?vpcEndpointId,
+           'vpc_endpoint_id': ?vpcEndpointId?.encodeAs('id'),
          },
        );
 

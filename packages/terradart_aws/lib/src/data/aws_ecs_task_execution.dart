@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
+import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_ecs_task_execution`.
@@ -230,7 +231,7 @@ final class DataAwsEcsTaskExecution extends Data {
     TfArg<String>? region,
     TfArg<String>? startedBy,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> taskDefinition,
+    required RefTo<AwsEcsTaskDefinition> taskDefinition,
     List<DataEcsTaskExecutionCapacityProviderStrategy>?
     capacityProviderStrategy,
     DataEcsTaskExecutionNetworkConfiguration? networkConfiguration,
@@ -256,7 +257,7 @@ final class DataAwsEcsTaskExecution extends Data {
            'region': ?region,
            'started_by': ?startedBy,
            'tags': ?tags,
-           'task_definition': taskDefinition,
+           'task_definition': taskDefinition.encodeAs('arn'),
            if (capacityProviderStrategy != null)
              'capacity_provider_strategy': TfArg.literal([
                for (final e in capacityProviderStrategy) e.encode(),

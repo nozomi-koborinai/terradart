@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_iam_session_context`.
 const Set<String> _awsIamSessionContextSensitive = <String>{};
 
@@ -9,11 +11,11 @@ const Set<String> _awsIamSessionContextSensitive = <String>{};
 final class DataAwsIamSessionContext extends Data {
   DataAwsIamSessionContext(
     super.localName, {
-    required TfArg<String> arn,
+    required RefTo<AwsIamRole> arn,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'arn': arn});
+  }) : super(terraformType: tfType, argMap: {'arn': arn.encodeAs('arn')});
 
   static const String tfType = 'aws_iam_session_context';
 

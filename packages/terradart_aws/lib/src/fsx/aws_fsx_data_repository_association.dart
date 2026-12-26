@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_lustre_file_system.dart' show AwsFsxLustreFileSystem;
+
 /// Sensitive field paths for `aws_fsx_data_repository_association`.
 const Set<String> _awsFsxDataRepositoryAssociationSensitive = <String>{};
 
@@ -83,7 +85,7 @@ final class AwsFsxDataRepositoryAssociation extends Resource {
     TfArg<bool>? batchImportMetaDataOnCreate,
     required TfArg<String> dataRepositoryPath,
     TfArg<bool>? deleteDataInFilesystem,
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsFsxLustreFileSystem> fileSystemId,
     required TfArg<String> fileSystemPath,
     TfArg<num>? importedFileChunkSize,
     TfArg<String>? region,
@@ -99,7 +101,7 @@ final class AwsFsxDataRepositoryAssociation extends Resource {
            'batch_import_meta_data_on_create': ?batchImportMetaDataOnCreate,
            'data_repository_path': dataRepositoryPath,
            'delete_data_in_filesystem': ?deleteDataInFilesystem,
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'file_system_path': fileSystemPath,
            'imported_file_chunk_size': ?importedFileChunkSize,
            'region': ?region,

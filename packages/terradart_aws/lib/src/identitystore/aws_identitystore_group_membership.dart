@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identitystore/aws_identitystore_group.dart'
+    show AwsIdentitystoreGroup;
+
 /// Sensitive field paths for `aws_identitystore_group_membership`.
 const Set<String> _awsIdentitystoreGroupMembershipSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsIdentitystoreGroupMembershipSensitive = <String>{};
 final class AwsIdentitystoreGroupMembership extends Resource {
   AwsIdentitystoreGroupMembership(
     super.localName, {
-    required TfArg<String> groupId,
+    required RefTo<AwsIdentitystoreGroup> groupId,
     required TfArg<String> identityStoreId,
     required TfArg<String> memberId,
     TfArg<String>? region,
@@ -20,7 +23,7 @@ final class AwsIdentitystoreGroupMembership extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'group_id': groupId,
+           'group_id': groupId.encodeAs('group_id'),
            'identity_store_id': identityStoreId,
            'member_id': memberId,
            'region': ?region,

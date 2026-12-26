@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_finspace_kx_environment`.
@@ -40,7 +41,7 @@ final class FinspaceKxEnvironmentTransitGatewayConfiguration {
 
   final TfArg<String> routableCidrSpace;
 
-  final TfArg<String> transitGatewayId;
+  final RefTo<AwsEc2TransitGateway> transitGatewayId;
 
   final List<FinspaceKxEnvironmentAttachmentNetworkAclConfiguration>?
   attachmentNetworkAclConfiguration;
@@ -48,7 +49,7 @@ final class FinspaceKxEnvironmentTransitGatewayConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'routable_cidr_space': routableCidrSpace.toTfJson(),
-    'transit_gateway_id': transitGatewayId.toTfJson(),
+    'transit_gateway_id': transitGatewayId.encodeAs('id').toTfJson(),
     if (attachmentNetworkAclConfiguration != null)
       'attachment_network_acl_configuration': [
         for (final e in attachmentNetworkAclConfiguration!) e.encode(),

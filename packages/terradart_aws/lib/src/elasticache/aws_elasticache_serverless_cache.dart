@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../elasticache/aws_elasticache_user_group.dart'
+    show AwsElasticacheUserGroup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_elasticache_serverless_cache`.
@@ -155,7 +157,7 @@ final class AwsElasticacheServerlessCache extends Resource {
     TfArg<num>? snapshotRetentionLimit,
     TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? userGroupId,
+    RefTo<AwsElasticacheUserGroup>? userGroupId,
     List<ElasticacheServerlessCacheUsageLimits>? cacheUsageLimits,
     super.lifecycle,
     super.dependsOn,
@@ -178,7 +180,7 @@ final class AwsElasticacheServerlessCache extends Resource {
            'snapshot_retention_limit': ?snapshotRetentionLimit,
            'subnet_ids': ?subnetIds?.encodeAs('id'),
            'tags': ?tags,
-           'user_group_id': ?userGroupId,
+           'user_group_id': ?userGroupId?.encodeAs('id'),
            if (cacheUsageLimits != null)
              'cache_usage_limits': TfArg.literal([
                for (final e in cacheUsageLimits) e.encode(),

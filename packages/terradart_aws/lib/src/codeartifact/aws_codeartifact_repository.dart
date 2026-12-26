@@ -28,11 +28,11 @@ final class CodeartifactRepositoryExternalConnections {
 final class CodeartifactRepositoryUpstream {
   const CodeartifactRepositoryUpstream({required this.repositoryName});
 
-  final TfArg<String> repositoryName;
+  final RefTo<AwsCodeartifactRepository> repositoryName;
 
   @internal
   Map<String, Object?> encode() => {
-    'repository_name': repositoryName.toTfJson(),
+    'repository_name': repositoryName.encodeAs('repository').toTfJson(),
   };
 }
 

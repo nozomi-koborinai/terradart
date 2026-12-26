@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssoadmin/aws_ssoadmin_permission_set.dart'
+    show AwsSsoadminPermissionSet;
+
 /// Sensitive field paths for `aws_ssoadmin_managed_policy_attachment`.
 const Set<String> _awsSsoadminManagedPolicyAttachmentSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsSsoadminManagedPolicyAttachment extends Resource {
     super.localName, {
     required TfArg<String> instanceArn,
     required TfArg<String> managedPolicyArn,
-    required TfArg<String> permissionSetArn,
+    required RefTo<AwsSsoadminPermissionSet> permissionSetArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,7 @@ final class AwsSsoadminManagedPolicyAttachment extends Resource {
          argMap: {
            'instance_arn': instanceArn,
            'managed_policy_arn': managedPolicyArn,
-           'permission_set_arn': permissionSetArn,
+           'permission_set_arn': permissionSetArn.encodeAs('arn'),
            'region': ?region,
          },
        );

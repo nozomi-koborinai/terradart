@@ -7,6 +7,7 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_endpoint.dart' show AwsSagemakerEndpoint;
 
 /// Sensitive field paths for `aws_sagemaker_data_quality_job_definition`.
 const Set<String> _awsSagemakerDataQualityJobDefinitionSensitive = <String>{};
@@ -243,7 +244,7 @@ final class SagemakerDataQualityJobDefinitionEndpointInput {
     this.s3InputMode,
   });
 
-  final TfArg<String> endpointName;
+  final RefTo<AwsSagemakerEndpoint> endpointName;
 
   final TfArg<String>? localPath;
 
@@ -254,7 +255,7 @@ final class SagemakerDataQualityJobDefinitionEndpointInput {
 
   @internal
   Map<String, Object?> encode() => {
-    'endpoint_name': endpointName.toTfJson(),
+    'endpoint_name': endpointName.encodeAs('name').toTfJson(),
     'local_path': ?localPath?.toTfJson(),
     's3_data_distribution_type': ?s3DataDistributionType?.toTfJson(),
     's3_input_mode': ?s3InputMode?.toTfJson(),
@@ -373,7 +374,7 @@ final class SagemakerDataQualityJobDefinitionClusterConfig {
 
   final SagemakerDataQualityJobDefinitionInstanceType instanceType;
 
-  final TfArg<String>? volumeKmsKeyId;
+  final RefTo<AwsKmsKey>? volumeKmsKeyId;
 
   final TfArg<num> volumeSizeInGb;
 
@@ -381,7 +382,7 @@ final class SagemakerDataQualityJobDefinitionClusterConfig {
   Map<String, Object?> encode() => {
     'instance_count': instanceCount.toTfJson(),
     'instance_type': instanceType.toTfJson(),
-    'volume_kms_key_id': ?volumeKmsKeyId?.toTfJson(),
+    'volume_kms_key_id': ?volumeKmsKeyId?.encodeAs('arn').toTfJson(),
     'volume_size_in_gb': volumeSizeInGb.toTfJson(),
   };
 }

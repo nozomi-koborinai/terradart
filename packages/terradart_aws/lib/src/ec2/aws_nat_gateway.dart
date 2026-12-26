@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_eip.dart' show AwsEip;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
@@ -135,7 +136,7 @@ final class NatGatewayAvailabilityZoneAddress {
     this.availabilityZoneId,
   });
 
-  final TfArg<List<String>>? allocationIds;
+  final TfArg<List<RefTo<AwsEip>>>? allocationIds;
 
   final TfArg<String>? availabilityZone;
 
@@ -143,7 +144,7 @@ final class NatGatewayAvailabilityZoneAddress {
 
   @internal
   Map<String, Object?> encode() => {
-    'allocation_ids': ?allocationIds?.toTfJson(),
+    'allocation_ids': ?allocationIds?.encodeAs('id').toTfJson(),
     'availability_zone': ?availabilityZone?.toTfJson(),
     'availability_zone_id': ?availabilityZoneId?.toTfJson(),
   };
@@ -153,12 +154,12 @@ final class NatGatewayAvailabilityZoneAddress {
 final class AwsNatGateway extends Resource {
   AwsNatGateway(
     super.localName, {
-    TfArg<String>? allocationId,
+    RefTo<AwsEip>? allocationId,
     NatGatewayAvailabilityMode? availabilityMode,
     NatGatewayConnectivityType? connectivityType,
     TfArg<String>? privateIp,
     TfArg<String>? region,
-    TfArg<List<String>>? secondaryAllocationIds,
+    TfArg<List<RefTo<AwsEip>>>? secondaryAllocationIds,
     NatGatewaySecondaryPrivateIpAddress? secondaryPrivateIpAddress,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
@@ -171,12 +172,12 @@ final class AwsNatGateway extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allocation_id': ?allocationId,
+           'allocation_id': ?allocationId?.encodeAs('id'),
            'availability_mode': ?availabilityMode,
            'connectivity_type': ?connectivityType,
            'private_ip': ?privateIp,
            'region': ?region,
-           'secondary_allocation_ids': ?secondaryAllocationIds,
+           'secondary_allocation_ids': ?secondaryAllocationIds?.encodeAs('id'),
            ...?secondaryPrivateIpAddress?.argMap,
            'subnet_id': ?subnetId?.encodeAs('id'),
            'tags': ?tags,

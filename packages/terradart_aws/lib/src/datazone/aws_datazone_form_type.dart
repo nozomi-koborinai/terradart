@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_project.dart' show AwsDatazoneProject;
+
 /// Sensitive field paths for `aws_datazone_form_type`.
 const Set<String> _awsDatazoneFormTypeSensitive = <String>{};
 
@@ -37,9 +40,9 @@ final class AwsDatazoneFormType extends Resource {
   AwsDatazoneFormType(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> domainIdentifier,
+    required RefTo<AwsDatazoneDomain> domainIdentifier,
     required TfArg<String> name,
-    required TfArg<String> owningProjectIdentifier,
+    required RefTo<AwsDatazoneProject> owningProjectIdentifier,
     TfArg<String>? region,
     DatazoneFormTypeStatus? status,
     List<DatazoneFormTypeModel>? model,
@@ -51,9 +54,9 @@ final class AwsDatazoneFormType extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'domain_identifier': domainIdentifier,
+           'domain_identifier': domainIdentifier.encodeAs('id'),
            'name': name,
-           'owning_project_identifier': owningProjectIdentifier,
+           'owning_project_identifier': owningProjectIdentifier.encodeAs('id'),
            'region': ?region,
            'status': ?status,
            if (model != null)

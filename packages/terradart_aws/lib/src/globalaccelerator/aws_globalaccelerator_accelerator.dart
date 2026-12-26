@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+
 /// Sensitive field paths for `aws_globalaccelerator_accelerator`.
 const Set<String> _awsGlobalacceleratorAcceleratorSensitive = <String>{};
 
@@ -43,14 +45,14 @@ final class GlobalacceleratorAcceleratorAttributes {
 
   final TfArg<bool>? flowLogsEnabled;
 
-  final TfArg<String>? flowLogsS3Bucket;
+  final RefTo<AwsS3Bucket>? flowLogsS3Bucket;
 
   final TfArg<String>? flowLogsS3Prefix;
 
   @internal
   Map<String, Object?> encode() => {
     'flow_logs_enabled': ?flowLogsEnabled?.toTfJson(),
-    'flow_logs_s3_bucket': ?flowLogsS3Bucket?.toTfJson(),
+    'flow_logs_s3_bucket': ?flowLogsS3Bucket?.encodeAs('bucket').toTfJson(),
     'flow_logs_s3_prefix': ?flowLogsS3Prefix?.toTfJson(),
   };
 }

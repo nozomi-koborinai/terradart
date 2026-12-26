@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
+
 /// Sensitive field paths for `aws_api_gateway_method_settings`.
 const Set<String> _awsApiGatewayMethodSettingsSensitive = <String>{};
 
@@ -132,8 +135,8 @@ final class AwsApiGatewayMethodSettings extends Resource {
     super.localName, {
     required TfArg<String> methodPath,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
-    required TfArg<String> stageName,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
+    required RefTo<AwsApiGatewayStage> stageName,
     required ApiGatewayMethodSettings settings,
     super.lifecycle,
     super.dependsOn,
@@ -144,8 +147,8 @@ final class AwsApiGatewayMethodSettings extends Resource {
          argMap: {
            'method_path': methodPath,
            'region': ?region,
-           'rest_api_id': restApiId,
-           'stage_name': stageName,
+           'rest_api_id': restApiId.encodeAs('id'),
+           'stage_name': stageName.encodeAs('stage_name'),
            'settings': TfArg.literal(settings.encode()),
          },
        );

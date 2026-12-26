@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 import '../connect/aws_connect_user_hierarchy_group.dart';
 
 /// Sensitive field paths for `aws_connect_user_hierarchy_group`.
@@ -12,7 +13,7 @@ final class DataAwsConnectUserHierarchyGroup extends Data {
   DataAwsConnectUserHierarchyGroup(
     super.localName, {
     TfArg<String>? hierarchyGroupId,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -23,7 +24,7 @@ final class DataAwsConnectUserHierarchyGroup extends Data {
          terraformType: tfType,
          argMap: {
            'hierarchy_group_id': ?hierarchyGroupId,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': ?name,
            'region': ?region,
            'tags': ?tags,

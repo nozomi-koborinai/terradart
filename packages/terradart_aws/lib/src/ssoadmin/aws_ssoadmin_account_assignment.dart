@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssoadmin/aws_ssoadmin_permission_set.dart'
+    show AwsSsoadminPermissionSet;
+
 /// Sensitive field paths for `aws_ssoadmin_account_assignment`.
 const Set<String> _awsSsoadminAccountAssignmentSensitive = <String>{};
 
@@ -50,7 +53,7 @@ final class AwsSsoadminAccountAssignment extends Resource {
   AwsSsoadminAccountAssignment(
     super.localName, {
     required TfArg<String> instanceArn,
-    required TfArg<String> permissionSetArn,
+    required RefTo<AwsSsoadminPermissionSet> permissionSetArn,
     required TfArg<String> principalId,
     required SsoadminAccountAssignmentPrincipalType principalType,
     TfArg<String>? region,
@@ -64,7 +67,7 @@ final class AwsSsoadminAccountAssignment extends Resource {
          terraformType: tfType,
          argMap: {
            'instance_arn': instanceArn,
-           'permission_set_arn': permissionSetArn,
+           'permission_set_arn': permissionSetArn.encodeAs('arn'),
            'principal_id': principalId,
            'principal_type': principalType,
            'region': ?region,

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalogappregistry/aws_servicecatalogappregistry_application.dart'
+    show AwsServicecatalogappregistryApplication;
+import '../servicecatalogappregistry/aws_servicecatalogappregistry_attribute_group.dart'
+    show AwsServicecatalogappregistryAttributeGroup;
+
 /// Sensitive field paths for `aws_servicecatalogappregistry_attribute_group_association`.
 const Set<String>
 _awsServicecatalogappregistryAttributeGroupAssociationSensitive = <String>{};
@@ -11,8 +16,8 @@ final class AwsServicecatalogappregistryAttributeGroupAssociation
     extends Resource {
   AwsServicecatalogappregistryAttributeGroupAssociation(
     super.localName, {
-    required TfArg<String> applicationId,
-    required TfArg<String> attributeGroupId,
+    required RefTo<AwsServicecatalogappregistryApplication> applicationId,
+    required RefTo<AwsServicecatalogappregistryAttributeGroup> attributeGroupId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -21,8 +26,8 @@ final class AwsServicecatalogappregistryAttributeGroupAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
-           'attribute_group_id': attributeGroupId,
+           'application_id': applicationId.encodeAs('id'),
+           'attribute_group_id': attributeGroupId.encodeAs('id'),
            'region': ?region,
          },
        );

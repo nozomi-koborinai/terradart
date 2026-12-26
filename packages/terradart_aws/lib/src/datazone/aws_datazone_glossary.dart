@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_project.dart' show AwsDatazoneProject;
+
 /// Sensitive field paths for `aws_datazone_glossary`.
 const Set<String> _awsDatazoneGlossarySensitive = <String>{};
 
@@ -24,9 +27,9 @@ final class AwsDatazoneGlossary extends Resource {
   AwsDatazoneGlossary(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> domainIdentifier,
+    required RefTo<AwsDatazoneDomain> domainIdentifier,
     required TfArg<String> name,
-    required TfArg<String> owningProjectIdentifier,
+    required RefTo<AwsDatazoneProject> owningProjectIdentifier,
     TfArg<String>? region,
     DatazoneGlossaryStatus? status,
     super.lifecycle,
@@ -37,9 +40,9 @@ final class AwsDatazoneGlossary extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'domain_identifier': domainIdentifier,
+           'domain_identifier': domainIdentifier.encodeAs('id'),
            'name': name,
-           'owning_project_identifier': owningProjectIdentifier,
+           'owning_project_identifier': owningProjectIdentifier.encodeAs('id'),
            'region': ?region,
            'status': ?status,
          },

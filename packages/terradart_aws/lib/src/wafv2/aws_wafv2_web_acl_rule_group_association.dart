@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../wafv2/aws_wafv2_rule_group.dart' show AwsWafv2RuleGroup;
+import '../wafv2/aws_wafv2_web_acl.dart' show AwsWafv2WebAcl;
+
 /// Sensitive field paths for `aws_wafv2_web_acl_rule_group_association`.
 const Set<String> _awsWafv2WebAclRuleGroupAssociationSensitive = <String>{};
 
@@ -903,14 +906,14 @@ final class Wafv2WebAclRuleGroupAssociationRuleGroupReference {
     this.ruleActionOverride,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsWafv2RuleGroup> arn;
 
   final List<Wafv2WebAclRuleGroupAssociationRuleActionOverride>?
   ruleActionOverride;
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     if (ruleActionOverride != null)
       'rule_action_override': [for (final e in ruleActionOverride!) e.encode()],
   };
@@ -951,7 +954,7 @@ final class AwsWafv2WebAclRuleGroupAssociation extends Resource {
     required TfArg<num> priority,
     TfArg<String>? region,
     required TfArg<String> ruleName,
-    required TfArg<String> webAclArn,
+    required RefTo<AwsWafv2WebAcl> webAclArn,
     required Wafv2WebAclRuleGroupAssociationSource source,
     List<Wafv2WebAclRuleGroupAssociationVisibilityConfig>? visibilityConfig,
     super.lifecycle,
@@ -965,7 +968,7 @@ final class AwsWafv2WebAclRuleGroupAssociation extends Resource {
            'priority': priority,
            'region': ?region,
            'rule_name': ruleName,
-           'web_acl_arn': webAclArn,
+           'web_acl_arn': webAclArn.encodeAs('arn'),
            ...source.argMap,
            if (visibilityConfig != null)
              'visibility_config': TfArg.literal([

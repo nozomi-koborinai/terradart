@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearch/aws_opensearch_outbound_connection.dart'
+    show AwsOpensearchOutboundConnection;
+
 /// Sensitive field paths for `aws_opensearch_inbound_connection_accepter`.
 const Set<String> _awsOpensearchInboundConnectionAccepterSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsOpensearchInboundConnectionAccepterSensitive = <String>{};
 final class AwsOpensearchInboundConnectionAccepter extends Resource {
   AwsOpensearchInboundConnectionAccepter(
     super.localName, {
-    required TfArg<String> connectionId,
+    required RefTo<AwsOpensearchOutboundConnection> connectionId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +20,10 @@ final class AwsOpensearchInboundConnectionAccepter extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'connection_id': connectionId, 'region': ?region},
+         argMap: {
+           'connection_id': connectionId.encodeAs('id'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_opensearch_inbound_connection_accepter';

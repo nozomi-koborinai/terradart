@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkfirewall/aws_networkfirewall_firewall.dart'
+    show AwsNetworkfirewallFirewall;
+
 /// Sensitive field paths for `aws_networkfirewall_logging_configuration`.
 const Set<String> _awsNetworkfirewallLoggingConfigurationSensitive = <String>{};
 
@@ -114,7 +117,7 @@ final class AwsNetworkfirewallLoggingConfiguration extends Resource {
   AwsNetworkfirewallLoggingConfiguration(
     super.localName, {
     TfArg<bool>? enableMonitoringDashboard,
-    required TfArg<String> firewallArn,
+    required RefTo<AwsNetworkfirewallFirewall> firewallArn,
     TfArg<String>? region,
     required NetworkfirewallLoggingConfiguration loggingConfiguration,
     super.lifecycle,
@@ -125,7 +128,7 @@ final class AwsNetworkfirewallLoggingConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'enable_monitoring_dashboard': ?enableMonitoringDashboard,
-           'firewall_arn': firewallArn,
+           'firewall_arn': firewallArn.encodeAs('arn'),
            'region': ?region,
            'logging_configuration': TfArg.literal(
              loggingConfiguration.encode(),

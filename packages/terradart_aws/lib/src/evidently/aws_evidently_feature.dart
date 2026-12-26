@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../evidently/aws_evidently_project.dart' show AwsEvidentlyProject;
+
 /// Sensitive field paths for `aws_evidently_feature`.
 const Set<String> _awsEvidentlyFeatureSensitive = <String>{};
 
@@ -82,7 +84,7 @@ final class AwsEvidentlyFeature extends Resource {
     TfArg<Map<String, String>>? entityOverrides,
     EvidentlyFeatureEvaluationStrategy? evaluationStrategy,
     required TfArg<String> name,
-    required TfArg<String> project,
+    required RefTo<AwsEvidentlyProject> project,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required List<EvidentlyFeatureVariations> variations,
@@ -98,7 +100,7 @@ final class AwsEvidentlyFeature extends Resource {
            'entity_overrides': ?entityOverrides,
            'evaluation_strategy': ?evaluationStrategy,
            'name': name,
-           'project': project,
+           'project': project.encodeAs('name'),
            'region': ?region,
            'tags': ?tags,
            'variations': TfArg.literal([

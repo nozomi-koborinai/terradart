@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lakeformation/aws_lakeformation_lf_tag.dart'
+    show AwsLakeformationLfTag;
+
 /// Sensitive field paths for `aws_lakeformation_lf_tag_expression`.
 const Set<String> _awsLakeformationLfTagExpressionSensitive = <String>{};
 
@@ -15,13 +18,13 @@ final class LakeformationLfTagExpression {
     required this.tagValues,
   });
 
-  final TfArg<String> tagKey;
+  final RefTo<AwsLakeformationLfTag> tagKey;
 
   final TfArg<List<String>> tagValues;
 
   @internal
   Map<String, Object?> encode() => {
-    'tag_key': tagKey.toTfJson(),
+    'tag_key': tagKey.encodeAs('key').toTfJson(),
     'tag_values': tagValues.toTfJson(),
   };
 }

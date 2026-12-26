@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datapipeline/aws_datapipeline_pipeline.dart'
+    show AwsDatapipelinePipeline;
+
 /// Sensitive field paths for `aws_datapipeline_pipeline_definition`.
 const Set<String> _awsDatapipelinePipelineDefinitionSensitive = <String>{};
 
@@ -119,7 +122,7 @@ final class DatapipelinePipelineDefinitionField {
 final class AwsDatapipelinePipelineDefinition extends Resource {
   AwsDatapipelinePipelineDefinition(
     super.localName, {
-    required TfArg<String> pipelineId,
+    required RefTo<AwsDatapipelinePipeline> pipelineId,
     TfArg<String>? region,
     List<DatapipelinePipelineDefinitionParameterObject>? parameterObject,
     List<DatapipelinePipelineDefinitionParameterValue>? parameterValue,
@@ -131,7 +134,7 @@ final class AwsDatapipelinePipelineDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'pipeline_id': pipelineId,
+           'pipeline_id': pipelineId.encodeAs('id'),
            'region': ?region,
            if (parameterObject != null)
              'parameter_object': TfArg.literal([

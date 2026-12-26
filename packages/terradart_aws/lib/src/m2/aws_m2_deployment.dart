@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../m2/aws_m2_application.dart' show AwsM2Application;
+import '../m2/aws_m2_environment.dart' show AwsM2Environment;
+
 /// Sensitive field paths for `aws_m2_deployment`.
 const Set<String> _awsM2DeploymentSensitive = <String>{};
 
@@ -9,9 +12,9 @@ const Set<String> _awsM2DeploymentSensitive = <String>{};
 final class AwsM2Deployment extends Resource {
   AwsM2Deployment(
     super.localName, {
-    required TfArg<String> applicationId,
+    required RefTo<AwsM2Application> applicationId,
     required TfArg<num> applicationVersion,
-    required TfArg<String> environmentId,
+    required RefTo<AwsM2Environment> environmentId,
     TfArg<bool>? forceStop,
     TfArg<String>? region,
     required TfArg<bool> start,
@@ -22,9 +25,9 @@ final class AwsM2Deployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
+           'application_id': applicationId.encodeAs('id'),
            'application_version': applicationVersion,
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('id'),
            'force_stop': ?forceStop,
            'region': ?region,
            'start': start,

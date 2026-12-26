@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_distribution.dart'
+    show AwsCloudfrontDistribution;
+
 /// Sensitive field paths for `aws_cloudfront_monitoring_subscription`.
 const Set<String> _awsCloudfrontMonitoringSubscriptionSensitive = <String>{};
 
@@ -76,7 +79,7 @@ extension type const CloudfrontMonitoringSubscriptionRealtimeMetricsSubscription
 final class AwsCloudfrontMonitoringSubscription extends Resource {
   AwsCloudfrontMonitoringSubscription(
     super.localName, {
-    required TfArg<String> distributionId,
+    required RefTo<AwsCloudfrontDistribution> distributionId,
     required CloudfrontMonitoringSubscription monitoringSubscription,
     super.lifecycle,
     super.dependsOn,
@@ -85,7 +88,7 @@ final class AwsCloudfrontMonitoringSubscription extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'distribution_id': distributionId,
+           'distribution_id': distributionId.encodeAs('id'),
            'monitoring_subscription': TfArg.literal(
              monitoringSubscription.encode(),
            ),

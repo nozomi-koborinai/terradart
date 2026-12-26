@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../docdb/aws_docdb_cluster.dart' show AwsDocdbCluster;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_docdb_cluster_instance`.
@@ -106,7 +107,7 @@ final class AwsDocdbClusterInstance extends Resource {
     TfArg<String>? availabilityZone,
     TfArg<String>? caCertIdentifier,
     TfArg<String>? certificateRotationRestart,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsDocdbCluster> clusterIdentifier,
     TfArg<bool>? copyTagsToSnapshot,
     TfArg<bool>? enablePerformanceInsights,
     DocdbClusterInstanceEngine? engine,
@@ -129,7 +130,7 @@ final class AwsDocdbClusterInstance extends Resource {
            'availability_zone': ?availabilityZone,
            'ca_cert_identifier': ?caCertIdentifier,
            'certificate_rotation_restart': ?certificateRotationRestart,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('id'),
            'copy_tags_to_snapshot': ?copyTagsToSnapshot,
            'enable_performance_insights': ?enablePerformanceInsights,
            'engine': ?engine,

@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_carrier_gateway.dart' show AwsEc2CarrierGateway;
+import '../ec2/aws_ec2_managed_prefix_list.dart' show AwsEc2ManagedPrefixList;
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_egress_only_internet_gateway.dart'
+    show AwsEgressOnlyInternetGateway;
+import '../ec2/aws_nat_gateway.dart' show AwsNatGateway;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+import '../ec2/aws_vpc_peering_connection.dart' show AwsVpcPeeringConnection;
+
 /// Sensitive field paths for `aws_route`.
 const Set<String> _awsRouteSensitive = <String>{};
 
@@ -16,7 +25,7 @@ sealed class RouteCarrierIpv6 {
 
   /// Sets `carrier_gateway_id`.
   const factory RouteCarrierIpv6.carrierGatewayId(
-    TfArg<String> carrierGatewayId,
+    RefTo<AwsEc2CarrierGateway> carrierGatewayId,
   ) = RouteCarrierIpv6CarrierGatewayId;
 
   /// Sets `destination_ipv6_cidr_block`.
@@ -41,7 +50,7 @@ sealed class RouteCarrierIpv6 {
 final class RouteCarrierIpv6CarrierGatewayId extends RouteCarrierIpv6 {
   const RouteCarrierIpv6CarrierGatewayId(this.carrierGatewayId);
 
-  final TfArg<String> carrierGatewayId;
+  final RefTo<AwsEc2CarrierGateway> carrierGatewayId;
 
   @internal
   @override
@@ -50,13 +59,13 @@ final class RouteCarrierIpv6CarrierGatewayId extends RouteCarrierIpv6 {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'carrier_gateway_id': carrierGatewayId.toTfJson(),
+    'carrier_gateway_id': carrierGatewayId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'carrier_gateway_id': carrierGatewayId,
+    'carrier_gateway_id': carrierGatewayId.encodeAs('id'),
   };
 }
 
@@ -98,7 +107,7 @@ sealed class RouteIpv4Egress {
 
   /// Sets `egress_only_gateway_id`.
   const factory RouteIpv4Egress.egressOnlyGatewayId(
-    TfArg<String> egressOnlyGatewayId,
+    RefTo<AwsEgressOnlyInternetGateway> egressOnlyGatewayId,
   ) = RouteIpv4EgressOnlyGatewayId;
 
   /// The Terraform argument this choice sets.
@@ -141,7 +150,7 @@ final class RouteIpv4EgressDestinationCidrBlock extends RouteIpv4Egress {
 final class RouteIpv4EgressOnlyGatewayId extends RouteIpv4Egress {
   const RouteIpv4EgressOnlyGatewayId(this.egressOnlyGatewayId);
 
-  final TfArg<String> egressOnlyGatewayId;
+  final RefTo<AwsEgressOnlyInternetGateway> egressOnlyGatewayId;
 
   @internal
   @override
@@ -150,13 +159,13 @@ final class RouteIpv4EgressOnlyGatewayId extends RouteIpv4Egress {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'egress_only_gateway_id': egressOnlyGatewayId.toTfJson(),
+    'egress_only_gateway_id': egressOnlyGatewayId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'egress_only_gateway_id': egressOnlyGatewayId,
+    'egress_only_gateway_id': egressOnlyGatewayId.encodeAs('id'),
   };
 }
 
@@ -170,12 +179,12 @@ sealed class RoutePrefixListEndpoint {
 
   /// Sets `destination_prefix_list_id`.
   const factory RoutePrefixListEndpoint.destinationPrefixListId(
-    TfArg<String> destinationPrefixListId,
+    RefTo<AwsEc2ManagedPrefixList> destinationPrefixListId,
   ) = RoutePrefixListEndpointDestinationPrefixListId;
 
   /// Sets `vpc_endpoint_id`.
   const factory RoutePrefixListEndpoint.vpcEndpointId(
-    TfArg<String> vpcEndpointId,
+    RefTo<AwsVpcEndpoint> vpcEndpointId,
   ) = RoutePrefixListEndpointVpcEndpointId;
 
   /// The Terraform argument this choice sets.
@@ -198,7 +207,7 @@ final class RoutePrefixListEndpointDestinationPrefixListId
     this.destinationPrefixListId,
   );
 
-  final TfArg<String> destinationPrefixListId;
+  final RefTo<AwsEc2ManagedPrefixList> destinationPrefixListId;
 
   @internal
   @override
@@ -207,13 +216,15 @@ final class RoutePrefixListEndpointDestinationPrefixListId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'destination_prefix_list_id': destinationPrefixListId.toTfJson(),
+    'destination_prefix_list_id': destinationPrefixListId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'destination_prefix_list_id': destinationPrefixListId,
+    'destination_prefix_list_id': destinationPrefixListId.encodeAs('id'),
   };
 }
 
@@ -222,7 +233,7 @@ final class RoutePrefixListEndpointVpcEndpointId
     extends RoutePrefixListEndpoint {
   const RoutePrefixListEndpointVpcEndpointId(this.vpcEndpointId);
 
-  final TfArg<String> vpcEndpointId;
+  final RefTo<AwsVpcEndpoint> vpcEndpointId;
 
   @internal
   @override
@@ -231,12 +242,14 @@ final class RoutePrefixListEndpointVpcEndpointId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'vpc_endpoint_id': vpcEndpointId.toTfJson(),
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'vpc_endpoint_id': vpcEndpointId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
+  };
 }
 
 /// Factory wrapper for `aws_route`.
@@ -249,13 +262,13 @@ final class AwsRoute extends Resource {
     RoutePrefixListEndpoint? prefixListEndpoint,
     TfArg<String>? gatewayId,
     TfArg<String>? localGatewayId,
-    TfArg<String>? natGatewayId,
+    RefTo<AwsNatGateway>? natGatewayId,
     TfArg<String>? networkInterfaceId,
     TfArg<String>? odbNetworkArn,
     TfArg<String>? region,
     required TfArg<String> routeTableId,
-    TfArg<String>? transitGatewayId,
-    TfArg<String>? vpcPeeringConnectionId,
+    RefTo<AwsEc2TransitGateway>? transitGatewayId,
+    RefTo<AwsVpcPeeringConnection>? vpcPeeringConnectionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -269,13 +282,13 @@ final class AwsRoute extends Resource {
            ...?prefixListEndpoint?.argMap,
            'gateway_id': ?gatewayId,
            'local_gateway_id': ?localGatewayId,
-           'nat_gateway_id': ?natGatewayId,
+           'nat_gateway_id': ?natGatewayId?.encodeAs('id'),
            'network_interface_id': ?networkInterfaceId,
            'odb_network_arn': ?odbNetworkArn,
            'region': ?region,
            'route_table_id': routeTableId,
-           'transit_gateway_id': ?transitGatewayId,
-           'vpc_peering_connection_id': ?vpcPeeringConnectionId,
+           'transit_gateway_id': ?transitGatewayId?.encodeAs('id'),
+           'vpc_peering_connection_id': ?vpcPeeringConnectionId?.encodeAs('id'),
          },
        );
 

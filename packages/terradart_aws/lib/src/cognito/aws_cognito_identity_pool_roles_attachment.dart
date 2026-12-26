@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_identity_pool.dart' show AwsCognitoIdentityPool;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_cognito_identity_pool_roles_attachment`.
@@ -154,7 +155,7 @@ extension type const CognitoIdentityPoolRolesAttachmentMatchType._(
 final class AwsCognitoIdentityPoolRolesAttachment extends Resource {
   AwsCognitoIdentityPoolRolesAttachment(
     super.localName, {
-    required TfArg<String> identityPoolId,
+    required RefTo<AwsCognitoIdentityPool> identityPoolId,
     TfArg<String>? region,
     required TfArg<Map<String, String>> roles,
     List<CognitoIdentityPoolRolesAttachmentRoleMapping>? roleMapping,
@@ -165,7 +166,7 @@ final class AwsCognitoIdentityPoolRolesAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'identity_pool_id': identityPoolId,
+           'identity_pool_id': identityPoolId.encodeAs('id'),
            'region': ?region,
            'roles': roles,
            if (roleMapping != null)

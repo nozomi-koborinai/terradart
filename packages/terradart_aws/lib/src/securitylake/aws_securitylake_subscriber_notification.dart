@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../securitylake/aws_securitylake_subscriber.dart'
+    show AwsSecuritylakeSubscriber;
+
 /// Sensitive field paths for `aws_securitylake_subscriber_notification`.
 const Set<String> _awsSecuritylakeSubscriberNotificationSensitive = <String>{
   'configuration.https_notification_configuration.authorization_api_key_value',
@@ -56,7 +60,7 @@ final class SecuritylakeSubscriberNotificationHttpsNotificationConfiguration {
 
   final SecuritylakeSubscriberNotificationHttpMethod? httpMethod;
 
-  final TfArg<String> targetRoleArn;
+  final RefTo<AwsIamRole> targetRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
@@ -64,7 +68,7 @@ final class SecuritylakeSubscriberNotificationHttpsNotificationConfiguration {
     'authorization_api_key_value': ?authorizationApiKeyValue?.toTfJson(),
     'endpoint': endpoint.toTfJson(),
     'http_method': ?httpMethod?.toTfJson(),
-    'target_role_arn': targetRoleArn.toTfJson(),
+    'target_role_arn': targetRoleArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -108,7 +112,7 @@ final class AwsSecuritylakeSubscriberNotification extends Resource {
   AwsSecuritylakeSubscriberNotification(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> subscriberId,
+    required RefTo<AwsSecuritylakeSubscriber> subscriberId,
     List<SecuritylakeSubscriberNotificationConfiguration>? configuration,
     super.lifecycle,
     super.dependsOn,
@@ -118,7 +122,7 @@ final class AwsSecuritylakeSubscriberNotification extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'subscriber_id': subscriberId,
+           'subscriber_id': subscriberId.encodeAs('id'),
            if (configuration != null)
              'configuration': TfArg.literal([
                for (final e in configuration) e.encode(),

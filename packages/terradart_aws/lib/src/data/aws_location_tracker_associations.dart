@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../location/aws_location_tracker.dart' show AwsLocationTracker;
+
 /// Sensitive field paths for `aws_location_tracker_associations`.
 const Set<String> _awsLocationTrackerAssociationsSensitive = <String>{};
 
@@ -10,13 +12,16 @@ final class DataAwsLocationTrackerAssociations extends Data {
   DataAwsLocationTrackerAssociations(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> trackerName,
+    required RefTo<AwsLocationTracker> trackerName,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'tracker_name': trackerName},
+         argMap: {
+           'region': ?region,
+           'tracker_name': trackerName.encodeAs('tracker_name'),
+         },
        );
 
   static const String tfType = 'aws_location_tracker_associations';

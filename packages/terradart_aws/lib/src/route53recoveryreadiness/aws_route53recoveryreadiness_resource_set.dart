@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_lb.dart' show AwsLb;
+
 /// Sensitive field paths for `aws_route53recoveryreadiness_resource_set`.
 const Set<String> _awsRoute53recoveryreadinessResourceSetSensitive = <String>{};
 
@@ -88,10 +90,10 @@ final class Route53recoveryreadinessResourceSetTargetResource {
 final class Route53recoveryreadinessResourceSetNlbResource {
   const Route53recoveryreadinessResourceSetNlbResource({this.arn});
 
-  final TfArg<String>? arn;
+  final RefTo<AwsLb>? arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': ?arn?.toTfJson()};
+  Map<String, Object?> encode() => {'arn': ?arn?.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `resources.dns_target_resource.target_resource.r53_resource` block of

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../quicksight/aws_quicksight_group.dart';
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
 
 /// Sensitive field paths for `aws_quicksight_group`.
 const Set<String> _awsQuicksightGroupSensitive = <String>{};
@@ -13,7 +15,7 @@ final class DataAwsQuicksightGroup extends Data {
     super.localName, {
     TfArg<String>? awsAccountId,
     required TfArg<String> groupName,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -23,7 +25,7 @@ final class DataAwsQuicksightGroup extends Data {
          argMap: {
            'aws_account_id': ?awsAccountId,
            'group_name': groupName,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'region': ?region,
          },
        );

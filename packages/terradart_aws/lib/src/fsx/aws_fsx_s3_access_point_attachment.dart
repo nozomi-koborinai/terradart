@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../fsx/aws_fsx_ontap_volume.dart' show AwsFsxOntapVolume;
+import '../fsx/aws_fsx_openzfs_volume.dart' show AwsFsxOpenzfsVolume;
 
 /// Sensitive field paths for `aws_fsx_s3_access_point_attachment`.
 const Set<String> _awsFsxS3AccessPointAttachmentSensitive = <String>{};
@@ -121,14 +123,14 @@ final class FsxS3AccessPointAttachmentOntapConfiguration {
     this.fileSystemIdentity,
   });
 
-  final TfArg<String> volumeId;
+  final RefTo<AwsFsxOntapVolume> volumeId;
 
   final List<FsxS3AccessPointAttachmentOntapConfigurationFileSystemIdentity>?
   fileSystemIdentity;
 
   @internal
   Map<String, Object?> encode() => {
-    'volume_id': volumeId.toTfJson(),
+    'volume_id': volumeId.encodeAs('id').toTfJson(),
     if (fileSystemIdentity != null)
       'file_system_identity': [for (final e in fileSystemIdentity!) e.encode()],
   };
@@ -270,14 +272,14 @@ final class FsxS3AccessPointAttachmentOpenzfsConfiguration {
     this.fileSystemIdentity,
   });
 
-  final TfArg<String> volumeId;
+  final RefTo<AwsFsxOpenzfsVolume> volumeId;
 
   final List<FsxS3AccessPointAttachmentOpenzfsConfigurationFileSystemIdentity>?
   fileSystemIdentity;
 
   @internal
   Map<String, Object?> encode() => {
-    'volume_id': volumeId.toTfJson(),
+    'volume_id': volumeId.encodeAs('id').toTfJson(),
     if (fileSystemIdentity != null)
       'file_system_identity': [for (final e in fileSystemIdentity!) e.encode()],
   };

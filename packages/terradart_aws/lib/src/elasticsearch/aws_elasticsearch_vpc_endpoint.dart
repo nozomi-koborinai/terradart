@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../elasticsearch/aws_elasticsearch_domain.dart'
+    show AwsElasticsearchDomain;
 
 /// Sensitive field paths for `aws_elasticsearch_vpc_endpoint`.
 const Set<String> _awsElasticsearchVpcEndpointSensitive = <String>{};
@@ -33,7 +35,7 @@ final class ElasticsearchVpcEndpointVpcOptions {
 final class AwsElasticsearchVpcEndpoint extends Resource {
   AwsElasticsearchVpcEndpoint(
     super.localName, {
-    required TfArg<String> domainArn,
+    required RefTo<AwsElasticsearchDomain> domainArn,
     TfArg<String>? region,
     required ElasticsearchVpcEndpointVpcOptions vpcOptions,
     super.lifecycle,
@@ -43,7 +45,7 @@ final class AwsElasticsearchVpcEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_arn': domainArn,
+           'domain_arn': domainArn.encodeAs('arn'),
            'region': ?region,
            'vpc_options': TfArg.literal(vpcOptions.encode()),
          },

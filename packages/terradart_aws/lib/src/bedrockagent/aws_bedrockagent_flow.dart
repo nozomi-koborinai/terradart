@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagent/aws_bedrockagent_prompt.dart'
+    show AwsBedrockagentPrompt;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -1517,10 +1520,12 @@ final class BedrockagentFlowTemplateConfigurationText {
 final class BedrockagentFlowResource {
   const BedrockagentFlowResource({required this.promptArn});
 
-  final TfArg<String> promptArn;
+  final RefTo<AwsBedrockagentPrompt> promptArn;
 
   @internal
-  Map<String, Object?> encode() => {'prompt_arn': promptArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'prompt_arn': promptArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `definition.node.configuration.retrieval` block of
@@ -1683,7 +1688,7 @@ final class BedrockagentFlowOutput {
 final class AwsBedrockagentFlow extends Resource {
   AwsBedrockagentFlow(
     super.localName, {
-    TfArg<String>? customerEncryptionKeyArn,
+    RefTo<AwsKmsKey>? customerEncryptionKeyArn,
     TfArg<String>? description,
     required RefTo<AwsIamRole> executionRoleArn,
     required TfArg<String> name,
@@ -1697,7 +1702,9 @@ final class AwsBedrockagentFlow extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer_encryption_key_arn': ?customerEncryptionKeyArn,
+           'customer_encryption_key_arn': ?customerEncryptionKeyArn?.encodeAs(
+             'arn',
+           ),
            'description': ?description,
            'execution_role_arn': executionRoleArn.encodeAs('arn'),
            'name': name,

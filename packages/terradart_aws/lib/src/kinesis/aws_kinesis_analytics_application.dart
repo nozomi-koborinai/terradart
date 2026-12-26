@@ -3,7 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_stream.dart'
+    show AwsCloudwatchLogStream;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_kinesis_analytics_application`.
@@ -18,13 +24,13 @@ final class KinesisAnalyticsApplicationCloudwatchLoggingOptions {
     required this.roleArn,
   });
 
-  final TfArg<String> logStreamArn;
+  final RefTo<AwsCloudwatchLogStream> logStreamArn;
 
   final RefTo<AwsIamRole> roleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_stream_arn': logStreamArn.toTfJson(),
+    'log_stream_arn': logStreamArn.encodeAs('arn').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
   };
 }
@@ -84,13 +90,13 @@ final class KinesisAnalyticsApplicationKinesisFirehose {
     required this.roleArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> resourceArn;
 
   final RefTo<AwsIamRole> roleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'resource_arn': resourceArn.toTfJson(),
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
   };
 }
@@ -105,13 +111,13 @@ final class KinesisAnalyticsApplicationKinesisStream {
     required this.roleArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsKinesisStream> resourceArn;
 
   final RefTo<AwsIamRole> roleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'resource_arn': resourceArn.toTfJson(),
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
   };
 }
@@ -152,13 +158,13 @@ final class KinesisAnalyticsApplicationLambda {
     required this.roleArn,
   });
 
-  final TfArg<String> resourceArn;
+  final RefTo<AwsLambdaFunction> resourceArn;
 
   final RefTo<AwsIamRole> roleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'resource_arn': resourceArn.toTfJson(),
+    'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
   };
 }

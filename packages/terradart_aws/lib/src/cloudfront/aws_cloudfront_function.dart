@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_key_value_store.dart'
+    show AwsCloudfrontKeyValueStore;
+
 /// Sensitive field paths for `aws_cloudfront_function`.
 const Set<String> _awsCloudfrontFunctionSensitive = <String>{};
 
@@ -33,7 +36,7 @@ final class AwsCloudfrontFunction extends Resource {
     super.localName, {
     required TfArg<String> code,
     TfArg<String>? comment,
-    TfArg<List<String>>? keyValueStoreAssociations,
+    TfArg<List<RefTo<AwsCloudfrontKeyValueStore>>>? keyValueStoreAssociations,
     required TfArg<String> name,
     TfArg<bool>? publish,
     required CloudfrontFunctionRuntime runtime,
@@ -47,7 +50,9 @@ final class AwsCloudfrontFunction extends Resource {
          argMap: {
            'code': code,
            'comment': ?comment,
-           'key_value_store_associations': ?keyValueStoreAssociations,
+           'key_value_store_associations': ?keyValueStoreAssociations?.encodeAs(
+             'arn',
+           ),
            'name': name,
            'publish': ?publish,
            'runtime': runtime,

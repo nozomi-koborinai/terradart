@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fms/aws_fms_resource_set.dart' show AwsFmsResourceSet;
+
 /// Sensitive field paths for `aws_fms_policy`.
 const Set<String> _awsFmsPolicySensitive = <String>{};
 
@@ -402,7 +404,7 @@ final class AwsFmsPolicy extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<bool>? remediationEnabled,
-    TfArg<List<String>>? resourceSetIds,
+    TfArg<List<RefTo<AwsFmsResourceSet>>>? resourceSetIds,
     FmsPolicyResourceTagLogicalOperator? resourceTagLogicalOperator,
     TfArg<Map<String, String>>? resourceTags,
     FmsPolicyResourceType? resourceType,
@@ -425,7 +427,7 @@ final class AwsFmsPolicy extends Resource {
            'name': name,
            'region': ?region,
            'remediation_enabled': ?remediationEnabled,
-           'resource_set_ids': ?resourceSetIds,
+           'resource_set_ids': ?resourceSetIds?.encodeAs('id'),
            'resource_tag_logical_operator': ?resourceTagLogicalOperator,
            'resource_tags': ?resourceTags,
            ...?resourceType?.argMap,

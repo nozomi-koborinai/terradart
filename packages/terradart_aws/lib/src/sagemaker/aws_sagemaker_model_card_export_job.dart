@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sagemaker/aws_sagemaker_model_card.dart' show AwsSagemakerModelCard;
+
 /// Sensitive field paths for `aws_sagemaker_model_card_export_job`.
 const Set<String> _awsSagemakerModelCardExportJobSensitive = <String>{};
 
@@ -23,7 +25,7 @@ final class AwsSagemakerModelCardExportJob extends Resource {
   AwsSagemakerModelCardExportJob(
     super.localName, {
     required TfArg<String> modelCardExportJobName,
-    required TfArg<String> modelCardName,
+    required RefTo<AwsSagemakerModelCard> modelCardName,
     TfArg<num>? modelCardVersion,
     TfArg<String>? region,
     List<SagemakerModelCardExportJobOutputConfig>? outputConfig,
@@ -35,7 +37,7 @@ final class AwsSagemakerModelCardExportJob extends Resource {
          terraformType: tfType,
          argMap: {
            'model_card_export_job_name': modelCardExportJobName,
-           'model_card_name': modelCardName,
+           'model_card_name': modelCardName.encodeAs('model_card_name'),
            'model_card_version': ?modelCardVersion,
            'region': ?region,
            if (outputConfig != null)

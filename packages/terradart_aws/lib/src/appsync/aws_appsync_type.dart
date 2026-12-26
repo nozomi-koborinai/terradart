@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_type`.
 const Set<String> _awsAppsyncTypeSensitive = <String>{};
 
@@ -23,7 +25,7 @@ extension type const AppsyncTypeFormat._(TfArg<String> _)
 final class AwsAppsyncType extends Resource {
   AwsAppsyncType(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsAppsyncGraphqlApi> apiId,
     required TfArg<String> definition,
     required AppsyncTypeFormat format,
     TfArg<String>? region,
@@ -34,7 +36,7 @@ final class AwsAppsyncType extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'definition': definition,
            'format': format,
            'region': ?region,

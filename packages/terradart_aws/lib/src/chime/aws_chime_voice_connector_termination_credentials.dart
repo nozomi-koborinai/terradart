@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chime/aws_chime_voice_connector.dart' show AwsChimeVoiceConnector;
+
 /// Sensitive field paths for `aws_chime_voice_connector_termination_credentials`.
 const Set<String> _awsChimeVoiceConnectorTerminationCredentialsSensitive =
     <String>{'credentials.password'};
@@ -32,7 +34,7 @@ final class AwsChimeVoiceConnectorTerminationCredentials extends Resource {
   AwsChimeVoiceConnectorTerminationCredentials(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> voiceConnectorId,
+    required RefTo<AwsChimeVoiceConnector> voiceConnectorId,
     required List<ChimeVoiceConnectorTerminationCredentials> credentials,
     super.lifecycle,
     super.dependsOn,
@@ -42,7 +44,7 @@ final class AwsChimeVoiceConnectorTerminationCredentials extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'voice_connector_id': voiceConnectorId,
+           'voice_connector_id': voiceConnectorId.encodeAs('id'),
            'credentials': TfArg.literal([
              for (final e in credentials) e.encode(),
            ]),

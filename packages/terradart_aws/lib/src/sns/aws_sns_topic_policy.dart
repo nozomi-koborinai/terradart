@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_sns_topic_policy`.
 const Set<String> _awsSnsTopicPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsSnsTopicPolicySensitive = <String>{};
 final class AwsSnsTopicPolicy extends Resource {
   AwsSnsTopicPolicy(
     super.localName, {
-    required TfArg<String> arn,
+    required RefTo<AwsSnsTopic> arn,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -18,7 +20,11 @@ final class AwsSnsTopicPolicy extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'arn': arn, 'policy': policy, 'region': ?region},
+         argMap: {
+           'arn': arn.encodeAs('arn'),
+           'policy': policy,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_sns_topic_policy';

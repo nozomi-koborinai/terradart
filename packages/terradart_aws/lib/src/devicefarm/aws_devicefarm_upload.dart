@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../devicefarm/aws_devicefarm_project.dart' show AwsDevicefarmProject;
+
 /// Sensitive field paths for `aws_devicefarm_upload`.
 const Set<String> _awsDevicefarmUploadSensitive = <String>{};
 
@@ -146,7 +148,7 @@ final class AwsDevicefarmUpload extends Resource {
     super.localName, {
     TfArg<String>? contentType,
     required TfArg<String> name,
-    required TfArg<String> projectArn,
+    required RefTo<AwsDevicefarmProject> projectArn,
     TfArg<String>? region,
     required DevicefarmUploadType type,
     super.lifecycle,
@@ -158,7 +160,7 @@ final class AwsDevicefarmUpload extends Resource {
          argMap: {
            'content_type': ?contentType,
            'name': name,
-           'project_arn': projectArn,
+           'project_arn': projectArn.encodeAs('arn'),
            'region': ?region,
            'type': type,
          },

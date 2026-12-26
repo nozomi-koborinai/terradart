@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_finding_ids`.
 const Set<String> _awsGuarddutyFindingIdsSensitive = <String>{};
 
@@ -9,14 +11,14 @@ const Set<String> _awsGuarddutyFindingIdsSensitive = <String>{};
 final class DataAwsGuarddutyFindingIds extends Data {
   DataAwsGuarddutyFindingIds(
     super.localName, {
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'detector_id': detectorId, 'region': ?region},
+         argMap: {'detector_id': detectorId.encodeAs('id'), 'region': ?region},
        );
 
   static const String tfType = 'aws_guardduty_finding_ids';

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../networkmanager/aws_networkmanager_connection.dart';
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
 
 /// Sensitive field paths for `aws_networkmanager_connection`.
 const Set<String> _awsNetworkmanagerConnectionSensitive = <String>{};
@@ -12,7 +14,7 @@ final class DataAwsNetworkmanagerConnection extends Data {
   DataAwsNetworkmanagerConnection(
     super.localName, {
     required TfArg<String> connectionId,
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class DataAwsNetworkmanagerConnection extends Data {
          terraformType: tfType,
          argMap: {
            'connection_id': connectionId,
-           'global_network_id': globalNetworkId,
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'tags': ?tags,
          },
        );

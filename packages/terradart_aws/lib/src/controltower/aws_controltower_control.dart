@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../organizations/aws_organizations_organizational_unit.dart'
+    show AwsOrganizationsOrganizationalUnit;
+
 /// Sensitive field paths for `aws_controltower_control`.
 const Set<String> _awsControltowerControlSensitive = <String>{};
 
@@ -29,7 +32,7 @@ final class AwsControltowerControl extends Resource {
     super.localName, {
     required TfArg<String> controlIdentifier,
     TfArg<String>? region,
-    required TfArg<String> targetIdentifier,
+    required RefTo<AwsOrganizationsOrganizationalUnit> targetIdentifier,
     List<ControltowerControlParameters>? parameters,
     super.lifecycle,
     super.dependsOn,
@@ -40,7 +43,7 @@ final class AwsControltowerControl extends Resource {
          argMap: {
            'control_identifier': controlIdentifier,
            'region': ?region,
-           'target_identifier': targetIdentifier,
+           'target_identifier': targetIdentifier.encodeAs('arn'),
            if (parameters != null)
              'parameters': TfArg.literal([
                for (final e in parameters) e.encode(),

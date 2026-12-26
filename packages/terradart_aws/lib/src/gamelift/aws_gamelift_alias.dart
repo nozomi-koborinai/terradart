@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../gamelift/aws_gamelift_fleet.dart' show AwsGameliftFleet;
+
 /// Sensitive field paths for `aws_gamelift_alias`.
 const Set<String> _awsGameliftAliasSensitive = <String>{};
 
@@ -16,7 +18,7 @@ final class GameliftAliasRoutingStrategy {
     required this.type,
   });
 
-  final TfArg<String>? fleetId;
+  final RefTo<AwsGameliftFleet>? fleetId;
 
   final TfArg<String>? message;
 
@@ -24,7 +26,7 @@ final class GameliftAliasRoutingStrategy {
 
   @internal
   Map<String, Object?> encode() => {
-    'fleet_id': ?fleetId?.toTfJson(),
+    'fleet_id': ?fleetId?.encodeAs('id').toTfJson(),
     'message': ?message?.toTfJson(),
     'type': type.toTfJson(),
   };

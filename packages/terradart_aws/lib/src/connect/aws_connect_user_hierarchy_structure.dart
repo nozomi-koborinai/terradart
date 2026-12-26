@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+
 /// Sensitive field paths for `aws_connect_user_hierarchy_structure`.
 const Set<String> _awsConnectUserHierarchyStructureSensitive = <String>{};
 
@@ -102,7 +104,7 @@ final class ConnectUserHierarchyStructureLevelTwo {
 final class AwsConnectUserHierarchyStructure extends Resource {
   AwsConnectUserHierarchyStructure(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? region,
     required ConnectUserHierarchyStructure hierarchyStructure,
     super.lifecycle,
@@ -112,7 +114,7 @@ final class AwsConnectUserHierarchyStructure extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'region': ?region,
            'hierarchy_structure': TfArg.literal(hierarchyStructure.encode()),
          },

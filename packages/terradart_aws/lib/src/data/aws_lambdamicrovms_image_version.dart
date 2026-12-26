@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lambdamicrovms/aws_lambdamicrovms_image.dart'
+    show AwsLambdamicrovmsImage;
+
 /// Sensitive field paths for `aws_lambdamicrovms_image_version`.
 const Set<String> _awsLambdamicrovmsImageVersionSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsLambdamicrovmsImageVersionSensitive = <String>{};
 final class DataAwsLambdamicrovmsImageVersion extends Data {
   DataAwsLambdamicrovmsImageVersion(
     super.localName, {
-    required TfArg<String> imageIdentifier,
+    required RefTo<AwsLambdamicrovmsImage> imageIdentifier,
     required TfArg<String> imageVersion,
     TfArg<String>? region,
     super.dependsOn,
@@ -18,7 +21,7 @@ final class DataAwsLambdamicrovmsImageVersion extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'image_identifier': imageIdentifier,
+           'image_identifier': imageIdentifier.encodeAs('arn'),
            'image_version': imageVersion,
            'region': ?region,
          },

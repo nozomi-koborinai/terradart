@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
+
 /// Sensitive field paths for `aws_route53_hosted_zone_dnssec`.
 const Set<String> _awsRoute53HostedZoneDnssecSensitive = <String>{};
 
@@ -32,7 +34,7 @@ extension type const Route53HostedZoneDnssecSigningStatus._(TfArg<String> _)
 final class AwsRoute53HostedZoneDnssec extends Resource {
   AwsRoute53HostedZoneDnssec(
     super.localName, {
-    required TfArg<String> hostedZoneId,
+    required RefTo<AwsRoute53Zone> hostedZoneId,
     Route53HostedZoneDnssecSigningStatus? signingStatus,
     super.lifecycle,
     super.dependsOn,
@@ -41,7 +43,7 @@ final class AwsRoute53HostedZoneDnssec extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hosted_zone_id': hostedZoneId,
+           'hosted_zone_id': hostedZoneId.encodeAs('id'),
            'signing_status': ?signingStatus,
          },
        );

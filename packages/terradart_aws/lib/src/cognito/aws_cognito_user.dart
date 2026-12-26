@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+
 /// Sensitive field paths for `aws_cognito_user`.
 const Set<String> _awsCognitoUserSensitive = <String>{
   'password',
@@ -124,7 +126,7 @@ final class AwsCognitoUser extends Resource {
     CognitoUserMessageAction? messageAction,
     CognitoUserPassword? password,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     required TfArg<String> username,
     TfArg<Map<String, String>>? validationData,
     super.lifecycle,
@@ -142,7 +144,7 @@ final class AwsCognitoUser extends Resource {
            'message_action': ?messageAction,
            ...?password?.argMap,
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            'username': username,
            'validation_data': ?validationData,
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+
 /// Sensitive field paths for `aws_networkfirewall_tls_inspection_configuration`.
 const Set<String> _awsNetworkfirewallTlsInspectionConfigurationSensitive =
     <String>{};
@@ -40,7 +42,7 @@ final class NetworkfirewallTlsInspectionConfigurationServerCertificateConfigurat
     this.serverCertificate,
   });
 
-  final TfArg<String>? certificateAuthorityArn;
+  final RefTo<AwsAcmCertificate>? certificateAuthorityArn;
 
   final List<
     NetworkfirewallTlsInspectionConfigurationCheckCertificateRevocationStatus
@@ -54,7 +56,9 @@ final class NetworkfirewallTlsInspectionConfigurationServerCertificateConfigurat
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_authority_arn': ?certificateAuthorityArn?.toTfJson(),
+    'certificate_authority_arn': ?certificateAuthorityArn
+        ?.encodeAs('arn')
+        .toTfJson(),
     if (checkCertificateRevocationStatus != null)
       'check_certificate_revocation_status': [
         for (final e in checkCertificateRevocationStatus!) e.encode(),
@@ -271,10 +275,12 @@ final class NetworkfirewallTlsInspectionConfigurationServerCertificate {
     this.resourceArn,
   });
 
-  final TfArg<String>? resourceArn;
+  final RefTo<AwsAcmCertificate>? resourceArn;
 
   @internal
-  Map<String, Object?> encode() => {'resource_arn': ?resourceArn?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_arn': ?resourceArn?.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_networkfirewall_tls_inspection_configuration`.

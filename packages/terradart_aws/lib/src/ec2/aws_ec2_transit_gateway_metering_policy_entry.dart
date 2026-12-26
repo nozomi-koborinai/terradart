@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_metering_policy.dart'
+    show AwsEc2TransitGatewayMeteringPolicy;
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_metering_policy_entry`.
 const Set<String> _awsEc2TransitGatewayMeteringPolicyEntrySensitive =
     <String>{};
@@ -178,7 +183,8 @@ final class AwsEc2TransitGatewayMeteringPolicyEntry extends Resource {
     super.localName, {
     TfArg<String>? destinationCidrBlock,
     TfArg<String>? destinationPortRange,
-    TfArg<String>? destinationTransitGatewayAttachmentId,
+    RefTo<AwsEc2TransitGatewayVpcAttachment>?
+    destinationTransitGatewayAttachmentId,
     Ec2TransitGatewayMeteringPolicyEntryDestinationTransitGatewayAttachmentType?
     destinationTransitGatewayAttachmentType,
     required Ec2TransitGatewayMeteringPolicyEntryMeteredAccount meteredAccount,
@@ -187,10 +193,11 @@ final class AwsEc2TransitGatewayMeteringPolicyEntry extends Resource {
     TfArg<String>? region,
     TfArg<String>? sourceCidrBlock,
     TfArg<String>? sourcePortRange,
-    TfArg<String>? sourceTransitGatewayAttachmentId,
+    RefTo<AwsEc2TransitGatewayVpcAttachment>? sourceTransitGatewayAttachmentId,
     Ec2TransitGatewayMeteringPolicyEntrySourceTransitGatewayAttachmentType?
     sourceTransitGatewayAttachmentType,
-    required TfArg<String> transitGatewayMeteringPolicyId,
+    required RefTo<AwsEc2TransitGatewayMeteringPolicy>
+    transitGatewayMeteringPolicyId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -201,7 +208,7 @@ final class AwsEc2TransitGatewayMeteringPolicyEntry extends Resource {
            'destination_cidr_block': ?destinationCidrBlock,
            'destination_port_range': ?destinationPortRange,
            'destination_transit_gateway_attachment_id':
-               ?destinationTransitGatewayAttachmentId,
+               ?destinationTransitGatewayAttachmentId?.encodeAs('id'),
            'destination_transit_gateway_attachment_type':
                ?destinationTransitGatewayAttachmentType,
            'metered_account': meteredAccount,
@@ -211,10 +218,11 @@ final class AwsEc2TransitGatewayMeteringPolicyEntry extends Resource {
            'source_cidr_block': ?sourceCidrBlock,
            'source_port_range': ?sourcePortRange,
            'source_transit_gateway_attachment_id':
-               ?sourceTransitGatewayAttachmentId,
+               ?sourceTransitGatewayAttachmentId?.encodeAs('id'),
            'source_transit_gateway_attachment_type':
                ?sourceTransitGatewayAttachmentType,
-           'transit_gateway_metering_policy_id': transitGatewayMeteringPolicyId,
+           'transit_gateway_metering_policy_id': transitGatewayMeteringPolicyId
+               .encodeAs('transit_gateway_metering_policy_id'),
          },
        );
 

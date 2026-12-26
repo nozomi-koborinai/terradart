@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3control/aws_s3control_object_lambda_access_point.dart'
+    show AwsS3controlObjectLambdaAccessPoint;
+
 /// Sensitive field paths for `aws_s3control_object_lambda_access_point_policy`.
 const Set<String> _awsS3controlObjectLambdaAccessPointPolicySensitive =
     <String>{};
@@ -11,7 +14,7 @@ final class AwsS3controlObjectLambdaAccessPointPolicy extends Resource {
   AwsS3controlObjectLambdaAccessPointPolicy(
     super.localName, {
     TfArg<String>? accountId,
-    required TfArg<String> name,
+    required RefTo<AwsS3controlObjectLambdaAccessPoint> name,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -22,7 +25,7 @@ final class AwsS3controlObjectLambdaAccessPointPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId,
-           'name': name,
+           'name': name.encodeAs('name'),
            'policy': policy,
            'region': ?region,
          },

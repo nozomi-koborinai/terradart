@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
+
 /// Sensitive field paths for `aws_prometheus_alert_manager_definition`.
 const Set<String> _awsPrometheusAlertManagerDefinitionSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AwsPrometheusAlertManagerDefinition extends Resource {
     super.localName, {
     required TfArg<String> definition,
     TfArg<String>? region,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsPrometheusWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +24,7 @@ final class AwsPrometheusAlertManagerDefinition extends Resource {
          argMap: {
            'definition': definition,
            'region': ?region,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

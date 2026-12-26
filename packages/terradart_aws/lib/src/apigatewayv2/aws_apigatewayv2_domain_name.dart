@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
+
 /// Sensitive field paths for `aws_apigatewayv2_domain_name`.
 const Set<String> _awsApigatewayv2DomainNameSensitive = <String>{};
 
@@ -44,23 +47,23 @@ final class Apigatewayv2DomainNameConfiguration {
     required this.securityPolicy,
   });
 
-  final TfArg<String> certificateArn;
+  final RefTo<AwsAcmCertificate> certificateArn;
 
   final Apigatewayv2DomainNameEndpointType endpointType;
 
   final Apigatewayv2DomainNameIpAddressType? ipAddressType;
 
-  final TfArg<String>? ownershipVerificationCertificateArn;
+  final RefTo<AwsAcmCertificate>? ownershipVerificationCertificateArn;
 
   final Apigatewayv2DomainNameSecurityPolicy securityPolicy;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_arn': certificateArn.toTfJson(),
+    'certificate_arn': certificateArn.encodeAs('arn').toTfJson(),
     'endpoint_type': endpointType.toTfJson(),
     'ip_address_type': ?ipAddressType?.toTfJson(),
     'ownership_verification_certificate_arn':
-        ?ownershipVerificationCertificateArn?.toTfJson(),
+        ?ownershipVerificationCertificateArn?.encodeAs('arn').toTfJson(),
     'security_policy': securityPolicy.toTfJson(),
   };
 }
@@ -132,12 +135,12 @@ final class Apigatewayv2DomainNameMutualTlsAuthentication {
 
   final TfArg<String> truststoreUri;
 
-  final TfArg<String>? truststoreVersion;
+  final RefTo<AwsS3Object>? truststoreVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'truststore_uri': truststoreUri.toTfJson(),
-    'truststore_version': ?truststoreVersion?.toTfJson(),
+    'truststore_version': ?truststoreVersion?.encodeAs('version_id').toTfJson(),
   };
 }
 

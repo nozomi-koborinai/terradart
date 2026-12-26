@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kendra/aws_kendra_faq.dart' show AwsKendraFaq;
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 
 /// Sensitive field paths for `aws_kendra_experience`.
 const Set<String> _awsKendraExperienceSensitive = <String>{};
@@ -42,13 +44,13 @@ final class KendraExperienceContentSourceConfiguration {
 
   final TfArg<bool>? directPutContent;
 
-  final TfArg<List<String>>? faqIds;
+  final TfArg<List<RefTo<AwsKendraFaq>>>? faqIds;
 
   @internal
   Map<String, Object?> encode() => {
     'data_source_ids': ?dataSourceIds?.toTfJson(),
     'direct_put_content': ?directPutContent?.toTfJson(),
-    'faq_ids': ?faqIds?.toTfJson(),
+    'faq_ids': ?faqIds?.encodeAs('faq_id').toTfJson(),
   };
 }
 
@@ -73,7 +75,7 @@ final class AwsKendraExperience extends Resource {
   AwsKendraExperience(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     required TfArg<String> name,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
@@ -86,7 +88,7 @@ final class AwsKendraExperience extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),

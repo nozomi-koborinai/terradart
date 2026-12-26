@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_metric_alarm.dart'
+    show AwsCloudwatchMetricAlarm;
+import '../route53recoverycontrolconfig/aws_route53recoverycontrolconfig_routing_control.dart'
+    show AwsRoute53recoverycontrolconfigRoutingControl;
+
 /// Sensitive field paths for `aws_route53_health_check`.
 const Set<String> _awsRoute53HealthCheckSensitive = <String>{};
 
@@ -315,7 +320,7 @@ final class AwsRoute53HealthCheck extends Resource {
     super.localName, {
     TfArg<num>? childHealthThreshold,
     TfArg<List<String>>? childHealthchecks,
-    TfArg<String>? cloudwatchAlarmName,
+    RefTo<AwsCloudwatchMetricAlarm>? cloudwatchAlarmName,
     Route53HealthCheckCloudwatchAlarmRegion? cloudwatchAlarmRegion,
     TfArg<bool>? disabled,
     TfArg<bool>? enableSni,
@@ -331,7 +336,7 @@ final class AwsRoute53HealthCheck extends Resource {
     EnumList<Route53HealthCheckRegions>? regions,
     TfArg<num>? requestInterval,
     TfArg<String>? resourcePath,
-    TfArg<String>? routingControlArn,
+    RefTo<AwsRoute53recoverycontrolconfigRoutingControl>? routingControlArn,
     TfArg<String>? searchString,
     TfArg<Map<String, String>>? tags,
     TfArg<Map<String, String>>? triggers,
@@ -345,7 +350,9 @@ final class AwsRoute53HealthCheck extends Resource {
          argMap: {
            'child_health_threshold': ?childHealthThreshold,
            'child_healthchecks': ?childHealthchecks,
-           'cloudwatch_alarm_name': ?cloudwatchAlarmName,
+           'cloudwatch_alarm_name': ?cloudwatchAlarmName?.encodeAs(
+             'alarm_name',
+           ),
            'cloudwatch_alarm_region': ?cloudwatchAlarmRegion,
            'disabled': ?disabled,
            'enable_sni': ?enableSni,
@@ -360,7 +367,7 @@ final class AwsRoute53HealthCheck extends Resource {
            'regions': ?regions,
            'request_interval': ?requestInterval,
            'resource_path': ?resourcePath,
-           'routing_control_arn': ?routingControlArn,
+           'routing_control_arn': ?routingControlArn?.encodeAs('arn'),
            'search_string': ?searchString,
            'tags': ?tags,
            'triggers': ?triggers,

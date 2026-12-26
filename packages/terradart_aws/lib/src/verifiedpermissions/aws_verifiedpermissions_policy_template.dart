@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../verifiedpermissions/aws_verifiedpermissions_policy_store.dart'
+    show AwsVerifiedpermissionsPolicyStore;
+
 /// Sensitive field paths for `aws_verifiedpermissions_policy_template`.
 const Set<String> _awsVerifiedpermissionsPolicyTemplateSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsVerifiedpermissionsPolicyTemplate extends Resource {
   AwsVerifiedpermissionsPolicyTemplate(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> policyStoreId,
+    required RefTo<AwsVerifiedpermissionsPolicyStore> policyStoreId,
     TfArg<String>? region,
     required TfArg<String> statement,
     super.lifecycle,
@@ -21,7 +24,7 @@ final class AwsVerifiedpermissionsPolicyTemplate extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'policy_store_id': policyStoreId,
+           'policy_store_id': policyStoreId.encodeAs('id'),
            'region': ?region,
            'statement': statement,
          },

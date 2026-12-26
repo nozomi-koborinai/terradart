@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../secretsmanager/aws_secretsmanager_secret_version.dart'
+    show AwsSecretsmanagerSecretVersion;
 
 /// Sensitive field paths for `aws_bedrockagentcore_code_interpreter`.
 const Set<String> _awsBedrockagentcoreCodeInterpreterSensitive = <String>{};
@@ -47,10 +49,12 @@ final class BedrockagentcoreCodeInterpreterSecretsManager {
     required this.secretArn,
   });
 
-  final TfArg<String> secretArn;
+  final RefTo<AwsSecretsmanagerSecretVersion> secretArn;
 
   @internal
-  Map<String, Object?> encode() => {'secret_arn': secretArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_arn': secretArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `network_configuration` block of

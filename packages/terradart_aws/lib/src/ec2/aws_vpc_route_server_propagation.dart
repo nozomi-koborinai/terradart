@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_route_table.dart' show AwsRouteTable;
+import '../ec2/aws_vpc_route_server.dart' show AwsVpcRouteServer;
+
 /// Sensitive field paths for `aws_vpc_route_server_propagation`.
 const Set<String> _awsVpcRouteServerPropagationSensitive = <String>{};
 
@@ -10,8 +13,8 @@ final class AwsVpcRouteServerPropagation extends Resource {
   AwsVpcRouteServerPropagation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> routeServerId,
-    required TfArg<String> routeTableId,
+    required RefTo<AwsVpcRouteServer> routeServerId,
+    required RefTo<AwsRouteTable> routeTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,8 +23,8 @@ final class AwsVpcRouteServerPropagation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'route_server_id': routeServerId,
-           'route_table_id': routeTableId,
+           'route_server_id': routeServerId.encodeAs('route_server_id'),
+           'route_table_id': routeTableId.encodeAs('id'),
          },
        );
 

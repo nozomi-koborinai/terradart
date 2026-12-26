@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_group_policy.dart' show AwsIamGroupPolicy;
+
 /// Sensitive field paths for `aws_iam_group_policies_exclusive`.
 const Set<String> _awsIamGroupPoliciesExclusiveSensitive = <String>{};
 
@@ -10,14 +12,17 @@ final class AwsIamGroupPoliciesExclusive extends Resource {
   AwsIamGroupPoliciesExclusive(
     super.localName, {
     required TfArg<String> groupName,
-    required TfArg<List<String>> policyNames,
+    required TfArg<List<RefTo<AwsIamGroupPolicy>>> policyNames,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'group_name': groupName, 'policy_names': policyNames},
+         argMap: {
+           'group_name': groupName,
+           'policy_names': policyNames.encodeAs('name'),
+         },
        );
 
   static const String tfType = 'aws_iam_group_policies_exclusive';

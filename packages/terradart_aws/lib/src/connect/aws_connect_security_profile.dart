@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+
 /// Sensitive field paths for `aws_connect_security_profile`.
 const Set<String> _awsConnectSecurityProfileSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsConnectSecurityProfile extends Resource {
   AwsConnectSecurityProfile(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     required TfArg<String> name,
     TfArg<List<String>>? permissions,
     TfArg<String>? region,
@@ -23,7 +25,7 @@ final class AwsConnectSecurityProfile extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': name,
            'permissions': ?permissions,
            'region': ?region,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssm/aws_ssm_maintenance_window.dart' show AwsSsmMaintenanceWindow;
+
 /// Sensitive field paths for `aws_ssm_maintenance_window_target`.
 const Set<String> _awsSsmMaintenanceWindowTargetSensitive = <String>{};
 
@@ -58,7 +60,7 @@ final class AwsSsmMaintenanceWindowTarget extends Resource {
     TfArg<String>? ownerInformation,
     TfArg<String>? region,
     required SsmMaintenanceWindowTargetResourceType resourceType,
-    required TfArg<String> windowId,
+    required RefTo<AwsSsmMaintenanceWindow> windowId,
     required List<SsmMaintenanceWindowTargetTargets> targets,
     super.lifecycle,
     super.dependsOn,
@@ -72,7 +74,7 @@ final class AwsSsmMaintenanceWindowTarget extends Resource {
            'owner_information': ?ownerInformation,
            'region': ?region,
            'resource_type': resourceType,
-           'window_id': windowId,
+           'window_id': windowId.encodeAs('id'),
            'targets': TfArg.literal([for (final e in targets) e.encode()]),
          },
        );

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../finspace/aws_finspace_kx_environment.dart'
+    show AwsFinspaceKxEnvironment;
+
 /// Sensitive field paths for `aws_finspace_kx_scaling_group`.
 const Set<String> _awsFinspaceKxScalingGroupSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsFinspaceKxScalingGroup extends Resource {
   AwsFinspaceKxScalingGroup(
     super.localName, {
     required TfArg<String> availabilityZoneId,
-    required TfArg<String> environmentId,
+    required RefTo<AwsFinspaceKxEnvironment> environmentId,
     required TfArg<String> hostType,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -23,7 +26,7 @@ final class AwsFinspaceKxScalingGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'availability_zone_id': availabilityZoneId,
-           'environment_id': environmentId,
+           'environment_id': environmentId.encodeAs('id'),
            'host_type': hostType,
            'name': name,
            'region': ?region,

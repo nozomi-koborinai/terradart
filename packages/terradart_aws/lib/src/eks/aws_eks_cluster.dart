@@ -102,13 +102,13 @@ final class EksClusterComputeConfig {
 
   final EnumList<EksClusterNodePools>? nodePools;
 
-  final TfArg<String>? nodeRoleArn;
+  final RefTo<AwsIamRole>? nodeRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
     'node_pools': ?nodePools?.toTfJson(),
-    'node_role_arn': ?nodeRoleArn?.toTfJson(),
+    'node_role_arn': ?nodeRoleArn?.encodeAs('arn').toTfJson(),
   };
 }
 

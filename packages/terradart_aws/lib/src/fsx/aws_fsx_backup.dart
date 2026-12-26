@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_ontap_volume.dart' show AwsFsxOntapVolume;
+
 /// Sensitive field paths for `aws_fsx_backup`.
 const Set<String> _awsFsxBackupSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AwsFsxBackup extends Resource {
     TfArg<String>? fileSystemId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? volumeId,
+    RefTo<AwsFsxOntapVolume>? volumeId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +25,7 @@ final class AwsFsxBackup extends Resource {
            'file_system_id': ?fileSystemId,
            'region': ?region,
            'tags': ?tags,
-           'volume_id': ?volumeId,
+           'volume_id': ?volumeId?.encodeAs('id'),
          },
        );
 

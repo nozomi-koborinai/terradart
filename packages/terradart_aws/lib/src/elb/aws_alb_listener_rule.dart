@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_alb_listener.dart' show AwsAlbListener;
+import '../elb/aws_alb_target_group.dart' show AwsAlbTargetGroup;
+
 /// Sensitive field paths for `aws_alb_listener_rule`.
 const Set<String> _awsAlbListenerRuleSensitive = <String>{
   'action.authenticate_oidc.client_secret',
@@ -26,7 +29,7 @@ final class AlbListenerRuleAction {
 
   final TfArg<num>? order;
 
-  final TfArg<String>? targetGroupArn;
+  final RefTo<AwsAlbTargetGroup>? targetGroupArn;
 
   final AlbListenerRuleActionType type;
 
@@ -45,7 +48,7 @@ final class AlbListenerRuleAction {
   @internal
   Map<String, Object?> encode() => {
     'order': ?order?.toTfJson(),
-    'target_group_arn': ?targetGroupArn?.toTfJson(),
+    'target_group_arn': ?targetGroupArn?.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
     'authenticate_cognito': ?authenticateCognito?.encode(),
     'authenticate_oidc': ?authenticateOidc?.encode(),
@@ -716,7 +719,7 @@ final class AlbListenerRuleUrlRewriteConfig {
 final class AwsAlbListenerRule extends Resource {
   AwsAlbListenerRule(
     super.localName, {
-    required TfArg<String> listenerArn,
+    required RefTo<AwsAlbListener> listenerArn,
     TfArg<num>? priority,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -730,7 +733,7 @@ final class AwsAlbListenerRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'listener_arn': listenerArn,
+           'listener_arn': listenerArn.encodeAs('arn'),
            'priority': ?priority,
            'region': ?region,
            'tags': ?tags,

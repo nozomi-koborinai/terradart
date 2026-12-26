@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_plan.dart' show AwsBackupPlan;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_backup_selection`.
@@ -157,7 +158,7 @@ final class AwsBackupSelection extends Resource {
     required RefTo<AwsIamRole> iamRoleArn,
     required TfArg<String> name,
     TfArg<List<String>>? notResources,
-    required TfArg<String> planId,
+    required RefTo<AwsBackupPlan> planId,
     TfArg<String>? region,
     TfArg<List<String>>? resources,
     List<BackupSelectionCondition>? condition,
@@ -172,7 +173,7 @@ final class AwsBackupSelection extends Resource {
            'iam_role_arn': iamRoleArn.encodeAs('arn'),
            'name': name,
            'not_resources': ?notResources,
-           'plan_id': planId,
+           'plan_id': planId.encodeAs('id'),
            'region': ?region,
            'resources': ?resources,
            if (condition != null)

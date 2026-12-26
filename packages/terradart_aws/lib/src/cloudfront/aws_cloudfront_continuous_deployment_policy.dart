@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_distribution.dart'
+    show AwsCloudfrontDistribution;
+
 /// Sensitive field paths for `aws_cloudfront_continuous_deployment_policy`.
 const Set<String> _awsCloudfrontContinuousDeploymentPolicySensitive =
     <String>{};
@@ -16,13 +19,13 @@ final class CloudfrontContinuousDeploymentPolicyStagingDistributionDnsNames {
     required this.quantity,
   });
 
-  final TfArg<List<String>>? items;
+  final TfArg<List<RefTo<AwsCloudfrontDistribution>>>? items;
 
   final TfArg<num> quantity;
 
   @internal
   Map<String, Object?> encode() => {
-    'items': ?items?.toTfJson(),
+    'items': ?items?.encodeAs('domain_name').toTfJson(),
     'quantity': quantity.toTfJson(),
   };
 }

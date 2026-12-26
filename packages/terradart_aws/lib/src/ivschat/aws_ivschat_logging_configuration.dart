@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_ivschat_logging_configuration`.
@@ -111,11 +113,11 @@ final class IvschatLoggingConfigurationCloudwatchLogs {
 final class IvschatLoggingConfigurationFirehose {
   const IvschatLoggingConfigurationFirehose({required this.deliveryStreamName});
 
-  final TfArg<String> deliveryStreamName;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> deliveryStreamName;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream_name': deliveryStreamName.toTfJson(),
+    'delivery_stream_name': deliveryStreamName.encodeAs('name').toTfJson(),
   };
 }
 

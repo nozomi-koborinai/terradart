@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+import '../redshiftserverless/aws_redshiftserverless_workgroup.dart'
+    show AwsRedshiftserverlessWorkgroup;
+
 /// Sensitive field paths for `aws_redshiftdata_statement`.
 const Set<String> _awsRedshiftdataStatementSensitive = <String>{};
 
@@ -30,7 +34,7 @@ final class RedshiftdataStatementParameters {
 final class AwsRedshiftdataStatement extends Resource {
   AwsRedshiftdataStatement(
     super.localName, {
-    TfArg<String>? clusterIdentifier,
+    RefTo<AwsRedshiftCluster>? clusterIdentifier,
     required TfArg<String> database,
     TfArg<String>? dbUser,
     TfArg<String>? region,
@@ -38,7 +42,7 @@ final class AwsRedshiftdataStatement extends Resource {
     required TfArg<String> sql,
     TfArg<String>? statementName,
     TfArg<bool>? withEvent,
-    TfArg<String>? workgroupName,
+    RefTo<AwsRedshiftserverlessWorkgroup>? workgroupName,
     List<RedshiftdataStatementParameters>? parameters,
     super.lifecycle,
     super.dependsOn,
@@ -47,7 +51,9 @@ final class AwsRedshiftdataStatement extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_identifier': ?clusterIdentifier,
+           'cluster_identifier': ?clusterIdentifier?.encodeAs(
+             'cluster_identifier',
+           ),
            'database': database,
            'db_user': ?dbUser,
            'region': ?region,
@@ -55,7 +61,7 @@ final class AwsRedshiftdataStatement extends Resource {
            'sql': sql,
            'statement_name': ?statementName,
            'with_event': ?withEvent,
-           'workgroup_name': ?workgroupName,
+           'workgroup_name': ?workgroupName?.encodeAs('workgroup_name'),
            if (parameters != null)
              'parameters': TfArg.literal([
                for (final e in parameters) e.encode(),

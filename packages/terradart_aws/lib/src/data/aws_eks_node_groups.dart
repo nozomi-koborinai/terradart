@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
+
 /// Sensitive field paths for `aws_eks_node_groups`.
 const Set<String> _awsEksNodeGroupsSensitive = <String>{};
 
@@ -9,14 +11,17 @@ const Set<String> _awsEksNodeGroupsSensitive = <String>{};
 final class DataAwsEksNodeGroups extends Data {
   DataAwsEksNodeGroups(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cluster_name': clusterName, 'region': ?region},
+         argMap: {
+           'cluster_name': clusterName.encodeAs('name'),
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'aws_eks_node_groups';

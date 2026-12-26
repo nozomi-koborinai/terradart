@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+
 /// Sensitive field paths for `aws_cognito_resource_server`.
 const Set<String> _awsCognitoResourceServerSensitive = <String>{};
 
@@ -33,7 +35,7 @@ final class AwsCognitoResourceServer extends Resource {
     required TfArg<String> identifier,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     List<CognitoResourceServerScope>? scope,
     super.lifecycle,
     super.dependsOn,
@@ -45,7 +47,7 @@ final class AwsCognitoResourceServer extends Resource {
            'identifier': identifier,
            'name': name,
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            if (scope != null)
              'scope': TfArg.literal([for (final e in scope) e.encode()]),
          },

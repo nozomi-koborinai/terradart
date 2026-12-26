@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_transfer_workflow`.
@@ -146,13 +148,13 @@ final class TransferWorkflowDestinationFileLocation {
 final class TransferWorkflowEfsFileLocation {
   const TransferWorkflowEfsFileLocation({this.fileSystemId, this.path});
 
-  final TfArg<String>? fileSystemId;
+  final RefTo<AwsEfsFileSystem>? fileSystemId;
 
   final TfArg<String>? path;
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_id': ?fileSystemId?.toTfJson(),
+    'file_system_id': ?fileSystemId?.encodeAs('id').toTfJson(),
     'path': ?path?.toTfJson(),
   };
 }
@@ -191,7 +193,7 @@ final class TransferWorkflowCustomStepDetails {
 
   final TfArg<String>? sourceFileLocation;
 
-  final TfArg<String>? target;
+  final RefTo<AwsLambdaFunction>? target;
 
   final TfArg<num>? timeoutSeconds;
 
@@ -199,7 +201,7 @@ final class TransferWorkflowCustomStepDetails {
   Map<String, Object?> encode() => {
     'name': ?name?.toTfJson(),
     'source_file_location': ?sourceFileLocation?.toTfJson(),
-    'target': ?target?.toTfJson(),
+    'target': ?target?.encodeAs('arn').toTfJson(),
     'timeout_seconds': ?timeoutSeconds?.toTfJson(),
   };
 }

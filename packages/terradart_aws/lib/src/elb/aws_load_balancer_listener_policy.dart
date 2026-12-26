@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_load_balancer_policy.dart' show AwsLoadBalancerPolicy;
+
 /// Sensitive field paths for `aws_load_balancer_listener_policy`.
 const Set<String> _awsLoadBalancerListenerPolicySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsLoadBalancerListenerPolicy extends Resource {
     super.localName, {
     required TfArg<String> loadBalancerName,
     required TfArg<num> loadBalancerPort,
-    TfArg<List<String>>? policyNames,
+    TfArg<List<RefTo<AwsLoadBalancerPolicy>>>? policyNames,
     TfArg<String>? region,
     TfArg<Map<String, String>>? triggers,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class AwsLoadBalancerListenerPolicy extends Resource {
          argMap: {
            'load_balancer_name': loadBalancerName,
            'load_balancer_port': loadBalancerPort,
-           'policy_names': ?policyNames,
+           'policy_names': ?policyNames?.encodeAs('policy_name'),
            'region': ?region,
            'triggers': ?triggers,
          },

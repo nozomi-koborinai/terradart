@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 
 /// Sensitive field paths for `aws_vpc_security_group_ingress_rule`.
 const Set<String> _awsVpcSecurityGroupIngressRuleSensitive = <String>{};
@@ -16,7 +17,7 @@ final class AwsVpcSecurityGroupIngressRule extends Resource {
     TfArg<String>? description,
     TfArg<num>? fromPort,
     required TfArg<String> ipProtocol,
-    TfArg<String>? prefixListId,
+    RefTo<AwsVpcEndpoint>? prefixListId,
     RefTo<AwsSecurityGroup>? referencedSecurityGroupId,
     TfArg<String>? region,
     required RefTo<AwsSecurityGroup> securityGroupId,
@@ -34,7 +35,7 @@ final class AwsVpcSecurityGroupIngressRule extends Resource {
            'description': ?description,
            'from_port': ?fromPort,
            'ip_protocol': ipProtocol,
-           'prefix_list_id': ?prefixListId,
+           'prefix_list_id': ?prefixListId?.encodeAs('prefix_list_id'),
            'referenced_security_group_id': ?referencedSecurityGroupId?.encodeAs(
              'id',
            ),

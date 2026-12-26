@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3control/aws_s3control_multi_region_access_point.dart'
+    show AwsS3controlMultiRegionAccessPoint;
 
 /// Sensitive field paths for `aws_s3control_multi_region_access_point_routes`.
 const Set<String> _awsS3controlMultiRegionAccessPointRoutesSensitive =
@@ -38,7 +40,7 @@ final class AwsS3controlMultiRegionAccessPointRoutes extends Resource {
   AwsS3controlMultiRegionAccessPointRoutes(
     super.localName, {
     TfArg<String>? accountId,
-    required TfArg<String> mrap,
+    required RefTo<AwsS3controlMultiRegionAccessPoint> mrap,
     TfArg<String>? region,
     List<S3controlMultiRegionAccessPointRoutesRoute>? route,
     super.lifecycle,
@@ -49,7 +51,7 @@ final class AwsS3controlMultiRegionAccessPointRoutes extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId,
-           'mrap': mrap,
+           'mrap': mrap.encodeAs('arn'),
            'region': ?region,
            if (route != null)
              'route': TfArg.literal([for (final e in route) e.encode()]),

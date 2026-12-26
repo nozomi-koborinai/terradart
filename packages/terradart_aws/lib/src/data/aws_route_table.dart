@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_internet_gateway.dart' show AwsInternetGateway;
 import '../ec2/aws_route_table.dart';
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
@@ -31,7 +32,7 @@ final class DataRouteTableFilter {
 final class DataAwsRouteTable extends Data {
   DataAwsRouteTable(
     super.localName, {
-    TfArg<String>? gatewayId,
+    RefTo<AwsInternetGateway>? gatewayId,
     TfArg<String>? region,
     TfArg<String>? routeTableId,
     RefTo<AwsSubnet>? subnetId,
@@ -44,7 +45,7 @@ final class DataAwsRouteTable extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'gateway_id': ?gatewayId,
+           'gateway_id': ?gatewayId?.encodeAs('id'),
            'region': ?region,
            'route_table_id': ?routeTableId,
            'subnet_id': ?subnetId?.encodeAs('id'),

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datasync/aws_datasync_agent.dart' show AwsDatasyncAgent;
+
 /// Sensitive field paths for `aws_datasync_location_object_storage`.
 const Set<String> _awsDatasyncLocationObjectStorageSensitive = <String>{
   'secret_key',
@@ -37,7 +39,7 @@ final class AwsDatasyncLocationObjectStorage extends Resource {
   AwsDatasyncLocationObjectStorage(
     super.localName, {
     TfArg<String>? accessKey,
-    TfArg<List<String>>? agentArns,
+    TfArg<List<RefTo<AwsDatasyncAgent>>>? agentArns,
     required TfArg<String> bucketName,
     TfArg<String>? region,
     Sensitive<String>? secretKey,
@@ -55,7 +57,7 @@ final class AwsDatasyncLocationObjectStorage extends Resource {
          terraformType: tfType,
          argMap: {
            'access_key': ?accessKey,
-           'agent_arns': ?agentArns,
+           'agent_arns': ?agentArns?.encodeAs('arn'),
            'bucket_name': bucketName,
            'region': ?region,
            'secret_key': ?secretKey,

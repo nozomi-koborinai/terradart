@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+
 /// Sensitive field paths for `aws_db_option_group`.
 const Set<String> _awsDbOptionGroupSensitive = <String>{};
 
@@ -94,7 +96,7 @@ final class DbOptionGroupOption {
 
   final TfArg<String>? version;
 
-  final TfArg<List<String>>? vpcSecurityGroupMemberships;
+  final TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupMemberships;
 
   final List<DbOptionGroupOptionSettings>? optionSettings;
 
@@ -104,7 +106,9 @@ final class DbOptionGroupOption {
     'option_name': optionName.toTfJson(),
     'port': ?port?.toTfJson(),
     'version': ?version?.toTfJson(),
-    'vpc_security_group_memberships': ?vpcSecurityGroupMemberships?.toTfJson(),
+    'vpc_security_group_memberships': ?vpcSecurityGroupMemberships
+        ?.encodeAs('id')
+        .toTfJson(),
     if (optionSettings != null)
       'option_settings': [for (final e in optionSettings!) e.encode()],
   };

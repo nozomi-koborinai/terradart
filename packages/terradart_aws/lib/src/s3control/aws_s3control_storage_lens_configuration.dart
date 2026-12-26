@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_s3control_storage_lens_configuration`.
 const Set<String> _awsS3controlStorageLensConfigurationSensitive = <String>{};
@@ -336,7 +337,7 @@ final class S3controlStorageLensConfigurationS3BucketDestination {
 
   final TfArg<String> accountId;
 
-  final TfArg<String> arn;
+  final RefTo<AwsS3Bucket> arn;
 
   final TfArg<String> format;
 
@@ -349,7 +350,7 @@ final class S3controlStorageLensConfigurationS3BucketDestination {
   @internal
   Map<String, Object?> encode() => {
     'account_id': accountId.toTfJson(),
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('arn').toTfJson(),
     'format': format.toTfJson(),
     'output_schema_version': outputSchemaVersion.toTfJson(),
     'prefix': ?prefix?.toTfJson(),
@@ -426,13 +427,13 @@ final class S3controlStorageLensConfigurationStorageLensTableDestination {
 final class S3controlStorageLensConfigurationExclude {
   const S3controlStorageLensConfigurationExclude({this.buckets, this.regions});
 
-  final TfArg<List<String>>? buckets;
+  final TfArg<List<RefTo<AwsS3Bucket>>>? buckets;
 
   final TfArg<List<String>>? regions;
 
   @internal
   Map<String, Object?> encode() => {
-    'buckets': ?buckets?.toTfJson(),
+    'buckets': ?buckets?.encodeAs('arn').toTfJson(),
     'regions': ?regions?.toTfJson(),
   };
 }
@@ -465,13 +466,13 @@ final class S3controlStorageLensConfigurationExpandedPrefixesDataExport {
 final class S3controlStorageLensConfigurationInclude {
   const S3controlStorageLensConfigurationInclude({this.buckets, this.regions});
 
-  final TfArg<List<String>>? buckets;
+  final TfArg<List<RefTo<AwsS3Bucket>>>? buckets;
 
   final TfArg<List<String>>? regions;
 
   @internal
   Map<String, Object?> encode() => {
-    'buckets': ?buckets?.toTfJson(),
+    'buckets': ?buckets?.encodeAs('arn').toTfJson(),
     'regions': ?regions?.toTfJson(),
   };
 }

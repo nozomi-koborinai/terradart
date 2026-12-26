@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../api_gateway/aws_api_gateway_resource.dart';
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
 
 /// Sensitive field paths for `aws_api_gateway_resource`.
 const Set<String> _awsApiGatewayResourceSensitive = <String>{};
@@ -13,13 +14,17 @@ final class DataAwsApiGatewayResource extends Data {
     super.localName, {
     required TfArg<String> path,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'path': path, 'region': ?region, 'rest_api_id': restApiId},
+         argMap: {
+           'path': path,
+           'region': ?region,
+           'rest_api_id': restApiId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'aws_api_gateway_resource';

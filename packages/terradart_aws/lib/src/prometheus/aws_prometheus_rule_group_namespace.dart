@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
+
 /// Sensitive field paths for `aws_prometheus_rule_group_namespace`.
 const Set<String> _awsPrometheusRuleGroupNamespaceSensitive = <String>{};
 
@@ -13,7 +16,7 @@ final class AwsPrometheusRuleGroupNamespace extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsPrometheusWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +28,7 @@ final class AwsPrometheusRuleGroupNamespace extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

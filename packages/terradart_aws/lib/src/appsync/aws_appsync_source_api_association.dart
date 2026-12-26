@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_source_api_association`.
 const Set<String> _awsAppsyncSourceApiAssociationSensitive = <String>{};
 
@@ -20,7 +22,7 @@ sealed class AppsyncSourceApiAssociationMergedApi {
 
   /// Sets `merged_api_id`.
   const factory AppsyncSourceApiAssociationMergedApi.mergedApiId(
-    TfArg<String> mergedApiId,
+    RefTo<AwsAppsyncGraphqlApi> mergedApiId,
   ) = AppsyncSourceApiAssociationMergedApiId;
 
   /// The Terraform argument this choice sets.
@@ -61,7 +63,7 @@ final class AppsyncSourceApiAssociationMergedApiId
     extends AppsyncSourceApiAssociationMergedApi {
   const AppsyncSourceApiAssociationMergedApiId(this.mergedApiId);
 
-  final TfArg<String> mergedApiId;
+  final RefTo<AwsAppsyncGraphqlApi> mergedApiId;
 
   @internal
   @override
@@ -69,11 +71,15 @@ final class AppsyncSourceApiAssociationMergedApiId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'merged_api_id': mergedApiId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'merged_api_id': mergedApiId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'merged_api_id': mergedApiId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'merged_api_id': mergedApiId.encodeAs('id'),
+  };
 }
 
 /// Exactly one of `source_api_arn`, `source_api_id` on `aws_appsync_source_api_association`: the provider rejects
@@ -90,7 +96,7 @@ sealed class AppsyncSourceApiAssociationSourceApi {
 
   /// Sets `source_api_id`.
   const factory AppsyncSourceApiAssociationSourceApi.sourceApiId(
-    TfArg<String> sourceApiId,
+    RefTo<AwsAppsyncGraphqlApi> sourceApiId,
   ) = AppsyncSourceApiAssociationSourceApiId;
 
   /// The Terraform argument this choice sets.
@@ -131,7 +137,7 @@ final class AppsyncSourceApiAssociationSourceApiId
     extends AppsyncSourceApiAssociationSourceApi {
   const AppsyncSourceApiAssociationSourceApiId(this.sourceApiId);
 
-  final TfArg<String> sourceApiId;
+  final RefTo<AwsAppsyncGraphqlApi> sourceApiId;
 
   @internal
   @override
@@ -139,11 +145,15 @@ final class AppsyncSourceApiAssociationSourceApiId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'source_api_id': sourceApiId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'source_api_id': sourceApiId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'source_api_id': sourceApiId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'source_api_id': sourceApiId.encodeAs('id'),
+  };
 }
 
 /// Factory wrapper for `aws_appsync_source_api_association`.

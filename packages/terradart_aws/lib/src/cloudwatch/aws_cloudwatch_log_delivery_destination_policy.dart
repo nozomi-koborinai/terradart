@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_delivery_destination.dart'
+    show AwsCloudwatchLogDeliveryDestination;
+
 /// Sensitive field paths for `aws_cloudwatch_log_delivery_destination_policy`.
 const Set<String> _awsCloudwatchLogDeliveryDestinationPolicySensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsCloudwatchLogDeliveryDestinationPolicySensitive =
 final class AwsCloudwatchLogDeliveryDestinationPolicy extends Resource {
   AwsCloudwatchLogDeliveryDestinationPolicy(
     super.localName, {
-    required TfArg<String> deliveryDestinationName,
+    required RefTo<AwsCloudwatchLogDeliveryDestination> deliveryDestinationName,
     required TfArg<String> deliveryDestinationPolicy,
     TfArg<String>? region,
     super.lifecycle,
@@ -20,7 +23,9 @@ final class AwsCloudwatchLogDeliveryDestinationPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'delivery_destination_name': deliveryDestinationName,
+           'delivery_destination_name': deliveryDestinationName.encodeAs(
+             'name',
+           ),
            'delivery_destination_policy': deliveryDestinationPolicy,
            'region': ?region,
          },

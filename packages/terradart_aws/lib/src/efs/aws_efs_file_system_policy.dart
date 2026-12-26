@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+
 /// Sensitive field paths for `aws_efs_file_system_policy`.
 const Set<String> _awsEfsFileSystemPolicySensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsEfsFileSystemPolicy extends Resource {
   AwsEfsFileSystemPolicy(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsEfsFileSystem> fileSystemId,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -22,7 +24,7 @@ final class AwsEfsFileSystemPolicy extends Resource {
          argMap: {
            'bypass_policy_lockout_safety_check':
                ?bypassPolicyLockoutSafetyCheck,
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'policy': policy,
            'region': ?region,
          },

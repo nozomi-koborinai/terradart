@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../neptune/aws_neptune_cluster.dart' show AwsNeptuneCluster;
+
 /// Sensitive field paths for `aws_neptune_cluster_endpoint`.
 const Set<String> _awsNeptuneClusterEndpointSensitive = <String>{};
 
@@ -26,7 +28,7 @@ final class AwsNeptuneClusterEndpoint extends Resource {
   AwsNeptuneClusterEndpoint(
     super.localName, {
     required TfArg<String> clusterEndpointIdentifier,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsNeptuneCluster> clusterIdentifier,
     required NeptuneClusterEndpointType endpointType,
     TfArg<List<String>>? excludedMembers,
     TfArg<String>? region,
@@ -40,7 +42,9 @@ final class AwsNeptuneClusterEndpoint extends Resource {
          terraformType: tfType,
          argMap: {
            'cluster_endpoint_identifier': clusterEndpointIdentifier,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs(
+             'cluster_identifier',
+           ),
            'endpoint_type': endpointType,
            'excluded_members': ?excludedMembers,
            'region': ?region,

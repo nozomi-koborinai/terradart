@@ -3,9 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../verifiedaccess/aws_verifiedaccess_group.dart'
+    show AwsVerifiedaccessGroup;
 
 /// Sensitive field paths for `aws_verifiedaccess_endpoint`.
 const Set<String> _awsVerifiedaccessEndpointSensitive = <String>{};
@@ -191,7 +195,7 @@ final class VerifiedaccessEndpointNetworkInterfaceOptions {
     this.portRange,
   });
 
-  final TfArg<String>? networkInterfaceId;
+  final RefTo<AwsNetworkInterface>? networkInterfaceId;
 
   final TfArg<num>? port;
 
@@ -201,7 +205,7 @@ final class VerifiedaccessEndpointNetworkInterfaceOptions {
 
   @internal
   Map<String, Object?> encode() => {
-    'network_interface_id': ?networkInterfaceId?.toTfJson(),
+    'network_interface_id': ?networkInterfaceId?.encodeAs('id').toTfJson(),
     'port': ?port?.toTfJson(),
     'protocol': ?protocol?.toTfJson(),
     if (portRange != null)
@@ -276,14 +280,14 @@ final class AwsVerifiedaccessEndpoint extends Resource {
     TfArg<String>? applicationDomain,
     required VerifiedaccessEndpointAttachmentType attachmentType,
     TfArg<String>? description,
-    TfArg<String>? domainCertificateArn,
+    RefTo<AwsAcmCertificate>? domainCertificateArn,
     TfArg<String>? endpointDomainPrefix,
     required VerifiedaccessEndpointType endpointType,
     TfArg<String>? policyDocument,
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> verifiedAccessGroupId,
+    required RefTo<AwsVerifiedaccessGroup> verifiedAccessGroupId,
     VerifiedaccessEndpointCidrOptions? cidrOptions,
     VerifiedaccessEndpointLoadBalancerOptions? loadBalancerOptions,
     VerifiedaccessEndpointNetworkInterfaceOptions? networkInterfaceOptions,
@@ -299,14 +303,14 @@ final class AwsVerifiedaccessEndpoint extends Resource {
            'application_domain': ?applicationDomain,
            'attachment_type': attachmentType,
            'description': ?description,
-           'domain_certificate_arn': ?domainCertificateArn,
+           'domain_certificate_arn': ?domainCertificateArn?.encodeAs('arn'),
            'endpoint_domain_prefix': ?endpointDomainPrefix,
            'endpoint_type': endpointType,
            'policy_document': ?policyDocument,
            'region': ?region,
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'tags': ?tags,
-           'verified_access_group_id': verifiedAccessGroupId,
+           'verified_access_group_id': verifiedAccessGroupId.encodeAs('id'),
            if (cidrOptions != null)
              'cidr_options': TfArg.literal(cidrOptions.encode()),
            if (loadBalancerOptions != null)

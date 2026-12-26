@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../transfer/aws_transfer_certificate.dart' show AwsTransferCertificate;
+
 /// Sensitive field paths for `aws_transfer_profile`.
 const Set<String> _awsTransferProfileSensitive = <String>{};
 
@@ -24,7 +26,7 @@ final class AwsTransferProfile extends Resource {
   AwsTransferProfile(
     super.localName, {
     required TfArg<String> as2Id,
-    TfArg<List<String>>? certificateIds,
+    TfArg<List<RefTo<AwsTransferCertificate>>>? certificateIds,
     required TransferProfileType profileType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -36,7 +38,7 @@ final class AwsTransferProfile extends Resource {
          terraformType: tfType,
          argMap: {
            'as2_id': as2Id,
-           'certificate_ids': ?certificateIds,
+           'certificate_ids': ?certificateIds?.encodeAs('certificate_id'),
            'profile_type': profileType,
            'region': ?region,
            'tags': ?tags,

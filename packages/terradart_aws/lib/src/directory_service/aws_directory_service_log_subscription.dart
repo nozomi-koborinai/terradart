@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
 
 /// Sensitive field paths for `aws_directory_service_log_subscription`.
 const Set<String> _awsDirectoryServiceLogSubscriptionSensitive = <String>{};
@@ -11,7 +13,7 @@ const Set<String> _awsDirectoryServiceLogSubscriptionSensitive = <String>{};
 final class AwsDirectoryServiceLogSubscription extends Resource {
   AwsDirectoryServiceLogSubscription(
     super.localName, {
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     required RefTo<AwsCloudwatchLogGroup> logGroupName,
     TfArg<String>? region,
     super.lifecycle,
@@ -21,7 +23,7 @@ final class AwsDirectoryServiceLogSubscription extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'log_group_name': logGroupName.encodeAs('name'),
            'region': ?region,
          },

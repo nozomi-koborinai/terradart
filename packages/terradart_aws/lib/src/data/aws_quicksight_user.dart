@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
 import '../quicksight/aws_quicksight_user.dart';
 
 /// Sensitive field paths for `aws_quicksight_user`.
@@ -12,7 +14,7 @@ final class DataAwsQuicksightUser extends Data {
   DataAwsQuicksightUser(
     super.localName, {
     TfArg<String>? awsAccountId,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     TfArg<String>? region,
     required TfArg<String> userName,
     super.dependsOn,
@@ -22,7 +24,7 @@ final class DataAwsQuicksightUser extends Data {
          terraformType: tfType,
          argMap: {
            'aws_account_id': ?awsAccountId,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'region': ?region,
            'user_name': userName,
          },

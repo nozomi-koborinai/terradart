@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_connection.dart' show AwsDxConnection;
+
 /// Sensitive field paths for `aws_dx_hosted_transit_virtual_interface`.
 const Set<String> _awsDxHostedTransitVirtualInterfaceSensitive = <String>{};
 
@@ -39,7 +41,7 @@ final class AwsDxHostedTransitVirtualInterface extends Resource {
     TfArg<num>? bgpAsn,
     TfArg<String>? bgpAsnLong,
     TfArg<String>? bgpAuthKey,
-    required TfArg<String> connectionId,
+    required RefTo<AwsDxConnection> connectionId,
     TfArg<String>? customerAddress,
     TfArg<num>? mtu,
     required TfArg<String> name,
@@ -59,7 +61,7 @@ final class AwsDxHostedTransitVirtualInterface extends Resource {
            'bgp_asn': ?bgpAsn,
            'bgp_asn_long': ?bgpAsnLong,
            'bgp_auth_key': ?bgpAuthKey,
-           'connection_id': connectionId,
+           'connection_id': connectionId.encodeAs('id'),
            'customer_address': ?customerAddress,
            'mtu': ?mtu,
            'name': name,

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudformation/aws_cloudformation_stack.dart'
+    show AwsCloudformationStack;
+import '../servicecatalog/aws_servicecatalog_product.dart'
+    show AwsServicecatalogProduct;
+
 /// Sensitive field paths for `aws_servicecatalog_provisioning_artifact`.
 const Set<String> _awsServicecatalogProvisioningArtifactSensitive = <String>{};
 
@@ -109,7 +114,7 @@ sealed class ServicecatalogProvisioningArtifactTemplate {
 
   /// Sets `template_physical_id`.
   const factory ServicecatalogProvisioningArtifactTemplate.templatePhysicalId(
-    TfArg<String> templatePhysicalId,
+    RefTo<AwsCloudformationStack> templatePhysicalId,
   ) = ServicecatalogProvisioningArtifactTemplatePhysicalId;
 
   /// Sets `template_url`.
@@ -137,7 +142,7 @@ final class ServicecatalogProvisioningArtifactTemplatePhysicalId
     this.templatePhysicalId,
   );
 
-  final TfArg<String> templatePhysicalId;
+  final RefTo<AwsCloudformationStack> templatePhysicalId;
 
   @internal
   @override
@@ -146,13 +151,13 @@ final class ServicecatalogProvisioningArtifactTemplatePhysicalId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'template_physical_id': templatePhysicalId.toTfJson(),
+    'template_physical_id': templatePhysicalId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'template_physical_id': templatePhysicalId,
+    'template_physical_id': templatePhysicalId.encodeAs('id'),
   };
 }
 
@@ -186,7 +191,7 @@ final class AwsServicecatalogProvisioningArtifact extends Resource {
     TfArg<bool>? disableTemplateValidation,
     ServicecatalogProvisioningArtifactGuidance? guidance,
     TfArg<String>? name,
-    required TfArg<String> productId,
+    required RefTo<AwsServicecatalogProduct> productId,
     TfArg<String>? region,
     required ServicecatalogProvisioningArtifactTemplate template,
     ServicecatalogProvisioningArtifactType? type,
@@ -203,7 +208,7 @@ final class AwsServicecatalogProvisioningArtifact extends Resource {
            'disable_template_validation': ?disableTemplateValidation,
            'guidance': ?guidance,
            'name': ?name,
-           'product_id': productId,
+           'product_id': productId.encodeAs('id'),
            'region': ?region,
            ...template.argMap,
            'type': ?type,

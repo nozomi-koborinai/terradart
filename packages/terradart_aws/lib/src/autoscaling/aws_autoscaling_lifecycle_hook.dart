@@ -2,7 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
 
 /// Sensitive field paths for `aws_autoscaling_lifecycle_hook`.
 const Set<String> _awsAutoscalingLifecycleHookSensitive = <String>{};
@@ -61,13 +63,13 @@ extension type const AutoscalingLifecycleHookLifecycleTransition._(
 final class AwsAutoscalingLifecycleHook extends Resource {
   AwsAutoscalingLifecycleHook(
     super.localName, {
-    required TfArg<String> autoscalingGroupName,
+    required RefTo<AwsAutoscalingGroup> autoscalingGroupName,
     AutoscalingLifecycleHookDefaultResult? defaultResult,
     TfArg<num>? heartbeatTimeout,
     required AutoscalingLifecycleHookLifecycleTransition lifecycleTransition,
     required TfArg<String> name,
     TfArg<String>? notificationMetadata,
-    TfArg<String>? notificationTargetArn,
+    RefTo<AwsSqsQueue>? notificationTargetArn,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
     super.lifecycle,
@@ -77,13 +79,13 @@ final class AwsAutoscalingLifecycleHook extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'autoscaling_group_name': autoscalingGroupName,
+           'autoscaling_group_name': autoscalingGroupName.encodeAs('name'),
            'default_result': ?defaultResult,
            'heartbeat_timeout': ?heartbeatTimeout,
            'lifecycle_transition': lifecycleTransition,
            'name': name,
            'notification_metadata': ?notificationMetadata,
-           'notification_target_arn': ?notificationTargetArn,
+           'notification_target_arn': ?notificationTargetArn?.encodeAs('arn'),
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),
          },

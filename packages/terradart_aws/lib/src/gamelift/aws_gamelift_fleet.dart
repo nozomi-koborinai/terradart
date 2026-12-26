@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../gamelift/aws_gamelift_build.dart' show AwsGameliftBuild;
+import '../gamelift/aws_gamelift_script.dart' show AwsGameliftScript;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_gamelift_fleet`.
 const Set<String> _awsGameliftFleetSensitive = <String>{};
 
@@ -2223,12 +2227,13 @@ sealed class GameliftFleetArtifact {
   const GameliftFleetArtifact();
 
   /// Sets `build_id`.
-  const factory GameliftFleetArtifact.buildId(TfArg<String> buildId) =
+  const factory GameliftFleetArtifact.buildId(RefTo<AwsGameliftBuild> buildId) =
       GameliftFleetArtifactBuildId;
 
   /// Sets `script_id`.
-  const factory GameliftFleetArtifact.scriptId(TfArg<String> scriptId) =
-      GameliftFleetArtifactScriptId;
+  const factory GameliftFleetArtifact.scriptId(
+    RefTo<AwsGameliftScript> scriptId,
+  ) = GameliftFleetArtifactScriptId;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -2247,7 +2252,7 @@ sealed class GameliftFleetArtifact {
 final class GameliftFleetArtifactBuildId extends GameliftFleetArtifact {
   const GameliftFleetArtifactBuildId(this.buildId);
 
-  final TfArg<String> buildId;
+  final RefTo<AwsGameliftBuild> buildId;
 
   @internal
   @override
@@ -2255,18 +2260,22 @@ final class GameliftFleetArtifactBuildId extends GameliftFleetArtifact {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'build_id': buildId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'build_id': buildId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'build_id': buildId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'build_id': buildId.encodeAs('id'),
+  };
 }
 
 /// The [GameliftFleetArtifact.scriptId] choice: sets `script_id`.
 final class GameliftFleetArtifactScriptId extends GameliftFleetArtifact {
   const GameliftFleetArtifactScriptId(this.scriptId);
 
-  final TfArg<String> scriptId;
+  final RefTo<AwsGameliftScript> scriptId;
 
   @internal
   @override
@@ -2274,11 +2283,15 @@ final class GameliftFleetArtifactScriptId extends GameliftFleetArtifact {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'script_id': scriptId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'script_id': scriptId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'script_id': scriptId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'script_id': scriptId.encodeAs('id'),
+  };
 }
 
 /// Typed helper for the `certificate_configuration` block of
@@ -2438,7 +2451,7 @@ final class AwsGameliftFleet extends Resource {
     TfArg<String>? description,
     required GameliftFleetEc2InstanceType ec2InstanceType,
     GameliftFleetType? fleetType,
-    TfArg<String>? instanceRoleArn,
+    RefTo<AwsIamRole>? instanceRoleArn,
     TfArg<List<String>>? metricGroups,
     required TfArg<String> name,
     GameliftFleetNewGameSessionProtectionPolicy? newGameSessionProtectionPolicy,
@@ -2459,7 +2472,7 @@ final class AwsGameliftFleet extends Resource {
            'description': ?description,
            'ec2_instance_type': ec2InstanceType,
            'fleet_type': ?fleetType,
-           'instance_role_arn': ?instanceRoleArn,
+           'instance_role_arn': ?instanceRoleArn?.encodeAs('arn'),
            'metric_groups': ?metricGroups,
            'name': name,
            'new_game_session_protection_policy':

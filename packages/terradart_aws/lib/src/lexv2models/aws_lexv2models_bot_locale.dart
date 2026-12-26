@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lexv2models/aws_lexv2models_bot.dart' show AwsLexv2modelsBot;
+
 /// Sensitive field paths for `aws_lexv2models_bot_locale`.
 const Set<String> _awsLexv2modelsBotLocaleSensitive = <String>{};
 
@@ -55,7 +57,7 @@ extension type const Lexv2modelsBotLocaleEngine._(TfArg<String> _)
 final class AwsLexv2modelsBotLocale extends Resource {
   AwsLexv2modelsBotLocale(
     super.localName, {
-    required TfArg<String> botId,
+    required RefTo<AwsLexv2modelsBot> botId,
     required TfArg<String> botVersion,
     TfArg<String>? description,
     required TfArg<String> localeId,
@@ -70,7 +72,7 @@ final class AwsLexv2modelsBotLocale extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bot_id': botId,
+           'bot_id': botId.encodeAs('id'),
            'bot_version': botVersion,
            'description': ?description,
            'locale_id': localeId,

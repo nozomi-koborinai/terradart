@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_connect_instance`.
 const Set<String> _awsConnectInstanceSensitive = <String>{};
 
@@ -39,7 +42,7 @@ final class AwsConnectInstance extends Resource {
     TfArg<bool>? autoResolveBestVoicesEnabled,
     TfArg<bool>? contactFlowLogsEnabled,
     TfArg<bool>? contactLensEnabled,
-    TfArg<String>? directoryId,
+    RefTo<AwsDirectoryServiceDirectory>? directoryId,
     TfArg<bool>? earlyMediaEnabled,
     required ConnectInstanceIdentityManagementType identityManagementType,
     required TfArg<bool> inboundCallsEnabled,
@@ -58,7 +61,7 @@ final class AwsConnectInstance extends Resource {
            'auto_resolve_best_voices_enabled': ?autoResolveBestVoicesEnabled,
            'contact_flow_logs_enabled': ?contactFlowLogsEnabled,
            'contact_lens_enabled': ?contactLensEnabled,
-           'directory_id': ?directoryId,
+           'directory_id': ?directoryId?.encodeAs('id'),
            'early_media_enabled': ?earlyMediaEnabled,
            'identity_management_type': identityManagementType,
            'inbound_calls_enabled': inboundCallsEnabled,

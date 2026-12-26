@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_efs_replication_configuration`.
@@ -21,7 +22,7 @@ final class EfsReplicationConfigurationDestination {
 
   final TfArg<String>? availabilityZoneName;
 
-  final TfArg<String>? fileSystemId;
+  final RefTo<AwsEfsFileSystem>? fileSystemId;
 
   final RefTo<AwsKmsKey>? kmsKeyId;
 
@@ -30,7 +31,7 @@ final class EfsReplicationConfigurationDestination {
   @internal
   Map<String, Object?> encode() => {
     'availability_zone_name': ?availabilityZoneName?.toTfJson(),
-    'file_system_id': ?fileSystemId?.toTfJson(),
+    'file_system_id': ?fileSystemId?.encodeAs('id').toTfJson(),
     'kms_key_id': ?kmsKeyId?.encodeAs('arn').toTfJson(),
     'region': ?region?.toTfJson(),
   };
@@ -41,7 +42,7 @@ final class AwsEfsReplicationConfiguration extends Resource {
   AwsEfsReplicationConfiguration(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> sourceFileSystemId,
+    required RefTo<AwsEfsFileSystem> sourceFileSystemId,
     required EfsReplicationConfigurationDestination destination,
     super.lifecycle,
     super.dependsOn,
@@ -51,7 +52,7 @@ final class AwsEfsReplicationConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'source_file_system_id': sourceFileSystemId,
+           'source_file_system_id': sourceFileSystemId.encodeAs('id'),
            'destination': TfArg.literal(destination.encode()),
          },
        );

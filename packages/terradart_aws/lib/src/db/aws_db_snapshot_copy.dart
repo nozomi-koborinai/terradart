@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_snapshot.dart' show AwsDbSnapshot;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_db_snapshot_copy`.
@@ -18,7 +19,7 @@ final class AwsDbSnapshotCopy extends Resource {
     TfArg<String>? presignedUrl,
     TfArg<String>? region,
     TfArg<List<String>>? sharedAccounts,
-    required TfArg<String> sourceDbSnapshotIdentifier,
+    required RefTo<AwsDbSnapshot> sourceDbSnapshotIdentifier,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? targetCustomAvailabilityZone,
     required TfArg<String> targetDbSnapshotIdentifier,
@@ -36,7 +37,9 @@ final class AwsDbSnapshotCopy extends Resource {
            'presigned_url': ?presignedUrl,
            'region': ?region,
            'shared_accounts': ?sharedAccounts,
-           'source_db_snapshot_identifier': sourceDbSnapshotIdentifier,
+           'source_db_snapshot_identifier': sourceDbSnapshotIdentifier.encodeAs(
+             'db_snapshot_arn',
+           ),
            'tags': ?tags,
            'target_custom_availability_zone': ?targetCustomAvailabilityZone,
            'target_db_snapshot_identifier': targetDbSnapshotIdentifier,

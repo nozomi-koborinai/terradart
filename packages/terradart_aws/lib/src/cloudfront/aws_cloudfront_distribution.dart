@@ -6,10 +6,27 @@ import 'package:terradart_core/terradart_core.dart';
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
 import '../cloudfront/aws_cloudfront_cache_policy.dart'
     show AwsCloudfrontCachePolicy;
+import '../cloudfront/aws_cloudfront_connection_function.dart'
+    show AwsCloudfrontConnectionFunction;
+import '../cloudfront/aws_cloudfront_continuous_deployment_policy.dart'
+    show AwsCloudfrontContinuousDeploymentPolicy;
+import '../cloudfront/aws_cloudfront_function.dart' show AwsCloudfrontFunction;
+import '../cloudfront/aws_cloudfront_key_group.dart' show AwsCloudfrontKeyGroup;
 import '../cloudfront/aws_cloudfront_origin_access_control.dart'
     show AwsCloudfrontOriginAccessControl;
+import '../cloudfront/aws_cloudfront_origin_request_policy.dart'
+    show AwsCloudfrontOriginRequestPolicy;
+import '../cloudfront/aws_cloudfront_realtime_log_config.dart'
+    show AwsCloudfrontRealtimeLogConfig;
+import '../cloudfront/aws_cloudfront_response_headers_policy.dart'
+    show AwsCloudfrontResponseHeadersPolicy;
+import '../cloudfront/aws_cloudfront_trust_store.dart'
+    show AwsCloudfrontTrustStore;
+import '../cloudfront/aws_cloudfront_vpc_origin.dart'
+    show AwsCloudfrontVpcOrigin;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../wafv2/aws_wafv2_web_acl.dart' show AwsWafv2WebAcl;
 
 /// Sensitive field paths for `aws_cloudfront_distribution`.
 const Set<String> _awsCloudfrontDistributionSensitive = <String>{};
@@ -90,10 +107,10 @@ final class CloudfrontDistributionCacheTagConfig {
 final class CloudfrontDistributionConnectionFunctionAssociation {
   const CloudfrontDistributionConnectionFunctionAssociation({required this.id});
 
-  final TfArg<String> id;
+  final RefTo<AwsCloudfrontConnectionFunction> id;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `custom_error_response` block of
@@ -167,17 +184,17 @@ final class CloudfrontDistributionDefaultCacheBehavior {
 
   final TfArg<num>? minTtl;
 
-  final TfArg<String>? originRequestPolicyId;
+  final RefTo<AwsCloudfrontOriginRequestPolicy>? originRequestPolicyId;
 
-  final TfArg<String>? realtimeLogConfigArn;
+  final RefTo<AwsCloudfrontRealtimeLogConfig>? realtimeLogConfigArn;
 
-  final TfArg<String>? responseHeadersPolicyId;
+  final RefTo<AwsCloudfrontResponseHeadersPolicy>? responseHeadersPolicyId;
 
   final TfArg<bool>? smoothStreaming;
 
   final TfArg<String> targetOriginId;
 
-  final TfArg<List<String>>? trustedKeyGroups;
+  final TfArg<List<RefTo<AwsCloudfrontKeyGroup>>>? trustedKeyGroups;
 
   final TfArg<List<String>>? trustedSigners;
 
@@ -202,12 +219,18 @@ final class CloudfrontDistributionDefaultCacheBehavior {
     'field_level_encryption_id': ?fieldLevelEncryptionId?.toTfJson(),
     'max_ttl': ?maxTtl?.toTfJson(),
     'min_ttl': ?minTtl?.toTfJson(),
-    'origin_request_policy_id': ?originRequestPolicyId?.toTfJson(),
-    'realtime_log_config_arn': ?realtimeLogConfigArn?.toTfJson(),
-    'response_headers_policy_id': ?responseHeadersPolicyId?.toTfJson(),
+    'origin_request_policy_id': ?originRequestPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
+    'realtime_log_config_arn': ?realtimeLogConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'response_headers_policy_id': ?responseHeadersPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'smooth_streaming': ?smoothStreaming?.toTfJson(),
     'target_origin_id': targetOriginId.toTfJson(),
-    'trusted_key_groups': ?trustedKeyGroups?.toTfJson(),
+    'trusted_key_groups': ?trustedKeyGroups?.encodeAs('id').toTfJson(),
     'trusted_signers': ?trustedSigners?.toTfJson(),
     'viewer_protocol_policy': viewerProtocolPolicy.toTfJson(),
     'forwarded_values': ?forwardedValues?.encode(),
@@ -336,12 +359,12 @@ final class CloudfrontDistributionFunctionAssociation {
 
   final CloudfrontDistributionEventType eventType;
 
-  final TfArg<String> functionArn;
+  final RefTo<AwsCloudfrontFunction> functionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'event_type': eventType.toTfJson(),
-    'function_arn': functionArn.toTfJson(),
+    'function_arn': functionArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -481,13 +504,13 @@ final class CloudfrontDistributionOrderedCacheBehavior {
 
   final TfArg<num>? minTtl;
 
-  final TfArg<String>? originRequestPolicyId;
+  final RefTo<AwsCloudfrontOriginRequestPolicy>? originRequestPolicyId;
 
   final TfArg<String> pathPattern;
 
-  final TfArg<String>? realtimeLogConfigArn;
+  final RefTo<AwsCloudfrontRealtimeLogConfig>? realtimeLogConfigArn;
 
-  final TfArg<String>? responseHeadersPolicyId;
+  final RefTo<AwsCloudfrontResponseHeadersPolicy>? responseHeadersPolicyId;
 
   final TfArg<bool>? smoothStreaming;
 
@@ -518,10 +541,16 @@ final class CloudfrontDistributionOrderedCacheBehavior {
     'field_level_encryption_id': ?fieldLevelEncryptionId?.toTfJson(),
     'max_ttl': ?maxTtl?.toTfJson(),
     'min_ttl': ?minTtl?.toTfJson(),
-    'origin_request_policy_id': ?originRequestPolicyId?.toTfJson(),
+    'origin_request_policy_id': ?originRequestPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'path_pattern': pathPattern.toTfJson(),
-    'realtime_log_config_arn': ?realtimeLogConfigArn?.toTfJson(),
-    'response_headers_policy_id': ?responseHeadersPolicyId?.toTfJson(),
+    'realtime_log_config_arn': ?realtimeLogConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'response_headers_policy_id': ?responseHeadersPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'smooth_streaming': ?smoothStreaming?.toTfJson(),
     'target_origin_id': targetOriginId.toTfJson(),
     'trusted_key_groups': ?trustedKeyGroups?.toTfJson(),
@@ -823,14 +852,14 @@ final class CloudfrontDistributionVpcOriginConfig {
 
   final TfArg<String>? ownerAccountId;
 
-  final TfArg<String> vpcOriginId;
+  final RefTo<AwsCloudfrontVpcOrigin> vpcOriginId;
 
   @internal
   Map<String, Object?> encode() => {
     'origin_keepalive_timeout': ?originKeepaliveTimeout?.toTfJson(),
     'origin_read_timeout': ?originReadTimeout?.toTfJson(),
     'owner_account_id': ?ownerAccountId?.toTfJson(),
-    'vpc_origin_id': vpcOriginId.toTfJson(),
+    'vpc_origin_id': vpcOriginId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1113,13 +1142,13 @@ final class CloudfrontDistributionTrustStoreConfig {
 
   final TfArg<bool>? ignoreCertificateExpiry;
 
-  final TfArg<String> trustStoreId;
+  final RefTo<AwsCloudfrontTrustStore> trustStoreId;
 
   @internal
   Map<String, Object?> encode() => {
     'advertise_trust_store_ca_names': ?advertiseTrustStoreCaNames?.toTfJson(),
     'ignore_certificate_expiry': ?ignoreCertificateExpiry?.toTfJson(),
-    'trust_store_id': trustStoreId.toTfJson(),
+    'trust_store_id': trustStoreId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1130,7 +1159,8 @@ final class AwsCloudfrontDistribution extends Resource {
     TfArg<List<String>>? aliases,
     TfArg<String>? anycastIpListId,
     TfArg<String>? comment,
-    TfArg<String>? continuousDeploymentPolicyId,
+    RefTo<AwsCloudfrontContinuousDeploymentPolicy>?
+    continuousDeploymentPolicyId,
     TfArg<String>? defaultRootObject,
     required TfArg<bool> enabled,
     CloudfrontDistributionHttpVersion? httpVersion,
@@ -1140,7 +1170,7 @@ final class AwsCloudfrontDistribution extends Resource {
     TfArg<bool>? staging,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? waitForDeployment,
-    TfArg<String>? webAclId,
+    RefTo<AwsWafv2WebAcl>? webAclId,
     CloudfrontDistributionCacheTagConfig? cacheTagConfig,
     CloudfrontDistributionConnectionFunctionAssociation?
     connectionFunctionAssociation,
@@ -1163,7 +1193,8 @@ final class AwsCloudfrontDistribution extends Resource {
            'aliases': ?aliases,
            'anycast_ip_list_id': ?anycastIpListId,
            'comment': ?comment,
-           'continuous_deployment_policy_id': ?continuousDeploymentPolicyId,
+           'continuous_deployment_policy_id': ?continuousDeploymentPolicyId
+               ?.encodeAs('id'),
            'default_root_object': ?defaultRootObject,
            'enabled': enabled,
            'http_version': ?httpVersion,
@@ -1173,7 +1204,7 @@ final class AwsCloudfrontDistribution extends Resource {
            'staging': ?staging,
            'tags': ?tags,
            'wait_for_deployment': ?waitForDeployment,
-           'web_acl_id': ?webAclId,
+           'web_acl_id': ?webAclId?.encodeAs('arn'),
            if (cacheTagConfig != null)
              'cache_tag_config': TfArg.literal(cacheTagConfig.encode()),
            if (connectionFunctionAssociation != null)

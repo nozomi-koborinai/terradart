@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_delivery_destination.dart'
+    show AwsCloudwatchLogDeliveryDestination;
+import '../cloudwatch/aws_cloudwatch_log_delivery_source.dart'
+    show AwsCloudwatchLogDeliverySource;
+
 /// Sensitive field paths for `aws_cloudwatch_log_delivery`.
 const Set<String> _awsCloudwatchLogDeliverySensitive = <String>{};
 
@@ -9,8 +14,8 @@ const Set<String> _awsCloudwatchLogDeliverySensitive = <String>{};
 final class AwsCloudwatchLogDelivery extends Resource {
   AwsCloudwatchLogDelivery(
     super.localName, {
-    required TfArg<String> deliveryDestinationArn,
-    required TfArg<String> deliverySourceName,
+    required RefTo<AwsCloudwatchLogDeliveryDestination> deliveryDestinationArn,
+    required RefTo<AwsCloudwatchLogDeliverySource> deliverySourceName,
     TfArg<String>? fieldDelimiter,
     TfArg<List<String>>? recordFields,
     TfArg<String>? region,
@@ -23,8 +28,8 @@ final class AwsCloudwatchLogDelivery extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'delivery_destination_arn': deliveryDestinationArn,
-           'delivery_source_name': deliverySourceName,
+           'delivery_destination_arn': deliveryDestinationArn.encodeAs('arn'),
+           'delivery_source_name': deliverySourceName.encodeAs('name'),
            'field_delimiter': ?fieldDelimiter,
            'record_fields': ?recordFields,
            'region': ?region,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3control/aws_s3control_bucket.dart' show AwsS3controlBucket;
+
 /// Sensitive field paths for `aws_s3control_bucket_lifecycle_configuration`.
 const Set<String> _awsS3controlBucketLifecycleConfigurationSensitive =
     <String>{};
@@ -102,7 +104,7 @@ final class S3controlBucketLifecycleConfigurationFilter {
 final class AwsS3controlBucketLifecycleConfiguration extends Resource {
   AwsS3controlBucketLifecycleConfiguration(
     super.localName, {
-    required TfArg<String> bucket,
+    required RefTo<AwsS3controlBucket> bucket,
     TfArg<String>? region,
     required List<S3controlBucketLifecycleConfigurationRule> rule,
     super.lifecycle,
@@ -112,7 +114,7 @@ final class AwsS3controlBucketLifecycleConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bucket': bucket,
+           'bucket': bucket.encodeAs('arn'),
            'region': ?region,
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },

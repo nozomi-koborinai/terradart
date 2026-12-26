@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resourcegroups/aws_resourcegroups_group.dart'
+    show AwsResourcegroupsGroup;
+
 /// Sensitive field paths for `aws_resourcegroups_resource`.
 const Set<String> _awsResourcegroupsResourceSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsResourcegroupsResourceSensitive = <String>{};
 final class AwsResourcegroupsResource extends Resource {
   AwsResourcegroupsResource(
     super.localName, {
-    required TfArg<String> groupArn,
+    required RefTo<AwsResourcegroupsGroup> groupArn,
     TfArg<String>? region,
     required TfArg<String> resourceArn,
     super.lifecycle,
@@ -19,7 +22,7 @@ final class AwsResourcegroupsResource extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'group_arn': groupArn,
+           'group_arn': groupArn.encodeAs('arn'),
            'region': ?region,
            'resource_arn': resourceArn,
          },

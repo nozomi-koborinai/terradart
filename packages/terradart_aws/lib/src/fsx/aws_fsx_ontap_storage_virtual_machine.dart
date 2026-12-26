@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_ontap_file_system.dart' show AwsFsxOntapFileSystem;
+
 /// Sensitive field paths for `aws_fsx_ontap_storage_virtual_machine`.
 const Set<String> _awsFsxOntapStorageVirtualMachineSensitive = <String>{
   'active_directory_configuration.self_managed_active_directory_configuration.password',
@@ -101,7 +103,7 @@ final class FsxOntapStorageVirtualMachineSelfManagedActiveDirectoryConfiguration
 final class AwsFsxOntapStorageVirtualMachine extends Resource {
   AwsFsxOntapStorageVirtualMachine(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsFsxOntapFileSystem> fileSystemId,
     required TfArg<String> name,
     TfArg<String>? region,
     FsxOntapStorageVirtualMachineRootVolumeSecurityStyle?
@@ -117,7 +119,7 @@ final class AwsFsxOntapStorageVirtualMachine extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'root_volume_security_style': ?rootVolumeSecurityStyle,

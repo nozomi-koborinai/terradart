@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../auditmanager/aws_auditmanager_assessment.dart'
+    show AwsAuditmanagerAssessment;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_auditmanager_assessment_delegation`.
@@ -34,7 +36,7 @@ extension type const AuditmanagerAssessmentDelegationRoleType._(TfArg<String> _)
 final class AwsAuditmanagerAssessmentDelegation extends Resource {
   AwsAuditmanagerAssessmentDelegation(
     super.localName, {
-    required TfArg<String> assessmentId,
+    required RefTo<AwsAuditmanagerAssessment> assessmentId,
     TfArg<String>? comment,
     required TfArg<String> controlSetId,
     TfArg<String>? region,
@@ -47,7 +49,7 @@ final class AwsAuditmanagerAssessmentDelegation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'assessment_id': assessmentId,
+           'assessment_id': assessmentId.encodeAs('id'),
            'comment': ?comment,
            'control_set_id': controlSetId,
            'region': ?region,

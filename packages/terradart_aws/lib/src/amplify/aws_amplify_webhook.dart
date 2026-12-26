@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../amplify/aws_amplify_app.dart' show AwsAmplifyApp;
+import '../amplify/aws_amplify_branch.dart' show AwsAmplifyBranch;
+
 /// Sensitive field paths for `aws_amplify_webhook`.
 const Set<String> _awsAmplifyWebhookSensitive = <String>{};
 
@@ -9,8 +12,8 @@ const Set<String> _awsAmplifyWebhookSensitive = <String>{};
 final class AwsAmplifyWebhook extends Resource {
   AwsAmplifyWebhook(
     super.localName, {
-    required TfArg<String> appId,
-    required TfArg<String> branchName,
+    required RefTo<AwsAmplifyApp> appId,
+    required RefTo<AwsAmplifyBranch> branchName,
     TfArg<String>? description,
     TfArg<String>? region,
     super.lifecycle,
@@ -20,8 +23,8 @@ final class AwsAmplifyWebhook extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
-           'branch_name': branchName,
+           'app_id': appId.encodeAs('id'),
+           'branch_name': branchName.encodeAs('branch_name'),
            'description': ?description,
            'region': ?region,
          },

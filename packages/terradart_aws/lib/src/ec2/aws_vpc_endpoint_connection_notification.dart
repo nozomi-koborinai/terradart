@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_vpc_endpoint_connection_notification`.
 const Set<String> _awsVpcEndpointConnectionNotificationSensitive = <String>{};
 
@@ -20,7 +23,7 @@ sealed class VpcEndpointConnectionNotificationVpcEndpoint {
 
   /// Sets `vpc_endpoint_service_id`.
   const factory VpcEndpointConnectionNotificationVpcEndpoint.vpcEndpointServiceId(
-    TfArg<String> vpcEndpointServiceId,
+    RefTo<AwsVpcEndpointService> vpcEndpointServiceId,
   ) = VpcEndpointConnectionNotificationVpcEndpointServiceId;
 
   /// The Terraform argument this choice sets.
@@ -65,7 +68,7 @@ final class VpcEndpointConnectionNotificationVpcEndpointServiceId
     this.vpcEndpointServiceId,
   );
 
-  final TfArg<String> vpcEndpointServiceId;
+  final RefTo<AwsVpcEndpointService> vpcEndpointServiceId;
 
   @internal
   @override
@@ -74,13 +77,13 @@ final class VpcEndpointConnectionNotificationVpcEndpointServiceId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'vpc_endpoint_service_id': vpcEndpointServiceId.toTfJson(),
+    'vpc_endpoint_service_id': vpcEndpointServiceId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'vpc_endpoint_service_id': vpcEndpointServiceId,
+    'vpc_endpoint_service_id': vpcEndpointServiceId.encodeAs('id'),
   };
 }
 
@@ -89,7 +92,7 @@ final class AwsVpcEndpointConnectionNotification extends Resource {
   AwsVpcEndpointConnectionNotification(
     super.localName, {
     required TfArg<List<String>> connectionEvents,
-    required TfArg<String> connectionNotificationArn,
+    required RefTo<AwsSnsTopic> connectionNotificationArn,
     TfArg<String>? region,
     required VpcEndpointConnectionNotificationVpcEndpoint vpcEndpoint,
     super.lifecycle,
@@ -100,7 +103,9 @@ final class AwsVpcEndpointConnectionNotification extends Resource {
          terraformType: tfType,
          argMap: {
            'connection_events': connectionEvents,
-           'connection_notification_arn': connectionNotificationArn,
+           'connection_notification_arn': connectionNotificationArn.encodeAs(
+             'arn',
+           ),
            'region': ?region,
            ...vpcEndpoint.argMap,
          },

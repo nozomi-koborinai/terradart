@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+
 /// Sensitive field paths for `aws_redshift_cluster_iam_roles`.
 const Set<String> _awsRedshiftClusterIamRolesSensitive = <String>{};
 
@@ -9,9 +12,9 @@ const Set<String> _awsRedshiftClusterIamRolesSensitive = <String>{};
 final class AwsRedshiftClusterIamRoles extends Resource {
   AwsRedshiftClusterIamRoles(
     super.localName, {
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     TfArg<String>? defaultIamRoleArn,
-    TfArg<List<String>>? iamRoleArns,
+    TfArg<List<RefTo<AwsIamRole>>>? iamRoleArns,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,9 +23,11 @@ final class AwsRedshiftClusterIamRoles extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs(
+             'cluster_identifier',
+           ),
            'default_iam_role_arn': ?defaultIamRoleArn,
-           'iam_role_arns': ?iamRoleArns,
+           'iam_role_arns': ?iamRoleArns?.encodeAs('arn'),
            'region': ?region,
          },
        );

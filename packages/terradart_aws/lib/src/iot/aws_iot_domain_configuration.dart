@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../iot/aws_iot_authorizer.dart' show AwsIotAuthorizer;
+
 /// Sensitive field paths for `aws_iot_domain_configuration`.
 const Set<String> _awsIotDomainConfigurationSensitive = <String>{};
 
@@ -126,12 +129,14 @@ final class IotDomainConfigurationAuthorizerConfig {
 
   final TfArg<bool>? allowAuthorizerOverride;
 
-  final TfArg<String>? defaultAuthorizerName;
+  final RefTo<AwsIotAuthorizer>? defaultAuthorizerName;
 
   @internal
   Map<String, Object?> encode() => {
     'allow_authorizer_override': ?allowAuthorizerOverride?.toTfJson(),
-    'default_authorizer_name': ?defaultAuthorizerName?.toTfJson(),
+    'default_authorizer_name': ?defaultAuthorizerName
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -158,7 +163,7 @@ final class AwsIotDomainConfiguration extends Resource {
     TfArg<String>? domainName,
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<List<String>>? serverCertificateArns,
+    TfArg<List<RefTo<AwsAcmCertificate>>>? serverCertificateArns,
     IotDomainConfigurationServiceType? serviceType,
     IotDomainConfigurationStatus? status,
     TfArg<Map<String, String>>? tags,
@@ -177,7 +182,7 @@ final class AwsIotDomainConfiguration extends Resource {
            'domain_name': ?domainName,
            'name': name,
            'region': ?region,
-           'server_certificate_arns': ?serverCertificateArns,
+           'server_certificate_arns': ?serverCertificateArns?.encodeAs('arn'),
            'service_type': ?serviceType,
            'status': ?status,
            'tags': ?tags,

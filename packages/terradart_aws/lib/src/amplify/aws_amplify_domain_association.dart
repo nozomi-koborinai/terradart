@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../amplify/aws_amplify_app.dart' show AwsAmplifyApp;
+import '../amplify/aws_amplify_branch.dart' show AwsAmplifyBranch;
+
 /// Sensitive field paths for `aws_amplify_domain_association`.
 const Set<String> _awsAmplifyDomainAssociationSensitive = <String>{};
 
@@ -15,13 +19,13 @@ final class AmplifyDomainAssociationCertificateSettings {
     required this.type,
   });
 
-  final TfArg<String>? customCertificateArn;
+  final RefTo<AwsAcmCertificate>? customCertificateArn;
 
   final AmplifyDomainAssociationType type;
 
   @internal
   Map<String, Object?> encode() => {
-    'custom_certificate_arn': ?customCertificateArn?.toTfJson(),
+    'custom_certificate_arn': ?customCertificateArn?.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -55,13 +59,13 @@ final class AmplifyDomainAssociationSubDomain {
     required this.prefix,
   });
 
-  final TfArg<String> branchName;
+  final RefTo<AwsAmplifyBranch> branchName;
 
   final TfArg<String> prefix;
 
   @internal
   Map<String, Object?> encode() => {
-    'branch_name': branchName.toTfJson(),
+    'branch_name': branchName.encodeAs('branch_name').toTfJson(),
     'prefix': prefix.toTfJson(),
   };
 }
@@ -70,7 +74,7 @@ final class AmplifyDomainAssociationSubDomain {
 final class AwsAmplifyDomainAssociation extends Resource {
   AwsAmplifyDomainAssociation(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<AwsAmplifyApp> appId,
     required TfArg<String> domainName,
     TfArg<bool>? enableAutoSubDomain,
     TfArg<String>? region,
@@ -84,7 +88,7 @@ final class AwsAmplifyDomainAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
+           'app_id': appId.encodeAs('id'),
            'domain_name': domainName,
            'enable_auto_sub_domain': ?enableAutoSubDomain,
            'region': ?region,

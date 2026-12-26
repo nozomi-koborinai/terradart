@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+
 /// Sensitive field paths for `aws_cognito_identity_provider`.
 const Set<String> _awsCognitoIdentityProviderSensitive = <String>{};
 
@@ -47,7 +49,7 @@ final class AwsCognitoIdentityProvider extends Resource {
     required TfArg<String> providerName,
     required CognitoIdentityProviderType providerType,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -61,7 +63,7 @@ final class AwsCognitoIdentityProvider extends Resource {
            'provider_name': providerName,
            'provider_type': providerType,
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
          },
        );
 

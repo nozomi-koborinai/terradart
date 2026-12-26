@@ -3,8 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_glue_connection`.
 const Set<String> _awsGlueConnectionSensitive = <String>{
@@ -39,7 +42,7 @@ final class GlueConnectionAuthenticationConfiguration {
 
   final RefTo<AwsKmsKey>? kmsKeyArn;
 
-  final TfArg<String>? secretArn;
+  final RefTo<AwsSecretsmanagerSecret>? secretArn;
 
   final GlueConnectionBasicAuthenticationCredentials?
   basicAuthenticationCredentials;
@@ -52,7 +55,7 @@ final class GlueConnectionAuthenticationConfiguration {
     'custom_authentication_credentials': ?customAuthenticationCredentials
         ?.toTfJson(),
     'kms_key_arn': ?kmsKeyArn?.encodeAs('arn').toTfJson(),
-    'secret_arn': ?secretArn?.toTfJson(),
+    'secret_arn': ?secretArn?.encodeAs('arn').toTfJson(),
     'basic_authentication_credentials': ?basicAuthenticationCredentials
         ?.encode(),
     'oauth2_properties': ?oauth2Properties?.encode(),
@@ -198,14 +201,14 @@ final class GlueConnectionPhysicalConnectionRequirements {
 
   final TfArg<String>? availabilityZone;
 
-  final TfArg<List<String>>? securityGroupIdList;
+  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIdList;
 
   final RefTo<AwsSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'availability_zone': ?availabilityZone?.toTfJson(),
-    'security_group_id_list': ?securityGroupIdList?.toTfJson(),
+    'security_group_id_list': ?securityGroupIdList?.encodeAs('id').toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }

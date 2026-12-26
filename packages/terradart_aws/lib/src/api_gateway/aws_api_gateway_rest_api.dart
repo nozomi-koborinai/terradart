@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_api_gateway_rest_api`.
 const Set<String> _awsApiGatewayRestApiSensitive = <String>{};
 
@@ -158,13 +160,13 @@ final class ApiGatewayRestApiEndpointConfiguration {
 
   final EnumList<ApiGatewayRestApiTypes> types;
 
-  final TfArg<List<String>>? vpcEndpointIds;
+  final TfArg<List<RefTo<AwsVpcEndpoint>>>? vpcEndpointIds;
 
   @internal
   Map<String, Object?> encode() => {
     'ip_address_type': ?ipAddressType?.toTfJson(),
     'types': types.toTfJson(),
-    'vpc_endpoint_ids': ?vpcEndpointIds?.toTfJson(),
+    'vpc_endpoint_ids': ?vpcEndpointIds?.encodeAs('id').toTfJson(),
   };
 }
 

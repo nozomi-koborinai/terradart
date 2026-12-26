@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_sns_topic`.
@@ -11,8 +12,8 @@ const Set<String> _awsSnsTopicSensitive = <String>{};
 final class AwsSnsTopic extends Resource {
   AwsSnsTopic(
     super.localName, {
-    TfArg<String>? applicationFailureFeedbackRoleArn,
-    TfArg<String>? applicationSuccessFeedbackRoleArn,
+    RefTo<AwsIamRole>? applicationFailureFeedbackRoleArn,
+    RefTo<AwsIamRole>? applicationSuccessFeedbackRoleArn,
     TfArg<num>? applicationSuccessFeedbackSampleRate,
     TfArg<String>? archivePolicy,
     TfArg<bool>? contentBasedDeduplication,
@@ -20,15 +21,15 @@ final class AwsSnsTopic extends Resource {
     TfArg<String>? displayName,
     TfArg<String>? fifoThroughputScope,
     TfArg<bool>? fifoTopic,
-    TfArg<String>? firehoseFailureFeedbackRoleArn,
-    TfArg<String>? firehoseSuccessFeedbackRoleArn,
+    RefTo<AwsIamRole>? firehoseFailureFeedbackRoleArn,
+    RefTo<AwsIamRole>? firehoseSuccessFeedbackRoleArn,
     TfArg<num>? firehoseSuccessFeedbackSampleRate,
-    TfArg<String>? httpFailureFeedbackRoleArn,
-    TfArg<String>? httpSuccessFeedbackRoleArn,
+    RefTo<AwsIamRole>? httpFailureFeedbackRoleArn,
+    RefTo<AwsIamRole>? httpSuccessFeedbackRoleArn,
     TfArg<num>? httpSuccessFeedbackSampleRate,
     RefTo<AwsKmsKey>? kmsMasterKeyId,
-    TfArg<String>? lambdaFailureFeedbackRoleArn,
-    TfArg<String>? lambdaSuccessFeedbackRoleArn,
+    RefTo<AwsIamRole>? lambdaFailureFeedbackRoleArn,
+    RefTo<AwsIamRole>? lambdaSuccessFeedbackRoleArn,
     TfArg<num>? lambdaSuccessFeedbackSampleRate,
     TfArg<num>? maximumMessageSize,
     TfArg<String>? name,
@@ -36,8 +37,8 @@ final class AwsSnsTopic extends Resource {
     TfArg<String>? policy,
     TfArg<String>? region,
     TfArg<num>? signatureVersion,
-    TfArg<String>? sqsFailureFeedbackRoleArn,
-    TfArg<String>? sqsSuccessFeedbackRoleArn,
+    RefTo<AwsIamRole>? sqsFailureFeedbackRoleArn,
+    RefTo<AwsIamRole>? sqsSuccessFeedbackRoleArn,
     TfArg<num>? sqsSuccessFeedbackSampleRate,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? tracingConfig,
@@ -49,9 +50,9 @@ final class AwsSnsTopic extends Resource {
          terraformType: tfType,
          argMap: {
            'application_failure_feedback_role_arn':
-               ?applicationFailureFeedbackRoleArn,
+               ?applicationFailureFeedbackRoleArn?.encodeAs('arn'),
            'application_success_feedback_role_arn':
-               ?applicationSuccessFeedbackRoleArn,
+               ?applicationSuccessFeedbackRoleArn?.encodeAs('arn'),
            'application_success_feedback_sample_rate':
                ?applicationSuccessFeedbackSampleRate,
            'archive_policy': ?archivePolicy,
@@ -60,18 +61,22 @@ final class AwsSnsTopic extends Resource {
            'display_name': ?displayName,
            'fifo_throughput_scope': ?fifoThroughputScope,
            'fifo_topic': ?fifoTopic,
-           'firehose_failure_feedback_role_arn':
-               ?firehoseFailureFeedbackRoleArn,
-           'firehose_success_feedback_role_arn':
-               ?firehoseSuccessFeedbackRoleArn,
+           'firehose_failure_feedback_role_arn': ?firehoseFailureFeedbackRoleArn
+               ?.encodeAs('arn'),
+           'firehose_success_feedback_role_arn': ?firehoseSuccessFeedbackRoleArn
+               ?.encodeAs('arn'),
            'firehose_success_feedback_sample_rate':
                ?firehoseSuccessFeedbackSampleRate,
-           'http_failure_feedback_role_arn': ?httpFailureFeedbackRoleArn,
-           'http_success_feedback_role_arn': ?httpSuccessFeedbackRoleArn,
+           'http_failure_feedback_role_arn': ?httpFailureFeedbackRoleArn
+               ?.encodeAs('arn'),
+           'http_success_feedback_role_arn': ?httpSuccessFeedbackRoleArn
+               ?.encodeAs('arn'),
            'http_success_feedback_sample_rate': ?httpSuccessFeedbackSampleRate,
            'kms_master_key_id': ?kmsMasterKeyId?.encodeAs('arn'),
-           'lambda_failure_feedback_role_arn': ?lambdaFailureFeedbackRoleArn,
-           'lambda_success_feedback_role_arn': ?lambdaSuccessFeedbackRoleArn,
+           'lambda_failure_feedback_role_arn': ?lambdaFailureFeedbackRoleArn
+               ?.encodeAs('arn'),
+           'lambda_success_feedback_role_arn': ?lambdaSuccessFeedbackRoleArn
+               ?.encodeAs('arn'),
            'lambda_success_feedback_sample_rate':
                ?lambdaSuccessFeedbackSampleRate,
            'maximum_message_size': ?maximumMessageSize,
@@ -80,8 +85,10 @@ final class AwsSnsTopic extends Resource {
            'policy': ?policy,
            'region': ?region,
            'signature_version': ?signatureVersion,
-           'sqs_failure_feedback_role_arn': ?sqsFailureFeedbackRoleArn,
-           'sqs_success_feedback_role_arn': ?sqsSuccessFeedbackRoleArn,
+           'sqs_failure_feedback_role_arn': ?sqsFailureFeedbackRoleArn
+               ?.encodeAs('arn'),
+           'sqs_success_feedback_role_arn': ?sqsSuccessFeedbackRoleArn
+               ?.encodeAs('arn'),
            'sqs_success_feedback_sample_rate': ?sqsSuccessFeedbackSampleRate,
            'tags': ?tags,
            'tracing_config': ?tracingConfig,

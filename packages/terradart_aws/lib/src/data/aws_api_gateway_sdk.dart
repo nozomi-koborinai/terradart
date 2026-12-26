@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
+
 /// Sensitive field paths for `aws_api_gateway_sdk`.
 const Set<String> _awsApiGatewaySdkSensitive = <String>{};
 
@@ -11,9 +14,9 @@ final class DataAwsApiGatewaySdk extends Data {
     super.localName, {
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     required TfArg<String> sdkType,
-    required TfArg<String> stageName,
+    required RefTo<AwsApiGatewayStage> stageName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -22,9 +25,9 @@ final class DataAwsApiGatewaySdk extends Data {
          argMap: {
            'parameters': ?parameters,
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'sdk_type': sdkType,
-           'stage_name': stageName,
+           'stage_name': stageName.encodeAs('stage_name'),
          },
        );
 

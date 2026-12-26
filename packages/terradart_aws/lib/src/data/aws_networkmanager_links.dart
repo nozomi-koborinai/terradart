@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+
 /// Sensitive field paths for `aws_networkmanager_links`.
 const Set<String> _awsNetworkmanagerLinksSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsNetworkmanagerLinksSensitive = <String>{};
 final class DataAwsNetworkmanagerLinks extends Data {
   DataAwsNetworkmanagerLinks(
     super.localName, {
-    required TfArg<String> globalNetworkId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
     TfArg<String>? providerName,
     TfArg<String>? siteId,
     TfArg<Map<String, String>>? tags,
@@ -20,7 +23,7 @@ final class DataAwsNetworkmanagerLinks extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'global_network_id': globalNetworkId,
+           'global_network_id': globalNetworkId.encodeAs('id'),
            'provider_name': ?providerName,
            'site_id': ?siteId,
            'tags': ?tags,

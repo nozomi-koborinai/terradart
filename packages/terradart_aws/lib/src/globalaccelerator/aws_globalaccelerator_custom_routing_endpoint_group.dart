@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../globalaccelerator/aws_globalaccelerator_custom_routing_listener.dart'
+    show AwsGlobalacceleratorCustomRoutingListener;
+
 /// Sensitive field paths for `aws_globalaccelerator_custom_routing_endpoint_group`.
 const Set<String> _awsGlobalacceleratorCustomRoutingEndpointGroupSensitive =
     <String>{};
@@ -65,10 +69,12 @@ final class GlobalacceleratorCustomRoutingEndpointGroupEndpointConfiguration {
     this.endpointId,
   });
 
-  final TfArg<String>? endpointId;
+  final RefTo<AwsSubnet>? endpointId;
 
   @internal
-  Map<String, Object?> encode() => {'endpoint_id': ?endpointId?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'endpoint_id': ?endpointId?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_globalaccelerator_custom_routing_endpoint_group`.
@@ -76,7 +82,7 @@ final class AwsGlobalacceleratorCustomRoutingEndpointGroup extends Resource {
   AwsGlobalacceleratorCustomRoutingEndpointGroup(
     super.localName, {
     TfArg<String>? endpointGroupRegion,
-    required TfArg<String> listenerArn,
+    required RefTo<AwsGlobalacceleratorCustomRoutingListener> listenerArn,
     required List<
       GlobalacceleratorCustomRoutingEndpointGroupDestinationConfiguration
     >
@@ -91,7 +97,7 @@ final class AwsGlobalacceleratorCustomRoutingEndpointGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'endpoint_group_region': ?endpointGroupRegion,
-           'listener_arn': listenerArn,
+           'listener_arn': listenerArn.encodeAs('arn'),
            'destination_configuration': TfArg.literal([
              for (final e in destinationConfiguration) e.encode(),
            ]),

@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../licensemanager/aws_licensemanager_license_configuration.dart'
+    show AwsLicensemanagerLicenseConfiguration;
+import '../organizations/aws_organizations_organization.dart'
+    show AwsOrganizationsOrganization;
+import '../organizations/aws_organizations_organizational_unit.dart'
+    show AwsOrganizationsOrganizationalUnit;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_imagebuilder_distribution_configuration`.
@@ -26,7 +33,8 @@ final class ImagebuilderDistributionConfigurationDistribution {
     this.ssmParameterConfiguration,
   });
 
-  final TfArg<List<String>>? licenseConfigurationArns;
+  final TfArg<List<RefTo<AwsLicensemanagerLicenseConfiguration>>>?
+  licenseConfigurationArns;
 
   final TfArg<String> region;
 
@@ -50,7 +58,9 @@ final class ImagebuilderDistributionConfigurationDistribution {
 
   @internal
   Map<String, Object?> encode() => {
-    'license_configuration_arns': ?licenseConfigurationArns?.toTfJson(),
+    'license_configuration_arns': ?licenseConfigurationArns
+        ?.encodeAs('id')
+        .toTfJson(),
     'region': region.toTfJson(),
     'ami_distribution_configuration': ?amiDistributionConfiguration?.encode(),
     'container_distribution_configuration': ?containerDistributionConfiguration
@@ -118,9 +128,10 @@ final class ImagebuilderDistributionConfigurationLaunchPermission {
     this.userIds,
   });
 
-  final TfArg<List<String>>? organizationArns;
+  final TfArg<List<RefTo<AwsOrganizationsOrganization>>>? organizationArns;
 
-  final TfArg<List<String>>? organizationalUnitArns;
+  final TfArg<List<RefTo<AwsOrganizationsOrganizationalUnit>>>?
+  organizationalUnitArns;
 
   final TfArg<List<String>>? userGroups;
 
@@ -128,8 +139,10 @@ final class ImagebuilderDistributionConfigurationLaunchPermission {
 
   @internal
   Map<String, Object?> encode() => {
-    'organization_arns': ?organizationArns?.toTfJson(),
-    'organizational_unit_arns': ?organizationalUnitArns?.toTfJson(),
+    'organization_arns': ?organizationArns?.encodeAs('arn').toTfJson(),
+    'organizational_unit_arns': ?organizationalUnitArns
+        ?.encodeAs('arn')
+        .toTfJson(),
     'user_groups': ?userGroups?.toTfJson(),
     'user_ids': ?userIds?.toTfJson(),
   };
@@ -243,16 +256,16 @@ final class ImagebuilderDistributionConfigurationLaunchTemplate {
     this.launchTemplateVersion,
   });
 
-  final TfArg<String>? launchTemplateId;
+  final RefTo<AwsLaunchTemplate>? launchTemplateId;
 
-  final TfArg<String>? launchTemplateName;
+  final RefTo<AwsLaunchTemplate>? launchTemplateName;
 
   final TfArg<String>? launchTemplateVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'launch_template_id': ?launchTemplateId?.toTfJson(),
-    'launch_template_name': ?launchTemplateName?.toTfJson(),
+    'launch_template_id': ?launchTemplateId?.encodeAs('id').toTfJson(),
+    'launch_template_name': ?launchTemplateName?.encodeAs('name').toTfJson(),
     'launch_template_version': ?launchTemplateVersion?.toTfJson(),
   };
 }
@@ -287,13 +300,13 @@ final class ImagebuilderDistributionConfigurationLaunchTemplateConfiguration {
 
   final TfArg<bool>? defaultCase;
 
-  final TfArg<String> launchTemplateId;
+  final RefTo<AwsLaunchTemplate> launchTemplateId;
 
   @internal
   Map<String, Object?> encode() => {
     'account_id': ?accountId?.toTfJson(),
     'default': ?defaultCase?.toTfJson(),
-    'launch_template_id': launchTemplateId.toTfJson(),
+    'launch_template_id': launchTemplateId.encodeAs('id').toTfJson(),
   };
 }
 

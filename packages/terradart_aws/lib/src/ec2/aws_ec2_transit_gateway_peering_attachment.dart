@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_peering_attachment`.
 const Set<String> _awsEc2TransitGatewayPeeringAttachmentSensitive = <String>{};
 
@@ -49,12 +51,12 @@ extension type const Ec2TransitGatewayPeeringAttachmentDynamicRouting._(
 final class AwsEc2TransitGatewayPeeringAttachment extends Resource {
   AwsEc2TransitGatewayPeeringAttachment(
     super.localName, {
-    TfArg<String>? peerAccountId,
+    RefTo<AwsEc2TransitGateway>? peerAccountId,
     required TfArg<String> peerRegion,
-    required TfArg<String> peerTransitGatewayId,
+    required RefTo<AwsEc2TransitGateway> peerTransitGatewayId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> transitGatewayId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayId,
     Ec2TransitGatewayPeeringAttachmentOptions? options,
     super.lifecycle,
     super.dependsOn,
@@ -63,12 +65,12 @@ final class AwsEc2TransitGatewayPeeringAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'peer_account_id': ?peerAccountId,
+           'peer_account_id': ?peerAccountId?.encodeAs('owner_id'),
            'peer_region': peerRegion,
-           'peer_transit_gateway_id': peerTransitGatewayId,
+           'peer_transit_gateway_id': peerTransitGatewayId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
-           'transit_gateway_id': transitGatewayId,
+           'transit_gateway_id': transitGatewayId.encodeAs('id'),
            if (options != null) 'options': TfArg.literal(options.encode()),
          },
        );

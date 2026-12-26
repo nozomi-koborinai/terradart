@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+
 /// Sensitive field paths for `aws_autoscaling_schedule`.
 const Set<String> _awsAutoscalingScheduleSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsAutoscalingScheduleSensitive = <String>{};
 final class AwsAutoscalingSchedule extends Resource {
   AwsAutoscalingSchedule(
     super.localName, {
-    required TfArg<String> autoscalingGroupName,
+    required RefTo<AwsAutoscalingGroup> autoscalingGroupName,
     TfArg<num>? desiredCapacity,
     TfArg<String>? endTime,
     TfArg<num>? maxSize,
@@ -26,7 +28,7 @@ final class AwsAutoscalingSchedule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'autoscaling_group_name': autoscalingGroupName,
+           'autoscaling_group_name': autoscalingGroupName.encodeAs('name'),
            'desired_capacity': ?desiredCapacity,
            'end_time': ?endTime,
            'max_size': ?maxSize,

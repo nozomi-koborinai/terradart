@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+import '../sagemaker/aws_sagemaker_workforce.dart' show AwsSagemakerWorkforce;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+
 /// Sensitive field paths for `aws_sagemaker_workteam`.
 const Set<String> _awsSagemakerWorkteamSensitive = <String>{};
 
@@ -36,17 +42,17 @@ final class SagemakerWorkteamCognitoMemberDefinition {
     required this.userPool,
   });
 
-  final TfArg<String> clientId;
+  final RefTo<AwsCognitoUserPoolClient> clientId;
 
   final TfArg<String> userGroup;
 
-  final TfArg<String> userPool;
+  final RefTo<AwsCognitoUserPool> userPool;
 
   @internal
   Map<String, Object?> encode() => {
-    'client_id': clientId.toTfJson(),
+    'client_id': clientId.encodeAs('id').toTfJson(),
     'user_group': userGroup.toTfJson(),
-    'user_pool': userPool.toTfJson(),
+    'user_pool': userPool.encodeAs('id').toTfJson(),
   };
 }
 
@@ -68,11 +74,11 @@ final class SagemakerWorkteamOidcMemberDefinition {
 final class SagemakerWorkteamNotificationConfiguration {
   const SagemakerWorkteamNotificationConfiguration({this.notificationTopicArn});
 
-  final TfArg<String>? notificationTopicArn;
+  final RefTo<AwsSnsTopic>? notificationTopicArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'notification_topic_arn': ?notificationTopicArn?.toTfJson(),
+    'notification_topic_arn': ?notificationTopicArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -200,7 +206,7 @@ final class AwsSagemakerWorkteam extends Resource {
     required TfArg<String> description,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? workforceName,
+    RefTo<AwsSagemakerWorkforce>? workforceName,
     required TfArg<String> workteamName,
     required List<SagemakerWorkteamMemberDefinition> memberDefinition,
     SagemakerWorkteamNotificationConfiguration? notificationConfiguration,
@@ -215,7 +221,7 @@ final class AwsSagemakerWorkteam extends Resource {
            'description': description,
            'region': ?region,
            'tags': ?tags,
-           'workforce_name': ?workforceName,
+           'workforce_name': ?workforceName?.encodeAs('id'),
            'workteam_name': workteamName,
            'member_definition': TfArg.literal([
              for (final e in memberDefinition) e.encode(),

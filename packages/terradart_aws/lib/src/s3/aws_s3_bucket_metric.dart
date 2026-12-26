@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_access_point.dart' show AwsS3AccessPoint;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_s3_bucket_metric`.
@@ -14,7 +15,7 @@ const Set<String> _awsS3BucketMetricSensitive = <String>{};
 final class S3BucketMetricFilter {
   const S3BucketMetricFilter({this.accessPoint, this.prefix, this.tags});
 
-  final TfArg<String>? accessPoint;
+  final RefTo<AwsS3AccessPoint>? accessPoint;
 
   final TfArg<String>? prefix;
 
@@ -22,7 +23,7 @@ final class S3BucketMetricFilter {
 
   @internal
   Map<String, Object?> encode() => {
-    'access_point': ?accessPoint?.toTfJson(),
+    'access_point': ?accessPoint?.encodeAs('arn').toTfJson(),
     'prefix': ?prefix?.toTfJson(),
     'tags': ?tags?.toTfJson(),
   };

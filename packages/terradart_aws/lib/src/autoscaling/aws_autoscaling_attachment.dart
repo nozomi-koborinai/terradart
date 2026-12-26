@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+import '../elb/aws_elb.dart' show AwsElb;
+import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
+
 /// Sensitive field paths for `aws_autoscaling_attachment`.
 const Set<String> _awsAutoscalingAttachmentSensitive = <String>{};
 
@@ -14,12 +18,12 @@ sealed class AutoscalingAttachmentTarget {
   const AutoscalingAttachmentTarget();
 
   /// Sets `elb`.
-  const factory AutoscalingAttachmentTarget.elb(TfArg<String> elb) =
+  const factory AutoscalingAttachmentTarget.elb(RefTo<AwsElb> elb) =
       AutoscalingAttachmentTargetElb;
 
   /// Sets `lb_target_group_arn`.
   const factory AutoscalingAttachmentTarget.lbTargetGroupArn(
-    TfArg<String> lbTargetGroupArn,
+    RefTo<AwsLbTargetGroup> lbTargetGroupArn,
   ) = AutoscalingAttachmentTargetLbTargetGroupArn;
 
   /// The Terraform argument this choice sets.
@@ -39,7 +43,7 @@ sealed class AutoscalingAttachmentTarget {
 final class AutoscalingAttachmentTargetElb extends AutoscalingAttachmentTarget {
   const AutoscalingAttachmentTargetElb(this.elb);
 
-  final TfArg<String> elb;
+  final RefTo<AwsElb> elb;
 
   @internal
   @override
@@ -47,11 +51,11 @@ final class AutoscalingAttachmentTargetElb extends AutoscalingAttachmentTarget {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'elb': elb.toTfJson()};
+  Map<String, Object?> encode() => {'elb': elb.encodeAs('id').toTfJson()};
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'elb': elb};
+  Map<String, TfArg<Object?>> get argMap => {'elb': elb.encodeAs('id')};
 }
 
 /// The [AutoscalingAttachmentTarget.lbTargetGroupArn] choice: sets `lb_target_group_arn`.
@@ -59,7 +63,7 @@ final class AutoscalingAttachmentTargetLbTargetGroupArn
     extends AutoscalingAttachmentTarget {
   const AutoscalingAttachmentTargetLbTargetGroupArn(this.lbTargetGroupArn);
 
-  final TfArg<String> lbTargetGroupArn;
+  final RefTo<AwsLbTargetGroup> lbTargetGroupArn;
 
   @internal
   @override
@@ -68,13 +72,13 @@ final class AutoscalingAttachmentTargetLbTargetGroupArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'lb_target_group_arn': lbTargetGroupArn.toTfJson(),
+    'lb_target_group_arn': lbTargetGroupArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'lb_target_group_arn': lbTargetGroupArn,
+    'lb_target_group_arn': lbTargetGroupArn.encodeAs('arn'),
   };
 }
 
@@ -82,7 +86,7 @@ final class AutoscalingAttachmentTargetLbTargetGroupArn
 final class AwsAutoscalingAttachment extends Resource {
   AwsAutoscalingAttachment(
     super.localName, {
-    required TfArg<String> autoscalingGroupName,
+    required RefTo<AwsAutoscalingGroup> autoscalingGroupName,
     required AutoscalingAttachmentTarget target,
     TfArg<String>? region,
     super.lifecycle,
@@ -92,7 +96,7 @@ final class AwsAutoscalingAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'autoscaling_group_name': autoscalingGroupName,
+           'autoscaling_group_name': autoscalingGroupName.encodeAs('id'),
            ...target.argMap,
            'region': ?region,
          },

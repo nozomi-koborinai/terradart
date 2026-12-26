@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam.dart' show AwsVpcIpam;
+
 /// Sensitive field paths for `aws_vpc_ipams`.
 const Set<String> _awsVpcIpamsSensitive = <String>{};
 
@@ -27,7 +29,7 @@ final class DataVpcIpamsFilter {
 final class DataAwsVpcIpams extends Data {
   DataAwsVpcIpams(
     super.localName, {
-    TfArg<List<String>>? ipamIds,
+    TfArg<List<RefTo<AwsVpcIpam>>>? ipamIds,
     TfArg<String>? region,
     List<DataVpcIpamsFilter>? filter,
     super.dependsOn,
@@ -36,7 +38,7 @@ final class DataAwsVpcIpams extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ipam_ids': ?ipamIds,
+           'ipam_ids': ?ipamIds?.encodeAs('id'),
            'region': ?region,
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
@@ -124,7 +125,7 @@ final class AwsEc2TransitGatewayVpcAttachment extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? transitGatewayDefaultRouteTableAssociation,
     TfArg<bool>? transitGatewayDefaultRouteTablePropagation,
-    required TfArg<String> transitGatewayId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayId,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
     super.dependsOn,
@@ -145,7 +146,7 @@ final class AwsEc2TransitGatewayVpcAttachment extends Resource {
                ?transitGatewayDefaultRouteTableAssociation,
            'transit_gateway_default_route_table_propagation':
                ?transitGatewayDefaultRouteTablePropagation,
-           'transit_gateway_id': transitGatewayId,
+           'transit_gateway_id': transitGatewayId.encodeAs('id'),
            'vpc_id': vpcId.encodeAs('id'),
          },
        );

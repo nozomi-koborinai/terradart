@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshiftserverless/aws_redshiftserverless_namespace.dart'
+    show AwsRedshiftserverlessNamespace;
+
 /// Sensitive field paths for `aws_redshiftserverless_snapshot`.
 const Set<String> _awsRedshiftserverlessSnapshotSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsRedshiftserverlessSnapshotSensitive = <String>{};
 final class AwsRedshiftserverlessSnapshot extends Resource {
   AwsRedshiftserverlessSnapshot(
     super.localName, {
-    required TfArg<String> namespaceName,
+    required RefTo<AwsRedshiftserverlessNamespace> namespaceName,
     TfArg<String>? region,
     TfArg<num>? retentionPeriod,
     required TfArg<String> snapshotName,
@@ -20,7 +23,7 @@ final class AwsRedshiftserverlessSnapshot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('namespace_name'),
            'region': ?region,
            'retention_period': ?retentionPeriod,
            'snapshot_name': snapshotName,

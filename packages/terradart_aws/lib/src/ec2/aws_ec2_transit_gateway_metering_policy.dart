@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_metering_policy`.
 const Set<String> _awsEc2TransitGatewayMeteringPolicySensitive = <String>{};
 
@@ -9,10 +13,11 @@ const Set<String> _awsEc2TransitGatewayMeteringPolicySensitive = <String>{};
 final class AwsEc2TransitGatewayMeteringPolicy extends Resource {
   AwsEc2TransitGatewayMeteringPolicy(
     super.localName, {
-    TfArg<List<String>>? middleboxAttachmentIds,
+    TfArg<List<RefTo<AwsEc2TransitGatewayVpcAttachment>>>?
+    middleboxAttachmentIds,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> transitGatewayId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,10 +25,10 @@ final class AwsEc2TransitGatewayMeteringPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'middlebox_attachment_ids': ?middleboxAttachmentIds,
+           'middlebox_attachment_ids': ?middleboxAttachmentIds?.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
-           'transit_gateway_id': transitGatewayId,
+           'transit_gateway_id': transitGatewayId.encodeAs('id'),
          },
        );
 

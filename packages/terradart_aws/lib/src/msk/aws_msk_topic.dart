@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../msk/aws_msk_cluster.dart' show AwsMskCluster;
+
 /// Sensitive field paths for `aws_msk_topic`.
 const Set<String> _awsMskTopicSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsMskTopicSensitive = <String>{};
 final class AwsMskTopic extends Resource {
   AwsMskTopic(
     super.localName, {
-    required TfArg<String> clusterArn,
+    required RefTo<AwsMskCluster> clusterArn,
     TfArg<String>? configs,
     required TfArg<String> name,
     required TfArg<num> partitionCount,
@@ -22,7 +24,7 @@ final class AwsMskTopic extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_arn': clusterArn,
+           'cluster_arn': clusterArn.encodeAs('arn'),
            'configs': ?configs,
            'name': name,
            'partition_count': partitionCount,

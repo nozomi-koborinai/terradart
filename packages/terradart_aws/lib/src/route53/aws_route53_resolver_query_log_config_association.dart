@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_resolver_query_log_config.dart'
+    show AwsRoute53ResolverQueryLogConfig;
+
 /// Sensitive field paths for `aws_route53_resolver_query_log_config_association`.
 const Set<String> _awsRoute53ResolverQueryLogConfigAssociationSensitive =
     <String>{};
@@ -11,7 +14,7 @@ final class AwsRoute53ResolverQueryLogConfigAssociation extends Resource {
   AwsRoute53ResolverQueryLogConfigAssociation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> resolverQueryLogConfigId,
+    required RefTo<AwsRoute53ResolverQueryLogConfig> resolverQueryLogConfigId,
     required TfArg<String> resourceId,
     super.lifecycle,
     super.dependsOn,
@@ -21,7 +24,9 @@ final class AwsRoute53ResolverQueryLogConfigAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'resolver_query_log_config_id': resolverQueryLogConfigId,
+           'resolver_query_log_config_id': resolverQueryLogConfigId.encodeAs(
+             'id',
+           ),
            'resource_id': resourceId,
          },
        );

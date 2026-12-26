@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../licensemanager/aws_licensemanager_grant.dart'
+    show AwsLicensemanagerGrant;
+
 /// Sensitive field paths for `aws_licensemanager_grant_accepter`.
 const Set<String> _awsLicensemanagerGrantAccepterSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsLicensemanagerGrantAccepterSensitive = <String>{};
 final class AwsLicensemanagerGrantAccepter extends Resource {
   AwsLicensemanagerGrantAccepter(
     super.localName, {
-    required TfArg<String> grantArn,
+    required RefTo<AwsLicensemanagerGrant> grantArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +20,7 @@ final class AwsLicensemanagerGrantAccepter extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'grant_arn': grantArn, 'region': ?region},
+         argMap: {'grant_arn': grantArn.encodeAs('arn'), 'region': ?region},
        );
 
   static const String tfType = 'aws_licensemanager_grant_accepter';

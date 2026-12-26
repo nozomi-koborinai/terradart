@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../neptune/aws_neptune_cluster.dart' show AwsNeptuneCluster;
+
 /// Sensitive field paths for `aws_neptune_cluster_snapshot`.
 const Set<String> _awsNeptuneClusterSnapshotSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsNeptuneClusterSnapshotSensitive = <String>{};
 final class AwsNeptuneClusterSnapshot extends Resource {
   AwsNeptuneClusterSnapshot(
     super.localName, {
-    required TfArg<String> dbClusterIdentifier,
+    required RefTo<AwsNeptuneCluster> dbClusterIdentifier,
     required TfArg<String> dbClusterSnapshotIdentifier,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsNeptuneClusterSnapshot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'db_cluster_identifier': dbClusterIdentifier,
+           'db_cluster_identifier': dbClusterIdentifier.encodeAs('id'),
            'db_cluster_snapshot_identifier': dbClusterSnapshotIdentifier,
            'region': ?region,
          },

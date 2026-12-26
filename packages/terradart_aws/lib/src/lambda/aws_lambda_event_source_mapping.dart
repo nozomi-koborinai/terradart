@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_registry.dart' show AwsGlueRegistry;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
@@ -265,7 +266,7 @@ final class LambdaEventSourceMappingSchemaRegistryConfig {
 
   final LambdaEventSourceMappingEventRecordFormat? eventRecordFormat;
 
-  final TfArg<String>? schemaRegistryUri;
+  final RefTo<AwsGlueRegistry>? schemaRegistryUri;
 
   final List<LambdaEventSourceMappingAccessConfig>? accessConfig;
 
@@ -275,7 +276,7 @@ final class LambdaEventSourceMappingSchemaRegistryConfig {
   @internal
   Map<String, Object?> encode() => {
     'event_record_format': ?eventRecordFormat?.toTfJson(),
-    'schema_registry_uri': ?schemaRegistryUri?.toTfJson(),
+    'schema_registry_uri': ?schemaRegistryUri?.encodeAs('arn').toTfJson(),
     if (accessConfig != null)
       'access_config': [for (final e in accessConfig!) e.encode()],
     if (schemaValidationConfig != null)

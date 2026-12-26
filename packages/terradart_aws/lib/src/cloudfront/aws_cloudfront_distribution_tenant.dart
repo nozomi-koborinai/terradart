@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cloudfront/aws_cloudfront_multitenant_distribution.dart'
+    show AwsCloudfrontMultitenantDistribution;
+import '../wafv2/aws_wafv2_web_acl.dart' show AwsWafv2WebAcl;
+
 /// Sensitive field paths for `aws_cloudfront_distribution_tenant`.
 const Set<String> _awsCloudfrontDistributionTenantSensitive = <String>{};
 
@@ -38,10 +43,10 @@ final class CloudfrontDistributionTenantCustomizations {
 final class CloudfrontDistributionTenantCertificate {
   const CloudfrontDistributionTenantCertificate({this.arn});
 
-  final TfArg<String>? arn;
+  final RefTo<AwsAcmCertificate>? arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': ?arn?.toTfJson()};
+  Map<String, Object?> encode() => {'arn': ?arn?.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `customizations.geo_restriction` block of
@@ -101,12 +106,12 @@ final class CloudfrontDistributionTenantWebAcl {
 
   final CloudfrontDistributionTenantAction? action;
 
-  final TfArg<String>? arn;
+  final RefTo<AwsWafv2WebAcl>? arn;
 
   @internal
   Map<String, Object?> encode() => {
     'action': ?action?.toTfJson(),
-    'arn': ?arn?.toTfJson(),
+    'arn': ?arn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -250,7 +255,7 @@ final class AwsCloudfrontDistributionTenant extends Resource {
   AwsCloudfrontDistributionTenant(
     super.localName, {
     TfArg<String>? connectionGroupId,
-    required TfArg<String> distributionId,
+    required RefTo<AwsCloudfrontMultitenantDistribution> distributionId,
     TfArg<bool>? enabled,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
@@ -268,7 +273,7 @@ final class AwsCloudfrontDistributionTenant extends Resource {
          terraformType: tfType,
          argMap: {
            'connection_group_id': ?connectionGroupId,
-           'distribution_id': distributionId,
+           'distribution_id': distributionId.encodeAs('id'),
            'enabled': ?enabled,
            'name': name,
            'tags': ?tags,

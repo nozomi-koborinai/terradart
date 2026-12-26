@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_event_bus.dart' show AwsCloudwatchEventBus;
+
 /// Sensitive field paths for `aws_cloudwatch_event_bus_policy`.
 const Set<String> _awsCloudwatchEventBusPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsCloudwatchEventBusPolicySensitive = <String>{};
 final class AwsCloudwatchEventBusPolicy extends Resource {
   AwsCloudwatchEventBusPolicy(
     super.localName, {
-    TfArg<String>? eventBusName,
+    RefTo<AwsCloudwatchEventBus>? eventBusName,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsCloudwatchEventBusPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'event_bus_name': ?eventBusName,
+           'event_bus_name': ?eventBusName?.encodeAs('name'),
            'policy': policy,
            'region': ?region,
          },

@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../redshift/aws_redshift_cluster_snapshot.dart'
+    show AwsRedshiftClusterSnapshot;
 
 /// Sensitive field paths for `aws_redshift_cluster`.
 const Set<String> _awsRedshiftClusterSensitive = <String>{
@@ -154,12 +157,13 @@ sealed class RedshiftClusterSnapshot {
   const RedshiftClusterSnapshot();
 
   /// Sets `snapshot_arn`.
-  const factory RedshiftClusterSnapshot.snapshotArn(TfArg<String> snapshotArn) =
-      RedshiftClusterSnapshotArn;
+  const factory RedshiftClusterSnapshot.snapshotArn(
+    RefTo<AwsRedshiftClusterSnapshot> snapshotArn,
+  ) = RedshiftClusterSnapshotArn;
 
   /// Sets `snapshot_identifier`.
   const factory RedshiftClusterSnapshot.snapshotIdentifier(
-    TfArg<String> snapshotIdentifier,
+    RefTo<AwsRedshiftClusterSnapshot> snapshotIdentifier,
   ) = RedshiftClusterSnapshotIdentifier;
 
   /// The Terraform argument this choice sets.
@@ -179,7 +183,7 @@ sealed class RedshiftClusterSnapshot {
 final class RedshiftClusterSnapshotArn extends RedshiftClusterSnapshot {
   const RedshiftClusterSnapshotArn(this.snapshotArn);
 
-  final TfArg<String> snapshotArn;
+  final RefTo<AwsRedshiftClusterSnapshot> snapshotArn;
 
   @internal
   @override
@@ -187,18 +191,22 @@ final class RedshiftClusterSnapshotArn extends RedshiftClusterSnapshot {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'snapshot_arn': snapshotArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'snapshot_arn': snapshotArn.encodeAs('arn').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'snapshot_arn': snapshotArn};
+  Map<String, TfArg<Object?>> get argMap => {
+    'snapshot_arn': snapshotArn.encodeAs('arn'),
+  };
 }
 
 /// The [RedshiftClusterSnapshot.snapshotIdentifier] choice: sets `snapshot_identifier`.
 final class RedshiftClusterSnapshotIdentifier extends RedshiftClusterSnapshot {
   const RedshiftClusterSnapshotIdentifier(this.snapshotIdentifier);
 
-  final TfArg<String> snapshotIdentifier;
+  final RefTo<AwsRedshiftClusterSnapshot> snapshotIdentifier;
 
   @internal
   @override
@@ -207,13 +215,13 @@ final class RedshiftClusterSnapshotIdentifier extends RedshiftClusterSnapshot {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'snapshot_identifier': snapshotIdentifier.toTfJson(),
+    'snapshot_identifier': snapshotIdentifier.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'snapshot_identifier': snapshotIdentifier,
+    'snapshot_identifier': snapshotIdentifier.encodeAs('id'),
   };
 }
 
@@ -238,7 +246,7 @@ final class AwsRedshiftCluster extends Resource {
     TfArg<String>? encrypted,
     TfArg<bool>? enhancedVpcRouting,
     TfArg<String>? finalSnapshotIdentifier,
-    TfArg<List<String>>? iamRoles,
+    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
     RefTo<AwsKmsKey>? kmsKeyId,
     TfArg<String>? maintenanceTrackName,
     RedshiftClusterMasterPassword? masterPassword,
@@ -285,7 +293,7 @@ final class AwsRedshiftCluster extends Resource {
            'encrypted': ?encrypted,
            'enhanced_vpc_routing': ?enhancedVpcRouting,
            'final_snapshot_identifier': ?finalSnapshotIdentifier,
-           'iam_roles': ?iamRoles,
+           'iam_roles': ?iamRoles?.encodeAs('arn'),
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'maintenance_track_name': ?maintenanceTrackName,
            ...?masterPassword?.argMap,

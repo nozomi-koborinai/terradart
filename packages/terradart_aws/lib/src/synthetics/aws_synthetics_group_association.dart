@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synthetics/aws_synthetics_canary.dart' show AwsSyntheticsCanary;
+import '../synthetics/aws_synthetics_group.dart' show AwsSyntheticsGroup;
+
 /// Sensitive field paths for `aws_synthetics_group_association`.
 const Set<String> _awsSyntheticsGroupAssociationSensitive = <String>{};
 
@@ -9,8 +12,8 @@ const Set<String> _awsSyntheticsGroupAssociationSensitive = <String>{};
 final class AwsSyntheticsGroupAssociation extends Resource {
   AwsSyntheticsGroupAssociation(
     super.localName, {
-    required TfArg<String> canaryArn,
-    required TfArg<String> groupName,
+    required RefTo<AwsSyntheticsCanary> canaryArn,
+    required RefTo<AwsSyntheticsGroup> groupName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -19,8 +22,8 @@ final class AwsSyntheticsGroupAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'canary_arn': canaryArn,
-           'group_name': groupName,
+           'canary_arn': canaryArn.encodeAs('arn'),
+           'group_name': groupName.encodeAs('name'),
            'region': ?region,
          },
        );

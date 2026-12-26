@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_gamelift_game_server_group`.
@@ -508,12 +509,14 @@ sealed class GameliftGameServerGroupIdentifier {
   const GameliftGameServerGroupIdentifier();
 
   /// Sets `id`.
-  const factory GameliftGameServerGroupIdentifier.id(TfArg<String> id) =
-      GameliftGameServerGroupIdentifierId;
+  const factory GameliftGameServerGroupIdentifier.id(
+    RefTo<AwsLaunchTemplate> id,
+  ) = GameliftGameServerGroupIdentifierId;
 
   /// Sets `name`.
-  const factory GameliftGameServerGroupIdentifier.name(TfArg<String> name) =
-      GameliftGameServerGroupIdentifierName;
+  const factory GameliftGameServerGroupIdentifier.name(
+    RefTo<AwsLaunchTemplate> name,
+  ) = GameliftGameServerGroupIdentifierName;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -528,7 +531,7 @@ final class GameliftGameServerGroupIdentifierId
     extends GameliftGameServerGroupIdentifier {
   const GameliftGameServerGroupIdentifierId(this.id);
 
-  final TfArg<String> id;
+  final RefTo<AwsLaunchTemplate> id;
 
   @internal
   @override
@@ -536,7 +539,7 @@ final class GameliftGameServerGroupIdentifierId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// The [GameliftGameServerGroupIdentifier.name] choice: sets `name`.
@@ -544,7 +547,7 @@ final class GameliftGameServerGroupIdentifierName
     extends GameliftGameServerGroupIdentifier {
   const GameliftGameServerGroupIdentifierName(this.name);
 
-  final TfArg<String> name;
+  final RefTo<AwsLaunchTemplate> name;
 
   @internal
   @override
@@ -552,7 +555,7 @@ final class GameliftGameServerGroupIdentifierName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Factory wrapper for `aws_gamelift_game_server_group`.

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_eks_addon`.
@@ -90,13 +91,13 @@ final class AwsEksAddon extends Resource {
     super.localName, {
     required TfArg<String> addonName,
     TfArg<String>? addonVersion,
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<String>? configurationValues,
     TfArg<bool>? preserve,
     TfArg<String>? region,
     EksAddonResolveConflictsOnCreate? resolveConflictsOnCreate,
     EksAddonResolveConflictsOnUpdate? resolveConflictsOnUpdate,
-    TfArg<String>? serviceAccountRoleArn,
+    RefTo<AwsIamRole>? serviceAccountRoleArn,
     TfArg<Map<String, String>>? tags,
     EksAddonNamespaceConfig? namespaceConfig,
     List<EksAddonPodIdentityAssociation>? podIdentityAssociation,
@@ -109,13 +110,13 @@ final class AwsEksAddon extends Resource {
          argMap: {
            'addon_name': addonName,
            'addon_version': ?addonVersion,
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'configuration_values': ?configurationValues,
            'preserve': ?preserve,
            'region': ?region,
            'resolve_conflicts_on_create': ?resolveConflictsOnCreate,
            'resolve_conflicts_on_update': ?resolveConflictsOnUpdate,
-           'service_account_role_arn': ?serviceAccountRoleArn,
+           'service_account_role_arn': ?serviceAccountRoleArn?.encodeAs('arn'),
            'tags': ?tags,
            if (namespaceConfig != null)
              'namespace_config': TfArg.literal(namespaceConfig.encode()),

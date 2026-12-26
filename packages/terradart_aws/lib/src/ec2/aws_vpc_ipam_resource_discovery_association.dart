@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam.dart' show AwsVpcIpam;
+import '../ec2/aws_vpc_ipam_resource_discovery.dart'
+    show AwsVpcIpamResourceDiscovery;
+
 /// Sensitive field paths for `aws_vpc_ipam_resource_discovery_association`.
 const Set<String> _awsVpcIpamResourceDiscoveryAssociationSensitive = <String>{};
 
@@ -9,8 +13,8 @@ const Set<String> _awsVpcIpamResourceDiscoveryAssociationSensitive = <String>{};
 final class AwsVpcIpamResourceDiscoveryAssociation extends Resource {
   AwsVpcIpamResourceDiscoveryAssociation(
     super.localName, {
-    required TfArg<String> ipamId,
-    required TfArg<String> ipamResourceDiscoveryId,
+    required RefTo<AwsVpcIpam> ipamId,
+    required RefTo<AwsVpcIpamResourceDiscovery> ipamResourceDiscoveryId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -20,8 +24,8 @@ final class AwsVpcIpamResourceDiscoveryAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ipam_id': ipamId,
-           'ipam_resource_discovery_id': ipamResourceDiscoveryId,
+           'ipam_id': ipamId.encodeAs('id'),
+           'ipam_resource_discovery_id': ipamResourceDiscoveryId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
          },

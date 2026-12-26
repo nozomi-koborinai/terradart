@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_lb_trust_store.dart' show AwsLbTrustStore;
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
+
 /// Sensitive field paths for `aws_lb_trust_store_revocation`.
 const Set<String> _awsLbTrustStoreRevocationSensitive = <String>{};
 
@@ -10,10 +14,10 @@ final class AwsLbTrustStoreRevocation extends Resource {
   AwsLbTrustStoreRevocation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> revocationsS3Bucket,
-    required TfArg<String> revocationsS3Key,
+    required RefTo<AwsS3Bucket> revocationsS3Bucket,
+    required RefTo<AwsS3Object> revocationsS3Key,
     TfArg<String>? revocationsS3ObjectVersion,
-    required TfArg<String> trustStoreArn,
+    required RefTo<AwsLbTrustStore> trustStoreArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,10 +26,10 @@ final class AwsLbTrustStoreRevocation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'revocations_s3_bucket': revocationsS3Bucket,
-           'revocations_s3_key': revocationsS3Key,
+           'revocations_s3_bucket': revocationsS3Bucket.encodeAs('bucket'),
+           'revocations_s3_key': revocationsS3Key.encodeAs('key'),
            'revocations_s3_object_version': ?revocationsS3ObjectVersion,
-           'trust_store_arn': trustStoreArn,
+           'trust_store_arn': trustStoreArn.encodeAs('arn'),
          },
        );
 

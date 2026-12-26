@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+import '../ssm/aws_ssm_document.dart' show AwsSsmDocument;
 
 /// Sensitive field paths for `aws_ssmincidents_response_plan`.
 const Set<String> _awsSsmincidentsResponsePlanSensitive = <String>{};
@@ -37,7 +38,7 @@ final class SsmincidentsResponsePlanSsmAutomation {
     this.parameter,
   });
 
-  final TfArg<String> documentName;
+  final RefTo<AwsSsmDocument> documentName;
 
   final TfArg<String>? documentVersion;
 
@@ -51,7 +52,7 @@ final class SsmincidentsResponsePlanSsmAutomation {
 
   @internal
   Map<String, Object?> encode() => {
-    'document_name': documentName.toTfJson(),
+    'document_name': documentName.encodeAs('name').toTfJson(),
     'document_version': ?documentVersion?.toTfJson(),
     'dynamic_parameters': ?dynamicParameters?.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),

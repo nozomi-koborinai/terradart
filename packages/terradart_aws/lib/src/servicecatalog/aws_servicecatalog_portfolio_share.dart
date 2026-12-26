@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_portfolio.dart'
+    show AwsServicecatalogPortfolio;
+
 /// Sensitive field paths for `aws_servicecatalog_portfolio_share`.
 const Set<String> _awsServicecatalogPortfolioShareSensitive = <String>{};
 
@@ -69,7 +72,7 @@ final class AwsServicecatalogPortfolioShare extends Resource {
   AwsServicecatalogPortfolioShare(
     super.localName, {
     ServicecatalogPortfolioShareAcceptLanguage? acceptLanguage,
-    required TfArg<String> portfolioId,
+    required RefTo<AwsServicecatalogPortfolio> portfolioId,
     required TfArg<String> principalId,
     TfArg<String>? region,
     TfArg<bool>? sharePrincipals,
@@ -84,7 +87,7 @@ final class AwsServicecatalogPortfolioShare extends Resource {
          terraformType: tfType,
          argMap: {
            'accept_language': ?acceptLanguage,
-           'portfolio_id': portfolioId,
+           'portfolio_id': portfolioId.encodeAs('id'),
            'principal_id': principalId,
            'region': ?region,
            'share_principals': ?sharePrincipals,

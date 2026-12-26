@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../ec2/aws_vpn_gateway.dart';
 
 /// Sensitive field paths for `aws_vpn_gateway`.
@@ -30,7 +31,7 @@ final class DataAwsVpnGateway extends Data {
   DataAwsVpnGateway(
     super.localName, {
     TfArg<String>? amazonSideAsn,
-    TfArg<String>? attachedVpcId,
+    RefTo<AwsVpc>? attachedVpcId,
     TfArg<String>? availabilityZone,
     TfArg<String>? region,
     TfArg<String>? state,
@@ -43,7 +44,7 @@ final class DataAwsVpnGateway extends Data {
          terraformType: tfType,
          argMap: {
            'amazon_side_asn': ?amazonSideAsn,
-           'attached_vpc_id': ?attachedVpcId,
+           'attached_vpc_id': ?attachedVpcId?.encodeAs('id'),
            'availability_zone': ?availabilityZone,
            'region': ?region,
            'state': ?state,

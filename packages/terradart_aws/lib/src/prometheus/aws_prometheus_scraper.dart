@@ -5,7 +5,11 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+import '../prometheus/aws_prometheus_workspace.dart'
+    show AwsPrometheusWorkspace;
 
 /// Sensitive field paths for `aws_prometheus_scraper`.
 const Set<String> _awsPrometheusScraperSensitive = <String>{};
@@ -34,10 +38,12 @@ final class PrometheusScraperDestination {
 final class PrometheusScraperAmp {
   const PrometheusScraperAmp({required this.workspaceArn});
 
-  final TfArg<String> workspaceArn;
+  final RefTo<AwsPrometheusWorkspace> workspaceArn;
 
   @internal
-  Map<String, Object?> encode() => {'workspace_arn': workspaceArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'workspace_arn': workspaceArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `destination.cloudwatch` block of
@@ -73,10 +79,12 @@ final class PrometheusScraperExporter {
 final class PrometheusScraperOpensearch {
   const PrometheusScraperOpensearch({required this.domainArn});
 
-  final TfArg<String> domainArn;
+  final RefTo<AwsOpensearchDomain> domainArn;
 
   @internal
-  Map<String, Object?> encode() => {'domain_arn': domainArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'domain_arn': domainArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `role_configuration` block of
@@ -90,12 +98,12 @@ final class PrometheusScraperRoleConfiguration {
 
   final RefTo<AwsIamRole>? sourceRoleArn;
 
-  final TfArg<String>? targetRoleArn;
+  final RefTo<AwsIamRole>? targetRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
     'source_role_arn': ?sourceRoleArn?.encodeAs('arn').toTfJson(),
-    'target_role_arn': ?targetRoleArn?.toTfJson(),
+    'target_role_arn': ?targetRoleArn?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -126,7 +134,7 @@ final class PrometheusScraperEks {
     required this.subnetIds,
   });
 
-  final TfArg<String> clusterArn;
+  final RefTo<AwsEksCluster> clusterArn;
 
   final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
 
@@ -134,7 +142,7 @@ final class PrometheusScraperEks {
 
   @internal
   Map<String, Object?> encode() => {
-    'cluster_arn': clusterArn.toTfJson(),
+    'cluster_arn': clusterArn.encodeAs('arn').toTfJson(),
     'security_group_ids': ?securityGroupIds?.encodeAs('id').toTfJson(),
     'subnet_ids': subnetIds.encodeAs('id').toTfJson(),
   };

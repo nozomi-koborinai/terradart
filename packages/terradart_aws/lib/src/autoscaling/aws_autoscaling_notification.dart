@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_autoscaling_notification`.
@@ -11,7 +12,7 @@ const Set<String> _awsAutoscalingNotificationSensitive = <String>{};
 final class AwsAutoscalingNotification extends Resource {
   AwsAutoscalingNotification(
     super.localName, {
-    required TfArg<List<String>> groupNames,
+    required TfArg<List<RefTo<AwsAutoscalingGroup>>> groupNames,
     required TfArg<List<String>> notifications,
     TfArg<String>? region,
     required RefTo<AwsSnsTopic> topicArn,
@@ -22,7 +23,7 @@ final class AwsAutoscalingNotification extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'group_names': groupNames,
+           'group_names': groupNames.encodeAs('name'),
            'notifications': notifications,
            'region': ?region,
            'topic_arn': topicArn.encodeAs('arn'),

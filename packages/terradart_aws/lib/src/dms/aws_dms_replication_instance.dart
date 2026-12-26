@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
 
 /// Sensitive field paths for `aws_dms_replication_instance`.
 const Set<String> _awsDmsReplicationInstanceSensitive = <String>{};
@@ -34,16 +37,16 @@ final class DmsReplicationInstanceKerberosAuthenticationSettings {
     required this.krb5FileContents,
   });
 
-  final TfArg<String> keyCacheSecretIamArn;
+  final RefTo<AwsIamRole> keyCacheSecretIamArn;
 
-  final TfArg<String> keyCacheSecretId;
+  final RefTo<AwsSecretsmanagerSecret> keyCacheSecretId;
 
   final TfArg<String> krb5FileContents;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_cache_secret_iam_arn': keyCacheSecretIamArn.toTfJson(),
-    'key_cache_secret_id': keyCacheSecretId.toTfJson(),
+    'key_cache_secret_iam_arn': keyCacheSecretIamArn.encodeAs('arn').toTfJson(),
+    'key_cache_secret_id': keyCacheSecretId.encodeAs('id').toTfJson(),
     'krb5_file_contents': krb5FileContents.toTfJson(),
   };
 }

@@ -110,7 +110,7 @@ final class AwsVpcIpamPool extends Resource {
     VpcIpamPoolPublicIpSource? publicIpSource,
     TfArg<bool>? publiclyAdvertisable,
     TfArg<String>? region,
-    TfArg<String>? sourceIpamPoolId,
+    RefTo<AwsVpcIpamPool>? sourceIpamPoolId,
     TfArg<Map<String, String>>? tags,
     VpcIpamPoolSourceResource? sourceResource,
     super.lifecycle,
@@ -134,7 +134,7 @@ final class AwsVpcIpamPool extends Resource {
            'public_ip_source': ?publicIpSource,
            'publicly_advertisable': ?publiclyAdvertisable,
            'region': ?region,
-           'source_ipam_pool_id': ?sourceIpamPoolId,
+           'source_ipam_pool_id': ?sourceIpamPoolId?.encodeAs('id'),
            'tags': ?tags,
            if (sourceResource != null)
              'source_resource': TfArg.literal(sourceResource.encode()),

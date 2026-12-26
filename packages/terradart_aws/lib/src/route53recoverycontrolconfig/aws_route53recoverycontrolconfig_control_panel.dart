@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53recoverycontrolconfig/aws_route53recoverycontrolconfig_cluster.dart'
+    show AwsRoute53recoverycontrolconfigCluster;
+
 /// Sensitive field paths for `aws_route53recoverycontrolconfig_control_panel`.
 const Set<String> _awsRoute53recoverycontrolconfigControlPanelSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsRoute53recoverycontrolconfigControlPanelSensitive =
 final class AwsRoute53recoverycontrolconfigControlPanel extends Resource {
   AwsRoute53recoverycontrolconfigControlPanel(
     super.localName, {
-    required TfArg<String> clusterArn,
+    required RefTo<AwsRoute53recoverycontrolconfigCluster> clusterArn,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -19,7 +22,11 @@ final class AwsRoute53recoverycontrolconfigControlPanel extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cluster_arn': clusterArn, 'name': name, 'tags': ?tags},
+         argMap: {
+           'cluster_arn': clusterArn.encodeAs('arn'),
+           'name': name,
+           'tags': ?tags,
+         },
        );
 
   static const String tfType = 'aws_route53recoverycontrolconfig_control_panel';

@@ -3,6 +3,9 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../appmesh/aws_appmesh_gateway_route.dart';
+import '../appmesh/aws_appmesh_mesh.dart' show AwsAppmeshMesh;
+import '../appmesh/aws_appmesh_virtual_gateway.dart'
+    show AwsAppmeshVirtualGateway;
 
 /// Sensitive field paths for `aws_appmesh_gateway_route`.
 const Set<String> _awsAppmeshGatewayRouteSensitive = <String>{};
@@ -11,24 +14,24 @@ const Set<String> _awsAppmeshGatewayRouteSensitive = <String>{};
 final class DataAwsAppmeshGatewayRoute extends Data {
   DataAwsAppmeshGatewayRoute(
     super.localName, {
-    required TfArg<String> meshName,
+    required RefTo<AwsAppmeshMesh> meshName,
     TfArg<String>? meshOwner,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualGatewayName,
+    required RefTo<AwsAppmeshVirtualGateway> virtualGatewayName,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mesh_name': meshName,
+           'mesh_name': meshName.encodeAs('name'),
            'mesh_owner': ?meshOwner,
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           'virtual_gateway_name': virtualGatewayName,
+           'virtual_gateway_name': virtualGatewayName.encodeAs('name'),
          },
        );
 

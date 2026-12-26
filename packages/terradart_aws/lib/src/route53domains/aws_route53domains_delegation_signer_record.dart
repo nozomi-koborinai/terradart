@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_key_signing_key.dart'
+    show AwsRoute53KeySigningKey;
+
 /// Sensitive field paths for `aws_route53domains_delegation_signer_record`.
 const Set<String> _awsRoute53domainsDelegationSignerRecordSensitive =
     <String>{};
@@ -21,13 +24,13 @@ final class Route53domainsDelegationSignerRecordSigningAttributes {
 
   final TfArg<num> flags;
 
-  final TfArg<String> publicKey;
+  final RefTo<AwsRoute53KeySigningKey> publicKey;
 
   @internal
   Map<String, Object?> encode() => {
     'algorithm': algorithm.toTfJson(),
     'flags': flags.toTfJson(),
-    'public_key': publicKey.toTfJson(),
+    'public_key': publicKey.encodeAs('public_key').toTfJson(),
   };
 }
 

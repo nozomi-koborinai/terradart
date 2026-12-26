@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datasync/aws_datasync_agent.dart' show AwsDatasyncAgent;
+
 /// Sensitive field paths for `aws_datasync_location_hdfs`.
 const Set<String> _awsDatasyncLocationHdfsSensitive = <String>{};
 
@@ -292,7 +294,7 @@ extension type const DatasyncLocationHdfsRpcProtection._(TfArg<String> _)
 final class AwsDatasyncLocationHdfs extends Resource {
   AwsDatasyncLocationHdfs(
     super.localName, {
-    required TfArg<List<String>> agentArns,
+    required TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns,
     DatasyncLocationHdfsAuthenticationType? authenticationType,
     TfArg<num>? blockSize,
     DatasyncLocationHdfsKerberosKeytab? kerberosKeytab,
@@ -313,7 +315,7 @@ final class AwsDatasyncLocationHdfs extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_arns': agentArns,
+           'agent_arns': agentArns.encodeAs('arn'),
            'authentication_type': ?authenticationType,
            'block_size': ?blockSize,
            ...?kerberosKeytab?.argMap,

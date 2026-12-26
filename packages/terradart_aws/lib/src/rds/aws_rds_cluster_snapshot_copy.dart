@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_cluster_snapshot.dart' show AwsDbClusterSnapshot;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_rds_cluster_snapshot_copy`.
@@ -17,7 +18,7 @@ final class AwsRdsClusterSnapshotCopy extends Resource {
     TfArg<String>? presignedUrl,
     TfArg<String>? region,
     TfArg<List<String>>? sharedAccounts,
-    required TfArg<String> sourceDbClusterSnapshotIdentifier,
+    required RefTo<AwsDbClusterSnapshot> sourceDbClusterSnapshotIdentifier,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> targetDbClusterSnapshotIdentifier,
     super.lifecycle,
@@ -34,7 +35,9 @@ final class AwsRdsClusterSnapshotCopy extends Resource {
            'region': ?region,
            'shared_accounts': ?sharedAccounts,
            'source_db_cluster_snapshot_identifier':
-               sourceDbClusterSnapshotIdentifier,
+               sourceDbClusterSnapshotIdentifier.encodeAs(
+                 'db_cluster_snapshot_arn',
+               ),
            'tags': ?tags,
            'target_db_cluster_snapshot_identifier':
                targetDbClusterSnapshotIdentifier,

@@ -7,6 +7,7 @@ import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../ses/aws_ses_receipt_rule_set.dart' show AwsSesReceiptRuleSet;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_ses_receipt_rule`.
@@ -278,7 +279,7 @@ final class AwsSesReceiptRule extends Resource {
     required TfArg<String> name,
     TfArg<List<String>>? recipients,
     TfArg<String>? region,
-    required TfArg<String> ruleSetName,
+    required RefTo<AwsSesReceiptRuleSet> ruleSetName,
     TfArg<bool>? scanEnabled,
     SesReceiptRuleTlsPolicy? tlsPolicy,
     List<SesReceiptRuleAddHeaderAction>? addHeaderAction,
@@ -300,7 +301,7 @@ final class AwsSesReceiptRule extends Resource {
            'name': name,
            'recipients': ?recipients,
            'region': ?region,
-           'rule_set_name': ruleSetName,
+           'rule_set_name': ruleSetName.encodeAs('rule_set_name'),
            'scan_enabled': ?scanEnabled,
            'tls_policy': ?tlsPolicy,
            if (addHeaderAction != null)

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secretsmanager/aws_secretsmanager_secret_version.dart'
+    show AwsSecretsmanagerSecretVersion;
+
 /// Sensitive field paths for `aws_mailmanager_relay`.
 const Set<String> _awsMailmanagerRelaySensitive = <String>{};
 
@@ -20,7 +23,7 @@ sealed class MailmanagerRelayAuthentication {
 
   /// Sets `secret_arn`.
   const factory MailmanagerRelayAuthentication.secretArn(
-    TfArg<String> secretArn,
+    RefTo<AwsSecretsmanagerSecretVersion> secretArn,
   ) = MailmanagerRelayAuthenticationSecretArn;
 
   /// The Terraform argument this choice sets.
@@ -54,7 +57,7 @@ final class MailmanagerRelayAuthenticationSecretArn
     extends MailmanagerRelayAuthentication {
   const MailmanagerRelayAuthenticationSecretArn(this.secretArn);
 
-  final TfArg<String> secretArn;
+  final RefTo<AwsSecretsmanagerSecretVersion> secretArn;
 
   @internal
   @override
@@ -62,7 +65,9 @@ final class MailmanagerRelayAuthenticationSecretArn
 
   @internal
   @override
-  Map<String, Object?> encode() => {'secret_arn': secretArn.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_arn': secretArn.encodeAs('arn').toTfJson(),
+  };
 }
 
 /// Typed helper for the `authentication.no_authentication` block of

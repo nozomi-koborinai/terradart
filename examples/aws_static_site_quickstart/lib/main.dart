@@ -97,7 +97,7 @@ final class AwsStaticSiteStack extends Stack {
     final validation = AwsAcmCertificateValidation(
       'site',
       certificateArn: cert.ref,
-      validationRecordFqdns: .literal([validationRecord.fqdn.interpolation]),
+      validationRecordFqdns: .literal([validationRecord.ref]),
     );
     add(validation);
 

@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../storagegateway/aws_storagegateway_gateway.dart'
+    show AwsStoragegatewayGateway;
 
 /// Sensitive field paths for `aws_storagegateway_cached_iscsi_volume`.
 const Set<String> _awsStoragegatewayCachedIscsiVolumeSensitive = <String>{};
@@ -11,13 +14,13 @@ const Set<String> _awsStoragegatewayCachedIscsiVolumeSensitive = <String>{};
 final class AwsStoragegatewayCachedIscsiVolume extends Resource {
   AwsStoragegatewayCachedIscsiVolume(
     super.localName, {
-    required TfArg<String> gatewayArn,
+    required RefTo<AwsStoragegatewayGateway> gatewayArn,
     TfArg<bool>? kmsEncrypted,
     RefTo<AwsKmsKey>? kmsKey,
     required TfArg<String> networkInterfaceId,
     TfArg<String>? region,
-    TfArg<String>? snapshotId,
-    TfArg<String>? sourceVolumeArn,
+    RefTo<AwsEbsSnapshot>? snapshotId,
+    RefTo<AwsStoragegatewayCachedIscsiVolume>? sourceVolumeArn,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> targetName,
     required TfArg<num> volumeSizeInBytes,
@@ -28,13 +31,13 @@ final class AwsStoragegatewayCachedIscsiVolume extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'gateway_arn': gatewayArn,
+           'gateway_arn': gatewayArn.encodeAs('arn'),
            'kms_encrypted': ?kmsEncrypted,
            'kms_key': ?kmsKey?.encodeAs('arn'),
            'network_interface_id': networkInterfaceId,
            'region': ?region,
-           'snapshot_id': ?snapshotId,
-           'source_volume_arn': ?sourceVolumeArn,
+           'snapshot_id': ?snapshotId?.encodeAs('id'),
+           'source_volume_arn': ?sourceVolumeArn?.encodeAs('arn'),
            'tags': ?tags,
            'target_name': targetName,
            'volume_size_in_bytes': volumeSizeInBytes,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../athena/aws_athena_workgroup.dart' show AwsAthenaWorkgroup;
+
 /// Sensitive field paths for `aws_athena_prepared_statement`.
 const Set<String> _awsAthenaPreparedStatementSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AwsAthenaPreparedStatement extends Resource {
     required TfArg<String> name,
     required TfArg<String> queryStatement,
     TfArg<String>? region,
-    required TfArg<String> workgroup,
+    required RefTo<AwsAthenaWorkgroup> workgroup,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AwsAthenaPreparedStatement extends Resource {
            'name': name,
            'query_statement': queryStatement,
            'region': ?region,
-           'workgroup': workgroup,
+           'workgroup': workgroup.encodeAs('name'),
          },
        );
 

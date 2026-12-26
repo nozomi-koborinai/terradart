@@ -37,6 +37,7 @@ const referenceTargetsPath = 'tool/reference_targets.yaml';
 const referenceDebtLanes = {
   'google': ['google'],
   'google-beta': ['google-beta', 'google'],
+  'aws': ['aws'],
 };
 
 enum ReferenceMode { check, typed }

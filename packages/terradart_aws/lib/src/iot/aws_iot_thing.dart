@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iot/aws_iot_thing_type.dart' show AwsIotThingType;
+
 /// Sensitive field paths for `aws_iot_thing`.
 const Set<String> _awsIotThingSensitive = <String>{};
 
@@ -12,7 +14,7 @@ final class AwsIotThing extends Resource {
     TfArg<Map<String, String>>? attributes,
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<String>? thingTypeName,
+    RefTo<AwsIotThingType>? thingTypeName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,7 +25,7 @@ final class AwsIotThing extends Resource {
            'attributes': ?attributes,
            'name': name,
            'region': ?region,
-           'thing_type_name': ?thingTypeName,
+           'thing_type_name': ?thingTypeName?.encodeAs('name'),
          },
        );
 

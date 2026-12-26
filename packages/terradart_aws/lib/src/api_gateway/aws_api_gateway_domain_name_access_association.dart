@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_domain_name.dart'
+    show AwsApiGatewayDomainName;
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_api_gateway_domain_name_access_association`.
 const Set<String> _awsApiGatewayDomainNameAccessAssociationSensitive =
     <String>{};
@@ -31,10 +35,10 @@ extension type const ApiGatewayDomainNameAccessAssociationSourceType._(
 final class AwsApiGatewayDomainNameAccessAssociation extends Resource {
   AwsApiGatewayDomainNameAccessAssociation(
     super.localName, {
-    required TfArg<String> accessAssociationSource,
+    required RefTo<AwsVpcEndpoint> accessAssociationSource,
     required ApiGatewayDomainNameAccessAssociationSourceType
     accessAssociationSourceType,
-    required TfArg<String> domainNameArn,
+    required RefTo<AwsApiGatewayDomainName> domainNameArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -44,9 +48,9 @@ final class AwsApiGatewayDomainNameAccessAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_association_source': accessAssociationSource,
+           'access_association_source': accessAssociationSource.encodeAs('id'),
            'access_association_source_type': accessAssociationSourceType,
-           'domain_name_arn': domainNameArn,
+           'domain_name_arn': domainNameArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3/aws_s3_access_point.dart' show AwsS3AccessPoint;
+
 /// Sensitive field paths for `aws_s3control_directory_bucket_access_point_scope`.
 const Set<String> _awsS3controlDirectoryBucketAccessPointScopeSensitive =
     <String>{};
@@ -93,7 +95,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
   AwsS3controlDirectoryBucketAccessPointScope(
     super.localName, {
     required TfArg<String> accountId,
-    required TfArg<String> name,
+    required RefTo<AwsS3AccessPoint> name,
     TfArg<String>? region,
     List<S3controlDirectoryBucketAccessPointScope>? scope,
     super.lifecycle,
@@ -104,7 +106,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId,
-           'name': name,
+           'name': name.encodeAs('name'),
            'region': ?region,
            if (scope != null)
              'scope': TfArg.literal([for (final e in scope) e.encode()]),

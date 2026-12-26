@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_vpc_attachment.dart'
+    show AwsNetworkmanagerVpcAttachment;
+
 /// Sensitive field paths for `aws_networkmanager_connect_attachment`.
 const Set<String> _awsNetworkmanagerConnectAttachmentSensitive = <String>{};
 
@@ -49,7 +52,7 @@ final class AwsNetworkmanagerConnectAttachment extends Resource {
     required TfArg<String> edgeLocation,
     TfArg<String>? routingPolicyLabel,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> transportAttachmentId,
+    required RefTo<AwsNetworkmanagerVpcAttachment> transportAttachmentId,
     required NetworkmanagerConnectAttachmentOptions options,
     super.lifecycle,
     super.dependsOn,
@@ -62,7 +65,7 @@ final class AwsNetworkmanagerConnectAttachment extends Resource {
            'edge_location': edgeLocation,
            'routing_policy_label': ?routingPolicyLabel,
            'tags': ?tags,
-           'transport_attachment_id': transportAttachmentId,
+           'transport_attachment_id': transportAttachmentId.encodeAs('id'),
            'options': TfArg.literal(options.encode()),
          },
        );

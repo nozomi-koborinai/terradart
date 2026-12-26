@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart'
+    show AwsEc2TransitGatewayVpcAttachment;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_connect`.
 const Set<String> _awsEc2TransitGatewayConnectSensitive = <String>{};
 
@@ -28,8 +32,8 @@ final class AwsEc2TransitGatewayConnect extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? transitGatewayDefaultRouteTableAssociation,
     TfArg<bool>? transitGatewayDefaultRouteTablePropagation,
-    required TfArg<String> transitGatewayId,
-    required TfArg<String> transportAttachmentId,
+    required RefTo<AwsEc2TransitGateway> transitGatewayId,
+    required RefTo<AwsEc2TransitGatewayVpcAttachment> transportAttachmentId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -44,8 +48,8 @@ final class AwsEc2TransitGatewayConnect extends Resource {
                ?transitGatewayDefaultRouteTableAssociation,
            'transit_gateway_default_route_table_propagation':
                ?transitGatewayDefaultRouteTablePropagation,
-           'transit_gateway_id': transitGatewayId,
-           'transport_attachment_id': transportAttachmentId,
+           'transit_gateway_id': transitGatewayId.encodeAs('id'),
+           'transport_attachment_id': transportAttachmentId.encodeAs('id'),
          },
        );
 

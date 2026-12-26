@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+import '../quicksight/aws_quicksight_data_source.dart'
+    show AwsQuicksightDataSource;
+import '../quicksight/aws_quicksight_user.dart' show AwsQuicksightUser;
+
 /// Sensitive field paths for `aws_quicksight_data_set`.
 const Set<String> _awsQuicksightDataSetSensitive = <String>{};
 
@@ -85,12 +90,12 @@ final class QuicksightDataSetColumnLevelPermissionRules {
 
   final TfArg<List<String>>? columnNames;
 
-  final TfArg<List<String>>? principals;
+  final TfArg<List<RefTo<AwsQuicksightUser>>>? principals;
 
   @internal
   Map<String, Object?> encode() => {
     'column_names': ?columnNames?.toTfJson(),
-    'principals': ?principals?.toTfJson(),
+    'principals': ?principals?.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -400,7 +405,7 @@ final class QuicksightDataSetSource {
     this.joinInstruction,
   });
 
-  final TfArg<String>? dataSetArn;
+  final RefTo<AwsQuicksightDataSet>? dataSetArn;
 
   final TfArg<String>? physicalTableId;
 
@@ -408,7 +413,7 @@ final class QuicksightDataSetSource {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_set_arn': ?dataSetArn?.toTfJson(),
+    'data_set_arn': ?dataSetArn?.encodeAs('arn').toTfJson(),
     'physical_table_id': ?physicalTableId?.toTfJson(),
     'join_instruction': ?joinInstruction?.encode(),
   };
@@ -581,9 +586,9 @@ final class QuicksightDataSetRelationalTable {
 
   final TfArg<String>? catalog;
 
-  final TfArg<String> dataSourceArn;
+  final RefTo<AwsQuicksightDataSource> dataSourceArn;
 
-  final TfArg<String> name;
+  final RefTo<AwsGlueCatalogTable> name;
 
   final TfArg<String>? schema;
 
@@ -592,8 +597,8 @@ final class QuicksightDataSetRelationalTable {
   @internal
   Map<String, Object?> encode() => {
     'catalog': ?catalog?.toTfJson(),
-    'data_source_arn': dataSourceArn.toTfJson(),
-    'name': name.toTfJson(),
+    'data_source_arn': dataSourceArn.encodeAs('arn').toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'schema': ?schema?.toTfJson(),
     'input_columns': [for (final e in inputColumns) e.encode()],
   };
@@ -627,7 +632,7 @@ final class QuicksightDataSetS3Source {
     required this.uploadSettings,
   });
 
-  final TfArg<String> dataSourceArn;
+  final RefTo<AwsQuicksightDataSource> dataSourceArn;
 
   final List<QuicksightDataSetInputColumns> inputColumns;
 
@@ -635,7 +640,7 @@ final class QuicksightDataSetS3Source {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_source_arn': dataSourceArn.toTfJson(),
+    'data_source_arn': dataSourceArn.encodeAs('arn').toTfJson(),
     'input_columns': [for (final e in inputColumns) e.encode()],
     'upload_settings': uploadSettings.encode(),
   };

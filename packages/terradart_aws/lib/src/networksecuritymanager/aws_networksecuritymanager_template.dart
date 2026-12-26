@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networksecuritymanager/aws_networksecuritymanager_rule.dart'
+    show AwsNetworksecuritymanagerRule;
+
 /// Sensitive field paths for `aws_networksecuritymanager_template`.
 const Set<String> _awsNetworksecuritymanagerTemplateSensitive = <String>{};
 
@@ -39,7 +42,7 @@ final class AwsNetworksecuritymanagerTemplate extends Resource {
     TfArg<bool>? isPublished,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<List<String>> ruleArns,
+    required TfArg<List<RefTo<AwsNetworksecuritymanagerRule>>> ruleArns,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -53,7 +56,7 @@ final class AwsNetworksecuritymanagerTemplate extends Resource {
            'is_published': ?isPublished,
            'name': name,
            'region': ?region,
-           'rule_arns': ruleArns,
+           'rule_arns': ruleArns.encodeAs('arn'),
            'tags': ?tags,
          },
        );

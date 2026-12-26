@@ -35,12 +35,12 @@ final class CloudformationTypeLoggingConfig {
 
   final RefTo<AwsCloudwatchLogGroup> logGroupName;
 
-  final TfArg<String> logRoleArn;
+  final RefTo<AwsIamRole> logRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
     'log_group_name': logGroupName.encodeAs('name').toTfJson(),
-    'log_role_arn': logRoleArn.toTfJson(),
+    'log_role_arn': logRoleArn.encodeAs('arn').toTfJson(),
   };
 }
 

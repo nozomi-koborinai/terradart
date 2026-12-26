@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
+
 /// Sensitive field paths for `aws_api_gateway_usage_plan`.
 const Set<String> _awsApiGatewayUsagePlanSensitive = <String>{};
 
@@ -16,16 +19,16 @@ final class ApiGatewayUsagePlanApiStages {
     this.throttle,
   });
 
-  final TfArg<String> apiId;
+  final RefTo<AwsApiGatewayRestApi> apiId;
 
-  final TfArg<String> stage;
+  final RefTo<AwsApiGatewayStage> stage;
 
   final List<ApiGatewayUsagePlanThrottle>? throttle;
 
   @internal
   Map<String, Object?> encode() => {
-    'api_id': apiId.toTfJson(),
-    'stage': stage.toTfJson(),
+    'api_id': apiId.encodeAs('id').toTfJson(),
+    'stage': stage.encodeAs('stage_name').toTfJson(),
     if (throttle != null) 'throttle': [for (final e in throttle!) e.encode()],
   };
 }

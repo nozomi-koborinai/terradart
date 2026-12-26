@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
+
 /// Sensitive field paths for `aws_vpc`.
 const Set<String> _awsVpcSensitive = <String>{};
 
@@ -101,10 +103,10 @@ final class AwsVpc extends Resource {
     TfArg<bool>? enableDnsSupport,
     TfArg<bool>? enableNetworkAddressUsageMetrics,
     VpcInstanceTenancy? instanceTenancy,
-    TfArg<String>? ipv4IpamPoolId,
+    RefTo<AwsVpcIpamPool>? ipv4IpamPoolId,
     TfArg<String>? ipv6CidrBlock,
     TfArg<String>? ipv6CidrBlockNetworkBorderGroup,
-    TfArg<String>? ipv6IpamPoolId,
+    RefTo<AwsVpcIpamPool>? ipv6IpamPoolId,
     TfArg<num>? ipv6NetmaskLength,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -122,11 +124,11 @@ final class AwsVpc extends Resource {
            'enable_network_address_usage_metrics':
                ?enableNetworkAddressUsageMetrics,
            'instance_tenancy': ?instanceTenancy,
-           'ipv4_ipam_pool_id': ?ipv4IpamPoolId,
+           'ipv4_ipam_pool_id': ?ipv4IpamPoolId?.encodeAs('id'),
            'ipv6_cidr_block': ?ipv6CidrBlock,
            'ipv6_cidr_block_network_border_group':
                ?ipv6CidrBlockNetworkBorderGroup,
-           'ipv6_ipam_pool_id': ?ipv6IpamPoolId,
+           'ipv6_ipam_pool_id': ?ipv6IpamPoolId?.encodeAs('id'),
            'ipv6_netmask_length': ?ipv6NetmaskLength,
            'region': ?region,
            'tags': ?tags,

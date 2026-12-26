@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../redshiftserverless/aws_redshiftserverless_workgroup.dart'
+    show AwsRedshiftserverlessWorkgroup;
 
 /// Sensitive field paths for `aws_redshiftserverless_endpoint_access`.
 const Set<String> _awsRedshiftserverlessEndpointAccessSensitive = <String>{};
@@ -17,7 +19,7 @@ final class AwsRedshiftserverlessEndpointAccess extends Resource {
     TfArg<String>? region,
     required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
     TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    required TfArg<String> workgroupName,
+    required RefTo<AwsRedshiftserverlessWorkgroup> workgroupName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,7 +32,7 @@ final class AwsRedshiftserverlessEndpointAccess extends Resource {
            'region': ?region,
            'subnet_ids': subnetIds.encodeAs('id'),
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
-           'workgroup_name': workgroupName,
+           'workgroup_name': workgroupName.encodeAs('workgroup_name'),
          },
        );
 

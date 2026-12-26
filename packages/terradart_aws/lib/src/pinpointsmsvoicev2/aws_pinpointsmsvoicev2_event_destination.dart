@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_pinpointsmsvoicev2_event_destination`.
@@ -441,13 +443,13 @@ final class Pinpointsmsvoicev2EventDestinationKinesisFirehoseDestination {
     required this.iamRoleArn,
   });
 
-  final TfArg<String> deliveryStreamArn;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> deliveryStreamArn;
 
   final RefTo<AwsIamRole> iamRoleArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream_arn': deliveryStreamArn.toTfJson(),
+    'delivery_stream_arn': deliveryStreamArn.encodeAs('arn').toTfJson(),
     'iam_role_arn': iamRoleArn.encodeAs('arn').toTfJson(),
   };
 }

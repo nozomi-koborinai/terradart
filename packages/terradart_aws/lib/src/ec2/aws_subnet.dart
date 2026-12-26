@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
 
 /// Sensitive field paths for `aws_subnet`.
 const Set<String> _awsSubnetSensitive = <String>{};
@@ -193,10 +194,10 @@ final class AwsSubnet extends Resource {
     TfArg<num>? enableLniAtDeviceIndex,
     TfArg<bool>? enableResourceNameDnsARecordOnLaunch,
     TfArg<bool>? enableResourceNameDnsAaaaRecordOnLaunch,
-    TfArg<String>? ipv4IpamPoolId,
+    RefTo<AwsVpcIpamPool>? ipv4IpamPoolId,
     TfArg<num>? ipv4NetmaskLength,
     SubnetIpv6? ipv6,
-    TfArg<String>? ipv6IpamPoolId,
+    RefTo<AwsVpcIpamPool>? ipv6IpamPoolId,
     TfArg<bool>? ipv6Native,
     TfArg<bool>? mapCustomerOwnedIpOnLaunch,
     TfArg<bool>? mapPublicIpOnLaunch,
@@ -222,10 +223,10 @@ final class AwsSubnet extends Resource {
                ?enableResourceNameDnsARecordOnLaunch,
            'enable_resource_name_dns_aaaa_record_on_launch':
                ?enableResourceNameDnsAaaaRecordOnLaunch,
-           'ipv4_ipam_pool_id': ?ipv4IpamPoolId,
+           'ipv4_ipam_pool_id': ?ipv4IpamPoolId?.encodeAs('id'),
            'ipv4_netmask_length': ?ipv4NetmaskLength,
            ...?ipv6?.argMap,
-           'ipv6_ipam_pool_id': ?ipv6IpamPoolId,
+           'ipv6_ipam_pool_id': ?ipv6IpamPoolId?.encodeAs('id'),
            'ipv6_native': ?ipv6Native,
            'map_customer_owned_ip_on_launch': ?mapCustomerOwnedIpOnLaunch,
            'map_public_ip_on_launch': ?mapPublicIpOnLaunch,

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chime/aws_chime_voice_connector.dart' show AwsChimeVoiceConnector;
+import '../chimesdkmediapipelines/aws_chimesdkmediapipelines_media_insights_pipeline_configuration.dart'
+    show AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration;
+
 /// Sensitive field paths for `aws_chime_voice_connector_streaming`.
 const Set<String> _awsChimeVoiceConnectorStreamingSensitive = <String>{};
 
@@ -44,13 +48,14 @@ final class ChimeVoiceConnectorStreamingMediaInsightsConfiguration {
     this.disabled,
   });
 
-  final TfArg<String>? configurationArn;
+  final RefTo<AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration>?
+  configurationArn;
 
   final TfArg<bool>? disabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'configuration_arn': ?configurationArn?.toTfJson(),
+    'configuration_arn': ?configurationArn?.encodeAs('arn').toTfJson(),
     'disabled': ?disabled?.toTfJson(),
   };
 }
@@ -64,7 +69,7 @@ final class AwsChimeVoiceConnectorStreaming extends Resource {
     TfArg<String>? region,
     EnumList<ChimeVoiceConnectorStreamingNotificationTargets>?
     streamingNotificationTargets,
-    required TfArg<String> voiceConnectorId,
+    required RefTo<AwsChimeVoiceConnector> voiceConnectorId,
     ChimeVoiceConnectorStreamingMediaInsightsConfiguration?
     mediaInsightsConfiguration,
     super.lifecycle,
@@ -78,7 +83,7 @@ final class AwsChimeVoiceConnectorStreaming extends Resource {
            'disabled': ?disabled,
            'region': ?region,
            'streaming_notification_targets': ?streamingNotificationTargets,
-           'voice_connector_id': voiceConnectorId,
+           'voice_connector_id': voiceConnectorId.encodeAs('id'),
            if (mediaInsightsConfiguration != null)
              'media_insights_configuration': TfArg.literal(
                mediaInsightsConfiguration.encode(),

@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
+import '../ec2/aws_key_pair.dart' show AwsKeyPair;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_spot_instance_request`.
@@ -851,13 +855,13 @@ final class SpotInstanceRequestNetworkInterface {
 
   final TfArg<num> deviceIndex;
 
-  final TfArg<String> networkInterfaceId;
+  final RefTo<AwsNetworkInterface> networkInterfaceId;
 
   @internal
   Map<String, Object?> encode() => {
     'delete_on_termination': ?deleteOnTermination?.toTfJson(),
     'device_index': deviceIndex.toTfJson(),
-    'network_interface_id': networkInterfaceId.toTfJson(),
+    'network_interface_id': networkInterfaceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1013,7 +1017,7 @@ extension type const SpotInstanceRequestInterfaceType._(TfArg<String> _)
 final class AwsSpotInstanceRequest extends Resource {
   AwsSpotInstanceRequest(
     super.localName, {
-    TfArg<String>? ami,
+    RefTo<AwsAmi>? ami,
     TfArg<bool>? associatePublicIpAddress,
     TfArg<String>? availabilityZone,
     TfArg<bool>? disableApiStop,
@@ -1025,13 +1029,13 @@ final class AwsSpotInstanceRequest extends Resource {
     TfArg<bool>? hibernation,
     TfArg<String>? hostId,
     SpotInstanceRequestPlacement? placement,
-    TfArg<String>? iamInstanceProfile,
+    RefTo<AwsIamInstanceProfile>? iamInstanceProfile,
     TfArg<String>? instanceInitiatedShutdownBehavior,
     TfArg<String>? instanceInterruptionBehavior,
     TfArg<String>? instanceType,
     TfArg<num>? ipv6AddressCount,
     TfArg<List<String>>? ipv6Addresses,
-    TfArg<String>? keyName,
+    RefTo<AwsKeyPair>? keyName,
     TfArg<String>? launchGroup,
     TfArg<bool>? monitoring,
     TfArg<num>? placementPartitionNumber,
@@ -1074,7 +1078,7 @@ final class AwsSpotInstanceRequest extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ami': ?ami,
+           'ami': ?ami?.encodeAs('id'),
            'associate_public_ip_address': ?associatePublicIpAddress,
            'availability_zone': ?availabilityZone,
            'disable_api_stop': ?disableApiStop,
@@ -1086,14 +1090,14 @@ final class AwsSpotInstanceRequest extends Resource {
            'hibernation': ?hibernation,
            'host_id': ?hostId,
            ...?placement?.argMap,
-           'iam_instance_profile': ?iamInstanceProfile,
+           'iam_instance_profile': ?iamInstanceProfile?.encodeAs('name'),
            'instance_initiated_shutdown_behavior':
                ?instanceInitiatedShutdownBehavior,
            'instance_interruption_behavior': ?instanceInterruptionBehavior,
            'instance_type': ?instanceType,
            'ipv6_address_count': ?ipv6AddressCount,
            'ipv6_addresses': ?ipv6Addresses,
-           'key_name': ?keyName,
+           'key_name': ?keyName?.encodeAs('key_name'),
            'launch_group': ?launchGroup,
            'monitoring': ?monitoring,
            'placement_partition_number': ?placementPartitionNumber,

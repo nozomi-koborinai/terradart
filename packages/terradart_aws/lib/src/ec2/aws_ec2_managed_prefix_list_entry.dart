@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_managed_prefix_list.dart' show AwsEc2ManagedPrefixList;
+
 /// Sensitive field paths for `aws_ec2_managed_prefix_list_entry`.
 const Set<String> _awsEc2ManagedPrefixListEntrySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsEc2ManagedPrefixListEntry extends Resource {
     super.localName, {
     required TfArg<String> cidr,
     TfArg<String>? description,
-    required TfArg<String> prefixListId,
+    required RefTo<AwsEc2ManagedPrefixList> prefixListId,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +24,7 @@ final class AwsEc2ManagedPrefixListEntry extends Resource {
          argMap: {
            'cidr': cidr,
            'description': ?description,
-           'prefix_list_id': prefixListId,
+           'prefix_list_id': prefixListId.encodeAs('id'),
            'region': ?region,
          },
        );

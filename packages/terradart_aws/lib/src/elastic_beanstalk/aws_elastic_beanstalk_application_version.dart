@@ -2,7 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elastic_beanstalk/aws_elastic_beanstalk_application.dart'
+    show AwsElasticBeanstalkApplication;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_elastic_beanstalk_application_version`.
 const Set<String> _awsElasticBeanstalkApplicationVersionSensitive = <String>{};
@@ -11,11 +14,11 @@ const Set<String> _awsElasticBeanstalkApplicationVersionSensitive = <String>{};
 final class AwsElasticBeanstalkApplicationVersion extends Resource {
   AwsElasticBeanstalkApplicationVersion(
     super.localName, {
-    required TfArg<String> application,
+    required RefTo<AwsElasticBeanstalkApplication> application,
     required RefTo<AwsS3Bucket> bucket,
     TfArg<String>? description,
     TfArg<bool>? forceDelete,
-    required TfArg<String> key,
+    required RefTo<AwsS3Object> key,
     required TfArg<String> name,
     TfArg<bool>? process,
     TfArg<String>? region,
@@ -27,11 +30,11 @@ final class AwsElasticBeanstalkApplicationVersion extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application': application,
+           'application': application.encodeAs('name'),
            'bucket': bucket.encodeAs('id'),
            'description': ?description,
            'force_delete': ?forceDelete,
-           'key': key,
+           'key': key.encodeAs('key'),
            'name': name,
            'process': ?process,
            'region': ?region,

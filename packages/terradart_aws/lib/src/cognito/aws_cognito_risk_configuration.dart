@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../cognito/aws_cognito_user_pool_client.dart'
+    show AwsCognitoUserPoolClient;
+
 /// Sensitive field paths for `aws_cognito_risk_configuration`.
 const Set<String> _awsCognitoRiskConfigurationSensitive = <String>{};
 
@@ -361,9 +365,9 @@ final class CognitoRiskConfigurationRiskExceptionConfiguration {
 final class AwsCognitoRiskConfiguration extends Resource {
   AwsCognitoRiskConfiguration(
     super.localName, {
-    TfArg<String>? clientId,
+    RefTo<AwsCognitoUserPoolClient>? clientId,
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     CognitoRiskConfigurationAccountTakeoverRiskConfiguration?
     accountTakeoverRiskConfiguration,
     CognitoRiskConfigurationCompromisedCredentialsRiskConfiguration?
@@ -377,9 +381,9 @@ final class AwsCognitoRiskConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'client_id': ?clientId,
+           'client_id': ?clientId?.encodeAs('id'),
            'region': ?region,
-           'user_pool_id': userPoolId,
+           'user_pool_id': userPoolId.encodeAs('id'),
            if (accountTakeoverRiskConfiguration != null)
              'account_takeover_risk_configuration': TfArg.literal(
                accountTakeoverRiskConfiguration.encode(),

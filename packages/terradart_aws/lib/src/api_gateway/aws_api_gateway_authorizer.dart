@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_api_gateway_authorizer`.
 const Set<String> _awsApiGatewayAuthorizerSensitive = <String>{};
 
@@ -30,15 +35,15 @@ extension type const ApiGatewayAuthorizerType._(TfArg<String> _)
 final class AwsApiGatewayAuthorizer extends Resource {
   AwsApiGatewayAuthorizer(
     super.localName, {
-    TfArg<String>? authorizerCredentials,
+    RefTo<AwsIamRole>? authorizerCredentials,
     TfArg<num>? authorizerResultTtlInSeconds,
-    TfArg<String>? authorizerUri,
+    RefTo<AwsLambdaFunction>? authorizerUri,
     TfArg<String>? identitySource,
     TfArg<String>? identityValidationExpression,
     required TfArg<String> name,
-    TfArg<List<String>>? providerArns,
+    TfArg<List<RefTo<AwsCognitoUserPool>>>? providerArns,
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     ApiGatewayAuthorizerType? type,
     super.lifecycle,
     super.dependsOn,
@@ -47,15 +52,15 @@ final class AwsApiGatewayAuthorizer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'authorizer_credentials': ?authorizerCredentials,
+           'authorizer_credentials': ?authorizerCredentials?.encodeAs('arn'),
            'authorizer_result_ttl_in_seconds': ?authorizerResultTtlInSeconds,
-           'authorizer_uri': ?authorizerUri,
+           'authorizer_uri': ?authorizerUri?.encodeAs('invoke_arn'),
            'identity_source': ?identitySource,
            'identity_validation_expression': ?identityValidationExpression,
            'name': name,
-           'provider_arns': ?providerArns,
+           'provider_arns': ?providerArns?.encodeAs('arn'),
            'region': ?region,
-           'rest_api_id': restApiId,
+           'rest_api_id': restApiId.encodeAs('id'),
            'type': ?type,
          },
        );

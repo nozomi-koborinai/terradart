@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_route_table.dart' show AwsRouteTable;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
@@ -207,9 +208,9 @@ final class AwsFsxOntapFileSystem extends Resource {
     TfArg<num>? haPairs,
     RefTo<AwsKmsKey>? kmsKeyId,
     FsxOntapFileSystemNetworkType? networkType,
-    required TfArg<String> preferredSubnetId,
+    required RefTo<AwsSubnet> preferredSubnetId,
     TfArg<String>? region,
-    TfArg<List<String>>? routeTableIds,
+    TfArg<List<RefTo<AwsRouteTable>>>? routeTableIds,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     required TfArg<num> storageCapacity,
     FsxOntapFileSystemStorageType? storageType,
@@ -233,9 +234,9 @@ final class AwsFsxOntapFileSystem extends Resource {
            'ha_pairs': ?haPairs,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'network_type': ?networkType,
-           'preferred_subnet_id': preferredSubnetId,
+           'preferred_subnet_id': preferredSubnetId.encodeAs('id'),
            'region': ?region,
-           'route_table_ids': ?routeTableIds,
+           'route_table_ids': ?routeTableIds?.encodeAs('id'),
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'storage_capacity': storageCapacity,
            'storage_type': ?storageType,

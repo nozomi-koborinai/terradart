@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
 import '../kinesis/aws_kinesis_stream_consumer.dart';
 
 /// Sensitive field paths for `aws_kinesis_stream_consumer`.
@@ -14,7 +15,7 @@ final class DataAwsKinesisStreamConsumer extends Data {
     TfArg<String>? arn,
     TfArg<String>? name,
     TfArg<String>? region,
-    required TfArg<String> streamArn,
+    required RefTo<AwsKinesisStream> streamArn,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
     super.provider,
@@ -25,7 +26,7 @@ final class DataAwsKinesisStreamConsumer extends Data {
            'arn': ?arn,
            'name': ?name,
            'region': ?region,
-           'stream_arn': streamArn,
+           'stream_arn': streamArn.encodeAs('arn'),
            'tags': ?tags,
          },
        );

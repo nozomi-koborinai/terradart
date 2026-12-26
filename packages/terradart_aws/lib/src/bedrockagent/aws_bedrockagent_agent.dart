@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_bedrockagent_agent`.
 const Set<String> _awsBedrockagentAgentSensitive = <String>{};
 
@@ -37,8 +40,8 @@ final class AwsBedrockagentAgent extends Resource {
     super.localName, {
     BedrockagentAgentCollaboration? agentCollaboration,
     required TfArg<String> agentName,
-    required TfArg<String> agentResourceRoleArn,
-    TfArg<String>? customerEncryptionKeyArn,
+    required RefTo<AwsIamRole> agentResourceRoleArn,
+    RefTo<AwsKmsKey>? customerEncryptionKeyArn,
     TfArg<String>? description,
     required TfArg<String> foundationModel,
     TfArg<List<Map<String, Object?>>>? guardrailConfiguration,
@@ -59,8 +62,10 @@ final class AwsBedrockagentAgent extends Resource {
          argMap: {
            'agent_collaboration': ?agentCollaboration,
            'agent_name': agentName,
-           'agent_resource_role_arn': agentResourceRoleArn,
-           'customer_encryption_key_arn': ?customerEncryptionKeyArn,
+           'agent_resource_role_arn': agentResourceRoleArn.encodeAs('arn'),
+           'customer_encryption_key_arn': ?customerEncryptionKeyArn?.encodeAs(
+             'arn',
+           ),
            'description': ?description,
            'foundation_model': foundationModel,
            'guardrail_configuration': ?guardrailConfiguration,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_route_table.dart'
+    show AwsEc2TransitGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_route_table_propagations`.
 const Set<String> _awsEc2TransitGatewayRouteTablePropagationsSensitive =
     <String>{};
@@ -32,7 +35,7 @@ final class DataAwsEc2TransitGatewayRouteTablePropagations extends Data {
   DataAwsEc2TransitGatewayRouteTablePropagations(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> transitGatewayRouteTableId,
+    required RefTo<AwsEc2TransitGatewayRouteTable> transitGatewayRouteTableId,
     List<DataEc2TransitGatewayRouteTablePropagationsFilter>? filter,
     super.dependsOn,
     super.provider,
@@ -41,7 +44,8 @@ final class DataAwsEc2TransitGatewayRouteTablePropagations extends Data {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'transit_gateway_route_table_id': transitGatewayRouteTableId,
+           'transit_gateway_route_table_id': transitGatewayRouteTableId
+               .encodeAs('id'),
            if (filter != null)
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },

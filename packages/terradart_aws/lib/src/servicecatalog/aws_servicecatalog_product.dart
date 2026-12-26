@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudformation/aws_cloudformation_stack.dart'
+    show AwsCloudformationStack;
+
 /// Sensitive field paths for `aws_servicecatalog_product`.
 const Set<String> _awsServicecatalogProductSensitive = <String>{};
 
@@ -96,7 +99,7 @@ sealed class ServicecatalogProductTemplate {
 
   /// Sets `template_physical_id`.
   const factory ServicecatalogProductTemplate.templatePhysicalId(
-    TfArg<String> templatePhysicalId,
+    RefTo<AwsCloudformationStack> templatePhysicalId,
   ) = ServicecatalogProductTemplatePhysicalId;
 
   /// Sets `template_url`.
@@ -117,7 +120,7 @@ final class ServicecatalogProductTemplatePhysicalId
     extends ServicecatalogProductTemplate {
   const ServicecatalogProductTemplatePhysicalId(this.templatePhysicalId);
 
-  final TfArg<String> templatePhysicalId;
+  final RefTo<AwsCloudformationStack> templatePhysicalId;
 
   @internal
   @override
@@ -126,7 +129,7 @@ final class ServicecatalogProductTemplatePhysicalId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'template_physical_id': templatePhysicalId.toTfJson(),
+    'template_physical_id': templatePhysicalId.encodeAs('id').toTfJson(),
   };
 }
 

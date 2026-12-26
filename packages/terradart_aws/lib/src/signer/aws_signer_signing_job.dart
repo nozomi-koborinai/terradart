@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
+import '../signer/aws_signer_signing_profile.dart' show AwsSignerSigningProfile;
 
 /// Sensitive field paths for `aws_signer_signing_job`.
 const Set<String> _awsSignerSigningJobSensitive = <String>{};
@@ -61,15 +63,15 @@ final class SignerSigningJobSourceS3 {
 
   final RefTo<AwsS3Bucket> bucket;
 
-  final TfArg<String> key;
+  final RefTo<AwsS3Object> key;
 
-  final TfArg<String> version;
+  final RefTo<AwsS3Object> version;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket': bucket.encodeAs('id').toTfJson(),
-    'key': key.toTfJson(),
-    'version': version.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
+    'version': version.encodeAs('version_id').toTfJson(),
   };
 }
 
@@ -78,7 +80,7 @@ final class AwsSignerSigningJob extends Resource {
   AwsSignerSigningJob(
     super.localName, {
     TfArg<bool>? ignoreSigningJobFailure,
-    required TfArg<String> profileName,
+    required RefTo<AwsSignerSigningProfile> profileName,
     TfArg<String>? region,
     required SignerSigningJobDestination destination,
     required SignerSigningJobSource source,
@@ -90,7 +92,7 @@ final class AwsSignerSigningJob extends Resource {
          terraformType: tfType,
          argMap: {
            'ignore_signing_job_failure': ?ignoreSigningJobFailure,
-           'profile_name': profileName,
+           'profile_name': profileName.encodeAs('name'),
            'region': ?region,
            'destination': TfArg.literal(destination.encode()),
            'source': TfArg.literal(source.encode()),

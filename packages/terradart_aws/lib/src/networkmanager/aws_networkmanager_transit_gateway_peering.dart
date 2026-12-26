@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
+
 /// Sensitive field paths for `aws_networkmanager_transit_gateway_peering`.
 const Set<String> _awsNetworkmanagerTransitGatewayPeeringSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsNetworkmanagerTransitGatewayPeering extends Resource {
     super.localName, {
     required TfArg<String> coreNetworkId,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> transitGatewayArn,
+    required RefTo<AwsEc2TransitGateway> transitGatewayArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsNetworkmanagerTransitGatewayPeering extends Resource {
          argMap: {
            'core_network_id': coreNetworkId,
            'tags': ?tags,
-           'transit_gateway_arn': transitGatewayArn,
+           'transit_gateway_arn': transitGatewayArn.encodeAs('arn'),
          },
        );
 

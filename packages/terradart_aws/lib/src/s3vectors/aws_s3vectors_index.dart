@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../s3vectors/aws_s3vectors_vector_bucket.dart'
+    show AwsS3vectorsVectorBucket;
+
 /// Sensitive field paths for `aws_s3vectors_index`.
 const Set<String> _awsS3vectorsIndexSensitive = <String>{};
 
@@ -63,7 +66,7 @@ final class AwsS3vectorsIndex extends Resource {
     required TfArg<String> indexName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> vectorBucketName,
+    required RefTo<AwsS3vectorsVectorBucket> vectorBucketName,
     List<S3vectorsIndexMetadataConfiguration>? metadataConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -79,7 +82,9 @@ final class AwsS3vectorsIndex extends Resource {
            'index_name': indexName,
            'region': ?region,
            'tags': ?tags,
-           'vector_bucket_name': vectorBucketName,
+           'vector_bucket_name': vectorBucketName.encodeAs(
+             'vector_bucket_name',
+           ),
            if (metadataConfiguration != null)
              'metadata_configuration': TfArg.literal([
                for (final e in metadataConfiguration) e.encode(),

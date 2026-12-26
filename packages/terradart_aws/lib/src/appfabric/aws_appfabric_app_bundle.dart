@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
+
 /// Sensitive field paths for `aws_appfabric_app_bundle`.
 const Set<String> _awsAppfabricAppBundleSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsAppfabricAppBundleSensitive = <String>{};
 final class AwsAppfabricAppBundle extends Resource {
   AwsAppfabricAppBundle(
     super.localName, {
-    TfArg<String>? customerManagedKeyArn,
+    RefTo<AwsKmsKey>? customerManagedKeyArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsAppfabricAppBundle extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer_managed_key_arn': ?customerManagedKeyArn,
+           'customer_managed_key_arn': ?customerManagedKeyArn?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
          },

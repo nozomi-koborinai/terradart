@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 import '../kendra/aws_kendra_query_suggestions_block_list.dart';
 
 /// Sensitive field paths for `aws_kendra_query_suggestions_block_list`.
@@ -11,7 +12,7 @@ const Set<String> _awsKendraQuerySuggestionsBlockListSensitive = <String>{};
 final class DataAwsKendraQuerySuggestionsBlockList extends Data {
   DataAwsKendraQuerySuggestionsBlockList(
     super.localName, {
-    required TfArg<String> indexId,
+    required RefTo<AwsKendraIndex> indexId,
     required TfArg<String> querySuggestionsBlockListId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -21,7 +22,7 @@ final class DataAwsKendraQuerySuggestionsBlockList extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'index_id': indexId,
+           'index_id': indexId.encodeAs('id'),
            'query_suggestions_block_list_id': querySuggestionsBlockListId,
            'region': ?region,
            'tags': ?tags,

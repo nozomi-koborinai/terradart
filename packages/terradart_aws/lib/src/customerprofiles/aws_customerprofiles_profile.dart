@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../customerprofiles/aws_customerprofiles_domain.dart'
+    show AwsCustomerprofilesDomain;
+
 /// Sensitive field paths for `aws_customerprofiles_profile`.
 const Set<String> _awsCustomerprofilesProfileSensitive = <String>{};
 
@@ -225,7 +228,7 @@ final class AwsCustomerprofilesProfile extends Resource {
     TfArg<String>? businessEmailAddress,
     TfArg<String>? businessName,
     TfArg<String>? businessPhoneNumber,
-    required TfArg<String> domainName,
+    required RefTo<AwsCustomerprofilesDomain> domainName,
     TfArg<String>? emailAddress,
     TfArg<String>? firstName,
     TfArg<String>? genderString,
@@ -255,7 +258,7 @@ final class AwsCustomerprofilesProfile extends Resource {
            'business_email_address': ?businessEmailAddress,
            'business_name': ?businessName,
            'business_phone_number': ?businessPhoneNumber,
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'email_address': ?emailAddress,
            'first_name': ?firstName,
            'gender_string': ?genderString,

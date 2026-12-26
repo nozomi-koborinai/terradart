@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../glue/aws_glue_security_configuration.dart'
+    show AwsGlueSecurityConfiguration;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_glue_dev_endpoint`.
@@ -133,7 +135,7 @@ final class AwsGlueDevEndpoint extends Resource {
     GlueDevEndpointPublicKey? publicKey,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
-    TfArg<String>? securityConfiguration,
+    RefTo<AwsGlueSecurityConfiguration>? securityConfiguration,
     TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
@@ -155,7 +157,7 @@ final class AwsGlueDevEndpoint extends Resource {
            ...?publicKey?.argMap,
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
-           'security_configuration': ?securityConfiguration,
+           'security_configuration': ?securityConfiguration?.encodeAs('name'),
            'security_group_ids': ?securityGroupIds?.encodeAs('id'),
            'subnet_id': ?subnetId?.encodeAs('id'),
            'tags': ?tags,

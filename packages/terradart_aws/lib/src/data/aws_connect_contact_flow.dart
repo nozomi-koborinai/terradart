@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_contact_flow.dart';
+import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
 
 /// Sensitive field paths for `aws_connect_contact_flow`.
 const Set<String> _awsConnectContactFlowSensitive = <String>{};
@@ -12,7 +13,7 @@ final class DataAwsConnectContactFlow extends Data {
   DataAwsConnectContactFlow(
     super.localName, {
     TfArg<String>? contactFlowId,
-    required TfArg<String> instanceId,
+    required RefTo<AwsConnectInstance> instanceId,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -24,7 +25,7 @@ final class DataAwsConnectContactFlow extends Data {
          terraformType: tfType,
          argMap: {
            'contact_flow_id': ?contactFlowId,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'name': ?name,
            'region': ?region,
            'tags': ?tags,

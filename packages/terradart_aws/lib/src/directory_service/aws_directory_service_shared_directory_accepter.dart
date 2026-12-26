@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_shared_directory.dart'
+    show AwsDirectoryServiceSharedDirectory;
+
 /// Sensitive field paths for `aws_directory_service_shared_directory_accepter`.
 const Set<String> _awsDirectoryServiceSharedDirectoryAccepterSensitive =
     <String>{};
@@ -11,14 +14,19 @@ final class AwsDirectoryServiceSharedDirectoryAccepter extends Resource {
   AwsDirectoryServiceSharedDirectoryAccepter(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> sharedDirectoryId,
+    required RefTo<AwsDirectoryServiceSharedDirectory> sharedDirectoryId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'shared_directory_id': sharedDirectoryId},
+         argMap: {
+           'region': ?region,
+           'shared_directory_id': sharedDirectoryId.encodeAs(
+             'shared_directory_id',
+           ),
+         },
        );
 
   static const String tfType =

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_route_table.dart' show AwsRouteTable;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
 /// Sensitive field paths for `aws_main_route_table_association`.
@@ -12,7 +13,7 @@ final class AwsMainRouteTableAssociation extends Resource {
   AwsMainRouteTableAssociation(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> routeTableId,
+    required RefTo<AwsRouteTable> routeTableId,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +23,7 @@ final class AwsMainRouteTableAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'route_table_id': routeTableId,
+           'route_table_id': routeTableId.encodeAs('id'),
            'vpc_id': vpcId.encodeAs('id'),
          },
        );

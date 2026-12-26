@@ -6,6 +6,11 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
+import '../vpclattice/aws_vpclattice_resource_configuration.dart'
+    show AwsVpclatticeResourceConfiguration;
+import '../vpclattice/aws_vpclattice_service_network.dart'
+    show AwsVpclatticeServiceNetwork;
 
 /// Sensitive field paths for `aws_vpc_endpoint`.
 const Set<String> _awsVpcEndpointSensitive = <String>{};
@@ -66,16 +71,17 @@ sealed class VpcEndpointService {
 
   /// Sets `resource_configuration_arn`.
   const factory VpcEndpointService.resourceConfigurationArn(
-    TfArg<String> resourceConfigurationArn,
+    RefTo<AwsVpclatticeResourceConfiguration> resourceConfigurationArn,
   ) = VpcEndpointServiceResourceConfigurationArn;
 
   /// Sets `service_name`.
-  const factory VpcEndpointService.serviceName(TfArg<String> serviceName) =
-      VpcEndpointServiceName;
+  const factory VpcEndpointService.serviceName(
+    RefTo<AwsVpcEndpointService> serviceName,
+  ) = VpcEndpointServiceName;
 
   /// Sets `service_network_arn`.
   const factory VpcEndpointService.serviceNetworkArn(
-    TfArg<String> serviceNetworkArn,
+    RefTo<AwsVpclatticeServiceNetwork> serviceNetworkArn,
   ) = VpcEndpointServiceNetworkArn;
 
   /// The Terraform argument this choice sets.
@@ -98,7 +104,7 @@ final class VpcEndpointServiceResourceConfigurationArn
     this.resourceConfigurationArn,
   );
 
-  final TfArg<String> resourceConfigurationArn;
+  final RefTo<AwsVpclatticeResourceConfiguration> resourceConfigurationArn;
 
   @internal
   @override
@@ -107,13 +113,15 @@ final class VpcEndpointServiceResourceConfigurationArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource_configuration_arn': resourceConfigurationArn.toTfJson(),
+    'resource_configuration_arn': resourceConfigurationArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'resource_configuration_arn': resourceConfigurationArn,
+    'resource_configuration_arn': resourceConfigurationArn.encodeAs('arn'),
   };
 }
 
@@ -121,7 +129,7 @@ final class VpcEndpointServiceResourceConfigurationArn
 final class VpcEndpointServiceName extends VpcEndpointService {
   const VpcEndpointServiceName(this.serviceName);
 
-  final TfArg<String> serviceName;
+  final RefTo<AwsVpcEndpointService> serviceName;
 
   @internal
   @override
@@ -129,18 +137,22 @@ final class VpcEndpointServiceName extends VpcEndpointService {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'service_name': serviceName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'service_name': serviceName.encodeAs('service_name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'service_name': serviceName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'service_name': serviceName.encodeAs('service_name'),
+  };
 }
 
 /// The [VpcEndpointService.serviceNetworkArn] choice: sets `service_network_arn`.
 final class VpcEndpointServiceNetworkArn extends VpcEndpointService {
   const VpcEndpointServiceNetworkArn(this.serviceNetworkArn);
 
-  final TfArg<String> serviceNetworkArn;
+  final RefTo<AwsVpclatticeServiceNetwork> serviceNetworkArn;
 
   @internal
   @override
@@ -149,13 +161,13 @@ final class VpcEndpointServiceNetworkArn extends VpcEndpointService {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'service_network_arn': serviceNetworkArn.toTfJson(),
+    'service_network_arn': serviceNetworkArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'service_network_arn': serviceNetworkArn,
+    'service_network_arn': serviceNetworkArn.encodeAs('arn'),
   };
 }
 

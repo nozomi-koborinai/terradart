@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
+
 /// Sensitive field paths for `aws_vpc_endpoint_connection_accepter`.
 const Set<String> _awsVpcEndpointConnectionAccepterSensitive = <String>{};
 
@@ -10,8 +13,8 @@ final class AwsVpcEndpointConnectionAccepter extends Resource {
   AwsVpcEndpointConnectionAccepter(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> vpcEndpointId,
-    required TfArg<String> vpcEndpointServiceId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
+    required RefTo<AwsVpcEndpointService> vpcEndpointServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,8 +23,8 @@ final class AwsVpcEndpointConnectionAccepter extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'vpc_endpoint_id': vpcEndpointId,
-           'vpc_endpoint_service_id': vpcEndpointServiceId,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
+           'vpc_endpoint_service_id': vpcEndpointServiceId.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_observabilityadmin_centralization_rule_for_organization`.
@@ -290,14 +291,14 @@ final class ObservabilityadminCentralizationRuleForOrganizationTagPropagationCon
     this.tagConflictResolutionStrategy,
   });
 
-  final TfArg<String> destinationRoleArn;
+  final RefTo<AwsIamRole> destinationRoleArn;
 
   final ObservabilityadminCentralizationRuleForOrganizationTagConflictResolutionStrategy?
   tagConflictResolutionStrategy;
 
   @internal
   Map<String, Object?> encode() => {
-    'destination_role_arn': destinationRoleArn.toTfJson(),
+    'destination_role_arn': destinationRoleArn.encodeAs('arn').toTfJson(),
     'tag_conflict_resolution_strategy': ?tagConflictResolutionStrategy
         ?.toTfJson(),
   };

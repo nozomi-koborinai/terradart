@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codeartifact/aws_codeartifact_domain.dart'
+    show AwsCodeartifactDomain;
+import '../codeartifact/aws_codeartifact_repository.dart'
+    show AwsCodeartifactRepository;
+
 /// Sensitive field paths for `aws_codeartifact_repository_permissions_policy`.
 const Set<String> _awsCodeartifactRepositoryPermissionsPolicySensitive =
     <String>{};
@@ -10,12 +15,12 @@ const Set<String> _awsCodeartifactRepositoryPermissionsPolicySensitive =
 final class AwsCodeartifactRepositoryPermissionsPolicy extends Resource {
   AwsCodeartifactRepositoryPermissionsPolicy(
     super.localName, {
-    required TfArg<String> domain,
+    required RefTo<AwsCodeartifactDomain> domain,
     TfArg<String>? domainOwner,
     required TfArg<String> policyDocument,
     TfArg<String>? policyRevision,
     TfArg<String>? region,
-    required TfArg<String> repository,
+    required RefTo<AwsCodeartifactRepository> repository,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,12 +28,12 @@ final class AwsCodeartifactRepositoryPermissionsPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain': domain,
+           'domain': domain.encodeAs('domain'),
            'domain_owner': ?domainOwner,
            'policy_document': policyDocument,
            'policy_revision': ?policyRevision,
            'region': ?region,
-           'repository': repository,
+           'repository': repository.encodeAs('repository'),
          },
        );
 

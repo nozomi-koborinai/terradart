@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../redshiftserverless/aws_redshiftserverless_workgroup.dart'
+    show AwsRedshiftserverlessWorkgroup;
+
 /// Sensitive field paths for `aws_redshiftserverless_custom_domain_association`.
 const Set<String> _awsRedshiftserverlessCustomDomainAssociationSensitive =
     <String>{};
@@ -10,10 +14,10 @@ const Set<String> _awsRedshiftserverlessCustomDomainAssociationSensitive =
 final class AwsRedshiftserverlessCustomDomainAssociation extends Resource {
   AwsRedshiftserverlessCustomDomainAssociation(
     super.localName, {
-    required TfArg<String> customDomainCertificateArn,
+    required RefTo<AwsAcmCertificate> customDomainCertificateArn,
     required TfArg<String> customDomainName,
     TfArg<String>? region,
-    required TfArg<String> workgroupName,
+    required RefTo<AwsRedshiftserverlessWorkgroup> workgroupName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,10 +25,12 @@ final class AwsRedshiftserverlessCustomDomainAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'custom_domain_certificate_arn': customDomainCertificateArn,
+           'custom_domain_certificate_arn': customDomainCertificateArn.encodeAs(
+             'arn',
+           ),
            'custom_domain_name': customDomainName,
            'region': ?region,
-           'workgroup_name': workgroupName,
+           'workgroup_name': workgroupName.encodeAs('workgroup_name'),
          },
        );
 

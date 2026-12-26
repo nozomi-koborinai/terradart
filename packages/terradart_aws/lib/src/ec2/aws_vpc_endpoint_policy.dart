@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_vpc_endpoint_policy`.
 const Set<String> _awsVpcEndpointPolicySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsVpcEndpointPolicy extends Resource {
     super.localName, {
     TfArg<String>? policy,
     TfArg<String>? region,
-    required TfArg<String> vpcEndpointId,
+    required RefTo<AwsVpcEndpoint> vpcEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsVpcEndpointPolicy extends Resource {
          argMap: {
            'policy': ?policy,
            'region': ?region,
-           'vpc_endpoint_id': vpcEndpointId,
+           'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
          },
        );
 

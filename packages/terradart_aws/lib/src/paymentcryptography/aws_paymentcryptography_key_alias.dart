@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../paymentcryptography/aws_paymentcryptography_key.dart'
+    show AwsPaymentcryptographyKey;
+
 /// Sensitive field paths for `aws_paymentcryptography_key_alias`.
 const Set<String> _awsPaymentcryptographyKeyAliasSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsPaymentcryptographyKeyAlias extends Resource {
   AwsPaymentcryptographyKeyAlias(
     super.localName, {
     required TfArg<String> aliasName,
-    TfArg<String>? keyArn,
+    RefTo<AwsPaymentcryptographyKey>? keyArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AwsPaymentcryptographyKeyAlias extends Resource {
          terraformType: tfType,
          argMap: {
            'alias_name': aliasName,
-           'key_arn': ?keyArn,
+           'key_arn': ?keyArn?.encodeAs('arn'),
            'region': ?region,
          },
        );

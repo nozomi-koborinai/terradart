@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resourcegroups/aws_resourcegroups_group.dart'
+    show AwsResourcegroupsGroup;
+
 /// Sensitive field paths for `aws_applicationinsights_application`.
 const Set<String> _awsApplicationinsightsApplicationSensitive = <String>{};
 
@@ -37,7 +40,7 @@ final class AwsApplicationinsightsApplication extends Resource {
     TfArg<bool>? opsCenterEnabled,
     TfArg<String>? opsItemSnsTopicArn,
     TfArg<String>? region,
-    required TfArg<String> resourceGroupName,
+    required RefTo<AwsResourcegroupsGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -53,7 +56,7 @@ final class AwsApplicationinsightsApplication extends Resource {
            'ops_center_enabled': ?opsCenterEnabled,
            'ops_item_sns_topic_arn': ?opsItemSnsTopicArn,
            'region': ?region,
-           'resource_group_name': resourceGroupName,
+           'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
          },
        );

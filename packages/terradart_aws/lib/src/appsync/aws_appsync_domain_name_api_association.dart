@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_domain_name.dart' show AwsAppsyncDomainName;
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_domain_name_api_association`.
 const Set<String> _awsAppsyncDomainNameApiAssociationSensitive = <String>{};
 
@@ -9,8 +12,8 @@ const Set<String> _awsAppsyncDomainNameApiAssociationSensitive = <String>{};
 final class AwsAppsyncDomainNameApiAssociation extends Resource {
   AwsAppsyncDomainNameApiAssociation(
     super.localName, {
-    required TfArg<String> apiId,
-    required TfArg<String> domainName,
+    required RefTo<AwsAppsyncGraphqlApi> apiId,
+    required RefTo<AwsAppsyncDomainName> domainName,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -19,8 +22,8 @@ final class AwsAppsyncDomainNameApiAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
-           'domain_name': domainName,
+           'api_id': apiId.encodeAs('id'),
+           'domain_name': domainName.encodeAs('domain_name'),
            'region': ?region,
          },
        );

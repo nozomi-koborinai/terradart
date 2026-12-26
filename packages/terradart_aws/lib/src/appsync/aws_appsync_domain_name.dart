@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+
 /// Sensitive field paths for `aws_appsync_domain_name`.
 const Set<String> _awsAppsyncDomainNameSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsAppsyncDomainNameSensitive = <String>{};
 final class AwsAppsyncDomainName extends Resource {
   AwsAppsyncDomainName(
     super.localName, {
-    required TfArg<String> certificateArn,
+    required RefTo<AwsAcmCertificate> certificateArn,
     TfArg<String>? description,
     required TfArg<String> domainName,
     TfArg<String>? region,
@@ -20,7 +22,7 @@ final class AwsAppsyncDomainName extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_arn': certificateArn,
+           'certificate_arn': certificateArn.encodeAs('arn'),
            'description': ?description,
            'domain_name': domainName,
            'region': ?region,

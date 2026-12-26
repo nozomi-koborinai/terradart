@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+
 /// Sensitive field paths for `aws_efs_backup_policy`.
 const Set<String> _awsEfsBackupPolicySensitive = <String>{};
 
@@ -36,7 +38,7 @@ extension type const EfsBackupPolicyStatus._(TfArg<String> _)
 final class AwsEfsBackupPolicy extends Resource {
   AwsEfsBackupPolicy(
     super.localName, {
-    required TfArg<String> fileSystemId,
+    required RefTo<AwsEfsFileSystem> fileSystemId,
     TfArg<String>? region,
     required EfsBackupPolicy backupPolicy,
     super.lifecycle,
@@ -46,7 +48,7 @@ final class AwsEfsBackupPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_id': fileSystemId,
+           'file_system_id': fileSystemId.encodeAs('id'),
            'region': ?region,
            'backup_policy': TfArg.literal(backupPolicy.encode()),
          },

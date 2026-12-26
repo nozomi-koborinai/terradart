@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../eks/aws_eks_addon.dart';
+import '../eks/aws_eks_cluster.dart' show AwsEksCluster;
 
 /// Sensitive field paths for `aws_eks_addon`.
 const Set<String> _awsEksAddonSensitive = <String>{};
@@ -12,7 +13,7 @@ final class DataAwsEksAddon extends Data {
   DataAwsEksAddon(
     super.localName, {
     required TfArg<String> addonName,
-    required TfArg<String> clusterName,
+    required RefTo<AwsEksCluster> clusterName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -22,7 +23,7 @@ final class DataAwsEksAddon extends Data {
          terraformType: tfType,
          argMap: {
            'addon_name': addonName,
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'region': ?region,
            'tags': ?tags,
          },

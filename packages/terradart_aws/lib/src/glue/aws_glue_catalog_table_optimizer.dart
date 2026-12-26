@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_glue_catalog_table_optimizer`.
@@ -251,9 +253,9 @@ final class AwsGlueCatalogTableOptimizer extends Resource {
   AwsGlueCatalogTableOptimizer(
     super.localName, {
     required TfArg<String> catalogId,
-    required TfArg<String> databaseName,
+    required RefTo<AwsGlueCatalogDatabase> databaseName,
     TfArg<String>? region,
-    required TfArg<String> tableName,
+    required RefTo<AwsGlueCatalogTable> tableName,
     required GlueCatalogTableOptimizerType type,
     List<GlueCatalogTableOptimizerConfiguration>? configuration,
     super.lifecycle,
@@ -264,9 +266,9 @@ final class AwsGlueCatalogTableOptimizer extends Resource {
          terraformType: tfType,
          argMap: {
            'catalog_id': catalogId,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'region': ?region,
-           'table_name': tableName,
+           'table_name': tableName.encodeAs('name'),
            'type': type,
            if (configuration != null)
              'configuration': TfArg.literal([

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
+import '../lexv2models/aws_lexv2models_bot.dart' show AwsLexv2modelsBot;
+import '../lexv2models/aws_lexv2models_bot_locale.dart'
+    show AwsLexv2modelsBotLocale;
+
 /// Sensitive field paths for `aws_lexv2models_intent`.
 const Set<String> _awsLexv2modelsIntentSensitive = <String>{};
 
@@ -1666,7 +1671,7 @@ final class Lexv2modelsIntentDataSourceConfigurationKendraConfiguration {
 
   final TfArg<bool>? exactResponse;
 
-  final TfArg<String> kendraIndex;
+  final RefTo<AwsKendraIndex> kendraIndex;
 
   final TfArg<String>? queryFilterString;
 
@@ -1675,7 +1680,7 @@ final class Lexv2modelsIntentDataSourceConfigurationKendraConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'exact_response': ?exactResponse?.toTfJson(),
-    'kendra_index': kendraIndex.toTfJson(),
+    'kendra_index': kendraIndex.encodeAs('arn').toTfJson(),
     'query_filter_string': ?queryFilterString?.toTfJson(),
     'query_filter_string_enabled': ?queryFilterStringEnabled?.toTfJson(),
   };
@@ -1773,10 +1778,10 @@ final class Lexv2modelsIntentSlotPriority {
 final class AwsLexv2modelsIntent extends Resource {
   AwsLexv2modelsIntent(
     super.localName, {
-    required TfArg<String> botId,
+    required RefTo<AwsLexv2modelsBot> botId,
     required TfArg<String> botVersion,
     TfArg<String>? description,
-    required TfArg<String> localeId,
+    required RefTo<AwsLexv2modelsBotLocale> localeId,
     required TfArg<String> name,
     TfArg<String>? parentIntentSignature,
     TfArg<String>? region,
@@ -1798,10 +1803,10 @@ final class AwsLexv2modelsIntent extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bot_id': botId,
+           'bot_id': botId.encodeAs('id'),
            'bot_version': botVersion,
            'description': ?description,
-           'locale_id': localeId,
+           'locale_id': localeId.encodeAs('locale_id'),
            'name': name,
            'parent_intent_signature': ?parentIntentSignature,
            'region': ?region,

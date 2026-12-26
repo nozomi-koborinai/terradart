@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../efs/aws_efs_access_point.dart' show AwsEfsAccessPoint;
+import '../efs/aws_efs_mount_target.dart' show AwsEfsMountTarget;
+
 /// Sensitive field paths for `aws_datasync_location_efs`.
 const Set<String> _awsDatasyncLocationEfsSensitive = <String>{};
 
@@ -38,14 +43,14 @@ final class DatasyncLocationEfsEc2Config {
     required this.subnetArn,
   });
 
-  final TfArg<List<String>> securityGroupArns;
+  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns;
 
-  final TfArg<String> subnetArn;
+  final RefTo<AwsSubnet> subnetArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'security_group_arns': securityGroupArns.toTfJson(),
-    'subnet_arn': subnetArn.toTfJson(),
+    'security_group_arns': securityGroupArns.encodeAs('arn').toTfJson(),
+    'subnet_arn': subnetArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -53,8 +58,8 @@ final class DatasyncLocationEfsEc2Config {
 final class AwsDatasyncLocationEfs extends Resource {
   AwsDatasyncLocationEfs(
     super.localName, {
-    TfArg<String>? accessPointArn,
-    required TfArg<String> efsFileSystemArn,
+    RefTo<AwsEfsAccessPoint>? accessPointArn,
+    required RefTo<AwsEfsMountTarget> efsFileSystemArn,
     TfArg<String>? fileSystemAccessRoleArn,
     DatasyncLocationEfsInTransitEncryption? inTransitEncryption,
     TfArg<String>? region,
@@ -68,8 +73,8 @@ final class AwsDatasyncLocationEfs extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_point_arn': ?accessPointArn,
-           'efs_file_system_arn': efsFileSystemArn,
+           'access_point_arn': ?accessPointArn?.encodeAs('arn'),
+           'efs_file_system_arn': efsFileSystemArn.encodeAs('file_system_arn'),
            'file_system_access_role_arn': ?fileSystemAccessRoleArn,
            'in_transit_encryption': ?inTransitEncryption,
            'region': ?region,

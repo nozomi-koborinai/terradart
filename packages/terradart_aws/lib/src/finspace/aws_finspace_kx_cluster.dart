@@ -6,7 +6,16 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../finspace/aws_finspace_kx_database.dart' show AwsFinspaceKxDatabase;
+import '../finspace/aws_finspace_kx_dataview.dart' show AwsFinspaceKxDataview;
+import '../finspace/aws_finspace_kx_environment.dart'
+    show AwsFinspaceKxEnvironment;
+import '../finspace/aws_finspace_kx_scaling_group.dart'
+    show AwsFinspaceKxScalingGroup;
+import '../finspace/aws_finspace_kx_volume.dart' show AwsFinspaceKxVolume;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_finspace_kx_cluster`.
 const Set<String> _awsFinspaceKxClusterSensitive = <String>{};
@@ -156,14 +165,14 @@ final class FinspaceKxClusterCode {
 
   final RefTo<AwsS3Bucket> s3Bucket;
 
-  final TfArg<String> s3Key;
+  final RefTo<AwsS3Object> s3Key;
 
   final TfArg<String>? s3ObjectVersion;
 
   @internal
   Map<String, Object?> encode() => {
     's3_bucket': s3Bucket.encodeAs('id').toTfJson(),
-    's3_key': s3Key.toTfJson(),
+    's3_key': s3Key.encodeAs('key').toTfJson(),
     's3_object_version': ?s3ObjectVersion?.toTfJson(),
   };
 }
@@ -181,17 +190,17 @@ final class FinspaceKxClusterDatabase {
 
   final TfArg<String>? changesetId;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsFinspaceKxDatabase> databaseName;
 
-  final TfArg<String>? dataviewName;
+  final RefTo<AwsFinspaceKxDataview>? dataviewName;
 
   final List<FinspaceKxClusterCacheConfigurations>? cacheConfigurations;
 
   @internal
   Map<String, Object?> encode() => {
     'changeset_id': ?changesetId?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'dataview_name': ?dataviewName?.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'dataview_name': ?dataviewName?.encodeAs('name').toTfJson(),
     if (cacheConfigurations != null)
       'cache_configurations': [
         for (final e in cacheConfigurations!) e.encode(),
@@ -233,13 +242,13 @@ final class FinspaceKxClusterSavedownStorageConfiguration {
 
   final FinspaceKxClusterSavedownStorageConfigurationType? type;
 
-  final TfArg<String>? volumeName;
+  final RefTo<AwsFinspaceKxVolume>? volumeName;
 
   @internal
   Map<String, Object?> encode() => {
     'size': ?size?.toTfJson(),
     'type': ?type?.toTfJson(),
-    'volume_name': ?volumeName?.toTfJson(),
+    'volume_name': ?volumeName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -283,7 +292,7 @@ final class FinspaceKxClusterScalingGroupConfiguration {
 
   final TfArg<num> nodeCount;
 
-  final TfArg<String> scalingGroupName;
+  final RefTo<AwsFinspaceKxScalingGroup> scalingGroupName;
 
   @internal
   Map<String, Object?> encode() => {
@@ -291,7 +300,7 @@ final class FinspaceKxClusterScalingGroupConfiguration {
     'memory_limit': ?memoryLimit?.toTfJson(),
     'memory_reservation': memoryReservation.toTfJson(),
     'node_count': nodeCount.toTfJson(),
-    'scaling_group_name': scalingGroupName.toTfJson(),
+    'scaling_group_name': scalingGroupName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -303,11 +312,13 @@ final class FinspaceKxClusterTickerplantLogConfiguration {
     required this.tickerplantLogVolumes,
   });
 
-  final TfArg<List<String>> tickerplantLogVolumes;
+  final TfArg<List<RefTo<AwsFinspaceKxVolume>>> tickerplantLogVolumes;
 
   @internal
   Map<String, Object?> encode() => {
-    'tickerplant_log_volumes': tickerplantLogVolumes.toTfJson(),
+    'tickerplant_log_volumes': tickerplantLogVolumes
+        .encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -361,8 +372,8 @@ final class AwsFinspaceKxCluster extends Resource {
     required FinspaceKxClusterAzMode azMode,
     TfArg<Map<String, String>>? commandLineArguments,
     TfArg<String>? description,
-    required TfArg<String> environmentId,
-    TfArg<String>? executionRole,
+    required RefTo<AwsFinspaceKxEnvironment> environmentId,
+    RefTo<AwsIamRole>? executionRole,
     TfArg<String>? initializationScript,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -391,8 +402,8 @@ final class AwsFinspaceKxCluster extends Resource {
            'az_mode': azMode,
            'command_line_arguments': ?commandLineArguments,
            'description': ?description,
-           'environment_id': environmentId,
-           'execution_role': ?executionRole,
+           'environment_id': environmentId.encodeAs('id'),
+           'execution_role': ?executionRole?.encodeAs('arn'),
            'initialization_script': ?initializationScript,
            'name': name,
            'region': ?region,

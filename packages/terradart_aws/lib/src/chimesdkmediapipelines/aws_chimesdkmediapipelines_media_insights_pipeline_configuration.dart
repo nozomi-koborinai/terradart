@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
+
 /// Sensitive field paths for `aws_chimesdkmediapipelines_media_insights_pipeline_configuration`.
 const Set<String>
 _awsChimesdkmediapipelinesMediaInsightsPipelineConfigurationSensitive =
@@ -401,7 +404,7 @@ final class ChimesdkmediapipelinesMediaInsightsPipelineConfigurationPostCallAnal
   final ChimesdkmediapipelinesMediaInsightsPipelineConfigurationContentRedactionOutput?
   contentRedactionOutput;
 
-  final TfArg<String> dataAccessRoleArn;
+  final RefTo<AwsIamRole> dataAccessRoleArn;
 
   final TfArg<String>? outputEncryptionKmsKeyId;
 
@@ -410,7 +413,7 @@ final class ChimesdkmediapipelinesMediaInsightsPipelineConfigurationPostCallAnal
   @internal
   Map<String, Object?> encode() => {
     'content_redaction_output': ?contentRedactionOutput?.toTfJson(),
-    'data_access_role_arn': dataAccessRoleArn.toTfJson(),
+    'data_access_role_arn': dataAccessRoleArn.encodeAs('arn').toTfJson(),
     'output_encryption_kms_key_id': ?outputEncryptionKmsKeyId?.toTfJson(),
     'output_location': outputLocation.toTfJson(),
   };
@@ -520,11 +523,11 @@ final class ChimesdkmediapipelinesMediaInsightsPipelineConfigurationKinesisDataS
     required this.insightsTarget,
   });
 
-  final TfArg<String> insightsTarget;
+  final RefTo<AwsKinesisStream> insightsTarget;
 
   @internal
   Map<String, Object?> encode() => {
-    'insights_target': insightsTarget.toTfJson(),
+    'insights_target': insightsTarget.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -854,7 +857,7 @@ final class AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> resourceAccessRoleArn,
+    required RefTo<AwsIamRole> resourceAccessRoleArn,
     TfArg<Map<String, String>>? tags,
     required List<
       ChimesdkmediapipelinesMediaInsightsPipelineConfigurationElements
@@ -871,7 +874,7 @@ final class AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration
          argMap: {
            'name': name,
            'region': ?region,
-           'resource_access_role_arn': resourceAccessRoleArn,
+           'resource_access_role_arn': resourceAccessRoleArn.encodeAs('arn'),
            'tags': ?tags,
            'elements': TfArg.literal([for (final e in elements) e.encode()]),
            if (realTimeAlertConfiguration != null)

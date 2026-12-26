@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../emr/aws_emr_cluster.dart' show AwsEmrCluster;
+
 /// Sensitive field paths for `aws_emr_instance_fleet`.
 const Set<String> _awsEmrInstanceFleetSensitive = <String>{};
 
@@ -257,7 +259,7 @@ extension type const EmrInstanceFleetTimeoutAction._(TfArg<String> _)
 final class AwsEmrInstanceFleet extends Resource {
   AwsEmrInstanceFleet(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<AwsEmrCluster> clusterId,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<num>? targetOnDemandCapacity,
@@ -271,7 +273,7 @@ final class AwsEmrInstanceFleet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('id'),
            'name': ?name,
            'region': ?region,
            'target_on_demand_capacity': ?targetOnDemandCapacity,

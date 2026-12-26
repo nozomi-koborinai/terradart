@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_servicecatalog_service_action`.
 const Set<String> _awsServicecatalogServiceActionSensitive = <String>{};
 
@@ -47,7 +49,7 @@ final class ServicecatalogServiceActionDefinition {
     required this.version,
   });
 
-  final TfArg<String>? assumeRole;
+  final RefTo<AwsIamRole>? assumeRole;
 
   final TfArg<String> name;
 
@@ -59,7 +61,7 @@ final class ServicecatalogServiceActionDefinition {
 
   @internal
   Map<String, Object?> encode() => {
-    'assume_role': ?assumeRole?.toTfJson(),
+    'assume_role': ?assumeRole?.encodeAs('arn').toTfJson(),
     'name': name.toTfJson(),
     'parameters': ?parameters?.toTfJson(),
     'type': ?type?.toTfJson(),

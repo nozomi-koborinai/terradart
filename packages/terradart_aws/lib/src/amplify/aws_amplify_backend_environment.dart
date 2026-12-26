@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../amplify/aws_amplify_app.dart' show AwsAmplifyApp;
+
 /// Sensitive field paths for `aws_amplify_backend_environment`.
 const Set<String> _awsAmplifyBackendEnvironmentSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsAmplifyBackendEnvironmentSensitive = <String>{};
 final class AwsAmplifyBackendEnvironment extends Resource {
   AwsAmplifyBackendEnvironment(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<AwsAmplifyApp> appId,
     TfArg<String>? deploymentArtifacts,
     required TfArg<String> environmentName,
     TfArg<String>? region,
@@ -21,7 +23,7 @@ final class AwsAmplifyBackendEnvironment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
+           'app_id': appId.encodeAs('id'),
            'deployment_artifacts': ?deploymentArtifacts,
            'environment_name': environmentName,
            'region': ?region,

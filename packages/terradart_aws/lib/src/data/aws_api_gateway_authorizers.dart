@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+
 /// Sensitive field paths for `aws_api_gateway_authorizers`.
 const Set<String> _awsApiGatewayAuthorizersSensitive = <String>{};
 
@@ -10,13 +12,13 @@ final class DataAwsApiGatewayAuthorizers extends Data {
   DataAwsApiGatewayAuthorizers(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> restApiId,
+    required RefTo<AwsApiGatewayRestApi> restApiId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'rest_api_id': restApiId},
+         argMap: {'region': ?region, 'rest_api_id': restApiId.encodeAs('id')},
        );
 
   static const String tfType = 'aws_api_gateway_authorizers';

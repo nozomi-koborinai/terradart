@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_route_table.dart'
+    show AwsEc2TransitGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_route_table_propagation`.
 const Set<String> _awsEc2TransitGatewayRouteTablePropagationSensitive =
     <String>{};
@@ -12,7 +15,7 @@ final class AwsEc2TransitGatewayRouteTablePropagation extends Resource {
     super.localName, {
     TfArg<String>? region,
     required TfArg<String> transitGatewayAttachmentId,
-    required TfArg<String> transitGatewayRouteTableId,
+    required RefTo<AwsEc2TransitGatewayRouteTable> transitGatewayRouteTableId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,7 +25,8 @@ final class AwsEc2TransitGatewayRouteTablePropagation extends Resource {
          argMap: {
            'region': ?region,
            'transit_gateway_attachment_id': transitGatewayAttachmentId,
-           'transit_gateway_route_table_id': transitGatewayRouteTableId,
+           'transit_gateway_route_table_id': transitGatewayRouteTableId
+               .encodeAs('id'),
          },
        );
 

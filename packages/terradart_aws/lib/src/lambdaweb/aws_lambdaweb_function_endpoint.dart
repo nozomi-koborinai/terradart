@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function_revision.dart'
+    show AwsLambdawebFunctionRevision;
 
 /// Sensitive field paths for `aws_lambdaweb_function_endpoint`.
 const Set<String> _awsLambdawebFunctionEndpointSensitive = <String>{};
@@ -90,13 +92,13 @@ final class LambdawebFunctionEndpointRevisionWeight {
     required this.weight,
   });
 
-  final TfArg<String> revisionId;
+  final RefTo<AwsLambdawebFunctionRevision> revisionId;
 
   final TfArg<num> weight;
 
   @internal
   Map<String, Object?> encode() => {
-    'revision_id': revisionId.toTfJson(),
+    'revision_id': revisionId.encodeAs('revision_id').toTfJson(),
     'weight': weight.toTfJson(),
   };
 }

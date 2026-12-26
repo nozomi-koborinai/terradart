@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_route_table.dart'
+    show AwsEc2TransitGatewayRouteTable;
+import '../networkmanager/aws_networkmanager_transit_gateway_peering.dart'
+    show AwsNetworkmanagerTransitGatewayPeering;
+
 /// Sensitive field paths for `aws_networkmanager_transit_gateway_route_table_attachment`.
 const Set<String>
 _awsNetworkmanagerTransitGatewayRouteTableAttachmentSensitive = <String>{};
@@ -11,10 +16,10 @@ final class AwsNetworkmanagerTransitGatewayRouteTableAttachment
     extends Resource {
   AwsNetworkmanagerTransitGatewayRouteTableAttachment(
     super.localName, {
-    required TfArg<String> peeringId,
+    required RefTo<AwsNetworkmanagerTransitGatewayPeering> peeringId,
     TfArg<String>? routingPolicyLabel,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> transitGatewayRouteTableArn,
+    required RefTo<AwsEc2TransitGatewayRouteTable> transitGatewayRouteTableArn,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,10 +27,11 @@ final class AwsNetworkmanagerTransitGatewayRouteTableAttachment
   }) : super(
          terraformType: tfType,
          argMap: {
-           'peering_id': peeringId,
+           'peering_id': peeringId.encodeAs('id'),
            'routing_policy_label': ?routingPolicyLabel,
            'tags': ?tags,
-           'transit_gateway_route_table_arn': transitGatewayRouteTableArn,
+           'transit_gateway_route_table_arn': transitGatewayRouteTableArn
+               .encodeAs('arn'),
          },
        );
 

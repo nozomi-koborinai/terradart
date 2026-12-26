@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_dedicated_ip_pool.dart' show AwsSesv2DedicatedIpPool;
+
 /// Sensitive field paths for `aws_sesv2_dedicated_ip_assignment`.
 const Set<String> _awsSesv2DedicatedIpAssignmentSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsSesv2DedicatedIpAssignmentSensitive = <String>{};
 final class AwsSesv2DedicatedIpAssignment extends Resource {
   AwsSesv2DedicatedIpAssignment(
     super.localName, {
-    required TfArg<String> destinationPoolName,
+    required RefTo<AwsSesv2DedicatedIpPool> destinationPoolName,
     required TfArg<String> ip,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsSesv2DedicatedIpAssignment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'destination_pool_name': destinationPoolName,
+           'destination_pool_name': destinationPoolName.encodeAs('pool_name'),
            'ip': ip,
            'region': ?region,
          },

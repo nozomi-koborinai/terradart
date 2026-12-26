@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+import '../apigatewayv2/aws_apigatewayv2_authorizer.dart'
+    show AwsApigatewayv2Authorizer;
+
 /// Sensitive field paths for `aws_apigatewayv2_route`.
 const Set<String> _awsApigatewayv2RouteSensitive = <String>{};
 
@@ -58,11 +62,11 @@ final class Apigatewayv2RouteRequestParameter {
 final class AwsApigatewayv2Route extends Resource {
   AwsApigatewayv2Route(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     TfArg<bool>? apiKeyRequired,
     TfArg<List<String>>? authorizationScopes,
     Apigatewayv2RouteAuthorizationType? authorizationType,
-    TfArg<String>? authorizerId,
+    RefTo<AwsApigatewayv2Authorizer>? authorizerId,
     TfArg<String>? modelSelectionExpression,
     TfArg<String>? operationName,
     TfArg<String>? region,
@@ -78,11 +82,11 @@ final class AwsApigatewayv2Route extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'api_key_required': ?apiKeyRequired,
            'authorization_scopes': ?authorizationScopes,
            'authorization_type': ?authorizationType,
-           'authorizer_id': ?authorizerId,
+           'authorizer_id': ?authorizerId?.encodeAs('id'),
            'model_selection_expression': ?modelSelectionExpression,
            'operation_name': ?operationName,
            'region': ?region,

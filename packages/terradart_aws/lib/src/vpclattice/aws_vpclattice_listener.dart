@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vpclattice/aws_vpclattice_service.dart' show AwsVpclatticeService;
+import '../vpclattice/aws_vpclattice_target_group.dart'
+    show AwsVpclatticeTargetGroup;
+
 /// Sensitive field paths for `aws_vpclattice_listener`.
 const Set<String> _awsVpclatticeListenerSensitive = <String>{};
 
@@ -81,13 +85,15 @@ final class VpclatticeListenerTargetGroups {
     this.weight,
   });
 
-  final TfArg<String>? targetGroupIdentifier;
+  final RefTo<AwsVpclatticeTargetGroup>? targetGroupIdentifier;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
-    'target_group_identifier': ?targetGroupIdentifier?.toTfJson(),
+    'target_group_identifier': ?targetGroupIdentifier
+        ?.encodeAs('id')
+        .toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }
@@ -100,8 +106,8 @@ final class AwsVpclatticeListener extends Resource {
     TfArg<num>? port,
     required VpclatticeListenerProtocol protocol,
     TfArg<String>? region,
-    TfArg<String>? serviceArn,
-    TfArg<String>? serviceIdentifier,
+    RefTo<AwsVpclatticeService>? serviceArn,
+    RefTo<AwsVpclatticeService>? serviceIdentifier,
     TfArg<Map<String, String>>? tags,
     required VpclatticeListenerDefaultAction defaultAction,
     super.lifecycle,
@@ -115,8 +121,8 @@ final class AwsVpclatticeListener extends Resource {
            'port': ?port,
            'protocol': protocol,
            'region': ?region,
-           'service_arn': ?serviceArn,
-           'service_identifier': ?serviceIdentifier,
+           'service_arn': ?serviceArn?.encodeAs('arn'),
+           'service_identifier': ?serviceIdentifier?.encodeAs('id'),
            'tags': ?tags,
            'default_action': TfArg.literal(defaultAction.encode()),
          },

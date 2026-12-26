@@ -3,8 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../ses/aws_ses_configuration_set.dart' show AwsSesConfigurationSet;
 
 /// Sensitive field paths for `aws_cognito_user_pool`.
 const Set<String> _awsCognitoUserPoolSensitive = <String>{};
@@ -358,7 +360,7 @@ final class CognitoUserPoolEmailConfiguration {
     this.sourceArn,
   });
 
-  final TfArg<String>? configurationSet;
+  final RefTo<AwsSesConfigurationSet>? configurationSet;
 
   final CognitoUserPoolEmailSendingAccount? emailSendingAccount;
 
@@ -370,7 +372,7 @@ final class CognitoUserPoolEmailConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'configuration_set': ?configurationSet?.toTfJson(),
+    'configuration_set': ?configurationSet?.encodeAs('name').toTfJson(),
     'email_sending_account': ?emailSendingAccount?.toTfJson(),
     'from_email_address': ?fromEmailAddress?.toTfJson(),
     'reply_to_email_address': ?replyToEmailAddress?.toTfJson(),
@@ -438,27 +440,27 @@ final class CognitoUserPoolLambdaConfig {
     this.preTokenGenerationConfig,
   });
 
-  final TfArg<String>? createAuthChallenge;
+  final RefTo<AwsLambdaFunction>? createAuthChallenge;
 
-  final TfArg<String>? customMessage;
+  final RefTo<AwsLambdaFunction>? customMessage;
 
-  final TfArg<String>? defineAuthChallenge;
+  final RefTo<AwsLambdaFunction>? defineAuthChallenge;
 
   final RefTo<AwsKmsKey>? kmsKeyId;
 
-  final TfArg<String>? postAuthentication;
+  final RefTo<AwsLambdaFunction>? postAuthentication;
 
-  final TfArg<String>? postConfirmation;
+  final RefTo<AwsLambdaFunction>? postConfirmation;
 
-  final TfArg<String>? preAuthentication;
+  final RefTo<AwsLambdaFunction>? preAuthentication;
 
-  final TfArg<String>? preSignUp;
+  final RefTo<AwsLambdaFunction>? preSignUp;
 
-  final TfArg<String>? preTokenGeneration;
+  final RefTo<AwsLambdaFunction>? preTokenGeneration;
 
-  final TfArg<String>? userMigration;
+  final RefTo<AwsLambdaFunction>? userMigration;
 
-  final TfArg<String>? verifyAuthChallengeResponse;
+  final RefTo<AwsLambdaFunction>? verifyAuthChallengeResponse;
 
   final CognitoUserPoolCustomEmailSender? customEmailSender;
 
@@ -468,17 +470,19 @@ final class CognitoUserPoolLambdaConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'create_auth_challenge': ?createAuthChallenge?.toTfJson(),
-    'custom_message': ?customMessage?.toTfJson(),
-    'define_auth_challenge': ?defineAuthChallenge?.toTfJson(),
+    'create_auth_challenge': ?createAuthChallenge?.encodeAs('arn').toTfJson(),
+    'custom_message': ?customMessage?.encodeAs('arn').toTfJson(),
+    'define_auth_challenge': ?defineAuthChallenge?.encodeAs('arn').toTfJson(),
     'kms_key_id': ?kmsKeyId?.encodeAs('arn').toTfJson(),
-    'post_authentication': ?postAuthentication?.toTfJson(),
-    'post_confirmation': ?postConfirmation?.toTfJson(),
-    'pre_authentication': ?preAuthentication?.toTfJson(),
-    'pre_sign_up': ?preSignUp?.toTfJson(),
-    'pre_token_generation': ?preTokenGeneration?.toTfJson(),
-    'user_migration': ?userMigration?.toTfJson(),
-    'verify_auth_challenge_response': ?verifyAuthChallengeResponse?.toTfJson(),
+    'post_authentication': ?postAuthentication?.encodeAs('arn').toTfJson(),
+    'post_confirmation': ?postConfirmation?.encodeAs('arn').toTfJson(),
+    'pre_authentication': ?preAuthentication?.encodeAs('arn').toTfJson(),
+    'pre_sign_up': ?preSignUp?.encodeAs('arn').toTfJson(),
+    'pre_token_generation': ?preTokenGeneration?.encodeAs('arn').toTfJson(),
+    'user_migration': ?userMigration?.encodeAs('arn').toTfJson(),
+    'verify_auth_challenge_response': ?verifyAuthChallengeResponse
+        ?.encodeAs('arn')
+        .toTfJson(),
     'custom_email_sender': ?customEmailSender?.encode(),
     'custom_sms_sender': ?customSmsSender?.encode(),
     'pre_token_generation_config': ?preTokenGenerationConfig?.encode(),
@@ -807,14 +811,14 @@ final class CognitoUserPoolSmsConfiguration {
 
   final TfArg<String> externalId;
 
-  final TfArg<String> snsCallerArn;
+  final RefTo<AwsIamRole> snsCallerArn;
 
   final TfArg<String>? snsRegion;
 
   @internal
   Map<String, Object?> encode() => {
     'external_id': externalId.toTfJson(),
-    'sns_caller_arn': snsCallerArn.toTfJson(),
+    'sns_caller_arn': snsCallerArn.encodeAs('arn').toTfJson(),
     'sns_region': ?snsRegion?.toTfJson(),
   };
 }

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_registry.dart' show AwsGlueRegistry;
+
 /// Sensitive field paths for `aws_glue_schema`.
 const Set<String> _awsGlueSchemaSensitive = <String>{};
 
@@ -61,7 +63,7 @@ final class AwsGlueSchema extends Resource {
     required GlueSchemaDataFormat dataFormat,
     TfArg<String>? description,
     TfArg<String>? region,
-    TfArg<String>? registryArn,
+    RefTo<AwsGlueRegistry>? registryArn,
     required TfArg<String> schemaDefinition,
     required TfArg<String> schemaName,
     TfArg<Map<String, String>>? tags,
@@ -76,7 +78,7 @@ final class AwsGlueSchema extends Resource {
            'data_format': dataFormat,
            'description': ?description,
            'region': ?region,
-           'registry_arn': ?registryArn,
+           'registry_arn': ?registryArn?.encodeAs('arn'),
            'schema_definition': schemaDefinition,
            'schema_name': schemaName,
            'tags': ?tags,

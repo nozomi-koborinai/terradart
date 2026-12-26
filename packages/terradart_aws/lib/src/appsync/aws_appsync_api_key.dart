@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appsync/aws_appsync_graphql_api.dart' show AwsAppsyncGraphqlApi;
+
 /// Sensitive field paths for `aws_appsync_api_key`.
 const Set<String> _awsAppsyncApiKeySensitive = <String>{'key'};
 
@@ -9,7 +11,7 @@ const Set<String> _awsAppsyncApiKeySensitive = <String>{'key'};
 final class AwsAppsyncApiKey extends Resource {
   AwsAppsyncApiKey(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsAppsyncGraphqlApi> apiId,
     TfArg<String>? description,
     TfArg<String>? expires,
     TfArg<String>? region,
@@ -20,7 +22,7 @@ final class AwsAppsyncApiKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'description': ?description,
            'expires': ?expires,
            'region': ?region,

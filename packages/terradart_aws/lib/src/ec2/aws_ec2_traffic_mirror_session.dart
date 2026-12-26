@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_traffic_mirror_filter.dart'
+    show AwsEc2TrafficMirrorFilter;
+import '../ec2/aws_ec2_traffic_mirror_target.dart'
+    show AwsEc2TrafficMirrorTarget;
+
 /// Sensitive field paths for `aws_ec2_traffic_mirror_session`.
 const Set<String> _awsEc2TrafficMirrorSessionSensitive = <String>{};
 
@@ -15,8 +20,8 @@ final class AwsEc2TrafficMirrorSession extends Resource {
     TfArg<String>? region,
     required TfArg<num> sessionNumber,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> trafficMirrorFilterId,
-    required TfArg<String> trafficMirrorTargetId,
+    required RefTo<AwsEc2TrafficMirrorFilter> trafficMirrorFilterId,
+    required RefTo<AwsEc2TrafficMirrorTarget> trafficMirrorTargetId,
     TfArg<num>? virtualNetworkId,
     super.lifecycle,
     super.dependsOn,
@@ -31,8 +36,8 @@ final class AwsEc2TrafficMirrorSession extends Resource {
            'region': ?region,
            'session_number': sessionNumber,
            'tags': ?tags,
-           'traffic_mirror_filter_id': trafficMirrorFilterId,
-           'traffic_mirror_target_id': trafficMirrorTargetId,
+           'traffic_mirror_filter_id': trafficMirrorFilterId.encodeAs('id'),
+           'traffic_mirror_target_id': trafficMirrorTargetId.encodeAs('id'),
            'virtual_network_id': ?virtualNetworkId,
          },
        );

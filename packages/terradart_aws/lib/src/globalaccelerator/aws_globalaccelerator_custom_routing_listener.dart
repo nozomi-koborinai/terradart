@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../globalaccelerator/aws_globalaccelerator_custom_routing_accelerator.dart'
+    show AwsGlobalacceleratorCustomRoutingAccelerator;
+
 /// Sensitive field paths for `aws_globalaccelerator_custom_routing_listener`.
 const Set<String> _awsGlobalacceleratorCustomRoutingListenerSensitive =
     <String>{};
@@ -31,7 +34,7 @@ final class GlobalacceleratorCustomRoutingListenerPortRange {
 final class AwsGlobalacceleratorCustomRoutingListener extends Resource {
   AwsGlobalacceleratorCustomRoutingListener(
     super.localName, {
-    required TfArg<String> acceleratorArn,
+    required RefTo<AwsGlobalacceleratorCustomRoutingAccelerator> acceleratorArn,
     required List<GlobalacceleratorCustomRoutingListenerPortRange> portRange,
     super.lifecycle,
     super.dependsOn,
@@ -40,7 +43,7 @@ final class AwsGlobalacceleratorCustomRoutingListener extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'accelerator_arn': acceleratorArn,
+           'accelerator_arn': acceleratorArn.encodeAs('arn'),
            'port_range': TfArg.literal([for (final e in portRange) e.encode()]),
          },
        );

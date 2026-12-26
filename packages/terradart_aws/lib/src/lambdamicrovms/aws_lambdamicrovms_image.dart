@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_lambdamicrovms_image`.
 const Set<String> _awsLambdamicrovmsImageSensitive = <String>{};
 
@@ -73,7 +75,7 @@ final class AwsLambdamicrovmsImage extends Resource {
     additionalOsCapabilities,
     required TfArg<String> baseImageArn,
     TfArg<String>? baseImageVersion,
-    required TfArg<String> buildRoleArn,
+    required RefTo<AwsIamRole> buildRoleArn,
     TfArg<String>? description,
     TfArg<List<String>>? egressNetworkConnectors,
     TfArg<Map<String, String>>? environmentVariables,
@@ -92,7 +94,7 @@ final class AwsLambdamicrovmsImage extends Resource {
            'additional_os_capabilities': ?additionalOsCapabilities,
            'base_image_arn': baseImageArn,
            'base_image_version': ?baseImageVersion,
-           'build_role_arn': buildRoleArn,
+           'build_role_arn': buildRoleArn.encodeAs('arn'),
            'description': ?description,
            'egress_network_connectors': ?egressNetworkConnectors,
            'environment_variables': ?environmentVariables,

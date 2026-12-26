@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53profiles/aws_route53profiles_profile.dart'
+    show AwsRoute53profilesProfile;
+
 /// Sensitive field paths for `aws_route53profiles_resource_association`.
 const Set<String> _awsRoute53profilesResourceAssociationSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsRoute53profilesResourceAssociation extends Resource {
   AwsRoute53profilesResourceAssociation(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> profileId,
+    required RefTo<AwsRoute53profilesProfile> profileId,
     TfArg<String>? region,
     required TfArg<String> resourceArn,
     TfArg<String>? resourceProperties,
@@ -22,7 +25,7 @@ final class AwsRoute53profilesResourceAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'profile_id': profileId,
+           'profile_id': profileId.encodeAs('id'),
            'region': ?region,
            'resource_arn': resourceArn,
            'resource_properties': ?resourceProperties,

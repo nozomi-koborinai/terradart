@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssmcontacts/aws_ssmcontacts_contact.dart' show AwsSsmcontactsContact;
+import '../ssmcontacts/aws_ssmcontacts_contact_channel.dart'
+    show AwsSsmcontactsContactChannel;
+
 /// Sensitive field paths for `aws_ssmcontacts_plan`.
 const Set<String> _awsSsmcontactsPlanSensitive = <String>{};
 
@@ -49,13 +53,13 @@ final class SsmcontactsPlanChannelTargetInfo {
     this.retryIntervalInMinutes,
   });
 
-  final TfArg<String> contactChannelId;
+  final RefTo<AwsSsmcontactsContactChannel> contactChannelId;
 
   final TfArg<num>? retryIntervalInMinutes;
 
   @internal
   Map<String, Object?> encode() => {
-    'contact_channel_id': contactChannelId.toTfJson(),
+    'contact_channel_id': contactChannelId.encodeAs('arn').toTfJson(),
     'retry_interval_in_minutes': ?retryIntervalInMinutes?.toTfJson(),
   };
 }
@@ -69,13 +73,13 @@ final class SsmcontactsPlanContactTargetInfo {
     required this.isEssential,
   });
 
-  final TfArg<String>? contactId;
+  final RefTo<AwsSsmcontactsContact>? contactId;
 
   final TfArg<bool> isEssential;
 
   @internal
   Map<String, Object?> encode() => {
-    'contact_id': ?contactId?.toTfJson(),
+    'contact_id': ?contactId?.encodeAs('arn').toTfJson(),
     'is_essential': isEssential.toTfJson(),
   };
 }
@@ -84,7 +88,7 @@ final class SsmcontactsPlanContactTargetInfo {
 final class AwsSsmcontactsPlan extends Resource {
   AwsSsmcontactsPlan(
     super.localName, {
-    required TfArg<String> contactId,
+    required RefTo<AwsSsmcontactsContact> contactId,
     TfArg<String>? region,
     required List<SsmcontactsPlanStage> stage,
     super.lifecycle,
@@ -94,7 +98,7 @@ final class AwsSsmcontactsPlan extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'contact_id': contactId,
+           'contact_id': contactId.encodeAs('arn'),
            'region': ?region,
            'stage': TfArg.literal([for (final e in stage) e.encode()]),
          },

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../notifications/aws_notifications_notification_configuration.dart'
+    show AwsNotificationsNotificationConfiguration;
+
 /// Sensitive field paths for `aws_notifications_event_rule`.
 const Set<String> _awsNotificationsEventRuleSensitive = <String>{};
 
@@ -11,7 +14,8 @@ final class AwsNotificationsEventRule extends Resource {
     super.localName, {
     TfArg<String>? eventPattern,
     required TfArg<String> eventType,
-    required TfArg<String> notificationConfigurationArn,
+    required RefTo<AwsNotificationsNotificationConfiguration>
+    notificationConfigurationArn,
     required TfArg<List<String>> regions,
     required TfArg<String> source,
     super.lifecycle,
@@ -23,7 +27,8 @@ final class AwsNotificationsEventRule extends Resource {
          argMap: {
            'event_pattern': ?eventPattern,
            'event_type': eventType,
-           'notification_configuration_arn': notificationConfigurationArn,
+           'notification_configuration_arn': notificationConfigurationArn
+               .encodeAs('arn'),
            'regions': regions,
            'source': source,
          },

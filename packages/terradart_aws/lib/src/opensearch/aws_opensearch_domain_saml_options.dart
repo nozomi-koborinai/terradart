@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+
 /// Sensitive field paths for `aws_opensearch_domain_saml_options`.
 const Set<String> _awsOpensearchDomainSamlOptionsSensitive = <String>{
   'saml_options.master_user_name',
@@ -72,7 +74,7 @@ final class OpensearchDomainSamlOptionsIdp {
 final class AwsOpensearchDomainSamlOptions extends Resource {
   AwsOpensearchDomainSamlOptions(
     super.localName, {
-    required TfArg<String> domainName,
+    required RefTo<AwsOpensearchDomain> domainName,
     TfArg<String>? region,
     OpensearchDomainSamlOptions? samlOptions,
     super.lifecycle,
@@ -82,7 +84,7 @@ final class AwsOpensearchDomainSamlOptions extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_name': domainName,
+           'domain_name': domainName.encodeAs('domain_name'),
            'region': ?region,
            if (samlOptions != null)
              'saml_options': TfArg.literal(samlOptions.encode()),

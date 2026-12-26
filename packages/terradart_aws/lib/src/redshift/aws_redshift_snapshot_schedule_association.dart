@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redshift/aws_redshift_cluster.dart' show AwsRedshiftCluster;
+import '../redshift/aws_redshift_snapshot_schedule.dart'
+    show AwsRedshiftSnapshotSchedule;
+
 /// Sensitive field paths for `aws_redshift_snapshot_schedule_association`.
 const Set<String> _awsRedshiftSnapshotScheduleAssociationSensitive = <String>{};
 
@@ -9,9 +13,9 @@ const Set<String> _awsRedshiftSnapshotScheduleAssociationSensitive = <String>{};
 final class AwsRedshiftSnapshotScheduleAssociation extends Resource {
   AwsRedshiftSnapshotScheduleAssociation(
     super.localName, {
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRedshiftCluster> clusterIdentifier,
     TfArg<String>? region,
-    required TfArg<String> scheduleIdentifier,
+    required RefTo<AwsRedshiftSnapshotSchedule> scheduleIdentifier,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +23,9 @@ final class AwsRedshiftSnapshotScheduleAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('id'),
            'region': ?region,
-           'schedule_identifier': scheduleIdentifier,
+           'schedule_identifier': scheduleIdentifier.encodeAs('id'),
          },
        );
 

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
@@ -34,7 +36,7 @@ final class AwsDirectoryServiceRegion extends Resource {
   AwsDirectoryServiceRegion(
     super.localName, {
     TfArg<num>? desiredNumberOfDomainControllers,
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     TfArg<String>? region,
     required TfArg<String> regionName,
     TfArg<Map<String, String>>? tags,
@@ -48,7 +50,7 @@ final class AwsDirectoryServiceRegion extends Resource {
          argMap: {
            'desired_number_of_domain_controllers':
                ?desiredNumberOfDomainControllers,
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'region': ?region,
            'region_name': regionName,
            'tags': ?tags,

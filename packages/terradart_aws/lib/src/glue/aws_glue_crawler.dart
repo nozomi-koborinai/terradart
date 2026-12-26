@@ -3,7 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+import '../glue/aws_glue_classifier.dart' show AwsGlueClassifier;
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
+import '../glue/aws_glue_security_configuration.dart'
+    show AwsGlueSecurityConfiguration;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../sqs/aws_sqs_queue.dart' show AwsSqsQueue;
 
 /// Sensitive field paths for `aws_glue_crawler`.
 const Set<String> _awsGlueCrawlerSensitive = <String>{};
@@ -22,21 +30,21 @@ final class GlueCrawlerCatalogTarget {
 
   final TfArg<String>? connectionName;
 
-  final TfArg<String> databaseName;
+  final RefTo<AwsGlueCatalogDatabase> databaseName;
 
-  final TfArg<String>? dlqEventQueueArn;
+  final RefTo<AwsSqsQueue>? dlqEventQueueArn;
 
-  final TfArg<String>? eventQueueArn;
+  final RefTo<AwsSqsQueue>? eventQueueArn;
 
-  final TfArg<List<String>> tables;
+  final TfArg<List<RefTo<AwsGlueCatalogTable>>> tables;
 
   @internal
   Map<String, Object?> encode() => {
     'connection_name': ?connectionName?.toTfJson(),
-    'database_name': databaseName.toTfJson(),
-    'dlq_event_queue_arn': ?dlqEventQueueArn?.toTfJson(),
-    'event_queue_arn': ?eventQueueArn?.toTfJson(),
-    'tables': tables.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
+    'dlq_event_queue_arn': ?dlqEventQueueArn?.encodeAs('arn').toTfJson(),
+    'event_queue_arn': ?eventQueueArn?.encodeAs('arn').toTfJson(),
+    'tables': tables.encodeAs('name').toTfJson(),
   };
 }
 
@@ -51,7 +59,7 @@ final class GlueCrawlerDeltaTarget {
     required this.writeManifest,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final TfArg<bool>? createNativeDeltaTable;
 
@@ -61,7 +69,7 @@ final class GlueCrawlerDeltaTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'create_native_delta_table': ?createNativeDeltaTable?.toTfJson(),
     'delta_tables': deltaTables.toTfJson(),
     'write_manifest': writeManifest.toTfJson(),
@@ -78,7 +86,7 @@ final class GlueCrawlerDynamodbTarget {
     this.scanRate,
   });
 
-  final TfArg<String> path;
+  final RefTo<AwsDynamodbTable> path;
 
   final TfArg<bool>? scanAll;
 
@@ -86,7 +94,7 @@ final class GlueCrawlerDynamodbTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'path': path.toTfJson(),
+    'path': path.encodeAs('name').toTfJson(),
     'scan_all': ?scanAll?.toTfJson(),
     'scan_rate': ?scanRate?.toTfJson(),
   };
@@ -103,7 +111,7 @@ final class GlueCrawlerHudiTarget {
     required this.paths,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final TfArg<List<String>>? exclusions;
 
@@ -113,7 +121,7 @@ final class GlueCrawlerHudiTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'exclusions': ?exclusions?.toTfJson(),
     'maximum_traversal_depth': maximumTraversalDepth.toTfJson(),
     'paths': paths.toTfJson(),
@@ -131,7 +139,7 @@ final class GlueCrawlerIcebergTarget {
     required this.paths,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final TfArg<List<String>>? exclusions;
 
@@ -141,7 +149,7 @@ final class GlueCrawlerIcebergTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'exclusions': ?exclusions?.toTfJson(),
     'maximum_traversal_depth': maximumTraversalDepth.toTfJson(),
     'paths': paths.toTfJson(),
@@ -159,7 +167,7 @@ final class GlueCrawlerJdbcTarget {
     required this.path,
   });
 
-  final TfArg<String> connectionName;
+  final RefTo<AwsGlueConnection> connectionName;
 
   final EnumList<GlueCrawlerEnableAdditionalMetadata>? enableAdditionalMetadata;
 
@@ -169,7 +177,7 @@ final class GlueCrawlerJdbcTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': connectionName.toTfJson(),
+    'connection_name': connectionName.encodeAs('name').toTfJson(),
     'enable_additional_metadata': ?enableAdditionalMetadata?.toTfJson(),
     'exclusions': ?exclusions?.toTfJson(),
     'path': path.toTfJson(),
@@ -258,7 +266,7 @@ final class GlueCrawlerMongodbTarget {
     this.scanAll,
   });
 
-  final TfArg<String> connectionName;
+  final RefTo<AwsGlueConnection> connectionName;
 
   final TfArg<String> path;
 
@@ -266,7 +274,7 @@ final class GlueCrawlerMongodbTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': connectionName.toTfJson(),
+    'connection_name': connectionName.encodeAs('name').toTfJson(),
     'path': path.toTfJson(),
     'scan_all': ?scanAll?.toTfJson(),
   };
@@ -325,11 +333,11 @@ final class GlueCrawlerS3Target {
     this.sampleSize,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
-  final TfArg<String>? dlqEventQueueArn;
+  final RefTo<AwsSqsQueue>? dlqEventQueueArn;
 
-  final TfArg<String>? eventQueueArn;
+  final RefTo<AwsSqsQueue>? eventQueueArn;
 
   final TfArg<List<String>>? exclusions;
 
@@ -339,9 +347,9 @@ final class GlueCrawlerS3Target {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
-    'dlq_event_queue_arn': ?dlqEventQueueArn?.toTfJson(),
-    'event_queue_arn': ?eventQueueArn?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
+    'dlq_event_queue_arn': ?dlqEventQueueArn?.encodeAs('arn').toTfJson(),
+    'event_queue_arn': ?eventQueueArn?.encodeAs('arn').toTfJson(),
     'exclusions': ?exclusions?.toTfJson(),
     'path': path.toTfJson(),
     'sample_size': ?sampleSize?.toTfJson(),
@@ -413,15 +421,15 @@ extension type const GlueCrawlerUpdateBehavior._(TfArg<String> _)
 final class AwsGlueCrawler extends Resource {
   AwsGlueCrawler(
     super.localName, {
-    TfArg<List<String>>? classifiers,
+    TfArg<List<RefTo<AwsGlueClassifier>>>? classifiers,
     TfArg<String>? configuration,
-    required TfArg<String> databaseName,
+    required RefTo<AwsGlueCatalogDatabase> databaseName,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
     required RefTo<AwsIamRole> role,
     TfArg<String>? schedule,
-    TfArg<String>? securityConfiguration,
+    RefTo<AwsGlueSecurityConfiguration>? securityConfiguration,
     TfArg<String>? tablePrefix,
     TfArg<Map<String, String>>? tags,
     List<GlueCrawlerCatalogTarget>? catalogTarget,
@@ -443,15 +451,15 @@ final class AwsGlueCrawler extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'classifiers': ?classifiers,
+           'classifiers': ?classifiers?.encodeAs('id'),
            'configuration': ?configuration,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'description': ?description,
            'name': name,
            'region': ?region,
            'role': role.encodeAs('name'),
            'schedule': ?schedule,
-           'security_configuration': ?securityConfiguration,
+           'security_configuration': ?securityConfiguration?.encodeAs('name'),
            'table_prefix': ?tablePrefix,
            'tags': ?tags,
            if (catalogTarget != null)

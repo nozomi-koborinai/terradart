@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssm/aws_ssm_patch_baseline.dart' show AwsSsmPatchBaseline;
+
 /// Sensitive field paths for `aws_ssm_patch_group`.
 const Set<String> _awsSsmPatchGroupSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsSsmPatchGroupSensitive = <String>{};
 final class AwsSsmPatchGroup extends Resource {
   AwsSsmPatchGroup(
     super.localName, {
-    required TfArg<String> baselineId,
+    required RefTo<AwsSsmPatchBaseline> baselineId,
     required TfArg<String> patchGroup,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsSsmPatchGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'baseline_id': baselineId,
+           'baseline_id': baselineId.encodeAs('id'),
            'patch_group': patchGroup,
            'region': ?region,
          },

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_public_key.dart'
+    show AwsCloudfrontPublicKey;
+
 /// Sensitive field paths for `aws_cloudfront_key_group`.
 const Set<String> _awsCloudfrontKeyGroupSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsCloudfrontKeyGroup extends Resource {
   AwsCloudfrontKeyGroup(
     super.localName, {
     TfArg<String>? comment,
-    required TfArg<List<String>> items,
+    required TfArg<List<RefTo<AwsCloudfrontPublicKey>>> items,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +21,11 @@ final class AwsCloudfrontKeyGroup extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'comment': ?comment, 'items': items, 'name': name},
+         argMap: {
+           'comment': ?comment,
+           'items': items.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'aws_cloudfront_key_group';

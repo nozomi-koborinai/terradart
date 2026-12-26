@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearch/aws_opensearch_domain.dart' show AwsOpensearchDomain;
+
 /// Sensitive field paths for `aws_opensearch_outbound_connection`.
 const Set<String> _awsOpensearchOutboundConnectionSensitive = <String>{};
 
@@ -66,7 +68,7 @@ final class OpensearchOutboundConnectionLocalDomainInfo {
     required this.region,
   });
 
-  final TfArg<String> domainName;
+  final RefTo<AwsOpensearchDomain> domainName;
 
   final TfArg<String> ownerId;
 
@@ -74,7 +76,7 @@ final class OpensearchOutboundConnectionLocalDomainInfo {
 
   @internal
   Map<String, Object?> encode() => {
-    'domain_name': domainName.toTfJson(),
+    'domain_name': domainName.encodeAs('domain_name').toTfJson(),
     'owner_id': ownerId.toTfJson(),
     'region': region.toTfJson(),
   };
@@ -90,7 +92,7 @@ final class OpensearchOutboundConnectionRemoteDomainInfo {
     required this.region,
   });
 
-  final TfArg<String> domainName;
+  final RefTo<AwsOpensearchDomain> domainName;
 
   final TfArg<String> ownerId;
 
@@ -98,7 +100,7 @@ final class OpensearchOutboundConnectionRemoteDomainInfo {
 
   @internal
   Map<String, Object?> encode() => {
-    'domain_name': domainName.toTfJson(),
+    'domain_name': domainName.encodeAs('domain_name').toTfJson(),
     'owner_id': ownerId.toTfJson(),
     'region': region.toTfJson(),
   };

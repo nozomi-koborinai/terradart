@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_comprehend_document_classifier`.
@@ -479,7 +480,7 @@ final class ComprehendDocumentClassifierVpcConfig {
 final class AwsComprehendDocumentClassifier extends Resource {
   AwsComprehendDocumentClassifier(
     super.localName, {
-    required TfArg<String> dataAccessRoleArn,
+    required RefTo<AwsIamRole> dataAccessRoleArn,
     required ComprehendDocumentClassifierLanguageCode languageCode,
     ComprehendDocumentClassifierMode? mode,
     TfArg<String>? modelKmsKeyId,
@@ -498,7 +499,7 @@ final class AwsComprehendDocumentClassifier extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_access_role_arn': dataAccessRoleArn,
+           'data_access_role_arn': dataAccessRoleArn.encodeAs('arn'),
            'language_code': languageCode,
            'mode': ?mode,
            'model_kms_key_id': ?modelKmsKeyId,

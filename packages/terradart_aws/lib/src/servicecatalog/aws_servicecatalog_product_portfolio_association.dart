@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicecatalog/aws_servicecatalog_product.dart'
+    show AwsServicecatalogProduct;
+
 /// Sensitive field paths for `aws_servicecatalog_product_portfolio_association`.
 const Set<String> _awsServicecatalogProductPortfolioAssociationSensitive =
     <String>{};
@@ -40,7 +43,7 @@ final class AwsServicecatalogProductPortfolioAssociation extends Resource {
     super.localName, {
     ServicecatalogProductPortfolioAssociationAcceptLanguage? acceptLanguage,
     required TfArg<String> portfolioId,
-    required TfArg<String> productId,
+    required RefTo<AwsServicecatalogProduct> productId,
     TfArg<String>? region,
     TfArg<String>? sourcePortfolioId,
     super.lifecycle,
@@ -52,7 +55,7 @@ final class AwsServicecatalogProductPortfolioAssociation extends Resource {
          argMap: {
            'accept_language': ?acceptLanguage,
            'portfolio_id': portfolioId,
-           'product_id': productId,
+           'product_id': productId.encodeAs('id'),
            'region': ?region,
            'source_portfolio_id': ?sourcePortfolioId,
          },

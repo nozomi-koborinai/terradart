@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
+
 /// Sensitive field paths for `aws_ec2_traffic_mirror_target`.
 const Set<String> _awsEc2TrafficMirrorTargetSensitive = <String>{};
 
@@ -15,7 +17,7 @@ sealed class Ec2TrafficMirrorTargetDestination {
 
   /// Sets `gateway_load_balancer_endpoint_id`.
   const factory Ec2TrafficMirrorTargetDestination.gatewayLoadBalancerEndpointId(
-    TfArg<String> gatewayLoadBalancerEndpointId,
+    RefTo<AwsVpcEndpoint> gatewayLoadBalancerEndpointId,
   ) = Ec2TrafficMirrorTargetDestinationGatewayLoadBalancerEndpointId;
 
   /// Sets `network_interface_id`.
@@ -48,7 +50,7 @@ final class Ec2TrafficMirrorTargetDestinationGatewayLoadBalancerEndpointId
     this.gatewayLoadBalancerEndpointId,
   );
 
-  final TfArg<String> gatewayLoadBalancerEndpointId;
+  final RefTo<AwsVpcEndpoint> gatewayLoadBalancerEndpointId;
 
   @internal
   @override
@@ -58,13 +60,16 @@ final class Ec2TrafficMirrorTargetDestinationGatewayLoadBalancerEndpointId
   @override
   Map<String, Object?> encode() => {
     'gateway_load_balancer_endpoint_id': gatewayLoadBalancerEndpointId
+        .encodeAs('id')
         .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'gateway_load_balancer_endpoint_id': gatewayLoadBalancerEndpointId,
+    'gateway_load_balancer_endpoint_id': gatewayLoadBalancerEndpointId.encodeAs(
+      'id',
+    ),
   };
 }
 

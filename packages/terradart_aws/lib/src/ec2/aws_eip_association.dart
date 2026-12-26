@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_eip.dart' show AwsEip;
+import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+
 /// Sensitive field paths for `aws_eip_association`.
 const Set<String> _awsEipAssociationSensitive = <String>{};
 
@@ -19,7 +22,7 @@ sealed class EipAssociationTarget {
 
   /// Sets `network_interface_id`.
   const factory EipAssociationTarget.networkInterfaceId(
-    TfArg<String> networkInterfaceId,
+    RefTo<AwsNetworkInterface> networkInterfaceId,
   ) = EipAssociationTargetNetworkInterfaceId;
 
   /// The Terraform argument this choice sets.
@@ -59,7 +62,7 @@ final class EipAssociationTargetNetworkInterfaceId
     extends EipAssociationTarget {
   const EipAssociationTargetNetworkInterfaceId(this.networkInterfaceId);
 
-  final TfArg<String> networkInterfaceId;
+  final RefTo<AwsNetworkInterface> networkInterfaceId;
 
   @internal
   @override
@@ -68,13 +71,13 @@ final class EipAssociationTargetNetworkInterfaceId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'network_interface_id': networkInterfaceId.toTfJson(),
+    'network_interface_id': networkInterfaceId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'network_interface_id': networkInterfaceId,
+    'network_interface_id': networkInterfaceId.encodeAs('id'),
   };
 }
 
@@ -82,7 +85,7 @@ final class EipAssociationTargetNetworkInterfaceId
 final class AwsEipAssociation extends Resource {
   AwsEipAssociation(
     super.localName, {
-    TfArg<String>? allocationId,
+    RefTo<AwsEip>? allocationId,
     TfArg<bool>? allowReassociation,
     required EipAssociationTarget target,
     TfArg<String>? privateIpAddress,
@@ -95,7 +98,7 @@ final class AwsEipAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allocation_id': ?allocationId,
+           'allocation_id': ?allocationId?.encodeAs('id'),
            'allow_reassociation': ?allowReassociation,
            ...target.argMap,
            'private_ip_address': ?privateIpAddress,

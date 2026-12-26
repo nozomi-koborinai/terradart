@@ -3,6 +3,19 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../ecr/aws_ecr_repository.dart' show AwsEcrRepository;
+import '../imagebuilder/aws_imagebuilder_container_recipe.dart'
+    show AwsImagebuilderContainerRecipe;
+import '../imagebuilder/aws_imagebuilder_distribution_configuration.dart'
+    show AwsImagebuilderDistributionConfiguration;
+import '../imagebuilder/aws_imagebuilder_image_recipe.dart'
+    show AwsImagebuilderImageRecipe;
+import '../imagebuilder/aws_imagebuilder_infrastructure_configuration.dart'
+    show AwsImagebuilderInfrastructureConfiguration;
+import '../imagebuilder/aws_imagebuilder_workflow.dart'
+    show AwsImagebuilderWorkflow;
+
 /// Sensitive field paths for `aws_imagebuilder_image_pipeline`.
 const Set<String> _awsImagebuilderImagePipelineSensitive = <String>{};
 
@@ -37,12 +50,12 @@ sealed class ImagebuilderImagePipelineRecipeArn {
 
   /// Sets `container_recipe_arn`.
   const factory ImagebuilderImagePipelineRecipeArn.containerRecipeArn(
-    TfArg<String> containerRecipeArn,
+    RefTo<AwsImagebuilderContainerRecipe> containerRecipeArn,
   ) = ImagebuilderImagePipelineContainerRecipeArn;
 
   /// Sets `image_recipe_arn`.
   const factory ImagebuilderImagePipelineRecipeArn.imageRecipeArn(
-    TfArg<String> imageRecipeArn,
+    RefTo<AwsImagebuilderImageRecipe> imageRecipeArn,
   ) = ImagebuilderImagePipelineImageRecipeArn;
 
   /// The Terraform argument this choice sets.
@@ -63,7 +76,7 @@ final class ImagebuilderImagePipelineContainerRecipeArn
     extends ImagebuilderImagePipelineRecipeArn {
   const ImagebuilderImagePipelineContainerRecipeArn(this.containerRecipeArn);
 
-  final TfArg<String> containerRecipeArn;
+  final RefTo<AwsImagebuilderContainerRecipe> containerRecipeArn;
 
   @internal
   @override
@@ -72,13 +85,13 @@ final class ImagebuilderImagePipelineContainerRecipeArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'container_recipe_arn': containerRecipeArn.toTfJson(),
+    'container_recipe_arn': containerRecipeArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'container_recipe_arn': containerRecipeArn,
+    'container_recipe_arn': containerRecipeArn.encodeAs('arn'),
   };
 }
 
@@ -87,7 +100,7 @@ final class ImagebuilderImagePipelineImageRecipeArn
     extends ImagebuilderImagePipelineRecipeArn {
   const ImagebuilderImagePipelineImageRecipeArn(this.imageRecipeArn);
 
-  final TfArg<String> imageRecipeArn;
+  final RefTo<AwsImagebuilderImageRecipe> imageRecipeArn;
 
   @internal
   @override
@@ -96,13 +109,13 @@ final class ImagebuilderImagePipelineImageRecipeArn
   @internal
   @override
   Map<String, Object?> encode() => {
-    'image_recipe_arn': imageRecipeArn.toTfJson(),
+    'image_recipe_arn': imageRecipeArn.encodeAs('arn').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'image_recipe_arn': imageRecipeArn,
+    'image_recipe_arn': imageRecipeArn.encodeAs('arn'),
   };
 }
 
@@ -137,12 +150,12 @@ final class ImagebuilderImagePipelineEcrConfiguration {
 
   final TfArg<List<String>>? containerTags;
 
-  final TfArg<String>? repositoryName;
+  final RefTo<AwsEcrRepository>? repositoryName;
 
   @internal
   Map<String, Object?> encode() => {
     'container_tags': ?containerTags?.toTfJson(),
-    'repository_name': ?repositoryName?.toTfJson(),
+    'repository_name': ?repositoryName?.encodeAs('name').toTfJson(),
   };
 }
 
@@ -175,14 +188,16 @@ final class ImagebuilderImagePipelineLoggingConfiguration {
     this.pipelineLogGroupName,
   });
 
-  final TfArg<String>? imageLogGroupName;
+  final RefTo<AwsCloudwatchLogGroup>? imageLogGroupName;
 
-  final TfArg<String>? pipelineLogGroupName;
+  final RefTo<AwsCloudwatchLogGroup>? pipelineLogGroupName;
 
   @internal
   Map<String, Object?> encode() => {
-    'image_log_group_name': ?imageLogGroupName?.toTfJson(),
-    'pipeline_log_group_name': ?pipelineLogGroupName?.toTfJson(),
+    'image_log_group_name': ?imageLogGroupName?.encodeAs('name').toTfJson(),
+    'pipeline_log_group_name': ?pipelineLogGroupName
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -254,7 +269,7 @@ final class ImagebuilderImagePipelineWorkflow {
 
   final TfArg<String>? parallelGroup;
 
-  final TfArg<String> workflowArn;
+  final RefTo<AwsImagebuilderWorkflow> workflowArn;
 
   final List<ImagebuilderImagePipelineParameter>? parameter;
 
@@ -262,7 +277,7 @@ final class ImagebuilderImagePipelineWorkflow {
   Map<String, Object?> encode() => {
     'on_failure': ?onFailure?.toTfJson(),
     'parallel_group': ?parallelGroup?.toTfJson(),
-    'workflow_arn': workflowArn.toTfJson(),
+    'workflow_arn': workflowArn.encodeAs('arn').toTfJson(),
     if (parameter != null)
       'parameter': [for (final e in parameter!) e.encode()],
   };
@@ -316,10 +331,12 @@ final class AwsImagebuilderImagePipeline extends Resource {
     super.localName, {
     required ImagebuilderImagePipelineRecipeArn recipeArn,
     TfArg<String>? description,
-    TfArg<String>? distributionConfigurationArn,
+    RefTo<AwsImagebuilderDistributionConfiguration>?
+    distributionConfigurationArn,
     TfArg<bool>? enhancedImageMetadataEnabled,
     TfArg<String>? executionRole,
-    required TfArg<String> infrastructureConfigurationArn,
+    required RefTo<AwsImagebuilderInfrastructureConfiguration>
+    infrastructureConfigurationArn,
     required TfArg<String> name,
     TfArg<String>? region,
     ImagebuilderImagePipelineStatus? status,
@@ -339,10 +356,12 @@ final class AwsImagebuilderImagePipeline extends Resource {
          argMap: {
            ...recipeArn.argMap,
            'description': ?description,
-           'distribution_configuration_arn': ?distributionConfigurationArn,
+           'distribution_configuration_arn': ?distributionConfigurationArn
+               ?.encodeAs('arn'),
            'enhanced_image_metadata_enabled': ?enhancedImageMetadataEnabled,
            'execution_role': ?executionRole,
-           'infrastructure_configuration_arn': infrastructureConfigurationArn,
+           'infrastructure_configuration_arn': infrastructureConfigurationArn
+               .encodeAs('arn'),
            'name': name,
            'region': ?region,
            'status': ?status,

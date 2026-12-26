@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_lambda_layer_version`.
 const Set<String> _awsLambdaLayerVersionSensitive = <String>{};
@@ -268,7 +269,7 @@ final class AwsLambdaLayerVersion extends Resource {
     TfArg<String>? licenseInfo,
     TfArg<String>? region,
     RefTo<AwsS3Bucket>? s3Bucket,
-    TfArg<String>? s3Key,
+    RefTo<AwsS3Object>? s3Key,
     TfArg<String>? s3ObjectVersion,
     TfArg<bool>? skipDestroy,
     TfArg<String>? sourceCodeHash,
@@ -287,7 +288,7 @@ final class AwsLambdaLayerVersion extends Resource {
            'license_info': ?licenseInfo,
            'region': ?region,
            's3_bucket': ?s3Bucket?.encodeAs('id'),
-           's3_key': ?s3Key,
+           's3_key': ?s3Key?.encodeAs('key'),
            's3_object_version': ?s3ObjectVersion,
            'skip_destroy': ?skipDestroy,
            'source_code_hash': ?sourceCodeHash,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../grafana/aws_grafana_workspace.dart' show AwsGrafanaWorkspace;
+
 /// Sensitive field paths for `aws_grafana_workspace_saml_configuration`.
 const Set<String> _awsGrafanaWorkspaceSamlConfigurationSensitive = <String>{};
 
@@ -22,7 +24,7 @@ final class AwsGrafanaWorkspaceSamlConfiguration extends Resource {
     TfArg<String>? orgAssertion,
     TfArg<String>? region,
     TfArg<String>? roleAssertion,
-    required TfArg<String> workspaceId,
+    required RefTo<AwsGrafanaWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -43,7 +45,7 @@ final class AwsGrafanaWorkspaceSamlConfiguration extends Resource {
            'org_assertion': ?orgAssertion,
            'region': ?region,
            'role_assertion': ?roleAssertion,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

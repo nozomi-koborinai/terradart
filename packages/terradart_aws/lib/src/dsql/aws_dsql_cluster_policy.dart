@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dsql/aws_dsql_cluster.dart' show AwsDsqlCluster;
+
 /// Sensitive field paths for `aws_dsql_cluster_policy`.
 const Set<String> _awsDsqlClusterPolicySensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AwsDsqlClusterPolicy extends Resource {
   AwsDsqlClusterPolicy(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
-    required TfArg<String> identifier,
+    required RefTo<AwsDsqlCluster> identifier,
     required TfArg<String> policy,
     TfArg<String>? region,
     super.lifecycle,
@@ -22,7 +24,7 @@ final class AwsDsqlClusterPolicy extends Resource {
          argMap: {
            'bypass_policy_lockout_safety_check':
                ?bypassPolicyLockoutSafetyCheck,
-           'identifier': identifier,
+           'identifier': identifier.encodeAs('identifier'),
            'policy': policy,
            'region': ?region,
          },

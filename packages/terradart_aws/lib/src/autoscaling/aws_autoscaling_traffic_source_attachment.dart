@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../autoscaling/aws_autoscaling_group.dart' show AwsAutoscalingGroup;
+
 /// Sensitive field paths for `aws_autoscaling_traffic_source_attachment`.
 const Set<String> _awsAutoscalingTrafficSourceAttachmentSensitive = <String>{};
 
@@ -30,7 +32,7 @@ final class AutoscalingTrafficSourceAttachmentTrafficSource {
 final class AwsAutoscalingTrafficSourceAttachment extends Resource {
   AwsAutoscalingTrafficSourceAttachment(
     super.localName, {
-    required TfArg<String> autoscalingGroupName,
+    required RefTo<AwsAutoscalingGroup> autoscalingGroupName,
     TfArg<String>? region,
     AutoscalingTrafficSourceAttachmentTrafficSource? trafficSource,
     super.lifecycle,
@@ -40,7 +42,7 @@ final class AwsAutoscalingTrafficSourceAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'autoscaling_group_name': autoscalingGroupName,
+           'autoscaling_group_name': autoscalingGroupName.encodeAs('id'),
            'region': ?region,
            if (trafficSource != null)
              'traffic_source': TfArg.literal(trafficSource.encode()),

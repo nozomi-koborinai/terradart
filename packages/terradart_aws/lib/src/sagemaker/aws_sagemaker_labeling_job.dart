@@ -7,6 +7,7 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../sagemaker/aws_sagemaker_workteam.dart' show AwsSagemakerWorkteam;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_sagemaker_labeling_job`.
@@ -47,7 +48,7 @@ final class SagemakerLabelingJobHumanTaskConfig {
 
   final TfArg<String> taskTitle;
 
-  final TfArg<String> workteamArn;
+  final RefTo<AwsSagemakerWorkteam> workteamArn;
 
   final List<SagemakerLabelingJobAnnotationConsolidationConfig>?
   annotationConsolidationConfig;
@@ -69,7 +70,7 @@ final class SagemakerLabelingJobHumanTaskConfig {
     'task_keywords': ?taskKeywords?.toTfJson(),
     'task_time_limit_in_seconds': taskTimeLimitInSeconds.toTfJson(),
     'task_title': taskTitle.toTfJson(),
-    'workteam_arn': workteamArn.toTfJson(),
+    'workteam_arn': workteamArn.encodeAs('arn').toTfJson(),
     if (annotationConsolidationConfig != null)
       'annotation_consolidation_config': [
         for (final e in annotationConsolidationConfig!) e.encode(),

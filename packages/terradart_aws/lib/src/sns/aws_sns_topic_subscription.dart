@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_sns_topic_subscription`.
@@ -22,7 +23,7 @@ final class AwsSnsTopicSubscription extends Resource {
     TfArg<String>? redrivePolicy,
     TfArg<String>? region,
     TfArg<String>? replayPolicy,
-    TfArg<String>? subscriptionRoleArn,
+    RefTo<AwsIamRole>? subscriptionRoleArn,
     required RefTo<AwsSnsTopic> topicArn,
     super.lifecycle,
     super.dependsOn,
@@ -42,7 +43,7 @@ final class AwsSnsTopicSubscription extends Resource {
            'redrive_policy': ?redrivePolicy,
            'region': ?region,
            'replay_policy': ?replayPolicy,
-           'subscription_role_arn': ?subscriptionRoleArn,
+           'subscription_role_arn': ?subscriptionRoleArn?.encodeAs('arn'),
            'topic_arn': topicArn.encodeAs('arn'),
          },
        );

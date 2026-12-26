@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appfabric/aws_appfabric_app_bundle.dart' show AwsAppfabricAppBundle;
+
 /// Sensitive field paths for `aws_appfabric_ingestion`.
 const Set<String> _awsAppfabricIngestionSensitive = <String>{};
 
@@ -23,7 +25,7 @@ final class AwsAppfabricIngestion extends Resource {
   AwsAppfabricIngestion(
     super.localName, {
     required TfArg<String> app,
-    required TfArg<String> appBundleArn,
+    required RefTo<AwsAppfabricAppBundle> appBundleArn,
     required AppfabricIngestionType ingestionType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -36,7 +38,7 @@ final class AwsAppfabricIngestion extends Resource {
          terraformType: tfType,
          argMap: {
            'app': app,
-           'app_bundle_arn': appBundleArn,
+           'app_bundle_arn': appBundleArn.encodeAs('arn'),
            'ingestion_type': ingestionType,
            'region': ?region,
            'tags': ?tags,

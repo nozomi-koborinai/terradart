@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../neptunegraph/aws_neptunegraph_graph.dart' show AwsNeptunegraphGraph;
 
 /// Sensitive field paths for `aws_neptunegraph_private_graph_endpoint`.
 const Set<String> _awsNeptunegraphPrivateGraphEndpointSensitive = <String>{};
@@ -13,7 +14,7 @@ const Set<String> _awsNeptunegraphPrivateGraphEndpointSensitive = <String>{};
 final class AwsNeptunegraphPrivateGraphEndpoint extends Resource {
   AwsNeptunegraphPrivateGraphEndpoint(
     super.localName, {
-    required TfArg<String> graphIdentifier,
+    required RefTo<AwsNeptunegraphGraph> graphIdentifier,
     TfArg<String>? region,
     TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
     required RefTo<AwsVpc> vpcId,
@@ -25,7 +26,7 @@ final class AwsNeptunegraphPrivateGraphEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'graph_identifier': graphIdentifier,
+           'graph_identifier': graphIdentifier.encodeAs('id'),
            'region': ?region,
            'subnet_ids': ?subnetIds?.encodeAs('id'),
            'vpc_id': vpcId.encodeAs('id'),

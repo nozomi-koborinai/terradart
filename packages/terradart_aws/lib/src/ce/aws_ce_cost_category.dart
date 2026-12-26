@@ -609,7 +609,7 @@ final class CeCostCategorySplitChargeRule {
 
   final CeCostCategoryMethod method;
 
-  final TfArg<String> source;
+  final RefTo<AwsCeCostCategory> source;
 
   final TfArg<List<String>> targets;
 
@@ -618,7 +618,7 @@ final class CeCostCategorySplitChargeRule {
   @internal
   Map<String, Object?> encode() => {
     'method': method.toTfJson(),
-    'source': source.toTfJson(),
+    'source': source.encodeAs('id').toTfJson(),
     'targets': targets.toTfJson(),
     if (parameter != null)
       'parameter': [for (final e in parameter!) e.encode()],

@@ -3,9 +3,22 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
+import '../bedrockagentcore/aws_bedrockagentcore_agent_runtime.dart'
+    show AwsBedrockagentcoreAgentRuntime;
+import '../bedrockagentcore/aws_bedrockagentcore_api_key_credential_provider.dart'
+    show AwsBedrockagentcoreApiKeyCredentialProvider;
+import '../bedrockagentcore/aws_bedrockagentcore_gateway.dart'
+    show AwsBedrockagentcoreGateway;
+import '../bedrockagentcore/aws_bedrockagentcore_oauth2_credential_provider.dart'
+    show AwsBedrockagentcoreOauth2CredentialProvider;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../vpclattice/aws_vpclattice_resource_configuration.dart'
+    show AwsVpclatticeResourceConfiguration;
 
 /// Sensitive field paths for `aws_bedrockagentcore_gateway_target`.
 const Set<String> _awsBedrockagentcoreGatewayTargetSensitive = <String>{};
@@ -65,14 +78,14 @@ final class BedrockagentcoreGatewayTargetApiKey {
 
   final TfArg<String>? credentialPrefix;
 
-  final TfArg<String> providerArn;
+  final RefTo<AwsBedrockagentcoreApiKeyCredentialProvider> providerArn;
 
   @internal
   Map<String, Object?> encode() => {
     'credential_location': ?credentialLocation?.toTfJson(),
     'credential_parameter_name': ?credentialParameterName?.toTfJson(),
     'credential_prefix': ?credentialPrefix?.toTfJson(),
-    'provider_arn': providerArn.toTfJson(),
+    'provider_arn': providerArn.encodeAs('credential_provider_arn').toTfJson(),
   };
 }
 
@@ -170,7 +183,7 @@ final class BedrockagentcoreGatewayTargetOauth {
 
   final BedrockagentcoreGatewayTargetGrantType? grantType;
 
-  final TfArg<String> providerArn;
+  final RefTo<AwsBedrockagentcoreOauth2CredentialProvider> providerArn;
 
   final TfArg<List<String>> scopes;
 
@@ -179,7 +192,7 @@ final class BedrockagentcoreGatewayTargetOauth {
     'custom_parameters': ?customParameters?.toTfJson(),
     'default_return_url': ?defaultReturnUrl?.toTfJson(),
     'grant_type': ?grantType?.toTfJson(),
-    'provider_arn': providerArn.toTfJson(),
+    'provider_arn': providerArn.encodeAs('credential_provider_arn').toTfJson(),
     'scopes': scopes.toTfJson(),
   };
 }
@@ -285,7 +298,7 @@ final class BedrockagentcoreGatewayTargetManagedVpcResource {
 
   final TfArg<Map<String, String>>? tags;
 
-  final TfArg<String> vpcIdentifier;
+  final RefTo<AwsVpc> vpcIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
@@ -294,7 +307,7 @@ final class BedrockagentcoreGatewayTargetManagedVpcResource {
     'security_group_ids': ?securityGroupIds?.encodeAs('id').toTfJson(),
     'subnet_ids': subnetIds.encodeAs('id').toTfJson(),
     'tags': ?tags?.toTfJson(),
-    'vpc_identifier': vpcIdentifier.toTfJson(),
+    'vpc_identifier': vpcIdentifier.encodeAs('id').toTfJson(),
   };
 }
 
@@ -330,12 +343,14 @@ final class BedrockagentcoreGatewayTargetSelfManagedLatticeResource {
     this.resourceConfigurationIdentifier,
   });
 
-  final TfArg<String>? resourceConfigurationIdentifier;
+  final RefTo<AwsVpclatticeResourceConfiguration>?
+  resourceConfigurationIdentifier;
 
   @internal
   Map<String, Object?> encode() => {
     'resource_configuration_identifier': ?resourceConfigurationIdentifier
-        ?.toTfJson(),
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 
@@ -396,7 +411,7 @@ final class BedrockagentcoreGatewayTargetAgentcoreRuntime {
     this.schema,
   });
 
-  final TfArg<String> arn;
+  final RefTo<AwsBedrockagentcoreAgentRuntime> arn;
 
   final TfArg<String>? qualifier;
 
@@ -404,7 +419,7 @@ final class BedrockagentcoreGatewayTargetAgentcoreRuntime {
 
   @internal
   Map<String, Object?> encode() => {
-    'arn': arn.toTfJson(),
+    'arn': arn.encodeAs('agent_runtime_arn').toTfJson(),
     'qualifier': ?qualifier?.toTfJson(),
     if (schema != null) 'schema': [for (final e in schema!) e.encode()],
   };
@@ -801,17 +816,17 @@ final class BedrockagentcoreGatewayTargetApiGateway {
     this.apiGatewayToolConfiguration,
   });
 
-  final TfArg<String> restApiId;
+  final RefTo<AwsApiGatewayRestApi> restApiId;
 
-  final TfArg<String> stage;
+  final RefTo<AwsApiGatewayStage> stage;
 
   final List<BedrockagentcoreGatewayTargetApiGatewayToolConfiguration>?
   apiGatewayToolConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    'rest_api_id': restApiId.toTfJson(),
-    'stage': stage.toTfJson(),
+    'rest_api_id': restApiId.encodeAs('id').toTfJson(),
+    'stage': stage.encodeAs('stage_name').toTfJson(),
     if (apiGatewayToolConfiguration != null)
       'api_gateway_tool_configuration': [
         for (final e in apiGatewayToolConfiguration!) e.encode(),
@@ -1503,7 +1518,7 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
   AwsBedrockagentcoreGatewayTarget(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> gatewayIdentifier,
+    required RefTo<AwsBedrockagentcoreGateway> gatewayIdentifier,
     required TfArg<String> name,
     TfArg<String>? region,
     List<BedrockagentcoreGatewayTargetCredentialProviderConfiguration>?
@@ -1520,7 +1535,7 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'gateway_identifier': gatewayIdentifier,
+           'gateway_identifier': gatewayIdentifier.encodeAs('gateway_id'),
            'name': name,
            'region': ?region,
            if (credentialProviderConfiguration != null)

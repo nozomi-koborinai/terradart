@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_bedrockagentcore_online_evaluation_config`.
 const Set<String> _awsBedrockagentcoreOnlineEvaluationConfigSensitive =
     <String>{};
@@ -61,13 +64,13 @@ final class BedrockagentcoreOnlineEvaluationConfigCloudwatchLogs {
     required this.serviceNames,
   });
 
-  final TfArg<List<String>> logGroupNames;
+  final TfArg<List<RefTo<AwsCloudwatchLogGroup>>> logGroupNames;
 
   final TfArg<List<String>> serviceNames;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_group_names': logGroupNames.toTfJson(),
+    'log_group_names': logGroupNames.encodeAs('name').toTfJson(),
     'service_names': serviceNames.toTfJson(),
   };
 }
@@ -251,7 +254,7 @@ final class AwsBedrockagentcoreOnlineEvaluationConfig extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<bool> enableOnCreate,
-    required TfArg<String> evaluationExecutionRoleArn,
+    required RefTo<AwsIamRole> evaluationExecutionRoleArn,
     BedrockagentcoreOnlineEvaluationConfigExecutionStatus? executionStatus,
     required TfArg<String> onlineEvaluationConfigName,
     TfArg<String>? region,
@@ -269,7 +272,9 @@ final class AwsBedrockagentcoreOnlineEvaluationConfig extends Resource {
          argMap: {
            'description': ?description,
            'enable_on_create': enableOnCreate,
-           'evaluation_execution_role_arn': evaluationExecutionRoleArn,
+           'evaluation_execution_role_arn': evaluationExecutionRoleArn.encodeAs(
+             'arn',
+           ),
            'execution_status': ?executionStatus,
            'online_evaluation_config_name': onlineEvaluationConfigName,
            'region': ?region,

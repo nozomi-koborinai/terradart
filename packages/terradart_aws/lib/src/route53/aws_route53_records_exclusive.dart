@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_elb.dart' show AwsElb;
+import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
 import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
 
 /// Sensitive field paths for `aws_route53_records_exclusive`.
@@ -32,7 +34,7 @@ final class Route53RecordsExclusiveResourceRecordSet {
 
   final Route53RecordsExclusiveFailover? failover;
 
-  final TfArg<String>? healthCheckId;
+  final RefTo<AwsRoute53HealthCheck>? healthCheckId;
 
   final TfArg<bool>? multiValueAnswer;
 
@@ -63,7 +65,7 @@ final class Route53RecordsExclusiveResourceRecordSet {
   @internal
   Map<String, Object?> encode() => {
     'failover': ?failover?.toTfJson(),
-    'health_check_id': ?healthCheckId?.toTfJson(),
+    'health_check_id': ?healthCheckId?.encodeAs('id').toTfJson(),
     'multi_value_answer': ?multiValueAnswer?.toTfJson(),
     'name': name.toTfJson(),
     'region': ?region?.toTfJson(),
@@ -341,13 +343,13 @@ final class Route53RecordsExclusiveAliasTarget {
 
   final TfArg<bool> evaluateTargetHealth;
 
-  final TfArg<String> hostedZoneId;
+  final RefTo<AwsElb> hostedZoneId;
 
   @internal
   Map<String, Object?> encode() => {
     'dns_name': dnsName.toTfJson(),
     'evaluate_target_health': evaluateTargetHealth.toTfJson(),
-    'hosted_zone_id': hostedZoneId.toTfJson(),
+    'hosted_zone_id': hostedZoneId.encodeAs('zone_id').toTfJson(),
   };
 }
 

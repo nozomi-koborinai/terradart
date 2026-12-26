@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ssmcontacts/aws_ssmcontacts_contact.dart' show AwsSsmcontactsContact;
+
 /// Sensitive field paths for `aws_ssmcontacts_rotation`.
 const Set<String> _awsSsmcontactsRotationSensitive = <String>{};
 
@@ -267,7 +269,7 @@ extension type const SsmcontactsRotationDayOfWeek._(TfArg<String> _)
 final class AwsSsmcontactsRotation extends Resource {
   AwsSsmcontactsRotation(
     super.localName, {
-    required TfArg<List<String>> contactIds,
+    required TfArg<List<RefTo<AwsSsmcontactsContact>>> contactIds,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<String>? startTime,
@@ -281,7 +283,7 @@ final class AwsSsmcontactsRotation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'contact_ids': contactIds,
+           'contact_ids': contactIds.encodeAs('arn'),
            'name': name,
            'region': ?region,
            'start_time': ?startTime,

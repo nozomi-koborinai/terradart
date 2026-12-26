@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../secretsmanager/aws_secretsmanager_secret.dart'
+    show AwsSecretsmanagerSecret;
+import '../ssm/aws_ssm_parameter.dart' show AwsSsmParameter;
 
 /// Sensitive field paths for `aws_ecs_daemon_task_definition`.
 const Set<String> _awsEcsDaemonTaskDefinitionSensitive = <String>{};
@@ -536,12 +539,12 @@ final class EcsDaemonTaskDefinitionSecretOption {
 
   final TfArg<String> name;
 
-  final TfArg<String> valueFrom;
+  final RefTo<AwsSsmParameter> valueFrom;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'value_from': valueFrom.toTfJson(),
+    'value_from': valueFrom.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -620,12 +623,12 @@ final class EcsDaemonTaskDefinitionSecret {
 
   final TfArg<String> name;
 
-  final TfArg<String> valueFrom;
+  final RefTo<AwsSecretsmanagerSecret> valueFrom;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'value_from': valueFrom.toTfJson(),
+    'value_from': valueFrom.encodeAs('arn').toTfJson(),
   };
 }
 

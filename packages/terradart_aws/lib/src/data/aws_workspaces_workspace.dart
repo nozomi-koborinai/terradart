@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspaces/aws_workspaces_directory.dart'
+    show AwsWorkspacesDirectory;
 import '../workspaces/aws_workspaces_workspace.dart';
 
 /// Sensitive field paths for `aws_workspaces_workspace`.
@@ -11,7 +13,7 @@ const Set<String> _awsWorkspacesWorkspaceSensitive = <String>{};
 final class DataAwsWorkspacesWorkspace extends Data {
   DataAwsWorkspacesWorkspace(
     super.localName, {
-    TfArg<String>? directoryId,
+    RefTo<AwsWorkspacesDirectory>? directoryId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? userName,
@@ -22,7 +24,7 @@ final class DataAwsWorkspacesWorkspace extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'directory_id': ?directoryId,
+           'directory_id': ?directoryId?.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
            'user_name': ?userName,

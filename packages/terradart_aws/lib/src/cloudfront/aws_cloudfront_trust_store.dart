@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart' show AwsS3Object;
 
 /// Sensitive field paths for `aws_cloudfront_trust_store`.
 const Set<String> _awsCloudfrontTrustStoreSensitive = <String>{};
@@ -41,18 +42,18 @@ final class CloudfrontTrustStoreCaCertificatesBundleS3Location {
 
   final RefTo<AwsS3Bucket> bucket;
 
-  final TfArg<String> key;
+  final RefTo<AwsS3Object> key;
 
   final TfArg<String> region;
 
-  final TfArg<String>? version;
+  final RefTo<AwsS3Object>? version;
 
   @internal
   Map<String, Object?> encode() => {
     'bucket': bucket.encodeAs('id').toTfJson(),
-    'key': key.toTfJson(),
+    'key': key.encodeAs('key').toTfJson(),
     'region': region.toTfJson(),
-    'version': ?version?.toTfJson(),
+    'version': ?version?.encodeAs('version_id').toTfJson(),
   };
 }
 

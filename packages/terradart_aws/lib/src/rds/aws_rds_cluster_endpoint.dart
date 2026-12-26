@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../rds/aws_rds_cluster.dart' show AwsRdsCluster;
+
 /// Sensitive field paths for `aws_rds_cluster_endpoint`.
 const Set<String> _awsRdsClusterEndpointSensitive = <String>{};
 
@@ -108,7 +110,7 @@ final class AwsRdsClusterEndpoint extends Resource {
   AwsRdsClusterEndpoint(
     super.localName, {
     required TfArg<String> clusterEndpointIdentifier,
-    required TfArg<String> clusterIdentifier,
+    required RefTo<AwsRdsCluster> clusterIdentifier,
     required RdsClusterEndpointCustomEndpointType customEndpointType,
     RdsClusterEndpointMembers? members,
     TfArg<String>? region,
@@ -121,7 +123,7 @@ final class AwsRdsClusterEndpoint extends Resource {
          terraformType: tfType,
          argMap: {
            'cluster_endpoint_identifier': clusterEndpointIdentifier,
-           'cluster_identifier': clusterIdentifier,
+           'cluster_identifier': clusterIdentifier.encodeAs('id'),
            'custom_endpoint_type': customEndpointType,
            ...?members?.argMap,
            'region': ?region,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sesv2/aws_sesv2_email_identity.dart' show AwsSesv2EmailIdentity;
+
 /// Sensitive field paths for `aws_sesv2_email_identity_policy`.
 const Set<String> _awsSesv2EmailIdentityPolicySensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsSesv2EmailIdentityPolicySensitive = <String>{};
 final class AwsSesv2EmailIdentityPolicy extends Resource {
   AwsSesv2EmailIdentityPolicy(
     super.localName, {
-    required TfArg<String> emailIdentity,
+    required RefTo<AwsSesv2EmailIdentity> emailIdentity,
     required TfArg<String> policy,
     required TfArg<String> policyName,
     TfArg<String>? region,
@@ -20,7 +22,7 @@ final class AwsSesv2EmailIdentityPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'email_identity': emailIdentity,
+           'email_identity': emailIdentity.encodeAs('email_identity'),
            'policy': policy,
            'policy_name': policyName,
            'region': ?region,

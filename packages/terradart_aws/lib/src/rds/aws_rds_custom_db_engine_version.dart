@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami_copy.dart' show AwsAmiCopy;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_rds_custom_db_engine_version`.
@@ -118,7 +119,7 @@ final class AwsRdsCustomDbEngineVersion extends Resource {
     RefTo<AwsKmsKey>? kmsKeyId,
     TfArg<String>? manifestHash,
     TfArg<String>? region,
-    TfArg<String>? sourceImageId,
+    RefTo<AwsAmiCopy>? sourceImageId,
     RdsCustomDbEngineVersionStatus? status,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -139,7 +140,7 @@ final class AwsRdsCustomDbEngineVersion extends Resource {
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'manifest_hash': ?manifestHash,
            'region': ?region,
-           'source_image_id': ?sourceImageId,
+           'source_image_id': ?sourceImageId?.encodeAs('id'),
            'status': ?status,
            'tags': ?tags,
          },

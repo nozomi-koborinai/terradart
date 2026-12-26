@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../timestreaminfluxdb/aws_timestreaminfluxdb_db_backup.dart'
+    show AwsTimestreaminfluxdbDbBackup;
 
 /// Sensitive field paths for `aws_timestreaminfluxdb_db_cluster`.
 const Set<String> _awsTimestreaminfluxdbDbClusterSensitive = <String>{
@@ -294,13 +297,13 @@ final class TimestreaminfluxdbDbClusterRestore {
 
   final TfArg<String>? restoreToTime;
 
-  final TfArg<String> sourceDbBackupId;
+  final RefTo<AwsTimestreaminfluxdbDbBackup> sourceDbBackupId;
 
   @internal
   Map<String, Object?> encode() => {
     'restore_mode': ?restoreMode?.toTfJson(),
     'restore_to_time': ?restoreToTime?.toTfJson(),
-    'source_db_backup_id': sourceDbBackupId.toTfJson(),
+    'source_db_backup_id': sourceDbBackupId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -348,7 +351,7 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
     TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    TfArg<List<String>>? vpcSubnetIds,
+    TfArg<List<RefTo<AwsSubnet>>>? vpcSubnetIds,
     List<TimestreaminfluxdbDbClusterDbBackupConfiguration>?
     dbBackupConfiguration,
     List<TimestreaminfluxdbDbClusterLogDeliveryConfiguration>?
@@ -379,7 +382,7 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
            'tags': ?tags,
            'username': ?username,
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
-           'vpc_subnet_ids': ?vpcSubnetIds,
+           'vpc_subnet_ids': ?vpcSubnetIds?.encodeAs('id'),
            if (dbBackupConfiguration != null)
              'db_backup_configuration': TfArg.literal([
                for (final e in dbBackupConfiguration) e.encode(),

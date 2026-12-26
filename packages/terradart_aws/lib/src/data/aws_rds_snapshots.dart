@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../db/aws_db_snapshot.dart' show AwsDbSnapshot;
+
 /// Sensitive field paths for `aws_rds_snapshots`.
 const Set<String> _awsRdsSnapshotsSensitive = <String>{};
 
@@ -27,7 +29,7 @@ final class DataRdsSnapshotsFilter {
 final class DataAwsRdsSnapshots extends Data {
   DataAwsRdsSnapshots(
     super.localName, {
-    TfArg<String>? dbInstanceIdentifier,
+    RefTo<AwsDbSnapshot>? dbInstanceIdentifier,
     TfArg<String>? dbSnapshotIdentifier,
     TfArg<bool>? includePublic,
     TfArg<bool>? includeShared,
@@ -40,7 +42,9 @@ final class DataAwsRdsSnapshots extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'db_instance_identifier': ?dbInstanceIdentifier,
+           'db_instance_identifier': ?dbInstanceIdentifier?.encodeAs(
+             'db_instance_identifier',
+           ),
            'db_snapshot_identifier': ?dbSnapshotIdentifier,
            'include_public': ?includePublic,
            'include_shared': ?includeShared,

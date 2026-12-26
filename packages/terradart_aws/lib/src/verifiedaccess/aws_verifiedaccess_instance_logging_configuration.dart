@@ -4,7 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../verifiedaccess/aws_verifiedaccess_instance.dart'
+    show AwsVerifiedaccessInstance;
 
 /// Sensitive field paths for `aws_verifiedaccess_instance_logging_configuration`.
 const Set<String> _awsVerifiedaccessInstanceLoggingConfigurationSensitive =
@@ -73,13 +77,13 @@ final class VerifiedaccessInstanceLoggingConfigurationKinesisDataFirehose {
     required this.enabled,
   });
 
-  final TfArg<String>? deliveryStream;
+  final RefTo<AwsKinesisFirehoseDeliveryStream>? deliveryStream;
 
   final TfArg<bool> enabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'delivery_stream': ?deliveryStream?.toTfJson(),
+    'delivery_stream': ?deliveryStream?.encodeAs('name').toTfJson(),
     'enabled': enabled.toTfJson(),
   };
 }
@@ -117,7 +121,7 @@ final class AwsVerifiedaccessInstanceLoggingConfiguration extends Resource {
   AwsVerifiedaccessInstanceLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> verifiedaccessInstanceId,
+    required RefTo<AwsVerifiedaccessInstance> verifiedaccessInstanceId,
     required VerifiedaccessInstanceLoggingConfigurationAccessLogs accessLogs,
     super.lifecycle,
     super.dependsOn,
@@ -127,7 +131,9 @@ final class AwsVerifiedaccessInstanceLoggingConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'verifiedaccess_instance_id': verifiedaccessInstanceId,
+           'verifiedaccess_instance_id': verifiedaccessInstanceId.encodeAs(
+             'id',
+           ),
            'access_logs': TfArg.literal(accessLogs.encode()),
          },
        );

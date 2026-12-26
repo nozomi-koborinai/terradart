@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53recoveryreadiness/aws_route53recoveryreadiness_cell.dart'
+    show AwsRoute53recoveryreadinessCell;
+
 /// Sensitive field paths for `aws_route53recoveryreadiness_recovery_group`.
 const Set<String> _awsRoute53recoveryreadinessRecoveryGroupSensitive =
     <String>{};
@@ -10,7 +13,7 @@ const Set<String> _awsRoute53recoveryreadinessRecoveryGroupSensitive =
 final class AwsRoute53recoveryreadinessRecoveryGroup extends Resource {
   AwsRoute53recoveryreadinessRecoveryGroup(
     super.localName, {
-    TfArg<List<String>>? cells,
+    TfArg<List<RefTo<AwsRoute53recoveryreadinessCell>>>? cells,
     required TfArg<String> recoveryGroupName,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -20,7 +23,7 @@ final class AwsRoute53recoveryreadinessRecoveryGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cells': ?cells,
+           'cells': ?cells?.encodeAs('arn'),
            'recovery_group_name': recoveryGroupName,
            'tags': ?tags,
          },

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
+import '../shield/aws_shield_protection.dart' show AwsShieldProtection;
+
 /// Sensitive field paths for `aws_shield_protection_health_check_association`.
 const Set<String> _awsShieldProtectionHealthCheckAssociationSensitive =
     <String>{};
@@ -10,8 +13,8 @@ const Set<String> _awsShieldProtectionHealthCheckAssociationSensitive =
 final class AwsShieldProtectionHealthCheckAssociation extends Resource {
   AwsShieldProtectionHealthCheckAssociation(
     super.localName, {
-    required TfArg<String> healthCheckArn,
-    required TfArg<String> shieldProtectionId,
+    required RefTo<AwsRoute53HealthCheck> healthCheckArn,
+    required RefTo<AwsShieldProtection> shieldProtectionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,8 +22,8 @@ final class AwsShieldProtectionHealthCheckAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'health_check_arn': healthCheckArn,
-           'shield_protection_id': shieldProtectionId,
+           'health_check_arn': healthCheckArn.encodeAs('arn'),
+           'shield_protection_id': shieldProtectionId.encodeAs('id'),
          },
        );
 

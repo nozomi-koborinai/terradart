@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataexchange/aws_dataexchange_data_set.dart'
+    show AwsDataexchangeDataSet;
+
 /// Sensitive field paths for `aws_dataexchange_revision`.
 const Set<String> _awsDataexchangeRevisionSensitive = <String>{};
 
@@ -10,7 +13,7 @@ final class AwsDataexchangeRevision extends Resource {
   AwsDataexchangeRevision(
     super.localName, {
     TfArg<String>? comment,
-    required TfArg<String> dataSetId,
+    required RefTo<AwsDataexchangeDataSet> dataSetId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -21,7 +24,7 @@ final class AwsDataexchangeRevision extends Resource {
          terraformType: tfType,
          argMap: {
            'comment': ?comment,
-           'data_set_id': dataSetId,
+           'data_set_id': dataSetId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
          },

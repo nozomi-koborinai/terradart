@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_athena_workgroup`.
@@ -49,7 +50,7 @@ final class AthenaWorkgroupConfiguration {
 
   final TfArg<bool>? enforceWorkgroupConfiguration;
 
-  final TfArg<String>? executionRole;
+  final RefTo<AwsIamRole>? executionRole;
 
   final TfArg<bool>? publishCloudwatchMetricsEnabled;
 
@@ -79,7 +80,7 @@ final class AthenaWorkgroupConfiguration {
         ?enableMinimumEncryptionConfiguration?.toTfJson(),
     'enforce_workgroup_configuration': ?enforceWorkgroupConfiguration
         ?.toTfJson(),
-    'execution_role': ?executionRole?.toTfJson(),
+    'execution_role': ?executionRole?.encodeAs('arn').toTfJson(),
     'publish_cloudwatch_metrics_enabled': ?publishCloudwatchMetricsEnabled
         ?.toTfJson(),
     'requester_pays_enabled': ?requesterPaysEnabled?.toTfJson(),

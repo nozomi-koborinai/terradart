@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../vpclattice/aws_vpclattice_resource_configuration.dart'
+    show AwsVpclatticeResourceConfiguration;
 
 /// Sensitive field paths for `aws_cloudwatch_event_connection`.
 const Set<String> _awsCloudwatchEventConnectionSensitive = <String>{
@@ -216,11 +218,13 @@ final class CloudwatchEventConnectionResourceParameters {
     required this.resourceConfigurationArn,
   });
 
-  final TfArg<String> resourceConfigurationArn;
+  final RefTo<AwsVpclatticeResourceConfiguration> resourceConfigurationArn;
 
   @internal
   Map<String, Object?> encode() => {
-    'resource_configuration_arn': resourceConfigurationArn.toTfJson(),
+    'resource_configuration_arn': resourceConfigurationArn
+        .encodeAs('arn')
+        .toTfJson(),
   };
 }
 

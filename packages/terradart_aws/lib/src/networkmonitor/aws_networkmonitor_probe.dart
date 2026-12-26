@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmonitor/aws_networkmonitor_monitor.dart'
+    show AwsNetworkmonitorMonitor;
+
 /// Sensitive field paths for `aws_networkmonitor_probe`.
 const Set<String> _awsNetworkmonitorProbeSensitive = <String>{};
 
@@ -26,7 +29,7 @@ final class AwsNetworkmonitorProbe extends Resource {
     super.localName, {
     required TfArg<String> destination,
     TfArg<num>? destinationPort,
-    required TfArg<String> monitorName,
+    required RefTo<AwsNetworkmonitorMonitor> monitorName,
     TfArg<num>? packetSize,
     required NetworkmonitorProbeProtocol protocol,
     TfArg<String>? region,
@@ -41,7 +44,7 @@ final class AwsNetworkmonitorProbe extends Resource {
          argMap: {
            'destination': destination,
            'destination_port': ?destinationPort,
-           'monitor_name': monitorName,
+           'monitor_name': monitorName.encodeAs('monitor_name'),
            'packet_size': ?packetSize,
            'protocol': protocol,
            'region': ?region,

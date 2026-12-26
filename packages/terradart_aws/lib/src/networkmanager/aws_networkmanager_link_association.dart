@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../networkmanager/aws_networkmanager_device.dart'
+    show AwsNetworkmanagerDevice;
+import '../networkmanager/aws_networkmanager_global_network.dart'
+    show AwsNetworkmanagerGlobalNetwork;
+import '../networkmanager/aws_networkmanager_link.dart'
+    show AwsNetworkmanagerLink;
+
 /// Sensitive field paths for `aws_networkmanager_link_association`.
 const Set<String> _awsNetworkmanagerLinkAssociationSensitive = <String>{};
 
@@ -9,9 +16,9 @@ const Set<String> _awsNetworkmanagerLinkAssociationSensitive = <String>{};
 final class AwsNetworkmanagerLinkAssociation extends Resource {
   AwsNetworkmanagerLinkAssociation(
     super.localName, {
-    required TfArg<String> deviceId,
-    required TfArg<String> globalNetworkId,
-    required TfArg<String> linkId,
+    required RefTo<AwsNetworkmanagerDevice> deviceId,
+    required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
+    required RefTo<AwsNetworkmanagerLink> linkId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +26,9 @@ final class AwsNetworkmanagerLinkAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'device_id': deviceId,
-           'global_network_id': globalNetworkId,
-           'link_id': linkId,
+           'device_id': deviceId.encodeAs('id'),
+           'global_network_id': globalNetworkId.encodeAs('id'),
+           'link_id': linkId.encodeAs('id'),
          },
        );
 

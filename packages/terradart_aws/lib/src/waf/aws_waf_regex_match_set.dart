@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../waf/aws_waf_regex_pattern_set.dart' show AwsWafRegexPatternSet;
+
 /// Sensitive field paths for `aws_waf_regex_match_set`.
 const Set<String> _awsWafRegexMatchSetSensitive = <String>{};
 
@@ -16,7 +18,7 @@ final class WafRegexMatchSetRegexMatchTuple {
     required this.fieldToMatch,
   });
 
-  final TfArg<String> regexPatternSetId;
+  final RefTo<AwsWafRegexPatternSet> regexPatternSetId;
 
   final TfArg<String> textTransformation;
 
@@ -24,7 +26,7 @@ final class WafRegexMatchSetRegexMatchTuple {
 
   @internal
   Map<String, Object?> encode() => {
-    'regex_pattern_set_id': regexPatternSetId.toTfJson(),
+    'regex_pattern_set_id': regexPatternSetId.encodeAs('id').toTfJson(),
     'text_transformation': textTransformation.toTfJson(),
     'field_to_match': fieldToMatch.encode(),
   };

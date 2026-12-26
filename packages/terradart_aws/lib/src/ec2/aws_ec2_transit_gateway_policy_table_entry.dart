@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway_policy_table.dart'
+    show AwsEc2TransitGatewayPolicyTable;
+import '../ec2/aws_ec2_transit_gateway_route_table.dart'
+    show AwsEc2TransitGatewayRouteTable;
+
 /// Sensitive field paths for `aws_ec2_transit_gateway_policy_table_entry`.
 const Set<String> _awsEc2TransitGatewayPolicyTableEntrySensitive = <String>{};
 
@@ -65,8 +70,8 @@ final class AwsEc2TransitGatewayPolicyTableEntry extends Resource {
     super.localName, {
     required TfArg<String> policyRuleNumber,
     TfArg<String>? region,
-    required TfArg<String> targetRouteTableId,
-    required TfArg<String> transitGatewayPolicyTableId,
+    required RefTo<AwsEc2TransitGatewayRouteTable> targetRouteTableId,
+    required RefTo<AwsEc2TransitGatewayPolicyTable> transitGatewayPolicyTableId,
     List<Ec2TransitGatewayPolicyTableEntryPolicyRule>? policyRule,
     super.lifecycle,
     super.dependsOn,
@@ -77,8 +82,9 @@ final class AwsEc2TransitGatewayPolicyTableEntry extends Resource {
          argMap: {
            'policy_rule_number': policyRuleNumber,
            'region': ?region,
-           'target_route_table_id': targetRouteTableId,
-           'transit_gateway_policy_table_id': transitGatewayPolicyTableId,
+           'target_route_table_id': targetRouteTableId.encodeAs('id'),
+           'transit_gateway_policy_table_id': transitGatewayPolicyTableId
+               .encodeAs('id'),
            if (policyRule != null)
              'policy_rule': TfArg.literal([
                for (final e in policyRule) e.encode(),

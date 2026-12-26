@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_invite_accepter`.
 const Set<String> _awsGuarddutyInviteAccepterSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsGuarddutyInviteAccepterSensitive = <String>{};
 final class AwsGuarddutyInviteAccepter extends Resource {
   AwsGuarddutyInviteAccepter(
     super.localName, {
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     required TfArg<String> masterAccountId,
     TfArg<String>? region,
     super.lifecycle,
@@ -19,7 +21,7 @@ final class AwsGuarddutyInviteAccepter extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'master_account_id': masterAccountId,
            'region': ?region,
          },

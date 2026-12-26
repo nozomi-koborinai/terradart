@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lex/aws_lex_intent.dart' show AwsLexIntent;
+
 /// Sensitive field paths for `aws_lex_bot`.
 const Set<String> _awsLexBotSensitive = <String>{};
 
@@ -129,13 +131,13 @@ final class LexBotClarificationPrompt {
 final class LexBotIntent {
   const LexBotIntent({required this.intentName, required this.intentVersion});
 
-  final TfArg<String> intentName;
+  final RefTo<AwsLexIntent> intentName;
 
   final TfArg<String> intentVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'intent_name': intentName.toTfJson(),
+    'intent_name': intentName.encodeAs('name').toTfJson(),
     'intent_version': intentVersion.toTfJson(),
   };
 }

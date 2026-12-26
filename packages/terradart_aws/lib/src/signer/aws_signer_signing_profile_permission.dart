@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../signer/aws_signer_signing_profile.dart' show AwsSignerSigningProfile;
+
 /// Sensitive field paths for `aws_signer_signing_profile_permission`.
 const Set<String> _awsSignerSigningProfilePermissionSensitive = <String>{};
 
@@ -118,7 +120,7 @@ final class AwsSignerSigningProfilePermission extends Resource {
     super.localName, {
     required SignerSigningProfilePermissionAction action,
     required TfArg<String> principal,
-    required TfArg<String> profileName,
+    required RefTo<AwsSignerSigningProfile> profileName,
     TfArg<String>? profileVersion,
     TfArg<String>? region,
     SignerSigningProfilePermissionStatementId? statementId,
@@ -131,7 +133,7 @@ final class AwsSignerSigningProfilePermission extends Resource {
          argMap: {
            'action': action,
            'principal': principal,
-           'profile_name': profileName,
+           'profile_name': profileName.encodeAs('name'),
            'profile_version': ?profileVersion,
            'region': ?region,
            ...?statementId?.argMap,

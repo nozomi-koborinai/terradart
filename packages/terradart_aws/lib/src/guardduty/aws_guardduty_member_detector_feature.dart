@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_member_detector_feature`.
 const Set<String> _awsGuarddutyMemberDetectorFeatureSensitive = <String>{};
 
@@ -169,7 +171,7 @@ final class AwsGuarddutyMemberDetectorFeature extends Resource {
   AwsGuarddutyMemberDetectorFeature(
     super.localName, {
     required TfArg<String> accountId,
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     required GuarddutyMemberDetectorFeatureName name,
     TfArg<String>? region,
     required GuarddutyMemberDetectorFeatureStatus status,
@@ -183,7 +185,7 @@ final class AwsGuarddutyMemberDetectorFeature extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId,
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'name': name,
            'region': ?region,
            'status': status,

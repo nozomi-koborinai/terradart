@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
+import '../api_gateway/aws_api_gateway_stage.dart' show AwsApiGatewayStage;
+
 /// Sensitive field paths for `aws_apigatewayv2_routing_rule`.
 const Set<String> _awsApigatewayv2RoutingRuleSensitive = <String>{};
 
@@ -31,16 +34,16 @@ final class Apigatewayv2RoutingRuleInvokeApi {
     this.stripBasePath,
   });
 
-  final TfArg<String> apiId;
+  final RefTo<AwsApiGatewayRestApi> apiId;
 
-  final TfArg<String> stage;
+  final RefTo<AwsApiGatewayStage> stage;
 
   final TfArg<bool>? stripBasePath;
 
   @internal
   Map<String, Object?> encode() => {
-    'api_id': apiId.toTfJson(),
-    'stage': stage.toTfJson(),
+    'api_id': apiId.encodeAs('id').toTfJson(),
+    'stage': stage.encodeAs('stage_name').toTfJson(),
     'strip_base_path': ?stripBasePath?.toTfJson(),
   };
 }

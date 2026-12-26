@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
@@ -176,15 +178,15 @@ final class SagemakerFeatureGroupDataCatalogConfig {
 
   final TfArg<String>? catalog;
 
-  final TfArg<String>? database;
+  final RefTo<AwsGlueCatalogDatabase>? database;
 
-  final TfArg<String>? tableName;
+  final RefTo<AwsGlueCatalogTable>? tableName;
 
   @internal
   Map<String, Object?> encode() => {
     'catalog': ?catalog?.toTfJson(),
-    'database': ?database?.toTfJson(),
-    'table_name': ?tableName?.toTfJson(),
+    'database': ?database?.encodeAs('name').toTfJson(),
+    'table_name': ?tableName?.encodeAs('name').toTfJson(),
   };
 }
 

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../guardduty/aws_guardduty_detector.dart' show AwsGuarddutyDetector;
+
 /// Sensitive field paths for `aws_guardduty_organization_configuration_feature`.
 const Set<String> _awsGuarddutyOrganizationConfigurationFeatureSensitive =
     <String>{};
@@ -192,7 +194,7 @@ final class AwsGuarddutyOrganizationConfigurationFeature extends Resource {
   AwsGuarddutyOrganizationConfigurationFeature(
     super.localName, {
     required GuarddutyOrganizationConfigurationFeatureAutoEnable autoEnable,
-    required TfArg<String> detectorId,
+    required RefTo<AwsGuarddutyDetector> detectorId,
     required GuarddutyOrganizationConfigurationFeatureName name,
     TfArg<String>? region,
     List<GuarddutyOrganizationConfigurationFeatureAdditionalConfiguration>?
@@ -205,7 +207,7 @@ final class AwsGuarddutyOrganizationConfigurationFeature extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_enable': autoEnable,
-           'detector_id': detectorId,
+           'detector_id': detectorId.encodeAs('id'),
            'name': name,
            'region': ?region,
            if (additionalConfiguration != null)

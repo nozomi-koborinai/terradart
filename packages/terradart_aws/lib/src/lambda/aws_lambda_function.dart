@@ -8,6 +8,11 @@ import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../lambda/aws_lambda_capacity_provider.dart'
+    show AwsLambdaCapacityProvider;
+import '../lambda/aws_lambda_code_signing_config.dart'
+    show AwsLambdaCodeSigningConfig;
+import '../lambda/aws_lambda_layer_version.dart' show AwsLambdaLayerVersion;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_lambda_function`.
@@ -330,7 +335,7 @@ final class LambdaFunctionLambdaManagedInstancesCapacityProviderConfig {
     this.perExecutionEnvironmentMaxConcurrency,
   });
 
-  final TfArg<String> capacityProviderArn;
+  final RefTo<AwsLambdaCapacityProvider> capacityProviderArn;
 
   final TfArg<num>? executionEnvironmentMemoryGibPerVcpu;
 
@@ -338,7 +343,7 @@ final class LambdaFunctionLambdaManagedInstancesCapacityProviderConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'capacity_provider_arn': capacityProviderArn.toTfJson(),
+    'capacity_provider_arn': capacityProviderArn.encodeAs('arn').toTfJson(),
     'execution_environment_memory_gib_per_vcpu':
         ?executionEnvironmentMemoryGibPerVcpu?.toTfJson(),
     'per_execution_environment_max_concurrency':
@@ -666,20 +671,20 @@ final class AwsLambdaFunction extends Resource {
     super.localName, {
     EnumList<LambdaFunctionArchitectures>? architectures,
     TfArg<String>? codeSha256,
-    TfArg<String>? codeSigningConfigArn,
+    RefTo<AwsLambdaCodeSigningConfig>? codeSigningConfigArn,
     TfArg<String>? description,
     required LambdaFunctionCode code,
     required TfArg<String> functionName,
     TfArg<String>? handler,
     RefTo<AwsKmsKey>? kmsKeyArn,
-    TfArg<List<String>>? layers,
+    TfArg<List<RefTo<AwsLambdaLayerVersion>>>? layers,
     TfArg<num>? memorySize,
     LambdaFunctionPackageType? packageType,
     TfArg<bool>? publish,
     LambdaFunctionPublishTo? publishTo,
     TfArg<String>? region,
     TfArg<bool>? replaceSecurityGroupsOnDestroy,
-    TfArg<List<String>>? replacementSecurityGroupIds,
+    TfArg<List<RefTo<AwsSecurityGroup>>>? replacementSecurityGroupIds,
     TfArg<num>? reservedConcurrentExecutions,
     required RefTo<AwsIamRole> role,
     LambdaFunctionRuntime? runtime,
@@ -713,13 +718,13 @@ final class AwsLambdaFunction extends Resource {
          argMap: {
            'architectures': ?architectures,
            'code_sha256': ?codeSha256,
-           'code_signing_config_arn': ?codeSigningConfigArn,
+           'code_signing_config_arn': ?codeSigningConfigArn?.encodeAs('arn'),
            'description': ?description,
            ...code.argMap,
            'function_name': functionName,
            'handler': ?handler,
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
-           'layers': ?layers,
+           'layers': ?layers?.encodeAs('arn'),
            'memory_size': ?memorySize,
            'package_type': ?packageType,
            'publish': ?publish,
@@ -727,7 +732,8 @@ final class AwsLambdaFunction extends Resource {
            'region': ?region,
            'replace_security_groups_on_destroy':
                ?replaceSecurityGroupsOnDestroy,
-           'replacement_security_group_ids': ?replacementSecurityGroupIds,
+           'replacement_security_group_ids': ?replacementSecurityGroupIds
+               ?.encodeAs('id'),
            'reserved_concurrent_executions': ?reservedConcurrentExecutions,
            'role': role.encodeAs('arn'),
            'runtime': ?runtime,

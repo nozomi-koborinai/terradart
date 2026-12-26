@@ -3,9 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ec2_transit_gateway.dart' show AwsEc2TransitGateway;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../networkfirewall/aws_networkfirewall_firewall_policy.dart'
+    show AwsNetworkfirewallFirewallPolicy;
 
 /// Sensitive field paths for `aws_networkfirewall_firewall`.
 const Set<String> _awsNetworkfirewallFirewallSensitive = <String>{};
@@ -44,7 +47,7 @@ sealed class NetworkfirewallFirewallAttachment {
 
   /// Sets `transit_gateway_id`.
   const factory NetworkfirewallFirewallAttachment.transitGatewayId(
-    TfArg<String> transitGatewayId,
+    RefTo<AwsEc2TransitGateway> transitGatewayId,
   ) = NetworkfirewallFirewallAttachmentTransitGatewayId;
 
   /// Sets `vpc_id`.
@@ -71,7 +74,7 @@ final class NetworkfirewallFirewallAttachmentTransitGatewayId
     this.transitGatewayId,
   );
 
-  final TfArg<String> transitGatewayId;
+  final RefTo<AwsEc2TransitGateway> transitGatewayId;
 
   @internal
   @override
@@ -80,13 +83,13 @@ final class NetworkfirewallFirewallAttachmentTransitGatewayId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'transit_gateway_id': transitGatewayId.toTfJson(),
+    'transit_gateway_id': transitGatewayId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'transit_gateway_id': transitGatewayId,
+    'transit_gateway_id': transitGatewayId.encodeAs('id'),
   };
 }
 
@@ -223,7 +226,7 @@ final class AwsNetworkfirewallFirewall extends Resource {
     TfArg<bool>? deleteProtection,
     TfArg<String>? description,
     EnumList<NetworkfirewallFirewallEnabledAnalysisTypes>? enabledAnalysisTypes,
-    required TfArg<String> firewallPolicyArn,
+    required RefTo<AwsNetworkfirewallFirewallPolicy> firewallPolicyArn,
     TfArg<bool>? firewallPolicyChangeProtection,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -246,7 +249,7 @@ final class AwsNetworkfirewallFirewall extends Resource {
            'delete_protection': ?deleteProtection,
            'description': ?description,
            'enabled_analysis_types': ?enabledAnalysisTypes,
-           'firewall_policy_arn': firewallPolicyArn,
+           'firewall_policy_arn': firewallPolicyArn.encodeAs('arn'),
            'firewall_policy_change_protection': ?firewallPolicyChangeProtection,
            'name': name,
            'region': ?region,

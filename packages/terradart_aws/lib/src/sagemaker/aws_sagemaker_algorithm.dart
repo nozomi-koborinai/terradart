@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_sagemaker_algorithm`.
@@ -3826,13 +3827,13 @@ final class SagemakerAlgorithmValidationSpecification {
     this.validationProfiles,
   });
 
-  final TfArg<String> validationRole;
+  final RefTo<AwsIamRole> validationRole;
 
   final List<SagemakerAlgorithmValidationProfiles>? validationProfiles;
 
   @internal
   Map<String, Object?> encode() => {
-    'validation_role': validationRole.toTfJson(),
+    'validation_role': validationRole.encodeAs('arn').toTfJson(),
     if (validationProfiles != null)
       'validation_profiles': [for (final e in validationProfiles!) e.encode()],
   };

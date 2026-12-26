@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_ipam_pool.dart' show AwsVpcIpamPool;
+
 /// Sensitive field paths for `aws_vpc_ipam_pool_cidr_allocation`.
 const Set<String> _awsVpcIpamPoolCidrAllocationSensitive = <String>{};
 
@@ -83,7 +85,7 @@ final class AwsVpcIpamPoolCidrAllocation extends Resource {
     VpcIpamPoolCidrAllocationCidr? cidr,
     TfArg<String>? description,
     TfArg<List<String>>? disallowedCidrs,
-    required TfArg<String> ipamPoolId,
+    required RefTo<AwsVpcIpamPool> ipamPoolId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -96,7 +98,7 @@ final class AwsVpcIpamPoolCidrAllocation extends Resource {
            ...?cidr?.argMap,
            'description': ?description,
            'disallowed_cidrs': ?disallowedCidrs,
-           'ipam_pool_id': ipamPoolId,
+           'ipam_pool_id': ipamPoolId.encodeAs('id'),
            'region': ?region,
            'tags': ?tags,
          },

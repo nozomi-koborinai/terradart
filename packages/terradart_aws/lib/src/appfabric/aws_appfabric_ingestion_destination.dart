@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appfabric/aws_appfabric_app_bundle.dart' show AwsAppfabricAppBundle;
+import '../appfabric/aws_appfabric_ingestion.dart' show AwsAppfabricIngestion;
+import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
+    show AwsKinesisFirehoseDeliveryStream;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_appfabric_ingestion_destination`.
@@ -61,10 +65,12 @@ final class AppfabricIngestionDestination {
 final class AppfabricIngestionDestinationFirehoseStream {
   const AppfabricIngestionDestinationFirehoseStream({required this.streamName});
 
-  final TfArg<String> streamName;
+  final RefTo<AwsKinesisFirehoseDeliveryStream> streamName;
 
   @internal
-  Map<String, Object?> encode() => {'stream_name': streamName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'stream_name': streamName.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `destination_configuration.audit_log.destination.s3_bucket` block of
@@ -167,8 +173,8 @@ extension type const AppfabricIngestionDestinationSchema._(TfArg<String> _)
 final class AwsAppfabricIngestionDestination extends Resource {
   AwsAppfabricIngestionDestination(
     super.localName, {
-    required TfArg<String> appBundleArn,
-    required TfArg<String> ingestionArn,
+    required RefTo<AwsAppfabricAppBundle> appBundleArn,
+    required RefTo<AwsAppfabricIngestion> ingestionArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     List<AppfabricIngestionDestinationConfiguration>? destinationConfiguration,
@@ -181,8 +187,8 @@ final class AwsAppfabricIngestionDestination extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_bundle_arn': appBundleArn,
-           'ingestion_arn': ingestionArn,
+           'app_bundle_arn': appBundleArn.encodeAs('arn'),
+           'ingestion_arn': ingestionArn.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            if (destinationConfiguration != null)

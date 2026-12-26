@@ -5,6 +5,9 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
+import '../ssm/aws_ssm_maintenance_window.dart' show AwsSsmMaintenanceWindow;
 
 /// Sensitive field paths for `aws_ssm_maintenance_window_task`.
 const Set<String> _awsSsmMaintenanceWindowTaskSensitive = <String>{
@@ -204,7 +207,7 @@ final class SsmMaintenanceWindowTaskRunCommandParameters {
 
   final TfArg<String>? documentVersion;
 
-  final TfArg<String>? outputS3Bucket;
+  final RefTo<AwsS3Bucket>? outputS3Bucket;
 
   final TfArg<String>? outputS3KeyPrefix;
 
@@ -224,7 +227,7 @@ final class SsmMaintenanceWindowTaskRunCommandParameters {
     'document_hash': ?documentHash?.toTfJson(),
     'document_hash_type': ?documentHashType?.toTfJson(),
     'document_version': ?documentVersion?.toTfJson(),
-    'output_s3_bucket': ?outputS3Bucket?.toTfJson(),
+    'output_s3_bucket': ?outputS3Bucket?.encodeAs('id').toTfJson(),
     'output_s3_key_prefix': ?outputS3KeyPrefix?.toTfJson(),
     'service_role_arn': ?serviceRoleArn?.encodeAs('arn').toTfJson(),
     'timeout_seconds': ?timeoutSeconds?.toTfJson(),
@@ -290,7 +293,7 @@ final class SsmMaintenanceWindowTaskNotificationConfig {
     this.notificationType,
   });
 
-  final TfArg<String>? notificationArn;
+  final RefTo<AwsSnsTopic>? notificationArn;
 
   final EnumList<SsmMaintenanceWindowTaskNotificationEvents>?
   notificationEvents;
@@ -299,7 +302,7 @@ final class SsmMaintenanceWindowTaskNotificationConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'notification_arn': ?notificationArn?.toTfJson(),
+    'notification_arn': ?notificationArn?.encodeAs('arn').toTfJson(),
     'notification_events': ?notificationEvents?.toTfJson(),
     'notification_type': ?notificationType?.toTfJson(),
   };
@@ -403,7 +406,7 @@ final class AwsSsmMaintenanceWindowTask extends Resource {
     RefTo<AwsIamRole>? serviceRoleArn,
     required TfArg<String> taskArn,
     required SsmMaintenanceWindowTaskType taskType,
-    required TfArg<String> windowId,
+    required RefTo<AwsSsmMaintenanceWindow> windowId,
     List<SsmMaintenanceWindowTaskTargets>? targets,
     SsmMaintenanceWindowTaskInvocationParameters? taskInvocationParameters,
     super.lifecycle,
@@ -423,7 +426,7 @@ final class AwsSsmMaintenanceWindowTask extends Resource {
            'service_role_arn': ?serviceRoleArn?.encodeAs('arn'),
            'task_arn': taskArn,
            'task_type': taskType,
-           'window_id': windowId,
+           'window_id': windowId.encodeAs('id'),
            if (targets != null)
              'targets': TfArg.literal([for (final e in targets) e.encode()]),
            if (taskInvocationParameters != null)

@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../sfn/aws_sfn_alias.dart';
+import '../sfn/aws_sfn_state_machine.dart' show AwsSfnStateMachine;
 
 /// Sensitive field paths for `aws_sfn_alias`.
 const Set<String> _awsSfnAliasSensitive = <String>{};
@@ -14,7 +15,7 @@ final class DataAwsSfnAlias extends Data {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<String> statemachineArn,
+    required RefTo<AwsSfnStateMachine> statemachineArn,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +25,7 @@ final class DataAwsSfnAlias extends Data {
            'description': ?description,
            'name': name,
            'region': ?region,
-           'statemachine_arn': statemachineArn,
+           'statemachine_arn': statemachineArn.encodeAs('arn'),
          },
        );
 

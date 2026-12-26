@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workspacesweb/aws_workspacesweb_ip_access_settings.dart'
+    show AwsWorkspaceswebIpAccessSettings;
+import '../workspacesweb/aws_workspacesweb_portal.dart'
+    show AwsWorkspaceswebPortal;
+
 /// Sensitive field paths for `aws_workspacesweb_ip_access_settings_association`.
 const Set<String> _awsWorkspaceswebIpAccessSettingsAssociationSensitive =
     <String>{};
@@ -10,8 +15,8 @@ const Set<String> _awsWorkspaceswebIpAccessSettingsAssociationSensitive =
 final class AwsWorkspaceswebIpAccessSettingsAssociation extends Resource {
   AwsWorkspaceswebIpAccessSettingsAssociation(
     super.localName, {
-    required TfArg<String> ipAccessSettingsArn,
-    required TfArg<String> portalArn,
+    required RefTo<AwsWorkspaceswebIpAccessSettings> ipAccessSettingsArn,
+    required RefTo<AwsWorkspaceswebPortal> portalArn,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,
@@ -20,8 +25,10 @@ final class AwsWorkspaceswebIpAccessSettingsAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ip_access_settings_arn': ipAccessSettingsArn,
-           'portal_arn': portalArn,
+           'ip_access_settings_arn': ipAccessSettingsArn.encodeAs(
+             'ip_access_settings_arn',
+           ),
+           'portal_arn': portalArn.encodeAs('portal_arn'),
            'region': ?region,
          },
        );

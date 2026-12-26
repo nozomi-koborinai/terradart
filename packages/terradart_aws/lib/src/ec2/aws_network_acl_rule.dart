@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_network_acl.dart' show AwsNetworkAcl;
+
 /// Sensitive field paths for `aws_network_acl_rule`.
 const Set<String> _awsNetworkAclRuleSensitive = <String>{};
 
@@ -97,7 +99,7 @@ final class AwsNetworkAclRule extends Resource {
     TfArg<num>? fromPort,
     TfArg<num>? icmpCode,
     TfArg<num>? icmpType,
-    required TfArg<String> networkAclId,
+    required RefTo<AwsNetworkAcl> networkAclId,
     required TfArg<String> protocol,
     TfArg<String>? region,
     required NetworkAclRuleAction ruleAction,
@@ -115,7 +117,7 @@ final class AwsNetworkAclRule extends Resource {
            'from_port': ?fromPort,
            'icmp_code': ?icmpCode,
            'icmp_type': ?icmpType,
-           'network_acl_id': networkAclId,
+           'network_acl_id': networkAclId.encodeAs('id'),
            'protocol': protocol,
            'region': ?region,
            'rule_action': ruleAction,

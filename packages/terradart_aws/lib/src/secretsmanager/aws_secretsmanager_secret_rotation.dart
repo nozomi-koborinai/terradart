@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+
 /// Sensitive field paths for `aws_secretsmanager_secret_rotation`.
 const Set<String> _awsSecretsmanagerSecretRotationSensitive = <String>{};
 
@@ -113,11 +116,11 @@ final class SecretsmanagerSecretRotationScheduleExpression
 final class AwsSecretsmanagerSecretRotation extends Resource {
   AwsSecretsmanagerSecretRotation(
     super.localName, {
-    TfArg<String>? externalSecretRotationRoleArn,
+    RefTo<AwsIamRole>? externalSecretRotationRoleArn,
     TfArg<String>? region,
     TfArg<bool>? rotateImmediately,
     TfArg<bool>? rotationEnabled,
-    TfArg<String>? rotationLambdaArn,
+    RefTo<AwsLambdaFunction>? rotationLambdaArn,
     required TfArg<String> secretId,
     List<SecretsmanagerSecretRotationExternalSecretRotationMetadata>?
     externalSecretRotationMetadata,
@@ -129,11 +132,12 @@ final class AwsSecretsmanagerSecretRotation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'external_secret_rotation_role_arn': ?externalSecretRotationRoleArn,
+           'external_secret_rotation_role_arn': ?externalSecretRotationRoleArn
+               ?.encodeAs('arn'),
            'region': ?region,
            'rotate_immediately': ?rotateImmediately,
            'rotation_enabled': ?rotationEnabled,
-           'rotation_lambda_arn': ?rotationLambdaArn,
+           'rotation_lambda_arn': ?rotationLambdaArn?.encodeAs('arn'),
            'secret_id': secretId,
            if (externalSecretRotationMetadata != null)
              'external_secret_rotation_metadata': TfArg.literal([

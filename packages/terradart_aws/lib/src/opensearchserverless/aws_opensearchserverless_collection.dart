@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../opensearchserverless/aws_opensearchserverless_collection_group.dart'
+    show AwsOpensearchserverlessCollectionGroup;
+
 /// Sensitive field paths for `aws_opensearchserverless_collection`.
 const Set<String> _awsOpensearchserverlessCollectionSensitive = <String>{};
 
@@ -60,7 +63,7 @@ extension type const OpensearchserverlessCollectionType._(TfArg<String> _)
 final class AwsOpensearchserverlessCollection extends Resource {
   AwsOpensearchserverlessCollection(
     super.localName, {
-    TfArg<String>? collectionGroupName,
+    RefTo<AwsOpensearchserverlessCollectionGroup>? collectionGroupName,
     TfArg<String>? description,
     TfArg<List<Map<String, Object?>>>? encryptionConfig,
     required TfArg<String> name,
@@ -76,7 +79,7 @@ final class AwsOpensearchserverlessCollection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'collection_group_name': ?collectionGroupName,
+           'collection_group_name': ?collectionGroupName?.encodeAs('name'),
            'description': ?description,
            'encryption_config': ?encryptionConfig,
            'name': name,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigatewayv2/aws_apigatewayv2_api.dart' show AwsApigatewayv2Api;
+
 /// Sensitive field paths for `aws_apigatewayv2_deployment`.
 const Set<String> _awsApigatewayv2DeploymentSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsApigatewayv2DeploymentSensitive = <String>{};
 final class AwsApigatewayv2Deployment extends Resource {
   AwsApigatewayv2Deployment(
     super.localName, {
-    required TfArg<String> apiId,
+    required RefTo<AwsApigatewayv2Api> apiId,
     TfArg<String>? description,
     TfArg<String>? region,
     TfArg<Map<String, String>>? triggers,
@@ -20,7 +22,7 @@ final class AwsApigatewayv2Deployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_id': apiId,
+           'api_id': apiId.encodeAs('id'),
            'description': ?description,
            'region': ?region,
            'triggers': ?triggers,

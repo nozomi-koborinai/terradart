@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognito/aws_cognito_user_pool.dart' show AwsCognitoUserPool;
+
 /// Sensitive field paths for `aws_cognito_user_pool_clients`.
 const Set<String> _awsCognitoUserPoolClientsSensitive = <String>{};
 
@@ -10,13 +12,13 @@ final class DataAwsCognitoUserPoolClients extends Data {
   DataAwsCognitoUserPoolClients(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> userPoolId,
+    required RefTo<AwsCognitoUserPool> userPoolId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'region': ?region, 'user_pool_id': userPoolId},
+         argMap: {'region': ?region, 'user_pool_id': userPoolId.encodeAs('id')},
        );
 
   static const String tfType = 'aws_cognito_user_pool_clients';

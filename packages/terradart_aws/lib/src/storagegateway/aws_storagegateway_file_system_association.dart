@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_windows_file_system.dart' show AwsFsxWindowsFileSystem;
+import '../storagegateway/aws_storagegateway_gateway.dart'
+    show AwsStoragegatewayGateway;
+
 /// Sensitive field paths for `aws_storagegateway_file_system_association`.
 const Set<String> _awsStoragegatewayFileSystemAssociationSensitive = <String>{
   'password',
@@ -29,8 +33,8 @@ final class AwsStoragegatewayFileSystemAssociation extends Resource {
   AwsStoragegatewayFileSystemAssociation(
     super.localName, {
     TfArg<String>? auditDestinationArn,
-    required TfArg<String> gatewayArn,
-    required TfArg<String> locationArn,
+    required RefTo<AwsStoragegatewayGateway> gatewayArn,
+    required RefTo<AwsFsxWindowsFileSystem> locationArn,
     required Sensitive<String> password,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -44,8 +48,8 @@ final class AwsStoragegatewayFileSystemAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'audit_destination_arn': ?auditDestinationArn,
-           'gateway_arn': gatewayArn,
-           'location_arn': locationArn,
+           'gateway_arn': gatewayArn.encodeAs('arn'),
+           'location_arn': locationArn.encodeAs('arn'),
            'password': password,
            'region': ?region,
            'tags': ?tags,

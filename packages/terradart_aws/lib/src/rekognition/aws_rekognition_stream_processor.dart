@@ -4,7 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kinesis/aws_kinesis_stream.dart' show AwsKinesisStream;
+import '../kinesis/aws_kinesis_video_stream.dart' show AwsKinesisVideoStream;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../rekognition/aws_rekognition_collection.dart'
+    show AwsRekognitionCollection;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -44,10 +48,10 @@ final class RekognitionStreamProcessorInput {
 final class RekognitionStreamProcessorKinesisVideoStream {
   const RekognitionStreamProcessorKinesisVideoStream({required this.arn});
 
-  final TfArg<String> arn;
+  final RefTo<AwsKinesisVideoStream> arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+  Map<String, Object?> encode() => {'arn': arn.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `notification_channel` block of
@@ -134,10 +138,10 @@ final class RekognitionStreamProcessorOutputS3Destination
 final class RekognitionStreamProcessorKinesisDataStream {
   const RekognitionStreamProcessorKinesisDataStream({this.arn});
 
-  final TfArg<String>? arn;
+  final RefTo<AwsKinesisStream>? arn;
 
   @internal
-  Map<String, Object?> encode() => {'arn': ?arn?.toTfJson()};
+  Map<String, Object?> encode() => {'arn': ?arn?.encodeAs('arn').toTfJson()};
 }
 
 /// Typed helper for the `output.s3_destination` block of
@@ -380,13 +384,13 @@ final class RekognitionStreamProcessorFaceSearch {
     this.faceMatchThreshold,
   });
 
-  final TfArg<String> collectionId;
+  final RefTo<AwsRekognitionCollection> collectionId;
 
   final TfArg<num>? faceMatchThreshold;
 
   @internal
   Map<String, Object?> encode() => {
-    'collection_id': collectionId.toTfJson(),
+    'collection_id': collectionId.encodeAs('id').toTfJson(),
     'face_match_threshold': ?faceMatchThreshold?.toTfJson(),
   };
 }

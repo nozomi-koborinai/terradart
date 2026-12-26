@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ce/aws_ce_anomaly_monitor.dart' show AwsCeAnomalyMonitor;
+
 /// Sensitive field paths for `aws_ce_anomaly_subscription`.
 const Set<String> _awsCeAnomalySubscriptionSensitive = <String>{};
 
@@ -513,7 +515,7 @@ final class AwsCeAnomalySubscription extends Resource {
     super.localName, {
     TfArg<String>? accountId,
     required CeAnomalySubscriptionFrequency frequency,
-    required TfArg<List<String>> monitorArnList,
+    required TfArg<List<RefTo<AwsCeAnomalyMonitor>>> monitorArnList,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     required List<CeAnomalySubscriptionSubscriber> subscriber,
@@ -527,7 +529,7 @@ final class AwsCeAnomalySubscription extends Resource {
          argMap: {
            'account_id': ?accountId,
            'frequency': frequency,
-           'monitor_arn_list': monitorArnList,
+           'monitor_arn_list': monitorArnList.encodeAs('arn'),
            'name': name,
            'tags': ?tags,
            'subscriber': TfArg.literal([

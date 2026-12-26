@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../pinpointsmsvoicev2/aws_pinpointsmsvoicev2_opt_out_list.dart'
+    show AwsPinpointsmsvoicev2OptOutList;
+
 /// Sensitive field paths for `aws_pinpointsmsvoicev2_phone_number`.
 const Set<String> _awsPinpointsmsvoicev2PhoneNumberSensitive = <String>{};
 
@@ -102,14 +106,14 @@ final class AwsPinpointsmsvoicev2PhoneNumber extends Resource {
     required EnumList<Pinpointsmsvoicev2PhoneNumberCapabilities>
     numberCapabilities,
     required Pinpointsmsvoicev2PhoneNumberType numberType,
-    TfArg<String>? optOutListName,
+    RefTo<AwsPinpointsmsvoicev2OptOutList>? optOutListName,
     TfArg<String>? region,
     TfArg<String>? registrationId,
     TfArg<bool>? selfManagedOptOutsEnabled,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? twoWayChannelArn,
     TfArg<bool>? twoWayChannelEnabled,
-    TfArg<String>? twoWayChannelRole,
+    RefTo<AwsIamRole>? twoWayChannelRole,
     TfArg<bool>? waitForActive,
     super.lifecycle,
     super.dependsOn,
@@ -124,14 +128,14 @@ final class AwsPinpointsmsvoicev2PhoneNumber extends Resource {
            'message_type': messageType,
            'number_capabilities': numberCapabilities,
            'number_type': numberType,
-           'opt_out_list_name': ?optOutListName,
+           'opt_out_list_name': ?optOutListName?.encodeAs('name'),
            'region': ?region,
            'registration_id': ?registrationId,
            'self_managed_opt_outs_enabled': ?selfManagedOptOutsEnabled,
            'tags': ?tags,
            'two_way_channel_arn': ?twoWayChannelArn,
            'two_way_channel_enabled': ?twoWayChannelEnabled,
-           'two_way_channel_role': ?twoWayChannelRole,
+           'two_way_channel_role': ?twoWayChannelRole?.encodeAs('arn'),
            'wait_for_active': ?waitForActive,
          },
        );

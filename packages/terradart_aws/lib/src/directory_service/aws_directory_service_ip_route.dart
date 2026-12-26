@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../directory_service/aws_directory_service_directory.dart'
+    show AwsDirectoryServiceDirectory;
+
 /// Sensitive field paths for `aws_directory_service_ip_route`.
 const Set<String> _awsDirectoryServiceIpRouteSensitive = <String>{};
 
@@ -79,7 +82,7 @@ final class AwsDirectoryServiceIpRoute extends Resource {
     super.localName, {
     required DirectoryServiceIpRouteCidr cidr,
     TfArg<String>? description,
-    required TfArg<String> directoryId,
+    required RefTo<AwsDirectoryServiceDirectory> directoryId,
     TfArg<String>? region,
     TfArg<bool>? updateSecurityGroupForDirectoryControllers,
     super.lifecycle,
@@ -91,7 +94,7 @@ final class AwsDirectoryServiceIpRoute extends Resource {
          argMap: {
            ...cidr.argMap,
            'description': ?description,
-           'directory_id': directoryId,
+           'directory_id': directoryId.encodeAs('id'),
            'region': ?region,
            'update_security_group_for_directory_controllers':
                ?updateSecurityGroupForDirectoryControllers,

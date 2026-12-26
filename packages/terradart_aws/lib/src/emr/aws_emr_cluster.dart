@@ -3,8 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
+import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../emr/aws_emr_security_configuration.dart'
+    show AwsEmrSecurityConfiguration;
+import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_emr_cluster`.
 const Set<String> _awsEmrClusterSensitive = <String>{
@@ -461,35 +467,41 @@ final class EmrClusterEc2Attributes {
     this.subnet,
   });
 
-  final TfArg<String>? additionalMasterSecurityGroups;
+  final RefTo<AwsSecurityGroup>? additionalMasterSecurityGroups;
 
-  final TfArg<String>? additionalSlaveSecurityGroups;
+  final RefTo<AwsSecurityGroup>? additionalSlaveSecurityGroups;
 
-  final TfArg<String>? emrManagedMasterSecurityGroup;
+  final RefTo<AwsSecurityGroup>? emrManagedMasterSecurityGroup;
 
-  final TfArg<String>? emrManagedSlaveSecurityGroup;
+  final RefTo<AwsSecurityGroup>? emrManagedSlaveSecurityGroup;
 
-  final TfArg<String> instanceProfile;
+  final RefTo<AwsIamInstanceProfile> instanceProfile;
 
   final TfArg<String>? keyName;
 
-  final TfArg<String>? serviceAccessSecurityGroup;
+  final RefTo<AwsSecurityGroup>? serviceAccessSecurityGroup;
 
   final EmrClusterSubnet? subnet;
 
   @internal
   Map<String, Object?> encode() => {
     'additional_master_security_groups': ?additionalMasterSecurityGroups
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'additional_slave_security_groups': ?additionalSlaveSecurityGroups
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'emr_managed_master_security_group': ?emrManagedMasterSecurityGroup
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'emr_managed_slave_security_group': ?emrManagedSlaveSecurityGroup
-        ?.toTfJson(),
-    'instance_profile': instanceProfile.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
+    'instance_profile': instanceProfile.encodeAs('arn').toTfJson(),
     'key_name': ?keyName?.toTfJson(),
-    'service_access_security_group': ?serviceAccessSecurityGroup?.toTfJson(),
+    'service_access_security_group': ?serviceAccessSecurityGroup
+        ?.encodeAs('id')
+        .toTfJson(),
     ...?subnet?.encode(),
   };
 }
@@ -660,13 +672,13 @@ final class AwsEmrCluster extends Resource {
     super.localName, {
     TfArg<String>? additionalInfo,
     TfArg<List<String>>? applications,
-    TfArg<String>? autoscalingRole,
+    RefTo<AwsIamRole>? autoscalingRole,
     EmrClusterConfigurations? configurations,
-    TfArg<String>? customAmiId,
+    RefTo<AwsAmi>? customAmiId,
     TfArg<num>? ebsRootVolumeSize,
     TfArg<bool>? keepJobFlowAliveWhenNoSteps,
     EnumList<EmrClusterListStepsStates>? listStepsStates,
-    TfArg<String>? logEncryptionKmsKeyId,
+    RefTo<AwsKmsKey>? logEncryptionKmsKeyId,
     TfArg<String>? logUri,
     required TfArg<String> name,
     TfArg<String>? osReleaseLabel,
@@ -674,7 +686,7 @@ final class AwsEmrCluster extends Resource {
     TfArg<String>? region,
     required TfArg<String> releaseLabel,
     EmrClusterScaleDownBehavior? scaleDownBehavior,
-    TfArg<String>? securityConfiguration,
+    RefTo<AwsEmrSecurityConfiguration>? securityConfiguration,
     required RefTo<AwsIamRole> serviceRole,
     TfArg<List<Map<String, Object?>>>? step,
     TfArg<num>? stepConcurrencyLevel,
@@ -699,13 +711,13 @@ final class AwsEmrCluster extends Resource {
          argMap: {
            'additional_info': ?additionalInfo,
            'applications': ?applications,
-           'autoscaling_role': ?autoscalingRole,
+           'autoscaling_role': ?autoscalingRole?.encodeAs('arn'),
            ...?configurations?.argMap,
-           'custom_ami_id': ?customAmiId,
+           'custom_ami_id': ?customAmiId?.encodeAs('id'),
            'ebs_root_volume_size': ?ebsRootVolumeSize,
            'keep_job_flow_alive_when_no_steps': ?keepJobFlowAliveWhenNoSteps,
            'list_steps_states': ?listStepsStates,
-           'log_encryption_kms_key_id': ?logEncryptionKmsKeyId,
+           'log_encryption_kms_key_id': ?logEncryptionKmsKeyId?.encodeAs('arn'),
            'log_uri': ?logUri,
            'name': name,
            'os_release_label': ?osReleaseLabel,
@@ -713,7 +725,7 @@ final class AwsEmrCluster extends Resource {
            'region': ?region,
            'release_label': releaseLabel,
            'scale_down_behavior': ?scaleDownBehavior,
-           'security_configuration': ?securityConfiguration,
+           'security_configuration': ?securityConfiguration?.encodeAs('name'),
            'service_role': serviceRole.encodeAs('arn'),
            'step': ?step,
            'step_concurrency_level': ?stepConcurrencyLevel,
