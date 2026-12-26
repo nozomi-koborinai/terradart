@@ -8,7 +8,6 @@ const argumentRulesSource = 'website/src/content/docs/docs/arguments.md';
 
 const argumentRulesFixedCopies = [
   'README.md',
-  'website/src/content/docs/docs/getting-started.mdx',
   'skills/terradart/SKILL.md',
   'packages/terradart_core/lib/src/tf_arg.dart',
   'packages/terradart_core/lib/src/ref_to.dart',

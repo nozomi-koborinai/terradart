@@ -5,11 +5,13 @@ description: Create a Terradart project with terradart init, then see each piece
 
 import { CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
 
-This guide matches the [README quickstart](https://github.com/nozomi-koborinai/terradart#quickstart) for the **0.39.x** line. Terradart is in **alpha**, the phase where it gets into people's hands and their feedback shapes the API. Breaking changes land only on **minor** bumps. See [Status & versioning](/docs/status/) for the change policy and the [path to beta](/docs/status/#path-to-beta).
+Define a cloud resource in Dart, provision it with one command, and read its outputs back in your app as typed Dart. For Google Cloud, AWS, Azure, Cloudflare, and Supabase, the [`terradart` command](/docs/cli/) downloads a checksum-verified OpenTofu automatically (Appwrite requires Terraform on your `PATH`).
+
+This guide tracks the **0.39.x** **alpha** line — breaking changes land only on **minor** bumps (see [Status & versioning](/docs/status/) and the [path to beta](/docs/status/#path-to-beta)).
 
 ## Choose your path
 
-Each of these is one path you can paste, from installing the `terradart` command to an apply. The rest of this page builds the same pieces by hand, one at a time.
+Each of these is one path you can paste, from installing the `terradart` command to an apply.
 
 <CardGrid>
   <LinkCard title="Start from an existing Flutter app" description="infra/ beside the app, and the outputs typed in the app through dart-define." href="/docs/start/flutter-app/" />
@@ -18,70 +20,28 @@ Each of these is one path you can paste, from installing the `terradart` command
   <LinkCard title="Let an AI agent do it" description="The Terradart Agent Skill, and the plan you approve." href="/docs/start/ai-agent/" />
 </CardGrid>
 
-## Prerequisites
-
-- Dart SDK ≥ 3.12
-- Nothing else to install for plan and apply: the [`terradart` command](/docs/cli/) downloads a checksum-verified OpenTofu on first use, or runs the `tofu` or `terraform` already on your `PATH`.
-- Appwrite only: [Terraform](https://developer.hashicorp.com/terraform/install) on your `PATH`. The `appwrite/appwrite` provider is published to the Terraform registry only, so OpenTofu cannot install it, and an Appwrite Stack runs on Terraform (`--engine terraform`, or `terraform` as the `engine` of the `terradart` section of `pubspec.yaml`).
-- Credentials for your provider at apply time — Google Cloud Application Default Credentials (`gcloud auth application-default login`), the AWS SDK credential chain, `ARM_CLIENT_ID` and the other `ARM_*` variables, `CLOUDFLARE_API_TOKEN`, `APPWRITE_API_KEY`, or `SUPABASE_ACCESS_TOKEN`. Synth needs none, and none are written into the output.
-
-## 1. Create a project
-
-Install the [`terradart` command](/docs/cli/) once, and let it write the project:
+Or install the CLI, scaffold a new project with `terradart init`, and run your first plan (inside a Flutter app, `terradart init` also wires the generated outputs reader and `--dart-define-from-file` path automatically):
 
 ```bash
 dart install terradart_cli
-terradart init --provider google --env dev,prd --gcp-project dev=acme-dev,prd=acme-prd --backend local
-cd infra
-terradart plan --env dev
-```
-
-`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH` — see [The terradart command — Install](/docs/cli/#install) for per-platform defaults, the macOS zsh setup, and `dart uninstall terradart_cli`.
-
-For a one-off run without installing globally, Dart 3.12+ runs the remote package executable directly: `dart run terradart_cli:terradart@ init ...`.
-
-`terradart init` writes `infra/` (or the directory you name), runs `dart pub get` in it, and prints what to run next. The project plans as it is:
-
-| File | Holds |
-|---|---|
-| `pubspec.yaml` | `terradart_core` and the provider packages, at the command's own version; with Appwrite, the `terraform` engine in its `terradart` section |
-| `lib/env.dart` | the `Env` enum: each environment and its values — project or account ID, region, state bucket |
-| `lib/stack.dart` | a Stack with the provider, the backend, one resource and one output |
-| `bin/infra.dart` | the entry point, which hands the environments to `runEnvironments` |
-| `.gitignore` | `tf-out/` and `.terradart/` |
-| `README.md`, `AGENTS.md` | the next steps, and the commands and Agent Skill a coding agent works with |
-
-A value you did not give is a placeholder marked `TODO` in `lib/env.dart`.
-
-In a terminal, `terradart init` asks for what the flags leave out — the providers, the environment names, each environment's project, region or account ID, whether a state bucket exists — and ends by printing the `terradart init ...` command that gives the same answers as flags. Asked whether a bucket for the state already exists, *no* keeps the state in a local file (move it later with `terradart state migrate`); *yes* takes its name and the backend of your provider. Without a terminal it never asks and never chooses for you: `--provider`, `--env` and `--backend` (or `--state-bucket`) are required, and a run without them prints the command to edit; `--defaults` accepts `dev,prd` and local state. `--dry-run` lists the files without writing them, and an existing file is never overwritten without `--force`.
-
-| Flag | Takes |
-|---|---|
-| `--provider` | `google`, `aws`, `azure`, `cloudflare`, `appwrite`, comma-separated |
-| `--env` | any lowerCamelCase names, comma-separated |
-| `--gcp-project`, `--aws-region`, `--aws-account`, `--cloudflare-account`, `--appwrite-endpoint`, `--appwrite-project` | `<env>=<value>` pairs, or one value for every environment |
-| `--state-bucket` | a bucket that already exists, one name or `<env>=<name>` pairs: GCS for google, S3 for aws, R2 for cloudflare |
-| `--backend` | `local` (a file under `tf-out/`), `gcs`, `s3`, `azurerm` or `r2` |
-| `--defaults` | `--env dev,prd --backend local` |
-| `--[no-]flutter` | wiring to the Flutter app in the current directory |
-
-`--provider azure` needs the 0.36.0 CLI or later, the release that first published `terradart_azure`.
-
-`--backend azurerm` and `AzurermBackend` need 0.36.0 or later, the release that first published `terradart_azure`.
-
-Run inside a Flutter app, it also generates the reader the app imports into the app's `lib/generated/`, and declares the [define file](/docs/client-outputs/) the app builds with:
-
-```bash
 terradart init
-cd infra && terradart apply --env dev && cd ..
-flutter run --dart-define-from-file=infra/.terradart/dart_defines.dev.json
+cd infra && terradart plan --env dev
 ```
 
-A directory that already holds `*.tf` files, at any depth, gets no scaffold: `terradart init` names where it found them and points at [`terradart migrate`](/docs/migrate-from-hcl/) instead, and in a terminal offers to run its report.
+`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH`. See [The terradart command](/docs/cli/) for PATH setup, `terradart init` flags and generated files, and one-off runs with `dart run terradart_cli:terradart@`.
 
-The rest of this guide builds the same pieces by hand, one at a time.
+## Prerequisites
 
-## 2. Add dependencies
+- Dart SDK ≥ 3.12
+- Nothing else to install for Google Cloud, AWS, Azure, Cloudflare, or Supabase: the [`terradart` command](/docs/cli/) downloads a checksum-verified OpenTofu on first use, or runs the `tofu` or `terraform` already on your `PATH`.
+- Appwrite only: [Terraform](https://developer.hashicorp.com/terraform/install) on your `PATH`. The `appwrite/appwrite` provider is published to the Terraform registry only, so OpenTofu cannot install it, and an Appwrite Stack runs on Terraform (`--engine terraform`, or `terraform` as the `engine` of the `terradart` section of `pubspec.yaml`).
+- Credentials for your provider at apply time — Google Cloud Application Default Credentials (`gcloud auth application-default login`), the AWS SDK credential chain, `ARM_CLIENT_ID` and the other `ARM_*` variables, `CLOUDFLARE_API_TOKEN`, `APPWRITE_API_KEY`, or `SUPABASE_ACCESS_TOKEN`. Synth needs none, and none are written into the output.
+
+## Build a Stack by hand
+
+The steps below assemble the same pieces `terradart init` generates, one at a time.
+
+### 1. Add dependencies
 
 `terradart_core` plus the package for each provider your Stack uses (all on [pub.dev](https://pub.dev/packages/terradart_core)). Every provider barrel re-exports `terradart_core`, so the Stack itself imports only the barrels:
 
@@ -154,18 +114,33 @@ terradart:
 ```
 
 </TabItem>
+<TabItem label="Supabase">
+
+```yaml
+# pubspec.yaml
+name: my_app
+environment:
+  sdk: ^3.12.0
+dependencies:
+  terradart_core: ^0.39.0
+  terradart_supabase: ^0.39.0
+```
+
+</TabItem>
 </Tabs>
+
+Fetch the packages and install the [`terradart` command](/docs/cli/#install) (which synthesizes the Stack and runs `plan` or `apply` for you):
 
 ```bash
 dart pub get
 dart install terradart_cli
 ```
 
-The second line installs the [`terradart` command](/docs/cli/#install) into `$DART_DATA_HOME/install/bin` (which must be on your `PATH`); it synthesizes the Stack and runs `plan` or `apply` for you. For a one-off run without installing it, run `dart run terradart_cli:terradart@ <command>`. To pin it per project instead, `dart pub add --dev terradart_cli` and run it as `dart run terradart_cli:terradart`.
+`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH`. For a one-off run without installing it, run `dart run terradart_cli:terradart@ <command>`. To pin it per project instead, `dart pub add --dev terradart_cli` and run it as `dart run terradart_cli:terradart`.
 
 Each provider package wraps the whole catalog of its Terraform provider (Google's beta-only types live in [`terradart_google_beta`](https://pub.dev/packages/terradart_google_beta)), so any resource the provider documents has a factory. One Stack can mix packages.
 
-## 2. Define a Stack
+### 2. Define a Stack
 
 A Stack is one Terraform root module. `add` registers a resource; `addConstant` and `addOutput` declare what your app reads back — a constant at synth time, an output after apply — and `appExports` names the Dart file they are generated into:
 
@@ -315,97 +290,44 @@ final class UploadsStack extends Stack {
 Runnable: [`examples/appwrite_quickstart`](https://github.com/nozomi-koborinai/terradart/tree/main/examples/appwrite_quickstart), which covers every Appwrite factory.
 
 </TabItem>
-</Tabs>
-
-`.literal(...)` is a value known now; `...` is one Terraform resolves during apply. An argument that names another resource takes that resource's `ref`, as the Cloudflare record's `zoneId` does, and does not compile with the wrong kind. Both are Dart 3.10 dot shorthands, like the enum in `.cname` — every argument is typed, so the type name can be left out. A block inside another block or inside a sealed choice is built the same way, with `.new(...)`, such as the push configuration of a subscription's delivery. Keep the class name on a resource's own arguments (a Cloud Run service's `CloudRunV2ServiceTemplate`), where it tells a reader which block starts.
-
-### Writing arguments
-
-{/* argument-rules:start */}
-Pick the form by where the value comes from. The argument's type tells you which forms it takes, and a dot shorthand (`.literal`, `.new`, `.providedAl2023`) names the constructor of that type.
-
-| The value is | Write |
-|---|---|
-| known when you synth | `.literal(...)` |
-| another resource of this Stack (a `RefTo<R>` input) | its `ref` |
-| one attribute of another block | its getter |
-| a resource outside this Stack (a `RefTo<R>` input) | `.literal(...)` with its name, ID or ARN |
-| one of a fixed set (an enum) | the member |
-| one of several exclusive arguments (a sealed type) | the variant |
-| a nested block | its helper class; `.new(...)` inside another block or a variant |
-| a Terraform variable | the handle `variable<T>()` returns |
-| a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
-| a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
-| a string with a reference inside | `.expression(...)` around the getter's `.interpolation` |
-| a reference inside a literal list or map | the getter's `.interpolation` |
-| anything else Terraform evaluates | `.expression(...)` |
-
-Each row is an argument of this Stack body, marked with its row:
+<TabItem label="Supabase">
 
 ```dart
-final memory = variable<num>('memory_mb');
-final runtimeName = variable<String>('runtime');
-final dbPassword = variable<String>('db_password', sensitive: true);
+// lib/backend_stack.dart
+import 'package:terradart_supabase/project.dart';
+import 'package:terradart_supabase/provider.dart';
 
-final trust = add(
-  DataAwsIamPolicyDocument(
-    'trust',
-    statement: [
-      DataIamPolicyDocumentStatement(
-        actions: .literal(['sts:AssumeRole']), // known when you synth
-        principals: [
-          // a nested block inside another block
-          .new(
-            type: .literal('Service'),
-            identifiers: .literal(['lambda.amazonaws.com']),
-          ),
-        ],
-      ),
-    ],
-  ),
-);
-// one attribute of another block
-final role = add(AwsIamRole('hello', assumeRolePolicy: trust.json));
-add(
-  AwsLambdaFunction(
-    'hello',
-    functionName: .literal('hello'),
-    role: role.ref, // another resource of this Stack
-    runtime: .arg(runtimeName), // a variable in an enum input
-    code: .filename(.literal('build/fn.zip')), // a variant
-    memorySize: memory, // a Terraform variable
-    // a nested block
-    environment: LambdaFunctionEnvironment(
-      // a reference inside a literal map
-      variables: .literal({'ROLE_ARN': role.arn.interpolation}),
-    ),
-  ),
-);
-add(
-  AwsSsmParameter(
-    'db_password',
-    // a string with a reference inside
-    name: .expression('/${role.name.interpolation}/db_password'),
-    type: .securestring, // one of a fixed set
-    keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
-    value: .value(dbPassword), // a secret
-  ),
-);
-add(
-  AwsIamRole(
-    'deploy',
-    // anything else Terraform evaluates
-    assumeRolePolicy: .expression(r'${file("trust.json")}'),
-  ),
-);
+final class BackendStack extends Stack {
+  BackendStack()
+    : super(
+        providers: [const SupabaseProvider()],
+        appExports: AppExports('lib/generated/backend_stack.app.dart'),
+      ) {
+    final dbPassword = variable<String>('db_password', sensitive: true);
+    final project = add(SupabaseProject(
+      'app',
+      name: .literal('my-app'),
+      organizationId: .literal('my-org-slug'),
+      region: .usEast1,
+      databasePassword: .databasePasswordWo(dbPassword),
+      databasePasswordWoVersion: .literal(1),
+    ));
+    addConstant('projectName', .ref(project.name));
+    addOutput('project_ref', project.id);
+  }
+}
 ```
-{/* argument-rules:end */}
 
-More on each row: [Writing arguments](/docs/arguments/).
+More on Supabase — API keys, third-party sign-in, and branches: [Supabase](/docs/providers/supabase/).
 
-## 3. Synth Terraform JSON
+</TabItem>
+</Tabs>
 
-Synthesis is plain Dart: `bin/infra.dart`, the project's entry point, constructs the Stack and hands it to `runStack`, which writes it. The rest of this guide follows the Google Cloud Stack; for the others, construct `QueueStack()`, `EdgeStack` with your account ID, `UploadsStack()`, or `GroupStack()` the same way.
+A `.literal(...)` is a value known before deploy; an attribute getter (such as `topic.id` or `queue.url`) is a value Terraform resolves when the cloud creates the resource. An argument that names another resource takes that resource's `ref`, as the Cloudflare record's `zoneId` does, and does not compile with the wrong kind. Every argument is typed, so Dart dot shorthands (`.literal`, `.cname`, `.new`) let you omit the type name. See [Writing arguments](/docs/arguments/) for the full reference, including enums, sealed choices, nested blocks, variables, secrets, and Terraform expressions.
+
+### 3. Synth Terraform JSON
+
+Synthesis is plain Dart: `bin/infra.dart`, the project's entry point, constructs the Stack and hands it to `runStack`, which writes it. The rest of this guide follows the Google Cloud Stack; for the others, construct `QueueStack()`, `GroupStack()`, `EdgeStack` with your account ID, `UploadsStack()`, or `BackendStack()` the same way.
 
 ```dart
 // bin/infra.dart
@@ -416,13 +338,17 @@ Future<void> main(List<String> args) =>
     runStack(args, () => OrdersStack(projectId: 'YOUR-PROJECT-ID'));
 ```
 
+Synthesize the Stack into `tf-out/main.tf.json` and the generated app file `lib/generated/orders_stack.app.dart`:
+
 ```bash
 terradart synth
 ```
 
-This runs `bin/infra.dart`, which writes `tf-out/main.tf.json` (with the `orders_topic_id` output) and `lib/generated/orders_stack.app.dart` (with the `ordersTopicName` constant and the `OrdersStackOutputs` reader). `dart run bin/infra.dart` does the same without the command.
+This runs `bin/infra.dart`, writing `tf-out/main.tf.json` (with the `orders_topic_id` output) and `lib/generated/orders_stack.app.dart` (with the `ordersTopicName` constant and the `OrdersStackOutputs` reader). `dart run bin/infra.dart` does the same without the command.
 
-## 4. Plan and apply
+### 4. Plan and apply
+
+Preview the infrastructure changes, then apply them to your cloud account:
 
 ```bash
 terradart plan
@@ -435,7 +361,7 @@ On a new Google Cloud project every API is off, so the first apply fails with a 
 
 The output is ordinary Terraform JSON, so your existing remote state backend and modules stay unchanged — Terradart only replaces HCL/JSON authoring.
 
-## 5. Read it from your app
+### 5. Read outputs in your app
 
 App code imports the generated file instead of repeating strings:
 

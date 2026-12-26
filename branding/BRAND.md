@@ -1,6 +1,6 @@
 # Terradart — Brand & Visual System
 
-> **Type-safe IaC for Dart.**
+> **Cloud infrastructure in typed Dart.**
 
 ---
 

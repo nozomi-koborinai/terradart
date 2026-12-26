@@ -1,6 +1,6 @@
 ---
 title: Documentation
-description: Guides for Terradart — type-safe infrastructure-as-code for Dart, from the Stack to the app.
+description: Guides for Terradart — cloud infrastructure in typed Dart, from the Stack to the app.
 ---
 
 Terradart lets you write your infrastructure and your app in one typed Dart codebase. A `Stack` synthesizes standard Terraform JSON for Google Cloud, AWS, Azure, Cloudflare, Appwrite and Supabase, and the values your app needs reach it as a generated Dart file instead of copied strings.
@@ -9,7 +9,7 @@ Guides track the **0.39.x** line on pub.dev. Every Dart snippet on this site com
 
 ## Start
 
-Pick the guide for where you start. Each is one path you can paste, from `dart install terradart_cli` ([PATH setup](/docs/cli/#install)) to an apply, and none asks you to install Terraform.
+Pick the guide for where you start. Each is one path you can paste, from `dart install terradart_cli` ([PATH setup](/docs/cli/#install)) to an apply; `terradart` downloads a checksum-verified OpenTofu automatically for every provider except Appwrite (which requires Terraform on your `PATH`).
 
 - [Start from an existing Flutter app](/docs/start/flutter-app/) — add `infra/` beside the app, apply it, and build the app with the outputs, typed, through `--dart-define-from-file`
 - [Start from an empty directory](/docs/start/new-project/) — `terradart init`, then `validate`, `plan` and `apply`, with a default environment and the state moved to a bucket
