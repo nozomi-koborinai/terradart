@@ -41,10 +41,25 @@ extension type const ArcMachineKind._(TfArg<String> _)
 final class ArcMachineIdentity {
   const ArcMachineIdentity({required this.type});
 
-  final TfArg<String> type;
+  final ArcMachineType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ArcMachineType._(TfArg<String> _)
+    implements TfArg<String> {
+  ArcMachineType.variable(String name) : this._(TfArg.variable(name));
+  ArcMachineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ArcMachineType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = ArcMachineType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ArcMachineType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_arc_machine`.

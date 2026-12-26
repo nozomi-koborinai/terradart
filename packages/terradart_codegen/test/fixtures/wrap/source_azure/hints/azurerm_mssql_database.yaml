@@ -19,6 +19,11 @@ properties:
     enum_values:
       - "Default"
       - "VBS"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
   - api_name: import
     properties:
       - api_name: authentication_type

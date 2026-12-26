@@ -14,6 +14,7 @@ export 'src/new_relic/azurerm_new_relic_monitor.dart'
         NewRelicMonitorOrgCreationSource,
         NewRelicMonitorPlan,
         NewRelicMonitorPlanId,
+        NewRelicMonitorType,
         NewRelicMonitorUsageType,
         NewRelicMonitorUser;
 export 'src/new_relic/azurerm_new_relic_tag_rule.dart'

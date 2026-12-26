@@ -9,6 +9,7 @@ export 'src/blueprint/azurerm_blueprint_assignment.dart'
     show
         AzurermBlueprintAssignment,
         BlueprintAssignmentIdentity,
+        BlueprintAssignmentIdentityType,
         BlueprintAssignmentLockMode;
 export 'src/data/azurerm_blueprint_definition.dart'
     show DataAzurermBlueprintDefinition;

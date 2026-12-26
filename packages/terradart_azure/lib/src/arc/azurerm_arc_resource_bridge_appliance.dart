@@ -59,10 +59,26 @@ extension type const ArcResourceBridgeApplianceInfrastructureProvider._(
 final class ArcResourceBridgeApplianceIdentity {
   const ArcResourceBridgeApplianceIdentity({required this.type});
 
-  final TfArg<String> type;
+  final ArcResourceBridgeApplianceType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ArcResourceBridgeApplianceType._(TfArg<String> _)
+    implements TfArg<String> {
+  ArcResourceBridgeApplianceType.variable(String name)
+    : this._(TfArg.variable(name));
+  ArcResourceBridgeApplianceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ArcResourceBridgeApplianceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = ArcResourceBridgeApplianceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ArcResourceBridgeApplianceType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_arc_resource_bridge_appliance`.

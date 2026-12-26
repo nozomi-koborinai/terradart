@@ -18,13 +18,33 @@ final class DevCenterIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final DevCenterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DevCenterType._(TfArg<String> _) implements TfArg<String> {
+  DevCenterType.variable(String name) : this._(TfArg.variable(name));
+  DevCenterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DevCenterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DevCenterType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = DevCenterType._(TfArgLiteral('SystemAssigned'));
+  static const systemAssignedUserAssigned = DevCenterType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<DevCenterType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_dev_center`.

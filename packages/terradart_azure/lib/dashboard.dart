@@ -15,8 +15,12 @@ export 'src/dashboard/azurerm_dashboard_grafana.dart'
         DashboardGrafanaSku,
         DashboardGrafanaSkuSize,
         DashboardGrafanaSmtp,
-        DashboardGrafanaStartTlsPolicy;
+        DashboardGrafanaStartTlsPolicy,
+        DashboardGrafanaType;
 export 'src/dashboard/azurerm_dashboard_grafana_managed_private_endpoint.dart'
     show AzurermDashboardGrafanaManagedPrivateEndpoint;
 export 'src/data/azurerm_dashboard_grafana.dart'
-    show DataAzurermDashboardGrafana, DataDashboardGrafanaIdentity;
+    show
+        DataAzurermDashboardGrafana,
+        DataDashboardGrafanaIdentity,
+        DataDashboardGrafanaType;

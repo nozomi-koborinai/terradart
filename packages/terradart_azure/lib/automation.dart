@@ -10,6 +10,7 @@ export 'src/automation/azurerm_automation_account.dart'
         AutomationAccountEncryption,
         AutomationAccountIdentity,
         AutomationAccountSkuName,
+        AutomationAccountType,
         AzurermAutomationAccount;
 export 'src/automation/azurerm_automation_certificate.dart'
     show AzurermAutomationCertificate;

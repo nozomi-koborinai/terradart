@@ -152,7 +152,8 @@ export 'src/cdn/azurerm_cdn_frontdoor_profile.dart'
         CdnFrontdoorProfileIdentity,
         CdnFrontdoorProfileLogScrubbingRule,
         CdnFrontdoorProfileMatchVariable,
-        CdnFrontdoorProfileSkuName;
+        CdnFrontdoorProfileSkuName,
+        CdnFrontdoorProfileType;
 export 'src/cdn/azurerm_cdn_frontdoor_route.dart'
     show
         AzurermCdnFrontdoorRoute,

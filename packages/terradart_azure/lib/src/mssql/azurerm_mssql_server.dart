@@ -185,13 +185,36 @@ final class MssqlServerIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final MssqlServerType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MssqlServerType._(TfArg<String> _)
+    implements TfArg<String> {
+  MssqlServerType.variable(String name) : this._(TfArg.variable(name));
+  MssqlServerType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MssqlServerType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MssqlServerType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = MssqlServerType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MssqlServerType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MssqlServerType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_mssql_server`.

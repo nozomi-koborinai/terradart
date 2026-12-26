@@ -373,13 +373,39 @@ final class PostgresqlFlexibleServerIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final PostgresqlFlexibleServerType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const PostgresqlFlexibleServerType._(TfArg<String> _)
+    implements TfArg<String> {
+  PostgresqlFlexibleServerType.variable(String name)
+    : this._(TfArg.variable(name));
+  PostgresqlFlexibleServerType.expression(String template)
+    : this._(TfArg.expression(template));
+  const PostgresqlFlexibleServerType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = PostgresqlFlexibleServerType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = PostgresqlFlexibleServerType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = PostgresqlFlexibleServerType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<PostgresqlFlexibleServerType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `maintenance_window` block of

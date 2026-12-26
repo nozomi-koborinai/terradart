@@ -15,11 +15,12 @@ export 'src/data_factory/azurerm_data_factory.dart'
         AzurermDataFactory,
         DataFactoryGithubConfiguration,
         DataFactoryGlobalParameter,
+        DataFactoryGlobalParameterType,
         DataFactoryIdentity,
+        DataFactoryIdentityType,
         DataFactoryRepository,
         DataFactoryRepositoryGithubConfiguration,
         DataFactoryRepositoryVstsConfiguration,
-        DataFactoryType,
         DataFactoryVstsConfiguration;
 export 'src/data_factory/azurerm_data_factory_credential_service_principal.dart'
     show

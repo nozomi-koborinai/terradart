@@ -24,6 +24,7 @@ export 'src/api_management/azurerm_api_management.dart'
         ApiManagementStoreName,
         ApiManagementTenantAccess,
         ApiManagementTermsOfService,
+        ApiManagementType,
         ApiManagementVirtualNetworkConfiguration,
         ApiManagementVirtualNetworkType,
         AzurermApiManagement;

@@ -442,7 +442,6 @@ azure:
   azurerm_databricks_workspace_root_dbfs_customer_managed_key.key_vault_key_id: "accepts several resource types"
   azurerm_dev_center_catalog.catalog_adogit.key_vault_key_url: "accepts versioned or versionless Key Vault secret URL (GitCatalog.SecretIdentifier)"
   azurerm_dev_center_catalog.catalog_github.key_vault_key_url: "accepts versioned or versionless Key Vault secret URL (GitCatalog.SecretIdentifier)"
-  azurerm_dev_center_project_environment_type.identity.type: "managed identity type string, not an Azure resource"
   azurerm_dev_test_global_vm_shutdown_schedule.virtual_machine_id: "accepts several resource types"
   azurerm_disk_encryption_set.key_vault_key_id: "accepts versioned or versionless Key Vault key ID"
   azurerm_elastic_san_volume_group.encryption.key_vault_key_id: "accepts versioned or versionless Key Vault key ID"

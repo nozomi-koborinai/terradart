@@ -9,6 +9,12 @@ properties:
         enum_values:
           - "AllEnvironments"
           - "StagingEnvironments"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: sku_size
     enum_values:
       - "Standard"

@@ -63,10 +63,25 @@ final class DynatraceMonitorEnvironmentInfo {
 final class DynatraceMonitorIdentity {
   const DynatraceMonitorIdentity({required this.type});
 
-  final TfArg<String> type;
+  final DynatraceMonitorType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DynatraceMonitorType._(TfArg<String> _)
+    implements TfArg<String> {
+  DynatraceMonitorType.variable(String name) : this._(TfArg.variable(name));
+  DynatraceMonitorType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DynatraceMonitorType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = DynatraceMonitorType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<DynatraceMonitorType> values = [systemAssigned];
 }
 
 /// Typed helper for the `plan` block of
