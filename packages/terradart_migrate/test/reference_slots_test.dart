@@ -311,24 +311,22 @@ void main() {
     ).firstMatch(_stack(_unrolled('$name = $value')))!.group(1)!;
 
     const lists = {
-      'google_x_network.n[*].self_link': '.literal([n0.ref, n1.ref])',
-      'google_x_network.n.*.self_link': '.literal([n0.ref, n1.ref])',
+      'google_x_network.n[*].self_link': '[n0.ref, n1.ref]',
+      'google_x_network.n.*.self_link': '[n0.ref, n1.ref]',
       '(google_x_network.n[*].id)':
-          ".literal([n0.ref.pinned('id'), n1.ref.pinned('id')])",
-      '[for n in google_x_network.n : n.self_link]':
-          '.literal([n0.ref, n1.ref])',
-      'values(google_x_network.k)[*].self_link': '.literal([kA.ref, kB.ref])',
-      '[for k, n in google_x_network.k : n.self_link]':
-          '.literal([kA.ref, kB.ref])',
+          "[n0.ref.pinned('id'), n1.ref.pinned('id')]",
+      '[for n in google_x_network.n : n.self_link]': '[n0.ref, n1.ref]',
+      'values(google_x_network.k)[*].self_link': '[kA.ref, kB.ref]',
+      '[for k, n in google_x_network.k : n.self_link]': '[kA.ref, kB.ref]',
       'concat(google_x_network.n[*].self_link, [google_x_network.main.self_link])':
-          '.literal([n0.ref, n1.ref, main.ref])',
-      '[one(google_x_network.o[*].self_link)]': '.literal([o0.ref])',
-      'google_x_network.n[*]["self_link"]': '.literal([n0.ref, n1.ref])',
+          '[n0.ref, n1.ref, main.ref]',
+      '[one(google_x_network.o[*].self_link)]': '[o0.ref]',
+      'google_x_network.n[*]["self_link"]': '[n0.ref, n1.ref]',
       'google_x_network.n[*]["id"]':
-          ".literal([n0.ref.pinned('id'), n1.ref.pinned('id')])",
+          "[n0.ref.pinned('id'), n1.ref.pinned('id')]",
       'google_x_network.n[*].labels["a"]':
-          ".literal([n0.ref.pinned('labels[\"a\"]'), "
-          "n1.ref.pinned('labels[\"a\"]')])",
+          "[n0.ref.pinned('labels[\"a\"]'), "
+          "n1.ref.pinned('labels[\"a\"]')]",
     };
     lists.forEach((source, dart) {
       test('list $source', () => expect(argument('networks', source), dart));
@@ -363,11 +361,14 @@ void main() {
       '[for n in google_x_network.n : n.self_link if n.name != "x"]',
       r'[for n in google_x_network.n : "x/${n.name}"]',
       'concat(google_x_network.n[*].self_link, var.extra)',
-      'concat(google_x_network.n[*].self_link, /* ] */ [])',
+      'concat(google_x_network.n[*].self_link, /* ] */ []',
       'var.on ? google_x_network.n[*].self_link : []',
     ]) {
       test('$source stays an expression', () {
-        expect(argument('networks', source), startsWith('.expression('));
+        expect(
+          argument('networks', source),
+          startsWith('[.allOf(.expression('),
+        );
       });
     }
   });
