@@ -11940,8 +11940,8 @@ The inputs and their enum types:
   `SpotInstanceRequestInstanceInterruptionBehavior`
 - `AwsSpotInstanceRequest.spotType` → `SpotInstanceRequestSpotType`
 - `DataAwsAccountRegions.regionOptStatusContains` →
-  `EnumList<DataAccountRegionsRegionOptStatusContains>`
-- `DataAwsAcmCertificate.keyTypes` → `EnumList<DataAcmCertificateKeyTypes>`
+  `List<DataAccountRegionsRegionOptStatusContains>`
+- `DataAwsAcmCertificate.keyTypes` → `List<DataAcmCertificateKeyTypes>`
 - `DataAwsApiGatewayExport.accepts` → `DataApiGatewayExportAccepts`
 - `DataAwsApiGatewayExport.exportType` → `DataApiGatewayExportType`
 - `DataAwsApiGatewaySdk.sdkType` → `DataApiGatewaySdkType`
@@ -11964,7 +11964,7 @@ The inputs and their enum types:
   `DataBedrockFoundationModelsByOutputModality`
 - `DataAwsBedrockInferenceProfiles.type` → `DataBedrockInferenceProfilesType`
 - `DataAwsBillingViews.billingViewTypes` →
-  `EnumList<DataBillingViewsBillingViewTypes>`
+  `List<DataBillingViewsBillingViewTypes>`
 - `DataAwsCloudformationType.type` → `DataCloudformationType`
 - `DataAwsCloudfrontFunction.stage` → `DataCloudfrontFunctionStage`
 - `DataAwsCodeartifactRepositoryEndpoint.format` →
@@ -11990,9 +11990,9 @@ The inputs and their enum types:
 - `DataAwsElasticacheReservedCacheNodeOffering.productDescription` →
   `DataElasticacheReservedCacheNodeOfferingProductDescription`
 - `DataAwsElasticacheServiceUpdateActions.serviceUpdateStatus` →
-  `EnumList<DataElasticacheServiceUpdateActionsServiceUpdateStatus>`
+  `List<DataElasticacheServiceUpdateActionsServiceUpdateStatus>`
 - `DataAwsElasticacheServiceUpdates.status` →
-  `EnumList<DataElasticacheServiceUpdatesStatus>`
+  `List<DataElasticacheServiceUpdatesStatus>`
 - `DataAwsGlueScript.language` → `DataGlueScriptLanguage`
 - `DataAwsIamPolicyDocument.version` → `DataIamPolicyDocumentVersion`
 - `DataAwsIamUserSshKey.encoding` → `DataIamUserSshKeyEncoding`
@@ -12001,7 +12001,7 @@ The inputs and their enum types:
   `DataImagebuilderContainerRecipesOwner`
 - `DataAwsImagebuilderImageRecipes.owner` → `DataImagebuilderImageRecipesOwner`
 - `DataAwsInstances.instanceStateNames` →
-  `EnumList<DataInstancesInstanceStateNames>`
+  `List<DataInstancesInstanceStateNames>`
 - `DataAwsIotEndpoint.endpointType` → `DataIotEndpointType`
 - `DataAwsLambdaLayerVersion.compatibleArchitecture` →
   `DataLambdaLayerVersionCompatibleArchitecture`
@@ -12024,7 +12024,7 @@ The inputs and their enum types:
 - `DataAwsOpensearchserverlessLifecyclePolicy.type` →
   `DataOpensearchserverlessLifecyclePolicyType`
 - `DataAwsOutpostsAssets.statusIdFilter` →
-  `EnumList<DataOutpostsAssetsStatusIdFilter>`
+  `List<DataOutpostsAssetsStatusIdFilter>`
 - `DataAwsPollyVoices.engine` → `DataPollyVoicesEngine`
 - `DataAwsPollyVoices.languageCode` → `DataPollyVoicesLanguageCode`
 - `DataAwsRamResourceShare.resourceOwner` → `DataRamResourceShareResourceOwner`
@@ -12048,11 +12048,11 @@ The inputs and their enum types:
 - `DataAwsSagemakerPrebuiltEcrImage.repositoryName` →
   `DataSagemakerPrebuiltEcrImageRepositoryName`
 - `DataAwsSavingsplansOfferings.currencies` →
-  `EnumList<DataSavingsplansOfferingsCurrencies>`
+  `List<DataSavingsplansOfferingsCurrencies>`
 - `DataAwsSavingsplansOfferings.paymentOptions` →
-  `EnumList<DataSavingsplansOfferingsPaymentOptions>`
+  `List<DataSavingsplansOfferingsPaymentOptions>`
 - `DataAwsSavingsplansOfferings.planTypes` →
-  `EnumList<DataSavingsplansOfferingsPlanTypes>`
+  `List<DataSavingsplansOfferingsPlanTypes>`
 - `DataAwsSavingsplansOfferings.productType` →
   `DataSavingsplansOfferingsProductType`
 - `DataAwsServiceDiscoveryDnsNamespace.type` →
@@ -12080,10 +12080,10 @@ The inputs and their enum types:
 - `DataAwsWafv2RegexPatternSet.scope` → `DataWafv2RegexPatternSetScope`
 - `DataAwsWafv2RuleGroup.scope` → `DataWafv2RuleGroupScope`
 - `DataAwsWafv2WebAcl.scope` → `DataWafv2WebAclScope`
-- `DataCeTagsCostCategory.matchOptions` → `EnumList<DataCeTagsMatchOptions>`
+- `DataCeTagsCostCategory.matchOptions` → `List<DataCeTagsMatchOptions>`
 - `DataCeTagsDimension.key` → `DataCeTagsKey`
-- `DataCeTagsDimension.matchOptions` → `EnumList<DataCeTagsMatchOptions>`
-- `DataCeTagsFilterTags.matchOptions` → `EnumList<DataCeTagsMatchOptions>`
+- `DataCeTagsDimension.matchOptions` → `List<DataCeTagsMatchOptions>`
+- `DataCeTagsFilterTags.matchOptions` → `List<DataCeTagsMatchOptions>`
 - `DataCeTagsSortBy.sortOrder` → `DataCeTagsSortOrder`
 - `DataEcrLifecyclePolicyDocumentAction.targetStorageClass` →
   `DataEcrLifecyclePolicyDocumentTargetStorageClass`
@@ -16247,8 +16247,8 @@ attribute its `ref` emits, and the inputs that take it.
 **Breaking (`terradart_cloudflare`).** 14 resources and 30 data sources take
 either an account or a zone. They take it as one required `scope` now, in place
 of `accountId` and `zoneId`. 77 data sources take the object's ID or a filter as
-one required `lookup`. 22 data source inputs with a fixed value set take an
-`EnumList`. The Terraform JSON stays the same.
+one required `lookup`. 22 data source inputs with a fixed value set take a
+`List` of an enum. The Terraform JSON stays the same.
 
 | Before | After |
 |---|---|
@@ -16596,42 +16596,42 @@ no change.
 The inputs and their enum types:
 
 - `DataApiShieldOperationFilter.feature` →
-  `EnumList<DataApiShieldOperationFilterFeature>`
+  `List<DataApiShieldOperationFilterFeature>`
 - `DataCloudflareApiShieldOperation.feature` →
-  `EnumList<DataApiShieldOperationFeature>`
+  `List<DataApiShieldOperationFeature>`
 - `DataCloudflareApiShieldOperations.feature` →
-  `EnumList<DataApiShieldOperationsFeature>`
-- `DataCloudflareD1Database.fields` → `EnumList<DataD1DatabaseFields>`
-- `DataCloudflareD1Databases.fields` → `EnumList<DataD1DatabasesFields>`
+  `List<DataApiShieldOperationsFeature>`
+- `DataCloudflareD1Database.fields` → `List<DataD1DatabaseFields>`
+- `DataCloudflareD1Databases.fields` → `List<DataD1DatabasesFields>`
 - `DataCloudflareSecretsStoreSecrets.scopes` →
-  `EnumList<DataSecretsStoreSecretsScopes>`
-- `DataCloudflareShares.resourceTypes` → `EnumList<DataSharesResourceTypes>`
+  `List<DataSecretsStoreSecretsScopes>`
+- `DataCloudflareShares.resourceTypes` → `List<DataSharesResourceTypes>`
 - `DataCloudflareZeroTrustCasbFindingTypes.origins` →
-  `EnumList<DataZeroTrustCasbFindingTypesOrigins>`
+  `List<DataZeroTrustCasbFindingTypesOrigins>`
 - `DataCloudflareZeroTrustCasbFindingTypes.severities` →
-  `EnumList<DataZeroTrustCasbFindingTypesSeverities>`
+  `List<DataZeroTrustCasbFindingTypesSeverities>`
 - `DataCloudflareZeroTrustCasbFindingTypes.types` →
-  `EnumList<DataZeroTrustCasbFindingTypes>`
+  `List<DataZeroTrustCasbFindingTypes>`
 - `DataCloudflareZeroTrustCasbFindingTypes.vendors` →
-  `EnumList<DataZeroTrustCasbFindingTypesVendors>`
+  `List<DataZeroTrustCasbFindingTypesVendors>`
 - `DataCloudflareZeroTrustTunnelCloudflaredRoutes.tunTypes` →
-  `EnumList<DataZeroTrustTunnelCloudflaredRoutesTunTypes>`
-- `DataCloudflareZones.type` → `EnumList<DataZonesType>`
-- `DataD1DatabaseFilter.fields` → `EnumList<DataD1DatabaseFilterFields>`
+  `List<DataZeroTrustTunnelCloudflaredRoutesTunTypes>`
+- `DataCloudflareZones.type` → `List<DataZonesType>`
+- `DataD1DatabaseFilter.fields` → `List<DataD1DatabaseFilterFields>`
 - `DataSecretsStoreSecretFilter.scopes` →
-  `EnumList<DataSecretsStoreSecretFilterScopes>`
-- `DataShareFilter.resourceTypes` → `EnumList<DataShareResourceTypes>`
+  `List<DataSecretsStoreSecretFilterScopes>`
+- `DataShareFilter.resourceTypes` → `List<DataShareResourceTypes>`
 - `DataZeroTrustCasbFindingTypeFilter.origins` →
-  `EnumList<DataZeroTrustCasbFindingTypeOrigins>`
+  `List<DataZeroTrustCasbFindingTypeOrigins>`
 - `DataZeroTrustCasbFindingTypeFilter.severities` →
-  `EnumList<DataZeroTrustCasbFindingTypeSeverities>`
+  `List<DataZeroTrustCasbFindingTypeSeverities>`
 - `DataZeroTrustCasbFindingTypeFilter.types` →
-  `EnumList<DataZeroTrustCasbFindingTypeTypes>`
+  `List<DataZeroTrustCasbFindingTypeTypes>`
 - `DataZeroTrustCasbFindingTypeFilter.vendors` →
-  `EnumList<DataZeroTrustCasbFindingTypeVendors>`
+  `List<DataZeroTrustCasbFindingTypeVendors>`
 - `DataZeroTrustTunnelCloudflaredRouteFilter.tunTypes` →
-  `EnumList<DataZeroTrustTunnelCloudflaredRouteTunTypes>`
-- `DataZoneFilter.type` → `EnumList<DataZoneFilterType>`
+  `List<DataZeroTrustTunnelCloudflaredRouteTunTypes>`
+- `DataZoneFilter.type` → `List<DataZoneFilterType>`
 - `ZeroTrustAccessApplicationCustomClaims.scope` →
   `ZeroTrustAccessApplicationCustomClaimsScope`
 
