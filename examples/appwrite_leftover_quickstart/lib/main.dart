@@ -13,9 +13,9 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteAnalyticsAnnotation(
         'analytics_annotation',
+        propertyId: .literal('leftover'),
         content: .literal('leftover'),
         date: .literal('2024-01-01T00:00:00Z'),
-        propertyId: .literal('leftover'),
       ),
     );
     add(
@@ -36,24 +36,24 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteAuthTeamInstallation(
         'auth_team_installation',
-        appId: .literal('leftover'),
         teamId: .literal('leftover'),
+        appId: .literal('leftover'),
       ),
     );
     add(
       AppwriteAuthTeamMembership(
         'auth_team_membership',
+        teamId: .literal('leftover'),
         member: .userId(.literal('leftover')),
         roles: .literal(['leftover']),
-        teamId: .literal('leftover'),
       ),
     );
     add(
       AppwriteAuthUserTarget(
         'auth_user_target',
-        identifier: .literal('leftover@example.com'),
-        providerType: .email,
         userId: .literal('leftover'),
+        providerType: .email,
+        identifier: .literal('leftover@example.com'),
       ),
     );
     add(AppwriteDocumentsdb('documentsdb', name: .literal('leftover')));
@@ -67,19 +67,19 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteDocumentsdbDocument(
         'documentsdb_document',
+        databaseId: .literal('leftover'),
         collectionId: .literal('leftover'),
         data: .literal('{}'),
-        databaseId: .literal('leftover'),
       ),
     );
     add(
       AppwriteDocumentsdbIndex(
         'documentsdb_index',
-        attributes: .literal(['leftover']),
-        collectionId: .literal('leftover'),
         databaseId: .literal('leftover'),
+        collectionId: .literal('leftover'),
         key: .literal('leftover'),
         type: .literal('leftover'),
+        attributes: .literal(['leftover']),
       ),
     );
     add(AppwriteDomain('domain', domain: .literal('leftover.example.com')));
@@ -105,6 +105,14 @@ final class AppwriteLeftoverStack extends Stack {
       ),
     );
     add(
+      AppwriteMonitor(
+        'monitor',
+        name: .literal('leftover'),
+        type: .http,
+        target: .url(.literal('https://example.com')),
+      ),
+    );
+    add(
       AppwriteOrganizationInstallation(
         'organization_installation',
         appId: .literal('leftover'),
@@ -122,10 +130,10 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteProjectEmailTemplate(
         'project_email_template',
-        locale: .af,
-        message: .literal('leftover'),
-        subject: .literal('leftover'),
         type: .verification,
+        locale: .af,
+        subject: .literal('leftover'),
+        message: .literal('leftover'),
       ),
     );
     add(
@@ -140,8 +148,8 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteProjectLdap(
         'project_ldap',
-        baseDn: .literal('leftover'),
         hosts: .literal(['leftover']),
+        baseDn: .literal('leftover'),
       ),
     );
     add(
@@ -160,9 +168,9 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteProjectPlatform(
         'project_platform',
-        hostname: .literal('leftover.example.com'),
         name: .literal('leftover'),
         type: .web,
+        identifier: .hostname(.literal('leftover.example.com')),
       ),
     );
     add(AppwriteProjectPrefs('project_prefs', prefs: .literal('{}')));
@@ -195,26 +203,26 @@ final class AppwriteLeftoverStack extends Stack {
       AppwriteVectorsdbCollection(
         'vectorsdb_collection',
         databaseId: .literal('leftover'),
-        dimension: .literal(1),
         name: .literal('leftover'),
+        dimension: .literal(1),
       ),
     );
     add(
       AppwriteVectorsdbDocument(
         'vectorsdb_document',
+        databaseId: .literal('leftover'),
         collectionId: .literal('leftover'),
         data: .literal('{}'),
-        databaseId: .literal('leftover'),
       ),
     );
     add(
       AppwriteVectorsdbIndex(
         'vectorsdb_index',
-        attributes: .literal(['leftover']),
-        collectionId: .literal('leftover'),
         databaseId: .literal('leftover'),
+        collectionId: .literal('leftover'),
         key: .literal('leftover'),
         type: .literal('leftover'),
+        attributes: .literal(['leftover']),
       ),
     );
     add(AppwriteWafRule('waf_rule', name: .literal('leftover'), type: .bypass));
@@ -226,14 +234,19 @@ final class AppwriteLeftoverStack extends Stack {
     );
     add(DataAppwriteDocumentsdb('documentsdb', id: .literal('leftover')));
     add(DataAppwriteDocumentsdbSpecifications('documentsdb_specifications'));
-    add(DataAppwriteDomain('domain', domain: .literal('leftover.example.com')));
+    add(
+      DataAppwriteDomain(
+        'domain',
+        identifier: .domain(.literal('leftover.example.com')),
+      ),
+    );
     add(DataAppwriteEscalation('escalation', id: .literal('leftover')));
     add(DataAppwriteMonitor('monitor', id: .literal('leftover')));
     add(DataAppwriteProject('project', id: .literal('leftover')));
     add(
       DataAppwriteProxyRule(
         'proxy_rule',
-        domain: .literal('leftover.example.com'),
+        identifier: .domain(.literal('leftover.example.com')),
       ),
     );
     add(DataAppwriteVectorsdb('vectorsdb', id: .literal('leftover')));

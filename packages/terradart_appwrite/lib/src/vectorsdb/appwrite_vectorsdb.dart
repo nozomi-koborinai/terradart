@@ -36,12 +36,12 @@ extension type const VectorsdbSyncMode._(TfArg<String> _)
 final class AppwriteVectorsdb extends Resource {
   AppwriteVectorsdb(
     super.localName, {
-    TfArg<bool>? enabled,
     required TfArg<String> name,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<num>? replicas,
+    TfArg<bool>? enabled,
     TfArg<String>? specification,
+    TfArg<num>? replicas,
     VectorsdbSyncMode? syncMode,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,12 +49,12 @@ final class AppwriteVectorsdb extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'enabled': ?enabled,
            'name': name,
-           'project_id': ?projectId?.encodeAs('id'),
-           'replicas': ?replicas,
+           'enabled': ?enabled,
            'specification': ?specification,
+           'replicas': ?replicas,
            'sync_mode': ?syncMode,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

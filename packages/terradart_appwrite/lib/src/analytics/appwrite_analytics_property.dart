@@ -29,13 +29,13 @@ extension type const AnalyticsPropertyType._(TfArg<String> _)
 final class AppwriteAnalyticsProperty extends Resource {
   AppwriteAnalyticsProperty(
     super.localName, {
-    TfArg<List<String>>? allowedOrigins,
+    required TfArg<String> name,
+    AnalyticsPropertyType? type,
     TfArg<String>? domain,
+    TfArg<List<String>>? allowedOrigins,
     TfArg<bool>? enabled,
     TfArg<bool>? identifyUsers,
-    required TfArg<String> name,
     RefTo<AppwriteProject>? projectId,
-    AnalyticsPropertyType? type,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -43,13 +43,13 @@ final class AppwriteAnalyticsProperty extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allowed_origins': ?allowedOrigins,
+           'name': name,
+           'type': ?type,
            'domain': ?domain,
+           'allowed_origins': ?allowedOrigins,
            'enabled': ?enabled,
            'identify_users': ?identifyUsers,
-           'name': name,
            'project_id': ?projectId?.encodeAs('id'),
-           'type': ?type,
          },
        );
 

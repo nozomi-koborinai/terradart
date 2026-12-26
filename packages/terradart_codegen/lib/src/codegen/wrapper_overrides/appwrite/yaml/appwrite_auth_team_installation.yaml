@@ -4,3 +4,9 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - team_id
+  - app_id
+  - authorization_details
+  - project_id

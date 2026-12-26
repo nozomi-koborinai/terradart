@@ -8870,6 +8870,32 @@ The inputs and their enum types:
 - `AppwriteWafRule.strategy` → `WafRuleStrategy`
 - `AppwriteWafRule.type` → `WafRuleAction`
 
+### Sealed exclusive arguments in `terradart_appwrite`
+
+**Breaking (`terradart_appwrite`).** Exclusive inputs on two resources and two
+data sources now take a sealed argument instead of separate optional parameters:
+
+- `AppwriteMonitor`: `domain`, `host` and `url` are replaced by the optional
+  sealed `target` (`MonitorTarget`: `.domain(...)`, `.host(...)`, `.url(...)`).
+- `AppwriteProjectPlatform`: `applicationId`, `bundleIdentifier`, `hostname`,
+  `packageIdentifierName` and `packageName` are replaced by the required sealed
+  `identifier` (`ProjectPlatformIdentifier`: `.applicationId(...)`,
+  `.bundleIdentifier(...)`, `.hostname(...)`, `.packageIdentifierName(...)`,
+  `.packageName(...)`).
+- `DataAppwriteDomain`: `domain` and `id` are replaced by the required sealed
+  `identifier` (`DataDomainIdentifier`: `.domain(...)`, `.id(...)`).
+- `DataAppwriteProxyRule`: `domain` and `id` are replaced by the required sealed
+  `identifier` (`DataProxyRuleIdentifier`: `.domain(...)`, `.id(...)`).
+
+The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AppwriteMonitor('api', name: .literal('api'), type: .literal('http'), url: .literal('https://example.com'))` | `AppwriteMonitor('api', name: .literal('api'), type: .http, target: .url(.literal('https://example.com')))` |
+| `AppwriteProjectPlatform('web', name: .literal('web'), type: .literal('web'), hostname: .literal('app.example.com'))` | `AppwriteProjectPlatform('web', name: .literal('web'), type: .web, identifier: .hostname(.literal('app.example.com')))` |
+| `DataAppwriteDomain('main', domain: .literal('example.com'))` | `DataAppwriteDomain('main', identifier: .domain(.literal('example.com')))` |
+| `DataAppwriteProxyRule('dash', domain: .literal('app.example.com'))` | `DataAppwriteProxyRule('dash', identifier: .domain(.literal('app.example.com')))` |
+
 ### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_cloudflare`).** 127 more arguments (165 schema inputs)

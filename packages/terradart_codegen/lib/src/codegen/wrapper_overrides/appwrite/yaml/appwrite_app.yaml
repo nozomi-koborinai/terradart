@@ -4,3 +4,27 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - name
+  - redirect_uris
+  - type
+  - description
+  - enabled
+  - device_flow
+  - installation_scopes
+  - installation_redirect_url
+  - post_logout_redirect_uris
+  - client_uri
+  - logo_uri
+  - images
+  - tagline
+  - tags
+  - labels
+  - contacts
+  - support_url
+  - privacy_policy_url
+  - terms_url
+  - data_deletion_url
+  - team_id
+  - project_id

@@ -5,3 +5,10 @@ deriveClassDoc: true
 deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
+deriveExactlyOne: true
+
+exactlyOneOf:
+  - "domain, id"
+
+sealedNames:
+  "domain, id": identifier

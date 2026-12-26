@@ -13,6 +13,8 @@ const Set<String> _appwriteAppSecretSensitive = <String>{'secret'};
 /// Manages a client secret of an Appwrite Cloud app, which a confidential app
 /// presents as its client_secret to the project's OAuth2 token endpoint.
 /// Destroying it revokes it.
+///
+/// The client secret in [secret] is stored in Terraform state.
 final class AppwriteAppSecret extends Resource {
   AppwriteAppSecret(
     super.localName, {

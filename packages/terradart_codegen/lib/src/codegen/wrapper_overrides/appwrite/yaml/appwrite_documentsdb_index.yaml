@@ -4,3 +4,13 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - database_id
+  - collection_id
+  - key
+  - type
+  - attributes
+  - orders
+  - lengths
+  - project_id
