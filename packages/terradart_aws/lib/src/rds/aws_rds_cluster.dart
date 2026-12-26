@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../db/aws_db_cluster_snapshot.dart' show AwsDbClusterSnapshot;
 import '../db/aws_db_parameter_group.dart' show AwsDbParameterGroup;
+import '../db/aws_db_subnet_group.dart' show AwsDbSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
@@ -652,7 +653,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<String>? dbClusterInstanceClass,
     RefTo<AwsRdsClusterParameterGroup>? dbClusterParameterGroupName,
     RefTo<AwsDbParameterGroup>? dbInstanceParameterGroupName,
-    TfArg<String>? dbSubnetGroupName,
+    RefTo<AwsDbSubnetGroup>? dbSubnetGroupName,
     TfArg<String>? dbSystemId,
     TfArg<bool>? deleteAutomatedBackups,
     TfArg<bool>? deletionProtection,
@@ -730,7 +731,7 @@ final class AwsRdsCluster extends Resource {
                ?.encodeAs('name'),
            'db_instance_parameter_group_name': ?dbInstanceParameterGroupName
                ?.encodeAs('name'),
-           'db_subnet_group_name': ?dbSubnetGroupName,
+           'db_subnet_group_name': ?dbSubnetGroupName?.encodeAs('name'),
            'db_system_id': ?dbSystemId,
            'delete_automated_backups': ?deleteAutomatedBackups,
            'deletion_protection': ?deletionProtection,

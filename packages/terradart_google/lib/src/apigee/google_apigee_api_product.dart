@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
 import '../apigee/google_apigee_space.dart' show GoogleApigeeSpace;
 
 /// Sensitive field paths for `google_apigee_api_product`.
@@ -394,7 +395,7 @@ final class GoogleApigeeApiProduct extends Resource {
     TfArg<String>? description,
     ApigeeApiProductApprovalType? approvalType,
     TfArg<List<String>>? apiResources,
-    TfArg<List<String>>? environments,
+    TfArg<List<RefTo<GoogleApigeeEnvironment>>>? environments,
     TfArg<List<String>>? proxies,
     TfArg<List<String>>? scopes,
     RefTo<GoogleApigeeSpace>? space,
@@ -420,7 +421,7 @@ final class GoogleApigeeApiProduct extends Resource {
            'description': ?description,
            'approval_type': ?approvalType,
            'api_resources': ?apiResources,
-           'environments': ?environments,
+           'environments': ?environments?.encodeAs('name'),
            'proxies': ?proxies,
            'scopes': ?scopes,
            'space': ?space?.encodeAs('space_id'),

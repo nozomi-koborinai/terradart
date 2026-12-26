@@ -19,6 +19,9 @@
     "backup_secret_key": {
       "type": "string",
       "sensitive": true
+    },
+    "env_resources": {
+      "type": "list(string)"
     }
   },
   "resource": {
@@ -74,6 +77,23 @@
         "bucket": "shapes-backups",
         "access_key": "${var.backup_access_key}",
         "secret_key": "${var.backup_secret_key}"
+      }
+    },
+    "appwrite_project_environment": {
+      "literal": {
+        "name": "literal",
+        "resources": [
+          "user",
+          "database"
+        ]
+      },
+      "variable": {
+        "name": "variable",
+        "resources": "${var.env_resources}"
+      },
+      "expression": {
+        "name": "expression",
+        "resources": "${distinct(var.env_resources)}"
       }
     }
   }

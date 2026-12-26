@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dx/aws_dx_gateway.dart' show AwsDxGateway;
 import '../dx/aws_dx_hosted_private_virtual_interface.dart'
     show AwsDxHostedPrivateVirtualInterface;
 import '../ec2/aws_vpn_gateway.dart' show AwsVpnGateway;
@@ -20,7 +21,7 @@ sealed class DxHostedPrivateVirtualInterfaceAccepterGatewayId {
 
   /// Sets `dx_gateway_id`.
   const factory DxHostedPrivateVirtualInterfaceAccepterGatewayId.dxGatewayId(
-    TfArg<String> dxGatewayId,
+    RefTo<AwsDxGateway> dxGatewayId,
   ) = DxHostedPrivateVirtualInterfaceAccepterDxGatewayId;
 
   /// Sets `vpn_gateway_id`.
@@ -46,7 +47,7 @@ final class DxHostedPrivateVirtualInterfaceAccepterDxGatewayId
     extends DxHostedPrivateVirtualInterfaceAccepterGatewayId {
   const DxHostedPrivateVirtualInterfaceAccepterDxGatewayId(this.dxGatewayId);
 
-  final TfArg<String> dxGatewayId;
+  final RefTo<AwsDxGateway> dxGatewayId;
 
   @internal
   @override
@@ -54,11 +55,15 @@ final class DxHostedPrivateVirtualInterfaceAccepterDxGatewayId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'dx_gateway_id': dxGatewayId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'dx_gateway_id': dxGatewayId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'dx_gateway_id': dxGatewayId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'dx_gateway_id': dxGatewayId.encodeAs('id'),
+  };
 }
 
 /// The [DxHostedPrivateVirtualInterfaceAccepterGatewayId.vpnGatewayId] choice: sets `vpn_gateway_id`.

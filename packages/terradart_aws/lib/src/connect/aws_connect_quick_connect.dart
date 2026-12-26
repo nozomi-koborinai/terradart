@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../connect/aws_connect_contact_flow.dart' show AwsConnectContactFlow;
 import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
+import '../connect/aws_connect_queue.dart' show AwsConnectQueue;
+import '../connect/aws_connect_user.dart' show AwsConnectUser;
 
 /// Sensitive field paths for `aws_connect_quick_connect`.
 const Set<String> _awsConnectQuickConnectSensitive = <String>{};
@@ -83,14 +86,14 @@ final class ConnectQuickConnectQueueConfig {
     required this.queueId,
   });
 
-  final TfArg<String> contactFlowId;
+  final RefTo<AwsConnectContactFlow> contactFlowId;
 
-  final TfArg<String> queueId;
+  final RefTo<AwsConnectQueue> queueId;
 
   @internal
   Map<String, Object?> encode() => {
-    'contact_flow_id': contactFlowId.toTfJson(),
-    'queue_id': queueId.toTfJson(),
+    'contact_flow_id': contactFlowId.encodeAs('contact_flow_id').toTfJson(),
+    'queue_id': queueId.encodeAs('queue_id').toTfJson(),
   };
 }
 
@@ -103,14 +106,14 @@ final class ConnectQuickConnectUserConfig {
     required this.userId,
   });
 
-  final TfArg<String> contactFlowId;
+  final RefTo<AwsConnectContactFlow> contactFlowId;
 
-  final TfArg<String> userId;
+  final RefTo<AwsConnectUser> userId;
 
   @internal
   Map<String, Object?> encode() => {
-    'contact_flow_id': contactFlowId.toTfJson(),
-    'user_id': userId.toTfJson(),
+    'contact_flow_id': contactFlowId.encodeAs('contact_flow_id').toTfJson(),
+    'user_id': userId.encodeAs('user_id').toTfJson(),
   };
 }
 

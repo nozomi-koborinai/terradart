@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../elasticache/aws_elasticache_global_replication_group.dart'
+    show AwsElasticacheGlobalReplicationGroup;
 import '../elasticache/aws_elasticache_parameter_group.dart'
     show AwsElasticacheParameterGroup;
 import '../elasticache/aws_elasticache_subnet_group.dart'
@@ -539,7 +541,7 @@ final class AwsElasticacheReplicationGroup extends Resource {
     ElasticacheReplicationGroupEngine? engine,
     TfArg<String>? engineVersion,
     TfArg<String>? finalSnapshotIdentifier,
-    TfArg<String>? globalReplicationGroupId,
+    RefTo<AwsElasticacheGlobalReplicationGroup>? globalReplicationGroupId,
     ElasticacheReplicationGroupIpDiscovery? ipDiscovery,
     RefTo<AwsKmsKey>? kmsKeyId,
     TfArg<String>? maintenanceWindow,
@@ -588,7 +590,9 @@ final class AwsElasticacheReplicationGroup extends Resource {
            'engine': ?engine,
            'engine_version': ?engineVersion,
            'final_snapshot_identifier': ?finalSnapshotIdentifier,
-           'global_replication_group_id': ?globalReplicationGroupId,
+           'global_replication_group_id': ?globalReplicationGroupId?.encodeAs(
+             'global_replication_group_id',
+           ),
            'ip_discovery': ?ipDiscovery,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'maintenance_window': ?maintenanceWindow,

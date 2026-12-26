@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../alloydb/google_alloydb_cluster.dart' show GoogleAlloydbCluster;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../database_migration/google_database_migration_service_private_connection.dart'
     show GoogleDatabaseMigrationServicePrivateConnection;
@@ -1083,7 +1084,7 @@ final class DatabaseMigrationServiceConnectionProfilePostgresql {
     this.ssl,
   });
 
-  final TfArg<String>? alloydbClusterId;
+  final RefTo<GoogleAlloydbCluster>? alloydbClusterId;
 
   final RefTo<GoogleSqlDatabaseInstance>? cloudSqlId;
 
@@ -1104,7 +1105,7 @@ final class DatabaseMigrationServiceConnectionProfilePostgresql {
 
   @internal
   Map<String, Object?> encode() => {
-    'alloydb_cluster_id': ?alloydbClusterId?.toTfJson(),
+    'alloydb_cluster_id': ?alloydbClusterId?.encodeAs('cluster_id').toTfJson(),
     'cloud_sql_id': ?cloudSqlId?.encodeAs('name').toTfJson(),
     'database': ?database?.toTfJson(),
     'host': ?host?.toTfJson(),

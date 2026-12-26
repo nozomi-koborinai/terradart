@@ -329,13 +329,13 @@ final class OracleDatabaseAutonomousDatabaseSourceConfig {
 
   final TfArg<bool>? automaticBackupsReplicationEnabled;
 
-  final TfArg<String>? autonomousDatabase;
+  final RefTo<GoogleOracleDatabaseAutonomousDatabase>? autonomousDatabase;
 
   @internal
   Map<String, Object?> encode() => {
     'automatic_backups_replication_enabled': ?automaticBackupsReplicationEnabled
         ?.toTfJson(),
-    'autonomous_database': ?autonomousDatabase?.toTfJson(),
+    'autonomous_database': ?autonomousDatabase?.encodeAs('name').toTfJson(),
   };
 }
 

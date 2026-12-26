@@ -37,7 +37,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'projectId',
       'type',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['AnalyticsPropertyType'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_analytics_property`.\n\nManages an analytics property on an Appwrite Cloud project: one website, app\nor agent whose events the project collects.',
@@ -85,7 +85,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'termsUrl',
       'type',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['AppType'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_app`.\n\nManages an app on an Appwrite Cloud project: an OAuth2 client the project\'s\nusers can sign in to, and that teams can install.',
@@ -252,7 +252,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'providerType',
       'userId',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['AuthUserTargetProviderType'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_auth_user_target`.\n\nManages a messaging target of an Appwrite user: an email address, phone\nnumber or push token that messages can be sent to, and that\nappwrite_messaging_subscriber can subscribe to a topic.',
@@ -456,7 +456,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'value',
       'weight',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['DomainRecordType'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_domain_record`.\n\nManages a DNS record in the zone Appwrite hosts for an organization domain.',
@@ -890,7 +890,13 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'url',
       'window',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>[
+      'MonitorMethod',
+      'MonitorRecord',
+      'MonitorSeverity',
+      'MonitorTlsMode',
+      'MonitorType',
+    ],
     sensitiveFields: <String>['headers'],
     docComment:
         'Factory wrapper for `appwrite_monitor`.\n\nManages a monitor on an Appwrite project: an HTTP, DNS, TCP or SMTP probe of\na target, or a check of the project\'s usage, that opens an alert when its\nrules match.',
@@ -1460,7 +1466,10 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'subject',
       'type',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>[
+      'ProjectEmailTemplateLocale',
+      'ProjectEmailTemplateType',
+    ],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_project_email_template`.\n\nManages a project\'s custom email template for one type of email in one\nlocale. Appwrite uses custom templates only while the project\'s custom SMTP\nis enabled.',
@@ -1472,7 +1481,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     kind: CatalogKind.resource,
     summary: 'Factory wrapper for `appwrite_project_environment`.',
     constructorParams: <String>['localName', 'name', 'projectId', 'resources'],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['ProjectEnvironmentResources'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_project_environment`.\n\nManages an environment of a project, such as staging: a separate project in\nthe same organization and region, with its own resources and users, billed\nunder the project it belongs to. Appwrite Cloud only.',
@@ -1535,7 +1544,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'userFilter',
       'verification',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['ProjectLdapEncryption'],
     sensitiveFields: <String>['bind_password_wo'],
     docComment:
         'Factory wrapper for `appwrite_project_ldap`.\n\nManages a project\'s LDAP directory, which users can sign in with using their\ndirectory username and password. Appwrite Cloud only. Every project has one\nLDAP configuration, so creating this resource takes it over rather than\ncreating anything, and destroying it disables LDAP sign-in and clears the\nconfiguration. Use one per project: two would overwrite each other.',
@@ -1583,6 +1592,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'wellKnownUrl',
     ],
     nestedTypes: <String>[
+      'ProjectOauthProviderName',
       'ProjectOauthProviderClientSecret',
       'ProjectOauthProviderClientSecretChoice',
       'ProjectOauthProviderClientSecretWo',
@@ -1608,7 +1618,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'projectId',
       'type',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['ProjectPlatformType'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_project_platform`.\n\nManages a platform of an Appwrite project: a web app, or an Android, Apple,\nLinux or Windows app, allowed to call the project\'s APIs from a client SDK.',
@@ -1698,6 +1708,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'username',
     ],
     nestedTypes: <String>[
+      'ProjectSmtpSecure',
       'ProjectSmtpPassword',
       'ProjectSmtpPasswordChoice',
       'ProjectSmtpPasswordWo',
@@ -1746,7 +1757,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'resourceId',
       'type',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['ProxyRuleRedirectResourceType', 'ProxyRuleType'],
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `appwrite_proxy_rule`.\n\nManages a custom domain proxy rule: serving an Appwrite site, function or\nthe Appwrite API on a domain, redirecting a domain to a URL, or executing a\nfunction for email the domain receives.',
@@ -2194,7 +2205,11 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'type',
     ],
     nestedTypes: <String>[
+      'WafRuleChallengeType',
       'WafRuleKey',
+      'WafRuleResourceType',
+      'WafRuleStrategy',
+      'WafRuleAction',
       'WafRulePassword',
       'WafRulePasswordChoice',
       'WafRulePasswordWo',

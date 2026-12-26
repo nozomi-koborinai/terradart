@@ -1,3 +1,7 @@
+import 'dart:io';
+
+import 'package:path/path.dart' as p;
+
 import 'retire_stale_sealed_names.dart';
 
 sealed class OverrideFix {
@@ -108,6 +112,28 @@ final class AddParamOrderBlock extends OverrideFix {
   int get hashCode => Object.hash(overrideType, blockName);
 }
 
+/// A top-level input that a `tool/reference_targets.yaml` rule matches and no
+/// constructor parameter takes.
+final class AddReferenceInput extends OverrideFix {
+  const AddReferenceInput(this.overrideType, this.input);
+
+  @override
+  final String overrideType;
+  final String input;
+
+  @override
+  String get description => '$overrideType paramOrder +$input';
+
+  @override
+  bool operator ==(Object other) =>
+      other is AddReferenceInput &&
+      other.overrideType == overrideType &&
+      other.input == input;
+
+  @override
+  int get hashCode => Object.hash(overrideType, input);
+}
+
 final _sealedNoGroup = RegExp(
   r'\[E406\] terradart wrap: (\S+) sealedNames "([^"]*)" matches no sealed group',
 );
@@ -125,6 +151,10 @@ final _staleUnsealedGroup = RegExp(
 );
 final _unreachableHelper = RegExp(
   r'(?:terradart wrap:|\[E301\])\s+nested helper not reachable from the constructor: ([a-z0-9_]+)\.([a-z0-9_]+)\b',
+);
+final _referenceNotTyped = RegExp(
+  r'\[E406\] terradart wrap: reference input not typed: ((?:data\.)?[a-z0-9_]+)\.([a-z0-9_]+)$',
+  multiLine: true,
 );
 
 List<OverrideFix> parseMechanicalWrapFixes(String log) {
@@ -152,7 +182,31 @@ List<OverrideFix> parseMechanicalWrapFixes(String log) {
   for (final m in _unreachableHelper.allMatches(log)) {
     add(AddParamOrderBlock(m.group(1)!, m.group(2)!));
   }
+  for (final m in _referenceNotTyped.allMatches(log)) {
+    add(AddReferenceInput(m.group(1)!, m.group(2)!));
+  }
   return out;
+}
+
+/// [fixes] without the reference inputs that [droppedInputs], the keys of
+/// `tool/dropped_input_debt.yaml`, already lists: the provider version before
+/// this one had them, so whether to expose them is for a person to decide.
+List<OverrideFix> withoutKnownInputs(
+  List<OverrideFix> fixes,
+  String overridesRoot,
+  Set<String> droppedInputs,
+) {
+  String ledgerKey(AddReferenceInput fix) {
+    final type = fix.overrideType.replaceFirst('data.', '');
+    final hasResource = File(p.join(overridesRoot, '$type.yaml')).existsSync();
+    return '${hasResource ? fix.overrideType : type}.${fix.input}';
+  }
+
+  return [
+    for (final fix in fixes)
+      if (fix is! AddReferenceInput || !droppedInputs.contains(ledgerKey(fix)))
+        fix,
+  ];
 }
 
 String dropGroupListSection(
@@ -297,10 +351,51 @@ String dropEnumValuesSection(String source, Set<String> paths) {
   return out.join('\n');
 }
 
-String addParamOrderBlocks(String source, List<String> blocks) {
+const _inputLists = ['paramOrder', 'argMapOrder'];
+
+/// [source] without [input] in the lists [AddReferenceInput] adds it to.
+String dropReferenceInput(String source, String input) {
+  String? section;
+  return [
+    for (final line in source.split('\n'))
+      if (() {
+        if (line.isNotEmpty && !line.startsWith(RegExp('[ #]'))) {
+          section = line.split(':').first;
+        }
+        return !_inputLists.contains(section) || line != '  - $input';
+      }())
+        line,
+  ].join('\n');
+}
+
+/// Takes back each input of [added] that wrap still cannot type in [log].
+List<String> revertUntypedReferences(
+  String overridesRoot,
+  Iterable<AddReferenceInput> added,
+  String log,
+) {
+  final untyped = parseMechanicalWrapFixes(log).toSet();
+  return [
+    for (final fix in added)
+      if (untyped.contains(fix))
+        () {
+          final file = overrideFileForLabel(overridesRoot, fix.overrideType);
+          file.writeAsStringSync(
+            dropReferenceInput(file.readAsStringSync(), fix.input),
+          );
+          return fix.description;
+        }(),
+  ];
+}
+
+String addParamOrderBlocks(
+  String source,
+  List<String> blocks, {
+  String section = 'paramOrder',
+}) {
   if (blocks.isEmpty) return source;
   final lines = source.split('\n');
-  final header = lines.indexOf('paramOrder:');
+  final header = lines.indexOf('$section:');
   if (header < 0) return source;
 
   final existing = <String>{};
@@ -369,6 +464,11 @@ List<String> applyMechanicalOverrideFixes(
         AddParamOrderBlock(:final blockName) => addParamOrderBlocks(current, [
           blockName,
         ]),
+        AddReferenceInput(:final input) => _inputLists.fold(
+          current,
+          (text, section) =>
+              addParamOrderBlocks(text, [input], section: section),
+        ),
       };
       if (next != current) {
         current = next;

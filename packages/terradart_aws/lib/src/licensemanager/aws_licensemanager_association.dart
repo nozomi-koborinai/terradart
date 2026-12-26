@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../licensemanager/aws_licensemanager_license_configuration.dart'
+    show AwsLicensemanagerLicenseConfiguration;
+
 /// Sensitive field paths for `aws_licensemanager_association`.
 const Set<String> _awsLicensemanagerAssociationSensitive = <String>{};
 
@@ -9,7 +12,8 @@ const Set<String> _awsLicensemanagerAssociationSensitive = <String>{};
 final class AwsLicensemanagerAssociation extends Resource {
   AwsLicensemanagerAssociation(
     super.localName, {
-    required TfArg<String> licenseConfigurationArn,
+    required RefTo<AwsLicensemanagerLicenseConfiguration>
+    licenseConfigurationArn,
     TfArg<String>? region,
     required TfArg<String> resourceArn,
     super.lifecycle,
@@ -19,7 +23,7 @@ final class AwsLicensemanagerAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'license_configuration_arn': licenseConfigurationArn,
+           'license_configuration_arn': licenseConfigurationArn.encodeAs('arn'),
            'region': ?region,
            'resource_arn': resourceArn,
          },

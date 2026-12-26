@@ -275,7 +275,7 @@ sealed class LaunchTemplateSecurityGroups {
 
   /// Sets `security_group_names`.
   const factory LaunchTemplateSecurityGroups.securityGroupNames(
-    TfArg<List<String>> securityGroupNames,
+    TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupNames,
   ) = LaunchTemplateSecurityGroupsSecurityGroupNames;
 
   /// Sets `vpc_security_group_ids`.
@@ -301,7 +301,7 @@ final class LaunchTemplateSecurityGroupsSecurityGroupNames
     extends LaunchTemplateSecurityGroups {
   const LaunchTemplateSecurityGroupsSecurityGroupNames(this.securityGroupNames);
 
-  final TfArg<List<String>> securityGroupNames;
+  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupNames;
 
   @internal
   @override
@@ -310,13 +310,13 @@ final class LaunchTemplateSecurityGroupsSecurityGroupNames
   @internal
   @override
   Map<String, Object?> encode() => {
-    'security_group_names': securityGroupNames.toTfJson(),
+    'security_group_names': securityGroupNames.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'security_group_names': securityGroupNames,
+    'security_group_names': securityGroupNames.encodeAs('name'),
   };
 }
 

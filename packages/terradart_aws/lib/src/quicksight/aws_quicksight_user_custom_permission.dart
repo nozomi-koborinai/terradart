@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../quicksight/aws_quicksight_custom_permissions.dart'
     show AwsQuicksightCustomPermissions;
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
 import '../quicksight/aws_quicksight_user.dart' show AwsQuicksightUser;
 
 /// Sensitive field paths for `aws_quicksight_user_custom_permission`.
@@ -15,7 +17,7 @@ final class AwsQuicksightUserCustomPermission extends Resource {
     super.localName, {
     TfArg<String>? awsAccountId,
     required RefTo<AwsQuicksightCustomPermissions> customPermissionsName,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     TfArg<String>? region,
     required RefTo<AwsQuicksightUser> userName,
     super.lifecycle,
@@ -29,7 +31,7 @@ final class AwsQuicksightUserCustomPermission extends Resource {
            'custom_permissions_name': customPermissionsName.encodeAs(
              'custom_permissions_name',
            ),
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'region': ?region,
            'user_name': userName.encodeAs('user_name'),
          },

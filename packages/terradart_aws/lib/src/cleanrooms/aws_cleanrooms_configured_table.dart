@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+
 /// Sensitive field paths for `aws_cleanrooms_configured_table`.
 const Set<String> _awsCleanroomsConfiguredTableSensitive = <String>{};
 
@@ -17,12 +19,12 @@ final class CleanroomsConfiguredTableReference {
 
   final TfArg<String> databaseName;
 
-  final TfArg<String> tableName;
+  final RefTo<AwsGlueCatalogTable> tableName;
 
   @internal
   Map<String, Object?> encode() => {
     'database_name': databaseName.toTfJson(),
-    'table_name': tableName.toTfJson(),
+    'table_name': tableName.encodeAs('name').toTfJson(),
   };
 }
 

@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../db/aws_db_option_group.dart' show AwsDbOptionGroup;
 import '../db/aws_db_parameter_group.dart' show AwsDbParameterGroup;
 import '../db/aws_db_snapshot.dart' show AwsDbSnapshot;
+import '../db/aws_db_subnet_group.dart' show AwsDbSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
@@ -496,7 +497,7 @@ final class AwsDbInstance extends Resource {
     TfArg<bool>? customerOwnedIpEnabled,
     DbInstanceDatabaseInsightsMode? databaseInsightsMode,
     TfArg<String>? dbName,
-    TfArg<String>? dbSubnetGroupName,
+    RefTo<AwsDbSubnetGroup>? dbSubnetGroupName,
     TfArg<bool>? dedicatedLogVolume,
     TfArg<bool>? deleteAutomatedBackups,
     TfArg<bool>? deletionProtection,
@@ -576,7 +577,7 @@ final class AwsDbInstance extends Resource {
            'customer_owned_ip_enabled': ?customerOwnedIpEnabled,
            'database_insights_mode': ?databaseInsightsMode,
            'db_name': ?dbName,
-           'db_subnet_group_name': ?dbSubnetGroupName,
+           'db_subnet_group_name': ?dbSubnetGroupName?.encodeAs('name'),
            'dedicated_log_volume': ?dedicatedLogVolume,
            'delete_automated_backups': ?deleteAutomatedBackups,
            'deletion_protection': ?deletionProtection,

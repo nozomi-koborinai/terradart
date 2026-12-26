@@ -17,6 +17,8 @@ terradart wrap: google_compute_instance unsealedGroups "guest_accelerators, rese
   [E301] data.azurerm_monitor_action_group unsealedGroups "x, y" matches no group wrap leaves unsealed; remove it
 terradart wrap: nested helper not reachable from the constructor: google_app_engine_standard_app_version.vpc_access
   [E301] nested helper not reachable from the constructor: google_ces_deployment.model_settings (add the block to paramOrder, or list it in nestedTypeExcludes)
+[E406] terradart wrap: reference input not typed: google_foo.bar
+[E406] terradart wrap: reference input not typed: data.google_foo.bar
 ''';
       expect(parseMechanicalWrapFixes(log), [
         const DropSealedName(
@@ -42,6 +44,8 @@ terradart wrap: nested helper not reachable from the constructor: google_app_eng
           'vpc_access',
         ),
         const AddParamOrderBlock('google_ces_deployment', 'model_settings'),
+        const AddReferenceInput('google_foo', 'bar'),
+        const AddReferenceInput('data.google_foo', 'bar'),
       ]);
     });
 
@@ -51,7 +55,7 @@ terradart wrap: nested helper not reachable from the constructor: google_app_eng
 [E406] terradart wrap: google_foo [a, b]: no usable name for [a, b] (a_or_b: repeats); name it in sealedNames
 [E406] terradart wrap: google_foo [a, b]: b names no input
 [E406] terradart wrap: google_foo enumValues mode: names no string attribute
-[E406] terradart wrap: reference input not typed: google_foo.bar
+[E406] terradart wrap: reference input not typed: google_foo.block.bar
 terradart wrap: google_foo: typeNames mode names no derived enum or helper
   [E301] exclusive group names no schema input: google_compute_global_forwarding_rule [backend_service, target] (seal it, or give the reason in the override's unsealedGroups)
   [E301] at-most-one group not sealed: google_app_engine_standard_app_version [vpc_access_connector, vpc_access]: vpc_access is not a constructor input (seal it, or give the reason in the override's unsealedGroups)
@@ -248,4 +252,82 @@ paramOrder:
       expect(applyMechanicalOverrideFixes(root.path, fixes), isEmpty);
     },
   );
+
+  group('a reference input that no constructor parameter takes', () {
+    late Directory root;
+    late File topic;
+    const topicNetwork = AddReferenceInput('google_pubsub_topic', 'network');
+    const before = '''
+paramOrder:
+  - name
+  - project
+
+argMapOrder:
+  - name
+  - project
+''';
+
+    setUp(() {
+      root = Directory.systemTemp.createTempSync('self_heal_references_');
+      addTearDown(() => root.deleteSync(recursive: true));
+      topic = File(p.join(root.path, 'google_pubsub_topic.yaml'))
+        ..writeAsStringSync(before);
+      File(
+        p.join(root.path, 'data_google_dns_keys.yaml'),
+      ).writeAsStringSync('paramOrder:\n  - name\n');
+    });
+
+    test('goes into paramOrder and argMapOrder', () {
+      expect(applyMechanicalOverrideFixes(root.path, [topicNetwork]), [
+        'google_pubsub_topic paramOrder +network',
+      ]);
+      expect(topic.readAsStringSync(), '''
+paramOrder:
+  - name
+  - network
+  - project
+
+argMapOrder:
+  - name
+  - network
+  - project
+''');
+    });
+
+    test('is taken back when wrap still cannot type it', () {
+      applyMechanicalOverrideFixes(root.path, [topicNetwork]);
+      final typed = topic.readAsStringSync();
+      expect(
+        revertUntypedReferences(root.path, [topicNetwork], 'another failure'),
+        isEmpty,
+      );
+      expect(topic.readAsStringSync(), typed);
+      expect(
+        revertUntypedReferences(
+          root.path,
+          [topicNetwork],
+          '[E406] terradart wrap: reference input not typed: '
+          'google_pubsub_topic.network\n',
+        ),
+        ['google_pubsub_topic paramOrder +network'],
+      );
+      expect(topic.readAsStringSync(), before);
+    });
+
+    test('stays out when the dropped-input ledger already lists it', () {
+      const fixes = [
+        topicNetwork,
+        AddReferenceInput('data.google_pubsub_topic', 'network'),
+        AddReferenceInput('data.google_dns_keys', 'managed_zone'),
+      ];
+      expect(withoutKnownInputs(fixes, root.path, {}), fixes);
+      expect(
+        withoutKnownInputs(fixes, root.path, {
+          'google_pubsub_topic.network',
+          'google_dns_keys.managed_zone',
+        }),
+        [const AddReferenceInput('data.google_pubsub_topic', 'network')],
+      );
+    });
+  });
 }

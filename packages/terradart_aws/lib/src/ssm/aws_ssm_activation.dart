@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/aws_iam_role.dart' show AwsIamRole;
+
 /// Sensitive field paths for `aws_ssm_activation`.
 const Set<String> _awsSsmActivationSensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsSsmActivation extends Resource {
     super.localName, {
     TfArg<String>? description,
     TfArg<String>? expirationDate,
-    required TfArg<String> iamRole,
+    required RefTo<AwsIamRole> iamRole,
     TfArg<String>? name,
     TfArg<String>? region,
     TfArg<num>? registrationLimit,
@@ -25,7 +27,7 @@ final class AwsSsmActivation extends Resource {
          argMap: {
            'description': ?description,
            'expiration_date': ?expirationDate,
-           'iam_role': iamRole,
+           'iam_role': iamRole.encodeAs('name'),
            'name': ?name,
            'region': ?region,
            'registration_limit': ?registrationLimit,

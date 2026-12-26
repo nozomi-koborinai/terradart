@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../batch/aws_batch_job_definition.dart' show AwsBatchJobDefinition;
+import '../cloudwatch/aws_cloudwatch_event_rule.dart'
+    show AwsCloudwatchEventRule;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
@@ -618,7 +620,7 @@ final class AwsCloudwatchEventTarget extends Resource {
     CloudwatchEventTargetInput? input,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
-    required TfArg<String> rule,
+    required RefTo<AwsCloudwatchEventRule> rule,
     TfArg<String>? targetId,
     CloudwatchEventTargetAppsyncTarget? appsyncTarget,
     CloudwatchEventTargetBatchTarget? batchTarget,
@@ -644,7 +646,7 @@ final class AwsCloudwatchEventTarget extends Resource {
            ...?input?.argMap,
            'region': ?region,
            'role_arn': ?roleArn?.encodeAs('arn'),
-           'rule': rule,
+           'rule': rule.encodeAs('name'),
            'target_id': ?targetId,
            if (appsyncTarget != null)
              'appsync_target': TfArg.literal(appsyncTarget.encode()),
