@@ -115,18 +115,21 @@ extension type const ZeroTrustCasbFindingTypeSeverity._(TfArg<String> _)
 /// Accepted Permissions
 ///
 /// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
+///
+/// [integrationIds] is required when [appliesToAllIntegrations] is false and must
+/// be left out when it is true. Changing [expression] replaces the finding type.
 final class CloudflareZeroTrustCasbFindingType extends Resource {
   CloudflareZeroTrustCasbFindingType(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<bool> appliesToAllIntegrations,
-    required TfArg<String> assetClass,
-    required ZeroTrustCasbFindingTypeAssetVendor assetVendor,
-    required TfArg<String> description,
-    required TfArg<String> expression,
-    List<RefTo<CloudflareZeroTrustCasbIntegration>>? integrationIds,
     required TfArg<String> name,
+    required TfArg<String> description,
+    required ZeroTrustCasbFindingTypeAssetVendor assetVendor,
+    required TfArg<String> assetClass,
     required ZeroTrustCasbFindingTypeSeverity severity,
+    required TfArg<String> expression,
+    required TfArg<bool> appliesToAllIntegrations,
+    TfArg<List<RefTo<CloudflareZeroTrustCasbIntegration>>>? integrationIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -135,14 +138,14 @@ final class CloudflareZeroTrustCasbFindingType extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'applies_to_all_integrations': appliesToAllIntegrations,
-           'asset_class': assetClass,
-           'asset_vendor': assetVendor,
-           'description': description,
-           'expression': expression,
-           'integration_ids': ?integrationIds?.encodeAs('id'),
            'name': name,
+           'description': description,
+           'asset_vendor': assetVendor,
+           'asset_class': assetClass,
            'severity': severity,
+           'expression': expression,
+           'applies_to_all_integrations': appliesToAllIntegrations,
+           'integration_ids': ?integrationIds?.encodeAs('id'),
          },
        );
 

@@ -32,12 +32,12 @@ final class CloudflareZeroTrustCwsPolicySet extends Resource {
   CloudflareZeroTrustCwsPolicySet(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? description,
-    TfArg<List<String>>? excludeWorkloadIds,
-    TfArg<List<String>>? includeWorkloadIds,
     required TfArg<String> name,
-    TfArg<Map<String, String>>? tags,
+    TfArg<String>? description,
     required List<ZeroTrustCwsPolicySetPolicies> policies,
+    TfArg<List<String>>? includeWorkloadIds,
+    TfArg<List<String>>? excludeWorkloadIds,
+    TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -46,12 +46,12 @@ final class CloudflareZeroTrustCwsPolicySet extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'description': ?description,
-           'exclude_workload_ids': ?excludeWorkloadIds,
-           'include_workload_ids': ?includeWorkloadIds,
            'name': name,
-           'tags': ?tags,
+           'description': ?description,
            'policies': TfArg.literal([for (final e in policies) e.encode()]),
+           'include_workload_ids': ?includeWorkloadIds,
+           'exclude_workload_ids': ?excludeWorkloadIds,
+           'tags': ?tags,
          },
        );
 

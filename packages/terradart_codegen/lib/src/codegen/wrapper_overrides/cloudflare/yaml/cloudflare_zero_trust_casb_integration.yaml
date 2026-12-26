@@ -4,3 +4,30 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Changing the vendor or the authentication method replaces the integration.
+  /// The keys inside a vendor are write-only and stay out of Terraform state; the
+  /// provider notices a changed key through a digest.
+
+exactlyOneOf:
+  - "anthropic, aws, box, google_cloud_platform, google_workspace, openai"
+  - "anthropic.anthropic_admin_api_key, anthropic.anthropic_compliance_api_key, anthropic.anthropic_workspace_api_key"
+  - "openai.chatgpt_compliance_api_key, openai.chatgpt_standard_api_key"
+
+sealedNames:
+  "anthropic, aws, box, google_cloud_platform, google_workspace, openai": vendor
+
+paramOrder:
+  - account_id
+  - name
+  - anthropic
+  - aws
+  - box
+  - google_cloud_platform
+  - google_workspace
+  - openai
+  - paused
+  - use_cases
+  - permissions
+  - dlp_profiles
