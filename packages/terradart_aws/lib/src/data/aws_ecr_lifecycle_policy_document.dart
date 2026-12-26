@@ -147,25 +147,25 @@ extension type const DataEcrLifecyclePolicyDocumentCountType._(TfArg<String> _)
   const DataEcrLifecyclePolicyDocumentCountType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const imagecountmorethan = DataEcrLifecyclePolicyDocumentCountType._(
+  static const imageCountMoreThan = DataEcrLifecyclePolicyDocumentCountType._(
     TfArgLiteral('imageCountMoreThan'),
   );
-  static const sinceimagepulled = DataEcrLifecyclePolicyDocumentCountType._(
+  static const sinceImagePulled = DataEcrLifecyclePolicyDocumentCountType._(
     TfArgLiteral('sinceImagePulled'),
   );
-  static const sinceimagepushed = DataEcrLifecyclePolicyDocumentCountType._(
+  static const sinceImagePushed = DataEcrLifecyclePolicyDocumentCountType._(
     TfArgLiteral('sinceImagePushed'),
   );
-  static const sinceimagetransitioned =
+  static const sinceImageTransitioned =
       DataEcrLifecyclePolicyDocumentCountType._(
         TfArgLiteral('sinceImageTransitioned'),
       );
 
   static const List<DataEcrLifecyclePolicyDocumentCountType> values = [
-    imagecountmorethan,
-    sinceimagepulled,
-    sinceimagepushed,
-    sinceimagetransitioned,
+    imageCountMoreThan,
+    sinceImagePulled,
+    sinceImagePushed,
+    sinceImageTransitioned,
   ];
 }
 

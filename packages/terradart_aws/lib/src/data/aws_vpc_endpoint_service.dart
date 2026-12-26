@@ -21,14 +21,14 @@ extension type const DataVpcEndpointServiceType._(TfArg<String> _)
     TfArgLiteral('Interface'),
   );
   static const gateway = DataVpcEndpointServiceType._(TfArgLiteral('Gateway'));
-  static const gatewayloadbalancer = DataVpcEndpointServiceType._(
+  static const gatewayLoadBalancer = DataVpcEndpointServiceType._(
     TfArgLiteral('GatewayLoadBalancer'),
   );
 
   static const List<DataVpcEndpointServiceType> values = [
     interface,
     gateway,
-    gatewayloadbalancer,
+    gatewayLoadBalancer,
   ];
 }
 

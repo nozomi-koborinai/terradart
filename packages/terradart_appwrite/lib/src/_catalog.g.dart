@@ -405,8 +405,8 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'identifier', 'organizationId'],
     nestedTypes: <String>[
       'DataDomainIdentifier',
-      'DataDomainIdentifierDomain',
       'DataDomainIdentifierId',
+      'DataDomainIdentifierDomain',
     ],
     sensitiveFields: <String>[],
     docComment:
@@ -1781,8 +1781,8 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'identifier', 'projectId'],
     nestedTypes: <String>[
       'DataProxyRuleIdentifier',
-      'DataProxyRuleIdentifierDomain',
       'DataProxyRuleIdentifierId',
+      'DataProxyRuleIdentifierDomain',
     ],
     sensitiveFields: <String>[],
     docComment:

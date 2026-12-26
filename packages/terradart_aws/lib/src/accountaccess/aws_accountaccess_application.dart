@@ -10,13 +10,13 @@ const Set<String> _awsAccountaccessApplicationSensitive = <String>{};
 /// `aws_accountaccess_application` (derived from provider schema).
 @immutable
 final class AccountaccessApplicationIdentitySource {
-  const AccountaccessApplicationIdentitySource({this.identityCenter});
+  const AccountaccessApplicationIdentitySource({required this.identityCenter});
 
-  final AccountaccessApplicationIdentityCenter? identityCenter;
+  final AccountaccessApplicationIdentityCenter identityCenter;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenter != null) 'identity_center': [identityCenter!.encode()],
+    'identity_center': [identityCenter.encode()],
   };
 }
 

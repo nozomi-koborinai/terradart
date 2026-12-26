@@ -882,8 +882,11 @@ export 'src/zero_trust/cloudflare_zero_trust_casb_integration.dart'
         CloudflareZeroTrustCasbIntegration,
         ZeroTrustCasbIntegrationAnthropic,
         ZeroTrustCasbIntegrationAnthropicAdminApiKey,
+        ZeroTrustCasbIntegrationAnthropicAdminApiKeyChoice,
         ZeroTrustCasbIntegrationAnthropicComplianceApiKey,
+        ZeroTrustCasbIntegrationAnthropicComplianceApiKeyChoice,
         ZeroTrustCasbIntegrationAnthropicWorkspaceApiKey,
+        ZeroTrustCasbIntegrationAnthropicWorkspaceApiKeyChoice,
         ZeroTrustCasbIntegrationAws,
         ZeroTrustCasbIntegrationAwsIamRole,
         ZeroTrustCasbIntegrationBox,
@@ -895,7 +898,16 @@ export 'src/zero_trust/cloudflare_zero_trust_casb_integration.dart'
         ZeroTrustCasbIntegrationGoogleDomainWideDelegationServiceAccount,
         ZeroTrustCasbIntegrationGoogleWorkspace,
         ZeroTrustCasbIntegrationOpenai,
-        ZeroTrustCasbIntegrationUseCases;
+        ZeroTrustCasbIntegrationOpenaiChatgptComplianceApiKey,
+        ZeroTrustCasbIntegrationOpenaiChatgptStandardApiKey,
+        ZeroTrustCasbIntegrationUseCases,
+        ZeroTrustCasbIntegrationVendor,
+        ZeroTrustCasbIntegrationVendorAnthropic,
+        ZeroTrustCasbIntegrationVendorAws,
+        ZeroTrustCasbIntegrationVendorBox,
+        ZeroTrustCasbIntegrationVendorGoogleCloudPlatform,
+        ZeroTrustCasbIntegrationVendorGoogleWorkspace,
+        ZeroTrustCasbIntegrationVendorOpenai;
 export 'src/zero_trust/cloudflare_zero_trust_casb_policy.dart'
     show
         CloudflareZeroTrustCasbPolicy,

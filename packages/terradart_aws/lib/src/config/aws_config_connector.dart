@@ -10,13 +10,13 @@ const Set<String> _awsConfigConnectorSensitive = <String>{};
 /// `aws_config_connector` (derived from provider schema).
 @immutable
 final class ConfigConnectorConfiguration {
-  const ConfigConnectorConfiguration({this.azure});
+  const ConfigConnectorConfiguration({required this.azure});
 
-  final ConfigConnectorAzure? azure;
+  final ConfigConnectorAzure azure;
 
   @internal
   Map<String, Object?> encode() => {
-    if (azure != null) 'azure': [azure!.encode()],
+    'azure': [azure.encode()],
   };
 }
 

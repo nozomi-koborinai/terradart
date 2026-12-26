@@ -84,15 +84,14 @@ extension type const BedrockagentcoreGatewayProtocolType._(TfArg<String> _)
 @immutable
 final class BedrockagentcoreGatewayAuthorizerConfiguration {
   const BedrockagentcoreGatewayAuthorizerConfiguration({
-    this.customJwtAuthorizer,
+    required this.customJwtAuthorizer,
   });
 
-  final BedrockagentcoreGatewayCustomJwtAuthorizer? customJwtAuthorizer;
+  final BedrockagentcoreGatewayCustomJwtAuthorizer customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
+    'custom_jwt_authorizer': [customJwtAuthorizer.encode()],
   };
 }
 

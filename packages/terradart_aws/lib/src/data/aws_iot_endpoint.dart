@@ -13,7 +13,7 @@ extension type const DataIotEndpointType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataIotEndpointType.arg(TfArg<String> arg) : this._(arg);
 
-  static const iotCredentialprovider = DataIotEndpointType._(
+  static const iotCredentialProvider = DataIotEndpointType._(
     TfArgLiteral('iot:CredentialProvider'),
   );
   static const iotData = DataIotEndpointType._(TfArgLiteral('iot:Data'));
@@ -21,7 +21,7 @@ extension type const DataIotEndpointType._(TfArg<String> _)
   static const iotJobs = DataIotEndpointType._(TfArgLiteral('iot:Jobs'));
 
   static const List<DataIotEndpointType> values = [
-    iotCredentialprovider,
+    iotCredentialProvider,
     iotData,
     iotDataAts,
     iotJobs,

@@ -16420,7 +16420,7 @@ final class AwsLeftoverStack extends Stack {
             priority: .literal(200),
             selection: .new(
               countNumber: .literal(200),
-              countType: .imagecountmorethan,
+              countType: .imageCountMoreThan,
               tagStatus: .any,
             ),
           ),

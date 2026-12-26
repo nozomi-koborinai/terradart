@@ -25,7 +25,7 @@ extension type const DataImagebuilderContainerRecipesOwner._(TfArg<String> _)
   static const amazon = DataImagebuilderContainerRecipesOwner._(
     TfArgLiteral('Amazon'),
   );
-  static const thirdparty = DataImagebuilderContainerRecipesOwner._(
+  static const thirdParty = DataImagebuilderContainerRecipesOwner._(
     TfArgLiteral('ThirdParty'),
   );
   static const awsmarketplace = DataImagebuilderContainerRecipesOwner._(
@@ -36,7 +36,7 @@ extension type const DataImagebuilderContainerRecipesOwner._(TfArg<String> _)
     self,
     shared,
     amazon,
-    thirdparty,
+    thirdParty,
     awsmarketplace,
   ];
 }

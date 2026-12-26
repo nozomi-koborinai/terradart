@@ -35,9 +35,9 @@ final class CloudflareZeroTrustCwsTenantStructure extends Resource {
   CloudflareZeroTrustCwsTenantStructure(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
+    required TfArg<String> name,
     required ZeroTrustCwsTenantStructureApplication application,
     TfArg<String>? importPath,
-    required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -46,9 +46,9 @@ final class CloudflareZeroTrustCwsTenantStructure extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
+           'name': name,
            'application': application,
            'import_path': ?importPath,
-           'name': name,
          },
        );
 

@@ -8,18 +8,21 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 const Set<String> _cloudflareAiSecuritySensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_ai_security`.
+///
+/// AI Security for Apps on a zone. Destroying this resource only drops it from
+/// Terraform state: the zone keeps its last [enabled] value.
 final class CloudflareAiSecurity extends Resource {
   CloudflareAiSecurity(
     super.localName, {
-    TfArg<bool>? enabled,
     required RefTo<CloudflareZone> zoneId,
+    TfArg<bool>? enabled,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'enabled': ?enabled, 'zone_id': zoneId.encodeAs('id')},
+         argMap: {'zone_id': zoneId.encodeAs('id'), 'enabled': ?enabled},
        );
 
   static const String tfType = 'cloudflare_ai_security';

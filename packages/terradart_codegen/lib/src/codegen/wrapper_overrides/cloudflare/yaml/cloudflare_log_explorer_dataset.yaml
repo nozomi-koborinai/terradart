@@ -4,3 +4,13 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - account_id
+  - zone_id
+  - dataset
+  - enabled
+  - fields
+  - filter
+  - filter_attack_traffic
+  - deletion_protection

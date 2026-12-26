@@ -245,18 +245,18 @@ extension type const DataEcsTaskExecutionResourceRequirementsType._(
   static const gpu = DataEcsTaskExecutionResourceRequirementsType._(
     TfArgLiteral('GPU'),
   );
-  static const inferenceaccelerator =
+  static const inferenceAccelerator =
       DataEcsTaskExecutionResourceRequirementsType._(
         TfArgLiteral('InferenceAccelerator'),
       );
-  static const neurondevice = DataEcsTaskExecutionResourceRequirementsType._(
+  static const neuronDevice = DataEcsTaskExecutionResourceRequirementsType._(
     TfArgLiteral('NeuronDevice'),
   );
 
   static const List<DataEcsTaskExecutionResourceRequirementsType> values = [
     gpu,
-    inferenceaccelerator,
-    neurondevice,
+    inferenceAccelerator,
+    neuronDevice,
   ];
 }
 
@@ -288,14 +288,14 @@ extension type const DataEcsTaskExecutionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataEcsTaskExecutionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const distinctinstance = DataEcsTaskExecutionType._(
+  static const distinctInstance = DataEcsTaskExecutionType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = DataEcsTaskExecutionType._(TfArgLiteral('memberOf'));
+  static const memberOf = DataEcsTaskExecutionType._(TfArgLiteral('memberOf'));
 
   static const List<DataEcsTaskExecutionType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

@@ -69,7 +69,7 @@ extension type const DataSavingsplansOfferingsPlanTypes._(TfArg<String> _)
   static const ec2instance = DataSavingsplansOfferingsPlanTypes._(
     TfArgLiteral('EC2Instance'),
   );
-  static const sagemaker = DataSavingsplansOfferingsPlanTypes._(
+  static const sageMaker = DataSavingsplansOfferingsPlanTypes._(
     TfArgLiteral('SageMaker'),
   );
   static const database = DataSavingsplansOfferingsPlanTypes._(
@@ -79,7 +79,7 @@ extension type const DataSavingsplansOfferingsPlanTypes._(TfArg<String> _)
   static const List<DataSavingsplansOfferingsPlanTypes> values = [
     compute,
     ec2instance,
-    sagemaker,
+    sageMaker,
     database,
   ];
 }
@@ -103,7 +103,7 @@ extension type const DataSavingsplansOfferingsProductType._(TfArg<String> _)
   static const lambda = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('Lambda'),
   );
-  static const sagemaker = DataSavingsplansOfferingsProductType._(
+  static const sageMaker = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('SageMaker'),
   );
   static const rds = DataSavingsplansOfferingsProductType._(
@@ -112,13 +112,13 @@ extension type const DataSavingsplansOfferingsProductType._(TfArg<String> _)
   static const dsql = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('DSQL'),
   );
-  static const dynamodb = DataSavingsplansOfferingsProductType._(
+  static const dynamoDb = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('DynamoDB'),
   );
-  static const elasticache = DataSavingsplansOfferingsProductType._(
+  static const elastiCache = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('ElastiCache'),
   );
-  static const docdb = DataSavingsplansOfferingsProductType._(
+  static const docDb = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('DocDB'),
   );
   static const neptune = DataSavingsplansOfferingsProductType._(
@@ -133,7 +133,7 @@ extension type const DataSavingsplansOfferingsProductType._(TfArg<String> _)
   static const dms = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('DMS'),
   );
-  static const opensearch = DataSavingsplansOfferingsProductType._(
+  static const openSearch = DataSavingsplansOfferingsProductType._(
     TfArgLiteral('OpenSearch'),
   );
 
@@ -141,17 +141,17 @@ extension type const DataSavingsplansOfferingsProductType._(TfArg<String> _)
     ec2,
     fargate,
     lambda,
-    sagemaker,
+    sageMaker,
     rds,
     dsql,
-    dynamodb,
-    elasticache,
-    docdb,
+    dynamoDb,
+    elastiCache,
+    docDb,
     neptune,
     timestream,
     keyspaces,
     dms,
-    opensearch,
+    openSearch,
   ];
 }
 
@@ -185,13 +185,13 @@ extension type const DataSavingsplansOfferingsName._(TfArg<String> _)
   const DataSavingsplansOfferingsName.arg(TfArg<String> arg) : this._(arg);
 
   static const region = DataSavingsplansOfferingsName._(TfArgLiteral('region'));
-  static const instancefamily = DataSavingsplansOfferingsName._(
+  static const instanceFamily = DataSavingsplansOfferingsName._(
     TfArgLiteral('instanceFamily'),
   );
 
   static const List<DataSavingsplansOfferingsName> values = [
     region,
-    instancefamily,
+    instanceFamily,
   ];
 }
 

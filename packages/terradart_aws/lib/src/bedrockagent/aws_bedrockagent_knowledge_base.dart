@@ -431,18 +431,17 @@ final class BedrockagentKnowledgeBaseServerSideEncryptionConfiguration {
 final class BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration {
   const BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration({
     required this.type,
-    this.redshiftConfiguration,
+    required this.redshiftConfiguration,
   });
 
   final BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationType type;
 
-  final BedrockagentKnowledgeBaseRedshiftConfiguration? redshiftConfiguration;
+  final BedrockagentKnowledgeBaseRedshiftConfiguration redshiftConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (redshiftConfiguration != null)
-      'redshift_configuration': [redshiftConfiguration!.encode()],
+    'redshift_configuration': [redshiftConfiguration.encode()],
   };
 }
 
@@ -1088,17 +1087,17 @@ final class BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration {
 final class BedrockagentKnowledgeBaseStorageLocation {
   const BedrockagentKnowledgeBaseStorageLocation({
     required this.type,
-    this.s3Location,
+    required this.s3Location,
   });
 
   final BedrockagentKnowledgeBaseStorageLocationType type;
 
-  final BedrockagentKnowledgeBaseS3Location? s3Location;
+  final BedrockagentKnowledgeBaseS3Location s3Location;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (s3Location != null) 's3_location': [s3Location!.encode()],
+    's3_location': [s3Location.encode()],
   };
 }
 

@@ -22,18 +22,18 @@ extension type const DataSagemakerHubContentType._(TfArg<String> _)
   static const notebook = DataSagemakerHubContentType._(
     TfArgLiteral('Notebook'),
   );
-  static const modelreference = DataSagemakerHubContentType._(
+  static const modelReference = DataSagemakerHubContentType._(
     TfArgLiteral('ModelReference'),
   );
-  static const dataset = DataSagemakerHubContentType._(TfArgLiteral('DataSet'));
-  static const jsondoc = DataSagemakerHubContentType._(TfArgLiteral('JsonDoc'));
+  static const dataSet = DataSagemakerHubContentType._(TfArgLiteral('DataSet'));
+  static const jsonDoc = DataSagemakerHubContentType._(TfArgLiteral('JsonDoc'));
 
   static const List<DataSagemakerHubContentType> values = [
     model,
     notebook,
-    modelreference,
-    dataset,
-    jsondoc,
+    modelReference,
+    dataSet,
+    jsonDoc,
   ];
 }
 

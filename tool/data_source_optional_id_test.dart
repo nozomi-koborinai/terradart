@@ -1,7 +1,8 @@
 /// Every data source whose provider schema marks `id` as an optional, settable
 /// lookup key (not computed-only and not Terraform SDKv2's undescribed
-/// synthetic `id`) must expose an optional `id` argument in its generated
-/// constructor, migration manifest, and catalog metadata.
+/// synthetic `id`) must expose `id` — either as an optional constructor
+/// argument or as a `.id` variant on a sealed lookup argument — across its
+/// generated constructor, migration manifest, and catalog metadata.
 library;
 
 import 'dart:convert';
@@ -255,6 +256,16 @@ final class DataExample {
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');
 }
 ''';
+      const sealedWithoutIdSrc = '''
+sealed class DataExampleScope {
+  const DataExampleScope();
+  const factory DataExampleScope.accountId(TfArg<String> id) = _AccountId;
+}
+final class DataExample {
+  DataExample(super.localName, {required DataExampleScope scope});
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
+}
+''';
       final optional = dataSourceIdMembers(optionalSrc, 'DataExample');
       expect(optional.idParam, (isRequired: false));
       expect(optional.hasIdGetter, isTrue);
@@ -274,6 +285,14 @@ final class DataExample {
       expect(sealed.idParam, isNull);
       expect(sealed.hasIdGetter, isTrue);
       expect(sealed.sealedIdParams, {'identifier'});
+
+      final sealedWithoutId = dataSourceIdMembers(
+        sealedWithoutIdSrc,
+        'DataExample',
+      );
+      expect(sealedWithoutId.idParam, isNull);
+      expect(sealedWithoutId.hasIdGetter, isTrue);
+      expect(sealedWithoutId.sealedIdParams, isEmpty);
     });
   });
 
