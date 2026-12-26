@@ -511,7 +511,7 @@ final class ComputeLbStack extends Stack {
 
     // ---- 7. Global forwarding rule (port 443) ----------------------------
 
-    add(
+    final lbForwardingRule = add(
       GoogleComputeGlobalForwardingRule(
         'lb_forwarding_rule',
         name: .literal('app-lb-forwarding-rule'),
@@ -945,17 +945,18 @@ final class ComputeLbStack extends Stack {
       ),
     );
 
-    // IAP on the regional ILB forwarding rule and regional backend service.
+    // IAP on the global HTTPS forwarding rule.
     add(
       GoogleIapWebForwardingRuleServiceIamMember(
-        'ilb_https_iap_accessor',
-        forwardingRuleServiceName: .arg(ilbHttps.name),
+        'lb_https_iap_accessor',
+        forwardingRuleServiceName: lbForwardingRule.ref,
         role: .literal('roles/iap.httpsResourceAccessor'),
         member: .allAuthenticatedUsers,
-        dependsOn: [ilbHttps, apiIap],
+        dependsOn: [lbForwardingRule, apiIap],
       ),
     );
 
+    // IAP on the regional ILB forwarding rule and regional backend service.
     add(
       GoogleIapWebRegionForwardingRuleServiceIamMember(
         'ilb_https_region_iap_accessor',
