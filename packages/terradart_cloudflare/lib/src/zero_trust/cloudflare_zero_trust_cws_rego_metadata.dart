@@ -12,9 +12,9 @@ final class CloudflareZeroTrustCwsRegoMetadata extends Resource {
   CloudflareZeroTrustCwsRegoMetadata(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> data,
-    required TfArg<String> importPath,
     required TfArg<String> name,
+    required TfArg<String> importPath,
+    required TfArg<String> data,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,9 +23,9 @@ final class CloudflareZeroTrustCwsRegoMetadata extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'data': data,
-           'import_path': importPath,
            'name': name,
+           'import_path': importPath,
+           'data': data,
          },
        );
 

@@ -12,13 +12,16 @@ const Set<String> _cloudflareZeroTrustCwsBasicAuthSecretSensitive = <String>{
 };
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_basic_auth_secret`.
+///
+/// Cloudflare keeps only a hash of [password], but Terraform state holds the
+/// password itself. Changing any input replaces the secret.
 final class CloudflareZeroTrustCwsBasicAuthSecret extends Resource {
   CloudflareZeroTrustCwsBasicAuthSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required RefTo<CloudflareZeroTrustCwsBasicAuthCredential> credentialId,
-    TfArg<String>? expiresAt,
     Sensitive<String>? password,
+    TfArg<String>? expiresAt,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,8 +31,8 @@ final class CloudflareZeroTrustCwsBasicAuthSecret extends Resource {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'credential_id': credentialId.encodeAs('id'),
-           'expires_at': ?expiresAt,
            'password': ?password,
+           'expires_at': ?expiresAt,
          },
        );
 

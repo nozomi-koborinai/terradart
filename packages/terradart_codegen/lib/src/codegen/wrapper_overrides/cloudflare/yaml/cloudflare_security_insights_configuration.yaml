@@ -4,3 +4,7 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Destroying this resource only drops it from Terraform state: the account
+  /// keeps its last [scansEnabled] value.
