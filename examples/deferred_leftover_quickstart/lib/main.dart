@@ -807,7 +807,7 @@ final class DeferredLeftoverStack extends Stack {
         actionType: .allow,
         condition: .literal('terradart-leftover'),
         deletionPolicy: .literal('DELETE'),
-        methodTypes: .literal([.create]),
+        methodTypes: [.create],
         name: .literal('terradart-leftover'),
         parent: .literal('organizations/123456789'),
         resourceTypes: .literal(['terradart-leftover']),
@@ -1054,7 +1054,7 @@ final class DeferredLeftoverStack extends Stack {
     add(
       GoogleBiglakeHiveCatalogIamBinding(
         'biglake_hive_catalog_iam_binding',
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         catalog: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -1085,7 +1085,7 @@ final class DeferredLeftoverStack extends Stack {
       GoogleBiglakeHiveDatabaseIamBinding(
         'biglake_hive_database_iam_binding',
         catalog: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         database: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -1124,7 +1124,7 @@ final class DeferredLeftoverStack extends Stack {
         'biglake_hive_table_iam_binding',
         catalog: .literal('terradart-leftover'),
         database: .literal('terradart-leftover'),
-        members: .literal([.user('terradart-leftover@example.com')]),
+        members: [.user('terradart-leftover@example.com')],
         table: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
       ),
@@ -1265,9 +1265,7 @@ final class DeferredLeftoverStack extends Stack {
         'monitoring_snooze',
         displayName: .literal('terradart leftover'),
         criteria: MonitoringSnoozeCriteria(
-          policies: .literal([
-            .literal('projects/$projectId/alertPolicies/123456789'),
-          ]),
+          policies: [.literal('projects/$projectId/alertPolicies/123456789')],
         ),
         interval: MonitoringSnoozeInterval(
           startTime: .literal('2030-01-01T00:00:00Z'),
@@ -1291,7 +1289,7 @@ final class DeferredLeftoverStack extends Stack {
         agentConnectivityTemplateId: .literal('terradart-leftover'),
         location: .literal('us-central1'),
         accessPath: .agentToAnywhere,
-        accessTypes: .literal([.private]),
+        accessTypes: [.private],
         egressNetworkConfig:
             NetworkServicesAgentConnectivityTemplateEgressNetworkConfig(
               networkAttachment: .literal(
@@ -1320,9 +1318,9 @@ final class DeferredLeftoverStack extends Stack {
         location: .literal('us-central1'),
         pipeline: .literal('terradart-leftover'),
         role: .literal('roles/viewer'),
-        members: .literal([
+        members: [
           .serviceAccount('terradart@$projectId.iam.gserviceaccount.com'),
-        ]),
+        ],
       ),
     );
     add(

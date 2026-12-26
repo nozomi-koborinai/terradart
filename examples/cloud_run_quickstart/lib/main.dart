@@ -189,7 +189,7 @@ final class ApiServiceStack extends Stack {
         'psa',
         network: vpc.ref,
         service: .literal('servicenetworking.googleapis.com'),
-        reservedPeeringRanges: .literal([psaRange.ref]),
+        reservedPeeringRanges: [psaRange.ref],
         dependsOn: apiDeps,
       ),
     );

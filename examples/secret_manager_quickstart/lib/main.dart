@@ -95,7 +95,7 @@ final class DbCredentialsStack extends Stack {
         'db_password_accessor_binding',
         secret: secret.ref,
         role: .literal('roles/secretmanager.secretAccessor'),
-        members: .literal([appSa.principal]),
+        members: [appSa.principal],
         dependsOn: [secret, appSa],
       ),
     );
@@ -152,7 +152,7 @@ final class DbCredentialsStack extends Stack {
         'db_password_regional_accessor_binding',
         secret: regionalSecret.ref,
         role: .literal('roles/secretmanager.secretAccessor'),
-        members: .literal([appSa.principal]),
+        members: [appSa.principal],
         dependsOn: [regionalSecret, appSa],
       ),
     );

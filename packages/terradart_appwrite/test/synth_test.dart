@@ -39,7 +39,7 @@ final class _PermissionStack extends Stack {
       AppwriteStorageBucket(
         'b',
         name: const .literal('uploads'),
-        permissions: .literal([
+        permissions: [
           .read(.any),
           .read(.guests),
           .create(.users()),
@@ -50,7 +50,7 @@ final class _PermissionStack extends Stack {
           .read(.member('m1')),
           .read(.label('admin')),
           .literal('read("any")'),
-        ]),
+        ],
       ),
     );
   }

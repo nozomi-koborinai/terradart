@@ -9,7 +9,7 @@ final class _EnumListStack extends Stack {
         'literal',
         capabilityConfigId: const .literal('cc'),
         parent: const .literal('folders/1'),
-        types: const .literal([.appManagement, .agentManagement]),
+        types: const [.appManagement, .agentManagement],
       ),
     );
     add(
@@ -17,7 +17,7 @@ final class _EnumListStack extends Stack {
         'variable',
         capabilityConfigId: const .literal('cc'),
         parent: const .literal('folders/1'),
-        types: .variable('types'),
+        types: [.allOf(.variable('types'))],
       ),
     );
     add(
@@ -25,7 +25,7 @@ final class _EnumListStack extends Stack {
         'expression',
         capabilityConfigId: const .literal('cc'),
         parent: const .literal('folders/1'),
-        types: .expression(r'${tolist(var.types)}'),
+        types: [.allOf(.expression(r'${tolist(var.types)}'))],
       ),
     );
   }

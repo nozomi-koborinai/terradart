@@ -3,7 +3,7 @@ name: terradart
 description: Write Terradart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions Terradart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.39.0"
-  terradart-sha256: "21822b808aeaa87256979dcbf9db1405c51dbd60f0539efe5b1754b4f09affc9"
+  terradart-sha256: "f926f4055be5dff307b8067566f45526389fc3b05c3f298be29a87238d7ca5d5"
 ---
 
 # Terradart

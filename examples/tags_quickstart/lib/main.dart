@@ -101,7 +101,7 @@ final class TagsStack extends Stack {
         'env_viewer_binding',
         tagKey: envKey.ref,
         role: .literal('roles/resourcemanager.tagViewer'),
-        members: .literal([tagger.principal]),
+        members: [tagger.principal],
         dependsOn: [envKey, envViewer],
       ),
     );
@@ -137,7 +137,7 @@ final class TagsStack extends Stack {
         'prod_user_binding',
         tagValue: prodValue.ref,
         role: .literal('roles/resourcemanager.tagUser'),
-        members: .literal([tagger.principal]),
+        members: [tagger.principal],
         dependsOn: [prodValue, prodUser],
       ),
     );
