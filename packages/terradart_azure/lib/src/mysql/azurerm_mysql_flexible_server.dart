@@ -14,6 +14,7 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 /// Sensitive field paths for `azurerm_mysql_flexible_server`.
 const Set<String> _azurermMysqlFlexibleServerSensitive = <String>{
   'administrator_password',
+  'administrator_password_wo',
 };
 
 /// Mysql Flexible Server Create enum for `create_mode`.
@@ -116,7 +117,7 @@ sealed class MysqlFlexibleServerAdministratorPassword {
 
   /// Sets `administrator_password_wo`.
   const factory MysqlFlexibleServerAdministratorPassword.administratorPasswordWo(
-    TfArg<String> administratorPasswordWo,
+    Sensitive<String> administratorPasswordWo,
   ) = MysqlFlexibleServerAdministratorPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -165,7 +166,7 @@ final class MysqlFlexibleServerAdministratorPasswordWo
     this.administratorPasswordWo,
   );
 
-  final TfArg<String> administratorPasswordWo;
+  final Sensitive<String> administratorPasswordWo;
 
   @internal
   @override

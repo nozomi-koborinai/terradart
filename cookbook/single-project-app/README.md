@@ -50,7 +50,7 @@ Prerequisites: `gcloud auth application-default login` for an account with Owner
 
 ```bash
 export GCP_PROJECT_ID=terradart-validate
-export DB_PASSWORD=$(openssl rand -base64 24)
+export TF_VAR_db_password=$(openssl rand -base64 24)
 export ALERT_EMAIL=kobofender@gmail.com
 
 dart pub get
@@ -58,7 +58,7 @@ terradart plan
 terradart apply
 ```
 
-`DB_PASSWORD` reaches Cloud SQL through the `password_wo` write-only attribute, so it is never stored in the state. `terradart apply` ends by printing the `coffee_service_uri` output; smoke-test it, then tear everything down:
+`TF_VAR_db_password` supplies the sensitive `db_password` Terraform variable to Cloud SQL's `password_wo` and Secret Manager's `secret_data_wo` write-only attributes, so the password never enters `main.tf.json` or Terraform state. `terradart apply` ends by printing the `coffee_service_uri` output; smoke-test it, then tear everything down:
 
 ```bash
 curl -i "$(gcloud run services describe coffee-shop --region=asia-northeast1 --project="$GCP_PROJECT_ID" --format='value(uri)')"

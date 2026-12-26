@@ -15,39 +15,43 @@ dart pub get
 
 export GCP_PROJECT_ID=your-project-id
 
-# Pass the cleartext via env var. Never commit this.
-export DB_PASSWORD='your-real-password-here'
+# Pass the cleartext as a Terraform variable. Never commit this.
+export TF_VAR_db_password='your-real-password-here'
 terradart apply
 ```
 
 ## What gets created
 
 - A Secret Manager secret `db-password` with auto replication and a `managed-by: terradart` label.
-- The first secret version, supplied via `secret_data_wo` (write-only).
+- The first secret version, supplied via `secret_data_wo` (write-only) from the sensitive `db_password` Terraform variable.
 - An IAM grant of `roles/secretmanager.secretAccessor` to the application service account.
 
 ## Rotation
 
 To rotate the value:
 
-1. Update `DB_PASSWORD` in your environment.
+1. Update `TF_VAR_db_password` in your environment.
 2. Bump the `secretVersion` argument in `bin/infra.dart` (e.g. `1` -> `2`).
 3. Re-synth and re-apply:
    ```bash
-export DB_PASSWORD='new-value'
+export TF_VAR_db_password='new-value'
 terradart apply
    ```
 
-The version field tells Terraform "the upstream value changed -- push a new SecretVersion" without exposing the cleartext in state.
+The version field tells Terraform "the upstream value changed -- push a new SecretVersion" without exposing the cleartext in `main.tf.json` or state.
 
 ## Expected `tf-out/main.tf.json` (excerpt)
-
-Synthesized with the CI placeholder `DB_PASSWORD=ci-synth-placeholder` (`tool/example_synth_env.dart`); your run carries your own value.
 
 ```json
 {
   "terraform": {
     "required_version": ">= 1.11.0"
+  },
+  "variable": {
+    "db_password": {
+      "type": "string",
+      "sensitive": true
+    }
   },
   "resource": {
     "google_secret_manager_secret": {
@@ -64,7 +68,7 @@ Synthesized with the CI placeholder `DB_PASSWORD=ci-synth-placeholder` (`tool/ex
     "google_secret_manager_secret_version": {
       "db_password_v1": {
         "secret": "${google_secret_manager_secret.db_password.id}",
-        "secret_data_wo": "ci-synth-placeholder",
+        "secret_data_wo": "${var.db_password}",
         "secret_data_wo_version": "1"
       }
     },

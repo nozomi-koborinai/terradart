@@ -27,6 +27,7 @@ examples/cloud_run_quickstart/
 ```bash
 dart pub get
 export GCP_PROJECT_ID=your-project-id
+export TF_VAR_db_password=$(openssl rand -base64 24)
 terradart plan
 terradart apply
 ```

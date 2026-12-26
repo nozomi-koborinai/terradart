@@ -9,6 +9,7 @@ import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_search_service_datasource_blob`.
 const Set<String> _azurermSearchServiceDatasourceBlobSensitive = <String>{
+  'connection_string_wo',
   'encryption_key.client_secret',
 };
 
@@ -47,7 +48,7 @@ final class SearchServiceDatasourceBlobEncryptionKey {
 final class AzurermSearchServiceDatasourceBlob extends Resource {
   AzurermSearchServiceDatasourceBlob(
     super.localName, {
-    required TfArg<String> connectionStringWo,
+    required Sensitive<String> connectionStringWo,
     required TfArg<num> connectionStringWoVersion,
     required RefTo<AzurermStorageContainer> containerName,
     TfArg<String>? containerQuery,

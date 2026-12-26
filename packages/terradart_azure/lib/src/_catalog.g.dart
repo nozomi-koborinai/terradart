@@ -14186,7 +14186,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'HorizondbClusterCompute',
       'HorizondbClusterProcessor',
     ],
-    sensitiveFields: <String>['administrator_password'],
+    sensitiveFields: <String>[
+      'administrator_password',
+      'administrator_password_wo',
+    ],
     docComment:
         'Factory wrapper for `azurerm_horizondb_cluster`.\n\nAn Azure HorizonDB cluster with its read/write pool. A password set with\n[HorizondbClusterAdministratorPassword.administratorPassword] is stored in\nTerraform state. The write-only choice keeps it out of state and also needs\n[administratorPasswordWoVersion]: raise that number to apply a new password.\n\nA cluster restored with [HorizondbClusterCreation.pointInTimeRestore] takes\nthe PostgreSQL version of its backup. A restore from another region also needs\n[HorizondbClusterPointInTimeRestore.sourceLocation].',
   ),
@@ -14527,7 +14530,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'diagnosticStorageAccount',
     ],
     nestedTypes: <String>['IothubDeviceUpdateInstanceDiagnosticStorageAccount'],
-    sensitiveFields: <String>['diagnostic_storage_account.connection_string'],
+    sensitiveFields: <String>[
+      'diagnostic_storage_account.connection_string',
+      'diagnostic_storage_account.connection_string_wo',
+    ],
     docComment: 'Factory wrapper for `azurerm_iothub_device_update_instance`.',
   ),
   CatalogEntry(
@@ -15469,7 +15475,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultSecretValueChoice',
       'KeyVaultSecretValueWo',
     ],
-    sensitiveFields: <String>['value'],
+    sensitiveFields: <String>['value', 'value_wo'],
     docComment:
         'Factory wrapper for `azurerm_key_vault_secret`.\n\nManages a Key Vault Secret.',
   ),
@@ -20797,7 +20803,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MssqlJobCredentialPasswordChoice',
       'MssqlJobCredentialPasswordWo',
     ],
-    sensitiveFields: <String>['password'],
+    sensitiveFields: <String>['password', 'password_wo'],
     docComment:
         'Factory wrapper for `azurerm_mssql_job_credential`.\n\nManages an Elastic Job Credential.',
   ),
@@ -21498,7 +21504,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MysqlFlexibleServerMaintenanceWindow',
       'MysqlFlexibleServerStorage',
     ],
-    sensitiveFields: <String>['administrator_password'],
+    sensitiveFields: <String>[
+      'administrator_password',
+      'administrator_password_wo',
+    ],
     docComment:
         'Factory wrapper for `azurerm_mysql_flexible_server`.\n\nManages a MySQL Flexible Server.',
   ),
@@ -24937,7 +24946,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PostgresqlFlexibleServerIdentity',
       'PostgresqlFlexibleServerMaintenanceWindow',
     ],
-    sensitiveFields: <String>['administrator_password'],
+    sensitiveFields: <String>[
+      'administrator_password',
+      'administrator_password_wo',
+    ],
     docComment:
         'Factory wrapper for `azurerm_postgresql_flexible_server`.\n\nManages a PostgreSQL Flexible Server.',
   ),
@@ -27097,7 +27109,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'encryptionKey',
     ],
     nestedTypes: <String>['SearchServiceDatasourceBlobEncryptionKey'],
-    sensitiveFields: <String>['encryption_key.client_secret'],
+    sensitiveFields: <String>[
+      'connection_string_wo',
+      'encryption_key.client_secret',
+    ],
     docComment:
         'Factory wrapper for `azurerm_search_service_datasource_blob`.\n\nA blob container that an Azure AI Search indexer reads. The connection\nstring is write-only: raise [connectionStringWoVersion] to apply a new one.\n\n[softDeleteMarkerValue] needs [softDeleteColumnName]. In [encryptionKey], set\nthe client ID and the client secret together, or neither to use the search\nservice\'s system-assigned identity.',
   ),
@@ -32272,7 +32287,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SubnetIpAddressPool',
       'SubnetServiceEndpoint',
     ],
-    sensitiveFields: <String>[],
+    sensitiveFields: <String>[
+      'network_security_group_id_wo',
+      'route_table_id_wo',
+    ],
     docComment:
         'Factory wrapper for `azurerm_subnet`.\n\nManages a subnet. Subnets represent network segments within the IP space\ndefined by the Virtual Network.',
   ),
