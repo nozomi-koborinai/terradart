@@ -12,13 +12,15 @@ Pick the form by where the value comes from. The argument's type tells you which
 
 | The value is | Write |
 |---|---|
-| known when you synth | `.literal(...)` |
+| a plain Dart value: a string, a number, a bool, or a list or map of them | `.literal(...)` |
 | another resource of this Stack (a `RefTo<R>` input) | its `ref` |
 | one attribute of another block | its getter |
 | a resource outside this Stack (a `RefTo<R>` input) | `.literal(...)` with its name, ID or ARN |
 | one of a fixed set (an enum) | the member |
 | one of several exclusive arguments (a sealed type) | the variant |
 | a nested block | its helper class; `.new(...)` inside another block or a variant |
+| several references, enum members, principals or blocks | a Dart list of them: `[a.ref, .literal('subnet-1')]` |
+| a whole list Terraform resolves, in such a list | `[.allOf(handle)]` |
 | a Terraform variable | the handle `variable<T>()` returns |
 | a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
 | a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
@@ -26,11 +28,14 @@ Pick the form by where the value comes from. The argument's type tells you which
 | a reference inside a literal list or map | the getter's `.interpolation` |
 | anything else Terraform evaluates | `.expression(...)` |
 
+`type` is always its own argument; inputs of which the provider takes only one are one sealed argument beside it.
+
 Each row is an argument of this Stack body, marked with its row:
 
 ```dart
 final memory = variable<num>('memory_mb');
 final runtimeName = variable<String>('runtime');
+final groupIds = variable<List<String>>('security_group_ids');
 final dbPassword = variable<String>('db_password', sensitive: true);
 
 final trust = add(
@@ -38,7 +43,7 @@ final trust = add(
     'trust',
     statement: [
       DataIamPolicyDocumentStatement(
-        actions: .literal(['sts:AssumeRole']), // known when you synth
+        actions: .literal(['sts:AssumeRole']), // a plain Dart value
         principals: [
           // a nested block inside another block
           .new(
@@ -60,10 +65,16 @@ add(
     runtime: .arg(runtimeName), // a variable in an enum input
     code: .filename(.literal('build/fn.zip')), // a variant
     memorySize: memory, // a Terraform variable
+    architectures: [.arm64], // several enum members
     // a nested block
     environment: LambdaFunctionEnvironment(
       // a reference inside a literal map
       variables: .literal({'ROLE_ARN': role.arn.interpolation}),
+    ),
+    vpcConfig: LambdaFunctionVpcConfig(
+      // several references
+      subnetIds: [.literal('subnet-0a1b'), .literal('subnet-0c2d')],
+      securityGroupIds: [.allOf(groupIds)], // a whole list Terraform resolves
     ),
   ),
 );
@@ -91,7 +102,7 @@ The same table is in the [README](https://github.com/nozomi-koborinai/terradart#
 
 ## Literals
 
-A value known when you synth is `.literal(...)`. Numbers, booleans, lists and maps work the same way:
+A value known when you synth is `.literal(...)`. Numbers, booleans, and lists and maps of plain values work the same way:
 
 ```dart
 add(
@@ -145,6 +156,32 @@ add(
 
 Every attribute also has a getter (`zone.id`, `role.arn`, `topic.name`) that is a `TfArg` of its type, so it goes into any argument that takes one. A resource outside the Stack goes into a `RefTo<R>` input as `.literal(...)`, its name, ID or ARN. A module output or another string you cannot type goes in as `.arg(...)`, unchecked.
 
+An input that takes several is a Dart list of references, and `.allOf(...)` in it stands for every element of a list Terraform resolves: a `variable<List<String>>` handle, a data source's `ids`, an expression. It can stand alone or beside other elements:
+
+```dart
+final sharedIds = variable<List<String>>('shared_subnet_ids');
+final vpc = add(AwsVpc('main', ipv4Cidr: .cidrBlock(.literal('10.0.0.0/16'))));
+final app = add(AwsSubnet('app', vpcId: vpc.ref));
+final group = add(AwsSecurityGroup('app', vpcId: vpc.ref));
+final role = add(
+  AwsIamRole('batch', assumeRolePolicy: .expression(r'${file("trust.json")}')),
+);
+add(
+  AwsLambdaFunction(
+    'batch',
+    functionName: .literal('batch'),
+    role: role.ref,
+    code: .filename(.literal('build/batch.zip')),
+    vpcConfig: LambdaFunctionVpcConfig(
+      subnetIds: [app.ref, .literal('subnet-0a1b'), .allOf(sharedIds)],
+      securityGroupIds: [group.ref],
+    ),
+  ),
+);
+```
+
+`.expression(...)` or `.arg(...)` in such a list is one element, so a whole list passed through them ends up nested and the plan rejects it.
+
 ```dart
 add(
   CloudflareDnsRecord(
@@ -160,7 +197,7 @@ add(
 
 ## Enums and exclusive arguments
 
-An input with a fixed set of values takes the member, bare, as the DNS record's `type` above and the function's `runtime` below do. A list of them is a literal Dart list of members, as the function's `architectures` shows:
+An input with a fixed set of values takes the member, bare, as the DNS record's `type` above and the function's `runtime` below do. A list of them is a Dart list of members, as the function's `architectures` shows, and takes `.allOf(...)` as a list of references does:
 
 ```dart
 final role = AwsIamRole(
@@ -175,7 +212,7 @@ add(
     role: role.ref,
     runtime: .providedAl2023,
     handler: .literal('bootstrap'),
-    architectures: .literal([.x8664]),
+    architectures: [.x8664],
     code: .filename(.literal('build/bootstrap.zip')),
   ),
 );
@@ -229,7 +266,7 @@ add(
 
 ## Variables and secrets
 
-`variable<T>()` declares a Terraform variable on the Stack and returns its handle, which a `TfArg<T>` input takes as is. An enum or `RefTo<R>` input takes it through `.arg(handle)`.
+`variable<T>()` declares a Terraform variable on the Stack and returns its handle, which a `TfArg<T>` input takes as is. An enum or `RefTo<R>` input takes it through `.arg(handle)`, and a list of them takes a list variable through `[.allOf(handle)]`.
 
 An input the provider marks sensitive is `Sensitive<T>`. It takes a sensitive variable, an expression or another block's attribute, but has no `.literal`, so a secret never ends up in `main.tf.json`:
 

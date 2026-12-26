@@ -42,11 +42,7 @@ curatedDoc: |-
   ///   portName: TfArg.literal('https'),
   ///   timeoutSec: TfArg.literal(30),
   ///   enableCdn: TfArg.literal(false),
-  ///   healthChecks: TfArg.literal([
-  ///     // var.health_check_id resolves to a `google_compute_health_check`
-  ///     // self-link from Batch 2.
-  ///     'projects/p/global/healthChecks/api-hc',
-  ///   ]),
+  ///   healthChecks: [.literal('projects/p/global/healthChecks/api-hc')],
   ///   securityPolicy: .literal(
   ///     // var.security_policy_id — see Cloud Armor curation in Batch 4.
   ///     'projects/p/global/securityPolicies/edge-deny-all',

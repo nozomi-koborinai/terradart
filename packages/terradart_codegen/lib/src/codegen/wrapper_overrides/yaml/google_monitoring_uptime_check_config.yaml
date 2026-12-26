@@ -81,7 +81,7 @@ curatedDoc: |-
   ///       matcher: .containsString,
   ///     ),
   ///   ],
-  ///   selectedRegions: .literal([.usa, .europe, .asiaPacific]),
+  ///   selectedRegions: [.usa, .europe, .asiaPacific],
   /// );
   /// ```
 

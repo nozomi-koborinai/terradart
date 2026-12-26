@@ -54,7 +54,7 @@ curatedDoc: |-
   ///   'psa',
   ///   network: vpc.ref,
   ///   service: TfArg.literal('servicenetworking.googleapis.com'),
-  ///   reservedPeeringRanges: .literal([psaRange.ref]),
+  ///   reservedPeeringRanges: [psaRange.ref],
   /// );
   /// ```
 

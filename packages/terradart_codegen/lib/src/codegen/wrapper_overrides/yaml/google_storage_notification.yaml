@@ -38,7 +38,7 @@ curatedDoc: |-
   ///   // the full path the API expects.
   ///   topic: ingestTopic.ref,
   ///   payloadFormat: StorageNotificationPayloadFormat.jsonApiV1,
-  ///   eventTypes: .literal([.objectFinalize, .objectMetadataUpdate]),
+  ///   eventTypes: [.objectFinalize, .objectMetadataUpdate],
   ///   objectNamePrefix: TfArg.literal('incoming/'),
   ///   customAttributes: TfArg.literal(const {'source': 'gcs-ingest'}),
   /// );
