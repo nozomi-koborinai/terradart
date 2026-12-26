@@ -18,20 +18,20 @@ extension type const StreamAnalyticsJobScheduleStartMode._(TfArg<String> _)
   const StreamAnalyticsJobScheduleStartMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customtime = StreamAnalyticsJobScheduleStartMode._(
+  static const customTime = StreamAnalyticsJobScheduleStartMode._(
     TfArgLiteral('CustomTime'),
   );
-  static const jobstarttime = StreamAnalyticsJobScheduleStartMode._(
+  static const jobStartTime = StreamAnalyticsJobScheduleStartMode._(
     TfArgLiteral('JobStartTime'),
   );
-  static const lastoutputeventtime = StreamAnalyticsJobScheduleStartMode._(
+  static const lastOutputEventTime = StreamAnalyticsJobScheduleStartMode._(
     TfArgLiteral('LastOutputEventTime'),
   );
 
   static const List<StreamAnalyticsJobScheduleStartMode> values = [
-    customtime,
-    jobstarttime,
-    lastoutputeventtime,
+    customTime,
+    jobStartTime,
+    lastOutputEventTime,
   ];
 }
 

@@ -402,13 +402,90 @@ const _frameworkRelations = {
   'Conflicting',
 };
 
+/// [body] with each local that names a type, validator or path expression
+/// (`x := listvalidator.ExactlyOneOf(...)`, or a closure without arguments
+/// that returns one) replaced by that expression at each use.
+List<GoToken> _inlineLocals(List<GoToken> body) {
+  final locals = <String, ({List<GoToken> value, bool call})>{};
+  bool inlined(String head) =>
+      head == 'fwtypes' ||
+      head == 'path' ||
+      attributeValidatorKinds.contains(head);
+  int exprEnd(int at) {
+    var k = at;
+    while (k < body.length) {
+      final t = body[k];
+      if (t.kind == GoTok.punct && goClosers.containsKey(t.text)) {
+        k = _matching(body, k) + 1;
+      } else if (_isPunct(body, k, '.') ||
+          (t.kind == GoTok.ident && (k == at || _isPunct(body, k - 1, '.')))) {
+        k++;
+      } else {
+        break;
+      }
+    }
+    return k;
+  }
+
+  List<GoToken> expand(List<GoToken> t) {
+    final out = <GoToken>[];
+    for (var i = 0; i < t.length; i++) {
+      final local = t[i].kind == GoTok.ident && !_isPunct(t, i - 1, '.')
+          ? locals[t[i].text]
+          : null;
+      if (local == null || _isPunct(t, i + 1, ':')) {
+        out.add(t[i]);
+      } else if (local.call) {
+        if (_isPunct(t, i + 1, '(') && _isPunct(t, i + 2, ')')) {
+          out.addAll(local.value);
+          i += 2;
+        } else {
+          out.add(t[i]);
+        }
+      } else {
+        out.addAll(local.value);
+      }
+    }
+    return out;
+  }
+
+  for (var i = 0; i + 4 < body.length; i++) {
+    if (!_isIdent(body, i) ||
+        !_isPunct(body, i + 1, ':') ||
+        !_isPunct(body, i + 2, '=') ||
+        !_isIdent(body, i + 3)) {
+      continue;
+    }
+    final at = i + 3;
+    if (inlined(body[at].text)) {
+      locals[body[i].text] = (
+        value: expand(body.sublist(at, exprEnd(at))),
+        call: false,
+      );
+    } else if (_isIdent(body, at, 'func') &&
+        _isPunct(body, at + 1, '(') &&
+        _isPunct(body, at + 2, ')')) {
+      final open = body.indexWhere(
+        (t) => t.kind == GoTok.punct && t.text == '{',
+        at,
+      );
+      if (open < 0 || !_isIdent(body, open + 1, 'return')) continue;
+      locals[body[i].text] = (
+        value: expand(body.sublist(open + 2, _matching(body, open))),
+        call: true,
+      );
+    }
+  }
+  return locals.isEmpty ? body : expand(body);
+}
+
 _FuncScan _scanFunc(
   GoFunc f,
   GoPackage self,
   GoPackage names,
   _Evaluator eval,
 ) {
-  final t = f.body;
+  final t = _inlineLocals(f.body);
   final scan = _FuncScan();
   final frames = <({String? key, String closer})>[];
   List<String> openKeys() => [
@@ -594,6 +671,7 @@ _FuncScan _scanFunc(
       i = close + 1;
       continue;
     }
+    // An object validator on a NestedObject lists the block's own children.
     if (_isIdent(t, i, 'tfobjectvalidator') &&
         _isPunct(t, i + 1, '.') &&
         _isIdent(t, i + 2) &&
@@ -1017,7 +1095,6 @@ AwsHintsScan scanAwsProvider(
       final conflicts = <(String, String)>[];
       final unread = <String>{};
       final onlyChildren = <String>{};
-      final unsealed = <String>[];
       List<String> set(List<_Member> g) =>
           {for (final m in g) m.path.join('.')}.toList()..sort();
       for (final root in roots) {
@@ -1045,9 +1122,7 @@ AwsHintsScan scanAwsProvider(
         }
         for (final (:validator, :members) in found.children) {
           final group = set(members);
-          if (kind == WrapperOverrideKind.resource) {
-            unsealed.add('$group: $validator is not read on a resource');
-          } else if (validator == 'ExactlyOneOfChildren') {
+          if (validator == 'ExactlyOneOfChildren') {
             group.length == 1 ? onlyChildren.addAll(group) : exact.add(group);
           } else if (validator == 'AtLeastOneOfChildren') {
             atLeast.add(group);
@@ -1092,7 +1167,7 @@ AwsHintsScan scanAwsProvider(
           groups: split(combined.exactlyOne),
           atMostOne: split(combined.atMostOne),
         );
-        for (final s in [...combined.unsealed, ...unsealed]) {
+        for (final s in combined.unsealed) {
           result.unsealed.add('$label $s');
         }
       }

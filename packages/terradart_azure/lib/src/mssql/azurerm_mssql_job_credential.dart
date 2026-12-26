@@ -6,7 +6,10 @@ import 'package:terradart_core/terradart_core.dart';
 import '../mssql/azurerm_mssql_job_agent.dart' show AzurermMssqlJobAgent;
 
 /// Sensitive field paths for `azurerm_mssql_job_credential`.
-const Set<String> _azurermMssqlJobCredentialSensitive = <String>{'password'};
+const Set<String> _azurermMssqlJobCredentialSensitive = <String>{
+  'password',
+  'password_wo',
+};
 
 /// Exactly one of `password`, `password_wo` on `azurerm_mssql_job_credential`: the provider rejects
 /// none and more than one, so each variant sets one of them.
@@ -22,7 +25,7 @@ sealed class MssqlJobCredentialPassword {
 
   /// Sets `password_wo`.
   const factory MssqlJobCredentialPassword.passwordWo(
-    TfArg<String> passwordWo,
+    Sensitive<String> passwordWo,
   ) = MssqlJobCredentialPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -62,7 +65,7 @@ final class MssqlJobCredentialPasswordChoice
 final class MssqlJobCredentialPasswordWo extends MssqlJobCredentialPassword {
   const MssqlJobCredentialPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override

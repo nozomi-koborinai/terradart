@@ -58,6 +58,8 @@ export 'src/apigatewayv2/aws_apigatewayv2_routing_rule.dart'
         Apigatewayv2RoutingRuleAction,
         Apigatewayv2RoutingRuleAnyOf,
         Apigatewayv2RoutingRuleCondition,
+        Apigatewayv2RoutingRuleConditionMatchBasePaths,
+        Apigatewayv2RoutingRuleConditionMatchHeaders,
         Apigatewayv2RoutingRuleInvokeApi,
         Apigatewayv2RoutingRuleMatchBasePaths,
         Apigatewayv2RoutingRuleMatchHeaders,

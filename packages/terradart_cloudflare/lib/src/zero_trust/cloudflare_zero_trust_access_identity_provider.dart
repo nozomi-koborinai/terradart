@@ -23,7 +23,7 @@ extension type const ZeroTrustAccessIdentityProviderType._(TfArg<String> _)
   static const onetimepin = ZeroTrustAccessIdentityProviderType._(
     TfArgLiteral('onetimepin'),
   );
-  static const azuread = ZeroTrustAccessIdentityProviderType._(
+  static const azureAd = ZeroTrustAccessIdentityProviderType._(
     TfArgLiteral('azureAD'),
   );
   static const saml = ZeroTrustAccessIdentityProviderType._(
@@ -72,7 +72,7 @@ extension type const ZeroTrustAccessIdentityProviderType._(TfArg<String> _)
 
   static const List<ZeroTrustAccessIdentityProviderType> values = [
     onetimepin,
-    azuread,
+    azureAd,
     saml,
     centrify,
     facebook,

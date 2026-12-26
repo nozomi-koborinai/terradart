@@ -22,7 +22,7 @@ extension type const MssqlManagedInstanceDatabaseFormat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MssqlManagedInstanceDatabaseFormat.arg(TfArg<String> arg) : this._(arg);
 
-  static const alwaysuptodate = MssqlManagedInstanceDatabaseFormat._(
+  static const alwaysUpToDate = MssqlManagedInstanceDatabaseFormat._(
     TfArgLiteral('AlwaysUpToDate'),
   );
   static const sqlserver2025 = MssqlManagedInstanceDatabaseFormat._(
@@ -33,7 +33,7 @@ extension type const MssqlManagedInstanceDatabaseFormat._(TfArg<String> _)
   );
 
   static const List<MssqlManagedInstanceDatabaseFormat> values = [
-    alwaysuptodate,
+    alwaysUpToDate,
     sqlserver2025,
     sqlserver2022,
   ];
@@ -71,16 +71,16 @@ extension type const MssqlManagedInstanceLicenseType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MssqlManagedInstanceLicenseType.arg(TfArg<String> arg) : this._(arg);
 
-  static const licenseincluded = MssqlManagedInstanceLicenseType._(
+  static const licenseIncluded = MssqlManagedInstanceLicenseType._(
     TfArgLiteral('LicenseIncluded'),
   );
-  static const baseprice = MssqlManagedInstanceLicenseType._(
+  static const basePrice = MssqlManagedInstanceLicenseType._(
     TfArgLiteral('BasePrice'),
   );
 
   static const List<MssqlManagedInstanceLicenseType> values = [
-    licenseincluded,
-    baseprice,
+    licenseIncluded,
+    basePrice,
   ];
 }
 
@@ -133,12 +133,12 @@ extension type const MssqlManagedInstanceServicePrincipalType._(TfArg<String> _)
   const MssqlManagedInstanceServicePrincipalType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const systemassigned = MssqlManagedInstanceServicePrincipalType._(
+  static const systemAssigned = MssqlManagedInstanceServicePrincipalType._(
     TfArgLiteral('SystemAssigned'),
   );
 
   static const List<MssqlManagedInstanceServicePrincipalType> values = [
-    systemassigned,
+    systemAssigned,
   ];
 }
 

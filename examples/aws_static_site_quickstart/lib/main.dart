@@ -114,7 +114,7 @@ final class AwsStaticSiteStack extends Stack {
       comment: .literal(siteDomain),
       aliases: .literal([siteDomain]),
       defaultRootObject: .literal('index.html'),
-      priceClass: .priceclass100,
+      priceClass: .priceClass100,
       origin: [
         CloudfrontDistributionOrigin(
           originId: .literal(_originId),

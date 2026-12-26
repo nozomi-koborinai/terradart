@@ -20,21 +20,21 @@ extension type const ResiliencehubResiliencyPolicyDataLocationConstraint._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const anylocation =
+  static const anyLocation =
       ResiliencehubResiliencyPolicyDataLocationConstraint._(
         TfArgLiteral('AnyLocation'),
       );
-  static const samecontinent =
+  static const sameContinent =
       ResiliencehubResiliencyPolicyDataLocationConstraint._(
         TfArgLiteral('SameContinent'),
       );
-  static const samecountry =
+  static const sameCountry =
       ResiliencehubResiliencyPolicyDataLocationConstraint._(
         TfArgLiteral('SameCountry'),
       );
 
   static const List<ResiliencehubResiliencyPolicyDataLocationConstraint>
-  values = [anylocation, samecontinent, samecountry];
+  values = [anyLocation, sameContinent, sameCountry];
 }
 
 /// Resiliencehub Resiliency Policy enum for `tier`.
@@ -46,7 +46,7 @@ extension type const ResiliencehubResiliencyPolicyTier._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ResiliencehubResiliencyPolicyTier.arg(TfArg<String> arg) : this._(arg);
 
-  static const missioncritical = ResiliencehubResiliencyPolicyTier._(
+  static const missionCritical = ResiliencehubResiliencyPolicyTier._(
     TfArgLiteral('MissionCritical'),
   );
   static const critical = ResiliencehubResiliencyPolicyTier._(
@@ -55,23 +55,23 @@ extension type const ResiliencehubResiliencyPolicyTier._(TfArg<String> _)
   static const important = ResiliencehubResiliencyPolicyTier._(
     TfArgLiteral('Important'),
   );
-  static const coreservices = ResiliencehubResiliencyPolicyTier._(
+  static const coreServices = ResiliencehubResiliencyPolicyTier._(
     TfArgLiteral('CoreServices'),
   );
-  static const noncritical = ResiliencehubResiliencyPolicyTier._(
+  static const nonCritical = ResiliencehubResiliencyPolicyTier._(
     TfArgLiteral('NonCritical'),
   );
-  static const notapplicable = ResiliencehubResiliencyPolicyTier._(
+  static const notApplicable = ResiliencehubResiliencyPolicyTier._(
     TfArgLiteral('NotApplicable'),
   );
 
   static const List<ResiliencehubResiliencyPolicyTier> values = [
-    missioncritical,
+    missionCritical,
     critical,
     important,
-    coreservices,
-    noncritical,
-    notapplicable,
+    coreServices,
+    nonCritical,
+    notApplicable,
   ];
 }
 

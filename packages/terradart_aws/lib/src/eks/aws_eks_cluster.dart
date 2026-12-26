@@ -27,7 +27,7 @@ extension type const EksClusterEnabledClusterLogTypes._(TfArg<String> _)
   static const authenticator = EksClusterEnabledClusterLogTypes._(
     TfArgLiteral('authenticator'),
   );
-  static const controllermanager = EksClusterEnabledClusterLogTypes._(
+  static const controllerManager = EksClusterEnabledClusterLogTypes._(
     TfArgLiteral('controllerManager'),
   );
   static const scheduler = EksClusterEnabledClusterLogTypes._(
@@ -38,7 +38,7 @@ extension type const EksClusterEnabledClusterLogTypes._(TfArg<String> _)
     api,
     audit,
     authenticator,
-    controllermanager,
+    controllerManager,
     scheduler,
   ];
 }
@@ -353,12 +353,12 @@ extension type const EksClusterType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EksClusterType.arg(TfArg<String> arg) : this._(arg);
 
-  static const leastallocated = EksClusterType._(
+  static const leastAllocated = EksClusterType._(
     TfArgLiteral('LeastAllocated'),
   );
-  static const mostallocated = EksClusterType._(TfArgLiteral('MostAllocated'));
+  static const mostAllocated = EksClusterType._(TfArgLiteral('MostAllocated'));
 
-  static const List<EksClusterType> values = [leastallocated, mostallocated];
+  static const List<EksClusterType> values = [leastAllocated, mostAllocated];
 }
 
 /// Typed helper for the `kube_scheduler_config.node_resources_fit.scoring_strategy.resource` block of

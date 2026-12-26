@@ -23,6 +23,8 @@ export 'src/route53domains/aws_route53domains_registered_domain.dart'
         AwsRoute53domainsRegisteredDomain,
         Route53domainsRegisteredDomainAdminContact,
         Route53domainsRegisteredDomainBillingContact,
+        Route53domainsRegisteredDomainContactType,
+        Route53domainsRegisteredDomainCountryCode,
         Route53domainsRegisteredDomainNameServer,
         Route53domainsRegisteredDomainRegistrantContact,
         Route53domainsRegisteredDomainTechContact;

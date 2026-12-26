@@ -14,12 +14,14 @@ const Set<String> _appwriteStorageFileTokenSensitive = <String>{'secret'};
 /// Manages a token for a file in an Appwrite storage bucket. Anyone holding the
 /// token's secret can view or download the file, whatever the bucket's and
 /// file's permissions say.
+///
+/// The token in [secret] is stored in Terraform state.
 final class AppwriteStorageFileToken extends Resource {
   AppwriteStorageFileToken(
     super.localName, {
     required RefTo<AppwriteStorageBucket> bucketId,
-    TfArg<String>? expire,
     required RefTo<AppwriteStorageFile> fileId,
+    TfArg<String>? expire,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -29,8 +31,8 @@ final class AppwriteStorageFileToken extends Resource {
          terraformType: tfType,
          argMap: {
            'bucket_id': bucketId.encodeAs('id'),
-           'expire': ?expire,
            'file_id': fileId.encodeAs('id'),
+           'expire': ?expire,
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

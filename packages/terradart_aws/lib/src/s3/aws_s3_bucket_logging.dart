@@ -86,17 +86,17 @@ extension type const S3BucketLoggingType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3BucketLoggingType.arg(TfArg<String> arg) : this._(arg);
 
-  static const canonicaluser = S3BucketLoggingType._(
+  static const canonicalUser = S3BucketLoggingType._(
     TfArgLiteral('CanonicalUser'),
   );
-  static const amazoncustomerbyemail = S3BucketLoggingType._(
+  static const amazonCustomerByEmail = S3BucketLoggingType._(
     TfArgLiteral('AmazonCustomerByEmail'),
   );
   static const group = S3BucketLoggingType._(TfArgLiteral('Group'));
 
   static const List<S3BucketLoggingType> values = [
-    canonicaluser,
-    amazoncustomerbyemail,
+    canonicalUser,
+    amazonCustomerByEmail,
     group,
   ];
 }
@@ -187,16 +187,16 @@ extension type const S3BucketLoggingPartitionDateSource._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3BucketLoggingPartitionDateSource.arg(TfArg<String> arg) : this._(arg);
 
-  static const eventtime = S3BucketLoggingPartitionDateSource._(
+  static const eventTime = S3BucketLoggingPartitionDateSource._(
     TfArgLiteral('EventTime'),
   );
-  static const deliverytime = S3BucketLoggingPartitionDateSource._(
+  static const deliveryTime = S3BucketLoggingPartitionDateSource._(
     TfArgLiteral('DeliveryTime'),
   );
 
   static const List<S3BucketLoggingPartitionDateSource> values = [
-    eventtime,
-    deliverytime,
+    eventTime,
+    deliveryTime,
   ];
 }
 

@@ -9,8 +9,11 @@ import '../ces/google_ces_app_version.dart' show GoogleCesAppVersion;
 /// Sensitive field paths for `google_ces_deployment`.
 const Set<String> _googleCesDeploymentSensitive = <String>{
   'instagram_credentials.auth_code',
+  'instagram_credentials.auth_code_wo',
   'whatsapp_credentials.auth_code',
+  'whatsapp_credentials.auth_code_wo',
   'whatsapp_credentials.pin',
+  'whatsapp_credentials.pin_wo',
 };
 
 /// Ces Deployment enum for `modality`.
@@ -313,7 +316,7 @@ sealed class CesDeploymentInstagramCredentialsAuthCode {
 
   /// Sets `auth_code_wo`.
   const factory CesDeploymentInstagramCredentialsAuthCode.authCodeWo(
-    TfArg<String> authCodeWo,
+    Sensitive<String> authCodeWo,
   ) = CesDeploymentInstagramCredentialsAuthCodeWo;
 
   /// The Terraform argument this choice sets.
@@ -345,7 +348,7 @@ final class CesDeploymentInstagramCredentialsAuthCodeWo
     extends CesDeploymentInstagramCredentialsAuthCode {
   const CesDeploymentInstagramCredentialsAuthCodeWo(this.authCodeWo);
 
-  final TfArg<String> authCodeWo;
+  final Sensitive<String> authCodeWo;
 
   @internal
   @override
@@ -462,7 +465,7 @@ sealed class CesDeploymentWhatsappCredentialsAuthCode {
 
   /// Sets `auth_code_wo`.
   const factory CesDeploymentWhatsappCredentialsAuthCode.authCodeWo(
-    TfArg<String> authCodeWo,
+    Sensitive<String> authCodeWo,
   ) = CesDeploymentWhatsappCredentialsAuthCodeWo;
 
   /// The Terraform argument this choice sets.
@@ -494,7 +497,7 @@ final class CesDeploymentWhatsappCredentialsAuthCodeWo
     extends CesDeploymentWhatsappCredentialsAuthCode {
   const CesDeploymentWhatsappCredentialsAuthCodeWo(this.authCodeWo);
 
-  final TfArg<String> authCodeWo;
+  final Sensitive<String> authCodeWo;
 
   @internal
   @override
@@ -517,7 +520,7 @@ sealed class CesDeploymentPin {
       CesDeploymentPinChoice;
 
   /// Sets `pin_wo`.
-  const factory CesDeploymentPin.pinWo(TfArg<String> pinWo) =
+  const factory CesDeploymentPin.pinWo(Sensitive<String> pinWo) =
       CesDeploymentPinWo;
 
   /// The Terraform argument this choice sets.
@@ -547,7 +550,7 @@ final class CesDeploymentPinChoice extends CesDeploymentPin {
 final class CesDeploymentPinWo extends CesDeploymentPin {
   const CesDeploymentPinWo(this.pinWo);
 
-  final TfArg<String> pinWo;
+  final Sensitive<String> pinWo;
 
   @internal
   @override

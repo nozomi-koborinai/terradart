@@ -570,48 +570,48 @@ extension type const CodedeployDeploymentGroupTriggerEvents._(TfArg<String> _)
   const CodedeployDeploymentGroupTriggerEvents.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const deploymentstart = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentStart = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentStart'),
   );
-  static const deploymentsuccess = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentSuccess = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentSuccess'),
   );
-  static const deploymentfailure = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentFailure = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentFailure'),
   );
-  static const deploymentstop = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentStop = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentStop'),
   );
-  static const deploymentrollback = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentRollback = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentRollback'),
   );
-  static const deploymentready = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentReady = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentReady'),
   );
-  static const instancestart = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceStart = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceStart'),
   );
-  static const instancesuccess = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceSuccess = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceSuccess'),
   );
-  static const instancefailure = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceFailure = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceFailure'),
   );
-  static const instanceready = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceReady = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceReady'),
   );
 
   static const List<CodedeployDeploymentGroupTriggerEvents> values = [
-    deploymentstart,
-    deploymentsuccess,
-    deploymentfailure,
-    deploymentstop,
-    deploymentrollback,
-    deploymentready,
-    instancestart,
-    instancesuccess,
-    instancefailure,
-    instanceready,
+    deploymentStart,
+    deploymentSuccess,
+    deploymentFailure,
+    deploymentStop,
+    deploymentRollback,
+    deploymentReady,
+    instanceStart,
+    instanceSuccess,
+    instanceFailure,
+    instanceReady,
   ];
 }
 

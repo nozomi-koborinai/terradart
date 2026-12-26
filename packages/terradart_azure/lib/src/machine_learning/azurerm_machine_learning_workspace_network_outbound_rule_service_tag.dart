@@ -62,151 +62,151 @@ extension type const MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const appconfiguration =
+  static const appConfiguration =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AppConfiguration'),
       );
-  static const appservice =
+  static const appService =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AppService'),
       );
-  static const azureactivedirectory =
+  static const azureActiveDirectory =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureActiveDirectory'),
       );
-  static const azureadvancedthreatprotection =
+  static const azureAdvancedThreatProtection =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureAdvancedThreatProtection'),
       );
-  static const azurearcinfrastructure =
+  static const azureArcInfrastructure =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureArcInfrastructure'),
       );
-  static const azureattestation =
+  static const azureAttestation =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureAttestation'),
       );
-  static const azurebackup =
+  static const azureBackup =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureBackup'),
       );
-  static const azurebotservice =
+  static const azureBotService =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureBotService'),
       );
-  static const azurecontainerregistry =
+  static const azureContainerRegistry =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureContainerRegistry'),
       );
-  static const azurecosmosdb =
+  static const azureCosmosDb =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureCosmosDB'),
       );
-  static const azuredatalake =
+  static const azureDataLake =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureDataLake'),
       );
-  static const azuredevspaces =
+  static const azureDevSpaces =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureDevSpaces'),
       );
-  static const azureinformationprotection =
+  static const azureInformationProtection =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureInformationProtection'),
       );
-  static const azureiothub =
+  static const azureIoThub =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureIoTHub'),
       );
-  static const azurekeyvault =
+  static const azureKeyVault =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureKeyVault'),
       );
-  static const azuremanagedgrafana =
+  static const azureManagedGrafana =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureManagedGrafana'),
       );
-  static const azuremonitor =
+  static const azureMonitor =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureMonitor'),
       );
-  static const azureopendatasets =
+  static const azureOpenDatasets =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureOpenDatasets'),
       );
-  static const azureplatformdns =
+  static const azurePlatformDns =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzurePlatformDNS'),
       );
-  static const azureplatformimds =
+  static const azurePlatformImds =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzurePlatformIMDS'),
       );
-  static const azureplatformlkm =
+  static const azurePlatformLkm =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzurePlatformLKM'),
       );
-  static const azureresourcemanager =
+  static const azureResourceManager =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureResourceManager'),
       );
-  static const azuresignalr =
+  static const azureSignalR =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureSignalR'),
       );
-  static const azuresiterecovery =
+  static const azureSiteRecovery =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureSiteRecovery'),
       );
-  static const azurespringcloud =
+  static const azureSpringCloud =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureSpringCloud'),
       );
-  static const azurestack =
+  static const azureStack =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureStack'),
       );
-  static const azureupdatedelivery =
+  static const azureUpdateDelivery =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureUpdateDelivery'),
       );
-  static const datafactorymanagement =
+  static const dataFactoryManagement =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('DataFactoryManagement'),
       );
-  static const eventhub =
+  static const eventHub =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('EventHub'),
       );
-  static const guestandhybridmanagement =
+  static const guestAndHybridManagement =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('GuestAndHybridManagement'),
       );
-  static const m365managementactivityapi =
+  static const m365managementActivityApi =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('M365ManagementActivityApi'),
       );
-  static const m365managementactivityapi2 =
+  static const m365managementActivityApi2 =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('M365ManagementActivityApi'),
       );
-  static const microsoftazurefluidrelay =
+  static const microsoftAzureFluidRelay =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('MicrosoftAzureFluidRelay'),
       );
-  static const microsoftcloudappsecurity =
+  static const microsoftCloudAppSecurity =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('MicrosoftCloudAppSecurity'),
       );
-  static const microsoftcontainerregistry =
+  static const microsoftContainerRegistry =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('MicrosoftContainerRegistry'),
       );
-  static const powerplatforminfra =
+  static const powerPlatformInfra =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('PowerPlatformInfra'),
       );
-  static const servicebus =
+  static const serviceBus =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('ServiceBus'),
       );
@@ -217,107 +217,107 @@ extension type const MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('Storage'),
       );
-  static const windowsadmincenter =
+  static const windowsAdminCenter =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('WindowsAdminCenter'),
       );
-  static const appservicemanagement =
+  static const appServiceManagement =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AppServiceManagement'),
       );
-  static const autonomousdevelopmentplatform =
+  static const autonomousDevelopmentPlatform =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AutonomousDevelopmentPlatform'),
       );
-  static const azureactivedirectorydomainservices =
+  static const azureActiveDirectoryDomainServices =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureActiveDirectoryDomainServices'),
       );
-  static const azurecloud =
+  static const azureCloud =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureCloud'),
       );
-  static const azureconnectors =
+  static const azureConnectors =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureConnectors'),
       );
-  static const azurecontainerappsservice =
+  static const azureContainerAppsService =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureContainerAppsService'),
       );
-  static const azuredatabricks =
+  static const azureDatabricks =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureDatabricks'),
       );
-  static const azuredeviceupdate =
+  static const azureDeviceUpdate =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureDeviceUpdate'),
       );
-  static const azureeventgrid =
+  static const azureEventGrid =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureEventGrid'),
       );
-  static const azurefrontdoorFrontend =
+  static const azureFrontDoorFrontend =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureFrontDoor.Frontend'),
       );
-  static const azurefrontdoorBackend =
+  static const azureFrontDoorBackend =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureFrontDoor.Backend'),
       );
-  static const azurefrontdoorFirstparty =
+  static const azureFrontDoorFirstParty =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureFrontDoor.FirstParty'),
       );
-  static const azurehealthcareapis =
+  static const azureHealthcareApis =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureHealthcareAPIs'),
       );
-  static const azureloadbalancer =
+  static const azureLoadBalancer =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureLoadBalancer'),
       );
-  static const azuremachinelearning =
+  static const azureMachineLearning =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureMachineLearning'),
       );
-  static const azuresphere =
+  static const azureSphere =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureSphere'),
       );
-  static const azurewebpubsub =
+  static const azureWebPubSub =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('AzureWebPubSub'),
       );
-  static const batchnodemanagement =
+  static const batchNodeManagement =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('BatchNodeManagement'),
       );
-  static const chaosstudio =
+  static const chaosStudio =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('ChaosStudio'),
       );
-  static const cognitiveservicesfrontend =
+  static const cognitiveServicesFrontend =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('CognitiveServicesFrontend'),
       );
-  static const cognitiveservicesmanagement =
+  static const cognitiveServicesManagement =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('CognitiveServicesManagement'),
       );
-  static const datafactory =
+  static const dataFactory =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('DataFactory'),
       );
-  static const dynamics365formarketingemail =
+  static const dynamics365forMarketingEmail =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('Dynamics365ForMarketingEmail'),
       );
-  static const dynamics365businesscentral =
+  static const dynamics365businessCentral =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('Dynamics365BusinessCentral'),
       );
-  static const eopexternalpublishedips =
+  static const eopexternalPublishedIps =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('EOPExternalPublishedIPs'),
       );
@@ -325,7 +325,7 @@ extension type const MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('Internet'),
       );
-  static const logicapps =
+  static const logicApps =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('LogicApps'),
       );
@@ -333,117 +333,117 @@ extension type const MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('Marketplace'),
       );
-  static const microsoftdefenderforendpoint =
+  static const microsoftDefenderForEndpoint =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('MicrosoftDefenderForEndpoint'),
       );
-  static const powerbi =
+  static const powerBi =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('PowerBI'),
       );
-  static const powerqueryonline =
+  static const powerQueryOnline =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('PowerQueryOnline'),
       );
-  static const servicefabric =
+  static const serviceFabric =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('ServiceFabric'),
       );
-  static const sqlmanagement =
+  static const sqlManagement =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('SqlManagement'),
       );
-  static const storagesyncservice =
+  static const storageSyncService =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('StorageSyncService'),
       );
-  static const windowsvirtualdesktop =
+  static const windowsVirtualDesktop =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('WindowsVirtualDesktop'),
       );
-  static const virtualnetwork =
+  static const virtualNetwork =
       MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
         TfArgLiteral('VirtualNetwork'),
       );
 
   static const List<MachineLearningWorkspaceNetworkOutboundRuleServiceTag>
   values = [
-    appconfiguration,
-    appservice,
-    azureactivedirectory,
-    azureadvancedthreatprotection,
-    azurearcinfrastructure,
-    azureattestation,
-    azurebackup,
-    azurebotservice,
-    azurecontainerregistry,
-    azurecosmosdb,
-    azuredatalake,
-    azuredevspaces,
-    azureinformationprotection,
-    azureiothub,
-    azurekeyvault,
-    azuremanagedgrafana,
-    azuremonitor,
-    azureopendatasets,
-    azureplatformdns,
-    azureplatformimds,
-    azureplatformlkm,
-    azureresourcemanager,
-    azuresignalr,
-    azuresiterecovery,
-    azurespringcloud,
-    azurestack,
-    azureupdatedelivery,
-    datafactorymanagement,
-    eventhub,
-    guestandhybridmanagement,
-    m365managementactivityapi,
-    m365managementactivityapi2,
-    microsoftazurefluidrelay,
-    microsoftcloudappsecurity,
-    microsoftcontainerregistry,
-    powerplatforminfra,
-    servicebus,
+    appConfiguration,
+    appService,
+    azureActiveDirectory,
+    azureAdvancedThreatProtection,
+    azureArcInfrastructure,
+    azureAttestation,
+    azureBackup,
+    azureBotService,
+    azureContainerRegistry,
+    azureCosmosDb,
+    azureDataLake,
+    azureDevSpaces,
+    azureInformationProtection,
+    azureIoThub,
+    azureKeyVault,
+    azureManagedGrafana,
+    azureMonitor,
+    azureOpenDatasets,
+    azurePlatformDns,
+    azurePlatformImds,
+    azurePlatformLkm,
+    azureResourceManager,
+    azureSignalR,
+    azureSiteRecovery,
+    azureSpringCloud,
+    azureStack,
+    azureUpdateDelivery,
+    dataFactoryManagement,
+    eventHub,
+    guestAndHybridManagement,
+    m365managementActivityApi,
+    m365managementActivityApi2,
+    microsoftAzureFluidRelay,
+    microsoftCloudAppSecurity,
+    microsoftContainerRegistry,
+    powerPlatformInfra,
+    serviceBus,
     sql,
     storage,
-    windowsadmincenter,
-    appservicemanagement,
-    autonomousdevelopmentplatform,
-    azureactivedirectorydomainservices,
-    azurecloud,
-    azureconnectors,
-    azurecontainerappsservice,
-    azuredatabricks,
-    azuredeviceupdate,
-    azureeventgrid,
-    azurefrontdoorFrontend,
-    azurefrontdoorBackend,
-    azurefrontdoorFirstparty,
-    azurehealthcareapis,
-    azureloadbalancer,
-    azuremachinelearning,
-    azuresphere,
-    azurewebpubsub,
-    batchnodemanagement,
-    chaosstudio,
-    cognitiveservicesfrontend,
-    cognitiveservicesmanagement,
-    datafactory,
-    dynamics365formarketingemail,
-    dynamics365businesscentral,
-    eopexternalpublishedips,
+    windowsAdminCenter,
+    appServiceManagement,
+    autonomousDevelopmentPlatform,
+    azureActiveDirectoryDomainServices,
+    azureCloud,
+    azureConnectors,
+    azureContainerAppsService,
+    azureDatabricks,
+    azureDeviceUpdate,
+    azureEventGrid,
+    azureFrontDoorFrontend,
+    azureFrontDoorBackend,
+    azureFrontDoorFirstParty,
+    azureHealthcareApis,
+    azureLoadBalancer,
+    azureMachineLearning,
+    azureSphere,
+    azureWebPubSub,
+    batchNodeManagement,
+    chaosStudio,
+    cognitiveServicesFrontend,
+    cognitiveServicesManagement,
+    dataFactory,
+    dynamics365forMarketingEmail,
+    dynamics365businessCentral,
+    eopexternalPublishedIps,
     internet,
-    logicapps,
+    logicApps,
     marketplace,
-    microsoftdefenderforendpoint,
-    powerbi,
-    powerqueryonline,
-    servicefabric,
-    sqlmanagement,
-    storagesyncservice,
-    windowsvirtualdesktop,
-    virtualnetwork,
+    microsoftDefenderForEndpoint,
+    powerBi,
+    powerQueryOnline,
+    serviceFabric,
+    sqlManagement,
+    storageSyncService,
+    windowsVirtualDesktop,
+    virtualNetwork,
   ];
 }
 

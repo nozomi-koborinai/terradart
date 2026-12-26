@@ -44,21 +44,21 @@ extension type const SynapseSparkPoolNodeSizeFamily._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SynapseSparkPoolNodeSizeFamily.arg(TfArg<String> arg) : this._(arg);
 
-  static const hardwareacceleratedfpga = SynapseSparkPoolNodeSizeFamily._(
+  static const hardwareAcceleratedFpga = SynapseSparkPoolNodeSizeFamily._(
     TfArgLiteral('HardwareAcceleratedFPGA'),
   );
-  static const hardwareacceleratedgpu = SynapseSparkPoolNodeSizeFamily._(
+  static const hardwareAcceleratedGpu = SynapseSparkPoolNodeSizeFamily._(
     TfArgLiteral('HardwareAcceleratedGPU'),
   );
-  static const memoryoptimized = SynapseSparkPoolNodeSizeFamily._(
+  static const memoryOptimized = SynapseSparkPoolNodeSizeFamily._(
     TfArgLiteral('MemoryOptimized'),
   );
   static const none = SynapseSparkPoolNodeSizeFamily._(TfArgLiteral('None'));
 
   static const List<SynapseSparkPoolNodeSizeFamily> values = [
-    hardwareacceleratedfpga,
-    hardwareacceleratedgpu,
-    memoryoptimized,
+    hardwareAcceleratedFpga,
+    hardwareAcceleratedGpu,
+    memoryOptimized,
     none,
   ];
 }

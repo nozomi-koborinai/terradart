@@ -144,8 +144,13 @@ properties:
               - "BEDROCK_DATA_AUTOMATION"
               - "SMART_PARSING"
               - "MULTI_MODAL_EMBEDDINGS"
+exactly_one_of_groups:
+  - ["data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.daily", "data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly", "data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.weekly"]
+  - ["data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month.day_number", "data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month.last_day_of_month"]
 at_most_one_of_groups:
+  - ["data_source_configuration.confluence_configuration", "data_source_configuration.managed_knowledge_base_connector_configuration", "data_source_configuration.s3_configuration", "data_source_configuration.salesforce_configuration", "data_source_configuration.share_point_configuration", "data_source_configuration.web_configuration"]
   - ["vector_ingestion_configuration.chunking_configuration.fixed_size_chunking_configuration", "vector_ingestion_configuration.chunking_configuration.hierarchical_chunking_configuration", "vector_ingestion_configuration.chunking_configuration.semantic_chunking_configuration"]
+  - ["vector_ingestion_configuration.parsing_configuration.bedrock_data_automation_configuration", "vector_ingestion_configuration.parsing_configuration.bedrock_foundation_model_configuration"]
 required_blocks:
   - "data_source_configuration"
   - "data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month"

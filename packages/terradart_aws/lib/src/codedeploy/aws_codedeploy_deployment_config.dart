@@ -171,20 +171,20 @@ extension type const CodedeployDeploymentConfigTrafficRoutingConfigType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const timebasedcanary =
+  static const timeBasedCanary =
       CodedeployDeploymentConfigTrafficRoutingConfigType._(
         TfArgLiteral('TimeBasedCanary'),
       );
-  static const timebasedlinear =
+  static const timeBasedLinear =
       CodedeployDeploymentConfigTrafficRoutingConfigType._(
         TfArgLiteral('TimeBasedLinear'),
       );
-  static const allatonce = CodedeployDeploymentConfigTrafficRoutingConfigType._(
+  static const allAtOnce = CodedeployDeploymentConfigTrafficRoutingConfigType._(
     TfArgLiteral('AllAtOnce'),
   );
 
   static const List<CodedeployDeploymentConfigTrafficRoutingConfigType> values =
-      [timebasedcanary, timebasedlinear, allatonce];
+      [timeBasedCanary, timeBasedLinear, allAtOnce];
 }
 
 /// Typed helper for the `traffic_routing_config.time_based_canary` block of

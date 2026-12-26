@@ -36,7 +36,7 @@ extension type const FunctionAppConnectionClientType._(TfArg<String> _)
   static const nodejs = FunctionAppConnectionClientType._(
     TfArgLiteral('nodejs'),
   );
-  static const springboot = FunctionAppConnectionClientType._(
+  static const springBoot = FunctionAppConnectionClientType._(
     TfArgLiteral('springBoot'),
   );
 
@@ -49,7 +49,7 @@ extension type const FunctionAppConnectionClientType._(TfArg<String> _)
     ruby,
     django,
     nodejs,
-    springboot,
+    springBoot,
   ];
 }
 
@@ -62,16 +62,16 @@ extension type const FunctionAppConnectionVnetSolution._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FunctionAppConnectionVnetSolution.arg(TfArg<String> arg) : this._(arg);
 
-  static const privatelink = FunctionAppConnectionVnetSolution._(
+  static const privateLink = FunctionAppConnectionVnetSolution._(
     TfArgLiteral('privateLink'),
   );
-  static const serviceendpoint = FunctionAppConnectionVnetSolution._(
+  static const serviceEndpoint = FunctionAppConnectionVnetSolution._(
     TfArgLiteral('serviceEndpoint'),
   );
 
   static const List<FunctionAppConnectionVnetSolution> values = [
-    privatelink,
-    serviceendpoint,
+    privateLink,
+    serviceEndpoint,
   ];
 }
 
@@ -125,25 +125,25 @@ extension type const FunctionAppConnectionType._(TfArg<String> _)
   const FunctionAppConnectionType.arg(TfArg<String> arg) : this._(arg);
 
   static const secret = FunctionAppConnectionType._(TfArgLiteral('secret'));
-  static const serviceprincipalsecret = FunctionAppConnectionType._(
+  static const servicePrincipalSecret = FunctionAppConnectionType._(
     TfArgLiteral('servicePrincipalSecret'),
   );
-  static const serviceprincipalcertificate = FunctionAppConnectionType._(
+  static const servicePrincipalCertificate = FunctionAppConnectionType._(
     TfArgLiteral('servicePrincipalCertificate'),
   );
-  static const systemassignedidentity = FunctionAppConnectionType._(
+  static const systemAssignedIdentity = FunctionAppConnectionType._(
     TfArgLiteral('systemAssignedIdentity'),
   );
-  static const userassignedidentity = FunctionAppConnectionType._(
+  static const userAssignedIdentity = FunctionAppConnectionType._(
     TfArgLiteral('userAssignedIdentity'),
   );
 
   static const List<FunctionAppConnectionType> values = [
     secret,
-    serviceprincipalsecret,
-    serviceprincipalcertificate,
-    systemassignedidentity,
-    userassignedidentity,
+    servicePrincipalSecret,
+    servicePrincipalCertificate,
+    systemAssignedIdentity,
+    userAssignedIdentity,
   ];
 }
 

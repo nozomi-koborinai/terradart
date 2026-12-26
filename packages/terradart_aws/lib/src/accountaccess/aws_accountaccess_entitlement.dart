@@ -58,21 +58,61 @@ final class AccountaccessEntitlementPrincipal {
   };
 }
 
-/// Typed helper for the `entitlement.principal_role.principal.identity_center` block of
-/// `aws_accountaccess_entitlement` (derived from provider schema).
-@immutable
-final class AccountaccessEntitlementIdentityCenter {
-  const AccountaccessEntitlementIdentityCenter({this.groupId, this.userId});
+/// Exactly one of `group_id`, `user_id` on the `entitlement.principal_role.principal.identity_center` block of `aws_accountaccess_entitlement`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.groupId(...)`.
+sealed class AccountaccessEntitlementIdentityCenter {
+  const AccountaccessEntitlementIdentityCenter();
 
-  final TfArg<String>? groupId;
+  /// Sets `group_id`.
+  const factory AccountaccessEntitlementIdentityCenter.groupId(
+    TfArg<String> groupId,
+  ) = AccountaccessEntitlementIdentityCenterGroupId;
 
-  final TfArg<String>? userId;
+  /// Sets `user_id`.
+  const factory AccountaccessEntitlementIdentityCenter.userId(
+    TfArg<String> userId,
+  ) = AccountaccessEntitlementIdentityCenterUserId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
-  Map<String, Object?> encode() => {
-    'group_id': ?groupId?.toTfJson(),
-    'user_id': ?userId?.toTfJson(),
-  };
+  Map<String, Object?> encode();
+}
+
+/// The [AccountaccessEntitlementIdentityCenter.groupId] choice: sets `group_id`.
+final class AccountaccessEntitlementIdentityCenterGroupId
+    extends AccountaccessEntitlementIdentityCenter {
+  const AccountaccessEntitlementIdentityCenterGroupId(this.groupId);
+
+  final TfArg<String> groupId;
+
+  @internal
+  @override
+  String get blockKey => 'group_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'group_id': groupId.toTfJson()};
+}
+
+/// The [AccountaccessEntitlementIdentityCenter.userId] choice: sets `user_id`.
+final class AccountaccessEntitlementIdentityCenterUserId
+    extends AccountaccessEntitlementIdentityCenter {
+  const AccountaccessEntitlementIdentityCenterUserId(this.userId);
+
+  final TfArg<String> userId;
+
+  @internal
+  @override
+  String get blockKey => 'user_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'user_id': userId.toTfJson()};
 }
 
 /// Factory wrapper for `aws_accountaccess_entitlement`.

@@ -51,10 +51,10 @@ extension type const DataFactoryDatasetAzureBlobType._(TfArg<String> _)
     TfArgLiteral('Boolean'),
   );
   static const date = DataFactoryDatasetAzureBlobType._(TfArgLiteral('Date'));
-  static const datetime = DataFactoryDatasetAzureBlobType._(
+  static const dateTime = DataFactoryDatasetAzureBlobType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetAzureBlobType._(
+  static const dateTimeOffset = DataFactoryDatasetAzureBlobType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetAzureBlobType._(
@@ -73,7 +73,7 @@ extension type const DataFactoryDatasetAzureBlobType._(TfArg<String> _)
   static const string = DataFactoryDatasetAzureBlobType._(
     TfArgLiteral('String'),
   );
-  static const timespan = DataFactoryDatasetAzureBlobType._(
+  static const timeSpan = DataFactoryDatasetAzureBlobType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -82,8 +82,8 @@ extension type const DataFactoryDatasetAzureBlobType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -92,7 +92,7 @@ extension type const DataFactoryDatasetAzureBlobType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

@@ -47,20 +47,20 @@ extension type const KustoClusterPrincipalAssignmentRole._(TfArg<String> _)
   const KustoClusterPrincipalAssignmentRole.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const alldatabasesadmin = KustoClusterPrincipalAssignmentRole._(
+  static const allDatabasesAdmin = KustoClusterPrincipalAssignmentRole._(
     TfArgLiteral('AllDatabasesAdmin'),
   );
-  static const alldatabasesmonitor = KustoClusterPrincipalAssignmentRole._(
+  static const allDatabasesMonitor = KustoClusterPrincipalAssignmentRole._(
     TfArgLiteral('AllDatabasesMonitor'),
   );
-  static const alldatabasesviewer = KustoClusterPrincipalAssignmentRole._(
+  static const allDatabasesViewer = KustoClusterPrincipalAssignmentRole._(
     TfArgLiteral('AllDatabasesViewer'),
   );
 
   static const List<KustoClusterPrincipalAssignmentRole> values = [
-    alldatabasesadmin,
-    alldatabasesmonitor,
-    alldatabasesviewer,
+    allDatabasesAdmin,
+    allDatabasesMonitor,
+    allDatabasesViewer,
   ];
 }
 

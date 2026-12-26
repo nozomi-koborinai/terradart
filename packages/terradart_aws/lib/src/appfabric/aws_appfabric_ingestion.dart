@@ -15,9 +15,9 @@ extension type const AppfabricIngestionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AppfabricIngestionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const auditlog = AppfabricIngestionType._(TfArgLiteral('auditLog'));
+  static const auditLog = AppfabricIngestionType._(TfArgLiteral('auditLog'));
 
-  static const List<AppfabricIngestionType> values = [auditlog];
+  static const List<AppfabricIngestionType> values = [auditLog];
 }
 
 /// Factory wrapper for `aws_appfabric_ingestion`.

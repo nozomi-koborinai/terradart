@@ -1018,7 +1018,10 @@ const List<CatalogEntry> terradartGoogleBetaCatalog = <CatalogEntry>[
       'FirebaseAiLogicConfigMode',
       'FirebaseAiLogicConfigTrafficFilter',
     ],
-    sensitiveFields: <String>['generative_language_config.api_key'],
+    sensitiveFields: <String>[
+      'generative_language_config.api_key',
+      'generative_language_config.api_key_wo',
+    ],
     docComment:
         'Factory wrapper for `google_firebase_ai_logic_config`.\n\nConfiguration for Firebase AI Logic.',
   ),

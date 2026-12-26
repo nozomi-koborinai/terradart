@@ -294,31 +294,31 @@ extension type const ProjectEmailTemplateType._(TfArg<String> _)
   static const verification = ProjectEmailTemplateType._(
     TfArgLiteral('verification'),
   );
-  static const magicsession = ProjectEmailTemplateType._(
+  static const magicSession = ProjectEmailTemplateType._(
     TfArgLiteral('magicSession'),
   );
   static const recovery = ProjectEmailTemplateType._(TfArgLiteral('recovery'));
   static const invitation = ProjectEmailTemplateType._(
     TfArgLiteral('invitation'),
   );
-  static const mfachallenge = ProjectEmailTemplateType._(
+  static const mfaChallenge = ProjectEmailTemplateType._(
     TfArgLiteral('mfaChallenge'),
   );
-  static const sessionalert = ProjectEmailTemplateType._(
+  static const sessionAlert = ProjectEmailTemplateType._(
     TfArgLiteral('sessionAlert'),
   );
-  static const otpsession = ProjectEmailTemplateType._(
+  static const otpSession = ProjectEmailTemplateType._(
     TfArgLiteral('otpSession'),
   );
 
   static const List<ProjectEmailTemplateType> values = [
     verification,
-    magicsession,
+    magicSession,
     recovery,
     invitation,
-    mfachallenge,
-    sessionalert,
-    otpsession,
+    mfaChallenge,
+    sessionAlert,
+    otpSession,
   ];
 }
 
@@ -330,15 +330,15 @@ extension type const ProjectEmailTemplateType._(TfArg<String> _)
 final class AppwriteProjectEmailTemplate extends Resource {
   AppwriteProjectEmailTemplate(
     super.localName, {
-    required ProjectEmailTemplateLocale locale,
-    required TfArg<String> message,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<String>? replyToEmail,
-    TfArg<String>? replyToName,
-    TfArg<String>? senderEmail,
-    TfArg<String>? senderName,
-    required TfArg<String> subject,
     required ProjectEmailTemplateType type,
+    required ProjectEmailTemplateLocale locale,
+    required TfArg<String> subject,
+    required TfArg<String> message,
+    TfArg<String>? senderName,
+    TfArg<String>? senderEmail,
+    TfArg<String>? replyToName,
+    TfArg<String>? replyToEmail,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -346,15 +346,15 @@ final class AppwriteProjectEmailTemplate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'locale': locale,
-           'message': message,
-           'project_id': ?projectId?.encodeAs('id'),
-           'reply_to_email': ?replyToEmail,
-           'reply_to_name': ?replyToName,
-           'sender_email': ?senderEmail,
-           'sender_name': ?senderName,
-           'subject': subject,
            'type': type,
+           'locale': locale,
+           'subject': subject,
+           'message': message,
+           'sender_name': ?senderName,
+           'sender_email': ?senderEmail,
+           'reply_to_name': ?replyToName,
+           'reply_to_email': ?replyToEmail,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

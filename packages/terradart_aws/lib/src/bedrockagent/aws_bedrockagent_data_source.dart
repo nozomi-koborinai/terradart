@@ -41,46 +41,183 @@ extension type const BedrockagentDataSourceDataDeletionPolicy._(TfArg<String> _)
 final class BedrockagentDataSourceConfiguration {
   const BedrockagentDataSourceConfiguration({
     required this.type,
-    this.confluenceConfiguration,
-    this.managedKnowledgeBaseConnectorConfiguration,
-    this.s3Configuration,
-    this.salesforceConfiguration,
-    this.sharePointConfiguration,
-    this.webConfiguration,
+    this.connector,
   });
 
   final BedrockagentDataSourceType type;
 
-  final BedrockagentDataSourceConfluenceConfiguration? confluenceConfiguration;
-
-  final BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration?
-  managedKnowledgeBaseConnectorConfiguration;
-
-  final BedrockagentDataSourceS3Configuration? s3Configuration;
-
-  final BedrockagentDataSourceSalesforceConfiguration? salesforceConfiguration;
-
-  final BedrockagentDataSourceSharePointConfiguration? sharePointConfiguration;
-
-  final BedrockagentDataSourceWebConfiguration? webConfiguration;
+  final BedrockagentDataSourceConnector? connector;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (confluenceConfiguration != null)
-      'confluence_configuration': [confluenceConfiguration!.encode()],
-    if (managedKnowledgeBaseConnectorConfiguration != null)
-      'managed_knowledge_base_connector_configuration': [
-        managedKnowledgeBaseConnectorConfiguration!.encode(),
-      ],
-    if (s3Configuration != null)
-      's3_configuration': [s3Configuration!.encode()],
-    if (salesforceConfiguration != null)
-      'salesforce_configuration': [salesforceConfiguration!.encode()],
-    if (sharePointConfiguration != null)
-      'share_point_configuration': [sharePointConfiguration!.encode()],
-    if (webConfiguration != null)
-      'web_configuration': [webConfiguration!.encode()],
+    ...?connector?.encode(),
+  };
+}
+
+/// At most one of `confluence_configuration`, `managed_knowledge_base_connector_configuration`, `s3_configuration`, `salesforce_configuration`, `share_point_configuration`, `web_configuration` on the `data_source_configuration` block of `aws_bedrockagent_data_source`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.confluenceConfiguration(...)`.
+sealed class BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnector();
+
+  /// Sets `confluence_configuration`.
+  const factory BedrockagentDataSourceConnector.confluenceConfiguration(
+    BedrockagentDataSourceConfluenceConfiguration confluenceConfiguration,
+  ) = BedrockagentDataSourceConnectorConfluenceConfiguration;
+
+  /// Sets `managed_knowledge_base_connector_configuration`.
+  const factory BedrockagentDataSourceConnector.managedKnowledgeBaseConnectorConfiguration(
+    BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration
+    managedKnowledgeBaseConnectorConfiguration,
+  ) = BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration;
+
+  /// Sets `s3_configuration`.
+  const factory BedrockagentDataSourceConnector.s3Configuration(
+    BedrockagentDataSourceS3Configuration s3Configuration,
+  ) = BedrockagentDataSourceConnectorS3Configuration;
+
+  /// Sets `salesforce_configuration`.
+  const factory BedrockagentDataSourceConnector.salesforceConfiguration(
+    BedrockagentDataSourceSalesforceConfiguration salesforceConfiguration,
+  ) = BedrockagentDataSourceConnectorSalesforceConfiguration;
+
+  /// Sets `share_point_configuration`.
+  const factory BedrockagentDataSourceConnector.sharePointConfiguration(
+    BedrockagentDataSourceSharePointConfiguration sharePointConfiguration,
+  ) = BedrockagentDataSourceConnectorSharePointConfiguration;
+
+  /// Sets `web_configuration`.
+  const factory BedrockagentDataSourceConnector.webConfiguration(
+    BedrockagentDataSourceWebConfiguration webConfiguration,
+  ) = BedrockagentDataSourceConnectorWebConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceConnector.confluenceConfiguration] choice: sets `confluence_configuration`.
+final class BedrockagentDataSourceConnectorConfluenceConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorConfluenceConfiguration(
+    this.confluenceConfiguration,
+  );
+
+  final BedrockagentDataSourceConfluenceConfiguration confluenceConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'confluence_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'confluence_configuration': [confluenceConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.managedKnowledgeBaseConnectorConfiguration] choice: sets `managed_knowledge_base_connector_configuration`.
+final class BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration(
+    this.managedKnowledgeBaseConnectorConfiguration,
+  );
+
+  final BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration
+  managedKnowledgeBaseConnectorConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'managed_knowledge_base_connector_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_knowledge_base_connector_configuration': [
+      managedKnowledgeBaseConnectorConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.s3Configuration] choice: sets `s3_configuration`.
+final class BedrockagentDataSourceConnectorS3Configuration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorS3Configuration(this.s3Configuration);
+
+  final BedrockagentDataSourceS3Configuration s3Configuration;
+
+  @internal
+  @override
+  String get blockKey => 's3_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3_configuration': [s3Configuration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.salesforceConfiguration] choice: sets `salesforce_configuration`.
+final class BedrockagentDataSourceConnectorSalesforceConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorSalesforceConfiguration(
+    this.salesforceConfiguration,
+  );
+
+  final BedrockagentDataSourceSalesforceConfiguration salesforceConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'salesforce_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'salesforce_configuration': [salesforceConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.sharePointConfiguration] choice: sets `share_point_configuration`.
+final class BedrockagentDataSourceConnectorSharePointConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorSharePointConfiguration(
+    this.sharePointConfiguration,
+  );
+
+  final BedrockagentDataSourceSharePointConfiguration sharePointConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'share_point_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'share_point_configuration': [sharePointConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.webConfiguration] choice: sets `web_configuration`.
+final class BedrockagentDataSourceConnectorWebConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorWebConfiguration(this.webConfiguration);
+
+  final BedrockagentDataSourceWebConfiguration webConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'web_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'web_configuration': [webConfiguration.encode()],
   };
 }
 
@@ -546,27 +683,89 @@ extension type const BedrockagentDataSourceVideoExtractionStatus._(
   ];
 }
 
-/// Typed helper for the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule` block of
-/// `aws_bedrockagent_data_source` (derived from provider schema).
-@immutable
-final class BedrockagentDataSourceSyncSchedule {
-  const BedrockagentDataSourceSyncSchedule({
-    this.daily,
-    this.monthly,
-    this.weekly,
-  });
+/// Exactly one of `daily`, `monthly`, `weekly` on the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule` block of `aws_bedrockagent_data_source`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.daily(...)`.
+sealed class BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncSchedule();
 
-  final BedrockagentDataSourceDaily? daily;
+  /// Sets `daily`.
+  const factory BedrockagentDataSourceSyncSchedule.daily([
+    BedrockagentDataSourceDaily daily,
+  ]) = BedrockagentDataSourceSyncScheduleDaily;
 
-  final BedrockagentDataSourceMonthly? monthly;
+  /// Sets `monthly`.
+  const factory BedrockagentDataSourceSyncSchedule.monthly(
+    BedrockagentDataSourceMonthly monthly,
+  ) = BedrockagentDataSourceSyncScheduleMonthly;
 
-  final BedrockagentDataSourceWeekly? weekly;
+  /// Sets `weekly`.
+  const factory BedrockagentDataSourceSyncSchedule.weekly(
+    BedrockagentDataSourceWeekly weekly,
+  ) = BedrockagentDataSourceSyncScheduleWeekly;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceSyncSchedule.daily] choice: sets `daily`.
+final class BedrockagentDataSourceSyncScheduleDaily
+    extends BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncScheduleDaily([
+    this.daily = const BedrockagentDataSourceDaily(),
+  ]);
+
+  final BedrockagentDataSourceDaily daily;
+
+  @internal
+  @override
+  String get blockKey => 'daily';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (daily != null) 'daily': [daily!.encode()],
-    if (monthly != null) 'monthly': [monthly!.encode()],
-    if (weekly != null) 'weekly': [weekly!.encode()],
+    'daily': [daily.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceSyncSchedule.monthly] choice: sets `monthly`.
+final class BedrockagentDataSourceSyncScheduleMonthly
+    extends BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncScheduleMonthly(this.monthly);
+
+  final BedrockagentDataSourceMonthly monthly;
+
+  @internal
+  @override
+  String get blockKey => 'monthly';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'monthly': [monthly.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceSyncSchedule.weekly] choice: sets `weekly`.
+final class BedrockagentDataSourceSyncScheduleWeekly
+    extends BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncScheduleWeekly(this.weekly);
+
+  final BedrockagentDataSourceWeekly weekly;
+
+  @internal
+  @override
+  String get blockKey => 'weekly';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'weekly': [weekly.encode()],
   };
 }
 
@@ -594,20 +793,64 @@ final class BedrockagentDataSourceMonthly {
   };
 }
 
-/// Typed helper for the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month` block of
-/// `aws_bedrockagent_data_source` (derived from provider schema).
-@immutable
-final class BedrockagentDataSourceDayOfMonth {
-  const BedrockagentDataSourceDayOfMonth({this.dayNumber, this.lastDayOfMonth});
+/// Exactly one of `day_number`, `last_day_of_month` on the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month` block of `aws_bedrockagent_data_source`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.dayNumber(...)`.
+sealed class BedrockagentDataSourceDayOfMonth {
+  const BedrockagentDataSourceDayOfMonth();
 
-  final TfArg<num>? dayNumber;
+  /// Sets `day_number`.
+  const factory BedrockagentDataSourceDayOfMonth.dayNumber(
+    TfArg<num> dayNumber,
+  ) = BedrockagentDataSourceDayOfMonthDayNumber;
 
-  final BedrockagentDataSourceLastDayOfMonth? lastDayOfMonth;
+  /// Sets `last_day_of_month`.
+  const factory BedrockagentDataSourceDayOfMonth.lastDayOfMonth([
+    BedrockagentDataSourceLastDayOfMonth lastDayOfMonth,
+  ]) = BedrockagentDataSourceLastDayOfMonthChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceDayOfMonth.dayNumber] choice: sets `day_number`.
+final class BedrockagentDataSourceDayOfMonthDayNumber
+    extends BedrockagentDataSourceDayOfMonth {
+  const BedrockagentDataSourceDayOfMonthDayNumber(this.dayNumber);
+
+  final TfArg<num> dayNumber;
+
+  @internal
+  @override
+  String get blockKey => 'day_number';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'day_number': dayNumber.toTfJson()};
+}
+
+/// The [BedrockagentDataSourceDayOfMonth.lastDayOfMonth] choice: sets `last_day_of_month`.
+final class BedrockagentDataSourceLastDayOfMonthChoice
+    extends BedrockagentDataSourceDayOfMonth {
+  const BedrockagentDataSourceLastDayOfMonthChoice([
+    this.lastDayOfMonth = const BedrockagentDataSourceLastDayOfMonth(),
+  ]);
+
+  final BedrockagentDataSourceLastDayOfMonth lastDayOfMonth;
+
+  @internal
+  @override
+  String get blockKey => 'last_day_of_month';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'day_number': ?dayNumber?.toTfJson(),
-    if (lastDayOfMonth != null) 'last_day_of_month': [lastDayOfMonth!.encode()],
+    'last_day_of_month': [lastDayOfMonth.encode()],
   };
 }
 
@@ -1527,29 +1770,91 @@ final class BedrockagentDataSourceTransformationLambdaConfiguration {
 final class BedrockagentDataSourceParsingConfiguration {
   const BedrockagentDataSourceParsingConfiguration({
     required this.parsingStrategy,
-    this.bedrockDataAutomationConfiguration,
-    this.bedrockFoundationModelConfiguration,
+    this.bedrock,
   });
 
   final BedrockagentDataSourceParsingStrategy parsingStrategy;
 
-  final BedrockagentDataSourceBedrockDataAutomationConfiguration?
-  bedrockDataAutomationConfiguration;
-
-  final BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration?
-  bedrockFoundationModelConfiguration;
+  final BedrockagentDataSourceBedrock? bedrock;
 
   @internal
   Map<String, Object?> encode() => {
     'parsing_strategy': parsingStrategy.toTfJson(),
-    if (bedrockDataAutomationConfiguration != null)
-      'bedrock_data_automation_configuration': [
-        bedrockDataAutomationConfiguration!.encode(),
-      ],
-    if (bedrockFoundationModelConfiguration != null)
-      'bedrock_foundation_model_configuration': [
-        bedrockFoundationModelConfiguration!.encode(),
-      ],
+    ...?bedrock?.encode(),
+  };
+}
+
+/// At most one of `bedrock_data_automation_configuration`, `bedrock_foundation_model_configuration` on the `vector_ingestion_configuration.parsing_configuration` block of `aws_bedrockagent_data_source`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.bedrockDataAutomationConfiguration(...)`.
+sealed class BedrockagentDataSourceBedrock {
+  const BedrockagentDataSourceBedrock();
+
+  /// Sets `bedrock_data_automation_configuration`.
+  const factory BedrockagentDataSourceBedrock.bedrockDataAutomationConfiguration(
+    BedrockagentDataSourceBedrockDataAutomationConfiguration
+    bedrockDataAutomationConfiguration,
+  ) = BedrockagentDataSourceBedrockDataAutomationConfigurationChoice;
+
+  /// Sets `bedrock_foundation_model_configuration`.
+  const factory BedrockagentDataSourceBedrock.bedrockFoundationModelConfiguration(
+    BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration
+    bedrockFoundationModelConfiguration,
+  ) = BedrockagentDataSourceBedrockFoundationModelConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceBedrock.bedrockDataAutomationConfiguration] choice: sets `bedrock_data_automation_configuration`.
+final class BedrockagentDataSourceBedrockDataAutomationConfigurationChoice
+    extends BedrockagentDataSourceBedrock {
+  const BedrockagentDataSourceBedrockDataAutomationConfigurationChoice(
+    this.bedrockDataAutomationConfiguration,
+  );
+
+  final BedrockagentDataSourceBedrockDataAutomationConfiguration
+  bedrockDataAutomationConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'bedrock_data_automation_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'bedrock_data_automation_configuration': [
+      bedrockDataAutomationConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentDataSourceBedrock.bedrockFoundationModelConfiguration] choice: sets `bedrock_foundation_model_configuration`.
+final class BedrockagentDataSourceBedrockFoundationModelConfiguration
+    extends BedrockagentDataSourceBedrock {
+  const BedrockagentDataSourceBedrockFoundationModelConfiguration(
+    this.bedrockFoundationModelConfiguration,
+  );
+
+  final BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration
+  bedrockFoundationModelConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'bedrock_foundation_model_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'bedrock_foundation_model_configuration': [
+      bedrockFoundationModelConfiguration.encode(),
+    ],
   };
 }
 

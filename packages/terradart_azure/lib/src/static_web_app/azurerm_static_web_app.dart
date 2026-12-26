@@ -70,16 +70,16 @@ extension type const StaticWebAppEnvironments._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StaticWebAppEnvironments.arg(TfArg<String> arg) : this._(arg);
 
-  static const allenvironments = StaticWebAppEnvironments._(
+  static const allEnvironments = StaticWebAppEnvironments._(
     TfArgLiteral('AllEnvironments'),
   );
-  static const stagingenvironments = StaticWebAppEnvironments._(
+  static const stagingEnvironments = StaticWebAppEnvironments._(
     TfArgLiteral('StagingEnvironments'),
   );
 
   static const List<StaticWebAppEnvironments> values = [
-    allenvironments,
-    stagingenvironments,
+    allEnvironments,
+    stagingEnvironments,
   ];
 }
 

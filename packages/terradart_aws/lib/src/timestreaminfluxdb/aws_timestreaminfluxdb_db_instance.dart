@@ -76,20 +76,20 @@ extension type const TimestreaminfluxdbDbInstanceDbStorageType._(
   const TimestreaminfluxdbDbInstanceDbStorageType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const influxioincludedt1 = TimestreaminfluxdbDbInstanceDbStorageType._(
+  static const influxIoincludedT1 = TimestreaminfluxdbDbInstanceDbStorageType._(
     TfArgLiteral('InfluxIOIncludedT1'),
   );
-  static const influxioincludedt2 = TimestreaminfluxdbDbInstanceDbStorageType._(
+  static const influxIoincludedT2 = TimestreaminfluxdbDbInstanceDbStorageType._(
     TfArgLiteral('InfluxIOIncludedT2'),
   );
-  static const influxioincludedt3 = TimestreaminfluxdbDbInstanceDbStorageType._(
+  static const influxIoincludedT3 = TimestreaminfluxdbDbInstanceDbStorageType._(
     TfArgLiteral('InfluxIOIncludedT3'),
   );
 
   static const List<TimestreaminfluxdbDbInstanceDbStorageType> values = [
-    influxioincludedt1,
-    influxioincludedt2,
-    influxioincludedt3,
+    influxIoincludedT1,
+    influxIoincludedT2,
+    influxIoincludedT3,
   ];
 }
 

@@ -20,16 +20,16 @@ extension type const OdbCloudAutonomousVmClusterLicenseModel._(TfArg<String> _)
   const OdbCloudAutonomousVmClusterLicenseModel.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const licenseIncluded = OdbCloudAutonomousVmClusterLicenseModel._(
-    TfArgLiteral('LICENSE_INCLUDED'),
-  );
   static const bringYourOwnLicense = OdbCloudAutonomousVmClusterLicenseModel._(
     TfArgLiteral('BRING_YOUR_OWN_LICENSE'),
   );
+  static const licenseIncluded = OdbCloudAutonomousVmClusterLicenseModel._(
+    TfArgLiteral('LICENSE_INCLUDED'),
+  );
 
   static const List<OdbCloudAutonomousVmClusterLicenseModel> values = [
-    licenseIncluded,
     bringYourOwnLicense,
+    licenseIncluded,
   ];
 }
 

@@ -34,7 +34,7 @@ void main() {
   });
 
   test(
-    'sensitiveFields contains only secret_data (secret_data_wo is write_only, not sensitive, in provider schema)',
+    'sensitiveFields contains both secret_data and write-only secret_data_wo',
     () {
       final v = GoogleSecretManagerSecretVersion(
         'v',
@@ -43,7 +43,10 @@ void main() {
           .variable('legacy_value'),
         ),
       );
-      expect(v.sensitiveFields, equals(<String>{'secret_data'}));
+      expect(
+        v.sensitiveFields,
+        equals(<String>{'secret_data', 'secret_data_wo'}),
+      );
     },
   );
 
@@ -89,7 +92,7 @@ void main() {
           'v',
           secret: RefTo.literal('projects/p/secrets/s'),
           payload: SecretManagerSecretVersionWriteOnlyPayload(
-            secretDataWo: TfArg.variable('missing'),
+            secretDataWo: .variable('missing'),
             secretDataWoVersion: const TfArg.literal('1'),
           ),
         ),
@@ -105,9 +108,9 @@ void main() {
     };
     expect(
       key(
-        const SecretManagerSecretVersionWriteOnlyPayload(
-          secretDataWo: TfArg.literal('s'),
-          secretDataWoVersion: TfArg.literal('1'),
+        SecretManagerSecretVersionWriteOnlyPayload(
+          secretDataWo: .variable('s'),
+          secretDataWoVersion: const TfArg.literal('1'),
         ),
       ),
       'secret_data_wo',

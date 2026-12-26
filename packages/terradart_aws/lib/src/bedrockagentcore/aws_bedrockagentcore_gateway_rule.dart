@@ -487,16 +487,16 @@ extension type const BedrockagentcoreGatewayRuleOperator._(TfArg<String> _)
   const BedrockagentcoreGatewayRuleOperator.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const stringequals = BedrockagentcoreGatewayRuleOperator._(
+  static const stringEquals = BedrockagentcoreGatewayRuleOperator._(
     TfArgLiteral('StringEquals'),
   );
-  static const stringlike = BedrockagentcoreGatewayRuleOperator._(
+  static const stringLike = BedrockagentcoreGatewayRuleOperator._(
     TfArgLiteral('StringLike'),
   );
 
   static const List<BedrockagentcoreGatewayRuleOperator> values = [
-    stringequals,
-    stringlike,
+    stringEquals,
+    stringLike,
   ];
 }
 

@@ -1213,7 +1213,7 @@ final class CloudflareLeftoverStack extends Stack {
         bucketName: .literal(leftover),
         queueId: .literal('00000000000000000000000000000001'),
         rules: [
-          R2BucketEventNotificationRules(actions: .literal([.putobject])),
+          R2BucketEventNotificationRules(actions: .literal([.putObject])),
         ],
       ),
     );

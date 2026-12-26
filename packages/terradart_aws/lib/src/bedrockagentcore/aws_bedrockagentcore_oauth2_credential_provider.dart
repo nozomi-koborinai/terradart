@@ -62,116 +62,116 @@ extension type const BedrockagentcoreOauth2CredentialProviderVendor._(
   const BedrockagentcoreOauth2CredentialProviderVendor.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const googleoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const googleOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('GoogleOauth2'),
   );
-  static const githuboauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const githubOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('GithubOauth2'),
   );
-  static const slackoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const slackOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('SlackOauth2'),
   );
-  static const salesforceoauth2 =
+  static const salesforceOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('SalesforceOauth2'),
       );
-  static const microsoftoauth2 =
+  static const microsoftOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('MicrosoftOauth2'),
       );
-  static const customoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const customOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('CustomOauth2'),
   );
-  static const atlassianoauth2 =
+  static const atlassianOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('AtlassianOauth2'),
       );
-  static const linkedinoauth2 =
+  static const linkedinOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('LinkedinOauth2'),
       );
   static const xoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('XOauth2'),
   );
-  static const oktaoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const oktaOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('OktaOauth2'),
   );
-  static const oneloginoauth2 =
+  static const oneLoginOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('OneLoginOauth2'),
       );
-  static const pingoneoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const pingOneOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('PingOneOauth2'),
   );
-  static const facebookoauth2 =
+  static const facebookOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('FacebookOauth2'),
       );
-  static const yandexoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const yandexOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('YandexOauth2'),
   );
-  static const redditoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const redditOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('RedditOauth2'),
   );
-  static const zoomoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const zoomOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('ZoomOauth2'),
   );
-  static const twitchoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const twitchOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('TwitchOauth2'),
   );
-  static const spotifyoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const spotifyOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('SpotifyOauth2'),
   );
-  static const dropboxoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const dropboxOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('DropboxOauth2'),
   );
-  static const notionoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const notionOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('NotionOauth2'),
   );
-  static const hubspotoauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const hubspotOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('HubspotOauth2'),
   );
-  static const cyberarkoauth2 =
+  static const cyberArkOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('CyberArkOauth2'),
       );
-  static const fusionauthoauth2 =
+  static const fusionAuthOauth2 =
       BedrockagentcoreOauth2CredentialProviderVendor._(
         TfArgLiteral('FusionAuthOauth2'),
       );
   static const auth0oauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('Auth0Oauth2'),
   );
-  static const cognitooauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
+  static const cognitoOauth2 = BedrockagentcoreOauth2CredentialProviderVendor._(
     TfArgLiteral('CognitoOauth2'),
   );
 
   static const List<BedrockagentcoreOauth2CredentialProviderVendor> values = [
-    googleoauth2,
-    githuboauth2,
-    slackoauth2,
-    salesforceoauth2,
-    microsoftoauth2,
-    customoauth2,
-    atlassianoauth2,
-    linkedinoauth2,
+    googleOauth2,
+    githubOauth2,
+    slackOauth2,
+    salesforceOauth2,
+    microsoftOauth2,
+    customOauth2,
+    atlassianOauth2,
+    linkedinOauth2,
     xoauth2,
-    oktaoauth2,
-    oneloginoauth2,
-    pingoneoauth2,
-    facebookoauth2,
-    yandexoauth2,
-    redditoauth2,
-    zoomoauth2,
-    twitchoauth2,
-    spotifyoauth2,
-    dropboxoauth2,
-    notionoauth2,
-    hubspotoauth2,
-    cyberarkoauth2,
-    fusionauthoauth2,
+    oktaOauth2,
+    oneLoginOauth2,
+    pingOneOauth2,
+    facebookOauth2,
+    yandexOauth2,
+    redditOauth2,
+    zoomOauth2,
+    twitchOauth2,
+    spotifyOauth2,
+    dropboxOauth2,
+    notionOauth2,
+    hubspotOauth2,
+    cyberArkOauth2,
+    fusionAuthOauth2,
     auth0oauth2,
-    cognitooauth2,
+    cognitoOauth2,
   ];
 }
 
@@ -436,26 +436,69 @@ extension type const BedrockagentcoreOauth2CredentialProviderClientAuthenticatio
   ];
 }
 
-/// Typed helper for the `oauth2_provider_config.custom_oauth2_provider_config.oauth_discovery` block of
-/// `aws_bedrockagentcore_oauth2_credential_provider` (derived from provider schema).
-@immutable
-final class BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
-  const BedrockagentcoreOauth2CredentialProviderOauthDiscovery({
-    this.discoveryUrl,
+/// Exactly one of `authorization_server_metadata`, `discovery_url` on the `oauth2_provider_config.custom_oauth2_provider_config.oauth_discovery` block of `aws_bedrockagentcore_oauth2_credential_provider`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.authorizationServerMetadata(...)`.
+sealed class BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
+  const BedrockagentcoreOauth2CredentialProviderOauthDiscovery();
+
+  /// Sets `authorization_server_metadata`.
+  const factory BedrockagentcoreOauth2CredentialProviderOauthDiscovery.authorizationServerMetadata(
+    BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
+    authorizationServerMetadata,
+  ) = BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata;
+
+  /// Sets `discovery_url`.
+  const factory BedrockagentcoreOauth2CredentialProviderOauthDiscovery.discoveryUrl(
+    TfArg<String> discoveryUrl,
+  ) = BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderOauthDiscovery.authorizationServerMetadata] choice: sets `authorization_server_metadata`.
+final class BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata
+    extends BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
+  const BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata(
     this.authorizationServerMetadata,
-  });
+  );
 
-  final TfArg<String>? discoveryUrl;
-
-  final BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata?
+  final BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
   authorizationServerMetadata;
 
   @internal
+  @override
+  String get blockKey => 'authorization_server_metadata';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'discovery_url': ?discoveryUrl?.toTfJson(),
-    if (authorizationServerMetadata != null)
-      'authorization_server_metadata': [authorizationServerMetadata!.encode()],
+    'authorization_server_metadata': [authorizationServerMetadata.encode()],
   };
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderOauthDiscovery.discoveryUrl] choice: sets `discovery_url`.
+final class BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl
+    extends BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
+  const BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl(
+    this.discoveryUrl,
+  );
+
+  final TfArg<String> discoveryUrl;
+
+  @internal
+  @override
+  String get blockKey => 'discovery_url';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'discovery_url': discoveryUrl.toTfJson()};
 }
 
 /// Typed helper for the `oauth2_provider_config.custom_oauth2_provider_config.oauth_discovery.authorization_server_metadata` block of
@@ -592,28 +635,72 @@ extension type const BedrockagentcoreOauth2CredentialProviderActorTokenContent._
   values = [none, m2m, awsIamIdTokenJwt];
 }
 
-/// Typed helper for the `oauth2_provider_config.custom_oauth2_provider_config.private_endpoint` block of
-/// `aws_bedrockagentcore_oauth2_credential_provider` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
-  const BedrockagentcoreOauth2CredentialProviderPrivateEndpoint({
-    this.managedVpcResource,
-    this.selfManagedLatticeResource,
-  });
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `oauth2_provider_config.custom_oauth2_provider_config.private_endpoint` block of `aws_bedrockagentcore_oauth2_credential_provider`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
+  const BedrockagentcoreOauth2CredentialProviderPrivateEndpoint();
 
-  final BedrockagentcoreOauth2CredentialProviderManagedVpcResource?
+  /// Sets `managed_vpc_resource`.
+  const factory BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.managedVpcResource(
+    BedrockagentcoreOauth2CredentialProviderManagedVpcResource
+    managedVpcResource,
+  ) = BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.selfManagedLatticeResource(
+    BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource
+    selfManagedLatticeResource,
+  ) = BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource
+    extends BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
+  const BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource(
+    this.managedVpcResource,
+  );
+
+  final BedrockagentcoreOauth2CredentialProviderManagedVpcResource
   managedVpcResource;
 
-  final BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource?
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource
+    extends BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
+  const BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource(
+    this.selfManagedLatticeResource,
+  );
+
+  final BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [managedVpcResource!.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [selfManagedLatticeResource!.encode()],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 

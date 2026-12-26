@@ -23,13 +23,13 @@ extension type const AutomationRuntimeEnvironmentRuntimeLanguage._(
   static const python = AutomationRuntimeEnvironmentRuntimeLanguage._(
     TfArgLiteral('Python'),
   );
-  static const powershell = AutomationRuntimeEnvironmentRuntimeLanguage._(
+  static const powerShell = AutomationRuntimeEnvironmentRuntimeLanguage._(
     TfArgLiteral('PowerShell'),
   );
 
   static const List<AutomationRuntimeEnvironmentRuntimeLanguage> values = [
     python,
-    powershell,
+    powerShell,
   ];
 }
 

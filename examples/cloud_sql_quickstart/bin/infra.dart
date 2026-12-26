@@ -12,13 +12,5 @@ Future<void> main(List<String> args) async {
     stderr.writeln('error: set GCP_PROJECT_ID env var');
     exit(64);
   }
-  final dbPassword = Platform.environment['DB_PASSWORD'];
-  if (dbPassword == null || dbPassword.isEmpty) {
-    stderr.writeln('error: set DB_PASSWORD env var');
-    exit(64);
-  }
-  await runStack(
-    args,
-    () => CloudSqlStack(projectId: projectId, dbPassword: dbPassword),
-  );
+  await runStack(args, () => CloudSqlStack(projectId: projectId));
 }

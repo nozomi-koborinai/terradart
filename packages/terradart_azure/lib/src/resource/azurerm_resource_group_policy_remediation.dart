@@ -23,17 +23,17 @@ extension type const ResourceGroupPolicyRemediationResourceDiscoveryMode._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const existingnoncompliant =
+  static const existingNonCompliant =
       ResourceGroupPolicyRemediationResourceDiscoveryMode._(
         TfArgLiteral('ExistingNonCompliant'),
       );
-  static const reevaluatecompliance =
+  static const reEvaluateCompliance =
       ResourceGroupPolicyRemediationResourceDiscoveryMode._(
         TfArgLiteral('ReEvaluateCompliance'),
       );
 
   static const List<ResourceGroupPolicyRemediationResourceDiscoveryMode>
-  values = [existingnoncompliant, reevaluatecompliance];
+  values = [existingNonCompliant, reEvaluateCompliance];
 }
 
 /// Factory wrapper for `azurerm_resource_group_policy_remediation`.

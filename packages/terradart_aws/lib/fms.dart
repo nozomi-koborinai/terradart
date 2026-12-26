@@ -24,6 +24,7 @@ export 'src/fms/aws_fms_policy.dart'
         FmsPolicyResourceType,
         FmsPolicyResourceTypeChoice,
         FmsPolicyResourceTypeList,
+        FmsPolicyRuleAction,
         FmsPolicySecurityServicePolicyData,
         FmsPolicyThirdPartyFirewallPolicy;
 export 'src/fms/aws_fms_resource_set.dart'

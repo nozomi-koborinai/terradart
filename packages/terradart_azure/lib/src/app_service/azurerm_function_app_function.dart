@@ -22,10 +22,10 @@ extension type const FunctionAppFunctionLanguage._(TfArg<String> _)
     TfArgLiteral('Javascript'),
   );
   static const python = FunctionAppFunctionLanguage._(TfArgLiteral('Python'));
-  static const powershell = FunctionAppFunctionLanguage._(
+  static const powerShell = FunctionAppFunctionLanguage._(
     TfArgLiteral('PowerShell'),
   );
-  static const typescript = FunctionAppFunctionLanguage._(
+  static const typeScript = FunctionAppFunctionLanguage._(
     TfArgLiteral('TypeScript'),
   );
 
@@ -35,8 +35,8 @@ extension type const FunctionAppFunctionLanguage._(TfArg<String> _)
     java,
     javascript,
     python,
-    powershell,
-    typescript,
+    powerShell,
+    typeScript,
   ];
 }
 

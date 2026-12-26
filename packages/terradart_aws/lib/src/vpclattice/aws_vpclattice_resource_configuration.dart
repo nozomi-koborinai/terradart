@@ -35,6 +35,39 @@ extension type const VpclatticeResourceConfigurationProtocol._(TfArg<String> _)
   ];
 }
 
+/// Vpclattice Resource Configuration enum for `type`.
+extension type const VpclatticeResourceConfigurationType._(TfArg<String> _)
+    implements TfArg<String> {
+  VpclatticeResourceConfigurationType.variable(String name)
+    : this._(TfArg.variable(name));
+  VpclatticeResourceConfigurationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const VpclatticeResourceConfigurationType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const group = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('GROUP'),
+  );
+  static const child = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('CHILD'),
+  );
+  static const single = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('SINGLE'),
+  );
+  static const arn = VpclatticeResourceConfigurationType._(TfArgLiteral('ARN'));
+  static const cidr = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('CIDR'),
+  );
+
+  static const List<VpclatticeResourceConfigurationType> values = [
+    group,
+    child,
+    single,
+    arn,
+    cidr,
+  ];
+}
+
 /// Exactly one of `resource_configuration_group_id`, `resource_gateway_identifier` on `aws_vpclattice_resource_configuration`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
@@ -326,7 +359,7 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
     TfArg<String>? region,
     required VpclatticeResourceConfigurationParent parent,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? type,
+    VpclatticeResourceConfigurationType? type,
     VpclatticeResourceConfigurationDefinition? resourceConfigurationDefinition,
     super.lifecycle,
     super.dependsOn,

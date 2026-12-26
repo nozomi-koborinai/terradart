@@ -23,25 +23,25 @@ extension type const CodestarconnectionsHostProviderType._(TfArg<String> _)
   static const bitbucket = CodestarconnectionsHostProviderType._(
     TfArgLiteral('Bitbucket'),
   );
-  static const github = CodestarconnectionsHostProviderType._(
+  static const gitHub = CodestarconnectionsHostProviderType._(
     TfArgLiteral('GitHub'),
   );
-  static const githubenterpriseserver = CodestarconnectionsHostProviderType._(
+  static const gitHubEnterpriseServer = CodestarconnectionsHostProviderType._(
     TfArgLiteral('GitHubEnterpriseServer'),
   );
-  static const gitlab = CodestarconnectionsHostProviderType._(
+  static const gitLab = CodestarconnectionsHostProviderType._(
     TfArgLiteral('GitLab'),
   );
-  static const gitlabselfmanaged = CodestarconnectionsHostProviderType._(
+  static const gitLabSelfManaged = CodestarconnectionsHostProviderType._(
     TfArgLiteral('GitLabSelfManaged'),
   );
 
   static const List<CodestarconnectionsHostProviderType> values = [
     bitbucket,
-    github,
-    githubenterpriseserver,
-    gitlab,
-    gitlabselfmanaged,
+    gitHub,
+    gitHubEnterpriseServer,
+    gitLab,
+    gitLabSelfManaged,
   ];
 }
 

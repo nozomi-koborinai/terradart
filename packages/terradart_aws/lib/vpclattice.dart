@@ -71,7 +71,8 @@ export 'src/vpclattice/aws_vpclattice_resource_configuration.dart'
         VpclatticeResourceConfigurationParent,
         VpclatticeResourceConfigurationParentResourceConfigurationGroupId,
         VpclatticeResourceConfigurationParentResourceGatewayIdentifier,
-        VpclatticeResourceConfigurationProtocol;
+        VpclatticeResourceConfigurationProtocol,
+        VpclatticeResourceConfigurationType;
 export 'src/vpclattice/aws_vpclattice_resource_gateway.dart'
     show
         AwsVpclatticeResourceGateway,

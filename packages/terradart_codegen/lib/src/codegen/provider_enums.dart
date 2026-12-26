@@ -725,7 +725,8 @@ String argTypeFor(String dartType, {bool sensitive = false}) =>
       null => 'TfArg<$dartType>',
     };
 
-bool takesSensitive(Attribute attr) => attr.constraints.sensitive;
+bool takesSensitive(Attribute attr) =>
+    attr.constraints.sensitive || attr.constraints.writeOnly;
 
 /// [ir] with each top-level `extraSensitiveFields` entry of [overrides]
 /// marked sensitive, so the input takes `Sensitive<T>` as a

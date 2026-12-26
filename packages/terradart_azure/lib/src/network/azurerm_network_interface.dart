@@ -19,20 +19,20 @@ extension type const NetworkInterfaceAuxiliaryMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkInterfaceAuxiliaryMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const acceleratedconnections = NetworkInterfaceAuxiliaryMode._(
+  static const acceleratedConnections = NetworkInterfaceAuxiliaryMode._(
     TfArgLiteral('AcceleratedConnections'),
   );
   static const floating = NetworkInterfaceAuxiliaryMode._(
     TfArgLiteral('Floating'),
   );
-  static const maxconnections = NetworkInterfaceAuxiliaryMode._(
+  static const maxConnections = NetworkInterfaceAuxiliaryMode._(
     TfArgLiteral('MaxConnections'),
   );
 
   static const List<NetworkInterfaceAuxiliaryMode> values = [
-    acceleratedconnections,
+    acceleratedConnections,
     floating,
-    maxconnections,
+    maxConnections,
   ];
 }
 

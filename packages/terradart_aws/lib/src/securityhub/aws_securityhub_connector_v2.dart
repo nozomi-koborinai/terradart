@@ -9,27 +9,87 @@ import '../kms/aws_kms_key.dart' show AwsKmsKey;
 /// Sensitive field paths for `aws_securityhub_connector_v2`.
 const Set<String> _awsSecurityhubConnectorV2Sensitive = <String>{};
 
-/// Typed helper for the `connector_provider` block of
-/// `aws_securityhub_connector_v2` (derived from provider schema).
-@immutable
-final class SecurityhubConnectorV2ConnectorProvider {
-  const SecurityhubConnectorV2ConnectorProvider({
-    this.azure,
-    this.jiraCloud,
-    this.serviceNow,
-  });
+/// Exactly one of `azure`, `jira_cloud`, `service_now` on the `connector_provider` block of `aws_securityhub_connector_v2`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.azure(...)`.
+sealed class SecurityhubConnectorV2ConnectorProvider {
+  const SecurityhubConnectorV2ConnectorProvider();
 
-  final SecurityhubConnectorV2Azure? azure;
+  /// Sets `azure`.
+  const factory SecurityhubConnectorV2ConnectorProvider.azure(
+    SecurityhubConnectorV2Azure azure,
+  ) = SecurityhubConnectorV2ConnectorProviderAzure;
 
-  final SecurityhubConnectorV2JiraCloud? jiraCloud;
+  /// Sets `jira_cloud`.
+  const factory SecurityhubConnectorV2ConnectorProvider.jiraCloud(
+    SecurityhubConnectorV2JiraCloud jiraCloud,
+  ) = SecurityhubConnectorV2ConnectorProviderJiraCloud;
 
-  final SecurityhubConnectorV2ServiceNow? serviceNow;
+  /// Sets `service_now`.
+  const factory SecurityhubConnectorV2ConnectorProvider.serviceNow(
+    SecurityhubConnectorV2ServiceNow serviceNow,
+  ) = SecurityhubConnectorV2ConnectorProviderServiceNow;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [SecurityhubConnectorV2ConnectorProvider.azure] choice: sets `azure`.
+final class SecurityhubConnectorV2ConnectorProviderAzure
+    extends SecurityhubConnectorV2ConnectorProvider {
+  const SecurityhubConnectorV2ConnectorProviderAzure(this.azure);
+
+  final SecurityhubConnectorV2Azure azure;
+
+  @internal
+  @override
+  String get blockKey => 'azure';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (azure != null) 'azure': [azure!.encode()],
-    if (jiraCloud != null) 'jira_cloud': [jiraCloud!.encode()],
-    if (serviceNow != null) 'service_now': [serviceNow!.encode()],
+    'azure': [azure.encode()],
+  };
+}
+
+/// The [SecurityhubConnectorV2ConnectorProvider.jiraCloud] choice: sets `jira_cloud`.
+final class SecurityhubConnectorV2ConnectorProviderJiraCloud
+    extends SecurityhubConnectorV2ConnectorProvider {
+  const SecurityhubConnectorV2ConnectorProviderJiraCloud(this.jiraCloud);
+
+  final SecurityhubConnectorV2JiraCloud jiraCloud;
+
+  @internal
+  @override
+  String get blockKey => 'jira_cloud';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'jira_cloud': [jiraCloud.encode()],
+  };
+}
+
+/// The [SecurityhubConnectorV2ConnectorProvider.serviceNow] choice: sets `service_now`.
+final class SecurityhubConnectorV2ConnectorProviderServiceNow
+    extends SecurityhubConnectorV2ConnectorProvider {
+  const SecurityhubConnectorV2ConnectorProviderServiceNow(this.serviceNow);
+
+  final SecurityhubConnectorV2ServiceNow serviceNow;
+
+  @internal
+  @override
+  String get blockKey => 'service_now';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'service_now': [serviceNow.encode()],
   };
 }
 

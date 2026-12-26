@@ -24,36 +24,36 @@ extension type const CognitiveAccountConnectionEntraIdCategory._(
   static const aiservices = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('AIServices'),
   );
-  static const apimanagement = CognitiveAccountConnectionEntraIdCategory._(
+  static const apiManagement = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('ApiManagement'),
   );
-  static const appconfig = CognitiveAccountConnectionEntraIdCategory._(
+  static const appConfig = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('AppConfig'),
   );
-  static const azureopenai = CognitiveAccountConnectionEntraIdCategory._(
+  static const azureOpenAi = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('AzureOpenAI'),
   );
-  static const azurestorageaccount =
+  static const azureStorageAccount =
       CognitiveAccountConnectionEntraIdCategory._(
         TfArgLiteral('AzureStorageAccount'),
       );
-  static const cognitiveservice = CognitiveAccountConnectionEntraIdCategory._(
+  static const cognitiveService = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('CognitiveService'),
   );
-  static const cognitivesearch = CognitiveAccountConnectionEntraIdCategory._(
+  static const cognitiveSearch = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('CognitiveSearch'),
   );
-  static const cosmosdb = CognitiveAccountConnectionEntraIdCategory._(
+  static const cosmosDb = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('CosmosDb'),
   );
   static const databricks = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('Databricks'),
   );
-  static const managedonlineendpoint =
+  static const managedOnlineEndpoint =
       CognitiveAccountConnectionEntraIdCategory._(
         TfArgLiteral('ManagedOnlineEndpoint'),
       );
-  static const microsoftfabric = CognitiveAccountConnectionEntraIdCategory._(
+  static const microsoftFabric = CognitiveAccountConnectionEntraIdCategory._(
     TfArgLiteral('MicrosoftFabric'),
   );
   static const sharepoint = CognitiveAccountConnectionEntraIdCategory._(
@@ -62,16 +62,16 @@ extension type const CognitiveAccountConnectionEntraIdCategory._(
 
   static const List<CognitiveAccountConnectionEntraIdCategory> values = [
     aiservices,
-    apimanagement,
-    appconfig,
-    azureopenai,
-    azurestorageaccount,
-    cognitiveservice,
-    cognitivesearch,
-    cosmosdb,
+    apiManagement,
+    appConfig,
+    azureOpenAi,
+    azureStorageAccount,
+    cognitiveService,
+    cognitiveSearch,
+    cosmosDb,
     databricks,
-    managedonlineendpoint,
-    microsoftfabric,
+    managedOnlineEndpoint,
+    microsoftFabric,
     sharepoint,
   ];
 }

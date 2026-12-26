@@ -2,6 +2,8 @@
 # v6.75.0 internal/service/apigatewayv2/routing_rule.go. Never hand-edit;
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
+exactly_one_of_groups:
+  - ["condition.match_base_paths", "condition.match_headers"]
 required_blocks:
   - "action"
   - "action.invoke_api"

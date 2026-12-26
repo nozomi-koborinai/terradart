@@ -22,18 +22,18 @@ extension type const EventgridPartnerNamespacePartnerTopicRoutingMode._(
   const EventgridPartnerNamespacePartnerTopicRoutingMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const channelnameheader =
+  static const channelNameHeader =
       EventgridPartnerNamespacePartnerTopicRoutingMode._(
         TfArgLiteral('ChannelNameHeader'),
       );
-  static const sourceeventattribute =
+  static const sourceEventAttribute =
       EventgridPartnerNamespacePartnerTopicRoutingMode._(
         TfArgLiteral('SourceEventAttribute'),
       );
 
   static const List<EventgridPartnerNamespacePartnerTopicRoutingMode> values = [
-    channelnameheader,
-    sourceeventattribute,
+    channelNameHeader,
+    sourceEventAttribute,
   ];
 }
 

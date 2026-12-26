@@ -22,17 +22,17 @@ extension type const NetworkManagerRoutingConfigurationRouteTableUsageMode._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const managedonly =
+  static const managedOnly =
       NetworkManagerRoutingConfigurationRouteTableUsageMode._(
         TfArgLiteral('ManagedOnly'),
       );
-  static const useexisting =
+  static const useExisting =
       NetworkManagerRoutingConfigurationRouteTableUsageMode._(
         TfArgLiteral('UseExisting'),
       );
 
   static const List<NetworkManagerRoutingConfigurationRouteTableUsageMode>
-  values = [managedonly, useexisting];
+  values = [managedOnly, useExisting];
 }
 
 /// Factory wrapper for `azurerm_network_manager_routing_configuration`.

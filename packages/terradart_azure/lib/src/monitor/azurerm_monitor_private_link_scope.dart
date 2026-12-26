@@ -22,13 +22,13 @@ extension type const MonitorPrivateLinkScopeIngestionAccessMode._(
   static const open = MonitorPrivateLinkScopeIngestionAccessMode._(
     TfArgLiteral('Open'),
   );
-  static const privateonly = MonitorPrivateLinkScopeIngestionAccessMode._(
+  static const privateOnly = MonitorPrivateLinkScopeIngestionAccessMode._(
     TfArgLiteral('PrivateOnly'),
   );
 
   static const List<MonitorPrivateLinkScopeIngestionAccessMode> values = [
     open,
-    privateonly,
+    privateOnly,
   ];
 }
 
@@ -45,13 +45,13 @@ extension type const MonitorPrivateLinkScopeQueryAccessMode._(TfArg<String> _)
   static const open = MonitorPrivateLinkScopeQueryAccessMode._(
     TfArgLiteral('Open'),
   );
-  static const privateonly = MonitorPrivateLinkScopeQueryAccessMode._(
+  static const privateOnly = MonitorPrivateLinkScopeQueryAccessMode._(
     TfArgLiteral('PrivateOnly'),
   );
 
   static const List<MonitorPrivateLinkScopeQueryAccessMode> values = [
     open,
-    privateonly,
+    privateOnly,
   ];
 }
 

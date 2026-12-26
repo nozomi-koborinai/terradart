@@ -2,6 +2,9 @@
 # v6.75.0 internal/service/amp/scraper.go. Never hand-edit;
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
+exactly_one_of_groups:
+  - ["destination.amp", "destination.cloudwatch"]
+  - ["source.eks", "source.vpc"]
 required_blocks:
   - "destination"
   - "exporter.opensearch"

@@ -70,17 +70,17 @@ extension type const NetworkfirewallLoggingConfigurationLogDestinationType._(
   static const s3 = NetworkfirewallLoggingConfigurationLogDestinationType._(
     TfArgLiteral('S3'),
   );
-  static const cloudwatchlogs =
+  static const cloudWatchLogs =
       NetworkfirewallLoggingConfigurationLogDestinationType._(
         TfArgLiteral('CloudWatchLogs'),
       );
-  static const kinesisdatafirehose =
+  static const kinesisDataFirehose =
       NetworkfirewallLoggingConfigurationLogDestinationType._(
         TfArgLiteral('KinesisDataFirehose'),
       );
 
   static const List<NetworkfirewallLoggingConfigurationLogDestinationType>
-  values = [s3, cloudwatchlogs, kinesisdatafirehose];
+  values = [s3, cloudWatchLogs, kinesisDataFirehose];
 }
 
 /// `log_type` — derived from the provider schema description.

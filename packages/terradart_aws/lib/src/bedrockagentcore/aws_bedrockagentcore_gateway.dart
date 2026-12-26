@@ -303,27 +303,70 @@ final class BedrockagentcoreGatewayClaimMatchValue {
   };
 }
 
-/// Typed helper for the `authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of
-/// `aws_bedrockagentcore_gateway` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreGatewayPrivateEndpoint {
-  const BedrockagentcoreGatewayPrivateEndpoint({
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of `aws_bedrockagentcore_gateway`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class BedrockagentcoreGatewayPrivateEndpoint {
+  const BedrockagentcoreGatewayPrivateEndpoint();
+
+  /// Sets `managed_vpc_resource`.
+  const factory BedrockagentcoreGatewayPrivateEndpoint.managedVpcResource(
+    BedrockagentcoreGatewayManagedVpcResource managedVpcResource,
+  ) = BedrockagentcoreGatewayPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory BedrockagentcoreGatewayPrivateEndpoint.selfManagedLatticeResource(
+    BedrockagentcoreGatewaySelfManagedLatticeResource
+    selfManagedLatticeResource,
+  ) = BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class BedrockagentcoreGatewayPrivateEndpointManagedVpcResource
+    extends BedrockagentcoreGatewayPrivateEndpoint {
+  const BedrockagentcoreGatewayPrivateEndpointManagedVpcResource(
     this.managedVpcResource,
+  );
+
+  final BedrockagentcoreGatewayManagedVpcResource managedVpcResource;
+
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource
+    extends BedrockagentcoreGatewayPrivateEndpoint {
+  const BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource(
     this.selfManagedLatticeResource,
-  });
+  );
 
-  final BedrockagentcoreGatewayManagedVpcResource? managedVpcResource;
-
-  final BedrockagentcoreGatewaySelfManagedLatticeResource?
+  final BedrockagentcoreGatewaySelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [managedVpcResource!.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [selfManagedLatticeResource!.encode()],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 

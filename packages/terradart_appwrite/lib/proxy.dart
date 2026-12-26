@@ -8,8 +8,8 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/appwrite_proxy_rule.dart'
     show
         DataAppwriteProxyRule,
-        DataProxyRuleLookup,
-        DataProxyRuleLookupDomain,
-        DataProxyRuleLookupId;
+        DataProxyRuleIdentifier,
+        DataProxyRuleIdentifierDomain,
+        DataProxyRuleIdentifierId;
 export 'src/proxy/appwrite_proxy_rule.dart'
     show AppwriteProxyRule, ProxyRuleRedirectResourceType, ProxyRuleType;

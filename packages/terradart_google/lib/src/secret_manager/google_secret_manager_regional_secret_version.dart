@@ -9,6 +9,7 @@ import '../secret_manager/google_secret_manager_regional_secret.dart'
 /// Sensitive field paths for `google_secret_manager_regional_secret_version`.
 const Set<String> _googleSecretManagerRegionalSecretVersionSensitive = <String>{
   'secret_data',
+  'secret_data_wo',
 };
 
 /// Exactly one of `secret_data`, `secret_data_wo` on `google_secret_manager_regional_secret_version`: the provider rejects
@@ -25,7 +26,7 @@ sealed class SecretManagerRegionalSecretVersionPayload {
 
   /// Sets `secret_data_wo`.
   const factory SecretManagerRegionalSecretVersionPayload.secretDataWo(
-    TfArg<String> secretDataWo,
+    Sensitive<String> secretDataWo,
   ) = SecretManagerRegionalSecretVersionPayloadSecretDataWo;
 
   /// The Terraform argument this choice sets.
@@ -68,7 +69,7 @@ final class SecretManagerRegionalSecretVersionPayloadSecretDataWo
     this.secretDataWo,
   );
 
-  final TfArg<String> secretDataWo;
+  final Sensitive<String> secretDataWo;
 
   @internal
   @override

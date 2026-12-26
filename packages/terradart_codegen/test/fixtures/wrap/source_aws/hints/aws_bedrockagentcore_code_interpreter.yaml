@@ -12,6 +12,7 @@ properties:
           - "VPC"
 required_blocks:
   - "certificate.location"
+  - "certificate.location.secrets_manager"
   - "network_configuration"
 single_blocks:
   - "certificate.location"

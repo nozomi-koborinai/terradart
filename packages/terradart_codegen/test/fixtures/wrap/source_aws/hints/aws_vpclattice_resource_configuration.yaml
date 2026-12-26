@@ -20,6 +20,13 @@ properties:
             enum_values:
               - "IPV4"
               - "IPV6"
+  - api_name: type
+    enum_values:
+      - "GROUP"
+      - "CHILD"
+      - "SINGLE"
+      - "ARN"
+      - "CIDR"
 exactly_one_of_groups:
   - ["resource_configuration_definition.arn_resource", "resource_configuration_definition.cidr_resource", "resource_configuration_definition.dns_resource", "resource_configuration_definition.ip_resource"]
   - ["resource_configuration_group_id", "resource_gateway_identifier"]

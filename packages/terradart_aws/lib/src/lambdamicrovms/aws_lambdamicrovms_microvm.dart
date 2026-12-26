@@ -35,20 +35,66 @@ final class LambdamicrovmsMicrovmIdlePolicy {
   };
 }
 
-/// Typed helper for the `logging` block of
-/// `aws_lambdamicrovms_microvm` (derived from provider schema).
-@immutable
-final class LambdamicrovmsMicrovmLogging {
-  const LambdamicrovmsMicrovmLogging({this.cloudwatch, this.disabled});
+/// Exactly one of `cloudwatch`, `disabled` on the `logging` block of `aws_lambdamicrovms_microvm`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.cloudwatch(...)`.
+sealed class LambdamicrovmsMicrovmLogging {
+  const LambdamicrovmsMicrovmLogging();
 
-  final LambdamicrovmsMicrovmCloudwatch? cloudwatch;
+  /// Sets `cloudwatch`.
+  const factory LambdamicrovmsMicrovmLogging.cloudwatch(
+    LambdamicrovmsMicrovmCloudwatch cloudwatch,
+  ) = LambdamicrovmsMicrovmLoggingCloudwatch;
 
-  final LambdamicrovmsMicrovmDisabled? disabled;
+  /// Sets `disabled`.
+  const factory LambdamicrovmsMicrovmLogging.disabled([
+    LambdamicrovmsMicrovmDisabled disabled,
+  ]) = LambdamicrovmsMicrovmLoggingDisabled;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [LambdamicrovmsMicrovmLogging.cloudwatch] choice: sets `cloudwatch`.
+final class LambdamicrovmsMicrovmLoggingCloudwatch
+    extends LambdamicrovmsMicrovmLogging {
+  const LambdamicrovmsMicrovmLoggingCloudwatch(this.cloudwatch);
+
+  final LambdamicrovmsMicrovmCloudwatch cloudwatch;
+
+  @internal
+  @override
+  String get blockKey => 'cloudwatch';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (cloudwatch != null) 'cloudwatch': [cloudwatch!.encode()],
-    if (disabled != null) 'disabled': [disabled!.encode()],
+    'cloudwatch': [cloudwatch.encode()],
+  };
+}
+
+/// The [LambdamicrovmsMicrovmLogging.disabled] choice: sets `disabled`.
+final class LambdamicrovmsMicrovmLoggingDisabled
+    extends LambdamicrovmsMicrovmLogging {
+  const LambdamicrovmsMicrovmLoggingDisabled([
+    this.disabled = const LambdamicrovmsMicrovmDisabled(),
+  ]);
+
+  final LambdamicrovmsMicrovmDisabled disabled;
+
+  @internal
+  @override
+  String get blockKey => 'disabled';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'disabled': [disabled.encode()],
   };
 }
 

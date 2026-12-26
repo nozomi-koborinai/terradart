@@ -46,24 +46,24 @@ extension type const MaintenanceConfigurationScope._(TfArg<String> _)
     TfArgLiteral('Extension'),
   );
   static const host = MaintenanceConfigurationScope._(TfArgLiteral('Host'));
-  static const inguestpatch = MaintenanceConfigurationScope._(
+  static const inGuestPatch = MaintenanceConfigurationScope._(
     TfArgLiteral('InGuestPatch'),
   );
   static const osimage = MaintenanceConfigurationScope._(
     TfArgLiteral('OSImage'),
   );
   static const sqldb = MaintenanceConfigurationScope._(TfArgLiteral('SQLDB'));
-  static const sqlmanagedinstance = MaintenanceConfigurationScope._(
+  static const sqlmanagedInstance = MaintenanceConfigurationScope._(
     TfArgLiteral('SQLManagedInstance'),
   );
 
   static const List<MaintenanceConfigurationScope> values = [
     extension,
     host,
-    inguestpatch,
+    inGuestPatch,
     osimage,
     sqldb,
-    sqlmanagedinstance,
+    sqlmanagedInstance,
   ];
 }
 
@@ -119,14 +119,14 @@ extension type const MaintenanceConfigurationReboot._(TfArg<String> _)
   static const always = MaintenanceConfigurationReboot._(
     TfArgLiteral('Always'),
   );
-  static const ifrequired = MaintenanceConfigurationReboot._(
+  static const ifRequired = MaintenanceConfigurationReboot._(
     TfArgLiteral('IfRequired'),
   );
   static const never = MaintenanceConfigurationReboot._(TfArgLiteral('Never'));
 
   static const List<MaintenanceConfigurationReboot> values = [
     always,
-    ifrequired,
+    ifRequired,
     never,
   ];
 }
@@ -233,15 +233,15 @@ extension type const MaintenanceConfigurationWindowsClassificationsToInclude._(
       MaintenanceConfigurationWindowsClassificationsToInclude._(
         TfArgLiteral('Security'),
       );
-  static const updaterollup =
+  static const updateRollup =
       MaintenanceConfigurationWindowsClassificationsToInclude._(
         TfArgLiteral('UpdateRollup'),
       );
-  static const featurepack =
+  static const featurePack =
       MaintenanceConfigurationWindowsClassificationsToInclude._(
         TfArgLiteral('FeaturePack'),
       );
-  static const servicepack =
+  static const servicePack =
       MaintenanceConfigurationWindowsClassificationsToInclude._(
         TfArgLiteral('ServicePack'),
       );
@@ -262,9 +262,9 @@ extension type const MaintenanceConfigurationWindowsClassificationsToInclude._(
   values = [
     critical,
     security,
-    updaterollup,
-    featurepack,
-    servicepack,
+    updateRollup,
+    featurePack,
+    servicePack,
     definition,
     tools,
     updates,

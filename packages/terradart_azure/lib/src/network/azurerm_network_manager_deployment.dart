@@ -20,7 +20,7 @@ extension type const NetworkManagerDeploymentScopeAccess._(TfArg<String> _)
   static const connectivity = NetworkManagerDeploymentScopeAccess._(
     TfArgLiteral('Connectivity'),
   );
-  static const securityadmin = NetworkManagerDeploymentScopeAccess._(
+  static const securityAdmin = NetworkManagerDeploymentScopeAccess._(
     TfArgLiteral('SecurityAdmin'),
   );
   static const routing = NetworkManagerDeploymentScopeAccess._(
@@ -29,7 +29,7 @@ extension type const NetworkManagerDeploymentScopeAccess._(TfArg<String> _)
 
   static const List<NetworkManagerDeploymentScopeAccess> values = [
     connectivity,
-    securityadmin,
+    securityAdmin,
     routing,
   ];
 }

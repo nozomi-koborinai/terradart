@@ -521,7 +521,7 @@ final class Cloudbuildv2ConnectionHostBitbucketDataCenterConfig
 ///   'oauth_v1',
 ///   secret: oauthSecret.ref,
 ///   payload: .writeOnly(
-///     secretDataWo: .literal('token'),
+///     secretDataWo: .variable('oauth_token'),
 ///     secretDataWoVersion: .literal('1'),
 ///   ),
 /// ));

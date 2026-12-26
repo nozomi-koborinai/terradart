@@ -667,13 +667,13 @@ extension type const AutoscalingGroupStrategy._(TfArg<String> _)
   const AutoscalingGroupStrategy.arg(TfArg<String> arg) : this._(arg);
 
   static const rolling = AutoscalingGroupStrategy._(TfArgLiteral('Rolling'));
-  static const replacerootvolume = AutoscalingGroupStrategy._(
+  static const replaceRootVolume = AutoscalingGroupStrategy._(
     TfArgLiteral('ReplaceRootVolume'),
   );
 
   static const List<AutoscalingGroupStrategy> values = [
     rolling,
-    replacerootvolume,
+    replaceRootVolume,
   ];
 }
 

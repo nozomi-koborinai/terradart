@@ -20,4 +20,6 @@ export 'src/lambdamicrovms/aws_lambdamicrovms_microvm.dart'
         LambdamicrovmsMicrovmCloudwatch,
         LambdamicrovmsMicrovmDisabled,
         LambdamicrovmsMicrovmIdlePolicy,
-        LambdamicrovmsMicrovmLogging;
+        LambdamicrovmsMicrovmLogging,
+        LambdamicrovmsMicrovmLoggingCloudwatch,
+        LambdamicrovmsMicrovmLoggingDisabled;

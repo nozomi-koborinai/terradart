@@ -48,16 +48,16 @@ extension type const OracleAutonomousDatabaseLicenseModel._(TfArg<String> _)
   const OracleAutonomousDatabaseLicenseModel.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const bringyourownlicense = OracleAutonomousDatabaseLicenseModel._(
+  static const bringYourOwnLicense = OracleAutonomousDatabaseLicenseModel._(
     TfArgLiteral('BringYourOwnLicense'),
   );
-  static const licenseincluded = OracleAutonomousDatabaseLicenseModel._(
+  static const licenseIncluded = OracleAutonomousDatabaseLicenseModel._(
     TfArgLiteral('LicenseIncluded'),
   );
 
   static const List<OracleAutonomousDatabaseLicenseModel> values = [
-    bringyourownlicense,
-    licenseincluded,
+    bringYourOwnLicense,
+    licenseIncluded,
   ];
 }
 
@@ -127,7 +127,7 @@ extension type const OracleAutonomousDatabaseRepeatCadence._(TfArg<String> _)
   static const monthly = OracleAutonomousDatabaseRepeatCadence._(
     TfArgLiteral('Monthly'),
   );
-  static const onetime = OracleAutonomousDatabaseRepeatCadence._(
+  static const oneTime = OracleAutonomousDatabaseRepeatCadence._(
     TfArgLiteral('OneTime'),
   );
   static const weekly = OracleAutonomousDatabaseRepeatCadence._(
@@ -139,7 +139,7 @@ extension type const OracleAutonomousDatabaseRepeatCadence._(TfArg<String> _)
 
   static const List<OracleAutonomousDatabaseRepeatCadence> values = [
     monthly,
-    onetime,
+    oneTime,
     weekly,
     yearly,
   ];

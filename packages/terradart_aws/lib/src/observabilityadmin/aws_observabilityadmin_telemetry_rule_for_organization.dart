@@ -89,7 +89,7 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::Lambda::Function'),
       );
-  static const awsCloudtrail =
+  static const awsCloudTrail =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::CloudTrail'),
       );
@@ -97,59 +97,59 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::EKS::Cluster'),
       );
-  static const awsWafv2Webacl =
+  static const awsWafv2WebAcl =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::WAFv2::WebACL'),
       );
-  static const awsElasticloadbalancingv2Loadbalancer =
+  static const awsElasticLoadBalancingV2LoadBalancer =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::ElasticLoadBalancingV2::LoadBalancer'),
       );
-  static const awsRoute53resolverResolverendpoint =
+  static const awsRoute53resolverResolverEndpoint =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::Route53Resolver::ResolverEndpoint'),
       );
-  static const awsBedrockagentcoreRuntime =
+  static const awsBedrockAgentCoreRuntime =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Runtime'),
       );
-  static const awsBedrockagentcoreBrowser =
+  static const awsBedrockAgentCoreBrowser =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Browser'),
       );
-  static const awsBedrockagentcoreCodeinterpreter =
+  static const awsBedrockAgentCoreCodeInterpreter =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::CodeInterpreter'),
       );
-  static const awsBedrockagentcoreGateway =
+  static const awsBedrockAgentCoreGateway =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Gateway'),
       );
-  static const awsBedrockagentcoreMemory =
+  static const awsBedrockAgentCoreMemory =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Memory'),
       );
-  static const awsBedrockagentcoreWorkloadidentity =
+  static const awsBedrockAgentCoreWorkloadIdentity =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::WorkloadIdentity'),
       );
-  static const awsBedrockagentcorePaymentmanager =
+  static const awsBedrockAgentCorePaymentManager =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::PaymentManager'),
       );
-  static const awsSecurityhubHub =
+  static const awsSecurityHubHub =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::SecurityHub::Hub'),
       );
-  static const awsCloudfrontDistribution =
+  static const awsCloudFrontDistribution =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::CloudFront::Distribution'),
       );
-  static const awsSecurityhubHubv2 =
+  static const awsSecurityHubHubV2 =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::SecurityHub::HubV2'),
       );
-  static const awsCloudwatchOtelenrichment =
+  static const awsCloudWatchOtelEnrichment =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::CloudWatch::OTelEnrichment'),
       );
@@ -161,11 +161,11 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::S3::Bucket'),
       );
-  static const awsBedrockKnowledgebase =
+  static const awsBedrockKnowledgeBase =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::Bedrock::KnowledgeBase'),
       );
-  static const awsXrayTransactionsearchconfig =
+  static const awsXrayTransactionSearchConfig =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::XRay::TransactionSearchConfig'),
       );
@@ -175,26 +175,26 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
     awsEc2Instance,
     awsEc2Vpc,
     awsLambdaFunction,
-    awsCloudtrail,
+    awsCloudTrail,
     awsEksCluster,
-    awsWafv2Webacl,
-    awsElasticloadbalancingv2Loadbalancer,
-    awsRoute53resolverResolverendpoint,
-    awsBedrockagentcoreRuntime,
-    awsBedrockagentcoreBrowser,
-    awsBedrockagentcoreCodeinterpreter,
-    awsBedrockagentcoreGateway,
-    awsBedrockagentcoreMemory,
-    awsBedrockagentcoreWorkloadidentity,
-    awsBedrockagentcorePaymentmanager,
-    awsSecurityhubHub,
-    awsCloudfrontDistribution,
-    awsSecurityhubHubv2,
-    awsCloudwatchOtelenrichment,
+    awsWafv2WebAcl,
+    awsElasticLoadBalancingV2LoadBalancer,
+    awsRoute53resolverResolverEndpoint,
+    awsBedrockAgentCoreRuntime,
+    awsBedrockAgentCoreBrowser,
+    awsBedrockAgentCoreCodeInterpreter,
+    awsBedrockAgentCoreGateway,
+    awsBedrockAgentCoreMemory,
+    awsBedrockAgentCoreWorkloadIdentity,
+    awsBedrockAgentCorePaymentManager,
+    awsSecurityHubHub,
+    awsCloudFrontDistribution,
+    awsSecurityHubHubV2,
+    awsCloudWatchOtelEnrichment,
     awsMskCluster,
     awsS3Bucket,
-    awsBedrockKnowledgebase,
-    awsXrayTransactionsearchconfig,
+    awsBedrockKnowledgeBase,
+    awsXrayTransactionSearchConfig,
   ];
 }
 
@@ -853,27 +853,72 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationRequirement._
   values = [meetsAll, meetsAny];
 }
 
-/// Typed helper for the `rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions` block of
-/// `aws_observabilityadmin_telemetry_rule_for_organization` (derived from provider schema).
-@immutable
-final class ObservabilityadminTelemetryRuleForOrganizationConditions {
-  const ObservabilityadminTelemetryRuleForOrganizationConditions({
-    this.actionCondition,
-    this.labelNameCondition,
-  });
+/// Exactly one of `action_condition`, `label_name_condition` on the `rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions` block of `aws_observabilityadmin_telemetry_rule_for_organization`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.actionCondition(...)`.
+sealed class ObservabilityadminTelemetryRuleForOrganizationConditions {
+  const ObservabilityadminTelemetryRuleForOrganizationConditions();
 
-  final ObservabilityadminTelemetryRuleForOrganizationActionCondition?
+  /// Sets `action_condition`.
+  const factory ObservabilityadminTelemetryRuleForOrganizationConditions.actionCondition(
+    ObservabilityadminTelemetryRuleForOrganizationActionCondition
+    actionCondition,
+  ) = ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition;
+
+  /// Sets `label_name_condition`.
+  const factory ObservabilityadminTelemetryRuleForOrganizationConditions.labelNameCondition(
+    ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition
+    labelNameCondition,
+  ) = ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ObservabilityadminTelemetryRuleForOrganizationConditions.actionCondition] choice: sets `action_condition`.
+final class ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition
+    extends ObservabilityadminTelemetryRuleForOrganizationConditions {
+  const ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition(
+    this.actionCondition,
+  );
+
+  final ObservabilityadminTelemetryRuleForOrganizationActionCondition
   actionCondition;
 
-  final ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition?
+  @internal
+  @override
+  String get blockKey => 'action_condition';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'action_condition': [actionCondition.encode()],
+  };
+}
+
+/// The [ObservabilityadminTelemetryRuleForOrganizationConditions.labelNameCondition] choice: sets `label_name_condition`.
+final class ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition
+    extends ObservabilityadminTelemetryRuleForOrganizationConditions {
+  const ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition(
+    this.labelNameCondition,
+  );
+
+  final ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition
   labelNameCondition;
 
   @internal
+  @override
+  String get blockKey => 'label_name_condition';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (actionCondition != null)
-      'action_condition': [actionCondition!.encode()],
-    if (labelNameCondition != null)
-      'label_name_condition': [labelNameCondition!.encode()],
+    'label_name_condition': [labelNameCondition.encode()],
   };
 }
 

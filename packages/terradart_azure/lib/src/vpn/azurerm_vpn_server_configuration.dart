@@ -48,16 +48,16 @@ extension type const VpnServerConfigurationVpnProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VpnServerConfigurationVpnProtocols.arg(TfArg<String> arg) : this._(arg);
 
-  static const ikev2 = VpnServerConfigurationVpnProtocols._(
+  static const ikeV2 = VpnServerConfigurationVpnProtocols._(
     TfArgLiteral('IkeV2'),
   );
-  static const openvpn = VpnServerConfigurationVpnProtocols._(
+  static const openVpn = VpnServerConfigurationVpnProtocols._(
     TfArgLiteral('OpenVPN'),
   );
 
   static const List<VpnServerConfigurationVpnProtocols> values = [
-    ikev2,
-    openvpn,
+    ikeV2,
+    openVpn,
   ];
 }
 

@@ -26,7 +26,7 @@ extension type const StreamAnalyticsOutputBlobAuthenticationMode._(
   const StreamAnalyticsOutputBlobAuthenticationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const connectionstring = StreamAnalyticsOutputBlobAuthenticationMode._(
+  static const connectionString = StreamAnalyticsOutputBlobAuthenticationMode._(
     TfArgLiteral('ConnectionString'),
   );
   static const msi = StreamAnalyticsOutputBlobAuthenticationMode._(
@@ -34,7 +34,7 @@ extension type const StreamAnalyticsOutputBlobAuthenticationMode._(
   );
 
   static const List<StreamAnalyticsOutputBlobAuthenticationMode> values = [
-    connectionstring,
+    connectionString,
     msi,
   ];
 }
@@ -145,13 +145,13 @@ extension type const StreamAnalyticsOutputBlobFormat._(TfArg<String> _)
   const StreamAnalyticsOutputBlobFormat.arg(TfArg<String> arg) : this._(arg);
 
   static const array = StreamAnalyticsOutputBlobFormat._(TfArgLiteral('Array'));
-  static const lineseparated = StreamAnalyticsOutputBlobFormat._(
+  static const lineSeparated = StreamAnalyticsOutputBlobFormat._(
     TfArgLiteral('LineSeparated'),
   );
 
   static const List<StreamAnalyticsOutputBlobFormat> values = [
     array,
-    lineseparated,
+    lineSeparated,
   ];
 }
 

@@ -4,3 +4,16 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// Changing [attributes] replaces the collection and deletes its documents.
+  /// Declare every attribute you intend to index when you create it.
+
+paramOrder:
+  - database_id
+  - name
+  - attributes
+  - permissions
+  - document_security
+  - enabled
+  - project_id

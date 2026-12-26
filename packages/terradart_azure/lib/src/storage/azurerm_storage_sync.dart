@@ -16,16 +16,16 @@ extension type const StorageSyncIncomingTrafficPolicy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageSyncIncomingTrafficPolicy.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowalltraffic = StorageSyncIncomingTrafficPolicy._(
+  static const allowAllTraffic = StorageSyncIncomingTrafficPolicy._(
     TfArgLiteral('AllowAllTraffic'),
   );
-  static const allowvirtualnetworksonly = StorageSyncIncomingTrafficPolicy._(
+  static const allowVirtualNetworksOnly = StorageSyncIncomingTrafficPolicy._(
     TfArgLiteral('AllowVirtualNetworksOnly'),
   );
 
   static const List<StorageSyncIncomingTrafficPolicy> values = [
-    allowalltraffic,
-    allowvirtualnetworksonly,
+    allowAllTraffic,
+    allowVirtualNetworksOnly,
   ];
 }
 

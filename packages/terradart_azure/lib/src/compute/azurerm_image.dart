@@ -72,10 +72,10 @@ extension type const ImageCaching._(TfArg<String> _) implements TfArg<String> {
   const ImageCaching.arg(TfArg<String> arg) : this._(arg);
 
   static const none = ImageCaching._(TfArgLiteral('None'));
-  static const readonly = ImageCaching._(TfArgLiteral('ReadOnly'));
-  static const readwrite = ImageCaching._(TfArgLiteral('ReadWrite'));
+  static const readOnly = ImageCaching._(TfArgLiteral('ReadOnly'));
+  static const readWrite = ImageCaching._(TfArgLiteral('ReadWrite'));
 
-  static const List<ImageCaching> values = [none, readonly, readwrite];
+  static const List<ImageCaching> values = [none, readOnly, readWrite];
 }
 
 /// `storage_type` — derived from the provider schema description.
@@ -87,25 +87,25 @@ extension type const ImageStorageType._(TfArg<String> _)
   const ImageStorageType.arg(TfArg<String> arg) : this._(arg);
 
   static const premiumLrs = ImageStorageType._(TfArgLiteral('Premium_LRS'));
-  static const premiumv2Lrs = ImageStorageType._(TfArgLiteral('PremiumV2_LRS'));
+  static const premiumV2Lrs = ImageStorageType._(TfArgLiteral('PremiumV2_LRS'));
   static const premiumZrs = ImageStorageType._(TfArgLiteral('Premium_ZRS'));
   static const standardLrs = ImageStorageType._(TfArgLiteral('Standard_LRS'));
-  static const standardssdLrs = ImageStorageType._(
+  static const standardSsdLrs = ImageStorageType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = ImageStorageType._(
+  static const standardSsdZrs = ImageStorageType._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
-  static const ultrassdLrs = ImageStorageType._(TfArgLiteral('UltraSSD_LRS'));
+  static const ultraSsdLrs = ImageStorageType._(TfArgLiteral('UltraSSD_LRS'));
 
   static const List<ImageStorageType> values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 

@@ -323,13 +323,13 @@ extension type const SsmMaintenanceWindowTaskNotificationEvents._(
   static const all = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('All'),
   );
-  static const inprogress = SsmMaintenanceWindowTaskNotificationEvents._(
+  static const inProgress = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('InProgress'),
   );
   static const success = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('Success'),
   );
-  static const timedout = SsmMaintenanceWindowTaskNotificationEvents._(
+  static const timedOut = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('TimedOut'),
   );
   static const cancelled = SsmMaintenanceWindowTaskNotificationEvents._(
@@ -341,9 +341,9 @@ extension type const SsmMaintenanceWindowTaskNotificationEvents._(
 
   static const List<SsmMaintenanceWindowTaskNotificationEvents> values = [
     all,
-    inprogress,
+    inProgress,
     success,
-    timedout,
+    timedOut,
     cancelled,
     failed,
   ];

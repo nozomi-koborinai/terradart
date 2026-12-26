@@ -27,18 +27,18 @@ extension type const KustoEventgridDataConnectionBlobStorageEventType._(
   const KustoEventgridDataConnectionBlobStorageEventType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftStorageBlobcreated =
+  static const microsoftStorageBlobCreated =
       KustoEventgridDataConnectionBlobStorageEventType._(
         TfArgLiteral('Microsoft.Storage.BlobCreated'),
       );
-  static const microsoftStorageBlobrenamed =
+  static const microsoftStorageBlobRenamed =
       KustoEventgridDataConnectionBlobStorageEventType._(
         TfArgLiteral('Microsoft.Storage.BlobRenamed'),
       );
 
   static const List<KustoEventgridDataConnectionBlobStorageEventType> values = [
-    microsoftStorageBlobcreated,
-    microsoftStorageBlobrenamed,
+    microsoftStorageBlobCreated,
+    microsoftStorageBlobRenamed,
   ];
 }
 

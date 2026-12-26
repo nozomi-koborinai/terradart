@@ -61,13 +61,13 @@ extension type const ApiManagementStandaloneGatewaySkuName._(TfArg<String> _)
   const ApiManagementStandaloneGatewaySkuName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const workspacegatewaypremium =
+  static const workspaceGatewayPremium =
       ApiManagementStandaloneGatewaySkuName._(
         TfArgLiteral('WorkspaceGatewayPremium'),
       );
 
   static const List<ApiManagementStandaloneGatewaySkuName> values = [
-    workspacegatewaypremium,
+    workspaceGatewayPremium,
   ];
 }
 

@@ -18,14 +18,14 @@ extension type const SourceControlTokenType._(TfArg<String> _)
 
   static const bitbucket = SourceControlTokenType._(TfArgLiteral('Bitbucket'));
   static const dropbox = SourceControlTokenType._(TfArgLiteral('Dropbox'));
-  static const github = SourceControlTokenType._(TfArgLiteral('GitHub'));
-  static const onedrive = SourceControlTokenType._(TfArgLiteral('OneDrive'));
+  static const gitHub = SourceControlTokenType._(TfArgLiteral('GitHub'));
+  static const oneDrive = SourceControlTokenType._(TfArgLiteral('OneDrive'));
 
   static const List<SourceControlTokenType> values = [
     bitbucket,
     dropbox,
-    github,
-    onedrive,
+    gitHub,
+    oneDrive,
   ];
 }
 

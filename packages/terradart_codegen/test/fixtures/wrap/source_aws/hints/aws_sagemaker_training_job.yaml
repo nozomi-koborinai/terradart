@@ -955,6 +955,8 @@ properties:
       - api_name: peft
         enum_values:
           - "LORA"
+exactly_one_of_groups:
+  - ["algorithm_specification.algorithm_name", "algorithm_specification.training_image"]
 single_blocks:
   - "algorithm_specification"
   - "algorithm_specification.training_image_config"

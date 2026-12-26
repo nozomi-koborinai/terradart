@@ -15,16 +15,16 @@ extension type const SesDomainMailFromBehaviorOnMxFailure._(TfArg<String> _)
   const SesDomainMailFromBehaviorOnMxFailure.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const usedefaultvalue = SesDomainMailFromBehaviorOnMxFailure._(
+  static const useDefaultValue = SesDomainMailFromBehaviorOnMxFailure._(
     TfArgLiteral('UseDefaultValue'),
   );
-  static const rejectmessage = SesDomainMailFromBehaviorOnMxFailure._(
+  static const rejectMessage = SesDomainMailFromBehaviorOnMxFailure._(
     TfArgLiteral('RejectMessage'),
   );
 
   static const List<SesDomainMailFromBehaviorOnMxFailure> values = [
-    usedefaultvalue,
-    rejectmessage,
+    useDefaultValue,
+    rejectMessage,
   ];
 }
 

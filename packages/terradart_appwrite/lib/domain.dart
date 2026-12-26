@@ -8,9 +8,9 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/appwrite_domain.dart'
     show
         DataAppwriteDomain,
-        DataDomainLookup,
-        DataDomainLookupDomain,
-        DataDomainLookupId;
+        DataDomainIdentifier,
+        DataDomainIdentifierDomain,
+        DataDomainIdentifierId;
 export 'src/domain/appwrite_domain.dart' show AppwriteDomain;
 export 'src/domain/appwrite_domain_nameservers.dart'
     show AppwriteDomainNameservers;

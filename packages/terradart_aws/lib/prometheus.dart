@@ -42,11 +42,15 @@ export 'src/prometheus/aws_prometheus_scraper.dart'
         PrometheusScraperAmp,
         PrometheusScraperCloudwatch,
         PrometheusScraperDestination,
+        PrometheusScraperDestinationAmp,
+        PrometheusScraperDestinationCloudwatch,
         PrometheusScraperEks,
         PrometheusScraperExporter,
         PrometheusScraperOpensearch,
         PrometheusScraperRoleConfiguration,
         PrometheusScraperSource,
+        PrometheusScraperSourceEks,
+        PrometheusScraperSourceVpc,
         PrometheusScraperVpc;
 export 'src/prometheus/aws_prometheus_scraper_logging_configuration.dart'
     show

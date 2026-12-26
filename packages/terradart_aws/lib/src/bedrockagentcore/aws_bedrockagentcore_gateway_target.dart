@@ -23,36 +23,144 @@ import '../vpclattice/aws_vpclattice_resource_configuration.dart'
 /// Sensitive field paths for `aws_bedrockagentcore_gateway_target`.
 const Set<String> _awsBedrockagentcoreGatewayTargetSensitive = <String>{};
 
-/// Typed helper for the `credential_provider_configuration` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
-  const BedrockagentcoreGatewayTargetCredentialProviderConfiguration({
-    this.apiKey,
-    this.callerIamCredentials,
-    this.gatewayIamRole,
-    this.jwtPassthrough,
-    this.oauth,
-  });
+/// Exactly one of `api_key`, `caller_iam_credentials`, `gateway_iam_role`, `jwt_passthrough`, `oauth` on the `credential_provider_configuration` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.apiKey(...)`.
+sealed class BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
+  const BedrockagentcoreGatewayTargetCredentialProviderConfiguration();
 
-  final BedrockagentcoreGatewayTargetApiKey? apiKey;
+  /// Sets `api_key`.
+  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.apiKey(
+    BedrockagentcoreGatewayTargetApiKey apiKey,
+  ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey;
 
-  final BedrockagentcoreGatewayTargetCallerIamCredentials? callerIamCredentials;
+  /// Sets `caller_iam_credentials`.
+  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.callerIamCredentials(
+    BedrockagentcoreGatewayTargetCallerIamCredentials callerIamCredentials,
+  ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials;
 
-  final BedrockagentcoreGatewayTargetGatewayIamRole? gatewayIamRole;
+  /// Sets `gateway_iam_role`.
+  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.gatewayIamRole(
+    BedrockagentcoreGatewayTargetGatewayIamRole gatewayIamRole,
+  ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole;
 
-  final BedrockagentcoreGatewayTargetJwtPassthrough? jwtPassthrough;
+  /// Sets `jwt_passthrough`.
+  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.jwtPassthrough([
+    BedrockagentcoreGatewayTargetJwtPassthrough jwtPassthrough,
+  ]) =
+      BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough;
 
-  final BedrockagentcoreGatewayTargetOauth? oauth;
+  /// Sets `oauth`.
+  const factory BedrockagentcoreGatewayTargetCredentialProviderConfiguration.oauth(
+    BedrockagentcoreGatewayTargetOauth oauth,
+  ) = BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetCredentialProviderConfiguration.apiKey] choice: sets `api_key`.
+final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey
+    extends BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
+  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey(
+    this.apiKey,
+  );
+
+  final BedrockagentcoreGatewayTargetApiKey apiKey;
+
+  @internal
+  @override
+  String get blockKey => 'api_key';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (apiKey != null) 'api_key': [apiKey!.encode()],
-    if (callerIamCredentials != null)
-      'caller_iam_credentials': [callerIamCredentials!.encode()],
-    if (gatewayIamRole != null) 'gateway_iam_role': [gatewayIamRole!.encode()],
-    if (jwtPassthrough != null) 'jwt_passthrough': [jwtPassthrough!.encode()],
-    if (oauth != null) 'oauth': [oauth!.encode()],
+    'api_key': [apiKey.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetCredentialProviderConfiguration.callerIamCredentials] choice: sets `caller_iam_credentials`.
+final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials
+    extends BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
+  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials(
+    this.callerIamCredentials,
+  );
+
+  final BedrockagentcoreGatewayTargetCallerIamCredentials callerIamCredentials;
+
+  @internal
+  @override
+  String get blockKey => 'caller_iam_credentials';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'caller_iam_credentials': [callerIamCredentials.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetCredentialProviderConfiguration.gatewayIamRole] choice: sets `gateway_iam_role`.
+final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole
+    extends BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
+  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole(
+    this.gatewayIamRole,
+  );
+
+  final BedrockagentcoreGatewayTargetGatewayIamRole gatewayIamRole;
+
+  @internal
+  @override
+  String get blockKey => 'gateway_iam_role';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'gateway_iam_role': [gatewayIamRole.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetCredentialProviderConfiguration.jwtPassthrough] choice: sets `jwt_passthrough`.
+final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough
+    extends BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
+  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough([
+    this.jwtPassthrough = const BedrockagentcoreGatewayTargetJwtPassthrough(),
+  ]);
+
+  final BedrockagentcoreGatewayTargetJwtPassthrough jwtPassthrough;
+
+  @internal
+  @override
+  String get blockKey => 'jwt_passthrough';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'jwt_passthrough': [jwtPassthrough.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetCredentialProviderConfiguration.oauth] choice: sets `oauth`.
+final class BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth
+    extends BedrockagentcoreGatewayTargetCredentialProviderConfiguration {
+  const BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth(
+    this.oauth,
+  );
+
+  final BedrockagentcoreGatewayTargetOauth oauth;
+
+  @internal
+  @override
+  String get blockKey => 'oauth';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'oauth': [oauth.encode()],
   };
 }
 
@@ -243,26 +351,70 @@ final class BedrockagentcoreGatewayTargetMetadataConfiguration {
   };
 }
 
-/// Typed helper for the `private_endpoint` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetPrivateEndpoint {
-  const BedrockagentcoreGatewayTargetPrivateEndpoint({
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `private_endpoint` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class BedrockagentcoreGatewayTargetPrivateEndpoint {
+  const BedrockagentcoreGatewayTargetPrivateEndpoint();
+
+  /// Sets `managed_vpc_resource`.
+  const factory BedrockagentcoreGatewayTargetPrivateEndpoint.managedVpcResource(
+    BedrockagentcoreGatewayTargetManagedVpcResource managedVpcResource,
+  ) = BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory BedrockagentcoreGatewayTargetPrivateEndpoint.selfManagedLatticeResource(
+    BedrockagentcoreGatewayTargetSelfManagedLatticeResource
+    selfManagedLatticeResource,
+  ) = BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource
+    extends BedrockagentcoreGatewayTargetPrivateEndpoint {
+  const BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource(
     this.managedVpcResource,
+  );
+
+  final BedrockagentcoreGatewayTargetManagedVpcResource managedVpcResource;
+
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource
+    extends BedrockagentcoreGatewayTargetPrivateEndpoint {
+  const BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource(
     this.selfManagedLatticeResource,
-  });
+  );
 
-  final BedrockagentcoreGatewayTargetManagedVpcResource? managedVpcResource;
-
-  final BedrockagentcoreGatewayTargetSelfManagedLatticeResource?
+  final BedrockagentcoreGatewayTargetSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [managedVpcResource!.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [selfManagedLatticeResource!.encode()],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -346,48 +498,150 @@ final class BedrockagentcoreGatewayTargetSelfManagedLatticeResource {
   };
 }
 
-/// Typed helper for the `target_configuration` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetConfiguration {
-  const BedrockagentcoreGatewayTargetConfiguration({
-    this.http,
-    this.inference,
-    this.mcp,
-  });
+/// Exactly one of `http`, `inference`, `mcp` on the `target_configuration` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.http(...)`.
+sealed class BedrockagentcoreGatewayTargetConfiguration {
+  const BedrockagentcoreGatewayTargetConfiguration();
 
-  final BedrockagentcoreGatewayTargetHttp? http;
+  /// Sets `http`.
+  const factory BedrockagentcoreGatewayTargetConfiguration.http(
+    BedrockagentcoreGatewayTargetHttp http,
+  ) = BedrockagentcoreGatewayTargetConfigurationHttp;
 
-  final BedrockagentcoreGatewayTargetInference? inference;
+  /// Sets `inference`.
+  const factory BedrockagentcoreGatewayTargetConfiguration.inference(
+    BedrockagentcoreGatewayTargetInference inference,
+  ) = BedrockagentcoreGatewayTargetConfigurationInference;
 
-  final BedrockagentcoreGatewayTargetMcp? mcp;
+  /// Sets `mcp`.
+  const factory BedrockagentcoreGatewayTargetConfiguration.mcp(
+    BedrockagentcoreGatewayTargetMcp mcp,
+  ) = BedrockagentcoreGatewayTargetConfigurationMcp;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetConfiguration.http] choice: sets `http`.
+final class BedrockagentcoreGatewayTargetConfigurationHttp
+    extends BedrockagentcoreGatewayTargetConfiguration {
+  const BedrockagentcoreGatewayTargetConfigurationHttp(this.http);
+
+  final BedrockagentcoreGatewayTargetHttp http;
+
+  @internal
+  @override
+  String get blockKey => 'http';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (http != null) 'http': [http!.encode()],
-    if (inference != null) 'inference': [inference!.encode()],
-    if (mcp != null) 'mcp': [mcp!.encode()],
+    'http': [http.encode()],
   };
 }
 
-/// Typed helper for the `target_configuration.http` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetHttp {
-  const BedrockagentcoreGatewayTargetHttp({
-    this.agentcoreRuntime,
-    this.passthrough,
-  });
+/// The [BedrockagentcoreGatewayTargetConfiguration.inference] choice: sets `inference`.
+final class BedrockagentcoreGatewayTargetConfigurationInference
+    extends BedrockagentcoreGatewayTargetConfiguration {
+  const BedrockagentcoreGatewayTargetConfigurationInference(this.inference);
 
-  final BedrockagentcoreGatewayTargetAgentcoreRuntime? agentcoreRuntime;
-
-  final BedrockagentcoreGatewayTargetPassthrough? passthrough;
+  final BedrockagentcoreGatewayTargetInference inference;
 
   @internal
+  @override
+  String get blockKey => 'inference';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (agentcoreRuntime != null)
-      'agentcore_runtime': [agentcoreRuntime!.encode()],
-    if (passthrough != null) 'passthrough': [passthrough!.encode()],
+    'inference': [inference.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetConfiguration.mcp] choice: sets `mcp`.
+final class BedrockagentcoreGatewayTargetConfigurationMcp
+    extends BedrockagentcoreGatewayTargetConfiguration {
+  const BedrockagentcoreGatewayTargetConfigurationMcp(this.mcp);
+
+  final BedrockagentcoreGatewayTargetMcp mcp;
+
+  @internal
+  @override
+  String get blockKey => 'mcp';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'mcp': [mcp.encode()],
+  };
+}
+
+/// Exactly one of `agentcore_runtime`, `passthrough` on the `target_configuration.http` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.agentcoreRuntime(...)`.
+sealed class BedrockagentcoreGatewayTargetHttp {
+  const BedrockagentcoreGatewayTargetHttp();
+
+  /// Sets `agentcore_runtime`.
+  const factory BedrockagentcoreGatewayTargetHttp.agentcoreRuntime(
+    BedrockagentcoreGatewayTargetAgentcoreRuntime agentcoreRuntime,
+  ) = BedrockagentcoreGatewayTargetHttpAgentcoreRuntime;
+
+  /// Sets `passthrough`.
+  const factory BedrockagentcoreGatewayTargetHttp.passthrough(
+    BedrockagentcoreGatewayTargetPassthrough passthrough,
+  ) = BedrockagentcoreGatewayTargetHttpPassthrough;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetHttp.agentcoreRuntime] choice: sets `agentcore_runtime`.
+final class BedrockagentcoreGatewayTargetHttpAgentcoreRuntime
+    extends BedrockagentcoreGatewayTargetHttp {
+  const BedrockagentcoreGatewayTargetHttpAgentcoreRuntime(
+    this.agentcoreRuntime,
+  );
+
+  final BedrockagentcoreGatewayTargetAgentcoreRuntime agentcoreRuntime;
+
+  @internal
+  @override
+  String get blockKey => 'agentcore_runtime';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'agentcore_runtime': [agentcoreRuntime.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetHttp.passthrough] choice: sets `passthrough`.
+final class BedrockagentcoreGatewayTargetHttpPassthrough
+    extends BedrockagentcoreGatewayTargetHttp {
+  const BedrockagentcoreGatewayTargetHttpPassthrough(this.passthrough);
+
+  final BedrockagentcoreGatewayTargetPassthrough passthrough;
+
+  @internal
+  @override
+  String get blockKey => 'passthrough';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'passthrough': [passthrough.encode()],
   };
 }
 
@@ -430,24 +684,66 @@ final class BedrockagentcoreGatewayTargetSchema {
   };
 }
 
-/// Typed helper for the `target_configuration.http.agentcore_runtime.schema.source` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreGatewayTargetSchemaSource {
-  const BedrockagentcoreGatewayTargetSchemaSource({
-    this.inlinePayload,
-    this.s3,
-  });
+/// Exactly one of `inline_payload`, `s3` on the `target_configuration.http.agentcore_runtime.schema.source` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.inlinePayload(...)`.
+sealed class BedrockagentcoreGatewayTargetSchemaSource {
+  const BedrockagentcoreGatewayTargetSchemaSource();
 
-  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
+  /// Sets `inline_payload`.
+  const factory BedrockagentcoreGatewayTargetSchemaSource.inlinePayload(
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
+  ) = BedrockagentcoreGatewayTargetSchemaSourceInlinePayload;
 
-  final BedrockagentcoreGatewayTargetS3? s3;
+  /// Sets `s3`.
+  const factory BedrockagentcoreGatewayTargetSchemaSource.s3(
+    BedrockagentcoreGatewayTargetS3 s3,
+  ) = BedrockagentcoreGatewayTargetSchemaSourceS3;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetSchemaSource.inlinePayload] choice: sets `inline_payload`.
+final class BedrockagentcoreGatewayTargetSchemaSourceInlinePayload
+    extends BedrockagentcoreGatewayTargetSchemaSource {
+  const BedrockagentcoreGatewayTargetSchemaSourceInlinePayload(
+    this.inlinePayload,
+  );
+
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
+
+  @internal
+  @override
+  String get blockKey => 'inline_payload';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
-    if (s3 != null) 's3': [s3!.encode()],
+    'inline_payload': [inlinePayload.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetSchemaSource.s3] choice: sets `s3`.
+final class BedrockagentcoreGatewayTargetSchemaSourceS3
+    extends BedrockagentcoreGatewayTargetSchemaSource {
+  const BedrockagentcoreGatewayTargetSchemaSourceS3(this.s3);
+
+  final BedrockagentcoreGatewayTargetS3 s3;
+
+  @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3': [s3.encode()],
   };
 }
 
@@ -609,20 +905,64 @@ final class BedrockagentcoreGatewayTargetStickinessConfiguration {
   };
 }
 
-/// Typed helper for the `target_configuration.inference` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetInference {
-  const BedrockagentcoreGatewayTargetInference({this.connector, this.provider});
+/// Exactly one of `connector`, `provider` on the `target_configuration.inference` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.connector(...)`.
+sealed class BedrockagentcoreGatewayTargetInference {
+  const BedrockagentcoreGatewayTargetInference();
 
-  final BedrockagentcoreGatewayTargetInferenceConnector? connector;
+  /// Sets `connector`.
+  const factory BedrockagentcoreGatewayTargetInference.connector(
+    BedrockagentcoreGatewayTargetInferenceConnector connector,
+  ) = BedrockagentcoreGatewayTargetInferenceConnectorChoice;
 
-  final BedrockagentcoreGatewayTargetProvider? provider;
+  /// Sets `provider`.
+  const factory BedrockagentcoreGatewayTargetInference.provider(
+    BedrockagentcoreGatewayTargetProvider provider,
+  ) = BedrockagentcoreGatewayTargetInferenceProvider;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetInference.connector] choice: sets `connector`.
+final class BedrockagentcoreGatewayTargetInferenceConnectorChoice
+    extends BedrockagentcoreGatewayTargetInference {
+  const BedrockagentcoreGatewayTargetInferenceConnectorChoice(this.connector);
+
+  final BedrockagentcoreGatewayTargetInferenceConnector connector;
+
+  @internal
+  @override
+  String get blockKey => 'connector';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (connector != null) 'connector': [connector!.encode()],
-    if (provider != null) 'provider': [provider!.encode()],
+    'connector': [connector.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetInference.provider] choice: sets `provider`.
+final class BedrockagentcoreGatewayTargetInferenceProvider
+    extends BedrockagentcoreGatewayTargetInference {
+  const BedrockagentcoreGatewayTargetInferenceProvider(this.provider);
+
+  final BedrockagentcoreGatewayTargetProvider provider;
+
+  @internal
+  @override
+  String get blockKey => 'provider';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'provider': [provider.encode()],
   };
 }
 
@@ -749,39 +1089,156 @@ final class BedrockagentcoreGatewayTargetModel {
   Map<String, Object?> encode() => {'model': model.toTfJson()};
 }
 
-/// Typed helper for the `target_configuration.mcp` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetMcp {
-  const BedrockagentcoreGatewayTargetMcp({
-    this.apiGateway,
-    this.connector,
-    this.lambda,
-    this.mcpServer,
-    this.openApiSchema,
-    this.smithyModel,
-  });
+/// Exactly one of `api_gateway`, `connector`, `lambda`, `mcp_server`, `open_api_schema`, `smithy_model` on the `target_configuration.mcp` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.apiGateway(...)`.
+sealed class BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcp();
 
-  final BedrockagentcoreGatewayTargetApiGateway? apiGateway;
+  /// Sets `api_gateway`.
+  const factory BedrockagentcoreGatewayTargetMcp.apiGateway(
+    BedrockagentcoreGatewayTargetApiGateway apiGateway,
+  ) = BedrockagentcoreGatewayTargetMcpApiGateway;
 
-  final BedrockagentcoreGatewayTargetMcpConnector? connector;
+  /// Sets `connector`.
+  const factory BedrockagentcoreGatewayTargetMcp.connector(
+    BedrockagentcoreGatewayTargetMcpConnector connector,
+  ) = BedrockagentcoreGatewayTargetMcpConnectorChoice;
 
-  final BedrockagentcoreGatewayTargetLambda? lambda;
+  /// Sets `lambda`.
+  const factory BedrockagentcoreGatewayTargetMcp.lambda(
+    BedrockagentcoreGatewayTargetLambda lambda,
+  ) = BedrockagentcoreGatewayTargetMcpLambda;
 
-  final BedrockagentcoreGatewayTargetMcpServer? mcpServer;
+  /// Sets `mcp_server`.
+  const factory BedrockagentcoreGatewayTargetMcp.mcpServer(
+    BedrockagentcoreGatewayTargetMcpServer mcpServer,
+  ) = BedrockagentcoreGatewayTargetMcpServerChoice;
 
-  final BedrockagentcoreGatewayTargetOpenApiSchema? openApiSchema;
+  /// Sets `open_api_schema`.
+  const factory BedrockagentcoreGatewayTargetMcp.openApiSchema(
+    BedrockagentcoreGatewayTargetOpenApiSchema openApiSchema,
+  ) = BedrockagentcoreGatewayTargetMcpOpenApiSchema;
 
-  final BedrockagentcoreGatewayTargetSmithyModel? smithyModel;
+  /// Sets `smithy_model`.
+  const factory BedrockagentcoreGatewayTargetMcp.smithyModel(
+    BedrockagentcoreGatewayTargetSmithyModel smithyModel,
+  ) = BedrockagentcoreGatewayTargetMcpSmithyModel;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetMcp.apiGateway] choice: sets `api_gateway`.
+final class BedrockagentcoreGatewayTargetMcpApiGateway
+    extends BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcpApiGateway(this.apiGateway);
+
+  final BedrockagentcoreGatewayTargetApiGateway apiGateway;
+
+  @internal
+  @override
+  String get blockKey => 'api_gateway';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (apiGateway != null) 'api_gateway': [apiGateway!.encode()],
-    if (connector != null) 'connector': [connector!.encode()],
-    if (lambda != null) 'lambda': [lambda!.encode()],
-    if (mcpServer != null) 'mcp_server': [mcpServer!.encode()],
-    if (openApiSchema != null) 'open_api_schema': [openApiSchema!.encode()],
-    if (smithyModel != null) 'smithy_model': [smithyModel!.encode()],
+    'api_gateway': [apiGateway.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetMcp.connector] choice: sets `connector`.
+final class BedrockagentcoreGatewayTargetMcpConnectorChoice
+    extends BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcpConnectorChoice(this.connector);
+
+  final BedrockagentcoreGatewayTargetMcpConnector connector;
+
+  @internal
+  @override
+  String get blockKey => 'connector';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'connector': [connector.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetMcp.lambda] choice: sets `lambda`.
+final class BedrockagentcoreGatewayTargetMcpLambda
+    extends BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcpLambda(this.lambda);
+
+  final BedrockagentcoreGatewayTargetLambda lambda;
+
+  @internal
+  @override
+  String get blockKey => 'lambda';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'lambda': [lambda.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetMcp.mcpServer] choice: sets `mcp_server`.
+final class BedrockagentcoreGatewayTargetMcpServerChoice
+    extends BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcpServerChoice(this.mcpServer);
+
+  final BedrockagentcoreGatewayTargetMcpServer mcpServer;
+
+  @internal
+  @override
+  String get blockKey => 'mcp_server';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'mcp_server': [mcpServer.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetMcp.openApiSchema] choice: sets `open_api_schema`.
+final class BedrockagentcoreGatewayTargetMcpOpenApiSchema
+    extends BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcpOpenApiSchema(this.openApiSchema);
+
+  final BedrockagentcoreGatewayTargetOpenApiSchema openApiSchema;
+
+  @internal
+  @override
+  String get blockKey => 'open_api_schema';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'open_api_schema': [openApiSchema.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetMcp.smithyModel] choice: sets `smithy_model`.
+final class BedrockagentcoreGatewayTargetMcpSmithyModel
+    extends BedrockagentcoreGatewayTargetMcp {
+  const BedrockagentcoreGatewayTargetMcpSmithyModel(this.smithyModel);
+
+  final BedrockagentcoreGatewayTargetSmithyModel smithyModel;
+
+  @internal
+  @override
+  String get blockKey => 'smithy_model';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'smithy_model': [smithyModel.encode()],
   };
 }
 
@@ -1080,22 +1537,67 @@ final class BedrockagentcoreGatewayTargetLambda {
   };
 }
 
-/// Typed helper for the `target_configuration.mcp.lambda.tool_schema` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetToolSchema {
-  const BedrockagentcoreGatewayTargetToolSchema({this.inlinePayload, this.s3});
+/// Exactly one of `inline_payload`, `s3` on the `target_configuration.mcp.lambda.tool_schema` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.inlinePayload(...)`.
+sealed class BedrockagentcoreGatewayTargetToolSchema {
+  const BedrockagentcoreGatewayTargetToolSchema();
 
-  final List<BedrockagentcoreGatewayTargetToolSchemaInlinePayload>?
-  inlinePayload;
+  /// Sets `inline_payload`.
+  const factory BedrockagentcoreGatewayTargetToolSchema.inlinePayload(
+    List<BedrockagentcoreGatewayTargetToolSchemaInlinePayload> inlinePayload,
+  ) = BedrockagentcoreGatewayTargetToolSchemaInlinePayloadChoice;
 
-  final BedrockagentcoreGatewayTargetS3? s3;
+  /// Sets `s3`.
+  const factory BedrockagentcoreGatewayTargetToolSchema.s3(
+    BedrockagentcoreGatewayTargetS3 s3,
+  ) = BedrockagentcoreGatewayTargetToolSchemaS3;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetToolSchema.inlinePayload] choice: sets `inline_payload`.
+final class BedrockagentcoreGatewayTargetToolSchemaInlinePayloadChoice
+    extends BedrockagentcoreGatewayTargetToolSchema {
+  const BedrockagentcoreGatewayTargetToolSchemaInlinePayloadChoice(
+    this.inlinePayload,
+  );
+
+  final List<BedrockagentcoreGatewayTargetToolSchemaInlinePayload>
+  inlinePayload;
+
+  @internal
+  @override
+  String get blockKey => 'inline_payload';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (inlinePayload != null)
-      'inline_payload': [for (final e in inlinePayload!) e.encode()],
-    if (s3 != null) 's3': [s3!.encode()],
+    'inline_payload': [for (final e in inlinePayload) e.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetToolSchema.s3] choice: sets `s3`.
+final class BedrockagentcoreGatewayTargetToolSchemaS3
+    extends BedrockagentcoreGatewayTargetToolSchema {
+  const BedrockagentcoreGatewayTargetToolSchemaS3(this.s3);
+
+  final BedrockagentcoreGatewayTargetS3 s3;
+
+  @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3': [s3.encode()],
   };
 }
 
@@ -1134,24 +1636,84 @@ final class BedrockagentcoreGatewayTargetInputSchema {
   const BedrockagentcoreGatewayTargetInputSchema({
     this.description,
     required this.type,
-    this.items,
-    this.property,
+    this.nestedSchema,
   });
 
   final TfArg<String>? description;
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final BedrockagentcoreGatewayTargetItems? items;
-
-  final List<BedrockagentcoreGatewayTargetProperty>? property;
+  final BedrockagentcoreGatewayTargetInputSchemaNestedSchema? nestedSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [items!.encode()],
-    if (property != null) 'property': [for (final e in property!) e.encode()],
+    ...?nestedSchema?.encode(),
+  };
+}
+
+/// At most one of `items`, `property` on the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.items(...)`.
+sealed class BedrockagentcoreGatewayTargetInputSchemaNestedSchema {
+  const BedrockagentcoreGatewayTargetInputSchemaNestedSchema();
+
+  /// Sets `items`.
+  const factory BedrockagentcoreGatewayTargetInputSchemaNestedSchema.items(
+    BedrockagentcoreGatewayTargetItems items,
+  ) = BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems;
+
+  /// Sets `property`.
+  const factory BedrockagentcoreGatewayTargetInputSchemaNestedSchema.property(
+    List<BedrockagentcoreGatewayTargetProperty> property,
+  ) = BedrockagentcoreGatewayTargetInputSchemaNestedSchemaProperty;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetInputSchemaNestedSchema.items] choice: sets `items`.
+final class BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems
+    extends BedrockagentcoreGatewayTargetInputSchemaNestedSchema {
+  const BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems(this.items);
+
+  final BedrockagentcoreGatewayTargetItems items;
+
+  @internal
+  @override
+  String get blockKey => 'items';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'items': [items.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetInputSchemaNestedSchema.property] choice: sets `property`.
+final class BedrockagentcoreGatewayTargetInputSchemaNestedSchemaProperty
+    extends BedrockagentcoreGatewayTargetInputSchemaNestedSchema {
+  const BedrockagentcoreGatewayTargetInputSchemaNestedSchemaProperty(
+    this.property,
+  );
+
+  final List<BedrockagentcoreGatewayTargetProperty> property;
+
+  @internal
+  @override
+  String get blockKey => 'property';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'property': [for (final e in property) e.encode()],
   };
 }
 
@@ -1201,6 +1763,370 @@ final class BedrockagentcoreGatewayTargetItems {
   const BedrockagentcoreGatewayTargetItems({
     this.description,
     required this.type,
+    this.nestedSchema,
+  });
+
+  final TfArg<String>? description;
+
+  final BedrockagentcoreGatewayTargetType type;
+
+  final BedrockagentcoreGatewayTargetItemsNestedSchema? nestedSchema;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'description': ?description?.toTfJson(),
+    'type': type.toTfJson(),
+    ...?nestedSchema?.encode(),
+  };
+}
+
+/// At most one of `items`, `property` on the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.items(...)`.
+sealed class BedrockagentcoreGatewayTargetItemsNestedSchema {
+  const BedrockagentcoreGatewayTargetItemsNestedSchema();
+
+  /// Sets `items`.
+  const factory BedrockagentcoreGatewayTargetItemsNestedSchema.items(
+    BedrockagentcoreGatewayTargetItemsItems items,
+  ) = BedrockagentcoreGatewayTargetItemsNestedSchemaItems;
+
+  /// Sets `property`.
+  const factory BedrockagentcoreGatewayTargetItemsNestedSchema.property(
+    List<BedrockagentcoreGatewayTargetItemsProperty> property,
+  ) = BedrockagentcoreGatewayTargetItemsNestedSchemaProperty;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetItemsNestedSchema.items] choice: sets `items`.
+final class BedrockagentcoreGatewayTargetItemsNestedSchemaItems
+    extends BedrockagentcoreGatewayTargetItemsNestedSchema {
+  const BedrockagentcoreGatewayTargetItemsNestedSchemaItems(this.items);
+
+  final BedrockagentcoreGatewayTargetItemsItems items;
+
+  @internal
+  @override
+  String get blockKey => 'items';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'items': [items.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetItemsNestedSchema.property] choice: sets `property`.
+final class BedrockagentcoreGatewayTargetItemsNestedSchemaProperty
+    extends BedrockagentcoreGatewayTargetItemsNestedSchema {
+  const BedrockagentcoreGatewayTargetItemsNestedSchemaProperty(this.property);
+
+  final List<BedrockagentcoreGatewayTargetItemsProperty> property;
+
+  @internal
+  @override
+  String get blockKey => 'property';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'property': [for (final e in property) e.encode()],
+  };
+}
+
+/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items` block of
+/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class BedrockagentcoreGatewayTargetItemsItems {
+  const BedrockagentcoreGatewayTargetItemsItems({
+    this.description,
+    this.json,
+    required this.type,
+  });
+
+  final TfArg<String>? description;
+
+  final BedrockagentcoreGatewayTargetItemsJson? json;
+
+  final BedrockagentcoreGatewayTargetType type;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'description': ?description?.toTfJson(),
+    ...?json?.encode(),
+    'type': type.toTfJson(),
+  };
+}
+
+/// At most one of `items_json`, `properties_json` on the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.itemsJson(...)`.
+sealed class BedrockagentcoreGatewayTargetItemsJson {
+  const BedrockagentcoreGatewayTargetItemsJson();
+
+  /// Sets `items_json`.
+  const factory BedrockagentcoreGatewayTargetItemsJson.itemsJson(
+    TfArg<String> itemsJson,
+  ) = BedrockagentcoreGatewayTargetItemsJsonChoice;
+
+  /// Sets `properties_json`.
+  const factory BedrockagentcoreGatewayTargetItemsJson.propertiesJson(
+    TfArg<String> propertiesJson,
+  ) = BedrockagentcoreGatewayTargetItemsPropertiesJson;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetItemsJson.itemsJson] choice: sets `items_json`.
+final class BedrockagentcoreGatewayTargetItemsJsonChoice
+    extends BedrockagentcoreGatewayTargetItemsJson {
+  const BedrockagentcoreGatewayTargetItemsJsonChoice(this.itemsJson);
+
+  final TfArg<String> itemsJson;
+
+  @internal
+  @override
+  String get blockKey => 'items_json';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'items_json': itemsJson.toTfJson()};
+}
+
+/// The [BedrockagentcoreGatewayTargetItemsJson.propertiesJson] choice: sets `properties_json`.
+final class BedrockagentcoreGatewayTargetItemsPropertiesJson
+    extends BedrockagentcoreGatewayTargetItemsJson {
+  const BedrockagentcoreGatewayTargetItemsPropertiesJson(this.propertiesJson);
+
+  final TfArg<String> propertiesJson;
+
+  @internal
+  @override
+  String get blockKey => 'properties_json';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'properties_json': propertiesJson.toTfJson(),
+  };
+}
+
+/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property` block of
+/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class BedrockagentcoreGatewayTargetItemsProperty {
+  const BedrockagentcoreGatewayTargetItemsProperty({
+    this.description,
+    this.json,
+    required this.name,
+    this.required,
+    required this.type,
+  });
+
+  final TfArg<String>? description;
+
+  final BedrockagentcoreGatewayTargetPropertyJson? json;
+
+  final TfArg<String> name;
+
+  final TfArg<bool>? required;
+
+  final BedrockagentcoreGatewayTargetType type;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'description': ?description?.toTfJson(),
+    ...?json?.encode(),
+    'name': name.toTfJson(),
+    'required': ?required?.toTfJson(),
+    'type': type.toTfJson(),
+  };
+}
+
+/// At most one of `items_json`, `properties_json` on the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.itemsJson(...)`.
+sealed class BedrockagentcoreGatewayTargetPropertyJson {
+  const BedrockagentcoreGatewayTargetPropertyJson();
+
+  /// Sets `items_json`.
+  const factory BedrockagentcoreGatewayTargetPropertyJson.itemsJson(
+    TfArg<String> itemsJson,
+  ) = BedrockagentcoreGatewayTargetPropertyItemsJson;
+
+  /// Sets `properties_json`.
+  const factory BedrockagentcoreGatewayTargetPropertyJson.propertiesJson(
+    TfArg<String> propertiesJson,
+  ) = BedrockagentcoreGatewayTargetPropertyPropertiesJson;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetPropertyJson.itemsJson] choice: sets `items_json`.
+final class BedrockagentcoreGatewayTargetPropertyItemsJson
+    extends BedrockagentcoreGatewayTargetPropertyJson {
+  const BedrockagentcoreGatewayTargetPropertyItemsJson(this.itemsJson);
+
+  final TfArg<String> itemsJson;
+
+  @internal
+  @override
+  String get blockKey => 'items_json';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'items_json': itemsJson.toTfJson()};
+}
+
+/// The [BedrockagentcoreGatewayTargetPropertyJson.propertiesJson] choice: sets `properties_json`.
+final class BedrockagentcoreGatewayTargetPropertyPropertiesJson
+    extends BedrockagentcoreGatewayTargetPropertyJson {
+  const BedrockagentcoreGatewayTargetPropertyPropertiesJson(
+    this.propertiesJson,
+  );
+
+  final TfArg<String> propertiesJson;
+
+  @internal
+  @override
+  String get blockKey => 'properties_json';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'properties_json': propertiesJson.toTfJson(),
+  };
+}
+
+/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property` block of
+/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class BedrockagentcoreGatewayTargetProperty {
+  const BedrockagentcoreGatewayTargetProperty({
+    this.description,
+    required this.name,
+    this.required,
+    required this.type,
+    this.nestedSchema,
+  });
+
+  final TfArg<String>? description;
+
+  final TfArg<String> name;
+
+  final TfArg<bool>? required;
+
+  final BedrockagentcoreGatewayTargetType type;
+
+  final BedrockagentcoreGatewayTargetPropertyNestedSchema? nestedSchema;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'description': ?description?.toTfJson(),
+    'name': name.toTfJson(),
+    'required': ?required?.toTfJson(),
+    'type': type.toTfJson(),
+    ...?nestedSchema?.encode(),
+  };
+}
+
+/// At most one of `items`, `property` on the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.items(...)`.
+sealed class BedrockagentcoreGatewayTargetPropertyNestedSchema {
+  const BedrockagentcoreGatewayTargetPropertyNestedSchema();
+
+  /// Sets `items`.
+  const factory BedrockagentcoreGatewayTargetPropertyNestedSchema.items(
+    BedrockagentcoreGatewayTargetPropertyItems items,
+  ) = BedrockagentcoreGatewayTargetPropertyNestedSchemaItems;
+
+  /// Sets `property`.
+  const factory BedrockagentcoreGatewayTargetPropertyNestedSchema.property(
+    List<BedrockagentcoreGatewayTargetItemsProperty> property,
+  ) = BedrockagentcoreGatewayTargetPropertyNestedSchemaProperty;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetPropertyNestedSchema.items] choice: sets `items`.
+final class BedrockagentcoreGatewayTargetPropertyNestedSchemaItems
+    extends BedrockagentcoreGatewayTargetPropertyNestedSchema {
+  const BedrockagentcoreGatewayTargetPropertyNestedSchemaItems(this.items);
+
+  final BedrockagentcoreGatewayTargetPropertyItems items;
+
+  @internal
+  @override
+  String get blockKey => 'items';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'items': [items.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetPropertyNestedSchema.property] choice: sets `property`.
+final class BedrockagentcoreGatewayTargetPropertyNestedSchemaProperty
+    extends BedrockagentcoreGatewayTargetPropertyNestedSchema {
+  const BedrockagentcoreGatewayTargetPropertyNestedSchemaProperty(
+    this.property,
+  );
+
+  final List<BedrockagentcoreGatewayTargetItemsProperty> property;
+
+  @internal
+  @override
+  String get blockKey => 'property';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'property': [for (final e in property) e.encode()],
+  };
+}
+
+/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items` block of
+/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class BedrockagentcoreGatewayTargetPropertyItems {
+  const BedrockagentcoreGatewayTargetPropertyItems({
+    this.description,
+    required this.type,
     this.items,
     this.property,
   });
@@ -1222,109 +2148,6 @@ final class BedrockagentcoreGatewayTargetItems {
   };
 }
 
-/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreGatewayTargetItemsItems {
-  const BedrockagentcoreGatewayTargetItemsItems({
-    this.description,
-    this.itemsJson,
-    this.propertiesJson,
-    required this.type,
-  });
-
-  final TfArg<String>? description;
-
-  final TfArg<String>? itemsJson;
-
-  final TfArg<String>? propertiesJson;
-
-  final BedrockagentcoreGatewayTargetType type;
-
-  @internal
-  Map<String, Object?> encode() => {
-    'description': ?description?.toTfJson(),
-    'items_json': ?itemsJson?.toTfJson(),
-    'properties_json': ?propertiesJson?.toTfJson(),
-    'type': type.toTfJson(),
-  };
-}
-
-/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreGatewayTargetItemsProperty {
-  const BedrockagentcoreGatewayTargetItemsProperty({
-    this.description,
-    this.itemsJson,
-    required this.name,
-    this.propertiesJson,
-    this.required,
-    required this.type,
-  });
-
-  final TfArg<String>? description;
-
-  final TfArg<String>? itemsJson;
-
-  final TfArg<String> name;
-
-  final TfArg<String>? propertiesJson;
-
-  final TfArg<bool>? required;
-
-  final BedrockagentcoreGatewayTargetType type;
-
-  @internal
-  Map<String, Object?> encode() => {
-    'description': ?description?.toTfJson(),
-    'items_json': ?itemsJson?.toTfJson(),
-    'name': name.toTfJson(),
-    'properties_json': ?propertiesJson?.toTfJson(),
-    'required': ?required?.toTfJson(),
-    'type': type.toTfJson(),
-  };
-}
-
-/// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreGatewayTargetProperty {
-  const BedrockagentcoreGatewayTargetProperty({
-    this.description,
-    required this.name,
-    this.required,
-    required this.type,
-    this.items,
-    this.property,
-  });
-
-  final TfArg<String>? description;
-
-  final TfArg<String> name;
-
-  final TfArg<bool>? required;
-
-  final BedrockagentcoreGatewayTargetType type;
-
-  final BedrockagentcoreGatewayTargetItems? items;
-
-  final List<BedrockagentcoreGatewayTargetItemsProperty>? property;
-
-  @internal
-  Map<String, Object?> encode() => {
-    'description': ?description?.toTfJson(),
-    'name': name.toTfJson(),
-    'required': ?required?.toTfJson(),
-    'type': type.toTfJson(),
-    if (items != null) 'items': [items!.encode()],
-    if (property != null) 'property': [for (final e in property!) e.encode()],
-  };
-}
-
 /// Typed helper for the `target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema` block of
 /// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
 @immutable
@@ -1332,24 +2155,84 @@ final class BedrockagentcoreGatewayTargetOutputSchema {
   const BedrockagentcoreGatewayTargetOutputSchema({
     this.description,
     required this.type,
-    this.items,
-    this.property,
+    this.nestedSchema,
   });
 
   final TfArg<String>? description;
 
   final BedrockagentcoreGatewayTargetType type;
 
-  final BedrockagentcoreGatewayTargetItems? items;
-
-  final List<BedrockagentcoreGatewayTargetProperty>? property;
+  final BedrockagentcoreGatewayTargetOutputSchemaNestedSchema? nestedSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'type': type.toTfJson(),
-    if (items != null) 'items': [items!.encode()],
-    if (property != null) 'property': [for (final e in property!) e.encode()],
+    ...?nestedSchema?.encode(),
+  };
+}
+
+/// At most one of `items`, `property` on the `target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.items(...)`.
+sealed class BedrockagentcoreGatewayTargetOutputSchemaNestedSchema {
+  const BedrockagentcoreGatewayTargetOutputSchemaNestedSchema();
+
+  /// Sets `items`.
+  const factory BedrockagentcoreGatewayTargetOutputSchemaNestedSchema.items(
+    BedrockagentcoreGatewayTargetItems items,
+  ) = BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems;
+
+  /// Sets `property`.
+  const factory BedrockagentcoreGatewayTargetOutputSchemaNestedSchema.property(
+    List<BedrockagentcoreGatewayTargetProperty> property,
+  ) = BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaProperty;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetOutputSchemaNestedSchema.items] choice: sets `items`.
+final class BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems
+    extends BedrockagentcoreGatewayTargetOutputSchemaNestedSchema {
+  const BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems(this.items);
+
+  final BedrockagentcoreGatewayTargetItems items;
+
+  @internal
+  @override
+  String get blockKey => 'items';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'items': [items.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetOutputSchemaNestedSchema.property] choice: sets `property`.
+final class BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaProperty
+    extends BedrockagentcoreGatewayTargetOutputSchemaNestedSchema {
+  const BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaProperty(
+    this.property,
+  );
+
+  final List<BedrockagentcoreGatewayTargetProperty> property;
+
+  @internal
+  @override
+  String get blockKey => 'property';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'property': [for (final e in property) e.encode()],
   };
 }
 
@@ -1404,23 +2287,66 @@ extension type const BedrockagentcoreGatewayTargetListingMode._(TfArg<String> _)
   ];
 }
 
-/// Typed helper for the `target_configuration.mcp.mcp_server.mcp_tool_schema` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetMcpToolSchema {
-  const BedrockagentcoreGatewayTargetMcpToolSchema({
-    this.inlinePayload,
-    this.s3,
-  });
+/// Exactly one of `inline_payload`, `s3` on the `target_configuration.mcp.mcp_server.mcp_tool_schema` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.inlinePayload(...)`.
+sealed class BedrockagentcoreGatewayTargetMcpToolSchema {
+  const BedrockagentcoreGatewayTargetMcpToolSchema();
 
-  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
+  /// Sets `inline_payload`.
+  const factory BedrockagentcoreGatewayTargetMcpToolSchema.inlinePayload(
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
+  ) = BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload;
 
-  final BedrockagentcoreGatewayTargetMcpToolSchemaS3? s3;
+  /// Sets `s3`.
+  const factory BedrockagentcoreGatewayTargetMcpToolSchema.s3(
+    BedrockagentcoreGatewayTargetMcpToolSchemaS3 s3,
+  ) = BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetMcpToolSchema.inlinePayload] choice: sets `inline_payload`.
+final class BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload
+    extends BedrockagentcoreGatewayTargetMcpToolSchema {
+  const BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload(
+    this.inlinePayload,
+  );
+
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
+
+  @internal
+  @override
+  String get blockKey => 'inline_payload';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
-    if (s3 != null) 's3': [s3!.encode()],
+    'inline_payload': [inlinePayload.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetMcpToolSchema.s3] choice: sets `s3`.
+final class BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice
+    extends BedrockagentcoreGatewayTargetMcpToolSchema {
+  const BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice(this.s3);
+
+  final BedrockagentcoreGatewayTargetMcpToolSchemaS3 s3;
+
+  @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3': [s3.encode()],
   };
 }
 
@@ -1444,40 +2370,129 @@ final class BedrockagentcoreGatewayTargetMcpToolSchemaS3 {
   };
 }
 
-/// Typed helper for the `target_configuration.mcp.open_api_schema` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetOpenApiSchema {
-  const BedrockagentcoreGatewayTargetOpenApiSchema({
-    this.inlinePayload,
-    this.s3,
-  });
+/// Exactly one of `inline_payload`, `s3` on the `target_configuration.mcp.open_api_schema` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.inlinePayload(...)`.
+sealed class BedrockagentcoreGatewayTargetOpenApiSchema {
+  const BedrockagentcoreGatewayTargetOpenApiSchema();
 
-  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
+  /// Sets `inline_payload`.
+  const factory BedrockagentcoreGatewayTargetOpenApiSchema.inlinePayload(
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
+  ) = BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload;
 
-  final BedrockagentcoreGatewayTargetS3? s3;
+  /// Sets `s3`.
+  const factory BedrockagentcoreGatewayTargetOpenApiSchema.s3(
+    BedrockagentcoreGatewayTargetS3 s3,
+  ) = BedrockagentcoreGatewayTargetOpenApiSchemaS3;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetOpenApiSchema.inlinePayload] choice: sets `inline_payload`.
+final class BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload
+    extends BedrockagentcoreGatewayTargetOpenApiSchema {
+  const BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload(
+    this.inlinePayload,
+  );
+
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
+
+  @internal
+  @override
+  String get blockKey => 'inline_payload';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
-    if (s3 != null) 's3': [s3!.encode()],
+    'inline_payload': [inlinePayload.encode()],
   };
 }
 
-/// Typed helper for the `target_configuration.mcp.smithy_model` block of
-/// `aws_bedrockagentcore_gateway_target` (derived from provider schema).
-@immutable
-final class BedrockagentcoreGatewayTargetSmithyModel {
-  const BedrockagentcoreGatewayTargetSmithyModel({this.inlinePayload, this.s3});
+/// The [BedrockagentcoreGatewayTargetOpenApiSchema.s3] choice: sets `s3`.
+final class BedrockagentcoreGatewayTargetOpenApiSchemaS3
+    extends BedrockagentcoreGatewayTargetOpenApiSchema {
+  const BedrockagentcoreGatewayTargetOpenApiSchemaS3(this.s3);
 
-  final BedrockagentcoreGatewayTargetInlinePayload? inlinePayload;
-
-  final BedrockagentcoreGatewayTargetS3? s3;
+  final BedrockagentcoreGatewayTargetS3 s3;
 
   @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (inlinePayload != null) 'inline_payload': [inlinePayload!.encode()],
-    if (s3 != null) 's3': [s3!.encode()],
+    's3': [s3.encode()],
+  };
+}
+
+/// Exactly one of `inline_payload`, `s3` on the `target_configuration.mcp.smithy_model` block of `aws_bedrockagentcore_gateway_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.inlinePayload(...)`.
+sealed class BedrockagentcoreGatewayTargetSmithyModel {
+  const BedrockagentcoreGatewayTargetSmithyModel();
+
+  /// Sets `inline_payload`.
+  const factory BedrockagentcoreGatewayTargetSmithyModel.inlinePayload(
+    BedrockagentcoreGatewayTargetInlinePayload inlinePayload,
+  ) = BedrockagentcoreGatewayTargetSmithyModelInlinePayload;
+
+  /// Sets `s3`.
+  const factory BedrockagentcoreGatewayTargetSmithyModel.s3(
+    BedrockagentcoreGatewayTargetS3 s3,
+  ) = BedrockagentcoreGatewayTargetSmithyModelS3;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayTargetSmithyModel.inlinePayload] choice: sets `inline_payload`.
+final class BedrockagentcoreGatewayTargetSmithyModelInlinePayload
+    extends BedrockagentcoreGatewayTargetSmithyModel {
+  const BedrockagentcoreGatewayTargetSmithyModelInlinePayload(
+    this.inlinePayload,
+  );
+
+  final BedrockagentcoreGatewayTargetInlinePayload inlinePayload;
+
+  @internal
+  @override
+  String get blockKey => 'inline_payload';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'inline_payload': [inlinePayload.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayTargetSmithyModel.s3] choice: sets `s3`.
+final class BedrockagentcoreGatewayTargetSmithyModelS3
+    extends BedrockagentcoreGatewayTargetSmithyModel {
+  const BedrockagentcoreGatewayTargetSmithyModelS3(this.s3);
+
+  final BedrockagentcoreGatewayTargetS3 s3;
+
+  @internal
+  @override
+  String get blockKey => 's3';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3': [s3.encode()],
   };
 }
 
