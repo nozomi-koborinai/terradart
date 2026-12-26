@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../queues/cloudflare_queue.dart' show CloudflareQueue;
+import '../workflow/cloudflare_workflow.dart' show CloudflareWorkflow;
 
 /// Sensitive field paths for `cloudflare_workers_script`.
 const Set<String> _cloudflareWorkersScriptSensitive = <String>{
@@ -458,7 +459,7 @@ final class WorkersScriptBindings {
 
   final TfArg<String>? versionId;
 
-  final TfArg<String>? workflowName;
+  final RefTo<CloudflareWorkflow>? workflowName;
 
   final WorkersScriptOutbound? outbound;
 
@@ -508,7 +509,7 @@ final class WorkersScriptBindings {
     'type': type.toTfJson(),
     'usages': ?usages?.toTfJson(),
     'version_id': ?versionId?.toTfJson(),
-    'workflow_name': ?workflowName?.toTfJson(),
+    'workflow_name': ?workflowName?.encodeAs('name').toTfJson(),
     'outbound': ?outbound?.encode(),
     'retry': ?retry?.encode(),
     'simple': ?simple?.encode(),

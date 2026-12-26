@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../cloudforce_one/cloudflare_cloudforce_one_request.dart'
+    show CloudflareCloudforceOneRequest;
 import '../cloudforce_one/cloudflare_cloudforce_one_request_asset.dart';
 
 /// Sensitive field paths for `cloudflare_cloudforce_one_request_asset`.
@@ -18,7 +20,7 @@ final class DataCloudflareCloudforceOneRequestAsset extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> assetId,
-    required TfArg<String> requestId,
+    required RefTo<CloudflareCloudforceOneRequest> requestId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +29,7 @@ final class DataCloudflareCloudforceOneRequestAsset extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'asset_id': assetId,
-           'request_id': requestId,
+           'request_id': requestId.encodeAs('id'),
          },
        );
 

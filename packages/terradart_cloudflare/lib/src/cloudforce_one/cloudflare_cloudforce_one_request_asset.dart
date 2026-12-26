@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../cloudforce_one/cloudflare_cloudforce_one_request.dart'
+    show CloudflareCloudforceOneRequest;
 
 /// Sensitive field paths for `cloudflare_cloudforce_one_request_asset`.
 const Set<String> _cloudflareCloudforceOneRequestAssetSensitive = <String>{};
@@ -18,7 +20,7 @@ final class CloudflareCloudforceOneRequestAsset extends Resource {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<num> page,
     required TfArg<num> perPage,
-    required TfArg<String> requestId,
+    required RefTo<CloudflareCloudforceOneRequest> requestId,
     TfArg<String>? source,
     super.lifecycle,
     super.dependsOn,
@@ -30,7 +32,7 @@ final class CloudflareCloudforceOneRequestAsset extends Resource {
            'account_id': accountId.encodeAs('id'),
            'page': page,
            'per_page': perPage,
-           'request_id': requestId,
+           'request_id': requestId.encodeAs('id'),
            'source': ?source,
          },
        );

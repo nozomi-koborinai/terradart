@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../cloudforce_one/cloudflare_cloudforce_one_request.dart'
+    show CloudflareCloudforceOneRequest;
 import '../cloudforce_one/cloudflare_cloudforce_one_request_message.dart';
 
 /// Sensitive field paths for `cloudflare_cloudforce_one_request_message`.
@@ -44,7 +46,7 @@ final class DataCloudflareCloudforceOneRequestMessage extends Data {
     TfArg<String>? before,
     required TfArg<num> page,
     required TfArg<num> perPage,
-    required TfArg<String> requestId,
+    required RefTo<CloudflareCloudforceOneRequest> requestId,
     TfArg<String>? sortBy,
     DataCloudforceOneRequestMessageSortOrder? sortOrder,
     super.dependsOn,
@@ -58,7 +60,7 @@ final class DataCloudflareCloudforceOneRequestMessage extends Data {
            'before': ?before,
            'page': page,
            'per_page': perPage,
-           'request_id': requestId,
+           'request_id': requestId.encodeAs('id'),
            'sort_by': ?sortBy,
            'sort_order': ?sortOrder,
          },

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../load_balancer/cloudflare_load_balancer_monitor.dart'
+    show CloudflareLoadBalancerMonitor;
 import '../load_balancer/cloudflare_load_balancer_pool.dart';
 
 /// Sensitive field paths for `cloudflare_load_balancer_pool`.
@@ -15,10 +17,12 @@ const Set<String> _cloudflareLoadBalancerPoolSensitive = <String>{};
 final class DataLoadBalancerPoolFilter {
   const DataLoadBalancerPoolFilter({this.monitor});
 
-  final TfArg<String>? monitor;
+  final RefTo<CloudflareLoadBalancerMonitor>? monitor;
 
   @internal
-  Map<String, Object?> encode() => {'monitor': ?monitor?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'monitor': ?monitor?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `cloudflare_load_balancer_pool`.

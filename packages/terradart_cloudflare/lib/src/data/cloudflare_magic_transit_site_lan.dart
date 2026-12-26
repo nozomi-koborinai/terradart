@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_site.dart'
+    show CloudflareMagicTransitSite;
 import '../magic/cloudflare_magic_transit_site_lan.dart';
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_lan`.
@@ -19,7 +21,7 @@ final class DataCloudflareMagicTransitSiteLan extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> lanId,
-    required TfArg<String> siteId,
+    required RefTo<CloudflareMagicTransitSite> siteId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -28,7 +30,7 @@ final class DataCloudflareMagicTransitSiteLan extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'lan_id': lanId,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('id'),
          },
        );
 
