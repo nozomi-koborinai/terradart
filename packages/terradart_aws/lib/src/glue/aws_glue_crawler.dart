@@ -28,7 +28,7 @@ final class GlueCrawlerCatalogTarget {
     required this.tables,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final RefTo<AwsGlueCatalogDatabase> databaseName;
 
@@ -40,7 +40,7 @@ final class GlueCrawlerCatalogTarget {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'database_name': databaseName.encodeAs('name').toTfJson(),
     'dlq_event_queue_arn': ?dlqEventQueueArn?.encodeAs('arn').toTfJson(),
     'event_queue_arn': ?eventQueueArn?.encodeAs('arn').toTfJson(),

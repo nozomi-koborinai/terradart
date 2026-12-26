@@ -9,6 +9,14 @@ import '../cloudfront/aws_cloudfront_cache_policy.dart'
 import '../cloudfront/aws_cloudfront_function.dart' show AwsCloudfrontFunction;
 import '../cloudfront/aws_cloudfront_origin_access_control.dart'
     show AwsCloudfrontOriginAccessControl;
+import '../cloudfront/aws_cloudfront_origin_request_policy.dart'
+    show AwsCloudfrontOriginRequestPolicy;
+import '../cloudfront/aws_cloudfront_realtime_log_config.dart'
+    show AwsCloudfrontRealtimeLogConfig;
+import '../cloudfront/aws_cloudfront_response_headers_policy.dart'
+    show AwsCloudfrontResponseHeadersPolicy;
+import '../cloudfront/aws_cloudfront_vpc_origin.dart'
+    show AwsCloudfrontVpcOrigin;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
 /// Sensitive field paths for `aws_cloudfront_multitenant_distribution`.
@@ -97,13 +105,13 @@ final class CloudfrontMultitenantDistributionCacheBehavior {
 
   final TfArg<String>? fieldLevelEncryptionId;
 
-  final TfArg<String>? originRequestPolicyId;
+  final RefTo<AwsCloudfrontOriginRequestPolicy>? originRequestPolicyId;
 
   final TfArg<String> pathPattern;
 
-  final TfArg<String>? realtimeLogConfigArn;
+  final RefTo<AwsCloudfrontRealtimeLogConfig>? realtimeLogConfigArn;
 
-  final TfArg<String>? responseHeadersPolicyId;
+  final RefTo<AwsCloudfrontResponseHeadersPolicy>? responseHeadersPolicyId;
 
   final TfArg<String> targetOriginId;
 
@@ -126,10 +134,16 @@ final class CloudfrontMultitenantDistributionCacheBehavior {
     'cache_policy_id': ?cachePolicyId?.encodeAs('id').toTfJson(),
     'compress': ?compress?.toTfJson(),
     'field_level_encryption_id': ?fieldLevelEncryptionId?.toTfJson(),
-    'origin_request_policy_id': ?originRequestPolicyId?.toTfJson(),
+    'origin_request_policy_id': ?originRequestPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'path_pattern': pathPattern.toTfJson(),
-    'realtime_log_config_arn': ?realtimeLogConfigArn?.toTfJson(),
-    'response_headers_policy_id': ?responseHeadersPolicyId?.toTfJson(),
+    'realtime_log_config_arn': ?realtimeLogConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'response_headers_policy_id': ?responseHeadersPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'target_origin_id': targetOriginId.toTfJson(),
     'viewer_protocol_policy': viewerProtocolPolicy.toTfJson(),
     if (allowedMethods != null)
@@ -397,11 +411,11 @@ final class CloudfrontMultitenantDistributionDefaultCacheBehavior {
 
   final TfArg<String>? fieldLevelEncryptionId;
 
-  final TfArg<String>? originRequestPolicyId;
+  final RefTo<AwsCloudfrontOriginRequestPolicy>? originRequestPolicyId;
 
-  final TfArg<String>? realtimeLogConfigArn;
+  final RefTo<AwsCloudfrontRealtimeLogConfig>? realtimeLogConfigArn;
 
-  final TfArg<String>? responseHeadersPolicyId;
+  final RefTo<AwsCloudfrontResponseHeadersPolicy>? responseHeadersPolicyId;
 
   final TfArg<String> targetOriginId;
 
@@ -424,9 +438,15 @@ final class CloudfrontMultitenantDistributionDefaultCacheBehavior {
     'cache_policy_id': ?cachePolicyId?.encodeAs('id').toTfJson(),
     'compress': ?compress?.toTfJson(),
     'field_level_encryption_id': ?fieldLevelEncryptionId?.toTfJson(),
-    'origin_request_policy_id': ?originRequestPolicyId?.toTfJson(),
-    'realtime_log_config_arn': ?realtimeLogConfigArn?.toTfJson(),
-    'response_headers_policy_id': ?responseHeadersPolicyId?.toTfJson(),
+    'origin_request_policy_id': ?originRequestPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
+    'realtime_log_config_arn': ?realtimeLogConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'response_headers_policy_id': ?responseHeadersPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'target_origin_id': targetOriginId.toTfJson(),
     'viewer_protocol_policy': viewerProtocolPolicy.toTfJson(),
     if (allowedMethods != null)
@@ -716,13 +736,13 @@ final class CloudfrontMultitenantDistributionVpcOriginConfig {
 
   final TfArg<num>? originReadTimeout;
 
-  final TfArg<String> vpcOriginId;
+  final RefTo<AwsCloudfrontVpcOrigin> vpcOriginId;
 
   @internal
   Map<String, Object?> encode() => {
     'origin_keepalive_timeout': ?originKeepaliveTimeout?.toTfJson(),
     'origin_read_timeout': ?originReadTimeout?.toTfJson(),
-    'vpc_origin_id': vpcOriginId.toTfJson(),
+    'vpc_origin_id': vpcOriginId.encodeAs('id').toTfJson(),
   };
 }
 

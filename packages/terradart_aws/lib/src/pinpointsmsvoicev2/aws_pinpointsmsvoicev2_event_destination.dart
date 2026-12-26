@@ -7,6 +7,8 @@ import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kinesis/aws_kinesis_firehose_delivery_stream.dart'
     show AwsKinesisFirehoseDeliveryStream;
+import '../pinpointsmsvoicev2/aws_pinpointsmsvoicev2_configuration_set.dart'
+    show AwsPinpointsmsvoicev2ConfigurationSet;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
 /// Sensitive field paths for `aws_pinpointsmsvoicev2_event_destination`.
@@ -474,7 +476,7 @@ final class Pinpointsmsvoicev2EventDestinationSnsDestination {
 final class AwsPinpointsmsvoicev2EventDestination extends Resource {
   AwsPinpointsmsvoicev2EventDestination(
     super.localName, {
-    required TfArg<String> configurationSetName,
+    required RefTo<AwsPinpointsmsvoicev2ConfigurationSet> configurationSetName,
     TfArg<bool>? enabled,
     required TfArg<String> eventDestinationName,
     required EnumList<Pinpointsmsvoicev2EventDestinationMatchingEventTypes>
@@ -488,7 +490,7 @@ final class AwsPinpointsmsvoicev2EventDestination extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_set_name': configurationSetName,
+           'configuration_set_name': configurationSetName.encodeAs('name'),
            'enabled': ?enabled,
            'event_destination_name': eventDestinationName,
            'matching_event_types': matchingEventTypes,

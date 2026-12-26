@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../secret_manager/google_secret_manager_secret.dart'
     show GoogleSecretManagerSecret;
+import '../sql/google_sql_database_instance.dart'
+    show GoogleSqlDatabaseInstance;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_cloud_run_v2_instance`.
@@ -569,10 +571,12 @@ final class CloudRunV2InstanceVolumes {
 final class CloudRunV2InstanceCloudSqlInstance {
   const CloudRunV2InstanceCloudSqlInstance({this.instances});
 
-  final TfArg<List<String>>? instances;
+  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
 
   @internal
-  Map<String, Object?> encode() => {'instances': ?instances?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instances': ?instances?.encodeAs('connection_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `volumes.empty_dir` block of

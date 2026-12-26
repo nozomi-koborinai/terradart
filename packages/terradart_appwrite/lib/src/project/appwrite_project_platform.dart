@@ -7,6 +7,29 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_project_platform`.
 const Set<String> _appwriteProjectPlatformSensitive = <String>{};
 
+/// Project Platform enum for `type`.
+extension type const ProjectPlatformType._(TfArg<String> _)
+    implements TfArg<String> {
+  ProjectPlatformType.variable(String name) : this._(TfArg.variable(name));
+  ProjectPlatformType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProjectPlatformType.arg(TfArg<String> arg) : this._(arg);
+
+  static const web = ProjectPlatformType._(TfArgLiteral('web'));
+  static const android = ProjectPlatformType._(TfArgLiteral('android'));
+  static const apple = ProjectPlatformType._(TfArgLiteral('apple'));
+  static const linux = ProjectPlatformType._(TfArgLiteral('linux'));
+  static const windows = ProjectPlatformType._(TfArgLiteral('windows'));
+
+  static const List<ProjectPlatformType> values = [
+    web,
+    android,
+    apple,
+    linux,
+    windows,
+  ];
+}
+
 /// Factory wrapper for `appwrite_project_platform`.
 ///
 /// Manages a platform of an Appwrite project: a web app, or an Android, Apple,
@@ -21,7 +44,7 @@ final class AppwriteProjectPlatform extends Resource {
     TfArg<String>? packageIdentifierName,
     TfArg<String>? packageName,
     RefTo<AppwriteProject>? projectId,
-    required TfArg<String> type,
+    required ProjectPlatformType type,
     super.lifecycle,
     super.dependsOn,
     super.provider,

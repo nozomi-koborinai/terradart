@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_vpc_endpoint.dart' show AwsVpcEndpoint;
 import '../ec2/aws_vpc_endpoint_service.dart' show AwsVpcEndpointService;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -18,7 +19,7 @@ sealed class VpcEndpointConnectionNotificationVpcEndpoint {
 
   /// Sets `vpc_endpoint_id`.
   const factory VpcEndpointConnectionNotificationVpcEndpoint.vpcEndpointId(
-    TfArg<String> vpcEndpointId,
+    RefTo<AwsVpcEndpoint> vpcEndpointId,
   ) = VpcEndpointConnectionNotificationVpcEndpointId;
 
   /// Sets `vpc_endpoint_service_id`.
@@ -44,7 +45,7 @@ final class VpcEndpointConnectionNotificationVpcEndpointId
     extends VpcEndpointConnectionNotificationVpcEndpoint {
   const VpcEndpointConnectionNotificationVpcEndpointId(this.vpcEndpointId);
 
-  final TfArg<String> vpcEndpointId;
+  final RefTo<AwsVpcEndpoint> vpcEndpointId;
 
   @internal
   @override
@@ -53,12 +54,14 @@ final class VpcEndpointConnectionNotificationVpcEndpointId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'vpc_endpoint_id': vpcEndpointId.toTfJson(),
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'vpc_endpoint_id': vpcEndpointId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
+  };
 }
 
 /// The [VpcEndpointConnectionNotificationVpcEndpoint.vpcEndpointServiceId] choice: sets `vpc_endpoint_service_id`.

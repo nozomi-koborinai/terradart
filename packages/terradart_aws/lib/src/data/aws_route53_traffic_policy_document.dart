@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route53/aws_route53_health_check.dart' show AwsRoute53HealthCheck;
+
 /// Sensitive field paths for `aws_route53_traffic_policy_document`.
 const Set<String> _awsRoute53TrafficPolicyDocumentSensitive = <String>{};
 
@@ -103,7 +105,7 @@ final class DataRoute53TrafficPolicyDocumentGeoProximityLocation {
 
   final TfArg<bool>? evaluateTargetHealth;
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   final TfArg<String>? latitude;
 
@@ -118,7 +120,7 @@ final class DataRoute53TrafficPolicyDocumentGeoProximityLocation {
     'bias': ?bias?.toTfJson(),
     'endpoint_reference': ?endpointReference?.toTfJson(),
     'evaluate_target_health': ?evaluateTargetHealth?.toTfJson(),
-    'health_check': ?healthCheck?.toTfJson(),
+    'health_check': ?healthCheck?.encodeAs('id').toTfJson(),
     'latitude': ?latitude?.toTfJson(),
     'longitude': ?longitude?.toTfJson(),
     'region': ?region?.toTfJson(),
@@ -137,12 +139,12 @@ final class DataRoute53TrafficPolicyDocumentItems {
 
   final TfArg<String>? endpointReference;
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   @internal
   Map<String, Object?> encode() => {
     'endpoint_reference': ?endpointReference?.toTfJson(),
-    'health_check': ?healthCheck?.toTfJson(),
+    'health_check': ?healthCheck?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -169,7 +171,7 @@ final class DataRoute53TrafficPolicyDocumentLocation {
 
   final TfArg<bool>? evaluateTargetHealth;
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   final TfArg<bool>? isDefault;
 
@@ -183,7 +185,7 @@ final class DataRoute53TrafficPolicyDocumentLocation {
     'country': ?country?.toTfJson(),
     'endpoint_reference': ?endpointReference?.toTfJson(),
     'evaluate_target_health': ?evaluateTargetHealth?.toTfJson(),
-    'health_check': ?healthCheck?.toTfJson(),
+    'health_check': ?healthCheck?.encodeAs('id').toTfJson(),
     'is_default': ?isDefault?.toTfJson(),
     'rule_reference': ?ruleReference?.toTfJson(),
     'subdivision': ?subdivision?.toTfJson(),
@@ -205,7 +207,7 @@ final class DataRoute53TrafficPolicyDocumentPrimary {
 
   final TfArg<bool>? evaluateTargetHealth;
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   final TfArg<String>? ruleReference;
 
@@ -213,7 +215,7 @@ final class DataRoute53TrafficPolicyDocumentPrimary {
   Map<String, Object?> encode() => {
     'endpoint_reference': ?endpointReference?.toTfJson(),
     'evaluate_target_health': ?evaluateTargetHealth?.toTfJson(),
-    'health_check': ?healthCheck?.toTfJson(),
+    'health_check': ?healthCheck?.encodeAs('id').toTfJson(),
     'rule_reference': ?ruleReference?.toTfJson(),
   };
 }
@@ -234,7 +236,7 @@ final class DataRoute53TrafficPolicyDocumentRegion {
 
   final TfArg<bool>? evaluateTargetHealth;
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   final TfArg<String>? region;
 
@@ -244,7 +246,7 @@ final class DataRoute53TrafficPolicyDocumentRegion {
   Map<String, Object?> encode() => {
     'endpoint_reference': ?endpointReference?.toTfJson(),
     'evaluate_target_health': ?evaluateTargetHealth?.toTfJson(),
-    'health_check': ?healthCheck?.toTfJson(),
+    'health_check': ?healthCheck?.encodeAs('id').toTfJson(),
     'region': ?region?.toTfJson(),
     'rule_reference': ?ruleReference?.toTfJson(),
   };
@@ -265,7 +267,7 @@ final class DataRoute53TrafficPolicyDocumentSecondary {
 
   final TfArg<bool>? evaluateTargetHealth;
 
-  final TfArg<String>? healthCheck;
+  final RefTo<AwsRoute53HealthCheck>? healthCheck;
 
   final TfArg<String>? ruleReference;
 
@@ -273,7 +275,7 @@ final class DataRoute53TrafficPolicyDocumentSecondary {
   Map<String, Object?> encode() => {
     'endpoint_reference': ?endpointReference?.toTfJson(),
     'evaluate_target_health': ?evaluateTargetHealth?.toTfJson(),
-    'health_check': ?healthCheck?.toTfJson(),
+    'health_check': ?healthCheck?.encodeAs('id').toTfJson(),
     'rule_reference': ?ruleReference?.toTfJson(),
   };
 }

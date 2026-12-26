@@ -7,6 +7,21 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_project_ldap`.
 const Set<String> _appwriteProjectLdapSensitive = <String>{'bind_password_wo'};
 
+/// Project Ldap enum for `encryption`.
+extension type const ProjectLdapEncryption._(TfArg<String> _)
+    implements TfArg<String> {
+  ProjectLdapEncryption.variable(String name) : this._(TfArg.variable(name));
+  ProjectLdapEncryption.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProjectLdapEncryption.arg(TfArg<String> arg) : this._(arg);
+
+  static const none = ProjectLdapEncryption._(TfArgLiteral('none'));
+  static const ldaps = ProjectLdapEncryption._(TfArgLiteral('ldaps'));
+  static const starttls = ProjectLdapEncryption._(TfArgLiteral('starttls'));
+
+  static const List<ProjectLdapEncryption> values = [none, ldaps, starttls];
+}
+
 /// Factory wrapper for `appwrite_project_ldap`.
 ///
 /// Manages a project's LDAP directory, which users can sign in with using their
@@ -24,7 +39,7 @@ final class AppwriteProjectLdap extends Resource {
     TfArg<String>? certificate,
     TfArg<String>? emailAttribute,
     TfArg<bool>? enabled,
-    TfArg<String>? encryption,
+    ProjectLdapEncryption? encryption,
     required TfArg<List<String>> hosts,
     TfArg<String>? idAttribute,
     TfArg<String>? nameAttribute,

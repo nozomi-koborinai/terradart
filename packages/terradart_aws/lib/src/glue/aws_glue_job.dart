@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
+import '../glue/aws_glue_security_configuration.dart'
+    show AwsGlueSecurityConfiguration;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_glue_job`.
@@ -229,7 +231,7 @@ final class AwsGlueJob extends Resource {
     TfArg<num>? numberOfWorkers,
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
-    TfArg<String>? securityConfiguration,
+    RefTo<AwsGlueSecurityConfiguration>? securityConfiguration,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? timeout,
     TfArg<String>? workerType,
@@ -259,7 +261,7 @@ final class AwsGlueJob extends Resource {
            'number_of_workers': ?numberOfWorkers,
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
-           'security_configuration': ?securityConfiguration,
+           'security_configuration': ?securityConfiguration?.encodeAs('name'),
            'tags': ?tags,
            'timeout': ?timeout,
            'worker_type': ?workerType,

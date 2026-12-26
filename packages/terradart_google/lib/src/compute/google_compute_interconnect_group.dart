@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_interconnect.dart'
+    show GoogleComputeInterconnect;
+
 /// Sensitive field paths for `google_compute_interconnect_group`.
 const Set<String> _googleComputeInterconnectGroupSensitive = <String>{};
 
@@ -65,13 +68,13 @@ final class ComputeInterconnectGroupInterconnects {
     required this.name,
   });
 
-  final TfArg<String>? interconnect;
+  final RefTo<GoogleComputeInterconnect>? interconnect;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'interconnect': ?interconnect?.toTfJson(),
+    'interconnect': ?interconnect?.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }

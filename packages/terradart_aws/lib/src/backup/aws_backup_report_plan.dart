@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_framework.dart' show AwsBackupFramework;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_backup_report_plan`.
@@ -61,7 +62,7 @@ final class BackupReportPlanReportSetting {
 
   final TfArg<List<String>>? accounts;
 
-  final TfArg<List<String>>? frameworkArns;
+  final TfArg<List<RefTo<AwsBackupFramework>>>? frameworkArns;
 
   final TfArg<num>? numberOfFrameworks;
 
@@ -74,7 +75,7 @@ final class BackupReportPlanReportSetting {
   @internal
   Map<String, Object?> encode() => {
     'accounts': ?accounts?.toTfJson(),
-    'framework_arns': ?frameworkArns?.toTfJson(),
+    'framework_arns': ?frameworkArns?.encodeAs('arn').toTfJson(),
     'number_of_frameworks': ?numberOfFrameworks?.toTfJson(),
     'organization_units': ?organizationUnits?.toTfJson(),
     'regions': ?regions?.toTfJson(),

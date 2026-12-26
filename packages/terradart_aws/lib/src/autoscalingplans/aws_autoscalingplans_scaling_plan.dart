@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudformation/aws_cloudformation_stack.dart'
+    show AwsCloudformationStack;
+
 /// Sensitive field paths for `aws_autoscalingplans_scaling_plan`.
 const Set<String> _awsAutoscalingplansScalingPlanSensitive = <String>{};
 
@@ -28,7 +31,7 @@ sealed class AutoscalingplansScalingPlanApplicationSourceSelector {
 
   /// Sets `cloudformation_stack_arn`.
   const factory AutoscalingplansScalingPlanApplicationSourceSelector.cloudformationStackArn(
-    TfArg<String> cloudformationStackArn,
+    RefTo<AwsCloudformationStack> cloudformationStackArn,
   ) = AutoscalingplansScalingPlanApplicationSourceSelectorCloudformationStackArn;
 
   /// Sets `tag_filter`.
@@ -51,7 +54,7 @@ final class AutoscalingplansScalingPlanApplicationSourceSelectorCloudformationSt
     this.cloudformationStackArn,
   );
 
-  final TfArg<String> cloudformationStackArn;
+  final RefTo<AwsCloudformationStack> cloudformationStackArn;
 
   @internal
   @override
@@ -60,7 +63,9 @@ final class AutoscalingplansScalingPlanApplicationSourceSelectorCloudformationSt
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cloudformation_stack_arn': cloudformationStackArn.toTfJson(),
+    'cloudformation_stack_arn': cloudformationStackArn
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 

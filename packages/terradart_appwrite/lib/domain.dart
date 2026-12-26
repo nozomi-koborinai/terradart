@@ -11,4 +11,5 @@ export 'src/domain/appwrite_domain_nameservers.dart'
     show AppwriteDomainNameservers;
 export 'src/domain/appwrite_domain_nameservers_verification.dart'
     show AppwriteDomainNameserversVerification;
-export 'src/domain/appwrite_domain_record.dart' show AppwriteDomainRecord;
+export 'src/domain/appwrite_domain_record.dart'
+    show AppwriteDomainRecord, DomainRecordType;

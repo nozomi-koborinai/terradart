@@ -8,6 +8,8 @@ import '../networkmanager/aws_networkmanager_device.dart'
     show AwsNetworkmanagerDevice;
 import '../networkmanager/aws_networkmanager_global_network.dart'
     show AwsNetworkmanagerGlobalNetwork;
+import '../networkmanager/aws_networkmanager_link.dart'
+    show AwsNetworkmanagerLink;
 
 /// Sensitive field paths for `aws_networkmanager_transit_gateway_connect_peer_association`.
 const Set<String>
@@ -20,7 +22,7 @@ final class AwsNetworkmanagerTransitGatewayConnectPeerAssociation
     super.localName, {
     required RefTo<AwsNetworkmanagerDevice> deviceId,
     required RefTo<AwsNetworkmanagerGlobalNetwork> globalNetworkId,
-    TfArg<String>? linkId,
+    RefTo<AwsNetworkmanagerLink>? linkId,
     required RefTo<AwsEc2TransitGatewayConnectPeer>
     transitGatewayConnectPeerArn,
     super.lifecycle,
@@ -32,7 +34,7 @@ final class AwsNetworkmanagerTransitGatewayConnectPeerAssociation
          argMap: {
            'device_id': deviceId.encodeAs('id'),
            'global_network_id': globalNetworkId.encodeAs('id'),
-           'link_id': ?linkId,
+           'link_id': ?linkId?.encodeAs('id'),
            'transit_gateway_connect_peer_arn': transitGatewayConnectPeerArn
                .encodeAs('arn'),
          },

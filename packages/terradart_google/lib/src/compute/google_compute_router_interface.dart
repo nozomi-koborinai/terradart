@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_interconnect_attachment.dart'
+    show GoogleComputeInterconnectAttachment;
 import '../compute/google_compute_router.dart' show GoogleComputeRouter;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../compute/google_compute_vpn_tunnel.dart' show GoogleComputeVpnTunnel;
@@ -19,7 +21,7 @@ final class GoogleComputeRouterInterface extends Resource {
     TfArg<String>? ipRange,
     TfArg<String>? ipVersion,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
-    TfArg<String>? interconnectAttachment,
+    RefTo<GoogleComputeInterconnectAttachment>? interconnectAttachment,
     RefTo<GoogleComputeVpnTunnel>? vpnTunnel,
     TfArg<String>? privateIpAddress,
     RefTo<GoogleComputeRouterInterface>? redundantInterface,
@@ -38,7 +40,9 @@ final class GoogleComputeRouterInterface extends Resource {
            'ip_range': ?ipRange,
            'ip_version': ?ipVersion,
            'subnetwork': ?subnetwork?.encodeAs('id'),
-           'interconnect_attachment': ?interconnectAttachment,
+           'interconnect_attachment': ?interconnectAttachment?.encodeAs(
+             'self_link',
+           ),
            'vpn_tunnel': ?vpnTunnel?.encodeAs('name'),
            'private_ip_address': ?privateIpAddress,
            'redundant_interface': ?redundantInterface?.encodeAs('name'),

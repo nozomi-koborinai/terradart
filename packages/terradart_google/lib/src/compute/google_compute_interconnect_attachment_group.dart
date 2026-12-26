@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_interconnect_attachment.dart'
+    show GoogleComputeInterconnectAttachment;
+import '../compute/google_compute_interconnect_group.dart'
+    show GoogleComputeInterconnectGroup;
+
 /// Sensitive field paths for `google_compute_interconnect_attachment_group`.
 const Set<String> _googleComputeInterconnectAttachmentGroupSensitive =
     <String>{};
@@ -16,13 +21,13 @@ final class ComputeInterconnectAttachmentGroupAttachments {
     required this.name,
   });
 
-  final TfArg<String>? attachment;
+  final RefTo<GoogleComputeInterconnectAttachment>? attachment;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'attachment': ?attachment?.toTfJson(),
+    'attachment': ?attachment?.encodeAs('self_link').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -98,7 +103,7 @@ final class GoogleComputeInterconnectAttachmentGroup extends Resource {
     super.localName, {
     required TfArg<String> name,
     required ComputeInterconnectAttachmentGroupIntent intent,
-    TfArg<String>? interconnectGroup,
+    RefTo<GoogleComputeInterconnectGroup>? interconnectGroup,
     List<ComputeInterconnectAttachmentGroupAttachments>? attachments,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -112,7 +117,7 @@ final class GoogleComputeInterconnectAttachmentGroup extends Resource {
          argMap: {
            'name': name,
            'intent': TfArg.literal(intent.encode()),
-           'interconnect_group': ?interconnectGroup,
+           'interconnect_group': ?interconnectGroup?.encodeAs('id'),
            if (attachments != null)
              'attachments': TfArg.literal([
                for (final e in attachments) e.encode(),
