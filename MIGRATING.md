@@ -14303,6 +14303,64 @@ The Terraform JSON is unchanged.
 | `DataAppwriteDomain('main', domain: .literal('example.com'))` | `DataAppwriteDomain('main', identifier: .domain(.literal('example.com')))` |
 | `DataAppwriteProxyRule('dash', domain: .literal('app.example.com'))` | `DataAppwriteProxyRule('dash', identifier: .domain(.literal('app.example.com')))` |
 
+### Cloudflare exclusive groups are one sealed argument
+
+**Breaking (`terradart_cloudflare`).** Each group below took separate optional
+arguments for mutually exclusive inputs. It is now one required sealed argument
+named for the concept, with one variant per input. Inside
+`CloudflareZeroTrustCasbIntegration`, `ZeroTrustCasbIntegrationAnthropic` and
+`ZeroTrustCasbIntegrationOpenai` are now sealed classes with one variant per
+authentication method. The Terraform JSON for the same choice is unchanged.
+
+| Before | After |
+|---|---|
+| `CloudflareWafPayloadLoggingKey('k', accountId: .literal('acc'), publicKey: .literal('pk'))` | `CloudflareWafPayloadLoggingKey('k', scope: .accountId(.literal('acc')), publicKey: .literal('pk'))` |
+| `CloudflareWafPayloadLoggingKey('k', zoneId: .literal('z'), publicKey: .literal('pk'))` | `CloudflareWafPayloadLoggingKey('k', scope: .zoneId(.literal('z')), publicKey: .literal('pk'))` |
+| `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('anthropic'), paused: .literal(false), anthropic: ZeroTrustCasbIntegrationAnthropic(anthropicAdminApiKey: .new(apiKey: apiKey)))` | `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('anthropic'), vendor: .anthropic(.anthropicAdminApiKey(.new(apiKey: apiKey))), paused: .literal(false))` |
+| `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('openai'), paused: .literal(false), openai: ZeroTrustCasbIntegrationOpenai(chatgptStandardApiKey: .new(adminApiKey: apiKey, organizationId: .literal('org'))))` | `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('openai'), vendor: .openai(.chatgptStandardApiKey(.new(adminApiKey: apiKey, organizationId: .literal('org')))), paused: .literal(false))` |
+| `DataCloudflareWafPayloadLoggingKey('k', accountId: .literal('acc'))` | `DataCloudflareWafPayloadLoggingKey('k', scope: .accountId(.literal('acc')))` |
+| `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), id: .literal('id'))` | `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), lookup: .id(.literal('id')))` |
+| `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), filter: .new(direction: .asc))` | `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), lookup: .filter(.new(direction: .asc)))` |
+
+The sealed arguments by type:
+
+- `CloudflareWafPayloadLoggingKey`: `scope` replaces `accountId` and `zoneId`.
+- `CloudflareZeroTrustCasbIntegration`: `vendor` replaces `anthropic`, `aws`,
+  `box`, `googleCloudPlatform`, `googleWorkspace`, and `openai`.
+  `ZeroTrustCasbIntegrationAnthropic` seals `anthropicAdminApiKey`,
+  `anthropicComplianceApiKey`, and `anthropicWorkspaceApiKey`;
+  `ZeroTrustCasbIntegrationOpenai` seals `chatgptComplianceApiKey` and
+  `chatgptStandardApiKey`.
+- `DataCloudflareLogExplorerDatasets`: `scope` replaces `accountId` and
+  `zoneId`.
+- `DataCloudflareWafPayloadLoggingKey`: `scope` replaces `accountId` and
+  `zoneId`.
+- `DataCloudflareZeroTrustCasbFindingType`: `lookup` replaces `findingTypeId`
+  and `filter`.
+- `DataCloudflareZeroTrustCasbIntegration`: `lookup` replaces `id` and `filter`.
+- `DataCloudflareZeroTrustCwsBasicAuthCredential`: `lookup` replaces
+  `credentialId` and `filter`.
+- `DataCloudflareZeroTrustCwsBasicAuthSecret`: `lookup` replaces `secretId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsDeployment`: `lookup` replaces `deploymentId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsDomainAcl`: `lookup` replaces `domainAclId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsPolicy`: `lookup` replaces `policyId` and
+  `findOneBy`.
+- `DataCloudflareZeroTrustCwsPolicySet`: `lookup` replaces `policySetId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsRegoMetadata`: `lookup` replaces `regoMetadataId`
+  and `filter`.
+- `DataCloudflareZeroTrustCwsRegoModule`: `lookup` replaces `regoModuleId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsTenantStructure`: `lookup` replaces `structureId`
+  and `filter`.
+- `DataCloudflareZeroTrustCwsTenantStructureNode`: `lookup` replaces `nodeId`
+  and `filter`.
+- `DataCloudflareZeroTrustCwsWorkload`: `lookup` replaces `workloadId` and
+  `findOneBy`.
+
 ### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_cloudflare`).** 127 more arguments (165 schema inputs)

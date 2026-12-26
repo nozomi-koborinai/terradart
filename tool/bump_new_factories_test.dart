@@ -86,38 +86,74 @@ const terradartAwsCatalog = <CatalogEntry>[
     test('a green stack covering data sources leaves new resources '
         'awaiting', () {
       expect(
-        awaitingExample(readCatalog(catalog), {
-          'dataSource',
-        }, green(const [])).map((f) => f.className),
+        awaitingExample(
+          readCatalog(catalog),
+          {'dataSource'},
+          [green(const [])],
+        ).map((f) => f.className),
         ['AwsNew', 'AwsOld'],
       );
     });
 
     test('a factory the stack left out awaits an example', () {
       expect(
-        awaitingExample(readCatalog(catalog), {
-          'resource',
-          'dataSource',
-        }, green(const [newDataRejected])).map((f) => f.className),
+        awaitingExample(
+          readCatalog(catalog),
+          {'resource', 'dataSource'},
+          [
+            green(const [newDataRejected]),
+          ],
+        ).map((f) => f.className),
         ['AwsNewData'],
       );
     });
 
+    test(
+      'a lane with two stacks covers only the kinds of its green stacks',
+      () {
+        const resourceGreen = CoverageGreen(
+          slug: 'google_leftover',
+          dummiesPath: 'tool/coverage_dummies/google_leftover.yaml',
+          covers: {FactoryKind.resource},
+          engine: 'tofu 1.13.1',
+          providers: {'hashicorp/google': '8.12.0'},
+          learned: [],
+          excluded: [],
+          pruned: [],
+        );
+        const dataBroken = CoverageBroken(
+          slug: 'data_source_leftover',
+          stage: OracleStage.validate,
+          logExcerpt: 'failed',
+        );
+        expect(
+          awaitingExample(
+            readCatalog(catalog),
+            {'resource', 'dataSource'},
+            const [resourceGreen, dataBroken],
+          ).map((f) => f.className),
+          ['AwsNewData'],
+        );
+      },
+    );
+
     test('no verdict, or a broken one, covers nothing', () {
       final factories = readCatalog(catalog);
       expect(
-        awaitingExample(factories, {'resource', 'dataSource'}, null),
+        awaitingExample(factories, {'resource', 'dataSource'}, const []),
         factories,
       );
       expect(
         awaitingExample(
           factories,
           {'resource', 'dataSource'},
-          const CoverageBroken(
-            slug: 'aws_leftover',
-            stage: OracleStage.init,
-            logExcerpt: 'registry unreachable',
-          ),
+          const [
+            CoverageBroken(
+              slug: 'aws_leftover',
+              stage: OracleStage.init,
+              logExcerpt: 'registry unreachable',
+            ),
+          ],
         ),
         factories,
       );
@@ -129,13 +165,12 @@ const terradartAwsCatalog = <CatalogEntry>[
         'added_data_sources': ['aws_new'],
       }, readCatalog(catalog));
       expect(
-        leftExisting(
+        leftExisting([
           green(const [newDataRejected, oldRejected]),
-          factories,
-        ).map((e) => e.className),
+        ], factories).map((e) => e.className),
         ['AwsOld'],
       );
-      expect(leftExisting(null, factories), isEmpty);
+      expect(leftExisting(const [], factories), isEmpty);
     });
 
     test('left-out factories carry why on their awaiting-example line', () {

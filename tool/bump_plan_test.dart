@@ -106,6 +106,7 @@ void main() {
     );
     expect(
       google['example_generator'],
+      'tool/generate_google_leftover_example.dart,'
       'tool/generate_data_source_leftover_example.dart',
     );
   });
@@ -125,7 +126,7 @@ void main() {
 
   test('which new factories each lane example generator covers', () {
     final covers = {for (final l in lanes) l.lane.name: l.exampleCovers};
-    expect(covers['google'], {'dataSource'});
+    expect(covers['google'], {'resource', 'dataSource'});
     expect(covers['appwrite'], {'resource', 'dataSource'});
     expect(covers['cloudflare'], {'resource', 'dataSource'});
     expect(covers['aws'], {'resource', 'dataSource'});
@@ -264,7 +265,6 @@ providers:
         'ride_along_schema_dir',
         'ride_along_package',
         'ride_along_manifest',
-        'example_generator',
       ]) {
         final path = m[key]! as String;
         if (path.isEmpty) continue;
@@ -272,6 +272,13 @@ providers:
           FileSystemEntity.typeSync(path),
           isNot(FileSystemEntityType.notFound),
           reason: '${lane.lane.name} $key $path',
+        );
+      }
+      for (final path in lane.exampleGenerators) {
+        expect(
+          FileSystemEntity.typeSync(path),
+          isNot(FileSystemEntityType.notFound),
+          reason: '${lane.lane.name} example_generator $path',
         );
       }
     }

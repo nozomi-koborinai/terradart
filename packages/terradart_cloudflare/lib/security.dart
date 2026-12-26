@@ -69,7 +69,11 @@ export 'src/data/cloudflare_vulnerability_scanner_target_environment.dart'
 export 'src/data/cloudflare_vulnerability_scanner_target_environments.dart'
     show DataCloudflareVulnerabilityScannerTargetEnvironments;
 export 'src/data/cloudflare_waf_payload_logging_key.dart'
-    show DataCloudflareWafPayloadLoggingKey;
+    show
+        DataCloudflareWafPayloadLoggingKey,
+        DataWafPayloadLoggingKeyScope,
+        DataWafPayloadLoggingKeyScopeAccountId,
+        DataWafPayloadLoggingKeyScopeZoneId;
 export 'src/security/cloudflare_bot_management.dart'
     show
         BotManagementAiAgents,
@@ -139,4 +143,8 @@ export 'src/security/cloudflare_vulnerability_scanner_target_environment.dart'
         VulnerabilityScannerTargetEnvironmentTarget,
         VulnerabilityScannerTargetEnvironmentType;
 export 'src/security/cloudflare_waf_payload_logging_key.dart'
-    show CloudflareWafPayloadLoggingKey;
+    show
+        CloudflareWafPayloadLoggingKey,
+        WafPayloadLoggingKeyScope,
+        WafPayloadLoggingKeyScopeAccountId,
+        WafPayloadLoggingKeyScopeZoneId;

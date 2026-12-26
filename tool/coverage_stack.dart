@@ -14,6 +14,7 @@ import 'generate_aws_leftover_example.dart' show awsLeftoverStack;
 import 'generate_azure_leftover_example.dart' show azureLeftoverStack;
 import 'generate_cloudflare_leftover_example.dart' show cloudflareLeftoverStack;
 import 'generate_data_source_leftover_example.dart' show googleDataSourceStack;
+import 'generate_google_leftover_example.dart' show googleLeftoverStack;
 import 'generate_supabase_leftover_example.dart' show supabaseLeftoverStack;
 import 'provider_diagnostics.dart';
 import 'validate_engine.dart'
@@ -22,6 +23,10 @@ import 'wrap_lanes.dart' show providersPath;
 
 abstract interface class CoverageStackGenerator {
   String get slug;
+
+  String get dummiesName;
+
+  Set<FactoryKind> get coveredKinds;
 
   Set<String> get bindings;
 
@@ -36,6 +41,7 @@ final class RenderedStack {
 }
 
 const Map<String, CoverageStackGenerator> kCoverageStacks = {
+  'tool/generate_google_leftover_example.dart': googleLeftoverStack,
   'tool/generate_data_source_leftover_example.dart': googleDataSourceStack,
   'tool/generate_aws_leftover_example.dart': awsLeftoverStack,
   'tool/generate_cloudflare_leftover_example.dart': cloudflareLeftoverStack,
@@ -55,29 +61,44 @@ final class CoverageLane {
   }) : stackPath =
            stackPath ?? 'examples/${generator.slug}_quickstart/lib/main.dart';
 
-  static CoverageLane read(String name) {
+  static CoverageLane read(String name) => readAll(name).single;
+
+  static List<CoverageLane> readAll(String name) {
     final bump =
         parseBumpLanes(
           File(providersPath).readAsStringSync(),
         ).where((l) => l.lane.name == name).firstOrNull ??
         (throw ArgumentError.value(name, 'lane', 'no bump lane'));
-    final generator =
-        kCoverageStacks[bump.exampleGenerator] ??
-        (throw ArgumentError.value(name, 'lane', 'no coverage stack'));
+    if (bump.exampleGenerators.isEmpty) {
+      throw ArgumentError.value(name, 'lane', 'no coverage stack');
+    }
     final manifest =
         manifestForPackage(p.basename(bump.lane.outputPackage)) ??
         (throw StateError('no migration manifest for ${bump.lane.name}'));
-    return CoverageLane(
-      name: name,
-      generator: generator,
-      manifest: manifest,
-      dummies: CoverageDummies.load(
-        name,
-        manifest: manifest,
-        bindings: generator.bindings,
-      ),
-      debtListed: _debtListed(File('tool/example_debt.yaml')),
-    );
+    final debt = _debtListed(File('tool/example_debt.yaml'));
+    return [
+      for (final path in bump.exampleGenerators)
+        () {
+          final generator =
+              kCoverageStacks[path] ??
+              (throw ArgumentError.value(
+                path,
+                'generator',
+                'no coverage stack',
+              ));
+          return CoverageLane(
+            name: name,
+            generator: generator,
+            manifest: manifest,
+            dummies: CoverageDummies.load(
+              generator.dummiesName,
+              manifest: manifest,
+              bindings: generator.bindings,
+            ),
+            debtListed: debt,
+          );
+        }(),
+    ];
   }
 
   final String name;
@@ -169,6 +190,12 @@ Future<CoverageVerdict> runCoverageStack(
 }) async {
   oracle ??= ProcessOracle();
   final slug = lane.generator.slug;
+  final dummiesPath = lane.generator.dummiesName == lane.name
+      ? null
+      : 'tool/coverage_dummies/${lane.generator.dummiesName}.yaml';
+  final covers = lane.generator.coveredKinds.length < FactoryKind.values.length
+      ? lane.generator.coveredKinds
+      : null;
   final stack = File(lane.stackPath);
   final ledger = File(lane.dummies.path);
   final before = (
@@ -241,6 +268,7 @@ Future<CoverageVerdict> runCoverageStack(
         restore();
         return CoverageBroken(
           slug: slug,
+          dummiesPath: dummiesPath,
           stage: OracleStage.render,
           logExcerpt: _excerpt('$e'),
         );
@@ -256,6 +284,8 @@ Future<CoverageVerdict> runCoverageStack(
           }
           return CoverageGreen(
             slug: slug,
+            dummiesPath: dummiesPath,
+            covers: covers,
             engine: engine,
             providers: providers,
             learned: [
@@ -286,6 +316,7 @@ Future<CoverageVerdict> runCoverageStack(
           restore();
           return CoverageBroken(
             slug: slug,
+            dummiesPath: dummiesPath,
             stage: stage,
             logExcerpt: _excerpt(log),
           );
@@ -299,6 +330,7 @@ Future<CoverageVerdict> runCoverageStack(
             restore();
             return CoverageBroken(
               slug: slug,
+              dummiesPath: dummiesPath,
               stage: OracleStage.validate,
               logExcerpt: _excerpt(
                 [...stackLevel, ...outside].map(_describe).join('\n'),
@@ -744,26 +776,30 @@ Future<void> main(List<String> args) async {
     );
     exit(64);
   }
-  final CoverageLane lane;
+  final List<CoverageLane> lanes;
   try {
-    lane = CoverageLane.read(name);
+    lanes = CoverageLane.readAll(name);
   } on ArgumentError catch (e) {
     stderr.writeln('coverage_stack: ${e.message}: ${e.invalidValue}');
     exit(64);
   }
-  final verdict = await runCoverageStack(lane);
+  final verdicts = <CoverageVerdict>[
+    for (final lane in lanes) await runCoverageStack(lane),
+  ];
   if (flags.option('out') case final out?) {
     File(out).writeAsStringSync(
-      '${const JsonEncoder.withIndent('  ').convert(encodeVerdict(verdict))}\n',
+      '${const JsonEncoder.withIndent('  ').convert(encodeVerdicts(verdicts))}\n',
     );
   }
-  print(switch (verdict) {
-    CoverageGreen(:final engine, :final learned, :final excluded) =>
-      'coverage stack ${verdict.slug}: green ($engine), '
-          '${learned.length} learned, ${excluded.length} left out',
-    CoverageBroken(:final stage, :final logExcerpt) =>
-      'coverage stack ${verdict.slug}: fails ${stage.name}\n$logExcerpt',
-  });
+  for (final verdict in verdicts) {
+    print(switch (verdict) {
+      CoverageGreen(:final engine, :final learned, :final excluded) =>
+        'coverage stack ${verdict.slug}: green ($engine), '
+            '${learned.length} learned, ${excluded.length} left out',
+      CoverageBroken(:final stage, :final logExcerpt) =>
+        'coverage stack ${verdict.slug}: fails ${stage.name}\n$logExcerpt',
+    });
+  }
 }
 
 final _enumListType = RegExp(r'\bEnumList<\s*(\w+)\s*>');

@@ -4,3 +4,8 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// The custom topic list of AI Security for Apps on a zone. [topics] replaces
+  /// the whole list. Destroying this resource only drops it from Terraform state:
+  /// the zone keeps the topics.

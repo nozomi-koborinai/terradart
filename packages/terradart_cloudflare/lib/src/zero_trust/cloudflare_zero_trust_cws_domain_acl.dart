@@ -67,8 +67,8 @@ final class CloudflareZeroTrustCwsDomainAcl extends Resource {
   CloudflareZeroTrustCwsDomainAcl(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required ZeroTrustCwsDomainAclDefaultAction defaultAction,
     required TfArg<String> name,
+    required ZeroTrustCwsDomainAclDefaultAction defaultAction,
     required List<ZeroTrustCwsDomainAclEntries> entries,
     super.lifecycle,
     super.dependsOn,
@@ -78,8 +78,8 @@ final class CloudflareZeroTrustCwsDomainAcl extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'default_action': defaultAction,
            'name': name,
+           'default_action': defaultAction,
            'entries': TfArg.literal([for (final e in entries) e.encode()]),
          },
        );

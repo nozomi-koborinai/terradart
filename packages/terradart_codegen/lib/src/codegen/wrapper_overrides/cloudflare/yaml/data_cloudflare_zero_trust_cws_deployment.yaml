@@ -5,3 +5,10 @@ deriveClassDoc: true
 deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
+deriveExactlyOne: true
+
+exactlyOneOf:
+  - "deployment_id, filter"
+
+sealedNames:
+  "deployment_id, filter": lookup

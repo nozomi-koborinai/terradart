@@ -9,7 +9,6 @@ const _scopeIsLookup = {'DataCloudflareAccount', 'DataCloudflareZone'};
 const _optionalExtras = <String, List<String>>{
   'CloudflareCustomSsl': ['customCsrId'],
   'CloudflareWorkersScript': ['content'],
-  'CloudflareZeroTrustCasbIntegration': ['anthropic'],
 };
 
 const cloudflareLeftoverStack = LeftoverStackGenerator(

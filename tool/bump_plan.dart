@@ -44,7 +44,7 @@ class BumpLane {
     required this.scaffold,
     required this.dataSources,
     required this.rideAlong,
-    required this.exampleGenerator,
+    required this.exampleGenerators,
     required this.exampleCovers,
     required this.mm,
   });
@@ -59,9 +59,12 @@ class BumpLane {
   final String scaffold;
   final bool dataSources;
   final WrapLane? rideAlong;
-  final String? exampleGenerator;
+  final List<String> exampleGenerators;
   final Set<String> exampleCovers;
   final bool mm;
+
+  String? get exampleGenerator =>
+      exampleGenerators.isEmpty ? null : exampleGenerators.join(',');
 
   Map<String, Object> toMatrix() => {
     'lane': lane.name,
@@ -123,18 +126,27 @@ List<BumpLane> parseBumpLanes(String providersYaml) {
     if (rideAlongName != null && rideAlong == null) {
       throw FormatException('lane $name: bump.rideAlong names no lane');
     }
-    final generator = bump['exampleGenerator'];
-    if (generator != null && generator is! String) {
+    final rawGenerator = bump['exampleGenerator'];
+    final List<String> generators;
+    if (rawGenerator == null) {
+      generators = const [];
+    } else if (rawGenerator is String && rawGenerator.isNotEmpty) {
+      generators = [rawGenerator];
+    } else if (rawGenerator is YamlList &&
+        rawGenerator.isNotEmpty &&
+        rawGenerator.every((e) => e is String && e.isNotEmpty)) {
+      generators = List<String>.unmodifiable(rawGenerator.cast<String>());
+    } else {
       throw FormatException('lane $name: bump.exampleGenerator not a path');
     }
     final covers = bump['exampleCovers'];
-    if (covers != null && generator == null) {
+    if (covers != null && generators.isEmpty) {
       throw FormatException(
         'lane $name: bump.exampleCovers needs bump.exampleGenerator',
       );
     }
     final coveredKinds = switch (covers ?? 'all') {
-      _ when generator == null => const <String>{},
+      _ when generators.isEmpty => const <String>{},
       'all' => const {'resource', 'dataSource'},
       'dataSources' => const {'dataSource'},
       _ => throw FormatException(
@@ -150,7 +162,7 @@ List<BumpLane> parseBumpLanes(String providersYaml) {
         scaffold: field('scaffold', oneOf: {'wrap-init', 'lane'}),
         dataSources: bump['dataSources'] == true,
         rideAlong: rideAlong,
-        exampleGenerator: generator as String?,
+        exampleGenerators: generators,
         exampleCovers: coveredKinds,
         mm: entry['mm'] == true,
       ),
