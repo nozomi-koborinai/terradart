@@ -11,15 +11,19 @@ const Set<String> _cloudflareZeroTrustCwsTenantStructureNodeSensitive =
     <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_tenant_structure_node`.
+///
+/// [nodeKind] depends on the application of the tenant structure: `root`, `ou` or
+/// `account` for `aws`, and `org`, `account` or `zone` for `cloudflare`. Every
+/// node except the root needs a [parent].
 final class CloudflareZeroTrustCwsTenantStructureNode extends Resource {
   CloudflareZeroTrustCwsTenantStructureNode(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? name,
+    required RefTo<CloudflareZeroTrustCwsTenantStructure> structureId,
     required TfArg<String> nativeId,
     required TfArg<String> nodeKind,
     TfArg<String>? parent,
-    required RefTo<CloudflareZeroTrustCwsTenantStructure> structureId,
+    TfArg<String>? name,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,11 +32,11 @@ final class CloudflareZeroTrustCwsTenantStructureNode extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'name': ?name,
+           'structure_id': structureId.encodeAs('id'),
            'native_id': nativeId,
            'node_kind': nodeKind,
            'parent': ?parent,
-           'structure_id': structureId.encodeAs('id'),
+           'name': ?name,
          },
        );
 

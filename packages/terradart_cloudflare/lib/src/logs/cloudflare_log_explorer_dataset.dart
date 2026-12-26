@@ -109,11 +109,11 @@ final class CloudflareLogExplorerDataset extends Resource {
     super.localName, {
     required LogExplorerDatasetScope scope,
     required TfArg<String> dataset,
-    TfArg<bool>? deletionProtection,
     TfArg<bool>? enabled,
+    List<LogExplorerDatasetFields>? fields,
     TfArg<String>? filter,
     TfArg<bool>? filterAttackTraffic,
-    List<LogExplorerDatasetFields>? fields,
+    TfArg<bool>? deletionProtection,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -123,12 +123,12 @@ final class CloudflareLogExplorerDataset extends Resource {
          argMap: {
            ...scope.argMap,
            'dataset': dataset,
-           'deletion_protection': ?deletionProtection,
            'enabled': ?enabled,
-           'filter': ?filter,
-           'filter_attack_traffic': ?filterAttackTraffic,
            if (fields != null)
              'fields': TfArg.literal([for (final e in fields) e.encode()]),
+           'filter': ?filter,
+           'filter_attack_traffic': ?filterAttackTraffic,
+           'deletion_protection': ?deletionProtection,
          },
        );
 
