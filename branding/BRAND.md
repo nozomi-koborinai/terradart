@@ -101,7 +101,7 @@ branding/
 │   ├── logo-horizontal-dark.svg
 │   ├── hero.svg                       (1600×800, README hero)
 │   ├── app-icon.svg                   (mark on #0B0D12 tile — favicon / app icon source)
-│   ├── social-header.svg              (wordmark + tagline header, 1500×500)
+│   ├── social-header.svg              (1500×600 X header, headline + mark in a cloud)
 │   └── og-card.svg                    (1200×630 social card, terradart.dev og:image)
 ├── png/
 │   ├── mark-light-{512,1024}.png
@@ -117,6 +117,17 @@ branding/
 ```
 
 `og-card.png`, `logo-horizontal-*.png`, `hero-*.png` and everything under `favicon/` are rendered from their SVGs by `website/scripts/render-branding.mjs` (`cd website && node scripts/render-branding.mjs`); `website/scripts/sync-branding.mjs` copies them into `website/public/` before every dev and build.
+
+**X header safe area.** `social-header.svg` is uploaded to X by hand. X crops it to the centered 3:1 (y 50–550), and the iPhone app cuts the sides too (x 124–1375). The app then covers these parts of the image, measured on an iPhone in December 2026:
+
+| Covered by | Area in the 1500×600 image |
+|---|---|
+| Status bar | above y 174 |
+| Back button | x 174–316, y 201–341 |
+| Search button | x 1182–1323, y 201–341 |
+| Profile picture | left of x 420, below y 500 |
+
+On desktop the profile picture is larger and reaches up to about y 356, still left of about x 384 (estimated, not measured). The artwork stays within x 385–1177 and y 205–463; keep the next edit there.
 
 ---
 
