@@ -6,19 +6,15 @@ deriveClassDoc: true
 deriveExactlyOne: true
 deriveOutputGetters: true
 
-# TODO(wrap-init): the class doc derives from the IR (lead line + MM description); uncomment curatedDoc only for artisanal notes the IR cannot derive (worked example, variant guidance, ForceNew callouts) — otherwise delete this placeholder.
-# curatedDoc:
+curatedDoc: |-
+  /// Without [managementProject], Google creates a management project.
+  /// Terraform does not manage that project.
 
 paramOrder:
   - capability_config_id
-  - boundaries
-  - deletion_policy
-  - display_name
-  - management_project
   - parent
   - types
-
-# TODO(wrap-init): verify the `id` / `name` attrs exist on this resource; uncomment the block below and add cross-resource hint getters (e.g. `topic.id` for downstream resources).
-# extraGetters: |2
-#     TfRef<String> get id => TfRef.attribute<String>(this, 'id');
-#     TfRef<String> get name => TfRef.attribute<String>(this, 'name');
+  - boundaries
+  - management_project
+  - display_name
+  - deletion_policy

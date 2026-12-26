@@ -510,14 +510,14 @@ final class VertexAiEvaluationItemProperty {
 final class GoogleVertexAiEvaluationItem extends Resource {
   GoogleVertexAiEvaluationItem(
     super.localName, {
-    TfArg<String>? deletionPolicy,
     required TfArg<String> displayName,
+    required TfArg<String> region,
     required VertexAiEvaluationItemType evaluationItemType,
     required VertexAiEvaluationItemSource source,
-    TfArg<Map<String, String>>? labels,
     TfArg<String>? metadata,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
-    required TfArg<String> region,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -525,14 +525,14 @@ final class GoogleVertexAiEvaluationItem extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
            'display_name': displayName,
+           'region': region,
            'evaluation_item_type': evaluationItemType,
            ...source.argMap,
-           'labels': ?labels,
            'metadata': ?metadata,
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
-           'region': region,
          },
        );
 

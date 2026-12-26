@@ -11,18 +11,21 @@ const Set<String> _googleDesignCenterSpaceSensitive = <String>{};
 ///
 /// Space is a top level resource for managing teams building applications
 /// through Application Design Center.
+///
+/// The project must have application management enabled, which makes it an
+/// App Hub management project. Such a project takes one space per region.
 final class GoogleDesignCenterSpace extends Resource {
   GoogleDesignCenterSpace(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
-    TfArg<String>? displayName,
-    TfArg<bool>? enableGcpSharedTemplates,
-    RefTo<GoogleStorageBucket>? gcsBucket,
-    required TfArg<String> location,
-    TfArg<String>? project,
     required TfArg<String> spaceId,
+    required TfArg<String> location,
+    TfArg<String>? displayName,
+    TfArg<String>? description,
+    RefTo<GoogleStorageBucket>? gcsBucket,
+    TfArg<bool>? enableGcpSharedTemplates,
     TfArg<Map<String, String>>? tags,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,15 +33,15 @@ final class GoogleDesignCenterSpace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'display_name': ?displayName,
-           'enable_gcp_shared_templates': ?enableGcpSharedTemplates,
-           'gcs_bucket': ?gcsBucket?.encodeAs('name'),
-           'location': location,
-           'project': ?project,
            'space_id': spaceId,
+           'location': location,
+           'display_name': ?displayName,
+           'description': ?description,
+           'gcs_bucket': ?gcsBucket?.encodeAs('name'),
+           'enable_gcp_shared_templates': ?enableGcpSharedTemplates,
            'tags': ?tags,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

@@ -9,18 +9,18 @@ const Set<String> _googleDesignCenterSpaceIamPolicySensitive = <String>{};
 
 /// Factory wrapper for `google_design_center_space_iam_policy`.
 ///
-/// Authoritative IAM policy.
+/// Authoritative IAM policy for an Application Design Center space.
 ///
-/// Replaces the entire IAM policy, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_design_center_space_iam_member` for single grants.
+/// `policy_data` replaces the entire IAM policy, also grants made outside
+/// this stack. Prefer [GoogleDesignCenterSpaceIamMember] for single-principal
+/// grants.
 final class GoogleDesignCenterSpaceIamPolicy extends Resource {
   GoogleDesignCenterSpaceIamPolicy(
     super.localName, {
-    TfArg<String>? location,
-    required TfArg<String> policyData,
-    TfArg<String>? project,
     required RefTo<GoogleDesignCenterSpace> space,
+    required TfArg<String> policyData,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,10 +28,10 @@ final class GoogleDesignCenterSpaceIamPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': ?(location ?? space.alsoAs('location')),
-           'policy_data': policyData,
-           'project': ?(project ?? space.alsoAs('project')),
            'space_id': space.encodeAs('space_id'),
+           'policy_data': policyData,
+           'location': ?(location ?? space.alsoAs('location')),
+           'project': ?(project ?? space.alsoAs('project')),
          },
        );
 
