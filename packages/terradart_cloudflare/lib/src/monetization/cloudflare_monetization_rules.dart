@@ -70,6 +70,12 @@ extension type const MonetizationRulesScheme._(TfArg<String> _)
 }
 
 /// Factory wrapper for `cloudflare_monetization_rules`.
+///
+/// The full set of payment rules of a zone: a rule that is not in [rules] is
+/// deleted, and destroying this resource deletes them all.
+///
+/// [MonetizationRules.price] is required for the `exact` and `upto` schemes and
+/// must be left out for `origin_controlled`.
 final class CloudflareMonetizationRules extends Resource {
   CloudflareMonetizationRules(
     super.localName, {

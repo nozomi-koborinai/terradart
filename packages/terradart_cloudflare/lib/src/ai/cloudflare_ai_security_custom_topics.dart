@@ -26,6 +26,10 @@ final class AiSecurityCustomTopics {
 }
 
 /// Factory wrapper for `cloudflare_ai_security_custom_topics`.
+///
+/// The custom topic list of AI Security for Apps on a zone. [topics] replaces
+/// the whole list. Destroying this resource only drops it from Terraform state:
+/// the zone keeps the topics.
 final class CloudflareAiSecurityCustomTopics extends Resource {
   CloudflareAiSecurityCustomTopics(
     super.localName, {

@@ -4,3 +4,15 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - zone_id
+  - enabled
+  - contact
+  - expires
+  - policy
+  - encryption
+  - acknowledgments
+  - hiring
+  - canonical
+  - preferred_languages
