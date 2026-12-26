@@ -14,6 +14,9 @@ export 'src/digital/azurerm_digital_twins_endpoint_eventhub.dart'
 export 'src/digital/azurerm_digital_twins_endpoint_servicebus.dart'
     show AzurermDigitalTwinsEndpointServicebus;
 export 'src/digital/azurerm_digital_twins_instance.dart'
-    show AzurermDigitalTwinsInstance, DigitalTwinsInstanceIdentity;
+    show
+        AzurermDigitalTwinsInstance,
+        DigitalTwinsInstanceIdentity,
+        DigitalTwinsInstanceType;
 export 'src/digital/azurerm_digital_twins_time_series_database_connection.dart'
     show AzurermDigitalTwinsTimeSeriesDatabaseConnection;

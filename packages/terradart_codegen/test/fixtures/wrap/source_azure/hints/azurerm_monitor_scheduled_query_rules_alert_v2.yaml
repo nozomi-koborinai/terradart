@@ -40,6 +40,12 @@ properties:
       - "PT5H"
       - "PT6H"
       - "P1D"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: mute_actions_after_alert_duration
     enum_values:
       - "PT5M"

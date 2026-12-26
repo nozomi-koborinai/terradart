@@ -180,7 +180,7 @@ final class CosmosdbAccountBackup {
 
   final CosmosdbAccountTier? tier;
 
-  final CosmosdbAccountType type;
+  final CosmosdbAccountBackupType type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -236,17 +236,20 @@ extension type const CosmosdbAccountTier._(TfArg<String> _)
 }
 
 /// `type` — derived from the provider schema description.
-extension type const CosmosdbAccountType._(TfArg<String> _)
+extension type const CosmosdbAccountBackupType._(TfArg<String> _)
     implements TfArg<String> {
-  CosmosdbAccountType.variable(String name) : this._(TfArg.variable(name));
-  CosmosdbAccountType.expression(String template)
+  CosmosdbAccountBackupType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbAccountBackupType.expression(String template)
     : this._(TfArg.expression(template));
-  const CosmosdbAccountType.arg(TfArg<String> arg) : this._(arg);
+  const CosmosdbAccountBackupType.arg(TfArg<String> arg) : this._(arg);
 
-  static const continuous = CosmosdbAccountType._(TfArgLiteral('Continuous'));
-  static const periodic = CosmosdbAccountType._(TfArgLiteral('Periodic'));
+  static const continuous = CosmosdbAccountBackupType._(
+    TfArgLiteral('Continuous'),
+  );
+  static const periodic = CosmosdbAccountBackupType._(TfArgLiteral('Periodic'));
 
-  static const List<CosmosdbAccountType> values = [continuous, periodic];
+  static const List<CosmosdbAccountBackupType> values = [continuous, periodic];
 }
 
 /// Typed helper for the `capabilities` block of
@@ -527,13 +530,39 @@ final class CosmosdbAccountIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final CosmosdbAccountIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CosmosdbAccountIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  CosmosdbAccountIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbAccountIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CosmosdbAccountIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<CosmosdbAccountIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `restore` block of

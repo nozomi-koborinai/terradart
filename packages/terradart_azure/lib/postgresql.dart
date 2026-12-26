@@ -24,6 +24,7 @@ export 'src/postgresql/azurerm_postgresql_flexible_server.dart'
         PostgresqlFlexibleServerReplicationRole,
         PostgresqlFlexibleServerStorageTier,
         PostgresqlFlexibleServerStorageType,
+        PostgresqlFlexibleServerType,
         PostgresqlFlexibleServerVersion;
 export 'src/postgresql/azurerm_postgresql_flexible_server_active_directory_administrator.dart'
     show

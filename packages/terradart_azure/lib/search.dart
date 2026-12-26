@@ -14,7 +14,8 @@ export 'src/search/azurerm_search_service.dart'
         SearchServiceIdentity,
         SearchServiceNetworkRuleBypassOption,
         SearchServiceSemanticSearchSku,
-        SearchServiceSku;
+        SearchServiceSku,
+        SearchServiceType;
 export 'src/search/azurerm_search_service_datasource_blob.dart'
     show
         AzurermSearchServiceDatasourceBlob,

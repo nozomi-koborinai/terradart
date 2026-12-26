@@ -15,6 +15,7 @@ export 'src/machine_learning/azurerm_machine_learning_compute_cluster.dart'
         MachineLearningComputeClusterIdentity,
         MachineLearningComputeClusterScaleSettings,
         MachineLearningComputeClusterSsh,
+        MachineLearningComputeClusterType,
         MachineLearningComputeClusterVmPriority;
 export 'src/machine_learning/azurerm_machine_learning_compute_instance.dart'
     show
@@ -22,7 +23,8 @@ export 'src/machine_learning/azurerm_machine_learning_compute_instance.dart'
         MachineLearningComputeInstanceAssignToUser,
         MachineLearningComputeInstanceAuthorizationType,
         MachineLearningComputeInstanceIdentity,
-        MachineLearningComputeInstanceSsh;
+        MachineLearningComputeInstanceSsh,
+        MachineLearningComputeInstanceType;
 export 'src/machine_learning/azurerm_machine_learning_datastore_blobstorage.dart'
     show
         AzurermMachineLearningDatastoreBlobstorage,
@@ -43,7 +45,8 @@ export 'src/machine_learning/azurerm_machine_learning_inference_cluster.dart'
         AzurermMachineLearningInferenceCluster,
         MachineLearningInferenceClusterIdentity,
         MachineLearningInferenceClusterPurpose,
-        MachineLearningInferenceClusterSsl;
+        MachineLearningInferenceClusterSsl,
+        MachineLearningInferenceClusterType;
 export 'src/machine_learning/azurerm_machine_learning_registry.dart'
     show
         AzurermMachineLearningRegistry,
@@ -51,11 +54,13 @@ export 'src/machine_learning/azurerm_machine_learning_registry.dart'
         MachineLearningRegistryPublicNetworkAccess,
         MachineLearningRegistryReplicationRegion,
         MachineLearningRegistryReplicationRegionSystemCreatedStorageAccountType,
-        MachineLearningRegistrySystemCreatedStorageAccountType;
+        MachineLearningRegistrySystemCreatedStorageAccountType,
+        MachineLearningRegistryType;
 export 'src/machine_learning/azurerm_machine_learning_synapse_spark.dart'
     show
         AzurermMachineLearningSynapseSpark,
-        MachineLearningSynapseSparkIdentity;
+        MachineLearningSynapseSparkIdentity,
+        MachineLearningSynapseSparkType;
 export 'src/machine_learning/azurerm_machine_learning_workspace.dart'
     show
         AzurermMachineLearningWorkspace,
@@ -67,7 +72,8 @@ export 'src/machine_learning/azurerm_machine_learning_workspace.dart'
         MachineLearningWorkspaceManagedNetwork,
         MachineLearningWorkspaceServerlessCompute,
         MachineLearningWorkspaceSkuName,
-        MachineLearningWorkspaceStorageAccountAccessType;
+        MachineLearningWorkspaceStorageAccountAccessType,
+        MachineLearningWorkspaceType;
 export 'src/machine_learning/azurerm_machine_learning_workspace_network_outbound_rule_fqdn.dart'
     show AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn;
 export 'src/machine_learning/azurerm_machine_learning_workspace_network_outbound_rule_private_endpoint.dart'

@@ -23,7 +23,10 @@ export 'src/data_share/azurerm_data_share.dart'
         DataShareRecurrence,
         DataShareSnapshotSchedule;
 export 'src/data_share/azurerm_data_share_account.dart'
-    show AzurermDataShareAccount, DataShareAccountIdentity;
+    show
+        AzurermDataShareAccount,
+        DataShareAccountIdentity,
+        DataShareAccountType;
 export 'src/data_share/azurerm_data_share_dataset_blob_storage.dart'
     show
         AzurermDataShareDatasetBlobStorage,

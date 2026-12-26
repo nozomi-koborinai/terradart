@@ -21,13 +21,39 @@ final class DatabricksAccessConnectorIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final DatabricksAccessConnectorType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DatabricksAccessConnectorType._(TfArg<String> _)
+    implements TfArg<String> {
+  DatabricksAccessConnectorType.variable(String name)
+    : this._(TfArg.variable(name));
+  DatabricksAccessConnectorType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DatabricksAccessConnectorType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DatabricksAccessConnectorType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DatabricksAccessConnectorType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = DatabricksAccessConnectorType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<DatabricksAccessConnectorType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_databricks_access_connector`.

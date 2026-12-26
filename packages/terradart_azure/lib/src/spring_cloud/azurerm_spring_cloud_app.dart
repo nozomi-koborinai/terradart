@@ -54,13 +54,38 @@ final class SpringCloudAppIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final SpringCloudAppType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SpringCloudAppType._(TfArg<String> _)
+    implements TfArg<String> {
+  SpringCloudAppType.variable(String name) : this._(TfArg.variable(name));
+  SpringCloudAppType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SpringCloudAppType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SpringCloudAppType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = SpringCloudAppType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = SpringCloudAppType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<SpringCloudAppType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `ingress_settings` block of

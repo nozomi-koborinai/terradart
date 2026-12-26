@@ -10,4 +10,5 @@ export 'src/video/azurerm_video_indexer_account.dart'
         AzurermVideoIndexerAccount,
         VideoIndexerAccountIdentity,
         VideoIndexerAccountPublicNetworkAccess,
-        VideoIndexerAccountStorage;
+        VideoIndexerAccountStorage,
+        VideoIndexerAccountType;

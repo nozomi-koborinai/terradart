@@ -737,13 +737,39 @@ final class LinuxVirtualMachineScaleSetIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxVirtualMachineScaleSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxVirtualMachineScaleSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxVirtualMachineScaleSetType.variable(String name)
+    : this._(TfArg.variable(name));
+  LinuxVirtualMachineScaleSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxVirtualMachineScaleSetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxVirtualMachineScaleSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxVirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxVirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxVirtualMachineScaleSetType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_interface` block of

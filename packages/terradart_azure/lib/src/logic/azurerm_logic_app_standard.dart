@@ -162,7 +162,7 @@ final class LogicAppStandardConnectionString {
 
   final TfArg<String> name;
 
-  final LogicAppStandardType type;
+  final LogicAppStandardConnectionStringType type;
 
   final Sensitive<String> value;
 
@@ -175,28 +175,50 @@ final class LogicAppStandardConnectionString {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const LogicAppStandardType._(TfArg<String> _)
+extension type const LogicAppStandardConnectionStringType._(TfArg<String> _)
     implements TfArg<String> {
-  LogicAppStandardType.variable(String name) : this._(TfArg.variable(name));
-  LogicAppStandardType.expression(String template)
+  LogicAppStandardConnectionStringType.variable(String name)
+    : this._(TfArg.variable(name));
+  LogicAppStandardConnectionStringType.expression(String template)
     : this._(TfArg.expression(template));
-  const LogicAppStandardType.arg(TfArg<String> arg) : this._(arg);
+  const LogicAppStandardConnectionStringType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const apiHub = LogicAppStandardType._(TfArgLiteral('ApiHub'));
-  static const custom = LogicAppStandardType._(TfArgLiteral('Custom'));
-  static const docDb = LogicAppStandardType._(TfArgLiteral('DocDb'));
-  static const eventHub = LogicAppStandardType._(TfArgLiteral('EventHub'));
-  static const mySql = LogicAppStandardType._(TfArgLiteral('MySql'));
-  static const notificationHub = LogicAppStandardType._(
+  static const apiHub = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('ApiHub'),
+  );
+  static const custom = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('Custom'),
+  );
+  static const docDb = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('DocDb'),
+  );
+  static const eventHub = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('EventHub'),
+  );
+  static const mySql = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('MySql'),
+  );
+  static const notificationHub = LogicAppStandardConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgreSql = LogicAppStandardType._(TfArgLiteral('PostgreSQL'));
-  static const redisCache = LogicAppStandardType._(TfArgLiteral('RedisCache'));
-  static const sqlazure = LogicAppStandardType._(TfArgLiteral('SQLAzure'));
-  static const sqlserver = LogicAppStandardType._(TfArgLiteral('SQLServer'));
-  static const serviceBus = LogicAppStandardType._(TfArgLiteral('ServiceBus'));
+  static const postgreSql = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('PostgreSQL'),
+  );
+  static const redisCache = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('RedisCache'),
+  );
+  static const sqlazure = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('SQLAzure'),
+  );
+  static const sqlserver = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('SQLServer'),
+  );
+  static const serviceBus = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('ServiceBus'),
+  );
 
-  static const List<LogicAppStandardType> values = [
+  static const List<LogicAppStandardConnectionStringType> values = [
     apiHub,
     custom,
     docDb,
@@ -219,13 +241,39 @@ final class LogicAppStandardIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final LogicAppStandardIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LogicAppStandardIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  LogicAppStandardIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  LogicAppStandardIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LogicAppStandardIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LogicAppStandardIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LogicAppStandardIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LogicAppStandardIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LogicAppStandardIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of

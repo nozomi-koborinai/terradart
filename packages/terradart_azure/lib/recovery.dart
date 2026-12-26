@@ -15,6 +15,7 @@ export 'src/recovery/azurerm_recovery_services_vault.dart'
         RecoveryServicesVaultImmutability,
         RecoveryServicesVaultMonitoring,
         RecoveryServicesVaultSku,
-        RecoveryServicesVaultStorageModeType;
+        RecoveryServicesVaultStorageModeType,
+        RecoveryServicesVaultType;
 export 'src/recovery/azurerm_recovery_services_vault_resource_guard_association.dart'
     show AzurermRecoveryServicesVaultResourceGuardAssociation;

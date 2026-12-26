@@ -13,6 +13,13 @@ properties:
         enum_values:
           - "Default"
           - "Token"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: platform
     properties:
       - api_name: architecture

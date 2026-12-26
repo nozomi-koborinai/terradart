@@ -35,4 +35,5 @@ export 'src/elastic/azurerm_elastic_san_volume_group.dart'
         ElasticSanVolumeGroupEncryptionType,
         ElasticSanVolumeGroupIdentity,
         ElasticSanVolumeGroupNetworkRule,
-        ElasticSanVolumeGroupProtocolType;
+        ElasticSanVolumeGroupProtocolType,
+        ElasticSanVolumeGroupType;

@@ -611,13 +611,26 @@ final class MssqlDatabaseIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final MssqlDatabaseType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MssqlDatabaseType._(TfArg<String> _)
+    implements TfArg<String> {
+  MssqlDatabaseType.variable(String name) : this._(TfArg.variable(name));
+  MssqlDatabaseType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MssqlDatabaseType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MssqlDatabaseType._(TfArgLiteral('UserAssigned'));
+
+  static const List<MssqlDatabaseType> values = [userAssigned];
 }
 
 /// Typed helper for the `import` block of

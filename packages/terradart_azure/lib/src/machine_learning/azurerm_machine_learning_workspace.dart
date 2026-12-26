@@ -140,13 +140,39 @@ final class MachineLearningWorkspaceIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningWorkspaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningWorkspaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningWorkspaceType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningWorkspaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningWorkspaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MachineLearningWorkspaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningWorkspaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MachineLearningWorkspaceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MachineLearningWorkspaceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `managed_network` block of

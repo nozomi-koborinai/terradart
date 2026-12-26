@@ -218,13 +218,28 @@ final class HorizondbClusterIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final HorizondbClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const HorizondbClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  HorizondbClusterType.variable(String name) : this._(TfArg.variable(name));
+  HorizondbClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const HorizondbClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = HorizondbClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<HorizondbClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `point_in_time_restore` block of

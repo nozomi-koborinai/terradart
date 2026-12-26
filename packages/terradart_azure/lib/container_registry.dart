@@ -19,7 +19,8 @@ export 'src/container_registry/azurerm_container_registry.dart'
         ContainerRegistryIdentity,
         ContainerRegistryNetworkRuleBypassOption,
         ContainerRegistryRoleAssignmentMode,
-        ContainerRegistrySku;
+        ContainerRegistrySku,
+        ContainerRegistryType;
 export 'src/container_registry/azurerm_container_registry_agent_pool.dart'
     show AzurermContainerRegistryAgentPool, ContainerRegistryAgentPoolTier;
 export 'src/container_registry/azurerm_container_registry_cache_rule.dart'
@@ -28,7 +29,8 @@ export 'src/container_registry/azurerm_container_registry_credential_set.dart'
     show
         AzurermContainerRegistryCredentialSet,
         ContainerRegistryCredentialSetAuthenticationCredentials,
-        ContainerRegistryCredentialSetIdentity;
+        ContainerRegistryCredentialSetIdentity,
+        ContainerRegistryCredentialSetType;
 export 'src/container_registry/azurerm_container_registry_scope_map.dart'
     show AzurermContainerRegistryScopeMap;
 export 'src/container_registry/azurerm_container_registry_task.dart'
@@ -41,6 +43,7 @@ export 'src/container_registry/azurerm_container_registry_task.dart'
         ContainerRegistryTaskArchitecture,
         ContainerRegistryTaskAuthentication,
         ContainerRegistryTaskBaseImageTrigger,
+        ContainerRegistryTaskBaseImageTriggerType,
         ContainerRegistryTaskCustom,
         ContainerRegistryTaskDockerStep,
         ContainerRegistryTaskDockerStepChoice,
@@ -50,6 +53,7 @@ export 'src/container_registry/azurerm_container_registry_task.dart'
         ContainerRegistryTaskFileStep,
         ContainerRegistryTaskFileStepChoice,
         ContainerRegistryTaskIdentity,
+        ContainerRegistryTaskIdentityType,
         ContainerRegistryTaskLoginMode,
         ContainerRegistryTaskOs,
         ContainerRegistryTaskPlatform,
@@ -60,7 +64,6 @@ export 'src/container_registry/azurerm_container_registry_task.dart'
         ContainerRegistryTaskStep,
         ContainerRegistryTaskTimerTrigger,
         ContainerRegistryTaskTokenType,
-        ContainerRegistryTaskType,
         ContainerRegistryTaskUpdateTriggerPayloadType,
         ContainerRegistryTaskVariant;
 export 'src/container_registry/azurerm_container_registry_task_schedule_run_now.dart'

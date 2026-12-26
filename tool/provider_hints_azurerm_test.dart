@@ -830,4 +830,186 @@ func vaultSchema() map[string]*pluginsdk.Schema {
       expect(scan.unresolvedSites, isEmpty);
     },
   );
+
+  test('reads vendored commonschema identity helpers and flags unreadable ones', () {
+    final root = Directory.systemTemp.createTempSync('azurerm_hints_identity_');
+    addTearDown(() => root.deleteSync(recursive: true));
+    void write(String rel, String src) {
+      final file = File(p.join(root.path, rel));
+      file.parent.createSync(recursive: true);
+      file.writeAsStringSync(src);
+    }
+
+    write('go.mod', 'module github.com/hashicorp/terraform-provider-azurerm\n');
+    write('internal/provider/provider.go', 'package provider\n');
+    write(
+      'vendor/github.com/hashicorp/go-azure-sdk/resource-manager/demo/constants.go',
+      'package demo\n',
+    );
+    write(
+      'vendor/github.com/hashicorp/go-azure-helpers/resourcemanager/identity/constants.go',
+      '''
+package identity
+
+type Type string
+
+const (
+	TypeSystemAssigned             Type = "SystemAssigned"
+	TypeUserAssigned               Type = "UserAssigned"
+	TypeSystemAssignedUserAssigned Type = "SystemAssigned, UserAssigned"
+)
+''',
+    );
+    write(
+      'vendor/github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema/identity.go',
+      '''
+package commonschema
+
+import (
+	"github.com/hashicorp/go-azure-helpers/resourcemanager/identity"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
+)
+
+func SystemAssignedUserAssignedIdentityOptional() *schema.Schema {
+	return &schema.Schema{
+		Type:     schema.TypeList,
+		Optional: true,
+		Elem: &schema.Resource{
+			Schema: map[string]*schema.Schema{
+				"type": {
+					Type:     schema.TypeString,
+					Required: true,
+					ValidateFunc: validation.StringInSlice([]string{
+						string(identity.TypeUserAssigned),
+						string(identity.TypeSystemAssigned),
+						string(identity.TypeSystemAssignedUserAssigned),
+					}, false),
+				},
+			},
+		},
+	}
+}
+
+func SystemAssignedIdentityComputed() *schema.Schema {
+	return &schema.Schema{
+		Type:     schema.TypeList,
+		Computed: true,
+		Elem: &schema.Resource{
+			Schema: map[string]*schema.Schema{
+				"type": {
+					Type:     schema.TypeString,
+					Computed: true,
+				},
+			},
+		},
+	}
+}
+
+func OpaqueIdentityOptional() *schema.Schema {
+	return &schema.Schema{
+		Type:     schema.TypeList,
+		Optional: true,
+		Elem: &schema.Resource{
+			Schema: map[string]*schema.Schema{
+				"type": {
+					Type:         schema.TypeString,
+					Required:     true,
+					ValidateFunc: customValidator,
+				},
+			},
+		},
+	}
+}
+''',
+    );
+    write('internal/services/demo/registration.go', '''
+package demo
+
+func (r Registration) SupportedResources() map[string]*Resource {
+	return map[string]*Resource{
+		"azurerm_combined":   resourceCombined(),
+		"azurerm_custom":     resourceCustom(),
+		"azurerm_computed":   resourceComputed(),
+		"azurerm_unreadable": resourceUnreadable(),
+	}
+}
+''');
+    write('internal/services/demo/resources.go', '''
+package demo
+
+import (
+	"github.com/hashicorp/go-azure-helpers/resourcemanager/commonschema"
+	"github.com/hashicorp/go-azure-helpers/resourcemanager/identity"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
+)
+
+func resourceCombined() *Resource {
+	return &Resource{
+		Schema: map[string]*Schema{
+			"identity": commonschema.SystemAssignedUserAssignedIdentityOptional(),
+		},
+	}
+}
+
+func resourceCustom() *Resource {
+	return &Resource{
+		Schema: map[string]*Schema{
+			"identity": customIdentitySchema(),
+		},
+	}
+}
+
+func customIdentitySchema() *schema.Schema {
+	s := commonschema.SystemAssignedUserAssignedIdentityOptional()
+	s.Elem.(*schema.Resource).Schema["type"].ValidateFunc = validation.StringInSlice([]string{
+		string(identity.TypeSystemAssigned),
+		string(identity.TypeSystemAssignedUserAssigned),
+	}, false)
+	return s
+}
+
+func resourceComputed() *Resource {
+	return &Resource{
+		Schema: map[string]*Schema{
+			"identity": commonschema.SystemAssignedIdentityComputed(),
+		},
+	}
+}
+
+func resourceUnreadable() *Resource {
+	return &Resource{
+		Schema: map[string]*Schema{
+			"missing_identity": commonschema.NoSuchIdentityOptional(),
+			"opaque_identity":  commonschema.OpaqueIdentityOptional(),
+		},
+	}
+}
+''');
+
+    final scan = scanAzurermProvider(root);
+    expect(
+      scan.byType['azurerm_combined']!.hints.single.dotted,
+      'identity.type',
+    );
+    expect(scan.byType['azurerm_combined']!.hints.single.values, [
+      'UserAssigned',
+      'SystemAssigned',
+      'SystemAssigned, UserAssigned',
+    ]);
+    expect(scan.byType['azurerm_custom']!.hints.single.dotted, 'identity.type');
+    expect(scan.byType['azurerm_custom']!.hints.single.values, [
+      'SystemAssigned',
+      'SystemAssigned, UserAssigned',
+    ]);
+    expect(scan.byType.containsKey('azurerm_computed'), isFalse);
+    expect(
+      scan.unresolvedSites,
+      unorderedEquals([
+        'azurerm_unreadable missing_identity',
+        'azurerm_unreadable opaque_identity.type',
+      ]),
+    );
+  });
 }

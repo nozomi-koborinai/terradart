@@ -551,13 +551,36 @@ final class MonitorScheduledQueryRulesAlertV2Identity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final MonitorScheduledQueryRulesAlertV2Type type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MonitorScheduledQueryRulesAlertV2Type._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorScheduledQueryRulesAlertV2Type.variable(String name)
+    : this._(TfArg.variable(name));
+  MonitorScheduledQueryRulesAlertV2Type.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorScheduledQueryRulesAlertV2Type.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = MonitorScheduledQueryRulesAlertV2Type._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MonitorScheduledQueryRulesAlertV2Type._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<MonitorScheduledQueryRulesAlertV2Type> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert_v2`.

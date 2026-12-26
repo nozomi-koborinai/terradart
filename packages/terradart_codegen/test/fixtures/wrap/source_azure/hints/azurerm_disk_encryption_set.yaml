@@ -8,3 +8,10 @@ properties:
       - "ConfidentialVmEncryptedWithCustomerKey"
       - "EncryptionAtRestWithCustomerKey"
       - "EncryptionAtRestWithPlatformAndCustomerKeys"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
