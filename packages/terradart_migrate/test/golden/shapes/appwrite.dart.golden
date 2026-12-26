@@ -26,7 +26,7 @@ final class ShapesAppwriteStack extends Stack {
       'backup_secret_key',
       sensitive: true,
     );
-    variable<List<String>>('env_resources');
+    final envResources = variable<List<String>>('env_resources');
     final fn = add(
       AppwriteFunction(
         'fn',
@@ -88,21 +88,21 @@ final class ShapesAppwriteStack extends Stack {
       AppwriteProjectEnvironment(
         'literal',
         name: .literal('literal'),
-        resources: .literal([.user, .database]),
+        resources: [.user, .database],
       ),
     );
     add(
       AppwriteProjectEnvironment(
         'variable',
         name: .literal('variable'),
-        resources: .variable('env_resources'),
+        resources: [.allOf(envResources)],
       ),
     );
     add(
       AppwriteProjectEnvironment(
         'expression',
         name: .literal('expression'),
-        resources: .expression(r'${distinct(var.env_resources)}'),
+        resources: [.allOf(.expression(r'${distinct(var.env_resources)}'))],
       ),
     );
   }
