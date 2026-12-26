@@ -10510,8 +10510,10 @@ data source are types now, as they are on a resource. 122 inputs with a fixed
 value set take an enum, two of them on the resource `AwsSpotInstanceRequest`. 55
 data sources take their exclusive inputs as one sealed argument, which is
 `lookup` where the inputs identify the object. 6 blocks that the provider limits
-to one take one helper. The Terraform JSON stays the same. A value that an enum
-does not list goes through `.arg(.literal(...))`.
+to one take one helper. 19 nested blocks of resources are `required`, because
+the provider asks for exactly one of a set that has one member. The Terraform
+JSON stays the same. A value that an enum does not list goes through
+`.arg(.literal(...))`.
 
 | Before | After |
 |---|---|
@@ -10676,6 +10678,28 @@ The blocks that take one helper:
 - `DataIdentitystoreGroupAlternateIdentifier` and
   `DataIdentitystoreUserAlternateIdentifier` keep their names and move from a
   direct argument into `lookup`
+
+The nested blocks of resources that are `required`:
+
+- `AccountaccessApplicationIdentitySource.identityCenter`
+- `AccountaccessEntitlement.principalRole`
+- `AccountaccessEntitlementPrincipal.identityCenter`
+- `AgentregistryRegistryAuthorizerConfiguration.customJwtAuthorizer`
+- `BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration.redshiftConfiguration`
+- `BedrockagentKnowledgeBaseStorageLocation.s3Location`
+- `BedrockagentcoreAgentRuntimeAuthorizerConfiguration.customJwtAuthorizer`
+- `BedrockagentcoreAgentRuntimeCode.s3`
+- `BedrockagentcoreBrowserCertificateLocation.secretsManager`
+- `BedrockagentcoreBrowserEnterprisePolicyLocation.s3`
+- `BedrockagentcoreCodeInterpreterLocation.secretsManager`
+- `BedrockagentcoreGatewayAuthorizerConfiguration.customJwtAuthorizer`
+- `BedrockagentcoreHarnessAuthorizerConfiguration.customJwtAuthorizer`
+- `BedrockagentcoreHarnessEnvironment.agentcoreRuntimeEnvironment`
+- `BedrockagentcoreHarnessEnvironmentArtifact.containerConfiguration`
+- `BedrockagentcoreOauth2CredentialProviderPrivateKeySource.kmsKeySource`
+- `BedrockagentcoreRegistryAuthorizerConfiguration.customJwtAuthorizer`
+- `ConfigConnectorConfiguration.azure`
+- `LambdacoreNetworkConnectorConfiguration.vpcEgressConfiguration`
 
 The inputs and their enum types:
 
@@ -14979,9 +15003,9 @@ attribute its `ref` emits, and the inputs that take it.
 
 ### Cloudflare `scope` and `lookup` are sealed arguments
 
-**Breaking (`terradart_cloudflare`).** 15 resources and 32 data sources take
+**Breaking (`terradart_cloudflare`).** 14 resources and 30 data sources take
 either an account or a zone. They take it as one required `scope` now, in place
-of `accountId` and `zoneId`. 90 data sources take the object's ID or a filter as
+of `accountId` and `zoneId`. 77 data sources take the object's ID or a filter as
 one required `lookup`. 22 data source inputs with a fixed value set take an
 `EnumList`. The Terraform JSON stays the same.
 
@@ -15013,9 +15037,6 @@ no change.
 - `CloudflareLogpushOwnershipChallenge.scope` (required) for
   `CloudflareLogpushOwnershipChallenge.accountId`,
   `CloudflareLogpushOwnershipChallenge.zoneId`.
-- `CloudflareWafPayloadLoggingKey.scope` (required) for
-  `CloudflareWafPayloadLoggingKey.accountId`,
-  `CloudflareWafPayloadLoggingKey.zoneId`.
 - `CloudflareZeroTrustAccessApplication.scope` (required) for
   `CloudflareZeroTrustAccessApplication.accountId`,
   `CloudflareZeroTrustAccessApplication.zoneId`.
@@ -15062,9 +15083,6 @@ no change.
 - `DataCloudflareCustomPagesList.scope` (required) for
   `DataCloudflareCustomPagesList.accountId`,
   `DataCloudflareCustomPagesList.zoneId`.
-- `DataCloudflareLogExplorerDatasets.scope` (required) for
-  `DataCloudflareLogExplorerDatasets.accountId`,
-  `DataCloudflareLogExplorerDatasets.zoneId`.
 - `DataCloudflareLogpushDatasetField.scope` (required) for
   `DataCloudflareLogpushDatasetField.accountId`,
   `DataCloudflareLogpushDatasetField.zoneId`.
@@ -15079,9 +15097,6 @@ no change.
   `DataCloudflareRuleset.accountId`, `DataCloudflareRuleset.zoneId`.
 - `DataCloudflareRulesets.scope` (required) for
   `DataCloudflareRulesets.accountId`, `DataCloudflareRulesets.zoneId`.
-- `DataCloudflareWafPayloadLoggingKey.scope` (required) for
-  `DataCloudflareWafPayloadLoggingKey.accountId`,
-  `DataCloudflareWafPayloadLoggingKey.zoneId`.
 - `DataCloudflareWaitingRooms.scope` (required) for
   `DataCloudflareWaitingRooms.accountId`, `DataCloudflareWaitingRooms.zoneId`.
 - `DataCloudflareZeroTrustAccessApplication.scope` (required) for
@@ -15294,45 +15309,6 @@ no change.
 - `DataCloudflareZeroTrustAccessServiceToken.lookup` (required) for
   `DataCloudflareZeroTrustAccessServiceToken.serviceTokenId`,
   `DataCloudflareZeroTrustAccessServiceToken.filter`.
-- `DataCloudflareZeroTrustCasbFindingType.lookup` (required) for
-  `DataCloudflareZeroTrustCasbFindingType.findingTypeId`,
-  `DataCloudflareZeroTrustCasbFindingType.filter`.
-- `DataCloudflareZeroTrustCasbIntegration.lookup` (required) for
-  `DataCloudflareZeroTrustCasbIntegration.id`,
-  `DataCloudflareZeroTrustCasbIntegration.filter`.
-- `DataCloudflareZeroTrustCwsBasicAuthCredential.lookup` (required) for
-  `DataCloudflareZeroTrustCwsBasicAuthCredential.credentialId`,
-  `DataCloudflareZeroTrustCwsBasicAuthCredential.filter`.
-- `DataCloudflareZeroTrustCwsBasicAuthSecret.lookup` (required) for
-  `DataCloudflareZeroTrustCwsBasicAuthSecret.secretId`,
-  `DataCloudflareZeroTrustCwsBasicAuthSecret.filter`.
-- `DataCloudflareZeroTrustCwsDeployment.lookup` (required) for
-  `DataCloudflareZeroTrustCwsDeployment.deploymentId`,
-  `DataCloudflareZeroTrustCwsDeployment.filter`.
-- `DataCloudflareZeroTrustCwsDomainAcl.lookup` (required) for
-  `DataCloudflareZeroTrustCwsDomainAcl.domainAclId`,
-  `DataCloudflareZeroTrustCwsDomainAcl.filter`.
-- `DataCloudflareZeroTrustCwsPolicy.lookup` (required) for
-  `DataCloudflareZeroTrustCwsPolicy.policyId`,
-  `DataCloudflareZeroTrustCwsPolicy.findOneBy`.
-- `DataCloudflareZeroTrustCwsPolicySet.lookup` (required) for
-  `DataCloudflareZeroTrustCwsPolicySet.policySetId`,
-  `DataCloudflareZeroTrustCwsPolicySet.filter`.
-- `DataCloudflareZeroTrustCwsRegoMetadata.lookup` (required) for
-  `DataCloudflareZeroTrustCwsRegoMetadata.regoMetadataId`,
-  `DataCloudflareZeroTrustCwsRegoMetadata.filter`.
-- `DataCloudflareZeroTrustCwsRegoModule.lookup` (required) for
-  `DataCloudflareZeroTrustCwsRegoModule.regoModuleId`,
-  `DataCloudflareZeroTrustCwsRegoModule.filter`.
-- `DataCloudflareZeroTrustCwsTenantStructure.lookup` (required) for
-  `DataCloudflareZeroTrustCwsTenantStructure.structureId`,
-  `DataCloudflareZeroTrustCwsTenantStructure.filter`.
-- `DataCloudflareZeroTrustCwsTenantStructureNode.lookup` (required) for
-  `DataCloudflareZeroTrustCwsTenantStructureNode.nodeId`,
-  `DataCloudflareZeroTrustCwsTenantStructureNode.filter`.
-- `DataCloudflareZeroTrustCwsWorkload.lookup` (required) for
-  `DataCloudflareZeroTrustCwsWorkload.workloadId`,
-  `DataCloudflareZeroTrustCwsWorkload.findOneBy`.
 - `DataCloudflareZeroTrustDeviceCustomProfile.lookup` (required) for
   `DataCloudflareZeroTrustDeviceCustomProfile.policyId`,
   `DataCloudflareZeroTrustDeviceCustomProfile.filter`.
