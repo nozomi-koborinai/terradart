@@ -8653,7 +8653,7 @@ rewrite a call:
 | Before | After |
 |---|---|
 | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).name)` | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).ref)` |
-| `AwsDbInstance('db', ..., dbSubnetGroupName: TfArg.variable('subnet_group'))` | `AwsDbInstance('db', ..., dbSubnetGroupName: .variable('subnet_group'))` |
+| `AwsDbInstance('db', dbSubnetGroupName: TfArg.variable('subnet_group'), ...)` | `AwsDbInstance('db', dbSubnetGroupName: .variable('subnet_group'), ...)` |
 | `AwsInstance('web', ami: AwsAmi('img', ...).id, ...)` | `AwsInstance('web', ami: AwsAmi('img', ...).ref, ...)` |
 | `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal(['/aws/app']), ...)` | `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal([.literal('/aws/app')]), ...)` |
 
