@@ -8426,9 +8426,7 @@ final class AzureLeftoverStack extends Stack {
     add(
       AzurermSearchServiceDatasourceBlob(
         'search_service_datasource_blob',
-        connectionStringWo: .literal(
-          'ResourceId=/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover/providers/Microsoft.Storage/storageAccounts/leftover;',
-        ),
+        connectionStringWo: leftoverSecret,
         connectionStringWoVersion: .literal(200),
         containerName: .literal(leftover),
         name: .literal(leftover),
