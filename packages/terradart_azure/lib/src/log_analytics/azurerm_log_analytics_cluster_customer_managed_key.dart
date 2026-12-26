@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_cluster.dart'
+    show AzurermLogAnalyticsCluster;
+
 /// Sensitive field paths for `azurerm_log_analytics_cluster_customer_managed_key`.
 const Set<String> _azurermLogAnalyticsClusterCustomerManagedKeySensitive =
     <String>{};
@@ -13,7 +16,7 @@ final class AzurermLogAnalyticsClusterCustomerManagedKey extends Resource {
   AzurermLogAnalyticsClusterCustomerManagedKey(
     super.localName, {
     required TfArg<String> keyVaultKeyId,
-    required TfArg<String> logAnalyticsClusterId,
+    required RefTo<AzurermLogAnalyticsCluster> logAnalyticsClusterId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,7 +25,7 @@ final class AzurermLogAnalyticsClusterCustomerManagedKey extends Resource {
          terraformType: tfType,
          argMap: {
            'key_vault_key_id': keyVaultKeyId,
-           'log_analytics_cluster_id': logAnalyticsClusterId,
+           'log_analytics_cluster_id': logAnalyticsClusterId.encodeAs('id'),
          },
        );
 

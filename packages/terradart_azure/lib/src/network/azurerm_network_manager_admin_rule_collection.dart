@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_network_group.dart'
+    show AzurermNetworkManagerNetworkGroup;
+import '../network/azurerm_network_manager_security_admin_configuration.dart'
+    show AzurermNetworkManagerSecurityAdminConfiguration;
+
 /// Sensitive field paths for `azurerm_network_manager_admin_rule_collection`.
 const Set<String> _azurermNetworkManagerAdminRuleCollectionSensitive =
     <String>{};
@@ -12,8 +17,10 @@ final class AzurermNetworkManagerAdminRuleCollection extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<List<String>> networkGroupIds,
-    required TfArg<String> securityAdminConfigurationId,
+    required TfArg<List<RefTo<AzurermNetworkManagerNetworkGroup>>>
+    networkGroupIds,
+    required RefTo<AzurermNetworkManagerSecurityAdminConfiguration>
+    securityAdminConfigurationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,8 +30,9 @@ final class AzurermNetworkManagerAdminRuleCollection extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'network_group_ids': networkGroupIds,
-           'security_admin_configuration_id': securityAdminConfigurationId,
+           'network_group_ids': networkGroupIds.encodeAs('id'),
+           'security_admin_configuration_id': securityAdminConfigurationId
+               .encodeAs('id'),
          },
        );
 

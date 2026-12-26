@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_gateway.dart'
+    show AzurermSpringCloudGateway;
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_api_portal`.
 const Set<String> _azurermSpringCloudApiPortalSensitive = <String>{};
 
@@ -54,12 +59,12 @@ final class AzurermSpringCloudApiPortal extends Resource {
   AzurermSpringCloudApiPortal(
     super.localName, {
     TfArg<bool>? apiTryOutEnabled,
-    TfArg<List<String>>? gatewayIds,
+    TfArg<List<RefTo<AzurermSpringCloudGateway>>>? gatewayIds,
     TfArg<bool>? httpsOnlyEnabled,
     TfArg<num>? instanceCount,
     required SpringCloudApiPortalName name,
     TfArg<bool>? publicNetworkAccessEnabled,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     SpringCloudApiPortalSso? sso,
     super.lifecycle,
     super.dependsOn,
@@ -69,12 +74,12 @@ final class AzurermSpringCloudApiPortal extends Resource {
          terraformType: tfType,
          argMap: {
            'api_try_out_enabled': ?apiTryOutEnabled,
-           'gateway_ids': ?gatewayIds,
+           'gateway_ids': ?gatewayIds?.encodeAs('id'),
            'https_only_enabled': ?httpsOnlyEnabled,
            'instance_count': ?instanceCount,
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            if (sso != null) 'sso': TfArg.literal(sso.encode()),
          },
        );

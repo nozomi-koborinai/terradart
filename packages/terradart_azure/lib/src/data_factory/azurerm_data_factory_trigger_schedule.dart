@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_pipeline.dart'
+    show AzurermDataFactoryPipeline;
+
 /// Sensitive field paths for `azurerm_data_factory_trigger_schedule`.
 const Set<String> _azurermDataFactoryTriggerScheduleSensitive = <String>{};
 
@@ -53,7 +57,7 @@ sealed class DataFactoryTriggerSchedulePipelineTarget {
 
   /// Sets `pipeline_name`.
   const factory DataFactoryTriggerSchedulePipelineTarget.pipelineName(
-    TfArg<String> pipelineName,
+    RefTo<AzurermDataFactoryPipeline> pipelineName,
   ) = DataFactoryTriggerSchedulePipelineTargetPipelineName;
 
   /// The Terraform argument this choice sets.
@@ -98,7 +102,7 @@ final class DataFactoryTriggerSchedulePipelineTargetPipelineName
     extends DataFactoryTriggerSchedulePipelineTarget {
   const DataFactoryTriggerSchedulePipelineTargetPipelineName(this.pipelineName);
 
-  final TfArg<String> pipelineName;
+  final RefTo<AzurermDataFactoryPipeline> pipelineName;
 
   @internal
   @override
@@ -106,11 +110,15 @@ final class DataFactoryTriggerSchedulePipelineTargetPipelineName
 
   @internal
   @override
-  Map<String, Object?> encode() => {'pipeline_name': pipelineName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'pipeline_name': pipelineName.encodeAs('name').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'pipeline_name': pipelineName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'pipeline_name': pipelineName.encodeAs('name'),
+  };
 }
 
 /// Typed helper for the `pipeline` block of
@@ -122,13 +130,13 @@ final class DataFactoryTriggerSchedulePipeline {
     this.parameters,
   });
 
-  final TfArg<String> name;
+  final RefTo<AzurermDataFactoryPipeline> name;
 
   final TfArg<Map<String, String>>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
   };
 }
@@ -190,7 +198,7 @@ final class AzurermDataFactoryTriggerSchedule extends Resource {
     super.localName, {
     TfArg<bool>? activated,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? endTime,
     DataFactoryTriggerScheduleFrequency? frequency,
@@ -210,7 +218,7 @@ final class AzurermDataFactoryTriggerSchedule extends Resource {
          argMap: {
            'activated': ?activated,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'end_time': ?endTime,
            'frequency': ?frequency,

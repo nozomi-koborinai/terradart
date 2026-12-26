@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../mysql/azurerm_mysql_flexible_server.dart'
+    show AzurermMysqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_mysql_flexible_server_active_directory_administrator`.
 const Set<String>
 _azurermMysqlFlexibleServerActiveDirectoryAdministratorSensitive = <String>{};
@@ -11,10 +16,10 @@ final class AzurermMysqlFlexibleServerActiveDirectoryAdministrator
     extends Resource {
   AzurermMysqlFlexibleServerActiveDirectoryAdministrator(
     super.localName, {
-    required TfArg<String> identityId,
+    required RefTo<AzurermUserAssignedIdentity> identityId,
     required TfArg<String> login,
     required TfArg<String> objectId,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMysqlFlexibleServer> serverId,
     required TfArg<String> tenantId,
     super.lifecycle,
     super.dependsOn,
@@ -23,10 +28,10 @@ final class AzurermMysqlFlexibleServerActiveDirectoryAdministrator
   }) : super(
          terraformType: tfType,
          argMap: {
-           'identity_id': identityId,
+           'identity_id': identityId.encodeAs('id'),
            'login': login,
            'object_id': objectId,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'tenant_id': tenantId,
          },
        );

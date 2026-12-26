@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_eventhub`.
 const Set<String> _azurermEventhubSensitive = <String>{};
@@ -164,23 +169,25 @@ final class EventhubDestination {
 
   final TfArg<String> archiveNameFormat;
 
-  final TfArg<String> blobContainerName;
+  final RefTo<AzurermStorageContainer> blobContainerName;
 
   final EventhubDestinationName name;
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
-  final TfArg<String>? storageAuthenticationId;
+  final RefTo<AzurermUserAssignedIdentity>? storageAuthenticationId;
 
   final EventhubStorageAuthenticationType? storageAuthenticationType;
 
   @internal
   Map<String, Object?> encode() => {
     'archive_name_format': archiveNameFormat.toTfJson(),
-    'blob_container_name': blobContainerName.toTfJson(),
+    'blob_container_name': blobContainerName.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
-    'storage_authentication_id': ?storageAuthenticationId?.toTfJson(),
+    'storage_authentication_id': ?storageAuthenticationId
+        ?.encodeAs('id')
+        .toTfJson(),
     'storage_authentication_type': ?storageAuthenticationType?.toTfJson(),
   };
 }
@@ -333,7 +340,7 @@ final class AzurermEventhub extends Resource {
     super.localName, {
     required EventhubRetention retention,
     required TfArg<String> name,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermEventhubNamespace> namespaceId,
     required TfArg<num> partitionCount,
     EventhubStatus? status,
     EventhubCaptureDescription? captureDescription,
@@ -346,7 +353,7 @@ final class AzurermEventhub extends Resource {
          argMap: {
            ...retention.argMap,
            'name': name,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
            'partition_count': partitionCount,
            'status': ?status,
            if (captureDescription != null)

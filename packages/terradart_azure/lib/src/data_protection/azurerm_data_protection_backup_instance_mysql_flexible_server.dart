@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_policy_mysql_flexible_server.dart'
+    show AzurermDataProtectionBackupPolicyMysqlFlexibleServer;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+import '../mysql/azurerm_mysql_flexible_server.dart'
+    show AzurermMysqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_mysql_flexible_server`.
 const Set<String>
 _azurermDataProtectionBackupInstanceMysqlFlexibleServerSensitive = <String>{};
@@ -11,11 +18,12 @@ final class AzurermDataProtectionBackupInstanceMysqlFlexibleServer
     extends Resource {
   AzurermDataProtectionBackupInstanceMysqlFlexibleServer(
     super.localName, {
-    required TfArg<String> backupPolicyId,
+    required RefTo<AzurermDataProtectionBackupPolicyMysqlFlexibleServer>
+    backupPolicyId,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> serverId,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermMysqlFlexibleServer> serverId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,11 +31,11 @@ final class AzurermDataProtectionBackupInstanceMysqlFlexibleServer
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': backupPolicyId,
+           'backup_policy_id': backupPolicyId.encodeAs('id'),
            'location': location,
            'name': name,
-           'server_id': serverId,
-           'vault_id': vaultId,
+           'server_id': serverId.encodeAs('id'),
+           'vault_id': vaultId.encodeAs('id'),
          },
        );
 

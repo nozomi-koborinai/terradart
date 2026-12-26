@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mysql/azurerm_mysql_flexible_database.dart'
+    show AzurermMysqlFlexibleDatabase;
+import '../mysql/azurerm_mysql_flexible_server.dart'
+    show AzurermMysqlFlexibleServer;
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_app_mysql_association`.
 const Set<String> _azurermSpringCloudAppMysqlAssociationSensitive = <String>{
   'password',
@@ -14,11 +21,11 @@ const Set<String> _azurermSpringCloudAppMysqlAssociationSensitive = <String>{
 final class AzurermSpringCloudAppMysqlAssociation extends Resource {
   AzurermSpringCloudAppMysqlAssociation(
     super.localName, {
-    required TfArg<String> databaseName,
-    required TfArg<String> mysqlServerId,
+    required RefTo<AzurermMysqlFlexibleDatabase> databaseName,
+    required RefTo<AzurermMysqlFlexibleServer> mysqlServerId,
     required TfArg<String> name,
     required Sensitive<String> password,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     required TfArg<String> username,
     super.lifecycle,
     super.dependsOn,
@@ -27,11 +34,11 @@ final class AzurermSpringCloudAppMysqlAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database_name': databaseName,
-           'mysql_server_id': mysqlServerId,
+           'database_name': databaseName.encodeAs('name'),
+           'mysql_server_id': mysqlServerId.encodeAs('id'),
            'name': name,
            'password': password,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
            'username': username,
          },
        );

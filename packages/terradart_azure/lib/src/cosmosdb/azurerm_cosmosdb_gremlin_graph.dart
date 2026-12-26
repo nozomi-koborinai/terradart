@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../cosmosdb/azurerm_cosmosdb_gremlin_database.dart'
+    show AzurermCosmosdbGremlinDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cosmosdb_gremlin_graph`.
@@ -202,9 +205,9 @@ final class CosmosdbGremlinGraphUniqueKey {
 final class AzurermCosmosdbGremlinGraph extends Resource {
   AzurermCosmosdbGremlinGraph(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     TfArg<num>? analyticalStorageTtl,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermCosmosdbGremlinDatabase> databaseName,
     TfArg<num>? defaultTtl,
     required TfArg<String> name,
     required TfArg<String> partitionKeyPath,
@@ -222,9 +225,9 @@ final class AzurermCosmosdbGremlinGraph extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'analytical_storage_ttl': ?analyticalStorageTtl,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'default_ttl': ?defaultTtl,
            'name': name,
            'partition_key_path': partitionKeyPath,

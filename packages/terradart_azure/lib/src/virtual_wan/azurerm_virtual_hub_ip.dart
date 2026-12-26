@@ -2,7 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 
 /// Sensitive field paths for `azurerm_virtual_hub_ip`.
 const Set<String> _azurermVirtualHubIpSensitive = <String>{};
@@ -39,9 +41,9 @@ final class AzurermVirtualHubIp extends Resource {
     required TfArg<String> name,
     TfArg<String>? privateIpAddress,
     VirtualHubIpPrivateIpAllocationMethod? privateIpAllocationMethod,
-    required TfArg<String> publicIpAddressId,
+    required RefTo<AzurermPublicIp> publicIpAddressId,
     required RefTo<AzurermSubnet> subnetId,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -52,9 +54,9 @@ final class AzurermVirtualHubIp extends Resource {
            'name': name,
            'private_ip_address': ?privateIpAddress,
            'private_ip_allocation_method': ?privateIpAllocationMethod,
-           'public_ip_address_id': publicIpAddressId,
+           'public_ip_address_id': publicIpAddressId.encodeAs('id'),
            'subnet_id': subnetId.encodeAs('id'),
-           'virtual_hub_id': virtualHubId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
          },
        );
 

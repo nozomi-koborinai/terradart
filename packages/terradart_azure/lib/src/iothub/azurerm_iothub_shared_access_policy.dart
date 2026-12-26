@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_shared_access_policy`.
@@ -19,7 +20,7 @@ final class AzurermIothubSharedAccessPolicy extends Resource {
   AzurermIothubSharedAccessPolicy(
     super.localName, {
     TfArg<bool>? deviceConnect,
-    required TfArg<String> iothubName,
+    required RefTo<AzurermIothub> iothubName,
     required TfArg<String> name,
     TfArg<bool>? registryRead,
     TfArg<bool>? registryWrite,
@@ -33,7 +34,7 @@ final class AzurermIothubSharedAccessPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'device_connect': ?deviceConnect,
-           'iothub_name': iothubName,
+           'iothub_name': iothubName.encodeAs('name'),
            'name': name,
            'registry_read': ?registryRead,
            'registry_write': ?registryWrite,

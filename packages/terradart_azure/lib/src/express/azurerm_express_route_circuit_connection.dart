@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_circuit_peering.dart'
+    show AzurermExpressRouteCircuitPeering;
+
 /// Sensitive field paths for `azurerm_express_route_circuit_connection`.
 const Set<String> _azurermExpressRouteCircuitConnectionSensitive = <String>{
   'authorization_key',
@@ -17,8 +20,8 @@ final class AzurermExpressRouteCircuitConnection extends Resource {
     TfArg<String>? addressPrefixIpv6,
     Sensitive<String>? authorizationKey,
     required TfArg<String> name,
-    required TfArg<String> peerPeeringId,
-    required TfArg<String> peeringId,
+    required RefTo<AzurermExpressRouteCircuitPeering> peerPeeringId,
+    required RefTo<AzurermExpressRouteCircuitPeering> peeringId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,8 +33,8 @@ final class AzurermExpressRouteCircuitConnection extends Resource {
            'address_prefix_ipv6': ?addressPrefixIpv6,
            'authorization_key': ?authorizationKey,
            'name': name,
-           'peer_peering_id': peerPeeringId,
-           'peering_id': peeringId,
+           'peer_peering_id': peerPeeringId.encodeAs('id'),
+           'peering_id': peeringId.encodeAs('id'),
          },
        );
 

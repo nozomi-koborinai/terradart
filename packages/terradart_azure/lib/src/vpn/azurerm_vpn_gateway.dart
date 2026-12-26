@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 
 /// Sensitive field paths for `azurerm_vpn_gateway`.
 const Set<String> _azurermVpnGatewaySensitive = <String>{};
@@ -96,7 +97,7 @@ final class AzurermVpnGateway extends Resource {
     VpnGatewayRoutingPreference? routingPreference,
     TfArg<num>? scaleUnit,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     VpnGatewayBgpSettings? bgpSettings,
     super.lifecycle,
     super.dependsOn,
@@ -113,7 +114,7 @@ final class AzurermVpnGateway extends Resource {
            'routing_preference': ?routingPreference,
            'scale_unit': ?scaleUnit,
            'tags': ?tags,
-           'virtual_hub_id': virtualHubId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
            if (bgpSettings != null)
              'bgp_settings': TfArg.literal(bgpSettings.encode()),
          },

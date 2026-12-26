@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network_gateway.dart'
+    show AzurermVirtualNetworkGateway;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_virtual_network_gateway_nat_rule`.
@@ -103,7 +105,7 @@ final class AzurermVirtualNetworkGatewayNatRule extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     VirtualNetworkGatewayNatRuleType? type,
-    required TfArg<String> virtualNetworkGatewayId,
+    required RefTo<AzurermVirtualNetworkGateway> virtualNetworkGatewayId,
     required List<VirtualNetworkGatewayNatRuleExternalMapping> externalMapping,
     required List<VirtualNetworkGatewayNatRuleInternalMapping> internalMapping,
     super.lifecycle,
@@ -118,7 +120,7 @@ final class AzurermVirtualNetworkGatewayNatRule extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'type': ?type,
-           'virtual_network_gateway_id': virtualNetworkGatewayId,
+           'virtual_network_gateway_id': virtualNetworkGatewayId.encodeAs('id'),
            'external_mapping': TfArg.literal([
              for (final e in externalMapping) e.encode(),
            ]),

@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_disk_access.dart' show AzurermDiskAccess;
+import '../compute/azurerm_disk_encryption_set.dart'
+    show AzurermDiskEncryptionSet;
+import '../compute/azurerm_shared_image_version.dart'
+    show AzurermSharedImageVersion;
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
@@ -173,12 +181,12 @@ sealed class ManagedDiskEncryption {
 
   /// Sets `disk_encryption_set_id`.
   const factory ManagedDiskEncryption.diskEncryptionSetId(
-    TfArg<String> diskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId,
   ) = ManagedDiskEncryptionSetId;
 
   /// Sets `secure_vm_disk_encryption_set_id`.
   const factory ManagedDiskEncryption.secureVmDiskEncryptionSetId(
-    TfArg<String> secureVmDiskEncryptionSetId,
+    RefTo<AzurermDiskEncryptionSet> secureVmDiskEncryptionSetId,
   ) = ManagedDiskEncryptionSecureVmDiskEncryptionSetId;
 
   /// The Terraform argument this choice sets.
@@ -198,7 +206,7 @@ sealed class ManagedDiskEncryption {
 final class ManagedDiskEncryptionSetId extends ManagedDiskEncryption {
   const ManagedDiskEncryptionSetId(this.diskEncryptionSetId);
 
-  final TfArg<String> diskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> diskEncryptionSetId;
 
   @internal
   @override
@@ -207,13 +215,13 @@ final class ManagedDiskEncryptionSetId extends ManagedDiskEncryption {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'disk_encryption_set_id': diskEncryptionSetId.toTfJson(),
+    'disk_encryption_set_id': diskEncryptionSetId.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'disk_encryption_set_id': diskEncryptionSetId,
+    'disk_encryption_set_id': diskEncryptionSetId.encodeAs('id'),
   };
 }
 
@@ -224,7 +232,7 @@ final class ManagedDiskEncryptionSecureVmDiskEncryptionSetId
     this.secureVmDiskEncryptionSetId,
   );
 
-  final TfArg<String> secureVmDiskEncryptionSetId;
+  final RefTo<AzurermDiskEncryptionSet> secureVmDiskEncryptionSetId;
 
   @internal
   @override
@@ -233,13 +241,17 @@ final class ManagedDiskEncryptionSecureVmDiskEncryptionSetId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId.toTfJson(),
+    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId,
+    'secure_vm_disk_encryption_set_id': secureVmDiskEncryptionSetId.encodeAs(
+      'id',
+    ),
   };
 }
 
@@ -253,7 +265,7 @@ sealed class ManagedDiskImage {
 
   /// Sets `gallery_image_reference_id`.
   const factory ManagedDiskImage.galleryImageReferenceId(
-    TfArg<String> galleryImageReferenceId,
+    RefTo<AzurermSharedImageVersion> galleryImageReferenceId,
   ) = ManagedDiskImageGalleryImageReferenceId;
 
   /// Sets `image_reference_id`.
@@ -278,7 +290,7 @@ sealed class ManagedDiskImage {
 final class ManagedDiskImageGalleryImageReferenceId extends ManagedDiskImage {
   const ManagedDiskImageGalleryImageReferenceId(this.galleryImageReferenceId);
 
-  final TfArg<String> galleryImageReferenceId;
+  final RefTo<AzurermSharedImageVersion> galleryImageReferenceId;
 
   @internal
   @override
@@ -287,13 +299,15 @@ final class ManagedDiskImageGalleryImageReferenceId extends ManagedDiskImage {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'gallery_image_reference_id': galleryImageReferenceId.toTfJson(),
+    'gallery_image_reference_id': galleryImageReferenceId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'gallery_image_reference_id': galleryImageReferenceId,
+    'gallery_image_reference_id': galleryImageReferenceId.encodeAs('id'),
   };
 }
 
@@ -349,14 +363,14 @@ final class ManagedDiskEncryptionKey {
     required this.sourceVaultId,
   });
 
-  final TfArg<String> secretUrl;
+  final RefTo<AzurermKeyVaultSecret> secretUrl;
 
-  final TfArg<String> sourceVaultId;
+  final RefTo<AzurermKeyVault> sourceVaultId;
 
   @internal
   Map<String, Object?> encode() => {
-    'secret_url': secretUrl.toTfJson(),
-    'source_vault_id': sourceVaultId.toTfJson(),
+    'secret_url': secretUrl.encodeAs('id').toTfJson(),
+    'source_vault_id': sourceVaultId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -369,14 +383,14 @@ final class ManagedDiskKeyEncryptionKey {
     required this.sourceVaultId,
   });
 
-  final TfArg<String> keyUrl;
+  final RefTo<AzurermKeyVaultKey> keyUrl;
 
-  final TfArg<String> sourceVaultId;
+  final RefTo<AzurermKeyVault> sourceVaultId;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_url': keyUrl.toTfJson(),
-    'source_vault_id': sourceVaultId.toTfJson(),
+    'key_url': keyUrl.encodeAs('id').toTfJson(),
+    'source_vault_id': sourceVaultId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -387,7 +401,7 @@ final class AzurermManagedDisk extends Resource {
   AzurermManagedDisk(
     super.localName, {
     required ManagedDiskCreateOption createOption,
-    TfArg<String>? diskAccessId,
+    RefTo<AzurermDiskAccess>? diskAccessId,
     ManagedDiskEncryption? encryption,
     TfArg<num>? diskIopsReadOnly,
     TfArg<num>? diskIopsReadWrite,
@@ -427,7 +441,7 @@ final class AzurermManagedDisk extends Resource {
          terraformType: tfType,
          argMap: {
            'create_option': createOption,
-           'disk_access_id': ?diskAccessId,
+           'disk_access_id': ?diskAccessId?.encodeAs('id'),
            ...?encryption?.argMap,
            'disk_iops_read_only': ?diskIopsReadOnly,
            'disk_iops_read_write': ?diskIopsReadWrite,

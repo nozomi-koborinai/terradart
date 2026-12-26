@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_anomaly_built_in`.
 const Set<String> _azurermSentinelAlertRuleAnomalyBuiltInSensitive = <String>{};
 
@@ -105,7 +108,7 @@ final class AzurermSentinelAlertRuleAnomalyBuiltIn extends Resource {
     super.localName, {
     required SentinelAlertRuleAnomalyBuiltInIdentifier identifier,
     required TfArg<bool> enabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required SentinelAlertRuleAnomalyBuiltInMode mode,
     super.lifecycle,
     super.dependsOn,
@@ -116,7 +119,7 @@ final class AzurermSentinelAlertRuleAnomalyBuiltIn extends Resource {
          argMap: {
            ...identifier.argMap,
            'enabled': enabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'mode': mode,
          },
        );

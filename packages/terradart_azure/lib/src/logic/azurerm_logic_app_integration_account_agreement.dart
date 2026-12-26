@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
+import '../logic/azurerm_logic_app_integration_account_partner.dart'
+    show AzurermLogicAppIntegrationAccountPartner;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_agreement`.
@@ -84,9 +88,9 @@ final class AzurermLogicAppIntegrationAccountAgreement extends Resource {
     super.localName, {
     required LogicAppIntegrationAccountAgreementType agreementType,
     required TfArg<String> content,
-    required TfArg<String> guestPartnerName,
-    required TfArg<String> hostPartnerName,
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccountPartner> guestPartnerName,
+    required RefTo<AzurermLogicAppIntegrationAccountPartner> hostPartnerName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -101,9 +105,9 @@ final class AzurermLogicAppIntegrationAccountAgreement extends Resource {
          argMap: {
            'agreement_type': agreementType,
            'content': content,
-           'guest_partner_name': guestPartnerName,
-           'host_partner_name': hostPartnerName,
-           'integration_account_name': integrationAccountName,
+           'guest_partner_name': guestPartnerName.encodeAs('name'),
+           'host_partner_name': hostPartnerName.encodeAs('name'),
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'metadata': ?metadata,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

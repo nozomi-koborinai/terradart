@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_container_app_environment_certificate`.
 const Set<String> _azurermContainerAppEnvironmentCertificateSensitive =
     <String>{'certificate_password'};
@@ -98,13 +103,13 @@ final class ContainerAppEnvironmentCertificateKeyVault {
     required this.keyVaultSecretId,
   });
 
-  final TfArg<String>? identity;
+  final RefTo<AzurermUserAssignedIdentity>? identity;
 
   final TfArg<String> keyVaultSecretId;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity': ?identity?.toTfJson(),
+    'identity': ?identity?.encodeAs('id').toTfJson(),
     'key_vault_secret_id': keyVaultSecretId.toTfJson(),
   };
 }
@@ -115,7 +120,7 @@ final class AzurermContainerAppEnvironmentCertificate extends Resource {
     super.localName, {
     required ContainerAppEnvironmentCertificateSource source,
     Sensitive<String>? certificatePassword,
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -127,7 +132,9 @@ final class AzurermContainerAppEnvironmentCertificate extends Resource {
          argMap: {
            ...source.argMap,
            'certificate_password': ?certificatePassword,
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'name': name,
            'tags': ?tags,
          },

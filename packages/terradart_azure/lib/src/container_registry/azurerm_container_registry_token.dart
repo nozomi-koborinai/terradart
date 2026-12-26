@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+import '../container_registry/azurerm_container_registry_scope_map.dart'
+    show AzurermContainerRegistryScopeMap;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_container_registry_token`.
@@ -15,11 +19,11 @@ const Set<String> _azurermContainerRegistryTokenSensitive = <String>{};
 final class AzurermContainerRegistryToken extends Resource {
   AzurermContainerRegistryToken(
     super.localName, {
-    required TfArg<String> containerRegistryName,
+    required RefTo<AzurermContainerRegistry> containerRegistryName,
     TfArg<bool>? enabled,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> scopeMapId,
+    required RefTo<AzurermContainerRegistryScopeMap> scopeMapId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -27,11 +31,11 @@ final class AzurermContainerRegistryToken extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_registry_name': containerRegistryName,
+           'container_registry_name': containerRegistryName.encodeAs('name'),
            'enabled': ?enabled,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'scope_map_id': scopeMapId,
+           'scope_map_id': scopeMapId.encodeAs('id'),
          },
        );
 

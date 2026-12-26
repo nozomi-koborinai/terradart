@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_policy_postgresql_flexible_server.dart'
+    show AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer;
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_instance_postgresql_flexible_server`.
 const Set<String>
 _azurermDataProtectionBackupInstancePostgresqlFlexibleServerSensitive =
@@ -12,11 +19,12 @@ final class AzurermDataProtectionBackupInstancePostgresqlFlexibleServer
     extends Resource {
   AzurermDataProtectionBackupInstancePostgresqlFlexibleServer(
     super.localName, {
-    required TfArg<String> backupPolicyId,
+    required RefTo<AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer>
+    backupPolicyId,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> serverId,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermPostgresqlFlexibleServer> serverId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,11 +32,11 @@ final class AzurermDataProtectionBackupInstancePostgresqlFlexibleServer
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': backupPolicyId,
+           'backup_policy_id': backupPolicyId.encodeAs('id'),
            'location': location,
            'name': name,
-           'server_id': serverId,
-           'vault_id': vaultId,
+           'server_id': serverId.encodeAs('id'),
+           'vault_id': vaultId.encodeAs('id'),
          },
        );
 

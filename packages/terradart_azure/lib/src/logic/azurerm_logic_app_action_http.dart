@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_workflow.dart' show AzurermLogicAppWorkflow;
+
 /// Sensitive field paths for `azurerm_logic_app_action_http`.
 const Set<String> _azurermLogicAppActionHttpSensitive = <String>{};
 
@@ -38,13 +40,13 @@ final class LogicAppActionHttpRunAfter {
     required this.actionResult,
   });
 
-  final TfArg<String> actionName;
+  final RefTo<AzurermLogicAppActionHttp> actionName;
 
   final LogicAppActionHttpActionResult actionResult;
 
   @internal
   Map<String, Object?> encode() => {
-    'action_name': actionName.toTfJson(),
+    'action_name': actionName.encodeAs('name').toTfJson(),
     'action_result': actionResult.toTfJson(),
   };
 }
@@ -87,7 +89,7 @@ final class AzurermLogicAppActionHttp extends Resource {
     super.localName, {
     TfArg<String>? body,
     TfArg<Map<String, String>>? headers,
-    required TfArg<String> logicAppId,
+    required RefTo<AzurermLogicAppWorkflow> logicAppId,
     required LogicAppActionHttpMethod method,
     required TfArg<String> name,
     TfArg<Map<String, String>>? queries,
@@ -102,7 +104,7 @@ final class AzurermLogicAppActionHttp extends Resource {
          argMap: {
            'body': ?body,
            'headers': ?headers,
-           'logic_app_id': logicAppId,
+           'logic_app_id': logicAppId.encodeAs('id'),
            'method': method,
            'name': name,
            'queries': ?queries,

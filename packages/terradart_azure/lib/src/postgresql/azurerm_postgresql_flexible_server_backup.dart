@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_postgresql_flexible_server_backup`.
 const Set<String> _azurermPostgresqlFlexibleServerBackupSensitive = <String>{};
 
@@ -10,14 +13,14 @@ final class AzurermPostgresqlFlexibleServerBackup extends Resource {
   AzurermPostgresqlFlexibleServerBackup(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermPostgresqlFlexibleServer> serverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'server_id': serverId},
+         argMap: {'name': name, 'server_id': serverId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_postgresql_flexible_server_backup';

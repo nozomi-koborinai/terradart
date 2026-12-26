@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_workspace.dart'
+    show AzurermApiManagementWorkspace;
+
 /// Sensitive field paths for `azurerm_api_management_workspace_policy_fragment`.
 const Set<String> _azurermApiManagementWorkspacePolicyFragmentSensitive =
     <String>{};
@@ -35,7 +38,7 @@ extension type const ApiManagementWorkspacePolicyFragmentXmlFormat._(
 final class AzurermApiManagementWorkspacePolicyFragment extends Resource {
   AzurermApiManagementWorkspacePolicyFragment(
     super.localName, {
-    required TfArg<String> apiManagementWorkspaceId,
+    required RefTo<AzurermApiManagementWorkspace> apiManagementWorkspaceId,
     TfArg<String>? description,
     required TfArg<String> name,
     required TfArg<String> xmlContent,
@@ -47,7 +50,9 @@ final class AzurermApiManagementWorkspacePolicyFragment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_workspace_id': apiManagementWorkspaceId,
+           'api_management_workspace_id': apiManagementWorkspaceId.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'name': name,
            'xml_content': xmlContent,

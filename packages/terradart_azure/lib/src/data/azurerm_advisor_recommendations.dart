@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_advisor_recommendations`.
 const Set<String> _azurermAdvisorRecommendationsSensitive = <String>{};
 
@@ -52,7 +54,7 @@ final class DataAzurermAdvisorRecommendations extends Data {
     super.localName, {
     EnumList<DataAdvisorRecommendationsFilterByCategory>? filterByCategory,
     TfArg<List<String>>? filterByRecommendationTypeGuids,
-    TfArg<List<String>>? filterByResourceGroups,
+    TfArg<List<RefTo<AzurermResourceGroup>>>? filterByResourceGroups,
     TfArg<List<String>>? filterByResourceIds,
     super.dependsOn,
     super.provider,
@@ -63,7 +65,9 @@ final class DataAzurermAdvisorRecommendations extends Data {
            'filter_by_category': ?filterByCategory,
            'filter_by_recommendation_type_guids':
                ?filterByRecommendationTypeGuids,
-           'filter_by_resource_groups': ?filterByResourceGroups,
+           'filter_by_resource_groups': ?filterByResourceGroups?.encodeAs(
+             'name',
+           ),
            'filter_by_resource_ids': ?filterByResourceIds,
          },
        );

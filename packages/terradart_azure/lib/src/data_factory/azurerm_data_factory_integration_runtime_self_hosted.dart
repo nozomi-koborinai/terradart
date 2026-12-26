@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_integration_runtime_self_hosted`.
 const Set<String> _azurermDataFactoryIntegrationRuntimeSelfHostedSensitive =
     <String>{};
@@ -27,7 +29,7 @@ final class DataFactoryIntegrationRuntimeSelfHostedRbacAuthorization {
 final class AzurermDataFactoryIntegrationRuntimeSelfHosted extends Resource {
   AzurermDataFactoryIntegrationRuntimeSelfHosted(
     super.localName, {
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<bool>? selfContainedInteractiveAuthoringEnabled,
@@ -40,7 +42,7 @@ final class AzurermDataFactoryIntegrationRuntimeSelfHosted extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'name': name,
            'self_contained_interactive_authoring_enabled':

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_sql_pool`.
 const Set<String> _azurermSynapseSqlPoolSensitive = <String>{};
 
@@ -182,7 +184,7 @@ final class AzurermSynapseSqlPool extends Resource {
     SynapseSqlPoolRecovery? recovery,
     required SynapseSqlPoolSkuName skuName,
     required TfArg<String> storageAccountType,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -199,7 +201,7 @@ final class AzurermSynapseSqlPool extends Resource {
            ...?recovery?.argMap,
            'sku_name': skuName,
            'storage_account_type': storageAccountType,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
            'tags': ?tags,
          },
        );

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_web`.
 const Set<String> _azurermDataFactoryLinkedServiceWebSensitive = <String>{
   'password',
@@ -17,7 +19,7 @@ final class AzurermDataFactoryLinkedServiceWeb extends Resource {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     required TfArg<String> authenticationType,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
     required TfArg<String> name,
@@ -35,7 +37,7 @@ final class AzurermDataFactoryLinkedServiceWeb extends Resource {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            'authentication_type': authenticationType,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
            'name': name,

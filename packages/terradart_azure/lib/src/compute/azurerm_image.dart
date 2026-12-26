@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_image`.
@@ -127,7 +128,7 @@ final class ImageOsDisk {
 
   final TfArg<String>? diskEncryptionSetId;
 
-  final TfArg<String>? managedDiskId;
+  final RefTo<AzurermManagedDisk>? managedDiskId;
 
   final ImageOsState? osState;
 
@@ -142,7 +143,7 @@ final class ImageOsDisk {
     'blob_uri': ?blobUri?.toTfJson(),
     'caching': ?caching?.toTfJson(),
     'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
-    'managed_disk_id': ?managedDiskId?.toTfJson(),
+    'managed_disk_id': ?managedDiskId?.encodeAs('id').toTfJson(),
     'os_state': ?osState?.toTfJson(),
     'os_type': ?osType?.toTfJson(),
     'size_gb': ?sizeGb?.toTfJson(),

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+import '../storage/azurerm_storage_encryption_scope.dart'
+    show AzurermStorageEncryptionScope;
+
 /// Sensitive field paths for `azurerm_storage_blob`.
 const Set<String> _azurermStorageBlobSensitive = <String>{};
 
@@ -45,7 +49,7 @@ final class AzurermStorageBlob extends Resource {
     TfArg<String>? cacheControl,
     TfArg<String>? contentMd5,
     TfArg<String>? contentType,
-    TfArg<String>? encryptionScope,
+    RefTo<AzurermStorageEncryptionScope>? encryptionScope,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
     TfArg<num>? parallelism,
@@ -53,7 +57,7 @@ final class AzurermStorageBlob extends Resource {
     TfArg<String>? source,
     TfArg<String>? sourceContent,
     TfArg<String>? sourceUri,
-    required TfArg<String> storageContainerId,
+    required RefTo<AzurermStorageContainer> storageContainerId,
     required StorageBlobType type,
     super.lifecycle,
     super.dependsOn,
@@ -66,7 +70,7 @@ final class AzurermStorageBlob extends Resource {
            'cache_control': ?cacheControl,
            'content_md5': ?contentMd5,
            'content_type': ?contentType,
-           'encryption_scope': ?encryptionScope,
+           'encryption_scope': ?encryptionScope?.encodeAs('name'),
            'metadata': ?metadata,
            'name': name,
            'parallelism': ?parallelism,
@@ -74,7 +78,7 @@ final class AzurermStorageBlob extends Resource {
            'source': ?source,
            'source_content': ?sourceContent,
            'source_uri': ?sourceUri,
-           'storage_container_id': storageContainerId,
+           'storage_container_id': storageContainerId.encodeAs('id'),
            'type': type,
          },
        );

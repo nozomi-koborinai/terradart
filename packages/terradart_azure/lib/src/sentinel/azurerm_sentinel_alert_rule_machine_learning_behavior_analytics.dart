@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_alert_rule_machine_learning_behavior_analytics`.
 const Set<String>
 _azurermSentinelAlertRuleMachineLearningBehaviorAnalyticsSensitive = <String>{};
@@ -15,7 +18,7 @@ final class AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics
     super.localName, {
     required TfArg<String> alertRuleTemplateGuid,
     TfArg<bool>? enabled,
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +29,7 @@ final class AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics
          argMap: {
            'alert_rule_template_guid': alertRuleTemplateGuid,
            'enabled': ?enabled,
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
          },
        );

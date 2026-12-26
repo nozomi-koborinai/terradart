@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_builder`.
 const Set<String> _azurermSpringCloudBuilderSensitive = <String>{};
 
@@ -50,7 +53,7 @@ final class AzurermSpringCloudBuilder extends Resource {
   AzurermSpringCloudBuilder(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     required List<SpringCloudBuilderBuildPackGroup> buildPackGroup,
     required SpringCloudBuilderStack stack,
     super.lifecycle,
@@ -61,7 +64,7 @@ final class AzurermSpringCloudBuilder extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            'build_pack_group': TfArg.literal([
              for (final e in buildPackGroup) e.encode(),
            ]),

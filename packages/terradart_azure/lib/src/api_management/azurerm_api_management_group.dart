@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_group`.
@@ -28,7 +30,7 @@ extension type const ApiManagementGroupType._(TfArg<String> _)
 final class AzurermApiManagementGroup extends Resource {
   AzurermApiManagementGroup(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     TfArg<String>? description,
     required TfArg<String> displayName,
     TfArg<String>? externalId,
@@ -42,7 +44,7 @@ final class AzurermApiManagementGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'description': ?description,
            'display_name': displayName,
            'external_id': ?externalId,

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../automation/azurerm_automation_runtime_environment.dart'
+    show AzurermAutomationRuntimeEnvironment;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_runbook`.
@@ -182,7 +186,7 @@ final class AutomationRunbookPublishContentLink {
 final class AzurermAutomationRunbook extends Resource {
   AzurermAutomationRunbook(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     TfArg<String>? content,
     TfArg<String>? description,
     TfArg<List<Map<String, Object?>>>? jobSchedule,
@@ -193,7 +197,7 @@ final class AzurermAutomationRunbook extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required AutomationRunbookType runbookType,
-    TfArg<String>? runtimeEnvironmentName,
+    RefTo<AzurermAutomationRuntimeEnvironment>? runtimeEnvironmentName,
     TfArg<Map<String, String>>? tags,
     AutomationRunbookDraft? draft,
     AutomationRunbookPublishContentLink? publishContentLink,
@@ -204,7 +208,7 @@ final class AzurermAutomationRunbook extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'content': ?content,
            'description': ?description,
            'job_schedule': ?jobSchedule,
@@ -215,7 +219,9 @@ final class AzurermAutomationRunbook extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'runbook_type': runbookType,
-           'runtime_environment_name': ?runtimeEnvironmentName,
+           'runtime_environment_name': ?runtimeEnvironmentName?.encodeAs(
+             'name',
+           ),
            'tags': ?tags,
            if (draft != null) 'draft': TfArg.literal(draft.encode()),
            if (publishContentLink != null)

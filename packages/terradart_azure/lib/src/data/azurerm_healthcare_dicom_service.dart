@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../healthcare/azurerm_healthcare_dicom_service.dart';
+import '../healthcare/azurerm_healthcare_workspace.dart'
+    show AzurermHealthcareWorkspace;
 
 /// Sensitive field paths for `azurerm_healthcare_dicom_service`.
 const Set<String> _azurermHealthcareDicomServiceSensitive = <String>{};
@@ -15,13 +17,13 @@ final class DataAzurermHealthcareDicomService extends Data {
   DataAzurermHealthcareDicomService(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermHealthcareWorkspace> workspaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'workspace_id': workspaceId},
+         argMap: {'name': name, 'workspace_id': workspaceId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_healthcare_dicom_service';

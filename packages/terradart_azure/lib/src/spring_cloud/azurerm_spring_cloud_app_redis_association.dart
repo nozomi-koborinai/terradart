@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redis/azurerm_redis_cache.dart' show AzurermRedisCache;
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_app_redis_association`.
 const Set<String> _azurermSpringCloudAppRedisAssociationSensitive = <String>{};
 
@@ -14,8 +18,8 @@ final class AzurermSpringCloudAppRedisAssociation extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> redisAccessKey,
-    required TfArg<String> redisCacheId,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermRedisCache> redisCacheId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     TfArg<bool>? sslEnabled,
     super.lifecycle,
     super.dependsOn,
@@ -26,8 +30,8 @@ final class AzurermSpringCloudAppRedisAssociation extends Resource {
          argMap: {
            'name': name,
            'redis_access_key': redisAccessKey,
-           'redis_cache_id': redisCacheId,
-           'spring_cloud_app_id': springCloudAppId,
+           'redis_cache_id': redisCacheId.encodeAs('id'),
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
            'ssl_enabled': ?sslEnabled,
          },
        );

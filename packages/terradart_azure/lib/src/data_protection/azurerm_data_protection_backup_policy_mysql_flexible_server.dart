@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_mysql_flexible_server`.
 const Set<String>
 _azurermDataProtectionBackupPolicyMysqlFlexibleServerSensitive = <String>{};
@@ -351,7 +354,7 @@ final class AzurermDataProtectionBackupPolicyMysqlFlexibleServer
     required TfArg<List<String>> backupRepeatingTimeIntervals,
     required TfArg<String> name,
     TfArg<String>? timeZone,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     required DataProtectionBackupPolicyMysqlFlexibleServerDefaultRetentionRule
     defaultRetentionRule,
     List<DataProtectionBackupPolicyMysqlFlexibleServerRetentionRule>?
@@ -366,7 +369,7 @@ final class AzurermDataProtectionBackupPolicyMysqlFlexibleServer
            'backup_repeating_time_intervals': backupRepeatingTimeIntervals,
            'name': name,
            'time_zone': ?timeZone,
-           'vault_id': vaultId,
+           'vault_id': vaultId.encodeAs('id'),
            'default_retention_rule': TfArg.literal(
              defaultRetentionRule.encode(),
            ),

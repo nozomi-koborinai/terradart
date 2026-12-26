@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../web_pubsub/azurerm_web_pubsub.dart' show AzurermWebPubsub;
+
 /// Sensitive field paths for `azurerm_web_pubsub_shared_private_link_resource`.
 const Set<String> _azurermWebPubsubSharedPrivateLinkResourceSensitive =
     <String>{};
@@ -16,7 +18,7 @@ final class AzurermWebPubsubSharedPrivateLinkResource extends Resource {
     TfArg<String>? requestMessage,
     required TfArg<String> subresourceName,
     required TfArg<String> targetResourceId,
-    required TfArg<String> webPubsubId,
+    required RefTo<AzurermWebPubsub> webPubsubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,7 +30,7 @@ final class AzurermWebPubsubSharedPrivateLinkResource extends Resource {
            'request_message': ?requestMessage,
            'subresource_name': subresourceName,
            'target_resource_id': targetResourceId,
-           'web_pubsub_id': webPubsubId,
+           'web_pubsub_id': webPubsubId.encodeAs('id'),
          },
        );
 

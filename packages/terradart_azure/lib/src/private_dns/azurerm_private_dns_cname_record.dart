@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
+
 /// Sensitive field paths for `azurerm_private_dns_cname_record`.
 const Set<String> _azurermPrivateDnsCnameRecordSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AzurermPrivateDnsCnameRecord extends Resource {
   AzurermPrivateDnsCnameRecord(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> privateDnsZoneId,
+    required RefTo<AzurermPrivateDnsZone> privateDnsZoneId,
     required TfArg<String> record,
     TfArg<Map<String, String>>? tags,
     required TfArg<num> ttl,
@@ -24,7 +27,7 @@ final class AzurermPrivateDnsCnameRecord extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'private_dns_zone_id': privateDnsZoneId,
+           'private_dns_zone_id': privateDnsZoneId.encodeAs('id'),
            'record': record,
            'tags': ?tags,
            'ttl': ttl,

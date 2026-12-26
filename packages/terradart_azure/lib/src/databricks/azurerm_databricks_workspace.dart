@@ -3,8 +3,18 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../databricks/azurerm_databricks_access_connector.dart'
+    show AzurermDatabricksAccessConnector;
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../lb/azurerm_lb_backend_address_pool.dart'
+    show AzurermLbBackendAddressPool;
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+import '../subnet/azurerm_subnet_network_security_group_association.dart'
+    show AzurermSubnetNetworkSecurityGroupAssociation;
 
 /// Sensitive field paths for `azurerm_databricks_workspace`.
 const Set<String> _azurermDatabricksWorkspaceSensitive = <String>{};
@@ -74,21 +84,23 @@ final class DatabricksWorkspaceCustomParameters {
     this.vnetAddressPrefix,
   });
 
-  final TfArg<String>? machineLearningWorkspaceId;
+  final RefTo<AzurermMachineLearningWorkspace>? machineLearningWorkspaceId;
 
   final TfArg<String>? natGatewayName;
 
   final TfArg<bool>? noPublicIp;
 
-  final TfArg<String>? privateSubnetName;
+  final RefTo<AzurermSubnet>? privateSubnetName;
 
-  final TfArg<String>? privateSubnetNetworkSecurityGroupAssociationId;
+  final RefTo<AzurermSubnetNetworkSecurityGroupAssociation>?
+  privateSubnetNetworkSecurityGroupAssociationId;
 
   final TfArg<String>? publicIpName;
 
-  final TfArg<String>? publicSubnetName;
+  final RefTo<AzurermSubnet>? publicSubnetName;
 
-  final TfArg<String>? publicSubnetNetworkSecurityGroupAssociationId;
+  final RefTo<AzurermSubnetNetworkSecurityGroupAssociation>?
+  publicSubnetNetworkSecurityGroupAssociationId;
 
   final TfArg<String>? storageAccountName;
 
@@ -100,16 +112,22 @@ final class DatabricksWorkspaceCustomParameters {
 
   @internal
   Map<String, Object?> encode() => {
-    'machine_learning_workspace_id': ?machineLearningWorkspaceId?.toTfJson(),
+    'machine_learning_workspace_id': ?machineLearningWorkspaceId
+        ?.encodeAs('id')
+        .toTfJson(),
     'nat_gateway_name': ?natGatewayName?.toTfJson(),
     'no_public_ip': ?noPublicIp?.toTfJson(),
-    'private_subnet_name': ?privateSubnetName?.toTfJson(),
+    'private_subnet_name': ?privateSubnetName?.encodeAs('name').toTfJson(),
     'private_subnet_network_security_group_association_id':
-        ?privateSubnetNetworkSecurityGroupAssociationId?.toTfJson(),
+        ?privateSubnetNetworkSecurityGroupAssociationId
+            ?.encodeAs('id')
+            .toTfJson(),
     'public_ip_name': ?publicIpName?.toTfJson(),
-    'public_subnet_name': ?publicSubnetName?.toTfJson(),
+    'public_subnet_name': ?publicSubnetName?.encodeAs('name').toTfJson(),
     'public_subnet_network_security_group_association_id':
-        ?publicSubnetNetworkSecurityGroupAssociationId?.toTfJson(),
+        ?publicSubnetNetworkSecurityGroupAssociationId
+            ?.encodeAs('id')
+            .toTfJson(),
     'storage_account_name': ?storageAccountName?.toTfJson(),
     'storage_account_sku_name': ?storageAccountSkuName?.toTfJson(),
     'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
@@ -242,17 +260,17 @@ extension type const DatabricksWorkspaceComplianceSecurityProfileStandards._(
 final class AzurermDatabricksWorkspace extends Resource {
   AzurermDatabricksWorkspace(
     super.localName, {
-    TfArg<String>? accessConnectorId,
+    RefTo<AzurermDatabricksAccessConnector>? accessConnectorId,
     TfArg<bool>? customerManagedKeyEnabled,
     TfArg<bool>? defaultStorageFirewallEnabled,
     TfArg<bool>? infrastructureEncryptionEnabled,
-    TfArg<String>? loadBalancerBackendAddressPoolId,
+    RefTo<AzurermLbBackendAddressPool>? loadBalancerBackendAddressPoolId,
     required TfArg<String> location,
-    TfArg<String>? managedDiskCmkKeyVaultId,
+    RefTo<AzurermKeyVault>? managedDiskCmkKeyVaultId,
     TfArg<String>? managedDiskCmkKeyVaultKeyId,
     TfArg<bool>? managedDiskCmkRotationToLatestVersionEnabled,
     TfArg<String>? managedResourceGroupName,
-    TfArg<String>? managedServicesCmkKeyVaultId,
+    RefTo<AzurermKeyVault>? managedServicesCmkKeyVaultId,
     TfArg<String>? managedServicesCmkKeyVaultKeyId,
     required TfArg<String> name,
     DatabricksWorkspaceNetworkSecurityGroupRulesRequired?
@@ -270,20 +288,23 @@ final class AzurermDatabricksWorkspace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_connector_id': ?accessConnectorId,
+           'access_connector_id': ?accessConnectorId?.encodeAs('id'),
            'customer_managed_key_enabled': ?customerManagedKeyEnabled,
            'default_storage_firewall_enabled': ?defaultStorageFirewallEnabled,
            'infrastructure_encryption_enabled':
                ?infrastructureEncryptionEnabled,
            'load_balancer_backend_address_pool_id':
-               ?loadBalancerBackendAddressPoolId,
+               ?loadBalancerBackendAddressPoolId?.encodeAs('id'),
            'location': location,
-           'managed_disk_cmk_key_vault_id': ?managedDiskCmkKeyVaultId,
+           'managed_disk_cmk_key_vault_id': ?managedDiskCmkKeyVaultId?.encodeAs(
+             'id',
+           ),
            'managed_disk_cmk_key_vault_key_id': ?managedDiskCmkKeyVaultKeyId,
            'managed_disk_cmk_rotation_to_latest_version_enabled':
                ?managedDiskCmkRotationToLatestVersionEnabled,
            'managed_resource_group_name': ?managedResourceGroupName,
-           'managed_services_cmk_key_vault_id': ?managedServicesCmkKeyVaultId,
+           'managed_services_cmk_key_vault_id': ?managedServicesCmkKeyVaultId
+               ?.encodeAs('id'),
            'managed_services_cmk_key_vault_key_id':
                ?managedServicesCmkKeyVaultKeyId,
            'name': name,

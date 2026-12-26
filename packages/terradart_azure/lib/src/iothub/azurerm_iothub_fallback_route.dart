@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_fallback_route`.
@@ -56,7 +57,7 @@ final class AzurermIothubFallbackRoute extends Resource {
     TfArg<String>? condition,
     required TfArg<bool> enabled,
     required TfArg<List<String>> endpointNames,
-    required TfArg<String> iothubName,
+    required RefTo<AzurermIothub> iothubName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     IothubFallbackRouteSource? source,
     super.lifecycle,
@@ -69,7 +70,7 @@ final class AzurermIothubFallbackRoute extends Resource {
            'condition': ?condition,
            'enabled': enabled,
            'endpoint_names': endpointNames,
-           'iothub_name': iothubName,
+           'iothub_name': iothubName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'source': ?source,
          },

@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../palo_alto/azurerm_palo_alto_local_rulestack.dart'
+    show AzurermPaloAltoLocalRulestack;
+import '../palo_alto/azurerm_palo_alto_local_rulestack_certificate.dart'
+    show AzurermPaloAltoLocalRulestackCertificate;
+import '../palo_alto/azurerm_palo_alto_local_rulestack_fqdn_list.dart'
+    show AzurermPaloAltoLocalRulestackFqdnList;
+import '../palo_alto/azurerm_palo_alto_local_rulestack_prefix_list.dart'
+    show AzurermPaloAltoLocalRulestackPrefixList;
+
 /// Sensitive field paths for `azurerm_palo_alto_local_rulestack_rule`.
 const Set<String> _azurermPaloAltoLocalRulestackRuleSensitive = <String>{};
 
@@ -175,17 +184,23 @@ final class PaloAltoLocalRulestackRuleDestination {
 
   final TfArg<List<String>>? feeds;
 
-  final TfArg<List<String>>? localRulestackFqdnListIds;
+  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackFqdnList>>>?
+  localRulestackFqdnListIds;
 
-  final TfArg<List<String>>? localRulestackPrefixListIds;
+  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>>?
+  localRulestackPrefixListIds;
 
   @internal
   Map<String, Object?> encode() => {
     'cidrs': ?cidrs?.toTfJson(),
     'countries': ?countries?.toTfJson(),
     'feeds': ?feeds?.toTfJson(),
-    'local_rulestack_fqdn_list_ids': ?localRulestackFqdnListIds?.toTfJson(),
-    'local_rulestack_prefix_list_ids': ?localRulestackPrefixListIds?.toTfJson(),
+    'local_rulestack_fqdn_list_ids': ?localRulestackFqdnListIds
+        ?.encodeAs('id')
+        .toTfJson(),
+    'local_rulestack_prefix_list_ids': ?localRulestackPrefixListIds
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -206,14 +221,17 @@ final class PaloAltoLocalRulestackRuleSource {
 
   final TfArg<List<String>>? feeds;
 
-  final TfArg<List<String>>? localRulestackPrefixListIds;
+  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>>?
+  localRulestackPrefixListIds;
 
   @internal
   Map<String, Object?> encode() => {
     'cidrs': ?cidrs?.toTfJson(),
     'countries': ?countries?.toTfJson(),
     'feeds': ?feeds?.toTfJson(),
-    'local_rulestack_prefix_list_ids': ?localRulestackPrefixListIds?.toTfJson(),
+    'local_rulestack_prefix_list_ids': ?localRulestackPrefixListIds
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -227,14 +245,14 @@ final class AzurermPaloAltoLocalRulestackRule extends Resource {
     PaloAltoLocalRulestackRuleDecryptionRuleType? decryptionRuleType,
     TfArg<String>? description,
     TfArg<bool>? enabled,
-    TfArg<String>? inspectionCertificateId,
+    RefTo<AzurermPaloAltoLocalRulestackCertificate>? inspectionCertificateId,
     TfArg<bool>? loggingEnabled,
     required TfArg<String> name,
     TfArg<bool>? negateDestination,
     TfArg<bool>? negateSource,
     required TfArg<num> priority,
     required PaloAltoLocalRulestackRuleProtocol protocol,
-    required TfArg<String> rulestackId,
+    required RefTo<AzurermPaloAltoLocalRulestack> rulestackId,
     TfArg<Map<String, String>>? tags,
     PaloAltoLocalRulestackRuleCategory? category,
     required PaloAltoLocalRulestackRuleDestination destination,
@@ -252,14 +270,16 @@ final class AzurermPaloAltoLocalRulestackRule extends Resource {
            'decryption_rule_type': ?decryptionRuleType,
            'description': ?description,
            'enabled': ?enabled,
-           'inspection_certificate_id': ?inspectionCertificateId,
+           'inspection_certificate_id': ?inspectionCertificateId?.encodeAs(
+             'id',
+           ),
            'logging_enabled': ?loggingEnabled,
            'name': name,
            'negate_destination': ?negateDestination,
            'negate_source': ?negateSource,
            'priority': priority,
            ...protocol.argMap,
-           'rulestack_id': rulestackId,
+           'rulestack_id': rulestackId.encodeAs('id'),
            'tags': ?tags,
            if (category != null) 'category': TfArg.literal(category.encode()),
            'destination': TfArg.literal(destination.encode()),

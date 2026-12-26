@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automanage/azurerm_automanage_configuration.dart'
+    show AzurermAutomanageConfiguration;
+
 /// Sensitive field paths for `azurerm_virtual_machine_automanage_configuration_assignment`.
 const Set<String>
 _azurermVirtualMachineAutomanageConfigurationAssignmentSensitive = <String>{};
@@ -11,7 +14,7 @@ final class AzurermVirtualMachineAutomanageConfigurationAssignment
     extends Resource {
   AzurermVirtualMachineAutomanageConfigurationAssignment(
     super.localName, {
-    required TfArg<String> configurationId,
+    required RefTo<AzurermAutomanageConfiguration> configurationId,
     required TfArg<String> virtualMachineId,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +23,7 @@ final class AzurermVirtualMachineAutomanageConfigurationAssignment
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_id': configurationId,
+           'configuration_id': configurationId.encodeAs('id'),
            'virtual_machine_id': virtualMachineId,
          },
        );

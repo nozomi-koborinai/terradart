@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_blob.dart' show AzurermStorageBlob;
 
 /// Sensitive field paths for `azurerm_mssql_database`.
 const Set<String> _azurermMssqlDatabaseSensitive = <String>{
@@ -605,13 +609,13 @@ final class MssqlDatabaseServiceConfigurationMaintenanceConfigurationName
 final class MssqlDatabaseIdentity {
   const MssqlDatabaseIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -642,7 +646,7 @@ final class MssqlDatabaseImport {
 
   final MssqlDatabaseStorageKeyType storageKeyType;
 
-  final TfArg<String> storageUri;
+  final RefTo<AzurermStorageBlob> storageUri;
 
   @internal
   Map<String, Object?> encode() => {
@@ -652,7 +656,7 @@ final class MssqlDatabaseImport {
     'storage_account_id': ?storageAccountId?.encodeAs('id').toTfJson(),
     'storage_key': storageKey.toTfJson(),
     'storage_key_type': storageKeyType.toTfJson(),
-    'storage_uri': storageUri.toTfJson(),
+    'storage_uri': storageUri.encodeAs('url').toTfJson(),
   };
 }
 
@@ -769,7 +773,7 @@ final class MssqlDatabaseThreatDetectionPolicy {
 
   final Sensitive<String>? storageAccountAccessKey;
 
-  final TfArg<String>? storageEndpoint;
+  final RefTo<AzurermStorageAccount>? storageEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
@@ -779,7 +783,9 @@ final class MssqlDatabaseThreatDetectionPolicy {
     'retention_days': ?retentionDays?.toTfJson(),
     'state': ?state?.toTfJson(),
     'storage_account_access_key': ?storageAccountAccessKey?.toTfJson(),
-    'storage_endpoint': ?storageEndpoint?.toTfJson(),
+    'storage_endpoint': ?storageEndpoint
+        ?.encodeAs('primary_blob_endpoint')
+        .toTfJson(),
   };
 }
 
@@ -832,7 +838,7 @@ final class AzurermMssqlDatabase extends Resource {
     TfArg<num>? autoPauseDelayInMinutes,
     TfArg<String>? collation,
     MssqlDatabaseCreation? creation,
-    TfArg<String>? creationSourceDatabaseId,
+    RefTo<AzurermMssqlDatabase>? creationSourceDatabaseId,
     MssqlDatabaseServiceConfiguration? serviceConfiguration,
     MssqlDatabaseEnclaveType? enclaveType,
     TfArg<bool>? geoBackupEnabled,
@@ -850,7 +856,7 @@ final class AzurermMssqlDatabase extends Resource {
     TfArg<String>? restorePointInTime,
     MssqlDatabaseSampleName? sampleName,
     MssqlDatabaseSecondaryType? secondaryType,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     TfArg<String>? skuName,
     MssqlDatabaseStorageAccountType? storageAccountType,
     TfArg<Map<String, String>>? tags,
@@ -872,7 +878,9 @@ final class AzurermMssqlDatabase extends Resource {
            'auto_pause_delay_in_minutes': ?autoPauseDelayInMinutes,
            'collation': ?collation,
            ...?creation?.argMap,
-           'creation_source_database_id': ?creationSourceDatabaseId,
+           'creation_source_database_id': ?creationSourceDatabaseId?.encodeAs(
+             'id',
+           ),
            ...?serviceConfiguration?.argMap,
            'enclave_type': ?enclaveType,
            'geo_backup_enabled': ?geoBackupEnabled,
@@ -891,7 +899,7 @@ final class AzurermMssqlDatabase extends Resource {
            'restore_point_in_time': ?restorePointInTime,
            'sample_name': ?sampleName,
            'secondary_type': ?secondaryType,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'sku_name': ?skuName,
            'storage_account_type': ?storageAccountType,
            'tags': ?tags,

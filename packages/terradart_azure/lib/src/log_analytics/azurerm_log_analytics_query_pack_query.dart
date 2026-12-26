@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_query_pack.dart'
+    show AzurermLogAnalyticsQueryPack;
+
 /// Sensitive field paths for `azurerm_log_analytics_query_pack_query`.
 const Set<String> _azurermLogAnalyticsQueryPackQuerySensitive = <String>{};
 
@@ -1017,7 +1020,7 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
     TfArg<String>? description,
     required TfArg<String> displayName,
     TfArg<String>? name,
-    required TfArg<String> queryPackId,
+    required RefTo<AzurermLogAnalyticsQueryPack> queryPackId,
     EnumList<LogAnalyticsQueryPackQueryResourceTypes>? resourceTypes,
     EnumList<LogAnalyticsQueryPackQuerySolutions>? solutions,
     TfArg<Map<String, String>>? tags,
@@ -1034,7 +1037,7 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
            'description': ?description,
            'display_name': displayName,
            'name': ?name,
-           'query_pack_id': queryPackId,
+           'query_pack_id': queryPackId.encodeAs('id'),
            'resource_types': ?resourceTypes,
            'solutions': ?solutions,
            'tags': ?tags,

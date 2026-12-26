@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+
 /// Sensitive field paths for `azurerm_container_registry_cache_rule`.
 const Set<String> _azurermContainerRegistryCacheRuleSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _azurermContainerRegistryCacheRuleSensitive = <String>{};
 final class AzurermContainerRegistryCacheRule extends Resource {
   AzurermContainerRegistryCacheRule(
     super.localName, {
-    required TfArg<String> containerRegistryId,
+    required RefTo<AzurermContainerRegistry> containerRegistryId,
     TfArg<String>? credentialSetId,
     required TfArg<String> name,
     required TfArg<String> sourceRepo,
@@ -21,7 +24,7 @@ final class AzurermContainerRegistryCacheRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_registry_id': containerRegistryId,
+           'container_registry_id': containerRegistryId.encodeAs('id'),
            'credential_set_id': ?credentialSetId,
            'name': name,
            'source_repo': sourceRepo,

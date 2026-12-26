@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_share/azurerm_data_share_account.dart'
+    show AzurermDataShareAccount;
+
 /// Sensitive field paths for `azurerm_data_share`.
 const Set<String> _azurermDataShareSensitive = <String>{};
 
@@ -63,7 +66,7 @@ extension type const DataShareRecurrence._(TfArg<String> _)
 final class AzurermDataShare extends Resource {
   AzurermDataShare(
     super.localName, {
-    required TfArg<String> accountId,
+    required RefTo<AzurermDataShareAccount> accountId,
     TfArg<String>? description,
     required DataShareKind kind,
     required TfArg<String> name,
@@ -76,7 +79,7 @@ final class AzurermDataShare extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': accountId,
+           'account_id': accountId.encodeAs('id'),
            'description': ?description,
            'kind': kind,
            'name': name,

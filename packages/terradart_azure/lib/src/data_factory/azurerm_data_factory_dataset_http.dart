@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_web.dart'
+    show AzurermDataFactoryLinkedServiceWeb;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_http`.
 const Set<String> _azurermDataFactoryDatasetHttpSensitive = <String>{};
 
@@ -88,10 +92,10 @@ final class AzurermDataFactoryDatasetHttp extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
-    required TfArg<String> linkedServiceName,
+    required RefTo<AzurermDataFactoryLinkedServiceWeb> linkedServiceName,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? relativeUrl,
@@ -107,10 +111,10 @@ final class AzurermDataFactoryDatasetHttp extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
-           'linked_service_name': linkedServiceName,
+           'linked_service_name': linkedServiceName.encodeAs('name'),
            'name': name,
            'parameters': ?parameters,
            'relative_url': ?relativeUrl,

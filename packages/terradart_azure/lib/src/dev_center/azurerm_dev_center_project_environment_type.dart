@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center_project.dart'
+    show AzurermDevCenterProject;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_dev_center_project_environment_type`.
 const Set<String> _azurermDevCenterProjectEnvironmentTypeSensitive = <String>{};
 
@@ -15,13 +20,13 @@ final class DevCenterProjectEnvironmentTypeIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -52,7 +57,7 @@ final class AzurermDevCenterProjectEnvironmentType extends Resource {
     super.localName, {
     TfArg<List<String>>? creatorRoleAssignmentRoles,
     required TfArg<String> deploymentTargetId,
-    required TfArg<String> devCenterProjectId,
+    required RefTo<AzurermDevCenterProject> devCenterProjectId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
@@ -67,7 +72,7 @@ final class AzurermDevCenterProjectEnvironmentType extends Resource {
          argMap: {
            'creator_role_assignment_roles': ?creatorRoleAssignmentRoles,
            'deployment_target_id': deploymentTargetId,
-           'dev_center_project_id': devCenterProjectId,
+           'dev_center_project_id': devCenterProjectId.encodeAs('id'),
            'location': location,
            'name': name,
            'tags': ?tags,

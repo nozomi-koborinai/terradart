@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModule;
+
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_role_definition`.
 const Set<String>
 _azurermKeyVaultManagedHardwareSecurityModuleRoleDefinitionSensitive =
@@ -486,7 +489,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
   AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> managedHsmId,
+    required RefTo<AzurermKeyVaultManagedHardwareSecurityModule> managedHsmId,
     required TfArg<String> name,
     TfArg<String>? roleName,
     List<KeyVaultManagedHardwareSecurityModuleRoleDefinitionPermission>?
@@ -499,7 +502,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'managed_hsm_id': managedHsmId,
+           'managed_hsm_id': managedHsmId.encodeAs('id'),
            'name': name,
            'role_name': ?roleName,
            if (permission != null)

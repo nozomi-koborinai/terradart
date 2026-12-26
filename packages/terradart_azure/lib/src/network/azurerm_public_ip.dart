@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_ddos_protection_plan.dart'
+    show AzurermNetworkDdosProtectionPlan;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_public_ip`.
@@ -124,7 +127,7 @@ final class AzurermPublicIp extends Resource {
     super.localName, {
     required PublicIpAllocationMethod allocationMethod,
     PublicIpDdosProtectionMode? ddosProtectionMode,
-    TfArg<String>? ddosProtectionPlanId,
+    RefTo<AzurermNetworkDdosProtectionPlan>? ddosProtectionPlanId,
     TfArg<String>? domainNameLabel,
     PublicIpDomainNameLabelScope? domainNameLabelScope,
     TfArg<String>? edgeZone,
@@ -133,7 +136,7 @@ final class AzurermPublicIp extends Resource {
     PublicIpVersion? ipVersion,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? publicIpPrefixId,
+    RefTo<AzurermPublicIpPrefix>? publicIpPrefixId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? reverseFqdn,
     PublicIpSku? sku,
@@ -149,7 +152,7 @@ final class AzurermPublicIp extends Resource {
          argMap: {
            'allocation_method': allocationMethod,
            'ddos_protection_mode': ?ddosProtectionMode,
-           'ddos_protection_plan_id': ?ddosProtectionPlanId,
+           'ddos_protection_plan_id': ?ddosProtectionPlanId?.encodeAs('id'),
            'domain_name_label': ?domainNameLabel,
            'domain_name_label_scope': ?domainNameLabelScope,
            'edge_zone': ?edgeZone,
@@ -158,7 +161,7 @@ final class AzurermPublicIp extends Resource {
            'ip_version': ?ipVersion,
            'location': location,
            'name': name,
-           'public_ip_prefix_id': ?publicIpPrefixId,
+           'public_ip_prefix_id': ?publicIpPrefixId?.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'reverse_fqdn': ?reverseFqdn,
            'sku': ?sku,

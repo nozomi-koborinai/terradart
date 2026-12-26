@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../ip/azurerm_ip_group.dart' show AzurermIpGroup;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_firewall_policy`.
@@ -109,13 +114,13 @@ final class FirewallPolicyExplicitProxy {
 final class FirewallPolicyIdentity {
   const FirewallPolicyIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -131,7 +136,7 @@ final class FirewallPolicyInsights {
     this.logAnalyticsWorkspace,
   });
 
-  final TfArg<String> defaultLogAnalyticsWorkspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> defaultLogAnalyticsWorkspaceId;
 
   final TfArg<bool> enabled;
 
@@ -142,6 +147,7 @@ final class FirewallPolicyInsights {
   @internal
   Map<String, Object?> encode() => {
     'default_log_analytics_workspace_id': defaultLogAnalyticsWorkspaceId
+        .encodeAs('id')
         .toTfJson(),
     'enabled': enabled.toTfJson(),
     'retention_in_days': ?retentionInDays?.toTfJson(),
@@ -163,12 +169,12 @@ final class FirewallPolicyLogAnalyticsWorkspace {
 
   final TfArg<String> firewallLocation;
 
-  final TfArg<String> id;
+  final RefTo<AzurermLogAnalyticsWorkspace> id;
 
   @internal
   Map<String, Object?> encode() => {
     'firewall_location': firewallLocation.toTfJson(),
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
   };
 }
 
@@ -268,7 +274,7 @@ final class FirewallPolicyTrafficBypass {
 
   final TfArg<List<String>>? destinationAddresses;
 
-  final TfArg<List<String>>? destinationIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? destinationIpGroups;
 
   final TfArg<List<String>>? destinationPorts;
 
@@ -278,18 +284,18 @@ final class FirewallPolicyTrafficBypass {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'destination_addresses': ?destinationAddresses?.toTfJson(),
-    'destination_ip_groups': ?destinationIpGroups?.toTfJson(),
+    'destination_ip_groups': ?destinationIpGroups?.encodeAs('id').toTfJson(),
     'destination_ports': ?destinationPorts?.toTfJson(),
     'name': name.toTfJson(),
     'protocol': protocol.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
   };
 }
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redis/azurerm_redis_cache.dart' show AzurermRedisCache;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_redis_linked_server`.
@@ -27,11 +28,11 @@ extension type const RedisLinkedServerRole._(TfArg<String> _)
 final class AzurermRedisLinkedServer extends Resource {
   AzurermRedisLinkedServer(
     super.localName, {
-    required TfArg<String> linkedRedisCacheId,
+    required RefTo<AzurermRedisCache> linkedRedisCacheId,
     required TfArg<String> linkedRedisCacheLocation,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required RedisLinkedServerRole serverRole,
-    required TfArg<String> targetRedisCacheName,
+    required RefTo<AzurermRedisCache> targetRedisCacheName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -39,11 +40,11 @@ final class AzurermRedisLinkedServer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'linked_redis_cache_id': linkedRedisCacheId,
+           'linked_redis_cache_id': linkedRedisCacheId.encodeAs('id'),
            'linked_redis_cache_location': linkedRedisCacheLocation,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'server_role': serverRole,
-           'target_redis_cache_name': targetRedisCacheName,
+           'target_redis_cache_name': targetRedisCacheName.encodeAs('name'),
          },
        );
 

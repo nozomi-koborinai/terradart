@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+import '../container_registry/azurerm_container_registry_token.dart'
+    show AzurermContainerRegistryToken;
+
 /// Sensitive field paths for `azurerm_container_connected_registry`.
 const Set<String> _azurermContainerConnectedRegistrySensitive = <String>{};
 
@@ -125,15 +130,15 @@ final class AzurermContainerConnectedRegistry extends Resource {
   AzurermContainerConnectedRegistry(
     super.localName, {
     TfArg<bool>? auditLogEnabled,
-    TfArg<List<String>>? clientTokenIds,
-    required TfArg<String> containerRegistryId,
+    TfArg<List<RefTo<AzurermContainerRegistryToken>>>? clientTokenIds,
+    required RefTo<AzurermContainerRegistry> containerRegistryId,
     ContainerConnectedRegistryLogLevel? logLevel,
     ContainerConnectedRegistryMode? mode,
     required TfArg<String> name,
-    TfArg<String>? parentRegistryId,
+    RefTo<AzurermContainerConnectedRegistry>? parentRegistryId,
     TfArg<String>? syncMessageTtl,
     TfArg<String>? syncSchedule,
-    required TfArg<String> syncTokenId,
+    required RefTo<AzurermContainerRegistryToken> syncTokenId,
     TfArg<String>? syncWindow,
     List<ContainerConnectedRegistryNotification>? notification,
     super.lifecycle,
@@ -144,15 +149,15 @@ final class AzurermContainerConnectedRegistry extends Resource {
          terraformType: tfType,
          argMap: {
            'audit_log_enabled': ?auditLogEnabled,
-           'client_token_ids': ?clientTokenIds,
-           'container_registry_id': containerRegistryId,
+           'client_token_ids': ?clientTokenIds?.encodeAs('id'),
+           'container_registry_id': containerRegistryId.encodeAs('id'),
            'log_level': ?logLevel,
            'mode': ?mode,
            'name': name,
-           'parent_registry_id': ?parentRegistryId,
+           'parent_registry_id': ?parentRegistryId?.encodeAs('id'),
            'sync_message_ttl': ?syncMessageTtl,
            'sync_schedule': ?syncSchedule,
-           'sync_token_id': syncTokenId,
+           'sync_token_id': syncTokenId.encodeAs('id'),
            'sync_window': ?syncWindow,
            if (notification != null)
              'notification': TfArg.literal([

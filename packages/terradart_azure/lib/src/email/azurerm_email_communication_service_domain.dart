@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../email/azurerm_email_communication_service.dart'
+    show AzurermEmailCommunicationService;
+
 /// Sensitive field paths for `azurerm_email_communication_service_domain`.
 const Set<String> _azurermEmailCommunicationServiceDomainSensitive = <String>{};
 
@@ -40,7 +43,7 @@ final class AzurermEmailCommunicationServiceDomain extends Resource {
   AzurermEmailCommunicationServiceDomain(
     super.localName, {
     required EmailCommunicationServiceDomainManagement domainManagement,
-    required TfArg<String> emailServiceId,
+    required RefTo<AzurermEmailCommunicationService> emailServiceId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? userEngagementTrackingEnabled,
@@ -52,7 +55,7 @@ final class AzurermEmailCommunicationServiceDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'domain_management': domainManagement,
-           'email_service_id': emailServiceId,
+           'email_service_id': emailServiceId.encodeAs('id'),
            'name': name,
            'tags': ?tags,
            'user_engagement_tracking_enabled': ?userEngagementTrackingEnabled,

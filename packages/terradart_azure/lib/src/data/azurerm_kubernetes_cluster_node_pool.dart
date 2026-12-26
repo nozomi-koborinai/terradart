@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
 import '../kubernetes/azurerm_kubernetes_cluster_node_pool.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +17,7 @@ const Set<String> _azurermKubernetesClusterNodePoolSensitive = <String>{};
 final class DataAzurermKubernetesClusterNodePool extends Data {
   DataAzurermKubernetesClusterNodePool(
     super.localName, {
-    required TfArg<String> kubernetesClusterName,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataAzurermKubernetesClusterNodePool extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'kubernetes_cluster_name': kubernetesClusterName,
+           'kubernetes_cluster_name': kubernetesClusterName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

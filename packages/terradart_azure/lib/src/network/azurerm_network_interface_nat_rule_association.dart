@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb_nat_rule.dart' show AzurermLbNatRule;
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
+
 /// Sensitive field paths for `azurerm_network_interface_nat_rule_association`.
 const Set<String> _azurermNetworkInterfaceNatRuleAssociationSensitive =
     <String>{};
@@ -14,8 +17,8 @@ final class AzurermNetworkInterfaceNatRuleAssociation extends Resource {
   AzurermNetworkInterfaceNatRuleAssociation(
     super.localName, {
     required TfArg<String> ipConfigurationName,
-    required TfArg<String> natRuleId,
-    required TfArg<String> networkInterfaceId,
+    required RefTo<AzurermLbNatRule> natRuleId,
+    required RefTo<AzurermNetworkInterface> networkInterfaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -24,8 +27,8 @@ final class AzurermNetworkInterfaceNatRuleAssociation extends Resource {
          terraformType: tfType,
          argMap: {
            'ip_configuration_name': ipConfigurationName,
-           'nat_rule_id': natRuleId,
-           'network_interface_id': networkInterfaceId,
+           'nat_rule_id': natRuleId.encodeAs('id'),
+           'network_interface_id': networkInterfaceId.encodeAs('id'),
          },
        );
 

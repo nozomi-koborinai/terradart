@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
+
 /// Sensitive field paths for `azurerm_netapp_volume_bucket_with_server`.
 const Set<String> _azurermNetappVolumeBucketWithServerSensitive = <String>{
   'server.certificate_pem',
@@ -39,19 +44,23 @@ final class NetappVolumeBucketWithServerKeyVault {
     required this.credentialsSecretName,
   });
 
-  final TfArg<String> certificateKeyVaultUri;
+  final RefTo<AzurermKeyVault> certificateKeyVaultUri;
 
-  final TfArg<String> certificateName;
+  final RefTo<AzurermKeyVaultCertificate> certificateName;
 
-  final TfArg<String> credentialsKeyVaultUri;
+  final RefTo<AzurermKeyVault> credentialsKeyVaultUri;
 
   final TfArg<String> credentialsSecretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_key_vault_uri': certificateKeyVaultUri.toTfJson(),
-    'certificate_name': certificateName.toTfJson(),
-    'credentials_key_vault_uri': credentialsKeyVaultUri.toTfJson(),
+    'certificate_key_vault_uri': certificateKeyVaultUri
+        .encodeAs('vault_uri')
+        .toTfJson(),
+    'certificate_name': certificateName.encodeAs('name').toTfJson(),
+    'credentials_key_vault_uri': credentialsKeyVaultUri
+        .encodeAs('vault_uri')
+        .toTfJson(),
     'credentials_secret_name': credentialsSecretName.toTfJson(),
   };
 }
@@ -88,7 +97,7 @@ final class AzurermNetappVolumeBucketWithServer extends Resource {
     required TfArg<String> name,
     TfArg<String>? path,
     TfArg<String>? permissions,
-    required TfArg<String> volumeId,
+    required RefTo<AzurermNetappVolume> volumeId,
     NetappVolumeBucketWithServerFileSystemNfsUser? fileSystemNfsUser,
     NetappVolumeBucketWithServerKeyVault? keyVault,
     required NetappVolumeBucketWithServer server,
@@ -103,7 +112,7 @@ final class AzurermNetappVolumeBucketWithServer extends Resource {
            'name': name,
            'path': ?path,
            'permissions': ?permissions,
-           'volume_id': volumeId,
+           'volume_id': volumeId.encodeAs('id'),
            if (fileSystemNfsUser != null)
              'file_system_nfs_user': TfArg.literal(fileSystemNfsUser.encode()),
            if (keyVault != null) 'key_vault': TfArg.literal(keyVault.encode()),

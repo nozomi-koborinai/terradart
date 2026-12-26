@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
 import '../container_registry/azurerm_container_registry_token.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +17,7 @@ const Set<String> _azurermContainerRegistryTokenSensitive = <String>{};
 final class DataAzurermContainerRegistryToken extends Data {
   DataAzurermContainerRegistryToken(
     super.localName, {
-    required TfArg<String> containerRegistryName,
+    required RefTo<AzurermContainerRegistry> containerRegistryName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataAzurermContainerRegistryToken extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_registry_name': containerRegistryName,
+           'container_registry_name': containerRegistryName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

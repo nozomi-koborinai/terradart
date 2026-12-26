@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vpn/azurerm_vpn_server_configuration.dart'
+    show AzurermVpnServerConfiguration;
+
 /// Sensitive field paths for `azurerm_vpn_server_configuration_policy_group`.
 const Set<String> _azurermVpnServerConfigurationPolicyGroupSensitive =
     <String>{};
@@ -67,7 +70,7 @@ final class AzurermVpnServerConfigurationPolicyGroup extends Resource {
     TfArg<bool>? isDefault,
     required TfArg<String> name,
     TfArg<num>? priority,
-    required TfArg<String> vpnServerConfigurationId,
+    required RefTo<AzurermVpnServerConfiguration> vpnServerConfigurationId,
     required List<VpnServerConfigurationPolicyGroupPolicy> policy,
     super.lifecycle,
     super.dependsOn,
@@ -79,7 +82,9 @@ final class AzurermVpnServerConfigurationPolicyGroup extends Resource {
            'is_default': ?isDefault,
            'name': name,
            'priority': ?priority,
-           'vpn_server_configuration_id': vpnServerConfigurationId,
+           'vpn_server_configuration_id': vpnServerConfigurationId.encodeAs(
+             'id',
+           ),
            'policy': TfArg.literal([for (final e in policy) e.encode()]),
          },
        );

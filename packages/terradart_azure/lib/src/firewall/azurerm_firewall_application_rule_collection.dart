@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firewall/azurerm_firewall.dart' show AzurermFirewall;
+import '../ip/azurerm_ip_group.dart' show AzurermIpGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_firewall_application_rule_collection`.
@@ -54,7 +56,7 @@ final class FirewallApplicationRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   final TfArg<List<String>>? targetFqdns;
 
@@ -66,7 +68,7 @@ final class FirewallApplicationRuleCollectionRule {
     'fqdn_tags': ?fqdnTags?.toTfJson(),
     'name': name.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
     'target_fqdns': ?targetFqdns?.toTfJson(),
     if (protocol != null) 'protocol': [for (final e in protocol!) e.encode()],
   };
@@ -126,7 +128,7 @@ final class AzurermFirewallApplicationRuleCollection extends Resource {
   AzurermFirewallApplicationRuleCollection(
     super.localName, {
     required FirewallApplicationRuleCollectionAction action,
-    required TfArg<String> azureFirewallName,
+    required RefTo<AzurermFirewall> azureFirewallName,
     required TfArg<String> name,
     required TfArg<num> priority,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -139,7 +141,7 @@ final class AzurermFirewallApplicationRuleCollection extends Resource {
          terraformType: tfType,
          argMap: {
            'action': action,
-           'azure_firewall_name': azureFirewallName,
+           'azure_firewall_name': azureFirewallName.encodeAs('name'),
            'name': name,
            'priority': priority,
            'resource_group_name': resourceGroupName.encodeAs('name'),

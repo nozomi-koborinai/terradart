@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firewall/azurerm_firewall_policy.dart' show AzurermFirewallPolicy;
+import '../ip/azurerm_ip_group.dart' show AzurermIpGroup;
+
 /// Sensitive field paths for `azurerm_firewall_policy_rule_collection_group`.
 const Set<String> _azurermFirewallPolicyRuleCollectionGroupSensitive =
     <String>{};
@@ -99,7 +102,7 @@ final class FirewallPolicyRuleCollectionGroupApplicationRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   final TfArg<bool>? terminateTls;
 
@@ -121,7 +124,7 @@ final class FirewallPolicyRuleCollectionGroupApplicationRuleCollectionRule {
     'destination_urls': ?destinationUrls?.toTfJson(),
     'name': name.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
     'terminate_tls': ?terminateTls?.toTfJson(),
     'web_categories': ?webCategories?.toTfJson(),
     if (httpHeaders != null)
@@ -279,7 +282,7 @@ final class FirewallPolicyRuleCollectionGroupNatRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   final TfArg<String>? translatedAddress;
 
@@ -295,7 +298,7 @@ final class FirewallPolicyRuleCollectionGroupNatRuleCollectionRule {
     'name': name.toTfJson(),
     'protocols': protocols.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
     'translated_address': ?translatedAddress?.toTfJson(),
     'translated_fqdn': ?translatedFqdn?.toTfJson(),
     'translated_port': translatedPort.toTfJson(),
@@ -380,7 +383,7 @@ final class FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule {
 
   final TfArg<List<String>>? destinationFqdns;
 
-  final TfArg<List<String>>? destinationIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? destinationIpGroups;
 
   final TfArg<List<String>> destinationPorts;
 
@@ -393,19 +396,19 @@ final class FirewallPolicyRuleCollectionGroupNetworkRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'destination_addresses': ?destinationAddresses?.toTfJson(),
     'destination_fqdns': ?destinationFqdns?.toTfJson(),
-    'destination_ip_groups': ?destinationIpGroups?.toTfJson(),
+    'destination_ip_groups': ?destinationIpGroups?.encodeAs('id').toTfJson(),
     'destination_ports': destinationPorts.toTfJson(),
     'name': name.toTfJson(),
     'protocols': protocols.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -453,7 +456,7 @@ extension type const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProto
 final class AzurermFirewallPolicyRuleCollectionGroup extends Resource {
   AzurermFirewallPolicyRuleCollectionGroup(
     super.localName, {
-    required TfArg<String> firewallPolicyId,
+    required RefTo<AzurermFirewallPolicy> firewallPolicyId,
     required TfArg<String> name,
     required TfArg<num> priority,
     List<FirewallPolicyRuleCollectionGroupApplicationRuleCollection>?
@@ -468,7 +471,7 @@ final class AzurermFirewallPolicyRuleCollectionGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'firewall_policy_id': firewallPolicyId,
+           'firewall_policy_id': firewallPolicyId.encodeAs('id'),
            'name': name,
            'priority': priority,
            if (applicationRuleCollection != null)

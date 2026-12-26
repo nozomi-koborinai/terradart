@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_share_directory.dart'
+    show AzurermStorageShareDirectory;
+
 /// Sensitive field paths for `azurerm_storage_share_file`.
 const Set<String> _azurermStorageShareFileSensitive = <String>{};
 
@@ -86,7 +89,7 @@ final class AzurermStorageShareFile extends Resource {
     TfArg<String>? contentType,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
-    TfArg<String>? path,
+    RefTo<AzurermStorageShareDirectory>? path,
     StorageShareFileSource? source,
     required TfArg<String> storageShareUrl,
     super.lifecycle,
@@ -102,7 +105,7 @@ final class AzurermStorageShareFile extends Resource {
            'content_type': ?contentType,
            'metadata': ?metadata,
            'name': name,
-           'path': ?path,
+           'path': ?path?.encodeAs('name'),
            ...?source?.argMap,
            'storage_share_url': storageShareUrl,
          },

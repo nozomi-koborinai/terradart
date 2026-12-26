@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmware/azurerm_vmware_private_cloud.dart'
+    show AzurermVmwarePrivateCloud;
+
 /// Sensitive field paths for `azurerm_vmware_cluster`.
 const Set<String> _azurermVmwareClusterSensitive = <String>{};
 
@@ -47,7 +50,7 @@ final class AzurermVmwareCluster extends Resource {
     required TfArg<num> clusterNodeCount,
     required TfArg<String> name,
     required VmwareClusterSkuName skuName,
-    required TfArg<String> vmwareCloudId,
+    required RefTo<AzurermVmwarePrivateCloud> vmwareCloudId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -58,7 +61,7 @@ final class AzurermVmwareCluster extends Resource {
            'cluster_node_count': clusterNodeCount,
            'name': name,
            'sku_name': skuName,
-           'vmware_cloud_id': vmwareCloudId,
+           'vmware_cloud_id': vmwareCloudId.encodeAs('id'),
          },
        );
 

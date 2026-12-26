@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
+
 /// Sensitive field paths for `azurerm_mssql_managed_instance_transparent_data_encryption`.
 const Set<String>
 _azurermMssqlManagedInstanceTransparentDataEncryptionSensitive = <String>{};
@@ -16,7 +19,7 @@ final class AzurermMssqlManagedInstanceTransparentDataEncryption
     super.localName, {
     TfArg<bool>? autoRotationEnabled,
     TfArg<String>? keyVaultKeyId,
-    required TfArg<String> managedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,7 +29,7 @@ final class AzurermMssqlManagedInstanceTransparentDataEncryption
          argMap: {
            'auto_rotation_enabled': ?autoRotationEnabled,
            'key_vault_key_id': ?keyVaultKeyId,
-           'managed_instance_id': managedInstanceId,
+           'managed_instance_id': managedInstanceId.encodeAs('id'),
          },
        );
 

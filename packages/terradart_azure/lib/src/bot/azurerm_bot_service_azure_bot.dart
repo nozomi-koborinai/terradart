@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_bot_service_azure_bot`.
@@ -14,9 +17,9 @@ const Set<String> _azurermBotServiceAzureBotSensitive = <String>{
 final class AzurermBotServiceAzureBot extends Resource {
   AzurermBotServiceAzureBot(
     super.localName, {
-    TfArg<String>? cmkKeyVaultKeyUrl,
+    RefTo<AzurermKeyVaultKey>? cmkKeyVaultKeyUrl,
     Sensitive<String>? developerAppInsightsApiKey,
-    TfArg<String>? developerAppInsightsApplicationId,
+    RefTo<AzurermApplicationInsights>? developerAppInsightsApplicationId,
     TfArg<String>? developerAppInsightsKey,
     TfArg<String>? displayName,
     TfArg<String>? endpoint,
@@ -42,10 +45,10 @@ final class AzurermBotServiceAzureBot extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cmk_key_vault_key_url': ?cmkKeyVaultKeyUrl,
+           'cmk_key_vault_key_url': ?cmkKeyVaultKeyUrl?.encodeAs('id'),
            'developer_app_insights_api_key': ?developerAppInsightsApiKey,
            'developer_app_insights_application_id':
-               ?developerAppInsightsApplicationId,
+               ?developerAppInsightsApplicationId?.encodeAs('app_id'),
            'developer_app_insights_key': ?developerAppInsightsKey,
            'display_name': ?displayName,
            'endpoint': ?endpoint,

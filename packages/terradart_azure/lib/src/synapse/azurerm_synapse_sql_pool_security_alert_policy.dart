@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../synapse/azurerm_synapse_sql_pool.dart' show AzurermSynapseSqlPool;
+
 /// Sensitive field paths for `azurerm_synapse_sql_pool_security_alert_policy`.
 const Set<String> _azurermSynapseSqlPoolSecurityAlertPolicySensitive = <String>{
   'storage_account_access_key',
@@ -58,9 +61,9 @@ final class AzurermSynapseSqlPoolSecurityAlertPolicy extends Resource {
     TfArg<List<String>>? emailAddresses,
     required TfArg<String> policyState,
     TfArg<num>? retentionDays,
-    required TfArg<String> sqlPoolId,
+    required RefTo<AzurermSynapseSqlPool> sqlPoolId,
     Sensitive<String>? storageAccountAccessKey,
-    TfArg<String>? storageEndpoint,
+    RefTo<AzurermStorageAccount>? storageEndpoint,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -73,9 +76,11 @@ final class AzurermSynapseSqlPoolSecurityAlertPolicy extends Resource {
            'email_addresses': ?emailAddresses,
            'policy_state': policyState,
            'retention_days': ?retentionDays,
-           'sql_pool_id': sqlPoolId,
+           'sql_pool_id': sqlPoolId.encodeAs('id'),
            'storage_account_access_key': ?storageAccountAccessKey,
-           'storage_endpoint': ?storageEndpoint,
+           'storage_endpoint': ?storageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
          },
        );
 

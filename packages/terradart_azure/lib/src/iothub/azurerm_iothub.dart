@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_iothub`.
 const Set<String> _azurermIothubSensitive = <String>{
@@ -154,11 +157,11 @@ final class IothubFileUpload {
 
   final Sensitive<String> connectionString;
 
-  final TfArg<String> containerName;
+  final RefTo<AzurermStorageContainer> containerName;
 
   final TfArg<String>? defaultTtl;
 
-  final TfArg<String>? identityId;
+  final RefTo<AzurermUserAssignedIdentity>? identityId;
 
   final TfArg<String>? lockDuration;
 
@@ -172,9 +175,9 @@ final class IothubFileUpload {
   Map<String, Object?> encode() => {
     'authentication_type': ?authenticationType?.toTfJson(),
     'connection_string': connectionString.toTfJson(),
-    'container_name': containerName.toTfJson(),
+    'container_name': containerName.encodeAs('name').toTfJson(),
     'default_ttl': ?defaultTtl?.toTfJson(),
-    'identity_id': ?identityId?.toTfJson(),
+    'identity_id': ?identityId?.encodeAs('id').toTfJson(),
     'lock_duration': ?lockDuration?.toTfJson(),
     'max_delivery_count': ?maxDeliveryCount?.toTfJson(),
     'notifications': ?notifications?.toTfJson(),
@@ -188,13 +191,13 @@ final class IothubFileUpload {
 final class IothubIdentity {
   const IothubIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

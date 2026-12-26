@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iothub_consumer_group`.
@@ -14,7 +15,7 @@ final class AzurermIothubConsumerGroup extends Resource {
   AzurermIothubConsumerGroup(
     super.localName, {
     required TfArg<String> eventhubEndpointName,
-    required TfArg<String> iothubName,
+    required RefTo<AzurermIothub> iothubName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -25,7 +26,7 @@ final class AzurermIothubConsumerGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'eventhub_endpoint_name': eventhubEndpointName,
-           'iothub_name': iothubName,
+           'iothub_name': iothubName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

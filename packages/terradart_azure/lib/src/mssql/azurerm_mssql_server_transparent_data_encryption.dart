@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+
 /// Sensitive field paths for `azurerm_mssql_server_transparent_data_encryption`.
 const Set<String> _azurermMssqlServerTransparentDataEncryptionSensitive =
     <String>{};
@@ -13,8 +16,8 @@ final class AzurermMssqlServerTransparentDataEncryption extends Resource {
   AzurermMssqlServerTransparentDataEncryption(
     super.localName, {
     TfArg<bool>? autoRotationEnabled,
-    TfArg<String>? keyVaultKeyId,
-    required TfArg<String> serverId,
+    RefTo<AzurermKeyVaultKey>? keyVaultKeyId,
+    required RefTo<AzurermMssqlServer> serverId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -23,8 +26,8 @@ final class AzurermMssqlServerTransparentDataEncryption extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_rotation_enabled': ?autoRotationEnabled,
-           'key_vault_key_id': ?keyVaultKeyId,
-           'server_id': serverId,
+           'key_vault_key_id': ?keyVaultKeyId?.encodeAs('id'),
+           'server_id': serverId.encodeAs('id'),
          },
        );
 

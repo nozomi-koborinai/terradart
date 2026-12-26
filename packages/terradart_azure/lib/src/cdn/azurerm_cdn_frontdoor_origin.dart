@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_origin_group.dart'
+    show AzurermCdnFrontdoorOriginGroup;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_origin`.
 const Set<String> _azurermCdnFrontdoorOriginSensitive = <String>{};
 
@@ -76,7 +79,7 @@ extension type const CdnFrontdoorOriginTargetType._(TfArg<String> _)
 final class AzurermCdnFrontdoorOrigin extends Resource {
   AzurermCdnFrontdoorOrigin(
     super.localName, {
-    required TfArg<String> cdnFrontdoorOriginGroupId,
+    required RefTo<AzurermCdnFrontdoorOriginGroup> cdnFrontdoorOriginGroupId,
     required TfArg<bool> certificateNameCheckEnabled,
     TfArg<bool>? enabled,
     required TfArg<String> hostName,
@@ -94,7 +97,9 @@ final class AzurermCdnFrontdoorOrigin extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId,
+           'cdn_frontdoor_origin_group_id': cdnFrontdoorOriginGroupId.encodeAs(
+             'id',
+           ),
            'certificate_name_check_enabled': certificateNameCheckEnabled,
            'enabled': ?enabled,
            'host_name': hostName,

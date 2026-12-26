@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
+import '../netapp/azurerm_netapp_pool.dart' show AzurermNetappPool;
 import '../netapp/azurerm_netapp_volume.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,9 +16,9 @@ const Set<String> _azurermNetappVolumeSensitive = <String>{};
 final class DataAzurermNetappVolume extends Data {
   DataAzurermNetappVolume(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     required TfArg<String> name,
-    required TfArg<String> poolName,
+    required RefTo<AzurermNetappPool> poolName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? securityStyle,
     super.dependsOn,
@@ -25,9 +27,9 @@ final class DataAzurermNetappVolume extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': name,
-           'pool_name': poolName,
+           'pool_name': poolName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'security_style': ?securityStyle,
          },

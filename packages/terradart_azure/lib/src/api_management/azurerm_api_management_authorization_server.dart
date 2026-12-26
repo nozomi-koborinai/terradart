@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_authorization_server`.
@@ -170,7 +172,7 @@ final class ApiManagementAuthorizationServerTokenBodyParameter {
 final class AzurermApiManagementAuthorizationServer extends Resource {
   AzurermApiManagementAuthorizationServer(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> authorizationEndpoint,
     required EnumList<ApiManagementAuthorizationServerAuthorizationMethods>
     authorizationMethods,
@@ -200,7 +202,7 @@ final class AzurermApiManagementAuthorizationServer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'authorization_endpoint': authorizationEndpoint,
            'authorization_methods': authorizationMethods,
            'bearer_token_sending_methods': ?bearerTokenSendingMethods,

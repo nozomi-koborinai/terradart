@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_circuit.dart'
+    show AzurermExpressRouteCircuit;
 import '../express/azurerm_express_route_circuit_peering.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -41,7 +43,7 @@ extension type const DataExpressRouteCircuitPeeringType._(TfArg<String> _)
 final class DataAzurermExpressRouteCircuitPeering extends Data {
   DataAzurermExpressRouteCircuitPeering(
     super.localName, {
-    required TfArg<String> expressRouteCircuitName,
+    required RefTo<AzurermExpressRouteCircuit> expressRouteCircuitName,
     required DataExpressRouteCircuitPeeringType peeringType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -50,7 +52,9 @@ final class DataAzurermExpressRouteCircuitPeering extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'express_route_circuit_name': expressRouteCircuitName,
+           'express_route_circuit_name': expressRouteCircuitName.encodeAs(
+             'name',
+           ),
            'peering_type': peeringType,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

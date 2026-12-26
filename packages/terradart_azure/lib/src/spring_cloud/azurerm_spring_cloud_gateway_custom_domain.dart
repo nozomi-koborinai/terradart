@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_gateway.dart'
+    show AzurermSpringCloudGateway;
+
 /// Sensitive field paths for `azurerm_spring_cloud_gateway_custom_domain`.
 const Set<String> _azurermSpringCloudGatewayCustomDomainSensitive = <String>{};
 
@@ -12,7 +15,7 @@ final class AzurermSpringCloudGatewayCustomDomain extends Resource {
   AzurermSpringCloudGatewayCustomDomain(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> springCloudGatewayId,
+    required RefTo<AzurermSpringCloudGateway> springCloudGatewayId,
     TfArg<String>? thumbprint,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,7 @@ final class AzurermSpringCloudGatewayCustomDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'spring_cloud_gateway_id': springCloudGatewayId,
+           'spring_cloud_gateway_id': springCloudGatewayId.encodeAs('id'),
            'thumbprint': ?thumbprint,
          },
        );

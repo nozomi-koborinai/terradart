@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+import '../synapse/azurerm_synapse_spark_pool.dart'
+    show AzurermSynapseSparkPool;
+
 /// Sensitive field paths for `azurerm_machine_learning_synapse_spark`.
 const Set<String> _azurermMachineLearningSynapseSparkSensitive = <String>{};
 
@@ -15,13 +22,13 @@ final class MachineLearningSynapseSparkIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -33,9 +40,9 @@ final class AzurermMachineLearningSynapseSpark extends Resource {
     TfArg<String>? description,
     TfArg<bool>? localAuthEnabled,
     required TfArg<String> location,
-    required TfArg<String> machineLearningWorkspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> machineLearningWorkspaceId,
     required TfArg<String> name,
-    required TfArg<String> synapseSparkPoolId,
+    required RefTo<AzurermSynapseSparkPool> synapseSparkPoolId,
     TfArg<Map<String, String>>? tags,
     MachineLearningSynapseSparkIdentity? identity,
     super.lifecycle,
@@ -48,9 +55,11 @@ final class AzurermMachineLearningSynapseSpark extends Resource {
            'description': ?description,
            'local_auth_enabled': ?localAuthEnabled,
            'location': location,
-           'machine_learning_workspace_id': machineLearningWorkspaceId,
+           'machine_learning_workspace_id': machineLearningWorkspaceId.encodeAs(
+             'id',
+           ),
            'name': name,
-           'synapse_spark_pool_id': synapseSparkPoolId,
+           'synapse_spark_pool_id': synapseSparkPoolId.encodeAs('id'),
            'tags': ?tags,
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },

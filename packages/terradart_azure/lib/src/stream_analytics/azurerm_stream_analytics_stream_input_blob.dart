@@ -5,6 +5,9 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_stream_input_blob`.
 const Set<String> _azurermStreamAnalyticsStreamInputBlobSensitive = <String>{
@@ -152,8 +155,8 @@ final class AzurermStreamAnalyticsStreamInputBlob extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required Sensitive<String> storageAccountKey,
     required RefTo<AzurermStorageAccount> storageAccountName,
-    required TfArg<String> storageContainerName,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStorageContainer> storageContainerName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     required TfArg<String> timeFormat,
     required StreamAnalyticsStreamInputBlobSerialization serialization,
     super.lifecycle,
@@ -170,8 +173,8 @@ final class AzurermStreamAnalyticsStreamInputBlob extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'storage_account_key': storageAccountKey,
            'storage_account_name': storageAccountName.encodeAs('name'),
-           'storage_container_name': storageContainerName,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'storage_container_name': storageContainerName.encodeAs('name'),
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'time_format': timeFormat,
            'serialization': TfArg.literal(serialization.encode()),
          },

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_workspace.dart'
+    show AzurermApiManagementWorkspace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_api_management_workspace_certificate`.
 const Set<String> _azurermApiManagementWorkspaceCertificateSensitive = <String>{
   'certificate_data_base64',
@@ -95,11 +100,11 @@ final class ApiManagementWorkspaceCertificateSourceKeyVaultSecretId
 final class AzurermApiManagementWorkspaceCertificate extends Resource {
   AzurermApiManagementWorkspaceCertificate(
     super.localName, {
-    required TfArg<String> apiManagementWorkspaceId,
+    required RefTo<AzurermApiManagementWorkspace> apiManagementWorkspaceId,
     required ApiManagementWorkspaceCertificateSource source,
     required TfArg<String> name,
     Sensitive<String>? password,
-    TfArg<String>? userAssignedIdentityClientId,
+    RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityClientId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -107,11 +112,14 @@ final class AzurermApiManagementWorkspaceCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_workspace_id': apiManagementWorkspaceId,
+           'api_management_workspace_id': apiManagementWorkspaceId.encodeAs(
+             'id',
+           ),
            ...source.argMap,
            'name': name,
            'password': ?password,
-           'user_assigned_identity_client_id': ?userAssignedIdentityClientId,
+           'user_assigned_identity_client_id': ?userAssignedIdentityClientId
+               ?.encodeAs('client_id'),
          },
        );
 

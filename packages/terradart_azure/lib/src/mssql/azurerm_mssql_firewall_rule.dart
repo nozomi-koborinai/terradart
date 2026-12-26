@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+
 /// Sensitive field paths for `azurerm_mssql_firewall_rule`.
 const Set<String> _azurermMssqlFirewallRuleSensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class AzurermMssqlFirewallRule extends Resource {
     super.localName, {
     required TfArg<String> endIpAddress,
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     required TfArg<String> startIpAddress,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class AzurermMssqlFirewallRule extends Resource {
          argMap: {
            'end_ip_address': endIpAddress,
            'name': name,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'start_ip_address': startIpAddress,
          },
        );

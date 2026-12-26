@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_test/azurerm_dev_test_lab.dart' show AzurermDevTestLab;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dev_test_policy`.
@@ -77,7 +78,7 @@ final class AzurermDevTestPolicy extends Resource {
     TfArg<String>? description,
     required DevTestPolicyEvaluatorType evaluatorType,
     TfArg<String>? factData,
-    required TfArg<String> labName,
+    required RefTo<AzurermDevTestLab> labName,
     required DevTestPolicyName name,
     required TfArg<String> policySetName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -93,7 +94,7 @@ final class AzurermDevTestPolicy extends Resource {
            'description': ?description,
            'evaluator_type': evaluatorType,
            'fact_data': ?factData,
-           'lab_name': labName,
+           'lab_name': labName.encodeAs('name'),
            'name': name,
            'policy_set_name': policySetName,
            'resource_group_name': resourceGroupName.encodeAs('name'),

@@ -4,6 +4,9 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_table.dart' show AzurermStorageTable;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_output_table`.
 const Set<String> _azurermStreamAnalyticsOutputTableSensitive = <String>{
@@ -22,8 +25,8 @@ final class AzurermStreamAnalyticsOutputTable extends Resource {
     required TfArg<String> rowKey,
     required Sensitive<String> storageAccountKey,
     required RefTo<AzurermStorageAccount> storageAccountName,
-    required TfArg<String> streamAnalyticsJobName,
-    required TfArg<String> table,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
+    required RefTo<AzurermStorageTable> table,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -39,8 +42,8 @@ final class AzurermStreamAnalyticsOutputTable extends Resource {
            'row_key': rowKey,
            'storage_account_key': storageAccountKey,
            'storage_account_name': storageAccountName.encodeAs('name'),
-           'stream_analytics_job_name': streamAnalyticsJobName,
-           'table': table,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
+           'table': table.encodeAs('name'),
          },
        );
 

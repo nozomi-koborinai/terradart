@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_app_service_custom_hostname_binding.dart'
+    show AzurermAppServiceCustomHostnameBinding;
+
 /// Sensitive field paths for `azurerm_app_service_managed_certificate`.
 const Set<String> _azurermAppServiceManagedCertificateSensitive = <String>{};
 
@@ -13,7 +16,8 @@ const Set<String> _azurermAppServiceManagedCertificateSensitive = <String>{};
 final class AzurermAppServiceManagedCertificate extends Resource {
   AzurermAppServiceManagedCertificate(
     super.localName, {
-    required TfArg<String> customHostnameBindingId,
+    required RefTo<AzurermAppServiceCustomHostnameBinding>
+    customHostnameBindingId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +26,7 @@ final class AzurermAppServiceManagedCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'custom_hostname_binding_id': customHostnameBindingId,
+           'custom_hostname_binding_id': customHostnameBindingId.encodeAs('id'),
            'tags': ?tags,
          },
        );

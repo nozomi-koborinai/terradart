@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_container_deployment`.
 const Set<String> _azurermSpringCloudContainerDeploymentSensitive = <String>{};
 
@@ -60,7 +63,7 @@ final class AzurermSpringCloudContainerDeployment extends Resource {
     SpringCloudContainerDeploymentLanguageFramework? languageFramework,
     required TfArg<String> name,
     required TfArg<String> server,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     SpringCloudContainerDeploymentQuota? quota,
     super.lifecycle,
     super.dependsOn,
@@ -80,7 +83,7 @@ final class AzurermSpringCloudContainerDeployment extends Resource {
            'language_framework': ?languageFramework,
            'name': name,
            'server': server,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
            if (quota != null) 'quota': TfArg.literal(quota.encode()),
          },
        );

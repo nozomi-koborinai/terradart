@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_storage_account_blob_container_sas`.
 const Set<String> _azurermStorageAccountBlobContainerSasSensitive = <String>{
   'connection_string',
@@ -86,7 +88,7 @@ final class DataAzurermStorageAccountBlobContainerSas extends Data {
     super.localName, {
     TfArg<String>? cacheControl,
     required Sensitive<String> connectionString,
-    required TfArg<String> containerName,
+    required RefTo<AzurermStorageContainer> containerName,
     TfArg<String>? contentDisposition,
     TfArg<String>? contentEncoding,
     TfArg<String>? contentLanguage,
@@ -104,7 +106,7 @@ final class DataAzurermStorageAccountBlobContainerSas extends Data {
          argMap: {
            'cache_control': ?cacheControl,
            'connection_string': connectionString,
-           'container_name': containerName,
+           'container_name': containerName.encodeAs('name'),
            'content_disposition': ?contentDisposition,
            'content_encoding': ?contentEncoding,
            'content_language': ?contentLanguage,

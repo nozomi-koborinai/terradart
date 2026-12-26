@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_azure_sql_database.dart'
+    show AzurermDataFactoryLinkedServiceAzureSqlDatabase;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_azure_sql_table`.
 const Set<String> _azurermDataFactoryDatasetAzureSqlTableSensitive = <String>{};
 
@@ -111,10 +115,11 @@ final class AzurermDataFactoryDatasetAzureSqlTable extends Resource {
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
-    required TfArg<String> linkedServiceId,
+    required RefTo<AzurermDataFactoryLinkedServiceAzureSqlDatabase>
+    linkedServiceId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? schema,
@@ -129,10 +134,10 @@ final class AzurermDataFactoryDatasetAzureSqlTable extends Resource {
          argMap: {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
-           'linked_service_id': linkedServiceId,
+           'linked_service_id': linkedServiceId.encodeAs('id'),
            'name': name,
            'parameters': ?parameters,
            'schema': ?schema,

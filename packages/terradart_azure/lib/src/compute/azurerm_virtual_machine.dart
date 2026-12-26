@@ -3,7 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
+import '../compute/azurerm_proximity_placement_group.dart'
+    show AzurermProximityPlacementGroup;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
+import '../network/azurerm_network_interface.dart' show AzurermNetworkInterface;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_virtual_machine`.
 const Set<String> _azurermVirtualMachineSensitive = <String>{
@@ -214,12 +224,12 @@ final class VirtualMachineBootDiagnostics {
 
   final TfArg<bool> enabled;
 
-  final TfArg<String> storageUri;
+  final RefTo<AzurermStorageAccount> storageUri;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
-    'storage_uri': storageUri.toTfJson(),
+    'storage_uri': storageUri.encodeAs('primary_blob_endpoint').toTfJson(),
   };
 }
 
@@ -229,13 +239,13 @@ final class VirtualMachineBootDiagnostics {
 final class VirtualMachineIdentity {
   const VirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -314,13 +324,13 @@ final class VirtualMachineOsProfileSecrets {
     this.vaultCertificates,
   });
 
-  final TfArg<String> sourceVaultId;
+  final RefTo<AzurermKeyVault> sourceVaultId;
 
   final List<VirtualMachineVaultCertificates>? vaultCertificates;
 
   @internal
   Map<String, Object?> encode() => {
-    'source_vault_id': sourceVaultId.toTfJson(),
+    'source_vault_id': sourceVaultId.encodeAs('id').toTfJson(),
     if (vaultCertificates != null)
       'vault_certificates': [for (final e in vaultCertificates!) e.encode()],
   };
@@ -337,12 +347,12 @@ final class VirtualMachineVaultCertificates {
 
   final TfArg<String>? certificateStore;
 
-  final TfArg<String> certificateUrl;
+  final RefTo<AzurermKeyVaultCertificate> certificateUrl;
 
   @internal
   Map<String, Object?> encode() => {
     'certificate_store': ?certificateStore?.toTfJson(),
-    'certificate_url': certificateUrl.toTfJson(),
+    'certificate_url': certificateUrl.encodeAs('secret_id').toTfJson(),
   };
 }
 
@@ -467,13 +477,13 @@ extension type const VirtualMachineSettingName._(TfArg<String> _)
 final class VirtualMachineWinrm {
   const VirtualMachineWinrm({this.certificateUrl, required this.protocol});
 
-  final TfArg<String>? certificateUrl;
+  final RefTo<AzurermKeyVaultCertificate>? certificateUrl;
 
   final VirtualMachineProtocol protocol;
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate_url': ?certificateUrl?.toTfJson(),
+    'certificate_url': ?certificateUrl?.encodeAs('secret_id').toTfJson(),
     'protocol': protocol.toTfJson(),
   };
 }
@@ -540,7 +550,7 @@ final class VirtualMachineStorageDataDisk {
 
   final TfArg<num> lun;
 
-  final TfArg<String>? managedDiskId;
+  final RefTo<AzurermManagedDisk>? managedDiskId;
 
   final VirtualMachineStorageDataDiskManagedDiskType? managedDiskType;
 
@@ -556,7 +566,7 @@ final class VirtualMachineStorageDataDisk {
     'create_option': createOption.toTfJson(),
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
     'lun': lun.toTfJson(),
-    'managed_disk_id': ?managedDiskId?.toTfJson(),
+    'managed_disk_id': ?managedDiskId?.encodeAs('id').toTfJson(),
     'managed_disk_type': ?managedDiskType?.toTfJson(),
     'name': name.toTfJson(),
     'vhd_uri': ?vhdUri?.toTfJson(),
@@ -736,9 +746,9 @@ final class AzurermVirtualMachine extends Resource {
     VirtualMachineLicenseType? licenseType,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<List<String>> networkInterfaceIds,
-    TfArg<String>? primaryNetworkInterfaceId,
-    TfArg<String>? proximityPlacementGroupId,
+    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
+    RefTo<AzurermNetworkInterface>? primaryNetworkInterfaceId,
+    RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> vmSize,
@@ -765,9 +775,13 @@ final class AzurermVirtualMachine extends Resource {
            'license_type': ?licenseType,
            'location': location,
            'name': name,
-           'network_interface_ids': networkInterfaceIds,
-           'primary_network_interface_id': ?primaryNetworkInterfaceId,
-           'proximity_placement_group_id': ?proximityPlacementGroupId,
+           'network_interface_ids': networkInterfaceIds.encodeAs('id'),
+           'primary_network_interface_id': ?primaryNetworkInterfaceId?.encodeAs(
+             'id',
+           ),
+           'proximity_placement_group_id': ?proximityPlacementGroupId?.encodeAs(
+             'id',
+           ),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
            'vm_size': vmSize,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datadog/azurerm_datadog_monitor.dart' show AzurermDatadogMonitor;
+
 /// Sensitive field paths for `azurerm_datadog_monitor_tag_rule`.
 const Set<String> _azurermDatadogMonitorTagRuleSensitive = <String>{};
 
@@ -94,7 +96,7 @@ final class DatadogMonitorTagRuleMetric {
 final class AzurermDatadogMonitorTagRule extends Resource {
   AzurermDatadogMonitorTagRule(
     super.localName, {
-    required TfArg<String> datadogMonitorId,
+    required RefTo<AzurermDatadogMonitor> datadogMonitorId,
     TfArg<String>? name,
     List<DatadogMonitorTagRuleLog>? log,
     List<DatadogMonitorTagRuleMetric>? metric,
@@ -105,7 +107,7 @@ final class AzurermDatadogMonitorTagRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'datadog_monitor_id': datadogMonitorId,
+           'datadog_monitor_id': datadogMonitorId.encodeAs('id'),
            'name': ?name,
            if (log != null)
              'log': TfArg.literal([for (final e in log) e.encode()]),

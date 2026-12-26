@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_postgresql_flexible_server_configuration`.
 const Set<String> _azurermPostgresqlFlexibleServerConfigurationSensitive =
     <String>{};
@@ -14,7 +17,7 @@ final class AzurermPostgresqlFlexibleServerConfiguration extends Resource {
   AzurermPostgresqlFlexibleServerConfiguration(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> serverId,
+    required RefTo<AzurermPostgresqlFlexibleServer> serverId,
     required TfArg<String> value,
     super.lifecycle,
     super.dependsOn,
@@ -22,7 +25,11 @@ final class AzurermPostgresqlFlexibleServerConfiguration extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'server_id': serverId, 'value': value},
+         argMap: {
+           'name': name,
+           'server_id': serverId.encodeAs('id'),
+           'value': value,
+         },
        );
 
   static const String tfType =

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_mongo_collection.dart'
+    show AzurermCosmosdbMongoCollection;
+import '../cosmosdb/azurerm_cosmosdb_mongo_database.dart'
+    show AzurermCosmosdbMongoDatabase;
+
 /// Sensitive field paths for `azurerm_cosmosdb_mongo_role_definition`.
 const Set<String> _azurermCosmosdbMongoRoleDefinitionSensitive = <String>{};
 
@@ -32,13 +37,13 @@ final class CosmosdbMongoRoleDefinitionPrivilege {
 final class CosmosdbMongoRoleDefinitionResource {
   const CosmosdbMongoRoleDefinitionResource({this.collectionName, this.dbName});
 
-  final TfArg<String>? collectionName;
+  final RefTo<AzurermCosmosdbMongoCollection>? collectionName;
 
   final TfArg<String>? dbName;
 
   @internal
   Map<String, Object?> encode() => {
-    'collection_name': ?collectionName?.toTfJson(),
+    'collection_name': ?collectionName?.encodeAs('name').toTfJson(),
     'db_name': ?dbName?.toTfJson(),
   };
 }
@@ -47,7 +52,7 @@ final class CosmosdbMongoRoleDefinitionResource {
 final class AzurermCosmosdbMongoRoleDefinition extends Resource {
   AzurermCosmosdbMongoRoleDefinition(
     super.localName, {
-    required TfArg<String> cosmosMongoDatabaseId,
+    required RefTo<AzurermCosmosdbMongoDatabase> cosmosMongoDatabaseId,
     TfArg<List<String>>? inheritedRoleNames,
     required TfArg<String> roleName,
     List<CosmosdbMongoRoleDefinitionPrivilege>? privilege,
@@ -58,7 +63,7 @@ final class AzurermCosmosdbMongoRoleDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cosmos_mongo_database_id': cosmosMongoDatabaseId,
+           'cosmos_mongo_database_id': cosmosMongoDatabaseId.encodeAs('id'),
            'inherited_role_names': ?inheritedRoleNames,
            'role_name': roleName,
            if (privilege != null)

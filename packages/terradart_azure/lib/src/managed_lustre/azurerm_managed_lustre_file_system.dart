@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_managed_lustre_file_system`.
@@ -48,14 +53,14 @@ final class ManagedLustreFileSystemEncryptionKey {
     required this.sourceVaultId,
   });
 
-  final TfArg<String> keyUrl;
+  final RefTo<AzurermKeyVaultKey> keyUrl;
 
-  final TfArg<String> sourceVaultId;
+  final RefTo<AzurermKeyVault> sourceVaultId;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_url': keyUrl.toTfJson(),
-    'source_vault_id': sourceVaultId.toTfJson(),
+    'key_url': keyUrl.encodeAs('id').toTfJson(),
+    'source_vault_id': sourceVaultId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -69,17 +74,17 @@ final class ManagedLustreFileSystemHsmSetting {
     required this.loggingContainerId,
   });
 
-  final TfArg<String> containerId;
+  final RefTo<AzurermStorageContainer> containerId;
 
   final TfArg<String>? importPrefix;
 
-  final TfArg<String> loggingContainerId;
+  final RefTo<AzurermStorageContainer> loggingContainerId;
 
   @internal
   Map<String, Object?> encode() => {
-    'container_id': containerId.toTfJson(),
+    'container_id': containerId.encodeAs('id').toTfJson(),
     'import_prefix': ?importPrefix?.toTfJson(),
-    'logging_container_id': loggingContainerId.toTfJson(),
+    'logging_container_id': loggingContainerId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -92,13 +97,13 @@ final class ManagedLustreFileSystemIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

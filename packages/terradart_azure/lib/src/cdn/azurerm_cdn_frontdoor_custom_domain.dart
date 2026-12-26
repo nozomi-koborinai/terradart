@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
+import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_custom_domain`.
 const Set<String> _azurermCdnFrontdoorCustomDomainSensitive = <String>{};
 
@@ -195,8 +199,8 @@ extension type const CdnFrontdoorCustomDomainTls13._(TfArg<String> _)
 final class AzurermCdnFrontdoorCustomDomain extends Resource {
   AzurermCdnFrontdoorCustomDomain(
     super.localName, {
-    required TfArg<String> cdnFrontdoorProfileId,
-    TfArg<String>? dnsZoneId,
+    required RefTo<AzurermCdnFrontdoorProfile> cdnFrontdoorProfileId,
+    RefTo<AzurermDnsZone>? dnsZoneId,
     required TfArg<String> hostName,
     required TfArg<String> name,
     required CdnFrontdoorCustomDomainTls tls,
@@ -207,8 +211,8 @@ final class AzurermCdnFrontdoorCustomDomain extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId,
-           'dns_zone_id': ?dnsZoneId,
+           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId.encodeAs('id'),
+           'dns_zone_id': ?dnsZoneId?.encodeAs('id'),
            'host_name': hostName,
            'name': name,
            'tls': TfArg.literal(tls.encode()),

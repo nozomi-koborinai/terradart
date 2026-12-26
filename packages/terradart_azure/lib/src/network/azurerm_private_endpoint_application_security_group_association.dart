@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
+import '../network/azurerm_private_endpoint.dart' show AzurermPrivateEndpoint;
+
 /// Sensitive field paths for `azurerm_private_endpoint_application_security_group_association`.
 const Set<String>
 _azurermPrivateEndpointApplicationSecurityGroupAssociationSensitive =
@@ -12,8 +16,8 @@ final class AzurermPrivateEndpointApplicationSecurityGroupAssociation
     extends Resource {
   AzurermPrivateEndpointApplicationSecurityGroupAssociation(
     super.localName, {
-    required TfArg<String> applicationSecurityGroupId,
-    required TfArg<String> privateEndpointId,
+    required RefTo<AzurermApplicationSecurityGroup> applicationSecurityGroupId,
+    required RefTo<AzurermPrivateEndpoint> privateEndpointId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,8 +25,10 @@ final class AzurermPrivateEndpointApplicationSecurityGroupAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_security_group_id': applicationSecurityGroupId,
-           'private_endpoint_id': privateEndpointId,
+           'application_security_group_id': applicationSecurityGroupId.encodeAs(
+             'id',
+           ),
+           'private_endpoint_id': privateEndpointId.encodeAs('id'),
          },
        );
 

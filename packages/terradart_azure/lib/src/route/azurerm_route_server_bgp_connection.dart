@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../route/azurerm_route_server.dart' show AzurermRouteServer;
+
 /// Sensitive field paths for `azurerm_route_server_bgp_connection`.
 const Set<String> _azurermRouteServerBgpConnectionSensitive = <String>{};
 
@@ -14,7 +16,7 @@ final class AzurermRouteServerBgpConnection extends Resource {
     required TfArg<String> name,
     required TfArg<num> peerAsn,
     required TfArg<String> peerIp,
-    required TfArg<String> routeServerId,
+    required RefTo<AzurermRouteServer> routeServerId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class AzurermRouteServerBgpConnection extends Resource {
            'name': name,
            'peer_asn': peerAsn,
            'peer_ip': peerIp,
-           'route_server_id': routeServerId,
+           'route_server_id': routeServerId.encodeAs('id'),
          },
        );
 

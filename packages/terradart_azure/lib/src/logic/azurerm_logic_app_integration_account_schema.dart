@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_schema`.
@@ -16,7 +18,7 @@ final class AzurermLogicAppIntegrationAccountSchema extends Resource {
     super.localName, {
     required TfArg<String> content,
     TfArg<String>? fileName,
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     TfArg<String>? metadata,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -29,7 +31,7 @@ final class AzurermLogicAppIntegrationAccountSchema extends Resource {
          argMap: {
            'content': content,
            'file_name': ?fileName,
-           'integration_account_name': integrationAccountName,
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'metadata': ?metadata,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

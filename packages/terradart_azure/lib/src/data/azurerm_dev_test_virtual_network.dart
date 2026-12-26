@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_test/azurerm_dev_test_lab.dart' show AzurermDevTestLab;
 import '../dev_test/azurerm_dev_test_virtual_network.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +16,7 @@ const Set<String> _azurermDevTestVirtualNetworkSensitive = <String>{};
 final class DataAzurermDevTestVirtualNetwork extends Data {
   DataAzurermDevTestVirtualNetwork(
     super.localName, {
-    required TfArg<String> labName,
+    required RefTo<AzurermDevTestLab> labName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +25,7 @@ final class DataAzurermDevTestVirtualNetwork extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'lab_name': labName,
+           'lab_name': labName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

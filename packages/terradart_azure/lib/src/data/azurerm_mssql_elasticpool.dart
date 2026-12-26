@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../mssql/azurerm_mssql_elasticpool.dart';
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_mssql_elasticpool`.
@@ -17,7 +18,7 @@ final class DataAzurermMssqlElasticpool extends Data {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serverName,
+    required RefTo<AzurermMssqlServer> serverName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +27,7 @@ final class DataAzurermMssqlElasticpool extends Data {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'server_name': serverName,
+           'server_name': serverName.encodeAs('name'),
          },
        );
 

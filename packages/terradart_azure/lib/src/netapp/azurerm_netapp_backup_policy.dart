@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_netapp_backup_policy`.
@@ -11,7 +12,7 @@ const Set<String> _azurermNetappBackupPolicySensitive = <String>{};
 final class AzurermNetappBackupPolicy extends Resource {
   AzurermNetappBackupPolicy(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     TfArg<num>? dailyBackupsToKeep,
     TfArg<bool>? enabled,
     required TfArg<String> location,
@@ -27,7 +28,7 @@ final class AzurermNetappBackupPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'daily_backups_to_keep': ?dailyBackupsToKeep,
            'enabled': ?enabled,
            'location': location,

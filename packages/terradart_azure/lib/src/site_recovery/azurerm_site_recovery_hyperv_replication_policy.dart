@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
+
 /// Sensitive field paths for `azurerm_site_recovery_hyperv_replication_policy`.
 const Set<String> _azurermSiteRecoveryHypervReplicationPolicySensitive =
     <String>{};
@@ -13,7 +16,7 @@ final class AzurermSiteRecoveryHypervReplicationPolicy extends Resource {
     required TfArg<num> applicationConsistentSnapshotFrequencyInHours,
     required TfArg<String> name,
     required TfArg<num> recoveryPointRetentionInHours,
-    required TfArg<String> recoveryVaultId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultId,
     required TfArg<num> replicationIntervalInSeconds,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +29,7 @@ final class AzurermSiteRecoveryHypervReplicationPolicy extends Resource {
                applicationConsistentSnapshotFrequencyInHours,
            'name': name,
            'recovery_point_retention_in_hours': recoveryPointRetentionInHours,
-           'recovery_vault_id': recoveryVaultId,
+           'recovery_vault_id': recoveryVaultId.encodeAs('id'),
            'replication_interval_in_seconds': replicationIntervalInSeconds,
          },
        );

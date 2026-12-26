@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
+
 /// Sensitive field paths for `azurerm_lb_probe`.
 const Set<String> _azurermLbProbeSensitive = <String>{};
 
@@ -49,7 +51,7 @@ final class AzurermLbProbe extends Resource {
   AzurermLbProbe(
     super.localName, {
     TfArg<num>? intervalInSeconds,
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     LbProbeNoHealthyBackendsBehavior? noHealthyBackendsBehavior,
     TfArg<num>? numberOfProbes,
@@ -65,7 +67,7 @@ final class AzurermLbProbe extends Resource {
          terraformType: tfType,
          argMap: {
            'interval_in_seconds': ?intervalInSeconds,
-           'loadbalancer_id': loadbalancerId,
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
            'name': name,
            'no_healthy_backends_behavior': ?noHealthyBackendsBehavior,
            'number_of_probes': ?numberOfProbes,

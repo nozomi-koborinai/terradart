@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_user.dart'
+    show AzurermApiManagementUser;
+
 /// Sensitive field paths for `azurerm_api_management_notification_recipient_user`.
 const Set<String> _azurermApiManagementNotificationRecipientUserSensitive =
     <String>{};
@@ -64,10 +69,10 @@ extension type const ApiManagementNotificationRecipientUserNotificationType._(
 final class AzurermApiManagementNotificationRecipientUser extends Resource {
   AzurermApiManagementNotificationRecipientUser(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     required ApiManagementNotificationRecipientUserNotificationType
     notificationType,
-    required TfArg<String> userId,
+    required RefTo<AzurermApiManagementUser> userId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -75,9 +80,9 @@ final class AzurermApiManagementNotificationRecipientUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            'notification_type': notificationType,
-           'user_id': userId,
+           'user_id': userId.encodeAs('user_id'),
          },
        );
 

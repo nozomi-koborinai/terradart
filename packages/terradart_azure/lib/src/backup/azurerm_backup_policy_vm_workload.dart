@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_backup_policy_vm_workload`.
@@ -321,7 +323,7 @@ final class AzurermBackupPolicyVmWorkload extends Resource {
   AzurermBackupPolicyVmWorkload(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required BackupPolicyVmWorkloadType workloadType,
     required List<BackupPolicyVmWorkloadProtectionPolicy> protectionPolicy,
@@ -334,7 +336,7 @@ final class AzurermBackupPolicyVmWorkload extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'workload_type': workloadType,
            'protection_policy': TfArg.literal([

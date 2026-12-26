@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_sync.dart' show AzurermStorageSync;
 import '../storage/azurerm_storage_sync_group.dart';
 
 /// Sensitive field paths for `azurerm_storage_sync_group`.
@@ -15,13 +16,16 @@ final class DataAzurermStorageSyncGroup extends Data {
   DataAzurermStorageSyncGroup(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> storageSyncId,
+    required RefTo<AzurermStorageSync> storageSyncId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'storage_sync_id': storageSyncId},
+         argMap: {
+           'name': name,
+           'storage_sync_id': storageSyncId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_storage_sync_group';

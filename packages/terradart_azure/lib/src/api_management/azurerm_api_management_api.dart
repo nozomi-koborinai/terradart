@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api_version_set.dart'
+    show AzurermApiManagementApiVersionSet;
+import '../api_management/azurerm_api_management_authorization_server.dart'
+    show AzurermApiManagementAuthorizationServer;
+import '../api_management/azurerm_api_management_openid_connect_provider.dart'
+    show AzurermApiManagementOpenidConnectProvider;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_api`.
@@ -267,13 +275,15 @@ final class ApiManagementApiOauth2Authorization {
     this.scope,
   });
 
-  final TfArg<String> authorizationServerName;
+  final RefTo<AzurermApiManagementAuthorizationServer> authorizationServerName;
 
   final TfArg<String>? scope;
 
   @internal
   Map<String, Object?> encode() => {
-    'authorization_server_name': authorizationServerName.toTfJson(),
+    'authorization_server_name': authorizationServerName
+        .encodeAs('name')
+        .toTfJson(),
     'scope': ?scope?.toTfJson(),
   };
 }
@@ -290,12 +300,12 @@ final class ApiManagementApiOpenidAuthentication {
   final EnumList<ApiManagementApiBearerTokenSendingMethods>?
   bearerTokenSendingMethods;
 
-  final TfArg<String> openidProviderName;
+  final RefTo<AzurermApiManagementOpenidConnectProvider> openidProviderName;
 
   @internal
   Map<String, Object?> encode() => {
     'bearer_token_sending_methods': ?bearerTokenSendingMethods?.toTfJson(),
-    'openid_provider_name': openidProviderName.toTfJson(),
+    'openid_provider_name': openidProviderName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -351,7 +361,7 @@ final class ApiManagementApiSubscriptionKeyParameterNames {
 final class AzurermApiManagementApi extends Resource {
   AzurermApiManagementApi(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     ApiManagementApiType? apiType,
     TfArg<String>? description,
     TfArg<String>? displayName,
@@ -362,12 +372,12 @@ final class AzurermApiManagementApi extends Resource {
     required TfArg<String> revision,
     TfArg<String>? revisionDescription,
     TfArg<String>? serviceUrl,
-    TfArg<String>? sourceApiId,
+    RefTo<AzurermApiManagementApi>? sourceApiId,
     TfArg<bool>? subscriptionRequired,
     TfArg<String>? termsOfServiceUrl,
     TfArg<String>? version,
     TfArg<String>? versionDescription,
-    TfArg<String>? versionSetId,
+    RefTo<AzurermApiManagementApiVersionSet>? versionSetId,
     ApiManagementApiContact? contact,
     ApiManagementApiImport? import,
     ApiManagementApiLicense? license,
@@ -381,7 +391,7 @@ final class AzurermApiManagementApi extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'api_type': ?apiType,
            'description': ?description,
            'display_name': ?displayName,
@@ -392,12 +402,12 @@ final class AzurermApiManagementApi extends Resource {
            'revision': revision,
            'revision_description': ?revisionDescription,
            'service_url': ?serviceUrl,
-           'source_api_id': ?sourceApiId,
+           'source_api_id': ?sourceApiId?.encodeAs('id'),
            'subscription_required': ?subscriptionRequired,
            'terms_of_service_url': ?termsOfServiceUrl,
            'version': ?version,
            'version_description': ?versionDescription,
-           'version_set_id': ?versionSetId,
+           'version_set_id': ?versionSetId?.encodeAs('id'),
            if (contact != null) 'contact': TfArg.literal(contact.encode()),
            if (import != null) 'import': TfArg.literal(import.encode()),
            if (license != null) 'license': TfArg.literal(license.encode()),

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redis/azurerm_redis_cache.dart' show AzurermRedisCache;
+import '../redis/azurerm_redis_cache_access_policy.dart'
+    show AzurermRedisCacheAccessPolicy;
+
 /// Sensitive field paths for `azurerm_redis_cache_access_policy_assignment`.
 const Set<String> _azurermRedisCacheAccessPolicyAssignmentSensitive =
     <String>{};
@@ -10,11 +14,11 @@ const Set<String> _azurermRedisCacheAccessPolicyAssignmentSensitive =
 final class AzurermRedisCacheAccessPolicyAssignment extends Resource {
   AzurermRedisCacheAccessPolicyAssignment(
     super.localName, {
-    required TfArg<String> accessPolicyName,
+    required RefTo<AzurermRedisCacheAccessPolicy> accessPolicyName,
     required TfArg<String> name,
     required TfArg<String> objectId,
     required TfArg<String> objectIdAlias,
-    required TfArg<String> redisCacheId,
+    required RefTo<AzurermRedisCache> redisCacheId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,11 +26,11 @@ final class AzurermRedisCacheAccessPolicyAssignment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_policy_name': accessPolicyName,
+           'access_policy_name': accessPolicyName.encodeAs('name'),
            'name': name,
            'object_id': objectId,
            'object_id_alias': objectIdAlias,
-           'redis_cache_id': redisCacheId,
+           'redis_cache_id': redisCacheId.encodeAs('id'),
          },
        );
 

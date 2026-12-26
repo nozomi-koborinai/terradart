@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_api_version_set`.
@@ -122,7 +124,7 @@ final class ApiManagementApiVersionSetVersionQueryName
 final class AzurermApiManagementApiVersionSet extends Resource {
   AzurermApiManagementApiVersionSet(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     TfArg<String>? description,
     required TfArg<String> displayName,
     required TfArg<String> name,
@@ -136,7 +138,7 @@ final class AzurermApiManagementApiVersionSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'description': ?description,
            'display_name': displayName,
            'name': name,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_recovery_services_vault`.
@@ -88,19 +91,21 @@ final class RecoveryServicesVaultEncryption {
 
   final TfArg<bool> infrastructureEncryptionEnabled;
 
-  final TfArg<String> keyId;
+  final RefTo<AzurermKeyVaultKey> keyId;
 
   final TfArg<bool>? useSystemAssignedIdentity;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
     'infrastructure_encryption_enabled': infrastructureEncryptionEnabled
         .toTfJson(),
-    'key_id': keyId.toTfJson(),
+    'key_id': keyId.encodeAs('id').toTfJson(),
     'use_system_assigned_identity': ?useSystemAssignedIdentity?.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -110,13 +115,13 @@ final class RecoveryServicesVaultEncryption {
 final class RecoveryServicesVaultIdentity {
   const RecoveryServicesVaultIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

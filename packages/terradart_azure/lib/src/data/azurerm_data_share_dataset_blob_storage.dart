@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_share/azurerm_data_share.dart' show AzurermDataShare;
 import '../data_share/azurerm_data_share_dataset_blob_storage.dart';
 
 /// Sensitive field paths for `azurerm_data_share_dataset_blob_storage`.
@@ -14,14 +15,14 @@ const Set<String> _azurermDataShareDatasetBlobStorageSensitive = <String>{};
 final class DataAzurermDataShareDatasetBlobStorage extends Data {
   DataAzurermDataShareDatasetBlobStorage(
     super.localName, {
-    required TfArg<String> dataShareId,
+    required RefTo<AzurermDataShare> dataShareId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'data_share_id': dataShareId, 'name': name},
+         argMap: {'data_share_id': dataShareId.encodeAs('id'), 'name': name},
        );
 
   static const String tfType = 'azurerm_data_share_dataset_blob_storage';

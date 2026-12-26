@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_managed_private_endpoint`.
 const Set<String> _azurermDataFactoryManagedPrivateEndpointSensitive =
     <String>{};
@@ -12,7 +14,7 @@ const Set<String> _azurermDataFactoryManagedPrivateEndpointSensitive =
 final class AzurermDataFactoryManagedPrivateEndpoint extends Resource {
   AzurermDataFactoryManagedPrivateEndpoint(
     super.localName, {
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<List<String>>? fqdns,
     required TfArg<String> name,
     TfArg<String>? subresourceName,
@@ -24,7 +26,7 @@ final class AzurermDataFactoryManagedPrivateEndpoint extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'fqdns': ?fqdns,
            'name': name,
            'subresource_name': ?subresourceName,

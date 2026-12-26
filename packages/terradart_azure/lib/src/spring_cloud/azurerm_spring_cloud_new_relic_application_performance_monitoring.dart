@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_new_relic_application_performance_monitoring`.
 const Set<String>
 _azurermSpringCloudNewRelicApplicationPerformanceMonitoringSensitive = <String>{
@@ -24,7 +27,7 @@ final class AzurermSpringCloudNewRelicApplicationPerformanceMonitoring
     TfArg<Map<String, String>>? labels,
     required Sensitive<String> licenseKey,
     required TfArg<String> name,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -43,7 +46,7 @@ final class AzurermSpringCloudNewRelicApplicationPerformanceMonitoring
            'labels': ?labels,
            'license_key': licenseKey,
            'name': name,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
          },
        );
 

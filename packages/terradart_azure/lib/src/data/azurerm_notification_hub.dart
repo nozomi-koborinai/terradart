@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../notification/azurerm_notification_hub.dart';
+import '../notification/azurerm_notification_hub_namespace.dart'
+    show AzurermNotificationHubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_notification_hub`.
@@ -16,7 +18,7 @@ final class DataAzurermNotificationHub extends Data {
   DataAzurermNotificationHub(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermNotificationHubNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class DataAzurermNotificationHub extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

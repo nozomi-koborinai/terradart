@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_resource_guard.dart'
+    show AzurermDataProtectionResourceGuard;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
+
 /// Sensitive field paths for `azurerm_recovery_services_vault_resource_guard_association`.
 const Set<String>
 _azurermRecoveryServicesVaultResourceGuardAssociationSensitive = <String>{};
@@ -11,15 +16,18 @@ final class AzurermRecoveryServicesVaultResourceGuardAssociation
     extends Resource {
   AzurermRecoveryServicesVaultResourceGuardAssociation(
     super.localName, {
-    required TfArg<String> resourceGuardId,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionResourceGuard> resourceGuardId,
+    required RefTo<AzurermRecoveryServicesVault> vaultId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'resource_guard_id': resourceGuardId, 'vault_id': vaultId},
+         argMap: {
+           'resource_guard_id': resourceGuardId.encodeAs('id'),
+           'vault_id': vaultId.encodeAs('id'),
+         },
        );
 
   static const String tfType =

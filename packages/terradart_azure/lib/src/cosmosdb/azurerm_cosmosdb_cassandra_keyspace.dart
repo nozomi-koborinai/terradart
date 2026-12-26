@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cosmosdb_cassandra_keyspace`.
@@ -28,7 +29,7 @@ final class CosmosdbCassandraKeyspaceAutoscaleSettings {
 final class AzurermCosmosdbCassandraKeyspace extends Resource {
   AzurermCosmosdbCassandraKeyspace(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<num>? throughput,
@@ -40,7 +41,7 @@ final class AzurermCosmosdbCassandraKeyspace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'throughput': ?throughput,

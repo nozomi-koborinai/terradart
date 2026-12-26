@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_key_vault.dart'
+    show AzurermDataFactoryLinkedServiceKeyVault;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_sql_server`.
 const Set<String> _azurermDataFactoryLinkedServiceSqlServerSensitive =
     <String>{};
@@ -102,13 +106,13 @@ final class DataFactoryLinkedServiceSqlServerKeyVaultConnectionString {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -122,13 +126,13 @@ final class DataFactoryLinkedServiceSqlServerKeyVaultPassword {
     required this.secretName,
   });
 
-  final TfArg<String> linkedServiceName;
+  final RefTo<AzurermDataFactoryLinkedServiceKeyVault> linkedServiceName;
 
   final TfArg<String> secretName;
 
   @internal
   Map<String, Object?> encode() => {
-    'linked_service_name': linkedServiceName.toTfJson(),
+    'linked_service_name': linkedServiceName.encodeAs('name').toTfJson(),
     'secret_name': secretName.toTfJson(),
   };
 }
@@ -143,7 +147,7 @@ final class AzurermDataFactoryLinkedServiceSqlServer extends Resource {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     required DataFactoryLinkedServiceSqlServerConnection connection,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
     required TfArg<String> name,
@@ -160,7 +164,7 @@ final class AzurermDataFactoryLinkedServiceSqlServer extends Resource {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            ...connection.argMap,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,
            'name': name,

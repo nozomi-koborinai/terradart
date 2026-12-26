@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../express/azurerm_express_route_port.dart'
+    show AzurermExpressRoutePort;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_express_route_port_authorization`.
@@ -15,7 +17,7 @@ const Set<String> _azurermExpressRoutePortAuthorizationSensitive = <String>{
 final class AzurermExpressRoutePortAuthorization extends Resource {
   AzurermExpressRoutePortAuthorization(
     super.localName, {
-    required TfArg<String> expressRoutePortName,
+    required RefTo<AzurermExpressRoutePort> expressRoutePortName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
@@ -25,7 +27,7 @@ final class AzurermExpressRoutePortAuthorization extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'express_route_port_name': expressRoutePortName,
+           'express_route_port_name': expressRoutePortName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -31,7 +33,7 @@ extension type const ContainerRegistryAgentPoolTier._(TfArg<String> _)
 final class AzurermContainerRegistryAgentPool extends Resource {
   AzurermContainerRegistryAgentPool(
     super.localName, {
-    required TfArg<String> containerRegistryName,
+    required RefTo<AzurermContainerRegistry> containerRegistryName,
     TfArg<num>? instanceCount,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -46,7 +48,7 @@ final class AzurermContainerRegistryAgentPool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_registry_name': containerRegistryName,
+           'container_registry_name': containerRegistryName.encodeAs('name'),
            'instance_count': ?instanceCount,
            'location': location,
            'name': name,

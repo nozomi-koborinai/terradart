@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iotcentral/azurerm_iotcentral_application.dart'
+    show AzurermIotcentralApplication;
+
 /// Sensitive field paths for `azurerm_iotcentral_application_network_rule_set`.
 const Set<String> _azurermIotcentralApplicationNetworkRuleSetSensitive =
     <String>{};
@@ -58,7 +61,7 @@ final class AzurermIotcentralApplicationNetworkRuleSet extends Resource {
     super.localName, {
     TfArg<bool>? applyToDevice,
     IotcentralApplicationNetworkRuleSetDefaultAction? defaultAction,
-    required TfArg<String> iotcentralApplicationId,
+    required RefTo<AzurermIotcentralApplication> iotcentralApplicationId,
     List<IotcentralApplicationNetworkRuleSetIpRule>? ipRule,
     super.lifecycle,
     super.dependsOn,
@@ -69,7 +72,7 @@ final class AzurermIotcentralApplicationNetworkRuleSet extends Resource {
          argMap: {
            'apply_to_device': ?applyToDevice,
            'default_action': ?defaultAction,
-           'iotcentral_application_id': iotcentralApplicationId,
+           'iotcentral_application_id': iotcentralApplicationId.encodeAs('id'),
            if (ipRule != null)
              'ip_rule': TfArg.literal([for (final e in ipRule) e.encode()]),
          },

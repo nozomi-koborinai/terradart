@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
+
 /// Sensitive field paths for `azurerm_mssql_managed_instance_start_stop_schedule`.
 const Set<String> _azurermMssqlManagedInstanceStartStopScheduleSensitive =
     <String>{};
@@ -130,7 +133,7 @@ final class AzurermMssqlManagedInstanceStartStopSchedule extends Resource {
   AzurermMssqlManagedInstanceStartStopSchedule(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> managedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceId,
     TfArg<String>? timezoneId,
     required List<MssqlManagedInstanceStartStopSchedule> schedule,
     super.lifecycle,
@@ -141,7 +144,7 @@ final class AzurermMssqlManagedInstanceStartStopSchedule extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'managed_instance_id': managedInstanceId,
+           'managed_instance_id': managedInstanceId.encodeAs('id'),
            'timezone_id': ?timezoneId,
            'schedule': TfArg.literal([for (final e in schedule) e.encode()]),
          },

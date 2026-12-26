@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_management_group_connection`.
 const Set<String> _azurermNetworkManagerManagementGroupConnectionSensitive =
     <String>{};
@@ -11,9 +15,9 @@ final class AzurermNetworkManagerManagementGroupConnection extends Resource {
   AzurermNetworkManagerManagementGroupConnection(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> managementGroupId,
+    required RefTo<AzurermManagementGroup> managementGroupId,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,9 +26,9 @@ final class AzurermNetworkManagerManagementGroupConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'management_group_id': managementGroupId,
+           'management_group_id': managementGroupId.encodeAs('id'),
            'name': name,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
          },
        );
 

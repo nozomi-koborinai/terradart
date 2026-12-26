@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_desktop/azurerm_virtual_desktop_host_pool.dart'
+    show AzurermVirtualDesktopHostPool;
 
 /// Sensitive field paths for `azurerm_virtual_desktop_application_group`.
 const Set<String> _azurermVirtualDesktopApplicationGroupSensitive = <String>{};
@@ -38,7 +40,7 @@ final class AzurermVirtualDesktopApplicationGroup extends Resource {
     TfArg<String>? defaultDesktopDisplayName,
     TfArg<String>? description,
     TfArg<String>? friendlyName,
-    required TfArg<String> hostPoolId,
+    required RefTo<AzurermVirtualDesktopHostPool> hostPoolId,
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -54,7 +56,7 @@ final class AzurermVirtualDesktopApplicationGroup extends Resource {
            'default_desktop_display_name': ?defaultDesktopDisplayName,
            'description': ?description,
            'friendly_name': ?friendlyName,
-           'host_pool_id': hostPoolId,
+           'host_pool_id': hostPoolId.encodeAs('id'),
            'location': location,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

@@ -2,7 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_virtual_network_peering`.
 const Set<String> _azurermVirtualNetworkPeeringSensitive = <String>{};
@@ -17,16 +19,16 @@ final class AzurermVirtualNetworkPeering extends Resource {
     TfArg<bool>? allowForwardedTraffic,
     TfArg<bool>? allowGatewayTransit,
     TfArg<bool>? allowVirtualNetworkAccess,
-    TfArg<List<String>>? localSubnetNames,
+    TfArg<List<RefTo<AzurermSubnet>>>? localSubnetNames,
     required TfArg<String> name,
     TfArg<bool>? onlyIpv6PeeringEnabled,
     TfArg<bool>? peerCompleteVirtualNetworksEnabled,
-    TfArg<List<String>>? remoteSubnetNames,
+    TfArg<List<RefTo<AzurermSubnet>>>? remoteSubnetNames,
     required TfArg<String> remoteVirtualNetworkId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? triggers,
     TfArg<bool>? useRemoteGateways,
-    required TfArg<String> virtualNetworkName,
+    required RefTo<AzurermVirtualNetwork> virtualNetworkName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -37,17 +39,17 @@ final class AzurermVirtualNetworkPeering extends Resource {
            'allow_forwarded_traffic': ?allowForwardedTraffic,
            'allow_gateway_transit': ?allowGatewayTransit,
            'allow_virtual_network_access': ?allowVirtualNetworkAccess,
-           'local_subnet_names': ?localSubnetNames,
+           'local_subnet_names': ?localSubnetNames?.encodeAs('name'),
            'name': name,
            'only_ipv6_peering_enabled': ?onlyIpv6PeeringEnabled,
            'peer_complete_virtual_networks_enabled':
                ?peerCompleteVirtualNetworksEnabled,
-           'remote_subnet_names': ?remoteSubnetNames,
+           'remote_subnet_names': ?remoteSubnetNames?.encodeAs('name'),
            'remote_virtual_network_id': remoteVirtualNetworkId,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'triggers': ?triggers,
            'use_remote_gateways': ?useRemoteGateways,
-           'virtual_network_name': virtualNetworkName,
+           'virtual_network_name': virtualNetworkName.encodeAs('name'),
          },
        );
 

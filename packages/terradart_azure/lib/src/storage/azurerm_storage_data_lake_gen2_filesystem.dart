@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_encryption_scope.dart'
+    show AzurermStorageEncryptionScope;
 
 /// Sensitive field paths for `azurerm_storage_data_lake_gen2_filesystem`.
 const Set<String> _azurermStorageDataLakeGen2FilesystemSensitive = <String>{};
@@ -90,7 +92,7 @@ extension type const StorageDataLakeGen2FilesystemType._(TfArg<String> _)
 final class AzurermStorageDataLakeGen2Filesystem extends Resource {
   AzurermStorageDataLakeGen2Filesystem(
     super.localName, {
-    TfArg<String>? defaultEncryptionScope,
+    RefTo<AzurermStorageEncryptionScope>? defaultEncryptionScope,
     TfArg<String>? group,
     required TfArg<String> name,
     TfArg<String>? owner,
@@ -104,7 +106,9 @@ final class AzurermStorageDataLakeGen2Filesystem extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'default_encryption_scope': ?defaultEncryptionScope,
+           'default_encryption_scope': ?defaultEncryptionScope?.encodeAs(
+             'name',
+           ),
            'group': ?group,
            'name': name,
            'owner': ?owner,

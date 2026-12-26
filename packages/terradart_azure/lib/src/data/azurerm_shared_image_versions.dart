@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_shared_image.dart' show AzurermSharedImage;
+import '../compute/azurerm_shared_image_gallery.dart'
+    show AzurermSharedImageGallery;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_shared_image_versions`.
@@ -14,8 +17,8 @@ const Set<String> _azurermSharedImageVersionsSensitive = <String>{};
 final class DataAzurermSharedImageVersions extends Data {
   DataAzurermSharedImageVersions(
     super.localName, {
-    required TfArg<String> galleryName,
-    required TfArg<String> imageName,
+    required RefTo<AzurermSharedImageGallery> galleryName,
+    required RefTo<AzurermSharedImage> imageName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tagsFilter,
     super.dependsOn,
@@ -24,8 +27,8 @@ final class DataAzurermSharedImageVersions extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'gallery_name': galleryName,
-           'image_name': imageName,
+           'gallery_name': galleryName.encodeAs('name'),
+           'image_name': imageName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags_filter': ?tagsFilter,
          },

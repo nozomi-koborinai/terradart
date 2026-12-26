@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../consumption/azurerm_consumption_budget_resource_group.dart';
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_consumption_budget_resource_group`.
 const Set<String> _azurermConsumptionBudgetResourceGroupSensitive = <String>{};
@@ -15,13 +16,16 @@ final class DataAzurermConsumptionBudgetResourceGroup extends Data {
   DataAzurermConsumptionBudgetResourceGroup(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> resourceGroupId,
+    required RefTo<AzurermResourceGroup> resourceGroupId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'resource_group_id': resourceGroupId},
+         argMap: {
+           'name': name,
+           'resource_group_id': resourceGroupId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_consumption_budget_resource_group';

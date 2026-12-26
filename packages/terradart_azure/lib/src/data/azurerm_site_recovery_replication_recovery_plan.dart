@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../site_recovery/azurerm_site_recovery_replication_recovery_plan.dart';
 
 /// Sensitive field paths for `azurerm_site_recovery_replication_recovery_plan`.
@@ -13,13 +15,16 @@ final class DataAzurermSiteRecoveryReplicationRecoveryPlan extends Data {
   DataAzurermSiteRecoveryReplicationRecoveryPlan(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryVaultId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'recovery_vault_id': recoveryVaultId},
+         argMap: {
+           'name': name,
+           'recovery_vault_id': recoveryVaultId.encodeAs('id'),
+         },
        );
 
   static const String tfType =

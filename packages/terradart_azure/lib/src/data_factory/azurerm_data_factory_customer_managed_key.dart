@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+
 /// Sensitive field paths for `azurerm_data_factory_customer_managed_key`.
 const Set<String> _azurermDataFactoryCustomerManagedKeySensitive = <String>{};
 
@@ -9,9 +14,9 @@ const Set<String> _azurermDataFactoryCustomerManagedKeySensitive = <String>{};
 final class AzurermDataFactoryCustomerManagedKey extends Resource {
   AzurermDataFactoryCustomerManagedKey(
     super.localName, {
-    required TfArg<String> customerManagedKeyId,
-    required TfArg<String> dataFactoryId,
-    TfArg<String>? userAssignedIdentityId,
+    required RefTo<AzurermKeyVaultKey> customerManagedKeyId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
+    RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,9 +24,9 @@ final class AzurermDataFactoryCustomerManagedKey extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'customer_managed_key_id': customerManagedKeyId,
-           'data_factory_id': dataFactoryId,
-           'user_assigned_identity_id': ?userAssignedIdentityId,
+           'customer_managed_key_id': customerManagedKeyId.encodeAs('id'),
+           'data_factory_id': dataFactoryId.encodeAs('id'),
+           'user_assigned_identity_id': ?userAssignedIdentityId?.encodeAs('id'),
          },
        );
 

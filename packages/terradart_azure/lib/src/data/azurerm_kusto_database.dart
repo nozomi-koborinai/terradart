@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
 import '../kusto/azurerm_kusto_database.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,7 +15,7 @@ const Set<String> _azurermKustoDatabaseSensitive = <String>{};
 final class DataAzurermKustoDatabase extends Data {
   DataAzurermKustoDatabase(
     super.localName, {
-    required TfArg<String> clusterName,
+    required RefTo<AzurermKustoCluster> clusterName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class DataAzurermKustoDatabase extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': clusterName,
+           'cluster_name': clusterName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

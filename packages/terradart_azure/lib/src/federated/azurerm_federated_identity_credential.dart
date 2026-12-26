@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_federated_identity_credential`.
 const Set<String> _azurermFederatedIdentityCredentialSensitive = <String>{};
 
@@ -13,7 +16,7 @@ final class AzurermFederatedIdentityCredential extends Resource {
     required TfArg<String> issuer,
     required TfArg<String> name,
     required TfArg<String> subject,
-    required TfArg<String> userAssignedIdentityId,
+    required RefTo<AzurermUserAssignedIdentity> userAssignedIdentityId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +28,7 @@ final class AzurermFederatedIdentityCredential extends Resource {
            'issuer': issuer,
            'name': name,
            'subject': subject,
-           'user_assigned_identity_id': userAssignedIdentityId,
+           'user_assigned_identity_id': userAssignedIdentityId.encodeAs('id'),
          },
        );
 

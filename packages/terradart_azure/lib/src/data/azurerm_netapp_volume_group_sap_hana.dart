@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
 import '../netapp/azurerm_netapp_volume_group_sap_hana.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,7 +13,7 @@ const Set<String> _azurermNetappVolumeGroupSapHanaSensitive = <String>{};
 final class DataAzurermNetappVolumeGroupSapHana extends Data {
   DataAzurermNetappVolumeGroupSapHana(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermNetappAccount> accountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -21,7 +22,7 @@ final class DataAzurermNetappVolumeGroupSapHana extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

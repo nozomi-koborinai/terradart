@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_desktop/azurerm_virtual_desktop_application_group.dart'
+    show AzurermVirtualDesktopApplicationGroup;
+
 /// Sensitive field paths for `azurerm_virtual_desktop_application`.
 const Set<String> _azurermVirtualDesktopApplicationSensitive = <String>{};
 
@@ -39,7 +42,7 @@ extension type const VirtualDesktopApplicationCommandLineArgumentPolicy._(
 final class AzurermVirtualDesktopApplication extends Resource {
   AzurermVirtualDesktopApplication(
     super.localName, {
-    required TfArg<String> applicationGroupId,
+    required RefTo<AzurermVirtualDesktopApplicationGroup> applicationGroupId,
     required VirtualDesktopApplicationCommandLineArgumentPolicy
     commandLineArgumentPolicy,
     TfArg<String>? commandLineArguments,
@@ -57,7 +60,7 @@ final class AzurermVirtualDesktopApplication extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_group_id': applicationGroupId,
+           'application_group_id': applicationGroupId.encodeAs('id'),
            'command_line_argument_policy': commandLineArgumentPolicy,
            'command_line_arguments': ?commandLineArguments,
            'description': ?description,

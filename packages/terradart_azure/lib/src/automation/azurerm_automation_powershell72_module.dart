@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+
 /// Sensitive field paths for `azurerm_automation_powershell72_module`.
 const Set<String> _azurermAutomationPowershell72ModuleSensitive = <String>{};
 
@@ -47,7 +50,7 @@ final class AutomationPowershell72ModuleHash {
 final class AzurermAutomationPowershell72Module extends Resource {
   AzurermAutomationPowershell72Module(
     super.localName, {
-    required TfArg<String> automationAccountId,
+    required RefTo<AzurermAutomationAccount> automationAccountId,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     required AutomationPowershell72ModuleLink moduleLink,
@@ -58,7 +61,7 @@ final class AzurermAutomationPowershell72Module extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_id': automationAccountId,
+           'automation_account_id': automationAccountId.encodeAs('id'),
            'name': name,
            'tags': ?tags,
            'module_link': TfArg.literal(moduleLink.encode()),

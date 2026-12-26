@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
+
 /// Sensitive field paths for `azurerm_spring_cloud_dynatrace_application_performance_monitoring`.
 const Set<String>
 _azurermSpringCloudDynatraceApplicationPerformanceMonitoringSensitive =
@@ -18,7 +21,7 @@ final class AzurermSpringCloudDynatraceApplicationPerformanceMonitoring
     TfArg<String>? environmentId,
     TfArg<bool>? globallyEnabled,
     required TfArg<String> name,
-    required TfArg<String> springCloudServiceId,
+    required RefTo<AzurermSpringCloudService> springCloudServiceId,
     required Sensitive<String> tenant,
     required Sensitive<String> tenantToken,
     super.lifecycle,
@@ -34,7 +37,7 @@ final class AzurermSpringCloudDynatraceApplicationPerformanceMonitoring
            'environment_id': ?environmentId,
            'globally_enabled': ?globallyEnabled,
            'name': name,
-           'spring_cloud_service_id': springCloudServiceId,
+           'spring_cloud_service_id': springCloudServiceId.encodeAs('id'),
            'tenant': tenant,
            'tenant_token': tenantToken,
          },

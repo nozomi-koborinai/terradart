@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../mssql/azurerm_mssql_managed_database.dart';
+import '../mssql/azurerm_mssql_managed_instance.dart'
+    show AzurermMssqlManagedInstance;
 
 /// Sensitive field paths for `azurerm_mssql_managed_database`.
 const Set<String> _azurermMssqlManagedDatabaseSensitive = <String>{};
@@ -11,14 +13,17 @@ const Set<String> _azurermMssqlManagedDatabaseSensitive = <String>{};
 final class DataAzurermMssqlManagedDatabase extends Data {
   DataAzurermMssqlManagedDatabase(
     super.localName, {
-    required TfArg<String> managedInstanceId,
+    required RefTo<AzurermMssqlManagedInstance> managedInstanceId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'managed_instance_id': managedInstanceId, 'name': name},
+         argMap: {
+           'managed_instance_id': managedInstanceId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_mssql_managed_database';

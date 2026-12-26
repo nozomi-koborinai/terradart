@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_account.dart' show AzurermNetappAccount;
 import '../netapp/azurerm_netapp_account_encryption.dart';
 
 /// Sensitive field paths for `azurerm_netapp_account_encryption`.
@@ -11,13 +12,13 @@ const Set<String> _azurermNetappAccountEncryptionSensitive = <String>{};
 final class DataAzurermNetappAccountEncryption extends Data {
   DataAzurermNetappAccountEncryption(
     super.localName, {
-    required TfArg<String> netappAccountId,
+    required RefTo<AzurermNetappAccount> netappAccountId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'netapp_account_id': netappAccountId},
+         argMap: {'netapp_account_id': netappAccountId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_netapp_account_encryption';

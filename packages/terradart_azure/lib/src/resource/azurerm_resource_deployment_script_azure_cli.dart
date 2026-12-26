@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_resource_deployment_script_azure_cli`.
 const Set<String> _azurermResourceDeploymentScriptAzureCliSensitive = <String>{
@@ -58,13 +61,13 @@ final class ResourceDeploymentScriptAzureCliIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -80,12 +83,12 @@ final class ResourceDeploymentScriptAzureCliStorageAccount {
 
   final Sensitive<String> key;
 
-  final TfArg<String> name;
+  final RefTo<AzurermStorageAccount> name;
 
   @internal
   Map<String, Object?> encode() => {
     'key': key.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 

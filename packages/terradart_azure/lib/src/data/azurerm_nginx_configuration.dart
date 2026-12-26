@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../nginx/azurerm_nginx_configuration.dart';
+import '../nginx/azurerm_nginx_deployment.dart' show AzurermNginxDeployment;
 
 /// Sensitive field paths for `azurerm_nginx_configuration`.
 const Set<String> _azurermNginxConfigurationSensitive = <String>{};
@@ -11,13 +12,13 @@ const Set<String> _azurermNginxConfigurationSensitive = <String>{};
 final class DataAzurermNginxConfiguration extends Data {
   DataAzurermNginxConfiguration(
     super.localName, {
-    required TfArg<String> nginxDeploymentId,
+    required RefTo<AzurermNginxDeployment> nginxDeploymentId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'nginx_deployment_id': nginxDeploymentId},
+         argMap: {'nginx_deployment_id': nginxDeploymentId.encodeAs('id')},
        );
 
   static const String tfType = 'azurerm_nginx_configuration';

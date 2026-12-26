@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../automation/azurerm_automation_variable_string.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,7 +17,7 @@ const Set<String> _azurermAutomationVariableStringSensitive = <String>{};
 final class DataAzurermAutomationVariableString extends Data {
   DataAzurermAutomationVariableString(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataAzurermAutomationVariableString extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kusto/azurerm_kusto_cluster.dart' show AzurermKustoCluster;
+import '../kusto/azurerm_kusto_database.dart' show AzurermKustoDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_kusto_attached_database_configuration`.
@@ -177,9 +179,9 @@ final class KustoAttachedDatabaseConfigurationSharing {
 final class AzurermKustoAttachedDatabaseConfiguration extends Resource {
   AzurermKustoAttachedDatabaseConfiguration(
     super.localName, {
-    required TfArg<String> clusterId,
-    required TfArg<String> clusterName,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermKustoCluster> clusterId,
+    required RefTo<AzurermKustoCluster> clusterName,
+    required RefTo<AzurermKustoDatabase> databaseName,
     KustoAttachedDatabaseConfigurationDatabaseNaming? databaseNaming,
     KustoAttachedDatabaseConfigurationDefaultPrincipalModificationKind?
     defaultPrincipalModificationKind,
@@ -194,9 +196,9 @@ final class AzurermKustoAttachedDatabaseConfiguration extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
-           'cluster_name': clusterName,
-           'database_name': databaseName,
+           'cluster_id': clusterId.encodeAs('id'),
+           'cluster_name': clusterName.encodeAs('name'),
+           'database_name': databaseName.encodeAs('name'),
            ...?databaseNaming?.argMap,
            'default_principal_modification_kind':
                ?defaultPrincipalModificationKind,

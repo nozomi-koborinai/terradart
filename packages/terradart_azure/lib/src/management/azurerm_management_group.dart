@@ -13,7 +13,7 @@ final class AzurermManagementGroup extends Resource {
     super.localName, {
     TfArg<String>? displayName,
     TfArg<String>? name,
-    TfArg<String>? parentManagementGroupId,
+    RefTo<AzurermManagementGroup>? parentManagementGroupId,
     TfArg<List<String>>? subscriptionIds,
     super.lifecycle,
     super.dependsOn,
@@ -24,7 +24,9 @@ final class AzurermManagementGroup extends Resource {
          argMap: {
            'display_name': ?displayName,
            'name': ?name,
-           'parent_management_group_id': ?parentManagementGroupId,
+           'parent_management_group_id': ?parentManagementGroupId?.encodeAs(
+             'id',
+           ),
            'subscription_ids': ?subscriptionIds,
          },
        );

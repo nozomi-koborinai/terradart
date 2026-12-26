@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dns_cname_record`.
@@ -90,7 +91,7 @@ final class AzurermDnsCnameRecord extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     required TfArg<num> ttl,
-    required TfArg<String> zoneName,
+    required RefTo<AzurermDnsZone> zoneName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -103,7 +104,7 @@ final class AzurermDnsCnameRecord extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
            'ttl': ttl,
-           'zone_name': zoneName,
+           'zone_name': zoneName.encodeAs('name'),
          },
        );
 

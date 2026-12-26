@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_gallery_application_version.dart'
+    show AzurermGalleryApplicationVersion;
+import '../storage/azurerm_storage_blob.dart' show AzurermStorageBlob;
+
 /// Sensitive field paths for `azurerm_virtual_machine_gallery_application_assignment`.
 const Set<String> _azurermVirtualMachineGalleryApplicationAssignmentSensitive =
     <String>{};
@@ -10,8 +14,9 @@ const Set<String> _azurermVirtualMachineGalleryApplicationAssignmentSensitive =
 final class AzurermVirtualMachineGalleryApplicationAssignment extends Resource {
   AzurermVirtualMachineGalleryApplicationAssignment(
     super.localName, {
-    TfArg<String>? configurationBlobUri,
-    required TfArg<String> galleryApplicationVersionId,
+    RefTo<AzurermStorageBlob>? configurationBlobUri,
+    required RefTo<AzurermGalleryApplicationVersion>
+    galleryApplicationVersionId,
     TfArg<num>? order,
     TfArg<String>? tag,
     required TfArg<String> virtualMachineId,
@@ -22,8 +27,9 @@ final class AzurermVirtualMachineGalleryApplicationAssignment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'configuration_blob_uri': ?configurationBlobUri,
-           'gallery_application_version_id': galleryApplicationVersionId,
+           'configuration_blob_uri': ?configurationBlobUri?.encodeAs('id'),
+           'gallery_application_version_id': galleryApplicationVersionId
+               .encodeAs('id'),
            'order': ?order,
            'tag': ?tag,
            'virtual_machine_id': virtualMachineId,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
+
 /// Sensitive field paths for `azurerm_managed_disk_sas_token`.
 const Set<String> _azurermManagedDiskSasTokenSensitive = <String>{'sas_url'};
 
@@ -28,7 +30,7 @@ final class AzurermManagedDiskSasToken extends Resource {
     super.localName, {
     required ManagedDiskSasTokenAccessLevel accessLevel,
     required TfArg<num> durationInSeconds,
-    required TfArg<String> managedDiskId,
+    required RefTo<AzurermManagedDisk> managedDiskId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -38,7 +40,7 @@ final class AzurermManagedDiskSasToken extends Resource {
          argMap: {
            'access_level': accessLevel,
            'duration_in_seconds': durationInSeconds,
-           'managed_disk_id': managedDiskId,
+           'managed_disk_id': managedDiskId.encodeAs('id'),
          },
        );
 

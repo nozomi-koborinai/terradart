@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cognitive/azurerm_cognitive_account.dart'
+    show AzurermCognitiveAccount;
+
 /// Sensitive field paths for `azurerm_cognitive_account_connection_custom_keys`.
 const Set<String> _azurermCognitiveAccountConnectionCustomKeysSensitive =
     <String>{'custom_keys'};
@@ -40,7 +43,7 @@ final class AzurermCognitiveAccountConnectionCustomKeys extends Resource {
   AzurermCognitiveAccountConnectionCustomKeys(
     super.localName, {
     required CognitiveAccountConnectionCustomKeysCategory category,
-    required TfArg<String> cognitiveAccountId,
+    required RefTo<AzurermCognitiveAccount> cognitiveAccountId,
     required Sensitive<Map<String, String>> customKeys,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
@@ -53,7 +56,7 @@ final class AzurermCognitiveAccountConnectionCustomKeys extends Resource {
          terraformType: tfType,
          argMap: {
            'category': category,
-           'cognitive_account_id': cognitiveAccountId,
+           'cognitive_account_id': cognitiveAccountId.encodeAs('id'),
            'custom_keys': customKeys,
            'metadata': ?metadata,
            'name': name,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_workspace_extended_auditing_policy`.
 const Set<String> _azurermSynapseWorkspaceExtendedAuditingPolicySensitive =
     <String>{'storage_account_access_key'};
@@ -16,8 +19,8 @@ final class AzurermSynapseWorkspaceExtendedAuditingPolicy extends Resource {
     TfArg<num>? retentionInDays,
     Sensitive<String>? storageAccountAccessKey,
     TfArg<bool>? storageAccountAccessKeyIsSecondary,
-    TfArg<String>? storageEndpoint,
-    required TfArg<String> synapseWorkspaceId,
+    RefTo<AzurermStorageAccount>? storageEndpoint,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,8 +33,10 @@ final class AzurermSynapseWorkspaceExtendedAuditingPolicy extends Resource {
            'storage_account_access_key': ?storageAccountAccessKey,
            'storage_account_access_key_is_secondary':
                ?storageAccountAccessKeyIsSecondary,
-           'storage_endpoint': ?storageEndpoint,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'storage_endpoint': ?storageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
          },
        );
 

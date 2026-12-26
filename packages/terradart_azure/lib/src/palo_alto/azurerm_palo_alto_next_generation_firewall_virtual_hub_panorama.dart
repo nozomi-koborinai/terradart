@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
+import '../palo_alto/azurerm_palo_alto_virtual_network_appliance.dart'
+    show AzurermPaloAltoVirtualNetworkAppliance;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 
 /// Sensitive field paths for `azurerm_palo_alto_next_generation_firewall_virtual_hub_panorama`.
 const Set<String>
@@ -95,12 +99,12 @@ final class PaloAltoNextGenerationFirewallVirtualHubPanoramaFrontendConfig {
 
   final TfArg<num> port;
 
-  final TfArg<String> publicIpAddressId;
+  final RefTo<AzurermPublicIp> publicIpAddressId;
 
   @internal
   Map<String, Object?> encode() => {
     'port': port.toTfJson(),
-    'public_ip_address_id': publicIpAddressId.toTfJson(),
+    'public_ip_address_id': publicIpAddressId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -178,23 +182,27 @@ final class PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile {
     required this.virtualHubId,
   });
 
-  final TfArg<List<String>>? egressNatIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>>? egressNatIpAddressIds;
 
-  final TfArg<String> networkVirtualApplianceId;
+  final RefTo<AzurermPaloAltoVirtualNetworkAppliance> networkVirtualApplianceId;
 
-  final TfArg<List<String>> publicIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>> publicIpAddressIds;
 
   final TfArg<List<String>>? trustedAddressRanges;
 
-  final TfArg<String> virtualHubId;
+  final RefTo<AzurermVirtualHub> virtualHubId;
 
   @internal
   Map<String, Object?> encode() => {
-    'egress_nat_ip_address_ids': ?egressNatIpAddressIds?.toTfJson(),
-    'network_virtual_appliance_id': networkVirtualApplianceId.toTfJson(),
-    'public_ip_address_ids': publicIpAddressIds.toTfJson(),
+    'egress_nat_ip_address_ids': ?egressNatIpAddressIds
+        ?.encodeAs('id')
+        .toTfJson(),
+    'network_virtual_appliance_id': networkVirtualApplianceId
+        .encodeAs('id')
+        .toTfJson(),
+    'public_ip_address_ids': publicIpAddressIds.encodeAs('id').toTfJson(),
     'trusted_address_ranges': ?trustedAddressRanges?.toTfJson(),
-    'virtual_hub_id': virtualHubId.toTfJson(),
+    'virtual_hub_id': virtualHubId.encodeAs('id').toTfJson(),
   };
 }
 

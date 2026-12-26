@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center_project.dart'
+    show AzurermDevCenterProject;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_certificate.dart'
+    show AzurermKeyVaultCertificate;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -196,13 +202,13 @@ final class ManagedDevopsPoolIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -642,14 +648,16 @@ final class ManagedDevopsPoolKeyVaultManagement {
 
   final TfArg<bool>? keyExportEnabled;
 
-  final TfArg<List<String>> keyVaultCertificateIds;
+  final TfArg<List<RefTo<AzurermKeyVaultCertificate>>> keyVaultCertificateIds;
 
   @internal
   Map<String, Object?> encode() => {
     'certificate_store_location': ?certificateStoreLocation?.toTfJson(),
     'certificate_store_name': ?certificateStoreName?.toTfJson(),
     'key_export_enabled': ?keyExportEnabled?.toTfJson(),
-    'key_vault_certificate_ids': keyVaultCertificateIds.toTfJson(),
+    'key_vault_certificate_ids': keyVaultCertificateIds
+        .encodeAs('versionless_secret_id')
+        .toTfJson(),
   };
 }
 
@@ -754,7 +762,7 @@ extension type const ManagedDevopsPoolStorageAccountType._(TfArg<String> _)
 final class AzurermManagedDevopsPool extends Resource {
   AzurermManagedDevopsPool(
     super.localName, {
-    required TfArg<String> devCenterProjectId,
+    required RefTo<AzurermDevCenterProject> devCenterProjectId,
     required TfArg<String> location,
     required TfArg<num> maximumConcurrency,
     required TfArg<String> name,
@@ -773,7 +781,7 @@ final class AzurermManagedDevopsPool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dev_center_project_id': devCenterProjectId,
+           'dev_center_project_id': devCenterProjectId.encodeAs('id'),
            'location': location,
            'maximum_concurrency': maximumConcurrency,
            'name': name,

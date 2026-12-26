@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+import '../network/azurerm_network_manager_network_group.dart'
+    show AzurermNetworkManagerNetworkGroup;
+
 /// Sensitive field paths for `azurerm_network_manager_connectivity_configuration`.
 const Set<String> _azurermNetworkManagerConnectivityConfigurationSensitive =
     <String>{};
@@ -81,7 +85,7 @@ final class NetworkManagerConnectivityConfigurationAppliesToGroup {
   final NetworkManagerConnectivityConfigurationGroupConnectivity
   groupConnectivity;
 
-  final TfArg<String> networkGroupId;
+  final RefTo<AzurermNetworkManagerNetworkGroup> networkGroupId;
 
   final TfArg<bool>? useHubGateway;
 
@@ -89,7 +93,7 @@ final class NetworkManagerConnectivityConfigurationAppliesToGroup {
   Map<String, Object?> encode() => {
     'global_mesh_enabled': ?globalMeshEnabled?.toTfJson(),
     'group_connectivity': groupConnectivity.toTfJson(),
-    'network_group_id': networkGroupId.toTfJson(),
+    'network_group_id': networkGroupId.encodeAs('id').toTfJson(),
     'use_hub_gateway': ?useHubGateway?.toTfJson(),
   };
 }
@@ -154,7 +158,7 @@ final class AzurermNetworkManagerConnectivityConfiguration extends Resource {
     TfArg<String>? description,
     TfArg<bool>? globalMeshEnabled,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     TfArg<bool>? peeringEnforcementEnabled,
     required List<NetworkManagerConnectivityConfigurationAppliesToGroup>
     appliesToGroup,
@@ -175,7 +179,7 @@ final class AzurermNetworkManagerConnectivityConfiguration extends Resource {
            'description': ?description,
            'global_mesh_enabled': ?globalMeshEnabled,
            'name': name,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
            'peering_enforcement_enabled': ?peeringEnforcementEnabled,
            'applies_to_group': TfArg.literal([
              for (final e in appliesToGroup) e.encode(),

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+
 /// Sensitive field paths for `azurerm_machine_learning_workspace_network_outbound_rule_private_endpoint`.
 const Set<String>
 _azurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpointSensitive =
@@ -90,7 +93,7 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpoint
     TfArg<bool>? sparkEnabled,
     required MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointSubResourceTarget
     subResourceTarget,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -102,7 +105,7 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpoint
            'service_resource_id': serviceResourceId,
            'spark_enabled': ?sparkEnabled,
            'sub_resource_target': subResourceTarget,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

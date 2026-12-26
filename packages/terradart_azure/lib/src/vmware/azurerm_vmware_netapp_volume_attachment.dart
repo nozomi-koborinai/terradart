@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/azurerm_netapp_volume.dart' show AzurermNetappVolume;
+import '../vmware/azurerm_vmware_cluster.dart' show AzurermVmwareCluster;
+
 /// Sensitive field paths for `azurerm_vmware_netapp_volume_attachment`.
 const Set<String> _azurermVmwareNetappVolumeAttachmentSensitive = <String>{};
 
@@ -10,8 +13,8 @@ final class AzurermVmwareNetappVolumeAttachment extends Resource {
   AzurermVmwareNetappVolumeAttachment(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> netappVolumeId,
-    required TfArg<String> vmwareClusterId,
+    required RefTo<AzurermNetappVolume> netappVolumeId,
+    required RefTo<AzurermVmwareCluster> vmwareClusterId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,8 +23,8 @@ final class AzurermVmwareNetappVolumeAttachment extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'netapp_volume_id': netappVolumeId,
-           'vmware_cluster_id': vmwareClusterId,
+           'netapp_volume_id': netappVolumeId.encodeAs('id'),
+           'vmware_cluster_id': vmwareClusterId.encodeAs('id'),
          },
        );
 

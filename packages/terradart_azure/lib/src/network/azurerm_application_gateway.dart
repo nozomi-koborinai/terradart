@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
+import '../network/azurerm_web_application_firewall_policy.dart'
+    show AzurermWebApplicationFirewallPolicy;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -357,7 +362,7 @@ final class ApplicationGatewayFrontendIpConfiguration {
 
   final TfArg<String>? privateLinkConfigurationName;
 
-  final TfArg<String>? publicIpAddressId;
+  final RefTo<AzurermPublicIp>? publicIpAddressId;
 
   final RefTo<AzurermSubnet>? subnetId;
 
@@ -368,7 +373,7 @@ final class ApplicationGatewayFrontendIpConfiguration {
     'private_ip_address_allocation': ?privateIpAddressAllocation?.toTfJson(),
     'private_link_configuration_name': ?privateLinkConfigurationName
         ?.toTfJson(),
-    'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
+    'public_ip_address_id': ?publicIpAddressId?.encodeAs('id').toTfJson(),
     'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
@@ -476,7 +481,7 @@ final class ApplicationGatewayHttpListener {
     this.customErrorConfiguration,
   });
 
-  final TfArg<String>? firewallPolicyId;
+  final RefTo<AzurermWebApplicationFirewallPolicy>? firewallPolicyId;
 
   final TfArg<String> frontendIpConfigurationName;
 
@@ -501,7 +506,7 @@ final class ApplicationGatewayHttpListener {
 
   @internal
   Map<String, Object?> encode() => {
-    'firewall_policy_id': ?firewallPolicyId?.toTfJson(),
+    'firewall_policy_id': ?firewallPolicyId?.encodeAs('id').toTfJson(),
     'frontend_ip_configuration_name': frontendIpConfigurationName.toTfJson(),
     'frontend_port_name': frontendPortName.toTfJson(),
     'host_name': ?hostName?.toTfJson(),
@@ -524,13 +529,13 @@ final class ApplicationGatewayHttpListener {
 final class ApplicationGatewayIdentity {
   const ApplicationGatewayIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -1636,7 +1641,7 @@ final class ApplicationGatewayPathRule {
 
   final TfArg<String>? backendHttpSettingsName;
 
-  final TfArg<String>? firewallPolicyId;
+  final RefTo<AzurermWebApplicationFirewallPolicy>? firewallPolicyId;
 
   final TfArg<String> name;
 
@@ -1650,7 +1655,7 @@ final class ApplicationGatewayPathRule {
   Map<String, Object?> encode() => {
     'backend_address_pool_name': ?backendAddressPoolName?.toTfJson(),
     'backend_http_settings_name': ?backendHttpSettingsName?.toTfJson(),
-    'firewall_policy_id': ?firewallPolicyId?.toTfJson(),
+    'firewall_policy_id': ?firewallPolicyId?.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
     'paths': paths.toTfJson(),
     'redirect_configuration_name': ?redirectConfigurationName?.toTfJson(),
@@ -1866,7 +1871,7 @@ final class AzurermApplicationGateway extends Resource {
   AzurermApplicationGateway(
     super.localName, {
     TfArg<bool>? fipsEnabled,
-    TfArg<String>? firewallPolicyId,
+    RefTo<AzurermWebApplicationFirewallPolicy>? firewallPolicyId,
     TfArg<bool>? forceFirewallPolicyAssociation,
     TfArg<bool>? http2Enabled,
     required TfArg<String> location,
@@ -1909,7 +1914,7 @@ final class AzurermApplicationGateway extends Resource {
          terraformType: tfType,
          argMap: {
            'fips_enabled': ?fipsEnabled,
-           'firewall_policy_id': ?firewallPolicyId,
+           'firewall_policy_id': ?firewallPolicyId?.encodeAs('id'),
            'force_firewall_policy_association': ?forceFirewallPolicyAssociation,
            'http2_enabled': ?http2Enabled,
            'location': location,

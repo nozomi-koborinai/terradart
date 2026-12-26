@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
+
 /// Sensitive field paths for `azurerm_iot_security_device_group`.
 const Set<String> _azurermIotSecurityDeviceGroupSensitive = <String>{};
 
@@ -153,7 +155,7 @@ extension type const IotSecurityDeviceGroupType._(TfArg<String> _)
 final class AzurermIotSecurityDeviceGroup extends Resource {
   AzurermIotSecurityDeviceGroup(
     super.localName, {
-    required TfArg<String> iothubId,
+    required RefTo<AzurermIothub> iothubId,
     required TfArg<String> name,
     IotSecurityDeviceGroupAllowRule? allowRule,
     List<IotSecurityDeviceGroupRangeRule>? rangeRule,
@@ -164,7 +166,7 @@ final class AzurermIotSecurityDeviceGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'iothub_id': iothubId,
+           'iothub_id': iothubId.encodeAs('id'),
            'name': name,
            if (allowRule != null)
              'allow_rule': TfArg.literal(allowRule.encode()),

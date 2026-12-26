@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+import '../monitor/azurerm_monitor_action_group.dart'
+    show AzurermMonitorActionGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_monitor_alert_prometheus_rule_group`.
@@ -69,13 +73,13 @@ final class MonitorAlertPrometheusRuleGroupAction {
     this.actionProperties,
   });
 
-  final TfArg<String> actionGroupId;
+  final RefTo<AzurermMonitorActionGroup> actionGroupId;
 
   final TfArg<Map<String, String>>? actionProperties;
 
   @internal
   Map<String, Object?> encode() => {
-    'action_group_id': actionGroupId.toTfJson(),
+    'action_group_id': actionGroupId.encodeAs('id').toTfJson(),
     'action_properties': ?actionProperties?.toTfJson(),
   };
 }
@@ -104,7 +108,7 @@ final class MonitorAlertPrometheusRuleGroupAlertResolution {
 final class AzurermMonitorAlertPrometheusRuleGroup extends Resource {
   AzurermMonitorAlertPrometheusRuleGroup(
     super.localName, {
-    TfArg<String>? clusterName,
+    RefTo<AzurermKubernetesCluster>? clusterName,
     TfArg<String>? description,
     TfArg<String>? interval,
     required TfArg<String> location,
@@ -121,7 +125,7 @@ final class AzurermMonitorAlertPrometheusRuleGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_name': ?clusterName,
+           'cluster_name': ?clusterName?.encodeAs('name'),
            'description': ?description,
            'interval': ?interval,
            'location': location,

@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_test/azurerm_dev_test_lab.dart' show AzurermDevTestLab;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dev_test_virtual_network`.
@@ -94,7 +95,7 @@ final class AzurermDevTestVirtualNetwork extends Resource {
   AzurermDevTestVirtualNetwork(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> labName,
+    required RefTo<AzurermDevTestLab> labName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
@@ -107,7 +108,7 @@ final class AzurermDevTestVirtualNetwork extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'lab_name': labName,
+           'lab_name': labName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,

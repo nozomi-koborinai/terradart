@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../servicebus/azurerm_servicebus_topic.dart'
+    show AzurermServicebusTopic;
+
 /// Sensitive field paths for `azurerm_servicebus_topic_authorization_rule`.
 const Set<String> _azurermServicebusTopicAuthorizationRuleSensitive = <String>{
   'primary_connection_string',
@@ -22,7 +25,7 @@ final class AzurermServicebusTopicAuthorizationRule extends Resource {
     TfArg<bool>? manage,
     required TfArg<String> name,
     TfArg<bool>? send,
-    required TfArg<String> topicId,
+    required RefTo<AzurermServicebusTopic> topicId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,7 +37,7 @@ final class AzurermServicebusTopicAuthorizationRule extends Resource {
            'manage': ?manage,
            'name': name,
            'send': ?send,
-           'topic_id': topicId,
+           'topic_id': topicId.encodeAs('id'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_workspace.dart' show AzurermSynapseWorkspace;
+
 /// Sensitive field paths for `azurerm_synapse_integration_runtime_azure`.
 const Set<String> _azurermSynapseIntegrationRuntimeAzureSensitive = <String>{};
 
@@ -16,7 +18,7 @@ final class AzurermSynapseIntegrationRuntimeAzure extends Resource {
     TfArg<String>? description,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> synapseWorkspaceId,
+    required RefTo<AzurermSynapseWorkspace> synapseWorkspaceId,
     TfArg<num>? timeToLiveMin,
     super.lifecycle,
     super.dependsOn,
@@ -30,7 +32,7 @@ final class AzurermSynapseIntegrationRuntimeAzure extends Resource {
            'description': ?description,
            'location': location,
            'name': name,
-           'synapse_workspace_id': synapseWorkspaceId,
+           'synapse_workspace_id': synapseWorkspaceId.encodeAs('id'),
            'time_to_live_min': ?timeToLiveMin,
          },
        );

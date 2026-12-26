@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spring_cloud/azurerm_spring_cloud_app.dart'
+    show AzurermSpringCloudApp;
+
 /// Sensitive field paths for `azurerm_spring_cloud_build_deployment`.
 const Set<String> _azurermSpringCloudBuildDeploymentSensitive = <String>{};
 
@@ -35,7 +38,7 @@ final class AzurermSpringCloudBuildDeployment extends Resource {
     TfArg<Map<String, String>>? environmentVariables,
     TfArg<num>? instanceCount,
     required TfArg<String> name,
-    required TfArg<String> springCloudAppId,
+    required RefTo<AzurermSpringCloudApp> springCloudAppId,
     SpringCloudBuildDeploymentQuota? quota,
     super.lifecycle,
     super.dependsOn,
@@ -51,7 +54,7 @@ final class AzurermSpringCloudBuildDeployment extends Resource {
            'environment_variables': ?environmentVariables,
            'instance_count': ?instanceCount,
            'name': name,
-           'spring_cloud_app_id': springCloudAppId,
+           'spring_cloud_app_id': springCloudAppId.encodeAs('id'),
            if (quota != null) 'quota': TfArg.literal(quota.encode()),
          },
        );

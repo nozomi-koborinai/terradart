@@ -2,6 +2,15 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_mover_agent.dart'
+    show AzurermStorageMoverAgent;
+import '../storage/azurerm_storage_mover_project.dart'
+    show AzurermStorageMoverProject;
+import '../storage/azurerm_storage_mover_source_endpoint.dart'
+    show AzurermStorageMoverSourceEndpoint;
+import '../storage/azurerm_storage_mover_target_endpoint.dart'
+    show AzurermStorageMoverTargetEndpoint;
+
 /// Sensitive field paths for `azurerm_storage_mover_job_definition`.
 const Set<String> _azurermStorageMoverJobDefinitionSensitive = <String>{};
 
@@ -31,14 +40,14 @@ extension type const StorageMoverJobDefinitionCopyMode._(TfArg<String> _)
 final class AzurermStorageMoverJobDefinition extends Resource {
   AzurermStorageMoverJobDefinition(
     super.localName, {
-    TfArg<String>? agentName,
+    RefTo<AzurermStorageMoverAgent>? agentName,
     required StorageMoverJobDefinitionCopyMode copyMode,
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> sourceName,
+    required RefTo<AzurermStorageMoverSourceEndpoint> sourceName,
     TfArg<String>? sourceSubPath,
-    required TfArg<String> storageMoverProjectId,
-    required TfArg<String> targetName,
+    required RefTo<AzurermStorageMoverProject> storageMoverProjectId,
+    required RefTo<AzurermStorageMoverTargetEndpoint> targetName,
     TfArg<String>? targetSubPath,
     super.lifecycle,
     super.dependsOn,
@@ -47,14 +56,14 @@ final class AzurermStorageMoverJobDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_name': ?agentName,
+           'agent_name': ?agentName?.encodeAs('name'),
            'copy_mode': copyMode,
            'description': ?description,
            'name': name,
-           'source_name': sourceName,
+           'source_name': sourceName.encodeAs('name'),
            'source_sub_path': ?sourceSubPath,
-           'storage_mover_project_id': storageMoverProjectId,
-           'target_name': targetName,
+           'storage_mover_project_id': storageMoverProjectId.encodeAs('id'),
+           'target_name': targetName.encodeAs('name'),
            'target_sub_path': ?targetSubPath,
          },
        );

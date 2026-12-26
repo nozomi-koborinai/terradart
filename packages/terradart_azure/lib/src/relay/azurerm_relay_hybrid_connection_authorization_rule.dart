@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../relay/azurerm_relay_hybrid_connection.dart'
+    show AzurermRelayHybridConnection;
+import '../relay/azurerm_relay_namespace.dart' show AzurermRelayNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_relay_hybrid_connection_authorization_rule`.
@@ -19,11 +22,11 @@ const Set<String> _azurermRelayHybridConnectionAuthorizationRuleSensitive =
 final class AzurermRelayHybridConnectionAuthorizationRule extends Resource {
   AzurermRelayHybridConnectionAuthorizationRule(
     super.localName, {
-    required TfArg<String> hybridConnectionName,
+    required RefTo<AzurermRelayHybridConnection> hybridConnectionName,
     TfArg<bool>? listen,
     TfArg<bool>? manage,
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
+    required RefTo<AzurermRelayNamespace> namespaceName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? send,
     super.lifecycle,
@@ -33,11 +36,11 @@ final class AzurermRelayHybridConnectionAuthorizationRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hybrid_connection_name': hybridConnectionName,
+           'hybrid_connection_name': hybridConnectionName.encodeAs('name'),
            'listen': ?listen,
            'manage': ?manage,
            'name': name,
-           'namespace_name': namespaceName,
+           'namespace_name': namespaceName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'send': ?send,
          },

@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../route/azurerm_route_map.dart' show AzurermRouteMap;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
+import '../vpn/azurerm_vpn_server_configuration.dart'
+    show AzurermVpnServerConfiguration;
 
 /// Sensitive field paths for `azurerm_point_to_site_vpn_gateway`.
 const Set<String> _azurermPointToSiteVpnGatewaySensitive = <String>{};
@@ -49,17 +53,17 @@ final class PointToSiteVpnGatewayRoute {
 
   final TfArg<String> associatedRouteTableId;
 
-  final TfArg<String>? inboundRouteMapId;
+  final RefTo<AzurermRouteMap>? inboundRouteMapId;
 
-  final TfArg<String>? outboundRouteMapId;
+  final RefTo<AzurermRouteMap>? outboundRouteMapId;
 
   final PointToSiteVpnGatewayPropagatedRouteTable? propagatedRouteTable;
 
   @internal
   Map<String, Object?> encode() => {
     'associated_route_table_id': associatedRouteTableId.toTfJson(),
-    'inbound_route_map_id': ?inboundRouteMapId?.toTfJson(),
-    'outbound_route_map_id': ?outboundRouteMapId?.toTfJson(),
+    'inbound_route_map_id': ?inboundRouteMapId?.encodeAs('id').toTfJson(),
+    'outbound_route_map_id': ?outboundRouteMapId?.encodeAs('id').toTfJson(),
     'propagated_route_table': ?propagatedRouteTable?.encode(),
   };
 }
@@ -113,8 +117,8 @@ final class AzurermPointToSiteVpnGateway extends Resource {
     TfArg<bool>? routingPreferenceInternetEnabled,
     required TfArg<num> scaleUnit,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualHubId,
-    required TfArg<String> vpnServerConfigurationId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
+    required RefTo<AzurermVpnServerConfiguration> vpnServerConfigurationId,
     required List<PointToSiteVpnGatewayConnectionConfiguration>
     connectionConfiguration,
     super.lifecycle,
@@ -132,8 +136,10 @@ final class AzurermPointToSiteVpnGateway extends Resource {
                ?routingPreferenceInternetEnabled,
            'scale_unit': scaleUnit,
            'tags': ?tags,
-           'virtual_hub_id': virtualHubId,
-           'vpn_server_configuration_id': vpnServerConfigurationId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
+           'vpn_server_configuration_id': vpnServerConfigurationId.encodeAs(
+             'id',
+           ),
            'connection_configuration': TfArg.literal([
              for (final e in connectionConfiguration) e.encode(),
            ]),

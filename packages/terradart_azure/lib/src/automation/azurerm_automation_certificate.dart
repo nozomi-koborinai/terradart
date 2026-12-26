@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_automation_certificate`.
@@ -13,7 +15,7 @@ const Set<String> _azurermAutomationCertificateSensitive = <String>{'base64'};
 final class AzurermAutomationCertificate extends Resource {
   AzurermAutomationCertificate(
     super.localName, {
-    required TfArg<String> automationAccountName,
+    required RefTo<AzurermAutomationAccount> automationAccountName,
     required Sensitive<String> base64,
     TfArg<String>? description,
     TfArg<bool>? exportable,
@@ -26,7 +28,7 @@ final class AzurermAutomationCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'automation_account_name': automationAccountName,
+           'automation_account_name': automationAccountName.encodeAs('name'),
            'base64': base64,
            'description': ?description,
            'exportable': ?exportable,

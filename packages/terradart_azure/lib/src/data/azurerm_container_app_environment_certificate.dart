@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
 import '../container_app/azurerm_container_app_environment_certificate.dart';
 
 /// Sensitive field paths for `azurerm_container_app_environment_certificate`.
@@ -12,7 +14,7 @@ const Set<String> _azurermContainerAppEnvironmentCertificateSensitive =
 final class DataAzurermContainerAppEnvironmentCertificate extends Data {
   DataAzurermContainerAppEnvironmentCertificate(
     super.localName, {
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     required TfArg<String> name,
     super.dependsOn,
     super.provider,
@@ -20,7 +22,9 @@ final class DataAzurermContainerAppEnvironmentCertificate extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'name': name,
          },
        );

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+import '../servicebus/azurerm_servicebus_namespace.dart'
+    show AzurermServicebusNamespace;
+
 /// Sensitive field paths for `azurerm_servicebus_namespace_customer_managed_key`.
 const Set<String> _azurermServicebusNamespaceCustomerManagedKeySensitive =
     <String>{};
@@ -11,8 +15,8 @@ final class AzurermServicebusNamespaceCustomerManagedKey extends Resource {
   AzurermServicebusNamespaceCustomerManagedKey(
     super.localName, {
     TfArg<bool>? infrastructureEncryptionEnabled,
-    required TfArg<String> keyVaultKeyId,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermKeyVaultKey> keyVaultKeyId,
+    required RefTo<AzurermServicebusNamespace> namespaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +26,8 @@ final class AzurermServicebusNamespaceCustomerManagedKey extends Resource {
          argMap: {
            'infrastructure_encryption_enabled':
                ?infrastructureEncryptionEnabled,
-           'key_vault_key_id': keyVaultKeyId,
-           'namespace_id': namespaceId,
+           'key_vault_key_id': keyVaultKeyId.encodeAs('id'),
+           'namespace_id': namespaceId.encodeAs('id'),
          },
        );
 

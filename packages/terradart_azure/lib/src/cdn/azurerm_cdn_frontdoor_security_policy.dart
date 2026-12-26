@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_firewall_policy.dart'
+    show AzurermCdnFrontdoorFirewallPolicy;
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
+
 /// Sensitive field paths for `azurerm_cdn_frontdoor_security_policy`.
 const Set<String> _azurermCdnFrontdoorSecurityPolicySensitive = <String>{};
 
@@ -27,13 +32,15 @@ final class CdnFrontdoorSecurityPolicyFirewall {
     required this.association,
   });
 
-  final TfArg<String> cdnFrontdoorFirewallPolicyId;
+  final RefTo<AzurermCdnFrontdoorFirewallPolicy> cdnFrontdoorFirewallPolicyId;
 
   final CdnFrontdoorSecurityPolicyAssociation association;
 
   @internal
   Map<String, Object?> encode() => {
-    'cdn_frontdoor_firewall_policy_id': cdnFrontdoorFirewallPolicyId.toTfJson(),
+    'cdn_frontdoor_firewall_policy_id': cdnFrontdoorFirewallPolicyId
+        .encodeAs('id')
+        .toTfJson(),
     'association': association.encode(),
   };
 }
@@ -97,7 +104,7 @@ final class CdnFrontdoorSecurityPolicyDomain {
 final class AzurermCdnFrontdoorSecurityPolicy extends Resource {
   AzurermCdnFrontdoorSecurityPolicy(
     super.localName, {
-    required TfArg<String> cdnFrontdoorProfileId,
+    required RefTo<AzurermCdnFrontdoorProfile> cdnFrontdoorProfileId,
     required TfArg<String> name,
     required CdnFrontdoorSecurityPolicySecurityPolicies securityPolicies,
     super.lifecycle,
@@ -107,7 +114,7 @@ final class AzurermCdnFrontdoorSecurityPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId,
+           'cdn_frontdoor_profile_id': cdnFrontdoorProfileId.encodeAs('id'),
            'name': name,
            'security_policies': TfArg.literal(securityPolicies.encode()),
          },

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../oracle/azurerm_oracle_autonomous_database.dart'
+    show AzurermOracleAutonomousDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -227,7 +229,7 @@ final class AzurermOracleAutonomousDatabaseCloneFromDatabase extends Resource {
     required TfArg<String> nationalCharacterSet,
     OracleAutonomousDatabaseCloneFromDatabaseRefreshableModel? refreshableModel,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> sourceAutonomousDatabaseId,
+    required RefTo<AzurermOracleAutonomousDatabase> sourceAutonomousDatabaseId,
     RefTo<AzurermSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -258,7 +260,9 @@ final class AzurermOracleAutonomousDatabaseCloneFromDatabase extends Resource {
            'national_character_set': nationalCharacterSet,
            'refreshable_model': ?refreshableModel,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'source_autonomous_database_id': sourceAutonomousDatabaseId,
+           'source_autonomous_database_id': sourceAutonomousDatabaseId.encodeAs(
+             'id',
+           ),
            'subnet_id': ?subnetId?.encodeAs('id'),
            'tags': ?tags,
          },

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cdn/azurerm_cdn_frontdoor_custom_domain.dart';
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cdn_frontdoor_custom_domain`.
@@ -16,7 +18,7 @@ final class DataAzurermCdnFrontdoorCustomDomain extends Data {
   DataAzurermCdnFrontdoorCustomDomain(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> profileName,
+    required RefTo<AzurermCdnFrontdoorProfile> profileName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class DataAzurermCdnFrontdoorCustomDomain extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'profile_name': profileName,
+           'profile_name': profileName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

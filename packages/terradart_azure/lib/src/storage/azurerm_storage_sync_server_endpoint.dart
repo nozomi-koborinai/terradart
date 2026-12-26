@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_sync_group.dart'
+    show AzurermStorageSyncGroup;
+
 /// Sensitive field paths for `azurerm_storage_sync_server_endpoint`.
 const Set<String> _azurermStorageSyncServerEndpointSensitive = <String>{};
 
@@ -71,7 +74,7 @@ final class AzurermStorageSyncServerEndpoint extends Resource {
     required TfArg<String> name,
     required TfArg<String> registeredServerId,
     required TfArg<String> serverLocalPath,
-    required TfArg<String> storageSyncGroupId,
+    required RefTo<AzurermStorageSyncGroup> storageSyncGroupId,
     TfArg<num>? tierFilesOlderThanDays,
     TfArg<num>? volumeFreeSpacePercent,
     super.lifecycle,
@@ -87,7 +90,7 @@ final class AzurermStorageSyncServerEndpoint extends Resource {
            'name': name,
            'registered_server_id': registeredServerId,
            'server_local_path': serverLocalPath,
-           'storage_sync_group_id': storageSyncGroupId,
+           'storage_sync_group_id': storageSyncGroupId.encodeAs('id'),
            'tier_files_older_than_days': ?tierFilesOlderThanDays,
            'volume_free_space_percent': ?volumeFreeSpacePercent,
          },

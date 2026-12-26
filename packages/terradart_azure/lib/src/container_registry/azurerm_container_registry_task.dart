@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+
 /// Sensitive field paths for `azurerm_container_registry_task`.
 const Set<String> _azurermContainerRegistryTaskSensitive = <String>{
   'base_image_trigger.update_trigger_endpoint',
@@ -404,13 +409,13 @@ final class ContainerRegistryTaskFileStep {
 final class ContainerRegistryTaskIdentity {
   const ContainerRegistryTaskIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -729,7 +734,7 @@ final class AzurermContainerRegistryTask extends Resource {
   AzurermContainerRegistryTask(
     super.localName, {
     ContainerRegistryTaskAgent? agent,
-    required TfArg<String> containerRegistryId,
+    required RefTo<AzurermContainerRegistry> containerRegistryId,
     TfArg<bool>? enabled,
     TfArg<bool>? isSystemTask,
     TfArg<String>? logTemplate,
@@ -751,7 +756,7 @@ final class AzurermContainerRegistryTask extends Resource {
          terraformType: tfType,
          argMap: {
            ...?agent?.argMap,
-           'container_registry_id': containerRegistryId,
+           'container_registry_id': containerRegistryId.encodeAs('id'),
            'enabled': ?enabled,
            'is_system_task': ?isSystemTask,
            'log_template': ?logTemplate,

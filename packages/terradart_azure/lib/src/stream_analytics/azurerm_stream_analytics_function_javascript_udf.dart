@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_function_javascript_udf`.
 const Set<String> _azurermStreamAnalyticsFunctionJavascriptUdfSensitive =
@@ -93,7 +95,7 @@ final class AzurermStreamAnalyticsFunctionJavascriptUdf extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> script,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     required List<StreamAnalyticsFunctionJavascriptUdfInput> input,
     required StreamAnalyticsFunctionJavascriptUdfOutput output,
     super.lifecycle,
@@ -106,7 +108,7 @@ final class AzurermStreamAnalyticsFunctionJavascriptUdf extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'script': script,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'input': TfArg.literal([for (final e in input) e.encode()]),
            'output': TfArg.literal(output.encode()),
          },

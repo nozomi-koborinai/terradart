@@ -451,9 +451,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_service_id',
           dartName: 'domainServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -514,9 +515,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_service_id',
           dartName: 'domainServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -627,9 +629,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filter_by_resource_groups',
           dartName: 'filterByResourceGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'filter_by_resource_ids',
@@ -733,16 +737,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -790,9 +796,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'primary_user_assigned_identity',
           dartName: 'primaryUserAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_network_access',
@@ -933,9 +940,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ai_services_hub_id',
           dartName: 'aiServicesHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAiFoundry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -975,9 +983,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'primary_user_assigned_identity',
           dartName: 'primaryUserAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -1354,9 +1363,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_network_access_enabled',
@@ -1764,9 +1774,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_type',
@@ -1843,9 +1854,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_api_id',
           dartName: 'sourceApiId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subscription_required',
@@ -1878,9 +1890,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version_set_id',
           dartName: 'versionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApiVersionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'contact',
@@ -2027,9 +2040,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -2146,23 +2160,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_logger_id',
           dartName: 'apiManagementLoggerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementLogger',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_name',
           dartName: 'apiName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'http_correlation_protocol',
@@ -2327,16 +2344,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_name',
           dartName: 'apiName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -2457,23 +2476,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_name',
           dartName: 'apiName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'operation_id',
           dartName: 'operationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApiOperation',
+          attribute: 'operation_id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -2539,9 +2561,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_operation_id',
           dartName: 'apiOperationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApiOperation',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -2582,16 +2605,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_name',
           dartName: 'apiName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -2652,9 +2677,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_id',
           dartName: 'apiId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -2687,16 +2713,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_name',
           dartName: 'apiName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: '',
@@ -2783,9 +2811,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_id',
           dartName: 'apiId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -2869,9 +2898,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -2972,9 +3002,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -3041,9 +3072,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'authorization_endpoint',
@@ -3279,9 +3311,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -3415,9 +3448,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: '',
@@ -3435,9 +3469,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_identity_client_id',
           dartName: 'keyVaultIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -3517,9 +3552,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'developer_portal',
@@ -3592,16 +3628,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_logger_id',
           dartName: 'apiManagementLoggerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementLogger',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'http_correlation_protocol',
@@ -3761,9 +3799,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'body',
@@ -3835,9 +3874,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -3886,9 +3926,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -3927,16 +3968,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_id',
           dartName: 'apiId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'gateway_id',
           dartName: 'gatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementGateway',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -3958,23 +4001,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'certificate_name',
           dartName: 'certificateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'gateway_name',
           dartName: 'gatewayName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementGateway',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'is_trusted',
@@ -4017,23 +4063,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'certificate_id',
           dartName: 'certificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'gateway_name',
           dartName: 'gatewayName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementGateway',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'host_name',
@@ -4132,16 +4181,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'gateway_name',
           dartName: 'gatewayName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementGateway',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -4205,9 +4256,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -4281,9 +4333,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -4369,9 +4422,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -4429,16 +4483,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'group_name',
           dartName: 'groupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -4496,9 +4552,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'client_id',
@@ -4592,9 +4649,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'authority',
@@ -4741,9 +4799,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'app_id',
@@ -4797,9 +4856,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'client_id',
@@ -4857,9 +4917,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'client_id',
@@ -4924,9 +4985,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_secret_key',
@@ -4977,9 +5039,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'buffered',
@@ -5070,9 +5133,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -5160,9 +5224,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'email',
@@ -5203,9 +5268,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'notification_type',
@@ -5217,9 +5283,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementUser',
+          attribute: 'user_id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -5250,9 +5317,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'client_id',
@@ -5354,9 +5422,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -5399,9 +5468,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -5458,9 +5528,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'approval_required',
@@ -5586,9 +5657,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'product_id',
@@ -5665,23 +5737,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_name',
           dartName: 'apiName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'product_id',
           dartName: 'productId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementProduct',
+          attribute: 'product_id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -5725,23 +5800,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'group_name',
           dartName: 'groupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'product_id',
           dartName: 'productId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementProduct',
+          attribute: 'product_id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -5785,16 +5863,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'product_id',
           dartName: 'productId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementProduct',
+          attribute: 'product_id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -5855,16 +5935,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'api_management_product_id',
           dartName: 'apiManagementProductId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementProduct',
+          attribute: 'product_id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -5911,9 +5993,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cache_location',
@@ -5946,9 +6029,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'redis_cache_id',
           dartName: 'redisCacheId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -6098,9 +6182,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -6148,9 +6233,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementUser',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -6213,9 +6299,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subscription_id',
@@ -6280,9 +6367,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -6323,9 +6411,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'confirmation',
@@ -6443,9 +6532,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_name',
           dartName: 'apiManagementName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -6504,9 +6594,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -6559,9 +6650,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_id',
           dartName: 'apiManagementId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagement',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -6600,9 +6692,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_workspace_id',
           dartName: 'apiManagementWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -6691,9 +6784,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_workspace_id',
           dartName: 'apiManagementWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -6726,9 +6820,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_client_id',
           dartName: 'userAssignedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -6785,9 +6880,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_workspace_id',
           dartName: 'apiManagementWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -6862,9 +6958,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_workspace_id',
           dartName: 'apiManagementWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -6907,9 +7004,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_management_workspace_id',
           dartName: 'apiManagementWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -7278,9 +7376,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_store_id',
           dartName: 'configurationStoreId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAppConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -7412,9 +7511,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_store_id',
           dartName: 'configurationStoreId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAppConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'content_type',
@@ -7517,9 +7617,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_store_id',
           dartName: 'configurationStoreId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAppConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key',
@@ -7575,9 +7676,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_store_id',
           dartName: 'configurationStoreId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAppConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key',
@@ -7619,9 +7721,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_service_plan_id',
           dartName: 'appServicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_id',
@@ -7858,9 +7961,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hostname_binding_id',
           dartName: 'hostnameBindingId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAppServiceCustomHostnameBinding',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ssl_state',
@@ -8625,9 +8729,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'custom_hostname_binding_id',
           dartName: 'customHostnameBindingId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAppServiceCustomHostnameBinding',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -9138,9 +9243,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'firewall_policy_id',
           dartName: 'firewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermWebApplicationFirewallPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'force_firewall_policy_association',
@@ -9781,9 +9887,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -9949,9 +10056,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'content',
@@ -10035,9 +10143,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -10104,9 +10213,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -10160,9 +10270,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -10313,9 +10424,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'configuration',
@@ -10527,9 +10639,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_id',
           dartName: 'storageContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -10776,9 +10889,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_load_balancer_id',
           dartName: 'applicationLoadBalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationLoadBalancer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -10824,9 +10938,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_load_balancer_id',
           dartName: 'applicationLoadBalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationLoadBalancer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -10852,9 +10967,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_application_firewall_policy_id',
           dartName: 'webApplicationFirewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebApplicationFirewallPolicy',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -10891,9 +11007,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_load_balancer_id',
           dartName: 'applicationLoadBalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationLoadBalancer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -11156,9 +11273,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermArcKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'configuration_protected_settings',
@@ -11283,9 +11401,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermArcKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'continuous_reconciliation_enabled',
@@ -11727,16 +11846,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'arc_machine_id',
           dartName: 'arcMachineId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermArcMachine',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'configuration_id',
           dartName: 'configurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomanageConfiguration',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -11762,9 +11883,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'arc_machine_id',
           dartName: 'arcMachineId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermArcMachine',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'automatic_upgrade_enabled',
@@ -12710,9 +12832,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'base64',
@@ -12791,9 +12914,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -12867,16 +12991,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'automation_certificate_name',
           dartName: 'automationCertificateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -12947,9 +13073,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'certificate_asset_name',
@@ -13046,9 +13173,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'certificate_thumbprint',
@@ -13143,9 +13271,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'is_global',
@@ -13208,9 +13337,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -13288,9 +13418,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'content_embedded',
@@ -13393,9 +13524,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'content_embedded',
@@ -13454,9 +13586,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -13476,9 +13609,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'worker_group_name',
           dartName: 'workerGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationHybridRunbookWorkerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'worker_id',
@@ -13547,16 +13681,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'credential_name',
           dartName: 'credentialName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAutomationCredential',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -13603,9 +13739,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'job_schedule_id',
@@ -13639,16 +13776,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'runbook_name',
           dartName: 'runbookName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationRunbook',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'schedule_name',
           dartName: 'scheduleName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationSchedule',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -13700,9 +13839,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -13752,9 +13892,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -13803,9 +13944,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'content_uri',
@@ -13907,9 +14049,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'content',
@@ -13985,9 +14128,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'runtime_environment_name',
           dartName: 'runtimeEnvironmentName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAutomationRuntimeEnvironment',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -14087,9 +14231,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -14171,9 +14316,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -14274,9 +14420,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_runtime_environment_id',
           dartName: 'automationRuntimeEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationRuntimeEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'content_uri',
@@ -14368,9 +14515,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -14514,9 +14662,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'branch',
@@ -14626,9 +14775,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -14702,9 +14852,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -14757,9 +14908,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -14833,9 +14985,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -14888,9 +15041,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -14964,9 +15118,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -15019,9 +15174,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -15095,9 +15251,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -15150,9 +15307,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -15226,9 +15384,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -15281,9 +15440,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -15339,9 +15499,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -15381,9 +15542,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'script_name',
           dartName: 'scriptName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationRunbook',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'script_parameters',
@@ -15463,9 +15625,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_name',
           dartName: 'automationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -15506,16 +15669,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'run_on_worker_group',
           dartName: 'runOnWorkerGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAutomationHybridRunbookWorkerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'runbook_name',
           dartName: 'runbookName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationRunbook',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'uri',
@@ -15606,9 +15771,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -15724,9 +15890,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -15787,9 +15954,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -15900,9 +16068,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -15965,9 +16134,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -16092,9 +16262,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -16136,9 +16307,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -16202,16 +16374,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermBackupPolicyFileShare',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -16224,16 +16398,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_file_share_name',
           dartName: 'sourceFileShareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'source_storage_account_id',
           dartName: 'sourceStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -16274,9 +16450,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermBackupPolicyVm',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -16300,9 +16477,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -16735,9 +16913,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_node_identity',
           dartName: 'storageAccountNodeIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -16927,9 +17106,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermBatchAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'allow_updates',
@@ -17007,9 +17187,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermBatchAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -17066,9 +17247,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'batch_pool_id',
           dartName: 'batchPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermBatchPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'common_environment_properties',
@@ -17145,9 +17327,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermBatchAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -17445,9 +17628,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermBatchAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -18159,9 +18343,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cognitive_service_access_key',
@@ -18880,9 +19065,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cmk_key_vault_url',
           dartName: 'cmkKeyVaultUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -18901,9 +19087,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'developer_app_insights_application_id',
           dartName: 'developerAppInsightsApplicationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'app_id',
         ),
         MigrateSlot(
           tfName: 'developer_app_insights_key',
@@ -18964,9 +19151,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'microsoft_app_user_assigned_identity_id',
           dartName: 'microsoftAppUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -19224,9 +19412,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cmk_key_vault_key_url',
           dartName: 'cmkKeyVaultKeyUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'developer_app_insights_api_key',
@@ -19238,9 +19427,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'developer_app_insights_application_id',
           dartName: 'developerAppInsightsApplicationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'app_id',
         ),
         MigrateSlot(
           tfName: 'developer_app_insights_key',
@@ -19487,9 +19677,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'developer_app_insights_application_id',
           dartName: 'developerAppInsightsApplicationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'app_id',
         ),
         MigrateSlot(
           tfName: 'developer_app_insights_key',
@@ -19557,9 +19748,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'microsoft_app_user_assigned_identity_id',
           dartName: 'microsoftAppUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -19676,9 +19868,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'capacity_reservation_group_id',
           dartName: 'capacityReservationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCapacityReservationGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -19873,9 +20066,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'querystring_caching_behaviour',
@@ -20015,9 +20209,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_endpoint_id',
           dartName: 'cdnEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'host_name',
@@ -20071,9 +20266,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -20118,9 +20314,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -20165,16 +20362,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'dns_zone_id',
           dartName: 'dnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'host_name',
@@ -20245,9 +20444,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -20312,16 +20512,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_custom_domain_id',
           dartName: 'cdnFrontdoorCustomDomainId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorCustomDomain',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cdn_frontdoor_route_ids',
           dartName: 'cdnFrontdoorRouteIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCdnFrontdoorRoute',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -20391,9 +20594,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -20454,9 +20658,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -20736,9 +20941,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_origin_group_id',
           dartName: 'cdnFrontdoorOriginGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorOriginGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'certificate_name_check_enabled',
@@ -20863,9 +21069,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -20941,9 +21148,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -21155,30 +21363,36 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_custom_domain_ids',
           dartName: 'cdnFrontdoorCustomDomainIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCdnFrontdoorCustomDomain',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cdn_frontdoor_endpoint_id',
           dartName: 'cdnFrontdoorEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cdn_frontdoor_origin_group_id',
           dartName: 'cdnFrontdoorOriginGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorOriginGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cdn_frontdoor_origin_ids',
           dartName: 'cdnFrontdoorOriginIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCdnFrontdoorOrigin',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cdn_frontdoor_origin_path',
@@ -21395,9 +21609,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -21433,9 +21648,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -21475,9 +21691,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -21573,9 +21790,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_profile_id',
           dartName: 'cdnFrontdoorProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -21619,9 +21837,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_name',
           dartName: 'profileName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorProfile',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -21780,9 +21999,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'chaos_studio_target_id',
           dartName: 'chaosStudioTargetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermChaosStudioTarget',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -21956,9 +22176,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'custom_question_answering_search_service_id',
           dartName: 'customQuestionAnsweringSearchServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSearchService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'custom_question_answering_search_service_key',
@@ -22430,9 +22651,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -22498,9 +22720,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -22568,9 +22791,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -22636,9 +22860,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'custom_keys',
@@ -22711,9 +22936,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -22767,23 +22993,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -22814,9 +23043,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -22911,9 +23141,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_name',
           dartName: 'cognitiveAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -22997,9 +23228,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_project_id',
           dartName: 'cognitiveAccountProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccountProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -23058,9 +23290,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -23120,9 +23353,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'mode',
@@ -23185,9 +23419,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cognitive_account_id',
           dartName: 'cognitiveAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCognitiveAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'dynamic_throttling_enabled',
@@ -23433,16 +23668,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'communication_service_id',
           dartName: 'communicationServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCommunicationService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'email_service_domain_id',
           dartName: 'emailServiceDomainId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEmailCommunicationServiceDomain',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -23645,9 +23882,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -23736,9 +23974,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'time_grain',
@@ -23806,9 +24045,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -23987,9 +24227,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'max_inactive_revisions',
@@ -24285,16 +24526,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_certificate_id',
           dartName: 'containerAppEnvironmentCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironmentCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'container_app_id',
           dartName: 'containerAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -24374,9 +24617,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'logs_destination',
@@ -24663,9 +24907,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -24737,9 +24982,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -24808,9 +25054,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'dns_suffix',
@@ -24860,9 +25107,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ignore_errors',
@@ -24962,9 +25210,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'domain_control_validation',
@@ -25062,9 +25311,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -25076,9 +25326,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -25125,9 +25376,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -25176,9 +25428,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_app_environment_id',
           dartName: 'containerAppEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -25345,16 +25598,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'client_token_ids',
           dartName: 'clientTokenIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermContainerRegistryToken',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'log_level',
@@ -25380,9 +25636,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parent_registry_id',
           dartName: 'parentRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerConnectedRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sync_message_ttl',
@@ -25401,9 +25658,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sync_token_id',
           dartName: 'syncTokenId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistryToken',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sync_window',
@@ -25515,16 +25773,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_user_assigned_identity_id',
           dartName: 'keyVaultUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -26157,9 +26417,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_name',
           dartName: 'containerRegistryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'instance_count',
@@ -26258,9 +26519,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'credential_set_id',
@@ -26325,9 +26587,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -26371,9 +26634,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'login_server',
@@ -26437,9 +26701,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_name',
           dartName: 'containerRegistryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -26498,9 +26763,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_name',
           dartName: 'containerRegistryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -26564,9 +26830,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -26719,9 +26986,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_task_id',
           dartName: 'containerRegistryTaskId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistryTask',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -26742,9 +27010,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_name',
           dartName: 'containerRegistryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -26771,9 +27040,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scope_map_id',
           dartName: 'scopeMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistryScopeMap',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -26806,9 +27076,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_name',
           dartName: 'containerRegistryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -26856,9 +27127,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_token_id',
           dartName: 'containerRegistryTokenId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistryToken',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'password1',
@@ -26924,9 +27196,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'registry_name',
           dartName: 'registryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -27819,9 +28092,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_storage_customer_key_uri',
           dartName: 'backupStorageCustomerKeyUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'base64_encoded_yaml_fragment',
@@ -27833,9 +28107,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cassandra_cluster_id',
           dartName: 'cassandraClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbCassandraCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'delegated_management_subnet_id',
@@ -27869,9 +28144,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_disk_customer_key_uri',
           dartName: 'managedDiskCustomerKeyUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -27969,9 +28245,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -28040,9 +28317,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cassandra_keyspace_id',
           dartName: 'cassandraKeyspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbCassandraKeyspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'default_ttl',
@@ -28116,9 +28394,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -28180,9 +28459,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'analytical_storage_ttl',
@@ -28194,9 +28474,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbGremlinDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'default_ttl',
@@ -28329,9 +28610,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'analytical_storage_ttl',
@@ -28343,9 +28625,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbMongoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'default_ttl_seconds',
@@ -28455,9 +28738,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -28519,9 +28803,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -28568,9 +28853,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmos_mongo_database_id',
           dartName: 'cosmosMongoDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbMongoDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'inherited_role_names',
@@ -28624,16 +28910,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmos_mongo_database_id',
           dartName: 'cosmosMongoDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbMongoDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'inherited_role_names',
           dartName: 'inheritedRoleNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCosmosdbMongoRoleDefinition',
+          attribute: 'role_name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -28973,9 +29262,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbPostgresqlCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29012,9 +29302,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbPostgresqlCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'end_ip_address',
@@ -29067,9 +29358,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbPostgresqlCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29106,9 +29398,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbPostgresqlCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29185,9 +29478,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'analytical_storage_ttl',
@@ -29199,9 +29493,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'default_ttl',
@@ -29346,9 +29641,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29410,9 +29706,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29464,9 +29761,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmosdb_account_id',
           dartName: 'cosmosdbAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'instance_count',
@@ -29518,9 +29816,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29550,9 +29849,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29579,9 +29879,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlRoleDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -29626,9 +29927,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'assignable_scopes',
@@ -29711,9 +30013,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -29771,9 +30074,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'body',
@@ -29785,16 +30089,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29854,9 +30160,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -29906,9 +30213,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -30273,9 +30581,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parent_custom_ip_prefix_id',
           dartName: 'parentCustomIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCustomIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -30746,9 +31055,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'grafana_id',
           dartName: 'grafanaId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDashboardGrafana',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'group_ids',
@@ -30868,9 +31178,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'customer_managed_key_identity_id',
           dartName: 'customerManagedKeyIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -30903,9 +31214,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'purview_id',
           dartName: 'purviewId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPurviewAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -31070,9 +31382,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31157,9 +31470,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31171,9 +31485,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -31231,9 +31546,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31344,23 +31660,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'customer_managed_key_id',
           dartName: 'customerManagedKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -31398,9 +31717,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31515,9 +31835,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31557,9 +31878,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceAzureBlobStorage',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -31667,9 +31989,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31688,9 +32011,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_id',
           dartName: 'linkedServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceAzureSqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -31791,9 +32115,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31921,9 +32246,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -31942,9 +32268,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceCosmosdb',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -32055,9 +32382,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32266,9 +32594,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32287,9 +32616,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceWeb',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -32410,9 +32740,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32544,9 +32875,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32565,9 +32897,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceMysql',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -32678,9 +33011,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32812,9 +33146,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32833,9 +33168,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServicePostgresql',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -32932,9 +33268,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -32953,9 +33290,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceSnowflake',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -33064,9 +33402,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -33085,9 +33424,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceSqlServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -33177,9 +33517,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -33301,9 +33642,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -33414,9 +33756,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -33609,9 +33952,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -33697,9 +34041,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -33822,9 +34167,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34034,9 +34380,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34168,9 +34515,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34316,9 +34664,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34429,9 +34778,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34566,9 +34916,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34730,9 +35081,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -34812,9 +35164,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_endpoint',
           dartName: 'accountEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'endpoint',
         ),
         MigrateSlot(
           tfName: 'account_key',
@@ -34847,9 +35200,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'database',
@@ -34972,9 +35326,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'database',
@@ -35092,9 +35447,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35155,9 +35511,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'url',
           dartName: 'url',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_dfs_endpoint',
         ),
         MigrateSlot(
           tfName: 'use_managed_identity',
@@ -35247,9 +35604,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35351,9 +35709,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35372,16 +35731,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kusto_database_name',
           dartName: 'kustoDatabaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'kusto_endpoint',
           dartName: 'kustoEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'uri',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -35517,9 +35878,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35625,9 +35987,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35739,9 +36102,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35850,9 +36214,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -35953,9 +36318,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36170,9 +36536,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36281,9 +36648,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36426,9 +36794,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36549,9 +36918,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36660,9 +37030,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36774,9 +37145,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'fqdns',
@@ -36862,9 +37234,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -36999,9 +37372,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -37135,9 +37509,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -37149,9 +37524,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventgrid_topic_id',
           dartName: 'eventgridTopicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'events',
@@ -37264,9 +37640,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -37415,9 +37792,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -37496,9 +37874,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -37545,9 +37924,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_factory_id',
           dartName: 'dataFactoryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactory',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'delay',
@@ -37696,9 +38076,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyBlobStorage',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -37717,9 +38098,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_container_names',
           dartName: 'storageAccountContainerNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_account_id',
@@ -37732,9 +38115,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -37781,23 +38165,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmosdb_account_id',
           dartName: 'cosmosdbAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data_protection_backup_policy_cosmosdb_account_id',
           dartName: 'dataProtectionBackupPolicyCosmosdbAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyCosmosdbAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data_protection_backup_vault_id',
           dartName: 'dataProtectionBackupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -37853,16 +38240,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_data_lake_storage_id',
           dartName: 'backupPolicyDataLakeStorageId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyDataLakeStorage',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data_protection_backup_vault_id',
           dartName: 'dataProtectionBackupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -37889,9 +38278,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_names',
           dartName: 'storageContainerNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -37938,16 +38329,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyDisk',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'disk_id',
           dartName: 'diskId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagedDisk',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -37966,9 +38359,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_resource_group_name',
           dartName: 'snapshotResourceGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'snapshot_subscription_id',
@@ -37980,9 +38374,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -38034,16 +38429,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kubernetes_cluster_id',
           dartName: 'kubernetesClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -38062,16 +38459,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_resource_group_name',
           dartName: 'snapshotResourceGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'backup_datasource_parameters',
@@ -38127,9 +38526,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyMysqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -38148,16 +38548,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -38200,9 +38602,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -38221,16 +38624,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -38307,9 +38712,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'retention_rule',
@@ -38374,9 +38780,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_protection_backup_vault_id',
           dartName: 'dataProtectionBackupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'default_retention_duration',
@@ -38466,9 +38873,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_protection_backup_vault_id',
           dartName: 'dataProtectionBackupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'default_retention_duration',
@@ -38563,9 +38971,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'retention_rule',
@@ -38640,9 +39049,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_name',
           dartName: 'vaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'default_retention_rule',
@@ -38718,9 +39128,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'default_retention_rule',
@@ -38792,9 +39203,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'default_retention_rule',
@@ -39050,9 +39462,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_protection_backup_vault_id',
           dartName: 'dataProtectionBackupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_key_id',
@@ -39085,16 +39498,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_protection_backup_vault_id',
           dartName: 'dataProtectionBackupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'data_protection_resource_guard_id',
           dartName: 'dataProtectionResourceGuardId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionResourceGuard',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -39188,9 +39603,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_id',
           dartName: 'accountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShareAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -39255,9 +39671,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_id',
           dartName: 'accountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShareAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -39404,16 +39821,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'data_share_id',
           dartName: 'dataShareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -39482,9 +39901,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_share_id',
           dartName: 'dataShareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -39564,9 +39984,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_id',
           dartName: 'shareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_id',
@@ -39628,9 +40049,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_id',
           dartName: 'shareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -39677,9 +40099,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kusto_cluster_id',
           dartName: 'kustoClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -39691,9 +40114,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_id',
           dartName: 'shareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -39737,9 +40161,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_id',
           dartName: 'shareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -39776,9 +40201,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kusto_database_id',
           dartName: 'kustoDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -39790,9 +40216,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_id',
           dartName: 'shareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -39836,9 +40263,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_id',
           dartName: 'shareId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataShare',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -39897,9 +40325,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_name',
           dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatabaseMigrationService',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'source_platform',
@@ -39982,9 +40411,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_name',
           dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatabaseMigrationService',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -40440,9 +40870,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'remote_virtual_network_id',
           dartName: 'remoteVirtualNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -40462,9 +40893,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatabricksWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -40531,9 +40963,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'access_connector_id',
           dartName: 'accessConnectorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDatabricksAccessConnector',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'customer_managed_key_enabled',
@@ -40559,9 +40992,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'load_balancer_backend_address_pool_id',
           dartName: 'loadBalancerBackendAddressPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -40573,9 +41007,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_disk_cmk_key_vault_id',
           dartName: 'managedDiskCmkKeyVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'managed_disk_cmk_key_vault_key_id',
@@ -40601,9 +41036,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_services_cmk_key_vault_id',
           dartName: 'managedServicesCmkKeyVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'managed_services_cmk_key_vault_key_id',
@@ -40877,16 +41313,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint_id',
           dartName: 'privateEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatabricksWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -40932,9 +41370,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatabricksWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -41074,9 +41513,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'datadog_monitor_id',
           dartName: 'datadogMonitorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatadogMonitor',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enterprise_application_id',
@@ -41134,9 +41574,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'datadog_monitor_id',
           dartName: 'datadogMonitorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDatadogMonitor',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -41298,9 +41739,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_group_id',
           dartName: 'dedicatedHostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'license_type',
@@ -41394,9 +41836,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_group_name',
           dartName: 'dedicatedHostGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -41726,9 +42169,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -41740,9 +42184,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_connection_id',
           dartName: 'networkConnectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterNetworkConnection',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -41769,9 +42214,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -41805,9 +42251,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -41865,9 +42312,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -41906,9 +42354,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'hibernate_support_enabled',
@@ -41997,9 +42446,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -42053,9 +42503,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -42096,9 +42547,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -42132,9 +42584,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -42146,9 +42599,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'shared_gallery_id',
           dartName: 'sharedGalleryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -42175,9 +42629,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -42414,9 +42869,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_id',
           dartName: 'devCenterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -42593,9 +43049,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_project_id',
           dartName: 'devCenterProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -42675,9 +43132,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_project_id',
           dartName: 'devCenterProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -42736,23 +43194,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_box_definition_name',
           dartName: 'devBoxDefinitionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterDevBoxDefinition',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dev_center_attached_network_name',
           dartName: 'devCenterAttachedNetworkName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterAttachedNetwork',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dev_center_project_id',
           dartName: 'devCenterProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'local_administrator_enabled',
@@ -42863,9 +43324,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_project_id',
           dartName: 'devCenterProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -43193,9 +43655,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_name',
           dartName: 'labName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestLab',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'lab_subnet_name',
@@ -43207,9 +43670,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_virtual_network_id',
           dartName: 'labVirtualNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -43403,9 +43867,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_name',
           dartName: 'labName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestLab',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -43498,9 +43963,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_name',
           dartName: 'labName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestLab',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -43637,9 +44103,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_name',
           dartName: 'labName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestLab',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -43711,9 +44178,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_name',
           dartName: 'labName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestLab',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -43784,9 +44252,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_name',
           dartName: 'labName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestLab',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'lab_subnet_name',
@@ -43798,9 +44267,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lab_virtual_network_id',
           dartName: 'labVirtualNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevTestVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -43968,16 +44438,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'digital_twins_id',
           dartName: 'digitalTwinsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDigitalTwinsInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eventgrid_topic_endpoint',
           dartName: 'eventgridTopicEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridTopic',
+          attribute: 'endpoint',
         ),
         MigrateSlot(
           tfName: 'eventgrid_topic_primary_access_key',
@@ -44047,9 +44519,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'digital_twins_id',
           dartName: 'digitalTwinsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDigitalTwinsInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eventhub_primary_connection_string',
@@ -44114,9 +44587,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'digital_twins_id',
           dartName: 'digitalTwinsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDigitalTwinsInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -44290,23 +44764,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'digital_twins_id',
           dartName: 'digitalTwinsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDigitalTwinsInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eventhub_consumer_group_name',
           dartName: 'eventhubConsumerGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_namespace_endpoint_uri',
@@ -44318,30 +44795,34 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_namespace_id',
           dartName: 'eventhubNamespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kusto_cluster_id',
           dartName: 'kustoClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kusto_cluster_uri',
           dartName: 'kustoClusterUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'uri',
         ),
         MigrateSlot(
           tfName: 'kusto_database_name',
           dartName: 'kustoDatabaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'kusto_table_name',
@@ -44725,9 +45206,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -44786,9 +45268,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -44873,9 +45356,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -44934,9 +45418,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45009,9 +45494,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'record',
@@ -45069,9 +45555,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45151,9 +45638,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45208,9 +45696,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45279,9 +45768,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'record',
@@ -45339,9 +45829,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45416,9 +45907,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45472,9 +45964,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45549,9 +46042,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45605,9 +46099,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45661,9 +46156,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45757,9 +46253,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'record',
@@ -45817,9 +46314,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -45887,9 +46385,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'record',
@@ -45947,9 +46446,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -46292,9 +46792,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'monitor_id',
           dartName: 'monitorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDynatraceMonitor',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -46791,9 +47292,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_group_id',
           dartName: 'volumeGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermElasticSanVolumeGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'create_source',
@@ -46848,9 +47350,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'elastic_san_id',
           dartName: 'elasticSanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermElasticSan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'encryption_type',
@@ -46928,9 +47431,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'elastic_san_id',
           dartName: 'elasticSanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermElasticSan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -46991,9 +47495,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_group_id',
           dartName: 'volumeGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermElasticSanVolumeGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -47093,9 +47598,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'email_service_id',
           dartName: 'emailServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEmailCommunicationService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -47175,9 +47681,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'email_service_domain_id',
           dartName: 'emailServiceDomainId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEmailCommunicationServiceDomain',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -47489,9 +47996,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridDomain',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -47533,9 +48041,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridDomain',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -47591,9 +48100,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_id',
           dartName: 'eventhubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'expiration_time_utc',
@@ -47605,9 +48115,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hybrid_connection_id',
           dartName: 'hybridConnectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRelayHybridConnection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'included_event_types',
@@ -47640,16 +48151,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_bus_queue_id',
           dartName: 'serviceBusQueueId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusQueue',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'service_bus_topic_id',
           dartName: 'serviceBusTopicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'advanced_filter',
@@ -47914,9 +48427,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventgrid_namespace_id',
           dartName: 'eventgridNamespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -48028,9 +48542,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'partner_registration_id',
           dartName: 'partnerRegistrationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridPartnerRegistration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'partner_topic_routing_mode',
@@ -48457,9 +48972,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_id',
           dartName: 'eventhubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'expiration_time_utc',
@@ -48471,9 +48987,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hybrid_connection_id',
           dartName: 'hybridConnectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRelayHybridConnection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'included_event_types',
@@ -48507,23 +49024,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_bus_queue_id',
           dartName: 'serviceBusQueueId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusQueue',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'service_bus_topic_id',
           dartName: 'serviceBusTopicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'system_topic',
           dartName: 'systemTopic',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventgridSystemTopic',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'advanced_filter',
@@ -48920,9 +49440,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'partition_count',
@@ -48989,9 +49510,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49036,9 +49558,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'listen',
@@ -49064,9 +49587,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49146,9 +49670,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'listen',
@@ -49174,9 +49699,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49366,9 +49892,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -49380,9 +49907,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49434,9 +49962,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -49448,9 +49977,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49509,9 +50039,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_cluster_id',
           dartName: 'dedicatedClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhubCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'local_authentication_enabled',
@@ -49812,9 +50343,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49896,9 +50428,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -49966,9 +50499,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_namespace_id',
           dartName: 'eventhubNamespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'infrastructure_encryption_enabled',
@@ -49980,16 +50514,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_ids',
           dartName: 'keyVaultKeyIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -50032,16 +50569,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'partner_namespace_id',
           dartName: 'partnerNamespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -50088,9 +50627,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'schema_compatibility',
@@ -50196,9 +50736,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_port_id',
           dartName: 'expressRoutePortId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermExpressRoutePort',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -50400,9 +50941,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_circuit_name',
           dartName: 'expressRouteCircuitName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteCircuit',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -50482,16 +51024,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'peer_peering_id',
           dartName: 'peerPeeringId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteCircuitPeering',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'peering_id',
           dartName: 'peeringId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteCircuitPeering',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -50533,9 +51077,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_circuit_name',
           dartName: 'expressRouteCircuitName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteCircuit',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'ipv4_enabled',
@@ -50576,9 +51121,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_filter_id',
           dartName: 'routeFilterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteFilter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'secondary_peer_address_prefix',
@@ -50693,9 +51239,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_circuit_name',
           dartName: 'expressRouteCircuitName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteCircuit',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'peering_type',
@@ -50805,9 +51352,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_circuit_peering_id',
           dartName: 'expressRouteCircuitPeeringId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteCircuitPeering',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'express_route_gateway_bypass_enabled',
@@ -50819,9 +51367,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_gateway_id',
           dartName: 'expressRouteGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRouteGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'internet_security_enabled',
@@ -50940,9 +51489,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -51124,9 +51674,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'express_route_port_name',
           dartName: 'expressRoutePortName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermExpressRoutePort',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -51178,9 +51729,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_extension_ids',
           dartName: 'clusterExtensionIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermArcKubernetesClusterExtension',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -51489,9 +52042,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -51538,9 +52092,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'firewall_policy_id',
           dartName: 'firewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermFirewallPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -51807,9 +52362,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'azure_firewall_name',
           dartName: 'azureFirewallName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFirewall',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -51880,9 +52436,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'azure_firewall_name',
           dartName: 'azureFirewallName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFirewall',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -51953,9 +52510,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'azure_firewall_name',
           dartName: 'azureFirewallName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFirewall',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -52291,9 +52849,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'firewall_policy_id',
           dartName: 'firewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFirewallPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -52807,9 +53366,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'frontdoor_name',
           dartName: 'frontdoorName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFrontdoor',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -53095,9 +53655,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_access_key',
@@ -53130,9 +53691,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_user_assigned_identity_id',
           dartName: 'storageUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -53601,9 +54163,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'relay_id',
           dartName: 'relayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRelayHybridConnection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'send_key_name',
@@ -53693,9 +54256,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_id',
           dartName: 'galleryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -53823,9 +54387,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_application_id',
           dartName: 'galleryApplicationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermGalleryApplication',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -55293,9 +55858,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'encryption_key_url',
           dartName: 'encryptionKeyUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -55328,9 +55894,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cors',
@@ -55423,9 +55990,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -55504,9 +56072,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_export_storage_account_name',
           dartName: 'configurationExportStorageAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'container_registry_login_server_url',
@@ -55554,9 +56123,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'authentication',
@@ -55661,9 +56231,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -55733,23 +56304,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_consumer_group_name',
           dartName: 'eventhubConsumerGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_namespace_name',
           dartName: 'eventhubNamespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -55775,9 +56349,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'identity',
@@ -55844,9 +56419,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -55900,9 +56476,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_fhir_service_id',
           dartName: 'destinationFhirServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareFhirService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'destination_identity_resolution_type',
@@ -55922,9 +56499,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'medtech_service_id',
           dartName: 'medtechServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHealthcareMedtechService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -55980,16 +56558,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_export_storage_account_name',
           dartName: 'configurationExportStorageAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_key_vault_key_versionless_id',
           dartName: 'cosmosdbKeyVaultKeyVersionlessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'versionless_id',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_throughput',
@@ -56752,9 +57332,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -56829,9 +57410,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_ids',
           dartName: 'iothubIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -56843,9 +57426,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'log_unmasked_ips_enabled',
@@ -57112,9 +57696,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iotcentral_application_id',
           dartName: 'iotcentralApplicationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIotcentralApplication',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ip_rule',
@@ -57161,9 +57746,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iotcentral_application_id',
           dartName: 'iotcentralApplicationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIotcentralApplication',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'organization_id',
@@ -57175,9 +57761,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parent_organization_id',
           dartName: 'parentOrganizationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermIotcentralOrganization',
+          attribute: 'organization_id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -57511,9 +58098,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'is_verified',
@@ -57579,9 +58167,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -57717,9 +58306,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'device_update_account_id',
           dartName: 'deviceUpdateAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothubDeviceUpdateAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'diagnostic_enabled',
@@ -57731,9 +58321,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58001,9 +58592,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iot_dps_name',
           dartName: 'iotDpsName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothubDps',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'is_verified',
@@ -58076,9 +58668,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_dps_name',
           dartName: 'iothubDpsName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothubDps',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58186,9 +58779,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_dps_name',
           dartName: 'iothubDpsName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothubDps',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58257,16 +58851,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'endpoint_uri',
@@ -58278,16 +58874,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58440,16 +59038,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58556,16 +59156,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58672,16 +59274,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -58788,9 +59392,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'encoding',
@@ -58809,16 +59414,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'max_chunk_size_in_bytes',
@@ -58931,9 +59538,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'key',
@@ -59009,9 +59617,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -59078,9 +59687,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'default_ttl',
@@ -59092,16 +59702,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'lock_duration',
@@ -59216,9 +59828,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -59286,9 +59899,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -59391,9 +60005,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_name',
           dartName: 'iothubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -59597,9 +60212,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ip_group_id',
           dartName: 'ipGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -60608,9 +61224,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'plain_text_value',
@@ -60941,9 +61558,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'security_domain_key_vault_certificate_ids',
           dartName: 'securityDomainKeyVaultCertificateIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'security_domain_quorum',
@@ -61176,9 +61795,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_id',
           dartName: 'managedHsmId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -61253,9 +61873,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_id',
           dartName: 'managedHsmId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -61330,9 +61951,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_key_id',
           dartName: 'managedHsmKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModuleKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -61383,9 +62005,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_id',
           dartName: 'managedHsmId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -61404,9 +62027,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType:
+              'AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition',
+          attribute: 'resource_manager_id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -61459,9 +62084,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_id',
           dartName: 'managedHsmId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -61529,9 +62155,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_id',
           dartName: 'managedHsmId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -61683,9 +62310,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_storage_account_id',
           dartName: 'managedStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -62312,9 +62940,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -62430,9 +63059,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -63158,9 +63788,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_cluster_id',
           dartName: 'kubernetesClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'level',
@@ -63207,9 +63838,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'configuration_protected_settings',
@@ -63343,9 +63975,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'capacity_reservation_group_id',
           dartName: 'capacityReservationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCapacityReservationGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eviction_policy',
@@ -63385,9 +64018,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'host_group_id',
           dartName: 'hostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kubelet_disk_type',
@@ -63399,9 +64033,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_cluster_id',
           dartName: 'kubernetesClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'max_count',
@@ -63462,9 +64097,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'node_public_ip_prefix_id',
           dartName: 'nodePublicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'node_taints',
@@ -63526,9 +64162,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scale_down_mode',
@@ -63842,9 +64479,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_cluster_name',
           dartName: 'kubernetesClusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -64003,9 +64641,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_cluster_id',
           dartName: 'kubernetesClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -64171,16 +64810,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_cluster_id',
           dartName: 'kubernetesClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kubernetes_fleet_id',
           dartName: 'kubernetesFleetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesFleetManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -64228,9 +64869,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_fleet_manager_id',
           dartName: 'kubernetesFleetManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesFleetManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -64272,9 +64914,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_fleet_manager_id',
           dartName: 'kubernetesFleetManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesFleetManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -64312,9 +64955,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'continuous_reconciliation_enabled',
@@ -64501,23 +65145,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: '',
@@ -64923,16 +65570,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_id',
           dartName: 'clusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_name',
           dartName: 'keyName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: '',
@@ -64958,9 +65607,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_identity',
           dartName: 'userIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -65006,9 +65656,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'group_id',
@@ -65098,9 +65749,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -65196,16 +65848,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmosdb_container_id',
           dartName: 'cosmosdbContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kusto_database_id',
           dartName: 'kustoDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -65299,9 +65953,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'hot_cache_period',
@@ -65380,9 +66035,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -65440,16 +66096,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -65557,9 +66215,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'data_format',
@@ -65571,9 +66230,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_routing_type',
@@ -65585,23 +66245,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventgrid_event_subscription_id',
           dartName: 'eventgridEventSubscriptionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventgridEventSubscription',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eventhub_consumer_group_name',
           dartName: 'eventhubConsumerGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_id',
           dartName: 'eventhubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -65751,9 +66414,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'compression',
@@ -65765,9 +66429,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'consumer_group',
           dartName: 'consumerGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'data_format',
@@ -65779,9 +66444,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_routing_type',
@@ -65800,9 +66466,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_id',
           dartName: 'eventhubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'identity_id',
@@ -65939,16 +66606,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'consumer_group',
           dartName: 'consumerGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'data_format',
@@ -65960,9 +66629,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_routing_type',
@@ -65981,9 +66651,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_id',
           dartName: 'iothubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -66024,9 +66695,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'shared_access_policy_name',
           dartName: 'sharedAccessPolicyName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothubSharedAccessPolicy',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'table_name',
@@ -66122,9 +66794,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKustoDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'force_an_update_when_value_changed',
@@ -66389,9 +67062,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -66474,9 +67148,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -66544,9 +67219,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backend_address_pool_id',
           dartName: 'backendAddressPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ip_address',
@@ -66644,9 +67320,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -66747,9 +67424,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backend_address_pool_id',
           dartName: 'backendAddressPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'backend_port',
@@ -66803,9 +67481,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -66928,9 +67607,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backend_address_pool_id',
           dartName: 'backendAddressPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'idle_timeout_in_minutes',
@@ -66942,9 +67622,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -67021,9 +67702,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -67089,9 +67771,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -67198,9 +67881,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backend_address_pool_ids',
           dartName: 'backendAddressPoolIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'backend_port',
@@ -67254,9 +67939,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -67268,9 +67954,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'probe_id',
           dartName: 'probeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLbProbe',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'protocol',
@@ -67366,9 +68053,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'loadbalancer_id',
           dartName: 'loadbalancerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLb',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -67452,9 +68140,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'lighthouse_definition_id',
           dartName: 'lighthouseDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLighthouseDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -67664,9 +68353,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -67700,9 +68390,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -68338,9 +69029,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -68359,9 +69051,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -68687,9 +69380,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'availability_set_id',
           dartName: 'availabilitySetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAvailabilitySet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'bypass_platform_safety_checks_on_user_schedule_enabled',
@@ -68805,9 +69499,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_interface_ids',
           dartName: 'networkInterfaceIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'patch_assessment_mode',
@@ -68847,9 +69543,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'reboot_setting',
@@ -68897,9 +69594,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_machine_scale_set_id',
           dartName: 'virtualMachineScaleSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermOrchestratedVirtualMachineScaleSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vtpm_enabled',
@@ -69318,16 +70016,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_probe_id',
           dartName: 'healthProbeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLbProbe',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'host_group_id',
           dartName: 'hostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'instances',
@@ -69884,9 +70584,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -69920,9 +70621,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -70403,9 +71105,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_service_id',
           dartName: 'appServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLinuxWebApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'app_settings',
@@ -70473,9 +71176,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -70494,9 +71198,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -71187,9 +71892,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_cluster_id',
           dartName: 'logAnalyticsClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsCluster',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -71251,9 +71957,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_resource_id',
           dartName: 'workspaceResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -71326,9 +72033,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_name',
           dartName: 'workspaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -71408,9 +72116,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_name',
           dartName: 'workspaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -71477,9 +72186,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -71531,16 +72241,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_ids',
           dartName: 'storageAccountIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -71675,9 +72388,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'query_pack_id',
           dartName: 'queryPackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsQueryPack',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_types',
@@ -71786,9 +72500,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -71886,16 +72601,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_name',
           dartName: 'workspaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'workspace_resource_id',
           dartName: 'workspaceResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'plan',
@@ -71993,9 +72710,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -72355,9 +73073,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -72397,9 +73116,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -72474,9 +73194,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'column',
@@ -72580,9 +73301,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'column',
@@ -72655,9 +73377,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_id',
           dartName: 'logicAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -72701,9 +73424,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_id',
           dartName: 'logicAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'method',
@@ -72916,23 +73640,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'guest_partner_name',
           dartName: 'guestPartnerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccountPartner',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'host_partner_name',
           dartName: 'hostPartnerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccountPartner',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -73050,9 +73777,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -73133,9 +73861,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -73202,9 +73931,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -73285,9 +74015,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'map_type',
@@ -73358,9 +74089,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -73437,9 +74169,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -73510,9 +74243,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'integration_account_name',
           dartName: 'integrationAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -73559,9 +74293,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_service_plan_id',
           dartName: 'appServicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'app_settings',
@@ -73615,9 +74350,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -73678,9 +74414,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_share_name',
           dartName: 'storageAccountShareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -74061,9 +74798,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_id',
           dartName: 'logicAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -74098,9 +74836,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_id',
           dartName: 'logicAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'method',
@@ -74176,9 +74915,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_id',
           dartName: 'logicAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -74270,9 +75010,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_integration_account_id',
           dartName: 'logicAppIntegrationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppIntegrationAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -74539,9 +75280,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'machine_learning_workspace_id',
           dartName: 'machineLearningWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -74703,9 +75445,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'machine_learning_workspace_id',
           dartName: 'machineLearningWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -74865,9 +75608,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_id',
           dartName: 'storageContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -74879,9 +75623,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -74980,9 +75725,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_id',
           dartName: 'storageContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -75001,9 +75747,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -75119,9 +75866,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -75192,9 +75940,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kubernetes_cluster_id',
           dartName: 'kubernetesClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -75206,9 +75955,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'machine_learning_workspace_id',
           dartName: 'machineLearningWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -75565,9 +76315,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'machine_learning_workspace_id',
           dartName: 'machineLearningWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -75579,9 +76330,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_spark_pool_id',
           dartName: 'synapseSparkPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSparkPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -75643,16 +76395,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_insights_id',
           dartName: 'applicationInsightsId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationInsights',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -75714,9 +76468,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'primary_user_assigned_identity',
           dartName: 'primaryUserAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_network_access_enabled',
@@ -75993,9 +76748,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -76053,9 +76809,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -76122,9 +76879,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -76161,9 +76919,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_id',
           dartName: 'dedicatedHostId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHost',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -76175,9 +76934,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'maintenance_configuration_id',
           dartName: 'maintenanceConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMaintenanceConfiguration',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -76208,9 +76968,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'maintenance_configuration_id',
           dartName: 'maintenanceConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMaintenanceConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -76254,9 +77015,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'maintenance_configuration_id',
           dartName: 'maintenanceConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMaintenanceConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_machine_id',
@@ -76301,9 +77063,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'maintenance_configuration_id',
           dartName: 'maintenanceConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMaintenanceConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_machine_scale_set_id',
@@ -76561,9 +77324,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_definition_id',
           dartName: 'applicationDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermManagedApplicationDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kind',
@@ -76868,9 +77632,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dev_center_project_id',
           dartName: 'devCenterProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDevCenterProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -77085,9 +77850,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_access_id',
           dartName: 'diskAccessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskAccess',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -77624,9 +78390,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_disk_id',
           dartName: 'managedDiskId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagedDisk',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -78039,9 +78806,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_redis_id',
           dartName: 'managedRedisId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagedRedis',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'object_id',
@@ -78074,9 +78842,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_redis_name',
           dartName: 'managedRedisName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagedRedis',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'object_id',
@@ -78122,16 +78891,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_managed_redis_ids',
           dartName: 'linkedManagedRedisIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermManagedRedis',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'managed_redis_id',
           dartName: 'managedRedisId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagedRedis',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -78171,9 +78943,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parent_management_group_id',
           dartName: 'parentManagementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subscription_ids',
@@ -78304,9 +79077,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -78462,9 +79236,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -78483,9 +79258,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroupPolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_ids',
@@ -78563,9 +79339,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -78584,9 +79361,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroupPolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_id',
@@ -78666,9 +79444,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -78761,9 +79540,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subscription_id',
@@ -78810,9 +79590,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -78904,9 +79685,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -79678,9 +80460,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mongo_cluster_id',
           dartName: 'mongoClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMongoCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -79733,9 +80516,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mongo_cluster_id',
           dartName: 'mongoClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMongoCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'object_id',
@@ -79794,23 +80578,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_authorization_rule_id',
           dartName: 'eventhubAuthorizationRuleId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespaceAuthorizationRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -80244,9 +81031,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'add_action_group_ids',
           dartName: 'addActionGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -80440,9 +81229,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cluster_name',
           dartName: 'clusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -80847,9 +81637,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_collection_endpoint_id',
           dartName: 'dataCollectionEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMonitorDataCollectionEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -81190,16 +81981,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_authorization_rule_id',
           dartName: 'eventhubAuthorizationRuleId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespaceAuthorizationRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'log_analytics_destination_type',
@@ -81211,9 +82004,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -81573,9 +82367,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scope_name',
           dartName: 'scopeName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMonitorPrivateLinkScope',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -82619,9 +83414,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'creation_source_database_id',
           dartName: 'creationSourceDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -82751,9 +83547,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sku_name',
@@ -83003,9 +83800,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -83102,16 +83900,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'blob_storage_endpoint',
           dartName: 'blobStorageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -83200,9 +84000,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'rule_id',
@@ -83214,9 +84015,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_vulnerability_assessment_id',
           dartName: 'serverVulnerabilityAssessmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServerVulnerabilityAssessment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'baseline_result',
@@ -83323,9 +84125,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -83442,9 +84245,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -83526,9 +84330,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'databases',
           dartName: 'databases',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -83547,9 +84353,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -83617,9 +84424,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -83680,9 +84488,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'start_ip_address',
@@ -83728,9 +84537,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_agent_id',
           dartName: 'jobAgentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobAgent',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -83764,9 +84574,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_id',
           dartName: 'databaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -83835,9 +84646,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_agent_id',
           dartName: 'jobAgentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobAgent',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -83928,9 +84740,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_id',
           dartName: 'jobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'start_time',
@@ -83985,16 +84798,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_credential_id',
           dartName: 'jobCredentialId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobCredential',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'job_id',
           dartName: 'jobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'job_step_index',
@@ -84006,9 +84821,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_target_group_id',
           dartName: 'jobTargetGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobTargetGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'maximum_retry_interval_seconds',
@@ -84121,9 +84937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_agent_id',
           dartName: 'jobAgentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobAgent',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -84161,9 +84978,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -84243,9 +85061,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -84764,9 +85583,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'object_id',
@@ -84828,9 +85648,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -84842,9 +85663,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'partner_managed_instance_id',
           dartName: 'partnerManagedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'readonly_endpoint_failover_policy_enabled',
@@ -84944,9 +85766,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_name',
           dartName: 'managedInstanceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -84973,9 +85796,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
       getters: <MigrateGetter>[
@@ -85039,9 +85863,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'timezone_id',
@@ -85112,9 +85937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -85145,9 +85971,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_instance_id',
           dartName: 'managedInstanceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -85219,9 +86046,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -85313,9 +86141,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'primary_user_assigned_identity_id',
           dartName: 'primaryUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_network_access_enabled',
@@ -85342,9 +86171,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'transparent_data_encryption_key_vault_key_id',
           dartName: 'transparentDataEncryptionKeyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'version',
@@ -85541,9 +86371,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mssql_server_id',
           dartName: 'mssqlServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -85584,9 +86415,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'blob_storage_endpoint',
           dartName: 'blobStorageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -85619,9 +86451,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -85704,9 +86537,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'blob_storage_endpoint',
           dartName: 'blobStorageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -85725,9 +86559,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -85820,9 +86655,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'state',
@@ -85841,9 +86677,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
       getters: <MigrateGetter>[
@@ -85907,16 +86744,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -85947,9 +86786,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_security_alert_policy_id',
           dartName: 'serverSecurityAlertPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServerSecurityAlertPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -86056,9 +86896,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_virtual_machine_group_id',
           dartName: 'sqlVirtualMachineGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMssqlVirtualMachineGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -86210,9 +87051,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_virtual_machine_group_id',
           dartName: 'sqlVirtualMachineGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlVirtualMachineGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -86365,9 +87207,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -86436,9 +87279,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -86553,9 +87397,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_network_access',
@@ -86589,9 +87434,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_server_id',
           dartName: 'sourceServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -86875,9 +87721,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'login',
@@ -86896,9 +87743,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tenant_id',
@@ -86957,9 +87805,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -87016,9 +87865,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'start_ip_address',
@@ -87245,16 +88095,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nat_gateway_id',
           dartName: 'natGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNatGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -87280,16 +88132,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nat_gateway_id',
           dartName: 'natGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNatGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_ip_prefix_id',
           dartName: 'publicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -87444,9 +88298,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'encryption_key',
           dartName: 'encryptionKey',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'versionless_id',
         ),
         MigrateSlot(
           tfName: 'federated_client_id',
@@ -87458,9 +88313,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'netapp_account_id',
           dartName: 'netappAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -87520,9 +88376,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'netapp_account_id',
           dartName: 'netappAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -87568,9 +88425,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'daily_backups_to_keep',
@@ -87680,9 +88538,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -87750,9 +88609,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -87818,9 +88678,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -87872,9 +88733,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cool_access_enabled',
@@ -88012,9 +88874,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -88086,9 +88949,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -88107,9 +88971,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'pool_name',
           dartName: 'poolName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappPool',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -88122,9 +88987,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_name',
           dartName: 'volumeName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -88166,9 +89032,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -88180,9 +89047,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'pool_name',
           dartName: 'poolName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappPool',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -88195,9 +89063,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_name',
           dartName: 'volumeName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -88239,9 +89108,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -88347,9 +89217,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -88429,9 +89300,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'azure_vmware_data_store_enabled',
@@ -88450,9 +89322,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'create_from_snapshot_resource_id',
           dartName: 'createFromSnapshotResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermNetappSnapshot',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'encryption_key_source',
@@ -88471,9 +89344,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_private_endpoint_id',
           dartName: 'keyVaultPrivateEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'large_volume_enabled',
@@ -88506,9 +89380,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'pool_name',
           dartName: 'poolName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappPool',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'protocols',
@@ -88830,9 +89705,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -88844,9 +89720,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'pool_name',
           dartName: 'poolName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappPool',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -89017,9 +89894,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_id',
           dartName: 'volumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'file_system_nfs_user',
@@ -89091,9 +89969,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'netapp_volume_id',
           dartName: 'netappVolumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -89180,9 +90059,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_id',
           dartName: 'volumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'file_system_nfs_user',
@@ -89262,9 +90142,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'netapp_volume_id',
           dartName: 'netappVolumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -89328,9 +90209,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'application_identifier',
@@ -89417,9 +90299,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -89481,9 +90364,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'application_identifier',
@@ -89570,9 +90454,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -89669,9 +90554,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_id',
           dartName: 'volumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -89720,9 +90606,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'volume_id',
           dartName: 'volumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -89778,9 +90665,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_watcher_id',
           dartName: 'networkWatcherId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkWatcher',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'notes',
@@ -89792,9 +90680,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'output_workspace_resource_ids',
           dartName: 'outputWorkspaceResourceIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -90061,9 +90951,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'traffic_collector_id',
           dartName: 'trafficCollectorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkFunctionAzureTrafficCollector',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ipfx_emission',
@@ -90423,9 +91314,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_interface_id',
           dartName: 'networkInterfaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -90457,16 +91349,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_id',
           dartName: 'applicationSecurityGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'network_interface_id',
           dartName: 'networkInterfaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -90492,9 +91386,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backend_address_pool_id',
           dartName: 'backendAddressPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ip_configuration_name',
@@ -90506,9 +91401,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_interface_id',
           dartName: 'networkInterfaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -90546,16 +91442,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nat_rule_id',
           dartName: 'natRuleId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLbNatRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'network_interface_id',
           dartName: 'networkInterfaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -90586,9 +91484,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_interface_id',
           dartName: 'networkInterfaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'network_security_group_id',
@@ -90785,9 +91684,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'admin_rule_collection_id',
           dartName: 'adminRuleCollectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerAdminRuleCollection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'description',
@@ -90921,16 +91821,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_group_ids',
           dartName: 'networkGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermNetworkManagerNetworkGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'security_admin_configuration_id',
           dartName: 'securityAdminConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerSecurityAdminConfiguration',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91013,9 +91916,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'peering_enforcement_enabled',
@@ -91103,9 +92007,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91186,9 +92091,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope_access',
@@ -91278,16 +92184,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'parent_pool_name',
           dartName: 'parentPoolName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerIpamPool',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -91353,9 +92261,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91421,9 +92330,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ipam_pool_id',
           dartName: 'ipamPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerIpamPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -91469,9 +92379,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -91483,9 +92394,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91543,9 +92455,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91584,9 +92497,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91632,9 +92546,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'route_table_usage_mode',
@@ -91687,9 +92602,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rule_collection_id',
           dartName: 'ruleCollectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerRoutingRuleCollection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'destination',
@@ -91753,16 +92669,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_group_ids',
           dartName: 'networkGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermNetworkManagerNetworkGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'routing_configuration_id',
           dartName: 'routingConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerRoutingConfiguration',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91813,9 +92732,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_scope_id',
@@ -91894,9 +92814,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -91935,9 +92856,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_group_id',
           dartName: 'networkGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerNetworkGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_virtual_network_id',
@@ -91986,9 +92908,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subscription_id',
@@ -92053,9 +92976,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_manager_id',
           dartName: 'networkManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManager',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -92129,9 +93053,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'verifier_workspace_id',
           dartName: 'verifierWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerVerifierWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ip_traffic',
@@ -92490,9 +93415,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_perimeter_profile_id',
           dartName: 'networkSecurityPerimeterProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkSecurityPerimeterProfile',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -92553,9 +93479,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_perimeter_profile_id',
           dartName: 'networkSecurityPerimeterProfileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkSecurityPerimeterProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_id',
@@ -92601,9 +93528,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_perimeter_id',
           dartName: 'networkSecurityPerimeterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkSecurityPerimeter',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -92632,9 +93560,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_perimeter_id',
           dartName: 'networkSecurityPerimeterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkSecurityPerimeter',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -92714,9 +93643,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_group_name',
           dartName: 'networkSecurityGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkSecurityGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'priority',
@@ -93046,9 +93976,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_watcher_name',
           dartName: 'networkWatcherName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkWatcher',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -93311,9 +94242,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'monitor_id',
           dartName: 'monitorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNewRelicMonitor',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subscription_log_enabled',
@@ -93393,9 +94325,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nginx_deployment_id',
           dartName: 'nginxDeploymentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNginxDeployment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'secret_text',
@@ -93442,9 +94375,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nginx_deployment_id',
           dartName: 'nginxDeploymentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNginxDeployment',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -93500,9 +94434,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nginx_deployment_id',
           dartName: 'nginxDeploymentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNginxDeployment',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -93546,9 +94481,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nginx_deployment_id',
           dartName: 'nginxDeploymentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNginxDeployment',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -93610,9 +94546,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nginx_deployment_id',
           dartName: 'nginxDeploymentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNginxDeployment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -93671,9 +94608,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nginx_deployment_id',
           dartName: 'nginxDeploymentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNginxDeployment',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -93980,9 +94918,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNotificationHubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -94065,9 +95004,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNotificationHubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -94143,16 +95083,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNotificationHubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'notification_hub_name',
           dartName: 'notificationHubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNotificationHub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -95057,9 +95999,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'autonomous_database_id',
           dartName: 'autonomousDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleAutonomousDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -95108,9 +96051,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'autonomous_database_id',
           dartName: 'autonomousDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleAutonomousDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -95215,9 +96159,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'autonomous_database_id',
           dartName: 'autonomousDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleAutonomousDatabase',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -95398,9 +96343,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_autonomous_database_id',
           dartName: 'sourceAutonomousDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleAutonomousDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -96036,9 +96982,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_autonomous_database_id',
           dartName: 'sourceAutonomousDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleAutonomousDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -96576,9 +97523,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_autonomous_database_id',
           dartName: 'sourceAutonomousDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleAutonomousDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -97053,9 +98001,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cloud_exadata_infrastructure_id',
           dartName: 'cloudExadataInfrastructureId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleExadataInfrastructure',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cluster_name',
@@ -97773,9 +98722,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cloud_vm_cluster_id',
           dartName: 'cloudVmClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleCloudVmCluster',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -97801,9 +98751,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cloud_exadata_infrastructure_name',
           dartName: 'cloudExadataInfrastructureName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermOracleExadataInfrastructure',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -99345,9 +100296,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rulestack_id',
           dartName: 'rulestackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestack',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -99417,9 +100369,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rulestack_id',
           dartName: 'rulestackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestack',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -99458,9 +100411,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_id',
           dartName: 'certificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestackCertificate',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -99483,9 +100437,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_id',
           dartName: 'certificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestackCertificate',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -99534,9 +100489,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rulestack_id',
           dartName: 'rulestackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestack',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -99615,9 +100571,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'inspection_certificate_id',
           dartName: 'inspectionCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestackCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'logging_enabled',
@@ -99669,9 +100626,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rulestack_id',
           dartName: 'rulestackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestack',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -99817,9 +100775,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rulestack_id',
           dartName: 'rulestackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestack',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -100195,9 +101154,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rulestack_id',
           dartName: 'rulestackId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPaloAltoLocalRulestack',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -100550,9 +101510,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -100588,9 +101549,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -100678,9 +101640,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -100973,16 +101936,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vpn_server_configuration_id',
           dartName: 'vpnServerConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVpnServerConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'connection_configuration',
@@ -101139,9 +102104,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -101925,9 +102891,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_network_access_enabled',
@@ -101961,9 +102928,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_server_id',
           dartName: 'sourceServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_iops',
@@ -102321,9 +103289,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tenant_id',
@@ -102383,9 +103352,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -102419,9 +103389,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'value',
@@ -102472,9 +103443,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -102520,9 +103492,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_id',
           dartName: 'serverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'start_ip_address',
@@ -102568,16 +103541,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'replica_server_id',
           dartName: 'replicaServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_server_id',
           dartName: 'sourceServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPostgresqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -102707,9 +103682,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'records',
@@ -102779,9 +103755,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -102827,9 +103804,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'records',
@@ -102899,9 +103877,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -102947,9 +103926,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'record',
@@ -103015,9 +103995,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -103064,9 +104045,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -103133,9 +104115,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -103181,9 +104164,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'records',
@@ -103253,9 +104237,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -103424,9 +104409,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_resolver_outbound_endpoint_ids',
           dartName: 'privateDnsResolverOutboundEndpointIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPrivateDnsResolverOutboundEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -103525,9 +104512,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dns_forwarding_ruleset_id',
           dartName: 'dnsForwardingRulesetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolverDnsForwardingRuleset',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'domain_name',
@@ -103597,9 +104585,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dns_forwarding_ruleset_id',
           dartName: 'dnsForwardingRulesetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolverDnsForwardingRuleset',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -103658,9 +104647,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_resolver_id',
           dartName: 'privateDnsResolverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolver',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -103714,9 +104704,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_resolver_id',
           dartName: 'privateDnsResolverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolver',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -103767,9 +104758,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_resolver_id',
           dartName: 'privateDnsResolverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolver',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -103828,9 +104820,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_resolver_id',
           dartName: 'privateDnsResolverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolver',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -103867,9 +104860,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dns_forwarding_ruleset_id',
           dartName: 'dnsForwardingRulesetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolverDnsForwardingRuleset',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -103923,9 +104917,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dns_forwarding_ruleset_id',
           dartName: 'dnsForwardingRulesetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsResolverDnsForwardingRuleset',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -103979,9 +104974,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -104053,9 +105049,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -104122,9 +105119,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -104170,9 +105168,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -104239,9 +105238,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone_name',
           dartName: 'zoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -104423,9 +105423,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'registration_enabled',
@@ -104503,9 +105504,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_name',
           dartName: 'privateDnsZoneName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -104705,16 +105707,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_id',
           dartName: 'applicationSecurityGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'private_endpoint_id',
           dartName: 'privateEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -105185,9 +106189,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ddos_protection_plan_id',
           dartName: 'ddosProtectionPlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermNetworkDdosProtectionPlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'domain_name_label',
@@ -105248,9 +106253,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_prefix_id',
           dartName: 'publicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -106314,16 +107320,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_guard_id',
           dartName: 'resourceGuardId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataProtectionResourceGuard',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vault_id',
           dartName: 'vaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -106903,9 +107911,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'redis_cache_id',
           dartName: 'redisCacheId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -106932,9 +107941,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'access_policy_name',
           dartName: 'accessPolicyName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCacheAccessPolicy',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -106960,9 +107970,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'redis_cache_id',
           dartName: 'redisCacheId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -107013,9 +108024,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'redis_cache_name',
           dartName: 'redisCacheName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -107063,9 +108075,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_redis_cache_id',
           dartName: 'linkedRedisCacheId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'linked_redis_cache_location',
@@ -107092,9 +108105,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_redis_cache_name',
           dartName: 'targetRedisCacheName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -107148,9 +108162,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'relay_namespace_name',
           dartName: 'relayNamespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRelayNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'requires_client_authorization',
@@ -107209,9 +108224,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hybrid_connection_name',
           dartName: 'hybridConnectionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRelayHybridConnection',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'listen',
@@ -107237,9 +108253,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRelayNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -107495,9 +108512,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRelayNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -108097,9 +109115,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'export_data_options',
@@ -108193,9 +109212,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'timeframe',
@@ -108338,9 +109358,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'identity',
@@ -108475,9 +109496,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroupPolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_ids',
@@ -108489,9 +109511,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -108576,9 +109599,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroupPolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_id',
@@ -108604,9 +109628,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group_id',
           dartName: 'resourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -108853,9 +109878,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'management_group_id',
           dartName: 'managementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -108874,9 +109900,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_management_private_link_id',
           dartName: 'resourceManagementPrivateLinkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceManagementPrivateLink',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -109113,9 +110140,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourcePolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_ids',
@@ -109745,9 +110773,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -109814,9 +110843,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -109907,9 +110937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_table_name',
           dartName: 'routeTableName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRouteTable',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -110073,9 +111104,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'rule',
@@ -110134,9 +111166,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -110255,9 +111288,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_server_id',
           dartName: 'routeServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRouteServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -110740,9 +111774,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'container_query',
@@ -110768,9 +111803,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'search_service_endpoint',
           dartName: 'searchServiceEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSearchService',
+          attribute: 'endpoint',
         ),
         MigrateSlot(
           tfName: 'soft_delete_column_name',
@@ -110858,9 +111894,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'search_service_id',
           dartName: 'searchServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSearchService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subresource_name',
@@ -110919,9 +111956,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'assessment_policy_id',
           dartName: 'assessmentPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSecurityCenterAssessmentPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_resource_id',
@@ -111344,9 +112382,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scan_results_event_grid_topic_id',
           dartName: 'scanResultsEventGridTopicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventgridTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sensitive_data_discovery_enabled',
@@ -111466,9 +112505,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -111490,9 +112530,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -111533,9 +112574,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -111644,9 +112686,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'mode',
@@ -111763,9 +112806,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'mode',
@@ -111902,9 +112946,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source',
@@ -111954,9 +112999,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112033,9 +113079,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112157,9 +113204,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112368,9 +113416,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112598,9 +113647,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -112656,9 +113706,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112721,9 +113772,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112834,9 +113886,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112884,9 +113937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112937,9 +113991,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -112981,9 +114036,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113024,9 +114080,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113067,9 +114124,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113110,9 +114168,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113167,9 +114226,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113222,9 +114282,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113265,9 +114326,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'microsoft_emerging_threat_feed_lookback_date',
@@ -113320,9 +114382,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113370,9 +114433,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113442,9 +114506,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113485,9 +114550,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113528,9 +114594,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113571,9 +114638,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -113614,9 +114682,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'lookback_date',
@@ -113690,9 +114759,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'lookback_date',
@@ -113804,9 +114874,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -113945,9 +115016,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'author',
@@ -114184,9 +115256,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'external_reference',
@@ -114377,9 +115450,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -114447,9 +115521,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'watchlist_id',
           dartName: 'watchlistId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSentinelWatchlist',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -114928,9 +116003,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_service_environment_id',
           dartName: 'appServiceEnvironmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAppServiceEnvironmentV3',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -115446,9 +116522,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'send',
@@ -115517,9 +116594,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -115578,16 +116656,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -115618,9 +116698,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'alias_authorization_rule_id',
           dartName: 'aliasAuthorizationRuleId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespaceAuthorizationRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -115632,16 +116713,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'partner_namespace_id',
           dartName: 'partnerNamespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'primary_namespace_id',
           dartName: 'primaryNamespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -115693,9 +116776,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'alias_authorization_rule_id',
           dartName: 'aliasAuthorizationRuleId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespaceAuthorizationRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -115707,9 +116791,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -115852,9 +116937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'partitioning_enabled',
@@ -115987,9 +117073,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -116108,9 +117195,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'queue_id',
           dartName: 'queueId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusQueue',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'send',
@@ -116179,23 +117267,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_name',
           dartName: 'namespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'queue_id',
           dartName: 'queueId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusQueue',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'queue_name',
           dartName: 'queueName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusQueue',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -116364,9 +117455,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'topic_id',
           dartName: 'topicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'client_scoped_subscription',
@@ -116459,9 +117551,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'topic_id',
           dartName: 'topicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -116567,9 +117660,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'subscription_id',
           dartName: 'subscriptionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusSubscription',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -116663,9 +117757,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'partitioning_enabled',
@@ -116773,9 +117868,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'namespace_id',
           dartName: 'namespaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -116876,9 +117972,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'topic_id',
           dartName: 'topicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -116962,9 +118059,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'topic_id',
           dartName: 'topicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'topic_name',
@@ -117114,9 +118212,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_name',
           dartName: 'galleryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'hibernation_enabled',
@@ -117369,9 +118468,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_name',
           dartName: 'galleryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -117671,16 +118771,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_name',
           dartName: 'galleryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'image_name',
           dartName: 'imageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImage',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -117823,16 +118925,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_name',
           dartName: 'galleryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'image_name',
           dartName: 'imageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImage',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -117933,16 +119037,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_name',
           dartName: 'galleryName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageGallery',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'image_name',
           dartName: 'imageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImage',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -118408,9 +119514,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'custom_certificate_id',
           dartName: 'customCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -118422,9 +119529,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'signalr_service_id',
           dartName: 'signalrServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSignalrService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -118470,16 +119578,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'signalr_custom_certificate_id',
           dartName: 'signalrCustomCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSignalrServiceCustomCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'signalr_service_id',
           dartName: 'signalrServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSignalrService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -118518,9 +119628,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'signalr_service_id',
           dartName: 'signalrServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSignalrService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'private_endpoint',
@@ -118577,9 +119688,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'signalr_service_id',
           dartName: 'signalrServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSignalrService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sub_resource_name',
@@ -118645,9 +119757,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -118694,9 +119807,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -118743,9 +119857,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_network_name',
@@ -118764,9 +119879,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_network_id',
           dartName: 'targetNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -118824,9 +119940,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'replication_interval_in_seconds',
@@ -118870,9 +119987,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hyperv_site_id',
           dartName: 'hypervSiteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryServicesVaultHypervSite',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -118884,9 +120002,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_id',
           dartName: 'policyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryHypervReplicationPolicy',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -118920,9 +120039,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -118935,30 +120055,34 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_network_id',
           dartName: 'sourceNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_recovery_fabric_name',
           dartName: 'sourceRecoveryFabricName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'target_network_id',
           dartName: 'targetNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_recovery_fabric_name',
           dartName: 'targetRecoveryFabricName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -119012,16 +120136,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_fabric_name',
           dartName: 'recoveryFabricName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -119068,16 +120194,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_fabric_name',
           dartName: 'recoveryFabricName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -119124,37 +120252,42 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_fabric_name',
           dartName: 'recoveryFabricName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'recovery_replication_policy_id',
           dartName: 'recoveryReplicationPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryReplicationPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recovery_source_protection_container_name',
           dartName: 'recoverySourceProtectionContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryProtectionContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'recovery_target_protection_container_id',
           dartName: 'recoveryTargetProtectionContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryProtectionContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -119245,16 +120378,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_replication_policy_id',
           dartName: 'recoveryReplicationPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryReplicationPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -119267,16 +120402,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_recovery_fabric_name',
           dartName: 'sourceRecoveryFabricName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'source_recovery_protection_container_name',
           dartName: 'sourceRecoveryProtectionContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryProtectionContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'source_vm_id',
@@ -119301,16 +120438,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_boot_diagnostic_storage_account_id',
           dartName: 'targetBootDiagnosticStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_capacity_reservation_group_id',
           dartName: 'targetCapacityReservationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCapacityReservationGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_edge_zone',
@@ -119322,37 +120461,42 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_network_id',
           dartName: 'targetNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_proximity_placement_group_id',
           dartName: 'targetProximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_recovery_fabric_id',
           dartName: 'targetRecoveryFabricId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_recovery_protection_container_id',
           dartName: 'targetRecoveryProtectionContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryProtectionContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_resource_group_id',
           dartName: 'targetResourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_virtual_machine_scale_set_id',
@@ -119371,9 +120515,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'test_network_id',
           dartName: 'testNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'unmanaged_disk',
@@ -119533,9 +120678,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -119587,9 +120733,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_name',
           dartName: 'recoveryVaultName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -119641,23 +120788,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_recovery_fabric_id',
           dartName: 'sourceRecoveryFabricId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_recovery_fabric_id',
           dartName: 'targetRecoveryFabricId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryFabric',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'azure_to_azure_settings',
@@ -119729,9 +120879,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -119785,9 +120936,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -119865,16 +121017,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_replication_policy_id',
           dartName: 'recoveryReplicationPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryVmwareReplicationPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_vm_name',
@@ -119899,16 +121053,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_boot_diagnostics_storage_account_id',
           dartName: 'targetBootDiagnosticsStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_network_id',
           dartName: 'targetNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_proximity_placement_group_id',
@@ -119920,9 +121076,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_resource_group_id',
           dartName: 'targetResourceGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_vm_name',
@@ -120085,9 +121242,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -120126,16 +121284,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_id',
           dartName: 'policyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSiteRecoveryVmwareReplicationPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recovery_vault_id',
           dartName: 'recoveryVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRecoveryServicesVault',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -120169,9 +121329,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_access_id',
           dartName: 'diskAccessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskAccess',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'disk_size_gb',
@@ -120488,9 +121649,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -120519,9 +121681,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -120554,9 +121717,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gateway_ids',
           dartName: 'gatewayIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSpringCloudGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'https_only_enabled',
@@ -120589,9 +121754,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sso',
@@ -120654,9 +121820,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_api_portal_id',
           dartName: 'springCloudApiPortalId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApiPortal',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'thumbprint',
@@ -120733,9 +121900,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_name',
           dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'tls_enabled',
@@ -120844,9 +122012,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_name',
           dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -120914,44 +122083,50 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmosdb_account_id',
           dartName: 'cosmosdbAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_cassandra_keyspace_name',
           dartName: 'cosmosdbCassandraKeyspaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbCassandraKeyspace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_gremlin_database_name',
           dartName: 'cosmosdbGremlinDatabaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbGremlinDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_gremlin_graph_name',
           dartName: 'cosmosdbGremlinGraphName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbGremlinGraph',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_mongo_database_name',
           dartName: 'cosmosdbMongoDatabaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbMongoDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_sql_database_name',
           dartName: 'cosmosdbSqlDatabaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -120963,9 +122138,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -121106,9 +122282,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -121180,16 +122357,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mysql_server_id',
           dartName: 'mysqlServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMysqlFlexibleServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -121208,9 +122387,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'username',
@@ -121273,16 +122453,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'redis_cache_id',
           dartName: 'redisCacheId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRedisCache',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ssl_enabled',
@@ -121377,9 +122559,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -121438,9 +122621,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -121504,9 +122688,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'quota',
@@ -121575,9 +122760,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_builder_id',
           dartName: 'springCloudBuilderId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudBuilder',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'launch',
@@ -121619,9 +122805,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'build_pack_group',
@@ -121674,9 +122861,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_certificate_id',
           dartName: 'keyVaultCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -121696,9 +122884,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_name',
           dartName: 'serviceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -121766,9 +122955,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'repository',
@@ -121962,9 +123152,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'quota',
@@ -122031,9 +123222,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_name',
           dartName: 'certificateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -122045,9 +123237,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'thumbprint',
@@ -122128,9 +123321,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_accelerator_id',
           dartName: 'springCloudAcceleratorId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudAccelerator',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'git_repository',
@@ -122213,9 +123407,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sso',
@@ -122303,9 +123498,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tenant',
@@ -122407,9 +123603,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -122508,9 +123705,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'api_metadata',
@@ -122629,9 +123827,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_gateway_id',
           dartName: 'springCloudGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'thumbprint',
@@ -122693,16 +123892,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'spring_cloud_gateway_id',
           dartName: 'springCloudGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sso_validation_enabled',
@@ -122808,9 +124009,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_app_id',
           dartName: 'springCloudAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'quota',
@@ -122938,9 +124140,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -123280,9 +124483,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'spring_cloud_service_id',
           dartName: 'springCloudServiceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudService',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_key',
@@ -123446,9 +124650,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automanage_configuration_id',
           dartName: 'automanageConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAutomanageConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'client_id',
@@ -123645,9 +124850,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stack_hci_cluster_id',
           dartName: 'stackHciClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStackHciCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'version',
@@ -123948,9 +125154,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_path_id',
           dartName: 'storagePathId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStackHciStoragePath',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -124331,9 +125538,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_path_id',
           dartName: 'storagePathId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStackHciStoragePath',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -124716,9 +125924,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'static_web_app_id',
           dartName: 'staticWebAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStaticWebApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'validation_type',
@@ -124768,9 +125977,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'static_web_app_id',
           dartName: 'staticWebAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStaticWebApp',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -126115,9 +127325,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'content_disposition',
@@ -126267,9 +127478,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -126805,9 +128017,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'encryption_scope',
           dartName: 'encryptionScope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageEncryptionScope',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -126861,9 +128074,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_id',
           dartName: 'storageContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -126955,9 +128169,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_id',
           dartName: 'storageContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -127056,9 +128271,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'default_encryption_scope',
           dartName: 'defaultEncryptionScope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageEncryptionScope',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'encryption_scope_override_enabled',
@@ -127238,9 +128454,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_resource_manager_id',
           dartName: 'storageContainerResourceManagerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -127318,9 +128535,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'default_encryption_scope',
           dartName: 'defaultEncryptionScope',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageEncryptionScope',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'group',
@@ -127399,9 +128617,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_name',
           dartName: 'filesystemName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'group',
@@ -127523,9 +128742,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_roots',
           dartName: 'workspaceRoots',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermResourceGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -127809,9 +129030,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'arc_virtual_machine_id',
           dartName: 'arcVirtualMachineId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermArcMachine',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'arc_virtual_machine_uuid',
@@ -127837,9 +129059,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_mover_id',
           dartName: 'storageMoverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMover',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -127876,9 +129099,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'agent_name',
           dartName: 'agentName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageMoverAgent',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'copy_mode',
@@ -127904,9 +129128,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_name',
           dartName: 'sourceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMoverSourceEndpoint',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'source_sub_path',
@@ -127918,16 +129143,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_mover_project_id',
           dartName: 'storageMoverProjectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMoverProject',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_name',
           dartName: 'targetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMoverTargetEndpoint',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'target_sub_path',
@@ -128005,9 +129232,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_mover_id',
           dartName: 'storageMoverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMover',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -128069,9 +129297,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_mover_id',
           dartName: 'storageMoverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMover',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -128127,16 +129356,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_name',
           dartName: 'storageContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_mover_id',
           dartName: 'storageMoverId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageMover',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -128173,9 +129404,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_storage_account_id',
           dartName: 'destinationStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metrics_enabled',
@@ -128187,9 +129419,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_storage_account_id',
           dartName: 'sourceStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'rules',
@@ -128564,9 +129797,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'path',
           dartName: 'path',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageShareDirectory',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: '',
@@ -128764,9 +129998,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'file_share_name',
           dartName: 'fileShareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -128793,9 +130028,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_sync_group_id',
           dartName: 'storageSyncGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageSyncGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -128839,9 +130075,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_sync_id',
           dartName: 'storageSyncId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageSync',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -128870,9 +130107,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_sync_id',
           dartName: 'storageSyncId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageSync',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -128936,9 +130174,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_sync_group_id',
           dartName: 'storageSyncGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageSyncGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tier_files_older_than_days',
@@ -129111,9 +130350,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_table_id',
           dartName: 'storageTableId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageTable',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -129166,9 +130406,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_table_id',
           dartName: 'storageTableId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageTable',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -129218,9 +130459,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_table_id',
           dartName: 'storageTableId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageTable',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -129338,9 +130580,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_id',
           dartName: 'streamAnalyticsJobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'input',
@@ -129402,9 +130645,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'input',
@@ -129527,9 +130771,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_cluster_id',
           dartName: 'streamAnalyticsClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'streaming_units',
@@ -129779,9 +131024,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_id',
           dartName: 'streamAnalyticsJobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -129839,9 +131085,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_id',
           dartName: 'streamAnalyticsJobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -129892,9 +131139,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_cluster_name',
           dartName: 'streamAnalyticsClusterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'subresource_name',
@@ -130017,16 +131265,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_name',
           dartName: 'storageContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'time_format',
@@ -130125,9 +131375,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cosmosdb_account_key',
@@ -130139,9 +131390,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cosmosdb_sql_database_id',
           dartName: 'cosmosdbSqlDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbSqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'document_id',
@@ -130167,9 +131419,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_id',
           dartName: 'streamAnalyticsJobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -130228,9 +131481,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -130264,9 +131518,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'servicebus_namespace',
           dartName: 'servicebusNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'shared_access_policy_key',
@@ -130285,9 +131540,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'serialization',
@@ -130407,9 +131663,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -130468,9 +131725,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database',
           dartName: 'database',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'max_batch_count',
@@ -130518,9 +131776,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'table',
@@ -130617,9 +131876,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_id',
           dartName: 'streamAnalyticsJobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'table',
@@ -130709,9 +131969,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'queue_name',
           dartName: 'queueName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusQueue',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -130724,9 +131985,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'servicebus_namespace',
           dartName: 'servicebusNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'shared_access_policy_key',
@@ -130745,9 +132007,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'system_property_columns',
@@ -130853,9 +132116,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'servicebus_namespace',
           dartName: 'servicebusNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'shared_access_policy_key',
@@ -130874,9 +132138,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'system_property_columns',
@@ -130888,9 +132153,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'topic_name',
           dartName: 'topicName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicebusTopic',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'serialization',
@@ -130996,9 +132262,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'table',
@@ -131110,16 +132377,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'table',
           dartName: 'table',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageTable',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -131228,16 +132497,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_name',
           dartName: 'storageContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'time_format',
@@ -131314,9 +132585,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database',
           dartName: 'database',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'delta_snapshot_query',
@@ -131378,9 +132650,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'table',
@@ -131509,16 +132782,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_name',
           dartName: 'storageContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'time_format',
@@ -131602,16 +132877,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_consumer_group_name',
           dartName: 'eventhubConsumerGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -131638,9 +132915,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'servicebus_namespace',
           dartName: 'servicebusNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'shared_access_policy_key',
@@ -131659,9 +132937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'serialization',
@@ -131738,16 +133017,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_consumer_group_name',
           dartName: 'eventhubConsumerGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventhubConsumerGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -131766,9 +133047,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'servicebus_namespace',
           dartName: 'servicebusNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'shared_access_policy_key',
@@ -131787,9 +133069,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_id',
           dartName: 'streamAnalyticsJobId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'serialization',
@@ -131868,9 +133151,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'iothub_namespace',
           dartName: 'iothubNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermIothub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -131904,9 +133188,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'stream_analytics_job_name',
           dartName: 'streamAnalyticsJobName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStreamAnalyticsJob',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'serialization',
@@ -131992,9 +133277,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_security_group_id_wo',
           dartName: 'networkSecurityGroupIdWo',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermNetworkSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'network_security_group_id_wo_version',
@@ -132028,9 +133314,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_table_id_wo',
           dartName: 'routeTableIdWo',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteTable',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'route_table_id_wo_version',
@@ -132042,9 +133329,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_endpoint_policy_ids',
           dartName: 'serviceEndpointPolicyIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSubnetServiceEndpointStoragePolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'sharing_scope',
@@ -132056,9 +133345,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_network_name',
           dartName: 'virtualNetworkName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'delegation',
@@ -132168,9 +133458,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_network_name',
           dartName: 'virtualNetworkName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -132237,9 +133528,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'nat_gateway_id',
           dartName: 'natGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNatGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -132310,9 +133602,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_table_id',
           dartName: 'routeTableId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRouteTable',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -132967,9 +134260,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSubscriptionPolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_ids',
@@ -133068,9 +134362,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_assignment_id',
           dartName: 'policyAssignmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSubscriptionPolicyAssignment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_definition_reference_id',
@@ -133335,9 +134630,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -133404,9 +134700,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'time_to_live_min',
@@ -133474,9 +134771,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -133548,9 +134846,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -133641,9 +134940,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_resource_id',
@@ -133908,9 +135208,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -134089,9 +135390,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -134174,9 +135476,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_pool_id',
           dartName: 'sqlPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSqlPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -134195,9 +135498,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
       getters: <MigrateGetter>[
@@ -134279,9 +135583,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_pool_id',
           dartName: 'sqlPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSqlPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -134293,9 +135598,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
       getters: <MigrateGetter>[
@@ -134351,9 +135657,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_pool_security_alert_policy_id',
           dartName: 'sqlPoolSecurityAlertPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSqlPoolSecurityAlertPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_access_key',
@@ -134432,9 +135739,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_pool_vulnerability_assessment_id',
           dartName: 'sqlPoolVulnerabilityAssessmentId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSqlPoolVulnerabilityAssessment',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'baseline',
@@ -134519,9 +135827,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workload_group_id',
           dartName: 'workloadGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSqlPoolWorkloadGroup',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -134618,9 +135927,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_pool_id',
           dartName: 'sqlPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSqlPool',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -134736,9 +136046,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'purview_id',
           dartName: 'purviewId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPurviewAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -134772,9 +136083,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_data_lake_gen2_filesystem_id',
           dartName: 'storageDataLakeGen2FilesystemId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -134972,9 +136284,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tenant_id',
@@ -135041,16 +136354,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -135110,16 +136425,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'customer_managed_key_versionless_id',
           dartName: 'customerManagedKeyVersionlessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'versionless_id',
         ),
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -135194,16 +136511,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -135273,9 +136592,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tenant_id',
@@ -135335,9 +136655,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_security_alert_policy_id',
           dartName: 'workspaceSecurityAlertPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspaceSecurityAlertPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'recurring_scans',
@@ -135410,9 +136731,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'system_center_virtual_machine_manager_server_id',
           dartName: 'systemCenterVirtualMachineManagerServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSystemCenterVirtualMachineManagerServer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -135551,9 +136873,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'system_center_virtual_machine_manager_server_id',
           dartName: 'systemCenterVirtualMachineManagerServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSystemCenterVirtualMachineManagerServer',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -135708,9 +137031,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'system_center_virtual_machine_manager_availability_set_ids',
           dartName: 'systemCenterVirtualMachineManagerAvailabilitySetIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSystemCenterVirtualMachineManagerAvailabilitySet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'hardware',
@@ -136224,9 +137549,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_id',
           dartName: 'profileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermTrafficManagerProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_resource_id',
@@ -136344,9 +137670,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_id',
           dartName: 'profileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermTrafficManagerProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target',
@@ -136498,9 +137825,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'profile_id',
           dartName: 'profileId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermTrafficManagerProfile',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_resource_id',
@@ -137136,9 +138464,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_group_id',
           dartName: 'applicationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopApplicationGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'command_line_argument_policy',
@@ -137280,9 +138609,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'host_pool_id',
           dartName: 'hostPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopHostPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -137738,9 +139068,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hostpool_id',
           dartName: 'hostpoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopHostPool',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -137896,16 +139227,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'host_pool_id',
           dartName: 'hostPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopHostPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scaling_plan_id',
           dartName: 'scalingPlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopScalingPlan',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138081,16 +139414,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_group_id',
           dartName: 'applicationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopApplicationGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopWorkspace',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138180,9 +139515,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_wan_id',
           dartName: 'virtualWanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualWan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'route',
@@ -138352,16 +139688,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_network_connection_id',
           dartName: 'virtualNetworkConnectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHubConnection',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138408,16 +139746,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'remote_virtual_network_id',
           dartName: 'remoteVirtualNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'routing',
@@ -138472,9 +139812,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_name',
           dartName: 'virtualHubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138542,9 +139883,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -138557,9 +139899,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138615,9 +139958,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'route',
@@ -138668,9 +140012,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_name',
           dartName: 'virtualHubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138798,9 +140143,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'routing_policy',
@@ -138867,9 +140213,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -138958,23 +140305,27 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_interface_ids',
           dartName: 'networkInterfaceIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'primary_network_interface_id',
           dartName: 'primaryNetworkInterfaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -139228,9 +140579,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_id',
           dartName: 'configurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomanageConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_machine_id',
@@ -139284,9 +140636,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_disk_id',
           dartName: 'managedDiskId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermManagedDisk',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_machine_id',
@@ -139496,16 +140849,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_blob_uri',
           dartName: 'configurationBlobUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'gallery_application_version_id',
           dartName: 'galleryApplicationVersionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermGalleryApplicationVersion',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'order',
@@ -139686,9 +141041,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_watcher_id',
           dartName: 'networkWatcherId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkWatcher',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_machine_id',
@@ -139775,9 +141131,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_machine_restore_point_collection_id',
           dartName: 'virtualMachineRestorePointCollectionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualMachineRestorePointCollection',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -139877,9 +141234,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'error_blob_uri',
           dartName: 'errorBlobUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -139898,9 +141256,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'output_blob_uri',
           dartName: 'outputBlobUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'run_as_password',
@@ -140051,9 +141410,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_probe_id',
           dartName: 'healthProbeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLbProbe',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'license_type',
@@ -140093,9 +141453,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -140563,9 +141924,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_watcher_id',
           dartName: 'networkWatcherId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkWatcher',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'virtual_machine_scale_set_id',
@@ -141426,9 +142788,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'egress_nat_rule_ids',
           dartName: 'egressNatRuleIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermVirtualNetworkGatewayNatRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'express_route_circuit_id',
@@ -141447,9 +142811,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ingress_nat_rule_ids',
           dartName: 'ingressNatRuleIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermVirtualNetworkGatewayNatRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'local_azure_ip_address_enabled',
@@ -141461,9 +142827,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'local_network_gateway_id',
           dartName: 'localNetworkGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLocalNetworkGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -141482,9 +142849,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'peer_virtual_network_gateway_id',
           dartName: 'peerVirtualNetworkGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetworkGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'private_link_fast_path_enabled',
@@ -141539,9 +142907,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_network_gateway_id',
           dartName: 'virtualNetworkGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetworkGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'custom_bgp_addresses',
@@ -141858,9 +143227,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_network_gateway_id',
           dartName: 'virtualNetworkGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetworkGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'external_mapping',
@@ -141933,9 +143303,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'local_subnet_names',
           dartName: 'localSubnetNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -141961,9 +143333,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'remote_subnet_names',
           dartName: 'remoteSubnetNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'remote_virtual_network_id',
@@ -141997,9 +143371,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_network_name',
           dartName: 'virtualNetworkName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'name',
         ),
       ],
       getters: <MigrateGetter>[
@@ -142332,9 +143707,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vmware_cloud_id',
           dartName: 'vmwareCloudId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVmwarePrivateCloud',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -142383,9 +143759,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_cloud_id',
           dartName: 'privateCloudId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVmwarePrivateCloud',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -142424,16 +143801,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'netapp_volume_id',
           dartName: 'netappVolumeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vmware_cluster_id',
           dartName: 'vmwareClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVmwareCluster',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -142786,9 +144165,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'bgp_settings',
@@ -142929,16 +144309,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'remote_vpn_site_id',
           dartName: 'remoteVpnSiteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVpnSite',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vpn_gateway_id',
           dartName: 'vpnGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVpnGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'routing',
@@ -143024,9 +144406,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vpn_gateway_id',
           dartName: 'vpnGatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVpnGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'external_mapping',
@@ -143296,9 +144679,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vpn_server_configuration_id',
           dartName: 'vpnServerConfigurationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVpnServerConfiguration',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy',
@@ -143389,9 +144773,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_wan_id',
           dartName: 'virtualWanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualWan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'link',
@@ -143514,9 +144899,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'relay_id',
           dartName: 'relayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRelayHybridConnection',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'send_key_name',
@@ -144040,9 +145426,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'custom_certificate_id',
           dartName: 'customCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -144054,9 +145441,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_pubsub_id',
           dartName: 'webPubsubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -144102,16 +145490,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_pubsub_custom_certificate_id',
           dartName: 'webPubsubCustomCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsubCustomCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'web_pubsub_id',
           dartName: 'webPubsubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -144157,9 +145547,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_pubsub_id',
           dartName: 'webPubsubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'event_handler',
@@ -144211,9 +145602,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_pubsub_id',
           dartName: 'webPubsubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsub',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'private_endpoint',
@@ -144256,9 +145648,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_pubsub_id',
           dartName: 'webPubsubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -144312,9 +145705,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'web_pubsub_id',
           dartName: 'webPubsubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWebPubsub',
+          attribute: 'id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -144656,9 +146050,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -144692,9 +146087,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -145303,9 +146699,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_app_id',
           dartName: 'functionAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermWindowsFunctionApp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'functions_extension_version',
@@ -145324,9 +146721,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -145345,9 +146743,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -145681,9 +147080,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'availability_set_id',
           dartName: 'availabilitySetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermAvailabilitySet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'bypass_platform_safety_checks_on_user_schedule_enabled',
@@ -145799,9 +147199,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_interface_ids',
           dartName: 'networkInterfaceIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermNetworkInterface',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'patch_assessment_mode',
@@ -145841,9 +147243,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'reboot_setting',
@@ -145898,9 +147301,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_machine_scale_set_id',
           dartName: 'virtualMachineScaleSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermOrchestratedVirtualMachineScaleSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vtpm_enabled',
@@ -146338,16 +147742,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'health_probe_id',
           dartName: 'healthProbeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermLbProbe',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'host_group_id',
           dartName: 'hostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'instances',
@@ -146937,9 +148343,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -146973,9 +148380,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -147505,9 +148913,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_reference_identity_id',
           dartName: 'keyVaultReferenceIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -147526,9 +148935,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_plan_id',
           dartName: 'servicePlanId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermServicePlan',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -148339,9 +149749,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_id',
           dartName: 'keyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_id',
@@ -148354,9 +149765,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -148366,9 +149778,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -148397,9 +149811,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -148510,9 +149926,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'zones',
@@ -148808,9 +150225,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'authorization_server_name',
           dartName: 'authorizationServerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementAuthorizationServer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -148835,9 +150253,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'openid_provider_name',
           dartName: 'openidProviderName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementOpenidConnectProvider',
+          attribute: 'name',
         ),
       ],
     ),
@@ -148985,9 +150404,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'schema_id',
           dartName: 'schemaId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApiSchema',
+          attribute: 'schema_id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -149672,9 +151092,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'client_certificate_id',
           dartName: 'clientCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'client_certificate_thumbprint',
@@ -150412,9 +151833,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -150445,9 +151868,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
       ],
     ),
@@ -150525,16 +151949,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_client_id',
           dartName: 'userAssignedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
       ],
     ),
@@ -150574,16 +152000,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'secret_id',
           dartName: 'secretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
       ],
     ),
@@ -150779,9 +152207,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ssl_keyvault_identity_client_id',
           dartName: 'sslKeyvaultIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
       ],
     ),
@@ -151013,10 +152442,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_id',
           dartName: 'apiId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementApi',
+          attribute: 'id',
         ),
       ],
       shorthand: 'apiId',
@@ -151027,10 +152457,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'product_id',
           dartName: 'productId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermApiManagementProduct',
+          attribute: 'id',
         ),
       ],
       shorthand: 'productId',
@@ -151150,16 +152581,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'secret_id',
           dartName: 'secretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
       ],
     ),
@@ -151226,16 +152659,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'key_vault_key_identifier',
           dartName: 'keyVaultKeyIdentifier',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
       ],
     ),
@@ -151330,9 +152765,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -152094,9 +153531,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -152152,9 +153590,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'firewall_policy_id',
           dartName: 'firewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermWebApplicationFirewallPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'frontend_ip_configuration_name',
@@ -152236,9 +153675,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -152362,9 +153803,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'firewall_policy_id',
           dartName: 'firewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermWebApplicationFirewallPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -153305,9 +154747,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -153434,9 +154878,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
         MigrateSlot(
           tfName: 'sync_interval_in_seconds',
@@ -154208,16 +155653,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -154227,9 +155674,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -155291,9 +156740,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -155332,9 +156782,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -155370,16 +156822,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'url',
           dartName: 'url',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'vault_uri',
         ),
       ],
     ),
@@ -155476,9 +156930,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'blobfuse_options',
@@ -155490,16 +156945,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'relative_mount_path',
@@ -155530,9 +156987,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'azure_file_url',
@@ -155852,9 +157310,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -155958,9 +157418,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ips',
           dartName: 'publicIps',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -156133,9 +157595,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -156396,9 +157859,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'root_folder_path',
@@ -156415,9 +157879,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -158013,9 +159479,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_origin_group_id',
           dartName: 'cdnFrontdoorOriginGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorOriginGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'forwarding_protocol',
@@ -159017,9 +160484,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -159483,9 +160952,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_origin_group_id',
           dartName: 'cdnFrontdoorOriginGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorOriginGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'forwarding_protocol',
@@ -160038,9 +161508,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cdn_frontdoor_firewall_policy_id',
           dartName: 'cdnFrontdoorFirewallPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCdnFrontdoorFirewallPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'association',
@@ -160099,9 +161570,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'urn',
           dartName: 'urn',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermChaosStudioCapability',
+          attribute: 'urn',
         ),
       ],
     ),
@@ -160132,9 +161604,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -160151,9 +161625,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'chaos_studio_target_ids',
           dartName: 'chaosStudioTargetIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermChaosStudioTarget',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -160191,16 +161667,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
       ],
     ),
@@ -160210,9 +161688,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -160284,9 +161764,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -160343,9 +161825,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_client_id',
           dartName: 'identityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'storage_account_id',
@@ -160684,9 +162167,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_groups',
           dartName: 'contactGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'contact_roles',
@@ -160832,9 +162317,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_groups',
           dartName: 'contactGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'contact_roles',
@@ -161124,9 +162611,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -161211,9 +162699,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity',
           dartName: 'identity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_secret_id',
@@ -161322,9 +162811,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -161341,10 +162832,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
       ],
       shorthand: 'accountName',
@@ -161468,9 +162960,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -161864,9 +163358,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -162169,9 +163665,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'metadata',
@@ -162280,9 +163777,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity',
           dartName: 'identity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_secret_id',
@@ -162429,9 +163927,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_name',
           dartName: 'storageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironmentStorage',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_type',
@@ -162654,9 +164153,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity',
           dartName: 'identity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_secret_id',
@@ -162942,9 +164442,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_name',
           dartName: 'storageName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerAppEnvironmentStorage',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_type',
@@ -163259,9 +164760,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -163439,9 +164942,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'workspace_key',
@@ -163580,9 +165084,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_account_key',
@@ -163615,16 +165120,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'password_secret_id',
           dartName: 'passwordSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'versionless_id',
         ),
         MigrateSlot(
           tfName: 'username_secret_id',
           dartName: 'usernameSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'versionless_id',
         ),
       ],
     ),
@@ -163679,9 +165186,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -164059,9 +165568,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -164387,9 +165898,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'collection_names',
           dartName: 'collectionNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCosmosdbMongoCollection',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -164432,16 +165945,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'graph_names',
           dartName: 'graphNames',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCosmosdbGremlinGraph',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbGremlinDatabase',
+          attribute: 'name',
         ),
       ],
     ),
@@ -164451,9 +165967,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -164484,9 +166002,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tables_to_restore',
           dartName: 'tablesToRestore',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermCosmosdbTable',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database',
@@ -164514,9 +166034,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ignore_missing_vnet_service_endpoint',
@@ -164872,9 +166393,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'collection_name',
           dartName: 'collectionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCosmosdbMongoCollection',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'db_name',
@@ -165177,9 +166699,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_id',
           dartName: 'resourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMonitorWorkspace',
+          attribute: 'id',
         ),
       ],
     ),
@@ -165189,9 +166712,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -165269,9 +166794,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -165292,16 +166819,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
           dartName: 'secretName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_version',
@@ -165363,9 +166892,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryFlowletDataFlow',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -165652,9 +167182,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container',
           dartName: 'container',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dynamic_container_enabled',
@@ -165924,9 +167455,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container',
           dartName: 'container',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dynamic_container_enabled',
@@ -166095,9 +167627,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container',
           dartName: 'container',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dynamic_container_enabled',
@@ -166326,9 +167859,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container',
           dartName: 'container',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'dynamic_container_enabled',
@@ -166897,9 +168431,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -167144,9 +168680,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -167158,9 +168695,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'secret_name',
           dartName: 'secretName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_version',
@@ -167177,9 +168715,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -167191,9 +168730,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'secret_name',
           dartName: 'secretName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_version',
@@ -167225,10 +168765,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'vnet_id',
           dartName: 'vnetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualNetwork',
+          attribute: 'id',
         ),
       ],
       shorthand: 'vnetId',
@@ -167293,9 +168834,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'self_hosted_integration_runtime_name',
           dartName: 'selfHostedIntegrationRuntimeName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryIntegrationRuntimeSelfHosted',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'staging_storage_linked_service_name',
@@ -167312,9 +168854,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ips',
           dartName: 'publicIps',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: '',
@@ -167332,9 +168876,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'subnet_name',
           dartName: 'subnetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
       ],
     ),
@@ -167469,9 +169014,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'linked_service_name',
               dartName: 'linkedServiceName',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+              attribute: 'name',
             ),
             MigrateSlot(
               tfName: 'secret_name',
@@ -167490,9 +169036,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'linked_service_name',
               dartName: 'linkedServiceName',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+              attribute: 'name',
             ),
             MigrateSlot(
               tfName: 'secret_name',
@@ -167592,10 +169139,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'msi_workspace_id',
               dartName: 'msiWorkspaceId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermDatabricksWorkspace',
+              attribute: 'id',
             ),
           ],
           shorthand: 'msiWorkspaceId',
@@ -167639,9 +169187,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -167733,9 +169282,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -167766,9 +169316,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -167866,9 +169417,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'linked_service_name',
               dartName: 'linkedServiceName',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+              attribute: 'name',
             ),
             MigrateSlot(
               tfName: 'secret_name',
@@ -167885,9 +169437,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -167974,9 +169527,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168011,9 +169565,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'linked_service_name',
               dartName: 'linkedServiceName',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+              attribute: 'name',
             ),
             MigrateSlot(
               tfName: 'secret_name',
@@ -168030,9 +169585,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168141,9 +169697,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168178,9 +169735,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'linked_service_name',
               dartName: 'linkedServiceName',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+              attribute: 'name',
             ),
             MigrateSlot(
               tfName: 'secret_name',
@@ -168215,9 +169773,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168266,9 +169825,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168285,9 +169845,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168304,9 +169865,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'linked_service_name',
           dartName: 'linkedServiceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryLinkedServiceKeyVault',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'secret_name',
@@ -168353,9 +169915,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryPipeline',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -168372,9 +169935,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryPipeline',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -168452,9 +170016,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryPipeline',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -168487,10 +170052,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'pipeline_name',
           dartName: 'pipelineName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryPipeline',
+          attribute: 'name',
         ),
       ],
       shorthand: 'pipelineName',
@@ -168501,9 +170067,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryPipeline',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -168553,9 +170120,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'trigger_name',
           dartName: 'triggerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDataFactoryTriggerTumblingWindow',
+          attribute: 'name',
         ),
       ],
     ),
@@ -168675,9 +170243,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -169538,9 +171108,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -169653,9 +171225,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -170003,9 +171576,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -170022,9 +171597,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'machine_learning_workspace_id',
           dartName: 'machineLearningWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMachineLearningWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'nat_gateway_name',
@@ -170043,16 +171619,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_subnet_name',
           dartName: 'privateSubnetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'private_subnet_network_security_group_association_id',
           dartName: 'privateSubnetNetworkSecurityGroupAssociationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnetNetworkSecurityGroupAssociation',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_ip_name',
@@ -170064,16 +171642,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_subnet_name',
           dartName: 'publicSubnetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'public_subnet_network_security_group_association_id',
           dartName: 'publicSubnetNetworkSecurityGroupAssociationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnetNetworkSecurityGroupAssociation',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_account_name',
@@ -170412,9 +171992,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -170431,9 +172013,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -170755,9 +172339,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -170774,9 +172360,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -171320,9 +172908,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -171332,9 +172921,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -171371,9 +172962,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -171639,9 +173232,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_id',
           dartName: 'functionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFunctionAppFunction',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'max_events_per_batch',
@@ -171691,9 +173285,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity',
           dartName: 'userAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -171710,9 +173305,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity',
           dartName: 'userAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -171965,9 +173561,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_blob_container_name',
           dartName: 'storageBlobContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
       ],
     ),
@@ -171984,9 +173581,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'queue_name',
           dartName: 'queueName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageQueue',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_account_id',
@@ -172241,9 +173839,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -172320,9 +173920,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_topic_id',
           dartName: 'routeTopicId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventgridTopic',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'dynamic_routing_enrichment',
@@ -172364,9 +173965,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'partner_registration_id',
           dartName: 'partnerRegistrationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermEventgridPartnerRegistration',
+          attribute: 'partner_registration_id',
         ),
       ],
     ),
@@ -172572,9 +174174,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'function_id',
           dartName: 'functionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermFunctionAppFunction',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'max_events_per_batch',
@@ -172625,9 +174228,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity',
           dartName: 'userAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -172645,9 +174249,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity',
           dartName: 'userAssignedIdentity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -172906,9 +174511,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'storage_blob_container_name',
               dartName: 'storageBlobContainerName',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermStorageContainer',
+              attribute: 'name',
             ),
           ],
         ),
@@ -172925,9 +174531,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'queue_name',
           dartName: 'queueName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageQueue',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_account_id',
@@ -173163,9 +174770,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -173182,9 +174791,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -173329,9 +174940,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'blob_container_name',
           dartName: 'blobContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -173351,9 +174963,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_authentication_id',
           dartName: 'storageAuthenticationId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'storage_authentication_type',
@@ -173412,9 +175025,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -173485,9 +175100,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'route_filter_id',
           dartName: 'routeFilterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteFilter',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'secondary_peer_address_prefix',
@@ -173623,16 +175239,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'inbound_route_map_id',
           dartName: 'inboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'outbound_route_map_id',
           dartName: 'outboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'propagated_route_table',
@@ -173650,9 +175268,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -173676,9 +175296,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'macsec_cak_keyvault_secret_id',
           dartName: 'macsecCakKeyvaultSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'macsec_cipher',
@@ -173690,9 +175311,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'macsec_ckn_keyvault_secret_id',
           dartName: 'macsecCknKeyvaultSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'macsec_sci_enabled',
@@ -173716,9 +175338,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'macsec_cak_keyvault_secret_id',
           dartName: 'macsecCakKeyvaultSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'macsec_cipher',
@@ -173730,9 +175353,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'macsec_ckn_keyvault_secret_id',
           dartName: 'macsecCknKeyvaultSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'macsec_sci_enabled',
@@ -173834,9 +175458,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'target_fqdns',
@@ -173869,9 +175495,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -173896,9 +175523,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -173959,9 +175587,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'translated_address',
@@ -174006,9 +175636,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_ip_groups',
           dartName: 'destinationIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'destination_ports',
@@ -174042,9 +175674,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
       ],
     ),
@@ -174120,9 +175754,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -174139,9 +175775,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'default_log_analytics_workspace_id',
           dartName: 'defaultLogAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'enabled',
@@ -174218,9 +175855,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
     ),
@@ -174338,9 +175976,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'terminate_tls',
@@ -174481,9 +176121,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'translated_address',
@@ -174571,9 +176213,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_ip_groups',
           dartName: 'destinationIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'destination_ports',
@@ -174608,9 +176252,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
       ],
     ),
@@ -174691,9 +176337,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_ip_groups',
           dartName: 'destinationIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'destination_ports',
@@ -174726,9 +176374,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_ip_groups',
           dartName: 'sourceIpGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermIpGroup',
+          attribute: 'id',
         ),
       ],
     ),
@@ -174745,9 +176395,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_hub_id',
           dartName: 'virtualHubId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualHub',
+          attribute: 'id',
         ),
       ],
     ),
@@ -174764,9 +176415,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -174776,9 +176428,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -174997,9 +176651,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'azure_key_vault_certificate_vault_id',
           dartName: 'azureKeyVaultCertificateVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'certificate_source',
@@ -177289,16 +178944,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'default_configuration_link',
           dartName: 'defaultConfigurationLink',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'media_link',
           dartName: 'mediaLink',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
       ],
     ),
@@ -177341,9 +178998,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -177524,9 +179182,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -177620,9 +179279,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -177789,9 +179449,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -177827,9 +179488,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -177997,9 +179659,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'aadds_resource_id',
           dartName: 'aaddsResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'resource_id',
         ),
         MigrateSlot(
           tfName: 'cluster_users_group_dns',
@@ -178011,9 +179674,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'domain_name',
         ),
         MigrateSlot(
           tfName: 'domain_user_password',
@@ -178039,9 +179703,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'msi_resource_id',
           dartName: 'msiResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -178073,9 +179738,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_url',
           dartName: 'storageContainerUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
       ],
     ),
@@ -178085,9 +179751,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_id',
           dartName: 'filesystemId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_default',
@@ -178107,9 +179774,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -178276,9 +179944,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -178386,9 +180055,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -178482,9 +180152,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -178585,9 +180256,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -178623,9 +180295,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -178785,9 +180458,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'aadds_resource_id',
           dartName: 'aaddsResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'resource_id',
         ),
         MigrateSlot(
           tfName: 'cluster_users_group_dns',
@@ -178799,9 +180473,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'domain_name',
         ),
         MigrateSlot(
           tfName: 'domain_user_password',
@@ -178827,9 +180502,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'msi_resource_id',
           dartName: 'msiResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -178861,9 +180537,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_url',
           dartName: 'storageContainerUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
       ],
     ),
@@ -178873,9 +180550,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_id',
           dartName: 'filesystemId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_default',
@@ -178895,9 +180573,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -179038,9 +180717,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -179148,9 +180828,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -179244,9 +180925,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -179347,9 +181029,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -179385,9 +181068,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -179547,9 +181231,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'aadds_resource_id',
           dartName: 'aaddsResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'resource_id',
         ),
         MigrateSlot(
           tfName: 'cluster_users_group_dns',
@@ -179561,9 +181246,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'domain_name',
         ),
         MigrateSlot(
           tfName: 'domain_user_password',
@@ -179589,9 +181275,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'msi_resource_id',
           dartName: 'msiResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -179623,9 +181310,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_url',
           dartName: 'storageContainerUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
       ],
     ),
@@ -179635,9 +181323,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_id',
           dartName: 'filesystemId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_default',
@@ -179657,9 +181346,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -179800,9 +181490,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -179897,9 +181588,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -179993,9 +181685,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -180147,9 +181840,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -180185,9 +181879,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -180327,9 +182022,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'aadds_resource_id',
           dartName: 'aaddsResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'resource_id',
         ),
         MigrateSlot(
           tfName: 'cluster_users_group_dns',
@@ -180341,9 +182037,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'domain_name',
         ),
         MigrateSlot(
           tfName: 'domain_user_password',
@@ -180369,9 +182066,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'msi_resource_id',
           dartName: 'msiResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -180403,9 +182101,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_url',
           dartName: 'storageContainerUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
       ],
     ),
@@ -180415,9 +182114,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_id',
           dartName: 'filesystemId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_default',
@@ -180437,9 +182137,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -180579,9 +182280,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -180716,9 +182418,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -180812,9 +182515,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -180915,9 +182619,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'primary_key',
@@ -180953,9 +182658,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'password',
@@ -181115,9 +182821,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'aadds_resource_id',
           dartName: 'aaddsResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'resource_id',
         ),
         MigrateSlot(
           tfName: 'cluster_users_group_dns',
@@ -181129,9 +182836,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_name',
           dartName: 'domainName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermActiveDirectoryDomainService',
+          attribute: 'domain_name',
         ),
         MigrateSlot(
           tfName: 'domain_user_password',
@@ -181157,9 +182865,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'msi_resource_id',
           dartName: 'msiResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -181191,9 +182900,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_url',
           dartName: 'storageContainerUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
       ],
     ),
@@ -181203,9 +182913,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_id',
           dartName: 'filesystemId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_default',
@@ -181225,9 +182936,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -181408,9 +183120,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -181427,9 +183141,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'file_system_name',
           dartName: 'fileSystemName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageDataLakeGen2Filesystem',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'storage_account_id',
@@ -181514,9 +183229,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -181740,9 +183457,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -181766,9 +183485,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_horizondb_cluster_id',
           dartName: 'sourceHorizondbClusterId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermHorizondbCluster',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_location',
@@ -181894,9 +183614,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_disk_id',
           dartName: 'managedDiskId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermManagedDisk',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'os_state',
@@ -182007,9 +183728,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
     ),
@@ -182195,9 +183917,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -182235,9 +183959,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
       ],
     ),
@@ -182416,10 +184141,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'endpoint_uri',
           dartName: 'endpointUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
       shorthand: 'endpointUri',
@@ -182517,9 +184243,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'default_ttl',
@@ -182531,9 +184258,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'lock_duration',
@@ -182571,9 +184299,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -183297,9 +185027,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -183316,9 +185048,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_id',
           dartName: 'privateDnsZoneId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_fully_qualified_domain_name_enabled',
@@ -183383,9 +185116,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dns_zone_ids',
           dartName: 'dnsZoneIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermDnsZone',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'istio_enabled',
@@ -183402,9 +185137,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'subnet_name',
           dartName: 'subnetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
       ],
     ),
@@ -183685,9 +185421,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_id',
           dartName: 'containerRegistryId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermContainerRegistry',
+          attribute: 'id',
         ),
       ],
     ),
@@ -183697,23 +185434,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cert_chain_object_name',
           dartName: 'certChainObjectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'cert_object_name',
           dartName: 'certObjectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'key_object_name',
           dartName: 'keyObjectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'key_vault_id',
@@ -183726,9 +185466,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'root_cert_object_name',
           dartName: 'rootCertObjectName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'name',
         ),
       ],
     ),
@@ -183757,9 +185498,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'capacity_reservation_group_id',
           dartName: 'capacityReservationGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermCapacityReservationGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'fips_enabled',
@@ -183792,9 +185534,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'host_group_id',
           dartName: 'hostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'kubelet_disk_type',
@@ -183855,9 +185598,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'node_public_ip_prefix_id',
           dartName: 'nodePublicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'only_critical_addons_enabled',
@@ -184204,9 +185948,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -184223,9 +185969,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gateway_id',
           dartName: 'gatewayId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermApplicationGateway',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'gateway_name',
@@ -184378,23 +186125,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'client_id',
           dartName: 'clientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'object_id',
           dartName: 'objectId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'principal_id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -184486,16 +186236,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'outbound_ip_address_ids',
           dartName: 'outboundIpAddressIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'outbound_ip_prefix_ids',
           dartName: 'outboundIpPrefixIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'outbound_ports_allocated',
@@ -184689,9 +186443,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
     ),
@@ -184860,9 +186615,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_ids',
           dartName: 'applicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'node_public_ip_tags',
@@ -185023,9 +186780,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_ids',
           dartName: 'applicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'node_public_ip_tags',
@@ -185395,9 +187154,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'log_analytics_workspace_id',
           dartName: 'logAnalyticsWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'msi_auth_for_monitoring_enabled',
@@ -185842,9 +187602,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dns_zone_ids',
           dartName: 'dnsZoneIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermDnsZone',
+          attribute: 'id',
         ),
       ],
     ),
@@ -185992,10 +187754,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'fleet_update_strategy_id',
           dartName: 'fleetUpdateStrategyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermKubernetesFleetUpdateStrategy',
+          attribute: 'id',
         ),
       ],
       shorthand: 'fleetUpdateStrategyId',
@@ -186101,9 +187864,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'url',
         ),
         MigrateSlot(
           tfName: 'sync_interval_in_seconds',
@@ -186749,10 +188513,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_hsm_key_id',
           dartName: 'managedHsmKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultManagedHardwareSecurityModuleKey',
+          attribute: 'id',
         ),
       ],
       shorthand: 'managedHsmKeyId',
@@ -186763,9 +188528,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -186966,16 +188733,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'public_ip_prefix_id',
           dartName: 'publicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -187031,9 +188800,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'delegated_role_definition_ids',
           dartName: 'delegatedRoleDefinitionIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'role_definition_id',
         ),
         MigrateSlot(
           tfName: 'principal_display_name',
@@ -187052,9 +188823,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'role_definition_id',
         ),
       ],
     ),
@@ -187078,9 +188850,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'role_definition_id',
         ),
         MigrateSlot(
           tfName: 'just_in_time_access_policy',
@@ -188116,9 +189889,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -188655,9 +190430,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_managed_identity_client_id',
           dartName: 'containerRegistryManagedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'container_registry_use_managed_identity',
@@ -189877,9 +191653,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -190376,9 +192154,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_managed_identity_client_id',
           dartName: 'containerRegistryManagedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'container_registry_use_managed_identity',
@@ -190628,9 +192407,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -190649,9 +192429,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -190837,9 +192618,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -190858,9 +192640,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -191030,9 +192813,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_uri',
           dartName: 'storageAccountUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -191042,9 +192826,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'url',
           dartName: 'url',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
       ],
     ),
@@ -191054,10 +192839,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_group_id',
           dartName: 'dedicatedHostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
       ],
       shorthand: 'dedicatedHostGroupId',
@@ -191068,10 +192854,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_id',
           dartName: 'dedicatedHostId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHost',
+          attribute: 'id',
         ),
       ],
       shorthand: 'dedicatedHostId',
@@ -191101,10 +192888,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
       ],
       shorthand: 'diskEncryptionSetId',
@@ -191117,10 +192905,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'secure_vm_disk_encryption_set_id',
               dartName: 'secureVmDiskEncryptionSetId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermDiskEncryptionSet',
+              attribute: 'id',
             ),
           ],
           shorthand: 'secureVmDiskEncryptionSetId',
@@ -191138,9 +192927,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_blob_uri',
           dartName: 'configurationBlobUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'order',
@@ -191166,9 +192956,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version_id',
           dartName: 'versionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermGalleryApplicationVersion',
+          attribute: 'id',
         ),
       ],
     ),
@@ -191178,9 +192969,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -191420,9 +193213,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_uri',
           dartName: 'storageAccountUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -191446,9 +193240,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'url',
           dartName: 'url',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
       ],
     ),
@@ -191472,9 +193267,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'disk_iops_read_write',
@@ -191554,10 +193350,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'disk_encryption_set_id',
               dartName: 'diskEncryptionSetId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermDiskEncryptionSet',
+              attribute: 'id',
             ),
           ],
           shorthand: 'diskEncryptionSetId',
@@ -191666,9 +193463,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_blob_uri',
           dartName: 'configurationBlobUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'order',
@@ -191687,9 +193485,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version_id',
           dartName: 'versionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermGalleryApplicationVersion',
+          attribute: 'id',
         ),
       ],
     ),
@@ -191699,9 +193498,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -191725,23 +193526,29 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_ids',
           dartName: 'applicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_backend_address_pool_ids',
           dartName: 'loadBalancerBackendAddressPoolIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_inbound_nat_rules_ids',
           dartName: 'loadBalancerInboundNatRulesIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbNatPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -192018,10 +193825,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
       ],
       shorthand: 'proximityPlacementGroupId',
@@ -192053,9 +193861,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_prefix_id',
           dartName: 'publicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'version',
@@ -193508,9 +195317,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -193978,9 +195789,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_managed_identity_client_id',
           dartName: 'containerRegistryManagedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'container_registry_use_managed_identity',
@@ -195336,9 +197148,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -195786,9 +197600,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_managed_identity_client_id',
           dartName: 'containerRegistryManagedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'container_registry_use_managed_identity',
@@ -196100,9 +197915,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -196121,9 +197937,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -196383,9 +198200,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -196404,9 +198222,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -196534,9 +198353,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_url',
           dartName: 'keyUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'identity',
@@ -196554,9 +198374,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -196573,9 +198394,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -196646,9 +198469,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -196665,10 +198490,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'read_access_id',
           dartName: 'readAccessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
       ],
       shorthand: 'readAccessId',
@@ -196679,10 +198505,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'write_access_id',
           dartName: 'writeAccessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsCluster',
+          attribute: 'id',
         ),
       ],
       shorthand: 'writeAccessId',
@@ -196719,9 +198546,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -196818,9 +198647,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action_name',
           dartName: 'actionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppActionHttp',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'action_result',
@@ -197014,9 +198844,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_name',
           dartName: 'keyName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'key_vault_id',
@@ -197105,9 +198936,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197427,10 +199260,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_key_vault_secret_id',
           dartName: 'storageKeyVaultSecretId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'versionless_id',
         ),
       ],
       shorthand: 'storageKeyVaultSecretId',
@@ -197548,9 +199382,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197621,9 +199457,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197711,9 +199549,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197772,9 +199612,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197831,9 +199673,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197878,9 +199722,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -197897,9 +199743,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_id',
           dartName: 'keyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_id',
@@ -197912,9 +199759,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -197950,9 +199798,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -198023,9 +199873,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_groups',
           dartName: 'resourceGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'resource_types',
@@ -198352,9 +200204,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -198425,9 +200279,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_certificate_ids',
           dartName: 'keyVaultCertificateIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'versionless_secret_id',
         ),
       ],
     ),
@@ -198870,16 +200726,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'secret_url',
           dartName: 'secretUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_vault_id',
           dartName: 'sourceVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
       ],
     ),
@@ -198889,10 +200747,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'secure_vm_disk_encryption_set_id',
           dartName: 'secureVmDiskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
       ],
       shorthand: 'secureVmDiskEncryptionSetId',
@@ -198903,10 +200762,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
       ],
       shorthand: 'diskEncryptionSetId',
@@ -198938,10 +200798,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'gallery_image_reference_id',
           dartName: 'galleryImageReferenceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermSharedImageVersion',
+          attribute: 'id',
         ),
       ],
       shorthand: 'galleryImageReferenceId',
@@ -198966,16 +200827,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_url',
           dartName: 'keyUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_vault_id',
           dartName: 'sourceVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
       ],
     ),
@@ -198985,16 +200848,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_url',
           dartName: 'keyUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_vault_id',
           dartName: 'sourceVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
       ],
     ),
@@ -199004,9 +200869,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'import_prefix',
@@ -199018,9 +200884,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logging_container_id',
           dartName: 'loggingContainerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
       ],
     ),
@@ -199030,9 +200897,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -199101,16 +200970,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -199224,9 +201095,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -199262,9 +201135,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -199443,9 +201318,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'policy_definition_id',
               dartName: 'policyDefinitionId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPolicyDefinition',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'policy_group_names',
@@ -199536,9 +201412,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -199555,10 +201433,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_id',
           dartName: 'roleDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'id',
         ),
       ],
       shorthand: 'roleDefinitionId',
@@ -199583,16 +201462,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'versionless_id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -199602,9 +201483,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -199723,9 +201606,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'is_global_runbook',
@@ -199744,9 +201628,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'runbook_name',
           dartName: 'runbookName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationRunbook',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'service_uri',
@@ -199869,9 +201754,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'event_hub_namespace',
           dartName: 'eventHubNamespace',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -199963,9 +201849,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_id',
           dartName: 'resourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'use_common_alert_schema',
@@ -200068,9 +201955,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action_group_id',
           dartName: 'actionGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'webhook_properties',
@@ -200301,10 +202189,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_group',
           dartName: 'resourceGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
       ],
       shorthand: 'resourceGroup',
@@ -200315,10 +202204,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_groups',
           dartName: 'resourceGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
+          repeated: true,
           positional: true,
-          dartType: 'List<String>',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
       ],
       shorthand: 'resourceGroups',
@@ -201403,9 +203294,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action_group_id',
           dartName: 'actionGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'action_properties',
@@ -201902,10 +203794,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'data_collection_endpoint_id',
               dartName: 'dataCollectionEndpointId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermMonitorDataCollectionEndpoint',
+              attribute: 'id',
             ),
           ],
           shorthand: 'dataCollectionEndpointId',
@@ -201916,10 +203809,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_collection_rule_id',
           dartName: 'dataCollectionRuleId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermMonitorDataCollectionRule',
+          attribute: 'id',
         ),
       ],
       shorthand: 'dataCollectionRuleId',
@@ -202287,9 +204181,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -202358,9 +204254,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_resource_id',
           dartName: 'workspaceResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
     ),
@@ -202524,9 +204421,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -202551,9 +204449,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_name',
           dartName: 'containerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -202593,9 +204492,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'table_name',
           dartName: 'tableName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageTable',
+          attribute: 'name',
         ),
       ],
     ),
@@ -202749,9 +204649,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action_group_id',
           dartName: 'actionGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'webhook_properties',
@@ -202770,9 +204671,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'component_id',
               dartName: 'componentId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermApplicationInsights',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'failed_location_count',
@@ -202784,9 +204686,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'web_test_id',
               dartName: 'webTestId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermApplicationInsightsWebTest',
+              attribute: 'id',
             ),
           ],
         ),
@@ -203006,9 +204909,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action_group',
           dartName: 'actionGroup',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'custom_webhook_payload',
@@ -203122,9 +205027,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'action_groups',
           dartName: 'actionGroups',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'custom_properties',
@@ -203257,9 +205164,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -203330,9 +205239,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ids',
           dartName: 'ids',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermMonitorActionGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'webhook_payload',
@@ -203378,9 +205289,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -203440,9 +205353,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_uri',
           dartName: 'storageUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'url',
         ),
       ],
     ),
@@ -203577,9 +205491,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_endpoint',
           dartName: 'storageEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -203681,9 +205596,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'id',
         ),
       ],
     ),
@@ -203712,9 +205628,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -203759,16 +205677,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_credential_id',
           dartName: 'jobCredentialId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobCredential',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'mssql_database_id',
           dartName: 'mssqlDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'schema_name',
@@ -203792,9 +205712,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_name',
           dartName: 'databaseName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMssqlDatabase',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'elastic_pool_name',
@@ -203806,9 +205727,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'job_credential_id',
           dartName: 'jobCredentialId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermMssqlJobCredential',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'membership_type',
@@ -203820,9 +205742,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'server_name',
           dartName: 'serverName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlServer',
+          attribute: 'name',
         ),
       ],
     ),
@@ -203872,9 +205795,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_database_id',
           dartName: 'sourceDatabaseId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlManagedDatabase',
+          attribute: 'id',
         ),
       ],
     ),
@@ -203974,9 +205898,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -204113,9 +206039,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -204206,9 +206134,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_blob_endpoint',
           dartName: 'storageBlobEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'system_databases_backup_enabled',
@@ -204261,9 +206190,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'load_balancer_id',
               dartName: 'loadBalancerId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermLb',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'private_ip_address',
@@ -204282,9 +206212,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'sql_virtual_machine_ids',
               dartName: 'sqlVirtualMachineIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermMssqlVirtualMachine',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'subnet_id',
@@ -204311,9 +206243,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'sql_virtual_machine_id',
               dartName: 'sqlVirtualMachineId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermMssqlVirtualMachine',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'subnet_id',
@@ -204397,9 +206330,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sql_virtual_machine_id',
           dartName: 'sqlVirtualMachineId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermMssqlVirtualMachine',
+          attribute: 'id',
         ),
       ],
     ),
@@ -204477,9 +206411,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_url',
           dartName: 'storageAccountUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -204827,16 +206762,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'geo_backup_key_vault_key_id',
           dartName: 'geoBackupKeyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'geo_backup_user_assigned_identity_id',
           dartName: 'geoBackupUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_key_id',
@@ -204848,9 +206785,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'primary_user_assigned_identity_id',
           dartName: 'primaryUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -204879,9 +206817,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -205126,10 +207066,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
       shorthand: 'userAssignedIdentityId',
@@ -205140,9 +207081,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -205393,23 +207336,26 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_key_vault_uri',
           dartName: 'certificateKeyVaultUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'vault_uri',
         ),
         MigrateSlot(
           tfName: 'certificate_name',
           dartName: 'certificateName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'credentials_key_vault_uri',
           dartName: 'credentialsKeyVaultUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'vault_uri',
         ),
         MigrateSlot(
           tfName: 'credentials_secret_name',
@@ -205464,16 +207410,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'backup_policy_id',
           dartName: 'backupPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappBackupPolicy',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'backup_vault_id',
           dartName: 'backupVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappBackupVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_enabled',
@@ -205504,9 +207452,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'remote_volume_resource_id',
           dartName: 'remoteVolumeResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappVolume',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'replication_frequency',
@@ -205523,9 +207472,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_policy_id',
           dartName: 'snapshotPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappSnapshotPolicy',
+          attribute: 'id',
         ),
       ],
     ),
@@ -205658,9 +207608,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_policy_id',
           dartName: 'snapshotPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappSnapshotPolicy',
+          attribute: 'id',
         ),
       ],
     ),
@@ -205724,9 +207675,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'capacity_pool_id',
           dartName: 'capacityPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'encryption_key_source',
@@ -205738,9 +207690,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_private_endpoint_id',
           dartName: 'keyVaultPrivateEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -205767,9 +207720,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'security_style',
@@ -205908,9 +207862,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'snapshot_policy_id',
           dartName: 'snapshotPolicyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappSnapshotPolicy',
+          attribute: 'id',
         ),
       ],
     ),
@@ -205974,9 +207929,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'capacity_pool_id',
           dartName: 'capacityPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetappPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'encryption_key_source',
@@ -205988,9 +207944,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_private_endpoint_id',
           dartName: 'keyVaultPrivateEndpointId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -206017,9 +207974,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'security_style',
@@ -206524,9 +208482,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -206596,9 +208555,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_group_id',
           dartName: 'networkGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerNetworkGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'use_hub_gateway',
@@ -206890,10 +208850,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_application_security_group_ids',
           dartName: 'destinationApplicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
+          repeated: true,
           positional: true,
-          dartType: 'List<String>',
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
       ],
       shorthand: 'destinationApplicationSecurityGroupIds',
@@ -206962,10 +208924,12 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_application_security_group_ids',
           dartName: 'sourceApplicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
+          repeated: true,
           positional: true,
-          dartType: 'List<String>',
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
       ],
       shorthand: 'sourceApplicationSecurityGroupIds',
@@ -207037,9 +209001,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_id',
           dartName: 'workspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'workspace_id',
         ),
         MigrateSlot(
           tfName: 'workspace_region',
@@ -207051,9 +209016,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'workspace_resource_id',
           dartName: 'workspaceResourceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogAnalyticsWorkspace',
+          attribute: 'id',
         ),
       ],
     ),
@@ -207357,9 +209323,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -207799,9 +209767,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_uri',
           dartName: 'storageAccountUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -207813,10 +209782,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'capacity_reservation_group_id',
               dartName: 'capacityReservationGroupId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermCapacityReservationGroup',
+              attribute: 'id',
             ),
           ],
           shorthand: 'capacityReservationGroupId',
@@ -207997,9 +209967,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -208023,16 +209995,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_ids',
           dartName: 'applicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_backend_address_pool_ids',
           dartName: 'loadBalancerBackendAddressPoolIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -208464,10 +210440,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'proximity_placement_group_id',
               dartName: 'proximityPlacementGroupId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermProximityPlacementGroup',
+              attribute: 'id',
             ),
           ],
           shorthand: 'proximityPlacementGroupId',
@@ -208873,10 +210850,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'key_vault_certificate_id',
               dartName: 'keyVaultCertificateId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermKeyVaultCertificate',
+              attribute: 'versionless_id',
             ),
           ],
           shorthand: 'keyVaultCertificateId',
@@ -208941,16 +210919,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'local_rulestack_fqdn_list_ids',
           dartName: 'localRulestackFqdnListIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPaloAltoLocalRulestackFqdnList',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'local_rulestack_prefix_list_ids',
           dartName: 'localRulestackPrefixListIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPaloAltoLocalRulestackPrefixList',
+          attribute: 'id',
         ),
       ],
     ),
@@ -209009,9 +210991,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'local_rulestack_prefix_list_ids',
           dartName: 'localRulestackPrefixListIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPaloAltoLocalRulestackPrefixList',
+          attribute: 'id',
         ),
       ],
     ),
@@ -209122,9 +211106,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'public_ip_address_id',
               dartName: 'publicIpAddressId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209136,23 +211121,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'egress_nat_ip_address_ids',
               dartName: 'egressNatIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'network_virtual_appliance_id',
               dartName: 'networkVirtualApplianceId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPaloAltoVirtualNetworkAppliance',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'public_ip_address_ids',
               dartName: 'publicIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'trusted_address_ranges',
@@ -209164,9 +211154,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'virtual_hub_id',
               dartName: 'virtualHubId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermVirtualHub',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209276,9 +211267,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'public_ip_address_id',
               dartName: 'publicIpAddressId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209290,23 +211282,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'egress_nat_ip_address_ids',
               dartName: 'egressNatIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'network_virtual_appliance_id',
               dartName: 'networkVirtualApplianceId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPaloAltoVirtualNetworkAppliance',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'public_ip_address_ids',
               dartName: 'publicIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'trusted_address_ranges',
@@ -209318,9 +211315,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'virtual_hub_id',
               dartName: 'virtualHubId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermVirtualHub',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209431,9 +211429,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'public_ip_address_id',
               dartName: 'publicIpAddressId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209445,9 +211444,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'identity_ids',
               dartName: 'identityIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermUserAssignedIdentity',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'type',
@@ -209466,23 +211467,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'egress_nat_ip_address_ids',
               dartName: 'egressNatIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'network_virtual_appliance_id',
               dartName: 'networkVirtualApplianceId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPaloAltoVirtualNetworkAppliance',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'public_ip_address_ids',
               dartName: 'publicIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'trusted_address_ranges',
@@ -209494,9 +211500,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'virtual_hub_id',
               dartName: 'virtualHubId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermVirtualHub',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209607,9 +211614,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'public_ip_address_id',
               dartName: 'publicIpAddressId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209621,16 +211629,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'egress_nat_ip_address_ids',
               dartName: 'egressNatIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'public_ip_address_ids',
               dartName: 'publicIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'trusted_address_ranges',
@@ -209788,9 +211800,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'public_ip_address_id',
               dartName: 'publicIpAddressId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209802,16 +211815,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'egress_nat_ip_address_ids',
               dartName: 'egressNatIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'public_ip_address_ids',
               dartName: 'publicIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'trusted_address_ranges',
@@ -209969,9 +211986,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'public_ip_address_id',
               dartName: 'publicIpAddressId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'String',
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
           ],
         ),
@@ -209983,9 +212001,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'identity_ids',
               dartName: 'identityIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermUserAssignedIdentity',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'type',
@@ -210004,16 +212024,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'egress_nat_ip_address_ids',
               dartName: 'egressNatIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'public_ip_address_ids',
               dartName: 'publicIpAddressIds',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
-              dartType: 'List<String>',
+              repeated: true,
+              dartType: 'AzurermPublicIp',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'trusted_address_ranges',
@@ -210302,16 +212326,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'inbound_route_map_id',
           dartName: 'inboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'outbound_route_map_id',
           dartName: 'outboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'propagated_route_table',
@@ -210388,9 +212414,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'policy_definition_id',
           dartName: 'policyDefinitionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPolicyDefinition',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'policy_group_names',
@@ -210562,9 +212589,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'geo_backup_user_assigned_identity_id',
           dartName: 'geoBackupUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'key_vault_key_id',
@@ -210576,9 +212604,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'primary_user_assigned_identity_id',
           dartName: 'primaryUserAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -210607,9 +212636,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -210885,9 +212916,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_dns_zone_ids',
           dartName: 'privateDnsZoneIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermPrivateDnsZone',
+          attribute: 'id',
         ),
       ],
     ),
@@ -211015,9 +213048,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -211041,9 +213076,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_id',
           dartName: 'keyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'use_system_assigned_identity',
@@ -211055,9 +213091,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -211067,9 +213104,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -211168,9 +213207,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -211211,9 +213252,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'encryption_at_host_enabled',
@@ -211286,9 +213328,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -211385,9 +213428,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'disk_size_gb',
@@ -211433,9 +213477,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -211633,9 +213679,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -211659,9 +213707,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
       ],
     ),
@@ -211709,9 +213758,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -211735,9 +213786,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
       ],
     ),
@@ -211766,9 +213818,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'root_folder_path',
@@ -211912,9 +213965,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -212072,9 +214127,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -212237,10 +214294,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'role_definition_name',
           dartName: 'roleDefinitionName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermRoleDefinition',
+          attribute: 'name',
         ),
       ],
       shorthand: 'roleDefinitionName',
@@ -212786,9 +214844,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
       ],
     ),
@@ -212798,9 +214857,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -213613,9 +215674,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logic_app_id',
           dartName: 'logicAppId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermLogicAppWorkflow',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'order',
@@ -214026,9 +216088,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'blob_endpoint',
           dartName: 'blobEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
         MigrateSlot(
           tfName: 'protected_account_key_name',
@@ -214040,9 +216103,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'queue_endpoint',
           dartName: 'queueEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_queue_endpoint',
         ),
         MigrateSlot(
           tfName: 'storage_account_name',
@@ -214055,9 +216119,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'table_endpoint',
           dartName: 'tableEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_table_endpoint',
         ),
       ],
     ),
@@ -214679,9 +216744,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_id',
           dartName: 'identityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'infrastructure_encryption_enabled',
@@ -214693,9 +216759,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_vault_key_id',
           dartName: 'keyVaultKeyId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
       ],
     ),
@@ -214705,9 +216772,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -215207,10 +217276,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'os_disk_snapshot_id',
           dartName: 'osDiskSnapshotId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermSnapshot',
+          attribute: 'id',
         ),
       ],
       shorthand: 'osDiskSnapshotId',
@@ -215221,9 +217291,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'exclude_from_latest_enabled',
@@ -215294,9 +217365,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -215362,9 +217435,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
       ],
     ),
@@ -215470,9 +217544,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
       ],
     ),
@@ -215489,9 +217564,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'automation_account_id',
           dartName: 'automationAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermAutomationAccount',
+          attribute: 'id',
         ),
       ],
     ),
@@ -215501,10 +217577,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_availability_set_id',
           dartName: 'targetAvailabilitySetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermAvailabilitySet',
+          attribute: 'id',
         ),
       ],
       shorthand: 'targetAvailabilitySetId',
@@ -215562,9 +217639,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'replicated_protected_items',
           dartName: 'replicatedProtectedItems',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSiteRecoveryReplicatedVm',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'post_action',
@@ -215760,9 +217839,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'default_log_storage_account_id',
           dartName: 'defaultLogStorageAccountId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'default_recovery_disk_type',
@@ -215850,16 +217930,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_subnet_name',
           dartName: 'targetSubnetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'test_subnet_name',
           dartName: 'testSubnetName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSubnet',
+          attribute: 'name',
         ),
       ],
     ),
@@ -215897,16 +217979,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'secret_url',
           dartName: 'secretUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultSecret',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_vault_id',
           dartName: 'sourceVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
       ],
     ),
@@ -215937,16 +218021,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_url',
           dartName: 'keyUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'source_vault_id',
           dartName: 'sourceVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
       ],
     ),
@@ -216029,9 +218115,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -216183,9 +218271,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ca_certificate_id',
           dartName: 'caCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'host_key',
@@ -216405,9 +218494,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ca_certificate_id',
           dartName: 'caCertificateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSpringCloudCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'interval_in_seconds',
@@ -216606,9 +218696,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_ids',
           dartName: 'certificateIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermSpringCloudCertificate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'verification_enabled',
@@ -217249,16 +219341,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cloud_account_name',
           dartName: 'cloudAccountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStackHciCluster',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'witness_path',
@@ -217586,9 +219680,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'secrets_location',
           dartName: 'secretsLocation',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'vault_uri',
         ),
         MigrateSlot(
           tfName: 'side_channel_mitigation_enabled',
@@ -217863,9 +219958,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'subnet_id',
           dartName: 'subnetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStackHciLogicalNetwork',
+          attribute: 'id',
         ),
       ],
     ),
@@ -217894,9 +219990,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -218139,9 +220237,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -218170,9 +220269,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -218883,9 +220984,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_container_name',
           dartName: 'storageContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'filter',
@@ -219316,9 +221418,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination_container_name',
           dartName: 'destinationContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'filter_out_blobs_with_prefix',
@@ -219330,9 +221433,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_container_name',
           dartName: 'sourceContainerName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'name',
         ),
       ],
     ),
@@ -219526,9 +221630,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -219552,9 +221658,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'authentication_mode',
@@ -219882,9 +221989,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerIpamPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'number_of_ip_addresses',
@@ -219992,9 +222100,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_id',
           dartName: 'containerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageContainer',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'root_folder_path',
@@ -220138,9 +222247,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -220345,10 +222456,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_spark_pool_id',
           dartName: 'synapseSparkPoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseSparkPool',
+          attribute: 'id',
         ),
       ],
       shorthand: 'synapseSparkPoolId',
@@ -220359,10 +222471,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'synapse_workspace_id',
           dartName: 'synapseWorkspaceId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermSynapseWorkspace',
+          attribute: 'id',
         ),
       ],
       shorthand: 'synapseWorkspaceId',
@@ -220633,16 +222746,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'key_versionless_id',
           dartName: 'keyVersionlessId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultKey',
+          attribute: 'versionless_id',
         ),
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -220714,9 +222829,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -220810,9 +222927,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'system_center_virtual_machine_manager_cloud_id',
           dartName: 'systemCenterVirtualMachineManagerCloudId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSystemCenterVirtualMachineManagerCloud',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'system_center_virtual_machine_manager_inventory_item_id',
@@ -220824,17 +222942,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'system_center_virtual_machine_manager_template_id',
           dartName: 'systemCenterVirtualMachineManagerTemplateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType:
+              'AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName:
               'system_center_virtual_machine_manager_virtual_machine_server_id',
           dartName: 'systemCenterVirtualMachineManagerVirtualMachineServerId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSystemCenterVirtualMachineManagerServer',
+          attribute: 'id',
         ),
       ],
     ),
@@ -220876,9 +222997,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'virtual_network_id',
           dartName: 'virtualNetworkId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermSystemCenterVirtualMachineManagerVirtualNetwork',
+          attribute: 'id',
         ),
       ],
     ),
@@ -221237,9 +223359,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -221264,9 +223388,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'user_assigned_identity_id',
           dartName: 'userAssignedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -221330,9 +223455,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'hostpool_id',
           dartName: 'hostpoolId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermVirtualDesktopHostPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'scaling_plan_enabled',
@@ -221507,16 +223633,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'inbound_route_map_id',
           dartName: 'inboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'outbound_route_map_id',
           dartName: 'outboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'static_vnet_local_route_override_criteria',
@@ -221721,9 +223849,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_uri',
           dartName: 'storageUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -221781,9 +223910,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -221884,9 +224015,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_vault_id',
           dartName: 'sourceVaultId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVault',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'vault_certificates',
@@ -222298,9 +224430,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_uri',
           dartName: 'storageUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -222436,9 +224569,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -222462,23 +224597,29 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_ids',
           dartName: 'applicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_backend_address_pool_ids',
           dartName: 'loadBalancerBackendAddressPoolIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_inbound_nat_rules_ids',
           dartName: 'loadBalancerInboundNatRulesIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbNatPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -223148,9 +225289,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_disk_id',
           dartName: 'managedDiskId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermManagedDisk',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'managed_disk_type',
@@ -223310,9 +225452,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_url',
           dartName: 'certificateUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
       ],
     ),
@@ -223322,9 +225465,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_url',
           dartName: 'certificateUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
         MigrateSlot(
           tfName: 'protocol',
@@ -223378,9 +225522,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkDdosProtectionPlan',
+          attribute: 'id',
         ),
       ],
     ),
@@ -223581,9 +225726,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_address_id',
           dartName: 'publicIpAddressId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIp',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'subnet_id',
@@ -223951,9 +226097,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermNetworkManagerIpamPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'number_of_ip_addresses',
@@ -224123,16 +226270,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'inbound_route_map_id',
           dartName: 'inboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'outbound_route_map_id',
           dartName: 'outboundRouteMapId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermRouteMap',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'propagated_route_table',
@@ -224197,16 +226346,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'egress_nat_rule_ids',
           dartName: 'egressNatRuleIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermVpnGatewayNatRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'ingress_nat_rule_ids',
           dartName: 'ingressNatRuleIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermVpnGatewayNatRule',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'local_azure_ip_address_enabled',
@@ -225253,9 +227406,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'managed_identity_id',
           dartName: 'managedIdentityId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
       ],
     ),
@@ -225300,16 +227454,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventhub_name',
           dartName: 'eventhubName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhub',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'eventhub_namespace_name',
           dartName: 'eventhubNamespaceName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermEventhubNamespace',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'system_event_name_filter',
@@ -225334,9 +227490,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -225402,9 +227560,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermPrivateEndpoint',
+          attribute: 'id',
         ),
       ],
     ),
@@ -225463,9 +227622,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -226416,9 +228577,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -228093,9 +230256,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -228801,9 +230966,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -228822,9 +230988,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -229010,9 +231177,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -229031,9 +231199,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -229203,9 +231372,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_uri',
           dartName: 'storageAccountUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -229222,9 +231392,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'url',
           dartName: 'url',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
       ],
     ),
@@ -229234,10 +231405,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_group_id',
           dartName: 'dedicatedHostGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHostGroup',
+          attribute: 'id',
         ),
       ],
       shorthand: 'dedicatedHostGroupId',
@@ -229248,10 +231420,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'dedicated_host_id',
           dartName: 'dedicatedHostId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDedicatedHost',
+          attribute: 'id',
         ),
       ],
       shorthand: 'dedicatedHostId',
@@ -229281,10 +231454,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
       ],
       shorthand: 'diskEncryptionSetId',
@@ -229297,10 +231471,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'secure_vm_disk_encryption_set_id',
               dartName: 'secureVmDiskEncryptionSetId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermDiskEncryptionSet',
+              attribute: 'id',
             ),
           ],
           shorthand: 'secureVmDiskEncryptionSetId',
@@ -229346,9 +231521,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version_id',
           dartName: 'versionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermGalleryApplicationVersion',
+          attribute: 'id',
         ),
       ],
     ),
@@ -229358,9 +231534,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -229600,9 +231778,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'storage_account_uri',
           dartName: 'storageAccountUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'primary_blob_endpoint',
         ),
       ],
     ),
@@ -229633,9 +231812,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'url',
           dartName: 'url',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
       ],
     ),
@@ -229659,9 +231839,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'disk_encryption_set_id',
           dartName: 'diskEncryptionSetId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermDiskEncryptionSet',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'disk_iops_read_write',
@@ -229741,10 +231922,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'disk_encryption_set_id',
               dartName: 'diskEncryptionSetId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: true,
               positional: true,
-              dartType: 'String',
+              dartType: 'AzurermDiskEncryptionSet',
+              attribute: 'id',
             ),
           ],
           shorthand: 'diskEncryptionSetId',
@@ -229853,9 +232035,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'configuration_blob_uri',
           dartName: 'configurationBlobUri',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermStorageBlob',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'order',
@@ -229874,9 +232057,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'version_id',
           dartName: 'versionId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermGalleryApplicationVersion',
+          attribute: 'id',
         ),
       ],
     ),
@@ -229886,9 +232070,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -229912,23 +232098,29 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'application_security_group_ids',
           dartName: 'applicationSecurityGroupIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermApplicationSecurityGroup',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_backend_address_pool_ids',
           dartName: 'loadBalancerBackendAddressPoolIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbBackendAddressPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'load_balancer_inbound_nat_rules_ids',
           dartName: 'loadBalancerInboundNatRulesIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermLbNatPool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -230205,10 +232397,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'proximity_placement_group_id',
           dartName: 'proximityPlacementGroupId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
           positional: true,
-          dartType: 'String',
+          dartType: 'AzurermProximityPlacementGroup',
+          attribute: 'id',
         ),
       ],
       shorthand: 'proximityPlacementGroupId',
@@ -230240,9 +232433,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'public_ip_prefix_id',
           dartName: 'publicIpPrefixId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermPublicIpPrefix',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'version',
@@ -230463,9 +232657,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_url',
           dartName: 'certificateUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
         MigrateSlot(
           tfName: 'protocol',
@@ -230585,9 +232780,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'certificate_url',
           dartName: 'certificateUrl',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermKeyVaultCertificate',
+          attribute: 'secret_id',
         ),
         MigrateSlot(
           tfName: 'protocol',
@@ -231807,9 +234003,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -232277,9 +234475,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_managed_identity_client_id',
           dartName: 'containerRegistryManagedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'container_registry_use_managed_identity',
@@ -233728,9 +235927,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -234178,9 +236379,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'container_registry_managed_identity_client_id',
           dartName: 'containerRegistryManagedIdentityClientId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'client_id',
         ),
         MigrateSlot(
           tfName: 'container_registry_use_managed_identity',
@@ -234510,9 +236712,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -234531,9 +236734,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -234854,9 +237058,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_name',
           dartName: 'accountName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageAccount',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'mount_path',
@@ -234875,9 +237080,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'share_name',
           dartName: 'shareName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermStorageShare',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -235139,9 +237345,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -235218,9 +237426,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_resource_group_name',
           dartName: 'appResourceGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'database_type',
@@ -235711,9 +237920,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_ids',
           dartName: 'identityIds',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'AzurermUserAssignedIdentity',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -235878,9 +238089,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_resource_group_name',
           dartName: 'appResourceGroupName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'high_availability_type',
@@ -235949,9 +238161,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'resource_group_id',
               dartName: 'resourceGroupId',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'String',
+              dartType: 'AzurermResourceGroup',
+              attribute: 'id',
             ),
             MigrateSlot(
               tfName: 'storage_account_name',

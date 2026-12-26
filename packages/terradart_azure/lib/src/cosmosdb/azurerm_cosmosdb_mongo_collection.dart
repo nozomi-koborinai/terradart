@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../cosmosdb/azurerm_cosmosdb_mongo_database.dart'
+    show AzurermCosmosdbMongoDatabase;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_cosmosdb_mongo_collection`.
@@ -45,9 +48,9 @@ final class CosmosdbMongoCollectionIndex {
 final class AzurermCosmosdbMongoCollection extends Resource {
   AzurermCosmosdbMongoCollection(
     super.localName, {
-    required TfArg<String> accountName,
+    required RefTo<AzurermCosmosdbAccount> accountName,
     TfArg<num>? analyticalStorageTtl,
-    required TfArg<String> databaseName,
+    required RefTo<AzurermCosmosdbMongoDatabase> databaseName,
     TfArg<num>? defaultTtlSeconds,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -62,9 +65,9 @@ final class AzurermCosmosdbMongoCollection extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_name': accountName,
+           'account_name': accountName.encodeAs('name'),
            'analytical_storage_ttl': ?analyticalStorageTtl,
-           'database_name': databaseName,
+           'database_name': databaseName.encodeAs('name'),
            'default_ttl_seconds': ?defaultTtlSeconds,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

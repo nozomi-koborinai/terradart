@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed_redis/azurerm_managed_redis.dart' show AzurermManagedRedis;
+
 /// Sensitive field paths for `azurerm_managed_redis_geo_replication`.
 const Set<String> _azurermManagedRedisGeoReplicationSensitive = <String>{};
 
@@ -9,8 +11,8 @@ const Set<String> _azurermManagedRedisGeoReplicationSensitive = <String>{};
 final class AzurermManagedRedisGeoReplication extends Resource {
   AzurermManagedRedisGeoReplication(
     super.localName, {
-    required TfArg<List<String>> linkedManagedRedisIds,
-    required TfArg<String> managedRedisId,
+    required TfArg<List<RefTo<AzurermManagedRedis>>> linkedManagedRedisIds,
+    required RefTo<AzurermManagedRedis> managedRedisId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -18,8 +20,8 @@ final class AzurermManagedRedisGeoReplication extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'linked_managed_redis_ids': linkedManagedRedisIds,
-           'managed_redis_id': managedRedisId,
+           'linked_managed_redis_ids': linkedManagedRedisIds.encodeAs('id'),
+           'managed_redis_id': managedRedisId.encodeAs('id'),
          },
        );
 

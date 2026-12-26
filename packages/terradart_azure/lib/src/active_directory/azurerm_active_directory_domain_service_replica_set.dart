@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../active_directory/azurerm_active_directory_domain_service.dart'
+    show AzurermActiveDirectoryDomainService;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_active_directory_domain_service_replica_set`.
@@ -14,7 +16,7 @@ const Set<String> _azurermActiveDirectoryDomainServiceReplicaSetSensitive =
 final class AzurermActiveDirectoryDomainServiceReplicaSet extends Resource {
   AzurermActiveDirectoryDomainServiceReplicaSet(
     super.localName, {
-    required TfArg<String> domainServiceId,
+    required RefTo<AzurermActiveDirectoryDomainService> domainServiceId,
     required TfArg<String> location,
     required RefTo<AzurermSubnet> subnetId,
     super.lifecycle,
@@ -24,7 +26,7 @@ final class AzurermActiveDirectoryDomainServiceReplicaSet extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'domain_service_id': domainServiceId,
+           'domain_service_id': domainServiceId.encodeAs('id'),
            'location': location,
            'subnet_id': subnetId.encodeAs('id'),
          },

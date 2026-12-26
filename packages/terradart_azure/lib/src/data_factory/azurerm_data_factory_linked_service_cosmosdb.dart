@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_cosmosdb`.
 const Set<String> _azurermDataFactoryLinkedServiceCosmosdbSensitive = <String>{
   'account_key',
@@ -15,12 +18,12 @@ const Set<String> _azurermDataFactoryLinkedServiceCosmosdbSensitive = <String>{
 final class AzurermDataFactoryLinkedServiceCosmosdb extends Resource {
   AzurermDataFactoryLinkedServiceCosmosdb(
     super.localName, {
-    TfArg<String>? accountEndpoint,
+    RefTo<AzurermCosmosdbAccount>? accountEndpoint,
     Sensitive<String>? accountKey,
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     Sensitive<String>? connectionString,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? database,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
@@ -33,12 +36,12 @@ final class AzurermDataFactoryLinkedServiceCosmosdb extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_endpoint': ?accountEndpoint,
+           'account_endpoint': ?accountEndpoint?.encodeAs('endpoint'),
            'account_key': ?accountKey,
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            'connection_string': ?connectionString,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'database': ?database,
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,

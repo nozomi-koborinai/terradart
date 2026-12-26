@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../resource/azurerm_resource_group_policy_assignment.dart'
+    show AzurermResourceGroupPolicyAssignment;
+
 /// Sensitive field paths for `azurerm_resource_group_policy_remediation`.
 const Set<String> _azurermResourceGroupPolicyRemediationSensitive = <String>{};
 
@@ -42,11 +46,11 @@ final class AzurermResourceGroupPolicyRemediation extends Resource {
     TfArg<List<String>>? locationFilters,
     required TfArg<String> name,
     TfArg<num>? parallelDeployments,
-    required TfArg<String> policyAssignmentId,
+    required RefTo<AzurermResourceGroupPolicyAssignment> policyAssignmentId,
     TfArg<String>? policyDefinitionReferenceId,
     TfArg<num>? resourceCount,
     ResourceGroupPolicyRemediationResourceDiscoveryMode? resourceDiscoveryMode,
-    required TfArg<String> resourceGroupId,
+    required RefTo<AzurermResourceGroup> resourceGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -58,11 +62,11 @@ final class AzurermResourceGroupPolicyRemediation extends Resource {
            'location_filters': ?locationFilters,
            'name': name,
            'parallel_deployments': ?parallelDeployments,
-           'policy_assignment_id': policyAssignmentId,
+           'policy_assignment_id': policyAssignmentId.encodeAs('id'),
            'policy_definition_reference_id': ?policyDefinitionReferenceId,
            'resource_count': ?resourceCount,
            'resource_discovery_mode': ?resourceDiscoveryMode,
-           'resource_group_id': resourceGroupId,
+           'resource_group_id': resourceGroupId.encodeAs('id'),
          },
        );
 

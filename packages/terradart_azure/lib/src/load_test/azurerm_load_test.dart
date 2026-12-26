@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_load_test`.
@@ -14,13 +17,13 @@ const Set<String> _azurermLoadTestSensitive = <String>{};
 final class LoadTestEncryption {
   const LoadTestEncryption({required this.keyUrl, required this.identity});
 
-  final TfArg<String> keyUrl;
+  final RefTo<AzurermKeyVaultKey> keyUrl;
 
   final LoadTestEncryptionIdentity identity;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_url': keyUrl.toTfJson(),
+    'key_url': keyUrl.encodeAs('id').toTfJson(),
     'identity': identity.encode(),
   };
 }
@@ -34,13 +37,13 @@ final class LoadTestEncryptionIdentity {
     required this.type,
   });
 
-  final TfArg<String> identityId;
+  final RefTo<AzurermUserAssignedIdentity> identityId;
 
   final LoadTestType type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_id': identityId.toTfJson(),
+    'identity_id': identityId.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -63,13 +66,13 @@ extension type const LoadTestType._(TfArg<String> _) implements TfArg<String> {
 final class LoadTestIdentity {
   const LoadTestIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

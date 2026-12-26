@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_application_load_balancer.dart'
+    show AzurermApplicationLoadBalancer;
+import '../network/azurerm_web_application_firewall_policy.dart'
+    show AzurermWebApplicationFirewallPolicy;
+
 /// Sensitive field paths for `azurerm_application_load_balancer_security_policy`.
 const Set<String> _azurermApplicationLoadBalancerSecurityPolicySensitive =
     <String>{};
@@ -10,11 +15,12 @@ const Set<String> _azurermApplicationLoadBalancerSecurityPolicySensitive =
 final class AzurermApplicationLoadBalancerSecurityPolicy extends Resource {
   AzurermApplicationLoadBalancerSecurityPolicy(
     super.localName, {
-    required TfArg<String> applicationLoadBalancerId,
+    required RefTo<AzurermApplicationLoadBalancer> applicationLoadBalancerId,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> webApplicationFirewallPolicyId,
+    required RefTo<AzurermWebApplicationFirewallPolicy>
+    webApplicationFirewallPolicyId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,11 +28,14 @@ final class AzurermApplicationLoadBalancerSecurityPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_load_balancer_id': applicationLoadBalancerId,
+           'application_load_balancer_id': applicationLoadBalancerId.encodeAs(
+             'id',
+           ),
            'location': location,
            'name': name,
            'tags': ?tags,
-           'web_application_firewall_policy_id': webApplicationFirewallPolicyId,
+           'web_application_firewall_policy_id': webApplicationFirewallPolicyId
+               .encodeAs('id'),
          },
        );
 

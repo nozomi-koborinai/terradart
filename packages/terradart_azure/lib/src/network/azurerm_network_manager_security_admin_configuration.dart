@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_security_admin_configuration`.
 const Set<String> _azurermNetworkManagerSecurityAdminConfigurationSensitive =
     <String>{};
@@ -50,7 +52,7 @@ final class AzurermNetworkManagerSecurityAdminConfiguration extends Resource {
     applyOnNetworkIntentPolicyBasedServices,
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -62,7 +64,7 @@ final class AzurermNetworkManagerSecurityAdminConfiguration extends Resource {
                ?applyOnNetworkIntentPolicyBasedServices,
            'description': ?description,
            'name': name,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
          },
        );
 

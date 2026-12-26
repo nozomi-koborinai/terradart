@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lb/azurerm_lb.dart' show AzurermLb;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 
 /// Sensitive field paths for `azurerm_lb_backend_address_pool`.
@@ -104,7 +105,7 @@ extension type const LbBackendAddressPoolType._(TfArg<String> _)
 final class AzurermLbBackendAddressPool extends Resource {
   AzurermLbBackendAddressPool(
     super.localName, {
-    required TfArg<String> loadbalancerId,
+    required RefTo<AzurermLb> loadbalancerId,
     required TfArg<String> name,
     LbBackendAddressPoolSynchronousMode? synchronousMode,
     RefTo<AzurermVirtualNetwork>? virtualNetworkId,
@@ -116,7 +117,7 @@ final class AzurermLbBackendAddressPool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'loadbalancer_id': loadbalancerId,
+           'loadbalancer_id': loadbalancerId.encodeAs('id'),
            'name': name,
            'synchronous_mode': ?synchronousMode,
            'virtual_network_id': ?virtualNetworkId?.encodeAs('id'),

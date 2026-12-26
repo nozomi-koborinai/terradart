@@ -3,7 +3,20 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_function_app_function.dart'
+    show AzurermFunctionAppFunction;
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../relay/azurerm_relay_hybrid_connection.dart'
+    show AzurermRelayHybridConnection;
+import '../servicebus/azurerm_servicebus_queue.dart'
+    show AzurermServicebusQueue;
+import '../servicebus/azurerm_servicebus_topic.dart'
+    show AzurermServicebusTopic;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+import '../storage/azurerm_storage_queue.dart' show AzurermStorageQueue;
 
 /// Sensitive field paths for `azurerm_eventgrid_event_subscription`.
 const Set<String> _azurermEventgridEventSubscriptionSensitive = <String>{
@@ -530,7 +543,7 @@ final class EventgridEventSubscriptionAzureFunctionEndpoint {
     this.preferredBatchSizeInKilobytes,
   });
 
-  final TfArg<String> functionId;
+  final RefTo<AzurermFunctionAppFunction> functionId;
 
   final TfArg<num>? maxEventsPerBatch;
 
@@ -538,7 +551,7 @@ final class EventgridEventSubscriptionAzureFunctionEndpoint {
 
   @internal
   Map<String, Object?> encode() => {
-    'function_id': functionId.toTfJson(),
+    'function_id': functionId.encodeAs('id').toTfJson(),
     'max_events_per_batch': ?maxEventsPerBatch?.toTfJson(),
     'preferred_batch_size_in_kilobytes': ?preferredBatchSizeInKilobytes
         ?.toTfJson(),
@@ -556,12 +569,12 @@ final class EventgridEventSubscriptionDeadLetterIdentity {
 
   final EventgridEventSubscriptionDeadLetterIdentityType type;
 
-  final TfArg<String>? userAssignedIdentity;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentity;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    'user_assigned_identity': ?userAssignedIdentity?.toTfJson(),
+    'user_assigned_identity': ?userAssignedIdentity?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -603,12 +616,12 @@ final class EventgridEventSubscriptionDeliveryIdentity {
 
   final EventgridEventSubscriptionDeadLetterIdentityType type;
 
-  final TfArg<String>? userAssignedIdentity;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentity;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    'user_assigned_identity': ?userAssignedIdentity?.toTfJson(),
+    'user_assigned_identity': ?userAssignedIdentity?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -700,12 +713,14 @@ final class EventgridEventSubscriptionStorageBlobDeadLetterDestination {
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
-  final TfArg<String> storageBlobContainerName;
+  final RefTo<AzurermStorageContainer> storageBlobContainerName;
 
   @internal
   Map<String, Object?> encode() => {
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
-    'storage_blob_container_name': storageBlobContainerName.toTfJson(),
+    'storage_blob_container_name': storageBlobContainerName
+        .encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -721,7 +736,7 @@ final class EventgridEventSubscriptionStorageQueueEndpoint {
 
   final TfArg<num>? queueMessageTimeToLiveInSeconds;
 
-  final TfArg<String> queueName;
+  final RefTo<AzurermStorageQueue> queueName;
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
@@ -729,7 +744,7 @@ final class EventgridEventSubscriptionStorageQueueEndpoint {
   Map<String, Object?> encode() => {
     'queue_message_time_to_live_in_seconds': ?queueMessageTimeToLiveInSeconds
         ?.toTfJson(),
-    'queue_name': queueName.toTfJson(),
+    'queue_name': queueName.encodeAs('name').toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
@@ -799,15 +814,15 @@ final class AzurermEventgridEventSubscription extends Resource {
     super.localName, {
     TfArg<bool>? advancedFilteringOnArraysEnabled,
     EventgridEventSubscriptionEventDeliverySchema? eventDeliverySchema,
-    TfArg<String>? eventhubId,
+    RefTo<AzurermEventhub>? eventhubId,
     TfArg<String>? expirationTimeUtc,
-    TfArg<String>? hybridConnectionId,
+    RefTo<AzurermRelayHybridConnection>? hybridConnectionId,
     TfArg<List<String>>? includedEventTypes,
     TfArg<List<String>>? labels,
     required TfArg<String> name,
     required TfArg<String> scope,
-    TfArg<String>? serviceBusQueueId,
-    TfArg<String>? serviceBusTopicId,
+    RefTo<AzurermServicebusQueue>? serviceBusQueueId,
+    RefTo<AzurermServicebusTopic>? serviceBusTopicId,
     EventgridEventSubscriptionAdvancedFilter? advancedFilter,
     EventgridEventSubscriptionAzureFunctionEndpoint? azureFunctionEndpoint,
     EventgridEventSubscriptionDeadLetterIdentity? deadLetterIdentity,
@@ -829,15 +844,15 @@ final class AzurermEventgridEventSubscription extends Resource {
            'advanced_filtering_on_arrays_enabled':
                ?advancedFilteringOnArraysEnabled,
            'event_delivery_schema': ?eventDeliverySchema,
-           'eventhub_id': ?eventhubId,
+           'eventhub_id': ?eventhubId?.encodeAs('id'),
            'expiration_time_utc': ?expirationTimeUtc,
-           'hybrid_connection_id': ?hybridConnectionId,
+           'hybrid_connection_id': ?hybridConnectionId?.encodeAs('id'),
            'included_event_types': ?includedEventTypes,
            'labels': ?labels,
            'name': name,
            'scope': scope,
-           'service_bus_queue_id': ?serviceBusQueueId,
-           'service_bus_topic_id': ?serviceBusTopicId,
+           'service_bus_queue_id': ?serviceBusQueueId?.encodeAs('id'),
+           'service_bus_topic_id': ?serviceBusTopicId?.encodeAs('id'),
            if (advancedFilter != null)
              'advanced_filter': TfArg.literal(advancedFilter.encode()),
            if (azureFunctionEndpoint != null)

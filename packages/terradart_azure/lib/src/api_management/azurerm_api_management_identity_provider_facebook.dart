@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_identity_provider_facebook`.
@@ -14,7 +16,7 @@ const Set<String> _azurermApiManagementIdentityProviderFacebookSensitive =
 final class AzurermApiManagementIdentityProviderFacebook extends Resource {
   AzurermApiManagementIdentityProviderFacebook(
     super.localName, {
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> appId,
     required Sensitive<String> appSecret,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -25,7 +27,7 @@ final class AzurermApiManagementIdentityProviderFacebook extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'app_id': appId,
            'app_secret': appSecret,
            'resource_group_name': resourceGroupName.encodeAs('name'),

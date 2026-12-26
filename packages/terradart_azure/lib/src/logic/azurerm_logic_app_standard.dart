@@ -3,8 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_secret.dart' show AzurermKeyVaultSecret;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart' show AzurermStorageShare;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_logic_app_standard`.
@@ -78,7 +83,7 @@ sealed class LogicAppStandardStorage {
 
   /// Sets `storage_key_vault_secret_id`.
   const factory LogicAppStandardStorage.storageKeyVaultSecretId(
-    TfArg<String> storageKeyVaultSecretId,
+    RefTo<AzurermKeyVaultSecret> storageKeyVaultSecretId,
   ) = LogicAppStandardStorageKeyVaultSecretId;
 
   /// The Terraform argument this choice sets.
@@ -122,7 +127,7 @@ final class LogicAppStandardStorageKeyVaultSecretId
     extends LogicAppStandardStorage {
   const LogicAppStandardStorageKeyVaultSecretId(this.storageKeyVaultSecretId);
 
-  final TfArg<String> storageKeyVaultSecretId;
+  final RefTo<AzurermKeyVaultSecret> storageKeyVaultSecretId;
 
   @internal
   @override
@@ -131,13 +136,17 @@ final class LogicAppStandardStorageKeyVaultSecretId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'storage_key_vault_secret_id': storageKeyVaultSecretId.toTfJson(),
+    'storage_key_vault_secret_id': storageKeyVaultSecretId
+        .encodeAs('versionless_id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'storage_key_vault_secret_id': storageKeyVaultSecretId,
+    'storage_key_vault_secret_id': storageKeyVaultSecretId.encodeAs(
+      'versionless_id',
+    ),
   };
 }
 
@@ -208,13 +217,13 @@ extension type const LogicAppStandardType._(TfArg<String> _)
 final class LogicAppStandardIdentity {
   const LogicAppStandardIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -641,7 +650,7 @@ final class LogicAppStandardScmIpRestriction {
 final class AzurermLogicAppStandard extends Resource {
   AzurermLogicAppStandard(
     super.localName, {
-    required TfArg<String> appServicePlanId,
+    required RefTo<AzurermServicePlan> appServicePlanId,
     TfArg<Map<String, String>>? appSettings,
     TfArg<String>? bundleVersion,
     TfArg<bool>? clientAffinityEnabled,
@@ -649,7 +658,7 @@ final class AzurermLogicAppStandard extends Resource {
     TfArg<bool>? enabled,
     TfArg<bool>? ftpPublishBasicAuthenticationEnabled,
     TfArg<bool>? httpsOnly,
-    TfArg<String>? keyVaultReferenceIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? keyVaultReferenceIdentityId,
     required TfArg<String> location,
     required TfArg<String> name,
     LogicAppStandardPublicNetworkAccess? publicNetworkAccess,
@@ -657,7 +666,7 @@ final class AzurermLogicAppStandard extends Resource {
     TfArg<bool>? scmPublishBasicAuthenticationEnabled,
     Sensitive<String>? storageAccountAccessKey,
     required LogicAppStandardStorage storage,
-    TfArg<String>? storageAccountShareName,
+    RefTo<AzurermStorageShare>? storageAccountShareName,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? useExtensionBundle,
     TfArg<String>? version,
@@ -673,7 +682,7 @@ final class AzurermLogicAppStandard extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_service_plan_id': appServicePlanId,
+           'app_service_plan_id': appServicePlanId.encodeAs('id'),
            'app_settings': ?appSettings,
            'bundle_version': ?bundleVersion,
            'client_affinity_enabled': ?clientAffinityEnabled,
@@ -682,7 +691,8 @@ final class AzurermLogicAppStandard extends Resource {
            'ftp_publish_basic_authentication_enabled':
                ?ftpPublishBasicAuthenticationEnabled,
            'https_only': ?httpsOnly,
-           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId,
+           'key_vault_reference_identity_id': ?keyVaultReferenceIdentityId
+               ?.encodeAs('id'),
            'location': location,
            'name': name,
            'public_network_access': ?publicNetworkAccess,
@@ -691,7 +701,9 @@ final class AzurermLogicAppStandard extends Resource {
                ?scmPublishBasicAuthenticationEnabled,
            'storage_account_access_key': ?storageAccountAccessKey,
            ...storage.argMap,
-           'storage_account_share_name': ?storageAccountShareName,
+           'storage_account_share_name': ?storageAccountShareName?.encodeAs(
+             'name',
+           ),
            'tags': ?tags,
            'use_extension_bundle': ?useExtensionBundle,
            'version': ?version,

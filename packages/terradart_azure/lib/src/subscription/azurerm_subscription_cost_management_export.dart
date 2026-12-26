@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_subscription_cost_management_export`.
 const Set<String> _azurermSubscriptionCostManagementExportSensitive =
     <String>{};
@@ -36,13 +38,13 @@ final class SubscriptionCostManagementExportDataStorageLocation {
     required this.rootFolderPath,
   });
 
-  final TfArg<String> containerId;
+  final RefTo<AzurermStorageContainer> containerId;
 
   final TfArg<String> rootFolderPath;
 
   @internal
   Map<String, Object?> encode() => {
-    'container_id': containerId.toTfJson(),
+    'container_id': containerId.encodeAs('id').toTfJson(),
     'root_folder_path': rootFolderPath.toTfJson(),
   };
 }

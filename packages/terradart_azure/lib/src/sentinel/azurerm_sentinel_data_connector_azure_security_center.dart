@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+
 /// Sensitive field paths for `azurerm_sentinel_data_connector_azure_security_center`.
 const Set<String> _azurermSentinelDataConnectorAzureSecurityCenterSensitive =
     <String>{};
@@ -12,7 +15,7 @@ const Set<String> _azurermSentinelDataConnectorAzureSecurityCenterSensitive =
 final class AzurermSentinelDataConnectorAzureSecurityCenter extends Resource {
   AzurermSentinelDataConnectorAzureSecurityCenter(
     super.localName, {
-    required TfArg<String> logAnalyticsWorkspaceId,
+    required RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId,
     required TfArg<String> name,
     TfArg<String>? subscriptionId,
     super.lifecycle,
@@ -22,7 +25,7 @@ final class AzurermSentinelDataConnectorAzureSecurityCenter extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'log_analytics_workspace_id': logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': logAnalyticsWorkspaceId.encodeAs('id'),
            'name': name,
            'subscription_id': ?subscriptionId,
          },

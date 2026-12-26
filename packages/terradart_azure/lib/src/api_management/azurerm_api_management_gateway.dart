@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+
 /// Sensitive field paths for `azurerm_api_management_gateway`.
 const Set<String> _azurermApiManagementGatewaySensitive = <String>{};
 
@@ -40,7 +43,7 @@ final class ApiManagementGatewayLocationData {
 final class AzurermApiManagementGateway extends Resource {
   AzurermApiManagementGateway(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     TfArg<String>? description,
     required TfArg<String> name,
     required ApiManagementGatewayLocationData locationData,
@@ -51,7 +54,7 @@ final class AzurermApiManagementGateway extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_management_id': apiManagementId,
+           'api_management_id': apiManagementId.encodeAs('id'),
            'description': ?description,
            'name': name,
            'location_data': TfArg.literal(locationData.encode()),

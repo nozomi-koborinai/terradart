@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../private_dns/azurerm_private_dns_resolver.dart'
+    show AzurermPrivateDnsResolver;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_inbound_endpoint`.
@@ -68,7 +70,7 @@ final class AzurermPrivateDnsResolverInboundEndpoint extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> privateDnsResolverId,
+    required RefTo<AzurermPrivateDnsResolver> privateDnsResolverId,
     TfArg<Map<String, String>>? tags,
     required PrivateDnsResolverInboundEndpointIpConfigurations ipConfigurations,
     super.lifecycle,
@@ -80,7 +82,7 @@ final class AzurermPrivateDnsResolverInboundEndpoint extends Resource {
          argMap: {
            'location': location,
            'name': name,
-           'private_dns_resolver_id': privateDnsResolverId,
+           'private_dns_resolver_id': privateDnsResolverId.encodeAs('id'),
            'tags': ?tags,
            'ip_configurations': TfArg.literal(ipConfigurations.encode()),
          },

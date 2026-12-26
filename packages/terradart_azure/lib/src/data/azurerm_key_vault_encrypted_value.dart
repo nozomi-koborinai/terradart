@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
+
 /// Sensitive field paths for `azurerm_key_vault_encrypted_value`.
 const Set<String> _azurermKeyVaultEncryptedValueSensitive = <String>{
   'decoded_plain_text_value',
@@ -42,7 +44,7 @@ final class DataAzurermKeyVaultEncryptedValue extends Data {
     super.localName, {
     required DataKeyVaultEncryptedValueAlgorithm algorithm,
     Sensitive<String>? encryptedData,
-    required TfArg<String> keyVaultKeyId,
+    required RefTo<AzurermKeyVaultKey> keyVaultKeyId,
     Sensitive<String>? plainTextValue,
     super.dependsOn,
     super.provider,
@@ -52,7 +54,7 @@ final class DataAzurermKeyVaultEncryptedValue extends Data {
          argMap: {
            'algorithm': algorithm,
            'encrypted_data': ?encryptedData,
-           'key_vault_key_id': keyVaultKeyId,
+           'key_vault_key_id': keyVaultKeyId.encodeAs('id'),
            'plain_text_value': ?plainTextValue,
          },
        );

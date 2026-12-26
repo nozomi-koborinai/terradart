@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elastic/azurerm_elastic_san_volume_group.dart'
+    show AzurermElasticSanVolumeGroup;
+
 /// Sensitive field paths for `azurerm_elastic_san_volume_snapshot`.
 const Set<String> _azurermElasticSanVolumeSnapshotSensitive = <String>{};
 
@@ -10,13 +13,16 @@ final class DataAzurermElasticSanVolumeSnapshot extends Data {
   DataAzurermElasticSanVolumeSnapshot(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> volumeGroupId,
+    required RefTo<AzurermElasticSanVolumeGroup> volumeGroupId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'volume_group_id': volumeGroupId},
+         argMap: {
+           'name': name,
+           'volume_group_id': volumeGroupId.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'azurerm_elastic_san_volume_snapshot';

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+
 /// Sensitive field paths for `azurerm_data_factory_linked_service_cosmosdb_mongoapi`.
 const Set<String> _azurermDataFactoryLinkedServiceCosmosdbMongoapiSensitive =
     <String>{'connection_string'};
@@ -16,7 +18,7 @@ final class AzurermDataFactoryLinkedServiceCosmosdbMongoapi extends Resource {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     Sensitive<String>? connectionString,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? database,
     TfArg<String>? description,
     TfArg<String>? integrationRuntimeName,
@@ -33,7 +35,7 @@ final class AzurermDataFactoryLinkedServiceCosmosdbMongoapi extends Resource {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            'connection_string': ?connectionString,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'database': ?database,
            'description': ?description,
            'integration_runtime_name': ?integrationRuntimeName,

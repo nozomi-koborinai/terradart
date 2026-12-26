@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vpn/azurerm_vpn_gateway.dart' show AzurermVpnGateway;
+
 /// Sensitive field paths for `azurerm_vpn_gateway_nat_rule`.
 const Set<String> _azurermVpnGatewayNatRuleSensitive = <String>{};
 
@@ -108,7 +110,7 @@ final class AzurermVpnGatewayNatRule extends Resource {
     VpnGatewayNatRuleMode? mode,
     required TfArg<String> name,
     VpnGatewayNatRuleType? type,
-    required TfArg<String> vpnGatewayId,
+    required RefTo<AzurermVpnGateway> vpnGatewayId,
     List<VpnGatewayNatRuleExternalMapping>? externalMapping,
     List<VpnGatewayNatRuleInternalMapping>? internalMapping,
     super.lifecycle,
@@ -122,7 +124,7 @@ final class AzurermVpnGatewayNatRule extends Resource {
            'mode': ?mode,
            'name': name,
            'type': ?type,
-           'vpn_gateway_id': vpnGatewayId,
+           'vpn_gateway_id': vpnGatewayId.encodeAs('id'),
            if (externalMapping != null)
              'external_mapping': TfArg.literal([
                for (final e in externalMapping) e.encode(),

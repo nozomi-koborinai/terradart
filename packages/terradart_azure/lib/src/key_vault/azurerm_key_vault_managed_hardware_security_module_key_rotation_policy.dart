@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault_managed_hardware_security_module_key.dart'
+    show AzurermKeyVaultManagedHardwareSecurityModuleKey;
+
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_key_rotation_policy`.
 const Set<String>
 _azurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicySensitive =
@@ -96,7 +99,8 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy
   AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy(
     super.localName, {
     required TfArg<String> expireAfter,
-    required TfArg<String> managedHsmKeyId,
+    required RefTo<AzurermKeyVaultManagedHardwareSecurityModuleKey>
+    managedHsmKeyId,
     required KeyVaultManagedHardwareSecurityModuleKeyRotationPolicyTime time,
     super.lifecycle,
     super.dependsOn,
@@ -106,7 +110,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy
          terraformType: tfType,
          argMap: {
            'expire_after': expireAfter,
-           'managed_hsm_key_id': managedHsmKeyId,
+           'managed_hsm_key_id': managedHsmKeyId.encodeAs('id'),
            ...time.argMap,
          },
        );

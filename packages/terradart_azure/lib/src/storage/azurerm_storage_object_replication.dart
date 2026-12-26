@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_storage_object_replication`.
 const Set<String> _azurermStorageObjectReplicationSensitive = <String>{};
 
@@ -19,18 +22,20 @@ final class StorageObjectReplicationRules {
 
   final TfArg<String>? copyBlobsCreatedAfter;
 
-  final TfArg<String> destinationContainerName;
+  final RefTo<AzurermStorageContainer> destinationContainerName;
 
   final TfArg<List<String>>? filterOutBlobsWithPrefix;
 
-  final TfArg<String> sourceContainerName;
+  final RefTo<AzurermStorageContainer> sourceContainerName;
 
   @internal
   Map<String, Object?> encode() => {
     'copy_blobs_created_after': ?copyBlobsCreatedAfter?.toTfJson(),
-    'destination_container_name': destinationContainerName.toTfJson(),
+    'destination_container_name': destinationContainerName
+        .encodeAs('name')
+        .toTfJson(),
     'filter_out_blobs_with_prefix': ?filterOutBlobsWithPrefix?.toTfJson(),
-    'source_container_name': sourceContainerName.toTfJson(),
+    'source_container_name': sourceContainerName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -40,9 +45,9 @@ final class StorageObjectReplicationRules {
 final class AzurermStorageObjectReplication extends Resource {
   AzurermStorageObjectReplication(
     super.localName, {
-    required TfArg<String> destinationStorageAccountId,
+    required RefTo<AzurermStorageAccount> destinationStorageAccountId,
     TfArg<bool>? metricsEnabled,
-    required TfArg<String> sourceStorageAccountId,
+    required RefTo<AzurermStorageAccount> sourceStorageAccountId,
     required List<StorageObjectReplicationRules> rules,
     super.lifecycle,
     super.dependsOn,
@@ -51,9 +56,10 @@ final class AzurermStorageObjectReplication extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'destination_storage_account_id': destinationStorageAccountId,
+           'destination_storage_account_id': destinationStorageAccountId
+               .encodeAs('id'),
            'metrics_enabled': ?metricsEnabled,
-           'source_storage_account_id': sourceStorageAccountId,
+           'source_storage_account_id': sourceStorageAccountId.encodeAs('id'),
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );

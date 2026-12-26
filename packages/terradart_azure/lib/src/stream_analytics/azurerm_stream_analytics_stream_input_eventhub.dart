@@ -3,7 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub.dart' show AzurermEventhub;
+import '../eventhub/azurerm_eventhub_consumer_group.dart'
+    show AzurermEventhubConsumerGroup;
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_job.dart'
+    show AzurermStreamAnalyticsJob;
 
 /// Sensitive field paths for `azurerm_stream_analytics_stream_input_eventhub`.
 const Set<String> _azurermStreamAnalyticsStreamInputEventhubSensitive =
@@ -149,15 +156,15 @@ final class AzurermStreamAnalyticsStreamInputEventhub extends Resource {
   AzurermStreamAnalyticsStreamInputEventhub(
     super.localName, {
     StreamAnalyticsStreamInputEventhubAuthenticationMode? authenticationMode,
-    TfArg<String>? eventhubConsumerGroupName,
-    required TfArg<String> eventhubName,
+    RefTo<AzurermEventhubConsumerGroup>? eventhubConsumerGroupName,
+    required RefTo<AzurermEventhub> eventhubName,
     required TfArg<String> name,
     TfArg<String>? partitionKey,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> servicebusNamespace,
+    required RefTo<AzurermEventhubNamespace> servicebusNamespace,
     Sensitive<String>? sharedAccessPolicyKey,
     TfArg<String>? sharedAccessPolicyName,
-    required TfArg<String> streamAnalyticsJobName,
+    required RefTo<AzurermStreamAnalyticsJob> streamAnalyticsJobName,
     required StreamAnalyticsStreamInputEventhubSerialization serialization,
     super.lifecycle,
     super.dependsOn,
@@ -167,15 +174,17 @@ final class AzurermStreamAnalyticsStreamInputEventhub extends Resource {
          terraformType: tfType,
          argMap: {
            'authentication_mode': ?authenticationMode,
-           'eventhub_consumer_group_name': ?eventhubConsumerGroupName,
-           'eventhub_name': eventhubName,
+           'eventhub_consumer_group_name': ?eventhubConsumerGroupName?.encodeAs(
+             'name',
+           ),
+           'eventhub_name': eventhubName.encodeAs('name'),
            'name': name,
            'partition_key': ?partitionKey,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'servicebus_namespace': servicebusNamespace,
+           'servicebus_namespace': servicebusNamespace.encodeAs('name'),
            'shared_access_policy_key': ?sharedAccessPolicyKey,
            'shared_access_policy_name': ?sharedAccessPolicyName,
-           'stream_analytics_job_name': streamAnalyticsJobName,
+           'stream_analytics_job_name': streamAnalyticsJobName.encodeAs('name'),
            'serialization': TfArg.literal(serialization.encode()),
          },
        );

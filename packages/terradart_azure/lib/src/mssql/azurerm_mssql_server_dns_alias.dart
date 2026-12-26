@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+
 /// Sensitive field paths for `azurerm_mssql_server_dns_alias`.
 const Set<String> _azurermMssqlServerDnsAliasSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _azurermMssqlServerDnsAliasSensitive = <String>{};
 final class AzurermMssqlServerDnsAlias extends Resource {
   AzurermMssqlServerDnsAlias(
     super.localName, {
-    required TfArg<String> mssqlServerId,
+    required RefTo<AzurermMssqlServer> mssqlServerId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +19,10 @@ final class AzurermMssqlServerDnsAlias extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'mssql_server_id': mssqlServerId, 'name': name},
+         argMap: {
+           'mssql_server_id': mssqlServerId.encodeAs('id'),
+           'name': name,
+         },
        );
 
   static const String tfType = 'azurerm_mssql_server_dns_alias';

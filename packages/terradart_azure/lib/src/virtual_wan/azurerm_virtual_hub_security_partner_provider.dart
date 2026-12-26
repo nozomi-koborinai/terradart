@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
 
 /// Sensitive field paths for `azurerm_virtual_hub_security_partner_provider`.
 const Set<String> _azurermVirtualHubSecurityPartnerProviderSensitive =
@@ -51,7 +52,7 @@ final class AzurermVirtualHubSecurityPartnerProvider extends Resource {
     required VirtualHubSecurityPartnerProviderSecurityProviderName
     securityProviderName,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? virtualHubId,
+    RefTo<AzurermVirtualHub>? virtualHubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -64,7 +65,7 @@ final class AzurermVirtualHubSecurityPartnerProvider extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'security_provider_name': securityProviderName,
            'tags': ?tags,
-           'virtual_hub_id': ?virtualHubId,
+           'virtual_hub_id': ?virtualHubId?.encodeAs('id'),
          },
        );
 

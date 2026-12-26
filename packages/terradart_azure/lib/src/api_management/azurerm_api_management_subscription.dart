@@ -3,6 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
+import '../api_management/azurerm_api_management_product.dart'
+    show AzurermApiManagementProduct;
+import '../api_management/azurerm_api_management_user.dart'
+    show AzurermApiManagementUser;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_api_management_subscription`.
@@ -58,12 +66,13 @@ sealed class ApiManagementSubscriptionScope {
   const ApiManagementSubscriptionScope();
 
   /// Sets `api_id`.
-  const factory ApiManagementSubscriptionScope.apiId(TfArg<String> apiId) =
-      ApiManagementSubscriptionScopeApiId;
+  const factory ApiManagementSubscriptionScope.apiId(
+    RefTo<AzurermApiManagementApi> apiId,
+  ) = ApiManagementSubscriptionScopeApiId;
 
   /// Sets `product_id`.
   const factory ApiManagementSubscriptionScope.productId(
-    TfArg<String> productId,
+    RefTo<AzurermApiManagementProduct> productId,
   ) = ApiManagementSubscriptionScopeProductId;
 
   /// The Terraform argument this choice sets.
@@ -84,7 +93,7 @@ final class ApiManagementSubscriptionScopeApiId
     extends ApiManagementSubscriptionScope {
   const ApiManagementSubscriptionScopeApiId(this.apiId);
 
-  final TfArg<String> apiId;
+  final RefTo<AzurermApiManagementApi> apiId;
 
   @internal
   @override
@@ -92,11 +101,11 @@ final class ApiManagementSubscriptionScopeApiId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'api_id': apiId.toTfJson()};
+  Map<String, Object?> encode() => {'api_id': apiId.encodeAs('id').toTfJson()};
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'api_id': apiId};
+  Map<String, TfArg<Object?>> get argMap => {'api_id': apiId.encodeAs('id')};
 }
 
 /// The [ApiManagementSubscriptionScope.productId] choice: sets `product_id`.
@@ -104,7 +113,7 @@ final class ApiManagementSubscriptionScopeProductId
     extends ApiManagementSubscriptionScope {
   const ApiManagementSubscriptionScopeProductId(this.productId);
 
-  final TfArg<String> productId;
+  final RefTo<AzurermApiManagementProduct> productId;
 
   @internal
   @override
@@ -112,11 +121,15 @@ final class ApiManagementSubscriptionScopeProductId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'product_id': productId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'product_id': productId.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'product_id': productId};
+  Map<String, TfArg<Object?>> get argMap => {
+    'product_id': productId.encodeAs('id'),
+  };
 }
 
 /// Factory wrapper for `azurerm_api_management_subscription`.
@@ -127,14 +140,14 @@ final class AzurermApiManagementSubscription extends Resource {
     super.localName, {
     TfArg<bool>? allowTracing,
     ApiManagementSubscriptionScope? scope,
-    required TfArg<String> apiManagementName,
+    required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> displayName,
     Sensitive<String>? primaryKey,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     Sensitive<String>? secondaryKey,
     ApiManagementSubscriptionState? state,
     TfArg<String>? subscriptionId,
-    TfArg<String>? userId,
+    RefTo<AzurermApiManagementUser>? userId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -144,14 +157,14 @@ final class AzurermApiManagementSubscription extends Resource {
          argMap: {
            'allow_tracing': ?allowTracing,
            ...?scope?.argMap,
-           'api_management_name': apiManagementName,
+           'api_management_name': apiManagementName.encodeAs('name'),
            'display_name': displayName,
            'primary_key': ?primaryKey,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'secondary_key': ?secondaryKey,
            'state': ?state,
            'subscription_id': ?subscriptionId,
-           'user_id': ?userId,
+           'user_id': ?userId?.encodeAs('id'),
          },
        );
 

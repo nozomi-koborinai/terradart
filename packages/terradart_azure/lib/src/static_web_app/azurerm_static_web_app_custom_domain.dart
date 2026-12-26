@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../static_web_app/azurerm_static_web_app.dart' show AzurermStaticWebApp;
+
 /// Sensitive field paths for `azurerm_static_web_app_custom_domain`.
 const Set<String> _azurermStaticWebAppCustomDomainSensitive = <String>{
   'validation_token',
@@ -35,7 +37,7 @@ final class AzurermStaticWebAppCustomDomain extends Resource {
   AzurermStaticWebAppCustomDomain(
     super.localName, {
     required TfArg<String> domainName,
-    required TfArg<String> staticWebAppId,
+    required RefTo<AzurermStaticWebApp> staticWebAppId,
     required StaticWebAppCustomDomainValidationType validationType,
     super.lifecycle,
     super.dependsOn,
@@ -45,7 +47,7 @@ final class AzurermStaticWebAppCustomDomain extends Resource {
          terraformType: tfType,
          argMap: {
            'domain_name': domainName,
-           'static_web_app_id': staticWebAppId,
+           'static_web_app_id': staticWebAppId.encodeAs('id'),
            'validation_type': validationType,
          },
        );

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../security/azurerm_security_center_assessment_policy.dart'
+    show AzurermSecurityCenterAssessmentPolicy;
+
 /// Sensitive field paths for `azurerm_security_center_assessment`.
 const Set<String> _azurermSecurityCenterAssessmentSensitive = <String>{};
 
@@ -37,7 +40,7 @@ final class AzurermSecurityCenterAssessment extends Resource {
   AzurermSecurityCenterAssessment(
     super.localName, {
     TfArg<Map<String, String>>? additionalData,
-    required TfArg<String> assessmentPolicyId,
+    required RefTo<AzurermSecurityCenterAssessmentPolicy> assessmentPolicyId,
     required TfArg<String> targetResourceId,
     required SecurityCenterAssessmentStatus status,
     super.lifecycle,
@@ -48,7 +51,7 @@ final class AzurermSecurityCenterAssessment extends Resource {
          terraformType: tfType,
          argMap: {
            'additional_data': ?additionalData,
-           'assessment_policy_id': assessmentPolicyId,
+           'assessment_policy_id': assessmentPolicyId.encodeAs('id'),
            'target_resource_id': targetResourceId,
            'status': TfArg.literal(status.encode()),
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logic/azurerm_logic_app_integration_account.dart'
+    show AzurermLogicAppIntegrationAccount;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_batch_configuration`.
@@ -258,7 +260,7 @@ final class AzurermLogicAppIntegrationAccountBatchConfiguration
   AzurermLogicAppIntegrationAccountBatchConfiguration(
     super.localName, {
     required TfArg<String> batchGroupName,
-    required TfArg<String> integrationAccountName,
+    required RefTo<AzurermLogicAppIntegrationAccount> integrationAccountName,
     TfArg<Map<String, String>>? metadata,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -272,7 +274,7 @@ final class AzurermLogicAppIntegrationAccountBatchConfiguration
          terraformType: tfType,
          argMap: {
            'batch_group_name': batchGroupName,
-           'integration_account_name': integrationAccountName,
+           'integration_account_name': integrationAccountName.encodeAs('name'),
            'metadata': ?metadata,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

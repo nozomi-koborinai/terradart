@@ -3,7 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/azurerm_healthcare_workspace.dart'
+    show AzurermHealthcareWorkspace;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_data_lake_gen2_filesystem.dart'
+    show AzurermStorageDataLakeGen2Filesystem;
 
 /// Sensitive field paths for `azurerm_healthcare_dicom_service`.
 const Set<String> _azurermHealthcareDicomServiceSensitive = <String>{};
@@ -46,13 +53,13 @@ final class HealthcareDicomServiceCors {
 final class HealthcareDicomServiceIdentity {
   const HealthcareDicomServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -66,13 +73,13 @@ final class HealthcareDicomServiceStorage {
     required this.storageAccountId,
   });
 
-  final TfArg<String> fileSystemName;
+  final RefTo<AzurermStorageDataLakeGen2Filesystem> fileSystemName;
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
-    'file_system_name': fileSystemName.toTfJson(),
+    'file_system_name': fileSystemName.encodeAs('name').toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
@@ -84,12 +91,12 @@ final class AzurermHealthcareDicomService extends Resource {
   AzurermHealthcareDicomService(
     super.localName, {
     TfArg<bool>? dataPartitionsEnabled,
-    TfArg<String>? encryptionKeyUrl,
+    RefTo<AzurermKeyVaultKey>? encryptionKeyUrl,
     required TfArg<String> location,
     required TfArg<String> name,
     TfArg<bool>? publicNetworkAccessEnabled,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermHealthcareWorkspace> workspaceId,
     HealthcareDicomServiceCors? cors,
     HealthcareDicomServiceIdentity? identity,
     HealthcareDicomServiceStorage? storage,
@@ -101,12 +108,12 @@ final class AzurermHealthcareDicomService extends Resource {
          terraformType: tfType,
          argMap: {
            'data_partitions_enabled': ?dataPartitionsEnabled,
-           'encryption_key_url': ?encryptionKeyUrl,
+           'encryption_key_url': ?encryptionKeyUrl?.encodeAs('id'),
            'location': location,
            'name': name,
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
            if (cors != null) 'cors': TfArg.literal(cors.encode()),
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
            if (storage != null) 'storage': TfArg.literal(storage.encode()),

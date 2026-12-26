@@ -3,7 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
@@ -82,17 +89,19 @@ final class MachineLearningWorkspaceEncryption {
     this.userAssignedIdentityId,
   });
 
-  final TfArg<String> keyId;
+  final RefTo<AzurermKeyVaultKey> keyId;
 
   final RefTo<AzurermKeyVault> keyVaultId;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_id': keyId.toTfJson(),
+    'key_id': keyId.encodeAs('id').toTfJson(),
     'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -129,13 +138,13 @@ final class MachineLearningWorkspaceIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -212,8 +221,8 @@ final class MachineLearningWorkspaceServerlessCompute {
 final class AzurermMachineLearningWorkspace extends Resource {
   AzurermMachineLearningWorkspace(
     super.localName, {
-    required TfArg<String> applicationInsightsId,
-    TfArg<String>? containerRegistryId,
+    required RefTo<AzurermApplicationInsights> applicationInsightsId,
+    RefTo<AzurermContainerRegistry>? containerRegistryId,
     TfArg<String>? description,
     TfArg<String>? friendlyName,
     TfArg<bool>? highBusinessImpact,
@@ -222,7 +231,7 @@ final class AzurermMachineLearningWorkspace extends Resource {
     MachineLearningWorkspaceKind? kind,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? primaryUserAssignedIdentity,
+    RefTo<AzurermUserAssignedIdentity>? primaryUserAssignedIdentity,
     TfArg<bool>? publicNetworkAccessEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<bool>? serviceSideEncryptionEnabled,
@@ -243,8 +252,8 @@ final class AzurermMachineLearningWorkspace extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_insights_id': applicationInsightsId,
-           'container_registry_id': ?containerRegistryId,
+           'application_insights_id': applicationInsightsId.encodeAs('id'),
+           'container_registry_id': ?containerRegistryId?.encodeAs('id'),
            'description': ?description,
            'friendly_name': ?friendlyName,
            'high_business_impact': ?highBusinessImpact,
@@ -253,7 +262,8 @@ final class AzurermMachineLearningWorkspace extends Resource {
            'kind': ?kind,
            'location': location,
            'name': name,
-           'primary_user_assigned_identity': ?primaryUserAssignedIdentity,
+           'primary_user_assigned_identity': ?primaryUserAssignedIdentity
+               ?.encodeAs('id'),
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'service_side_encryption_enabled': ?serviceSideEncryptionEnabled,

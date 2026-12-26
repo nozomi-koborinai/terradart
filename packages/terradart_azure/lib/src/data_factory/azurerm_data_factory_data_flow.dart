@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_flowlet_data_flow.dart'
+    show AzurermDataFactoryFlowletDataFlow;
+
 /// Sensitive field paths for `azurerm_data_factory_data_flow`.
 const Set<String> _azurermDataFactoryDataFlowSensitive = <String>{};
 
@@ -77,14 +81,14 @@ final class DataFactoryDataFlowFlowlet {
 
   final TfArg<String>? datasetParameters;
 
-  final TfArg<String> name;
+  final RefTo<AzurermDataFactoryFlowletDataFlow> name;
 
   final TfArg<Map<String, String>>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_parameters': ?datasetParameters?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
   };
 }
@@ -228,7 +232,7 @@ final class AzurermDataFactoryDataFlow extends Resource {
   AzurermDataFactoryDataFlow(
     super.localName, {
     TfArg<List<String>>? annotations,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
     required TfArg<String> name,
@@ -245,7 +249,7 @@ final class AzurermDataFactoryDataFlow extends Resource {
          terraformType: tfType,
          argMap: {
            'annotations': ?annotations,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
            'name': name,

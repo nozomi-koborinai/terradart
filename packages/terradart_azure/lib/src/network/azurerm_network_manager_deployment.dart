@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_deployment`.
 const Set<String> _azurermNetworkManagerDeploymentSensitive = <String>{};
 
@@ -38,7 +40,7 @@ final class AzurermNetworkManagerDeployment extends Resource {
     super.localName, {
     required TfArg<List<String>> configurationIds,
     required TfArg<String> location,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     required NetworkManagerDeploymentScopeAccess scopeAccess,
     TfArg<Map<String, String>>? triggers,
     super.lifecycle,
@@ -50,7 +52,7 @@ final class AzurermNetworkManagerDeployment extends Resource {
          argMap: {
            'configuration_ids': configurationIds,
            'location': location,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
            'scope_access': scopeAccess,
            'triggers': ?triggers,
          },

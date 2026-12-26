@@ -16,6 +16,10 @@ const _catalog = {
   'aws_sagemaker_image',
   'aws_iam_role',
   'aws_ssoadmin_region',
+  'azurerm_servicebus_subscription',
+  'azurerm_servicebus_subscription_rule',
+  'azurerm_subscription',
+  'azurerm_key_vault',
 };
 
 void main() {
@@ -34,6 +38,22 @@ void main() {
     expect(
       namedFactory('aws_sagemaker_domain', 'iam_role_arn', _catalog),
       'aws_iam_role',
+    );
+    expect(
+      namedFactory(
+        'azurerm_servicebus_subscription_rule',
+        'subscription_id',
+        _catalog,
+      ),
+      'azurerm_servicebus_subscription',
+    );
+    expect(
+      namedFactory(
+        'azurerm_servicebus_subscription_rule',
+        'key_vault_id',
+        _catalog,
+      ),
+      'azurerm_key_vault',
     );
   });
 

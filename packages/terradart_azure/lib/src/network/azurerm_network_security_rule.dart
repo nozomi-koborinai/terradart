@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_application_security_group.dart'
+    show AzurermApplicationSecurityGroup;
+import '../network/azurerm_network_security_group.dart'
+    show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_network_security_rule`.
@@ -87,7 +91,8 @@ sealed class NetworkSecurityRuleDestination {
 
   /// Sets `destination_application_security_group_ids`.
   const factory NetworkSecurityRuleDestination.destinationApplicationSecurityGroupIds(
-    TfArg<List<String>> destinationApplicationSecurityGroupIds,
+    TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+    destinationApplicationSecurityGroupIds,
   ) = NetworkSecurityRuleDestinationApplicationSecurityGroupIds;
 
   /// The Terraform argument this choice sets.
@@ -162,7 +167,8 @@ final class NetworkSecurityRuleDestinationApplicationSecurityGroupIds
     this.destinationApplicationSecurityGroupIds,
   );
 
-  final TfArg<List<String>> destinationApplicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+  destinationApplicationSecurityGroupIds;
 
   @internal
   @override
@@ -172,14 +178,14 @@ final class NetworkSecurityRuleDestinationApplicationSecurityGroupIds
   @override
   Map<String, Object?> encode() => {
     'destination_application_security_group_ids':
-        destinationApplicationSecurityGroupIds.toTfJson(),
+        destinationApplicationSecurityGroupIds.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
     'destination_application_security_group_ids':
-        destinationApplicationSecurityGroupIds,
+        destinationApplicationSecurityGroupIds.encodeAs('id'),
   };
 }
 
@@ -202,7 +208,8 @@ sealed class NetworkSecurityRuleSource {
 
   /// Sets `source_application_security_group_ids`.
   const factory NetworkSecurityRuleSource.sourceApplicationSecurityGroupIds(
-    TfArg<List<String>> sourceApplicationSecurityGroupIds,
+    TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+    sourceApplicationSecurityGroupIds,
   ) = NetworkSecurityRuleSourceApplicationSecurityGroupIds;
 
   /// The Terraform argument this choice sets.
@@ -273,7 +280,8 @@ final class NetworkSecurityRuleSourceApplicationSecurityGroupIds
     this.sourceApplicationSecurityGroupIds,
   );
 
-  final TfArg<List<String>> sourceApplicationSecurityGroupIds;
+  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>
+  sourceApplicationSecurityGroupIds;
 
   @internal
   @override
@@ -283,13 +291,15 @@ final class NetworkSecurityRuleSourceApplicationSecurityGroupIds
   @override
   Map<String, Object?> encode() => {
     'source_application_security_group_ids': sourceApplicationSecurityGroupIds
+        .encodeAs('id')
         .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'source_application_security_group_ids': sourceApplicationSecurityGroupIds,
+    'source_application_security_group_ids': sourceApplicationSecurityGroupIds
+        .encodeAs('id'),
   };
 }
 
@@ -469,7 +479,7 @@ final class AzurermNetworkSecurityRule extends Resource {
     NetworkSecurityRuleDestinationPortRange? destinationPortRange,
     required NetworkSecurityRuleDirection direction,
     required TfArg<String> name,
-    required TfArg<String> networkSecurityGroupName,
+    required RefTo<AzurermNetworkSecurityGroup> networkSecurityGroupName,
     required TfArg<num> priority,
     required NetworkSecurityRuleProtocol protocol,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -488,7 +498,9 @@ final class AzurermNetworkSecurityRule extends Resource {
            ...?destinationPortRange?.argMap,
            'direction': direction,
            'name': name,
-           'network_security_group_name': networkSecurityGroupName,
+           'network_security_group_name': networkSecurityGroupName.encodeAs(
+             'name',
+           ),
            'priority': priority,
            'protocol': protocol,
            'resource_group_name': resourceGroupName.encodeAs('name'),

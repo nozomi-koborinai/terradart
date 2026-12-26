@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iothub/azurerm_iothub.dart' show AzurermIothub;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_iot_security_solution`.
@@ -35,12 +38,12 @@ final class IotSecuritySolutionAdditionalWorkspace {
 
   final TfArg<List<String>> dataTypes;
 
-  final TfArg<String> workspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> workspaceId;
 
   @internal
   Map<String, Object?> encode() => {
     'data_types': dataTypes.toTfJson(),
-    'workspace_id': workspaceId.toTfJson(),
+    'workspace_id': workspaceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -132,9 +135,9 @@ final class AzurermIotSecuritySolution extends Resource {
     required TfArg<String> displayName,
     TfArg<bool>? enabled,
     EnumList<IotSecuritySolutionEventsToExport>? eventsToExport,
-    required TfArg<List<String>> iothubIds,
+    required TfArg<List<RefTo<AzurermIothub>>> iothubIds,
     required TfArg<String> location,
-    TfArg<String>? logAnalyticsWorkspaceId,
+    RefTo<AzurermLogAnalyticsWorkspace>? logAnalyticsWorkspaceId,
     TfArg<bool>? logUnmaskedIpsEnabled,
     required TfArg<String> name,
     TfArg<String>? queryForResources,
@@ -154,9 +157,11 @@ final class AzurermIotSecuritySolution extends Resource {
            'display_name': displayName,
            'enabled': ?enabled,
            'events_to_export': ?eventsToExport,
-           'iothub_ids': iothubIds,
+           'iothub_ids': iothubIds.encodeAs('id'),
            'location': location,
-           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId,
+           'log_analytics_workspace_id': ?logAnalyticsWorkspaceId?.encodeAs(
+             'id',
+           ),
            'log_unmasked_ips_enabled': ?logUnmaskedIpsEnabled,
            'name': name,
            'query_for_resources': ?queryForResources,

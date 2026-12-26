@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed_application/azurerm_managed_application_definition.dart'
+    show AzurermManagedApplicationDefinition;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_managed_application`.
@@ -82,7 +84,7 @@ final class ManagedApplicationPlan {
 final class AzurermManagedApplication extends Resource {
   AzurermManagedApplication(
     super.localName, {
-    TfArg<String>? applicationDefinitionId,
+    RefTo<AzurermManagedApplicationDefinition>? applicationDefinitionId,
     required ManagedApplicationKind kind,
     required TfArg<String> location,
     required TfArg<String> managedResourceGroupName,
@@ -99,7 +101,9 @@ final class AzurermManagedApplication extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_definition_id': ?applicationDefinitionId,
+           'application_definition_id': ?applicationDefinitionId?.encodeAs(
+             'id',
+           ),
            'kind': kind,
            'location': location,
            'managed_resource_group_name': managedResourceGroupName,

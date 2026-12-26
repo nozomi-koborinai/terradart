@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/azurerm_backup_policy_vm.dart' show AzurermBackupPolicyVm;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_backup_protected_vm`.
@@ -117,10 +120,10 @@ final class BackupProtectedVmIncludeDiskLuns extends BackupProtectedVmDiskLuns {
 final class AzurermBackupProtectedVm extends Resource {
   AzurermBackupProtectedVm(
     super.localName, {
-    TfArg<String>? backupPolicyId,
+    RefTo<AzurermBackupPolicyVm>? backupPolicyId,
     BackupProtectedVmDiskLuns? diskLuns,
     BackupProtectedVmProtectionState? protectionState,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? sourceVmId,
     super.lifecycle,
@@ -130,10 +133,10 @@ final class AzurermBackupProtectedVm extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_policy_id': ?backupPolicyId,
+           'backup_policy_id': ?backupPolicyId?.encodeAs('id'),
            ...?diskLuns?.argMap,
            'protection_state': ?protectionState,
-           'recovery_vault_name': recoveryVaultName,
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'source_vm_id': ?sourceVmId,
          },

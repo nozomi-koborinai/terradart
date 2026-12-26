@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
 import '../role/azurerm_role_management_policy.dart';
 
 /// Sensitive field paths for `azurerm_role_management_policy`.
@@ -11,14 +12,17 @@ const Set<String> _azurermRoleManagementPolicySensitive = <String>{};
 final class DataAzurermRoleManagementPolicy extends Data {
   DataAzurermRoleManagementPolicy(
     super.localName, {
-    required TfArg<String> roleDefinitionId,
+    required RefTo<AzurermRoleDefinition> roleDefinitionId,
     required TfArg<String> scope,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'role_definition_id': roleDefinitionId, 'scope': scope},
+         argMap: {
+           'role_definition_id': roleDefinitionId.encodeAs('id'),
+           'scope': scope,
+         },
        );
 
   static const String tfType = 'azurerm_role_management_policy';

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_factory/azurerm_data_factory.dart' show AzurermDataFactory;
+import '../data_factory/azurerm_data_factory_linked_service_cosmosdb.dart'
+    show AzurermDataFactoryLinkedServiceCosmosdb;
+
 /// Sensitive field paths for `azurerm_data_factory_dataset_cosmosdb_sqlapi`.
 const Set<String> _azurermDataFactoryDatasetCosmosdbSqlapiSensitive =
     <String>{};
@@ -115,10 +119,10 @@ final class AzurermDataFactoryDatasetCosmosdbSqlapi extends Resource {
     TfArg<Map<String, String>>? additionalProperties,
     TfArg<List<String>>? annotations,
     TfArg<String>? collectionName,
-    required TfArg<String> dataFactoryId,
+    required RefTo<AzurermDataFactory> dataFactoryId,
     TfArg<String>? description,
     TfArg<String>? folder,
-    required TfArg<String> linkedServiceName,
+    required RefTo<AzurermDataFactoryLinkedServiceCosmosdb> linkedServiceName,
     required TfArg<String> name,
     TfArg<Map<String, String>>? parameters,
     List<DataFactoryDatasetCosmosdbSqlapiSchemaColumn>? schemaColumn,
@@ -132,10 +136,10 @@ final class AzurermDataFactoryDatasetCosmosdbSqlapi extends Resource {
            'additional_properties': ?additionalProperties,
            'annotations': ?annotations,
            'collection_name': ?collectionName,
-           'data_factory_id': dataFactoryId,
+           'data_factory_id': dataFactoryId.encodeAs('id'),
            'description': ?description,
            'folder': ?folder,
-           'linked_service_name': linkedServiceName,
+           'linked_service_name': linkedServiceName.encodeAs('name'),
            'name': name,
            'parameters': ?parameters,
            if (schemaColumn != null)

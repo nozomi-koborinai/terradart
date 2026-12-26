@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sentinel/azurerm_sentinel_watchlist.dart'
+    show AzurermSentinelWatchlist;
+
 /// Sensitive field paths for `azurerm_sentinel_watchlist_item`.
 const Set<String> _azurermSentinelWatchlistItemSensitive = <String>{};
 
@@ -11,7 +14,7 @@ final class AzurermSentinelWatchlistItem extends Resource {
     super.localName, {
     TfArg<String>? name,
     required TfArg<Map<String, String>> properties,
-    required TfArg<String> watchlistId,
+    required RefTo<AzurermSentinelWatchlist> watchlistId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +24,7 @@ final class AzurermSentinelWatchlistItem extends Resource {
          argMap: {
            'name': ?name,
            'properties': properties,
-           'watchlist_id': watchlistId,
+           'watchlist_id': watchlistId.encodeAs('id'),
          },
        );
 

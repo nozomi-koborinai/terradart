@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../site_recovery/azurerm_site_recovery_hyperv_replication_policy.dart'
+    show AzurermSiteRecoveryHypervReplicationPolicy;
+import '../site_recovery/azurerm_site_recovery_services_vault_hyperv_site.dart'
+    show AzurermSiteRecoveryServicesVaultHypervSite;
+
 /// Sensitive field paths for `azurerm_site_recovery_hyperv_replication_policy_association`.
 const Set<String>
 _azurermSiteRecoveryHypervReplicationPolicyAssociationSensitive = <String>{};
@@ -11,9 +16,9 @@ final class AzurermSiteRecoveryHypervReplicationPolicyAssociation
     extends Resource {
   AzurermSiteRecoveryHypervReplicationPolicyAssociation(
     super.localName, {
-    required TfArg<String> hypervSiteId,
+    required RefTo<AzurermSiteRecoveryServicesVaultHypervSite> hypervSiteId,
     required TfArg<String> name,
-    required TfArg<String> policyId,
+    required RefTo<AzurermSiteRecoveryHypervReplicationPolicy> policyId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,9 +26,9 @@ final class AzurermSiteRecoveryHypervReplicationPolicyAssociation
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hyperv_site_id': hypervSiteId,
+           'hyperv_site_id': hypervSiteId.encodeAs('id'),
            'name': name,
-           'policy_id': policyId,
+           'policy_id': policyId.encodeAs('id'),
          },
        );
 

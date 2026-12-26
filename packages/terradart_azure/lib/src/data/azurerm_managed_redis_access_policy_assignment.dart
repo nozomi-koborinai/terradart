@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed_redis/azurerm_managed_redis.dart' show AzurermManagedRedis;
 import '../managed_redis/azurerm_managed_redis_access_policy_assignment.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -13,7 +14,7 @@ const Set<String> _azurermManagedRedisAccessPolicyAssignmentSensitive =
 final class DataAzurermManagedRedisAccessPolicyAssignment extends Data {
   DataAzurermManagedRedisAccessPolicyAssignment(
     super.localName, {
-    required TfArg<String> managedRedisName,
+    required RefTo<AzurermManagedRedis> managedRedisName,
     required TfArg<String> objectId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
@@ -22,7 +23,7 @@ final class DataAzurermManagedRedisAccessPolicyAssignment extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'managed_redis_name': managedRedisName,
+           'managed_redis_name': managedRedisName.encodeAs('name'),
            'object_id': objectId,
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },

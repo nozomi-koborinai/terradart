@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+import '../network/azurerm_network_watcher.dart' show AzurermNetworkWatcher;
+
 /// Sensitive field paths for `azurerm_network_connection_monitor`.
 const Set<String> _azurermNetworkConnectionMonitorSensitive = <String>{};
 
@@ -488,9 +492,10 @@ final class AzurermNetworkConnectionMonitor extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> networkWatcherId,
+    required RefTo<AzurermNetworkWatcher> networkWatcherId,
     TfArg<String>? notes,
-    TfArg<List<String>>? outputWorkspaceResourceIds,
+    TfArg<List<RefTo<AzurermLogAnalyticsWorkspace>>>?
+    outputWorkspaceResourceIds,
     TfArg<Map<String, String>>? tags,
     required List<NetworkConnectionMonitorEndpoint> endpoint,
     required List<NetworkConnectionMonitorTestConfiguration> testConfiguration,
@@ -504,9 +509,10 @@ final class AzurermNetworkConnectionMonitor extends Resource {
          argMap: {
            'location': location,
            'name': name,
-           'network_watcher_id': networkWatcherId,
+           'network_watcher_id': networkWatcherId.encodeAs('id'),
            'notes': ?notes,
-           'output_workspace_resource_ids': ?outputWorkspaceResourceIds,
+           'output_workspace_resource_ids': ?outputWorkspaceResourceIds
+               ?.encodeAs('id'),
            'tags': ?tags,
            'endpoint': TfArg.literal([for (final e in endpoint) e.encode()]),
            'test_configuration': TfArg.literal([

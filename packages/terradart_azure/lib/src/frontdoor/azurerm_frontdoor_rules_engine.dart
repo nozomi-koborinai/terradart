@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../frontdoor/azurerm_frontdoor.dart' show AzurermFrontdoor;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_frontdoor_rules_engine`.
@@ -326,7 +327,7 @@ final class AzurermFrontdoorRulesEngine extends Resource {
   AzurermFrontdoorRulesEngine(
     super.localName, {
     TfArg<bool>? enabled,
-    required TfArg<String> frontdoorName,
+    required RefTo<AzurermFrontdoor> frontdoorName,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     List<FrontdoorRulesEngineRule>? rule,
@@ -338,7 +339,7 @@ final class AzurermFrontdoorRulesEngine extends Resource {
          terraformType: tfType,
          argMap: {
            'enabled': ?enabled,
-           'frontdoor_name': frontdoorName,
+           'frontdoor_name': frontdoorName.encodeAs('name'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            if (rule != null)

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firewall/azurerm_firewall.dart' show AzurermFirewall;
+import '../ip/azurerm_ip_group.dart' show AzurermIpGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_firewall_nat_rule_collection`.
@@ -51,7 +53,7 @@ final class FirewallNatRuleCollectionRule {
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<String>>? sourceIpGroups;
+  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
 
   final TfArg<String> translatedAddress;
 
@@ -65,7 +67,7 @@ final class FirewallNatRuleCollectionRule {
     'name': name.toTfJson(),
     'protocols': protocols.toTfJson(),
     'source_addresses': ?sourceAddresses?.toTfJson(),
-    'source_ip_groups': ?sourceIpGroups?.toTfJson(),
+    'source_ip_groups': ?sourceIpGroups?.encodeAs('id').toTfJson(),
     'translated_address': translatedAddress.toTfJson(),
     'translated_port': translatedPort.toTfJson(),
   };
@@ -102,7 +104,7 @@ final class AzurermFirewallNatRuleCollection extends Resource {
   AzurermFirewallNatRuleCollection(
     super.localName, {
     required FirewallNatRuleCollectionAction action,
-    required TfArg<String> azureFirewallName,
+    required RefTo<AzurermFirewall> azureFirewallName,
     required TfArg<String> name,
     required TfArg<num> priority,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -115,7 +117,7 @@ final class AzurermFirewallNatRuleCollection extends Resource {
          terraformType: tfType,
          argMap: {
            'action': action,
-           'azure_firewall_name': azureFirewallName,
+           'azure_firewall_name': azureFirewallName.encodeAs('name'),
            'name': name,
            'priority': priority,
            'resource_group_name': resourceGroupName.encodeAs('name'),

@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../palo_alto/azurerm_palo_alto_local_rulestack.dart'
+    show AzurermPaloAltoLocalRulestack;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -104,12 +107,12 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackFrontendCo
 
   final TfArg<num> port;
 
-  final TfArg<String> publicIpAddressId;
+  final RefTo<AzurermPublicIp> publicIpAddressId;
 
   @internal
   Map<String, Object?> encode() => {
     'port': port.toTfJson(),
-    'public_ip_address_id': publicIpAddressId.toTfJson(),
+    'public_ip_address_id': publicIpAddressId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -188,9 +191,9 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackNetworkPro
     required this.vnetConfiguration,
   });
 
-  final TfArg<List<String>>? egressNatIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>>? egressNatIpAddressIds;
 
-  final TfArg<List<String>> publicIpAddressIds;
+  final TfArg<List<RefTo<AzurermPublicIp>>> publicIpAddressIds;
 
   final TfArg<List<String>>? trustedAddressRanges;
 
@@ -199,8 +202,10 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackNetworkPro
 
   @internal
   Map<String, Object?> encode() => {
-    'egress_nat_ip_address_ids': ?egressNatIpAddressIds?.toTfJson(),
-    'public_ip_address_ids': publicIpAddressIds.toTfJson(),
+    'egress_nat_ip_address_ids': ?egressNatIpAddressIds
+        ?.encodeAs('id')
+        .toTfJson(),
+    'public_ip_address_ids': publicIpAddressIds.encodeAs('id').toTfJson(),
     'trusted_address_ranges': ?trustedAddressRanges?.toTfJson(),
     'vnet_configuration': vnetConfiguration.encode(),
   };
@@ -239,7 +244,7 @@ final class AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack
     required TfArg<String> name,
     TfArg<String>? planId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> rulestackId,
+    required RefTo<AzurermPaloAltoLocalRulestack> rulestackId,
     TfArg<Map<String, String>>? tags,
     List<
       PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackDestinationNat
@@ -260,7 +265,7 @@ final class AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack
            'name': name,
            'plan_id': ?planId,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'rulestack_id': rulestackId,
+           'rulestack_id': rulestackId.encodeAs('id'),
            'tags': ?tags,
            if (destinationNat != null)
              'destination_nat': TfArg.literal([

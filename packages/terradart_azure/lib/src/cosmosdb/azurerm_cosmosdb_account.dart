@@ -3,7 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_gremlin_database.dart'
+    show AzurermCosmosdbGremlinDatabase;
+import '../cosmosdb/azurerm_cosmosdb_gremlin_graph.dart'
+    show AzurermCosmosdbGremlinGraph;
+import '../cosmosdb/azurerm_cosmosdb_mongo_collection.dart'
+    show AzurermCosmosdbMongoCollection;
+import '../cosmosdb/azurerm_cosmosdb_table.dart' show AzurermCosmosdbTable;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_cosmosdb_account`.
 const Set<String> _azurermCosmosdbAccountSensitive = <String>{
@@ -515,13 +525,13 @@ final class CosmosdbAccountGeoLocation {
 final class CosmosdbAccountIdentity {
   const CosmosdbAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -542,7 +552,7 @@ final class CosmosdbAccountRestore {
 
   final TfArg<String> sourceCosmosdbAccountId;
 
-  final TfArg<List<String>>? tablesToRestore;
+  final TfArg<List<RefTo<AzurermCosmosdbTable>>>? tablesToRestore;
 
   final List<CosmosdbAccountDatabase>? database;
 
@@ -552,7 +562,7 @@ final class CosmosdbAccountRestore {
   Map<String, Object?> encode() => {
     'restore_timestamp_in_utc': restoreTimestampInUtc.toTfJson(),
     'source_cosmosdb_account_id': sourceCosmosdbAccountId.toTfJson(),
-    'tables_to_restore': ?tablesToRestore?.toTfJson(),
+    'tables_to_restore': ?tablesToRestore?.encodeAs('name').toTfJson(),
     if (database != null) 'database': [for (final e in database!) e.encode()],
     if (gremlinDatabase != null)
       'gremlin_database': [for (final e in gremlinDatabase!) e.encode()],
@@ -565,13 +575,13 @@ final class CosmosdbAccountRestore {
 final class CosmosdbAccountDatabase {
   const CosmosdbAccountDatabase({this.collectionNames, required this.name});
 
-  final TfArg<List<String>>? collectionNames;
+  final TfArg<List<RefTo<AzurermCosmosdbMongoCollection>>>? collectionNames;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'collection_names': ?collectionNames?.toTfJson(),
+    'collection_names': ?collectionNames?.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -582,14 +592,14 @@ final class CosmosdbAccountDatabase {
 final class CosmosdbAccountGremlinDatabase {
   const CosmosdbAccountGremlinDatabase({this.graphNames, required this.name});
 
-  final TfArg<List<String>>? graphNames;
+  final TfArg<List<RefTo<AzurermCosmosdbGremlinGraph>>>? graphNames;
 
-  final TfArg<String> name;
+  final RefTo<AzurermCosmosdbGremlinDatabase> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'graph_names': ?graphNames?.toTfJson(),
-    'name': name.toTfJson(),
+    'graph_names': ?graphNames?.encodeAs('name').toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
   };
 }
 
@@ -602,13 +612,13 @@ final class CosmosdbAccountVirtualNetworkRule {
     this.ignoreMissingVnetServiceEndpoint,
   });
 
-  final TfArg<String> id;
+  final RefTo<AzurermSubnet> id;
 
   final TfArg<bool>? ignoreMissingVnetServiceEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
-    'id': id.toTfJson(),
+    'id': id.encodeAs('id').toTfJson(),
     'ignore_missing_vnet_service_endpoint': ?ignoreMissingVnetServiceEndpoint
         ?.toTfJson(),
   };

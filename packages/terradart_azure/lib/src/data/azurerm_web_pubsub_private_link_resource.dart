@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../web_pubsub/azurerm_web_pubsub.dart' show AzurermWebPubsub;
+
 /// Sensitive field paths for `azurerm_web_pubsub_private_link_resource`.
 const Set<String> _azurermWebPubsubPrivateLinkResourceSensitive = <String>{};
 
@@ -12,11 +14,14 @@ const Set<String> _azurermWebPubsubPrivateLinkResourceSensitive = <String>{};
 final class DataAzurermWebPubsubPrivateLinkResource extends Data {
   DataAzurermWebPubsubPrivateLinkResource(
     super.localName, {
-    required TfArg<String> webPubsubId,
+    required RefTo<AzurermWebPubsub> webPubsubId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'web_pubsub_id': webPubsubId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'web_pubsub_id': webPubsubId.encodeAs('id')},
+       );
 
   static const String tfType = 'azurerm_web_pubsub_private_link_resource';
 

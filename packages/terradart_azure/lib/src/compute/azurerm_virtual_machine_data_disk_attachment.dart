@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_managed_disk.dart' show AzurermManagedDisk;
+
 /// Sensitive field paths for `azurerm_virtual_machine_data_disk_attachment`.
 const Set<String> _azurermVirtualMachineDataDiskAttachmentSensitive =
     <String>{};
@@ -67,7 +69,7 @@ final class AzurermVirtualMachineDataDiskAttachment extends Resource {
     required VirtualMachineDataDiskAttachmentCaching caching,
     VirtualMachineDataDiskAttachmentCreateOption? createOption,
     required TfArg<num> lun,
-    required TfArg<String> managedDiskId,
+    required RefTo<AzurermManagedDisk> managedDiskId,
     required TfArg<String> virtualMachineId,
     TfArg<bool>? writeAcceleratorEnabled,
     super.lifecycle,
@@ -80,7 +82,7 @@ final class AzurermVirtualMachineDataDiskAttachment extends Resource {
            'caching': caching,
            'create_option': ?createOption,
            'lun': lun,
-           'managed_disk_id': managedDiskId,
+           'managed_disk_id': managedDiskId.encodeAs('id'),
            'virtual_machine_id': virtualMachineId,
            'write_accelerator_enabled': ?writeAcceleratorEnabled,
          },

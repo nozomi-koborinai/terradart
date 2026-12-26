@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
+
 /// Sensitive field paths for `azurerm_eventhub_namespace_schema_group`.
 const Set<String> _azurermEventhubNamespaceSchemaGroupSensitive = <String>{};
 
@@ -68,7 +71,7 @@ final class AzurermEventhubNamespaceSchemaGroup extends Resource {
   AzurermEventhubNamespaceSchemaGroup(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespaceId,
+    required RefTo<AzurermEventhubNamespace> namespaceId,
     required EventhubNamespaceSchemaGroupSchemaCompatibility
     schemaCompatibility,
     required EventhubNamespaceSchemaGroupSchemaType schemaType,
@@ -80,7 +83,7 @@ final class AzurermEventhubNamespaceSchemaGroup extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_id': namespaceId,
+           'namespace_id': namespaceId.encodeAs('id'),
            'schema_compatibility': schemaCompatibility,
            'schema_type': schemaType,
          },

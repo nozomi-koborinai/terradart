@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_job_agent.dart' show AzurermMssqlJobAgent;
+
 /// Sensitive field paths for `azurerm_mssql_job`.
 const Set<String> _azurermMssqlJobSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AzurermMssqlJob extends Resource {
   AzurermMssqlJob(
     super.localName, {
     TfArg<String>? description,
-    required TfArg<String> jobAgentId,
+    required RefTo<AzurermMssqlJobAgent> jobAgentId,
     required TfArg<String> name,
     super.lifecycle,
     super.dependsOn,
@@ -20,7 +22,7 @@ final class AzurermMssqlJob extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'job_agent_id': jobAgentId,
+           'job_agent_id': jobAgentId.encodeAs('id'),
            'name': name,
          },
        );

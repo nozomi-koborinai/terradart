@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../postgresql/azurerm_postgresql_flexible_server.dart'
+    show AzurermPostgresqlFlexibleServer;
+
 /// Sensitive field paths for `azurerm_postgresql_flexible_server_virtual_endpoint`.
 const Set<String> _azurermPostgresqlFlexibleServerVirtualEndpointSensitive =
     <String>{};
@@ -32,8 +35,8 @@ final class AzurermPostgresqlFlexibleServerVirtualEndpoint extends Resource {
   AzurermPostgresqlFlexibleServerVirtualEndpoint(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> replicaServerId,
-    required TfArg<String> sourceServerId,
+    required RefTo<AzurermPostgresqlFlexibleServer> replicaServerId,
+    required RefTo<AzurermPostgresqlFlexibleServer> sourceServerId,
     required PostgresqlFlexibleServerVirtualEndpointType type,
     super.lifecycle,
     super.dependsOn,
@@ -43,8 +46,8 @@ final class AzurermPostgresqlFlexibleServerVirtualEndpoint extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'replica_server_id': replicaServerId,
-           'source_server_id': sourceServerId,
+           'replica_server_id': replicaServerId.encodeAs('id'),
+           'source_server_id': sourceServerId.encodeAs('id'),
            'type': type,
          },
        );

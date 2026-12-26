@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cdn/azurerm_cdn_frontdoor_profile.dart'
+    show AzurermCdnFrontdoorProfile;
 import '../cdn/azurerm_cdn_frontdoor_security_policy.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -13,7 +15,7 @@ final class DataAzurermCdnFrontdoorSecurityPolicy extends Data {
   DataAzurermCdnFrontdoorSecurityPolicy(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> profileName,
+    required RefTo<AzurermCdnFrontdoorProfile> profileName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.dependsOn,
     super.provider,
@@ -22,7 +24,7 @@ final class DataAzurermCdnFrontdoorSecurityPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'profile_name': profileName,
+           'profile_name': profileName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../palo_alto/azurerm_palo_alto_local_rulestack.dart'
+    show AzurermPaloAltoLocalRulestack;
+
 /// Sensitive field paths for `azurerm_palo_alto_local_rulestack_prefix_list`.
 const Set<String> _azurermPaloAltoLocalRulestackPrefixListSensitive =
     <String>{};
@@ -14,7 +17,7 @@ final class AzurermPaloAltoLocalRulestackPrefixList extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     required TfArg<List<String>> prefixList,
-    required TfArg<String> rulestackId,
+    required RefTo<AzurermPaloAltoLocalRulestack> rulestackId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -26,7 +29,7 @@ final class AzurermPaloAltoLocalRulestackPrefixList extends Resource {
            'description': ?description,
            'name': name,
            'prefix_list': prefixList,
-           'rulestack_id': rulestackId,
+           'rulestack_id': rulestackId.encodeAs('id'),
          },
        );
 

@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../private_dns/azurerm_private_dns_zone.dart'
+    show AzurermPrivateDnsZone;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -62,13 +67,13 @@ final class KubernetesAutomaticClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -82,13 +87,13 @@ final class KubernetesAutomaticClusterPrivateCluster {
     this.publicFullyQualifiedDomainNameEnabled,
   });
 
-  final TfArg<String>? privateDnsZoneId;
+  final RefTo<AzurermPrivateDnsZone>? privateDnsZoneId;
 
   final TfArg<bool>? publicFullyQualifiedDomainNameEnabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'private_dns_zone_id': ?privateDnsZoneId?.toTfJson(),
+    'private_dns_zone_id': ?privateDnsZoneId?.encodeAs('id').toTfJson(),
     'public_fully_qualified_domain_name_enabled':
         ?publicFullyQualifiedDomainNameEnabled?.toTfJson(),
   };
@@ -200,14 +205,14 @@ final class KubernetesAutomaticClusterWebAppRoutingIngress {
   final KubernetesAutomaticClusterDefaultNginxController?
   defaultNginxController;
 
-  final TfArg<List<String>>? dnsZoneIds;
+  final TfArg<List<RefTo<AzurermDnsZone>>>? dnsZoneIds;
 
   final TfArg<bool>? istioEnabled;
 
   @internal
   Map<String, Object?> encode() => {
     'default_nginx_controller': ?defaultNginxController?.toTfJson(),
-    'dns_zone_ids': ?dnsZoneIds?.toTfJson(),
+    'dns_zone_ids': ?dnsZoneIds?.encodeAs('id').toTfJson(),
     'istio_enabled': ?istioEnabled?.toTfJson(),
   };
 }

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../virtual_wan/azurerm_virtual_hub.dart' show AzurermVirtualHub;
+
 /// Sensitive field paths for `azurerm_route_map`.
 const Set<String> _azurermRouteMapSensitive = <String>{};
 
@@ -176,7 +178,7 @@ final class AzurermRouteMap extends Resource {
   AzurermRouteMap(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> virtualHubId,
+    required RefTo<AzurermVirtualHub> virtualHubId,
     List<RouteMapRule>? rule,
     super.lifecycle,
     super.dependsOn,
@@ -186,7 +188,7 @@ final class AzurermRouteMap extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'virtual_hub_id': virtualHubId,
+           'virtual_hub_id': virtualHubId.encodeAs('id'),
            if (rule != null)
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },

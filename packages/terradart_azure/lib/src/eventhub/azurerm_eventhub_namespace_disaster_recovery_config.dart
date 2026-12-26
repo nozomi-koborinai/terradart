@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventhub/azurerm_eventhub_namespace.dart'
+    show AzurermEventhubNamespace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_eventhub_namespace_disaster_recovery_config`.
@@ -15,8 +17,8 @@ final class AzurermEventhubNamespaceDisasterRecoveryConfig extends Resource {
   AzurermEventhubNamespaceDisasterRecoveryConfig(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> namespaceName,
-    required TfArg<String> partnerNamespaceId,
+    required RefTo<AzurermEventhubNamespace> namespaceName,
+    required RefTo<AzurermEventhubNamespace> partnerNamespaceId,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     super.lifecycle,
     super.dependsOn,
@@ -26,8 +28,8 @@ final class AzurermEventhubNamespaceDisasterRecoveryConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'namespace_name': namespaceName,
-           'partner_namespace_id': partnerNamespaceId,
+           'namespace_name': namespaceName.encodeAs('name'),
+           'partner_namespace_id': partnerNamespaceId.encodeAs('id'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );

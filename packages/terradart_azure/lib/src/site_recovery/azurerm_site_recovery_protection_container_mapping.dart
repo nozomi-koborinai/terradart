@@ -3,7 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../automation/azurerm_automation_account.dart'
+    show AzurermAutomationAccount;
+import '../recovery/azurerm_recovery_services_vault.dart'
+    show AzurermRecoveryServicesVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_fabric.dart'
+    show AzurermSiteRecoveryFabric;
+import '../site_recovery/azurerm_site_recovery_protection_container.dart'
+    show AzurermSiteRecoveryProtectionContainer;
+import '../site_recovery/azurerm_site_recovery_replication_policy.dart'
+    show AzurermSiteRecoveryReplicationPolicy;
 
 /// Sensitive field paths for `azurerm_site_recovery_protection_container_mapping`.
 const Set<String> _azurermSiteRecoveryProtectionContainerMappingSensitive =
@@ -21,12 +31,12 @@ final class SiteRecoveryProtectionContainerMappingAutomaticUpdate {
   final SiteRecoveryProtectionContainerMappingAuthenticationType?
   authenticationType;
 
-  final TfArg<String> automationAccountId;
+  final RefTo<AzurermAutomationAccount> automationAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'authentication_type': ?authenticationType?.toTfJson(),
-    'automation_account_id': automationAccountId.toTfJson(),
+    'automation_account_id': automationAccountId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -66,11 +76,14 @@ final class AzurermSiteRecoveryProtectionContainerMapping extends Resource {
   AzurermSiteRecoveryProtectionContainerMapping(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> recoveryFabricName,
-    required TfArg<String> recoveryReplicationPolicyId,
-    required TfArg<String> recoverySourceProtectionContainerName,
-    required TfArg<String> recoveryTargetProtectionContainerId,
-    required TfArg<String> recoveryVaultName,
+    required RefTo<AzurermSiteRecoveryFabric> recoveryFabricName,
+    required RefTo<AzurermSiteRecoveryReplicationPolicy>
+    recoveryReplicationPolicyId,
+    required RefTo<AzurermSiteRecoveryProtectionContainer>
+    recoverySourceProtectionContainerName,
+    required RefTo<AzurermSiteRecoveryProtectionContainer>
+    recoveryTargetProtectionContainerId,
+    required RefTo<AzurermRecoveryServicesVault> recoveryVaultName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     SiteRecoveryProtectionContainerMappingAutomaticUpdate? automaticUpdate,
     super.lifecycle,
@@ -81,13 +94,14 @@ final class AzurermSiteRecoveryProtectionContainerMapping extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'recovery_fabric_name': recoveryFabricName,
-           'recovery_replication_policy_id': recoveryReplicationPolicyId,
+           'recovery_fabric_name': recoveryFabricName.encodeAs('name'),
+           'recovery_replication_policy_id': recoveryReplicationPolicyId
+               .encodeAs('id'),
            'recovery_source_protection_container_name':
-               recoverySourceProtectionContainerName,
+               recoverySourceProtectionContainerName.encodeAs('name'),
            'recovery_target_protection_container_id':
-               recoveryTargetProtectionContainerId,
-           'recovery_vault_name': recoveryVaultName,
+               recoveryTargetProtectionContainerId.encodeAs('id'),
+           'recovery_vault_name': recoveryVaultName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            if (automaticUpdate != null)
              'automatic_update': TfArg.literal(automaticUpdate.encode()),

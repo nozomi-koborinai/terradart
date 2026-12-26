@@ -2,6 +2,13 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dev_center/azurerm_dev_center_attached_network.dart'
+    show AzurermDevCenterAttachedNetwork;
+import '../dev_center/azurerm_dev_center_dev_box_definition.dart'
+    show AzurermDevCenterDevBoxDefinition;
+import '../dev_center/azurerm_dev_center_project.dart'
+    show AzurermDevCenterProject;
+
 /// Sensitive field paths for `azurerm_dev_center_project_pool`.
 const Set<String> _azurermDevCenterProjectPoolSensitive = <String>{};
 
@@ -9,9 +16,10 @@ const Set<String> _azurermDevCenterProjectPoolSensitive = <String>{};
 final class AzurermDevCenterProjectPool extends Resource {
   AzurermDevCenterProjectPool(
     super.localName, {
-    required TfArg<String> devBoxDefinitionName,
-    required TfArg<String> devCenterAttachedNetworkName,
-    required TfArg<String> devCenterProjectId,
+    required RefTo<AzurermDevCenterDevBoxDefinition> devBoxDefinitionName,
+    required RefTo<AzurermDevCenterAttachedNetwork>
+    devCenterAttachedNetworkName,
+    required RefTo<AzurermDevCenterProject> devCenterProjectId,
     required TfArg<bool> localAdministratorEnabled,
     required TfArg<String> location,
     TfArg<List<String>>? managedVirtualNetworkRegions,
@@ -26,9 +34,10 @@ final class AzurermDevCenterProjectPool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dev_box_definition_name': devBoxDefinitionName,
-           'dev_center_attached_network_name': devCenterAttachedNetworkName,
-           'dev_center_project_id': devCenterProjectId,
+           'dev_box_definition_name': devBoxDefinitionName.encodeAs('name'),
+           'dev_center_attached_network_name': devCenterAttachedNetworkName
+               .encodeAs('name'),
+           'dev_center_project_id': devCenterProjectId.encodeAs('id'),
            'local_administrator_enabled': localAdministratorEnabled,
            'location': location,
            'managed_virtual_network_regions': ?managedVirtualNetworkRegions,

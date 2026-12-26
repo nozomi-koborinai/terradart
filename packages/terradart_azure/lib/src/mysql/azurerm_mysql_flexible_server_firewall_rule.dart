@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mysql/azurerm_mysql_flexible_server.dart'
+    show AzurermMysqlFlexibleServer;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_mysql_flexible_server_firewall_rule`.
@@ -16,7 +18,7 @@ final class AzurermMysqlFlexibleServerFirewallRule extends Resource {
     required TfArg<String> endIpAddress,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serverName,
+    required RefTo<AzurermMysqlFlexibleServer> serverName,
     required TfArg<String> startIpAddress,
     super.lifecycle,
     super.dependsOn,
@@ -28,7 +30,7 @@ final class AzurermMysqlFlexibleServerFirewallRule extends Resource {
            'end_ip_address': endIpAddress,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'server_name': serverName,
+           'server_name': serverName.encodeAs('name'),
            'start_ip_address': startIpAddress,
          },
        );

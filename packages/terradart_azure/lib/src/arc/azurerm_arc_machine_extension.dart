@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../arc/azurerm_arc_machine.dart' show AzurermArcMachine;
+
 /// Sensitive field paths for `azurerm_arc_machine_extension`.
 const Set<String> _azurermArcMachineExtensionSensitive = <String>{
   'protected_settings',
@@ -11,7 +13,7 @@ const Set<String> _azurermArcMachineExtensionSensitive = <String>{
 final class AzurermArcMachineExtension extends Resource {
   AzurermArcMachineExtension(
     super.localName, {
-    required TfArg<String> arcMachineId,
+    required RefTo<AzurermArcMachine> arcMachineId,
     TfArg<bool>? automaticUpgradeEnabled,
     TfArg<String>? forceUpdateTag,
     required TfArg<String> location,
@@ -29,7 +31,7 @@ final class AzurermArcMachineExtension extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'arc_machine_id': arcMachineId,
+           'arc_machine_id': arcMachineId.encodeAs('id'),
            'automatic_upgrade_enabled': ?automaticUpgradeEnabled,
            'force_update_tag': ?forceUpdateTag,
            'location': location,

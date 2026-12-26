@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../communication/azurerm_communication_service.dart'
+    show AzurermCommunicationService;
+import '../email/azurerm_email_communication_service_domain.dart'
+    show AzurermEmailCommunicationServiceDomain;
+
 /// Sensitive field paths for `azurerm_communication_service_email_domain_association`.
 const Set<String> _azurermCommunicationServiceEmailDomainAssociationSensitive =
     <String>{};
@@ -10,8 +15,8 @@ const Set<String> _azurermCommunicationServiceEmailDomainAssociationSensitive =
 final class AzurermCommunicationServiceEmailDomainAssociation extends Resource {
   AzurermCommunicationServiceEmailDomainAssociation(
     super.localName, {
-    required TfArg<String> communicationServiceId,
-    required TfArg<String> emailServiceDomainId,
+    required RefTo<AzurermCommunicationService> communicationServiceId,
+    required RefTo<AzurermEmailCommunicationServiceDomain> emailServiceDomainId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -19,8 +24,8 @@ final class AzurermCommunicationServiceEmailDomainAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'communication_service_id': communicationServiceId,
-           'email_service_domain_id': emailServiceDomainId,
+           'communication_service_id': communicationServiceId.encodeAs('id'),
+           'email_service_domain_id': emailServiceDomainId.encodeAs('id'),
          },
        );
 

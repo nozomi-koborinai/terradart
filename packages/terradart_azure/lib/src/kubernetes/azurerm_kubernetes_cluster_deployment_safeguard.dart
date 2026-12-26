@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kubernetes/azurerm_kubernetes_cluster.dart'
+    show AzurermKubernetesCluster;
+
 /// Sensitive field paths for `azurerm_kubernetes_cluster_deployment_safeguard`.
 const Set<String> _azurermKubernetesClusterDeploymentSafeguardSensitive =
     <String>{};
@@ -70,7 +73,7 @@ final class AzurermKubernetesClusterDeploymentSafeguard extends Resource {
   AzurermKubernetesClusterDeploymentSafeguard(
     super.localName, {
     TfArg<List<String>>? excludedNamespaces,
-    required TfArg<String> kubernetesClusterId,
+    required RefTo<AzurermKubernetesCluster> kubernetesClusterId,
     required KubernetesClusterDeploymentSafeguardLevel level,
     KubernetesClusterDeploymentSafeguardPodSecurityStandardsLevel?
     podSecurityStandardsLevel,
@@ -82,7 +85,7 @@ final class AzurermKubernetesClusterDeploymentSafeguard extends Resource {
          terraformType: tfType,
          argMap: {
            'excluded_namespaces': ?excludedNamespaces,
-           'kubernetes_cluster_id': kubernetesClusterId,
+           'kubernetes_cluster_id': kubernetesClusterId.encodeAs('id'),
            'level': level,
            'pod_security_standards_level': ?podSecurityStandardsLevel,
          },

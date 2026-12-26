@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../lighthouse/azurerm_lighthouse_definition.dart'
+    show AzurermLighthouseDefinition;
+
 /// Sensitive field paths for `azurerm_lighthouse_assignment`.
 const Set<String> _azurermLighthouseAssignmentSensitive = <String>{};
 
@@ -12,7 +15,7 @@ const Set<String> _azurermLighthouseAssignmentSensitive = <String>{};
 final class AzurermLighthouseAssignment extends Resource {
   AzurermLighthouseAssignment(
     super.localName, {
-    required TfArg<String> lighthouseDefinitionId,
+    required RefTo<AzurermLighthouseDefinition> lighthouseDefinitionId,
     TfArg<String>? name,
     required TfArg<String> scope,
     super.lifecycle,
@@ -22,7 +25,7 @@ final class AzurermLighthouseAssignment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'lighthouse_definition_id': lighthouseDefinitionId,
+           'lighthouse_definition_id': lighthouseDefinitionId.encodeAs('id'),
            'name': ?name,
            'scope': scope,
          },

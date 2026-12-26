@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+
 /// Sensitive field paths for `azurerm_mssql_failover_group`.
 const Set<String> _azurermMssqlFailoverGroupSensitive = <String>{};
 
@@ -12,10 +15,10 @@ const Set<String> _azurermMssqlFailoverGroupSensitive = <String>{};
 final class MssqlFailoverGroupPartnerServer {
   const MssqlFailoverGroupPartnerServer({required this.id});
 
-  final TfArg<String> id;
+  final RefTo<AzurermMssqlServer> id;
 
   @internal
-  Map<String, Object?> encode() => {'id': id.toTfJson()};
+  Map<String, Object?> encode() => {'id': id.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `read_write_endpoint_failover_policy` block of
@@ -56,10 +59,10 @@ extension type const MssqlFailoverGroupMode._(TfArg<String> _)
 final class AzurermMssqlFailoverGroup extends Resource {
   AzurermMssqlFailoverGroup(
     super.localName, {
-    TfArg<List<String>>? databases,
+    TfArg<List<RefTo<AzurermMssqlDatabase>>>? databases,
     required TfArg<String> name,
     TfArg<bool>? readonlyEndpointFailoverPolicyEnabled,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     TfArg<Map<String, String>>? tags,
     required List<MssqlFailoverGroupPartnerServer> partnerServer,
     required MssqlFailoverGroupReadWriteEndpointFailoverPolicy
@@ -71,11 +74,11 @@ final class AzurermMssqlFailoverGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'databases': ?databases,
+           'databases': ?databases?.encodeAs('id'),
            'name': name,
            'readonly_endpoint_failover_policy_enabled':
                ?readonlyEndpointFailoverPolicyEnabled,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'tags': ?tags,
            'partner_server': TfArg.literal([
              for (final e in partnerServer) e.encode(),

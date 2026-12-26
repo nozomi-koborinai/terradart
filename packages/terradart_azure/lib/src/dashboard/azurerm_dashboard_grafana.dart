@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../monitor/azurerm_monitor_workspace.dart' show AzurermMonitorWorkspace;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_dashboard_grafana`.
@@ -79,10 +82,12 @@ final class DashboardGrafanaAzureMonitorWorkspaceIntegrations {
     required this.resourceId,
   });
 
-  final TfArg<String> resourceId;
+  final RefTo<AzurermMonitorWorkspace> resourceId;
 
   @internal
-  Map<String, Object?> encode() => {'resource_id': resourceId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resource_id': resourceId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `identity` block of
@@ -91,13 +96,13 @@ final class DashboardGrafanaAzureMonitorWorkspaceIntegrations {
 final class DashboardGrafanaIdentity {
   const DashboardGrafanaIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }

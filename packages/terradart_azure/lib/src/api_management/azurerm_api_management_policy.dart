@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management.dart'
+    show AzurermApiManagement;
+
 /// Sensitive field paths for `azurerm_api_management_policy`.
 const Set<String> _azurermApiManagementPolicySensitive = <String>{};
 
@@ -78,7 +81,7 @@ final class ApiManagementPolicyXmlLink extends ApiManagementPolicyXml {
 final class AzurermApiManagementPolicy extends Resource {
   AzurermApiManagementPolicy(
     super.localName, {
-    required TfArg<String> apiManagementId,
+    required RefTo<AzurermApiManagement> apiManagementId,
     required ApiManagementPolicyXml xml,
     super.lifecycle,
     super.dependsOn,
@@ -86,7 +89,10 @@ final class AzurermApiManagementPolicy extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'api_management_id': apiManagementId, ...xml.argMap},
+         argMap: {
+           'api_management_id': apiManagementId.encodeAs('id'),
+           ...xml.argMap,
+         },
        );
 
   static const String tfType = 'azurerm_api_management_policy';

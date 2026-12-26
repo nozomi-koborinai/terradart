@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../synapse/azurerm_synapse_sql_pool_workload_group.dart'
+    show AzurermSynapseSqlPoolWorkloadGroup;
+
 /// Sensitive field paths for `azurerm_synapse_sql_pool_workload_classifier`.
 const Set<String> _azurermSynapseSqlPoolWorkloadClassifierSensitive =
     <String>{};
@@ -56,7 +59,7 @@ final class AzurermSynapseSqlPoolWorkloadClassifier extends Resource {
     required TfArg<String> memberName,
     required TfArg<String> name,
     TfArg<String>? startTime,
-    required TfArg<String> workloadGroupId,
+    required RefTo<AzurermSynapseSqlPoolWorkloadGroup> workloadGroupId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -71,7 +74,7 @@ final class AzurermSynapseSqlPoolWorkloadClassifier extends Resource {
            'member_name': memberName,
            'name': name,
            'start_time': ?startTime,
-           'workload_group_id': workloadGroupId,
+           'workload_group_id': workloadGroupId.encodeAs('id'),
          },
        );
 

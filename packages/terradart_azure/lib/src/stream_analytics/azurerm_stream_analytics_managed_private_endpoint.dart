@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stream_analytics/azurerm_stream_analytics_cluster.dart'
+    show AzurermStreamAnalyticsCluster;
 
 /// Sensitive field paths for `azurerm_stream_analytics_managed_private_endpoint`.
 const Set<String> _azurermStreamAnalyticsManagedPrivateEndpointSensitive =
@@ -14,7 +16,7 @@ final class AzurermStreamAnalyticsManagedPrivateEndpoint extends Resource {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> streamAnalyticsClusterName,
+    required RefTo<AzurermStreamAnalyticsCluster> streamAnalyticsClusterName,
     required TfArg<String> subresourceName,
     required TfArg<String> targetResourceId,
     super.lifecycle,
@@ -26,7 +28,9 @@ final class AzurermStreamAnalyticsManagedPrivateEndpoint extends Resource {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'stream_analytics_cluster_name': streamAnalyticsClusterName,
+           'stream_analytics_cluster_name': streamAnalyticsClusterName.encodeAs(
+             'name',
+           ),
            'subresource_name': subresourceName,
            'target_resource_id': targetResourceId,
          },

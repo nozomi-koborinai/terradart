@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../network/azurerm_public_ip.dart' show AzurermPublicIp;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -68,7 +71,7 @@ final class ApiManagementAdditionalLocation {
 
   final TfArg<String> location;
 
-  final TfArg<String>? publicIpAddressId;
+  final RefTo<AzurermPublicIp>? publicIpAddressId;
 
   final TfArg<List<String>>? zones;
 
@@ -79,7 +82,7 @@ final class ApiManagementAdditionalLocation {
     'capacity': ?capacity?.toTfJson(),
     'gateway_disabled': ?gatewayDisabled?.toTfJson(),
     'location': location.toTfJson(),
-    'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
+    'public_ip_address_id': ?publicIpAddressId?.encodeAs('id').toTfJson(),
     'zones': ?zones?.toTfJson(),
     'virtual_network_configuration': ?virtualNetworkConfiguration?.encode(),
   };
@@ -339,7 +342,7 @@ final class ApiManagementProxy {
 
   final TfArg<bool>? negotiateClientCertificate;
 
-  final TfArg<String>? sslKeyvaultIdentityClientId;
+  final RefTo<AzurermUserAssignedIdentity>? sslKeyvaultIdentityClientId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -349,7 +352,9 @@ final class ApiManagementProxy {
     'host_name': hostName.toTfJson(),
     'key_vault_certificate_id': ?keyVaultCertificateId?.toTfJson(),
     'negotiate_client_certificate': ?negotiateClientCertificate?.toTfJson(),
-    'ssl_keyvault_identity_client_id': ?sslKeyvaultIdentityClientId?.toTfJson(),
+    'ssl_keyvault_identity_client_id': ?sslKeyvaultIdentityClientId
+        ?.encodeAs('client_id')
+        .toTfJson(),
   };
 }
 
@@ -395,13 +400,13 @@ final class ApiManagementScm {
 final class ApiManagementIdentity {
   const ApiManagementIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -588,7 +593,7 @@ final class AzurermApiManagement extends Resource {
     TfArg<String>? minApiVersion,
     required TfArg<String> name,
     TfArg<String>? notificationSenderEmail,
-    TfArg<String>? publicIpAddressId,
+    RefTo<AzurermPublicIp>? publicIpAddressId,
     TfArg<bool>? publicNetworkAccessEnabled,
     required TfArg<String> publisherEmail,
     required TfArg<String> publisherName,
@@ -621,7 +626,7 @@ final class AzurermApiManagement extends Resource {
            'min_api_version': ?minApiVersion,
            'name': name,
            'notification_sender_email': ?notificationSenderEmail,
-           'public_ip_address_id': ?publicIpAddressId,
+           'public_ip_address_id': ?publicIpAddressId?.encodeAs('id'),
            'public_network_access_enabled': ?publicNetworkAccessEnabled,
            'publisher_email': publisherEmail,
            'publisher_name': publisherName,

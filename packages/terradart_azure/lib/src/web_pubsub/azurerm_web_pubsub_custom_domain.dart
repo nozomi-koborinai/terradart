@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../web_pubsub/azurerm_web_pubsub.dart' show AzurermWebPubsub;
+import '../web_pubsub/azurerm_web_pubsub_custom_certificate.dart'
+    show AzurermWebPubsubCustomCertificate;
+
 /// Sensitive field paths for `azurerm_web_pubsub_custom_domain`.
 const Set<String> _azurermWebPubsubCustomDomainSensitive = <String>{};
 
@@ -11,8 +15,9 @@ final class AzurermWebPubsubCustomDomain extends Resource {
     super.localName, {
     required TfArg<String> domainName,
     required TfArg<String> name,
-    required TfArg<String> webPubsubCustomCertificateId,
-    required TfArg<String> webPubsubId,
+    required RefTo<AzurermWebPubsubCustomCertificate>
+    webPubsubCustomCertificateId,
+    required RefTo<AzurermWebPubsub> webPubsubId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -22,8 +27,9 @@ final class AzurermWebPubsubCustomDomain extends Resource {
          argMap: {
            'domain_name': domainName,
            'name': name,
-           'web_pubsub_custom_certificate_id': webPubsubCustomCertificateId,
-           'web_pubsub_id': webPubsubId,
+           'web_pubsub_custom_certificate_id': webPubsubCustomCertificateId
+               .encodeAs('id'),
+           'web_pubsub_id': webPubsubId.encodeAs('id'),
          },
        );
 

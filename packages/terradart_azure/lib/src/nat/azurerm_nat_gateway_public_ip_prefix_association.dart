@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../nat/azurerm_nat_gateway.dart' show AzurermNatGateway;
+import '../network/azurerm_public_ip_prefix.dart' show AzurermPublicIpPrefix;
+
 /// Sensitive field paths for `azurerm_nat_gateway_public_ip_prefix_association`.
 const Set<String> _azurermNatGatewayPublicIpPrefixAssociationSensitive =
     <String>{};
@@ -12,8 +15,8 @@ const Set<String> _azurermNatGatewayPublicIpPrefixAssociationSensitive =
 final class AzurermNatGatewayPublicIpPrefixAssociation extends Resource {
   AzurermNatGatewayPublicIpPrefixAssociation(
     super.localName, {
-    required TfArg<String> natGatewayId,
-    required TfArg<String> publicIpPrefixId,
+    required RefTo<AzurermNatGateway> natGatewayId,
+    required RefTo<AzurermPublicIpPrefix> publicIpPrefixId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,8 +24,8 @@ final class AzurermNatGatewayPublicIpPrefixAssociation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'nat_gateway_id': natGatewayId,
-           'public_ip_prefix_id': publicIpPrefixId,
+           'nat_gateway_id': natGatewayId.encodeAs('id'),
+           'public_ip_prefix_id': publicIpPrefixId.encodeAs('id'),
          },
        );
 

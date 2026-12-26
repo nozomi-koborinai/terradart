@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
@@ -105,13 +107,13 @@ final class WorkloadsSapSingleNodeVirtualInstanceIdentity {
     required this.type,
   });
 
-  final TfArg<List<String>> identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': identityIds.toTfJson(),
+    'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -130,7 +132,7 @@ final class WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration {
     this.virtualMachineResourceNames,
   });
 
-  final TfArg<String> appResourceGroupName;
+  final RefTo<AzurermResourceGroup> appResourceGroupName;
 
   final WorkloadsSapSingleNodeVirtualInstanceDatabaseType? databaseType;
 
@@ -149,7 +151,7 @@ final class WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'app_resource_group_name': appResourceGroupName.toTfJson(),
+    'app_resource_group_name': appResourceGroupName.encodeAs('name').toTfJson(),
     'database_type': ?databaseType?.toTfJson(),
     'secondary_ip_enabled': ?secondaryIpEnabled?.toTfJson(),
     'subnet_id': subnetId.encodeAs('id').toTfJson(),

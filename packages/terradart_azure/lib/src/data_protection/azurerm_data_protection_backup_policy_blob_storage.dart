@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_protection/azurerm_data_protection_backup_vault.dart'
+    show AzurermDataProtectionBackupVault;
+
 /// Sensitive field paths for `azurerm_data_protection_backup_policy_blob_storage`.
 const Set<String> _azurermDataProtectionBackupPolicyBlobStorageSensitive =
     <String>{};
@@ -196,7 +199,7 @@ final class AzurermDataProtectionBackupPolicyBlobStorage extends Resource {
     TfArg<String>? operationalDefaultRetentionDuration,
     TfArg<String>? timeZone,
     TfArg<String>? vaultDefaultRetentionDuration,
-    required TfArg<String> vaultId,
+    required RefTo<AzurermDataProtectionBackupVault> vaultId,
     List<DataProtectionBackupPolicyBlobStorageRetentionRule>? retentionRule,
     super.lifecycle,
     super.dependsOn,
@@ -211,7 +214,7 @@ final class AzurermDataProtectionBackupPolicyBlobStorage extends Resource {
                ?operationalDefaultRetentionDuration,
            'time_zone': ?timeZone,
            'vault_default_retention_duration': ?vaultDefaultRetentionDuration,
-           'vault_id': vaultId,
+           'vault_id': vaultId.encodeAs('id'),
            if (retentionRule != null)
              'retention_rule': TfArg.literal([
                for (final e in retentionRule) e.encode(),

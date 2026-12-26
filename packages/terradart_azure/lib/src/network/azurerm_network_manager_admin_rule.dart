@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager_admin_rule_collection.dart'
+    show AzurermNetworkManagerAdminRuleCollection;
+
 /// Sensitive field paths for `azurerm_network_manager_admin_rule`.
 const Set<String> _azurermNetworkManagerAdminRuleSensitive = <String>{};
 
@@ -144,7 +147,8 @@ final class AzurermNetworkManagerAdminRule extends Resource {
   AzurermNetworkManagerAdminRule(
     super.localName, {
     required NetworkManagerAdminRuleAction action,
-    required TfArg<String> adminRuleCollectionId,
+    required RefTo<AzurermNetworkManagerAdminRuleCollection>
+    adminRuleCollectionId,
     TfArg<String>? description,
     TfArg<List<String>>? destinationPortRanges,
     required NetworkManagerAdminRuleDirection direction,
@@ -162,7 +166,7 @@ final class AzurermNetworkManagerAdminRule extends Resource {
          terraformType: tfType,
          argMap: {
            'action': action,
-           'admin_rule_collection_id': adminRuleCollectionId,
+           'admin_rule_collection_id': adminRuleCollectionId.encodeAs('id'),
            'description': ?description,
            'destination_port_ranges': ?destinationPortRanges,
            'direction': direction,

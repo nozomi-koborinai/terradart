@@ -3,9 +3,19 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../active_directory/azurerm_active_directory_domain_service.dart'
+    show AzurermActiveDirectoryDomainService;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
+import '../log_analytics/azurerm_log_analytics_workspace.dart'
+    show AzurermLogAnalyticsWorkspace;
+import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+import '../storage/azurerm_storage_data_lake_gen2_filesystem.dart'
+    show AzurermStorageDataLakeGen2Filesystem;
 import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_hdinsight_kafka_cluster`.
@@ -157,13 +167,15 @@ final class HdinsightKafkaClusterExtension {
     required this.primaryKey,
   });
 
-  final TfArg<String> logAnalyticsWorkspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId;
 
   final Sensitive<String> primaryKey;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_analytics_workspace_id': logAnalyticsWorkspaceId.toTfJson(),
+    'log_analytics_workspace_id': logAnalyticsWorkspaceId
+        .encodeAs('workspace_id')
+        .toTfJson(),
     'primary_key': primaryKey.toTfJson(),
   };
 }
@@ -219,7 +231,7 @@ final class HdinsightKafkaClusterAmbari {
     required this.username,
   });
 
-  final TfArg<String> databaseName;
+  final RefTo<AzurermMssqlDatabase> databaseName;
 
   final Sensitive<String> password;
 
@@ -229,7 +241,7 @@ final class HdinsightKafkaClusterAmbari {
 
   @internal
   Map<String, Object?> encode() => {
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     'password': password.toTfJson(),
     'server': server.toTfJson(),
     'username': username.toTfJson(),
@@ -247,7 +259,7 @@ final class HdinsightKafkaClusterHive {
     required this.username,
   });
 
-  final TfArg<String> databaseName;
+  final RefTo<AzurermMssqlDatabase> databaseName;
 
   final Sensitive<String> password;
 
@@ -257,7 +269,7 @@ final class HdinsightKafkaClusterHive {
 
   @internal
   Map<String, Object?> encode() => {
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     'password': password.toTfJson(),
     'server': server.toTfJson(),
     'username': username.toTfJson(),
@@ -275,7 +287,7 @@ final class HdinsightKafkaClusterOozie {
     required this.username,
   });
 
-  final TfArg<String> databaseName;
+  final RefTo<AzurermMssqlDatabase> databaseName;
 
   final Sensitive<String> password;
 
@@ -285,7 +297,7 @@ final class HdinsightKafkaClusterOozie {
 
   @internal
   Map<String, Object?> encode() => {
-    'database_name': databaseName.toTfJson(),
+    'database_name': databaseName.encodeAs('name').toTfJson(),
     'password': password.toTfJson(),
     'server': server.toTfJson(),
     'username': username.toTfJson(),
@@ -301,13 +313,15 @@ final class HdinsightKafkaClusterMonitor {
     required this.primaryKey,
   });
 
-  final TfArg<String> logAnalyticsWorkspaceId;
+  final RefTo<AzurermLogAnalyticsWorkspace> logAnalyticsWorkspaceId;
 
   final Sensitive<String> primaryKey;
 
   @internal
   Map<String, Object?> encode() => {
-    'log_analytics_workspace_id': logAnalyticsWorkspaceId.toTfJson(),
+    'log_analytics_workspace_id': logAnalyticsWorkspaceId
+        .encodeAs('workspace_id')
+        .toTfJson(),
     'primary_key': primaryKey.toTfJson(),
   };
 }
@@ -1142,11 +1156,11 @@ final class HdinsightKafkaClusterSecurityProfile {
     required this.msiResourceId,
   });
 
-  final TfArg<String> aaddsResourceId;
+  final RefTo<AzurermActiveDirectoryDomainService> aaddsResourceId;
 
   final TfArg<List<String>>? clusterUsersGroupDns;
 
-  final TfArg<String> domainName;
+  final RefTo<AzurermActiveDirectoryDomainService> domainName;
 
   final Sensitive<String> domainUserPassword;
 
@@ -1154,17 +1168,17 @@ final class HdinsightKafkaClusterSecurityProfile {
 
   final TfArg<List<String>> ldapsUrls;
 
-  final TfArg<String> msiResourceId;
+  final RefTo<AzurermUserAssignedIdentity> msiResourceId;
 
   @internal
   Map<String, Object?> encode() => {
-    'aadds_resource_id': aaddsResourceId.toTfJson(),
+    'aadds_resource_id': aaddsResourceId.encodeAs('resource_id').toTfJson(),
     'cluster_users_group_dns': ?clusterUsersGroupDns?.toTfJson(),
-    'domain_name': domainName.toTfJson(),
+    'domain_name': domainName.encodeAs('domain_name').toTfJson(),
     'domain_user_password': domainUserPassword.toTfJson(),
     'domain_username': domainUsername.toTfJson(),
     'ldaps_urls': ldapsUrls.toTfJson(),
-    'msi_resource_id': msiResourceId.toTfJson(),
+    'msi_resource_id': msiResourceId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1185,14 +1199,14 @@ final class HdinsightKafkaClusterStorageAccount {
 
   final Sensitive<String> storageAccountKey;
 
-  final TfArg<String> storageContainerUrl;
+  final RefTo<AzurermStorageContainer> storageContainerUrl;
 
   @internal
   Map<String, Object?> encode() => {
     'is_default': isDefault.toTfJson(),
     'storage_account_id': ?storageAccountId?.encodeAs('id').toTfJson(),
     'storage_account_key': storageAccountKey.toTfJson(),
-    'storage_container_url': storageContainerUrl.toTfJson(),
+    'storage_container_url': storageContainerUrl.encodeAs('url').toTfJson(),
   };
 }
 
@@ -1207,20 +1221,22 @@ final class HdinsightKafkaClusterStorageAccountGen2 {
     required this.userAssignedIdentityId,
   });
 
-  final TfArg<String> filesystemId;
+  final RefTo<AzurermStorageDataLakeGen2Filesystem> filesystemId;
 
   final TfArg<bool> isDefault;
 
   final RefTo<AzurermStorageAccount> storageAccountId;
 
-  final TfArg<String> userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity> userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
-    'filesystem_id': filesystemId.toTfJson(),
+    'filesystem_id': filesystemId.encodeAs('id').toTfJson(),
     'is_default': isDefault.toTfJson(),
     'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
-    'user_assigned_identity_id': userAssignedIdentityId.toTfJson(),
+    'user_assigned_identity_id': userAssignedIdentityId
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 

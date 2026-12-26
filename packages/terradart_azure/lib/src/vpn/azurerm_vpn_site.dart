@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_wan.dart' show AzurermVirtualWan;
 
 /// Sensitive field paths for `azurerm_vpn_site`.
 const Set<String> _azurermVpnSiteSensitive = <String>{};
@@ -112,7 +113,7 @@ final class AzurermVpnSite extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> virtualWanId,
+    required RefTo<AzurermVirtualWan> virtualWanId,
     List<VpnSiteLink>? link,
     VpnSiteO365Policy? o365Policy,
     super.lifecycle,
@@ -129,7 +130,7 @@ final class AzurermVpnSite extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
-           'virtual_wan_id': virtualWanId,
+           'virtual_wan_id': virtualWanId.encodeAs('id'),
            if (link != null)
              'link': TfArg.literal([for (final e in link) e.encode()]),
            if (o365Policy != null)

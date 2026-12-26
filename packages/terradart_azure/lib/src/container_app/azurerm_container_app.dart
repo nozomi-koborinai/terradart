@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_app/azurerm_container_app_environment.dart'
+    show AzurermContainerAppEnvironment;
+import '../container_app/azurerm_container_app_environment_storage.dart'
+    show AzurermContainerAppEnvironmentStorage;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_container_app`.
@@ -65,13 +71,13 @@ extension type const ContainerAppProtocol._(TfArg<String> _)
 final class ContainerAppIdentity {
   const ContainerAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -318,7 +324,7 @@ final class ContainerAppSecret {
     this.value,
   });
 
-  final TfArg<String>? identity;
+  final RefTo<AzurermUserAssignedIdentity>? identity;
 
   final TfArg<String>? keyVaultSecretId;
 
@@ -328,7 +334,7 @@ final class ContainerAppSecret {
 
   @internal
   Map<String, Object?> encode() => {
-    'identity': ?identity?.toTfJson(),
+    'identity': ?identity?.encodeAs('id').toTfJson(),
     'key_vault_secret_id': ?keyVaultSecretId?.toTfJson(),
     'name': name.toTfJson(),
     'value': ?value?.toTfJson(),
@@ -766,7 +772,7 @@ final class ContainerAppCustomScaleRule {
 
   final ContainerAppCustomRuleType customRuleType;
 
-  final TfArg<String>? identityId;
+  final RefTo<AzurermUserAssignedIdentity>? identityId;
 
   final TfArg<Map<String, String>> metadata;
 
@@ -777,7 +783,7 @@ final class ContainerAppCustomScaleRule {
   @internal
   Map<String, Object?> encode() => {
     'custom_rule_type': customRuleType.toTfJson(),
-    'identity_id': ?identityId?.toTfJson(),
+    'identity_id': ?identityId?.encodeAs('id').toTfJson(),
     'metadata': metadata.toTfJson(),
     'name': name.toTfJson(),
     if (authentication != null)
@@ -1144,7 +1150,7 @@ final class ContainerAppVolume {
 
   final TfArg<String> name;
 
-  final TfArg<String>? storageName;
+  final RefTo<AzurermContainerAppEnvironmentStorage>? storageName;
 
   final ContainerAppStorageType? storageType;
 
@@ -1152,7 +1158,7 @@ final class ContainerAppVolume {
   Map<String, Object?> encode() => {
     'mount_options': ?mountOptions?.toTfJson(),
     'name': name.toTfJson(),
-    'storage_name': ?storageName?.toTfJson(),
+    'storage_name': ?storageName?.encodeAs('name').toTfJson(),
     'storage_type': ?storageType?.toTfJson(),
   };
 }
@@ -1184,7 +1190,7 @@ extension type const ContainerAppStorageType._(TfArg<String> _)
 final class AzurermContainerApp extends Resource {
   AzurermContainerApp(
     super.localName, {
-    required TfArg<String> containerAppEnvironmentId,
+    required RefTo<AzurermContainerAppEnvironment> containerAppEnvironmentId,
     TfArg<num>? maxInactiveRevisions,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -1204,7 +1210,9 @@ final class AzurermContainerApp extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'container_app_environment_id': containerAppEnvironmentId,
+           'container_app_environment_id': containerAppEnvironmentId.encodeAs(
+             'id',
+           ),
            'max_inactive_revisions': ?maxInactiveRevisions,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

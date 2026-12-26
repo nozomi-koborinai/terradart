@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../stream_analytics/azurerm_stream_analytics_cluster.dart'
+    show AzurermStreamAnalyticsCluster;
 
 /// Sensitive field paths for `azurerm_stream_analytics_job`.
 const Set<String> _azurermStreamAnalyticsJobSensitive = <String>{
@@ -140,13 +145,13 @@ extension type const StreamAnalyticsJobType._(TfArg<String> _)
 final class StreamAnalyticsJobIdentity {
   const StreamAnalyticsJobIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<String>>? identityIds;
+  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
   final TfArg<String> type;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.toTfJson(),
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -163,14 +168,14 @@ final class StreamAnalyticsJobStorageAccount {
 
   final Sensitive<String>? accountKey;
 
-  final TfArg<String> accountName;
+  final RefTo<AzurermStorageAccount> accountName;
 
   final StreamAnalyticsJobAuthenticationMode? authenticationMode;
 
   @internal
   Map<String, Object?> encode() => {
     'account_key': ?accountKey?.toTfJson(),
-    'account_name': accountName.toTfJson(),
+    'account_name': accountName.encodeAs('name').toTfJson(),
     'authentication_mode': ?authenticationMode?.toTfJson(),
   };
 }
@@ -215,7 +220,7 @@ final class AzurermStreamAnalyticsJob extends Resource {
     StreamAnalyticsJobOutputErrorPolicy? outputErrorPolicy,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     StreamAnalyticsJobSkuName? skuName,
-    TfArg<String>? streamAnalyticsClusterId,
+    RefTo<AzurermStreamAnalyticsCluster>? streamAnalyticsClusterId,
     TfArg<num>? streamingUnits,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> transformationQuery,
@@ -242,7 +247,9 @@ final class AzurermStreamAnalyticsJob extends Resource {
            'output_error_policy': ?outputErrorPolicy,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sku_name': ?skuName,
-           'stream_analytics_cluster_id': ?streamAnalyticsClusterId,
+           'stream_analytics_cluster_id': ?streamAnalyticsClusterId?.encodeAs(
+             'id',
+           ),
            'streaming_units': ?streamingUnits,
            'tags': ?tags,
            'transformation_query': transformationQuery,

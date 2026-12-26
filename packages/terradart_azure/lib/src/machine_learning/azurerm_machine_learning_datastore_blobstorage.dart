@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../machine_learning/azurerm_machine_learning_workspace.dart'
+    show AzurermMachineLearningWorkspace;
+import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
+
 /// Sensitive field paths for `azurerm_machine_learning_datastore_blobstorage`.
 const Set<String> _azurermMachineLearningDatastoreBlobstorageSensitive =
     <String>{'account_key', 'shared_access_signature'};
@@ -53,9 +57,9 @@ final class AzurermMachineLearningDatastoreBlobstorage extends Resource {
     MachineLearningDatastoreBlobstorageServiceDataAuthIdentity?
     serviceDataAuthIdentity,
     Sensitive<String>? sharedAccessSignature,
-    required TfArg<String> storageContainerId,
+    required RefTo<AzurermStorageContainer> storageContainerId,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> workspaceId,
+    required RefTo<AzurermMachineLearningWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -69,9 +73,9 @@ final class AzurermMachineLearningDatastoreBlobstorage extends Resource {
            'name': name,
            'service_data_auth_identity': ?serviceDataAuthIdentity,
            'shared_access_signature': ?sharedAccessSignature,
-           'storage_container_id': storageContainerId,
+           'storage_container_id': storageContainerId.encodeAs('id'),
            'tags': ?tags,
-           'workspace_id': workspaceId,
+           'workspace_id': workspaceId.encodeAs('id'),
          },
        );
 

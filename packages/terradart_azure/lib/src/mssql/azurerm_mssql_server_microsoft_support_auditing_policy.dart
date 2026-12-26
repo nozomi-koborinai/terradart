@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mssql/azurerm_mssql_server.dart' show AzurermMssqlServer;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_mssql_server_microsoft_support_auditing_policy`.
 const Set<String> _azurermMssqlServerMicrosoftSupportAuditingPolicySensitive =
     <String>{'storage_account_access_key', 'storage_account_subscription_id'};
@@ -12,10 +15,10 @@ const Set<String> _azurermMssqlServerMicrosoftSupportAuditingPolicySensitive =
 final class AzurermMssqlServerMicrosoftSupportAuditingPolicy extends Resource {
   AzurermMssqlServerMicrosoftSupportAuditingPolicy(
     super.localName, {
-    TfArg<String>? blobStorageEndpoint,
+    RefTo<AzurermStorageAccount>? blobStorageEndpoint,
     TfArg<bool>? enabled,
     TfArg<bool>? logMonitoringEnabled,
-    required TfArg<String> serverId,
+    required RefTo<AzurermMssqlServer> serverId,
     Sensitive<String>? storageAccountAccessKey,
     Sensitive<String>? storageAccountSubscriptionId,
     super.lifecycle,
@@ -25,10 +28,12 @@ final class AzurermMssqlServerMicrosoftSupportAuditingPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'blob_storage_endpoint': ?blobStorageEndpoint,
+           'blob_storage_endpoint': ?blobStorageEndpoint?.encodeAs(
+             'primary_blob_endpoint',
+           ),
            'enabled': ?enabled,
            'log_monitoring_enabled': ?logMonitoringEnabled,
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('id'),
            'storage_account_access_key': ?storageAccountAccessKey,
            'storage_account_subscription_id': ?storageAccountSubscriptionId,
          },

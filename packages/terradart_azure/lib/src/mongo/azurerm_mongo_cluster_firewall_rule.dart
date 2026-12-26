@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../mongo/azurerm_mongo_cluster.dart' show AzurermMongoCluster;
+
 /// Sensitive field paths for `azurerm_mongo_cluster_firewall_rule`.
 const Set<String> _azurermMongoClusterFirewallRuleSensitive = <String>{};
 
@@ -10,7 +12,7 @@ final class AzurermMongoClusterFirewallRule extends Resource {
   AzurermMongoClusterFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
-    required TfArg<String> mongoClusterId,
+    required RefTo<AzurermMongoCluster> mongoClusterId,
     required TfArg<String> name,
     required TfArg<String> startIpAddress,
     super.lifecycle,
@@ -21,7 +23,7 @@ final class AzurermMongoClusterFirewallRule extends Resource {
          terraformType: tfType,
          argMap: {
            'end_ip_address': endIpAddress,
-           'mongo_cluster_id': mongoClusterId,
+           'mongo_cluster_id': mongoClusterId.encodeAs('id'),
            'name': name,
            'start_ip_address': startIpAddress,
          },

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../application_insights/azurerm_application_insights.dart'
+    show AzurermApplicationInsights;
+import '../identity/azurerm_user_assigned_identity.dart'
+    show AzurermUserAssignedIdentity;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_bot_web_app`.
@@ -17,7 +21,7 @@ final class AzurermBotWebApp extends Resource {
   AzurermBotWebApp(
     super.localName, {
     Sensitive<String>? developerAppInsightsApiKey,
-    TfArg<String>? developerAppInsightsApplicationId,
+    RefTo<AzurermApplicationInsights>? developerAppInsightsApplicationId,
     TfArg<String>? developerAppInsightsKey,
     TfArg<String>? displayName,
     TfArg<String>? endpoint,
@@ -27,7 +31,7 @@ final class AzurermBotWebApp extends Resource {
     required TfArg<String> microsoftAppId,
     TfArg<String>? microsoftAppTenantId,
     required TfArg<String> microsoftAppType,
-    TfArg<String>? microsoftAppUserAssignedIdentityId,
+    RefTo<AzurermUserAssignedIdentity>? microsoftAppUserAssignedIdentityId,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> sku,
@@ -41,7 +45,7 @@ final class AzurermBotWebApp extends Resource {
          argMap: {
            'developer_app_insights_api_key': ?developerAppInsightsApiKey,
            'developer_app_insights_application_id':
-               ?developerAppInsightsApplicationId,
+               ?developerAppInsightsApplicationId?.encodeAs('app_id'),
            'developer_app_insights_key': ?developerAppInsightsKey,
            'display_name': ?displayName,
            'endpoint': ?endpoint,
@@ -52,7 +56,7 @@ final class AzurermBotWebApp extends Resource {
            'microsoft_app_tenant_id': ?microsoftAppTenantId,
            'microsoft_app_type': microsoftAppType,
            'microsoft_app_user_assigned_identity_id':
-               ?microsoftAppUserAssignedIdentityId,
+               ?microsoftAppUserAssignedIdentityId?.encodeAs('id'),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'sku': sku,

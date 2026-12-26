@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_manager.dart' show AzurermNetworkManager;
+
 /// Sensitive field paths for `azurerm_network_manager_network_group`.
 const Set<String> _azurermNetworkManagerNetworkGroupSensitive = <String>{};
 
@@ -35,7 +37,7 @@ final class AzurermNetworkManagerNetworkGroup extends Resource {
     TfArg<String>? description,
     NetworkManagerNetworkGroupMemberType? memberType,
     required TfArg<String> name,
-    required TfArg<String> networkManagerId,
+    required RefTo<AzurermNetworkManager> networkManagerId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -46,7 +48,7 @@ final class AzurermNetworkManagerNetworkGroup extends Resource {
            'description': ?description,
            'member_type': ?memberType,
            'name': name,
-           'network_manager_id': networkManagerId,
+           'network_manager_id': networkManagerId.encodeAs('id'),
          },
        );
 

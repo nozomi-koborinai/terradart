@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../digital/azurerm_digital_twins_instance.dart'
+    show AzurermDigitalTwinsInstance;
+
 /// Sensitive field paths for `azurerm_digital_twins_endpoint_eventhub`.
 const Set<String> _azurermDigitalTwinsEndpointEventhubSensitive = <String>{
   'dead_letter_storage_secret',
@@ -16,7 +19,7 @@ final class AzurermDigitalTwinsEndpointEventhub extends Resource {
   AzurermDigitalTwinsEndpointEventhub(
     super.localName, {
     Sensitive<String>? deadLetterStorageSecret,
-    required TfArg<String> digitalTwinsId,
+    required RefTo<AzurermDigitalTwinsInstance> digitalTwinsId,
     required Sensitive<String> eventhubPrimaryConnectionString,
     required Sensitive<String> eventhubSecondaryConnectionString,
     required TfArg<String> name,
@@ -28,7 +31,7 @@ final class AzurermDigitalTwinsEndpointEventhub extends Resource {
          terraformType: tfType,
          argMap: {
            'dead_letter_storage_secret': ?deadLetterStorageSecret,
-           'digital_twins_id': digitalTwinsId,
+           'digital_twins_id': digitalTwinsId.encodeAs('id'),
            'eventhub_primary_connection_string':
                eventhubPrimaryConnectionString,
            'eventhub_secondary_connection_string':

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cosmosdb/azurerm_cosmosdb_account.dart' show AzurermCosmosdbAccount;
+
 /// Sensitive field paths for `azurerm_cosmosdb_sql_dedicated_gateway`.
 const Set<String> _azurermCosmosdbSqlDedicatedGatewaySensitive = <String>{};
 
@@ -36,7 +38,7 @@ extension type const CosmosdbSqlDedicatedGatewayInstanceSize._(TfArg<String> _)
 final class AzurermCosmosdbSqlDedicatedGateway extends Resource {
   AzurermCosmosdbSqlDedicatedGateway(
     super.localName, {
-    required TfArg<String> cosmosdbAccountId,
+    required RefTo<AzurermCosmosdbAccount> cosmosdbAccountId,
     required TfArg<num> instanceCount,
     required CosmosdbSqlDedicatedGatewayInstanceSize instanceSize,
     super.lifecycle,
@@ -46,7 +48,7 @@ final class AzurermCosmosdbSqlDedicatedGateway extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cosmosdb_account_id': cosmosdbAccountId,
+           'cosmosdb_account_id': cosmosdbAccountId.encodeAs('id'),
            'instance_count': instanceCount,
            'instance_size': instanceSize,
          },

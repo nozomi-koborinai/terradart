@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../maintenance/azurerm_maintenance_configuration.dart'
+    show AzurermMaintenanceConfiguration;
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_maintenance_assignment_dynamic_scope`.
 const Set<String> _azurermMaintenanceAssignmentDynamicScopeSensitive =
     <String>{};
@@ -24,7 +28,7 @@ final class MaintenanceAssignmentDynamicScopeFilter {
 
   final EnumList<MaintenanceAssignmentDynamicScopeOsTypes>? osTypes;
 
-  final TfArg<List<String>>? resourceGroups;
+  final TfArg<List<RefTo<AzurermResourceGroup>>>? resourceGroups;
 
   final EnumList<MaintenanceAssignmentDynamicScopeResourceTypes>? resourceTypes;
 
@@ -36,7 +40,7 @@ final class MaintenanceAssignmentDynamicScopeFilter {
   Map<String, Object?> encode() => {
     'locations': ?locations?.toTfJson(),
     'os_types': ?osTypes?.toTfJson(),
-    'resource_groups': ?resourceGroups?.toTfJson(),
+    'resource_groups': ?resourceGroups?.encodeAs('name').toTfJson(),
     'resource_types': ?resourceTypes?.toTfJson(),
     'tag_filter': ?tagFilter?.toTfJson(),
     if (tags != null) 'tags': [for (final e in tags!) e.encode()],
@@ -142,7 +146,7 @@ final class MaintenanceAssignmentDynamicScopeTags {
 final class AzurermMaintenanceAssignmentDynamicScope extends Resource {
   AzurermMaintenanceAssignmentDynamicScope(
     super.localName, {
-    required TfArg<String> maintenanceConfigurationId,
+    required RefTo<AzurermMaintenanceConfiguration> maintenanceConfigurationId,
     required TfArg<String> name,
     required MaintenanceAssignmentDynamicScopeFilter filter,
     super.lifecycle,
@@ -152,7 +156,9 @@ final class AzurermMaintenanceAssignmentDynamicScope extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'maintenance_configuration_id': maintenanceConfigurationId,
+           'maintenance_configuration_id': maintenanceConfigurationId.encodeAs(
+             'id',
+           ),
            'name': name,
            'filter': TfArg.literal(filter.encode()),
          },

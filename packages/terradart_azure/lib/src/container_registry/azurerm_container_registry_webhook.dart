@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_registry/azurerm_container_registry.dart'
+    show AzurermContainerRegistry;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_container_registry_webhook`.
@@ -71,7 +73,7 @@ final class AzurermContainerRegistryWebhook extends Resource {
     TfArg<Map<String, String>>? customHeaders,
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> registryName,
+    required RefTo<AzurermContainerRegistry> registryName,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<String>? scope,
     required TfArg<String> serviceUri,
@@ -88,7 +90,7 @@ final class AzurermContainerRegistryWebhook extends Resource {
            'custom_headers': ?customHeaders,
            'location': location,
            'name': name,
-           'registry_name': registryName,
+           'registry_name': registryName.encodeAs('name'),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'scope': ?scope,
            'service_uri': serviceUri,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../palo_alto/azurerm_palo_alto_local_rulestack.dart'
+    show AzurermPaloAltoLocalRulestack;
+
 /// Sensitive field paths for `azurerm_palo_alto_local_rulestack_fqdn_list`.
 const Set<String> _azurermPaloAltoLocalRulestackFqdnListSensitive = <String>{};
 
@@ -13,7 +16,7 @@ final class AzurermPaloAltoLocalRulestackFqdnList extends Resource {
     TfArg<String>? description,
     required TfArg<List<String>> fullyQualifiedDomainNames,
     required TfArg<String> name,
-    required TfArg<String> rulestackId,
+    required RefTo<AzurermPaloAltoLocalRulestack> rulestackId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -25,7 +28,7 @@ final class AzurermPaloAltoLocalRulestackFqdnList extends Resource {
            'description': ?description,
            'fully_qualified_domain_names': fullyQualifiedDomainNames,
            'name': name,
-           'rulestack_id': rulestackId,
+           'rulestack_id': rulestackId.encodeAs('id'),
          },
        );
 

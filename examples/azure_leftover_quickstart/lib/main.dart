@@ -1712,7 +1712,9 @@ final class AzureLeftoverStack extends Stack {
           '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Cdn/profiles/profileName/customDomains/customDomainName',
         ),
         cdnFrontdoorRouteIds: .literal([
-          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Cdn/profiles/profileName/afdEndpoints/afdEndpointName/routes/routeName',
+          .literal(
+            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Cdn/profiles/profileName/afdEndpoints/afdEndpointName/routes/routeName',
+          ),
         ]),
       ),
     );
@@ -3035,7 +3037,7 @@ final class AzureLeftoverStack extends Stack {
         storageAccountId: .literal(
           '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Storage/storageAccounts/storageAccountValue',
         ),
-        storageContainerNames: .literal([leftover]),
+        storageContainerNames: .literal([.literal(leftover)]),
       ),
     );
 
@@ -6078,7 +6080,9 @@ final class AzureLeftoverStack extends Stack {
       AzurermMonitorAlertProcessingRuleActionGroup(
         'monitor_alert_processing_rule_action_group',
         addActionGroupIds: .literal([
-          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Insights/actionGroups/actionGroupName',
+          .literal(
+            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Insights/actionGroups/actionGroupName',
+          ),
         ]),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
@@ -6209,7 +6213,9 @@ final class AzureLeftoverStack extends Stack {
         timeWindow: .literal(200),
         action: MonitorScheduledQueryRulesAlertAction(
           actionGroup: .literal([
-            '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/leftover',
+            .literal(
+              '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/leftover',
+            ),
           ]),
         ),
         trigger: MonitorScheduledQueryRulesAlertTrigger(
@@ -6974,7 +6980,9 @@ final class AzureLeftoverStack extends Stack {
         'network_manager_admin_rule_collection',
         name: .literal(leftover),
         networkGroupIds: .literal([
-          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkManagers/networkManagerName/networkGroups/networkGroupName',
+          .literal(
+            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkManagers/networkManagerName/networkGroups/networkGroupName',
+          ),
         ]),
         securityAdminConfigurationId: .literal(
           '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkManagers/networkManagerName/securityAdminConfigurations/securityAdminConfigurationName',
@@ -7091,7 +7099,9 @@ final class AzureLeftoverStack extends Stack {
         'network_manager_routing_rule_collection',
         name: .literal(leftover),
         networkGroupIds: .literal([
-          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkManagers/networkManagerName/networkGroups/networkGroupName',
+          .literal(
+            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkManagers/networkManagerName/networkGroups/networkGroupName',
+          ),
         ]),
         routingConfigurationId: .literal(
           '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkManagers/networkManagerName/routingConfigurations/routingConfigurationName',
@@ -7527,7 +7537,9 @@ final class AzureLeftoverStack extends Stack {
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceName',
           ),
           publicIpAddressIds: .literal([
-            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+            .literal(
+              '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+            ),
           ]),
           virtualHubId: .literal(
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualHubs/virtualHubName',
@@ -7548,7 +7560,9 @@ final class AzureLeftoverStack extends Stack {
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceName',
           ),
           publicIpAddressIds: .literal([
-            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+            .literal(
+              '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+            ),
           ]),
           virtualHubId: .literal(
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualHubs/virtualHubName',
@@ -7569,7 +7583,9 @@ final class AzureLeftoverStack extends Stack {
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/networkVirtualAppliances/networkVirtualApplianceName',
           ),
           publicIpAddressIds: .literal([
-            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+            .literal(
+              '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+            ),
           ]),
           virtualHubId: .literal(
             '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualHubs/virtualHubName',
@@ -7589,7 +7605,9 @@ final class AzureLeftoverStack extends Stack {
         networkProfile:
             PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackNetworkProfile(
               publicIpAddressIds: .literal([
-                '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+                .literal(
+                  '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+                ),
               ]),
               vnetConfiguration: .new(
                 virtualNetworkId: .literal(
@@ -7610,7 +7628,9 @@ final class AzureLeftoverStack extends Stack {
         networkProfile:
             PaloAltoNextGenerationFirewallVirtualNetworkPanoramaNetworkProfile(
               publicIpAddressIds: .literal([
-                '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+                .literal(
+                  '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+                ),
               ]),
               vnetConfiguration: .new(
                 virtualNetworkId: .literal(
@@ -7631,7 +7651,9 @@ final class AzureLeftoverStack extends Stack {
         networkProfile:
             PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerNetworkProfile(
               publicIpAddressIds: .literal([
-                '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+                .literal(
+                  '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/publicIPAddresses/publicIPAddressesValue',
+                ),
               ]),
               vnetConfiguration: .new(
                 virtualNetworkId: .literal(
@@ -7878,7 +7900,9 @@ final class AzureLeftoverStack extends Stack {
         location: .literal(location),
         name: .literal(leftover),
         privateDnsResolverOutboundEndpointIds: .literal([
-          '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/dnsResolvers/dnsResolverName/outboundEndpoints/outboundEndpointName',
+          .literal(
+            '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/dnsResolvers/dnsResolverName/outboundEndpoints/outboundEndpointName',
+          ),
         ]),
         resourceGroupName: .literal(resourceGroupName),
       ),
@@ -9196,7 +9220,9 @@ final class AzureLeftoverStack extends Stack {
         bootRecoveryGroup: [
           SiteRecoveryReplicationRecoveryPlanBootRecoveryGroup(
             replicatedProtectedItems: .literal([
-              '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/leftover',
+              .literal(
+                '/subscriptions/11111111-1111-1111-1111-111111111111/resourceGroups/leftover',
+              ),
             ]),
           ),
         ],
@@ -10926,7 +10952,7 @@ final class AzureLeftoverStack extends Stack {
         'virtual_machine',
         location: .literal(location),
         name: .literal(leftover),
-        networkInterfaceIds: .literal([leftover]),
+        networkInterfaceIds: .literal([.literal(leftover)]),
         resourceGroupName: .literal(resourceGroupName),
         vmSize: .literal(leftover),
         storageOsDisk: VirtualMachineStorageOsDisk(

@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../spring_cloud/azurerm_spring_cloud_app.dart';
+import '../spring_cloud/azurerm_spring_cloud_service.dart'
+    show AzurermSpringCloudService;
 
 /// Sensitive field paths for `azurerm_spring_cloud_app`.
 const Set<String> _azurermSpringCloudAppSensitive = <String>{};
@@ -17,7 +19,7 @@ final class DataAzurermSpringCloudApp extends Data {
     super.localName, {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<String> serviceName,
+    required RefTo<AzurermSpringCloudService> serviceName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,7 @@ final class DataAzurermSpringCloudApp extends Data {
          argMap: {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('name'),
          },
        );
 
