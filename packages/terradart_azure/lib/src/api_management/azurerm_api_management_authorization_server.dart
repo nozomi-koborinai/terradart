@@ -26,6 +26,9 @@ extension type const ApiManagementAuthorizationServerAuthorizationMethods._(
   const ApiManagementAuthorizationServerAuthorizationMethods.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ApiManagementAuthorizationServerAuthorizationMethods.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const delete = ApiManagementAuthorizationServerAuthorizationMethods._(
     TfArgLiteral('DELETE'),
@@ -70,6 +73,9 @@ extension type const ApiManagementAuthorizationServerBearerTokenSendingMethods._
   const ApiManagementAuthorizationServerBearerTokenSendingMethods.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ApiManagementAuthorizationServerBearerTokenSendingMethods.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const authorizationheader =
       ApiManagementAuthorizationServerBearerTokenSendingMethods._(
@@ -98,6 +104,9 @@ extension type const ApiManagementAuthorizationServerClientAuthenticationMethod.
   const ApiManagementAuthorizationServerClientAuthenticationMethod.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ApiManagementAuthorizationServerClientAuthenticationMethod.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const basic =
       ApiManagementAuthorizationServerClientAuthenticationMethod._(
@@ -123,6 +132,8 @@ extension type const ApiManagementAuthorizationServerGrantTypes._(
     : this._(TfArg.expression(template));
   const ApiManagementAuthorizationServerGrantTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ApiManagementAuthorizationServerGrantTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const authorizationcode = ApiManagementAuthorizationServerGrantTypes._(
     TfArgLiteral('authorizationCode'),
@@ -174,11 +185,11 @@ final class AzurermApiManagementAuthorizationServer extends Resource {
     super.localName, {
     required RefTo<AzurermApiManagement> apiManagementName,
     required TfArg<String> authorizationEndpoint,
-    required EnumList<ApiManagementAuthorizationServerAuthorizationMethods>
+    required List<ApiManagementAuthorizationServerAuthorizationMethods>
     authorizationMethods,
-    EnumList<ApiManagementAuthorizationServerBearerTokenSendingMethods>?
+    List<ApiManagementAuthorizationServerBearerTokenSendingMethods>?
     bearerTokenSendingMethods,
-    EnumList<ApiManagementAuthorizationServerClientAuthenticationMethod>?
+    List<ApiManagementAuthorizationServerClientAuthenticationMethod>?
     clientAuthenticationMethod,
     required TfArg<String> clientId,
     required TfArg<String> clientRegistrationEndpoint,
@@ -186,7 +197,7 @@ final class AzurermApiManagementAuthorizationServer extends Resource {
     TfArg<String>? defaultScope,
     TfArg<String>? description,
     required TfArg<String> displayName,
-    required EnumList<ApiManagementAuthorizationServerGrantTypes> grantTypes,
+    required List<ApiManagementAuthorizationServerGrantTypes> grantTypes,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     Sensitive<String>? resourceOwnerPassword,
@@ -204,16 +215,17 @@ final class AzurermApiManagementAuthorizationServer extends Resource {
          argMap: {
            'api_management_name': apiManagementName.encodeAs('name'),
            'authorization_endpoint': authorizationEndpoint,
-           'authorization_methods': authorizationMethods,
-           'bearer_token_sending_methods': ?bearerTokenSendingMethods,
-           'client_authentication_method': ?clientAuthenticationMethod,
+           'authorization_methods': authorizationMethods.encode(),
+           'bearer_token_sending_methods': ?bearerTokenSendingMethods?.encode(),
+           'client_authentication_method': ?clientAuthenticationMethod
+               ?.encode(),
            'client_id': clientId,
            'client_registration_endpoint': clientRegistrationEndpoint,
            'client_secret': ?clientSecret,
            'default_scope': ?defaultScope,
            'description': ?description,
            'display_name': displayName,
-           'grant_types': grantTypes,
+           'grant_types': grantTypes.encode(),
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'resource_owner_password': ?resourceOwnerPassword,

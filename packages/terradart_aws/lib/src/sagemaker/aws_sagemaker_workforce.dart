@@ -184,9 +184,9 @@ final class SagemakerWorkforceVpcConfig {
     this.vpcId,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnets;
+  final List<RefTo<AwsSubnet>>? subnets;
 
   final RefTo<AwsVpc>? vpcId;
 

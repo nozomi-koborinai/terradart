@@ -500,7 +500,7 @@ final class EksNodeGroupRemoteAccess {
 
   final RefTo<AwsKeyPair>? ec2SshKey;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? sourceSecurityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? sourceSecurityGroupIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -740,7 +740,7 @@ final class AwsEksNodeGroup extends Resource {
     required RefTo<AwsIamRole> nodeRoleArn,
     TfArg<String>? region,
     TfArg<String>? releaseVersion,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? version,
     EksNodeGroupLaunchTemplate? launchTemplate,

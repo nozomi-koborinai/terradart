@@ -22,7 +22,7 @@ final class GoogleGeminiDataAnalyticsDataAgentIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
     TfArg<String>? location,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     TfArg<Map<String, dynamic>>? condition,
@@ -35,7 +35,7 @@ final class GoogleGeminiDataAnalyticsDataAgentIamBinding extends Resource {
          argMap: {
            'data_agent_id': dataAgent.encodeAs('data_agent_id'),
            'location': ?(location ?? dataAgent.alsoAs('location')),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? dataAgent.alsoAs('project')),
            'role': role,
            'condition': ?condition,

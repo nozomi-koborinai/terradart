@@ -202,7 +202,7 @@ final class ManagedDevopsPoolIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final TfArg<String> type;
 
@@ -648,7 +648,7 @@ final class ManagedDevopsPoolKeyVaultManagement {
 
   final TfArg<bool>? keyExportEnabled;
 
-  final TfArg<List<RefTo<AzurermKeyVaultCertificate>>> keyVaultCertificateIds;
+  final List<RefTo<AzurermKeyVaultCertificate>> keyVaultCertificateIds;
 
   @internal
   Map<String, Object?> encode() => {

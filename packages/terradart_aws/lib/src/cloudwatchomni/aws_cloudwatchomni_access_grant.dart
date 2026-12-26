@@ -170,7 +170,7 @@ final class CloudwatchomniAccessGrantResource {
 
   final TfArg<String> resourceType;
 
-  final EnumList<CloudwatchomniAccessGrantSignalTypes>? signalTypes;
+  final List<CloudwatchomniAccessGrantSignalTypes>? signalTypes;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -196,6 +196,8 @@ extension type const CloudwatchomniAccessGrantSignalTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudwatchomniAccessGrantSignalTypes.arg(TfArg<String> arg)
     : this._(arg);
+  CloudwatchomniAccessGrantSignalTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const logs = CloudwatchomniAccessGrantSignalTypes._(
     TfArgLiteral('LOGS'),

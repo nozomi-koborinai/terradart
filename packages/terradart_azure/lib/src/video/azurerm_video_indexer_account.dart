@@ -40,7 +40,7 @@ extension type const VideoIndexerAccountPublicNetworkAccess._(TfArg<String> _)
 final class VideoIndexerAccountIdentity {
   const VideoIndexerAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

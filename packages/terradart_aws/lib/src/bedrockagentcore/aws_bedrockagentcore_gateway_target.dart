@@ -292,9 +292,9 @@ final class BedrockagentcoreGatewayTargetManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -867,7 +867,7 @@ final class BedrockagentcoreGatewayTargetToolFilter {
 
   final TfArg<String> filterPath;
 
-  final EnumList<BedrockagentcoreGatewayTargetMethods> methods;
+  final List<BedrockagentcoreGatewayTargetMethods> methods;
 
   @internal
   Map<String, Object?> encode() => {
@@ -885,6 +885,8 @@ extension type const BedrockagentcoreGatewayTargetMethods._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockagentcoreGatewayTargetMethods.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockagentcoreGatewayTargetMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = BedrockagentcoreGatewayTargetMethods._(
     TfArgLiteral('GET'),

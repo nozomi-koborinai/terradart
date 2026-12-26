@@ -269,7 +269,7 @@ extension type const SsmcontactsRotationDayOfWeek._(TfArg<String> _)
 final class AwsSsmcontactsRotation extends Resource {
   AwsSsmcontactsRotation(
     super.localName, {
-    required TfArg<List<RefTo<AwsSsmcontactsContact>>> contactIds,
+    required List<RefTo<AwsSsmcontactsContact>> contactIds,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<String>? startTime,

@@ -118,7 +118,7 @@ extension type const LogAnalyticsWorkspaceSku._(TfArg<String> _)
 final class LogAnalyticsWorkspaceIdentity {
   const LogAnalyticsWorkspaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

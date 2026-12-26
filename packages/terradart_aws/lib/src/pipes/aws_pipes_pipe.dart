@@ -154,7 +154,7 @@ final class PipesPipeLogConfiguration {
     this.s3LogDestination,
   });
 
-  final EnumList<PipesPipeIncludeExecutionData>? includeExecutionData;
+  final List<PipesPipeIncludeExecutionData>? includeExecutionData;
 
   final PipesPipeLevel level;
 
@@ -182,6 +182,8 @@ extension type const PipesPipeIncludeExecutionData._(TfArg<String> _)
   PipesPipeIncludeExecutionData.expression(String template)
     : this._(TfArg.expression(template));
   const PipesPipeIncludeExecutionData.arg(TfArg<String> arg) : this._(arg);
+  PipesPipeIncludeExecutionData.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = PipesPipeIncludeExecutionData._(TfArgLiteral('ALL'));
 
@@ -905,9 +907,9 @@ final class PipesPipeSelfManagedKafkaParametersCredentials {
 final class PipesPipeVpc {
   const PipesPipeVpc({this.securityGroups, this.subnets});
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnets;
+  final List<RefTo<AwsSubnet>>? subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1608,9 +1610,9 @@ final class PipesPipeAwsVpcConfiguration {
 
   final PipesPipeAssignPublicIp? assignPublicIp;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnets;
+  final List<RefTo<AwsSubnet>>? subnets;
 
   @internal
   Map<String, Object?> encode() => {

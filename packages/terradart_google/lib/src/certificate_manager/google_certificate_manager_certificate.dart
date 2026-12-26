@@ -130,7 +130,7 @@ final class CertificateManagerCertificateManaged {
     this.issuanceConfig,
   });
 
-  final TfArg<List<RefTo<GoogleCertificateManagerDnsAuthorization>>>?
+  final List<RefTo<GoogleCertificateManagerDnsAuthorization>>?
   dnsAuthorizations;
 
   final TfArg<List<String>>? domains;
@@ -354,7 +354,7 @@ final class CertificateManagerCertificatePrivateKeyPemPrivateKeyWo
 ///   provisioning: .managed(
 ///     .new(
 ///       domains: .literal(['app.example.com']),
-///       dnsAuthorizations: .literal([dnsAuth.ref]),
+///       dnsAuthorizations: [dnsAuth.ref],
 ///     ),
 ///   ),
 /// );

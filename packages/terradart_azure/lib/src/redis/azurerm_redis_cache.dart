@@ -82,7 +82,7 @@ extension type const RedisCacheSkuName._(TfArg<String> _)
 final class RedisCacheIdentity {
   const RedisCacheIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

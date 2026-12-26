@@ -59,7 +59,7 @@ extension type const MssqlFailoverGroupMode._(TfArg<String> _)
 final class AzurermMssqlFailoverGroup extends Resource {
   AzurermMssqlFailoverGroup(
     super.localName, {
-    TfArg<List<RefTo<AzurermMssqlDatabase>>>? databases,
+    List<RefTo<AzurermMssqlDatabase>>? databases,
     required TfArg<String> name,
     TfArg<bool>? readonlyEndpointFailoverPolicyEnabled,
     required RefTo<AzurermMssqlServer> serverId,

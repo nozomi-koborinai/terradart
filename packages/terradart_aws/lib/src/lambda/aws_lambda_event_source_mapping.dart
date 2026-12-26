@@ -21,6 +21,8 @@ extension type const LambdaEventSourceMappingFunctionResponseTypes._(
     : this._(TfArg.expression(template));
   const LambdaEventSourceMappingFunctionResponseTypes.arg(TfArg<String> arg)
     : this._(arg);
+  LambdaEventSourceMappingFunctionResponseTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const reportbatchitemfailures =
       LambdaEventSourceMappingFunctionResponseTypes._(
@@ -497,7 +499,7 @@ final class LambdaEventSourceMappingFilter {
 final class LambdaEventSourceMappingMetricsConfig {
   const LambdaEventSourceMappingMetricsConfig({required this.metrics});
 
-  final EnumList<LambdaEventSourceMappingMetrics> metrics;
+  final List<LambdaEventSourceMappingMetrics> metrics;
 
   @internal
   Map<String, Object?> encode() => {'metrics': metrics.toTfJson()};
@@ -511,6 +513,8 @@ extension type const LambdaEventSourceMappingMetrics._(TfArg<String> _)
   LambdaEventSourceMappingMetrics.expression(String template)
     : this._(TfArg.expression(template));
   const LambdaEventSourceMappingMetrics.arg(TfArg<String> arg) : this._(arg);
+  LambdaEventSourceMappingMetrics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const eventcount = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('EventCount'),
@@ -704,8 +708,7 @@ final class AwsLambdaEventSourceMapping extends Resource {
     TfArg<bool>? enabled,
     required LambdaEventSourceMappingEventSource eventSource,
     required RefTo<AwsLambdaFunction> functionName,
-    EnumList<LambdaEventSourceMappingFunctionResponseTypes>?
-    functionResponseTypes,
+    List<LambdaEventSourceMappingFunctionResponseTypes>? functionResponseTypes,
     RefTo<AwsKmsKey>? kmsKeyArn,
     TfArg<num>? maximumBatchingWindowInSeconds,
     TfArg<num>? maximumRecordAgeInSeconds,
@@ -742,7 +745,7 @@ final class AwsLambdaEventSourceMapping extends Resource {
            'enabled': ?enabled,
            ...eventSource.argMap,
            'function_name': functionName.encodeAs('function_name'),
-           'function_response_types': ?functionResponseTypes,
+           'function_response_types': ?functionResponseTypes?.encode(),
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            'maximum_batching_window_in_seconds':
                ?maximumBatchingWindowInSeconds,

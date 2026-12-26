@@ -23,6 +23,8 @@ extension type const GoogleNetappVolumeProtocols._(TfArg<String> _)
   GoogleNetappVolumeProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const GoogleNetappVolumeProtocols.arg(TfArg<String> arg) : this._(arg);
+  GoogleNetappVolumeProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nfsv3 = GoogleNetappVolumeProtocols._(TfArgLiteral('NFSV3'));
   static const nfsv4 = GoogleNetappVolumeProtocols._(TfArgLiteral('NFSV4'));
@@ -45,6 +47,8 @@ extension type const NetappVolumeRestrictedActions._(TfArg<String> _)
   NetappVolumeRestrictedActions.expression(String template)
     : this._(TfArg.expression(template));
   const NetappVolumeRestrictedActions.arg(TfArg<String> arg) : this._(arg);
+  NetappVolumeRestrictedActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = NetappVolumeRestrictedActions._(TfArgLiteral('DELETE'));
 
@@ -73,6 +77,8 @@ extension type const NetappVolumeSmbSettings._(TfArg<String> _)
   NetappVolumeSmbSettings.expression(String template)
     : this._(TfArg.expression(template));
   const NetappVolumeSmbSettings.arg(TfArg<String> arg) : this._(arg);
+  NetappVolumeSmbSettings.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const encryptData = NetappVolumeSmbSettings._(
     TfArgLiteral('ENCRYPT_DATA'),
@@ -121,7 +127,7 @@ final class NetappVolumeBackupConfig {
     this.scheduledBackupEnabled,
   });
 
-  final TfArg<List<RefTo<GoogleNetappBackupPolicy>>>? backupPolicies;
+  final List<RefTo<GoogleNetappBackupPolicy>>? backupPolicies;
 
   final RefTo<GoogleNetappBackupVault>? backupVault;
 
@@ -145,7 +151,7 @@ final class NetappVolumeBlockDevices {
     required this.osType,
   });
 
-  final TfArg<List<RefTo<GoogleNetappHostGroup>>>? hostGroups;
+  final List<RefTo<GoogleNetappHostGroup>>? hostGroups;
 
   final TfArg<String>? name;
 
@@ -741,7 +747,7 @@ extension type const NetappVolumeTierAction._(TfArg<String> _)
 ///   location: TfArg.literal('us-central1'),
 ///   storagePool: pool.ref,
 ///   capacityGib: TfArg.literal('100'),
-///   protocols: .literal([.nfsv3]),
+///   protocols: [.nfsv3],
 ///   shareName: TfArg.literal('data'),
 /// );
 /// ```
@@ -752,11 +758,11 @@ final class GoogleNetappVolume extends Resource {
     required TfArg<String> location,
     required RefTo<GoogleNetappStoragePool> storagePool,
     required TfArg<String> capacityGib,
-    required EnumList<GoogleNetappVolumeProtocols> protocols,
+    required List<GoogleNetappVolumeProtocols> protocols,
     TfArg<String>? shareName,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
-    EnumList<NetappVolumeSmbSettings>? smbSettings,
+    List<NetappVolumeSmbSettings>? smbSettings,
     TfArg<String>? unixPermissions,
     TfArg<bool>? snapshotDirectory,
     NetappVolumeSecurityStyle? securityStyle,
@@ -770,7 +776,7 @@ final class GoogleNetappVolume extends Resource {
     TfArg<String>? project,
     TfArg<bool>? largeCapacity,
     TfArg<bool>? multipleEndpoints,
-    EnumList<NetappVolumeRestrictedActions>? restrictedActions,
+    List<NetappVolumeRestrictedActions>? restrictedActions,
     TfArg<num>? throughputMibps,
     List<NetappVolumeBlockDevices>? blockDevices,
     NetappVolumeCacheParameters? cacheParameters,
@@ -788,11 +794,11 @@ final class GoogleNetappVolume extends Resource {
            'location': location,
            'storage_pool': storagePool.encodeAs('name'),
            'capacity_gib': capacityGib,
-           'protocols': protocols,
+           'protocols': protocols.encode(),
            'share_name': ?shareName,
            'description': ?description,
            'labels': ?labels,
-           'smb_settings': ?smbSettings,
+           'smb_settings': ?smbSettings?.encode(),
            'unix_permissions': ?unixPermissions,
            'snapshot_directory': ?snapshotDirectory,
            'security_style': ?securityStyle,
@@ -810,7 +816,7 @@ final class GoogleNetappVolume extends Resource {
            'project': ?project,
            'large_capacity': ?largeCapacity,
            'multiple_endpoints': ?multipleEndpoints,
-           'restricted_actions': ?restrictedActions,
+           'restricted_actions': ?restrictedActions?.encode(),
            'throughput_mibps': ?throughputMibps,
            if (blockDevices != null)
              'block_devices': TfArg.literal([

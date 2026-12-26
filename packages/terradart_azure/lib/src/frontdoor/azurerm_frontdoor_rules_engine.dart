@@ -151,7 +151,7 @@ final class FrontdoorRulesEngineMatchCondition {
 
   final TfArg<String>? selector;
 
-  final EnumList<FrontdoorRulesEngineTransform>? transform;
+  final List<FrontdoorRulesEngineTransform>? transform;
 
   final TfArg<List<String>>? value;
 
@@ -230,6 +230,8 @@ extension type const FrontdoorRulesEngineTransform._(TfArg<String> _)
   FrontdoorRulesEngineTransform.expression(String template)
     : this._(TfArg.expression(template));
   const FrontdoorRulesEngineTransform.arg(TfArg<String> arg) : this._(arg);
+  FrontdoorRulesEngineTransform.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const lowercase = FrontdoorRulesEngineTransform._(
     TfArgLiteral('Lowercase'),

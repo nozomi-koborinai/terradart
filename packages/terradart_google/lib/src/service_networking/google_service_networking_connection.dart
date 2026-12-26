@@ -59,7 +59,7 @@ const Set<String> _googleServiceNetworkingConnectionSensitive = <String>{};
 ///   'psa',
 ///   network: vpc.ref,
 ///   service: TfArg.literal('servicenetworking.googleapis.com'),
-///   reservedPeeringRanges: .literal([psaRange.ref]),
+///   reservedPeeringRanges: [psaRange.ref],
 /// );
 /// ```
 final class GoogleServiceNetworkingConnection extends Resource {
@@ -67,8 +67,7 @@ final class GoogleServiceNetworkingConnection extends Resource {
     super.localName, {
     required RefTo<GoogleComputeNetwork> network,
     required TfArg<String> service,
-    required TfArg<List<RefTo<GoogleComputeGlobalAddress>>>
-    reservedPeeringRanges,
+    required List<RefTo<GoogleComputeGlobalAddress>> reservedPeeringRanges,
     TfArg<String>? deletionPolicy,
     TfArg<bool>? updateOnCreationFail,
     super.lifecycle,

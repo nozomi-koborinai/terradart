@@ -129,9 +129,9 @@ final class MedialiveInputSources {
 final class MedialiveInputVpc {
   const MedialiveInputVpc({this.securityGroupIds, required this.subnetIds});
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -144,7 +144,7 @@ final class MedialiveInputVpc {
 final class AwsMedialiveInput extends Resource {
   AwsMedialiveInput(
     super.localName, {
-    TfArg<List<RefTo<AwsMedialiveInputSecurityGroup>>>? inputSecurityGroups,
+    List<RefTo<AwsMedialiveInputSecurityGroup>>? inputSecurityGroups,
     required TfArg<String> name,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,

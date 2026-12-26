@@ -235,7 +235,7 @@ final class MonitoringAlertPolicyAlertStrategy {
 
   final TfArg<String>? autoClose;
 
-  final EnumList<MonitoringAlertPolicyNotificationPrompts>? notificationPrompts;
+  final List<MonitoringAlertPolicyNotificationPrompts>? notificationPrompts;
 
   final List<MonitoringAlertPolicyNotificationChannelStrategy>?
   notificationChannelStrategy;
@@ -263,6 +263,8 @@ extension type const MonitoringAlertPolicyNotificationPrompts._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MonitoringAlertPolicyNotificationPrompts.arg(TfArg<String> arg)
     : this._(arg);
+  MonitoringAlertPolicyNotificationPrompts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const notificationPromptUnspecified =
       MonitoringAlertPolicyNotificationPrompts._(
@@ -291,7 +293,7 @@ final class MonitoringAlertPolicyNotificationChannelStrategy {
     this.renotifyInterval,
   });
 
-  final TfArg<List<RefTo<GoogleMonitoringNotificationChannel>>>?
+  final List<RefTo<GoogleMonitoringNotificationChannel>>?
   notificationChannelNames;
 
   final TfArg<String>? renotifyInterval;
@@ -860,7 +862,7 @@ final class MonitoringAlertPolicyLinks {
 ///       ),
 ///     ),
 ///   ],
-///   notificationChannels: .literal([]),
+///   notificationChannels: [],
 ///   alertStrategy: const MonitoringAlertPolicyAlertStrategy(autoClose: TfArgLiteral('1800s')),
 ///   severity: AlertSeverity.warning,
 /// );
@@ -871,8 +873,7 @@ final class GoogleMonitoringAlertPolicy extends Resource {
     required TfArg<String> displayName,
     required AlertCombiner combiner,
     required List<MonitoringAlertPolicyConditions> conditions,
-    TfArg<List<RefTo<GoogleMonitoringNotificationChannel>>>?
-    notificationChannels,
+    List<RefTo<GoogleMonitoringNotificationChannel>>? notificationChannels,
     MonitoringAlertPolicyAlertStrategy? alertStrategy,
     MonitoringAlertPolicyDocumentation? documentation,
     TfArg<bool>? enabled,

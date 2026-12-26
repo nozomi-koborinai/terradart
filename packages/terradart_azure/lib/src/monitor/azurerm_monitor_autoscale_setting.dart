@@ -204,7 +204,7 @@ final class MonitorAutoscaleSettingRecurrence {
     this.timezone,
   });
 
-  final EnumList<MonitorAutoscaleSettingDays> days;
+  final List<MonitorAutoscaleSettingDays> days;
 
   final TfArg<List<num>> hours;
 
@@ -229,6 +229,8 @@ extension type const MonitorAutoscaleSettingDays._(TfArg<String> _)
   MonitorAutoscaleSettingDays.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorAutoscaleSettingDays.arg(TfArg<String> arg) : this._(arg);
+  MonitorAutoscaleSettingDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = MonitorAutoscaleSettingDays._(TfArgLiteral('Monday'));
   static const tuesday = MonitorAutoscaleSettingDays._(TfArgLiteral('Tuesday'));

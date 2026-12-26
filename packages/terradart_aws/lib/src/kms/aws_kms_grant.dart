@@ -15,6 +15,7 @@ extension type const KmsGrantOperations._(TfArg<String> _)
   KmsGrantOperations.expression(String template)
     : this._(TfArg.expression(template));
   const KmsGrantOperations.arg(TfArg<String> arg) : this._(arg);
+  KmsGrantOperations.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const decrypt = KmsGrantOperations._(TfArgLiteral('Decrypt'));
   static const encrypt = KmsGrantOperations._(TfArgLiteral('Encrypt'));
@@ -97,7 +98,7 @@ final class AwsKmsGrant extends Resource {
     required TfArg<String> granteePrincipal,
     required RefTo<AwsKmsKey> keyId,
     TfArg<String>? name,
-    required EnumList<KmsGrantOperations> operations,
+    required List<KmsGrantOperations> operations,
     TfArg<String>? region,
     TfArg<bool>? retireOnDelete,
     TfArg<String>? retiringPrincipal,
@@ -113,7 +114,7 @@ final class AwsKmsGrant extends Resource {
            'grantee_principal': granteePrincipal,
            'key_id': keyId.encodeAs('key_id'),
            'name': ?name,
-           'operations': operations,
+           'operations': operations.encode(),
            'region': ?region,
            'retire_on_delete': ?retireOnDelete,
            'retiring_principal': ?retiringPrincipal,

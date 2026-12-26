@@ -160,7 +160,7 @@ final class GoogleVertexAiPipelineJob extends Resource {
     TfArg<bool>? preflightValidations,
     TfArg<String>? project,
     TfArg<String>? region,
-    TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges,
+    List<RefTo<GoogleComputeGlobalAddress>>? reservedIpRanges,
     RefTo<GoogleServiceAccount>? serviceAccount,
     TfArg<String>? templateUri,
     VertexAiPipelineJobEncryptionSpec? encryptionSpec,

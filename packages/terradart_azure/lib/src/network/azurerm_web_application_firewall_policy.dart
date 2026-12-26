@@ -193,7 +193,7 @@ final class WebApplicationFirewallPolicyMatchConditions {
 
   final WebApplicationFirewallPolicyOperator operator;
 
-  final EnumList<WebApplicationFirewallPolicyTransforms>? transforms;
+  final List<WebApplicationFirewallPolicyTransforms>? transforms;
 
   final List<WebApplicationFirewallPolicyMatchVariables> matchVariables;
 
@@ -279,6 +279,8 @@ extension type const WebApplicationFirewallPolicyTransforms._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WebApplicationFirewallPolicyTransforms.arg(TfArg<String> arg)
     : this._(arg);
+  WebApplicationFirewallPolicyTransforms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const htmlentitydecode = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('HtmlEntityDecode'),

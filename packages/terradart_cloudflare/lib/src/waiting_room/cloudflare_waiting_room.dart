@@ -186,6 +186,8 @@ extension type const WaitingRoomEnabledOriginCommands._(TfArg<String> _)
   WaitingRoomEnabledOriginCommands.expression(String template)
     : this._(TfArg.expression(template));
   const WaitingRoomEnabledOriginCommands.arg(TfArg<String> arg) : this._(arg);
+  WaitingRoomEnabledOriginCommands.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const revoke = WaitingRoomEnabledOriginCommands._(
     TfArgLiteral('revoke'),
@@ -340,7 +342,7 @@ final class CloudflareWaitingRoom extends Resource {
     WaitingRoomDefaultTemplateLanguage? defaultTemplateLanguage,
     TfArg<String>? description,
     TfArg<bool>? disableSessionRenewal,
-    EnumList<WaitingRoomEnabledOriginCommands>? enabledOriginCommands,
+    List<WaitingRoomEnabledOriginCommands>? enabledOriginCommands,
     required TfArg<String> host,
     TfArg<bool>? jsonResponseEnabled,
     required TfArg<String> name,
@@ -369,7 +371,7 @@ final class CloudflareWaitingRoom extends Resource {
            'default_template_language': ?defaultTemplateLanguage,
            'description': ?description,
            'disable_session_renewal': ?disableSessionRenewal,
-           'enabled_origin_commands': ?enabledOriginCommands,
+           'enabled_origin_commands': ?enabledOriginCommands?.encode(),
            'host': host,
            'json_response_enabled': ?jsonResponseEnabled,
            'name': name,

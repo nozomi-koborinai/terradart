@@ -90,8 +90,7 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
     this.srcSecureTags,
   });
 
-  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>?
-  destAddressGroups;
+  final List<RefTo<GoogleNetworkSecurityAddressGroup>>? destAddressGroups;
 
   final TfArg<List<String>>? destFqdns;
 
@@ -104,7 +103,7 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
 
   final TfArg<List<String>>? destThreatIntelligences;
 
-  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>? srcAddressGroups;
+  final List<RefTo<GoogleNetworkSecurityAddressGroup>>? srcAddressGroups;
 
   final TfArg<List<String>>? srcFqdns;
 
@@ -113,7 +112,7 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
   final ComputeRegionNetworkFirewallPolicyRuleSrcNetworkContext?
   srcNetworkContext;
 
-  final TfArg<List<RefTo<GoogleComputeNetwork>>>? srcNetworks;
+  final List<RefTo<GoogleComputeNetwork>>? srcNetworks;
 
   final TfArg<List<String>>? srcRegionCodes;
 
@@ -312,9 +311,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
     TfArg<String>? description,
     TfArg<bool>? disabled,
     TfArg<bool>? enableLogging,
-    TfArg<List<RefTo<GoogleServiceAccount>>>? targetServiceAccounts,
+    List<RefTo<GoogleServiceAccount>>? targetServiceAccounts,
     TfArg<String>? securityProfileGroup,
-    TfArg<List<RefTo<GoogleComputeForwardingRule>>>? targetForwardingRules,
+    List<RefTo<GoogleComputeForwardingRule>>? targetForwardingRules,
     ComputeRegionNetworkFirewallPolicyRuleTargetType? targetType,
     TfArg<bool>? tlsInspect,
     TfArg<String>? deletionPolicy,

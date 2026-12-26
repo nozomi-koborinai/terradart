@@ -797,7 +797,7 @@ final class MailmanagerRuleSetDmarcExpression {
 
   final MailmanagerRuleSetDmarcExpressionOperator operator;
 
-  final EnumList<MailmanagerRuleSetDmarcExpressionValues> values;
+  final List<MailmanagerRuleSetDmarcExpressionValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -840,6 +840,8 @@ extension type const MailmanagerRuleSetDmarcExpressionValues._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MailmanagerRuleSetDmarcExpressionValues.arg(TfArg<String> arg)
     : this._(arg);
+  MailmanagerRuleSetDmarcExpressionValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const none = MailmanagerRuleSetDmarcExpressionValues._(
     TfArgLiteral('NONE'),
@@ -1323,7 +1325,7 @@ final class MailmanagerRuleSetVerdictExpression {
 
   final MailmanagerRuleSetDmarcExpressionOperator operator;
 
-  final EnumList<MailmanagerRuleSetVerdictExpressionValues> values;
+  final List<MailmanagerRuleSetVerdictExpressionValues> values;
 
   final List<MailmanagerRuleSetVerdictExpressionEvaluate>? evaluate;
 
@@ -1346,6 +1348,8 @@ extension type const MailmanagerRuleSetVerdictExpressionValues._(
     : this._(TfArg.expression(template));
   const MailmanagerRuleSetVerdictExpressionValues.arg(TfArg<String> arg)
     : this._(arg);
+  MailmanagerRuleSetVerdictExpressionValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pass = MailmanagerRuleSetVerdictExpressionValues._(
     TfArgLiteral('PASS'),

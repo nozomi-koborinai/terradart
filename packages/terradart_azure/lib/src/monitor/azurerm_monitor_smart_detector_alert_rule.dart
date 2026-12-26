@@ -103,7 +103,7 @@ final class MonitorSmartDetectorAlertRuleActionGroup {
 
   final TfArg<String>? emailSubject;
 
-  final TfArg<List<RefTo<AzurermMonitorActionGroup>>> ids;
+  final List<RefTo<AzurermMonitorActionGroup>> ids;
 
   final TfArg<String>? webhookPayload;
 

@@ -44,7 +44,7 @@ final class GoogleComputeSnapshotIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeSnapshot> snapshot,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeSnapshotIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleComputeSnapshotIamBinding extends Resource {
          argMap: {
            'name': snapshot.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? snapshot.alsoAs('project')),

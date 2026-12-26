@@ -92,6 +92,8 @@ extension type const NetappVolumeProtocols._(TfArg<String> _)
   NetappVolumeProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const NetappVolumeProtocols.arg(TfArg<String> arg) : this._(arg);
+  NetappVolumeProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nfsv3 = NetappVolumeProtocols._(TfArgLiteral('NFSv3'));
   static const nfsv4p1 = NetappVolumeProtocols._(TfArgLiteral('NFSv4.1'));
@@ -360,7 +362,7 @@ final class NetappVolumeExportPolicyRule {
 
   final TfArg<bool>? kerberos5pReadWriteEnabled;
 
-  final EnumList<NetappVolumeProtocol>? protocol;
+  final List<NetappVolumeProtocol>? protocol;
 
   final TfArg<bool>? rootAccessEnabled;
 
@@ -394,6 +396,8 @@ extension type const NetappVolumeProtocol._(TfArg<String> _)
   NetappVolumeProtocol.expression(String template)
     : this._(TfArg.expression(template));
   const NetappVolumeProtocol.arg(TfArg<String> arg) : this._(arg);
+  NetappVolumeProtocol.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nfsv3 = NetappVolumeProtocol._(TfArgLiteral('NFSv3'));
   static const nfsv4p1 = NetappVolumeProtocol._(TfArgLiteral('NFSv4.1'));
@@ -422,7 +426,7 @@ final class AzurermNetappVolume extends Resource {
     required TfArg<String> name,
     NetappVolumeNetworkFeatures? networkFeatures,
     required RefTo<AzurermNetappPool> poolName,
-    EnumList<NetappVolumeProtocols>? protocols,
+    List<NetappVolumeProtocols>? protocols,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     AzurermNetappVolumeSecurityStyle? securityStyle,
     required NetappVolumeServiceLevel serviceLevel,
@@ -468,7 +472,7 @@ final class AzurermNetappVolume extends Resource {
            'name': name,
            'network_features': ?networkFeatures,
            'pool_name': poolName.encodeAs('name'),
-           'protocols': ?protocols,
+           'protocols': ?protocols?.encode(),
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'security_style': ?securityStyle,
            'service_level': serviceLevel,

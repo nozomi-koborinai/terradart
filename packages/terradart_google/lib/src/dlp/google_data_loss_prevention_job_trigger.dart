@@ -127,7 +127,7 @@ final class DataLossPreventionJobTriggerDeidentify {
 
   final TfArg<String> cloudStorageOutput;
 
-  final EnumList<DataLossPreventionJobTriggerFileTypesToTransform>?
+  final List<DataLossPreventionJobTriggerFileTypesToTransform>?
   fileTypesToTransform;
 
   final DataLossPreventionJobTriggerTransformationConfig? transformationConfig;
@@ -156,6 +156,9 @@ extension type const DataLossPreventionJobTriggerFileTypesToTransform._(
     : this._(TfArg.expression(template));
   const DataLossPreventionJobTriggerFileTypesToTransform.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionJobTriggerFileTypesToTransform.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const image = DataLossPreventionJobTriggerFileTypesToTransform._(
     TfArgLiteral('IMAGE'),
@@ -1219,7 +1222,7 @@ final class DataLossPreventionJobTriggerCloudStorageOptions {
 
   final TfArg<num>? bytesLimitPerFilePercent;
 
-  final EnumList<DataLossPreventionJobTriggerFileTypes>? fileTypes;
+  final List<DataLossPreventionJobTriggerFileTypes>? fileTypes;
 
   final TfArg<num>? filesLimitPercent;
 
@@ -1247,6 +1250,8 @@ extension type const DataLossPreventionJobTriggerFileTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataLossPreventionJobTriggerFileTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionJobTriggerFileTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const binaryFile = DataLossPreventionJobTriggerFileTypes._(
     TfArgLiteral('BINARY_FILE'),

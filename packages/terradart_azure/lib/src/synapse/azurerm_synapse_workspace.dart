@@ -202,7 +202,7 @@ final class SynapseWorkspaceGithubRepo {
 final class SynapseWorkspaceIdentity {
   const SynapseWorkspaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

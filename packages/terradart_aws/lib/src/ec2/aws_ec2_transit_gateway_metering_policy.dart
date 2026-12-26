@@ -13,8 +13,7 @@ const Set<String> _awsEc2TransitGatewayMeteringPolicySensitive = <String>{};
 final class AwsEc2TransitGatewayMeteringPolicy extends Resource {
   AwsEc2TransitGatewayMeteringPolicy(
     super.localName, {
-    TfArg<List<RefTo<AwsEc2TransitGatewayVpcAttachment>>>?
-    middleboxAttachmentIds,
+    List<RefTo<AwsEc2TransitGatewayVpcAttachment>>? middleboxAttachmentIds,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsEc2TransitGateway> transitGatewayId,

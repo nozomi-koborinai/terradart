@@ -70,7 +70,7 @@ final class VertexAiCustomJobSpec {
 
   final TfArg<String>? protectedArtifactLocationId;
 
-  final TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges;
+  final List<RefTo<GoogleComputeGlobalAddress>>? reservedIpRanges;
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 

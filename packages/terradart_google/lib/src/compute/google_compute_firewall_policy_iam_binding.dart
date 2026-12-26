@@ -47,7 +47,7 @@ final class GoogleComputeFirewallPolicyIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeFirewallPolicy> firewallPolicy,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeFirewallPolicyIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -58,7 +58,7 @@ final class GoogleComputeFirewallPolicyIamBinding extends Resource {
          argMap: {
            'name': firewallPolicy.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

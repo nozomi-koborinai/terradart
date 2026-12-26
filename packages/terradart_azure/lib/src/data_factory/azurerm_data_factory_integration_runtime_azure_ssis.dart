@@ -839,7 +839,7 @@ final class DataFactoryIntegrationRuntimeAzureSsisVnetIntegration {
     this.subnetName,
   });
 
-  final TfArg<List<RefTo<AzurermPublicIp>>>? publicIps;
+  final List<RefTo<AzurermPublicIp>>? publicIps;
 
   final DataFactoryIntegrationRuntimeAzureSsisNetwork network;
 

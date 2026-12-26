@@ -12,7 +12,7 @@ const Set<String> _awsAutoscalingNotificationSensitive = <String>{};
 final class AwsAutoscalingNotification extends Resource {
   AwsAutoscalingNotification(
     super.localName, {
-    required TfArg<List<RefTo<AwsAutoscalingGroup>>> groupNames,
+    required List<RefTo<AwsAutoscalingGroup>> groupNames,
     required TfArg<List<String>> notifications,
     TfArg<String>? region,
     required RefTo<AwsSnsTopic> topicArn,

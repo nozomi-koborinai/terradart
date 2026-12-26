@@ -16,7 +16,7 @@ const Set<String> _azurermAiFoundryProjectSensitive = <String>{};
 final class AiFoundryProjectIdentity {
   const AiFoundryProjectIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

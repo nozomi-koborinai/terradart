@@ -31,6 +31,7 @@ extension type const KeyVaultKeyOpts._(TfArg<String> _)
   KeyVaultKeyOpts.expression(String template)
     : this._(TfArg.expression(template));
   const KeyVaultKeyOpts.arg(TfArg<String> arg) : this._(arg);
+  KeyVaultKeyOpts.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const decrypt = KeyVaultKeyOpts._(TfArgLiteral('decrypt'));
   static const encrypt = KeyVaultKeyOpts._(TfArgLiteral('encrypt'));
@@ -198,7 +199,7 @@ final class AzurermKeyVaultKey extends Resource {
     super.localName, {
     KeyVaultKeyParameter? keyParameter,
     TfArg<String>? expirationDate,
-    required EnumList<KeyVaultKeyOpts> keyOpts,
+    required List<KeyVaultKeyOpts> keyOpts,
     required KeyVaultKeyType keyType,
     required RefTo<AzurermKeyVault> keyVaultId,
     required TfArg<String> name,
@@ -215,7 +216,7 @@ final class AzurermKeyVaultKey extends Resource {
          argMap: {
            ...?keyParameter?.argMap,
            'expiration_date': ?expirationDate,
-           'key_opts': keyOpts,
+           'key_opts': keyOpts.encode(),
            'key_type': keyType,
            'key_vault_id': keyVaultId.encodeAs('id'),
            'name': name,

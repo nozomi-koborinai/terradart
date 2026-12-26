@@ -14,6 +14,8 @@ extension type const LicensemanagerGrantAllowedOperations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LicensemanagerGrantAllowedOperations.arg(TfArg<String> arg)
     : this._(arg);
+  LicensemanagerGrantAllowedOperations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const creategrant = LicensemanagerGrantAllowedOperations._(
     TfArgLiteral('CreateGrant'),
@@ -53,7 +55,7 @@ extension type const LicensemanagerGrantAllowedOperations._(TfArg<String> _)
 final class AwsLicensemanagerGrant extends Resource {
   AwsLicensemanagerGrant(
     super.localName, {
-    required EnumList<LicensemanagerGrantAllowedOperations> allowedOperations,
+    required List<LicensemanagerGrantAllowedOperations> allowedOperations,
     required TfArg<String> licenseArn,
     required TfArg<String> name,
     required TfArg<String> principal,
@@ -65,7 +67,7 @@ final class AwsLicensemanagerGrant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allowed_operations': allowedOperations,
+           'allowed_operations': allowedOperations.encode(),
            'license_arn': licenseArn,
            'name': name,
            'principal': principal,

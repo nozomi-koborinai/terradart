@@ -23,6 +23,9 @@ extension type const PrometheusScraperLoggingConfigurationScraperComponents._(
   const PrometheusScraperLoggingConfigurationScraperComponents.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  PrometheusScraperLoggingConfigurationScraperComponents.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const serviceDiscovery =
       PrometheusScraperLoggingConfigurationScraperComponents._(
@@ -80,7 +83,7 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
   AwsPrometheusScraperLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
-    EnumList<PrometheusScraperLoggingConfigurationScraperComponents>?
+    List<PrometheusScraperLoggingConfigurationScraperComponents>?
     scraperComponents,
     required RefTo<AwsPrometheusScraper> scraperId,
     List<PrometheusScraperLoggingConfigurationLoggingDestination>?
@@ -93,7 +96,7 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'scraper_components': ?scraperComponents,
+           'scraper_components': ?scraperComponents?.encode(),
            'scraper_id': scraperId.encodeAs('id'),
            if (loggingDestination != null)
              'logging_destination': TfArg.literal([

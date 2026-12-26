@@ -45,7 +45,7 @@ final class GoogleIapTunnelInstanceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapTunnelInstanceIamBindingCondition? condition,
     TfArg<String>? zone,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleIapTunnelInstanceIamBinding extends Resource {
          argMap: {
            'instance': instance.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'zone': ?zone,

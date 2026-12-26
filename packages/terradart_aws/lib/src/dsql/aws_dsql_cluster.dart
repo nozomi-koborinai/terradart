@@ -14,7 +14,7 @@ const Set<String> _awsDsqlClusterSensitive = <String>{};
 final class DsqlClusterMultiRegionProperties {
   const DsqlClusterMultiRegionProperties({this.clusters, this.witnessRegion});
 
-  final TfArg<List<RefTo<AwsDsqlCluster>>>? clusters;
+  final List<RefTo<AwsDsqlCluster>>? clusters;
 
   final TfArg<String>? witnessRegion;
 

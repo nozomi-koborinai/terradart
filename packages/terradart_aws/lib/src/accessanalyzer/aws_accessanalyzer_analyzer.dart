@@ -141,7 +141,7 @@ final class AccessanalyzerAnalyzerInclusion {
 
   final TfArg<List<String>>? resourceArns;
 
-  final EnumList<AccessanalyzerAnalyzerResourceTypes>? resourceTypes;
+  final List<AccessanalyzerAnalyzerResourceTypes>? resourceTypes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -160,6 +160,8 @@ extension type const AccessanalyzerAnalyzerResourceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AccessanalyzerAnalyzerResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  AccessanalyzerAnalyzerResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const awsS3Bucket = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::S3::Bucket'),

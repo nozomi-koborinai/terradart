@@ -312,7 +312,7 @@ final class FinspaceKxClusterTickerplantLogConfiguration {
     required this.tickerplantLogVolumes,
   });
 
-  final TfArg<List<RefTo<AwsFinspaceKxVolume>>> tickerplantLogVolumes;
+  final List<RefTo<AwsFinspaceKxVolume>> tickerplantLogVolumes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -335,9 +335,9 @@ final class FinspaceKxClusterVpcConfiguration {
 
   final FinspaceKxClusterIpAddressType ipAddressType;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final RefTo<AwsVpc> vpcId;
 

@@ -635,7 +635,7 @@ final class KubernetesClusterNodePoolNodeNetworkProfile {
     this.allowedHostPorts,
   });
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
   final TfArg<Map<String, String>>? nodePublicIpTags;

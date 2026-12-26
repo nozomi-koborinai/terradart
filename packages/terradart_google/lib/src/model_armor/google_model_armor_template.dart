@@ -63,7 +63,7 @@ final class ModelArmorTemplateRuleSets {
     required this.rules,
   });
 
-  final EnumList<ModelArmorTemplateFilterTypes> filterTypes;
+  final List<ModelArmorTemplateFilterTypes> filterTypes;
 
   final List<ModelArmorTemplateRules> rules;
 
@@ -82,6 +82,8 @@ extension type const ModelArmorTemplateFilterTypes._(TfArg<String> _)
   ModelArmorTemplateFilterTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ModelArmorTemplateFilterTypes.arg(TfArg<String> arg) : this._(arg);
+  ModelArmorTemplateFilterTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const promptInjectionAndJailbreak = ModelArmorTemplateFilterTypes._(
     TfArgLiteral('PROMPT_INJECTION_AND_JAILBREAK'),
@@ -464,7 +466,7 @@ final class ModelArmorTemplateMetadata {
 
   final TfArg<bool>? logTemplateOperations;
 
-  final EnumList<ModelArmorTemplateModalities>? modalities;
+  final List<ModelArmorTemplateModalities>? modalities;
 
   final ModelArmorTemplateFilterVersionSelector? filterVersionSelector;
 
@@ -521,6 +523,8 @@ extension type const ModelArmorTemplateModalities._(TfArg<String> _)
   ModelArmorTemplateModalities.expression(String template)
     : this._(TfArg.expression(template));
   const ModelArmorTemplateModalities.arg(TfArg<String> arg) : this._(arg);
+  ModelArmorTemplateModalities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const modalityText = ModelArmorTemplateModalities._(
     TfArgLiteral('MODALITY_TEXT'),

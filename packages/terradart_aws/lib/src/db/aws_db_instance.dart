@@ -63,6 +63,8 @@ extension type const DbInstanceEnabledCloudwatchLogsExports._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DbInstanceEnabledCloudwatchLogsExports.arg(TfArg<String> arg)
     : this._(arg);
+  DbInstanceEnabledCloudwatchLogsExports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const agent = DbInstanceEnabledCloudwatchLogsExports._(
     TfArgLiteral('agent'),
@@ -507,8 +509,7 @@ final class AwsDbInstance extends Resource {
     TfArg<String>? domainFqdn,
     RefTo<AwsIamRole>? domainIamRoleName,
     TfArg<String>? domainOu,
-    EnumList<DbInstanceEnabledCloudwatchLogsExports>?
-    enabledCloudwatchLogsExports,
+    List<DbInstanceEnabledCloudwatchLogsExports>? enabledCloudwatchLogsExports,
     TfArg<String>? engine,
     DbInstanceEngineLifecycleSupport? engineLifecycleSupport,
     TfArg<String>? engineVersion,
@@ -550,7 +551,7 @@ final class AwsDbInstance extends Resource {
     TfArg<String>? timezone,
     TfArg<bool>? upgradeStorageConfig,
     TfArg<String>? username,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     TfArg<List<String>>? warningEventCategories,
     DbInstanceBlueGreenUpdate? blueGreenUpdate,
     DbInstanceRestoreToPointInTime? restoreToPointInTime,
@@ -587,7 +588,8 @@ final class AwsDbInstance extends Resource {
            'domain_fqdn': ?domainFqdn,
            'domain_iam_role_name': ?domainIamRoleName?.encodeAs('name'),
            'domain_ou': ?domainOu,
-           'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports,
+           'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports
+               ?.encode(),
            'engine': ?engine,
            'engine_lifecycle_support': ?engineLifecycleSupport,
            'engine_version': ?engineVersion,

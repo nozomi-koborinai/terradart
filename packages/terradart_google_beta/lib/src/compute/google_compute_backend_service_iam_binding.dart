@@ -41,7 +41,7 @@ final class ComputeBackendServiceIamBindingCondition {
 final class GoogleComputeBackendServiceIamBinding extends Resource {
   GoogleComputeBackendServiceIamBinding(
     super.localName, {
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     required RefTo<GoogleComputeBackendService> backendService,
     TfArg<String>? project,
     required TfArg<String> role,
@@ -53,7 +53,7 @@ final class GoogleComputeBackendServiceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'members': members,
+           'members': members.encode(),
            'name': backendService.encodeAs('name'),
            'project': ?(project ?? backendService.alsoAs('project')),
            'role': role,

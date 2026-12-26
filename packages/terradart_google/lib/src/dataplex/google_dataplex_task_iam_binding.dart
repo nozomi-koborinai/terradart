@@ -45,7 +45,7 @@ final class GoogleDataplexTaskIamBinding extends Resource {
     required RefTo<GoogleDataplexTask> task,
     TfArg<String>? lake,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexTaskIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -59,7 +59,7 @@ final class GoogleDataplexTaskIamBinding extends Resource {
            'task_id': task.encodeAs('task_id'),
            'lake': ?(lake ?? task.alsoAs('lake')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? task.alsoAs('location')),

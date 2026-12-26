@@ -117,7 +117,7 @@ final class AppsyncResolverCachingConfig {
 final class AppsyncResolverPipelineConfig {
   const AppsyncResolverPipelineConfig({this.functions});
 
-  final TfArg<List<RefTo<AwsAppsyncFunction>>>? functions;
+  final List<RefTo<AwsAppsyncFunction>>? functions;
 
   @internal
   Map<String, Object?> encode() => {

@@ -106,7 +106,7 @@ final class AwsIamRole extends Resource {
     required TfArg<String> assumeRolePolicy,
     TfArg<String>? description,
     TfArg<bool>? forceDetachPolicies,
-    TfArg<List<RefTo<AwsIamPolicy>>>? managedPolicyArns,
+    List<RefTo<AwsIamPolicy>>? managedPolicyArns,
     TfArg<num>? maxSessionDuration,
     IamRoleName? name,
     TfArg<String>? path,

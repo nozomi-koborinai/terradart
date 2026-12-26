@@ -44,6 +44,8 @@ extension type const AutomationScheduleWeekDays._(TfArg<String> _)
   AutomationScheduleWeekDays.expression(String template)
     : this._(TfArg.expression(template));
   const AutomationScheduleWeekDays.arg(TfArg<String> arg) : this._(arg);
+  AutomationScheduleWeekDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const friday = AutomationScheduleWeekDays._(TfArgLiteral('Friday'));
   static const monday = AutomationScheduleWeekDays._(TfArgLiteral('Monday'));
@@ -89,7 +91,7 @@ sealed class AutomationScheduleDays {
 
   /// Sets `week_days`.
   const factory AutomationScheduleDays.weekDays(
-    EnumList<AutomationScheduleWeekDays> weekDays,
+    List<AutomationScheduleWeekDays> weekDays,
   ) = AutomationScheduleWeekDaysChoice;
 
   /// The Terraform argument this choice sets.
@@ -152,7 +154,7 @@ final class AutomationScheduleDaysMonthlyOccurrence
 final class AutomationScheduleWeekDaysChoice extends AutomationScheduleDays {
   const AutomationScheduleWeekDaysChoice(this.weekDays);
 
-  final EnumList<AutomationScheduleWeekDays> weekDays;
+  final List<AutomationScheduleWeekDays> weekDays;
 
   @internal
   @override
@@ -164,7 +166,7 @@ final class AutomationScheduleWeekDaysChoice extends AutomationScheduleDays {
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'week_days': weekDays};
+  Map<String, TfArg<Object?>> get argMap => {'week_days': weekDays.encode()};
 }
 
 /// Typed helper for the `monthly_occurrence` block of

@@ -130,7 +130,7 @@ final class AzurermContainerConnectedRegistry extends Resource {
   AzurermContainerConnectedRegistry(
     super.localName, {
     TfArg<bool>? auditLogEnabled,
-    TfArg<List<RefTo<AzurermContainerRegistryToken>>>? clientTokenIds,
+    List<RefTo<AzurermContainerRegistryToken>>? clientTokenIds,
     required RefTo<AzurermContainerRegistry> containerRegistryId,
     ContainerConnectedRegistryLogLevel? logLevel,
     ContainerConnectedRegistryMode? mode,

@@ -32,9 +32,9 @@ extension type const DatazoneGlossaryTermStatus._(TfArg<String> _)
 final class DatazoneGlossaryTermRelations {
   const DatazoneGlossaryTermRelations({this.classifies, this.isA});
 
-  final TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? classifies;
+  final List<RefTo<AwsDatazoneGlossaryTerm>>? classifies;
 
-  final TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? isA;
+  final List<RefTo<AwsDatazoneGlossaryTerm>>? isA;
 
   @internal
   Map<String, Object?> encode() => {

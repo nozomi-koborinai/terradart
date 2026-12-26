@@ -44,7 +44,7 @@ final class GoogleCloudRunV2JobIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleCloudRunV2Job> job,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     CloudRunV2JobIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -57,7 +57,7 @@ final class GoogleCloudRunV2JobIamBinding extends Resource {
          argMap: {
            'name': job.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? job.alsoAs('location')),

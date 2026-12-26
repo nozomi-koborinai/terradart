@@ -404,7 +404,7 @@ final class AwsFmsPolicy extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<bool>? remediationEnabled,
-    TfArg<List<RefTo<AwsFmsResourceSet>>>? resourceSetIds,
+    List<RefTo<AwsFmsResourceSet>>? resourceSetIds,
     FmsPolicyResourceTagLogicalOperator? resourceTagLogicalOperator,
     TfArg<Map<String, String>>? resourceTags,
     FmsPolicyResourceType? resourceType,

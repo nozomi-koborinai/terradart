@@ -19,7 +19,7 @@ final class CloudflareAccountDnsSettingsInternalView extends Resource {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> name,
-    required TfArg<List<RefTo<CloudflareZone>>> zones,
+    required List<RefTo<CloudflareZone>> zones,
     super.lifecycle,
     super.dependsOn,
     super.provider,

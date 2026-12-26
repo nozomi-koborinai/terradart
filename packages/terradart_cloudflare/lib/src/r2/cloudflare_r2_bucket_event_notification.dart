@@ -46,7 +46,7 @@ final class R2BucketEventNotificationRules {
     this.suffix,
   });
 
-  final EnumList<R2BucketEventNotificationActions> actions;
+  final List<R2BucketEventNotificationActions> actions;
 
   final TfArg<String>? description;
 
@@ -71,6 +71,8 @@ extension type const R2BucketEventNotificationActions._(TfArg<String> _)
   R2BucketEventNotificationActions.expression(String template)
     : this._(TfArg.expression(template));
   const R2BucketEventNotificationActions.arg(TfArg<String> arg) : this._(arg);
+  R2BucketEventNotificationActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const putobject = R2BucketEventNotificationActions._(
     TfArgLiteral('PutObject'),

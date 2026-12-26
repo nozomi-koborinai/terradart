@@ -53,7 +53,7 @@ extension type const EventgridNamespaceSku._(TfArg<String> _)
 final class EventgridNamespaceIdentity {
   const EventgridNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 
@@ -107,7 +107,7 @@ final class EventgridNamespaceTopicSpacesConfiguration {
     this.staticRoutingEnrichment,
   });
 
-  final EnumList<EventgridNamespaceAlternativeAuthenticationNameSource>?
+  final List<EventgridNamespaceAlternativeAuthenticationNameSource>?
   alternativeAuthenticationNameSource;
 
   final TfArg<num>? maximumClientSessionsPerAuthenticationName;
@@ -154,6 +154,9 @@ extension type const EventgridNamespaceAlternativeAuthenticationNameSource._(
   const EventgridNamespaceAlternativeAuthenticationNameSource.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  EventgridNamespaceAlternativeAuthenticationNameSource.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const clientcertificatedns =
       EventgridNamespaceAlternativeAuthenticationNameSource._(

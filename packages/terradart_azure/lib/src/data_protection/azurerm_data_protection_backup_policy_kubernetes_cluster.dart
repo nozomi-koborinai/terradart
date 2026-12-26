@@ -124,7 +124,7 @@ final class DataProtectionBackupPolicyKubernetesClusterCriteria {
 
   final TfArg<List<String>>? scheduledBackupTimes;
 
-  final EnumList<DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth>?
+  final List<DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -190,6 +190,9 @@ extension type const DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth._(
   const DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first =
       DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth._(

@@ -65,7 +65,7 @@ final class HealthcareServiceCorsConfiguration {
 
   final TfArg<List<String>>? allowedHeaders;
 
-  final EnumList<HealthcareServiceAllowedMethods>? allowedMethods;
+  final List<HealthcareServiceAllowedMethods>? allowedMethods;
 
   final TfArg<List<String>>? allowedOrigins;
 
@@ -89,6 +89,8 @@ extension type const HealthcareServiceAllowedMethods._(TfArg<String> _)
   HealthcareServiceAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const HealthcareServiceAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  HealthcareServiceAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = HealthcareServiceAllowedMethods._(
     TfArgLiteral('DELETE'),

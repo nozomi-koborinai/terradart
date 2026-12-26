@@ -68,7 +68,7 @@ final class TokenValidationRulesSelector {
 final class TokenValidationRulesExclude {
   const TokenValidationRulesExclude({this.operationIds});
 
-  final TfArg<List<RefTo<CloudflareApiShieldOperation>>>? operationIds;
+  final List<RefTo<CloudflareApiShieldOperation>>? operationIds;
 
   @internal
   Map<String, Object?> encode() => {

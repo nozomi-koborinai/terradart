@@ -350,8 +350,8 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    TfArg<List<RefTo<AwsSubnet>>>? vpcSubnetIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSubnet>>? vpcSubnetIds,
     List<TimestreaminfluxdbDbClusterDbBackupConfiguration>?
     dbBackupConfiguration,
     List<TimestreaminfluxdbDbClusterLogDeliveryConfiguration>?

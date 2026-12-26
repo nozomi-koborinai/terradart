@@ -53,7 +53,7 @@ extension type const EventhubNamespaceSku._(TfArg<String> _)
 final class EventhubNamespaceIdentity {
   const EventhubNamespaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

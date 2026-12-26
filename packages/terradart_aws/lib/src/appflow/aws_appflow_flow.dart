@@ -506,7 +506,7 @@ final class AppflowFlowS3PrefixConfig {
 
   final AppflowFlowPrefixFormat? prefixFormat;
 
-  final EnumList<AppflowFlowPrefixHierarchy>? prefixHierarchy;
+  final List<AppflowFlowPrefixHierarchy>? prefixHierarchy;
 
   final AppflowFlowPrefixType? prefixType;
 
@@ -549,6 +549,8 @@ extension type const AppflowFlowPrefixHierarchy._(TfArg<String> _)
   AppflowFlowPrefixHierarchy.expression(String template)
     : this._(TfArg.expression(template));
   const AppflowFlowPrefixHierarchy.arg(TfArg<String> arg) : this._(arg);
+  AppflowFlowPrefixHierarchy.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const executionId = AppflowFlowPrefixHierarchy._(
     TfArgLiteral('EXECUTION_ID'),
@@ -795,7 +797,7 @@ final class AppflowFlowUpsolverPrefixConfig {
 
   final AppflowFlowPrefixFormat? prefixFormat;
 
-  final EnumList<AppflowFlowPrefixHierarchy>? prefixHierarchy;
+  final List<AppflowFlowPrefixHierarchy>? prefixHierarchy;
 
   final AppflowFlowPrefixType prefixType;
 

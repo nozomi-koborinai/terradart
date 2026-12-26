@@ -54,7 +54,7 @@ final class SignalrServiceCors {
 final class SignalrServiceIdentity {
   const SignalrServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

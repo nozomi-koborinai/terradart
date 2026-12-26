@@ -14,7 +14,7 @@ final class AwsElasticacheSubnetGroup extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,

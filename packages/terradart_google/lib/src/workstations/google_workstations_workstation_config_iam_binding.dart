@@ -50,7 +50,7 @@ final class GoogleWorkstationsWorkstationConfigIamBinding extends Resource {
     TfArg<String>? workstationClusterId,
     required RefTo<GoogleWorkstationsWorkstationConfig> workstationConfig,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     TfArg<String>? project,
     WorkstationsWorkstationConfigIamBindingCondition? condition,
@@ -68,7 +68,7 @@ final class GoogleWorkstationsWorkstationConfigIamBinding extends Resource {
              'workstation_config_id',
            ),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? workstationConfig.alsoAs('location')),
            'project': ?(project ?? workstationConfig.alsoAs('project')),
            if (condition != null)

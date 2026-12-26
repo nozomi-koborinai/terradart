@@ -184,10 +184,10 @@ final class PaloAltoLocalRulestackRuleDestination {
 
   final TfArg<List<String>>? feeds;
 
-  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackFqdnList>>>?
+  final List<RefTo<AzurermPaloAltoLocalRulestackFqdnList>>?
   localRulestackFqdnListIds;
 
-  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>>?
+  final List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>?
   localRulestackPrefixListIds;
 
   @internal
@@ -221,7 +221,7 @@ final class PaloAltoLocalRulestackRuleSource {
 
   final TfArg<List<String>>? feeds;
 
-  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>>?
+  final List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>?
   localRulestackPrefixListIds;
 
   @internal

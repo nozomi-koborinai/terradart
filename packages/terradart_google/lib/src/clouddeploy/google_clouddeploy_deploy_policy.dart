@@ -31,11 +31,11 @@ final class ClouddeployDeployPolicyRolloutRestriction {
     this.timeWindows,
   });
 
-  final EnumList<ClouddeployDeployPolicyActions>? actions;
+  final List<ClouddeployDeployPolicyActions>? actions;
 
   final TfArg<String> id;
 
-  final EnumList<ClouddeployDeployPolicyInvokers>? invokers;
+  final List<ClouddeployDeployPolicyInvokers>? invokers;
 
   final ClouddeployDeployPolicyTimeWindows? timeWindows;
 
@@ -56,6 +56,8 @@ extension type const ClouddeployDeployPolicyActions._(TfArg<String> _)
   ClouddeployDeployPolicyActions.expression(String template)
     : this._(TfArg.expression(template));
   const ClouddeployDeployPolicyActions.arg(TfArg<String> arg) : this._(arg);
+  ClouddeployDeployPolicyActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const advance = ClouddeployDeployPolicyActions._(
     TfArgLiteral('ADVANCE'),
@@ -102,6 +104,8 @@ extension type const ClouddeployDeployPolicyInvokers._(TfArg<String> _)
   ClouddeployDeployPolicyInvokers.expression(String template)
     : this._(TfArg.expression(template));
   const ClouddeployDeployPolicyInvokers.arg(TfArg<String> arg) : this._(arg);
+  ClouddeployDeployPolicyInvokers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const user = ClouddeployDeployPolicyInvokers._(TfArgLiteral('USER'));
   static const deployAutomation = ClouddeployDeployPolicyInvokers._(
@@ -276,7 +280,7 @@ final class ClouddeployDeployPolicyWeeklyWindows {
     this.startTime,
   });
 
-  final EnumList<ClouddeployDeployPolicyDaysOfWeek>? daysOfWeek;
+  final List<ClouddeployDeployPolicyDaysOfWeek>? daysOfWeek;
 
   final ClouddeployDeployPolicyEndTime? endTime;
 
@@ -298,6 +302,8 @@ extension type const ClouddeployDeployPolicyDaysOfWeek._(TfArg<String> _)
   ClouddeployDeployPolicyDaysOfWeek.expression(String template)
     : this._(TfArg.expression(template));
   const ClouddeployDeployPolicyDaysOfWeek.arg(TfArg<String> arg) : this._(arg);
+  ClouddeployDeployPolicyDaysOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = ClouddeployDeployPolicyDaysOfWeek._(
     TfArgLiteral('MONDAY'),
@@ -415,7 +421,7 @@ final class ClouddeployDeployPolicyTarget {
 ///     ClouddeployDeployPolicyRules(
 ///       rolloutRestriction: .new(
 ///         id: TfArg.literal('no-automation'),
-///         invokers: .literal([.deployAutomation]),
+///         invokers: [.deployAutomation],
 ///       ),
 ///     ),
 ///   ],

@@ -480,7 +480,7 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? alertTriggerPreferencesMinimumThreshold;
 
-  final EnumList<NotificationPolicyAlertTriggerPreferencesOperator>?
+  final List<NotificationPolicyAlertTriggerPreferencesOperator>?
   alertTriggerPreferencesOperator;
 
   final TfArg<List<String>>? alertTriggerPreferencesShortWindow;
@@ -505,7 +505,7 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? healthCheckId;
 
-  final EnumList<NotificationPolicyIncidentImpact>? incidentImpact;
+  final List<NotificationPolicyIncidentImpact>? incidentImpact;
 
   final TfArg<List<String>>? inputId;
 
@@ -545,7 +545,7 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? slo;
 
-  final EnumList<NotificationPolicySource>? source;
+  final List<NotificationPolicySource>? source;
 
   final TfArg<List<String>>? status;
 
@@ -559,7 +559,7 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? totalSpendDollars;
 
-  final EnumList<NotificationPolicyTrafficExclusions>? trafficExclusions;
+  final List<NotificationPolicyTrafficExclusions>? trafficExclusions;
 
   final TfArg<List<String>>? tunnelId;
 
@@ -645,6 +645,9 @@ extension type const NotificationPolicyAlertTriggerPreferencesOperator._(
     : this._(TfArg.expression(template));
   const NotificationPolicyAlertTriggerPreferencesOperator.arg(TfArg<String> arg)
     : this._(arg);
+  NotificationPolicyAlertTriggerPreferencesOperator.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const lt = NotificationPolicyAlertTriggerPreferencesOperator._(
     TfArgLiteral('<'),
@@ -677,6 +680,8 @@ extension type const NotificationPolicyIncidentImpact._(TfArg<String> _)
   NotificationPolicyIncidentImpact.expression(String template)
     : this._(TfArg.expression(template));
   const NotificationPolicyIncidentImpact.arg(TfArg<String> arg) : this._(arg);
+  NotificationPolicyIncidentImpact.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const incidentImpactNone = NotificationPolicyIncidentImpact._(
     TfArgLiteral('INCIDENT_IMPACT_NONE'),
@@ -706,6 +711,8 @@ extension type const NotificationPolicySource._(TfArg<String> _)
   NotificationPolicySource.expression(String template)
     : this._(TfArg.expression(template));
   const NotificationPolicySource.arg(TfArg<String> arg) : this._(arg);
+  NotificationPolicySource.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const workersAnalyticsEngine = NotificationPolicySource._(
     TfArgLiteral('workers_analytics_engine'),
@@ -727,6 +734,8 @@ extension type const NotificationPolicyTrafficExclusions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NotificationPolicyTrafficExclusions.arg(TfArg<String> arg)
     : this._(arg);
+  NotificationPolicyTrafficExclusions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const securityEvents = NotificationPolicyTrafficExclusions._(
     TfArgLiteral('security_events'),

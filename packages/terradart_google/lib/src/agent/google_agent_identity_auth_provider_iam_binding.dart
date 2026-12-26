@@ -47,7 +47,7 @@ final class GoogleAgentIdentityAuthProviderIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
     TfArg<String>? location,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     AgentIdentityAuthProviderIamBindingCondition? condition,
@@ -60,7 +60,7 @@ final class GoogleAgentIdentityAuthProviderIamBinding extends Resource {
          argMap: {
            'auth_provider_id': authProvider.encodeAs('auth_provider_id'),
            'location': ?(location ?? authProvider.alsoAs('location')),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? authProvider.alsoAs('project')),
            'role': role,
            if (condition != null)

@@ -337,7 +337,7 @@ final class MonitorScheduledQueryRulesAlertV2Action {
     this.emailSubject,
   });
 
-  final TfArg<List<RefTo<AzurermMonitorActionGroup>>>? actionGroups;
+  final List<RefTo<AzurermMonitorActionGroup>>? actionGroups;
 
   final TfArg<Map<String, String>>? customProperties;
 
@@ -549,7 +549,7 @@ final class MonitorScheduledQueryRulesAlertV2Identity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

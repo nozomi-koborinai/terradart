@@ -30,7 +30,7 @@ final class AwsElasticacheUserGroup extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> userGroupId,
-    TfArg<List<RefTo<AwsElasticacheUser>>>? userIds,
+    List<RefTo<AwsElasticacheUser>>? userIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

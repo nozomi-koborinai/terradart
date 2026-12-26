@@ -170,7 +170,7 @@ sealed class LbSubnet {
       LbSubnetMappingChoice;
 
   /// Sets `subnets`.
-  const factory LbSubnet.subnets(TfArg<List<RefTo<AwsSubnet>>> subnets) =
+  const factory LbSubnet.subnets(List<RefTo<AwsSubnet>> subnets) =
       LbSubnetSubnets;
 
   /// The Terraform argument this choice sets.
@@ -215,7 +215,7 @@ final class LbSubnetMappingChoice extends LbSubnet {
 final class LbSubnetSubnets extends LbSubnet {
   const LbSubnetSubnets(this.subnets);
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   @override
@@ -438,7 +438,7 @@ final class AwsLb extends Resource {
     TfArg<bool>? preserveHostHeader,
     TfArg<String>? region,
     TfArg<num>? secondaryIpsAutoAssignedPerSubnet,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     required LbSubnet subnet,
     TfArg<Map<String, String>>? tags,
     LbXffHeaderProcessingMode? xffHeaderProcessingMode,

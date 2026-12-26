@@ -24,7 +24,7 @@ final class WebPubsubHubEventHandler {
     this.auth,
   });
 
-  final EnumList<WebPubsubHubSystemEvents>? systemEvents;
+  final List<WebPubsubHubSystemEvents>? systemEvents;
 
   final TfArg<String> urlTemplate;
 
@@ -48,6 +48,8 @@ extension type const WebPubsubHubSystemEvents._(TfArg<String> _)
   WebPubsubHubSystemEvents.expression(String template)
     : this._(TfArg.expression(template));
   const WebPubsubHubSystemEvents.arg(TfArg<String> arg) : this._(arg);
+  WebPubsubHubSystemEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connect = WebPubsubHubSystemEvents._(TfArgLiteral('connect'));
   static const connected = WebPubsubHubSystemEvents._(
@@ -93,7 +95,7 @@ final class WebPubsubHubEventListener {
 
   final RefTo<AzurermEventhubNamespace> eventhubNamespaceName;
 
-  final EnumList<WebPubsubHubSystemEventNameFilter>? systemEventNameFilter;
+  final List<WebPubsubHubSystemEventNameFilter>? systemEventNameFilter;
 
   final TfArg<List<String>>? userEventNameFilter;
 
@@ -116,6 +118,8 @@ extension type const WebPubsubHubSystemEventNameFilter._(TfArg<String> _)
   WebPubsubHubSystemEventNameFilter.expression(String template)
     : this._(TfArg.expression(template));
   const WebPubsubHubSystemEventNameFilter.arg(TfArg<String> arg) : this._(arg);
+  WebPubsubHubSystemEventNameFilter.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connected = WebPubsubHubSystemEventNameFilter._(
     TfArgLiteral('connected'),

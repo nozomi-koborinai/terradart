@@ -41,7 +41,7 @@ extension type const DevopsguruResourceCollectionType._(TfArg<String> _)
 final class DevopsguruResourceCollectionCloudformation {
   const DevopsguruResourceCollectionCloudformation({required this.stackNames});
 
-  final TfArg<List<RefTo<AwsCloudformationStack>>> stackNames;
+  final List<RefTo<AwsCloudformationStack>> stackNames;
 
   @internal
   Map<String, Object?> encode() => {

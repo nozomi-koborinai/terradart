@@ -24,7 +24,7 @@ final class BackupRestoreTestingPlanRecoveryPointSelection {
 
   final TfArg<List<String>> includeVaults;
 
-  final EnumList<BackupRestoreTestingPlanRecoveryPointTypes> recoveryPointTypes;
+  final List<BackupRestoreTestingPlanRecoveryPointTypes> recoveryPointTypes;
 
   final TfArg<num>? selectionWindowDays;
 
@@ -71,6 +71,8 @@ extension type const BackupRestoreTestingPlanRecoveryPointTypes._(
     : this._(TfArg.expression(template));
   const BackupRestoreTestingPlanRecoveryPointTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BackupRestoreTestingPlanRecoveryPointTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const continuous = BackupRestoreTestingPlanRecoveryPointTypes._(
     TfArgLiteral('CONTINUOUS'),

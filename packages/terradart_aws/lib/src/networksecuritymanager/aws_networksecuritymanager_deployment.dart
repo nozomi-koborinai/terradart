@@ -34,7 +34,7 @@ final class AwsNetworksecuritymanagerDeployment extends Resource {
     TfArg<String>? description,
     TfArg<bool>? isPublished,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AwsNetworksecuritymanagerPolicy>>> policyArns,
+    required List<RefTo<AwsNetworksecuritymanagerPolicy>> policyArns,
     TfArg<String>? region,
     required RefTo<AwsNetworksecuritymanagerScope> scopeArn,
     TfArg<Map<String, String>>? tags,

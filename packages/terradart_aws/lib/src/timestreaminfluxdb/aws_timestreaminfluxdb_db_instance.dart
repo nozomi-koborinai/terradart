@@ -333,8 +333,8 @@ final class AwsTimestreaminfluxdbDbInstance extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    TfArg<List<RefTo<AwsSubnet>>>? vpcSubnetIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSubnet>>? vpcSubnetIds,
     List<TimestreaminfluxdbDbInstanceDbBackupConfiguration>?
     dbBackupConfiguration,
     List<TimestreaminfluxdbDbInstanceLogDeliveryConfiguration>?

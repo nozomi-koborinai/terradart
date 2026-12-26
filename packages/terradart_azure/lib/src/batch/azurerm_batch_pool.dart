@@ -340,7 +340,7 @@ extension type const BatchPoolNodeDeallocationMethod._(TfArg<String> _)
 final class BatchPoolIdentity {
   const BatchPoolIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final TfArg<String> type;
 
@@ -528,7 +528,7 @@ final class BatchPoolNetworkConfiguration {
 
   final BatchPoolPublicAddressProvisioningType? publicAddressProvisioningType;
 
-  final TfArg<List<RefTo<AzurermPublicIp>>>? publicIps;
+  final List<RefTo<AzurermPublicIp>>? publicIps;
 
   final RefTo<AzurermSubnet>? subnetId;
 

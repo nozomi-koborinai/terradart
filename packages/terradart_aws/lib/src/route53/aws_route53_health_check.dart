@@ -247,6 +247,8 @@ extension type const Route53HealthCheckRegions._(TfArg<String> _)
   Route53HealthCheckRegions.expression(String template)
     : this._(TfArg.expression(template));
   const Route53HealthCheckRegions.arg(TfArg<String> arg) : this._(arg);
+  Route53HealthCheckRegions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const usEast1 = Route53HealthCheckRegions._(TfArgLiteral('us-east-1'));
   static const usWest1 = Route53HealthCheckRegions._(TfArgLiteral('us-west-1'));
@@ -333,7 +335,7 @@ final class AwsRoute53HealthCheck extends Resource {
     TfArg<bool>? measureLatency,
     TfArg<num>? port,
     TfArg<String>? referenceName,
-    EnumList<Route53HealthCheckRegions>? regions,
+    List<Route53HealthCheckRegions>? regions,
     TfArg<num>? requestInterval,
     TfArg<String>? resourcePath,
     RefTo<AwsRoute53recoverycontrolconfigRoutingControl>? routingControlArn,
@@ -364,7 +366,7 @@ final class AwsRoute53HealthCheck extends Resource {
            'measure_latency': ?measureLatency,
            'port': ?port,
            'reference_name': ?referenceName,
-           'regions': ?regions,
+           'regions': ?regions?.encode(),
            'request_interval': ?requestInterval,
            'resource_path': ?resourcePath,
            'routing_control_arn': ?routingControlArn?.encodeAs('arn'),

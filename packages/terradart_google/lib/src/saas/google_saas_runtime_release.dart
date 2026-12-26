@@ -74,7 +74,7 @@ extension type const SaasRuntimeReleaseType._(TfArg<String> _)
 final class SaasRuntimeReleaseRequirements {
   const SaasRuntimeReleaseRequirements({this.upgradeableFromReleases});
 
-  final TfArg<List<RefTo<GoogleSaasRuntimeRelease>>>? upgradeableFromReleases;
+  final List<RefTo<GoogleSaasRuntimeRelease>>? upgradeableFromReleases;
 
   @internal
   Map<String, Object?> encode() => {

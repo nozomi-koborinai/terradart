@@ -31,6 +31,8 @@ extension type const KinesisStreamShardLevelMetrics._(TfArg<String> _)
   KinesisStreamShardLevelMetrics.expression(String template)
     : this._(TfArg.expression(template));
   const KinesisStreamShardLevelMetrics.arg(TfArg<String> arg) : this._(arg);
+  KinesisStreamShardLevelMetrics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const incomingbytes = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IncomingBytes'),
@@ -181,7 +183,7 @@ final class AwsKinesisStream extends Resource {
     TfArg<String>? region,
     TfArg<num>? retentionPeriod,
     KinesisStreamCapacity? capacity,
-    EnumList<KinesisStreamShardLevelMetrics>? shardLevelMetrics,
+    List<KinesisStreamShardLevelMetrics>? shardLevelMetrics,
     TfArg<Map<String, String>>? tags,
     KinesisStreamModeDetails? streamModeDetails,
     super.lifecycle,
@@ -200,7 +202,7 @@ final class AwsKinesisStream extends Resource {
            'region': ?region,
            'retention_period': ?retentionPeriod,
            ...?capacity?.argMap,
-           'shard_level_metrics': ?shardLevelMetrics,
+           'shard_level_metrics': ?shardLevelMetrics?.encode(),
            'tags': ?tags,
            if (streamModeDetails != null)
              'stream_mode_details': TfArg.literal(streamModeDetails.encode()),

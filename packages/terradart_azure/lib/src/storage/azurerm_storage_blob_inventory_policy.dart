@@ -119,7 +119,7 @@ final class StorageBlobInventoryPolicyFilter {
     this.prefixMatch,
   });
 
-  final EnumList<StorageBlobInventoryPolicyBlobTypes> blobTypes;
+  final List<StorageBlobInventoryPolicyBlobTypes> blobTypes;
 
   final TfArg<num>? createdWithinDays;
 
@@ -154,6 +154,8 @@ extension type const StorageBlobInventoryPolicyBlobTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageBlobInventoryPolicyBlobTypes.arg(TfArg<String> arg)
     : this._(arg);
+  StorageBlobInventoryPolicyBlobTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const blockblob = StorageBlobInventoryPolicyBlobTypes._(
     TfArgLiteral('blockBlob'),

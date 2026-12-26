@@ -38,7 +38,7 @@ final class StorageDiscoveryWorkspaceScope {
 
   final TfArg<String> displayName;
 
-  final EnumList<StorageDiscoveryWorkspaceResourceTypes> resourceTypes;
+  final List<StorageDiscoveryWorkspaceResourceTypes> resourceTypes;
 
   final TfArg<List<String>>? tagKeysOnly;
 
@@ -62,6 +62,8 @@ extension type const StorageDiscoveryWorkspaceResourceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageDiscoveryWorkspaceResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  StorageDiscoveryWorkspaceResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const microsoftStorageStorageaccounts =
       StorageDiscoveryWorkspaceResourceTypes._(
@@ -83,7 +85,7 @@ final class AzurermStorageDiscoveryWorkspace extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     StorageDiscoveryWorkspaceSku? sku,
     TfArg<Map<String, String>>? tags,
-    required TfArg<List<RefTo<AzurermResourceGroup>>> workspaceRoots,
+    required List<RefTo<AzurermResourceGroup>> workspaceRoots,
     required List<StorageDiscoveryWorkspaceScope> scope,
     super.lifecycle,
     super.dependsOn,

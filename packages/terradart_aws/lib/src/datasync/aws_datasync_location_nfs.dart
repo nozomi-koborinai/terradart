@@ -52,7 +52,7 @@ extension type const DatasyncLocationNfsVersion._(TfArg<String> _)
 final class DatasyncLocationNfsOnPremConfig {
   const DatasyncLocationNfsOnPremConfig({required this.agentArns});
 
-  final TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns;
+  final List<RefTo<AwsDatasyncAgent>> agentArns;
 
   @internal
   Map<String, Object?> encode() => {

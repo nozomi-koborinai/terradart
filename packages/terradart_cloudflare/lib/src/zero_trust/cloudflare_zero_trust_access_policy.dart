@@ -83,10 +83,10 @@ final class ZeroTrustAccessPolicyRdp {
     this.allowedClipboardRemoteToLocalFormats,
   });
 
-  final EnumList<ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats>?
+  final List<ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats>?
   allowedClipboardLocalToRemoteFormats;
 
-  final EnumList<ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats>?
+  final List<ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats>?
   allowedClipboardRemoteToLocalFormats;
 
   @internal
@@ -112,6 +112,9 @@ extension type const ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats._
   const ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats._(
@@ -140,6 +143,9 @@ extension type const ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats._
   const ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats._(
@@ -713,7 +719,7 @@ final class ZeroTrustAccessPolicyServiceTokenTag {
 final class ZeroTrustAccessPolicyUserRiskScore {
   const ZeroTrustAccessPolicyUserRiskScore({required this.userRiskScore});
 
-  final EnumList<ZeroTrustAccessPolicyUserRiskScoreUserRiskScore> userRiskScore;
+  final List<ZeroTrustAccessPolicyUserRiskScoreUserRiskScore> userRiskScore;
 
   @internal
   Map<String, Object?> encode() => {
@@ -732,6 +738,9 @@ extension type const ZeroTrustAccessPolicyUserRiskScoreUserRiskScore._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessPolicyUserRiskScoreUserRiskScore.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessPolicyUserRiskScoreUserRiskScore.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const low = ZeroTrustAccessPolicyUserRiskScoreUserRiskScore._(
     TfArgLiteral('low'),
@@ -884,8 +893,7 @@ final class ZeroTrustAccessPolicyMfaConfig {
     this.sessionDuration,
   });
 
-  final EnumList<ZeroTrustAccessPolicyAllowedAuthenticators>?
-  allowedAuthenticators;
+  final List<ZeroTrustAccessPolicyAllowedAuthenticators>? allowedAuthenticators;
 
   final TfArg<bool>? mfaDisabled;
 
@@ -910,6 +918,8 @@ extension type const ZeroTrustAccessPolicyAllowedAuthenticators._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessPolicyAllowedAuthenticators.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessPolicyAllowedAuthenticators.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const totp = ZeroTrustAccessPolicyAllowedAuthenticators._(
     TfArgLiteral('totp'),

@@ -120,7 +120,7 @@ final class MonitorScheduledQueryRulesAlertAction {
     this.emailSubject,
   });
 
-  final TfArg<List<RefTo<AzurermMonitorActionGroup>>> actionGroup;
+  final List<RefTo<AzurermMonitorActionGroup>> actionGroup;
 
   final TfArg<String>? customWebhookPayload;
 

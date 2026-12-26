@@ -26,11 +26,11 @@ final class MaintenanceAssignmentDynamicScopeFilter {
 
   final TfArg<List<String>>? locations;
 
-  final EnumList<MaintenanceAssignmentDynamicScopeOsTypes>? osTypes;
+  final List<MaintenanceAssignmentDynamicScopeOsTypes>? osTypes;
 
-  final TfArg<List<RefTo<AzurermResourceGroup>>>? resourceGroups;
+  final List<RefTo<AzurermResourceGroup>>? resourceGroups;
 
-  final EnumList<MaintenanceAssignmentDynamicScopeResourceTypes>? resourceTypes;
+  final List<MaintenanceAssignmentDynamicScopeResourceTypes>? resourceTypes;
 
   final MaintenanceAssignmentDynamicScopeTagFilter? tagFilter;
 
@@ -56,6 +56,8 @@ extension type const MaintenanceAssignmentDynamicScopeOsTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MaintenanceAssignmentDynamicScopeOsTypes.arg(TfArg<String> arg)
     : this._(arg);
+  MaintenanceAssignmentDynamicScopeOsTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const linux = MaintenanceAssignmentDynamicScopeOsTypes._(
     TfArgLiteral('Linux'),
@@ -81,6 +83,9 @@ extension type const MaintenanceAssignmentDynamicScopeResourceTypes._(
     : this._(TfArg.expression(template));
   const MaintenanceAssignmentDynamicScopeResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  MaintenanceAssignmentDynamicScopeResourceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const microsoftComputeVirtualmachines =
       MaintenanceAssignmentDynamicScopeResourceTypes._(

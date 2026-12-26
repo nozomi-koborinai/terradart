@@ -133,8 +133,7 @@ final class LogicAppIntegrationAccountBatchConfigurationSchedule {
 
   final TfArg<List<num>>? monthDays;
 
-  final EnumList<LogicAppIntegrationAccountBatchConfigurationWeekDays>?
-  weekDays;
+  final List<LogicAppIntegrationAccountBatchConfigurationWeekDays>? weekDays;
 
   final List<LogicAppIntegrationAccountBatchConfigurationMonthly>? monthly;
 
@@ -161,6 +160,9 @@ extension type const LogicAppIntegrationAccountBatchConfigurationWeekDays._(
   const LogicAppIntegrationAccountBatchConfigurationWeekDays.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  LogicAppIntegrationAccountBatchConfigurationWeekDays.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday = LogicAppIntegrationAccountBatchConfigurationWeekDays._(
     TfArgLiteral('Friday'),

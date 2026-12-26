@@ -45,7 +45,7 @@ final class GoogleSccSourceIamBinding extends Resource {
     required RefTo<GoogleSccSource> source,
     TfArg<String>? organization,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     SccSourceIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -57,7 +57,7 @@ final class GoogleSccSourceIamBinding extends Resource {
            'source': source.encodeAs('name'),
            'organization': ?(organization ?? source.alsoAs('organization')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

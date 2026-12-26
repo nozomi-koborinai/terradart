@@ -27,6 +27,9 @@ extension type const Pinpointsmsvoicev2EventDestinationMatchingEventTypes._(
   const Pinpointsmsvoicev2EventDestinationMatchingEventTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  Pinpointsmsvoicev2EventDestinationMatchingEventTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const all = Pinpointsmsvoicev2EventDestinationMatchingEventTypes._(
     TfArgLiteral('ALL'),
@@ -479,7 +482,7 @@ final class AwsPinpointsmsvoicev2EventDestination extends Resource {
     required RefTo<AwsPinpointsmsvoicev2ConfigurationSet> configurationSetName,
     TfArg<bool>? enabled,
     required TfArg<String> eventDestinationName,
-    required EnumList<Pinpointsmsvoicev2EventDestinationMatchingEventTypes>
+    required List<Pinpointsmsvoicev2EventDestinationMatchingEventTypes>
     matchingEventTypes,
     TfArg<String>? region,
     required Pinpointsmsvoicev2EventDestinationTarget target,
@@ -493,7 +496,7 @@ final class AwsPinpointsmsvoicev2EventDestination extends Resource {
            'configuration_set_name': configurationSetName.encodeAs('name'),
            'enabled': ?enabled,
            'event_destination_name': eventDestinationName,
-           'matching_event_types': matchingEventTypes,
+           'matching_event_types': matchingEventTypes.encode(),
            'region': ?region,
            ...target.argMap,
          },

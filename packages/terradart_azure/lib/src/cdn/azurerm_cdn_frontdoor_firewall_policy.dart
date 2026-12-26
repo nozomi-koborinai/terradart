@@ -183,7 +183,7 @@ final class CdnFrontdoorFirewallPolicyMatchCondition {
 
   final TfArg<String>? selector;
 
-  final EnumList<CdnFrontdoorFirewallPolicyTransforms>? transforms;
+  final List<CdnFrontdoorFirewallPolicyTransforms>? transforms;
 
   @internal
   Map<String, Object?> encode() => {
@@ -337,6 +337,8 @@ extension type const CdnFrontdoorFirewallPolicyTransforms._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorFirewallPolicyTransforms.arg(TfArg<String> arg)
     : this._(arg);
+  CdnFrontdoorFirewallPolicyTransforms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const lowercase = CdnFrontdoorFirewallPolicyTransforms._(
     TfArgLiteral('Lowercase'),

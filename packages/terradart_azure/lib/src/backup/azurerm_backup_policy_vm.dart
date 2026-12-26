@@ -141,7 +141,7 @@ final class BackupPolicyVmRetentionMonthly {
 
   final TfArg<List<String>>? weekdays;
 
-  final EnumList<BackupPolicyVmWeeks>? weeks;
+  final List<BackupPolicyVmWeeks>? weeks;
 
   @internal
   Map<String, Object?> encode() => {
@@ -160,6 +160,8 @@ extension type const BackupPolicyVmWeeks._(TfArg<String> _)
   BackupPolicyVmWeeks.expression(String template)
     : this._(TfArg.expression(template));
   const BackupPolicyVmWeeks.arg(TfArg<String> arg) : this._(arg);
+  BackupPolicyVmWeeks.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const first = BackupPolicyVmWeeks._(TfArgLiteral('First'));
   static const second = BackupPolicyVmWeeks._(TfArgLiteral('Second'));
@@ -219,7 +221,7 @@ final class BackupPolicyVmRetentionYearly {
 
   final TfArg<List<String>>? weekdays;
 
-  final EnumList<BackupPolicyVmWeeks>? weeks;
+  final List<BackupPolicyVmWeeks>? weeks;
 
   @internal
   Map<String, Object?> encode() => {

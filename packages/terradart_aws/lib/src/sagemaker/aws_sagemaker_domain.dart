@@ -120,7 +120,7 @@ final class SagemakerDomainDefaultSpaceSettings {
 
   final RefTo<AwsIamRole> executionRole;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
   final List<SagemakerDomainCustomFileSystemConfig>? customFileSystemConfig;
 
@@ -224,8 +224,7 @@ final class SagemakerDomainJupyterLabAppSettings {
 
   final RefTo<AwsSagemakerStudioLifecycleConfig>? builtInLifecycleConfigArn;
 
-  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
-  lifecycleConfigArns;
+  final List<RefTo<AwsSagemakerStudioLifecycleConfig>>? lifecycleConfigArns;
 
   final SagemakerDomainAppLifecycleManagement? appLifecycleManagement;
 
@@ -1118,9 +1117,9 @@ final class SagemakerDomainEmrSettings {
     this.executionRoleArns,
   });
 
-  final TfArg<List<RefTo<AwsIamRole>>>? assumableRoleArns;
+  final List<RefTo<AwsIamRole>>? assumableRoleArns;
 
-  final TfArg<List<RefTo<AwsIamRole>>>? executionRoleArns;
+  final List<RefTo<AwsIamRole>>? executionRoleArns;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1166,8 +1165,7 @@ final class SagemakerDomainKernelGatewayAppSettings {
     this.defaultResourceSpec,
   });
 
-  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
-  lifecycleConfigArns;
+  final List<RefTo<AwsSagemakerStudioLifecycleConfig>>? lifecycleConfigArns;
 
   final List<SagemakerDomainCustomImage>? customImage;
 
@@ -1249,7 +1247,7 @@ final class SagemakerDomainDefaultUserSettings {
 
   final RefTo<AwsIamRole> executionRole;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
   final SagemakerDomainStudioWebPortal? studioWebPortal;
 
@@ -1753,11 +1751,11 @@ final class SagemakerDomainStudioWebPortalSettings {
     this.hiddenMlTools,
   });
 
-  final EnumList<SagemakerDomainHiddenAppTypes>? hiddenAppTypes;
+  final List<SagemakerDomainHiddenAppTypes>? hiddenAppTypes;
 
-  final EnumList<SagemakerDomainHiddenInstanceTypes>? hiddenInstanceTypes;
+  final List<SagemakerDomainHiddenInstanceTypes>? hiddenInstanceTypes;
 
-  final EnumList<SagemakerDomainHiddenMlTools>? hiddenMlTools;
+  final List<SagemakerDomainHiddenMlTools>? hiddenMlTools;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1775,6 +1773,8 @@ extension type const SagemakerDomainHiddenAppTypes._(TfArg<String> _)
   SagemakerDomainHiddenAppTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SagemakerDomainHiddenAppTypes.arg(TfArg<String> arg) : this._(arg);
+  SagemakerDomainHiddenAppTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const jupyterserver = SagemakerDomainHiddenAppTypes._(
     TfArgLiteral('JupyterServer'),
@@ -1823,6 +1823,8 @@ extension type const SagemakerDomainHiddenInstanceTypes._(TfArg<String> _)
   SagemakerDomainHiddenInstanceTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SagemakerDomainHiddenInstanceTypes.arg(TfArg<String> arg) : this._(arg);
+  SagemakerDomainHiddenInstanceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const system = SagemakerDomainHiddenInstanceTypes._(
     TfArgLiteral('system'),
@@ -2541,6 +2543,8 @@ extension type const SagemakerDomainHiddenMlTools._(TfArg<String> _)
   SagemakerDomainHiddenMlTools.expression(String template)
     : this._(TfArg.expression(template));
   const SagemakerDomainHiddenMlTools.arg(TfArg<String> arg) : this._(arg);
+  SagemakerDomainHiddenMlTools.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const datawrangler = SagemakerDomainHiddenMlTools._(
     TfArgLiteral('DataWrangler'),
@@ -2661,7 +2665,7 @@ final class SagemakerDomainSettings {
 
   final SagemakerDomainExecutionRoleIdentityConfig? executionRoleIdentityConfig;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
   final SagemakerDomainDockerSettings? dockerSettings;
 
@@ -2837,7 +2841,7 @@ final class AwsSagemakerDomain extends Resource {
     required TfArg<String> domainName,
     RefTo<AwsKmsKey>? kmsKeyId,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     SagemakerDomainTagPropagation? tagPropagation,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcId,

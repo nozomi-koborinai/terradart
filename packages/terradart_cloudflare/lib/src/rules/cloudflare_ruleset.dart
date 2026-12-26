@@ -437,11 +437,11 @@ final class RulesetActionParameters {
 
   final TfArg<bool>? originErrorPagePassthru;
 
-  final EnumList<RulesetPhases>? phases;
+  final List<RulesetPhases>? phases;
 
   final RulesetPolish? polish;
 
-  final EnumList<RulesetProducts>? products;
+  final List<RulesetProducts>? products;
 
   final TfArg<num>? readTimeout;
 
@@ -459,7 +459,7 @@ final class RulesetActionParameters {
 
   final Ruleset? ruleset;
 
-  final TfArg<List<RefTo<CloudflareRuleset>>>? rulesets;
+  final List<RefTo<CloudflareRuleset>>? rulesets;
 
   final RulesetSecurityLevel? securityLevel;
 
@@ -849,6 +849,7 @@ extension type const RulesetPhases._(TfArg<String> _) implements TfArg<String> {
   RulesetPhases.expression(String template)
     : this._(TfArg.expression(template));
   const RulesetPhases.arg(TfArg<String> arg) : this._(arg);
+  RulesetPhases.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const ddosL4 = RulesetPhases._(TfArgLiteral('ddos_l4'));
   static const ddosL7 = RulesetPhases._(TfArgLiteral('ddos_l7'));
@@ -965,6 +966,7 @@ extension type const RulesetProducts._(TfArg<String> _)
   RulesetProducts.expression(String template)
     : this._(TfArg.expression(template));
   const RulesetProducts.arg(TfArg<String> arg) : this._(arg);
+  RulesetProducts.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const bic = RulesetProducts._(TfArgLiteral('bic'));
   static const hot = RulesetProducts._(TfArgLiteral('hot'));

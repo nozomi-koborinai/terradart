@@ -42,11 +42,9 @@ final class SignalrServiceNetworkAclPrivateEndpoint {
     required this.id,
   });
 
-  final EnumList<SignalrServiceNetworkAclAllowedRequestTypes>?
-  allowedRequestTypes;
+  final List<SignalrServiceNetworkAclAllowedRequestTypes>? allowedRequestTypes;
 
-  final EnumList<SignalrServiceNetworkAclDeniedRequestTypes>?
-  deniedRequestTypes;
+  final List<SignalrServiceNetworkAclDeniedRequestTypes>? deniedRequestTypes;
 
   final RefTo<AzurermPrivateEndpoint> id;
 
@@ -69,6 +67,8 @@ extension type const SignalrServiceNetworkAclAllowedRequestTypes._(
     : this._(TfArg.expression(template));
   const SignalrServiceNetworkAclAllowedRequestTypes.arg(TfArg<String> arg)
     : this._(arg);
+  SignalrServiceNetworkAclAllowedRequestTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const clientconnection = SignalrServiceNetworkAclAllowedRequestTypes._(
     TfArgLiteral('ClientConnection'),
@@ -102,6 +102,8 @@ extension type const SignalrServiceNetworkAclDeniedRequestTypes._(
     : this._(TfArg.expression(template));
   const SignalrServiceNetworkAclDeniedRequestTypes.arg(TfArg<String> arg)
     : this._(arg);
+  SignalrServiceNetworkAclDeniedRequestTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const clientconnection = SignalrServiceNetworkAclDeniedRequestTypes._(
     TfArgLiteral('ClientConnection'),
@@ -146,12 +148,12 @@ sealed class SignalrServiceNetworkAclPublicNetworkRequestTypes {
 
   /// Sets `allowed_request_types`.
   const factory SignalrServiceNetworkAclPublicNetworkRequestTypes.allowedRequestTypes(
-    EnumList<SignalrServiceNetworkAclAllowedRequestTypes> allowedRequestTypes,
+    List<SignalrServiceNetworkAclAllowedRequestTypes> allowedRequestTypes,
   ) = SignalrServiceNetworkAclPublicNetworkAllowedRequestTypes;
 
   /// Sets `denied_request_types`.
   const factory SignalrServiceNetworkAclPublicNetworkRequestTypes.deniedRequestTypes(
-    EnumList<SignalrServiceNetworkAclDeniedRequestTypes> deniedRequestTypes,
+    List<SignalrServiceNetworkAclDeniedRequestTypes> deniedRequestTypes,
   ) = SignalrServiceNetworkAclPublicNetworkDeniedRequestTypes;
 
   /// The Terraform argument this choice sets.
@@ -169,8 +171,7 @@ final class SignalrServiceNetworkAclPublicNetworkAllowedRequestTypes
     this.allowedRequestTypes,
   );
 
-  final EnumList<SignalrServiceNetworkAclAllowedRequestTypes>
-  allowedRequestTypes;
+  final List<SignalrServiceNetworkAclAllowedRequestTypes> allowedRequestTypes;
 
   @internal
   @override
@@ -190,7 +191,7 @@ final class SignalrServiceNetworkAclPublicNetworkDeniedRequestTypes
     this.deniedRequestTypes,
   );
 
-  final EnumList<SignalrServiceNetworkAclDeniedRequestTypes> deniedRequestTypes;
+  final List<SignalrServiceNetworkAclDeniedRequestTypes> deniedRequestTypes;
 
   @internal
   @override

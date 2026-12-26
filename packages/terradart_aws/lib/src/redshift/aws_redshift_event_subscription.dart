@@ -16,6 +16,8 @@ extension type const RedshiftEventSubscriptionEventCategories._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RedshiftEventSubscriptionEventCategories.arg(TfArg<String> arg)
     : this._(arg);
+  RedshiftEventSubscriptionEventCategories.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const configuration = RedshiftEventSubscriptionEventCategories._(
     TfArgLiteral('configuration'),
@@ -99,7 +101,7 @@ final class AwsRedshiftEventSubscription extends Resource {
   AwsRedshiftEventSubscription(
     super.localName, {
     TfArg<bool>? enabled,
-    EnumList<RedshiftEventSubscriptionEventCategories>? eventCategories,
+    List<RedshiftEventSubscriptionEventCategories>? eventCategories,
     required TfArg<String> name,
     TfArg<String>? region,
     RedshiftEventSubscriptionSeverity? severity,
@@ -115,7 +117,7 @@ final class AwsRedshiftEventSubscription extends Resource {
          terraformType: tfType,
          argMap: {
            'enabled': ?enabled,
-           'event_categories': ?eventCategories,
+           'event_categories': ?eventCategories?.encode(),
            'name': name,
            'region': ?region,
            'severity': ?severity,

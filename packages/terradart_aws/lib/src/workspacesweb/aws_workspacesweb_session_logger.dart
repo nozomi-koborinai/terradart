@@ -23,7 +23,7 @@ sealed class WorkspaceswebSessionLoggerEventFilter {
 
   /// Sets `include`.
   const factory WorkspaceswebSessionLoggerEventFilter.include(
-    EnumList<WorkspaceswebSessionLoggerInclude> include,
+    List<WorkspaceswebSessionLoggerInclude> include,
   ) = WorkspaceswebSessionLoggerEventFilterInclude;
 
   /// The Terraform argument this choice sets.
@@ -57,7 +57,7 @@ final class WorkspaceswebSessionLoggerEventFilterInclude
     extends WorkspaceswebSessionLoggerEventFilter {
   const WorkspaceswebSessionLoggerEventFilterInclude(this.include);
 
-  final EnumList<WorkspaceswebSessionLoggerInclude> include;
+  final List<WorkspaceswebSessionLoggerInclude> include;
 
   @internal
   @override
@@ -76,6 +76,8 @@ extension type const WorkspaceswebSessionLoggerInclude._(TfArg<String> _)
   WorkspaceswebSessionLoggerInclude.expression(String template)
     : this._(TfArg.expression(template));
   const WorkspaceswebSessionLoggerInclude.arg(TfArg<String> arg) : this._(arg);
+  WorkspaceswebSessionLoggerInclude.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const websiteinteract = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('WebsiteInteract'),

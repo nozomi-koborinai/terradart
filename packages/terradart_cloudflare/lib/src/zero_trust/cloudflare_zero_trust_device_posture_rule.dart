@@ -162,7 +162,7 @@ final class ZeroTrustDevicePostureRuleInput {
 
   final TfArg<num>? activeThreats;
 
-  final EnumList<ZeroTrustDevicePostureRuleAuthState>? authState;
+  final List<ZeroTrustDevicePostureRuleAuthState>? authState;
 
   final TfArg<String>? certificateId;
 
@@ -186,7 +186,7 @@ final class ZeroTrustDevicePostureRuleInput {
 
   final TfArg<bool>? exists;
 
-  final EnumList<ZeroTrustDevicePostureRuleExtendedKeyUsage>? extendedKeyUsage;
+  final List<ZeroTrustDevicePostureRuleExtendedKeyUsage>? extendedKeyUsage;
 
   final TfArg<String>? id;
 
@@ -303,6 +303,8 @@ extension type const ZeroTrustDevicePostureRuleAuthState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ZeroTrustDevicePostureRuleAuthState.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustDevicePostureRuleAuthState.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const good = ZeroTrustDevicePostureRuleAuthState._(
     TfArgLiteral('Good'),
@@ -420,6 +422,8 @@ extension type const ZeroTrustDevicePostureRuleExtendedKeyUsage._(
     : this._(TfArg.expression(template));
   const ZeroTrustDevicePostureRuleExtendedKeyUsage.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustDevicePostureRuleExtendedKeyUsage.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const clientauth = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
     TfArgLiteral('clientAuth'),
@@ -711,7 +715,7 @@ final class ZeroTrustDevicePostureRuleLocations {
 
   final TfArg<List<String>>? paths;
 
-  final EnumList<ZeroTrustDevicePostureRuleTrustStores>? trustStores;
+  final List<ZeroTrustDevicePostureRuleTrustStores>? trustStores;
 
   @internal
   Map<String, Object?> encode() => {
@@ -729,6 +733,8 @@ extension type const ZeroTrustDevicePostureRuleTrustStores._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ZeroTrustDevicePostureRuleTrustStores.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustDevicePostureRuleTrustStores.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const system = ZeroTrustDevicePostureRuleTrustStores._(
     TfArgLiteral('system'),

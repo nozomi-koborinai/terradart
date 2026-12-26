@@ -45,7 +45,7 @@ final class GoogleDnsManagedZoneIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DnsManagedZoneIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -57,7 +57,7 @@ final class GoogleDnsManagedZoneIamBinding extends Resource {
          argMap: {
            'managed_zone': managedZone.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? managedZone.alsoAs('project')),

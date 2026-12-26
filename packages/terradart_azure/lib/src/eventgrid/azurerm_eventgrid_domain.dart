@@ -88,7 +88,7 @@ extension type const EventgridDomainMinimumTlsVersion._(TfArg<String> _)
 final class EventgridDomainIdentity {
   const EventgridDomainIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

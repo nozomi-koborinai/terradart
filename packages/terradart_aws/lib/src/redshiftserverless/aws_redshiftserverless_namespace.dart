@@ -21,6 +21,8 @@ extension type const RedshiftserverlessNamespaceLogExports._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RedshiftserverlessNamespaceLogExports.arg(TfArg<String> arg)
     : this._(arg);
+  RedshiftserverlessNamespaceLogExports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const useractivitylog = RedshiftserverlessNamespaceLogExports._(
     TfArgLiteral('useractivitylog'),
@@ -163,9 +165,9 @@ final class AwsRedshiftserverlessNamespace extends Resource {
     Sensitive<String>? adminUsername,
     TfArg<String>? dbName,
     RefTo<AwsIamRole>? defaultIamRoleArn,
-    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
+    List<RefTo<AwsIamRole>>? iamRoles,
     RefTo<AwsKmsKey>? kmsKeyId,
-    EnumList<RedshiftserverlessNamespaceLogExports>? logExports,
+    List<RedshiftserverlessNamespaceLogExports>? logExports,
     required TfArg<String> namespaceName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -184,7 +186,7 @@ final class AwsRedshiftserverlessNamespace extends Resource {
            'default_iam_role_arn': ?defaultIamRoleArn?.encodeAs('arn'),
            'iam_roles': ?iamRoles?.encodeAs('arn'),
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
-           'log_exports': ?logExports,
+           'log_exports': ?logExports?.encode(),
            'namespace_name': namespaceName,
            'region': ?region,
            'tags': ?tags,

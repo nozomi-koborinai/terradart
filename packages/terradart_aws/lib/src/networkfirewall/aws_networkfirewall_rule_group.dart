@@ -286,7 +286,7 @@ final class NetworkfirewallRuleGroupRulesSourceList {
 
   final NetworkfirewallRuleGroupGeneratedRulesType generatedRulesType;
 
-  final EnumList<NetworkfirewallRuleGroupTargetTypes> targetTypes;
+  final List<NetworkfirewallRuleGroupTargetTypes> targetTypes;
 
   final TfArg<List<String>> targets;
 
@@ -340,6 +340,8 @@ extension type const NetworkfirewallRuleGroupTargetTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkfirewallRuleGroupTargetTypes.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkfirewallRuleGroupTargetTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsSni = NetworkfirewallRuleGroupTargetTypes._(
     TfArgLiteral('TLS_SNI'),
@@ -777,9 +779,9 @@ final class NetworkfirewallRuleGroupSourcePort {
 final class NetworkfirewallRuleGroupTcpFlag {
   const NetworkfirewallRuleGroupTcpFlag({required this.flags, this.masks});
 
-  final EnumList<NetworkfirewallRuleGroupFlags> flags;
+  final List<NetworkfirewallRuleGroupFlags> flags;
 
-  final EnumList<NetworkfirewallRuleGroupMasks>? masks;
+  final List<NetworkfirewallRuleGroupMasks>? masks;
 
   @internal
   Map<String, Object?> encode() => {
@@ -796,6 +798,8 @@ extension type const NetworkfirewallRuleGroupFlags._(TfArg<String> _)
   NetworkfirewallRuleGroupFlags.expression(String template)
     : this._(TfArg.expression(template));
   const NetworkfirewallRuleGroupFlags.arg(TfArg<String> arg) : this._(arg);
+  NetworkfirewallRuleGroupFlags.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const fin = NetworkfirewallRuleGroupFlags._(TfArgLiteral('FIN'));
   static const syn = NetworkfirewallRuleGroupFlags._(TfArgLiteral('SYN'));
@@ -826,6 +830,8 @@ extension type const NetworkfirewallRuleGroupMasks._(TfArg<String> _)
   NetworkfirewallRuleGroupMasks.expression(String template)
     : this._(TfArg.expression(template));
   const NetworkfirewallRuleGroupMasks.arg(TfArg<String> arg) : this._(arg);
+  NetworkfirewallRuleGroupMasks.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const fin = NetworkfirewallRuleGroupMasks._(TfArgLiteral('FIN'));
   static const syn = NetworkfirewallRuleGroupMasks._(TfArgLiteral('SYN'));

@@ -45,7 +45,7 @@ final class GoogleComputeStoragePoolIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeStoragePool> storagePool,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeStoragePoolIamBindingCondition? condition,
     TfArg<String>? zone,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleComputeStoragePoolIamBinding extends Resource {
          argMap: {
            'name': storagePool.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'zone': ?(zone ?? storagePool.alsoAs('zone')),

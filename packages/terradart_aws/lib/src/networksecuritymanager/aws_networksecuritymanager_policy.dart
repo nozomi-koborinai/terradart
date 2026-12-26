@@ -135,7 +135,7 @@ final class NetworksecuritymanagerPolicySubnetConnectivityOverride {
 
   final NetworksecuritymanagerPolicyConnectivityType connectivityType;
 
-  final TfArg<List<RefTo<AwsNetworksecuritymanagerScope>>> scopeArn;
+  final List<RefTo<AwsNetworksecuritymanagerScope>> scopeArn;
 
   @internal
   Map<String, Object?> encode() => {

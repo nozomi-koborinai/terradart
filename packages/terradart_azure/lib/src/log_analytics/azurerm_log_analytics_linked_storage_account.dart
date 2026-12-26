@@ -56,7 +56,7 @@ final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
     super.localName, {
     required LogAnalyticsLinkedStorageAccountDataSourceType dataSourceType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<List<RefTo<AzurermStorageAccount>>> storageAccountIds,
+    required List<RefTo<AzurermStorageAccount>> storageAccountIds,
     required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,

@@ -94,8 +94,8 @@ final class GoogleNetworkServicesTlsRoute extends Resource {
     super.localName, {
     required TfArg<String> name,
     required List<NetworkServicesTlsRouteRules> rules,
-    TfArg<List<RefTo<GoogleNetworkServicesMesh>>>? meshes,
-    TfArg<List<RefTo<GoogleNetworkServicesGateway>>>? gateways,
+    List<RefTo<GoogleNetworkServicesMesh>>? meshes,
+    List<RefTo<GoogleNetworkServicesGateway>>? gateways,
     TfArg<List<String>>? targetProxies,
     TfArg<String>? location,
     TfArg<String>? description,

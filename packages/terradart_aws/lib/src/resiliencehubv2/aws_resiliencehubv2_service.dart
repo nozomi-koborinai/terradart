@@ -50,7 +50,7 @@ final class Resiliencehubv2ServiceAssociatedSystem {
 
   final RefTo<AwsResiliencehubv2System> systemArn;
 
-  final TfArg<List<RefTo<AwsResiliencehubv2UserJourney>>>? userJourneyIds;
+  final List<RefTo<AwsResiliencehubv2UserJourney>>? userJourneyIds;
 
   @internal
   Map<String, Object?> encode() => {

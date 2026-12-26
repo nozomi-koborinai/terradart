@@ -22,7 +22,7 @@ final class AppwriteVectorsdbCollection extends Resource {
     TfArg<bool>? documentSecurity,
     TfArg<bool>? enabled,
     required TfArg<String> name,
-    TfArg<List<AppwritePermission>>? permissions,
+    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -36,7 +36,7 @@ final class AppwriteVectorsdbCollection extends Resource {
            'document_security': ?documentSecurity,
            'enabled': ?enabled,
            'name': name,
-           'permissions': ?permissions,
+           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

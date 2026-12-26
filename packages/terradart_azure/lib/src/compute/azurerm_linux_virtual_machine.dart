@@ -566,7 +566,7 @@ final class LinuxVirtualMachineGalleryApplication {
 final class LinuxVirtualMachineIdentity {
   const LinuxVirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 
@@ -991,7 +991,7 @@ final class AzurermLinuxVirtualMachine extends Resource {
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
+    required List<RefTo<AzurermNetworkInterface>> networkInterfaceIds,
     LinuxVirtualMachinePatchAssessmentMode? patchAssessmentMode,
     LinuxVirtualMachinePatchMode? patchMode,
     TfArg<num>? platformFaultDomain,

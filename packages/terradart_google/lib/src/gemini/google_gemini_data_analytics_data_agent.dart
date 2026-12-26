@@ -674,7 +674,7 @@ final class GeminiDataAnalyticsDataAgentSchemaRelationships {
 
   final TfArg<num>? confidenceScore;
 
-  final EnumList<GeminiDataAnalyticsDataAgentSources>? sources;
+  final List<GeminiDataAnalyticsDataAgentSources>? sources;
 
   final GeminiDataAnalyticsDataAgentLeftSchemaPaths leftSchemaPaths;
 
@@ -698,6 +698,8 @@ extension type const GeminiDataAnalyticsDataAgentSources._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GeminiDataAnalyticsDataAgentSources.arg(TfArg<String> arg)
     : this._(arg);
+  GeminiDataAnalyticsDataAgentSources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const bigqueryJobHistory = GeminiDataAnalyticsDataAgentSources._(
     TfArgLiteral('BIGQUERY_JOB_HISTORY'),

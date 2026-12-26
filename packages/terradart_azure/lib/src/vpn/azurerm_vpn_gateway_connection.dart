@@ -110,9 +110,9 @@ final class VpnGatewayConnectionVpnLink {
 
   final TfArg<num>? dpdTimeoutSeconds;
 
-  final TfArg<List<RefTo<AzurermVpnGatewayNatRule>>>? egressNatRuleIds;
+  final List<RefTo<AzurermVpnGatewayNatRule>>? egressNatRuleIds;
 
-  final TfArg<List<RefTo<AzurermVpnGatewayNatRule>>>? ingressNatRuleIds;
+  final List<RefTo<AzurermVpnGatewayNatRule>>? ingressNatRuleIds;
 
   final TfArg<bool>? localAzureIpAddressEnabled;
 

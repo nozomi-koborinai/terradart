@@ -46,7 +46,7 @@ final class GoogleCloudTasksQueueIamBinding extends Resource {
     required RefTo<GoogleCloudTasksQueue> queue,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     CloudTasksQueueIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleCloudTasksQueueIamBinding extends Resource {
            'name': queue.encodeAs('name'),
            'location': ?(location ?? queue.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? queue.alsoAs('project')),

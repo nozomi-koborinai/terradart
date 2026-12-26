@@ -445,7 +445,7 @@ final class CosmosdbAccountCorsRule {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<CosmosdbAccountAllowedMethods> allowedMethods;
+  final List<CosmosdbAccountAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -471,6 +471,8 @@ extension type const CosmosdbAccountAllowedMethods._(TfArg<String> _)
   CosmosdbAccountAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const CosmosdbAccountAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  CosmosdbAccountAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = CosmosdbAccountAllowedMethods._(TfArgLiteral('DELETE'));
   static const get = CosmosdbAccountAllowedMethods._(TfArgLiteral('GET'));
@@ -525,7 +527,7 @@ final class CosmosdbAccountGeoLocation {
 final class CosmosdbAccountIdentity {
   const CosmosdbAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 
@@ -552,7 +554,7 @@ final class CosmosdbAccountRestore {
 
   final TfArg<String> sourceCosmosdbAccountId;
 
-  final TfArg<List<RefTo<AzurermCosmosdbTable>>>? tablesToRestore;
+  final List<RefTo<AzurermCosmosdbTable>>? tablesToRestore;
 
   final List<CosmosdbAccountDatabase>? database;
 
@@ -575,7 +577,7 @@ final class CosmosdbAccountRestore {
 final class CosmosdbAccountDatabase {
   const CosmosdbAccountDatabase({this.collectionNames, required this.name});
 
-  final TfArg<List<RefTo<AzurermCosmosdbMongoCollection>>>? collectionNames;
+  final List<RefTo<AzurermCosmosdbMongoCollection>>? collectionNames;
 
   final TfArg<String> name;
 
@@ -592,7 +594,7 @@ final class CosmosdbAccountDatabase {
 final class CosmosdbAccountGremlinDatabase {
   const CosmosdbAccountGremlinDatabase({this.graphNames, required this.name});
 
-  final TfArg<List<RefTo<AzurermCosmosdbGremlinGraph>>>? graphNames;
+  final List<RefTo<AzurermCosmosdbGremlinGraph>>? graphNames;
 
   final RefTo<AzurermCosmosdbGremlinDatabase> name;
 

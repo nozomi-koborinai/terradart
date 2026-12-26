@@ -86,7 +86,7 @@ final class Sesv2ConfigurationSetSendingOptions {
 final class Sesv2ConfigurationSetSuppressionOptions {
   const Sesv2ConfigurationSetSuppressionOptions({this.suppressedReasons});
 
-  final EnumList<Sesv2ConfigurationSetSuppressedReasons>? suppressedReasons;
+  final List<Sesv2ConfigurationSetSuppressedReasons>? suppressedReasons;
 
   @internal
   Map<String, Object?> encode() => {
@@ -103,6 +103,8 @@ extension type const Sesv2ConfigurationSetSuppressedReasons._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const Sesv2ConfigurationSetSuppressedReasons.arg(TfArg<String> arg)
     : this._(arg);
+  Sesv2ConfigurationSetSuppressedReasons.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const bounce = Sesv2ConfigurationSetSuppressedReasons._(
     TfArgLiteral('BOUNCE'),

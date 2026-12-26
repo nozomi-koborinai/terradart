@@ -39,6 +39,8 @@ extension type const RedshiftLoggingLogExports._(TfArg<String> _)
   RedshiftLoggingLogExports.expression(String template)
     : this._(TfArg.expression(template));
   const RedshiftLoggingLogExports.arg(TfArg<String> arg) : this._(arg);
+  RedshiftLoggingLogExports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connectionlog = RedshiftLoggingLogExports._(
     TfArgLiteral('connectionlog'),
@@ -62,7 +64,7 @@ final class AwsRedshiftLogging extends Resource {
     RefTo<AwsS3Bucket>? bucketName,
     required TfArg<String> clusterIdentifier,
     RedshiftLoggingLogDestinationType? logDestinationType,
-    EnumList<RedshiftLoggingLogExports>? logExports,
+    List<RedshiftLoggingLogExports>? logExports,
     TfArg<String>? region,
     TfArg<String>? s3KeyPrefix,
     super.lifecycle,
@@ -75,7 +77,7 @@ final class AwsRedshiftLogging extends Resource {
            'bucket_name': ?bucketName?.encodeAs('id'),
            'cluster_identifier': clusterIdentifier,
            'log_destination_type': ?logDestinationType,
-           'log_exports': ?logExports,
+           'log_exports': ?logExports?.encode(),
            'region': ?region,
            's3_key_prefix': ?s3KeyPrefix,
          },

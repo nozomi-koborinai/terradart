@@ -21,6 +21,8 @@ extension type const VpnServerConfigurationVpnAuthenticationTypes._(
     : this._(TfArg.expression(template));
   const VpnServerConfigurationVpnAuthenticationTypes.arg(TfArg<String> arg)
     : this._(arg);
+  VpnServerConfigurationVpnAuthenticationTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aad = VpnServerConfigurationVpnAuthenticationTypes._(
     TfArgLiteral('AAD'),
@@ -47,6 +49,8 @@ extension type const VpnServerConfigurationVpnProtocols._(TfArg<String> _)
   VpnServerConfigurationVpnProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const VpnServerConfigurationVpnProtocols.arg(TfArg<String> arg) : this._(arg);
+  VpnServerConfigurationVpnProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ikev2 = VpnServerConfigurationVpnProtocols._(
     TfArgLiteral('IkeV2'),
@@ -520,9 +524,9 @@ final class AzurermVpnServerConfiguration extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
-    required EnumList<VpnServerConfigurationVpnAuthenticationTypes>
+    required List<VpnServerConfigurationVpnAuthenticationTypes>
     vpnAuthenticationTypes,
-    EnumList<VpnServerConfigurationVpnProtocols>? vpnProtocols,
+    List<VpnServerConfigurationVpnProtocols>? vpnProtocols,
     List<VpnServerConfigurationAzureActiveDirectoryAuthentication>?
     azureActiveDirectoryAuthentication,
     List<VpnServerConfigurationClientRevokedCertificate>?
@@ -541,8 +545,8 @@ final class AzurermVpnServerConfiguration extends Resource {
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
-           'vpn_authentication_types': vpnAuthenticationTypes,
-           'vpn_protocols': ?vpnProtocols,
+           'vpn_authentication_types': vpnAuthenticationTypes.encode(),
+           'vpn_protocols': ?vpnProtocols?.encode(),
            if (azureActiveDirectoryAuthentication != null)
              'azure_active_directory_authentication': TfArg.literal([
                for (final e in azureActiveDirectoryAuthentication) e.encode(),

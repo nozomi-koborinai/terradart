@@ -27,19 +27,18 @@ final class DataProtectionBackupPolicyDataLakeStorageRetentionRule {
   final DataProtectionBackupPolicyDataLakeStorageAbsoluteCriteria?
   absoluteCriteria;
 
-  final EnumList<DataProtectionBackupPolicyDataLakeStorageDaysOfWeek>?
-  daysOfWeek;
+  final List<DataProtectionBackupPolicyDataLakeStorageDaysOfWeek>? daysOfWeek;
 
   final TfArg<String> duration;
 
-  final EnumList<DataProtectionBackupPolicyDataLakeStorageMonthsOfYear>?
+  final List<DataProtectionBackupPolicyDataLakeStorageMonthsOfYear>?
   monthsOfYear;
 
   final TfArg<String> name;
 
   final TfArg<List<String>>? scheduledBackupTimes;
 
-  final EnumList<DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth>?
+  final List<DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -107,6 +106,9 @@ extension type const DataProtectionBackupPolicyDataLakeStorageDaysOfWeek._(
   const DataProtectionBackupPolicyDataLakeStorageDaysOfWeek.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyDataLakeStorageDaysOfWeek.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday = DataProtectionBackupPolicyDataLakeStorageDaysOfWeek._(
     TfArgLiteral('Friday'),
@@ -148,6 +150,9 @@ extension type const DataProtectionBackupPolicyDataLakeStorageMonthsOfYear._(
   const DataProtectionBackupPolicyDataLakeStorageMonthsOfYear.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyDataLakeStorageMonthsOfYear.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const april = DataProtectionBackupPolicyDataLakeStorageMonthsOfYear._(
     TfArgLiteral('April'),
@@ -222,6 +227,9 @@ extension type const DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth._(
   const DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first = DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth._(
     TfArgLiteral('First'),

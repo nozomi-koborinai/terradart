@@ -34,7 +34,7 @@ final class ObservabilityadminTelemetryRule {
 
   final TfArg<String>? selectionCriteria;
 
-  final EnumList<ObservabilityadminTelemetryRuleTelemetrySourceTypes>?
+  final List<ObservabilityadminTelemetryRuleTelemetrySourceTypes>?
   telemetrySourceTypes;
 
   final ObservabilityadminTelemetryRuleTelemetryType telemetryType;
@@ -197,6 +197,9 @@ extension type const ObservabilityadminTelemetryRuleTelemetrySourceTypes._(
   const ObservabilityadminTelemetryRuleTelemetrySourceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ObservabilityadminTelemetryRuleTelemetrySourceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const vpcFlowLogs =
       ObservabilityadminTelemetryRuleTelemetrySourceTypes._(
@@ -498,7 +501,7 @@ extension type const ObservabilityadminTelemetryRuleOutputFormat._(
 final class ObservabilityadminTelemetryRuleLogDeliveryParameters {
   const ObservabilityadminTelemetryRuleLogDeliveryParameters({this.logTypes});
 
-  final EnumList<ObservabilityadminTelemetryRuleLogTypes>? logTypes;
+  final List<ObservabilityadminTelemetryRuleLogTypes>? logTypes;
 
   @internal
   Map<String, Object?> encode() => {'log_types': ?logTypes?.toTfJson()};
@@ -513,6 +516,8 @@ extension type const ObservabilityadminTelemetryRuleLogTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ObservabilityadminTelemetryRuleLogTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ObservabilityadminTelemetryRuleLogTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const applicationLogs = ObservabilityadminTelemetryRuleLogTypes._(
     TfArgLiteral('APPLICATION_LOGS'),

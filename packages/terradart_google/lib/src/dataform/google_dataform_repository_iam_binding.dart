@@ -46,7 +46,7 @@ final class GoogleDataformRepositoryIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataformRepository> repository,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? region,
     TfArg<String>? project,
     DataformRepositoryIamBindingCondition? condition,
@@ -59,7 +59,7 @@ final class GoogleDataformRepositoryIamBinding extends Resource {
          argMap: {
            'repository': repository.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'region': ?(region ?? repository.alsoAs('region')),
            'project': ?(project ?? repository.alsoAs('project')),
            if (condition != null)

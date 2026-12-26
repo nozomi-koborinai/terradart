@@ -50,7 +50,7 @@ final class AwsCloudhsmV2Cluster extends Resource {
     CloudhsmV2ClusterMode? mode,
     TfArg<String>? region,
     TfArg<String>? sourceBackupIdentifier,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,

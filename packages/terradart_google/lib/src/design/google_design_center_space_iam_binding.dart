@@ -44,7 +44,7 @@ final class GoogleDesignCenterSpaceIamBinding extends Resource {
   GoogleDesignCenterSpaceIamBinding(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     required RefTo<GoogleDesignCenterSpace> space,
@@ -57,7 +57,7 @@ final class GoogleDesignCenterSpaceIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'location': ?(location ?? space.alsoAs('location')),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? space.alsoAs('project')),
            'role': role,
            'space_id': space.encodeAs('space_id'),

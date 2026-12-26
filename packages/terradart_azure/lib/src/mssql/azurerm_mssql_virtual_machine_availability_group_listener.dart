@@ -126,7 +126,7 @@ final class MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguratio
 
   final TfArg<num> probePort;
 
-  final TfArg<List<RefTo<AzurermMssqlVirtualMachine>>> sqlVirtualMachineIds;
+  final List<RefTo<AzurermMssqlVirtualMachine>> sqlVirtualMachineIds;
 
   final RefTo<AzurermSubnet> subnetId;
 

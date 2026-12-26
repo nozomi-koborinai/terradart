@@ -120,19 +120,15 @@ final class DataProtectionBackupPolicyPostgresqlFlexibleServerCriteria {
   final DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria?
   absoluteCriteria;
 
-  final EnumList<DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek>?
+  final List<DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek>?
   daysOfWeek;
 
-  final EnumList<
-    DataProtectionBackupPolicyPostgresqlFlexibleServerMonthsOfYear
-  >?
+  final List<DataProtectionBackupPolicyPostgresqlFlexibleServerMonthsOfYear>?
   monthsOfYear;
 
   final TfArg<List<String>>? scheduledBackupTimes;
 
-  final EnumList<
-    DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMonth
-  >?
+  final List<DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -201,6 +197,9 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWee
   const DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday =
       DataProtectionBackupPolicyPostgresqlFlexibleServerDaysOfWeek._(
@@ -251,6 +250,9 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerMonthsOfY
   const DataProtectionBackupPolicyPostgresqlFlexibleServerMonthsOfYear.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyPostgresqlFlexibleServerMonthsOfYear.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const april =
       DataProtectionBackupPolicyPostgresqlFlexibleServerMonthsOfYear._(
@@ -334,6 +336,9 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMo
   const DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMonth.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first =
       DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMonth._(

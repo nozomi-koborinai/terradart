@@ -26,6 +26,8 @@ extension type const LambdaFunctionArchitectures._(TfArg<String> _)
   LambdaFunctionArchitectures.expression(String template)
     : this._(TfArg.expression(template));
   const LambdaFunctionArchitectures.arg(TfArg<String> arg) : this._(arg);
+  LambdaFunctionArchitectures.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const x8664 = LambdaFunctionArchitectures._(TfArgLiteral('x86_64'));
   static const arm64 = LambdaFunctionArchitectures._(TfArgLiteral('arm64'));
@@ -643,9 +645,9 @@ final class LambdaFunctionVpcConfig {
 
   final TfArg<bool>? ipv6AllowedForDualStack;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -669,7 +671,7 @@ final class LambdaFunctionVpcConfig {
 final class AwsLambdaFunction extends Resource {
   AwsLambdaFunction(
     super.localName, {
-    EnumList<LambdaFunctionArchitectures>? architectures,
+    List<LambdaFunctionArchitectures>? architectures,
     TfArg<String>? codeSha256,
     RefTo<AwsLambdaCodeSigningConfig>? codeSigningConfigArn,
     TfArg<String>? description,
@@ -677,14 +679,14 @@ final class AwsLambdaFunction extends Resource {
     required TfArg<String> functionName,
     TfArg<String>? handler,
     RefTo<AwsKmsKey>? kmsKeyArn,
-    TfArg<List<RefTo<AwsLambdaLayerVersion>>>? layers,
+    List<RefTo<AwsLambdaLayerVersion>>? layers,
     TfArg<num>? memorySize,
     LambdaFunctionPackageType? packageType,
     TfArg<bool>? publish,
     LambdaFunctionPublishTo? publishTo,
     TfArg<String>? region,
     TfArg<bool>? replaceSecurityGroupsOnDestroy,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? replacementSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? replacementSecurityGroupIds,
     TfArg<num>? reservedConcurrentExecutions,
     required RefTo<AwsIamRole> role,
     LambdaFunctionRuntime? runtime,
@@ -716,7 +718,7 @@ final class AwsLambdaFunction extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'architectures': ?architectures,
+           'architectures': ?architectures?.encode(),
            'code_sha256': ?codeSha256,
            'code_signing_config_arn': ?codeSigningConfigArn?.encodeAs('arn'),
            'description': ?description,

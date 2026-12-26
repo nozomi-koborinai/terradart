@@ -50,7 +50,7 @@ extension type const DatasyncLocationSmbVersion._(TfArg<String> _)
 final class AwsDatasyncLocationSmb extends Resource {
   AwsDatasyncLocationSmb(
     super.localName, {
-    required TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns,
+    required List<RefTo<AwsDatasyncAgent>> agentArns,
     TfArg<String>? domain,
     required Sensitive<String> password,
     TfArg<String>? region,

@@ -453,7 +453,7 @@ final class WorkspacesDirectoryAccessEndpointConfig {
     required this.accessEndpoints,
   });
 
-  final EnumList<WorkspacesDirectoryInternetFallbackProtocols>?
+  final List<WorkspacesDirectoryInternetFallbackProtocols>?
   internetFallbackProtocols;
 
   final List<WorkspacesDirectoryAccessEndpoints> accessEndpoints;
@@ -476,6 +476,8 @@ extension type const WorkspacesDirectoryInternetFallbackProtocols._(
     : this._(TfArg.expression(template));
   const WorkspacesDirectoryInternetFallbackProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  WorkspacesDirectoryInternetFallbackProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pcoip = WorkspacesDirectoryInternetFallbackProtocols._(
     TfArgLiteral('PCOIP'),
@@ -565,9 +567,9 @@ final class AwsWorkspacesDirectory extends Resource {
   AwsWorkspacesDirectory(
     super.localName, {
     RefTo<AwsDirectoryServiceDirectory>? directoryId,
-    TfArg<List<RefTo<AwsWorkspacesIpGroup>>>? ipGroupIds,
+    List<RefTo<AwsWorkspacesIpGroup>>? ipGroupIds,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
+    List<RefTo<AwsSubnet>>? subnetIds,
     TfArg<Map<String, String>>? tags,
     WorkspacesDirectoryTenancy? tenancy,
     WorkspacesDirectoryUserIdentityType? userIdentityType,

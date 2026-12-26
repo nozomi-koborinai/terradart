@@ -17,7 +17,7 @@ const Set<String> _azurermCognitiveAccountProjectSensitive = <String>{};
 final class CognitiveAccountProjectIdentity {
   const CognitiveAccountProjectIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

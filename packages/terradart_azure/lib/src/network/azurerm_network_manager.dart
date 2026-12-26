@@ -18,6 +18,8 @@ extension type const NetworkManagerScopeAccesses._(TfArg<String> _)
   NetworkManagerScopeAccesses.expression(String template)
     : this._(TfArg.expression(template));
   const NetworkManagerScopeAccesses.arg(TfArg<String> arg) : this._(arg);
+  NetworkManagerScopeAccesses.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connectivity = NetworkManagerScopeAccesses._(
     TfArgLiteral('Connectivity'),
@@ -40,7 +42,7 @@ extension type const NetworkManagerScopeAccesses._(TfArg<String> _)
 final class NetworkManagerScope {
   const NetworkManagerScope({this.managementGroupIds, this.subscriptionIds});
 
-  final TfArg<List<RefTo<AzurermManagementGroup>>>? managementGroupIds;
+  final List<RefTo<AzurermManagementGroup>>? managementGroupIds;
 
   final TfArg<List<String>>? subscriptionIds;
 
@@ -59,7 +61,7 @@ final class AzurermNetworkManager extends Resource {
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    EnumList<NetworkManagerScopeAccesses>? scopeAccesses,
+    List<NetworkManagerScopeAccesses>? scopeAccesses,
     TfArg<Map<String, String>>? tags,
     required NetworkManagerScope scope,
     super.lifecycle,
@@ -73,7 +75,7 @@ final class AzurermNetworkManager extends Resource {
            'location': location,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'scope_accesses': ?scopeAccesses,
+           'scope_accesses': ?scopeAccesses?.encode(),
            'tags': ?tags,
            'scope': TfArg.literal(scope.encode()),
          },

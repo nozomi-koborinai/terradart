@@ -92,7 +92,7 @@ final class QuicksightDataSetColumnLevelPermissionRules {
 
   final TfArg<List<String>>? columnNames;
 
-  final TfArg<List<RefTo<AwsQuicksightUser>>>? principals;
+  final List<RefTo<AwsQuicksightUser>>? principals;
 
   @internal
   Map<String, Object?> encode() => {

@@ -23,8 +23,7 @@ final class GlobalacceleratorCustomRoutingEndpointGroupDestinationConfiguration 
 
   final TfArg<num> fromPort;
 
-  final EnumList<GlobalacceleratorCustomRoutingEndpointGroupProtocols>
-  protocols;
+  final List<GlobalacceleratorCustomRoutingEndpointGroupProtocols> protocols;
 
   final TfArg<num> toPort;
 
@@ -49,6 +48,9 @@ extension type const GlobalacceleratorCustomRoutingEndpointGroupProtocols._(
   const GlobalacceleratorCustomRoutingEndpointGroupProtocols.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  GlobalacceleratorCustomRoutingEndpointGroupProtocols.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const tcp = GlobalacceleratorCustomRoutingEndpointGroupProtocols._(
     TfArgLiteral('TCP'),

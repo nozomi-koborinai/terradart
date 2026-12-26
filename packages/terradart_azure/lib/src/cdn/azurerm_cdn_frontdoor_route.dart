@@ -51,6 +51,8 @@ extension type const CdnFrontdoorRouteSupportedProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRouteSupportedProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  CdnFrontdoorRouteSupportedProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = CdnFrontdoorRouteSupportedProtocols._(
     TfArgLiteral('Http'),
@@ -75,8 +77,7 @@ final class CdnFrontdoorRouteCache {
 
   final TfArg<bool>? compressionEnabled;
 
-  final EnumList<CdnFrontdoorRouteContentTypesToCompress>?
-  contentTypesToCompress;
+  final List<CdnFrontdoorRouteContentTypesToCompress>? contentTypesToCompress;
 
   final CdnFrontdoorRouteQueryStringCachingBehavior? queryStringCachingBehavior;
 
@@ -100,6 +101,8 @@ extension type const CdnFrontdoorRouteContentTypesToCompress._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRouteContentTypesToCompress.arg(TfArg<String> arg)
     : this._(arg);
+  CdnFrontdoorRouteContentTypesToCompress.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const applicationEot = CdnFrontdoorRouteContentTypesToCompress._(
     TfArgLiteral('application/eot'),
@@ -318,11 +321,10 @@ extension type const CdnFrontdoorRouteQueryStringCachingBehavior._(
 final class AzurermCdnFrontdoorRoute extends Resource {
   AzurermCdnFrontdoorRoute(
     super.localName, {
-    TfArg<List<RefTo<AzurermCdnFrontdoorCustomDomain>>>?
-    cdnFrontdoorCustomDomainIds,
+    List<RefTo<AzurermCdnFrontdoorCustomDomain>>? cdnFrontdoorCustomDomainIds,
     required RefTo<AzurermCdnFrontdoorEndpoint> cdnFrontdoorEndpointId,
     required RefTo<AzurermCdnFrontdoorOriginGroup> cdnFrontdoorOriginGroupId,
-    TfArg<List<RefTo<AzurermCdnFrontdoorOrigin>>>? cdnFrontdoorOriginIds,
+    List<RefTo<AzurermCdnFrontdoorOrigin>>? cdnFrontdoorOriginIds,
     TfArg<String>? cdnFrontdoorOriginPath,
     TfArg<List<String>>? cdnFrontdoorRuleSetIds,
     TfArg<bool>? enabled,
@@ -331,7 +333,7 @@ final class AzurermCdnFrontdoorRoute extends Resource {
     TfArg<bool>? linkToDefaultDomain,
     required TfArg<String> name,
     required TfArg<List<String>> patternsToMatch,
-    required EnumList<CdnFrontdoorRouteSupportedProtocols> supportedProtocols,
+    required List<CdnFrontdoorRouteSupportedProtocols> supportedProtocols,
     CdnFrontdoorRouteCache? cache,
     super.lifecycle,
     super.dependsOn,
@@ -355,7 +357,7 @@ final class AzurermCdnFrontdoorRoute extends Resource {
            'link_to_default_domain': ?linkToDefaultDomain,
            'name': name,
            'patterns_to_match': patternsToMatch,
-           'supported_protocols': supportedProtocols,
+           'supported_protocols': supportedProtocols.encode(),
            if (cache != null) 'cache': TfArg.literal(cache.encode()),
          },
        );

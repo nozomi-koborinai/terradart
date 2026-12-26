@@ -27,6 +27,8 @@ extension type const EmrClusterListStepsStates._(TfArg<String> _)
   EmrClusterListStepsStates.expression(String template)
     : this._(TfArg.expression(template));
   const EmrClusterListStepsStates.arg(TfArg<String> arg) : this._(arg);
+  EmrClusterListStepsStates.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pending = EmrClusterListStepsStates._(TfArgLiteral('PENDING'));
   static const cancelPending = EmrClusterListStepsStates._(
@@ -519,9 +521,8 @@ sealed class EmrClusterSubnet {
       EmrClusterSubnetId;
 
   /// Sets `subnet_ids`.
-  const factory EmrClusterSubnet.subnetIds(
-    TfArg<List<RefTo<AwsSubnet>>> subnetIds,
-  ) = EmrClusterSubnetIds;
+  const factory EmrClusterSubnet.subnetIds(List<RefTo<AwsSubnet>> subnetIds) =
+      EmrClusterSubnetIds;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -552,7 +553,7 @@ final class EmrClusterSubnetId extends EmrClusterSubnet {
 final class EmrClusterSubnetIds extends EmrClusterSubnet {
   const EmrClusterSubnetIds(this.subnetIds);
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   @override
@@ -677,7 +678,7 @@ final class AwsEmrCluster extends Resource {
     RefTo<AwsAmi>? customAmiId,
     TfArg<num>? ebsRootVolumeSize,
     TfArg<bool>? keepJobFlowAliveWhenNoSteps,
-    EnumList<EmrClusterListStepsStates>? listStepsStates,
+    List<EmrClusterListStepsStates>? listStepsStates,
     RefTo<AwsKmsKey>? logEncryptionKmsKeyId,
     TfArg<String>? logUri,
     required TfArg<String> name,
@@ -716,7 +717,7 @@ final class AwsEmrCluster extends Resource {
            'custom_ami_id': ?customAmiId?.encodeAs('id'),
            'ebs_root_volume_size': ?ebsRootVolumeSize,
            'keep_job_flow_alive_when_no_steps': ?keepJobFlowAliveWhenNoSteps,
-           'list_steps_states': ?listStepsStates,
+           'list_steps_states': ?listStepsStates?.encode(),
            'log_encryption_kms_key_id': ?logEncryptionKmsKeyId?.encodeAs('arn'),
            'log_uri': ?logUri,
            'name': name,

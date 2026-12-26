@@ -44,7 +44,7 @@ final class GoogleBiglakeHiveTableIamBinding extends Resource {
     super.localName, {
     TfArg<String>? catalog,
     TfArg<String>? database,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     required RefTo<GoogleBiglakeHiveTable> table,
     TfArg<String>? project,
     required TfArg<String> role,
@@ -58,7 +58,7 @@ final class GoogleBiglakeHiveTableIamBinding extends Resource {
          argMap: {
            'catalog': ?(catalog ?? table.alsoAs('catalog')),
            'database': ?(database ?? table.alsoAs('database')),
-           'members': members,
+           'members': members.encode(),
            'name': table.encodeAs('name'),
            'project': ?(project ?? table.alsoAs('project')),
            'role': role,

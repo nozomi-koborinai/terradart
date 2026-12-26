@@ -19,7 +19,7 @@ final class CloudfrontContinuousDeploymentPolicyStagingDistributionDnsNames {
     required this.quantity,
   });
 
-  final TfArg<List<RefTo<AwsCloudfrontDistribution>>>? items;
+  final List<RefTo<AwsCloudfrontDistribution>>? items;
 
   final TfArg<num> quantity;
 

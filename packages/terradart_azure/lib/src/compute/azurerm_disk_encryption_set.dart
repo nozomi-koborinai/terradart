@@ -45,7 +45,7 @@ extension type const DiskEncryptionSetEncryptionType._(TfArg<String> _)
 final class DiskEncryptionSetIdentity {
   const DiskEncryptionSetIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

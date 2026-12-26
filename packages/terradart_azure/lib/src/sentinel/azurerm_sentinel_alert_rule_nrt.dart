@@ -41,6 +41,8 @@ extension type const SentinelAlertRuleNrtTactics._(TfArg<String> _)
   SentinelAlertRuleNrtTactics.expression(String template)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleNrtTactics.arg(TfArg<String> arg) : this._(arg);
+  SentinelAlertRuleNrtTactics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const collection = SentinelAlertRuleNrtTactics._(
     TfArgLiteral('Collection'),
@@ -408,11 +410,11 @@ final class SentinelAlertRuleNrtGrouping {
     this.reopenClosedIncidents,
   });
 
-  final EnumList<SentinelAlertRuleNrtByAlertDetails>? byAlertDetails;
+  final List<SentinelAlertRuleNrtByAlertDetails>? byAlertDetails;
 
   final TfArg<List<String>>? byCustomDetails;
 
-  final EnumList<SentinelAlertRuleNrtByEntities>? byEntities;
+  final List<SentinelAlertRuleNrtByEntities>? byEntities;
 
   final TfArg<bool>? enabled;
 
@@ -442,6 +444,8 @@ extension type const SentinelAlertRuleNrtByAlertDetails._(TfArg<String> _)
   SentinelAlertRuleNrtByAlertDetails.expression(String template)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleNrtByAlertDetails.arg(TfArg<String> arg) : this._(arg);
+  SentinelAlertRuleNrtByAlertDetails.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const displayname = SentinelAlertRuleNrtByAlertDetails._(
     TfArgLiteral('DisplayName'),
@@ -464,6 +468,8 @@ extension type const SentinelAlertRuleNrtByEntities._(TfArg<String> _)
   SentinelAlertRuleNrtByEntities.expression(String template)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleNrtByEntities.arg(TfArg<String> arg) : this._(arg);
+  SentinelAlertRuleNrtByEntities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const account = SentinelAlertRuleNrtByEntities._(
     TfArgLiteral('Account'),
@@ -589,7 +595,7 @@ final class AzurermSentinelAlertRuleNrt extends Resource {
     required SentinelAlertRuleNrtSeverity severity,
     TfArg<String>? suppressionDuration,
     TfArg<bool>? suppressionEnabled,
-    EnumList<SentinelAlertRuleNrtTactics>? tactics,
+    List<SentinelAlertRuleNrtTactics>? tactics,
     TfArg<List<String>>? techniques,
     List<SentinelAlertRuleNrtAlertDetailsOverride>? alertDetailsOverride,
     List<SentinelAlertRuleNrtEntityMapping>? entityMapping,
@@ -615,7 +621,7 @@ final class AzurermSentinelAlertRuleNrt extends Resource {
            'severity': severity,
            'suppression_duration': ?suppressionDuration,
            'suppression_enabled': ?suppressionEnabled,
-           'tactics': ?tactics,
+           'tactics': ?tactics?.encode(),
            'techniques': ?techniques,
            if (alertDetailsOverride != null)
              'alert_details_override': TfArg.literal([

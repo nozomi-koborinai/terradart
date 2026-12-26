@@ -50,7 +50,7 @@ final class VerifiedpermissionsIdentitySourceCognitoUserPoolConfiguration {
     this.groupConfiguration,
   });
 
-  final TfArg<List<RefTo<AwsCognitoUserPoolClient>>>? clientIds;
+  final List<RefTo<AwsCognitoUserPoolClient>>? clientIds;
 
   final RefTo<AwsCognitoUserPool> userPoolArn;
 

@@ -44,7 +44,7 @@ final class GoogleSpannerInstanceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleSpannerInstance> instance,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     SpannerInstanceIamBindingCondition? condition,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleSpannerInstanceIamBinding extends Resource {
          argMap: {
            'instance': instance.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? instance.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

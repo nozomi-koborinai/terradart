@@ -158,7 +158,7 @@ final class SubnetDelegation {
 final class SubnetServiceDelegation {
   const SubnetServiceDelegation({this.actions, required this.name});
 
-  final EnumList<SubnetActions>? actions;
+  final List<SubnetActions>? actions;
 
   final SubnetServiceDelegationName name;
 
@@ -175,6 +175,7 @@ extension type const SubnetActions._(TfArg<String> _) implements TfArg<String> {
   SubnetActions.expression(String template)
     : this._(TfArg.expression(template));
   const SubnetActions.arg(TfArg<String> arg) : this._(arg);
+  SubnetActions.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const microsoftNetworkNetworkinterfaces = SubnetActions._(
     TfArgLiteral('Microsoft.Network/networkinterfaces/*'),
@@ -599,7 +600,7 @@ final class AzurermSubnet extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     RefTo<AzurermRouteTable>? routeTableIdWo,
     TfArg<num>? routeTableIdWoVersion,
-    TfArg<List<RefTo<AzurermSubnetServiceEndpointStoragePolicy>>>?
+    List<RefTo<AzurermSubnetServiceEndpointStoragePolicy>>?
     serviceEndpointPolicyIds,
     SubnetSharingScope? sharingScope,
     required RefTo<AzurermVirtualNetwork> virtualNetworkName,

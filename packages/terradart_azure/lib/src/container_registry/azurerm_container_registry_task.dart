@@ -413,7 +413,7 @@ final class ContainerRegistryTaskFileStep {
 final class ContainerRegistryTaskIdentity {
   const ContainerRegistryTaskIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 
@@ -601,7 +601,7 @@ final class ContainerRegistryTaskSourceTrigger {
 
   final TfArg<bool>? enabled;
 
-  final EnumList<ContainerRegistryTaskEvents> events;
+  final List<ContainerRegistryTaskEvents> events;
 
   final TfArg<String> name;
 
@@ -631,6 +631,8 @@ extension type const ContainerRegistryTaskEvents._(TfArg<String> _)
   ContainerRegistryTaskEvents.expression(String template)
     : this._(TfArg.expression(template));
   const ContainerRegistryTaskEvents.arg(TfArg<String> arg) : this._(arg);
+  ContainerRegistryTaskEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const commit = ContainerRegistryTaskEvents._(TfArgLiteral('commit'));
   static const pullrequest = ContainerRegistryTaskEvents._(

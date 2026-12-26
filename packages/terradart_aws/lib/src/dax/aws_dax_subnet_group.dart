@@ -14,7 +14,7 @@ final class AwsDaxSubnetGroup extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

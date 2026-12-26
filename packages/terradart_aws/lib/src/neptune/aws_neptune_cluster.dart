@@ -28,6 +28,8 @@ extension type const NeptuneClusterEnableCloudwatchLogsExports._(
     : this._(TfArg.expression(template));
   const NeptuneClusterEnableCloudwatchLogsExports.arg(TfArg<String> arg)
     : this._(arg);
+  NeptuneClusterEnableCloudwatchLogsExports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const audit = NeptuneClusterEnableCloudwatchLogsExports._(
     TfArgLiteral('audit'),
@@ -193,14 +195,14 @@ final class AwsNeptuneCluster extends Resource {
     NeptuneClusterIdentifier? clusterIdentifier,
     TfArg<bool>? copyTagsToSnapshot,
     TfArg<bool>? deletionProtection,
-    EnumList<NeptuneClusterEnableCloudwatchLogsExports>?
+    List<NeptuneClusterEnableCloudwatchLogsExports>?
     enableCloudwatchLogsExports,
     NeptuneClusterEngine? engine,
     TfArg<String>? engineVersion,
     TfArg<String>? finalSnapshotIdentifier,
     RefTo<AwsNeptuneGlobalCluster>? globalClusterIdentifier,
     TfArg<bool>? iamDatabaseAuthenticationEnabled,
-    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
+    List<RefTo<AwsIamRole>>? iamRoles,
     RefTo<AwsKmsKey>? kmsKeyArn,
     RefTo<AwsNeptuneClusterParameterGroup>? neptuneClusterParameterGroupName,
     TfArg<String>? neptuneInstanceParameterGroupName,
@@ -216,7 +218,7 @@ final class AwsNeptuneCluster extends Resource {
     TfArg<bool>? storageEncrypted,
     NeptuneClusterStorageType? storageType,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     NeptuneClusterServerlessV2ScalingConfiguration?
     serverlessV2ScalingConfiguration,
     super.lifecycle,
@@ -233,7 +235,8 @@ final class AwsNeptuneCluster extends Resource {
            ...?clusterIdentifier?.argMap,
            'copy_tags_to_snapshot': ?copyTagsToSnapshot,
            'deletion_protection': ?deletionProtection,
-           'enable_cloudwatch_logs_exports': ?enableCloudwatchLogsExports,
+           'enable_cloudwatch_logs_exports': ?enableCloudwatchLogsExports
+               ?.encode(),
            'engine': ?engine,
            'engine_version': ?engineVersion,
            'final_snapshot_identifier': ?finalSnapshotIdentifier,

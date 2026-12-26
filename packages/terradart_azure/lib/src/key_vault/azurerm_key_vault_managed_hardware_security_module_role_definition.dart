@@ -24,16 +24,12 @@ final class KeyVaultManagedHardwareSecurityModuleRoleDefinitionPermission {
 
   final TfArg<List<String>>? actions;
 
-  final EnumList<
-    KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions
-  >?
+  final List<KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions>?
   dataActions;
 
   final TfArg<List<String>>? notActions;
 
-  final EnumList<
-    KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions
-  >?
+  final List<KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions>?
   notDataActions;
 
   @internal
@@ -59,6 +55,9 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActi
   const KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const microsoftKeyvaultManagedhsmKeysBackupAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionDataActions._(
@@ -278,6 +277,9 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataA
   const KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const microsoftKeyvaultManagedhsmKeysBackupAction =
       KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataActions._(

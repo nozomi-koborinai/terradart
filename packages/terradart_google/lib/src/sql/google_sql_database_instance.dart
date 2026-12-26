@@ -363,7 +363,7 @@ final class SqlDatabaseInstanceClone {
 
   final TfArg<String>? allocatedIpRange;
 
-  final TfArg<List<RefTo<GoogleSqlDatabase>>>? databaseNames;
+  final List<RefTo<GoogleSqlDatabase>>? databaseNames;
 
   final TfArg<String>? pointInTime;
 
@@ -1600,7 +1600,7 @@ final class GoogleSqlDatabaseInstance extends Resource {
     TfArg<num>? nodeCount,
     TfArg<String>? maintenanceVersion,
     RefTo<GoogleKmsCryptoKey>? encryptionKeyName,
-    TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? replicaNames,
+    List<RefTo<GoogleSqlDatabaseInstance>>? replicaNames,
     TfArg<String>? finalBackupDescription,
     TfArg<String>? backupdrBackup,
     SqlDatabaseInstanceDatabaseCenterIntegration? databaseCenterIntegration,

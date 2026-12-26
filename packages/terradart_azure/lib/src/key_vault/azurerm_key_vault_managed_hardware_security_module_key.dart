@@ -53,6 +53,8 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     : this._(TfArg.expression(template));
   const KeyVaultManagedHardwareSecurityModuleKeyOpts.arg(TfArg<String> arg)
     : this._(arg);
+  KeyVaultManagedHardwareSecurityModuleKeyOpts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const decrypt = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('decrypt'),
@@ -122,7 +124,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
     super.localName, {
     KeyVaultManagedHardwareSecurityModuleKeyCurve? curve,
     TfArg<String>? expirationDate,
-    required EnumList<KeyVaultManagedHardwareSecurityModuleKeyOpts> keyOpts,
+    required List<KeyVaultManagedHardwareSecurityModuleKeyOpts> keyOpts,
     TfArg<num>? keySize,
     required KeyVaultManagedHardwareSecurityModuleKeyType keyType,
     required RefTo<AzurermKeyVaultManagedHardwareSecurityModule> managedHsmId,
@@ -138,7 +140,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
          argMap: {
            'curve': ?curve,
            'expiration_date': ?expirationDate,
-           'key_opts': keyOpts,
+           'key_opts': keyOpts.encode(),
            'key_size': ?keySize,
            'key_type': keyType,
            'managed_hsm_id': managedHsmId.encodeAs('id'),

@@ -427,7 +427,7 @@ final class S3controlStorageLensConfigurationStorageLensTableDestination {
 final class S3controlStorageLensConfigurationExclude {
   const S3controlStorageLensConfigurationExclude({this.buckets, this.regions});
 
-  final TfArg<List<RefTo<AwsS3Bucket>>>? buckets;
+  final List<RefTo<AwsS3Bucket>>? buckets;
 
   final TfArg<List<String>>? regions;
 
@@ -466,7 +466,7 @@ final class S3controlStorageLensConfigurationExpandedPrefixesDataExport {
 final class S3controlStorageLensConfigurationInclude {
   const S3controlStorageLensConfigurationInclude({this.buckets, this.regions});
 
-  final TfArg<List<RefTo<AwsS3Bucket>>>? buckets;
+  final List<RefTo<AwsS3Bucket>>? buckets;
 
   final TfArg<List<String>>? regions;
 

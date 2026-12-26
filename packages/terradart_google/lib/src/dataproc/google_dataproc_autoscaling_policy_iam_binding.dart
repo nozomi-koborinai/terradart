@@ -47,7 +47,7 @@ final class GoogleDataprocAutoscalingPolicyIamBinding extends Resource {
     required RefTo<GoogleDataprocAutoscalingPolicy> autoscalingPolicy,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     DataprocAutoscalingPolicyIamBindingCondition? condition,
     super.lifecycle,
@@ -60,7 +60,7 @@ final class GoogleDataprocAutoscalingPolicyIamBinding extends Resource {
            'policy_id': autoscalingPolicy.encodeAs('policy_id'),
            'location': ?(location ?? autoscalingPolicy.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? autoscalingPolicy.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

@@ -18,8 +18,7 @@ final class S3controlDirectoryBucketAccessPointScope {
     this.prefixes,
   });
 
-  final EnumList<S3controlDirectoryBucketAccessPointScopePermissions>?
-  permissions;
+  final List<S3controlDirectoryBucketAccessPointScopePermissions>? permissions;
 
   final TfArg<List<String>>? prefixes;
 
@@ -43,6 +42,9 @@ extension type const S3controlDirectoryBucketAccessPointScopePermissions._(
   const S3controlDirectoryBucketAccessPointScopePermissions.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  S3controlDirectoryBucketAccessPointScopePermissions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const getobject =
       S3controlDirectoryBucketAccessPointScopePermissions._(

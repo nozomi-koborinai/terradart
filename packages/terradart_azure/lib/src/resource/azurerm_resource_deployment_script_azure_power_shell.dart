@@ -61,7 +61,7 @@ final class ResourceDeploymentScriptAzurePowerShellIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final TfArg<String> type;
 

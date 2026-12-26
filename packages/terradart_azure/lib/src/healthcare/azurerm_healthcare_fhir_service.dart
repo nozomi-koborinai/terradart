@@ -68,7 +68,7 @@ final class HealthcareFhirServiceCors {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<HealthcareFhirServiceAllowedMethods> allowedMethods;
+  final List<HealthcareFhirServiceAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -95,6 +95,8 @@ extension type const HealthcareFhirServiceAllowedMethods._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const HealthcareFhirServiceAllowedMethods.arg(TfArg<String> arg)
     : this._(arg);
+  HealthcareFhirServiceAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = HealthcareFhirServiceAllowedMethods._(
     TfArgLiteral('DELETE'),
@@ -135,7 +137,7 @@ extension type const HealthcareFhirServiceAllowedMethods._(TfArg<String> _)
 final class HealthcareFhirServiceIdentity {
   const HealthcareFhirServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

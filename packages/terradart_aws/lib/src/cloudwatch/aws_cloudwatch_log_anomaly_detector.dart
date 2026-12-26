@@ -59,7 +59,7 @@ final class AwsCloudwatchLogAnomalyDetector extends Resource {
     CloudwatchLogAnomalyDetectorEvaluationFrequency? evaluationFrequency,
     TfArg<String>? filterPattern,
     RefTo<AwsKmsKey>? kmsKeyId,
-    required TfArg<List<RefTo<AwsCloudwatchLogGroup>>> logGroupArnList,
+    required List<RefTo<AwsCloudwatchLogGroup>> logGroupArnList,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,

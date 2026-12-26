@@ -111,8 +111,7 @@ final class BedrockagentcoreHarnessAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>>?
-  workloadIdentities;
+  final List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>? workloadIdentities;
 
   final List<BedrockagentcoreHarnessHostingEnvironment>? hostingEnvironment;
 
@@ -303,9 +302,9 @@ final class BedrockagentcoreHarnessManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -563,9 +562,9 @@ final class BedrockagentcoreHarnessNetworkModeConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups;
+  final List<RefTo<AwsSecurityGroup>> securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -721,7 +720,7 @@ final class BedrockagentcoreHarnessManagedMemoryConfiguration {
 
   final TfArg<num>? eventExpiryDuration;
 
-  final EnumList<BedrockagentcoreHarnessStrategies>? strategies;
+  final List<BedrockagentcoreHarnessStrategies>? strategies;
 
   @internal
   Map<String, Object?> encode() => {
@@ -739,6 +738,8 @@ extension type const BedrockagentcoreHarnessStrategies._(TfArg<String> _)
   BedrockagentcoreHarnessStrategies.expression(String template)
     : this._(TfArg.expression(template));
   const BedrockagentcoreHarnessStrategies.arg(TfArg<String> arg) : this._(arg);
+  BedrockagentcoreHarnessStrategies.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const semantic = BedrockagentcoreHarnessStrategies._(
     TfArgLiteral('SEMANTIC'),

@@ -36,9 +36,9 @@ final class WebPubsubNetworkAclPrivateEndpoint {
     required this.id,
   });
 
-  final EnumList<WebPubsubNetworkAclAllowedRequestTypes>? allowedRequestTypes;
+  final List<WebPubsubNetworkAclAllowedRequestTypes>? allowedRequestTypes;
 
-  final EnumList<WebPubsubNetworkAclDeniedRequestTypes>? deniedRequestTypes;
+  final List<WebPubsubNetworkAclDeniedRequestTypes>? deniedRequestTypes;
 
   final RefTo<AzurermPrivateEndpoint> id;
 
@@ -59,6 +59,8 @@ extension type const WebPubsubNetworkAclAllowedRequestTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WebPubsubNetworkAclAllowedRequestTypes.arg(TfArg<String> arg)
     : this._(arg);
+  WebPubsubNetworkAclAllowedRequestTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const clientconnection = WebPubsubNetworkAclAllowedRequestTypes._(
     TfArgLiteral('ClientConnection'),
@@ -90,6 +92,8 @@ extension type const WebPubsubNetworkAclDeniedRequestTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WebPubsubNetworkAclDeniedRequestTypes.arg(TfArg<String> arg)
     : this._(arg);
+  WebPubsubNetworkAclDeniedRequestTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const clientconnection = WebPubsubNetworkAclDeniedRequestTypes._(
     TfArgLiteral('ClientConnection'),
@@ -134,12 +138,12 @@ sealed class WebPubsubNetworkAclPublicNetworkRequestTypes {
 
   /// Sets `allowed_request_types`.
   const factory WebPubsubNetworkAclPublicNetworkRequestTypes.allowedRequestTypes(
-    EnumList<WebPubsubNetworkAclAllowedRequestTypes> allowedRequestTypes,
+    List<WebPubsubNetworkAclAllowedRequestTypes> allowedRequestTypes,
   ) = WebPubsubNetworkAclPublicNetworkAllowedRequestTypes;
 
   /// Sets `denied_request_types`.
   const factory WebPubsubNetworkAclPublicNetworkRequestTypes.deniedRequestTypes(
-    EnumList<WebPubsubNetworkAclDeniedRequestTypes> deniedRequestTypes,
+    List<WebPubsubNetworkAclDeniedRequestTypes> deniedRequestTypes,
   ) = WebPubsubNetworkAclPublicNetworkDeniedRequestTypes;
 
   /// The Terraform argument this choice sets.
@@ -157,7 +161,7 @@ final class WebPubsubNetworkAclPublicNetworkAllowedRequestTypes
     this.allowedRequestTypes,
   );
 
-  final EnumList<WebPubsubNetworkAclAllowedRequestTypes> allowedRequestTypes;
+  final List<WebPubsubNetworkAclAllowedRequestTypes> allowedRequestTypes;
 
   @internal
   @override
@@ -177,7 +181,7 @@ final class WebPubsubNetworkAclPublicNetworkDeniedRequestTypes
     this.deniedRequestTypes,
   );
 
-  final EnumList<WebPubsubNetworkAclDeniedRequestTypes> deniedRequestTypes;
+  final List<WebPubsubNetworkAclDeniedRequestTypes> deniedRequestTypes;
 
   @internal
   @override

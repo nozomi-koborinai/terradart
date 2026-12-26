@@ -38,7 +38,7 @@ extension type const CdnFrontdoorProfileSkuName._(TfArg<String> _)
 final class CdnFrontdoorProfileIdentity {
   const CdnFrontdoorProfileIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final TfArg<String> type;
 

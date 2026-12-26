@@ -74,7 +74,7 @@ extension type const CloudwatchomniAlertType._(TfArg<String> _)
 final class CloudwatchomniAlertTrigger {
   const CloudwatchomniAlertTrigger({this.stateValues});
 
-  final EnumList<CloudwatchomniAlertStateValues>? stateValues;
+  final List<CloudwatchomniAlertStateValues>? stateValues;
 
   @internal
   Map<String, Object?> encode() => {'state_values': ?stateValues?.toTfJson()};
@@ -88,6 +88,8 @@ extension type const CloudwatchomniAlertStateValues._(TfArg<String> _)
   CloudwatchomniAlertStateValues.expression(String template)
     : this._(TfArg.expression(template));
   const CloudwatchomniAlertStateValues.arg(TfArg<String> arg) : this._(arg);
+  CloudwatchomniAlertStateValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ok = CloudwatchomniAlertStateValues._(TfArgLiteral('OK'));
   static const warning = CloudwatchomniAlertStateValues._(

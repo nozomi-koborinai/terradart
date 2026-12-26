@@ -29,7 +29,7 @@ final class DataVpcIpamsFilter {
 final class DataAwsVpcIpams extends Data {
   DataAwsVpcIpams(
     super.localName, {
-    TfArg<List<RefTo<AwsVpcIpam>>>? ipamIds,
+    List<RefTo<AwsVpcIpam>>? ipamIds,
     TfArg<String>? region,
     List<DataVpcIpamsFilter>? filter,
     super.dependsOn,

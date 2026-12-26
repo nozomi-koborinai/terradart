@@ -69,7 +69,7 @@ final class ChronicleReferenceListScopeInfo {
 final class ChronicleReferenceListScope {
   const ChronicleReferenceListScope({this.scopeNames});
 
-  final TfArg<List<RefTo<GoogleChronicleDataAccessScope>>>? scopeNames;
+  final List<RefTo<GoogleChronicleDataAccessScope>>? scopeNames;
 
   @internal
   Map<String, Object?> encode() => {

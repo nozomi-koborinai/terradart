@@ -123,7 +123,7 @@ final class EcsServiceAlarms {
     required this.rollback,
   });
 
-  final TfArg<List<RefTo<AwsCloudwatchMetricAlarm>>> alarmNames;
+  final List<RefTo<AwsCloudwatchMetricAlarm>> alarmNames;
 
   final TfArg<bool> enable;
 
@@ -272,7 +272,7 @@ final class EcsServiceLifecycleHook {
 
   final RefTo<AwsLambdaFunction>? hookTargetArn;
 
-  final EnumList<EcsServiceLifecycleStages> lifecycleStages;
+  final List<EcsServiceLifecycleStages> lifecycleStages;
 
   final RefTo<AwsIamRole>? roleArn;
 
@@ -299,6 +299,8 @@ extension type const EcsServiceLifecycleStages._(TfArg<String> _)
   EcsServiceLifecycleStages.expression(String template)
     : this._(TfArg.expression(template));
   const EcsServiceLifecycleStages.arg(TfArg<String> arg) : this._(arg);
+  EcsServiceLifecycleStages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const reconcileService = EcsServiceLifecycleStages._(
     TfArgLiteral('RECONCILE_SERVICE'),
@@ -514,9 +516,9 @@ final class EcsServiceNetworkConfiguration {
 
   final TfArg<bool>? assignPublicIp;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

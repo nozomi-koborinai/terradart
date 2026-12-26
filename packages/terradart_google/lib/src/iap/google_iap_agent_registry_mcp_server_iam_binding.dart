@@ -46,7 +46,7 @@ final class GoogleIapAgentRegistryMcpServerIamBinding extends Resource {
     super.localName, {
     required TfArg<String> mcpServerId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     TfArg<String>? project,
     IapAgentRegistryMcpServerIamBindingCondition? condition,
@@ -59,7 +59,7 @@ final class GoogleIapAgentRegistryMcpServerIamBinding extends Resource {
          argMap: {
            'mcp_server_id': mcpServerId,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?location,
            'project': ?project,
            if (condition != null)

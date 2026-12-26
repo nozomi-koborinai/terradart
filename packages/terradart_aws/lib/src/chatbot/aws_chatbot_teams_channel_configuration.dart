@@ -48,7 +48,7 @@ final class AwsChatbotTeamsChannelConfiguration extends Resource {
     required RefTo<AwsIamRole> iamRoleArn,
     ChatbotTeamsChannelConfigurationLoggingLevel? loggingLevel,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSnsTopic>>>? snsTopicArns,
+    List<RefTo<AwsSnsTopic>>? snsTopicArns,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> teamId,
     TfArg<String>? teamName,

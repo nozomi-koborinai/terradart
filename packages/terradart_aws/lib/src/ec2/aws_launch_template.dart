@@ -275,12 +275,12 @@ sealed class LaunchTemplateSecurityGroups {
 
   /// Sets `security_group_names`.
   const factory LaunchTemplateSecurityGroups.securityGroupNames(
-    TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupNames,
+    List<RefTo<AwsSecurityGroup>> securityGroupNames,
   ) = LaunchTemplateSecurityGroupsSecurityGroupNames;
 
   /// Sets `vpc_security_group_ids`.
   const factory LaunchTemplateSecurityGroups.vpcSecurityGroupIds(
-    TfArg<List<RefTo<AwsSecurityGroup>>> vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>> vpcSecurityGroupIds,
   ) = LaunchTemplateSecurityGroupsVpcSecurityGroupIds;
 
   /// The Terraform argument this choice sets.
@@ -301,7 +301,7 @@ final class LaunchTemplateSecurityGroupsSecurityGroupNames
     extends LaunchTemplateSecurityGroups {
   const LaunchTemplateSecurityGroupsSecurityGroupNames(this.securityGroupNames);
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupNames;
+  final List<RefTo<AwsSecurityGroup>> securityGroupNames;
 
   @internal
   @override
@@ -327,7 +327,7 @@ final class LaunchTemplateSecurityGroupsVpcSecurityGroupIds
     this.vpcSecurityGroupIds,
   );
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> vpcSecurityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> vpcSecurityGroupIds;
 
   @internal
   @override
@@ -900,12 +900,11 @@ final class LaunchTemplateInstanceRequirements {
     required this.vcpuCount,
   });
 
-  final EnumList<LaunchTemplateAcceleratorManufacturers>?
-  acceleratorManufacturers;
+  final List<LaunchTemplateAcceleratorManufacturers>? acceleratorManufacturers;
 
-  final EnumList<LaunchTemplateAcceleratorNames>? acceleratorNames;
+  final List<LaunchTemplateAcceleratorNames>? acceleratorNames;
 
-  final EnumList<LaunchTemplateAcceleratorTypes>? acceleratorTypes;
+  final List<LaunchTemplateAcceleratorTypes>? acceleratorTypes;
 
   final LaunchTemplateInstanceTypes? instanceTypes;
 
@@ -913,13 +912,13 @@ final class LaunchTemplateInstanceRequirements {
 
   final LaunchTemplateBurstablePerformance? burstablePerformance;
 
-  final EnumList<LaunchTemplateCpuManufacturers>? cpuManufacturers;
+  final List<LaunchTemplateCpuManufacturers>? cpuManufacturers;
 
-  final EnumList<LaunchTemplateInstanceGenerations>? instanceGenerations;
+  final List<LaunchTemplateInstanceGenerations>? instanceGenerations;
 
   final LaunchTemplateLocalStorage? localStorage;
 
-  final EnumList<LaunchTemplateLocalStorageTypes>? localStorageTypes;
+  final List<LaunchTemplateLocalStorageTypes>? localStorageTypes;
 
   final LaunchTemplatePrice? price;
 
@@ -1113,6 +1112,8 @@ extension type const LaunchTemplateAcceleratorManufacturers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LaunchTemplateAcceleratorManufacturers.arg(TfArg<String> arg)
     : this._(arg);
+  LaunchTemplateAcceleratorManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonWebServices = LaunchTemplateAcceleratorManufacturers._(
     TfArgLiteral('amazon-web-services'),
@@ -1147,6 +1148,8 @@ extension type const LaunchTemplateAcceleratorNames._(TfArg<String> _)
   LaunchTemplateAcceleratorNames.expression(String template)
     : this._(TfArg.expression(template));
   const LaunchTemplateAcceleratorNames.arg(TfArg<String> arg) : this._(arg);
+  LaunchTemplateAcceleratorNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const a100 = LaunchTemplateAcceleratorNames._(TfArgLiteral('a100'));
   static const inferentia = LaunchTemplateAcceleratorNames._(
@@ -1211,6 +1214,8 @@ extension type const LaunchTemplateAcceleratorTypes._(TfArg<String> _)
   LaunchTemplateAcceleratorTypes.expression(String template)
     : this._(TfArg.expression(template));
   const LaunchTemplateAcceleratorTypes.arg(TfArg<String> arg) : this._(arg);
+  LaunchTemplateAcceleratorTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const gpu = LaunchTemplateAcceleratorTypes._(TfArgLiteral('gpu'));
   static const fpga = LaunchTemplateAcceleratorTypes._(TfArgLiteral('fpga'));
@@ -1280,6 +1285,8 @@ extension type const LaunchTemplateCpuManufacturers._(TfArg<String> _)
   LaunchTemplateCpuManufacturers.expression(String template)
     : this._(TfArg.expression(template));
   const LaunchTemplateCpuManufacturers.arg(TfArg<String> arg) : this._(arg);
+  LaunchTemplateCpuManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const intel = LaunchTemplateCpuManufacturers._(TfArgLiteral('intel'));
   static const amd = LaunchTemplateCpuManufacturers._(TfArgLiteral('amd'));
@@ -1304,6 +1311,8 @@ extension type const LaunchTemplateInstanceGenerations._(TfArg<String> _)
   LaunchTemplateInstanceGenerations.expression(String template)
     : this._(TfArg.expression(template));
   const LaunchTemplateInstanceGenerations.arg(TfArg<String> arg) : this._(arg);
+  LaunchTemplateInstanceGenerations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const current = LaunchTemplateInstanceGenerations._(
     TfArgLiteral('current'),
@@ -1352,6 +1361,8 @@ extension type const LaunchTemplateLocalStorageTypes._(TfArg<String> _)
   LaunchTemplateLocalStorageTypes.expression(String template)
     : this._(TfArg.expression(template));
   const LaunchTemplateLocalStorageTypes.arg(TfArg<String> arg) : this._(arg);
+  LaunchTemplateLocalStorageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hdd = LaunchTemplateLocalStorageTypes._(TfArgLiteral('hdd'));
   static const ssd = LaunchTemplateLocalStorageTypes._(TfArgLiteral('ssd'));
@@ -1751,7 +1762,7 @@ final class LaunchTemplateNetworkInterfaces {
 
   final TfArg<String>? privateIpAddress;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
   final RefTo<AwsSubnet>? subnetId;
 

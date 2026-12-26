@@ -15,7 +15,7 @@ final class AwsNetworkAcl extends Resource {
     TfArg<List<Map<String, Object?>>>? egress,
     TfArg<List<Map<String, Object?>>>? ingress,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
+    List<RefTo<AwsSubnet>>? subnetIds,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,

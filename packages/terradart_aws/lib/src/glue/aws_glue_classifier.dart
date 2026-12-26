@@ -153,7 +153,7 @@ final class GlueClassifierCsvClassifier {
 
   final TfArg<bool>? customDatatypeConfigured;
 
-  final EnumList<GlueClassifierCustomDatatypes>? customDatatypes;
+  final List<GlueClassifierCustomDatatypes>? customDatatypes;
 
   final TfArg<String>? delimiter;
 
@@ -211,6 +211,8 @@ extension type const GlueClassifierCustomDatatypes._(TfArg<String> _)
   GlueClassifierCustomDatatypes.expression(String template)
     : this._(TfArg.expression(template));
   const GlueClassifierCustomDatatypes.arg(TfArg<String> arg) : this._(arg);
+  GlueClassifierCustomDatatypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const binary = GlueClassifierCustomDatatypes._(TfArgLiteral('BINARY'));
   static const boolean = GlueClassifierCustomDatatypes._(

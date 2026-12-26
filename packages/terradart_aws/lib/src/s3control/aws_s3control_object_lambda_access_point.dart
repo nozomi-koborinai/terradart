@@ -20,8 +20,7 @@ final class S3controlObjectLambdaAccessPointConfiguration {
     required this.transformationConfiguration,
   });
 
-  final EnumList<S3controlObjectLambdaAccessPointAllowedFeatures>?
-  allowedFeatures;
+  final List<S3controlObjectLambdaAccessPointAllowedFeatures>? allowedFeatures;
 
   final TfArg<bool>? cloudWatchMetricsEnabled;
 
@@ -52,6 +51,9 @@ extension type const S3controlObjectLambdaAccessPointAllowedFeatures._(
     : this._(TfArg.expression(template));
   const S3controlObjectLambdaAccessPointAllowedFeatures.arg(TfArg<String> arg)
     : this._(arg);
+  S3controlObjectLambdaAccessPointAllowedFeatures.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const getobjectRange =
       S3controlObjectLambdaAccessPointAllowedFeatures._(
@@ -87,7 +89,7 @@ final class S3controlObjectLambdaAccessPointTransformationConfiguration {
     required this.contentTransformation,
   });
 
-  final EnumList<S3controlObjectLambdaAccessPointActions> actions;
+  final List<S3controlObjectLambdaAccessPointActions> actions;
 
   final S3controlObjectLambdaAccessPointContentTransformation
   contentTransformation;
@@ -108,6 +110,8 @@ extension type const S3controlObjectLambdaAccessPointActions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3controlObjectLambdaAccessPointActions.arg(TfArg<String> arg)
     : this._(arg);
+  S3controlObjectLambdaAccessPointActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const getobject = S3controlObjectLambdaAccessPointActions._(
     TfArgLiteral('GetObject'),

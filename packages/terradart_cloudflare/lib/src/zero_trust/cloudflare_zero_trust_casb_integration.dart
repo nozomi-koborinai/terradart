@@ -27,6 +27,8 @@ extension type const ZeroTrustCasbIntegrationUseCases._(TfArg<String> _)
   ZeroTrustCasbIntegrationUseCases.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustCasbIntegrationUseCases.arg(TfArg<String> arg) : this._(arg);
+  ZeroTrustCasbIntegrationUseCases.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const casb = ZeroTrustCasbIntegrationUseCases._(TfArgLiteral('casb'));
   static const ces = ZeroTrustCasbIntegrationUseCases._(TfArgLiteral('ces'));
@@ -357,7 +359,7 @@ final class CloudflareZeroTrustCasbIntegration extends Resource {
     required TfArg<String> name,
     required TfArg<bool> paused,
     TfArg<List<String>>? permissions,
-    EnumList<ZeroTrustCasbIntegrationUseCases>? useCases,
+    List<ZeroTrustCasbIntegrationUseCases>? useCases,
     ZeroTrustCasbIntegrationAnthropic? anthropic,
     ZeroTrustCasbIntegrationAws? aws,
     ZeroTrustCasbIntegrationBox? box,
@@ -376,7 +378,7 @@ final class CloudflareZeroTrustCasbIntegration extends Resource {
            'name': name,
            'paused': paused,
            'permissions': ?permissions,
-           'use_cases': ?useCases,
+           'use_cases': ?useCases?.encode(),
            if (anthropic != null)
              'anthropic': TfArg.literal(anthropic.encode()),
            if (aws != null) 'aws': TfArg.literal(aws.encode()),

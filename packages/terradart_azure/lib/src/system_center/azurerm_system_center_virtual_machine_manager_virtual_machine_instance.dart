@@ -388,7 +388,7 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualMachineInstance
     super.localName, {
     required TfArg<String> customLocationId,
     required TfArg<String> scopedResourceId,
-    TfArg<List<RefTo<AzurermSystemCenterVirtualMachineManagerAvailabilitySet>>>?
+    List<RefTo<AzurermSystemCenterVirtualMachineManagerAvailabilitySet>>?
     systemCenterVirtualMachineManagerAvailabilitySetIds,
     SystemCenterVirtualMachineManagerVirtualMachineInstanceHardware? hardware,
     required SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructure

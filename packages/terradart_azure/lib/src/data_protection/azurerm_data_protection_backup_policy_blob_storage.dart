@@ -61,8 +61,7 @@ final class DataProtectionBackupPolicyBlobStorageCriteria {
 
   final TfArg<List<String>>? scheduledBackupTimes;
 
-  final EnumList<DataProtectionBackupPolicyBlobStorageWeeksOfMonth>?
-  weeksOfMonth;
+  final List<DataProtectionBackupPolicyBlobStorageWeeksOfMonth>? weeksOfMonth;
 
   @internal
   Map<String, Object?> encode() => {
@@ -125,6 +124,9 @@ extension type const DataProtectionBackupPolicyBlobStorageWeeksOfMonth._(
     : this._(TfArg.expression(template));
   const DataProtectionBackupPolicyBlobStorageWeeksOfMonth.arg(TfArg<String> arg)
     : this._(arg);
+  DataProtectionBackupPolicyBlobStorageWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first = DataProtectionBackupPolicyBlobStorageWeeksOfMonth._(
     TfArgLiteral('First'),

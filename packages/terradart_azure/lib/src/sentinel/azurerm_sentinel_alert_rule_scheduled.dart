@@ -45,6 +45,8 @@ extension type const SentinelAlertRuleScheduledTactics._(TfArg<String> _)
   SentinelAlertRuleScheduledTactics.expression(String template)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleScheduledTactics.arg(TfArg<String> arg) : this._(arg);
+  SentinelAlertRuleScheduledTactics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const collection = SentinelAlertRuleScheduledTactics._(
     TfArgLiteral('Collection'),
@@ -466,11 +468,11 @@ final class SentinelAlertRuleScheduledGrouping {
     this.reopenClosedIncidents,
   });
 
-  final EnumList<SentinelAlertRuleScheduledByAlertDetails>? byAlertDetails;
+  final List<SentinelAlertRuleScheduledByAlertDetails>? byAlertDetails;
 
   final TfArg<List<String>>? byCustomDetails;
 
-  final EnumList<SentinelAlertRuleScheduledByEntities>? byEntities;
+  final List<SentinelAlertRuleScheduledByEntities>? byEntities;
 
   final TfArg<bool>? enabled;
 
@@ -501,6 +503,8 @@ extension type const SentinelAlertRuleScheduledByAlertDetails._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleScheduledByAlertDetails.arg(TfArg<String> arg)
     : this._(arg);
+  SentinelAlertRuleScheduledByAlertDetails.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const displayname = SentinelAlertRuleScheduledByAlertDetails._(
     TfArgLiteral('DisplayName'),
@@ -524,6 +528,8 @@ extension type const SentinelAlertRuleScheduledByEntities._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SentinelAlertRuleScheduledByEntities.arg(TfArg<String> arg)
     : this._(arg);
+  SentinelAlertRuleScheduledByEntities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const account = SentinelAlertRuleScheduledByEntities._(
     TfArgLiteral('Account'),
@@ -663,7 +669,7 @@ final class AzurermSentinelAlertRuleScheduled extends Resource {
     required SentinelAlertRuleScheduledSeverity severity,
     TfArg<String>? suppressionDuration,
     TfArg<bool>? suppressionEnabled,
-    EnumList<SentinelAlertRuleScheduledTactics>? tactics,
+    List<SentinelAlertRuleScheduledTactics>? tactics,
     TfArg<List<String>>? techniques,
     SentinelAlertRuleScheduledTriggerOperator? triggerOperator,
     TfArg<num>? triggerThreshold,
@@ -694,7 +700,7 @@ final class AzurermSentinelAlertRuleScheduled extends Resource {
            'severity': severity,
            'suppression_duration': ?suppressionDuration,
            'suppression_enabled': ?suppressionEnabled,
-           'tactics': ?tactics,
+           'tactics': ?tactics?.encode(),
            'techniques': ?techniques,
            'trigger_operator': ?triggerOperator,
            'trigger_threshold': ?triggerThreshold,

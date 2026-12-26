@@ -232,7 +232,7 @@ final class ApihubPluginAuthConfigTemplate {
     this.serviceAccount,
   });
 
-  final EnumList<ApihubPluginSupportedAuthTypes> supportedAuthTypes;
+  final List<ApihubPluginSupportedAuthTypes> supportedAuthTypes;
 
   final ApihubPluginServiceAccount? serviceAccount;
 
@@ -251,6 +251,8 @@ extension type const ApihubPluginSupportedAuthTypes._(TfArg<String> _)
   ApihubPluginSupportedAuthTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ApihubPluginSupportedAuthTypes.arg(TfArg<String> arg) : this._(arg);
+  ApihubPluginSupportedAuthTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const noAuth = ApihubPluginSupportedAuthTypes._(
     TfArgLiteral('NO_AUTH'),

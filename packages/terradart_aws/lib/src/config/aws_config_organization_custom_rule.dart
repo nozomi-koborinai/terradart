@@ -55,6 +55,8 @@ extension type const ConfigOrganizationCustomRuleTriggerTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ConfigOrganizationCustomRuleTriggerTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ConfigOrganizationCustomRuleTriggerTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const configurationitemchangenotification =
       ConfigOrganizationCustomRuleTriggerTypes._(
@@ -92,7 +94,7 @@ final class AwsConfigOrganizationCustomRule extends Resource {
     TfArg<List<String>>? resourceTypesScope,
     TfArg<String>? tagKeyScope,
     TfArg<String>? tagValueScope,
-    required EnumList<ConfigOrganizationCustomRuleTriggerTypes> triggerTypes,
+    required List<ConfigOrganizationCustomRuleTriggerTypes> triggerTypes,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -111,7 +113,7 @@ final class AwsConfigOrganizationCustomRule extends Resource {
            'resource_types_scope': ?resourceTypesScope,
            'tag_key_scope': ?tagKeyScope,
            'tag_value_scope': ?tagValueScope,
-           'trigger_types': triggerTypes,
+           'trigger_types': triggerTypes.encode(),
          },
        );
 

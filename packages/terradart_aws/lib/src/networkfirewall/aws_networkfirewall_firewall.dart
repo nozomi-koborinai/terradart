@@ -24,6 +24,8 @@ extension type const NetworkfirewallFirewallEnabledAnalysisTypes._(
     : this._(TfArg.expression(template));
   const NetworkfirewallFirewallEnabledAnalysisTypes.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkfirewallFirewallEnabledAnalysisTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsSni = NetworkfirewallFirewallEnabledAnalysisTypes._(
     TfArgLiteral('TLS_SNI'),
@@ -225,7 +227,7 @@ final class AwsNetworkfirewallFirewall extends Resource {
     TfArg<bool>? availabilityZoneChangeProtection,
     TfArg<bool>? deleteProtection,
     TfArg<String>? description,
-    EnumList<NetworkfirewallFirewallEnabledAnalysisTypes>? enabledAnalysisTypes,
+    List<NetworkfirewallFirewallEnabledAnalysisTypes>? enabledAnalysisTypes,
     required RefTo<AwsNetworkfirewallFirewallPolicy> firewallPolicyArn,
     TfArg<bool>? firewallPolicyChangeProtection,
     required TfArg<String> name,
@@ -248,7 +250,7 @@ final class AwsNetworkfirewallFirewall extends Resource {
                ?availabilityZoneChangeProtection,
            'delete_protection': ?deleteProtection,
            'description': ?description,
-           'enabled_analysis_types': ?enabledAnalysisTypes,
+           'enabled_analysis_types': ?enabledAnalysisTypes?.encode(),
            'firewall_policy_arn': firewallPolicyArn.encodeAs('arn'),
            'firewall_policy_change_protection': ?firewallPolicyChangeProtection,
            'name': name,
