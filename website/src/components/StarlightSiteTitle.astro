@@ -2,18 +2,24 @@
 import Logo from "./Logo.astro";
 ---
 
-<a href="/" class="site-title" aria-label="Terradart home">
-  <Logo size={24} />
-  <span class="site-title-section">Docs</span>
-</a>
+<div class="site-title">
+  <a href="/" class="site-title-home" aria-label="Terradart home">
+    <Logo size={24} />
+  </a>
+  <a href="/docs/" class="site-title-section">Docs</a>
+</div>
 
 <style>
   .site-title {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    text-decoration: none;
     white-space: nowrap;
+  }
+  .site-title-home {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
   }
   .site-title-section {
     padding-left: 0.75rem;
@@ -21,5 +27,9 @@ import Logo from "./Logo.astro";
     color: var(--td-mute);
     font-size: 0.9375rem;
     font-weight: 500;
+    text-decoration: none;
+  }
+  .site-title-section:hover {
+    color: var(--td-text);
   }
 </style>
