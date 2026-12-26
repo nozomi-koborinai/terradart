@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../network/google_network_connectivity_hub.dart'
+    show GoogleNetworkConnectivityHub;
 
 /// Sensitive field paths for `google_network_connectivity_transport`.
 const Set<String> _googleNetworkConnectivityTransportSensitive = <String>{};
@@ -167,7 +169,7 @@ final class GoogleNetworkConnectivityTransport extends Resource {
     TfArg<num>? mtuLimit,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? autoAccept,
-    TfArg<String>? hub,
+    RefTo<GoogleNetworkConnectivityHub>? hub,
     TfArg<bool>? pscRoutingEnabled,
     NetworkConnectivityTransportDeletionPolicy? deletionPolicy,
     TfArg<String>? project,
@@ -191,7 +193,7 @@ final class GoogleNetworkConnectivityTransport extends Resource {
            'mtu_limit': ?mtuLimit,
            'labels': ?labels,
            'auto_accept': ?autoAccept,
-           'hub': ?hub,
+           'hub': ?hub?.encodeAs('id'),
            'psc_routing_enabled': ?pscRoutingEnabled,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

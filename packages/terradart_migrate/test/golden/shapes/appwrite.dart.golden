@@ -7,6 +7,7 @@ library;
 
 import 'package:terradart_appwrite/functions.dart';
 import 'package:terradart_appwrite/mongo.dart';
+import 'package:terradart_appwrite/project.dart';
 import 'package:terradart_appwrite/provider.dart';
 import 'package:terradart_appwrite/storage.dart';
 
@@ -25,6 +26,7 @@ final class ShapesAppwriteStack extends Stack {
       'backup_secret_key',
       sensitive: true,
     );
+    variable<List<String>>('env_resources');
     final fn = add(
       AppwriteFunction(
         'fn',
@@ -80,6 +82,27 @@ final class ShapesAppwriteStack extends Stack {
         databaseId: mongo.ref,
         secretKey: backupSecretKey,
         storageProvider: .s3,
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'literal',
+        name: .literal('literal'),
+        resources: .literal([.user, .database]),
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'variable',
+        name: .literal('variable'),
+        resources: .variable('env_resources'),
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'expression',
+        name: .literal('expression'),
+        resources: .expression(r'${distinct(var.env_resources)}'),
       ),
     );
   }

@@ -139,6 +139,7 @@ class ReportInputs {
     this.scaffold,
     this.newFactories,
     this.coverage,
+    this.references,
     this.lane = ReportLane.google,
   });
   final Map<String, dynamic> state;
@@ -154,6 +155,9 @@ class ReportInputs {
   final Map<String, dynamic>? scaffold;
   final Map<String, dynamic>? newFactories;
   final CoverageVerdict? coverage;
+
+  /// What `tool/bump_references.dart diff` found.
+  final Map<String, dynamic>? references;
 }
 
 ReportInputs readInputs(String dir, {ReportLane lane = ReportLane.google}) {
@@ -203,6 +207,7 @@ ReportInputs readInputs(String dir, {ReportLane lane = ReportLane.google}) {
     coverage: coverage.existsSync()
         ? decodeVerdict(jsonDecode(coverage.readAsStringSync()))
         : null,
+    references: optional('references.json'),
     lane: lane,
   );
 }
@@ -223,6 +228,8 @@ String buildReport(ReportInputs i) {
   b.writeln(buildSummaryTable(i));
   b.writeln();
   b.writeln(buildApiSection(i));
+  b.writeln();
+  b.writeln(buildReferenceSection(i));
   b.writeln();
   b.writeln(buildSchemaSection(i));
   b.writeln();
@@ -297,6 +304,17 @@ List<String> autoMergeBlockers(ReportInputs i) {
   } else {
     final breaking = (api['breaking'] as List?)?.length ?? 0;
     if (breaking > 0) blockers.add('$breaking breaking API change(s)');
+  }
+  final references = i.references;
+  if (references == null) {
+    blockers.add('the new inputs were not checked for references');
+  } else if ((references['awaitingReview'] as Map).length case final n
+      when n > 0) {
+    blockers.add(
+      '$n new string input(s) may name a resource: type each, or give the '
+      'reason it stays a string (`awaiting-review:` in '
+      'tool/reference_debt.yaml)',
+    );
   }
   return [...blockers, ...coverageBlockers(i)];
 }
@@ -505,6 +523,68 @@ String buildApiSection(ReportInputs i) {
   b.writeln();
   b.write('A breaking change needs a `MIGRATING.md` entry.');
   return b.toString();
+}
+
+String buildReferenceSection(ReportInputs i) {
+  final references = i.references;
+  if (references == null) {
+    return '## ⚠️ References in new inputs\n\n- not checked this run.';
+  }
+  Map<String, String> byInput(String key) => (references[key] as Map).cast();
+  final typed = byInput('typed');
+  final awaitingReview = byInput('awaitingReview');
+  final maybe = byInput('maybe');
+  final added = (references['paramOrder'] as List).cast<String>().toSet();
+  if (typed.isEmpty && awaitingReview.isEmpty && maybe.isEmpty) {
+    return '## ✅ References in new inputs\n\n- none in this bump.';
+  }
+
+  List<String> lines(
+    Iterable<String> inputs,
+    String Function(String input) detail,
+  ) => [
+    for (final input in inputs.toList()..sort()) '- `$input`${detail(input)}',
+  ];
+  final b = StringBuffer(
+    '## ${awaitingReview.isEmpty ? '✅' : '✋'} References in new inputs\n',
+  );
+  void list(String intro, List<String> lines) {
+    if (lines.isEmpty) return;
+    b
+      ..writeln()
+      ..writeln(intro)
+      ..writeln();
+    lines.take(200).forEach(b.writeln);
+    if (lines.length > 200) b.writeln('- ... and ${lines.length - 200} more');
+  }
+
+  list(
+    '**Decide before this merges.** Each is a plain string named after a '
+    'factory. Type it in `tool/reference_targets.yaml`, or replace its '
+    '`awaiting-review:` line in `tool/reference_debt.yaml` with the reason it '
+    'stays a string. Typing it after a release breaks the API.',
+    lines(
+      awaitingReview.keys,
+      (k) => ': ${awaitingReview[k]!.replaceFirst('awaiting-review: ', '')}',
+    ),
+  );
+  list(
+    'Other plain strings that may name a resource (a guess, and it blocks '
+    'nothing):',
+    lines(maybe.keys, (k) => ': ${maybe[k]}'),
+  );
+  list(
+    'Typed, and added to the `paramOrder` of its override by this bump:',
+    lines(added, (k) => ' → `RefTo<${typed[k]}>`'),
+  );
+  list(
+    'Typed:',
+    lines(
+      typed.keys.where((k) => !added.contains(k)),
+      (k) => ' → `RefTo<${typed[k]}>`',
+    ),
+  );
+  return b.toString().trimRight();
 }
 
 String? buildNewMajorBanner(ReportInputs i) {

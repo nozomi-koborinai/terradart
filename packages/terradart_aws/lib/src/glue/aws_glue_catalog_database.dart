@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
+
 /// Sensitive field paths for `aws_glue_catalog_database`.
 const Set<String> _awsGlueCatalogDatabaseSensitive = <String>{};
 
@@ -93,13 +95,13 @@ final class GlueCatalogDatabaseFederatedDatabase {
     this.identifier,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final TfArg<String>? identifier;
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'identifier': ?identifier?.toTfJson(),
   };
 }

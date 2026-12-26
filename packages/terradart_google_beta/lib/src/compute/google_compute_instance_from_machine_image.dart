@@ -6,6 +6,8 @@ import 'package:terradart_google/terradart_google.dart'
     show
         GoogleComputeNetwork,
         GoogleComputeNetworkAttachment,
+        GoogleComputeRegionSecurityPolicy,
+        GoogleComputeResourcePolicy,
         GoogleComputeSubnetwork,
         GoogleKmsCryptoKey,
         GoogleServiceAccount;
@@ -282,7 +284,7 @@ final class ComputeInstanceFromMachineImageNetworkInterface {
 
   final TfArg<num>? queueCount;
 
-  final TfArg<String>? securityPolicy;
+  final RefTo<GoogleComputeRegionSecurityPolicy>? securityPolicy;
 
   final TfArg<String>? serviceClassId;
 
@@ -313,7 +315,7 @@ final class ComputeInstanceFromMachineImageNetworkInterface {
     'network_ip': ?networkIp?.toTfJson(),
     'nic_type': ?nicType?.toTfJson(),
     'queue_count': ?queueCount?.toTfJson(),
-    'security_policy': ?securityPolicy?.toTfJson(),
+    'security_policy': ?securityPolicy?.encodeAs('self_link').toTfJson(),
     'service_class_id': ?serviceClassId?.toTfJson(),
     'stack_type': ?stackType?.toTfJson(),
     'subnetwork': ?subnetwork?.encodeAs('id').toTfJson(),
@@ -1121,7 +1123,7 @@ final class GoogleComputeInstanceFromMachineImage extends Resource {
     required TfArg<String> name,
     TfArg<Map<String, String>>? partnerMetadata,
     TfArg<String>? project,
-    TfArg<List<String>>? resourcePolicies,
+    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
     required RefTo<GoogleComputeMachineImage> sourceMachineImage,
     TfArg<List<String>>? tags,
     TfArg<String>? zone,
@@ -1169,7 +1171,7 @@ final class GoogleComputeInstanceFromMachineImage extends Resource {
            'name': name,
            'partner_metadata': ?partnerMetadata,
            'project': ?project,
-           'resource_policies': ?resourcePolicies,
+           'resource_policies': ?resourcePolicies?.encodeAs('self_link'),
            'source_machine_image': sourceMachineImage.encodeAs('self_link'),
            'tags': ?tags,
            'zone': ?zone,

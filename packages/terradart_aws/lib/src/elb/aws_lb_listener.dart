@@ -92,7 +92,7 @@ final class LbListenerDefaultAction {
 
   final TfArg<num>? order;
 
-  final TfArg<String>? targetGroupArn;
+  final RefTo<AwsLbTargetGroup>? targetGroupArn;
 
   final LbListenerType type;
 
@@ -111,7 +111,7 @@ final class LbListenerDefaultAction {
   @internal
   Map<String, Object?> encode() => {
     'order': ?order?.toTfJson(),
-    'target_group_arn': ?targetGroupArn?.toTfJson(),
+    'target_group_arn': ?targetGroupArn?.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
     'authenticate_cognito': ?authenticateCognito?.encode(),
     'authenticate_oidc': ?authenticateOidc?.encode(),

@@ -52,7 +52,7 @@ final class AppwriteLeftoverStack extends Stack {
       AppwriteAuthUserTarget(
         'auth_user_target',
         identifier: .literal('leftover@example.com'),
-        providerType: .literal('email'),
+        providerType: .email,
         userId: .literal('leftover'),
       ),
     );
@@ -100,7 +100,7 @@ final class AppwriteLeftoverStack extends Stack {
         'domain_record',
         domainId: .literal('leftover'),
         name: .literal('leftover'),
-        type: .literal('A'),
+        type: .a,
         value: .literal('10.0.0.1'),
       ),
     );
@@ -122,10 +122,10 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteProjectEmailTemplate(
         'project_email_template',
-        locale: .literal('af'),
+        locale: .af,
         message: .literal('leftover'),
         subject: .literal('leftover'),
-        type: .literal('verification'),
+        type: .verification,
       ),
     );
     add(
@@ -154,7 +154,7 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteProjectOauthProvider(
         'project_oauth_provider',
-        providerId: .literal('amazon'),
+        providerId: .amazon,
       ),
     );
     add(
@@ -162,7 +162,7 @@ final class AppwriteLeftoverStack extends Stack {
         'project_platform',
         hostname: .literal('leftover.example.com'),
         name: .literal('leftover'),
-        type: .literal('web'),
+        type: .web,
       ),
     );
     add(AppwriteProjectPrefs('project_prefs', prefs: .literal('{}')));
@@ -217,13 +217,7 @@ final class AppwriteLeftoverStack extends Stack {
         type: .literal('leftover'),
       ),
     );
-    add(
-      AppwriteWafRule(
-        'waf_rule',
-        name: .literal('leftover'),
-        type: .literal('bypass'),
-      ),
-    );
+    add(AppwriteWafRule('waf_rule', name: .literal('leftover'), type: .bypass));
     add(
       DataAppwriteAnalyticsProperty(
         'analytics_property',

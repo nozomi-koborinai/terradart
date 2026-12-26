@@ -5,8 +5,9 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:yaml/yaml.dart';
 
 import 'bump_api_surface.dart' show laneManifests;
-import 'google_enum_sources.dart' show stringInputs;
-import 'wrap_lanes.dart' show referenceDebtLanes, referenceTargetsPath;
+import 'google_enum_sources.dart' show InputKey, inputLabel, stringInputs;
+import 'wrap_lanes.dart'
+    show parseWrapLanes, referenceDebtLanes, referenceTargetsPath;
 
 const referenceDebtPath = 'tool/reference_debt.yaml';
 
@@ -25,7 +26,9 @@ const _ambientTargets = {
   'azurerm_subscription',
 };
 
-final _suffix = RegExp(r'_(ids?|names?|arns?|self_links?|uris?|urls?|links?)$');
+final _suffix = RegExp(
+  r'_(ids?|refs?|names?|arns?|self_links?|uris?|urls?|links?)$',
+);
 
 String _singular(String name) => name.endsWith('ies')
     ? '${name.substring(0, name.length - 3)}y'
@@ -56,28 +59,37 @@ String? namedFactory(String type, String leaf, Set<String> catalog) {
   return null;
 }
 
+/// The resource the input at [path] of [type] is named after, unless it is the
+/// type's own name or one of [_ambientTargets].
+String? referenceNamedBy(String type, String path, Set<String> catalog) {
+  final target = namedFactory(type, path.split('.').last, catalog);
+  if (target == null || _ambientTargets.contains(target)) return null;
+  return target == type && !path.contains('.') ? null : target;
+}
+
+/// The `(kind, type, path)` of every input a referenced parent also fills.
+Set<InputKey> inputsFilledByParent(MigrateManifest manifest) => {
+  for (final entry in manifest.entries)
+    for (final slot in entry.slots)
+      if (slot.defaultsFrom != null) (entry.kind, entry.tfType, slot.tfName),
+};
+
 /// Every plain string input of [manifest] that is named after a factory of
 /// [catalog], as `<type>.<path>` (`data.<type>.<path>`) → that factory.
 Map<String, String> untypedReferences(
   MigrateManifest manifest,
   Set<String> catalog,
 ) {
-  final filledByParent = {
-    for (final entry in manifest.entries)
-      for (final slot in entry.slots)
-        if (slot.defaultsFrom != null) (entry.kind, entry.tfType, slot.tfName),
-  };
+  final filledByParent = inputsFilledByParent(manifest);
   final out = <String, String>{};
   for (final MapEntry(key: input, value: enumValues) in stringInputs(
     manifest,
   ).entries) {
     if (enumValues != null || filledByParent.contains(input)) continue;
-    final (kind, type, path) = input;
-    final target = namedFactory(type, path.split('.').last, catalog);
-    if (target == null || _ambientTargets.contains(target)) continue;
-    if (target == type && !path.contains('.')) continue;
-    final prefix = kind == CatalogKind.dataSource ? 'data.' : '';
-    out['$prefix$type.$path'] = target;
+    final (_, type, path) = input;
+    if (referenceNamedBy(type, path, catalog) case final target?) {
+      out[inputLabel(input)] = target;
+    }
   }
   return out;
 }
@@ -137,14 +149,24 @@ syncReferenceDebt(Map<String, String> debt, Map<String, String> untyped) => (
   ],
 );
 
-Map<String, String> laneUntypedReferences(String providersYaml, String lane) {
-  final manifests = laneManifests(providersYaml, referenceDebtLanes[lane]!);
-  return untypedReferences(manifests.first, {
-    for (final manifest in manifests)
-      for (final entry in manifest.entries)
-        if (entry.kind == CatalogKind.resource) entry.tfType,
-  });
-}
+Set<String> resourceTypes(List<MigrateManifest> manifests) => {
+  for (final manifest in manifests)
+    for (final entry in manifest.entries)
+      if (entry.kind == CatalogKind.resource) entry.tfType,
+};
+
+/// Every checked lane of [providersYaml] → its [untypedReferences].
+Map<String, Map<String, String>> untypedReferencesByLane(
+  String providersYaml,
+) => {
+  for (final MapEntry(key: lane, value: lanes) in referenceDebtLanes(
+    parseWrapLanes(providersYaml),
+  ).entries)
+    lane: () {
+      final manifests = laneManifests(providersYaml, lanes);
+      return untypedReferences(manifests.first, resourceTypes(manifests));
+    }(),
+};
 
 void main(List<String> args) {
   final fix = args.contains('--fix');
@@ -154,10 +176,12 @@ void main(List<String> args) {
     file.existsSync() ? file.readAsStringSync() : '',
   );
   var failed = false;
-  for (final lane in referenceDebtLanes.keys) {
+  for (final MapEntry(key: lane, value: untyped) in untypedReferencesByLane(
+    providersYaml,
+  ).entries) {
     final (debt: next, :missing, :stale) = syncReferenceDebt(
       debt[lane] ?? const {},
-      laneUntypedReferences(providersYaml, lane),
+      untyped,
     );
     debt[lane] = next;
     print(

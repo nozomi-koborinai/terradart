@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../servicecatalog/aws_servicecatalog_product.dart'
     show AwsServicecatalogProduct;
+import '../servicecatalog/aws_servicecatalog_provisioning_artifact.dart'
+    show AwsServicecatalogProvisioningArtifact;
 
 /// Sensitive field paths for `aws_servicecatalog_provisioned_product`.
 const Set<String> _awsServicecatalogProvisionedProductSensitive = <String>{};
@@ -125,7 +127,7 @@ sealed class ServicecatalogProvisionedProductProvisioningArtifact {
 
   /// Sets `provisioning_artifact_id`.
   const factory ServicecatalogProvisionedProductProvisioningArtifact.provisioningArtifactId(
-    TfArg<String> provisioningArtifactId,
+    RefTo<AwsServicecatalogProvisioningArtifact> provisioningArtifactId,
   ) = ServicecatalogProvisionedProductProvisioningArtifactId;
 
   /// Sets `provisioning_artifact_name`.
@@ -153,7 +155,7 @@ final class ServicecatalogProvisionedProductProvisioningArtifactId
     this.provisioningArtifactId,
   );
 
-  final TfArg<String> provisioningArtifactId;
+  final RefTo<AwsServicecatalogProvisioningArtifact> provisioningArtifactId;
 
   @internal
   @override
@@ -162,13 +164,17 @@ final class ServicecatalogProvisionedProductProvisioningArtifactId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'provisioning_artifact_id': provisioningArtifactId.toTfJson(),
+    'provisioning_artifact_id': provisioningArtifactId
+        .encodeAs('provisioning_artifact_id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'provisioning_artifact_id': provisioningArtifactId,
+    'provisioning_artifact_id': provisioningArtifactId.encodeAs(
+      'provisioning_artifact_id',
+    ),
   };
 }
 
