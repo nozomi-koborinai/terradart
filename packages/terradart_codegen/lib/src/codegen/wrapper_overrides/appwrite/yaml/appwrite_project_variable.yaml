@@ -4,3 +4,15 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// The `.valueWo` variant of the value stays out of Terraform state. Raise
+  /// [valueWoVersion] to apply a new one.
+
+paramOrder:
+  - key
+  - value
+  - value_wo
+  - value_wo_version
+  - secret
+  - project_id

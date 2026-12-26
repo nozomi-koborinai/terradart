@@ -30,13 +30,13 @@ extension type const MachineLearningWorkspaceKind._(TfArg<String> _)
   static const defaultCase = MachineLearningWorkspaceKind._(
     TfArgLiteral('Default'),
   );
-  static const featurestore = MachineLearningWorkspaceKind._(
+  static const featureStore = MachineLearningWorkspaceKind._(
     TfArgLiteral('FeatureStore'),
   );
 
   static const List<MachineLearningWorkspaceKind> values = [
     defaultCase,
-    featurestore,
+    featureStore,
   ];
 }
 
@@ -66,7 +66,7 @@ extension type const MachineLearningWorkspaceStorageAccountAccessType._(
   const MachineLearningWorkspaceStorageAccountAccessType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const accesskey = MachineLearningWorkspaceStorageAccountAccessType._(
+  static const accessKey = MachineLearningWorkspaceStorageAccountAccessType._(
     TfArgLiteral('AccessKey'),
   );
   static const identity = MachineLearningWorkspaceStorageAccountAccessType._(
@@ -74,7 +74,7 @@ extension type const MachineLearningWorkspaceStorageAccountAccessType._(
   );
 
   static const List<MachineLearningWorkspaceStorageAccountAccessType> values = [
-    accesskey,
+    accessKey,
     identity,
   ];
 }
@@ -179,10 +179,10 @@ extension type const MachineLearningWorkspaceIsolationMode._(TfArg<String> _)
   const MachineLearningWorkspaceIsolationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowinternetoutbound = MachineLearningWorkspaceIsolationMode._(
+  static const allowInternetOutbound = MachineLearningWorkspaceIsolationMode._(
     TfArgLiteral('AllowInternetOutbound'),
   );
-  static const allowonlyapprovedoutbound =
+  static const allowOnlyApprovedOutbound =
       MachineLearningWorkspaceIsolationMode._(
         TfArgLiteral('AllowOnlyApprovedOutbound'),
       );
@@ -191,8 +191,8 @@ extension type const MachineLearningWorkspaceIsolationMode._(TfArg<String> _)
   );
 
   static const List<MachineLearningWorkspaceIsolationMode> values = [
-    allowinternetoutbound,
-    allowonlyapprovedoutbound,
+    allowInternetOutbound,
+    allowOnlyApprovedOutbound,
     disabled,
   ];
 }

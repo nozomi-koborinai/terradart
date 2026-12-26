@@ -85,13 +85,13 @@ extension type const KubernetesClusterNodeOsUpgradeChannel._(TfArg<String> _)
   const KubernetesClusterNodeOsUpgradeChannel.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const nodeimage = KubernetesClusterNodeOsUpgradeChannel._(
+  static const nodeImage = KubernetesClusterNodeOsUpgradeChannel._(
     TfArgLiteral('NodeImage'),
   );
   static const none = KubernetesClusterNodeOsUpgradeChannel._(
     TfArgLiteral('None'),
   );
-  static const securitypatch = KubernetesClusterNodeOsUpgradeChannel._(
+  static const securityPatch = KubernetesClusterNodeOsUpgradeChannel._(
     TfArgLiteral('SecurityPatch'),
   );
   static const unmanaged = KubernetesClusterNodeOsUpgradeChannel._(
@@ -99,9 +99,9 @@ extension type const KubernetesClusterNodeOsUpgradeChannel._(TfArg<String> _)
   );
 
   static const List<KubernetesClusterNodeOsUpgradeChannel> values = [
-    nodeimage,
+    nodeImage,
     none,
-    securitypatch,
+    securityPatch,
     unmanaged,
   ];
 }
@@ -134,16 +134,16 @@ extension type const KubernetesClusterSupportPlan._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KubernetesClusterSupportPlan.arg(TfArg<String> arg) : this._(arg);
 
-  static const akslongtermsupport = KubernetesClusterSupportPlan._(
+  static const akslongTermSupport = KubernetesClusterSupportPlan._(
     TfArgLiteral('AKSLongTermSupport'),
   );
-  static const kubernetesofficial = KubernetesClusterSupportPlan._(
+  static const kubernetesOfficial = KubernetesClusterSupportPlan._(
     TfArgLiteral('KubernetesOfficial'),
   );
 
   static const List<KubernetesClusterSupportPlan> values = [
-    akslongtermsupport,
-    kubernetesofficial,
+    akslongTermSupport,
+    kubernetesOfficial,
   ];
 }
 
@@ -1399,17 +1399,17 @@ extension type const KubernetesClusterMaintenanceWindowAutoUpgradeFrequency._(
       KubernetesClusterMaintenanceWindowAutoUpgradeFrequency._(
         TfArgLiteral('Weekly'),
       );
-  static const relativemonthly =
+  static const relativeMonthly =
       KubernetesClusterMaintenanceWindowAutoUpgradeFrequency._(
         TfArgLiteral('RelativeMonthly'),
       );
-  static const absolutemonthly =
+  static const absoluteMonthly =
       KubernetesClusterMaintenanceWindowAutoUpgradeFrequency._(
         TfArgLiteral('AbsoluteMonthly'),
       );
 
   static const List<KubernetesClusterMaintenanceWindowAutoUpgradeFrequency>
-  values = [daily, weekly, relativemonthly, absolutemonthly];
+  values = [daily, weekly, relativeMonthly, absoluteMonthly];
 }
 
 /// `week_index` — derived from the provider schema description.
@@ -1504,11 +1504,11 @@ extension type const KubernetesClusterMaintenanceWindowNodeOsFrequency._(
   static const weekly = KubernetesClusterMaintenanceWindowNodeOsFrequency._(
     TfArgLiteral('Weekly'),
   );
-  static const relativemonthly =
+  static const relativeMonthly =
       KubernetesClusterMaintenanceWindowNodeOsFrequency._(
         TfArgLiteral('RelativeMonthly'),
       );
-  static const absolutemonthly =
+  static const absoluteMonthly =
       KubernetesClusterMaintenanceWindowNodeOsFrequency._(
         TfArgLiteral('AbsoluteMonthly'),
       );
@@ -1517,7 +1517,7 @@ extension type const KubernetesClusterMaintenanceWindowNodeOsFrequency._(
   );
 
   static const List<KubernetesClusterMaintenanceWindowNodeOsFrequency> values =
-      [weekly, relativemonthly, absolutemonthly, daily];
+      [weekly, relativeMonthly, absoluteMonthly, daily];
 }
 
 /// Typed helper for the `microsoft_defender` block of
@@ -1781,26 +1781,26 @@ extension type const KubernetesClusterOutboundType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KubernetesClusterOutboundType.arg(TfArg<String> arg) : this._(arg);
 
-  static const loadbalancer = KubernetesClusterOutboundType._(
+  static const loadBalancer = KubernetesClusterOutboundType._(
     TfArgLiteral('loadBalancer'),
   );
-  static const managednatgateway = KubernetesClusterOutboundType._(
+  static const managedNatgateway = KubernetesClusterOutboundType._(
     TfArgLiteral('managedNATGateway'),
   );
   static const none = KubernetesClusterOutboundType._(TfArgLiteral('none'));
-  static const userassignednatgateway = KubernetesClusterOutboundType._(
+  static const userAssignedNatgateway = KubernetesClusterOutboundType._(
     TfArgLiteral('userAssignedNATGateway'),
   );
-  static const userdefinedrouting = KubernetesClusterOutboundType._(
+  static const userDefinedRouting = KubernetesClusterOutboundType._(
     TfArgLiteral('userDefinedRouting'),
   );
 
   static const List<KubernetesClusterOutboundType> values = [
-    loadbalancer,
-    managednatgateway,
+    loadBalancer,
+    managedNatgateway,
     none,
-    userassignednatgateway,
-    userdefinedrouting,
+    userAssignedNatgateway,
+    userDefinedRouting,
   ];
 }
 
@@ -1873,16 +1873,16 @@ extension type const KubernetesClusterBackendPoolType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KubernetesClusterBackendPoolType.arg(TfArg<String> arg) : this._(arg);
 
-  static const nodeip = KubernetesClusterBackendPoolType._(
+  static const nodeIp = KubernetesClusterBackendPoolType._(
     TfArgLiteral('NodeIP'),
   );
-  static const nodeipconfiguration = KubernetesClusterBackendPoolType._(
+  static const nodeIpconfiguration = KubernetesClusterBackendPoolType._(
     TfArgLiteral('NodeIPConfiguration'),
   );
 
   static const List<KubernetesClusterBackendPoolType> values = [
-    nodeip,
-    nodeipconfiguration,
+    nodeIp,
+    nodeIpconfiguration,
   ];
 }
 
@@ -2173,7 +2173,7 @@ extension type const KubernetesClusterDefaultNginxController._(TfArg<String> _)
   const KubernetesClusterDefaultNginxController.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const annotationcontrolled = KubernetesClusterDefaultNginxController._(
+  static const annotationControlled = KubernetesClusterDefaultNginxController._(
     TfArgLiteral('AnnotationControlled'),
   );
   static const external = KubernetesClusterDefaultNginxController._(
@@ -2187,7 +2187,7 @@ extension type const KubernetesClusterDefaultNginxController._(TfArg<String> _)
   );
 
   static const List<KubernetesClusterDefaultNginxController> values = [
-    annotationcontrolled,
+    annotationControlled,
     external,
     internal,
     none,

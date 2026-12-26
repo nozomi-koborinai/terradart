@@ -1,7 +1,8 @@
 /// Every data source whose provider schema marks `id` as an optional, settable
 /// lookup key (not computed-only and not Terraform SDKv2's undescribed
-/// synthetic `id`) must expose an optional `id` argument in its generated
-/// constructor, migration manifest, and catalog metadata.
+/// synthetic `id`) must expose `id` — either as an optional constructor
+/// argument or as a `.id` variant on a sealed lookup argument — across its
+/// generated constructor, migration manifest, and catalog metadata.
 library;
 
 import 'dart:convert';
@@ -69,24 +70,42 @@ bool isComputedOnlyDataSourceId(Map<String, dynamic> block) {
 }
 
 /// Inspects [className] in [source] and returns its unnamed generative
-/// constructor's named `id` parameter state plus whether it declares a `get id`
-/// output getter.
-({({bool isRequired})? idParam, bool hasIdGetter}) dataSourceIdMembers(
-  String source,
-  String className,
-) {
+/// constructor's named `id` parameter state, whether it declares a `get id`
+/// output getter, and any sealed parameter names whose sealed class exposes a
+/// `.id` factory constructor.
+({({bool isRequired})? idParam, bool hasIdGetter, Set<String> sealedIdParams})
+dataSourceIdMembers(String source, String className) {
   final unit = parseString(content: source).unit;
+  final sealedWithId = <String>{};
+  for (final cls in unit.declarations.whereType<ClassDeclaration>()) {
+    if (cls.sealedKeyword == null) continue;
+    for (final member in cls.body.members) {
+      if (member is ConstructorDeclaration &&
+          member.factoryKeyword != null &&
+          member.name?.lexeme == 'id') {
+        sealedWithId.add(cls.namePart.typeName.lexeme);
+      }
+    }
+  }
   for (final cls in unit.declarations.whereType<ClassDeclaration>()) {
     if (cls.namePart.typeName.lexeme != className) continue;
     ({bool isRequired})? idParam;
     var hasIdGetter = false;
+    final sealedIdParams = <String>{};
     for (final member in cls.body.members) {
       if (member is ConstructorDeclaration &&
           member.factoryKeyword == null &&
           member.name == null) {
         for (final param in member.parameters.parameters) {
-          if (param.name?.lexeme == 'id') {
+          final name = param.name?.lexeme;
+          if (name == 'id') {
             idParam = (isRequired: param.isRequired);
+          } else if (name != null) {
+            final type = param.type;
+            final typeName = type is NamedType ? type.name.lexeme : null;
+            if (typeName != null && sealedWithId.contains(typeName)) {
+              sealedIdParams.add(name);
+            }
           }
         }
       } else if (member is MethodDeclaration &&
@@ -95,9 +114,13 @@ bool isComputedOnlyDataSourceId(Map<String, dynamic> block) {
         hasIdGetter = true;
       }
     }
-    return (idParam: idParam, hasIdGetter: hasIdGetter);
+    return (
+      idParam: idParam,
+      hasIdGetter: hasIdGetter,
+      sealedIdParams: sealedIdParams,
+    );
   }
-  return (idParam: null, hasIdGetter: false);
+  return (idParam: null, hasIdGetter: false, sealedIdParams: const {});
 }
 
 final _catalogsByPackage = <String, List<google.CatalogEntry>>{
@@ -223,18 +246,53 @@ final class DataExample {
   DataExample(super.localName, {TfArg<String>? domain});
 }
 ''';
-      expect(dataSourceIdMembers(optionalSrc, 'DataExample'), (
-        idParam: (isRequired: false),
-        hasIdGetter: true,
-      ));
-      expect(dataSourceIdMembers(requiredSrc, 'DataExample'), (
-        idParam: (isRequired: true),
-        hasIdGetter: true,
-      ));
-      expect(dataSourceIdMembers(absentSrc, 'DataExample'), (
-        idParam: null,
-        hasIdGetter: false,
-      ));
+      const sealedSrc = '''
+sealed class DataExampleIdentifier {
+  const DataExampleIdentifier();
+  const factory DataExampleIdentifier.id(TfArg<String> id) = _Id;
+}
+final class DataExample {
+  DataExample(super.localName, {required DataExampleIdentifier identifier});
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
+}
+''';
+      const sealedWithoutIdSrc = '''
+sealed class DataExampleScope {
+  const DataExampleScope();
+  const factory DataExampleScope.accountId(TfArg<String> id) = _AccountId;
+}
+final class DataExample {
+  DataExample(super.localName, {required DataExampleScope scope});
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
+}
+''';
+      final optional = dataSourceIdMembers(optionalSrc, 'DataExample');
+      expect(optional.idParam, (isRequired: false));
+      expect(optional.hasIdGetter, isTrue);
+      expect(optional.sealedIdParams, isEmpty);
+
+      final required_ = dataSourceIdMembers(requiredSrc, 'DataExample');
+      expect(required_.idParam, (isRequired: true));
+      expect(required_.hasIdGetter, isTrue);
+      expect(required_.sealedIdParams, isEmpty);
+
+      final absent = dataSourceIdMembers(absentSrc, 'DataExample');
+      expect(absent.idParam, isNull);
+      expect(absent.hasIdGetter, isFalse);
+      expect(absent.sealedIdParams, isEmpty);
+
+      final sealed = dataSourceIdMembers(sealedSrc, 'DataExample');
+      expect(sealed.idParam, isNull);
+      expect(sealed.hasIdGetter, isTrue);
+      expect(sealed.sealedIdParams, {'identifier'});
+
+      final sealedWithoutId = dataSourceIdMembers(
+        sealedWithoutIdSrc,
+        'DataExample',
+      );
+      expect(sealedWithoutId.idParam, isNull);
+      expect(sealedWithoutId.hasIdGetter, isTrue);
+      expect(sealedWithoutId.sealedIdParams, isEmpty);
     });
   });
 
@@ -276,7 +334,7 @@ final class DataExample {
             (value as Map<String, dynamic>)['block'] as Map<String, dynamic>;
         final catalogEntry = catalogByType[type];
         final className = catalogEntry?.className ?? dataSourceClassName(type);
-        final (:idParam, :hasIdGetter) = dataSourceIdMembers(
+        final (:idParam, :hasIdGetter, :sealedIdParams) = dataSourceIdMembers(
           file.readAsStringSync(),
           className,
         );
@@ -284,42 +342,73 @@ final class DataExample {
         final manifestIdSlot = entry?.slots
             .where((s) => s.tfName == 'id')
             .firstOrNull;
+        final sealedIdSlot = entry?.slots
+            .where(
+              (s) =>
+                  s.kind == MigrateSlotKind.sealed &&
+                  (s.variants?.containsKey('id') ?? false),
+            )
+            .firstOrNull;
         final catalogHasId =
             catalogEntry?.constructorParams.contains('id') ?? false;
 
         if (expectsOptionalDataSourceId(block)) {
-          if (idParam == null || idParam.isRequired) {
-            violations.add(
-              '${lane.name}: data.$type ($className) missing optional `id` '
-              'constructor parameter',
-            );
-          }
           if (!hasIdGetter) {
             violations.add(
               '${lane.name}: data.$type ($className) missing `get id` output '
               'getter',
             );
           }
-          if (manifestIdSlot == null || manifestIdSlot.required) {
-            violations.add(
-              '${lane.name}: data.$type ($className) missing optional `id` '
-              'slot in migration manifest',
-            );
-          }
-          if (!catalogHasId) {
-            violations.add(
-              '${lane.name}: data.$type ($className) missing `id` in '
-              'catalog constructorParams',
-            );
+          if (sealedIdSlot != null) {
+            final sealedParam = sealedIdSlot.dartName;
+            final variantClass = sealedIdSlot.variants!['id']!;
+            if (!sealedIdParams.contains(sealedParam)) {
+              violations.add(
+                '${lane.name}: data.$type ($className) missing sealed '
+                '`$sealedParam` constructor parameter with `.id` variant',
+              );
+            }
+            if (!(catalogEntry?.constructorParams.contains(sealedParam) ??
+                false)) {
+              violations.add(
+                '${lane.name}: data.$type ($className) missing `$sealedParam` '
+                'in catalog constructorParams',
+              );
+            }
+            if (!(catalogEntry?.nestedTypes.contains(variantClass) ?? false)) {
+              violations.add(
+                '${lane.name}: data.$type ($className) missing `$variantClass` '
+                'in catalog nestedTypes',
+              );
+            }
+          } else {
+            if (idParam == null || idParam.isRequired) {
+              violations.add(
+                '${lane.name}: data.$type ($className) missing optional `id` '
+                'constructor parameter',
+              );
+            }
+            if (manifestIdSlot == null || manifestIdSlot.required) {
+              violations.add(
+                '${lane.name}: data.$type ($className) missing optional `id` '
+                'slot in migration manifest',
+              );
+            }
+            if (!catalogHasId) {
+              violations.add(
+                '${lane.name}: data.$type ($className) missing `id` in '
+                'catalog constructorParams',
+              );
+            }
           }
         } else if (isComputedOnlyDataSourceId(block)) {
-          if (idParam != null) {
+          if (idParam != null || sealedIdParams.isNotEmpty) {
             violations.add(
               '${lane.name}: data.$type ($className) exposes computed-only '
               '`id` in constructor',
             );
           }
-          if (manifestIdSlot != null) {
+          if (manifestIdSlot != null || sealedIdSlot != null) {
             violations.add(
               '${lane.name}: data.$type ($className) exposes computed-only '
               '`id` in migration manifest',

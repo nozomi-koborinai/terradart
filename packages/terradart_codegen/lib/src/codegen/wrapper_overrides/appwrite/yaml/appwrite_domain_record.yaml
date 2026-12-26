@@ -4,3 +4,19 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// `MX` records need [priority]; `SRV` records need [priority], [weight] and
+  /// [port]. The provider rejects those inputs on every other type.
+
+paramOrder:
+  - domain_id
+  - name
+  - type
+  - value
+  - ttl
+  - priority
+  - weight
+  - port
+  - comment
+  - organization_id

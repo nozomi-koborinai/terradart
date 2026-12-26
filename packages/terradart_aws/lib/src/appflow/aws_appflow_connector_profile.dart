@@ -114,10 +114,10 @@ extension type const AppflowConnectorProfileConnectorType._(TfArg<String> _)
   static const veeva = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('Veeva'),
   );
-  static const eventbridge = AppflowConnectorProfileConnectorType._(
+  static const eventBridge = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('EventBridge'),
   );
-  static const lookoutmetrics = AppflowConnectorProfileConnectorType._(
+  static const lookoutMetrics = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('LookoutMetrics'),
   );
   static const upsolver = AppflowConnectorProfileConnectorType._(
@@ -126,13 +126,13 @@ extension type const AppflowConnectorProfileConnectorType._(TfArg<String> _)
   static const honeycode = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('Honeycode'),
   );
-  static const customerprofiles = AppflowConnectorProfileConnectorType._(
+  static const customerProfiles = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('CustomerProfiles'),
   );
   static const sapodata = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('SAPOData'),
   );
-  static const customconnector = AppflowConnectorProfileConnectorType._(
+  static const customConnector = AppflowConnectorProfileConnectorType._(
     TfArgLiteral('CustomConnector'),
   );
   static const pardot = AppflowConnectorProfileConnectorType._(
@@ -156,13 +156,13 @@ extension type const AppflowConnectorProfileConnectorType._(TfArg<String> _)
     infornexus,
     amplitude,
     veeva,
-    eventbridge,
-    lookoutmetrics,
+    eventBridge,
+    lookoutMetrics,
     upsolver,
     honeycode,
-    customerprofiles,
+    customerProfiles,
     sapodata,
-    customconnector,
+    customConnector,
     pardot,
   ];
 }

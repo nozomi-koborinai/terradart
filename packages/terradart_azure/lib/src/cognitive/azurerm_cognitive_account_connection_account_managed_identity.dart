@@ -27,21 +27,21 @@ extension type const CognitiveAccountConnectionAccountManagedIdentityCategory._(
       CognitiveAccountConnectionAccountManagedIdentityCategory._(
         TfArgLiteral('AIServices'),
       );
-  static const azurekeyvault =
+  static const azureKeyVault =
       CognitiveAccountConnectionAccountManagedIdentityCategory._(
         TfArgLiteral('AzureKeyVault'),
       );
-  static const azureopenai =
+  static const azureOpenAi =
       CognitiveAccountConnectionAccountManagedIdentityCategory._(
         TfArgLiteral('AzureOpenAI'),
       );
-  static const azurestorageaccount =
+  static const azureStorageAccount =
       CognitiveAccountConnectionAccountManagedIdentityCategory._(
         TfArgLiteral('AzureStorageAccount'),
       );
 
   static const List<CognitiveAccountConnectionAccountManagedIdentityCategory>
-  values = [aiservices, azurekeyvault, azureopenai, azurestorageaccount];
+  values = [aiservices, azureKeyVault, azureOpenAi, azureStorageAccount];
 }
 
 /// Factory wrapper for `azurerm_cognitive_account_connection_account_managed_identity`.

@@ -23,17 +23,17 @@ extension type const BackupProtectedVmProtectionState._(TfArg<String> _)
   static const protected = BackupProtectedVmProtectionState._(
     TfArgLiteral('Protected'),
   );
-  static const backupssuspended = BackupProtectedVmProtectionState._(
+  static const backupsSuspended = BackupProtectedVmProtectionState._(
     TfArgLiteral('BackupsSuspended'),
   );
-  static const protectionstopped = BackupProtectedVmProtectionState._(
+  static const protectionStopped = BackupProtectedVmProtectionState._(
     TfArgLiteral('ProtectionStopped'),
   );
 
   static const List<BackupProtectedVmProtectionState> values = [
     protected,
-    backupssuspended,
-    protectionstopped,
+    backupsSuspended,
+    protectionStopped,
   ];
 }
 

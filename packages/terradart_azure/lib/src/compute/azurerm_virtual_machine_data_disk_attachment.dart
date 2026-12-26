@@ -21,17 +21,17 @@ extension type const VirtualMachineDataDiskAttachmentCaching._(TfArg<String> _)
   static const none = VirtualMachineDataDiskAttachmentCaching._(
     TfArgLiteral('None'),
   );
-  static const readonly = VirtualMachineDataDiskAttachmentCaching._(
+  static const readOnly = VirtualMachineDataDiskAttachmentCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = VirtualMachineDataDiskAttachmentCaching._(
+  static const readWrite = VirtualMachineDataDiskAttachmentCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<VirtualMachineDataDiskAttachmentCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 

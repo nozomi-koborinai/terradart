@@ -21,9 +21,9 @@ const Set<String> _appwriteDocumentsdbDocumentSensitive = <String>{};
 final class AppwriteDocumentsdbDocument extends Resource {
   AppwriteDocumentsdbDocument(
     super.localName, {
+    required RefTo<AppwriteDocumentsdb> databaseId,
     required RefTo<AppwriteDocumentsdbCollection> collectionId,
     required TfArg<String> data,
-    required RefTo<AppwriteDocumentsdb> databaseId,
     TfArg<List<AppwritePermission>>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
@@ -33,9 +33,9 @@ final class AppwriteDocumentsdbDocument extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'database_id': databaseId.encodeAs('id'),
            'collection_id': collectionId.encodeAs('id'),
            'data': data,
-           'database_id': databaseId.encodeAs('id'),
            'permissions': ?permissions,
            'project_id': ?projectId?.encodeAs('id'),
          },

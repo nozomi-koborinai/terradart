@@ -56,7 +56,7 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Anthos Identity Service'),
       );
-  static const alloydbForPostgresql =
+  static const alloyDbForPostgreSql =
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('AlloyDB for PostgreSQL'),
       );
@@ -82,7 +82,7 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Access Transparency'),
       );
-  static const bigquery = OrganizationAccessApprovalSettingsCloudProduct._(
+  static const bigQuery = OrganizationAccessApprovalSettingsCloudProduct._(
     TfArgLiteral('BigQuery'),
   );
   static const certificateAuthorityService =
@@ -150,7 +150,7 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Cloud Memorystore for Redis'),
       );
-  static const cloudnetControl =
+  static const cloudNetControl =
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('CloudNet Control'),
       );
@@ -255,7 +255,7 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Cloud Interconnect'),
       );
-  static const cloudNetappVolumes =
+  static const cloudNetAppVolumes =
       OrganizationAccessApprovalSettingsCloudProduct._(
         TfArgLiteral('Cloud NetApp Volumes'),
       );
@@ -523,14 +523,14 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
     ga,
     accessContextManager,
     anthosIdentityService,
-    alloydbForPostgresql,
+    alloyDbForPostgreSql,
     apigee,
     applicationIntegration,
     appHub,
     artifactRegistry,
     anthosServiceMesh,
     accessTransparency,
-    bigquery,
+    bigQuery,
     certificateAuthorityService,
     cloudBigtable,
     ccaiAssistAndKnowledge,
@@ -549,7 +549,7 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
     cloudDns,
     cloudLatency,
     cloudMemorystoreForRedis,
-    cloudnetControl,
+    cloudNetControl,
     cloudRiptide,
     cloudTasks,
     cloudTrace,
@@ -580,7 +580,7 @@ extension type const OrganizationAccessApprovalSettingsCloudProduct._(
     cloudFunctions2ndGen,
     cloudFilestore,
     cloudInterconnect,
-    cloudNetappVolumes,
+    cloudNetAppVolumes,
     cloudStorage,
     generativeAiAppBuilder,
     googleKubernetesEngine,

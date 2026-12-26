@@ -16,7 +16,7 @@ extension type const Apigatewayv2ApiKeySelectionExpression._(TfArg<String> _)
   const Apigatewayv2ApiKeySelectionExpression.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const contextAuthorizerUsageidentifierkey =
+  static const contextAuthorizerUsageIdentifierKey =
       Apigatewayv2ApiKeySelectionExpression._(
         TfArgLiteral('\$context.authorizer.usageIdentifierKey'),
       );
@@ -25,7 +25,7 @@ extension type const Apigatewayv2ApiKeySelectionExpression._(TfArg<String> _)
   );
 
   static const List<Apigatewayv2ApiKeySelectionExpression> values = [
-    contextAuthorizerUsageidentifierkey,
+    contextAuthorizerUsageIdentifierKey,
     requestHeaderXApiKey,
   ];
 }

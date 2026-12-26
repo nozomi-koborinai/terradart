@@ -81,14 +81,14 @@ extension type const SagemakerTrainingJobTrainingInputMode._(TfArg<String> _)
   static const file = SagemakerTrainingJobTrainingInputMode._(
     TfArgLiteral('File'),
   );
-  static const fastfile = SagemakerTrainingJobTrainingInputMode._(
+  static const fastFile = SagemakerTrainingJobTrainingInputMode._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerTrainingJobTrainingInputMode> values = [
     pipe,
     file,
-    fastfile,
+    fastFile,
   ];
 }
 
@@ -1440,14 +1440,14 @@ extension type const SagemakerTrainingJobInputMode._(TfArg<String> _)
 
   static const pipe = SagemakerTrainingJobInputMode._(TfArgLiteral('Pipe'));
   static const file = SagemakerTrainingJobInputMode._(TfArgLiteral('File'));
-  static const fastfile = SagemakerTrainingJobInputMode._(
+  static const fastFile = SagemakerTrainingJobInputMode._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerTrainingJobInputMode> values = [
     pipe,
     file,
-    fastfile,
+    fastFile,
   ];
 }
 
@@ -1464,13 +1464,13 @@ extension type const SagemakerTrainingJobRecordWrapperType._(TfArg<String> _)
   static const none = SagemakerTrainingJobRecordWrapperType._(
     TfArgLiteral('None'),
   );
-  static const recordio = SagemakerTrainingJobRecordWrapperType._(
+  static const recordIo = SagemakerTrainingJobRecordWrapperType._(
     TfArgLiteral('RecordIO'),
   );
 
   static const List<SagemakerTrainingJobRecordWrapperType> values = [
     none,
-    recordio,
+    recordIo,
   ];
 }
 
@@ -1556,13 +1556,13 @@ extension type const SagemakerTrainingJobFileSystemType._(TfArg<String> _)
   const SagemakerTrainingJobFileSystemType.arg(TfArg<String> arg) : this._(arg);
 
   static const efs = SagemakerTrainingJobFileSystemType._(TfArgLiteral('EFS'));
-  static const fsxlustre = SagemakerTrainingJobFileSystemType._(
+  static const fsxLustre = SagemakerTrainingJobFileSystemType._(
     TfArgLiteral('FSxLustre'),
   );
 
   static const List<SagemakerTrainingJobFileSystemType> values = [
     efs,
-    fsxlustre,
+    fsxLustre,
   ];
 }
 
@@ -1620,16 +1620,16 @@ extension type const SagemakerTrainingJobS3DataDistributionType._(
   const SagemakerTrainingJobS3DataDistributionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fullyreplicated = SagemakerTrainingJobS3DataDistributionType._(
+  static const fullyReplicated = SagemakerTrainingJobS3DataDistributionType._(
     TfArgLiteral('FullyReplicated'),
   );
-  static const shardedbys3key = SagemakerTrainingJobS3DataDistributionType._(
+  static const shardedByS3key = SagemakerTrainingJobS3DataDistributionType._(
     TfArgLiteral('ShardedByS3Key'),
   );
 
   static const List<SagemakerTrainingJobS3DataDistributionType> values = [
-    fullyreplicated,
-    shardedbys3key,
+    fullyReplicated,
+    shardedByS3key,
   ];
 }
 
@@ -1642,13 +1642,13 @@ extension type const SagemakerTrainingJobS3DataType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerTrainingJobS3DataType.arg(TfArg<String> arg) : this._(arg);
 
-  static const manifestfile = SagemakerTrainingJobS3DataType._(
+  static const manifestFile = SagemakerTrainingJobS3DataType._(
     TfArgLiteral('ManifestFile'),
   );
   static const s3prefix = SagemakerTrainingJobS3DataType._(
     TfArgLiteral('S3Prefix'),
   );
-  static const augmentedmanifestfile = SagemakerTrainingJobS3DataType._(
+  static const augmentedManifestFile = SagemakerTrainingJobS3DataType._(
     TfArgLiteral('AugmentedManifestFile'),
   );
   static const converse = SagemakerTrainingJobS3DataType._(
@@ -1656,9 +1656,9 @@ extension type const SagemakerTrainingJobS3DataType._(TfArg<String> _)
   );
 
   static const List<SagemakerTrainingJobS3DataType> values = [
-    manifestfile,
+    manifestFile,
     s3prefix,
-    augmentedmanifestfile,
+    augmentedManifestFile,
     converse,
   ];
 }
@@ -3055,17 +3055,17 @@ extension type const SagemakerTrainingJobEvaluationType._(TfArg<String> _)
   static const llmajevaluation = SagemakerTrainingJobEvaluationType._(
     TfArgLiteral('LLMAJEvaluation'),
   );
-  static const customscorerevaluation = SagemakerTrainingJobEvaluationType._(
+  static const customScorerEvaluation = SagemakerTrainingJobEvaluationType._(
     TfArgLiteral('CustomScorerEvaluation'),
   );
-  static const benchmarkevaluation = SagemakerTrainingJobEvaluationType._(
+  static const benchmarkEvaluation = SagemakerTrainingJobEvaluationType._(
     TfArgLiteral('BenchmarkEvaluation'),
   );
 
   static const List<SagemakerTrainingJobEvaluationType> values = [
     llmajevaluation,
-    customscorerevaluation,
-    benchmarkevaluation,
+    customScorerEvaluation,
+    benchmarkEvaluation,
   ];
 }
 
@@ -3077,14 +3077,14 @@ extension type const SagemakerTrainingJobType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerTrainingJobType.arg(TfArg<String> arg) : this._(arg);
 
-  static const finetuning = SagemakerTrainingJobType._(
+  static const fineTuning = SagemakerTrainingJobType._(
     TfArgLiteral('FineTuning'),
   );
   static const evaluation = SagemakerTrainingJobType._(
     TfArgLiteral('Evaluation'),
   );
 
-  static const List<SagemakerTrainingJobType> values = [finetuning, evaluation];
+  static const List<SagemakerTrainingJobType> values = [fineTuning, evaluation];
 }
 
 /// `peft` — derived from the provider schema description.

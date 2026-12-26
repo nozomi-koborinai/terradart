@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../project/appwrite_project.dart' show AppwriteProject;
@@ -30,21 +31,174 @@ extension type const ProjectPlatformType._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `application_id`, `bundle_identifier`, `hostname`, `package_identifier_name`, `package_name` on `appwrite_project_platform`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.applicationId(...)`.
+sealed class ProjectPlatformIdentifier {
+  const ProjectPlatformIdentifier();
+
+  /// Sets `application_id`.
+  const factory ProjectPlatformIdentifier.applicationId(
+    TfArg<String> applicationId,
+  ) = ProjectPlatformIdentifierApplicationId;
+
+  /// Sets `bundle_identifier`.
+  const factory ProjectPlatformIdentifier.bundleIdentifier(
+    TfArg<String> bundleIdentifier,
+  ) = ProjectPlatformBundleIdentifier;
+
+  /// Sets `hostname`.
+  const factory ProjectPlatformIdentifier.hostname(TfArg<String> hostname) =
+      ProjectPlatformIdentifierHostname;
+
+  /// Sets `package_identifier_name`.
+  const factory ProjectPlatformIdentifier.packageIdentifierName(
+    TfArg<String> packageIdentifierName,
+  ) = ProjectPlatformIdentifierPackageIdentifierName;
+
+  /// Sets `package_name`.
+  const factory ProjectPlatformIdentifier.packageName(
+    TfArg<String> packageName,
+  ) = ProjectPlatformIdentifierPackageName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ProjectPlatformIdentifier.applicationId] choice: sets `application_id`.
+final class ProjectPlatformIdentifierApplicationId
+    extends ProjectPlatformIdentifier {
+  const ProjectPlatformIdentifierApplicationId(this.applicationId);
+
+  final TfArg<String> applicationId;
+
+  @internal
+  @override
+  String get blockKey => 'application_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'application_id': applicationId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'application_id': applicationId};
+}
+
+/// The [ProjectPlatformIdentifier.bundleIdentifier] choice: sets `bundle_identifier`.
+final class ProjectPlatformBundleIdentifier extends ProjectPlatformIdentifier {
+  const ProjectPlatformBundleIdentifier(this.bundleIdentifier);
+
+  final TfArg<String> bundleIdentifier;
+
+  @internal
+  @override
+  String get blockKey => 'bundle_identifier';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'bundle_identifier': bundleIdentifier.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'bundle_identifier': bundleIdentifier,
+  };
+}
+
+/// The [ProjectPlatformIdentifier.hostname] choice: sets `hostname`.
+final class ProjectPlatformIdentifierHostname
+    extends ProjectPlatformIdentifier {
+  const ProjectPlatformIdentifierHostname(this.hostname);
+
+  final TfArg<String> hostname;
+
+  @internal
+  @override
+  String get blockKey => 'hostname';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'hostname': hostname.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'hostname': hostname};
+}
+
+/// The [ProjectPlatformIdentifier.packageIdentifierName] choice: sets `package_identifier_name`.
+final class ProjectPlatformIdentifierPackageIdentifierName
+    extends ProjectPlatformIdentifier {
+  const ProjectPlatformIdentifierPackageIdentifierName(
+    this.packageIdentifierName,
+  );
+
+  final TfArg<String> packageIdentifierName;
+
+  @internal
+  @override
+  String get blockKey => 'package_identifier_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'package_identifier_name': packageIdentifierName.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'package_identifier_name': packageIdentifierName,
+  };
+}
+
+/// The [ProjectPlatformIdentifier.packageName] choice: sets `package_name`.
+final class ProjectPlatformIdentifierPackageName
+    extends ProjectPlatformIdentifier {
+  const ProjectPlatformIdentifierPackageName(this.packageName);
+
+  final TfArg<String> packageName;
+
+  @internal
+  @override
+  String get blockKey => 'package_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'package_name': packageName.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'package_name': packageName};
+}
+
 /// Factory wrapper for `appwrite_project_platform`.
 ///
 /// Manages a platform of an Appwrite project: a web app, or an Android, Apple,
 /// Linux or Windows app, allowed to call the project's APIs from a client SDK.
+///
+/// [type] decides which `identifier` applies: `web` takes `.hostname`,
+/// `android` `.applicationId`, `apple` `.bundleIdentifier`, `linux`
+/// `.packageName` and `windows` `.packageIdentifierName`.
 final class AppwriteProjectPlatform extends Resource {
   AppwriteProjectPlatform(
     super.localName, {
-    TfArg<String>? applicationId,
-    TfArg<String>? bundleIdentifier,
-    TfArg<String>? hostname,
     required TfArg<String> name,
-    TfArg<String>? packageIdentifierName,
-    TfArg<String>? packageName,
-    RefTo<AppwriteProject>? projectId,
     required ProjectPlatformType type,
+    required ProjectPlatformIdentifier identifier,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -52,14 +206,10 @@ final class AppwriteProjectPlatform extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': ?applicationId,
-           'bundle_identifier': ?bundleIdentifier,
-           'hostname': ?hostname,
            'name': name,
-           'package_identifier_name': ?packageIdentifierName,
-           'package_name': ?packageName,
-           'project_id': ?projectId?.encodeAs('id'),
            'type': type,
+           ...identifier.argMap,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

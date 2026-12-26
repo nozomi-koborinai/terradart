@@ -48,10 +48,10 @@ extension type const SecurityCenterAutomationType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SecurityCenterAutomationType.arg(TfArg<String> arg) : this._(arg);
 
-  static const eventhub = SecurityCenterAutomationType._(
+  static const eventHub = SecurityCenterAutomationType._(
     TfArgLiteral('EventHub'),
   );
-  static const logicapp = SecurityCenterAutomationType._(
+  static const logicApp = SecurityCenterAutomationType._(
     TfArgLiteral('LogicApp'),
   );
   static const workspace = SecurityCenterAutomationType._(
@@ -59,8 +59,8 @@ extension type const SecurityCenterAutomationType._(TfArg<String> _)
   );
 
   static const List<SecurityCenterAutomationType> values = [
-    eventhub,
-    logicapp,
+    eventHub,
+    logicApp,
     workspace,
   ];
 }
@@ -101,49 +101,49 @@ extension type const SecurityCenterAutomationEventSource._(TfArg<String> _)
   static const assessments = SecurityCenterAutomationEventSource._(
     TfArgLiteral('Assessments'),
   );
-  static const assessmentssnapshot = SecurityCenterAutomationEventSource._(
+  static const assessmentsSnapshot = SecurityCenterAutomationEventSource._(
     TfArgLiteral('AssessmentsSnapshot'),
   );
-  static const regulatorycomplianceassessment =
+  static const regulatoryComplianceAssessment =
       SecurityCenterAutomationEventSource._(
         TfArgLiteral('RegulatoryComplianceAssessment'),
       );
-  static const regulatorycomplianceassessmentsnapshot =
+  static const regulatoryComplianceAssessmentSnapshot =
       SecurityCenterAutomationEventSource._(
         TfArgLiteral('RegulatoryComplianceAssessmentSnapshot'),
       );
-  static const securescorecontrols = SecurityCenterAutomationEventSource._(
+  static const secureScoreControls = SecurityCenterAutomationEventSource._(
     TfArgLiteral('SecureScoreControls'),
   );
-  static const securescorecontrolssnapshot =
+  static const secureScoreControlsSnapshot =
       SecurityCenterAutomationEventSource._(
         TfArgLiteral('SecureScoreControlsSnapshot'),
       );
-  static const securescores = SecurityCenterAutomationEventSource._(
+  static const secureScores = SecurityCenterAutomationEventSource._(
     TfArgLiteral('SecureScores'),
   );
-  static const securescoressnapshot = SecurityCenterAutomationEventSource._(
+  static const secureScoresSnapshot = SecurityCenterAutomationEventSource._(
     TfArgLiteral('SecureScoresSnapshot'),
   );
-  static const subassessments = SecurityCenterAutomationEventSource._(
+  static const subAssessments = SecurityCenterAutomationEventSource._(
     TfArgLiteral('SubAssessments'),
   );
-  static const subassessmentssnapshot = SecurityCenterAutomationEventSource._(
+  static const subAssessmentsSnapshot = SecurityCenterAutomationEventSource._(
     TfArgLiteral('SubAssessmentsSnapshot'),
   );
 
   static const List<SecurityCenterAutomationEventSource> values = [
     alerts,
     assessments,
-    assessmentssnapshot,
-    regulatorycomplianceassessment,
-    regulatorycomplianceassessmentsnapshot,
-    securescorecontrols,
-    securescorecontrolssnapshot,
-    securescores,
-    securescoressnapshot,
-    subassessments,
-    subassessmentssnapshot,
+    assessmentsSnapshot,
+    regulatoryComplianceAssessment,
+    regulatoryComplianceAssessmentSnapshot,
+    secureScoreControls,
+    secureScoreControlsSnapshot,
+    secureScores,
+    secureScoresSnapshot,
+    subAssessments,
+    subAssessmentsSnapshot,
   ];
 }
 
@@ -201,41 +201,41 @@ extension type const SecurityCenterAutomationOperator._(TfArg<String> _)
   static const contains = SecurityCenterAutomationOperator._(
     TfArgLiteral('Contains'),
   );
-  static const endswith = SecurityCenterAutomationOperator._(
+  static const endsWith = SecurityCenterAutomationOperator._(
     TfArgLiteral('EndsWith'),
   );
   static const equals = SecurityCenterAutomationOperator._(
     TfArgLiteral('Equals'),
   );
-  static const greaterthan = SecurityCenterAutomationOperator._(
+  static const greaterThan = SecurityCenterAutomationOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequalto = SecurityCenterAutomationOperator._(
+  static const greaterThanOrEqualTo = SecurityCenterAutomationOperator._(
     TfArgLiteral('GreaterThanOrEqualTo'),
   );
-  static const lesserthan = SecurityCenterAutomationOperator._(
+  static const lesserThan = SecurityCenterAutomationOperator._(
     TfArgLiteral('LesserThan'),
   );
-  static const lesserthanorequalto = SecurityCenterAutomationOperator._(
+  static const lesserThanOrEqualTo = SecurityCenterAutomationOperator._(
     TfArgLiteral('LesserThanOrEqualTo'),
   );
-  static const notequals = SecurityCenterAutomationOperator._(
+  static const notEquals = SecurityCenterAutomationOperator._(
     TfArgLiteral('NotEquals'),
   );
-  static const startswith = SecurityCenterAutomationOperator._(
+  static const startsWith = SecurityCenterAutomationOperator._(
     TfArgLiteral('StartsWith'),
   );
 
   static const List<SecurityCenterAutomationOperator> values = [
     contains,
-    endswith,
+    endsWith,
     equals,
-    greaterthan,
-    greaterthanorequalto,
-    lesserthan,
-    lesserthanorequalto,
-    notequals,
-    startswith,
+    greaterThan,
+    greaterThanOrEqualTo,
+    lesserThan,
+    lesserThanOrEqualTo,
+    notEquals,
+    startsWith,
   ];
 }
 

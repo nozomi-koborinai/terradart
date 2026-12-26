@@ -20,11 +20,11 @@ extension type const ServicebusQueueStatus._(TfArg<String> _)
   static const creating = ServicebusQueueStatus._(TfArgLiteral('Creating'));
   static const deleting = ServicebusQueueStatus._(TfArgLiteral('Deleting'));
   static const disabled = ServicebusQueueStatus._(TfArgLiteral('Disabled'));
-  static const receivedisabled = ServicebusQueueStatus._(
+  static const receiveDisabled = ServicebusQueueStatus._(
     TfArgLiteral('ReceiveDisabled'),
   );
   static const renaming = ServicebusQueueStatus._(TfArgLiteral('Renaming'));
-  static const senddisabled = ServicebusQueueStatus._(
+  static const sendDisabled = ServicebusQueueStatus._(
     TfArgLiteral('SendDisabled'),
   );
   static const unknown = ServicebusQueueStatus._(TfArgLiteral('Unknown'));
@@ -34,9 +34,9 @@ extension type const ServicebusQueueStatus._(TfArg<String> _)
     creating,
     deleting,
     disabled,
-    receivedisabled,
+    receiveDisabled,
     renaming,
-    senddisabled,
+    sendDisabled,
     unknown,
   ];
 }

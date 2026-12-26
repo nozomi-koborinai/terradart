@@ -153,6 +153,7 @@ class SchemaJsonParser {
         optional: body['optional'] as bool? ?? false,
         computed: body['computed'] as bool? ?? false,
         sensitive: body['sensitive'] as bool? ?? false,
+        writeOnly: body['write_only'] as bool? ?? false,
         deprecationMessage: _deprecationMessage(body),
       ),
       description: _sanitizeDescription(body['description'] as String?),

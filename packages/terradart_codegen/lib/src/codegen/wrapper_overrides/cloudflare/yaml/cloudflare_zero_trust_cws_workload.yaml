@@ -4,3 +4,10 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - account_id
+  - name
+  - description
+  - filter
+  - tags

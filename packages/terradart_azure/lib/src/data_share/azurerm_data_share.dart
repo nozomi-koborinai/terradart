@@ -16,10 +16,10 @@ extension type const DataShareKind._(TfArg<String> _) implements TfArg<String> {
     : this._(TfArg.expression(template));
   const DataShareKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const copybased = DataShareKind._(TfArgLiteral('CopyBased'));
-  static const inplace = DataShareKind._(TfArgLiteral('InPlace'));
+  static const copyBased = DataShareKind._(TfArgLiteral('CopyBased'));
+  static const inPlace = DataShareKind._(TfArgLiteral('InPlace'));
 
-  static const List<DataShareKind> values = [copybased, inplace];
+  static const List<DataShareKind> values = [copyBased, inPlace];
 }
 
 /// Typed helper for the `snapshot_schedule` block of

@@ -155,34 +155,34 @@ extension type const EventgridNamespaceAlternativeAuthenticationNameSource._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const clientcertificatedns =
+  static const clientCertificateDns =
       EventgridNamespaceAlternativeAuthenticationNameSource._(
         TfArgLiteral('ClientCertificateDns'),
       );
-  static const clientcertificateemail =
+  static const clientCertificateEmail =
       EventgridNamespaceAlternativeAuthenticationNameSource._(
         TfArgLiteral('ClientCertificateEmail'),
       );
-  static const clientcertificateip =
+  static const clientCertificateIp =
       EventgridNamespaceAlternativeAuthenticationNameSource._(
         TfArgLiteral('ClientCertificateIp'),
       );
-  static const clientcertificatesubject =
+  static const clientCertificateSubject =
       EventgridNamespaceAlternativeAuthenticationNameSource._(
         TfArgLiteral('ClientCertificateSubject'),
       );
-  static const clientcertificateuri =
+  static const clientCertificateUri =
       EventgridNamespaceAlternativeAuthenticationNameSource._(
         TfArgLiteral('ClientCertificateUri'),
       );
 
   static const List<EventgridNamespaceAlternativeAuthenticationNameSource>
   values = [
-    clientcertificatedns,
-    clientcertificateemail,
-    clientcertificateip,
-    clientcertificatesubject,
-    clientcertificateuri,
+    clientCertificateDns,
+    clientCertificateEmail,
+    clientCertificateIp,
+    clientCertificateSubject,
+    clientCertificateUri,
   ];
 }
 

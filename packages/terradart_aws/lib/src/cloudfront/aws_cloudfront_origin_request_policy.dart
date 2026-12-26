@@ -47,7 +47,7 @@ extension type const CloudfrontOriginRequestPolicyCookieBehavior._(
   static const all = CloudfrontOriginRequestPolicyCookieBehavior._(
     TfArgLiteral('all'),
   );
-  static const allexcept = CloudfrontOriginRequestPolicyCookieBehavior._(
+  static const allExcept = CloudfrontOriginRequestPolicyCookieBehavior._(
     TfArgLiteral('allExcept'),
   );
 
@@ -55,7 +55,7 @@ extension type const CloudfrontOriginRequestPolicyCookieBehavior._(
     none,
     whitelist,
     all,
-    allexcept,
+    allExcept,
   ];
 }
 
@@ -109,23 +109,23 @@ extension type const CloudfrontOriginRequestPolicyHeaderBehavior._(
   static const whitelist = CloudfrontOriginRequestPolicyHeaderBehavior._(
     TfArgLiteral('whitelist'),
   );
-  static const allviewer = CloudfrontOriginRequestPolicyHeaderBehavior._(
+  static const allViewer = CloudfrontOriginRequestPolicyHeaderBehavior._(
     TfArgLiteral('allViewer'),
   );
-  static const allviewerandwhitelistcloudfront =
+  static const allViewerAndWhitelistCloudFront =
       CloudfrontOriginRequestPolicyHeaderBehavior._(
         TfArgLiteral('allViewerAndWhitelistCloudFront'),
       );
-  static const allexcept = CloudfrontOriginRequestPolicyHeaderBehavior._(
+  static const allExcept = CloudfrontOriginRequestPolicyHeaderBehavior._(
     TfArgLiteral('allExcept'),
   );
 
   static const List<CloudfrontOriginRequestPolicyHeaderBehavior> values = [
     none,
     whitelist,
-    allviewer,
-    allviewerandwhitelistcloudfront,
-    allexcept,
+    allViewer,
+    allViewerAndWhitelistCloudFront,
+    allExcept,
   ];
 }
 
@@ -182,7 +182,7 @@ extension type const CloudfrontOriginRequestPolicyQueryStringBehavior._(
   static const all = CloudfrontOriginRequestPolicyQueryStringBehavior._(
     TfArgLiteral('all'),
   );
-  static const allexcept = CloudfrontOriginRequestPolicyQueryStringBehavior._(
+  static const allExcept = CloudfrontOriginRequestPolicyQueryStringBehavior._(
     TfArgLiteral('allExcept'),
   );
 
@@ -190,7 +190,7 @@ extension type const CloudfrontOriginRequestPolicyQueryStringBehavior._(
     none,
     whitelist,
     all,
-    allexcept,
+    allExcept,
   ];
 }
 

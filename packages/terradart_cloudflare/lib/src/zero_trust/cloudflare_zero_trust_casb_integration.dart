@@ -41,29 +41,283 @@ extension type const ZeroTrustCasbIntegrationUseCases._(TfArg<String> _)
   ];
 }
 
-/// Typed helper for the `anthropic` block of
-/// `cloudflare_zero_trust_casb_integration` (derived from provider schema).
-@immutable
-final class ZeroTrustCasbIntegrationAnthropic {
-  const ZeroTrustCasbIntegrationAnthropic({
+/// Exactly one of `anthropic`, `aws`, `box`, `google_cloud_platform`, `google_workspace`, `openai` on `cloudflare_zero_trust_casb_integration`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.anthropic(...)`.
+sealed class ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendor();
+
+  /// Sets `anthropic`.
+  const factory ZeroTrustCasbIntegrationVendor.anthropic(
+    ZeroTrustCasbIntegrationAnthropic anthropic,
+  ) = ZeroTrustCasbIntegrationVendorAnthropic;
+
+  /// Sets `aws`.
+  const factory ZeroTrustCasbIntegrationVendor.aws(
+    ZeroTrustCasbIntegrationAws aws,
+  ) = ZeroTrustCasbIntegrationVendorAws;
+
+  /// Sets `box`.
+  const factory ZeroTrustCasbIntegrationVendor.box(
+    ZeroTrustCasbIntegrationBox box,
+  ) = ZeroTrustCasbIntegrationVendorBox;
+
+  /// Sets `google_cloud_platform`.
+  const factory ZeroTrustCasbIntegrationVendor.googleCloudPlatform(
+    ZeroTrustCasbIntegrationGoogleCloudPlatform googleCloudPlatform,
+  ) = ZeroTrustCasbIntegrationVendorGoogleCloudPlatform;
+
+  /// Sets `google_workspace`.
+  const factory ZeroTrustCasbIntegrationVendor.googleWorkspace(
+    ZeroTrustCasbIntegrationGoogleWorkspace googleWorkspace,
+  ) = ZeroTrustCasbIntegrationVendorGoogleWorkspace;
+
+  /// Sets `openai`.
+  const factory ZeroTrustCasbIntegrationVendor.openai(
+    ZeroTrustCasbIntegrationOpenai openai,
+  ) = ZeroTrustCasbIntegrationVendorOpenai;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustCasbIntegrationVendor.anthropic] choice: sets `anthropic`.
+final class ZeroTrustCasbIntegrationVendorAnthropic
+    extends ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendorAnthropic(this.anthropic);
+
+  final ZeroTrustCasbIntegrationAnthropic anthropic;
+
+  @internal
+  @override
+  String get blockKey => 'anthropic';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'anthropic': anthropic.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'anthropic': TfArg.literal(anthropic.encode()),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationVendor.aws] choice: sets `aws`.
+final class ZeroTrustCasbIntegrationVendorAws
+    extends ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendorAws(this.aws);
+
+  final ZeroTrustCasbIntegrationAws aws;
+
+  @internal
+  @override
+  String get blockKey => 'aws';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'aws': aws.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'aws': TfArg.literal(aws.encode()),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationVendor.box] choice: sets `box`.
+final class ZeroTrustCasbIntegrationVendorBox
+    extends ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendorBox(this.box);
+
+  final ZeroTrustCasbIntegrationBox box;
+
+  @internal
+  @override
+  String get blockKey => 'box';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'box': box.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'box': TfArg.literal(box.encode()),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationVendor.googleCloudPlatform] choice: sets `google_cloud_platform`.
+final class ZeroTrustCasbIntegrationVendorGoogleCloudPlatform
+    extends ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendorGoogleCloudPlatform(
+    this.googleCloudPlatform,
+  );
+
+  final ZeroTrustCasbIntegrationGoogleCloudPlatform googleCloudPlatform;
+
+  @internal
+  @override
+  String get blockKey => 'google_cloud_platform';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'google_cloud_platform': googleCloudPlatform.encode(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'google_cloud_platform': TfArg.literal(googleCloudPlatform.encode()),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationVendor.googleWorkspace] choice: sets `google_workspace`.
+final class ZeroTrustCasbIntegrationVendorGoogleWorkspace
+    extends ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendorGoogleWorkspace(this.googleWorkspace);
+
+  final ZeroTrustCasbIntegrationGoogleWorkspace googleWorkspace;
+
+  @internal
+  @override
+  String get blockKey => 'google_workspace';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'google_workspace': googleWorkspace.encode(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'google_workspace': TfArg.literal(googleWorkspace.encode()),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationVendor.openai] choice: sets `openai`.
+final class ZeroTrustCasbIntegrationVendorOpenai
+    extends ZeroTrustCasbIntegrationVendor {
+  const ZeroTrustCasbIntegrationVendorOpenai(this.openai);
+
+  final ZeroTrustCasbIntegrationOpenai openai;
+
+  @internal
+  @override
+  String get blockKey => 'openai';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'openai': openai.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'openai': TfArg.literal(openai.encode()),
+  };
+}
+
+/// Exactly one of `anthropic_admin_api_key`, `anthropic_compliance_api_key`, `anthropic_workspace_api_key` on the `anthropic` block of `cloudflare_zero_trust_casb_integration`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.anthropicAdminApiKey(...)`.
+sealed class ZeroTrustCasbIntegrationAnthropic {
+  const ZeroTrustCasbIntegrationAnthropic();
+
+  /// Sets `anthropic_admin_api_key`.
+  const factory ZeroTrustCasbIntegrationAnthropic.anthropicAdminApiKey(
+    ZeroTrustCasbIntegrationAnthropicAdminApiKey anthropicAdminApiKey,
+  ) = ZeroTrustCasbIntegrationAnthropicAdminApiKeyChoice;
+
+  /// Sets `anthropic_compliance_api_key`.
+  const factory ZeroTrustCasbIntegrationAnthropic.anthropicComplianceApiKey(
+    ZeroTrustCasbIntegrationAnthropicComplianceApiKey anthropicComplianceApiKey,
+  ) = ZeroTrustCasbIntegrationAnthropicComplianceApiKeyChoice;
+
+  /// Sets `anthropic_workspace_api_key`.
+  const factory ZeroTrustCasbIntegrationAnthropic.anthropicWorkspaceApiKey(
+    ZeroTrustCasbIntegrationAnthropicWorkspaceApiKey anthropicWorkspaceApiKey,
+  ) = ZeroTrustCasbIntegrationAnthropicWorkspaceApiKeyChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ZeroTrustCasbIntegrationAnthropic.anthropicAdminApiKey] choice: sets `anthropic_admin_api_key`.
+final class ZeroTrustCasbIntegrationAnthropicAdminApiKeyChoice
+    extends ZeroTrustCasbIntegrationAnthropic {
+  const ZeroTrustCasbIntegrationAnthropicAdminApiKeyChoice(
     this.anthropicAdminApiKey,
+  );
+
+  final ZeroTrustCasbIntegrationAnthropicAdminApiKey anthropicAdminApiKey;
+
+  @internal
+  @override
+  String get blockKey => 'anthropic_admin_api_key';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'anthropic_admin_api_key': anthropicAdminApiKey.encode(),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationAnthropic.anthropicComplianceApiKey] choice: sets `anthropic_compliance_api_key`.
+final class ZeroTrustCasbIntegrationAnthropicComplianceApiKeyChoice
+    extends ZeroTrustCasbIntegrationAnthropic {
+  const ZeroTrustCasbIntegrationAnthropicComplianceApiKeyChoice(
     this.anthropicComplianceApiKey,
-    this.anthropicWorkspaceApiKey,
-  });
+  );
 
-  final ZeroTrustCasbIntegrationAnthropicAdminApiKey? anthropicAdminApiKey;
-
-  final ZeroTrustCasbIntegrationAnthropicComplianceApiKey?
+  final ZeroTrustCasbIntegrationAnthropicComplianceApiKey
   anthropicComplianceApiKey;
 
-  final ZeroTrustCasbIntegrationAnthropicWorkspaceApiKey?
+  @internal
+  @override
+  String get blockKey => 'anthropic_compliance_api_key';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'anthropic_compliance_api_key': anthropicComplianceApiKey.encode(),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationAnthropic.anthropicWorkspaceApiKey] choice: sets `anthropic_workspace_api_key`.
+final class ZeroTrustCasbIntegrationAnthropicWorkspaceApiKeyChoice
+    extends ZeroTrustCasbIntegrationAnthropic {
+  const ZeroTrustCasbIntegrationAnthropicWorkspaceApiKeyChoice(
+    this.anthropicWorkspaceApiKey,
+  );
+
+  final ZeroTrustCasbIntegrationAnthropicWorkspaceApiKey
   anthropicWorkspaceApiKey;
 
   @internal
+  @override
+  String get blockKey => 'anthropic_workspace_api_key';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'anthropic_admin_api_key': ?anthropicAdminApiKey?.encode(),
-    'anthropic_compliance_api_key': ?anthropicComplianceApiKey?.encode(),
-    'anthropic_workspace_api_key': ?anthropicWorkspaceApiKey?.encode(),
+    'anthropic_workspace_api_key': anthropicWorkspaceApiKey.encode(),
   };
 }
 
@@ -260,24 +514,68 @@ final class ZeroTrustCasbIntegrationGoogleDomainWideDelegationServiceAccount {
   };
 }
 
-/// Typed helper for the `openai` block of
-/// `cloudflare_zero_trust_casb_integration` (derived from provider schema).
-@immutable
-final class ZeroTrustCasbIntegrationOpenai {
-  const ZeroTrustCasbIntegrationOpenai({
-    this.chatgptComplianceApiKey,
-    this.chatgptStandardApiKey,
-  });
+/// Exactly one of `chatgpt_compliance_api_key`, `chatgpt_standard_api_key` on the `openai` block of `cloudflare_zero_trust_casb_integration`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.chatgptComplianceApiKey(...)`.
+sealed class ZeroTrustCasbIntegrationOpenai {
+  const ZeroTrustCasbIntegrationOpenai();
 
-  final ZeroTrustCasbIntegrationChatgptComplianceApiKey?
-  chatgptComplianceApiKey;
+  /// Sets `chatgpt_compliance_api_key`.
+  const factory ZeroTrustCasbIntegrationOpenai.chatgptComplianceApiKey(
+    ZeroTrustCasbIntegrationChatgptComplianceApiKey chatgptComplianceApiKey,
+  ) = ZeroTrustCasbIntegrationOpenaiChatgptComplianceApiKey;
 
-  final ZeroTrustCasbIntegrationChatgptStandardApiKey? chatgptStandardApiKey;
+  /// Sets `chatgpt_standard_api_key`.
+  const factory ZeroTrustCasbIntegrationOpenai.chatgptStandardApiKey(
+    ZeroTrustCasbIntegrationChatgptStandardApiKey chatgptStandardApiKey,
+  ) = ZeroTrustCasbIntegrationOpenaiChatgptStandardApiKey;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ZeroTrustCasbIntegrationOpenai.chatgptComplianceApiKey] choice: sets `chatgpt_compliance_api_key`.
+final class ZeroTrustCasbIntegrationOpenaiChatgptComplianceApiKey
+    extends ZeroTrustCasbIntegrationOpenai {
+  const ZeroTrustCasbIntegrationOpenaiChatgptComplianceApiKey(
+    this.chatgptComplianceApiKey,
+  );
+
+  final ZeroTrustCasbIntegrationChatgptComplianceApiKey chatgptComplianceApiKey;
+
+  @internal
+  @override
+  String get blockKey => 'chatgpt_compliance_api_key';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'chatgpt_compliance_api_key': ?chatgptComplianceApiKey?.encode(),
-    'chatgpt_standard_api_key': ?chatgptStandardApiKey?.encode(),
+    'chatgpt_compliance_api_key': chatgptComplianceApiKey.encode(),
+  };
+}
+
+/// The [ZeroTrustCasbIntegrationOpenai.chatgptStandardApiKey] choice: sets `chatgpt_standard_api_key`.
+final class ZeroTrustCasbIntegrationOpenaiChatgptStandardApiKey
+    extends ZeroTrustCasbIntegrationOpenai {
+  const ZeroTrustCasbIntegrationOpenaiChatgptStandardApiKey(
+    this.chatgptStandardApiKey,
+  );
+
+  final ZeroTrustCasbIntegrationChatgptStandardApiKey chatgptStandardApiKey;
+
+  @internal
+  @override
+  String get blockKey => 'chatgpt_standard_api_key';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'chatgpt_standard_api_key': chatgptStandardApiKey.encode(),
   };
 }
 
@@ -349,21 +647,20 @@ final class ZeroTrustCasbIntegrationChatgptStandardApiKey {
 ///
 /// Creates and manages a CASB integration. Exactly one vendor and exactly one
 /// authentication method must be configured.
+///
+/// Changing the vendor or the authentication method replaces the integration.
+/// The keys inside a vendor are write-only and stay out of Terraform state; the
+/// provider notices a changed key through a digest.
 final class CloudflareZeroTrustCasbIntegration extends Resource {
   CloudflareZeroTrustCasbIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<List<String>>? dlpProfiles,
     required TfArg<String> name,
+    required ZeroTrustCasbIntegrationVendor vendor,
     required TfArg<bool> paused,
-    TfArg<List<String>>? permissions,
     EnumList<ZeroTrustCasbIntegrationUseCases>? useCases,
-    ZeroTrustCasbIntegrationAnthropic? anthropic,
-    ZeroTrustCasbIntegrationAws? aws,
-    ZeroTrustCasbIntegrationBox? box,
-    ZeroTrustCasbIntegrationGoogleCloudPlatform? googleCloudPlatform,
-    ZeroTrustCasbIntegrationGoogleWorkspace? googleWorkspace,
-    ZeroTrustCasbIntegrationOpenai? openai,
+    TfArg<List<String>>? permissions,
+    TfArg<List<String>>? dlpProfiles,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -372,22 +669,12 @@ final class CloudflareZeroTrustCasbIntegration extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'dlp_profiles': ?dlpProfiles,
            'name': name,
+           ...vendor.argMap,
            'paused': paused,
-           'permissions': ?permissions,
            'use_cases': ?useCases,
-           if (anthropic != null)
-             'anthropic': TfArg.literal(anthropic.encode()),
-           if (aws != null) 'aws': TfArg.literal(aws.encode()),
-           if (box != null) 'box': TfArg.literal(box.encode()),
-           if (googleCloudPlatform != null)
-             'google_cloud_platform': TfArg.literal(
-               googleCloudPlatform.encode(),
-             ),
-           if (googleWorkspace != null)
-             'google_workspace': TfArg.literal(googleWorkspace.encode()),
-           if (openai != null) 'openai': TfArg.literal(openai.encode()),
+           'permissions': ?permissions,
+           'dlp_profiles': ?dlpProfiles,
          },
        );
 

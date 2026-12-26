@@ -26,22 +26,22 @@ extension type const DataFactoryLinkedServiceAzureBlobStorageKind._(
   static const storage = DataFactoryLinkedServiceAzureBlobStorageKind._(
     TfArgLiteral('Storage'),
   );
-  static const storagev2 = DataFactoryLinkedServiceAzureBlobStorageKind._(
+  static const storageV2 = DataFactoryLinkedServiceAzureBlobStorageKind._(
     TfArgLiteral('StorageV2'),
   );
-  static const blobstorage = DataFactoryLinkedServiceAzureBlobStorageKind._(
+  static const blobStorage = DataFactoryLinkedServiceAzureBlobStorageKind._(
     TfArgLiteral('BlobStorage'),
   );
-  static const blockblobstorage =
+  static const blockBlobStorage =
       DataFactoryLinkedServiceAzureBlobStorageKind._(
         TfArgLiteral('BlockBlobStorage'),
       );
 
   static const List<DataFactoryLinkedServiceAzureBlobStorageKind> values = [
     storage,
-    storagev2,
-    blobstorage,
-    blockblobstorage,
+    storageV2,
+    blobStorage,
+    blockBlobStorage,
   ];
 }
 

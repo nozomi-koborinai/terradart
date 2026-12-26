@@ -12,5 +12,9 @@ export 'src/monitor/appwrite_monitor.dart'
         MonitorMethod,
         MonitorRecord,
         MonitorSeverity,
+        MonitorTarget,
+        MonitorTargetDomain,
+        MonitorTargetHost,
+        MonitorTargetUrl,
         MonitorTlsMode,
         MonitorType;

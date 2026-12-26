@@ -14,20 +14,20 @@ extension type const AppautoscalingPolicyType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AppautoscalingPolicyType.arg(TfArg<String> arg) : this._(arg);
 
-  static const stepscaling = AppautoscalingPolicyType._(
+  static const stepScaling = AppautoscalingPolicyType._(
     TfArgLiteral('StepScaling'),
   );
-  static const targettrackingscaling = AppautoscalingPolicyType._(
+  static const targetTrackingScaling = AppautoscalingPolicyType._(
     TfArgLiteral('TargetTrackingScaling'),
   );
-  static const predictivescaling = AppautoscalingPolicyType._(
+  static const predictiveScaling = AppautoscalingPolicyType._(
     TfArgLiteral('PredictiveScaling'),
   );
 
   static const List<AppautoscalingPolicyType> values = [
-    stepscaling,
-    targettrackingscaling,
-    predictivescaling,
+    stepScaling,
+    targetTrackingScaling,
+    predictiveScaling,
   ];
 }
 
@@ -79,18 +79,18 @@ extension type const AppautoscalingPolicyMaxCapacityBreachBehavior._(
   const AppautoscalingPolicyMaxCapacityBreachBehavior.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const honormaxcapacity =
+  static const honorMaxCapacity =
       AppautoscalingPolicyMaxCapacityBreachBehavior._(
         TfArgLiteral('HonorMaxCapacity'),
       );
-  static const increasemaxcapacity =
+  static const increaseMaxCapacity =
       AppautoscalingPolicyMaxCapacityBreachBehavior._(
         TfArgLiteral('IncreaseMaxCapacity'),
       );
 
   static const List<AppautoscalingPolicyMaxCapacityBreachBehavior> values = [
-    honormaxcapacity,
-    increasemaxcapacity,
+    honorMaxCapacity,
+    increaseMaxCapacity,
   ];
 }
 
@@ -102,16 +102,16 @@ extension type const AppautoscalingPolicyMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AppautoscalingPolicyMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const forecastonly = AppautoscalingPolicyMode._(
+  static const forecastOnly = AppautoscalingPolicyMode._(
     TfArgLiteral('ForecastOnly'),
   );
-  static const forecastandscale = AppautoscalingPolicyMode._(
+  static const forecastAndScale = AppautoscalingPolicyMode._(
     TfArgLiteral('ForecastAndScale'),
   );
 
   static const List<AppautoscalingPolicyMode> values = [
-    forecastonly,
-    forecastandscale,
+    forecastOnly,
+    forecastAndScale,
   ];
 }
 
@@ -422,20 +422,20 @@ extension type const AppautoscalingPolicyAdjustmentType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AppautoscalingPolicyAdjustmentType.arg(TfArg<String> arg) : this._(arg);
 
-  static const changeincapacity = AppautoscalingPolicyAdjustmentType._(
+  static const changeInCapacity = AppautoscalingPolicyAdjustmentType._(
     TfArgLiteral('ChangeInCapacity'),
   );
-  static const percentchangeincapacity = AppautoscalingPolicyAdjustmentType._(
+  static const percentChangeInCapacity = AppautoscalingPolicyAdjustmentType._(
     TfArgLiteral('PercentChangeInCapacity'),
   );
-  static const exactcapacity = AppautoscalingPolicyAdjustmentType._(
+  static const exactCapacity = AppautoscalingPolicyAdjustmentType._(
     TfArgLiteral('ExactCapacity'),
   );
 
   static const List<AppautoscalingPolicyAdjustmentType> values = [
-    changeincapacity,
-    percentchangeincapacity,
-    exactcapacity,
+    changeInCapacity,
+    percentChangeInCapacity,
+    exactCapacity,
   ];
 }
 
@@ -652,7 +652,7 @@ extension type const AppautoscalingPolicyStatistic._(TfArg<String> _)
   static const maximum = AppautoscalingPolicyStatistic._(
     TfArgLiteral('Maximum'),
   );
-  static const samplecount = AppautoscalingPolicyStatistic._(
+  static const sampleCount = AppautoscalingPolicyStatistic._(
     TfArgLiteral('SampleCount'),
   );
   static const sum = AppautoscalingPolicyStatistic._(TfArgLiteral('Sum'));
@@ -661,7 +661,7 @@ extension type const AppautoscalingPolicyStatistic._(TfArg<String> _)
     average,
     minimum,
     maximum,
-    samplecount,
+    sampleCount,
     sum,
   ];
 }

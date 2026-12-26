@@ -17,7 +17,7 @@ extension type const DirectoryservicedataGroupScope._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DirectoryservicedataGroupScope.arg(TfArg<String> arg) : this._(arg);
 
-  static const domainlocal = DirectoryservicedataGroupScope._(
+  static const domainLocal = DirectoryservicedataGroupScope._(
     TfArgLiteral('DomainLocal'),
   );
   static const global = DirectoryservicedataGroupScope._(
@@ -26,15 +26,15 @@ extension type const DirectoryservicedataGroupScope._(TfArg<String> _)
   static const universal = DirectoryservicedataGroupScope._(
     TfArgLiteral('Universal'),
   );
-  static const builtinlocal = DirectoryservicedataGroupScope._(
+  static const builtinLocal = DirectoryservicedataGroupScope._(
     TfArgLiteral('BuiltinLocal'),
   );
 
   static const List<DirectoryservicedataGroupScope> values = [
-    domainlocal,
+    domainLocal,
     global,
     universal,
-    builtinlocal,
+    builtinLocal,
   ];
 }
 

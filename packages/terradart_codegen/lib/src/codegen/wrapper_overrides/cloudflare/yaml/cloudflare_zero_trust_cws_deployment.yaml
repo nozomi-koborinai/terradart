@@ -4,3 +4,15 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - account_id
+  - name
+  - description
+  - default_mode
+  - policy_set_ids
+  - domain_acl_id
+  - basic_auth_credential_ids
+  - on_error_action
+  - rego_raise_error
+  - tags

@@ -102,22 +102,22 @@ extension type const CloudtrailEventDataStoreField._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudtrailEventDataStoreField.arg(TfArg<String> arg) : this._(arg);
 
-  static const errorcode = CloudtrailEventDataStoreField._(
+  static const errorCode = CloudtrailEventDataStoreField._(
     TfArgLiteral('errorCode'),
   );
-  static const eventcategory = CloudtrailEventDataStoreField._(
+  static const eventCategory = CloudtrailEventDataStoreField._(
     TfArgLiteral('eventCategory'),
   );
-  static const eventname = CloudtrailEventDataStoreField._(
+  static const eventName = CloudtrailEventDataStoreField._(
     TfArgLiteral('eventName'),
   );
-  static const eventsource = CloudtrailEventDataStoreField._(
+  static const eventSource = CloudtrailEventDataStoreField._(
     TfArgLiteral('eventSource'),
   );
-  static const eventtype = CloudtrailEventDataStoreField._(
+  static const eventType = CloudtrailEventDataStoreField._(
     TfArgLiteral('eventType'),
   );
-  static const readonly = CloudtrailEventDataStoreField._(
+  static const readOnly = CloudtrailEventDataStoreField._(
     TfArgLiteral('readOnly'),
   );
   static const resourcesArn = CloudtrailEventDataStoreField._(
@@ -126,28 +126,28 @@ extension type const CloudtrailEventDataStoreField._(TfArg<String> _)
   static const resourcesType = CloudtrailEventDataStoreField._(
     TfArgLiteral('resources.type'),
   );
-  static const sessioncredentialfromconsole = CloudtrailEventDataStoreField._(
+  static const sessionCredentialFromConsole = CloudtrailEventDataStoreField._(
     TfArgLiteral('sessionCredentialFromConsole'),
   );
-  static const useridentityArn = CloudtrailEventDataStoreField._(
+  static const userIdentityArn = CloudtrailEventDataStoreField._(
     TfArgLiteral('userIdentity.arn'),
   );
-  static const vpcendpointid = CloudtrailEventDataStoreField._(
+  static const vpcEndpointId = CloudtrailEventDataStoreField._(
     TfArgLiteral('vpcEndpointId'),
   );
 
   static const List<CloudtrailEventDataStoreField> values = [
-    errorcode,
-    eventcategory,
-    eventname,
-    eventsource,
-    eventtype,
-    readonly,
+    errorCode,
+    eventCategory,
+    eventName,
+    eventSource,
+    eventType,
+    readOnly,
     resourcesArn,
     resourcesType,
-    sessioncredentialfromconsole,
-    useridentityArn,
-    vpcendpointid,
+    sessionCredentialFromConsole,
+    userIdentityArn,
+    vpcEndpointId,
   ];
 }
 

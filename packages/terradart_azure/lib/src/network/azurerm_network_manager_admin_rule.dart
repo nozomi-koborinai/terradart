@@ -19,14 +19,14 @@ extension type const NetworkManagerAdminRuleAction._(TfArg<String> _)
   const NetworkManagerAdminRuleAction.arg(TfArg<String> arg) : this._(arg);
 
   static const allow = NetworkManagerAdminRuleAction._(TfArgLiteral('Allow'));
-  static const alwaysallow = NetworkManagerAdminRuleAction._(
+  static const alwaysAllow = NetworkManagerAdminRuleAction._(
     TfArgLiteral('AlwaysAllow'),
   );
   static const deny = NetworkManagerAdminRuleAction._(TfArgLiteral('Deny'));
 
   static const List<NetworkManagerAdminRuleAction> values = [
     allow,
-    alwaysallow,
+    alwaysAllow,
     deny,
   ];
 }
@@ -112,13 +112,13 @@ extension type const NetworkManagerAdminRuleAddressPrefixType._(TfArg<String> _)
   static const ipprefix = NetworkManagerAdminRuleAddressPrefixType._(
     TfArgLiteral('IPPrefix'),
   );
-  static const servicetag = NetworkManagerAdminRuleAddressPrefixType._(
+  static const serviceTag = NetworkManagerAdminRuleAddressPrefixType._(
     TfArgLiteral('ServiceTag'),
   );
 
   static const List<NetworkManagerAdminRuleAddressPrefixType> values = [
     ipprefix,
-    servicetag,
+    serviceTag,
   ];
 }
 

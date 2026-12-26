@@ -21,10 +21,10 @@ extension type const CognitoIdentityProviderType._(TfArg<String> _)
     TfArgLiteral('Facebook'),
   );
   static const google = CognitoIdentityProviderType._(TfArgLiteral('Google'));
-  static const loginwithamazon = CognitoIdentityProviderType._(
+  static const loginWithAmazon = CognitoIdentityProviderType._(
     TfArgLiteral('LoginWithAmazon'),
   );
-  static const signinwithapple = CognitoIdentityProviderType._(
+  static const signInWithApple = CognitoIdentityProviderType._(
     TfArgLiteral('SignInWithApple'),
   );
   static const oidc = CognitoIdentityProviderType._(TfArgLiteral('OIDC'));
@@ -33,8 +33,8 @@ extension type const CognitoIdentityProviderType._(TfArg<String> _)
     saml,
     facebook,
     google,
-    loginwithamazon,
-    signinwithapple,
+    loginWithAmazon,
+    signInWithApple,
     oidc,
   ];
 }

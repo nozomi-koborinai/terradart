@@ -562,7 +562,7 @@ extension type const HdinsightInteractiveQueryClusterVmSize._(TfArg<String> _)
   const HdinsightInteractiveQueryClusterVmSize.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const extrasmall = HdinsightInteractiveQueryClusterVmSize._(
+  static const extraSmall = HdinsightInteractiveQueryClusterVmSize._(
     TfArgLiteral('ExtraSmall'),
   );
   static const small = HdinsightInteractiveQueryClusterVmSize._(
@@ -574,7 +574,7 @@ extension type const HdinsightInteractiveQueryClusterVmSize._(TfArg<String> _)
   static const large = HdinsightInteractiveQueryClusterVmSize._(
     TfArgLiteral('Large'),
   );
-  static const extralarge = HdinsightInteractiveQueryClusterVmSize._(
+  static const extraLarge = HdinsightInteractiveQueryClusterVmSize._(
     TfArgLiteral('ExtraLarge'),
   );
   static const a5 = HdinsightInteractiveQueryClusterVmSize._(
@@ -906,11 +906,11 @@ extension type const HdinsightInteractiveQueryClusterVmSize._(TfArg<String> _)
   );
 
   static const List<HdinsightInteractiveQueryClusterVmSize> values = [
-    extrasmall,
+    extraSmall,
     small,
     medium,
     large,
-    extralarge,
+    extraLarge,
     a5,
     a6,
     a7,

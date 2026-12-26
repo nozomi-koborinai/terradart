@@ -12,6 +12,9 @@ const Set<String> _cloudflareSecurityInsightsConfigurationSensitive =
 ///
 /// Account-level Security Insights configuration for enabling or disabling
 /// scheduled security scans.
+///
+/// Destroying this resource only drops it from Terraform state: the account
+/// keeps its last [scansEnabled] value.
 final class CloudflareSecurityInsightsConfiguration extends Resource {
   CloudflareSecurityInsightsConfiguration(
     super.localName, {

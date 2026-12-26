@@ -7,6 +7,7 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _googleComputeRegionSslCertificateSensitive = <String>{
   'certificate',
   'private_key',
+  'private_key_wo',
 };
 
 /// Exactly one of `private_key`, `private_key_wo` on `google_compute_region_ssl_certificate`: the provider rejects
@@ -23,7 +24,7 @@ sealed class ComputeRegionSslCertificatePrivateKey {
 
   /// Sets `private_key_wo`.
   const factory ComputeRegionSslCertificatePrivateKey.privateKeyWo(
-    TfArg<String> privateKeyWo,
+    Sensitive<String> privateKeyWo,
   ) = ComputeRegionSslCertificatePrivateKeyWo;
 
   /// The Terraform argument this choice sets.
@@ -64,7 +65,7 @@ final class ComputeRegionSslCertificatePrivateKeyWo
     extends ComputeRegionSslCertificatePrivateKey {
   const ComputeRegionSslCertificatePrivateKeyWo(this.privateKeyWo);
 
-  final TfArg<String> privateKeyWo;
+  final Sensitive<String> privateKeyWo;
 
   @internal
   @override

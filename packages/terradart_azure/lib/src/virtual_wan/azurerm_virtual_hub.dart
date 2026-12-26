@@ -19,17 +19,17 @@ extension type const VirtualHubRoutingPreference._(TfArg<String> _)
   const VirtualHubRoutingPreference.arg(TfArg<String> arg) : this._(arg);
 
   static const aspath = VirtualHubRoutingPreference._(TfArgLiteral('ASPath'));
-  static const expressroute = VirtualHubRoutingPreference._(
+  static const expressRoute = VirtualHubRoutingPreference._(
     TfArgLiteral('ExpressRoute'),
   );
-  static const vpngateway = VirtualHubRoutingPreference._(
+  static const vpnGateway = VirtualHubRoutingPreference._(
     TfArgLiteral('VpnGateway'),
   );
 
   static const List<VirtualHubRoutingPreference> values = [
     aspath,
-    expressroute,
-    vpngateway,
+    expressRoute,
+    vpnGateway,
   ];
 }
 

@@ -30,14 +30,14 @@ extension type const StreamAnalyticsOutputEventhubAuthenticationMode._(
   static const msi = StreamAnalyticsOutputEventhubAuthenticationMode._(
     TfArgLiteral('Msi'),
   );
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsOutputEventhubAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
 
   static const List<StreamAnalyticsOutputEventhubAuthenticationMode> values = [
     msi,
-    connectionstring,
+    connectionString,
   ];
 }
 
@@ -136,13 +136,13 @@ extension type const StreamAnalyticsOutputEventhubFormat._(TfArg<String> _)
   static const array = StreamAnalyticsOutputEventhubFormat._(
     TfArgLiteral('Array'),
   );
-  static const lineseparated = StreamAnalyticsOutputEventhubFormat._(
+  static const lineSeparated = StreamAnalyticsOutputEventhubFormat._(
     TfArgLiteral('LineSeparated'),
   );
 
   static const List<StreamAnalyticsOutputEventhubFormat> values = [
     array,
-    lineseparated,
+    lineSeparated,
   ];
 }
 

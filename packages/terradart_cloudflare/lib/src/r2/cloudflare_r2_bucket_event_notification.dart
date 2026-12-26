@@ -72,28 +72,28 @@ extension type const R2BucketEventNotificationActions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const R2BucketEventNotificationActions.arg(TfArg<String> arg) : this._(arg);
 
-  static const putobject = R2BucketEventNotificationActions._(
+  static const putObject = R2BucketEventNotificationActions._(
     TfArgLiteral('PutObject'),
   );
-  static const copyobject = R2BucketEventNotificationActions._(
+  static const copyObject = R2BucketEventNotificationActions._(
     TfArgLiteral('CopyObject'),
   );
-  static const deleteobject = R2BucketEventNotificationActions._(
+  static const deleteObject = R2BucketEventNotificationActions._(
     TfArgLiteral('DeleteObject'),
   );
-  static const completemultipartupload = R2BucketEventNotificationActions._(
+  static const completeMultipartUpload = R2BucketEventNotificationActions._(
     TfArgLiteral('CompleteMultipartUpload'),
   );
-  static const lifecycledeletion = R2BucketEventNotificationActions._(
+  static const lifecycleDeletion = R2BucketEventNotificationActions._(
     TfArgLiteral('LifecycleDeletion'),
   );
 
   static const List<R2BucketEventNotificationActions> values = [
-    putobject,
-    copyobject,
-    deleteobject,
-    completemultipartupload,
-    lifecycledeletion,
+    putObject,
+    copyObject,
+    deleteObject,
+    completeMultipartUpload,
+    lifecycleDeletion,
   ];
 }
 

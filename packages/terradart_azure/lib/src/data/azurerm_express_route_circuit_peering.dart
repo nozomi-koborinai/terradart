@@ -19,20 +19,20 @@ extension type const DataExpressRouteCircuitPeeringType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataExpressRouteCircuitPeeringType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureprivatepeering = DataExpressRouteCircuitPeeringType._(
+  static const azurePrivatePeering = DataExpressRouteCircuitPeeringType._(
     TfArgLiteral('AzurePrivatePeering'),
   );
-  static const azurepublicpeering = DataExpressRouteCircuitPeeringType._(
+  static const azurePublicPeering = DataExpressRouteCircuitPeeringType._(
     TfArgLiteral('AzurePublicPeering'),
   );
-  static const microsoftpeering = DataExpressRouteCircuitPeeringType._(
+  static const microsoftPeering = DataExpressRouteCircuitPeeringType._(
     TfArgLiteral('MicrosoftPeering'),
   );
 
   static const List<DataExpressRouteCircuitPeeringType> values = [
-    azureprivatepeering,
-    azurepublicpeering,
-    microsoftpeering,
+    azurePrivatePeering,
+    azurePublicPeering,
+    microsoftPeering,
   ];
 }
 

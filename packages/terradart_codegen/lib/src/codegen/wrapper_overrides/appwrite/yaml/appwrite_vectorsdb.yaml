@@ -4,3 +4,11 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - name
+  - enabled
+  - specification
+  - replicas
+  - sync_mode
+  - project_id

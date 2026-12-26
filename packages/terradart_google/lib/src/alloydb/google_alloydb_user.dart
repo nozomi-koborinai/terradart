@@ -6,7 +6,10 @@ import 'package:terradart_core/terradart_core.dart';
 import '../alloydb/google_alloydb_cluster.dart' show GoogleAlloydbCluster;
 
 /// Sensitive field paths for `google_alloydb_user`.
-const Set<String> _googleAlloydbUserSensitive = <String>{'password'};
+const Set<String> _googleAlloydbUserSensitive = <String>{
+  'password',
+  'password_wo',
+};
 
 /// `user_type` — built-in vs IAM-authenticated user.
 extension type const AlloydbUserType._(TfArg<String> _)
@@ -39,7 +42,7 @@ sealed class AlloydbUserPassword {
       AlloydbUserPasswordChoice;
 
   /// Sets `password_wo`.
-  const factory AlloydbUserPassword.passwordWo(TfArg<String> passwordWo) =
+  const factory AlloydbUserPassword.passwordWo(Sensitive<String> passwordWo) =
       AlloydbUserPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -78,7 +81,7 @@ final class AlloydbUserPasswordChoice extends AlloydbUserPassword {
 final class AlloydbUserPasswordWo extends AlloydbUserPassword {
   const AlloydbUserPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override
@@ -112,13 +115,13 @@ final class AlloydbUserPasswordWo extends AlloydbUserPassword {
 ///   clusterId: .literal('cluster'),
 ///   location: .literal('us-central1'),
 /// ));
-/// const dbPassword = 'secret';
+/// final dbPassword = variable<String>('db_password', sensitive: true);
 /// GoogleAlloydbUser(
 ///   'app',
 ///   cluster: cluster.ref,
 ///   userId: TfArg.literal('app'),
 ///   userType: AlloydbUserType.alloydbBuiltIn,
-///   password: .passwordWo(.literal(dbPassword)),
+///   password: .passwordWo(dbPassword),
 ///   passwordWoVersion: TfArg.literal('1'),
 /// );
 /// ```

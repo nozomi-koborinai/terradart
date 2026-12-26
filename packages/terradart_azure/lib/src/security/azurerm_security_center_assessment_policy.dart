@@ -24,10 +24,10 @@ extension type const SecurityCenterAssessmentPolicyCategories._(TfArg<String> _)
   static const data = SecurityCenterAssessmentPolicyCategories._(
     TfArgLiteral('Data'),
   );
-  static const identityandaccess = SecurityCenterAssessmentPolicyCategories._(
+  static const identityAndAccess = SecurityCenterAssessmentPolicyCategories._(
     TfArgLiteral('IdentityAndAccess'),
   );
-  static const iot = SecurityCenterAssessmentPolicyCategories._(
+  static const ioT = SecurityCenterAssessmentPolicyCategories._(
     TfArgLiteral('IoT'),
   );
   static const networking = SecurityCenterAssessmentPolicyCategories._(
@@ -38,8 +38,8 @@ extension type const SecurityCenterAssessmentPolicyCategories._(TfArg<String> _)
     unknown,
     compute,
     data,
-    identityandaccess,
-    iot,
+    identityAndAccess,
+    ioT,
     networking,
   ];
 }
@@ -54,40 +54,40 @@ extension type const SecurityCenterAssessmentPolicyThreats._(TfArg<String> _)
   const SecurityCenterAssessmentPolicyThreats.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const accountbreach = SecurityCenterAssessmentPolicyThreats._(
+  static const accountBreach = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('AccountBreach'),
   );
-  static const dataexfiltration = SecurityCenterAssessmentPolicyThreats._(
+  static const dataExfiltration = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('DataExfiltration'),
   );
-  static const dataspillage = SecurityCenterAssessmentPolicyThreats._(
+  static const dataSpillage = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('DataSpillage'),
   );
-  static const maliciousinsider = SecurityCenterAssessmentPolicyThreats._(
+  static const maliciousInsider = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('MaliciousInsider'),
   );
-  static const elevationofprivilege = SecurityCenterAssessmentPolicyThreats._(
+  static const elevationOfPrivilege = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('ElevationOfPrivilege'),
   );
-  static const threatresistance = SecurityCenterAssessmentPolicyThreats._(
+  static const threatResistance = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('ThreatResistance'),
   );
-  static const missingcoverage = SecurityCenterAssessmentPolicyThreats._(
+  static const missingCoverage = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('MissingCoverage'),
   );
-  static const denialofservice = SecurityCenterAssessmentPolicyThreats._(
+  static const denialOfService = SecurityCenterAssessmentPolicyThreats._(
     TfArgLiteral('DenialOfService'),
   );
 
   static const List<SecurityCenterAssessmentPolicyThreats> values = [
-    accountbreach,
-    dataexfiltration,
-    dataspillage,
-    maliciousinsider,
-    elevationofprivilege,
-    threatresistance,
-    missingcoverage,
-    denialofservice,
+    accountBreach,
+    dataExfiltration,
+    dataSpillage,
+    maliciousInsider,
+    elevationOfPrivilege,
+    threatResistance,
+    missingCoverage,
+    denialOfService,
   ];
 }
 

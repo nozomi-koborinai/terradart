@@ -257,14 +257,14 @@ extension type const SagemakerFeatureGroupStorageType._(TfArg<String> _)
   static const standardV2 = SagemakerFeatureGroupStorageType._(
     TfArgLiteral('Standard_V2'),
   );
-  static const inmemory = SagemakerFeatureGroupStorageType._(
+  static const inMemory = SagemakerFeatureGroupStorageType._(
     TfArgLiteral('InMemory'),
   );
 
   static const List<SagemakerFeatureGroupStorageType> values = [
     standard,
     standardV2,
-    inmemory,
+    inMemory,
   ];
 }
 
@@ -359,7 +359,7 @@ extension type const SagemakerFeatureGroupThroughputMode._(TfArg<String> _)
   const SagemakerFeatureGroupThroughputMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const ondemand = SagemakerFeatureGroupThroughputMode._(
+  static const onDemand = SagemakerFeatureGroupThroughputMode._(
     TfArgLiteral('OnDemand'),
   );
   static const provisioned = SagemakerFeatureGroupThroughputMode._(
@@ -367,7 +367,7 @@ extension type const SagemakerFeatureGroupThroughputMode._(TfArg<String> _)
   );
 
   static const List<SagemakerFeatureGroupThroughputMode> values = [
-    ondemand,
+    onDemand,
     provisioned,
   ];
 }

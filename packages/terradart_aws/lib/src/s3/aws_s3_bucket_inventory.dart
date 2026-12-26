@@ -42,80 +42,80 @@ extension type const S3BucketInventoryOptionalFields._(TfArg<String> _)
   const S3BucketInventoryOptionalFields.arg(TfArg<String> arg) : this._(arg);
 
   static const size = S3BucketInventoryOptionalFields._(TfArgLiteral('Size'));
-  static const lastmodifieddate = S3BucketInventoryOptionalFields._(
+  static const lastModifiedDate = S3BucketInventoryOptionalFields._(
     TfArgLiteral('LastModifiedDate'),
   );
-  static const storageclass = S3BucketInventoryOptionalFields._(
+  static const storageClass = S3BucketInventoryOptionalFields._(
     TfArgLiteral('StorageClass'),
   );
   static const etag = S3BucketInventoryOptionalFields._(TfArgLiteral('ETag'));
-  static const ismultipartuploaded = S3BucketInventoryOptionalFields._(
+  static const isMultipartUploaded = S3BucketInventoryOptionalFields._(
     TfArgLiteral('IsMultipartUploaded'),
   );
-  static const replicationstatus = S3BucketInventoryOptionalFields._(
+  static const replicationStatus = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ReplicationStatus'),
   );
-  static const encryptionstatus = S3BucketInventoryOptionalFields._(
+  static const encryptionStatus = S3BucketInventoryOptionalFields._(
     TfArgLiteral('EncryptionStatus'),
   );
-  static const objectlockretainuntildate = S3BucketInventoryOptionalFields._(
+  static const objectLockRetainUntilDate = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectLockRetainUntilDate'),
   );
-  static const objectlockmode = S3BucketInventoryOptionalFields._(
+  static const objectLockMode = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectLockMode'),
   );
-  static const objectlocklegalholdstatus = S3BucketInventoryOptionalFields._(
+  static const objectLockLegalHoldStatus = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectLockLegalHoldStatus'),
   );
-  static const objectlockeventholdstatus = S3BucketInventoryOptionalFields._(
+  static const objectLockEventHoldStatus = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectLockEventHoldStatus'),
   );
-  static const objectlockeventholdduration = S3BucketInventoryOptionalFields._(
+  static const objectLockEventHoldDuration = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectLockEventHoldDuration'),
   );
-  static const intelligenttieringaccesstier = S3BucketInventoryOptionalFields._(
+  static const intelligentTieringAccessTier = S3BucketInventoryOptionalFields._(
     TfArgLiteral('IntelligentTieringAccessTier'),
   );
-  static const bucketkeystatus = S3BucketInventoryOptionalFields._(
+  static const bucketKeyStatus = S3BucketInventoryOptionalFields._(
     TfArgLiteral('BucketKeyStatus'),
   );
-  static const checksumalgorithm = S3BucketInventoryOptionalFields._(
+  static const checksumAlgorithm = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ChecksumAlgorithm'),
   );
-  static const objectaccesscontrollist = S3BucketInventoryOptionalFields._(
+  static const objectAccessControlList = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectAccessControlList'),
   );
-  static const objectowner = S3BucketInventoryOptionalFields._(
+  static const objectOwner = S3BucketInventoryOptionalFields._(
     TfArgLiteral('ObjectOwner'),
   );
-  static const lifecycleexpirationdate = S3BucketInventoryOptionalFields._(
+  static const lifecycleExpirationDate = S3BucketInventoryOptionalFields._(
     TfArgLiteral('LifecycleExpirationDate'),
   );
-  static const intelligenttieringreferencedate =
+  static const intelligentTieringReferenceDate =
       S3BucketInventoryOptionalFields._(
         TfArgLiteral('IntelligentTieringReferenceDate'),
       );
 
   static const List<S3BucketInventoryOptionalFields> values = [
     size,
-    lastmodifieddate,
-    storageclass,
+    lastModifiedDate,
+    storageClass,
     etag,
-    ismultipartuploaded,
-    replicationstatus,
-    encryptionstatus,
-    objectlockretainuntildate,
-    objectlockmode,
-    objectlocklegalholdstatus,
-    objectlockeventholdstatus,
-    objectlockeventholdduration,
-    intelligenttieringaccesstier,
-    bucketkeystatus,
-    checksumalgorithm,
-    objectaccesscontrollist,
-    objectowner,
-    lifecycleexpirationdate,
-    intelligenttieringreferencedate,
+    isMultipartUploaded,
+    replicationStatus,
+    encryptionStatus,
+    objectLockRetainUntilDate,
+    objectLockMode,
+    objectLockLegalHoldStatus,
+    objectLockEventHoldStatus,
+    objectLockEventHoldDuration,
+    intelligentTieringAccessTier,
+    bucketKeyStatus,
+    checksumAlgorithm,
+    objectAccessControlList,
+    objectOwner,
+    lifecycleExpirationDate,
+    intelligentTieringReferenceDate,
   ];
 }
 

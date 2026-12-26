@@ -11,6 +11,7 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 /// Sensitive field paths for `azurerm_iothub_device_update_instance`.
 const Set<String> _azurermIothubDeviceUpdateInstanceSensitive = <String>{
   'diagnostic_storage_account.connection_string',
+  'diagnostic_storage_account.connection_string_wo',
 };
 
 /// Typed helper for the `diagnostic_storage_account` block of
@@ -26,7 +27,7 @@ final class IothubDeviceUpdateInstanceDiagnosticStorageAccount {
 
   final Sensitive<String>? connectionString;
 
-  final TfArg<String>? connectionStringWo;
+  final Sensitive<String>? connectionStringWo;
 
   final TfArg<num>? connectionStringWoVersion;
 

@@ -16,37 +16,37 @@ extension type const OamLinkResourceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OamLinkResourceTypes.arg(TfArg<String> arg) : this._(arg);
 
-  static const awsCloudwatchMetric = OamLinkResourceTypes._(
+  static const awsCloudWatchMetric = OamLinkResourceTypes._(
     TfArgLiteral('AWS::CloudWatch::Metric'),
   );
-  static const awsLogsLoggroup = OamLinkResourceTypes._(
+  static const awsLogsLogGroup = OamLinkResourceTypes._(
     TfArgLiteral('AWS::Logs::LogGroup'),
   );
   static const awsXrayTrace = OamLinkResourceTypes._(
     TfArgLiteral('AWS::XRay::Trace'),
   );
-  static const awsApplicationinsightsApplication = OamLinkResourceTypes._(
+  static const awsApplicationInsightsApplication = OamLinkResourceTypes._(
     TfArgLiteral('AWS::ApplicationInsights::Application'),
   );
-  static const awsInternetmonitorMonitor = OamLinkResourceTypes._(
+  static const awsInternetMonitorMonitor = OamLinkResourceTypes._(
     TfArgLiteral('AWS::InternetMonitor::Monitor'),
   );
-  static const awsApplicationsignalsService = OamLinkResourceTypes._(
+  static const awsApplicationSignalsService = OamLinkResourceTypes._(
     TfArgLiteral('AWS::ApplicationSignals::Service'),
   );
-  static const awsApplicationsignalsServicelevelobjective =
+  static const awsApplicationSignalsServiceLevelObjective =
       OamLinkResourceTypes._(
         TfArgLiteral('AWS::ApplicationSignals::ServiceLevelObjective'),
       );
 
   static const List<OamLinkResourceTypes> values = [
-    awsCloudwatchMetric,
-    awsLogsLoggroup,
+    awsCloudWatchMetric,
+    awsLogsLogGroup,
     awsXrayTrace,
-    awsApplicationinsightsApplication,
-    awsInternetmonitorMonitor,
-    awsApplicationsignalsService,
-    awsApplicationsignalsServicelevelobjective,
+    awsApplicationInsightsApplication,
+    awsInternetMonitorMonitor,
+    awsApplicationSignalsService,
+    awsApplicationSignalsServiceLevelObjective,
   ];
 }
 

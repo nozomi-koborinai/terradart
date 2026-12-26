@@ -250,16 +250,16 @@ extension type const StorageManagementPolicyBlobTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageManagementPolicyBlobTypes.arg(TfArg<String> arg) : this._(arg);
 
-  static const blockblob = StorageManagementPolicyBlobTypes._(
+  static const blockBlob = StorageManagementPolicyBlobTypes._(
     TfArgLiteral('blockBlob'),
   );
-  static const appendblob = StorageManagementPolicyBlobTypes._(
+  static const appendBlob = StorageManagementPolicyBlobTypes._(
     TfArgLiteral('appendBlob'),
   );
 
   static const List<StorageManagementPolicyBlobTypes> values = [
-    blockblob,
-    appendblob,
+    blockBlob,
+    appendBlob,
   ];
 }
 

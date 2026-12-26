@@ -10,7 +10,10 @@ import '../sql/google_sql_database_instance.dart'
 
 /// Sensitive field paths for `google_secret_manager_regional_secret_managed_rotation`.
 const Set<String> _googleSecretManagerRegionalSecretManagedRotationSensitive =
-    <String>{'cloud_sql_single_user_credentials.password'};
+    <String>{
+      'cloud_sql_single_user_credentials.password',
+      'cloud_sql_single_user_credentials.password_wo',
+    };
 
 /// Typed helper for the `cloud_sql_single_user_credentials` block of
 /// `google_secret_manager_regional_secret_managed_rotation` (derived from provider schema).
@@ -55,7 +58,7 @@ sealed class SecretManagerRegionalSecretManagedRotationPassword {
 
   /// Sets `password_wo`.
   const factory SecretManagerRegionalSecretManagedRotationPassword.passwordWo(
-    TfArg<String> passwordWo,
+    Sensitive<String> passwordWo,
   ) = SecretManagerRegionalSecretManagedRotationPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -87,7 +90,7 @@ final class SecretManagerRegionalSecretManagedRotationPasswordWo
     extends SecretManagerRegionalSecretManagedRotationPassword {
   const SecretManagerRegionalSecretManagedRotationPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override

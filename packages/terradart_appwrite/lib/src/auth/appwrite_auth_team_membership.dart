@@ -113,11 +113,11 @@ final class AuthTeamMembershipMemberPhone extends AuthTeamMembershipMember {
 final class AppwriteAuthTeamMembership extends Resource {
   AppwriteAuthTeamMembership(
     super.localName, {
+    required RefTo<AppwriteAuthTeam> teamId,
     required AuthTeamMembershipMember member,
+    required TfArg<List<String>> roles,
     TfArg<String>? name,
     RefTo<AppwriteProject>? projectId,
-    required TfArg<List<String>> roles,
-    required RefTo<AppwriteAuthTeam> teamId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -125,11 +125,11 @@ final class AppwriteAuthTeamMembership extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'team_id': teamId.encodeAs('id'),
            ...member.argMap,
+           'roles': roles,
            'name': ?name,
            'project_id': ?projectId?.encodeAs('id'),
-           'roles': roles,
-           'team_id': teamId.encodeAs('id'),
          },
        );
 

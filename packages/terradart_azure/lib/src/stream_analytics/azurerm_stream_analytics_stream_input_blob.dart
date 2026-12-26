@@ -26,7 +26,7 @@ extension type const StreamAnalyticsStreamInputBlobAuthenticationMode._(
   const StreamAnalyticsStreamInputBlobAuthenticationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsStreamInputBlobAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
@@ -35,7 +35,7 @@ extension type const StreamAnalyticsStreamInputBlobAuthenticationMode._(
   );
 
   static const List<StreamAnalyticsStreamInputBlobAuthenticationMode> values = [
-    connectionstring,
+    connectionString,
     msi,
   ];
 }

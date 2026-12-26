@@ -9,8 +9,10 @@ import '../compute/google_compute_security_policy.dart'
 /// Sensitive field paths for `google_compute_backend_service`.
 const Set<String> _googleComputeBackendServiceSensitive = <String>{
   'iap.oauth2_client_id',
+  'iap.oauth2_client_id_wo',
   'iap.oauth2_client_secret',
   'iap.oauth2_client_secret_sha256',
+  'iap.oauth2_client_secret_wo',
   'security_settings.aws_v4_authentication.access_key',
 };
 
@@ -790,7 +792,7 @@ sealed class ComputeBackendServiceOauth2ClientId {
 
   /// Sets `oauth2_client_id_wo`.
   const factory ComputeBackendServiceOauth2ClientId.oauth2ClientIdWo(
-    TfArg<String> oauth2ClientIdWo,
+    Sensitive<String> oauth2ClientIdWo,
   ) = ComputeBackendServiceOauth2ClientIdWo;
 
   /// The Terraform argument this choice sets.
@@ -824,7 +826,7 @@ final class ComputeBackendServiceOauth2ClientIdWo
     extends ComputeBackendServiceOauth2ClientId {
   const ComputeBackendServiceOauth2ClientIdWo(this.oauth2ClientIdWo);
 
-  final TfArg<String> oauth2ClientIdWo;
+  final Sensitive<String> oauth2ClientIdWo;
 
   @internal
   @override
@@ -852,7 +854,7 @@ sealed class ComputeBackendServiceOauth2ClientSecret {
 
   /// Sets `oauth2_client_secret_wo`.
   const factory ComputeBackendServiceOauth2ClientSecret.oauth2ClientSecretWo(
-    TfArg<String> oauth2ClientSecretWo,
+    Sensitive<String> oauth2ClientSecretWo,
   ) = ComputeBackendServiceOauth2ClientSecretWo;
 
   /// The Terraform argument this choice sets.
@@ -886,7 +888,7 @@ final class ComputeBackendServiceOauth2ClientSecretWo
     extends ComputeBackendServiceOauth2ClientSecret {
   const ComputeBackendServiceOauth2ClientSecretWo(this.oauth2ClientSecretWo);
 
-  final TfArg<String> oauth2ClientSecretWo;
+  final Sensitive<String> oauth2ClientSecretWo;
 
   @internal
   @override

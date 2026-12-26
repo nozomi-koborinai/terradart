@@ -11,6 +11,78 @@ import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy_set`.
 const Set<String> _cloudflareZeroTrustCwsPolicySetSensitive = <String>{};
 
+/// Exactly one of `filter`, `policy_set_id` on `data.cloudflare_zero_trust_cws_policy_set`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.filter(...)`.
+sealed class DataZeroTrustCwsPolicySetLookup {
+  const DataZeroTrustCwsPolicySetLookup();
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsPolicySetLookup.filter(
+    DataZeroTrustCwsPolicySetFilter filter,
+  ) = DataZeroTrustCwsPolicySetLookupFilter;
+
+  /// Sets `policy_set_id`.
+  const factory DataZeroTrustCwsPolicySetLookup.policySetId(
+    TfArg<String> policySetId,
+  ) = DataZeroTrustCwsPolicySetLookupPolicySetId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsPolicySetLookup.filter] choice: sets `filter`.
+final class DataZeroTrustCwsPolicySetLookupFilter
+    extends DataZeroTrustCwsPolicySetLookup {
+  const DataZeroTrustCwsPolicySetLookupFilter(this.filter);
+
+  final DataZeroTrustCwsPolicySetFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
+/// The [DataZeroTrustCwsPolicySetLookup.policySetId] choice: sets `policy_set_id`.
+final class DataZeroTrustCwsPolicySetLookupPolicySetId
+    extends DataZeroTrustCwsPolicySetLookup {
+  const DataZeroTrustCwsPolicySetLookupPolicySetId(this.policySetId);
+
+  final TfArg<String> policySetId;
+
+  @internal
+  @override
+  String get blockKey => 'policy_set_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'policy_set_id': policySetId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'policy_set_id': policySetId};
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_cws_policy_set` (derived from provider schema).
 @immutable
@@ -85,18 +157,13 @@ final class DataCloudflareZeroTrustCwsPolicySet extends Data {
   DataCloudflareZeroTrustCwsPolicySet(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? policySetId,
-    DataZeroTrustCwsPolicySetFilter? filter,
+    required DataZeroTrustCwsPolicySetLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'policy_set_id': ?policySetId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_cws_policy_set';

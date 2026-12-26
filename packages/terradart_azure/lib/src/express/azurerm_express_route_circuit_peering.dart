@@ -22,20 +22,20 @@ extension type const ExpressRouteCircuitPeeringType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ExpressRouteCircuitPeeringType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureprivatepeering = ExpressRouteCircuitPeeringType._(
+  static const azurePrivatePeering = ExpressRouteCircuitPeeringType._(
     TfArgLiteral('AzurePrivatePeering'),
   );
-  static const azurepublicpeering = ExpressRouteCircuitPeeringType._(
+  static const azurePublicPeering = ExpressRouteCircuitPeeringType._(
     TfArgLiteral('AzurePublicPeering'),
   );
-  static const microsoftpeering = ExpressRouteCircuitPeeringType._(
+  static const microsoftPeering = ExpressRouteCircuitPeeringType._(
     TfArgLiteral('MicrosoftPeering'),
   );
 
   static const List<ExpressRouteCircuitPeeringType> values = [
-    azureprivatepeering,
-    azurepublicpeering,
-    microsoftpeering,
+    azurePrivatePeering,
+    azurePublicPeering,
+    microsoftPeering,
   ];
 }
 

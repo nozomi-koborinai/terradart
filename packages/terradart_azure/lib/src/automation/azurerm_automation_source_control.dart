@@ -18,14 +18,14 @@ extension type const AutomationSourceControlType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutomationSourceControlType.arg(TfArg<String> arg) : this._(arg);
 
-  static const github = AutomationSourceControlType._(TfArgLiteral('GitHub'));
-  static const vsogit = AutomationSourceControlType._(TfArgLiteral('VsoGit'));
-  static const vsotfvc = AutomationSourceControlType._(TfArgLiteral('VsoTfvc'));
+  static const gitHub = AutomationSourceControlType._(TfArgLiteral('GitHub'));
+  static const vsoGit = AutomationSourceControlType._(TfArgLiteral('VsoGit'));
+  static const vsoTfvc = AutomationSourceControlType._(TfArgLiteral('VsoTfvc'));
 
   static const List<AutomationSourceControlType> values = [
-    github,
-    vsogit,
-    vsotfvc,
+    gitHub,
+    vsoGit,
+    vsoTfvc,
   ];
 }
 
@@ -65,13 +65,13 @@ extension type const AutomationSourceControlTokenType._(TfArg<String> _)
   static const oauth = AutomationSourceControlTokenType._(
     TfArgLiteral('Oauth'),
   );
-  static const personalaccesstoken = AutomationSourceControlTokenType._(
+  static const personalAccessToken = AutomationSourceControlTokenType._(
     TfArgLiteral('PersonalAccessToken'),
   );
 
   static const List<AutomationSourceControlTokenType> values = [
     oauth,
-    personalaccesstoken,
+    personalAccessToken,
   ];
 }
 

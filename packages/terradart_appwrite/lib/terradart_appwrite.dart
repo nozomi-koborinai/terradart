@@ -80,7 +80,7 @@
 ///     'db_password',
 ///     // a string with a reference inside
 ///     name: .expression('/${role.name.interpolation}/db_password'),
-///     type: .securestring, // one of a fixed set
+///     type: .secureString, // one of a fixed set
 ///     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
 ///     value: .value(dbPassword), // a secret
 ///   ),
