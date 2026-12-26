@@ -263,6 +263,10 @@ extension type const CloudwatchomniAccessGrantOperator._(TfArg<String> _)
 }
 
 /// Factory wrapper for `aws_cloudwatchomni_access_grant`.
+///
+/// [scopedAction] is required for the `CUSTOM` [permission], and
+/// [principalAttribute] works only with the `IDC_USER` [principalType].
+/// Changing anything except [tags] replaces the grant.
 final class AwsCloudwatchomniAccessGrant extends Resource {
   AwsCloudwatchomniAccessGrant(
     super.localName, {

@@ -131,6 +131,7 @@ AwsBedrockagentcoreGateway.authorizerType: 'AWS_IAM'
 AwsBedrockagentcoreMemoryStrategy.type: 'SEMANTIC'
 AwsBedrockagentcoreOauth2CredentialProvider.credentialProviderVendor: 'GoogleOauth2'
 AwsBedrockagentcorePolicy.policyEngineId: 'T0OLrnw-qkcm9dd3b0'
+AwsBedrockdataautomationBlueprint.schema: '{"class":"leftover","type":"object","properties":{}}'
 AwsBudgetsBudget.budgetType: 'USAGE'
 AwsBudgetsBudget.timeUnit: 'DAILY'
 AwsBudgetsBudgetAction.actionType: 'APPLY_IAM_POLICY'
@@ -415,6 +416,10 @@ AwsLambdaFunctionRecursionConfig.recursiveLoop: 'Allow'
 AwsLambdaFunctionScalingConfig.qualifier: '1'
 AwsLambdaInvocation.input: '${policy}'
 AwsLambdacoreNetworkConnector.operatorRole: '${arn}'
+AwsLambdawebFunctionRevision.buildConfig:
+  include: true
+AwsLambdawebFunctionRevision.serviceConfig:
+  include: true
 AwsLexBotAlias.botVersion: '$LATEST'
 AwsLexv2modelsBotVersion.localeSpecification:
   dart: '{''en_US'': {''source_bot_version'': ''DRAFT''}}'
@@ -454,6 +459,9 @@ AwsNetworkmonitorProbe.protocol: 'TCP'
 AwsNetworksecuritymanagerAdminAccount.priority:
   value: 1
   why: 'aws_networksecuritymanager_admin_account.networksecuritymanager_admin_account.priority rejected 200: Attribute priority value must be between 1 and 10, got: 200 (sibling AwsVpclatticeListenerRule.priority)'
+AwsNetworksecuritymanagerRule.configuration: '{"DefaultAction":{"Allow":{}}}'
+AwsNetworksecuritymanagerScope.scopeConfiguration:
+  include: true
 AwsNotificationsEventRule.source: 'awsO1avdq40u4icn'
 AwsNotificationsManagedNotificationAccountContactAssociation.contactIdentifier: 'ACCOUNT_PRIMARY'
 AwsOamLink.resourceTypes: ['AWS::CloudWatch::Metric']
@@ -507,6 +515,8 @@ AwsRdsClusterEndpoint.customEndpointType: 'READER'
 AwsRdsClusterInstance.engine: 'aurora-mysql'
 AwsRdsCustomDbEngineVersion.engine: 'custom-oracle-ee'
 AwsRdsInstanceState.state: 'available'
+AwsRdsTenantDatabase.skipFinalSnapshot:
+  include: true
 AwsRedshiftAuthenticationProfile.authenticationProfileContent: '${policy}'
 AwsRedshiftEndpointAuthorization.account: '123456789012'
 AwsRedshiftUsageLimit.featureType: 'spectrum'
@@ -844,6 +854,12 @@ IotIndexingConfigurationThingGroupIndexingConfiguration.thingGroupIndexingMode: 
 IotIndexingConfigurationThingIndexingConfiguration.thingIndexingMode: 'OFF'
 LambdaCodeSigningConfigAllowedPublishers.signingProfileVersionArns: ['${arn}']
 LambdacoreNetworkConnectorVpcEgressConfiguration.associatedComputeResourceTypes: ['MicroVm']
+LambdawebFunctionRevisionBuildConfig.codeConfig:
+  include: true
+  why: 'aws_lambdaweb_function_revision.lambdaweb_function_revision: Block build_config[0].code_config must have a configuration value as the provider has marked it as required'
+LambdawebFunctionRevisionBuildConfig.runtimeConfig:
+  include: true
+  why: 'aws_lambdaweb_function_revision.lambdaweb_function_revision: Block build_config[0].runtime_config must have a configuration value as the provider has marked it as required'
 LbListenerDefaultAction.type: 'forward'
 LbListenerRuleAction.type: 'forward'
 LexBotIntent.intentVersion: '$LATEST'
@@ -875,6 +891,9 @@ NetworkflowmonitorMonitorLocalResource.type: 'AWS::EC2::VPC'
 NetworkflowmonitorScopeTargetId.accountId: '123456789012'
 NetworkflowmonitorScopeTargetIdentifier.targetType: 'ACCOUNT'
 NetworkmanagerConnectAttachmentOptions.protocol: 'GRE'
+NetworksecuritymanagerScopeConfiguration.resourceScope:
+  include: true
+  why: 'aws_networksecuritymanager_scope.networksecuritymanager_scope: Block scope_configuration[0].resource_scope must have a configuration value as the provider has marked it as required'
 ObservabilityadminCentralizationRuleForOrganizationDestination.account: '123456789012'
 ObservabilityadminCentralizationRuleForOrganizationSource.regions: ['us-east-1']
 ObservabilityadminS3TableIntegrationEncryption.sseAlgorithm: 'aws:kms'

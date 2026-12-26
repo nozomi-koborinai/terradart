@@ -10,6 +10,9 @@ const Set<String>
 _awsPinpointsmsvoicev2AccountDefaultProtectConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_account_default_protect_configuration`.
+///
+/// An account has one default in each Region. Creating this resource replaces
+/// the existing default, and destroying it leaves the account without one.
 final class AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration
     extends Resource {
   AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration(

@@ -209,6 +209,10 @@ final class ContinuumIntegrationS3 {
 }
 
 /// Factory wrapper for `aws_continuum_integration`.
+///
+/// Access tokens and the GitHub authorization values are stored in Terraform
+/// state. The GitHub values come from an OAuth callback, so a person has to
+/// authorize the app before the first apply.
 final class AwsContinuumIntegration extends Resource {
   AwsContinuumIntegration(
     super.localName, {

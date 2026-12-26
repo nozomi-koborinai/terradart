@@ -102,6 +102,10 @@ extension type const BedrockEnforcedGuardrailConfigurationSystem._(
 }
 
 /// Factory wrapper for `aws_bedrock_enforced_guardrail_configuration`.
+///
+/// An account has one enforced guardrail configuration in each Region, and it
+/// applies to every Bedrock inference call there. Declare it in one Stack
+/// only: a second one overwrites the first.
 final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
   AwsBedrockEnforcedGuardrailConfiguration(
     super.localName, {

@@ -1080,6 +1080,11 @@ final class OdbAutonomousDatabaseTransportableTablespace {
 }
 
 /// Factory wrapper for `aws_odb_autonomous_database`.
+///
+/// [source] decides which inputs are required. A new database (`NONE`) needs the
+/// network, name, workload, compute, storage, license and admin password; the
+/// other sources read them from [sourceConfiguration]. [kmsKeyId] applies only
+/// when [encryptionKeyProvider] is `AWS_KMS`.
 final class AwsOdbAutonomousDatabase extends Resource {
   AwsOdbAutonomousDatabase(
     super.localName, {

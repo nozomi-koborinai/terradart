@@ -111,6 +111,11 @@ final class CloudwatchomniOrganizationAccessGrantPrincipalAttribute {
 }
 
 /// Factory wrapper for `aws_cloudwatchomni_organization_access_grant`.
+///
+/// Create it from the organization's management account, in the home Region of
+/// the organization domain. Trusted access for
+/// `observabilityadmin.amazonaws.com` must already be on in AWS Organizations.
+/// Changing anything except [tags] replaces the grant.
 final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
   AwsCloudwatchomniOrganizationAccessGrant(
     super.localName, {

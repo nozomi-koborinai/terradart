@@ -68,6 +68,11 @@ final class CloudwatchomniOrganizationDomainIdentityCenterConfiguration {
 }
 
 /// Factory wrapper for `aws_cloudwatchomni_organization_domain`.
+///
+/// Create it from the organization's management account, in the domain's home
+/// Region. Trusted access for `observabilityadmin.amazonaws.com` must already
+/// be on in AWS Organizations, and the management account must not have a
+/// CloudWatch Omni domain of its own.
 final class AwsCloudwatchomniOrganizationDomain extends Resource {
   AwsCloudwatchomniOrganizationDomain(
     super.localName, {

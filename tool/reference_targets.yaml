@@ -1793,6 +1793,15 @@ hashicorp/aws:
   - target: aws_lambda_function
     attribute: function_name
     slots: '(^|\.)function_name$'
+    exclude:
+      # Lambda Web functions.
+      - aws_lambdaweb_function.function_name
+      - aws_lambdaweb_function_endpoint.function_name
+      - aws_lambdaweb_function_revision.function_name
+  - target: aws_lambdaweb_function
+    attribute: function_name
+    slots: '^function_name$'
+    types: '^aws_lambdaweb_'
   - target: aws_lambda_function
     attribute: arn
     slots: '(^|\.)(lambda_function_arn|function_arn|lambda_arn)$'

@@ -177,18 +177,17 @@ final class NetworksecuritymanagerScopeAccountFilterInclude {
 @immutable
 final class NetworksecuritymanagerScopeResourceScope {
   const NetworksecuritymanagerScopeResourceScope({
-    required this.excludeOrIncludeOrIncludeAll,
+    required this.filter,
     required this.resourceType,
   });
 
-  final NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
-  excludeOrIncludeOrIncludeAll;
+  final NetworksecuritymanagerScopeFilter filter;
 
   final NetworksecuritymanagerScopeResourceType resourceType;
 
   @internal
   Map<String, Object?> encode() => {
-    ...excludeOrIncludeOrIncludeAll.encode(),
+    ...filter.encode(),
     'resource_type': resourceType.toTfJson(),
   };
 }
@@ -197,23 +196,23 @@ final class NetworksecuritymanagerScopeResourceScope {
 /// none and more than one, so each variant sets one of them.
 ///
 /// Pick one with a dot shorthand: `.exclude(...)`.
-sealed class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
-  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll();
+sealed class NetworksecuritymanagerScopeFilter {
+  const NetworksecuritymanagerScopeFilter();
 
   /// Sets `exclude`.
-  const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.exclude(
+  const factory NetworksecuritymanagerScopeFilter.exclude(
     List<NetworksecuritymanagerScopeResourceScopeExclude> exclude,
-  ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude;
+  ) = NetworksecuritymanagerScopeFilterExclude;
 
   /// Sets `include`.
-  const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.include(
+  const factory NetworksecuritymanagerScopeFilter.include(
     List<NetworksecuritymanagerScopeResourceScopeInclude> include,
-  ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude;
+  ) = NetworksecuritymanagerScopeFilterInclude;
 
   /// Sets `include_all`.
-  const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.includeAll(
+  const factory NetworksecuritymanagerScopeFilter.includeAll(
     TfArg<bool> includeAll,
-  ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice;
+  ) = NetworksecuritymanagerScopeFilterIncludeAll;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -223,13 +222,10 @@ sealed class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAl
   Map<String, Object?> encode();
 }
 
-/// The [NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.exclude] choice: sets `exclude`.
-final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude
-    extends
-        NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
-  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude(
-    this.exclude,
-  );
+/// The [NetworksecuritymanagerScopeFilter.exclude] choice: sets `exclude`.
+final class NetworksecuritymanagerScopeFilterExclude
+    extends NetworksecuritymanagerScopeFilter {
+  const NetworksecuritymanagerScopeFilterExclude(this.exclude);
 
   final List<NetworksecuritymanagerScopeResourceScopeExclude> exclude;
 
@@ -244,13 +240,10 @@ final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
   };
 }
 
-/// The [NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.include] choice: sets `include`.
-final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude
-    extends
-        NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
-  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude(
-    this.include,
-  );
+/// The [NetworksecuritymanagerScopeFilter.include] choice: sets `include`.
+final class NetworksecuritymanagerScopeFilterInclude
+    extends NetworksecuritymanagerScopeFilter {
+  const NetworksecuritymanagerScopeFilterInclude(this.include);
 
   final List<NetworksecuritymanagerScopeResourceScopeInclude> include;
 
@@ -265,13 +258,10 @@ final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
   };
 }
 
-/// The [NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.includeAll] choice: sets `include_all`.
-final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice
-    extends
-        NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
-  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice(
-    this.includeAll,
-  );
+/// The [NetworksecuritymanagerScopeFilter.includeAll] choice: sets `include_all`.
+final class NetworksecuritymanagerScopeFilterIncludeAll
+    extends NetworksecuritymanagerScopeFilter {
+  const NetworksecuritymanagerScopeFilterIncludeAll(this.includeAll);
 
   final TfArg<bool> includeAll;
 

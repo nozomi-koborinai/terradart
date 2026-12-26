@@ -4,3 +4,8 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [kmsKeyArn] is required when [encryptionStrategy] is
+  /// [CloudwatchomniSpaceEncryptionStrategy.customerManaged]. An account can have one space in each
+  /// Region.

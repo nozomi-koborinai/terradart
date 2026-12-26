@@ -4,3 +4,7 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// A configuration set has one protect configuration. Creating this resource
+  /// replaces the one that is already associated.
