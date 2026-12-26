@@ -11739,7 +11739,7 @@ The inputs follow by library.
 ### AWS data sources take enums and one sealed `lookup`
 
 **Breaking (`terradart_aws`).** The limits that the provider's code puts on a
-data source are types now, as they are on a resource. 122 inputs with a fixed
+data source are types now, as they are on a resource. 121 inputs with a fixed
 value set take an enum, two of them on the resource `AwsSpotInstanceRequest`. 55
 data sources take their exclusive inputs as one sealed argument, which is
 `lookup` where the inputs identify the object. 6 blocks that the provider limits
@@ -12044,7 +12044,6 @@ The inputs and their enum types:
 - `DataAwsS3Object.checksumMode` → `DataS3ObjectChecksumMode`
 - `DataAwsS3Objects.encodingType` → `DataS3ObjectsEncodingType`
 - `DataAwsS3Objects.requestPayer` → `DataS3ObjectsRequestPayer`
-- `DataAwsSagemakerHubContent.hubContentType` → `DataSagemakerHubContentType`
 - `DataAwsSagemakerPrebuiltEcrImage.repositoryName` →
   `DataSagemakerPrebuiltEcrImageRepositoryName`
 - `DataAwsSavingsplansOfferings.currencies` →
