@@ -35,23 +35,23 @@ extension type const EventgridEventSubscriptionEventDeliverySchema._(
   const EventgridEventSubscriptionEventDeliverySchema.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cloudeventschemav10 =
+  static const cloudEventSchemaV10 =
       EventgridEventSubscriptionEventDeliverySchema._(
         TfArgLiteral('CloudEventSchemaV1_0'),
       );
-  static const custominputschema =
+  static const customInputSchema =
       EventgridEventSubscriptionEventDeliverySchema._(
         TfArgLiteral('CustomInputSchema'),
       );
-  static const eventgridschema =
+  static const eventGridSchema =
       EventgridEventSubscriptionEventDeliverySchema._(
         TfArgLiteral('EventGridSchema'),
       );
 
   static const List<EventgridEventSubscriptionEventDeliverySchema> values = [
-    cloudeventschemav10,
-    custominputschema,
-    eventgridschema,
+    cloudEventSchemaV10,
+    customInputSchema,
+    eventGridSchema,
   ];
 }
 
@@ -590,18 +590,18 @@ extension type const EventgridEventSubscriptionDeadLetterIdentityType._(
   const EventgridEventSubscriptionDeadLetterIdentityType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const systemassigned =
+  static const systemAssigned =
       EventgridEventSubscriptionDeadLetterIdentityType._(
         TfArgLiteral('SystemAssigned'),
       );
-  static const userassigned =
+  static const userAssigned =
       EventgridEventSubscriptionDeadLetterIdentityType._(
         TfArgLiteral('UserAssigned'),
       );
 
   static const List<EventgridEventSubscriptionDeadLetterIdentityType> values = [
-    systemassigned,
-    userassigned,
+    systemAssigned,
+    userAssigned,
   ];
 }
 

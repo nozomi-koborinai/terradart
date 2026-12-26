@@ -74,7 +74,7 @@ extension type const LogAnalyticsWorkspaceTableCustomLogType._(TfArg<String> _)
   static const boolean = LogAnalyticsWorkspaceTableCustomLogType._(
     TfArgLiteral('boolean'),
   );
-  static const datetime = LogAnalyticsWorkspaceTableCustomLogType._(
+  static const dateTime = LogAnalyticsWorkspaceTableCustomLogType._(
     TfArgLiteral('dateTime'),
   );
   static const dynamic = LogAnalyticsWorkspaceTableCustomLogType._(
@@ -98,7 +98,7 @@ extension type const LogAnalyticsWorkspaceTableCustomLogType._(TfArg<String> _)
 
   static const List<LogAnalyticsWorkspaceTableCustomLogType> values = [
     boolean,
-    datetime,
+    dateTime,
     dynamic,
     guid,
     int,

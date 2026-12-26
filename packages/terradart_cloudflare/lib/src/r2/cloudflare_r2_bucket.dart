@@ -66,11 +66,11 @@ extension type const R2BucketStorageClass._(TfArg<String> _)
   const R2BucketStorageClass.arg(TfArg<String> arg) : this._(arg);
 
   static const standard = R2BucketStorageClass._(TfArgLiteral('Standard'));
-  static const infrequentaccess = R2BucketStorageClass._(
+  static const infrequentAccess = R2BucketStorageClass._(
     TfArgLiteral('InfrequentAccess'),
   );
 
-  static const List<R2BucketStorageClass> values = [standard, infrequentaccess];
+  static const List<R2BucketStorageClass> values = [standard, infrequentAccess];
 }
 
 /// Factory wrapper for `cloudflare_r2_bucket`.

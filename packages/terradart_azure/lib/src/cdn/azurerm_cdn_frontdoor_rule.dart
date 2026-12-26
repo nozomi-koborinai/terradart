@@ -205,21 +205,21 @@ extension type const CdnFrontdoorRuleBehaviour._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleBehaviour.arg(TfArg<String> arg) : this._(arg);
 
-  static const honororigin = CdnFrontdoorRuleBehaviour._(
+  static const honorOrigin = CdnFrontdoorRuleBehaviour._(
     TfArgLiteral('HonorOrigin'),
   );
-  static const overridealways = CdnFrontdoorRuleBehaviour._(
+  static const overrideAlways = CdnFrontdoorRuleBehaviour._(
     TfArgLiteral('OverrideAlways'),
   );
-  static const overrideiforiginmissing = CdnFrontdoorRuleBehaviour._(
+  static const overrideIfOriginMissing = CdnFrontdoorRuleBehaviour._(
     TfArgLiteral('OverrideIfOriginMissing'),
   );
   static const disabled = CdnFrontdoorRuleBehaviour._(TfArgLiteral('Disabled'));
 
   static const List<CdnFrontdoorRuleBehaviour> values = [
-    honororigin,
-    overridealways,
-    overrideiforiginmissing,
+    honorOrigin,
+    overrideAlways,
+    overrideIfOriginMissing,
     disabled,
   ];
 }
@@ -234,26 +234,26 @@ extension type const CdnFrontdoorRuleQueryStringBehaviour._(TfArg<String> _)
   const CdnFrontdoorRuleQueryStringBehaviour.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const ignorequerystring = CdnFrontdoorRuleQueryStringBehaviour._(
+  static const ignoreQueryString = CdnFrontdoorRuleQueryStringBehaviour._(
     TfArgLiteral('IgnoreQueryString'),
   );
-  static const ignorespecifiedquerystrings =
+  static const ignoreSpecifiedQueryStrings =
       CdnFrontdoorRuleQueryStringBehaviour._(
         TfArgLiteral('IgnoreSpecifiedQueryStrings'),
       );
-  static const includespecifiedquerystrings =
+  static const includeSpecifiedQueryStrings =
       CdnFrontdoorRuleQueryStringBehaviour._(
         TfArgLiteral('IncludeSpecifiedQueryStrings'),
       );
-  static const usequerystring = CdnFrontdoorRuleQueryStringBehaviour._(
+  static const useQueryString = CdnFrontdoorRuleQueryStringBehaviour._(
     TfArgLiteral('UseQueryString'),
   );
 
   static const List<CdnFrontdoorRuleQueryStringBehaviour> values = [
-    ignorequerystring,
-    ignorespecifiedquerystrings,
-    includespecifiedquerystrings,
-    usequerystring,
+    ignoreQueryString,
+    ignoreSpecifiedQueryStrings,
+    includeSpecifiedQueryStrings,
+    useQueryString,
   ];
 }
 
@@ -288,20 +288,20 @@ extension type const CdnFrontdoorRuleForwardingProtocol._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleForwardingProtocol.arg(TfArg<String> arg) : this._(arg);
 
-  static const httponly = CdnFrontdoorRuleForwardingProtocol._(
+  static const httpOnly = CdnFrontdoorRuleForwardingProtocol._(
     TfArgLiteral('HttpOnly'),
   );
-  static const httpsonly = CdnFrontdoorRuleForwardingProtocol._(
+  static const httpsOnly = CdnFrontdoorRuleForwardingProtocol._(
     TfArgLiteral('HttpsOnly'),
   );
-  static const matchrequest = CdnFrontdoorRuleForwardingProtocol._(
+  static const matchRequest = CdnFrontdoorRuleForwardingProtocol._(
     TfArgLiteral('MatchRequest'),
   );
 
   static const List<CdnFrontdoorRuleForwardingProtocol> values = [
-    httponly,
-    httpsonly,
-    matchrequest,
+    httpOnly,
+    httpsOnly,
+    matchRequest,
   ];
 }
 
@@ -354,14 +354,14 @@ extension type const CdnFrontdoorRuleRedirectProtocol._(TfArg<String> _)
   static const https = CdnFrontdoorRuleRedirectProtocol._(
     TfArgLiteral('Https'),
   );
-  static const matchrequest = CdnFrontdoorRuleRedirectProtocol._(
+  static const matchRequest = CdnFrontdoorRuleRedirectProtocol._(
     TfArgLiteral('MatchRequest'),
   );
 
   static const List<CdnFrontdoorRuleRedirectProtocol> values = [
     http,
     https,
-    matchrequest,
+    matchRequest,
   ];
 }
 
@@ -376,18 +376,18 @@ extension type const CdnFrontdoorRuleRedirectType._(TfArg<String> _)
 
   static const found = CdnFrontdoorRuleRedirectType._(TfArgLiteral('Found'));
   static const moved = CdnFrontdoorRuleRedirectType._(TfArgLiteral('Moved'));
-  static const permanentredirect = CdnFrontdoorRuleRedirectType._(
+  static const permanentRedirect = CdnFrontdoorRuleRedirectType._(
     TfArgLiteral('PermanentRedirect'),
   );
-  static const temporaryredirect = CdnFrontdoorRuleRedirectType._(
+  static const temporaryRedirect = CdnFrontdoorRuleRedirectType._(
     TfArgLiteral('TemporaryRedirect'),
   );
 
   static const List<CdnFrontdoorRuleRedirectType> values = [
     found,
     moved,
-    permanentredirect,
-    temporaryredirect,
+    permanentRedirect,
+    temporaryRedirect,
   ];
 }
 
@@ -551,85 +551,85 @@ extension type const CdnFrontdoorRuleClientPortOperator._(TfArg<String> _)
   const CdnFrontdoorRuleClientPortOperator.arg(TfArg<String> arg) : this._(arg);
 
   static const any = CdnFrontdoorRuleClientPortOperator._(TfArgLiteral('Any'));
-  static const notany = CdnFrontdoorRuleClientPortOperator._(
+  static const notAny = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotAny'),
   );
-  static const beginswith = CdnFrontdoorRuleClientPortOperator._(
+  static const beginsWith = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('BeginsWith'),
   );
-  static const notbeginswith = CdnFrontdoorRuleClientPortOperator._(
+  static const notBeginsWith = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotBeginsWith'),
   );
   static const contains = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('Contains'),
   );
-  static const notcontains = CdnFrontdoorRuleClientPortOperator._(
+  static const notContains = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotContains'),
   );
-  static const endswith = CdnFrontdoorRuleClientPortOperator._(
+  static const endsWith = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('EndsWith'),
   );
-  static const notendswith = CdnFrontdoorRuleClientPortOperator._(
+  static const notEndsWith = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotEndsWith'),
   );
   static const equal = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('Equal'),
   );
-  static const notequal = CdnFrontdoorRuleClientPortOperator._(
+  static const notEqual = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotEqual'),
   );
-  static const greaterthan = CdnFrontdoorRuleClientPortOperator._(
+  static const greaterThan = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const notgreaterthan = CdnFrontdoorRuleClientPortOperator._(
+  static const notGreaterThan = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotGreaterThan'),
   );
-  static const greaterthanorequal = CdnFrontdoorRuleClientPortOperator._(
+  static const greaterThanOrEqual = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const notgreaterthanorequal = CdnFrontdoorRuleClientPortOperator._(
+  static const notGreaterThanOrEqual = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotGreaterThanOrEqual'),
   );
-  static const lessthan = CdnFrontdoorRuleClientPortOperator._(
+  static const lessThan = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const notlessthan = CdnFrontdoorRuleClientPortOperator._(
+  static const notLessThan = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotLessThan'),
   );
-  static const lessthanorequal = CdnFrontdoorRuleClientPortOperator._(
+  static const lessThanOrEqual = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
-  static const notlessthanorequal = CdnFrontdoorRuleClientPortOperator._(
+  static const notLessThanOrEqual = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotLessThanOrEqual'),
   );
-  static const regex = CdnFrontdoorRuleClientPortOperator._(
+  static const regEx = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('RegEx'),
   );
-  static const notregex = CdnFrontdoorRuleClientPortOperator._(
+  static const notRegEx = CdnFrontdoorRuleClientPortOperator._(
     TfArgLiteral('NotRegEx'),
   );
 
   static const List<CdnFrontdoorRuleClientPortOperator> values = [
     any,
-    notany,
-    beginswith,
-    notbeginswith,
+    notAny,
+    beginsWith,
+    notBeginsWith,
     contains,
-    notcontains,
-    endswith,
-    notendswith,
+    notContains,
+    endsWith,
+    notEndsWith,
     equal,
-    notequal,
-    greaterthan,
-    notgreaterthan,
-    greaterthanorequal,
-    notgreaterthanorequal,
-    lessthan,
-    notlessthan,
-    lessthanorequal,
-    notlessthanorequal,
-    regex,
-    notregex,
+    notEqual,
+    greaterThan,
+    notGreaterThan,
+    greaterThanOrEqual,
+    notGreaterThanOrEqual,
+    lessThan,
+    notLessThan,
+    lessThanOrEqual,
+    notLessThanOrEqual,
+    regEx,
+    notRegEx,
   ];
 }
 
@@ -665,13 +665,13 @@ extension type const CdnFrontdoorRuleDeviceTypeOperator._(TfArg<String> _)
   static const equal = CdnFrontdoorRuleDeviceTypeOperator._(
     TfArgLiteral('Equal'),
   );
-  static const notequal = CdnFrontdoorRuleDeviceTypeOperator._(
+  static const notEqual = CdnFrontdoorRuleDeviceTypeOperator._(
     TfArgLiteral('NotEqual'),
   );
 
   static const List<CdnFrontdoorRuleDeviceTypeOperator> values = [
     equal,
-    notequal,
+    notEqual,
   ];
 }
 
@@ -733,14 +733,14 @@ extension type const CdnFrontdoorRuleTransforms._(TfArg<String> _)
   static const lowercase = CdnFrontdoorRuleTransforms._(
     TfArgLiteral('Lowercase'),
   );
-  static const removenulls = CdnFrontdoorRuleTransforms._(
+  static const removeNulls = CdnFrontdoorRuleTransforms._(
     TfArgLiteral('RemoveNulls'),
   );
   static const trim = CdnFrontdoorRuleTransforms._(TfArgLiteral('Trim'));
-  static const urldecode = CdnFrontdoorRuleTransforms._(
+  static const urlDecode = CdnFrontdoorRuleTransforms._(
     TfArgLiteral('UrlDecode'),
   );
-  static const urlencode = CdnFrontdoorRuleTransforms._(
+  static const urlEncode = CdnFrontdoorRuleTransforms._(
     TfArgLiteral('UrlEncode'),
   );
   static const uppercase = CdnFrontdoorRuleTransforms._(
@@ -749,10 +749,10 @@ extension type const CdnFrontdoorRuleTransforms._(TfArg<String> _)
 
   static const List<CdnFrontdoorRuleTransforms> values = [
     lowercase,
-    removenulls,
+    removeNulls,
     trim,
-    urldecode,
-    urlencode,
+    urlDecode,
+    urlEncode,
     uppercase,
   ];
 }
@@ -881,24 +881,24 @@ extension type const CdnFrontdoorRuleRemoteAddressOperator._(TfArg<String> _)
   const CdnFrontdoorRuleRemoteAddressOperator.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const geomatch = CdnFrontdoorRuleRemoteAddressOperator._(
+  static const geoMatch = CdnFrontdoorRuleRemoteAddressOperator._(
     TfArgLiteral('GeoMatch'),
   );
-  static const notgeomatch = CdnFrontdoorRuleRemoteAddressOperator._(
+  static const notGeoMatch = CdnFrontdoorRuleRemoteAddressOperator._(
     TfArgLiteral('NotGeoMatch'),
   );
   static const ipmatch = CdnFrontdoorRuleRemoteAddressOperator._(
     TfArgLiteral('IPMatch'),
   );
-  static const notipmatch = CdnFrontdoorRuleRemoteAddressOperator._(
+  static const notIpmatch = CdnFrontdoorRuleRemoteAddressOperator._(
     TfArgLiteral('NotIPMatch'),
   );
 
   static const List<CdnFrontdoorRuleRemoteAddressOperator> values = [
-    geomatch,
-    notgeomatch,
+    geoMatch,
+    notGeoMatch,
     ipmatch,
-    notipmatch,
+    notIpmatch,
   ];
 }
 
@@ -1124,93 +1124,93 @@ extension type const CdnFrontdoorRuleRequestPathOperator._(TfArg<String> _)
     : this._(arg);
 
   static const any = CdnFrontdoorRuleRequestPathOperator._(TfArgLiteral('Any'));
-  static const notany = CdnFrontdoorRuleRequestPathOperator._(
+  static const notAny = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotAny'),
   );
-  static const beginswith = CdnFrontdoorRuleRequestPathOperator._(
+  static const beginsWith = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('BeginsWith'),
   );
-  static const notbeginswith = CdnFrontdoorRuleRequestPathOperator._(
+  static const notBeginsWith = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotBeginsWith'),
   );
   static const contains = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('Contains'),
   );
-  static const notcontains = CdnFrontdoorRuleRequestPathOperator._(
+  static const notContains = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotContains'),
   );
-  static const endswith = CdnFrontdoorRuleRequestPathOperator._(
+  static const endsWith = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('EndsWith'),
   );
-  static const notendswith = CdnFrontdoorRuleRequestPathOperator._(
+  static const notEndsWith = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotEndsWith'),
   );
   static const equal = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('Equal'),
   );
-  static const notequal = CdnFrontdoorRuleRequestPathOperator._(
+  static const notEqual = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotEqual'),
   );
-  static const greaterthan = CdnFrontdoorRuleRequestPathOperator._(
+  static const greaterThan = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const notgreaterthan = CdnFrontdoorRuleRequestPathOperator._(
+  static const notGreaterThan = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotGreaterThan'),
   );
-  static const greaterthanorequal = CdnFrontdoorRuleRequestPathOperator._(
+  static const greaterThanOrEqual = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const notgreaterthanorequal = CdnFrontdoorRuleRequestPathOperator._(
+  static const notGreaterThanOrEqual = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotGreaterThanOrEqual'),
   );
-  static const lessthan = CdnFrontdoorRuleRequestPathOperator._(
+  static const lessThan = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const notlessthan = CdnFrontdoorRuleRequestPathOperator._(
+  static const notLessThan = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotLessThan'),
   );
-  static const lessthanorequal = CdnFrontdoorRuleRequestPathOperator._(
+  static const lessThanOrEqual = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
-  static const notlessthanorequal = CdnFrontdoorRuleRequestPathOperator._(
+  static const notLessThanOrEqual = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotLessThanOrEqual'),
   );
-  static const regex = CdnFrontdoorRuleRequestPathOperator._(
+  static const regEx = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('RegEx'),
   );
-  static const notregex = CdnFrontdoorRuleRequestPathOperator._(
+  static const notRegEx = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotRegEx'),
   );
   static const wildcard = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('Wildcard'),
   );
-  static const notwildcard = CdnFrontdoorRuleRequestPathOperator._(
+  static const notWildcard = CdnFrontdoorRuleRequestPathOperator._(
     TfArgLiteral('NotWildcard'),
   );
 
   static const List<CdnFrontdoorRuleRequestPathOperator> values = [
     any,
-    notany,
-    beginswith,
-    notbeginswith,
+    notAny,
+    beginsWith,
+    notBeginsWith,
     contains,
-    notcontains,
-    endswith,
-    notendswith,
+    notContains,
+    endsWith,
+    notEndsWith,
     equal,
-    notequal,
-    greaterthan,
-    notgreaterthan,
-    greaterthanorequal,
-    notgreaterthanorequal,
-    lessthan,
-    notlessthan,
-    lessthanorequal,
-    notlessthanorequal,
-    regex,
-    notregex,
+    notEqual,
+    greaterThan,
+    notGreaterThan,
+    greaterThanOrEqual,
+    notGreaterThanOrEqual,
+    lessThan,
+    notLessThan,
+    lessThanOrEqual,
+    notLessThanOrEqual,
+    regEx,
+    notRegEx,
     wildcard,
-    notwildcard,
+    notWildcard,
   ];
 }
 
@@ -1343,13 +1343,13 @@ extension type const CdnFrontdoorRuleSocketAddressOperator._(TfArg<String> _)
   static const ipmatch = CdnFrontdoorRuleSocketAddressOperator._(
     TfArgLiteral('IPMatch'),
   );
-  static const notipmatch = CdnFrontdoorRuleSocketAddressOperator._(
+  static const notIpmatch = CdnFrontdoorRuleSocketAddressOperator._(
     TfArgLiteral('NotIPMatch'),
   );
 
   static const List<CdnFrontdoorRuleSocketAddressOperator> values = [
     ipmatch,
-    notipmatch,
+    notIpmatch,
   ];
 }
 

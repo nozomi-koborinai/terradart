@@ -15,16 +15,16 @@ extension type const S3DirectoryBucketDataRedundancy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3DirectoryBucketDataRedundancy.arg(TfArg<String> arg) : this._(arg);
 
-  static const singleavailabilityzone = S3DirectoryBucketDataRedundancy._(
+  static const singleAvailabilityZone = S3DirectoryBucketDataRedundancy._(
     TfArgLiteral('SingleAvailabilityZone'),
   );
-  static const singlelocalzone = S3DirectoryBucketDataRedundancy._(
+  static const singleLocalZone = S3DirectoryBucketDataRedundancy._(
     TfArgLiteral('SingleLocalZone'),
   );
 
   static const List<S3DirectoryBucketDataRedundancy> values = [
-    singleavailabilityzone,
-    singlelocalzone,
+    singleAvailabilityZone,
+    singleLocalZone,
   ];
 }
 
@@ -67,16 +67,16 @@ extension type const S3DirectoryBucketLocationType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const S3DirectoryBucketLocationType.arg(TfArg<String> arg) : this._(arg);
 
-  static const availabilityzone = S3DirectoryBucketLocationType._(
+  static const availabilityZone = S3DirectoryBucketLocationType._(
     TfArgLiteral('AvailabilityZone'),
   );
-  static const localzone = S3DirectoryBucketLocationType._(
+  static const localZone = S3DirectoryBucketLocationType._(
     TfArgLiteral('LocalZone'),
   );
 
   static const List<S3DirectoryBucketLocationType> values = [
-    availabilityzone,
-    localzone,
+    availabilityZone,
+    localZone,
   ];
 }
 

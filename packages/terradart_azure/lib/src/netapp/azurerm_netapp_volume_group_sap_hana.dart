@@ -126,17 +126,17 @@ extension type const NetappVolumeGroupSapHanaEncryptionKeySource._(
   const NetappVolumeGroupSapHanaEncryptionKeySource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftKeyvault =
+  static const microsoftKeyVault =
       NetappVolumeGroupSapHanaEncryptionKeySource._(
         TfArgLiteral('Microsoft.KeyVault'),
       );
-  static const microsoftNetapp = NetappVolumeGroupSapHanaEncryptionKeySource._(
+  static const microsoftNetApp = NetappVolumeGroupSapHanaEncryptionKeySource._(
     TfArgLiteral('Microsoft.NetApp'),
   );
 
   static const List<NetappVolumeGroupSapHanaEncryptionKeySource> values = [
-    microsoftKeyvault,
-    microsoftNetapp,
+    microsoftKeyVault,
+    microsoftNetApp,
   ];
 }
 

@@ -48,37 +48,37 @@ extension type const BudgetsBudgetMetrics._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BudgetsBudgetMetrics.arg(TfArg<String> arg) : this._(arg);
 
-  static const blendedcost = BudgetsBudgetMetrics._(
+  static const blendedCost = BudgetsBudgetMetrics._(
     TfArgLiteral('BlendedCost'),
   );
-  static const unblendedcost = BudgetsBudgetMetrics._(
+  static const unblendedCost = BudgetsBudgetMetrics._(
     TfArgLiteral('UnblendedCost'),
   );
-  static const amortizedcost = BudgetsBudgetMetrics._(
+  static const amortizedCost = BudgetsBudgetMetrics._(
     TfArgLiteral('AmortizedCost'),
   );
-  static const netunblendedcost = BudgetsBudgetMetrics._(
+  static const netUnblendedCost = BudgetsBudgetMetrics._(
     TfArgLiteral('NetUnblendedCost'),
   );
-  static const netamortizedcost = BudgetsBudgetMetrics._(
+  static const netAmortizedCost = BudgetsBudgetMetrics._(
     TfArgLiteral('NetAmortizedCost'),
   );
-  static const usagequantity = BudgetsBudgetMetrics._(
+  static const usageQuantity = BudgetsBudgetMetrics._(
     TfArgLiteral('UsageQuantity'),
   );
-  static const normalizedusageamount = BudgetsBudgetMetrics._(
+  static const normalizedUsageAmount = BudgetsBudgetMetrics._(
     TfArgLiteral('NormalizedUsageAmount'),
   );
   static const hours = BudgetsBudgetMetrics._(TfArgLiteral('Hours'));
 
   static const List<BudgetsBudgetMetrics> values = [
-    blendedcost,
-    unblendedcost,
-    amortizedcost,
-    netunblendedcost,
-    netamortizedcost,
-    usagequantity,
-    normalizedusageamount,
+    blendedCost,
+    unblendedCost,
+    amortizedCost,
+    netUnblendedCost,
+    netAmortizedCost,
+    usageQuantity,
+    normalizedUsageAmount,
     hours,
   ];
 }

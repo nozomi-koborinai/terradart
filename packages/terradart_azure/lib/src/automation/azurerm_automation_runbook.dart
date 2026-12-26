@@ -21,17 +21,17 @@ extension type const AutomationRunbookType._(TfArg<String> _)
   const AutomationRunbookType.arg(TfArg<String> arg) : this._(arg);
 
   static const graph = AutomationRunbookType._(TfArgLiteral('Graph'));
-  static const graphpowershell = AutomationRunbookType._(
+  static const graphPowerShell = AutomationRunbookType._(
     TfArgLiteral('GraphPowerShell'),
   );
-  static const graphpowershellworkflow = AutomationRunbookType._(
+  static const graphPowerShellWorkflow = AutomationRunbookType._(
     TfArgLiteral('GraphPowerShellWorkflow'),
   );
-  static const powershell = AutomationRunbookType._(TfArgLiteral('PowerShell'));
-  static const powershell72 = AutomationRunbookType._(
+  static const powerShell = AutomationRunbookType._(TfArgLiteral('PowerShell'));
+  static const powerShell72 = AutomationRunbookType._(
     TfArgLiteral('PowerShell72'),
   );
-  static const powershellworkflow = AutomationRunbookType._(
+  static const powerShellWorkflow = AutomationRunbookType._(
     TfArgLiteral('PowerShellWorkflow'),
   );
   static const python = AutomationRunbookType._(TfArgLiteral('Python'));
@@ -41,11 +41,11 @@ extension type const AutomationRunbookType._(TfArg<String> _)
 
   static const List<AutomationRunbookType> values = [
     graph,
-    graphpowershell,
-    graphpowershellworkflow,
-    powershell,
-    powershell72,
-    powershellworkflow,
+    graphPowerShell,
+    graphPowerShellWorkflow,
+    powerShell,
+    powerShell72,
+    powerShellWorkflow,
     python,
     python3,
     python2,

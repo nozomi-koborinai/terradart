@@ -18,22 +18,22 @@ extension type const PolicyDefinitionMode._(TfArg<String> _)
 
   static const all = PolicyDefinitionMode._(TfArgLiteral('All'));
   static const indexed = PolicyDefinitionMode._(TfArgLiteral('Indexed'));
-  static const microsoftContainerserviceData = PolicyDefinitionMode._(
+  static const microsoftContainerServiceData = PolicyDefinitionMode._(
     TfArgLiteral('Microsoft.ContainerService.Data'),
   );
-  static const microsoftCustomerlockboxData = PolicyDefinitionMode._(
+  static const microsoftCustomerLockboxData = PolicyDefinitionMode._(
     TfArgLiteral('Microsoft.CustomerLockbox.Data'),
   );
-  static const microsoftDatacatalogData = PolicyDefinitionMode._(
+  static const microsoftDataCatalogData = PolicyDefinitionMode._(
     TfArgLiteral('Microsoft.DataCatalog.Data'),
   );
-  static const microsoftKeyvaultData = PolicyDefinitionMode._(
+  static const microsoftKeyVaultData = PolicyDefinitionMode._(
     TfArgLiteral('Microsoft.KeyVault.Data'),
   );
   static const microsoftKubernetesData = PolicyDefinitionMode._(
     TfArgLiteral('Microsoft.Kubernetes.Data'),
   );
-  static const microsoftMachinelearningservicesData = PolicyDefinitionMode._(
+  static const microsoftMachineLearningServicesData = PolicyDefinitionMode._(
     TfArgLiteral('Microsoft.MachineLearningServices.Data'),
   );
   static const microsoftNetworkData = PolicyDefinitionMode._(
@@ -46,12 +46,12 @@ extension type const PolicyDefinitionMode._(TfArg<String> _)
   static const List<PolicyDefinitionMode> values = [
     all,
     indexed,
-    microsoftContainerserviceData,
-    microsoftCustomerlockboxData,
-    microsoftDatacatalogData,
-    microsoftKeyvaultData,
+    microsoftContainerServiceData,
+    microsoftCustomerLockboxData,
+    microsoftDataCatalogData,
+    microsoftKeyVaultData,
     microsoftKubernetesData,
-    microsoftMachinelearningservicesData,
+    microsoftMachineLearningServicesData,
     microsoftNetworkData,
     microsoftSynapseData,
   ];

@@ -53,28 +53,28 @@ extension type const S3controlObjectLambdaAccessPointAllowedFeatures._(
   const S3controlObjectLambdaAccessPointAllowedFeatures.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const getobjectRange =
+  static const getObjectRange =
       S3controlObjectLambdaAccessPointAllowedFeatures._(
         TfArgLiteral('GetObject-Range'),
       );
-  static const getobjectPartnumber =
+  static const getObjectPartNumber =
       S3controlObjectLambdaAccessPointAllowedFeatures._(
         TfArgLiteral('GetObject-PartNumber'),
       );
-  static const headobjectRange =
+  static const headObjectRange =
       S3controlObjectLambdaAccessPointAllowedFeatures._(
         TfArgLiteral('HeadObject-Range'),
       );
-  static const headobjectPartnumber =
+  static const headObjectPartNumber =
       S3controlObjectLambdaAccessPointAllowedFeatures._(
         TfArgLiteral('HeadObject-PartNumber'),
       );
 
   static const List<S3controlObjectLambdaAccessPointAllowedFeatures> values = [
-    getobjectRange,
-    getobjectPartnumber,
-    headobjectRange,
-    headobjectPartnumber,
+    getObjectRange,
+    getObjectPartNumber,
+    headObjectRange,
+    headObjectPartNumber,
   ];
 }
 
@@ -109,24 +109,24 @@ extension type const S3controlObjectLambdaAccessPointActions._(TfArg<String> _)
   const S3controlObjectLambdaAccessPointActions.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const getobject = S3controlObjectLambdaAccessPointActions._(
+  static const getObject = S3controlObjectLambdaAccessPointActions._(
     TfArgLiteral('GetObject'),
   );
-  static const headobject = S3controlObjectLambdaAccessPointActions._(
+  static const headObject = S3controlObjectLambdaAccessPointActions._(
     TfArgLiteral('HeadObject'),
   );
-  static const listobjects = S3controlObjectLambdaAccessPointActions._(
+  static const listObjects = S3controlObjectLambdaAccessPointActions._(
     TfArgLiteral('ListObjects'),
   );
-  static const listobjectsv2 = S3controlObjectLambdaAccessPointActions._(
+  static const listObjectsV2 = S3controlObjectLambdaAccessPointActions._(
     TfArgLiteral('ListObjectsV2'),
   );
 
   static const List<S3controlObjectLambdaAccessPointActions> values = [
-    getobject,
-    headobject,
-    listobjects,
-    listobjectsv2,
+    getObject,
+    headObject,
+    listObjects,
+    listObjectsV2,
   ];
 }
 

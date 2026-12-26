@@ -18,71 +18,71 @@ extension type const ApiManagementEmailTemplateName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApiManagementEmailTemplateName.arg(TfArg<String> arg) : this._(arg);
 
-  static const accountcloseddeveloper = ApiManagementEmailTemplateName._(
+  static const accountClosedDeveloper = ApiManagementEmailTemplateName._(
     TfArgLiteral('AccountClosedDeveloper'),
   );
-  static const applicationapprovednotificationmessage =
+  static const applicationApprovedNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('ApplicationApprovedNotificationMessage'),
       );
-  static const confirmsignupidentitydefault = ApiManagementEmailTemplateName._(
+  static const confirmSignUpIdentityDefault = ApiManagementEmailTemplateName._(
     TfArgLiteral('ConfirmSignUpIdentityDefault'),
   );
-  static const emailchangeidentitydefault = ApiManagementEmailTemplateName._(
+  static const emailChangeIdentityDefault = ApiManagementEmailTemplateName._(
     TfArgLiteral('EmailChangeIdentityDefault'),
   );
-  static const inviteusernotificationmessage = ApiManagementEmailTemplateName._(
+  static const inviteUserNotificationMessage = ApiManagementEmailTemplateName._(
     TfArgLiteral('InviteUserNotificationMessage'),
   );
-  static const newcommentnotificationmessage = ApiManagementEmailTemplateName._(
+  static const newCommentNotificationMessage = ApiManagementEmailTemplateName._(
     TfArgLiteral('NewCommentNotificationMessage'),
   );
-  static const newdevelopernotificationmessage =
+  static const newDeveloperNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('NewDeveloperNotificationMessage'),
       );
-  static const newissuenotificationmessage = ApiManagementEmailTemplateName._(
+  static const newIssueNotificationMessage = ApiManagementEmailTemplateName._(
     TfArgLiteral('NewIssueNotificationMessage'),
   );
-  static const passwordresetbyadminnotificationmessage =
+  static const passwordResetByAdminNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('PasswordResetByAdminNotificationMessage'),
       );
-  static const passwordresetidentitydefault = ApiManagementEmailTemplateName._(
+  static const passwordResetIdentityDefault = ApiManagementEmailTemplateName._(
     TfArgLiteral('PasswordResetIdentityDefault'),
   );
-  static const purchasedevelopernotificationmessage =
+  static const purchaseDeveloperNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('PurchaseDeveloperNotificationMessage'),
       );
-  static const quotalimitapproachingdevelopernotificationmessage =
+  static const quotaLimitApproachingDeveloperNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('QuotaLimitApproachingDeveloperNotificationMessage'),
       );
-  static const rejectdevelopernotificationmessage =
+  static const rejectDeveloperNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('RejectDeveloperNotificationMessage'),
       );
-  static const requestdevelopernotificationmessage =
+  static const requestDeveloperNotificationMessage =
       ApiManagementEmailTemplateName._(
         TfArgLiteral('RequestDeveloperNotificationMessage'),
       );
 
   static const List<ApiManagementEmailTemplateName> values = [
-    accountcloseddeveloper,
-    applicationapprovednotificationmessage,
-    confirmsignupidentitydefault,
-    emailchangeidentitydefault,
-    inviteusernotificationmessage,
-    newcommentnotificationmessage,
-    newdevelopernotificationmessage,
-    newissuenotificationmessage,
-    passwordresetbyadminnotificationmessage,
-    passwordresetidentitydefault,
-    purchasedevelopernotificationmessage,
-    quotalimitapproachingdevelopernotificationmessage,
-    rejectdevelopernotificationmessage,
-    requestdevelopernotificationmessage,
+    accountClosedDeveloper,
+    applicationApprovedNotificationMessage,
+    confirmSignUpIdentityDefault,
+    emailChangeIdentityDefault,
+    inviteUserNotificationMessage,
+    newCommentNotificationMessage,
+    newDeveloperNotificationMessage,
+    newIssueNotificationMessage,
+    passwordResetByAdminNotificationMessage,
+    passwordResetIdentityDefault,
+    purchaseDeveloperNotificationMessage,
+    quotaLimitApproachingDeveloperNotificationMessage,
+    rejectDeveloperNotificationMessage,
+    requestDeveloperNotificationMessage,
   ];
 }
 

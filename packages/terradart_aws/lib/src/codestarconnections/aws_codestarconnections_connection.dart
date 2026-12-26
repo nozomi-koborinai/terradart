@@ -24,26 +24,26 @@ extension type const CodestarconnectionsConnectionProviderType._(
   static const bitbucket = CodestarconnectionsConnectionProviderType._(
     TfArgLiteral('Bitbucket'),
   );
-  static const github = CodestarconnectionsConnectionProviderType._(
+  static const gitHub = CodestarconnectionsConnectionProviderType._(
     TfArgLiteral('GitHub'),
   );
-  static const githubenterpriseserver =
+  static const gitHubEnterpriseServer =
       CodestarconnectionsConnectionProviderType._(
         TfArgLiteral('GitHubEnterpriseServer'),
       );
-  static const gitlab = CodestarconnectionsConnectionProviderType._(
+  static const gitLab = CodestarconnectionsConnectionProviderType._(
     TfArgLiteral('GitLab'),
   );
-  static const gitlabselfmanaged = CodestarconnectionsConnectionProviderType._(
+  static const gitLabSelfManaged = CodestarconnectionsConnectionProviderType._(
     TfArgLiteral('GitLabSelfManaged'),
   );
 
   static const List<CodestarconnectionsConnectionProviderType> values = [
     bitbucket,
-    github,
-    githubenterpriseserver,
-    gitlab,
-    gitlabselfmanaged,
+    gitHub,
+    gitHubEnterpriseServer,
+    gitLab,
+    gitLabSelfManaged,
   ];
 }
 

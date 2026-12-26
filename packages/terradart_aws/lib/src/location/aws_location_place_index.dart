@@ -27,7 +27,7 @@ extension type const LocationPlaceIndexIntendedUse._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LocationPlaceIndexIntendedUse.arg(TfArg<String> arg) : this._(arg);
 
-  static const singleuse = LocationPlaceIndexIntendedUse._(
+  static const singleUse = LocationPlaceIndexIntendedUse._(
     TfArgLiteral('SingleUse'),
   );
   static const storage = LocationPlaceIndexIntendedUse._(
@@ -35,7 +35,7 @@ extension type const LocationPlaceIndexIntendedUse._(TfArg<String> _)
   );
 
   static const List<LocationPlaceIndexIntendedUse> values = [
-    singleuse,
+    singleUse,
     storage,
   ];
 }

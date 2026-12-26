@@ -19,16 +19,16 @@ extension type const VirtualNetworkGatewayNatRuleMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualNetworkGatewayNatRuleMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const egresssnat = VirtualNetworkGatewayNatRuleMode._(
+  static const egressSnat = VirtualNetworkGatewayNatRuleMode._(
     TfArgLiteral('EgressSnat'),
   );
-  static const ingresssnat = VirtualNetworkGatewayNatRuleMode._(
+  static const ingressSnat = VirtualNetworkGatewayNatRuleMode._(
     TfArgLiteral('IngressSnat'),
   );
 
   static const List<VirtualNetworkGatewayNatRuleMode> values = [
-    egresssnat,
-    ingresssnat,
+    egressSnat,
+    ingressSnat,
   ];
 }
 

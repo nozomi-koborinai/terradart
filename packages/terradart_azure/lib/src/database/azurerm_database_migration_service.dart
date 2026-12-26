@@ -17,24 +17,24 @@ extension type const DatabaseMigrationServiceSkuName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DatabaseMigrationServiceSkuName.arg(TfArg<String> arg) : this._(arg);
 
-  static const premium4vcores = DatabaseMigrationServiceSkuName._(
+  static const premium4vCores = DatabaseMigrationServiceSkuName._(
     TfArgLiteral('Premium_4vCores'),
   );
-  static const standard1vcores = DatabaseMigrationServiceSkuName._(
+  static const standard1vCores = DatabaseMigrationServiceSkuName._(
     TfArgLiteral('Standard_1vCores'),
   );
-  static const standard2vcores = DatabaseMigrationServiceSkuName._(
+  static const standard2vCores = DatabaseMigrationServiceSkuName._(
     TfArgLiteral('Standard_2vCores'),
   );
-  static const standard4vcores = DatabaseMigrationServiceSkuName._(
+  static const standard4vCores = DatabaseMigrationServiceSkuName._(
     TfArgLiteral('Standard_4vCores'),
   );
 
   static const List<DatabaseMigrationServiceSkuName> values = [
-    premium4vcores,
-    standard1vcores,
-    standard2vcores,
-    standard4vcores,
+    premium4vCores,
+    standard1vCores,
+    standard2vCores,
+    standard4vCores,
   ];
 }
 

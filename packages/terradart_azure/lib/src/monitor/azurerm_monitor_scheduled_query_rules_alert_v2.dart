@@ -412,25 +412,25 @@ extension type const MonitorScheduledQueryRulesAlertV2Operator._(
   static const equal = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('Equal'),
   );
-  static const greaterthan = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const greaterThan = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const greaterThanOrEqual = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const lessthan = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const lessThan = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const lessThanOrEqual = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('LessThanOrEqual'),
   );
 
   static const List<MonitorScheduledQueryRulesAlertV2Operator> values = [
     equal,
-    greaterthan,
-    greaterthanorequal,
-    lessthan,
-    lessthanorequal,
+    greaterThan,
+    greaterThanOrEqual,
+    lessThan,
+    lessThanOrEqual,
   ];
 }
 

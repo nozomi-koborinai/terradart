@@ -73,79 +73,79 @@ extension type const IotSecurityDeviceGroupType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const IotSecurityDeviceGroupType.arg(TfArg<String> arg) : this._(arg);
 
-  static const activeconnectionsnotinallowedrange =
+  static const activeConnectionsNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('ActiveConnectionsNotInAllowedRange'),
       );
-  static const amqpc2dmessagesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const amqpC2dmessagesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('AmqpC2DMessagesNotInAllowedRange'),
   );
-  static const mqttc2dmessagesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const mqttC2dmessagesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('MqttC2DMessagesNotInAllowedRange'),
   );
-  static const httpc2dmessagesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const httpC2dmessagesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('HttpC2DMessagesNotInAllowedRange'),
   );
-  static const amqpc2drejectedmessagesnotinallowedrange =
+  static const amqpC2drejectedMessagesNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('AmqpC2DRejectedMessagesNotInAllowedRange'),
       );
-  static const mqttc2drejectedmessagesnotinallowedrange =
+  static const mqttC2drejectedMessagesNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('MqttC2DRejectedMessagesNotInAllowedRange'),
       );
-  static const httpc2drejectedmessagesnotinallowedrange =
+  static const httpC2drejectedMessagesNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('HttpC2DRejectedMessagesNotInAllowedRange'),
       );
-  static const amqpd2cmessagesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const amqpD2cmessagesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('AmqpD2CMessagesNotInAllowedRange'),
   );
-  static const mqttd2cmessagesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const mqttD2cmessagesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('MqttD2CMessagesNotInAllowedRange'),
   );
-  static const httpd2cmessagesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const httpD2cmessagesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('HttpD2CMessagesNotInAllowedRange'),
   );
-  static const directmethodinvokesnotinallowedrange =
+  static const directMethodInvokesNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('DirectMethodInvokesNotInAllowedRange'),
       );
-  static const failedlocalloginsnotinallowedrange =
+  static const failedLocalLoginsNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('FailedLocalLoginsNotInAllowedRange'),
       );
-  static const fileuploadsnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const fileUploadsNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('FileUploadsNotInAllowedRange'),
   );
-  static const queuepurgesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const queuePurgesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('QueuePurgesNotInAllowedRange'),
   );
-  static const twinupdatesnotinallowedrange = IotSecurityDeviceGroupType._(
+  static const twinUpdatesNotInAllowedRange = IotSecurityDeviceGroupType._(
     TfArgLiteral('TwinUpdatesNotInAllowedRange'),
   );
-  static const unauthorizedoperationsnotinallowedrange =
+  static const unauthorizedOperationsNotInAllowedRange =
       IotSecurityDeviceGroupType._(
         TfArgLiteral('UnauthorizedOperationsNotInAllowedRange'),
       );
 
   static const List<IotSecurityDeviceGroupType> values = [
-    activeconnectionsnotinallowedrange,
-    amqpc2dmessagesnotinallowedrange,
-    mqttc2dmessagesnotinallowedrange,
-    httpc2dmessagesnotinallowedrange,
-    amqpc2drejectedmessagesnotinallowedrange,
-    mqttc2drejectedmessagesnotinallowedrange,
-    httpc2drejectedmessagesnotinallowedrange,
-    amqpd2cmessagesnotinallowedrange,
-    mqttd2cmessagesnotinallowedrange,
-    httpd2cmessagesnotinallowedrange,
-    directmethodinvokesnotinallowedrange,
-    failedlocalloginsnotinallowedrange,
-    fileuploadsnotinallowedrange,
-    queuepurgesnotinallowedrange,
-    twinupdatesnotinallowedrange,
-    unauthorizedoperationsnotinallowedrange,
+    activeConnectionsNotInAllowedRange,
+    amqpC2dmessagesNotInAllowedRange,
+    mqttC2dmessagesNotInAllowedRange,
+    httpC2dmessagesNotInAllowedRange,
+    amqpC2drejectedMessagesNotInAllowedRange,
+    mqttC2drejectedMessagesNotInAllowedRange,
+    httpC2drejectedMessagesNotInAllowedRange,
+    amqpD2cmessagesNotInAllowedRange,
+    mqttD2cmessagesNotInAllowedRange,
+    httpD2cmessagesNotInAllowedRange,
+    directMethodInvokesNotInAllowedRange,
+    failedLocalLoginsNotInAllowedRange,
+    fileUploadsNotInAllowedRange,
+    queuePurgesNotInAllowedRange,
+    twinUpdatesNotInAllowedRange,
+    unauthorizedOperationsNotInAllowedRange,
   ];
 }
 

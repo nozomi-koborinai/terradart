@@ -13,6 +13,7 @@ import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 /// Sensitive field paths for `google_bigquery_data_transfer_config`.
 const Set<String> _googleBigqueryDataTransferConfigSensitive = <String>{
   'sensitive_params.secret_access_key',
+  'sensitive_params.secret_access_key_wo',
 };
 
 /// Typed helper for the `email_preferences` block of
@@ -137,7 +138,7 @@ sealed class BigqueryDataTransferConfigSecretAccessKey {
 
   /// Sets `secret_access_key_wo`.
   const factory BigqueryDataTransferConfigSecretAccessKey.secretAccessKeyWo(
-    TfArg<String> secretAccessKeyWo,
+    Sensitive<String> secretAccessKeyWo,
   ) = BigqueryDataTransferConfigSecretAccessKeyWo;
 
   /// The Terraform argument this choice sets.
@@ -171,7 +172,7 @@ final class BigqueryDataTransferConfigSecretAccessKeyWo
     extends BigqueryDataTransferConfigSecretAccessKey {
   const BigqueryDataTransferConfigSecretAccessKeyWo(this.secretAccessKeyWo);
 
-  final TfArg<String> secretAccessKeyWo;
+  final Sensitive<String> secretAccessKeyWo;
 
   @internal
   @override
@@ -245,7 +246,7 @@ final class BigqueryDataTransferConfigSecretAccessKeyWo
 /// goes in [params], the secret key goes in [sensitiveParams] (the
 /// provider rejects configurations that put the secret in [params]):
 /// ```dart
-/// const awsSecretAccessKey = 'secret';
+/// final awsSecretAccessKey = variable<String>('aws_secret_access_key', sensitive: true);
 /// final params = TfArg.literal(const {
 ///   'data_path': 's3://my-bucket/exports/{run_date}/*.csv',
 ///   'destination_table_name_template': 's3_import_{run_date}',
@@ -253,7 +254,7 @@ final class BigqueryDataTransferConfigSecretAccessKeyWo
 ///   'file_format': 'CSV',
 /// });
 /// final sensitiveParams = BigqueryDataTransferConfigSensitiveParams(
-///   secretAccessKey: .secretAccessKeyWo(.literal(awsSecretAccessKey)),
+///   secretAccessKey: .secretAccessKeyWo(awsSecretAccessKey),
 ///   secretAccessKeyWoVersion: .literal('1'),
 /// );
 /// ```

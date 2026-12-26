@@ -155,20 +155,20 @@ extension type const StorageBlobInventoryPolicyBlobTypes._(TfArg<String> _)
   const StorageBlobInventoryPolicyBlobTypes.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const blockblob = StorageBlobInventoryPolicyBlobTypes._(
+  static const blockBlob = StorageBlobInventoryPolicyBlobTypes._(
     TfArgLiteral('blockBlob'),
   );
-  static const appendblob = StorageBlobInventoryPolicyBlobTypes._(
+  static const appendBlob = StorageBlobInventoryPolicyBlobTypes._(
     TfArgLiteral('appendBlob'),
   );
-  static const pageblob = StorageBlobInventoryPolicyBlobTypes._(
+  static const pageBlob = StorageBlobInventoryPolicyBlobTypes._(
     TfArgLiteral('pageBlob'),
   );
 
   static const List<StorageBlobInventoryPolicyBlobTypes> values = [
-    blockblob,
-    appendblob,
-    pageblob,
+    blockBlob,
+    appendBlob,
+    pageBlob,
   ];
 }
 

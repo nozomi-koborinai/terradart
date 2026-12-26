@@ -640,14 +640,14 @@ extension type const VirtualMachineScaleSetManagedDiskType._(TfArg<String> _)
   static const standardLrs = VirtualMachineScaleSetManagedDiskType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = VirtualMachineScaleSetManagedDiskType._(
+  static const standardSsdLrs = VirtualMachineScaleSetManagedDiskType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
 
   static const List<VirtualMachineScaleSetManagedDiskType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
+    standardSsdLrs,
   ];
 }
 

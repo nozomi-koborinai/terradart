@@ -264,10 +264,10 @@ extension type const CodepipelineOwner._(TfArg<String> _)
   const CodepipelineOwner.arg(TfArg<String> arg) : this._(arg);
 
   static const aws = CodepipelineOwner._(TfArgLiteral('AWS'));
-  static const thirdparty = CodepipelineOwner._(TfArgLiteral('ThirdParty'));
+  static const thirdParty = CodepipelineOwner._(TfArgLiteral('ThirdParty'));
   static const custom = CodepipelineOwner._(TfArgLiteral('Custom'));
 
-  static const List<CodepipelineOwner> values = [aws, thirdparty, custom];
+  static const List<CodepipelineOwner> values = [aws, thirdParty, custom];
 }
 
 /// Typed helper for the `stage.action.output_artifacts_for_compute_action` block of
@@ -532,12 +532,12 @@ extension type const CodepipelineProviderType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CodepipelineProviderType.arg(TfArg<String> arg) : this._(arg);
 
-  static const codestarsourceconnection = CodepipelineProviderType._(
+  static const codeStarSourceConnection = CodepipelineProviderType._(
     TfArgLiteral('CodeStarSourceConnection'),
   );
 
   static const List<CodepipelineProviderType> values = [
-    codestarsourceconnection,
+    codeStarSourceConnection,
   ];
 }
 

@@ -19,22 +19,22 @@ extension type const SubscriptionTemplateDeploymentDebugLevel._(TfArg<String> _)
   static const none = SubscriptionTemplateDeploymentDebugLevel._(
     TfArgLiteral('none'),
   );
-  static const requestcontent = SubscriptionTemplateDeploymentDebugLevel._(
+  static const requestContent = SubscriptionTemplateDeploymentDebugLevel._(
     TfArgLiteral('requestContent'),
   );
-  static const responsecontent = SubscriptionTemplateDeploymentDebugLevel._(
+  static const responseContent = SubscriptionTemplateDeploymentDebugLevel._(
     TfArgLiteral('responseContent'),
   );
-  static const requestcontentResponsecontent =
+  static const requestContentResponseContent =
       SubscriptionTemplateDeploymentDebugLevel._(
         TfArgLiteral('requestContent, responseContent'),
       );
 
   static const List<SubscriptionTemplateDeploymentDebugLevel> values = [
     none,
-    requestcontent,
-    responsecontent,
-    requestcontentResponsecontent,
+    requestContent,
+    responseContent,
+    requestContentResponseContent,
   ];
 }
 

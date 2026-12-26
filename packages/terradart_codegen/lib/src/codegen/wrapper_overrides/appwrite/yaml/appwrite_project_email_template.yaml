@@ -4,3 +4,14 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - type
+  - locale
+  - subject
+  - message
+  - sender_name
+  - sender_email
+  - reply_to_name
+  - reply_to_email
+  - project_id

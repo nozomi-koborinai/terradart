@@ -9,6 +9,7 @@ import 'body_map.dart';
 import 'context.dart';
 import 'dart_literal.dart';
 import 'dart_template.dart';
+import 'static_reference.dart';
 import 'tf_expr.dart';
 
 final RegExp _emptyHelper = RegExp(r'^(?:const )?(?:\.new|\w+)\(\)$');
@@ -106,7 +107,8 @@ final class ValueEmitter {
 
   var _typed = true;
 
-  String _arg(String call) => _typed ? '.$call' : 'TfArg.$call';
+  String _arg(String call, {bool sensitive = false}) =>
+      _typed ? '.$call' : '${sensitive ? 'Sensitive' : 'TfArg'}.$call';
 
   String _refTo(String call) => _typed ? '.$call' : 'RefTo.$call';
 
@@ -347,7 +349,7 @@ final class ValueEmitter {
     }
     final ref = singleReference(value);
     if (ref != null) {
-      final r = _refArg(ref, type: type);
+      final r = _refArg(ref, type: type, sensitive: sensitive);
       if (r != null) {
         if (!slot.wrapped) {
           throw MigrateBlocker(
@@ -377,13 +379,13 @@ final class ValueEmitter {
         'argument "$path" takes a bare Dart value, not an expression',
       );
     }
-    return _expression(value);
+    return _expression(value, sensitive: sensitive);
   }
 
-  String _expression(Expr value) {
+  String _expression(Expr value, {bool sensitive = false}) {
     final template = jsonValue(value)! as String;
     // A single-interpolation template preserves the expression's Terraform type rather than coercing to string.
-    if (liftWorkspace && !_isBareReference(value)) {
+    if (liftWorkspace && !sensitive && !_isBareReference(value)) {
       var read = false;
       final lifted = dartTemplate(template, (r) {
         if (r != _workspaceRead) return null;
@@ -402,7 +404,7 @@ final class ValueEmitter {
       }
     }
     usedVariables.addAll(templateVariableNames(template));
-    return _arg('expression(${dartString(template)})');
+    return _arg('expression(${dartString(template)})', sensitive: sensitive);
   }
 
   static const _workspace = r'${terraform.workspace}';
@@ -510,7 +512,11 @@ final class ValueEmitter {
     _ => 'expression',
   };
 
-  String? _refArg(TraversalExpr t, {required String type}) {
+  String? _refArg(
+    TraversalExpr t, {
+    required String type,
+    bool sensitive = false,
+  }) {
     switch (classifyTraversal(t)) {
       case VariableReference(:final name):
         usedVariables.add(name);
@@ -519,7 +525,7 @@ final class ValueEmitter {
           usedHandles.add(name);
           return handle.dartName;
         }
-        return _arg('variable(${dartString(name)})');
+        return _arg('variable(${dartString(name)})', sensitive: sensitive);
       case BlockReference(:final address, :final attribute):
         final target = ctx.targets[address];
         if (target == null || attribute.isEmpty) return null;
@@ -546,6 +552,7 @@ final class ValueEmitter {
             t.steps.length == 1 &&
             t.steps.single is AttrStep &&
             (t.steps.single as AttrStep).name == 'workspace') {
+          if (sensitive) return null;
           if (liftWorkspace && (type == 'String' || type == 'Object?')) {
             usedWorkspace = true;
             return _arg('literal(workspace)');
@@ -597,6 +604,7 @@ final class ValueEmitter {
 
   String _reference(MigrateSlot slot, Expr value, {required String path}) {
     if (!slot.repeated) return _referenceValue(slot, value, path: path);
+    if (staticReference(value) case final TupleExpr list) value = list;
     if (value is TupleExpr) {
       final items = [
         for (final e in value.elements) _referenceValue(slot, e, path: path),
@@ -625,6 +633,7 @@ final class ValueEmitter {
 
   String _referenceValue(MigrateSlot slot, Expr value, {required String path}) {
     final className = slot.dartType!;
+    if (staticReference(value) case final TraversalExpr known) value = known;
     final ref = singleReference(value);
     if (ref != null) {
       final c = classifyTraversal(ref);
@@ -807,8 +816,41 @@ final class ValueEmitter {
       final arg = _refArg(ref, type: 'String');
       if (arg != null) return _permissionCall('arg($arg)');
     }
+    if (value case TemplateExpr(
+      parts: [
+        TemplateLiteral(text: final before),
+        TemplateInterpolation(:final expr, stripLeft: false, stripRight: false),
+        TemplateLiteral(text: final after),
+      ],
+    )) {
+      if (_permissionTo(before, expr, after) case final call?) {
+        return _permissionCall(call);
+      }
+    }
     return _permissionCall('arg(${_expression(value)})');
   }
+
+  /// `write(.team(editors.ref))` for the permission string [before] [id]
+  /// [after] whose [id] is the `id` of a migrated team or user.
+  String? _permissionTo(String before, Expr id, String after) {
+    final match = _permission.firstMatch('$before$_idMark$after');
+    final ref = singleReference(id);
+    if (match == null || ref == null || hasTemplateSequence(after)) return null;
+    final c = classifyTraversal(ref);
+    if (c is! BlockReference || c.attribute != 'id') return null;
+    final target = ctx.targets[c.address];
+    final className = match[2]!.startsWith('team:')
+        ? 'AppwriteAuthTeam'
+        : 'AppwriteAuthUser';
+    if (target == null || !_reads(target, className)) return null;
+    final role = _role(match[2]!, ref: '${target.dartName}.ref');
+    if (role == null) return null;
+    usedTargets.add(c.address);
+    shapes.add(MigratedShape.reference);
+    return '${match[1]}($role)';
+  }
+
+  static const _idMark = '\u0000';
 
   static final _permission = RegExp(
     r'^(read|create|update|delete|write)\("([^"]*)"\)$',
@@ -823,7 +865,9 @@ final class ValueEmitter {
     return _permissionCall('${match![1]}($role)');
   }
 
-  static String? _role(String text) {
+  /// The `AppwriteRole` call for [text]. With [ref], the ID in [text] is
+  /// [_idMark], and the call takes [ref] in its place.
+  static String? _role(String text, {String? ref}) {
     String status(String? s) => switch (s) {
       null => '',
       'verified' => 'verified: true',
@@ -847,13 +891,17 @@ final class ValueEmitter {
     final id = slash < 0 ? rest : rest.substring(0, slash);
     final suffix = slash < 0 ? null : rest.substring(slash + 1);
     if (id.isEmpty || (suffix != null && suffix.isEmpty)) return null;
+    if (ref != null && (id != _idMark || (kind != 'user' && kind != 'team'))) {
+      return null;
+    }
+    final target = ref ?? '.literal(${dartString(id)})';
     switch (kind) {
       case 'user'
           when suffix == null || suffix == 'verified' || suffix == 'unverified':
-        return call('user', ['.literal(${dartString(id)})', status(suffix)]);
+        return call('user', [target, status(suffix)]);
       case 'team':
         return call('team', [
-          '.literal(${dartString(id)})',
+          target,
           if (suffix != null) 'role: ${dartString(suffix)}',
         ]);
       case 'member' when suffix == null:

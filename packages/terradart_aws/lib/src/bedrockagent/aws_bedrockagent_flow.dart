@@ -224,7 +224,7 @@ extension type const BedrockagentFlowNodeType._(TfArg<String> _)
 
   static const input = BedrockagentFlowNodeType._(TfArgLiteral('Input'));
   static const output = BedrockagentFlowNodeType._(TfArgLiteral('Output'));
-  static const knowledgebase = BedrockagentFlowNodeType._(
+  static const knowledgeBase = BedrockagentFlowNodeType._(
     TfArgLiteral('KnowledgeBase'),
   );
   static const condition = BedrockagentFlowNodeType._(
@@ -232,7 +232,7 @@ extension type const BedrockagentFlowNodeType._(TfArg<String> _)
   );
   static const lex = BedrockagentFlowNodeType._(TfArgLiteral('Lex'));
   static const prompt = BedrockagentFlowNodeType._(TfArgLiteral('Prompt'));
-  static const lambdafunction = BedrockagentFlowNodeType._(
+  static const lambdaFunction = BedrockagentFlowNodeType._(
     TfArgLiteral('LambdaFunction'),
   );
   static const storage = BedrockagentFlowNodeType._(TfArgLiteral('Storage'));
@@ -244,34 +244,34 @@ extension type const BedrockagentFlowNodeType._(TfArg<String> _)
   static const collector = BedrockagentFlowNodeType._(
     TfArgLiteral('Collector'),
   );
-  static const inlinecode = BedrockagentFlowNodeType._(
+  static const inlineCode = BedrockagentFlowNodeType._(
     TfArgLiteral('InlineCode'),
   );
   static const loop = BedrockagentFlowNodeType._(TfArgLiteral('Loop'));
-  static const loopinput = BedrockagentFlowNodeType._(
+  static const loopInput = BedrockagentFlowNodeType._(
     TfArgLiteral('LoopInput'),
   );
-  static const loopcontroller = BedrockagentFlowNodeType._(
+  static const loopController = BedrockagentFlowNodeType._(
     TfArgLiteral('LoopController'),
   );
 
   static const List<BedrockagentFlowNodeType> values = [
     input,
     output,
-    knowledgebase,
+    knowledgeBase,
     condition,
     lex,
     prompt,
-    lambdafunction,
+    lambdaFunction,
     storage,
     agent,
     retrieval,
     iterator,
     collector,
-    inlinecode,
+    inlineCode,
     loop,
-    loopinput,
-    loopcontroller,
+    loopInput,
+    loopController,
   ];
 }
 
@@ -1632,18 +1632,18 @@ extension type const BedrockagentFlowCategory._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockagentFlowCategory.arg(TfArg<String> arg) : this._(arg);
 
-  static const loopcondition = BedrockagentFlowCategory._(
+  static const loopCondition = BedrockagentFlowCategory._(
     TfArgLiteral('LoopCondition'),
   );
-  static const returnvaluetoloopstart = BedrockagentFlowCategory._(
+  static const returnValueToLoopStart = BedrockagentFlowCategory._(
     TfArgLiteral('ReturnValueToLoopStart'),
   );
-  static const exitloop = BedrockagentFlowCategory._(TfArgLiteral('ExitLoop'));
+  static const exitLoop = BedrockagentFlowCategory._(TfArgLiteral('ExitLoop'));
 
   static const List<BedrockagentFlowCategory> values = [
-    loopcondition,
-    returnvaluetoloopstart,
-    exitloop,
+    loopCondition,
+    returnValueToLoopStart,
+    exitLoop,
   ];
 }
 

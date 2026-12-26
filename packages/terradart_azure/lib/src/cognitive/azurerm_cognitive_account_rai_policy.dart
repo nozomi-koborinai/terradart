@@ -112,16 +112,16 @@ extension type const CognitiveAccountRaiPolicySource._(TfArg<String> _)
   static const completion = CognitiveAccountRaiPolicySource._(
     TfArgLiteral('Completion'),
   );
-  static const postrun = CognitiveAccountRaiPolicySource._(
+  static const postRun = CognitiveAccountRaiPolicySource._(
     TfArgLiteral('PostRun'),
   );
-  static const posttoolcall = CognitiveAccountRaiPolicySource._(
+  static const postToolCall = CognitiveAccountRaiPolicySource._(
     TfArgLiteral('PostToolCall'),
   );
-  static const prerun = CognitiveAccountRaiPolicySource._(
+  static const preRun = CognitiveAccountRaiPolicySource._(
     TfArgLiteral('PreRun'),
   );
-  static const pretoolcall = CognitiveAccountRaiPolicySource._(
+  static const preToolCall = CognitiveAccountRaiPolicySource._(
     TfArgLiteral('PreToolCall'),
   );
   static const prompt = CognitiveAccountRaiPolicySource._(
@@ -130,10 +130,10 @@ extension type const CognitiveAccountRaiPolicySource._(TfArg<String> _)
 
   static const List<CognitiveAccountRaiPolicySource> values = [
     completion,
-    postrun,
-    posttoolcall,
-    prerun,
-    pretoolcall,
+    postRun,
+    postToolCall,
+    preRun,
+    preToolCall,
     prompt,
   ];
 }

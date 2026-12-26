@@ -39,21 +39,21 @@ extension type const ElasticSanVolumeSourceType._(TfArg<String> _)
   const ElasticSanVolumeSourceType.arg(TfArg<String> arg) : this._(arg);
 
   static const disk = ElasticSanVolumeSourceType._(TfArgLiteral('Disk'));
-  static const diskrestorepoint = ElasticSanVolumeSourceType._(
+  static const diskRestorePoint = ElasticSanVolumeSourceType._(
     TfArgLiteral('DiskRestorePoint'),
   );
-  static const disksnapshot = ElasticSanVolumeSourceType._(
+  static const diskSnapshot = ElasticSanVolumeSourceType._(
     TfArgLiteral('DiskSnapshot'),
   );
-  static const volumesnapshot = ElasticSanVolumeSourceType._(
+  static const volumeSnapshot = ElasticSanVolumeSourceType._(
     TfArgLiteral('VolumeSnapshot'),
   );
 
   static const List<ElasticSanVolumeSourceType> values = [
     disk,
-    diskrestorepoint,
-    disksnapshot,
-    volumesnapshot,
+    diskRestorePoint,
+    diskSnapshot,
+    volumeSnapshot,
   ];
 }
 

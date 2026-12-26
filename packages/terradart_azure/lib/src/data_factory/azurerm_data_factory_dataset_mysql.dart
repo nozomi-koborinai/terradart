@@ -47,10 +47,10 @@ extension type const DataFactoryDatasetMysqlType._(TfArg<String> _)
   static const byte2 = DataFactoryDatasetMysqlType._(TfArgLiteral('Byte[]'));
   static const boolean = DataFactoryDatasetMysqlType._(TfArgLiteral('Boolean'));
   static const date = DataFactoryDatasetMysqlType._(TfArgLiteral('Date'));
-  static const datetime = DataFactoryDatasetMysqlType._(
+  static const dateTime = DataFactoryDatasetMysqlType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetMysqlType._(
+  static const dateTimeOffset = DataFactoryDatasetMysqlType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetMysqlType._(TfArgLiteral('Decimal'));
@@ -61,7 +61,7 @@ extension type const DataFactoryDatasetMysqlType._(TfArg<String> _)
   static const int64 = DataFactoryDatasetMysqlType._(TfArgLiteral('Int64'));
   static const single = DataFactoryDatasetMysqlType._(TfArgLiteral('Single'));
   static const string = DataFactoryDatasetMysqlType._(TfArgLiteral('String'));
-  static const timespan = DataFactoryDatasetMysqlType._(
+  static const timeSpan = DataFactoryDatasetMysqlType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -70,8 +70,8 @@ extension type const DataFactoryDatasetMysqlType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -80,7 +80,7 @@ extension type const DataFactoryDatasetMysqlType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

@@ -332,7 +332,7 @@ extension type const SagemakerHyperParameterTuningJobScalingType._(
   static const logarithmic = SagemakerHyperParameterTuningJobScalingType._(
     TfArgLiteral('Logarithmic'),
   );
-  static const reverselogarithmic =
+  static const reverseLogarithmic =
       SagemakerHyperParameterTuningJobScalingType._(
         TfArgLiteral('ReverseLogarithmic'),
       );
@@ -341,7 +341,7 @@ extension type const SagemakerHyperParameterTuningJobScalingType._(
     auto,
     linear,
     logarithmic,
-    reverselogarithmic,
+    reverseLogarithmic,
   ];
 }
 
@@ -806,12 +806,12 @@ extension type const SagemakerHyperParameterTuningJobTrainingInputMode._(
   static const file = SagemakerHyperParameterTuningJobTrainingInputMode._(
     TfArgLiteral('File'),
   );
-  static const fastfile = SagemakerHyperParameterTuningJobTrainingInputMode._(
+  static const fastFile = SagemakerHyperParameterTuningJobTrainingInputMode._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerHyperParameterTuningJobTrainingInputMode> values =
-      [pipe, file, fastfile];
+      [pipe, file, fastFile];
 }
 
 /// Typed helper for the `training_job_definition.algorithm_specification.metric_definitions` block of
@@ -2020,14 +2020,14 @@ extension type const SagemakerHyperParameterTuningJobInputMode._(
   static const file = SagemakerHyperParameterTuningJobInputMode._(
     TfArgLiteral('File'),
   );
-  static const fastfile = SagemakerHyperParameterTuningJobInputMode._(
+  static const fastFile = SagemakerHyperParameterTuningJobInputMode._(
     TfArgLiteral('FastFile'),
   );
 
   static const List<SagemakerHyperParameterTuningJobInputMode> values = [
     pipe,
     file,
-    fastfile,
+    fastFile,
   ];
 }
 
@@ -2046,12 +2046,12 @@ extension type const SagemakerHyperParameterTuningJobRecordWrapperType._(
   static const none = SagemakerHyperParameterTuningJobRecordWrapperType._(
     TfArgLiteral('None'),
   );
-  static const recordio = SagemakerHyperParameterTuningJobRecordWrapperType._(
+  static const recordIo = SagemakerHyperParameterTuningJobRecordWrapperType._(
     TfArgLiteral('RecordIO'),
   );
 
   static const List<SagemakerHyperParameterTuningJobRecordWrapperType> values =
-      [none, recordio];
+      [none, recordIo];
 }
 
 /// Typed helper for the `training_job_definition.input_data_config.data_source` block of
@@ -2150,13 +2150,13 @@ extension type const SagemakerHyperParameterTuningJobFileSystemType._(
   static const efs = SagemakerHyperParameterTuningJobFileSystemType._(
     TfArgLiteral('EFS'),
   );
-  static const fsxlustre = SagemakerHyperParameterTuningJobFileSystemType._(
+  static const fsxLustre = SagemakerHyperParameterTuningJobFileSystemType._(
     TfArgLiteral('FSxLustre'),
   );
 
   static const List<SagemakerHyperParameterTuningJobFileSystemType> values = [
     efs,
-    fsxlustre,
+    fsxLustre,
   ];
 }
 
@@ -2219,17 +2219,17 @@ extension type const SagemakerHyperParameterTuningJobS3DataDistributionType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const fullyreplicated =
+  static const fullyReplicated =
       SagemakerHyperParameterTuningJobS3DataDistributionType._(
         TfArgLiteral('FullyReplicated'),
       );
-  static const shardedbys3key =
+  static const shardedByS3key =
       SagemakerHyperParameterTuningJobS3DataDistributionType._(
         TfArgLiteral('ShardedByS3Key'),
       );
 
   static const List<SagemakerHyperParameterTuningJobS3DataDistributionType>
-  values = [fullyreplicated, shardedbys3key];
+  values = [fullyReplicated, shardedByS3key];
 }
 
 /// `s3_data_type` — derived from the provider schema description.
@@ -2244,13 +2244,13 @@ extension type const SagemakerHyperParameterTuningJobS3DataType._(
   const SagemakerHyperParameterTuningJobS3DataType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const manifestfile = SagemakerHyperParameterTuningJobS3DataType._(
+  static const manifestFile = SagemakerHyperParameterTuningJobS3DataType._(
     TfArgLiteral('ManifestFile'),
   );
   static const s3prefix = SagemakerHyperParameterTuningJobS3DataType._(
     TfArgLiteral('S3Prefix'),
   );
-  static const augmentedmanifestfile =
+  static const augmentedManifestFile =
       SagemakerHyperParameterTuningJobS3DataType._(
         TfArgLiteral('AugmentedManifestFile'),
       );
@@ -2259,9 +2259,9 @@ extension type const SagemakerHyperParameterTuningJobS3DataType._(
   );
 
   static const List<SagemakerHyperParameterTuningJobS3DataType> values = [
-    manifestfile,
+    manifestFile,
     s3prefix,
-    augmentedmanifestfile,
+    augmentedManifestFile,
     converse,
   ];
 }
@@ -2760,18 +2760,18 @@ extension type const SagemakerHyperParameterTuningJobWarmStartType._(
   const SagemakerHyperParameterTuningJobWarmStartType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const identicaldataandalgorithm =
+  static const identicalDataAndAlgorithm =
       SagemakerHyperParameterTuningJobWarmStartType._(
         TfArgLiteral('IdenticalDataAndAlgorithm'),
       );
-  static const transferlearning =
+  static const transferLearning =
       SagemakerHyperParameterTuningJobWarmStartType._(
         TfArgLiteral('TransferLearning'),
       );
 
   static const List<SagemakerHyperParameterTuningJobWarmStartType> values = [
-    identicaldataandalgorithm,
-    transferlearning,
+    identicalDataAndAlgorithm,
+    transferLearning,
   ];
 }
 

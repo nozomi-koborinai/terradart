@@ -29,17 +29,17 @@ extension type const DataFactoryLinkedServiceSftpAuthenticationType._(
   static const basic = DataFactoryLinkedServiceSftpAuthenticationType._(
     TfArgLiteral('Basic'),
   );
-  static const multifactor = DataFactoryLinkedServiceSftpAuthenticationType._(
+  static const multiFactor = DataFactoryLinkedServiceSftpAuthenticationType._(
     TfArgLiteral('MultiFactor'),
   );
-  static const sshpublickey = DataFactoryLinkedServiceSftpAuthenticationType._(
+  static const sshPublicKey = DataFactoryLinkedServiceSftpAuthenticationType._(
     TfArgLiteral('SshPublicKey'),
   );
 
   static const List<DataFactoryLinkedServiceSftpAuthenticationType> values = [
     basic,
-    multifactor,
-    sshpublickey,
+    multiFactor,
+    sshPublicKey,
   ];
 }
 

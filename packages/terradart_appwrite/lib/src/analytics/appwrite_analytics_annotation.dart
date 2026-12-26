@@ -17,10 +17,10 @@ const Set<String> _appwriteAnalyticsAnnotationSensitive = <String>{};
 final class AppwriteAnalyticsAnnotation extends Resource {
   AppwriteAnalyticsAnnotation(
     super.localName, {
+    required RefTo<AppwriteAnalyticsProperty> propertyId,
     required TfArg<String> content,
     required TfArg<String> date,
     RefTo<AppwriteProject>? projectId,
-    required RefTo<AppwriteAnalyticsProperty> propertyId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,10 +28,10 @@ final class AppwriteAnalyticsAnnotation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'property_id': propertyId.encodeAs('id'),
            'content': content,
            'date': date,
            'project_id': ?projectId?.encodeAs('id'),
-           'property_id': propertyId.encodeAs('id'),
          },
        );
 

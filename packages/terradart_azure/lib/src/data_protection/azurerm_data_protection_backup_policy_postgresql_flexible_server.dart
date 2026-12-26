@@ -65,7 +65,7 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerDataStore
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const vaultstore =
+  static const vaultStore =
       DataProtectionBackupPolicyPostgresqlFlexibleServerDataStoreType._(
         TfArgLiteral('VaultStore'),
       );
@@ -73,7 +73,7 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerDataStore
   static const List<
     DataProtectionBackupPolicyPostgresqlFlexibleServerDataStoreType
   >
-  values = [vaultstore];
+  values = [vaultStore];
 }
 
 /// Typed helper for the `retention_rule` block of
@@ -160,23 +160,23 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteC
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allbackup =
+  static const allBackup =
       DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('AllBackup'),
       );
-  static const firstofday =
+  static const firstOfDay =
       DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfDay'),
       );
-  static const firstofmonth =
+  static const firstOfMonth =
       DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfMonth'),
       );
-  static const firstofweek =
+  static const firstOfWeek =
       DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfWeek'),
       );
-  static const firstofyear =
+  static const firstOfYear =
       DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfYear'),
       );
@@ -184,7 +184,7 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteC
   static const List<
     DataProtectionBackupPolicyPostgresqlFlexibleServerAbsoluteCriteria
   >
-  values = [allbackup, firstofday, firstofmonth, firstofweek, firstofyear];
+  values = [allBackup, firstOfDay, firstOfMonth, firstOfWeek, firstOfYear];
 }
 
 /// `days_of_week` — derived from the provider schema description.

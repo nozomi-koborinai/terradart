@@ -5,16 +5,16 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_network_manager_ipam_pool.dart'
     show AzurermNetworkManagerIpamPool;
-import '../network/azurerm_network_security_group.dart'
-    show AzurermNetworkSecurityGroup;
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
-import '../route/azurerm_route_table.dart' show AzurermRouteTable;
 import '../subnet/azurerm_subnet_service_endpoint_storage_policy.dart'
     show AzurermSubnetServiceEndpointStoragePolicy;
 
 /// Sensitive field paths for `azurerm_subnet`.
-const Set<String> _azurermSubnetSensitive = <String>{};
+const Set<String> _azurermSubnetSensitive = <String>{
+  'network_security_group_id_wo',
+  'route_table_id_wo',
+};
 
 /// Subnet Private Endpoint Network enum for `private_endpoint_network_policies`.
 extension type const SubnetPrivateEndpointNetworkPolicies._(TfArg<String> _)
@@ -32,19 +32,19 @@ extension type const SubnetPrivateEndpointNetworkPolicies._(TfArg<String> _)
   static const enabled = SubnetPrivateEndpointNetworkPolicies._(
     TfArgLiteral('Enabled'),
   );
-  static const networksecuritygroupenabled =
+  static const networkSecurityGroupEnabled =
       SubnetPrivateEndpointNetworkPolicies._(
         TfArgLiteral('NetworkSecurityGroupEnabled'),
       );
-  static const routetableenabled = SubnetPrivateEndpointNetworkPolicies._(
+  static const routeTableEnabled = SubnetPrivateEndpointNetworkPolicies._(
     TfArgLiteral('RouteTableEnabled'),
   );
 
   static const List<SubnetPrivateEndpointNetworkPolicies> values = [
     disabled,
     enabled,
-    networksecuritygroupenabled,
-    routetableenabled,
+    networkSecurityGroupEnabled,
+    routeTableEnabled,
   ];
 }
 
@@ -179,29 +179,29 @@ extension type const SubnetActions._(TfArg<String> _) implements TfArg<String> {
   static const microsoftNetworkNetworkinterfaces = SubnetActions._(
     TfArgLiteral('Microsoft.Network/networkinterfaces/*'),
   );
-  static const microsoftNetworkPublicipaddressesJoinAction = SubnetActions._(
+  static const microsoftNetworkPublicIpaddressesJoinAction = SubnetActions._(
     TfArgLiteral('Microsoft.Network/publicIPAddresses/join/action'),
   );
-  static const microsoftNetworkPublicipaddressesRead = SubnetActions._(
+  static const microsoftNetworkPublicIpaddressesRead = SubnetActions._(
     TfArgLiteral('Microsoft.Network/publicIPAddresses/read'),
   );
-  static const microsoftNetworkVirtualnetworksRead = SubnetActions._(
+  static const microsoftNetworkVirtualNetworksRead = SubnetActions._(
     TfArgLiteral('Microsoft.Network/virtualNetworks/read'),
   );
-  static const microsoftNetworkVirtualnetworksSubnetsAction = SubnetActions._(
+  static const microsoftNetworkVirtualNetworksSubnetsAction = SubnetActions._(
     TfArgLiteral('Microsoft.Network/virtualNetworks/subnets/action'),
   );
-  static const microsoftNetworkVirtualnetworksSubnetsJoinAction =
+  static const microsoftNetworkVirtualNetworksSubnetsJoinAction =
       SubnetActions._(
         TfArgLiteral('Microsoft.Network/virtualNetworks/subnets/join/action'),
       );
-  static const microsoftNetworkVirtualnetworksSubnetsPreparenetworkpoliciesAction =
+  static const microsoftNetworkVirtualNetworksSubnetsPrepareNetworkPoliciesAction =
       SubnetActions._(
         TfArgLiteral(
           'Microsoft.Network/virtualNetworks/subnets/prepareNetworkPolicies/action',
         ),
       );
-  static const microsoftNetworkVirtualnetworksSubnetsUnpreparenetworkpoliciesAction =
+  static const microsoftNetworkVirtualNetworksSubnetsUnprepareNetworkPoliciesAction =
       SubnetActions._(
         TfArgLiteral(
           'Microsoft.Network/virtualNetworks/subnets/unprepareNetworkPolicies/action',
@@ -210,13 +210,13 @@ extension type const SubnetActions._(TfArg<String> _) implements TfArg<String> {
 
   static const List<SubnetActions> values = [
     microsoftNetworkNetworkinterfaces,
-    microsoftNetworkPublicipaddressesJoinAction,
-    microsoftNetworkPublicipaddressesRead,
-    microsoftNetworkVirtualnetworksRead,
-    microsoftNetworkVirtualnetworksSubnetsAction,
-    microsoftNetworkVirtualnetworksSubnetsJoinAction,
-    microsoftNetworkVirtualnetworksSubnetsPreparenetworkpoliciesAction,
-    microsoftNetworkVirtualnetworksSubnetsUnpreparenetworkpoliciesAction,
+    microsoftNetworkPublicIpaddressesJoinAction,
+    microsoftNetworkPublicIpaddressesRead,
+    microsoftNetworkVirtualNetworksRead,
+    microsoftNetworkVirtualNetworksSubnetsAction,
+    microsoftNetworkVirtualNetworksSubnetsJoinAction,
+    microsoftNetworkVirtualNetworksSubnetsPrepareNetworkPoliciesAction,
+    microsoftNetworkVirtualNetworksSubnetsUnprepareNetworkPoliciesAction,
   ];
 }
 
@@ -229,14 +229,14 @@ extension type const SubnetServiceDelegationName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SubnetServiceDelegationName.arg(TfArg<String> arg) : this._(arg);
 
-  static const githubNetworkNetworksettings = SubnetServiceDelegationName._(
+  static const gitHubNetworkNetworkSettings = SubnetServiceDelegationName._(
     TfArgLiteral('GitHub.Network/networkSettings'),
   );
-  static const informaticaDatamanagementOrganizations =
+  static const informaticaDataManagementOrganizations =
       SubnetServiceDelegationName._(
         TfArgLiteral('Informatica.DataManagement/organizations'),
       );
-  static const microsoftApimanagementService = SubnetServiceDelegationName._(
+  static const microsoftApiManagementService = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.ApiManagement/service'),
   );
   static const microsoftApolloNpu = SubnetServiceDelegationName._(
@@ -245,172 +245,172 @@ extension type const SubnetServiceDelegationName._(TfArg<String> _)
   static const microsoftAppEnvironments = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.App/environments'),
   );
-  static const microsoftAppTestclients = SubnetServiceDelegationName._(
+  static const microsoftAppTestClients = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.App/testClients'),
   );
-  static const microsoftAvsPrivateclouds = SubnetServiceDelegationName._(
+  static const microsoftAvsPrivateClouds = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.AVS/PrivateClouds'),
   );
-  static const microsoftAzurecosmosdbClusters = SubnetServiceDelegationName._(
+  static const microsoftAzureCosmosDbClusters = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.AzureCosmosDB/clusters'),
   );
-  static const microsoftBaremetalAzurehostedservice =
+  static const microsoftBareMetalAzureHostedService =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.BareMetal/AzureHostedService'),
       );
-  static const microsoftBaremetalAzurehpc = SubnetServiceDelegationName._(
+  static const microsoftBareMetalAzureHpc = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.BareMetal/AzureHPC'),
   );
-  static const microsoftBaremetalAzurepaymenthsm =
+  static const microsoftBareMetalAzurePaymentHsm =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.BareMetal/AzurePaymentHSM'),
       );
-  static const microsoftBaremetalAzurevmware = SubnetServiceDelegationName._(
+  static const microsoftBareMetalAzureVmware = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.BareMetal/AzureVMware'),
   );
-  static const microsoftBaremetalCrayservers = SubnetServiceDelegationName._(
+  static const microsoftBareMetalCrayServers = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.BareMetal/CrayServers'),
   );
-  static const microsoftBaremetalMonitoringservers =
+  static const microsoftBareMetalMonitoringServers =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.BareMetal/MonitoringServers'),
       );
-  static const microsoftBatchBatchaccounts = SubnetServiceDelegationName._(
+  static const microsoftBatchBatchAccounts = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Batch/batchAccounts'),
   );
-  static const microsoftCloudtestHostedpools = SubnetServiceDelegationName._(
+  static const microsoftCloudTestHostedpools = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.CloudTest/hostedpools'),
   );
-  static const microsoftCloudtestImages = SubnetServiceDelegationName._(
+  static const microsoftCloudTestImages = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.CloudTest/images'),
   );
-  static const microsoftCloudtestPools = SubnetServiceDelegationName._(
+  static const microsoftCloudTestPools = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.CloudTest/pools'),
   );
   static const microsoftCodespacesPlans = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Codespaces/plans'),
   );
-  static const microsoftContainerinstanceContainergroups =
+  static const microsoftContainerInstanceContainerGroups =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.ContainerInstance/containerGroups'),
       );
-  static const microsoftContainerserviceManagedclusters =
+  static const microsoftContainerServiceManagedClusters =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.ContainerService/managedClusters'),
       );
-  static const microsoftContainerserviceTestclients =
+  static const microsoftContainerServiceTestClients =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.ContainerService/TestClients'),
       );
   static const microsoftDatabricksWorkspaces = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Databricks/workspaces'),
   );
-  static const microsoftDbformysqlFlexibleservers =
+  static const microsoftDbforMySqlFlexibleServers =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DBforMySQL/flexibleServers'),
       );
-  static const microsoftDbformysqlServers = SubnetServiceDelegationName._(
+  static const microsoftDbforMySqlServers = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.DBforMySQL/servers'),
   );
-  static const microsoftDbformysqlServersv2 = SubnetServiceDelegationName._(
+  static const microsoftDbforMySqlServersv2 = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.DBforMySQL/serversv2'),
   );
-  static const microsoftDbforpostgresqlFlexibleservers =
+  static const microsoftDbforPostgreSqlFlexibleServers =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DBforPostgreSQL/flexibleServers'),
       );
-  static const microsoftDbforpostgresqlServersv2 =
+  static const microsoftDbforPostgreSqlServersv2 =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DBforPostgreSQL/serversv2'),
       );
-  static const microsoftDbforpostgresqlSingleservers =
+  static const microsoftDbforPostgreSqlSingleServers =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DBforPostgreSQL/singleServers'),
       );
-  static const microsoftDelegatednetworkController =
+  static const microsoftDelegatedNetworkController =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DelegatedNetwork/controller'),
       );
-  static const microsoftDevcenterNetworkconnection =
+  static const microsoftDevCenterNetworkConnection =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DevCenter/networkConnection'),
       );
-  static const microsoftDevopsinfrastructurePools =
+  static const microsoftDevOpsInfrastructurePools =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DevOpsInfrastructure/pools'),
       );
-  static const microsoftDocumentdbCassandraclusters =
+  static const microsoftDocumentDbCassandraClusters =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.DocumentDB/cassandraClusters'),
       );
-  static const microsoftFidalgoNetworksettings = SubnetServiceDelegationName._(
+  static const microsoftFidalgoNetworkSettings = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Fidalgo/networkSettings'),
   );
-  static const microsoftHardwaresecuritymodulesDedicatedhsms =
+  static const microsoftHardwareSecurityModulesDedicatedHsms =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.HardwareSecurityModules/dedicatedHSMs'),
       );
   static const microsoftKustoClusters = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Kusto/clusters'),
   );
-  static const microsoftLabservicesLabplans = SubnetServiceDelegationName._(
+  static const microsoftLabServicesLabplans = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.LabServices/labplans'),
   );
-  static const microsoftLogicIntegrationserviceenvironments =
+  static const microsoftLogicIntegrationServiceEnvironments =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.Logic/integrationServiceEnvironments'),
       );
-  static const microsoftMachinelearningservicesWorkspaces =
+  static const microsoftMachineLearningServicesWorkspaces =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.MachineLearningServices/workspaces'),
       );
-  static const microsoftMessagingconnectorsConnectors =
+  static const microsoftMessagingConnectorsConnectors =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.MessagingConnectors/connectors'),
       );
   static const microsoftNetappVolumes = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Netapp/volumes'),
   );
-  static const microsoftNetworkApplicationgateways =
+  static const microsoftNetworkApplicationGateways =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.Network/applicationGateways'),
       );
-  static const microsoftNetworkDnsresolvers = SubnetServiceDelegationName._(
+  static const microsoftNetworkDnsResolvers = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Network/dnsResolvers'),
   );
-  static const microsoftNetworkManagedresolvers = SubnetServiceDelegationName._(
+  static const microsoftNetworkManagedResolvers = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Network/managedResolvers'),
   );
-  static const microsoftNetworkFpganetworkinterfaces =
+  static const microsoftNetworkFpgaNetworkInterfaces =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.Network/fpgaNetworkInterfaces'),
       );
-  static const microsoftNetworkNetworkwatchers = SubnetServiceDelegationName._(
+  static const microsoftNetworkNetworkWatchers = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Network/networkWatchers.'),
   );
-  static const microsoftNetworkVirtualnetworkgateways =
+  static const microsoftNetworkVirtualNetworkGateways =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.Network/virtualNetworkGateways'),
       );
-  static const microsoftOrbitalOrbitalgateways = SubnetServiceDelegationName._(
+  static const microsoftOrbitalOrbitalGateways = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Orbital/orbitalGateways'),
   );
-  static const microsoftPowerautomateHostedrpa = SubnetServiceDelegationName._(
+  static const microsoftPowerAutomateHostedRpa = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.PowerAutomate/hostedRpa'),
   );
-  static const microsoftPowerplatformEnterprisepolicies =
+  static const microsoftPowerPlatformEnterprisePolicies =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.PowerPlatform/enterprisePolicies'),
       );
-  static const microsoftPowerplatformVnetaccesslinks =
+  static const microsoftPowerPlatformVnetaccesslinks =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.PowerPlatform/vnetaccesslinks'),
       );
-  static const microsoftServicefabricmeshNetworks =
+  static const microsoftServiceFabricMeshNetworks =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.ServiceFabricMesh/networks'),
       );
-  static const microsoftServicenetworkingTrafficcontrollers =
+  static const microsoftServiceNetworkingTrafficControllers =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.ServiceNetworking/trafficControllers'),
       );
@@ -421,127 +421,127 @@ extension type const SubnetServiceDelegationName._(TfArg<String> _)
   static const microsoftSingularityAccountsNpu = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Singularity/accounts/npu'),
   );
-  static const microsoftSqlManagedinstances = SubnetServiceDelegationName._(
+  static const microsoftSqlManagedInstances = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Sql/managedInstances'),
   );
-  static const microsoftSqlManagedinstancesonebox =
+  static const microsoftSqlManagedInstancesOnebox =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.Sql/managedInstancesOnebox'),
       );
-  static const microsoftSqlManagedinstancesstage =
+  static const microsoftSqlManagedInstancesStage =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.Sql/managedInstancesStage'),
       );
-  static const microsoftSqlManagedinstancestest = SubnetServiceDelegationName._(
+  static const microsoftSqlManagedInstancesTest = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Sql/managedInstancesTest'),
   );
   static const microsoftSqlServers = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Sql/servers'),
   );
-  static const microsoftStoragepoolDiskpools = SubnetServiceDelegationName._(
+  static const microsoftStoragePoolDiskPools = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.StoragePool/diskPools'),
   );
-  static const microsoftStreamanalyticsStreamingjobs =
+  static const microsoftStreamAnalyticsStreamingJobs =
       SubnetServiceDelegationName._(
         TfArgLiteral('Microsoft.StreamAnalytics/streamingJobs'),
       );
   static const microsoftSynapseWorkspaces = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Synapse/workspaces'),
   );
-  static const microsoftWebHostingenvironments = SubnetServiceDelegationName._(
+  static const microsoftWebHostingEnvironments = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Web/hostingEnvironments'),
   );
-  static const microsoftWebServerfarms = SubnetServiceDelegationName._(
+  static const microsoftWebServerFarms = SubnetServiceDelegationName._(
     TfArgLiteral('Microsoft.Web/serverFarms'),
   );
-  static const nginxNginxplusNginxdeployments = SubnetServiceDelegationName._(
+  static const nginxNginxplusNginxDeployments = SubnetServiceDelegationName._(
     TfArgLiteral('NGINX.NGINXPLUS/nginxDeployments'),
   );
-  static const oracleDatabaseNetworkattachments = SubnetServiceDelegationName._(
+  static const oracleDatabaseNetworkAttachments = SubnetServiceDelegationName._(
     TfArgLiteral('Oracle.Database/networkAttachments'),
   );
-  static const paloaltonetworksCloudngfwFirewalls =
+  static const paloAltoNetworksCloudngfwFirewalls =
       SubnetServiceDelegationName._(
         TfArgLiteral('PaloAltoNetworks.Cloudngfw/firewalls'),
       );
-  static const qumuloStorageFilesystems = SubnetServiceDelegationName._(
+  static const qumuloStorageFileSystems = SubnetServiceDelegationName._(
     TfArgLiteral('Qumulo.Storage/fileSystems'),
   );
-  static const purestorageBlockStoragepools = SubnetServiceDelegationName._(
+  static const pureStorageBlockStoragePools = SubnetServiceDelegationName._(
     TfArgLiteral('PureStorage.Block/storagePools'),
   );
 
   static const List<SubnetServiceDelegationName> values = [
-    githubNetworkNetworksettings,
-    informaticaDatamanagementOrganizations,
-    microsoftApimanagementService,
+    gitHubNetworkNetworkSettings,
+    informaticaDataManagementOrganizations,
+    microsoftApiManagementService,
     microsoftApolloNpu,
     microsoftAppEnvironments,
-    microsoftAppTestclients,
-    microsoftAvsPrivateclouds,
-    microsoftAzurecosmosdbClusters,
-    microsoftBaremetalAzurehostedservice,
-    microsoftBaremetalAzurehpc,
-    microsoftBaremetalAzurepaymenthsm,
-    microsoftBaremetalAzurevmware,
-    microsoftBaremetalCrayservers,
-    microsoftBaremetalMonitoringservers,
-    microsoftBatchBatchaccounts,
-    microsoftCloudtestHostedpools,
-    microsoftCloudtestImages,
-    microsoftCloudtestPools,
+    microsoftAppTestClients,
+    microsoftAvsPrivateClouds,
+    microsoftAzureCosmosDbClusters,
+    microsoftBareMetalAzureHostedService,
+    microsoftBareMetalAzureHpc,
+    microsoftBareMetalAzurePaymentHsm,
+    microsoftBareMetalAzureVmware,
+    microsoftBareMetalCrayServers,
+    microsoftBareMetalMonitoringServers,
+    microsoftBatchBatchAccounts,
+    microsoftCloudTestHostedpools,
+    microsoftCloudTestImages,
+    microsoftCloudTestPools,
     microsoftCodespacesPlans,
-    microsoftContainerinstanceContainergroups,
-    microsoftContainerserviceManagedclusters,
-    microsoftContainerserviceTestclients,
+    microsoftContainerInstanceContainerGroups,
+    microsoftContainerServiceManagedClusters,
+    microsoftContainerServiceTestClients,
     microsoftDatabricksWorkspaces,
-    microsoftDbformysqlFlexibleservers,
-    microsoftDbformysqlServers,
-    microsoftDbformysqlServersv2,
-    microsoftDbforpostgresqlFlexibleservers,
-    microsoftDbforpostgresqlServersv2,
-    microsoftDbforpostgresqlSingleservers,
-    microsoftDelegatednetworkController,
-    microsoftDevcenterNetworkconnection,
-    microsoftDevopsinfrastructurePools,
-    microsoftDocumentdbCassandraclusters,
-    microsoftFidalgoNetworksettings,
-    microsoftHardwaresecuritymodulesDedicatedhsms,
+    microsoftDbforMySqlFlexibleServers,
+    microsoftDbforMySqlServers,
+    microsoftDbforMySqlServersv2,
+    microsoftDbforPostgreSqlFlexibleServers,
+    microsoftDbforPostgreSqlServersv2,
+    microsoftDbforPostgreSqlSingleServers,
+    microsoftDelegatedNetworkController,
+    microsoftDevCenterNetworkConnection,
+    microsoftDevOpsInfrastructurePools,
+    microsoftDocumentDbCassandraClusters,
+    microsoftFidalgoNetworkSettings,
+    microsoftHardwareSecurityModulesDedicatedHsms,
     microsoftKustoClusters,
-    microsoftLabservicesLabplans,
-    microsoftLogicIntegrationserviceenvironments,
-    microsoftMachinelearningservicesWorkspaces,
-    microsoftMessagingconnectorsConnectors,
+    microsoftLabServicesLabplans,
+    microsoftLogicIntegrationServiceEnvironments,
+    microsoftMachineLearningServicesWorkspaces,
+    microsoftMessagingConnectorsConnectors,
     microsoftNetappVolumes,
-    microsoftNetworkApplicationgateways,
-    microsoftNetworkDnsresolvers,
-    microsoftNetworkManagedresolvers,
-    microsoftNetworkFpganetworkinterfaces,
-    microsoftNetworkNetworkwatchers,
-    microsoftNetworkVirtualnetworkgateways,
-    microsoftOrbitalOrbitalgateways,
-    microsoftPowerautomateHostedrpa,
-    microsoftPowerplatformEnterprisepolicies,
-    microsoftPowerplatformVnetaccesslinks,
-    microsoftServicefabricmeshNetworks,
-    microsoftServicenetworkingTrafficcontrollers,
+    microsoftNetworkApplicationGateways,
+    microsoftNetworkDnsResolvers,
+    microsoftNetworkManagedResolvers,
+    microsoftNetworkFpgaNetworkInterfaces,
+    microsoftNetworkNetworkWatchers,
+    microsoftNetworkVirtualNetworkGateways,
+    microsoftOrbitalOrbitalGateways,
+    microsoftPowerAutomateHostedRpa,
+    microsoftPowerPlatformEnterprisePolicies,
+    microsoftPowerPlatformVnetaccesslinks,
+    microsoftServiceFabricMeshNetworks,
+    microsoftServiceNetworkingTrafficControllers,
     microsoftSingularityAccountsNetworks,
     microsoftSingularityAccountsNpu,
-    microsoftSqlManagedinstances,
-    microsoftSqlManagedinstancesonebox,
-    microsoftSqlManagedinstancesstage,
-    microsoftSqlManagedinstancestest,
+    microsoftSqlManagedInstances,
+    microsoftSqlManagedInstancesOnebox,
+    microsoftSqlManagedInstancesStage,
+    microsoftSqlManagedInstancesTest,
     microsoftSqlServers,
-    microsoftStoragepoolDiskpools,
-    microsoftStreamanalyticsStreamingjobs,
+    microsoftStoragePoolDiskPools,
+    microsoftStreamAnalyticsStreamingJobs,
     microsoftSynapseWorkspaces,
-    microsoftWebHostingenvironments,
-    microsoftWebServerfarms,
-    nginxNginxplusNginxdeployments,
-    oracleDatabaseNetworkattachments,
-    paloaltonetworksCloudngfwFirewalls,
-    qumuloStorageFilesystems,
-    purestorageBlockStoragepools,
+    microsoftWebHostingEnvironments,
+    microsoftWebServerFarms,
+    nginxNginxplusNginxDeployments,
+    oracleDatabaseNetworkAttachments,
+    paloAltoNetworksCloudngfwFirewalls,
+    qumuloStorageFileSystems,
+    pureStorageBlockStoragePools,
   ];
 }
 
@@ -592,12 +592,12 @@ final class AzurermSubnet extends Resource {
     required SubnetAddressing addressing,
     TfArg<bool>? defaultOutboundAccessEnabled,
     required TfArg<String> name,
-    RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupIdWo,
+    Sensitive<String>? networkSecurityGroupIdWo,
     TfArg<num>? networkSecurityGroupIdWoVersion,
     SubnetPrivateEndpointNetworkPolicies? privateEndpointNetworkPolicies,
     TfArg<bool>? privateLinkServiceNetworkPoliciesEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    RefTo<AzurermRouteTable>? routeTableIdWo,
+    Sensitive<String>? routeTableIdWo,
     TfArg<num>? routeTableIdWoVersion,
     TfArg<List<RefTo<AzurermSubnetServiceEndpointStoragePolicy>>>?
     serviceEndpointPolicyIds,
@@ -615,16 +615,14 @@ final class AzurermSubnet extends Resource {
            ...addressing.argMap,
            'default_outbound_access_enabled': ?defaultOutboundAccessEnabled,
            'name': name,
-           'network_security_group_id_wo': ?networkSecurityGroupIdWo?.encodeAs(
-             'id',
-           ),
+           'network_security_group_id_wo': ?networkSecurityGroupIdWo,
            'network_security_group_id_wo_version':
                ?networkSecurityGroupIdWoVersion,
            'private_endpoint_network_policies': ?privateEndpointNetworkPolicies,
            'private_link_service_network_policies_enabled':
                ?privateLinkServiceNetworkPoliciesEnabled,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'route_table_id_wo': ?routeTableIdWo?.encodeAs('id'),
+           'route_table_id_wo': ?routeTableIdWo,
            'route_table_id_wo_version': ?routeTableIdWoVersion,
            'service_endpoint_policy_ids': ?serviceEndpointPolicyIds?.encodeAs(
              'id',

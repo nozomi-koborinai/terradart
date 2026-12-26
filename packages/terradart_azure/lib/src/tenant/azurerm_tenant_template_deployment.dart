@@ -18,22 +18,22 @@ extension type const TenantTemplateDeploymentDebugLevel._(TfArg<String> _)
   static const none = TenantTemplateDeploymentDebugLevel._(
     TfArgLiteral('none'),
   );
-  static const requestcontent = TenantTemplateDeploymentDebugLevel._(
+  static const requestContent = TenantTemplateDeploymentDebugLevel._(
     TfArgLiteral('requestContent'),
   );
-  static const responsecontent = TenantTemplateDeploymentDebugLevel._(
+  static const responseContent = TenantTemplateDeploymentDebugLevel._(
     TfArgLiteral('responseContent'),
   );
-  static const requestcontentResponsecontent =
+  static const requestContentResponseContent =
       TenantTemplateDeploymentDebugLevel._(
         TfArgLiteral('requestContent, responseContent'),
       );
 
   static const List<TenantTemplateDeploymentDebugLevel> values = [
     none,
-    requestcontent,
-    responsecontent,
-    requestcontentResponsecontent,
+    requestContent,
+    responseContent,
+    requestContentResponseContent,
   ];
 }
 

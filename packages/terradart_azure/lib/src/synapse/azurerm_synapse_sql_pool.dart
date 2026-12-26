@@ -20,14 +20,14 @@ extension type const SynapseSqlPoolCreateMode._(TfArg<String> _)
     TfArgLiteral('Default'),
   );
   static const recovery = SynapseSqlPoolCreateMode._(TfArgLiteral('Recovery'));
-  static const pointintimerestore = SynapseSqlPoolCreateMode._(
+  static const pointInTimeRestore = SynapseSqlPoolCreateMode._(
     TfArgLiteral('PointInTimeRestore'),
   );
 
   static const List<SynapseSqlPoolCreateMode> values = [
     defaultCase,
     recovery,
-    pointintimerestore,
+    pointInTimeRestore,
   ];
 }
 

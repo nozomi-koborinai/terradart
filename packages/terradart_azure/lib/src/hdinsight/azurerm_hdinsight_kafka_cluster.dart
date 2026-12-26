@@ -550,13 +550,13 @@ extension type const HdinsightKafkaClusterVmSize._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const HdinsightKafkaClusterVmSize.arg(TfArg<String> arg) : this._(arg);
 
-  static const extrasmall = HdinsightKafkaClusterVmSize._(
+  static const extraSmall = HdinsightKafkaClusterVmSize._(
     TfArgLiteral('ExtraSmall'),
   );
   static const small = HdinsightKafkaClusterVmSize._(TfArgLiteral('Small'));
   static const medium = HdinsightKafkaClusterVmSize._(TfArgLiteral('Medium'));
   static const large = HdinsightKafkaClusterVmSize._(TfArgLiteral('Large'));
-  static const extralarge = HdinsightKafkaClusterVmSize._(
+  static const extraLarge = HdinsightKafkaClusterVmSize._(
     TfArgLiteral('ExtraLarge'),
   );
   static const a5 = HdinsightKafkaClusterVmSize._(TfArgLiteral('A5'));
@@ -874,11 +874,11 @@ extension type const HdinsightKafkaClusterVmSize._(TfArg<String> _)
   );
 
   static const List<HdinsightKafkaClusterVmSize> values = [
-    extrasmall,
+    extraSmall,
     small,
     medium,
     large,
-    extralarge,
+    extraLarge,
     a5,
     a6,
     a7,

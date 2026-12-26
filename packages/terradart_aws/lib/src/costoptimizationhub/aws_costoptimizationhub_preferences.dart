@@ -49,17 +49,17 @@ extension type const CostoptimizationhubPreferencesSavingsEstimationMode._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const beforediscounts =
+  static const beforeDiscounts =
       CostoptimizationhubPreferencesSavingsEstimationMode._(
         TfArgLiteral('BeforeDiscounts'),
       );
-  static const afterdiscounts =
+  static const afterDiscounts =
       CostoptimizationhubPreferencesSavingsEstimationMode._(
         TfArgLiteral('AfterDiscounts'),
       );
 
   static const List<CostoptimizationhubPreferencesSavingsEstimationMode>
-  values = [beforediscounts, afterdiscounts];
+  values = [beforeDiscounts, afterDiscounts];
 }
 
 /// Factory wrapper for `aws_costoptimizationhub_preferences`.

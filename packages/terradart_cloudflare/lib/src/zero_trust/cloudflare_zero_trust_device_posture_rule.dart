@@ -421,16 +421,16 @@ extension type const ZeroTrustDevicePostureRuleExtendedKeyUsage._(
   const ZeroTrustDevicePostureRuleExtendedKeyUsage.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const clientauth = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
+  static const clientAuth = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
     TfArgLiteral('clientAuth'),
   );
-  static const emailprotection = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
+  static const emailProtection = ZeroTrustDevicePostureRuleExtendedKeyUsage._(
     TfArgLiteral('emailProtection'),
   );
 
   static const List<ZeroTrustDevicePostureRuleExtendedKeyUsage> values = [
-    clientauth,
-    emailprotection,
+    clientAuth,
+    emailProtection,
   ];
 }
 

@@ -7,3 +7,10 @@ deriveExactlyOne: true
 
 sealedNames:
   "email, user_id": member
+
+paramOrder:
+  - email
+  - user_id
+  - roles
+  - name
+  - organization_id

@@ -42,7 +42,7 @@ extension type const LinuxWebAppClientCertificateMode._(TfArg<String> _)
   static const optional = LinuxWebAppClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser = LinuxWebAppClientCertificateMode._(
+  static const optionalInteractiveUser = LinuxWebAppClientCertificateMode._(
     TfArgLiteral('OptionalInteractiveUser'),
   );
   static const required = LinuxWebAppClientCertificateMode._(
@@ -51,7 +51,7 @@ extension type const LinuxWebAppClientCertificateMode._(TfArg<String> _)
 
   static const List<LinuxWebAppClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -137,7 +137,7 @@ extension type const LinuxWebAppDefaultProvider._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppDefaultProvider.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureactivedirectory = LinuxWebAppDefaultProvider._(
+  static const azureActiveDirectory = LinuxWebAppDefaultProvider._(
     TfArgLiteral('AzureActiveDirectory'),
   );
   static const facebook = LinuxWebAppDefaultProvider._(
@@ -145,17 +145,17 @@ extension type const LinuxWebAppDefaultProvider._(TfArg<String> _)
   );
   static const github = LinuxWebAppDefaultProvider._(TfArgLiteral('Github'));
   static const google = LinuxWebAppDefaultProvider._(TfArgLiteral('Google'));
-  static const microsoftaccount = LinuxWebAppDefaultProvider._(
+  static const microsoftAccount = LinuxWebAppDefaultProvider._(
     TfArgLiteral('MicrosoftAccount'),
   );
   static const twitter = LinuxWebAppDefaultProvider._(TfArgLiteral('Twitter'));
 
   static const List<LinuxWebAppDefaultProvider> values = [
-    azureactivedirectory,
+    azureActiveDirectory,
     facebook,
     github,
     google,
-    microsoftaccount,
+    microsoftAccount,
     twitter,
   ];
 }
@@ -170,16 +170,16 @@ extension type const LinuxWebAppUnauthenticatedClientAction._(TfArg<String> _)
   const LinuxWebAppUnauthenticatedClientAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = LinuxWebAppUnauthenticatedClientAction._(
+  static const allowAnonymous = LinuxWebAppUnauthenticatedClientAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage = LinuxWebAppUnauthenticatedClientAction._(
+  static const redirectToLoginPage = LinuxWebAppUnauthenticatedClientAction._(
     TfArgLiteral('RedirectToLoginPage'),
   );
 
   static const List<LinuxWebAppUnauthenticatedClientAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
   ];
 }
 
@@ -795,7 +795,7 @@ extension type const LinuxWebAppForwardProxyConvention._(TfArg<String> _)
   static const custom = LinuxWebAppForwardProxyConvention._(
     TfArgLiteral('Custom'),
   );
-  static const noproxy = LinuxWebAppForwardProxyConvention._(
+  static const noProxy = LinuxWebAppForwardProxyConvention._(
     TfArgLiteral('NoProxy'),
   );
   static const standard = LinuxWebAppForwardProxyConvention._(
@@ -804,7 +804,7 @@ extension type const LinuxWebAppForwardProxyConvention._(TfArg<String> _)
 
   static const List<LinuxWebAppForwardProxyConvention> values = [
     custom,
-    noproxy,
+    noProxy,
     standard,
   ];
 }
@@ -818,10 +818,10 @@ extension type const LinuxWebAppUnauthenticatedAction._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppUnauthenticatedAction.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowanonymous = LinuxWebAppUnauthenticatedAction._(
+  static const allowAnonymous = LinuxWebAppUnauthenticatedAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage = LinuxWebAppUnauthenticatedAction._(
+  static const redirectToLoginPage = LinuxWebAppUnauthenticatedAction._(
     TfArgLiteral('RedirectToLoginPage'),
   );
   static const return401 = LinuxWebAppUnauthenticatedAction._(
@@ -832,8 +832,8 @@ extension type const LinuxWebAppUnauthenticatedAction._(TfArg<String> _)
   );
 
   static const List<LinuxWebAppUnauthenticatedAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
     return401,
     return403,
   ];
@@ -1230,17 +1230,17 @@ extension type const LinuxWebAppCookieExpirationConvention._(TfArg<String> _)
   const LinuxWebAppCookieExpirationConvention.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fixedtime = LinuxWebAppCookieExpirationConvention._(
+  static const fixedTime = LinuxWebAppCookieExpirationConvention._(
     TfArgLiteral('FixedTime'),
   );
-  static const identityproviderderived =
+  static const identityProviderDerived =
       LinuxWebAppCookieExpirationConvention._(
         TfArgLiteral('IdentityProviderDerived'),
       );
 
   static const List<LinuxWebAppCookieExpirationConvention> values = [
-    fixedtime,
-    identityproviderderived,
+    fixedTime,
+    identityProviderDerived,
   ];
 }
 
@@ -1399,24 +1399,24 @@ extension type const LinuxWebAppConnectionStringType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppConnectionStringType.arg(TfArg<String> arg) : this._(arg);
 
-  static const apihub = LinuxWebAppConnectionStringType._(
+  static const apiHub = LinuxWebAppConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
   static const custom = LinuxWebAppConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docdb = LinuxWebAppConnectionStringType._(TfArgLiteral('DocDb'));
-  static const eventhub = LinuxWebAppConnectionStringType._(
+  static const docDb = LinuxWebAppConnectionStringType._(TfArgLiteral('DocDb'));
+  static const eventHub = LinuxWebAppConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mysql = LinuxWebAppConnectionStringType._(TfArgLiteral('MySql'));
-  static const notificationhub = LinuxWebAppConnectionStringType._(
+  static const mySql = LinuxWebAppConnectionStringType._(TfArgLiteral('MySql'));
+  static const notificationHub = LinuxWebAppConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgresql = LinuxWebAppConnectionStringType._(
+  static const postgreSql = LinuxWebAppConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const rediscache = LinuxWebAppConnectionStringType._(
+  static const redisCache = LinuxWebAppConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
   static const sqlazure = LinuxWebAppConnectionStringType._(
@@ -1425,22 +1425,22 @@ extension type const LinuxWebAppConnectionStringType._(TfArg<String> _)
   static const sqlserver = LinuxWebAppConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const servicebus = LinuxWebAppConnectionStringType._(
+  static const serviceBus = LinuxWebAppConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
   static const List<LinuxWebAppConnectionStringType> values = [
-    apihub,
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -1832,14 +1832,14 @@ extension type const LinuxWebAppFtpsState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppFtpsState.arg(TfArg<String> arg) : this._(arg);
 
-  static const allallowed = LinuxWebAppFtpsState._(TfArgLiteral('AllAllowed'));
+  static const allAllowed = LinuxWebAppFtpsState._(TfArgLiteral('AllAllowed'));
   static const disabled = LinuxWebAppFtpsState._(TfArgLiteral('Disabled'));
-  static const ftpsonly = LinuxWebAppFtpsState._(TfArgLiteral('FtpsOnly'));
+  static const ftpsOnly = LinuxWebAppFtpsState._(TfArgLiteral('FtpsOnly'));
 
   static const List<LinuxWebAppFtpsState> values = [
-    allallowed,
+    allAllowed,
     disabled,
-    ftpsonly,
+    ftpsOnly,
   ];
 }
 
@@ -1875,32 +1875,32 @@ extension type const LinuxWebAppLoadBalancingMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppLoadBalancingMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const leastrequests = LinuxWebAppLoadBalancingMode._(
+  static const leastRequests = LinuxWebAppLoadBalancingMode._(
     TfArgLiteral('LeastRequests'),
   );
-  static const weightedroundrobin = LinuxWebAppLoadBalancingMode._(
+  static const weightedRoundRobin = LinuxWebAppLoadBalancingMode._(
     TfArgLiteral('WeightedRoundRobin'),
   );
-  static const leastresponsetime = LinuxWebAppLoadBalancingMode._(
+  static const leastResponseTime = LinuxWebAppLoadBalancingMode._(
     TfArgLiteral('LeastResponseTime'),
   );
-  static const weightedtotaltraffic = LinuxWebAppLoadBalancingMode._(
+  static const weightedTotalTraffic = LinuxWebAppLoadBalancingMode._(
     TfArgLiteral('WeightedTotalTraffic'),
   );
-  static const requesthash = LinuxWebAppLoadBalancingMode._(
+  static const requestHash = LinuxWebAppLoadBalancingMode._(
     TfArgLiteral('RequestHash'),
   );
-  static const persiteroundrobin = LinuxWebAppLoadBalancingMode._(
+  static const perSiteRoundRobin = LinuxWebAppLoadBalancingMode._(
     TfArgLiteral('PerSiteRoundRobin'),
   );
 
   static const List<LinuxWebAppLoadBalancingMode> values = [
-    leastrequests,
-    weightedroundrobin,
-    leastresponsetime,
-    weightedtotaltraffic,
-    requesthash,
-    persiteroundrobin,
+    leastRequests,
+    weightedRoundRobin,
+    leastResponseTime,
+    weightedTotalTraffic,
+    requestHash,
+    perSiteRoundRobin,
   ];
 }
 
@@ -2694,16 +2694,16 @@ extension type const LinuxWebAppStorageAccountType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppStorageAccountType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureblob = LinuxWebAppStorageAccountType._(
+  static const azureBlob = LinuxWebAppStorageAccountType._(
     TfArgLiteral('AzureBlob'),
   );
-  static const azurefiles = LinuxWebAppStorageAccountType._(
+  static const azureFiles = LinuxWebAppStorageAccountType._(
     TfArgLiteral('AzureFiles'),
   );
 
   static const List<LinuxWebAppStorageAccountType> values = [
-    azureblob,
-    azurefiles,
+    azureBlob,
+    azureFiles,
   ];
 }
 

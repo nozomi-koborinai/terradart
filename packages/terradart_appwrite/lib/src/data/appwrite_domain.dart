@@ -1,11 +1,78 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../domain/appwrite_domain.dart';
 
 /// Sensitive field paths for `appwrite_domain`.
 const Set<String> _appwriteDomainSensitive = <String>{};
+
+/// Exactly one of `domain`, `id` on `data.appwrite_domain`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.domain(...)`.
+sealed class DataDomainIdentifier {
+  const DataDomainIdentifier();
+
+  /// Sets `domain`.
+  const factory DataDomainIdentifier.domain(TfArg<String> domain) =
+      DataDomainIdentifierDomain;
+
+  /// Sets `id`.
+  const factory DataDomainIdentifier.id(TfArg<String> id) =
+      DataDomainIdentifierId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataDomainIdentifier.domain] choice: sets `domain`.
+final class DataDomainIdentifierDomain extends DataDomainIdentifier {
+  const DataDomainIdentifierDomain(this.domain);
+
+  final TfArg<String> domain;
+
+  @internal
+  @override
+  String get blockKey => 'domain';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
+}
+
+/// The [DataDomainIdentifier.id] choice: sets `id`.
+final class DataDomainIdentifierId extends DataDomainIdentifier {
+  const DataDomainIdentifierId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
 
 /// Factory wrapper for `appwrite_domain`.
 ///
@@ -15,19 +82,14 @@ const Set<String> _appwriteDomainSensitive = <String>{};
 final class DataAppwriteDomain extends Data {
   DataAppwriteDomain(
     super.localName, {
-    TfArg<String>? domain,
-    TfArg<String>? id,
+    required DataDomainIdentifier identifier,
     TfArg<String>? organizationId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'domain': ?domain,
-           'id': ?id,
-           'organization_id': ?organizationId,
-         },
+         argMap: {...identifier.argMap, 'organization_id': ?organizationId},
        );
 
   static const String tfType = 'appwrite_domain';

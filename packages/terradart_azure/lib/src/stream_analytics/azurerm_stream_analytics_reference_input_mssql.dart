@@ -26,19 +26,19 @@ extension type const StreamAnalyticsReferenceInputMssqlRefreshType._(
   static const static = StreamAnalyticsReferenceInputMssqlRefreshType._(
     TfArgLiteral('Static'),
   );
-  static const refreshperiodicallywithfull =
+  static const refreshPeriodicallyWithFull =
       StreamAnalyticsReferenceInputMssqlRefreshType._(
         TfArgLiteral('RefreshPeriodicallyWithFull'),
       );
-  static const refreshperiodicallywithdelta =
+  static const refreshPeriodicallyWithDelta =
       StreamAnalyticsReferenceInputMssqlRefreshType._(
         TfArgLiteral('RefreshPeriodicallyWithDelta'),
       );
 
   static const List<StreamAnalyticsReferenceInputMssqlRefreshType> values = [
     static,
-    refreshperiodicallywithfull,
-    refreshperiodicallywithdelta,
+    refreshPeriodicallyWithFull,
+    refreshPeriodicallyWithDelta,
   ];
 }
 

@@ -107,29 +107,29 @@ extension type const SentinelAutomationRuleClassification._(TfArg<String> _)
   static const undetermined = SentinelAutomationRuleClassification._(
     TfArgLiteral('Undetermined'),
   );
-  static const benignpositiveSuspiciousbutexpected =
+  static const benignPositiveSuspiciousButExpected =
       SentinelAutomationRuleClassification._(
         TfArgLiteral('BenignPositive_SuspiciousButExpected'),
       );
-  static const falsepositiveIncorrectalertlogic =
+  static const falsePositiveIncorrectAlertLogic =
       SentinelAutomationRuleClassification._(
         TfArgLiteral('FalsePositive_IncorrectAlertLogic'),
       );
-  static const falsepositiveInaccuratedata =
+  static const falsePositiveInaccurateData =
       SentinelAutomationRuleClassification._(
         TfArgLiteral('FalsePositive_InaccurateData'),
       );
-  static const truepositiveSuspiciousactivity =
+  static const truePositiveSuspiciousActivity =
       SentinelAutomationRuleClassification._(
         TfArgLiteral('TruePositive_SuspiciousActivity'),
       );
 
   static const List<SentinelAutomationRuleClassification> values = [
     undetermined,
-    benignpositiveSuspiciousbutexpected,
-    falsepositiveIncorrectalertlogic,
-    falsepositiveInaccuratedata,
-    truepositiveSuspiciousactivity,
+    benignPositiveSuspiciousButExpected,
+    falsePositiveIncorrectAlertLogic,
+    falsePositiveInaccurateData,
+    truePositiveSuspiciousActivity,
   ];
 }
 

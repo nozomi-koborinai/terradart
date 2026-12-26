@@ -1790,13 +1790,13 @@ extension type const PipesPipeContainerOverrideType._(TfArg<String> _)
   const PipesPipeContainerOverrideType.arg(TfArg<String> arg) : this._(arg);
 
   static const gpu = PipesPipeContainerOverrideType._(TfArgLiteral('GPU'));
-  static const inferenceaccelerator = PipesPipeContainerOverrideType._(
+  static const inferenceAccelerator = PipesPipeContainerOverrideType._(
     TfArgLiteral('InferenceAccelerator'),
   );
 
   static const List<PipesPipeContainerOverrideType> values = [
     gpu,
-    inferenceaccelerator,
+    inferenceAccelerator,
   ];
 }
 
@@ -1858,16 +1858,16 @@ extension type const PipesPipePlacementConstraintType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const PipesPipePlacementConstraintType.arg(TfArg<String> arg) : this._(arg);
 
-  static const distinctinstance = PipesPipePlacementConstraintType._(
+  static const distinctInstance = PipesPipePlacementConstraintType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = PipesPipePlacementConstraintType._(
+  static const memberOf = PipesPipePlacementConstraintType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<PipesPipePlacementConstraintType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

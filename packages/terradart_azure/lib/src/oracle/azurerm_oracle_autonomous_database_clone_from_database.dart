@@ -80,17 +80,17 @@ extension type const OracleAutonomousDatabaseCloneFromDatabaseLicenseModel._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const bringyourownlicense =
+  static const bringYourOwnLicense =
       OracleAutonomousDatabaseCloneFromDatabaseLicenseModel._(
         TfArgLiteral('BringYourOwnLicense'),
       );
-  static const licenseincluded =
+  static const licenseIncluded =
       OracleAutonomousDatabaseCloneFromDatabaseLicenseModel._(
         TfArgLiteral('LicenseIncluded'),
       );
 
   static const List<OracleAutonomousDatabaseCloneFromDatabaseLicenseModel>
-  values = [bringyourownlicense, licenseincluded];
+  values = [bringYourOwnLicense, licenseIncluded];
 }
 
 /// Oracle Autonomous Database Clone From Database Refreshable enum for `refreshable_model`.

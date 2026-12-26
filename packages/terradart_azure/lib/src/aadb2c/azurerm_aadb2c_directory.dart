@@ -50,10 +50,10 @@ extension type const Aadb2cDirectorySkuName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const Aadb2cDirectorySkuName.arg(TfArg<String> arg) : this._(arg);
 
-  static const premiump1 = Aadb2cDirectorySkuName._(TfArgLiteral('PremiumP1'));
-  static const premiump2 = Aadb2cDirectorySkuName._(TfArgLiteral('PremiumP2'));
+  static const premiumP1 = Aadb2cDirectorySkuName._(TfArgLiteral('PremiumP1'));
+  static const premiumP2 = Aadb2cDirectorySkuName._(TfArgLiteral('PremiumP2'));
 
-  static const List<Aadb2cDirectorySkuName> values = [premiump1, premiump2];
+  static const List<Aadb2cDirectorySkuName> values = [premiumP1, premiumP2];
 }
 
 /// Factory wrapper for `azurerm_aadb2c_directory`.

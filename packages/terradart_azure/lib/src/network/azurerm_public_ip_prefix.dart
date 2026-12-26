@@ -31,9 +31,9 @@ extension type const PublicIpPrefixSku._(TfArg<String> _)
   const PublicIpPrefixSku.arg(TfArg<String> arg) : this._(arg);
 
   static const standard = PublicIpPrefixSku._(TfArgLiteral('Standard'));
-  static const standardv2 = PublicIpPrefixSku._(TfArgLiteral('StandardV2'));
+  static const standardV2 = PublicIpPrefixSku._(TfArgLiteral('StandardV2'));
 
-  static const List<PublicIpPrefixSku> values = [standard, standardv2];
+  static const List<PublicIpPrefixSku> values = [standard, standardV2];
 }
 
 /// Public Ip Prefix Sku enum for `sku_tier`.

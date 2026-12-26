@@ -4,3 +4,25 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - password_history
+  - password_dictionary
+  - password_personal_data
+  - password_pwned
+  - password_rotation
+  - password_strength
+  - session_duration
+  - session_limit
+  - session_invalidation
+  - session_alert
+  - user_limit
+  - membership_privacy
+  - mfa_factors
+  - passkey_rp_id
+  - deny_aliased_email
+  - deny_disposable_email
+  - deny_free_email
+  - deny_corporate_email
+  - deny_realtime_guests
+  - project_id

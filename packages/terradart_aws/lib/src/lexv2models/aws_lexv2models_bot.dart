@@ -17,9 +17,9 @@ extension type const Lexv2modelsBotType._(TfArg<String> _)
   const Lexv2modelsBotType.arg(TfArg<String> arg) : this._(arg);
 
   static const bot = Lexv2modelsBotType._(TfArgLiteral('Bot'));
-  static const botnetwork = Lexv2modelsBotType._(TfArgLiteral('BotNetwork'));
+  static const botNetwork = Lexv2modelsBotType._(TfArgLiteral('BotNetwork'));
 
-  static const List<Lexv2modelsBotType> values = [bot, botnetwork];
+  static const List<Lexv2modelsBotType> values = [bot, botNetwork];
 }
 
 /// Typed helper for the `data_privacy` block of

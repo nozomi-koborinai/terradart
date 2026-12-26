@@ -21,7 +21,7 @@ extension type const LogicAppIntegrationAccountMapType._(TfArg<String> _)
   static const liquid = LogicAppIntegrationAccountMapType._(
     TfArgLiteral('Liquid'),
   );
-  static const notspecified = LogicAppIntegrationAccountMapType._(
+  static const notSpecified = LogicAppIntegrationAccountMapType._(
     TfArgLiteral('NotSpecified'),
   );
   static const xslt = LogicAppIntegrationAccountMapType._(TfArgLiteral('Xslt'));
@@ -34,7 +34,7 @@ extension type const LogicAppIntegrationAccountMapType._(TfArg<String> _)
 
   static const List<LogicAppIntegrationAccountMapType> values = [
     liquid,
-    notspecified,
+    notSpecified,
     xslt,
     xslt30,
     xslt20,

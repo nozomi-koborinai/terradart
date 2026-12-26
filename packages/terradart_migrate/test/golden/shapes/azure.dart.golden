@@ -43,7 +43,7 @@ final class ShapesAzureStack extends Stack {
     add(
       AzurermStorageAccountNetworkRules(
         'literal',
-        bypass: .literal([.azureservices]),
+        bypass: .literal([.azureServices]),
         defaultAction: .deny,
         storageAccountId: sa.ref,
       ),
@@ -67,7 +67,7 @@ final class ShapesAzureStack extends Stack {
     add(
       AzurermStorageAccountNetworkRules(
         'unlisted',
-        bypass: .literal([.azureservices]),
+        bypass: .literal([.azureServices]),
         defaultAction: .arg(.literal('Unlisted')),
         storageAccountId: sa.ref,
       ),
