@@ -17,3 +17,12 @@ properties:
       - "Failed"
       - "Stopping"
       - "Stopped"
+required_blocks:
+  - "output_data_config"
+  - "training_data_config"
+  - "validation_data_config.validator"
+single_blocks:
+  - "output_data_config"
+  - "training_data_config"
+  - "validation_data_config"
+  - "vpc_config"

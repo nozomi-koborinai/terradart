@@ -7,3 +7,9 @@ properties:
     enum_values:
       - "FAIL_ON_ANY_FINDINGS"
       - "IGNORE_ALL_FINDINGS"
+required_blocks:
+  - "definition"
+  - "definition.cedar"
+single_blocks:
+  - "definition"
+  - "definition.cedar"

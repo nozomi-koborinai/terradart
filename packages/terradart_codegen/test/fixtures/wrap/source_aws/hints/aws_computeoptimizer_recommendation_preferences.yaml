@@ -67,3 +67,10 @@ properties:
               - "P99_5"
 at_most_one_of_groups:
   - ["preferred_resource.exclude_list", "preferred_resource.include_list"]
+required_blocks:
+  - "scope"
+  - "utilization_preference.metric_parameters"
+single_blocks:
+  - "external_metrics_preference"
+  - "scope"
+  - "utilization_preference.metric_parameters"

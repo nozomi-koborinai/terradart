@@ -81,3 +81,17 @@ properties:
                   - "TLS1_3"
 exactly_one_of_groups:
   - ["policy_statement.condition.string_expression.evaluate.analysis", "policy_statement.condition.string_expression.evaluate.attribute"]
+single_blocks:
+  - "policy_statement.condition.boolean_expression"
+  - "policy_statement.condition.boolean_expression.evaluate"
+  - "policy_statement.condition.boolean_expression.evaluate.analysis"
+  - "policy_statement.condition.boolean_expression.evaluate.is_in_address_list"
+  - "policy_statement.condition.ip_expression"
+  - "policy_statement.condition.ip_expression.evaluate"
+  - "policy_statement.condition.ipv6_expression"
+  - "policy_statement.condition.ipv6_expression.evaluate"
+  - "policy_statement.condition.string_expression"
+  - "policy_statement.condition.string_expression.evaluate"
+  - "policy_statement.condition.string_expression.evaluate.analysis"
+  - "policy_statement.condition.tls_expression"
+  - "policy_statement.condition.tls_expression.evaluate"

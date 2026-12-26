@@ -22,3 +22,7 @@ properties:
       - "DELETING"
       - "DELETE_FAILED"
       - "DELETED"
+required_blocks:
+  - "code_artifact"
+single_blocks:
+  - "code_artifact"

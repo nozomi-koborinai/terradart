@@ -11,3 +11,8 @@ properties:
       - "SUSPENDED"
       - "TERMINATING"
       - "TERMINATED"
+single_blocks:
+  - "idle_policy"
+  - "logging"
+  - "logging.cloudwatch"
+  - "logging.disabled"

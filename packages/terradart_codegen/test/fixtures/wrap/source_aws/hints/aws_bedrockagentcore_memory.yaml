@@ -25,3 +25,10 @@ properties:
                   - api_name: type
                     enum_values:
                       - "MEMORY_RECORDS"
+required_blocks:
+  - "stream_delivery_resources.resource.kinesis.content_configuration"
+single_blocks:
+  - "stream_delivery_resources"
+  - "stream_delivery_resources.resource"
+  - "stream_delivery_resources.resource.kinesis"
+  - "stream_delivery_resources.resource.kinesis.content_configuration"

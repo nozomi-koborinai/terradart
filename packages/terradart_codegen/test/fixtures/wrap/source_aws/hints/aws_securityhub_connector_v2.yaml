@@ -13,3 +13,12 @@ properties:
                 enum_values:
                   - "TENANT"
                   - "SUBSCRIPTION"
+required_blocks:
+  - "connector_provider"
+  - "connector_provider.azure.scope_configuration"
+single_blocks:
+  - "connector_provider"
+  - "connector_provider.azure"
+  - "connector_provider.azure.scope_configuration"
+  - "connector_provider.jira_cloud"
+  - "connector_provider.service_now"

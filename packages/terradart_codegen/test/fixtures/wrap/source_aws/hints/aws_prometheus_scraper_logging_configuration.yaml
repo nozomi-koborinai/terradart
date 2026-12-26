@@ -8,3 +8,9 @@ properties:
       - "SERVICE_DISCOVERY"
       - "COLLECTOR"
       - "EXPORTER"
+required_blocks:
+  - "logging_destination"
+  - "logging_destination.cloudwatch_logs"
+single_blocks:
+  - "logging_destination"
+  - "logging_destination.cloudwatch_logs"

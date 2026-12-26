@@ -10,3 +10,10 @@ properties:
           - api_name: target_type
             enum_values:
               - "ACCOUNT"
+required_blocks:
+  - "target"
+  - "target.target_identifier"
+  - "target.target_identifier.target_id"
+single_blocks:
+  - "target.target_identifier"
+  - "target.target_identifier.target_id"

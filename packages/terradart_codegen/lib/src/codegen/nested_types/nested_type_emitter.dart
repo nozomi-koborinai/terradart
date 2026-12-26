@@ -199,6 +199,7 @@ List<_Member> _members(NestedBlockSpec spec) {
           ident: safeDartIdentifier(snakeToCamel(child.tfName)),
           elementType: child.className,
           repeated: child.repeated,
+          singleInList: child.singleInList,
           wrapInTfArg: false,
           defaultValue: emptyBlockDefault(child),
         ),
@@ -576,6 +577,7 @@ ExactlyOneVariant _variant({
   required String elementType,
   required bool repeated,
   required bool wrapInTfArg,
+  bool singleInList = false,
   bool sensitive = false,
   String? defaultValue,
 }) {
@@ -589,6 +591,8 @@ ExactlyOneVariant _variant({
     fieldType: repeated ? 'List<$elementDartType>' : elementDartType,
     encodeExpr: repeated
         ? '[for (final e in $ident) e$accessor]'
+        : singleInList
+        ? '[$ident$accessor]'
         : '$ident$accessor',
     argMapExpr: null,
     deprecation: null,

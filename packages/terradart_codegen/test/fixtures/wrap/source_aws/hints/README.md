@@ -22,6 +22,13 @@ conflict with nothing else): the provider accepts none of them, so
 `wrap` turns each into a nullable sealed type. A conflict neither
 expresses is listed on stdout.
 
+`required_blocks` and `single_blocks` list the plugin-framework blocks,
+as dotted paths, that `<kind>validator.IsRequired` makes required and
+that `<kind>validator.SizeAtMost(1)` or `SizeBetween(n, 1)` limits to
+one. `schema.json` shows neither. `wrap` makes the first a required
+parameter and gives the second one helper in place of a `List`.
+`SizeAtLeast` makes no block required: it accepts an absent block.
+
 Never hand-edit. Re-extract at the fixture's pin with:
 
 ```bash

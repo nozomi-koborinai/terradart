@@ -28,3 +28,9 @@ properties:
         enum_values:
           - "cloudfront"
           - "self-hosted"
+single_blocks:
+  - "customizations"
+  - "customizations.certificate"
+  - "customizations.geo_restriction"
+  - "customizations.web_acl"
+  - "managed_certificate_request"

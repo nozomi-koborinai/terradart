@@ -25,3 +25,16 @@ properties:
 exactly_one_of_groups:
   - ["ontap_configuration", "openzfs_configuration"]
   - ["ontap_configuration.file_system_identity.unix_user", "ontap_configuration.file_system_identity.windows_user"]
+required_blocks:
+  - "ontap_configuration.file_system_identity"
+  - "openzfs_configuration.file_system_identity"
+single_blocks:
+  - "ontap_configuration"
+  - "ontap_configuration.file_system_identity"
+  - "ontap_configuration.file_system_identity.unix_user"
+  - "ontap_configuration.file_system_identity.windows_user"
+  - "openzfs_configuration"
+  - "openzfs_configuration.file_system_identity"
+  - "openzfs_configuration.file_system_identity.posix_user"
+  - "s3_access_point"
+  - "s3_access_point.vpc_configuration"

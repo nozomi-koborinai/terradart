@@ -20,3 +20,12 @@ properties:
             enum_values:
               - "AUTOMATIC"
               - "NONE"
+required_blocks:
+  - "provider_configuration"
+  - "provider_configuration.github.authorization"
+single_blocks:
+  - "provider_configuration"
+  - "provider_configuration.github"
+  - "provider_configuration.github.authorization"
+  - "provider_configuration.gitlab"
+  - "provider_configuration.s3"

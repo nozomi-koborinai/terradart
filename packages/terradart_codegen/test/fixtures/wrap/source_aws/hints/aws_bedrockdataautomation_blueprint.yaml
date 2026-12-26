@@ -13,3 +13,5 @@ properties:
       - "IMAGE"
       - "AUDIO"
       - "VIDEO"
+single_blocks:
+  - "encryption_configuration"

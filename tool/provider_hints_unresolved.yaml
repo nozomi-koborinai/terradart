@@ -1,6 +1,8 @@
 # Value-set validators the azurerm and flat plugin-framework hint extractors
 # cannot evaluate statically, and on appwrite and cloudflare the `switch` in
-# `Create` that tool/provider_hints_switch.dart cannot.
+# `Create` that tool/provider_hints_switch.dart cannot. On aws, the
+# plugin-framework blocks whose count validators
+# tool/provider_hints_aws_blocks.dart cannot.
 # tool/extract_provider_hints.dart fails on an unresolved validator not
 # listed here and on an entry that no longer names one, so a fixed set is
 # either a hint or a reviewed reason. Key: `<type> <path>` (`data.<type>`
@@ -12,6 +14,8 @@
 # API call, the environment, a value outside the provider tree and the Go
 # standard library), and its reason says which.
 appwrite: {}
+aws:
+  aws_dynamodb_global_secondary_index key_schema: the provider's own validator counts the hash and range keys of the configured value, and accepts several of each
 azurerm: {}
 cloudflare: {}
 supabase: {}

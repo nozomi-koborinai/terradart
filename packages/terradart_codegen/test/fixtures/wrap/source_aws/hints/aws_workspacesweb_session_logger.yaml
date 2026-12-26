@@ -38,3 +38,11 @@ properties:
               - "Json"
 exactly_one_of_groups:
   - ["event_filter.all", "event_filter.include"]
+required_blocks:
+  - "event_filter"
+  - "log_configuration"
+single_blocks:
+  - "event_filter"
+  - "event_filter.all"
+  - "log_configuration"
+  - "log_configuration.s3"

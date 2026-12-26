@@ -18,3 +18,8 @@ properties:
   - api_name: s3_prefix_type
     enum_values:
       - "Object"
+required_blocks:
+  - "grantee"
+single_blocks:
+  - "access_grants_location_configuration"
+  - "grantee"

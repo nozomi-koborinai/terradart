@@ -12,3 +12,8 @@ properties:
               - api_name: redaction_place_holder_type
                 enum_values:
                   - "CustomText"
+required_blocks:
+  - "inline_redaction_configuration.inline_redaction_pattern"
+single_blocks:
+  - "inline_redaction_configuration"
+  - "inline_redaction_configuration.inline_redaction_pattern.custom_pattern"

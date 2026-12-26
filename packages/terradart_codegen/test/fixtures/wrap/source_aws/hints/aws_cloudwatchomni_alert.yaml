@@ -50,3 +50,21 @@ properties:
                 enum_values:
                   - "SQL"
                   - "PROMQL"
+required_blocks:
+  - "notification_rule.target"
+  - "notification_rule.trigger"
+  - "rule"
+  - "rule.telemetry_rule"
+  - "rule.telemetry_rule.condition"
+  - "rule.telemetry_rule.evaluation"
+  - "rule.telemetry_rule.no_data"
+  - "rule.telemetry_rule.query"
+single_blocks:
+  - "notification_rule.target"
+  - "notification_rule.trigger"
+  - "rule"
+  - "rule.telemetry_rule"
+  - "rule.telemetry_rule.condition"
+  - "rule.telemetry_rule.evaluation"
+  - "rule.telemetry_rule.no_data"
+  - "rule.telemetry_rule.query"

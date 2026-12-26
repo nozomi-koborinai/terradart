@@ -13,3 +13,7 @@ properties:
         enum_values:
           - "NO_PREFERENCE"
           - "CUSTOM_PREFERENCE"
+required_blocks:
+  - "maintenance_window"
+single_blocks:
+  - "maintenance_window"

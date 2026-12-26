@@ -23,3 +23,9 @@ properties:
 exactly_one_of_groups:
   - ["resource_configuration_definition.arn_resource", "resource_configuration_definition.cidr_resource", "resource_configuration_definition.dns_resource", "resource_configuration_definition.ip_resource"]
   - ["resource_configuration_group_id", "resource_gateway_identifier"]
+single_blocks:
+  - "resource_configuration_definition"
+  - "resource_configuration_definition.arn_resource"
+  - "resource_configuration_definition.cidr_resource"
+  - "resource_configuration_definition.dns_resource"
+  - "resource_configuration_definition.ip_resource"

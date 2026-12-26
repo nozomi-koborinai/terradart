@@ -17,3 +17,9 @@ properties:
                       - "NOT_IN"
                       - "EXISTS"
                       - "DOES_NOT_EXIST"
+required_blocks:
+  - "resource_configuration"
+single_blocks:
+  - "resource_configuration"
+  - "resource_configuration.eks"
+  - "resource_configuration.eks.label_selector"

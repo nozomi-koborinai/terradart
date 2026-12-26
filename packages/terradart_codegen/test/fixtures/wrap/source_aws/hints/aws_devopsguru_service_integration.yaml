@@ -25,3 +25,11 @@ properties:
         enum_values:
           - "ENABLED"
           - "DISABLED"
+required_blocks:
+  - "kms_server_side_encryption"
+  - "logs_anomaly_detection"
+  - "ops_center"
+single_blocks:
+  - "kms_server_side_encryption"
+  - "logs_anomaly_detection"
+  - "ops_center"

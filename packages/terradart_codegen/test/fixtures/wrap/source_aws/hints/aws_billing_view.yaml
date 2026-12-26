@@ -17,3 +17,7 @@ properties:
           - api_name: key
             enum_values:
               - "LINKED_ACCOUNT"
+single_blocks:
+  - "data_filter_expression"
+  - "data_filter_expression.dimensions"
+  - "data_filter_expression.time_range"

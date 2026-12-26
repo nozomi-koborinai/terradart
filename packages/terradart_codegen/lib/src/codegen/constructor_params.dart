@@ -82,6 +82,6 @@ bool skipNestedBlock(NestedBlockDef block) {
 
 bool nestedBlockIsObject(NestedBlockDef block) => switch (block.nesting) {
   NestingMode.single || NestingMode.group || NestingMode.map => true,
-  NestingMode.list => block.maxItems == 1,
+  NestingMode.list => block.maxItems == 1 && !block.singleInList,
   NestingMode.set => false,
 };

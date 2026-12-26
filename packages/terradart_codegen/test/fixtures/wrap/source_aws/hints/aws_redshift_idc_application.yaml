@@ -33,3 +33,11 @@ properties:
                 enum_values:
                   - "Enabled"
                   - "Disabled"
+single_blocks:
+  - "authorized_token_issuer"
+  - "service_integration.lake_formation"
+  - "service_integration.lake_formation.lake_formation_query"
+  - "service_integration.redshift"
+  - "service_integration.redshift.connect"
+  - "service_integration.s3_access_grants"
+  - "service_integration.s3_access_grants.read_write_access"

@@ -37,3 +37,9 @@ properties:
 at_most_one_of_groups:
   - ["api_schema.payload", "api_schema.s3"]
   - ["description", "parent_action_group_signature"]
+single_blocks:
+  - "action_group_executor"
+  - "api_schema"
+  - "api_schema.s3"
+  - "function_schema"
+  - "function_schema.member_functions"
