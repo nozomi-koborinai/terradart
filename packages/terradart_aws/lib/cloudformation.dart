@@ -13,6 +13,7 @@ export 'src/cloudformation/aws_cloudformation_stack.dart'
 export 'src/cloudformation/aws_cloudformation_stack_instances.dart'
     show
         AwsCloudformationStackInstances,
+        CloudformationStackInstancesAccountFilterType,
         CloudformationStackInstancesCallAs,
         CloudformationStackInstancesConcurrencyMode,
         CloudformationStackInstancesDeploymentTargets,
@@ -49,6 +50,7 @@ export 'src/cloudformation/aws_cloudformation_stack_set.dart'
 export 'src/cloudformation/aws_cloudformation_stack_set_instance.dart'
     show
         AwsCloudformationStackSetInstance,
+        CloudformationStackSetInstanceAccountFilterType,
         CloudformationStackSetInstanceCallAs,
         CloudformationStackSetInstanceConcurrencyMode,
         CloudformationStackSetInstanceDeploymentTargets,

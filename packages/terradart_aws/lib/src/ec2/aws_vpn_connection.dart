@@ -526,13 +526,13 @@ final class VpnConnectionCloudwatchLogOptions {
 
   final RefTo<AwsCloudwatchLogGroup>? bgpLogGroupArn;
 
-  final TfArg<String>? bgpLogOutputFormat;
+  final VpnConnectionBgpLogOutputFormat? bgpLogOutputFormat;
 
   final TfArg<bool>? logEnabled;
 
   final RefTo<AwsCloudwatchLogGroup>? logGroupArn;
 
-  final TfArg<String>? logOutputFormat;
+  final VpnConnectionLogOutputFormat? logOutputFormat;
 
   @internal
   Map<String, Object?> encode() => {
@@ -543,6 +543,36 @@ final class VpnConnectionCloudwatchLogOptions {
     'log_group_arn': ?logGroupArn?.encodeAs('arn').toTfJson(),
     'log_output_format': ?logOutputFormat?.toTfJson(),
   };
+}
+
+/// `bgp_log_output_format` — derived from the provider schema description.
+extension type const VpnConnectionBgpLogOutputFormat._(TfArg<String> _)
+    implements TfArg<String> {
+  VpnConnectionBgpLogOutputFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  VpnConnectionBgpLogOutputFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const VpnConnectionBgpLogOutputFormat.arg(TfArg<String> arg) : this._(arg);
+
+  static const json = VpnConnectionBgpLogOutputFormat._(TfArgLiteral('json'));
+  static const text = VpnConnectionBgpLogOutputFormat._(TfArgLiteral('text'));
+
+  static const List<VpnConnectionBgpLogOutputFormat> values = [json, text];
+}
+
+/// `log_output_format` — derived from the provider schema description.
+extension type const VpnConnectionLogOutputFormat._(TfArg<String> _)
+    implements TfArg<String> {
+  VpnConnectionLogOutputFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  VpnConnectionLogOutputFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const VpnConnectionLogOutputFormat.arg(TfArg<String> arg) : this._(arg);
+
+  static const json = VpnConnectionLogOutputFormat._(TfArgLiteral('json'));
+  static const text = VpnConnectionLogOutputFormat._(TfArgLiteral('text'));
+
+  static const List<VpnConnectionLogOutputFormat> values = [json, text];
 }
 
 /// Typed helper for the `tunnel2_log_options` block of

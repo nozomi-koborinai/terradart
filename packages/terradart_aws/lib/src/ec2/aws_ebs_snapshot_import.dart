@@ -11,6 +11,25 @@ import '../s3/aws_s3_object.dart' show AwsS3Object;
 /// Sensitive field paths for `aws_ebs_snapshot_import`.
 const Set<String> _awsEbsSnapshotImportSensitive = <String>{};
 
+/// Ebs Snapshot Import Storage enum for `storage_tier`.
+extension type const EbsSnapshotImportStorageTier._(TfArg<String> _)
+    implements TfArg<String> {
+  EbsSnapshotImportStorageTier.variable(String name)
+    : this._(TfArg.variable(name));
+  EbsSnapshotImportStorageTier.expression(String template)
+    : this._(TfArg.expression(template));
+  const EbsSnapshotImportStorageTier.arg(TfArg<String> arg) : this._(arg);
+
+  static const archive = EbsSnapshotImportStorageTier._(
+    TfArgLiteral('archive'),
+  );
+  static const standard = EbsSnapshotImportStorageTier._(
+    TfArgLiteral('standard'),
+  );
+
+  static const List<EbsSnapshotImportStorageTier> values = [archive, standard];
+}
+
 /// Typed helper for the `client_data` block of
 /// `aws_ebs_snapshot_import` (derived from provider schema).
 @immutable
@@ -162,7 +181,7 @@ final class AwsEbsSnapshotImport extends Resource {
     TfArg<bool>? permanentRestore,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleName,
-    TfArg<String>? storageTier,
+    EbsSnapshotImportStorageTier? storageTier,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? temporaryRestoreDays,
     EbsSnapshotImportClientData? clientData,

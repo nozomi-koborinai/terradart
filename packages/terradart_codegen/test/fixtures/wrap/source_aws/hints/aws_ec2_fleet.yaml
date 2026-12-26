@@ -78,6 +78,10 @@ properties:
                   - "ssd"
   - api_name: on_demand_options
     properties:
+      - api_name: allocation_strategy
+        enum_values:
+          - "prioritized"
+          - "lowestPrice"
       - api_name: capacity_reservation_options
         properties:
           - api_name: usage_strategy
@@ -85,6 +89,13 @@ properties:
               - "use-capacity-reservations-first"
   - api_name: spot_options
     properties:
+      - api_name: allocation_strategy
+        enum_values:
+          - "diversified"
+          - "capacity-optimized"
+          - "capacity-optimized-prioritized"
+          - "price-capacity-optimized"
+          - "lowestPrice"
       - api_name: instance_interruption_behavior
         enum_values:
           - "hibernate"

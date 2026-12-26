@@ -33,6 +33,112 @@ extension type const ApiGatewayIntegrationConnectionType._(TfArg<String> _)
   ];
 }
 
+/// Api Gateway Integration Content enum for `content_handling`.
+extension type const ApiGatewayIntegrationContentHandling._(TfArg<String> _)
+    implements TfArg<String> {
+  ApiGatewayIntegrationContentHandling.variable(String name)
+    : this._(TfArg.variable(name));
+  ApiGatewayIntegrationContentHandling.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApiGatewayIntegrationContentHandling.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const convertToBinary = ApiGatewayIntegrationContentHandling._(
+    TfArgLiteral('CONVERT_TO_BINARY'),
+  );
+  static const convertToText = ApiGatewayIntegrationContentHandling._(
+    TfArgLiteral('CONVERT_TO_TEXT'),
+  );
+
+  static const List<ApiGatewayIntegrationContentHandling> values = [
+    convertToBinary,
+    convertToText,
+  ];
+}
+
+/// Api Gateway Integration Http enum for `http_method`.
+extension type const ApiGatewayIntegrationHttpMethod._(TfArg<String> _)
+    implements TfArg<String> {
+  ApiGatewayIntegrationHttpMethod.variable(String name)
+    : this._(TfArg.variable(name));
+  ApiGatewayIntegrationHttpMethod.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApiGatewayIntegrationHttpMethod.arg(TfArg<String> arg) : this._(arg);
+
+  static const any = ApiGatewayIntegrationHttpMethod._(TfArgLiteral('ANY'));
+  static const delete = ApiGatewayIntegrationHttpMethod._(
+    TfArgLiteral('DELETE'),
+  );
+  static const get = ApiGatewayIntegrationHttpMethod._(TfArgLiteral('GET'));
+  static const head = ApiGatewayIntegrationHttpMethod._(TfArgLiteral('HEAD'));
+  static const options = ApiGatewayIntegrationHttpMethod._(
+    TfArgLiteral('OPTIONS'),
+  );
+  static const patch = ApiGatewayIntegrationHttpMethod._(TfArgLiteral('PATCH'));
+  static const post = ApiGatewayIntegrationHttpMethod._(TfArgLiteral('POST'));
+  static const put = ApiGatewayIntegrationHttpMethod._(TfArgLiteral('PUT'));
+
+  static const List<ApiGatewayIntegrationHttpMethod> values = [
+    any,
+    delete,
+    get,
+    head,
+    options,
+    patch,
+    post,
+    put,
+  ];
+}
+
+/// Api Gateway Integration Integration Http enum for `integration_http_method`.
+extension type const ApiGatewayIntegrationIntegrationHttpMethod._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ApiGatewayIntegrationIntegrationHttpMethod.variable(String name)
+    : this._(TfArg.variable(name));
+  ApiGatewayIntegrationIntegrationHttpMethod.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApiGatewayIntegrationIntegrationHttpMethod.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const any = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('ANY'),
+  );
+  static const delete = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('DELETE'),
+  );
+  static const get = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('GET'),
+  );
+  static const head = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('HEAD'),
+  );
+  static const options = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('OPTIONS'),
+  );
+  static const patch = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('PATCH'),
+  );
+  static const post = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('POST'),
+  );
+  static const put = ApiGatewayIntegrationIntegrationHttpMethod._(
+    TfArgLiteral('PUT'),
+  );
+
+  static const List<ApiGatewayIntegrationIntegrationHttpMethod> values = [
+    any,
+    delete,
+    get,
+    head,
+    options,
+    patch,
+    post,
+    put,
+  ];
+}
+
 /// Api Gateway Integration Passthrough enum for `passthrough_behavior`.
 extension type const ApiGatewayIntegrationPassthroughBehavior._(TfArg<String> _)
     implements TfArg<String> {
@@ -135,10 +241,10 @@ final class AwsApiGatewayIntegration extends Resource {
     TfArg<String>? cacheNamespace,
     TfArg<String>? connectionId,
     ApiGatewayIntegrationConnectionType? connectionType,
-    TfArg<String>? contentHandling,
+    ApiGatewayIntegrationContentHandling? contentHandling,
     RefTo<AwsIamRole>? credentials,
-    required TfArg<String> httpMethod,
-    TfArg<String>? integrationHttpMethod,
+    required ApiGatewayIntegrationHttpMethod httpMethod,
+    ApiGatewayIntegrationIntegrationHttpMethod? integrationHttpMethod,
     RefTo<AwsLb>? integrationTarget,
     ApiGatewayIntegrationPassthroughBehavior? passthroughBehavior,
     TfArg<String>? region,

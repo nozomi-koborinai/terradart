@@ -40,6 +40,45 @@ extension type const GlueJobMode._(TfArg<String> _) implements TfArg<String> {
   static const List<GlueJobMode> values = [script, visual, notebook];
 }
 
+/// Glue Job Worker enum for `worker_type`.
+extension type const GlueJobWorkerType._(TfArg<String> _)
+    implements TfArg<String> {
+  GlueJobWorkerType.variable(String name) : this._(TfArg.variable(name));
+  GlueJobWorkerType.expression(String template)
+    : this._(TfArg.expression(template));
+  const GlueJobWorkerType.arg(TfArg<String> arg) : this._(arg);
+
+  static const standard = GlueJobWorkerType._(TfArgLiteral('Standard'));
+  static const g1x = GlueJobWorkerType._(TfArgLiteral('G.1X'));
+  static const g2x = GlueJobWorkerType._(TfArgLiteral('G.2X'));
+  static const g4x = GlueJobWorkerType._(TfArgLiteral('G.4X'));
+  static const g8x = GlueJobWorkerType._(TfArgLiteral('G.8X'));
+  static const g025x = GlueJobWorkerType._(TfArgLiteral('G.025X'));
+  static const z2x = GlueJobWorkerType._(TfArgLiteral('Z.2X'));
+  static const g12x = GlueJobWorkerType._(TfArgLiteral('G.12X'));
+  static const g16x = GlueJobWorkerType._(TfArgLiteral('G.16X'));
+  static const r1x = GlueJobWorkerType._(TfArgLiteral('R.1X'));
+  static const r2x = GlueJobWorkerType._(TfArgLiteral('R.2X'));
+  static const r4x = GlueJobWorkerType._(TfArgLiteral('R.4X'));
+  static const r8x = GlueJobWorkerType._(TfArgLiteral('R.8X'));
+
+  static const List<GlueJobWorkerType> values = [
+    standard,
+    g1x,
+    g2x,
+    g4x,
+    g8x,
+    g025x,
+    z2x,
+    g12x,
+    g16x,
+    r1x,
+    r2x,
+    r4x,
+    r8x,
+  ];
+}
+
 /// Typed helper for the `command` block of
 /// `aws_glue_job` (derived from provider schema).
 @immutable
@@ -234,7 +273,7 @@ final class AwsGlueJob extends Resource {
     RefTo<AwsGlueSecurityConfiguration>? securityConfiguration,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? timeout,
-    TfArg<String>? workerType,
+    GlueJobWorkerType? workerType,
     required GlueJobCommand command,
     GlueJobExecutionProperty? executionProperty,
     GlueJobNotificationProperty? notificationProperty,

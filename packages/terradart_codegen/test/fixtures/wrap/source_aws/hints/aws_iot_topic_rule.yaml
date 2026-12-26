@@ -63,3 +63,5 @@ properties:
               - "MILLISECONDS"
               - "MICROSECONDS"
               - "NANOSECONDS"
+exactly_one_of_groups:
+  - ["error_action.cloudwatch_alarm", "error_action.cloudwatch_logs", "error_action.cloudwatch_metric", "error_action.dynamodb", "error_action.dynamodbv2", "error_action.elasticsearch", "error_action.firehose", "error_action.http", "error_action.iot_analytics", "error_action.iot_events", "error_action.kafka", "error_action.kinesis", "error_action.lambda", "error_action.republish", "error_action.s3", "error_action.sns", "error_action.sqs", "error_action.step_functions", "error_action.timestream"]

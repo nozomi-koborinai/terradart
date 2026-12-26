@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../dx/aws_dx_connection.dart' show AwsDxConnection;
@@ -31,14 +32,82 @@ extension type const DxTransitVirtualInterfaceAddressFamily._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `bgp_asn`, `bgp_asn_long` on `aws_dx_transit_virtual_interface`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.bgpAsn(...)`.
+sealed class DxTransitVirtualInterfaceBgpAsn {
+  const DxTransitVirtualInterfaceBgpAsn();
+
+  /// Sets `bgp_asn`.
+  const factory DxTransitVirtualInterfaceBgpAsn.bgpAsn(TfArg<num> bgpAsn) =
+      DxTransitVirtualInterfaceBgpAsnChoice;
+
+  /// Sets `bgp_asn_long`.
+  const factory DxTransitVirtualInterfaceBgpAsn.bgpAsnLong(
+    TfArg<String> bgpAsnLong,
+  ) = DxTransitVirtualInterfaceBgpAsnLong;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DxTransitVirtualInterfaceBgpAsn.bgpAsn] choice: sets `bgp_asn`.
+final class DxTransitVirtualInterfaceBgpAsnChoice
+    extends DxTransitVirtualInterfaceBgpAsn {
+  const DxTransitVirtualInterfaceBgpAsnChoice(this.bgpAsn);
+
+  final TfArg<num> bgpAsn;
+
+  @internal
+  @override
+  String get blockKey => 'bgp_asn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'bgp_asn': bgpAsn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'bgp_asn': bgpAsn};
+}
+
+/// The [DxTransitVirtualInterfaceBgpAsn.bgpAsnLong] choice: sets `bgp_asn_long`.
+final class DxTransitVirtualInterfaceBgpAsnLong
+    extends DxTransitVirtualInterfaceBgpAsn {
+  const DxTransitVirtualInterfaceBgpAsnLong(this.bgpAsnLong);
+
+  final TfArg<String> bgpAsnLong;
+
+  @internal
+  @override
+  String get blockKey => 'bgp_asn_long';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'bgp_asn_long': bgpAsnLong.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'bgp_asn_long': bgpAsnLong};
+}
+
 /// Factory wrapper for `aws_dx_transit_virtual_interface`.
 final class AwsDxTransitVirtualInterface extends Resource {
   AwsDxTransitVirtualInterface(
     super.localName, {
     required DxTransitVirtualInterfaceAddressFamily addressFamily,
     TfArg<String>? amazonAddress,
-    TfArg<num>? bgpAsn,
-    TfArg<String>? bgpAsnLong,
+    required DxTransitVirtualInterfaceBgpAsn bgpAsn,
     TfArg<String>? bgpAuthKey,
     required RefTo<AwsDxConnection> connectionId,
     TfArg<String>? customerAddress,
@@ -61,8 +130,7 @@ final class AwsDxTransitVirtualInterface extends Resource {
          argMap: {
            'address_family': addressFamily,
            'amazon_address': ?amazonAddress,
-           'bgp_asn': ?bgpAsn,
-           'bgp_asn_long': ?bgpAsnLong,
+           ...bgpAsn.argMap,
            'bgp_auth_key': ?bgpAuthKey,
            'connection_id': connectionId.encodeAs('id'),
            'customer_address': ?customerAddress,

@@ -15,7 +15,7 @@ const Set<String> _awsIvschatRoomSensitive = <String>{};
 final class IvschatRoomMessageReviewHandler {
   const IvschatRoomMessageReviewHandler({this.fallbackResult, this.uri});
 
-  final TfArg<String>? fallbackResult;
+  final IvschatRoomFallbackResult? fallbackResult;
 
   final TfArg<String>? uri;
 
@@ -24,6 +24,21 @@ final class IvschatRoomMessageReviewHandler {
     'fallback_result': ?fallbackResult?.toTfJson(),
     'uri': ?uri?.toTfJson(),
   };
+}
+
+/// `fallback_result` — derived from the provider schema description.
+extension type const IvschatRoomFallbackResult._(TfArg<String> _)
+    implements TfArg<String> {
+  IvschatRoomFallbackResult.variable(String name)
+    : this._(TfArg.variable(name));
+  IvschatRoomFallbackResult.expression(String template)
+    : this._(TfArg.expression(template));
+  const IvschatRoomFallbackResult.arg(TfArg<String> arg) : this._(arg);
+
+  static const allow = IvschatRoomFallbackResult._(TfArgLiteral('ALLOW'));
+  static const deny = IvschatRoomFallbackResult._(TfArgLiteral('DENY'));
+
+  static const List<IvschatRoomFallbackResult> values = [allow, deny];
 }
 
 /// Factory wrapper for `aws_ivschat_room`.

@@ -20,6 +20,13 @@ properties:
         enum_values:
           - "NO_ROLLBACK"
           - "DEFAULT_ROLLBACK"
+  - api_name: cluster_config
+    properties:
+      - api_name: warm_type
+        enum_values:
+          - "ultrawarm1.medium.elasticsearch"
+          - "ultrawarm1.large.elasticsearch"
+          - "ultrawarm1.xlarge.elasticsearch"
   - api_name: domain_endpoint_options
     properties:
       - api_name: tls_security_policy

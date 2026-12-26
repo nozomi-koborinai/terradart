@@ -532,12 +532,12 @@ extension type const CodepipelineProviderType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CodepipelineProviderType.arg(TfArg<String> arg) : this._(arg);
 
-  static const codestarsourceconnection = CodepipelineProviderType._(
+  static const codeStarSourceConnection = CodepipelineProviderType._(
     TfArgLiteral('CodeStarSourceConnection'),
   );
 
   static const List<CodepipelineProviderType> values = [
-    codestarsourceconnection,
+    codeStarSourceConnection,
   ];
 }
 

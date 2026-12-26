@@ -20,11 +20,13 @@ export 'src/fis/aws_fis_experiment_template.dart'
         FisExperimentTemplateExperimentOptions,
         FisExperimentTemplateExperimentReportConfiguration,
         FisExperimentTemplateFilter,
+        FisExperimentTemplateKey,
         FisExperimentTemplateLogConfiguration,
         FisExperimentTemplateOutputs,
         FisExperimentTemplateParameter,
         FisExperimentTemplateResourceTag,
         FisExperimentTemplateS3Configuration,
+        FisExperimentTemplateSource,
         FisExperimentTemplateStopCondition,
         FisExperimentTemplateTarget;
 export 'src/fis/aws_fis_safety_lever_state.dart'

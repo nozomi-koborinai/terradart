@@ -478,32 +478,32 @@ extension type const KinesisFirehoseDeliveryStreamType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KinesisFirehoseDeliveryStreamType.arg(TfArg<String> arg) : this._(arg);
 
-  static const recorddeaggregation = KinesisFirehoseDeliveryStreamType._(
+  static const recordDeAggregation = KinesisFirehoseDeliveryStreamType._(
     TfArgLiteral('RecordDeAggregation'),
   );
   static const decompression = KinesisFirehoseDeliveryStreamType._(
     TfArgLiteral('Decompression'),
   );
-  static const cloudwatchlogprocessing = KinesisFirehoseDeliveryStreamType._(
+  static const cloudWatchLogProcessing = KinesisFirehoseDeliveryStreamType._(
     TfArgLiteral('CloudWatchLogProcessing'),
   );
   static const lambda = KinesisFirehoseDeliveryStreamType._(
     TfArgLiteral('Lambda'),
   );
-  static const metadataextraction = KinesisFirehoseDeliveryStreamType._(
+  static const metadataExtraction = KinesisFirehoseDeliveryStreamType._(
     TfArgLiteral('MetadataExtraction'),
   );
-  static const appenddelimitertorecord = KinesisFirehoseDeliveryStreamType._(
+  static const appendDelimiterToRecord = KinesisFirehoseDeliveryStreamType._(
     TfArgLiteral('AppendDelimiterToRecord'),
   );
 
   static const List<KinesisFirehoseDeliveryStreamType> values = [
-    recorddeaggregation,
+    recordDeAggregation,
     decompression,
-    cloudwatchlogprocessing,
+    cloudWatchLogProcessing,
     lambda,
-    metadataextraction,
-    appenddelimitertorecord,
+    metadataExtraction,
+    appendDelimiterToRecord,
   ];
 }
 
@@ -540,55 +540,55 @@ extension type const KinesisFirehoseDeliveryStreamParameterName._(
   const KinesisFirehoseDeliveryStreamParameterName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const lambdaarn = KinesisFirehoseDeliveryStreamParameterName._(
+  static const lambdaArn = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('LambdaArn'),
   );
-  static const numberofretries = KinesisFirehoseDeliveryStreamParameterName._(
+  static const numberOfRetries = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('NumberOfRetries'),
   );
-  static const metadataextractionquery =
+  static const metadataExtractionQuery =
       KinesisFirehoseDeliveryStreamParameterName._(
         TfArgLiteral('MetadataExtractionQuery'),
       );
-  static const jsonparsingengine = KinesisFirehoseDeliveryStreamParameterName._(
+  static const jsonParsingEngine = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('JsonParsingEngine'),
   );
-  static const rolearn = KinesisFirehoseDeliveryStreamParameterName._(
+  static const roleArn = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('RoleArn'),
   );
-  static const buffersizeinmbs = KinesisFirehoseDeliveryStreamParameterName._(
+  static const bufferSizeInMbs = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('BufferSizeInMBs'),
   );
-  static const bufferintervalinseconds =
+  static const bufferIntervalInSeconds =
       KinesisFirehoseDeliveryStreamParameterName._(
         TfArgLiteral('BufferIntervalInSeconds'),
       );
-  static const subrecordtype = KinesisFirehoseDeliveryStreamParameterName._(
+  static const subRecordType = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('SubRecordType'),
   );
   static const delimiter = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('Delimiter'),
   );
-  static const compressionformat = KinesisFirehoseDeliveryStreamParameterName._(
+  static const compressionFormat = KinesisFirehoseDeliveryStreamParameterName._(
     TfArgLiteral('CompressionFormat'),
   );
-  static const datamessageextraction =
+  static const dataMessageExtraction =
       KinesisFirehoseDeliveryStreamParameterName._(
         TfArgLiteral('DataMessageExtraction'),
       );
 
   static const List<KinesisFirehoseDeliveryStreamParameterName> values = [
-    lambdaarn,
-    numberofretries,
-    metadataextractionquery,
-    jsonparsingengine,
-    rolearn,
-    buffersizeinmbs,
-    bufferintervalinseconds,
-    subrecordtype,
+    lambdaArn,
+    numberOfRetries,
+    metadataExtractionQuery,
+    jsonParsingEngine,
+    roleArn,
+    bufferSizeInMbs,
+    bufferIntervalInSeconds,
+    subRecordType,
     delimiter,
-    compressionformat,
-    datamessageextraction,
+    compressionFormat,
+    dataMessageExtraction,
   ];
 }
 

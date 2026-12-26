@@ -11893,46 +11893,77 @@ attribute its `ref` emits, and the inputs that take it.
 ### More AWS inputs are enums or sealed choices
 
 **Breaking (`terradart_aws`).** The AWS provider-hint extractor now follows
-validators and custom enum types held in local variables or no-argument
-closures, and reads `tfobjectvalidator` child-relation validators
-(`ExactlyOneOfChildren`, `AtLeastOneOfChildren`, `AtMostOneOfChildren`). Across
-45 AWS resources, fixed-value inputs now take generated enums (or `EnumList`
-for `CodepipelinePullRequest.events`), exclusive blocks become sealed choices,
-and `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now
+validators and custom enum types held in local variables, no-argument closures,
+package-level slices, `enum.EnumValues` / `enum.EnumSlice`, `Type.Values("")`
+method expressions, `tfslices.AppendUnique` / `tfslices.RemoveAll`, const
+references, and enum-to-string loop helpers, and reads `tfobjectvalidator`
+child-relation validators (`ExactlyOneOfChildren`, `AtLeastOneOfChildren`,
+`AtMostOneOfChildren`). Fixed-value inputs now take generated enums (or
+`EnumList` for `CodepipelinePullRequest.events` and
+`LightsailDistributionForwardedHeaders.headersAllowList`), exclusive blocks and
+attributes become sealed choices, and
+`SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now
 required.
 
 Pass an enum member or sealed variant with a dot shorthand. A value an enum
-does not list goes through `.arg(.literal(...))`. For
-`CodepipelinePullRequest.events`, wrap enum members in `.literal([...])`. The
-Terraform JSON is unchanged.
+does not list goes through `.arg(.literal(...))`. For repeated enum lists, wrap
+enum members in `.literal([...])`. The Terraform JSON is unchanged.
 
 | Before | After |
 |---|---|
-| `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .literal('SingleAvailabilityZone'), type: .literal('Directory'))` | `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .singleavailabilityzone, type: .directory)` |
+| `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .literal('SingleAvailabilityZone'), type: .literal('Directory'))` | `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .singleAvailabilityZone, type: .directory)` |
+| `S3BucketVersioningConfiguration(status: .literal('Enabled'))` | `S3BucketVersioningConfiguration(status: .enabled)` |
 | `CodepipelinePullRequest(events: .literal(['OPEN', 'UPDATED']))` | `CodepipelinePullRequest(events: .literal([.open, .updated]))` |
+| `AwsRoute('default', routeTableId: .literal('rtb-123'), ipv4Egress: .destinationCidrBlock(.literal('0.0.0.0/0')), gatewayId: .literal('igw-123'))` | `AwsRoute('default', routeTableId: .literal('rtb-123'), destination: .destinationCidrBlock(.literal('0.0.0.0/0')), target: .gatewayId(.literal('igw-123')))` |
 | `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: [ContinuumIntegrationProviderConfiguration(github: [ContinuumIntegrationGithub(organizationName: .literal('acme'))])])` | `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: [.github([ContinuumIntegrationGithub(organizationName: .literal('acme'))])])` |
 | `SagemakerTrainingJobAlgorithmSpecification(trainingImage: .literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest'))` | `SagemakerTrainingJobAlgorithmSpecification(algorithm: .trainingImage(.literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest')))` |
 
 Inputs that now take a generated enum:
 
+- `AlbTargetGroupHealthCheck.protocol` → `AlbTargetGroupHealthCheckProtocol`
+- `AwsApiGatewayIntegration.contentHandling` → `ApiGatewayIntegrationContentHandling`, `AwsApiGatewayIntegration.httpMethod` → `ApiGatewayIntegrationHttpMethod`, `AwsApiGatewayIntegration.integrationHttpMethod` → `ApiGatewayIntegrationIntegrationHttpMethod`
+- `AwsApiGatewayIntegrationResponse.contentHandling` → `ApiGatewayIntegrationResponseContentHandling`, `AwsApiGatewayIntegrationResponse.httpMethod` → `ApiGatewayIntegrationResponseHttpMethod`
+- `AwsApiGatewayMethod.httpMethod` → `ApiGatewayMethodHttpMethod`
+- `AwsApiGatewayMethodResponse.httpMethod` → `ApiGatewayMethodResponseHttpMethod`
+- `AwsApigatewayv2Integration.integrationMethod` → `Apigatewayv2IntegrationMethod`
 - `AwsCloudwatchContributorManagedInsightRule.state` → `CloudwatchContributorManagedInsightRuleState`
 - `AwsCodeguruprofilerProfilingGroup.computePlatform` → `CodeguruprofilerProfilingGroupComputePlatform`
 - `AwsDirectoryServiceTrust.trustType` → `DirectoryServiceTrustType`
+- `AwsDxConnection.bandwidth` → `DxConnectionBandwidth`, `AwsDxHostedConnection.bandwidth` → `DxHostedConnectionBandwidth`, `AwsDxLag.connectionsBandwidth` → `DxLagConnectionsBandwidth`
+- `AwsEbsSnapshot.storageTier` → `EbsSnapshotStorageTier`, `AwsEbsSnapshotCopy.storageTier` → `EbsSnapshotCopyStorageTier`, `AwsEbsSnapshotImport.storageTier` → `EbsSnapshotImportStorageTier`
 - `AwsEc2InstanceMetadataDefaults.httpEndpoint` → `Ec2InstanceMetadataDefaultsHttpEndpoint`, `AwsEc2InstanceMetadataDefaults.httpTokens` → `Ec2InstanceMetadataDefaultsHttpTokens`, `AwsEc2InstanceMetadataDefaults.instanceMetadataTags` → `Ec2InstanceMetadataDefaultsInstanceMetadataTags`
+- `AwsEcsAccountSettingDefault.name` → `EcsAccountSettingDefaultName`
+- `AwsGlueConnection.connectionType` → `GlueConnectionType`, `AwsGlueJob.workerType` → `GlueJobWorkerType`
 - `AwsImagebuilderLifecyclePolicy.status` → `ImagebuilderLifecyclePolicyStatus`
+- `AwsLightsailContainerService.power` → `LightsailContainerServicePower`
+- `AwsLightsailDistribution.ipAddressType` → `LightsailDistributionIpAddressType`, `LightsailDistributionCacheBehavior.behavior` and `LightsailDistributionDefaultCacheBehavior.behavior` → `LightsailDistributionBehavior`, `LightsailDistributionForwardedCookies.option` → `LightsailDistributionForwardedCookiesOption` (replacing `LightsailDistributionOption`), `LightsailDistributionForwardedHeaders.headersAllowList` → `EnumList<LightsailDistributionHeadersAllowList>`, `LightsailDistributionOrigin.protocolPolicy` → `LightsailDistributionProtocolPolicy`
 - `AwsOdbAutonomousDatabase.autonomousMaintenanceScheduleType` → `OdbAutonomousDatabaseAutonomousMaintenanceScheduleType`, `AwsOdbAutonomousDatabase.databaseEdition` → `OdbAutonomousDatabaseEdition`, `AwsOdbAutonomousDatabase.dbWorkload` → `OdbAutonomousDatabaseDbWorkload`, `AwsOdbAutonomousDatabase.licenseModel` → `OdbAutonomousDatabaseLicenseModel`, `AwsOdbAutonomousDatabase.openMode` → `OdbAutonomousDatabaseOpenMode`, `AwsOdbAutonomousDatabase.permissionLevel` → `OdbAutonomousDatabasePermissionLevel`, `AwsOdbAutonomousDatabase.refreshableMode` → `OdbAutonomousDatabaseRefreshableMode`, `AwsOdbAutonomousDatabase.source` → `OdbAutonomousDatabaseSource`, `AwsOdbAutonomousDatabase.standbyAllowlistedIpsSource` → `OdbAutonomousDatabaseStandbyAllowlistedIpsSource`
 - `AwsOdbCloudVmCluster.licenseModel` → `OdbCloudVmClusterLicenseModel`
+- `AwsPinpointsmsvoicev2ProtectConfiguration.mmsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus`, `AwsPinpointsmsvoicev2ProtectConfiguration.rcsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus`, `AwsPinpointsmsvoicev2ProtectConfiguration.smsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus`, `AwsPinpointsmsvoicev2ProtectConfiguration.voiceDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus`
 - `AwsS3DirectoryBucket.dataRedundancy` → `S3DirectoryBucketDataRedundancy`, `AwsS3DirectoryBucket.type` → `S3DirectoryBucketType`, `S3DirectoryBucketLocation.type` → `S3DirectoryBucketLocationType`
+- `AwsTranscribeVocabulary.languageCode` → `TranscribeVocabularyLanguageCode`, `AwsTranscribeVocabularyFilter.languageCode` → `TranscribeVocabularyFilterLanguageCode`
 - `AwsUxcAccountCustomizations.accountColor` → `UxcAccountCustomizationsAccountColor`
 - `AwsVpclatticeResourceConfiguration.type` → `VpclatticeResourceConfigurationType`
+- `CloudformationStackInstancesDeploymentTargets.accountFilterType` → `CloudformationStackInstancesAccountFilterType`, `CloudformationStackSetInstanceDeploymentTargets.accountFilterType` → `CloudformationStackSetInstanceAccountFilterType`
 - `CodepipelineCondition.result` → `CodepipelineResult`, `CodepipelinePullRequest.events` → `EnumList<CodepipelineEvents>`, `CodepipelineRuleTypeId.category` → `CodepipelineRuleTypeIdCategory`, `CodepipelineRuleTypeId.owner` → `CodepipelineRuleTypeIdOwner`, `CodepipelineTrigger.providerType` → `CodepipelineProviderType`
 - `DatazoneDomainSingleSignOn.type` → `DatazoneDomainType`
-- `EmrClusterOnDemandSpecification.allocationStrategy` → `EmrClusterOnDemandSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.allocationStrategy` → `EmrClusterSpotSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.timeoutAction` → `EmrClusterTimeoutAction`
+- `DefaultNetworkAclEgress.action` and `DefaultNetworkAclIngress.action` → `DefaultNetworkAclAction`
+- `Ec2FleetOnDemandOptions.allocationStrategy` → `Ec2FleetOnDemandOptionsAllocationStrategy`, `Ec2FleetSpotOptions.allocationStrategy` → `Ec2FleetSpotOptionsAllocationStrategy`
+- `ElasticsearchDomainClusterConfig.warmType` → `ElasticsearchDomainWarmType`
+- `ElbListener.instanceProtocol` → `ElbInstanceProtocol`, `ElbListener.lbProtocol` → `ElbLbProtocol`
+- `EmrClusterEbsConfig.type` and `EmrClusterInstanceTypeConfigsEbsConfig.type` → `EmrClusterType`, `EmrClusterOnDemandSpecification.allocationStrategy` → `EmrClusterOnDemandSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.allocationStrategy` → `EmrClusterSpotSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.timeoutAction` → `EmrClusterTimeoutAction`, `EmrInstanceFleetEbsConfig.type` → `EmrInstanceFleetType`, `EmrInstanceGroupEbsConfig.type` → `EmrInstanceGroupType`
+- `FisExperimentTemplateActionTarget.key` → `FisExperimentTemplateKey`, `FisExperimentTemplateStopCondition.source` → `FisExperimentTemplateSource`
 - `FmsPolicyFirstEntry.ruleAction` and `FmsPolicyLastEntry.ruleAction` → `FmsPolicyRuleAction`
+- `IvschatRoomMessageReviewHandler.fallbackResult` → `IvschatRoomFallbackResult`
 - `KinesisFirehoseDeliveryStreamParameters.parameterName` → `KinesisFirehoseDeliveryStreamParameterName`, `KinesisFirehoseDeliveryStreamProcessors.type` → `KinesisFirehoseDeliveryStreamType`, `KinesisFirehoseDeliveryStreamRequestConfiguration.contentEncoding` → `KinesisFirehoseDeliveryStreamContentEncoding`, `KinesisFirehoseDeliveryStreamS3BackupConfiguration.compressionFormat` and `KinesisFirehoseDeliveryStreamS3Configuration.compressionFormat` → `KinesisFirehoseDeliveryStreamCompressionFormat`
+- `LbTargetGroupHealthCheck.protocol` → `LbTargetGroupHealthCheckProtocol`
+- `LightsailInstanceAddOn.type` → `LightsailInstanceType`, `LightsailInstancePublicPortsPortInfo.protocol` → `LightsailInstancePublicPortsProtocol`
+- `Resourceexplorer2ViewIncludedProperty.name` → `Resourceexplorer2ViewIncludedPropertyName`
 - `Route53domainsRegisteredDomainAdminContact`, `Route53domainsRegisteredDomainBillingContact`, `Route53domainsRegisteredDomainRegistrantContact`, `Route53domainsRegisteredDomainTechContact`: `contactType` → `Route53domainsRegisteredDomainContactType`, `countryCode` → `Route53domainsRegisteredDomainCountryCode`
+- `S3BucketAccessAcl.acl` → `S3BucketAcl`, `S3BucketAclPolicyAcl.acl` → `S3BucketAclAcl`, `S3BucketVersioningConfiguration.status` → `S3BucketVersioningStatus`
 - `S3controlStorageLensConfigurationS3BucketDestination.format` → `S3controlStorageLensConfigurationFormat`, `S3controlStorageLensConfigurationS3BucketDestination.outputSchemaVersion` → `S3controlStorageLensConfigurationOutputSchemaVersion`
 - `SecurityhubConfigurationPolicyParameter.valueType` → `SecurityhubConfigurationPolicyValueType`
+- `VpnConnectionCloudwatchLogOptions.bgpLogOutputFormat` → `VpnConnectionBgpLogOutputFormat`, `VpnConnectionCloudwatchLogOptions.logOutputFormat` → `VpnConnectionLogOutputFormat`
 
 Blocks and arguments that are now sealed (or newly required):
 
@@ -11957,6 +11988,8 @@ Blocks and arguments that are now sealed (or newly required):
 - `BedrockagentKnowledgeBaseStorageConfiguration`: `mongoDbAtlasConfiguration`, `neptuneAnalyticsConfiguration`, `opensearchManagedClusterConfiguration`, `opensearchServerlessConfiguration`, `pineconeConfiguration`, `rdsConfiguration`, `redisEnterpriseCloudConfiguration`, and `s3VectorsConfiguration` are replaced by required sealed `vectorStore`.
 - `AwsContinuumIntegration.providerConfiguration`: `ContinuumIntegrationProviderConfiguration` is now a sealed choice.
 - `AwsDatazonePolicyGrant.detail` (`DatazonePolicyGrantDetail`) and `AwsDatazonePolicyGrant.principal` (`DatazonePolicyGrantPrincipal`) are now sealed choices.
+- `AwsDxBgpPeer`, `AwsDxHostedPrivateVirtualInterface`, `AwsDxHostedPublicVirtualInterface`, `AwsDxHostedTransitVirtualInterface`, `AwsDxPrivateVirtualInterface`, and `AwsDxTransitVirtualInterface`: `bgpAsn` and `bgpAsnLong` are replaced by required sealed `bgpAsn`.
+- `AwsIotTopicRule.errorAction`: `IotTopicRuleErrorAction` is now a sealed choice.
 - `AwsLambdamicrovmsMicrovm.logging`: `LambdamicrovmsMicrovmLogging` is now a sealed choice.
 - `NetworksecuritymanagerScopeConfiguration.accountFilter` (`NetworksecuritymanagerScopeAccountFilter`), `NetworksecuritymanagerScopeResourceScopeExclude.expression`, and `NetworksecuritymanagerScopeResourceScopeInclude.expression` (`NetworksecuritymanagerScopeExpression`) are now sealed choices; `NetworksecuritymanagerScopeResourceScope` replaces `exclude`, `include`, and `includeAll` with required sealed `excludeOrIncludeOrIncludeAll`.
 - `ObservabilityadminTelemetryRuleFilters.conditions` (`ObservabilityadminTelemetryRuleConditions`) and `ObservabilityadminTelemetryRuleForOrganizationFilters.conditions` (`ObservabilityadminTelemetryRuleForOrganizationConditions`) are now sealed choices.
@@ -11964,6 +11997,7 @@ Blocks and arguments that are now sealed (or newly required):
 - `AwsPrometheusScraper.destination` (`PrometheusScraperDestination`) and `AwsPrometheusScraper.source` (`PrometheusScraperSource`) are now sealed choices.
 - `AwsRedshiftIdcApplication.serviceIntegration`: `RedshiftIdcApplicationServiceIntegration` is now a sealed choice.
 - `AwsResiliencehubv2InputSource.resourceConfiguration`: `Resiliencehubv2InputSourceResourceConfiguration` is now a sealed choice.
+- `AwsRoute`: `carrierIpv6`, `ipv4Egress`, `prefixListEndpoint`, `coreNetworkArn`, `gatewayId`, `localGatewayId`, and `networkInterfaceId` are replaced by required sealed `destination` and `target`.
 - `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now required.
 - `SagemakerTrainingJobAlgorithmSpecification`: `algorithmName` and `trainingImage` are replaced by required sealed `algorithm`.
 - `AwsSecurityhubConnectorV2.connectorProvider`: `SecurityhubConnectorV2ConnectorProvider` is now a sealed choice.

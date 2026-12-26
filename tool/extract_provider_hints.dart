@@ -894,6 +894,13 @@ Future<void> main(List<String> args) async {
       'in resource schemas, ${scan.unresolved} not evaluable (dropped); '
       '${scan.openSets} Any(...) alternative(s) skipped',
     );
+    final unresolved = unresolvedSiteErrors(
+      scan.unresolvedSites,
+      readUnresolvedLedger(provider),
+    );
+    if (unresolved.isNotEmpty) {
+      _fail(_exitData, unresolved.join('\n'));
+    }
     print(
       'extract_provider_hints: ${scan.groupValidators} exactly-one '
       'validator(s), ${scan.unresolvedGroups} relation validator(s) not '

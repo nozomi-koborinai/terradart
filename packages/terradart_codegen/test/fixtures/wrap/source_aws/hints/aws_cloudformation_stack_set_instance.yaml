@@ -7,6 +7,14 @@ properties:
     enum_values:
       - "SELF"
       - "DELEGATED_ADMIN"
+  - api_name: deployment_targets
+    properties:
+      - api_name: account_filter_type
+        enum_values:
+          - "NONE"
+          - "INTERSECTION"
+          - "DIFFERENCE"
+          - "UNION"
   - api_name: operation_preferences
     properties:
       - api_name: concurrency_mode

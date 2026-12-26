@@ -23,7 +23,7 @@ export 'src/data/aws_ecs_task_execution.dart'
         DataEcsTaskExecutionPlacementStrategy,
         DataEcsTaskExecutionResourceRequirements;
 export 'src/ecs/aws_ecs_account_setting_default.dart'
-    show AwsEcsAccountSettingDefault;
+    show AwsEcsAccountSettingDefault, EcsAccountSettingDefaultName;
 export 'src/ecs/aws_ecs_capacity_provider.dart'
     show
         AwsEcsCapacityProvider,

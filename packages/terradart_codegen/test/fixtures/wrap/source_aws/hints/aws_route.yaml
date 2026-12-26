@@ -2,7 +2,6 @@
 # v6.75.0 internal/service/ec2/vpc_route.go. Never hand-edit;
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
-at_most_one_of_groups:
-  - ["carrier_gateway_id", "destination_ipv6_cidr_block"]
-  - ["destination_cidr_block", "egress_only_gateway_id"]
-  - ["destination_prefix_list_id", "vpc_endpoint_id"]
+exactly_one_of_groups:
+  - ["carrier_gateway_id", "core_network_arn", "egress_only_gateway_id", "gateway_id", "local_gateway_id", "nat_gateway_id", "network_interface_id", "odb_network_arn", "transit_gateway_id", "vpc_endpoint_id", "vpc_peering_connection_id"]
+  - ["destination_cidr_block", "destination_ipv6_cidr_block", "destination_prefix_list_id"]

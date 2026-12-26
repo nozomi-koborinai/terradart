@@ -110,7 +110,8 @@ export 'src/glue/aws_glue_connection.dart'
         GlueConnectionOauth2ClientApplication,
         GlueConnectionOauth2Credentials,
         GlueConnectionOauth2Properties,
-        GlueConnectionPhysicalConnectionRequirements;
+        GlueConnectionPhysicalConnectionRequirements,
+        GlueConnectionType;
 export 'src/glue/aws_glue_crawler.dart'
     show
         AwsGlueCrawler,
@@ -159,7 +160,8 @@ export 'src/glue/aws_glue_job.dart'
         GlueJobProvider,
         GlueJobPythonVersion,
         GlueJobRuntime,
-        GlueJobSourceControlDetails;
+        GlueJobSourceControlDetails,
+        GlueJobWorkerType;
 export 'src/glue/aws_glue_ml_transform.dart'
     show
         AwsGlueMlTransform,

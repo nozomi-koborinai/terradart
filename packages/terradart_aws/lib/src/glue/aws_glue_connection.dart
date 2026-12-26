@@ -23,6 +23,249 @@ const Set<String> _awsGlueConnectionSensitive = <String>{
   'connection_properties',
 };
 
+/// Glue Connection enum for `connection_type`.
+extension type const GlueConnectionType._(TfArg<String> _)
+    implements TfArg<String> {
+  GlueConnectionType.variable(String name) : this._(TfArg.variable(name));
+  GlueConnectionType.expression(String template)
+    : this._(TfArg.expression(template));
+  const GlueConnectionType.arg(TfArg<String> arg) : this._(arg);
+
+  static const jdbc = GlueConnectionType._(TfArgLiteral('JDBC'));
+  static const sftp = GlueConnectionType._(TfArgLiteral('SFTP'));
+  static const mongodb = GlueConnectionType._(TfArgLiteral('MONGODB'));
+  static const kafka = GlueConnectionType._(TfArgLiteral('KAFKA'));
+  static const network = GlueConnectionType._(TfArgLiteral('NETWORK'));
+  static const marketplace = GlueConnectionType._(TfArgLiteral('MARKETPLACE'));
+  static const custom = GlueConnectionType._(TfArgLiteral('CUSTOM'));
+  static const salesforce = GlueConnectionType._(TfArgLiteral('SALESFORCE'));
+  static const viewValidationRedshift = GlueConnectionType._(
+    TfArgLiteral('VIEW_VALIDATION_REDSHIFT'),
+  );
+  static const viewValidationAthena = GlueConnectionType._(
+    TfArgLiteral('VIEW_VALIDATION_ATHENA'),
+  );
+  static const googleads = GlueConnectionType._(TfArgLiteral('GOOGLEADS'));
+  static const googlesheets = GlueConnectionType._(
+    TfArgLiteral('GOOGLESHEETS'),
+  );
+  static const googleanalytics4 = GlueConnectionType._(
+    TfArgLiteral('GOOGLEANALYTICS4'),
+  );
+  static const servicenow = GlueConnectionType._(TfArgLiteral('SERVICENOW'));
+  static const marketo = GlueConnectionType._(TfArgLiteral('MARKETO'));
+  static const sapodata = GlueConnectionType._(TfArgLiteral('SAPODATA'));
+  static const zendesk = GlueConnectionType._(TfArgLiteral('ZENDESK'));
+  static const jiracloud = GlueConnectionType._(TfArgLiteral('JIRACLOUD'));
+  static const netsuiteerp = GlueConnectionType._(TfArgLiteral('NETSUITEERP'));
+  static const hubspot = GlueConnectionType._(TfArgLiteral('HUBSPOT'));
+  static const facebookads = GlueConnectionType._(TfArgLiteral('FACEBOOKADS'));
+  static const instagramads = GlueConnectionType._(
+    TfArgLiteral('INSTAGRAMADS'),
+  );
+  static const zohocrm = GlueConnectionType._(TfArgLiteral('ZOHOCRM'));
+  static const salesforcepardot = GlueConnectionType._(
+    TfArgLiteral('SALESFORCEPARDOT'),
+  );
+  static const salesforcemarketingcloud = GlueConnectionType._(
+    TfArgLiteral('SALESFORCEMARKETINGCLOUD'),
+  );
+  static const adobeanalytics = GlueConnectionType._(
+    TfArgLiteral('ADOBEANALYTICS'),
+  );
+  static const slack = GlueConnectionType._(TfArgLiteral('SLACK'));
+  static const linkedin = GlueConnectionType._(TfArgLiteral('LINKEDIN'));
+  static const mixpanel = GlueConnectionType._(TfArgLiteral('MIXPANEL'));
+  static const asana = GlueConnectionType._(TfArgLiteral('ASANA'));
+  static const stripe = GlueConnectionType._(TfArgLiteral('STRIPE'));
+  static const smartsheet = GlueConnectionType._(TfArgLiteral('SMARTSHEET'));
+  static const datadog = GlueConnectionType._(TfArgLiteral('DATADOG'));
+  static const woocommerce = GlueConnectionType._(TfArgLiteral('WOOCOMMERCE'));
+  static const intercom = GlueConnectionType._(TfArgLiteral('INTERCOM'));
+  static const snapchatads = GlueConnectionType._(TfArgLiteral('SNAPCHATADS'));
+  static const paypal = GlueConnectionType._(TfArgLiteral('PAYPAL'));
+  static const quickbooks = GlueConnectionType._(TfArgLiteral('QUICKBOOKS'));
+  static const facebookpageinsights = GlueConnectionType._(
+    TfArgLiteral('FACEBOOKPAGEINSIGHTS'),
+  );
+  static const freshdesk = GlueConnectionType._(TfArgLiteral('FRESHDESK'));
+  static const twilio = GlueConnectionType._(TfArgLiteral('TWILIO'));
+  static const docusignmonitor = GlueConnectionType._(
+    TfArgLiteral('DOCUSIGNMONITOR'),
+  );
+  static const freshsales = GlueConnectionType._(TfArgLiteral('FRESHSALES'));
+  static const zoom = GlueConnectionType._(TfArgLiteral('ZOOM'));
+  static const googlesearchconsole = GlueConnectionType._(
+    TfArgLiteral('GOOGLESEARCHCONSOLE'),
+  );
+  static const salesforcecommercecloud = GlueConnectionType._(
+    TfArgLiteral('SALESFORCECOMMERCECLOUD'),
+  );
+  static const sapconcur = GlueConnectionType._(TfArgLiteral('SAPCONCUR'));
+  static const dynatrace = GlueConnectionType._(TfArgLiteral('DYNATRACE'));
+  static const microsoftdynamic365financeandops = GlueConnectionType._(
+    TfArgLiteral('MICROSOFTDYNAMIC365FINANCEANDOPS'),
+  );
+  static const microsoftteams = GlueConnectionType._(
+    TfArgLiteral('MICROSOFTTEAMS'),
+  );
+  static const blackbaudraiseredgenxt = GlueConnectionType._(
+    TfArgLiteral('BLACKBAUDRAISEREDGENXT'),
+  );
+  static const mailchimp = GlueConnectionType._(TfArgLiteral('MAILCHIMP'));
+  static const gitlab = GlueConnectionType._(TfArgLiteral('GITLAB'));
+  static const pendo = GlueConnectionType._(TfArgLiteral('PENDO'));
+  static const productboard = GlueConnectionType._(
+    TfArgLiteral('PRODUCTBOARD'),
+  );
+  static const circleci = GlueConnectionType._(TfArgLiteral('CIRCLECI'));
+  static const pipedive = GlueConnectionType._(TfArgLiteral('PIPEDIVE'));
+  static const sendgrid = GlueConnectionType._(TfArgLiteral('SENDGRID'));
+  static const azurecosmos = GlueConnectionType._(TfArgLiteral('AZURECOSMOS'));
+  static const azuresql = GlueConnectionType._(TfArgLiteral('AZURESQL'));
+  static const bigquery = GlueConnectionType._(TfArgLiteral('BIGQUERY'));
+  static const blackbaud = GlueConnectionType._(TfArgLiteral('BLACKBAUD'));
+  static const clouderahive = GlueConnectionType._(
+    TfArgLiteral('CLOUDERAHIVE'),
+  );
+  static const clouderaimpala = GlueConnectionType._(
+    TfArgLiteral('CLOUDERAIMPALA'),
+  );
+  static const cloudwatch = GlueConnectionType._(TfArgLiteral('CLOUDWATCH'));
+  static const cloudwatchmetrics = GlueConnectionType._(
+    TfArgLiteral('CLOUDWATCHMETRICS'),
+  );
+  static const cmdb = GlueConnectionType._(TfArgLiteral('CMDB'));
+  static const datalakegen2 = GlueConnectionType._(
+    TfArgLiteral('DATALAKEGEN2'),
+  );
+  static const db2 = GlueConnectionType._(TfArgLiteral('DB2'));
+  static const db2as400 = GlueConnectionType._(TfArgLiteral('DB2AS400'));
+  static const documentdb = GlueConnectionType._(TfArgLiteral('DOCUMENTDB'));
+  static const domo = GlueConnectionType._(TfArgLiteral('DOMO'));
+  static const dynamodb = GlueConnectionType._(TfArgLiteral('DYNAMODB'));
+  static const googlecloudstorage = GlueConnectionType._(
+    TfArgLiteral('GOOGLECLOUDSTORAGE'),
+  );
+  static const hbase = GlueConnectionType._(TfArgLiteral('HBASE'));
+  static const kustomer = GlueConnectionType._(TfArgLiteral('KUSTOMER'));
+  static const microsoftdynamics365crm = GlueConnectionType._(
+    TfArgLiteral('MICROSOFTDYNAMICS365CRM'),
+  );
+  static const monday = GlueConnectionType._(TfArgLiteral('MONDAY'));
+  static const mysql = GlueConnectionType._(TfArgLiteral('MYSQL'));
+  static const okta = GlueConnectionType._(TfArgLiteral('OKTA'));
+  static const opensearch = GlueConnectionType._(TfArgLiteral('OPENSEARCH'));
+  static const oracle = GlueConnectionType._(TfArgLiteral('ORACLE'));
+  static const pipedrive = GlueConnectionType._(TfArgLiteral('PIPEDRIVE'));
+  static const postgresql = GlueConnectionType._(TfArgLiteral('POSTGRESQL'));
+  static const saphana = GlueConnectionType._(TfArgLiteral('SAPHANA'));
+  static const sqlserver = GlueConnectionType._(TfArgLiteral('SQLSERVER'));
+  static const synapse = GlueConnectionType._(TfArgLiteral('SYNAPSE'));
+  static const teradata = GlueConnectionType._(TfArgLiteral('TERADATA'));
+  static const teradatanos = GlueConnectionType._(TfArgLiteral('TERADATANOS'));
+  static const timestream = GlueConnectionType._(TfArgLiteral('TIMESTREAM'));
+  static const tpcds = GlueConnectionType._(TfArgLiteral('TPCDS'));
+  static const vertica = GlueConnectionType._(TfArgLiteral('VERTICA'));
+  static const snowflake = GlueConnectionType._(TfArgLiteral('SNOWFLAKE'));
+
+  static const List<GlueConnectionType> values = [
+    jdbc,
+    sftp,
+    mongodb,
+    kafka,
+    network,
+    marketplace,
+    custom,
+    salesforce,
+    viewValidationRedshift,
+    viewValidationAthena,
+    googleads,
+    googlesheets,
+    googleanalytics4,
+    servicenow,
+    marketo,
+    sapodata,
+    zendesk,
+    jiracloud,
+    netsuiteerp,
+    hubspot,
+    facebookads,
+    instagramads,
+    zohocrm,
+    salesforcepardot,
+    salesforcemarketingcloud,
+    adobeanalytics,
+    slack,
+    linkedin,
+    mixpanel,
+    asana,
+    stripe,
+    smartsheet,
+    datadog,
+    woocommerce,
+    intercom,
+    snapchatads,
+    paypal,
+    quickbooks,
+    facebookpageinsights,
+    freshdesk,
+    twilio,
+    docusignmonitor,
+    freshsales,
+    zoom,
+    googlesearchconsole,
+    salesforcecommercecloud,
+    sapconcur,
+    dynatrace,
+    microsoftdynamic365financeandops,
+    microsoftteams,
+    blackbaudraiseredgenxt,
+    mailchimp,
+    gitlab,
+    pendo,
+    productboard,
+    circleci,
+    pipedive,
+    sendgrid,
+    azurecosmos,
+    azuresql,
+    bigquery,
+    blackbaud,
+    clouderahive,
+    clouderaimpala,
+    cloudwatch,
+    cloudwatchmetrics,
+    cmdb,
+    datalakegen2,
+    db2,
+    db2as400,
+    documentdb,
+    domo,
+    dynamodb,
+    googlecloudstorage,
+    hbase,
+    kustomer,
+    microsoftdynamics365crm,
+    monday,
+    mysql,
+    okta,
+    opensearch,
+    oracle,
+    pipedrive,
+    postgresql,
+    saphana,
+    sqlserver,
+    synapse,
+    teradata,
+    teradatanos,
+    timestream,
+    tpcds,
+    vertica,
+    snowflake,
+  ];
+}
+
 /// Typed helper for the `authentication_configuration` block of
 /// `aws_glue_connection` (derived from provider schema).
 @immutable
@@ -220,7 +463,7 @@ final class AwsGlueConnection extends Resource {
     Sensitive<Map<String, String>>? athenaProperties,
     TfArg<String>? catalogId,
     Sensitive<Map<String, String>>? connectionProperties,
-    TfArg<String>? connectionType,
+    GlueConnectionType? connectionType,
     TfArg<String>? description,
     TfArg<List<String>>? matchCriteria,
     required TfArg<String> name,

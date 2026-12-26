@@ -26,6 +26,35 @@ extension type const S3BucketAccelerationStatus._(TfArg<String> _)
   static const List<S3BucketAccelerationStatus> values = [enabled, suspended];
 }
 
+/// S3 Bucket enum for `acl`.
+extension type const S3BucketAcl._(TfArg<String> _) implements TfArg<String> {
+  S3BucketAcl.variable(String name) : this._(TfArg.variable(name));
+  S3BucketAcl.expression(String template) : this._(TfArg.expression(template));
+  const S3BucketAcl.arg(TfArg<String> arg) : this._(arg);
+
+  static const private = S3BucketAcl._(TfArgLiteral('private'));
+  static const publicRead = S3BucketAcl._(TfArgLiteral('public-read'));
+  static const publicReadWrite = S3BucketAcl._(
+    TfArgLiteral('public-read-write'),
+  );
+  static const authenticatedRead = S3BucketAcl._(
+    TfArgLiteral('authenticated-read'),
+  );
+  static const awsExecRead = S3BucketAcl._(TfArgLiteral('aws-exec-read'));
+  static const logDeliveryWrite = S3BucketAcl._(
+    TfArgLiteral('log-delivery-write'),
+  );
+
+  static const List<S3BucketAcl> values = [
+    private,
+    publicRead,
+    publicReadWrite,
+    authenticatedRead,
+    awsExecRead,
+    logDeliveryWrite,
+  ];
+}
+
 /// S3 Bucket enum for `bucket_namespace`.
 extension type const S3BucketNamespace._(TfArg<String> _)
     implements TfArg<String> {
@@ -67,7 +96,7 @@ sealed class S3BucketAccess {
   const S3BucketAccess();
 
   /// Sets `acl`.
-  const factory S3BucketAccess.acl(TfArg<String> acl) = S3BucketAccessAcl;
+  const factory S3BucketAccess.acl(S3BucketAcl acl) = S3BucketAccessAcl;
 
   /// Sets `grant`.
   const factory S3BucketAccess.grant(List<S3BucketGrant> grant) =
@@ -90,7 +119,7 @@ sealed class S3BucketAccess {
 final class S3BucketAccessAcl extends S3BucketAccess {
   const S3BucketAccessAcl(this.acl);
 
-  final TfArg<String> acl;
+  final S3BucketAcl acl;
 
   @internal
   @override

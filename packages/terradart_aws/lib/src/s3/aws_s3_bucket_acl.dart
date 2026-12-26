@@ -8,6 +8,37 @@ import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 /// Sensitive field paths for `aws_s3_bucket_acl`.
 const Set<String> _awsS3BucketAclSensitive = <String>{};
 
+/// S3 Bucket Acl enum for `acl`.
+extension type const S3BucketAclAcl._(TfArg<String> _)
+    implements TfArg<String> {
+  S3BucketAclAcl.variable(String name) : this._(TfArg.variable(name));
+  S3BucketAclAcl.expression(String template)
+    : this._(TfArg.expression(template));
+  const S3BucketAclAcl.arg(TfArg<String> arg) : this._(arg);
+
+  static const private = S3BucketAclAcl._(TfArgLiteral('private'));
+  static const publicRead = S3BucketAclAcl._(TfArgLiteral('public-read'));
+  static const publicReadWrite = S3BucketAclAcl._(
+    TfArgLiteral('public-read-write'),
+  );
+  static const authenticatedRead = S3BucketAclAcl._(
+    TfArgLiteral('authenticated-read'),
+  );
+  static const awsExecRead = S3BucketAclAcl._(TfArgLiteral('aws-exec-read'));
+  static const logDeliveryWrite = S3BucketAclAcl._(
+    TfArgLiteral('log-delivery-write'),
+  );
+
+  static const List<S3BucketAclAcl> values = [
+    private,
+    publicRead,
+    publicReadWrite,
+    authenticatedRead,
+    awsExecRead,
+    logDeliveryWrite,
+  ];
+}
+
 /// Exactly one of `access_control_policy`, `acl` on `aws_s3_bucket_acl`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
@@ -21,7 +52,8 @@ sealed class S3BucketAclPolicy {
   ) = S3BucketAclAccessControlPolicyChoice;
 
   /// Sets `acl`.
-  const factory S3BucketAclPolicy.acl(TfArg<String> acl) = S3BucketAclPolicyAcl;
+  const factory S3BucketAclPolicy.acl(S3BucketAclAcl acl) =
+      S3BucketAclPolicyAcl;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -63,7 +95,7 @@ final class S3BucketAclAccessControlPolicyChoice extends S3BucketAclPolicy {
 final class S3BucketAclPolicyAcl extends S3BucketAclPolicy {
   const S3BucketAclPolicyAcl(this.acl);
 
-  final TfArg<String> acl;
+  final S3BucketAclAcl acl;
 
   @internal
   @override

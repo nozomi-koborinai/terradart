@@ -9,6 +9,36 @@ import '../lightsail/aws_lightsail_certificate.dart'
 /// Sensitive field paths for `aws_lightsail_container_service`.
 const Set<String> _awsLightsailContainerServiceSensitive = <String>{};
 
+/// Lightsail Container Service enum for `power`.
+extension type const LightsailContainerServicePower._(TfArg<String> _)
+    implements TfArg<String> {
+  LightsailContainerServicePower.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailContainerServicePower.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailContainerServicePower.arg(TfArg<String> arg) : this._(arg);
+
+  static const nano = LightsailContainerServicePower._(TfArgLiteral('nano'));
+  static const micro = LightsailContainerServicePower._(TfArgLiteral('micro'));
+  static const small = LightsailContainerServicePower._(TfArgLiteral('small'));
+  static const medium = LightsailContainerServicePower._(
+    TfArgLiteral('medium'),
+  );
+  static const large = LightsailContainerServicePower._(TfArgLiteral('large'));
+  static const xlarge = LightsailContainerServicePower._(
+    TfArgLiteral('xlarge'),
+  );
+
+  static const List<LightsailContainerServicePower> values = [
+    nano,
+    micro,
+    small,
+    medium,
+    large,
+    xlarge,
+  ];
+}
+
 /// Typed helper for the `private_registry_access` block of
 /// `aws_lightsail_container_service` (derived from provider schema).
 @immutable
@@ -77,7 +107,7 @@ final class AwsLightsailContainerService extends Resource {
     super.localName, {
     TfArg<bool>? isDisabled,
     required TfArg<String> name,
-    required TfArg<String> power,
+    required LightsailContainerServicePower power,
     TfArg<String>? region,
     required TfArg<num> scale,
     TfArg<Map<String, String>>? tags,

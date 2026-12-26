@@ -1,4 +1,4 @@
-# Value-set validators the azurerm and plugin-framework hint extractors
+# Value-set validators the aws, azurerm and plugin-framework hint extractors
 # cannot evaluate statically, and on appwrite and cloudflare the `switch` in
 # `Create` that tool/provider_hints_switch.dart cannot.
 # tool/extract_provider_hints.dart fails on an unresolved validator not
@@ -12,6 +12,10 @@
 # API call, the environment, a value outside the provider tree and the Go
 # standard library), and its reason says which.
 appwrite: {}
+aws:
+  aws_cur_report_definition s3_region: >-
+    appends region constants from github.com/hashicorp/aws-sdk-go-base/v2/endpoints
+    outside the provider tree and aws-sdk-go-v2; AWS region IDs are not a closed set
 azurerm: {}
 cloudflare: {}
 supabase: {}

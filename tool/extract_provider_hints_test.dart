@@ -843,6 +843,150 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
         {'optional_choice.alpha,optional_choice.beta'},
       );
     });
+
+    test(
+      'evaluates method expressions, slice ops, const refs, loops, local slices, package vars and reports unresolved sites',
+      () {
+        final root = Directory.systemTemp.createTempSync('aws_hints_vals_');
+        final sdk = Directory.systemTemp.createTempSync('aws_sdk_vals_');
+        addTearDown(() {
+          root.deleteSync(recursive: true);
+          sdk.deleteSync(recursive: true);
+        });
+        void write(Directory base, String rel, String content) {
+          final file = File(p.join(base.path, rel))
+            ..parent.createSync(recursive: true);
+          file.writeAsStringSync(content);
+        }
+
+        write(root, 'go.mod', 'module github.com/example/provider\n');
+        write(root, 'names/names.go', '''
+package names
+const (
+	AttrAction = "action"
+	AttrJSON = "json"
+	AttrName = "name"
+	AttrStatus = "status"
+	AttrTags = "tags"
+)
+''');
+        write(sdk, 'service/demo/types/enums.go', '''
+package types
+type Mode string
+const (
+	ModeA Mode = "a"
+	ModeB Mode = "b"
+	ModeC Mode = "c"
+)
+func (Mode) Values() []Mode {
+	return []Mode{"a", "b", "c"}
+}
+''');
+        write(root, 'internal/service/demo/consts.go', '''
+package demo
+import "github.com/example/provider/names"
+const (
+	fmtJSON = names.AttrJSON
+	fmtText = "text"
+	modeExtra = "d"
+)
+''');
+        write(root, 'internal/service/demo/widget.go', '''
+package demo
+import (
+	awstypes "github.com/aws/aws-sdk-go-v2/service/demo/types"
+	"github.com/example/provider/internal/enum"
+	tfslices "github.com/example/provider/internal/slices"
+	"github.com/example/provider/names"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
+	"github.com/external/endpoints"
+)
+
+var (
+	allModes = enum.EnumValues[awstypes.Mode]()
+	subsetModes = enum.EnumSlice(awstypes.ModeA, awstypes.ModeB)
+)
+
+func flattenModes(in []awstypes.Mode) []string {
+	var out []string
+	for _, v := range in {
+		out = append(out, string(v))
+	}
+	return out
+}
+
+func validLocalSlice() schema.SchemaValidateFunc {
+	allowed := []string{"x", "y"}
+	return validation.StringInSlice(allowed, false)
+}
+
+func modeAttr(modes ...awstypes.Mode) *schema.Schema {
+	return &schema.Schema{
+		Type: schema.TypeString,
+		ValidateFunc: validation.StringInSlice(enum.Slice(modes...), false),
+	}
+}
+
+func nestedRule() *schema.Resource {
+	return &schema.Resource{
+		Schema: map[string]*schema.Schema{
+			names.AttrAction: {
+				Type: schema.TypeString,
+				ValidateFunc: validation.StringInSlice(enum.Slice(awstypes.Mode.Values("")...), true),
+			},
+		},
+	}
+}
+
+// @SDKResource("aws_demo_widget")
+func resourceDemoWidget() *schema.Resource {
+	ruleBlock := func() *schema.Schema {
+		return &schema.Schema{Elem: nestedRule()}
+	}
+	return &schema.Resource{
+		Schema: map[string]*schema.Schema{
+			"egress": ruleBlock(),
+			"appended": {
+				ValidateFunc: validation.StringInSlice(tfslices.AppendUnique(enum.Values[awstypes.Mode](), modeExtra), false),
+			},
+			"filtered": {
+				ValidateFunc: validation.StringInSlice(append(tfslices.RemoveAll(enum.Values[awstypes.Mode](), string(awstypes.ModeC)), modeExtra), false),
+			},
+			"fmt": {
+				ValidateFunc: validation.StringInSlice([]string{fmtJSON, fmtText}, false),
+			},
+			"looped": {
+				ValidateFunc: validation.StringInSlice(flattenModes(awstypes.Mode("").Values()), false),
+			},
+			"local_slice": {
+				ValidateFunc: validLocalSlice(),
+			},
+			"var_all": modeAttr(allModes...),
+			"var_sub": modeAttr(subsetModes...),
+			"external": {
+				ValidateFunc: validation.StringInSlice(tfslices.AppendUnique(enum.Values[awstypes.Mode](), endpoints.RegionID), false),
+			},
+		},
+	}
+}
+''');
+        final scan = scanAwsProvider(root, sdkDir: sdk.path);
+        final found = scan.byType['aws_demo_widget']!;
+        final byPath = {for (final h in found.hints) h.dotted: h.values};
+        expect(byPath, {
+          'egress.action': ['a', 'b', 'c'],
+          'appended': ['a', 'b', 'c', 'd'],
+          'filtered': ['a', 'b', 'd'],
+          'fmt': ['json', 'text'],
+          'looped': ['a', 'b', 'c'],
+          'local_slice': ['x', 'y'],
+          'var_all': ['a', 'b', 'c'],
+          'var_sub': ['a', 'b'],
+        });
+        expect(scan.unresolvedSites, ['aws_demo_widget external']);
+      },
+    );
   });
 
   test('resourceTypeName reads the TypeName suffix', () {
@@ -1202,7 +1346,13 @@ func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaReques
     );
   });
 
-  for (final provider in ['appwrite', 'azurerm', 'cloudflare', 'supabase']) {
+  for (final provider in [
+    'appwrite',
+    'aws',
+    'azurerm',
+    'cloudflare',
+    'supabase',
+  ]) {
     test('the $provider unresolved ledger gives every entry a reason', () {
       final ledger = readUnresolvedLedger(provider);
       expect(ledger.values.where((r) => r.trim().length < 20), isEmpty);

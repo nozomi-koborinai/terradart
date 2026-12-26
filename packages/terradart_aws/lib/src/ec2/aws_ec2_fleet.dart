@@ -665,7 +665,7 @@ final class Ec2FleetOnDemandOptions {
     this.capacityReservationOptions,
   });
 
-  final TfArg<String>? allocationStrategy;
+  final Ec2FleetOnDemandOptionsAllocationStrategy? allocationStrategy;
 
   final TfArg<String>? maxTotalPrice;
 
@@ -686,6 +686,31 @@ final class Ec2FleetOnDemandOptions {
     'single_instance_type': ?singleInstanceType?.toTfJson(),
     'capacity_reservation_options': ?capacityReservationOptions?.encode(),
   };
+}
+
+/// `allocation_strategy` — derived from the provider schema description.
+extension type const Ec2FleetOnDemandOptionsAllocationStrategy._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  Ec2FleetOnDemandOptionsAllocationStrategy.variable(String name)
+    : this._(TfArg.variable(name));
+  Ec2FleetOnDemandOptionsAllocationStrategy.expression(String template)
+    : this._(TfArg.expression(template));
+  const Ec2FleetOnDemandOptionsAllocationStrategy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const prioritized = Ec2FleetOnDemandOptionsAllocationStrategy._(
+    TfArgLiteral('prioritized'),
+  );
+  static const lowestPrice = Ec2FleetOnDemandOptionsAllocationStrategy._(
+    TfArgLiteral('lowestPrice'),
+  );
+
+  static const List<Ec2FleetOnDemandOptionsAllocationStrategy> values = [
+    prioritized,
+    lowestPrice,
+  ];
 }
 
 /// Typed helper for the `on_demand_options.capacity_reservation_options` block of
@@ -734,7 +759,7 @@ final class Ec2FleetSpotOptions {
     this.maintenanceStrategies,
   });
 
-  final TfArg<String>? allocationStrategy;
+  final Ec2FleetSpotOptionsAllocationStrategy? allocationStrategy;
 
   final Ec2FleetInstanceInterruptionBehavior? instanceInterruptionBehavior;
 
@@ -761,6 +786,42 @@ final class Ec2FleetSpotOptions {
     'single_instance_type': ?singleInstanceType?.toTfJson(),
     'maintenance_strategies': ?maintenanceStrategies?.encode(),
   };
+}
+
+/// `allocation_strategy` — derived from the provider schema description.
+extension type const Ec2FleetSpotOptionsAllocationStrategy._(TfArg<String> _)
+    implements TfArg<String> {
+  Ec2FleetSpotOptionsAllocationStrategy.variable(String name)
+    : this._(TfArg.variable(name));
+  Ec2FleetSpotOptionsAllocationStrategy.expression(String template)
+    : this._(TfArg.expression(template));
+  const Ec2FleetSpotOptionsAllocationStrategy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const diversified = Ec2FleetSpotOptionsAllocationStrategy._(
+    TfArgLiteral('diversified'),
+  );
+  static const capacityOptimized = Ec2FleetSpotOptionsAllocationStrategy._(
+    TfArgLiteral('capacity-optimized'),
+  );
+  static const capacityOptimizedPrioritized =
+      Ec2FleetSpotOptionsAllocationStrategy._(
+        TfArgLiteral('capacity-optimized-prioritized'),
+      );
+  static const priceCapacityOptimized = Ec2FleetSpotOptionsAllocationStrategy._(
+    TfArgLiteral('price-capacity-optimized'),
+  );
+  static const lowestPrice = Ec2FleetSpotOptionsAllocationStrategy._(
+    TfArgLiteral('lowestPrice'),
+  );
+
+  static const List<Ec2FleetSpotOptionsAllocationStrategy> values = [
+    diversified,
+    capacityOptimized,
+    capacityOptimizedPrioritized,
+    priceCapacityOptimized,
+    lowestPrice,
+  ];
 }
 
 /// `instance_interruption_behavior` — derived from the provider schema description.

@@ -300,7 +300,7 @@ final class EmrClusterInstanceTypeConfigsEbsConfig {
 
   final TfArg<num> size;
 
-  final TfArg<String> type;
+  final EmrClusterType type;
 
   final TfArg<num>? volumesPerInstance;
 
@@ -311,6 +311,33 @@ final class EmrClusterInstanceTypeConfigsEbsConfig {
     'type': type.toTfJson(),
     'volumes_per_instance': ?volumesPerInstance?.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EmrClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  EmrClusterType.variable(String name) : this._(TfArg.variable(name));
+  EmrClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EmrClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const gp3 = EmrClusterType._(TfArgLiteral('gp3'));
+  static const gp2 = EmrClusterType._(TfArgLiteral('gp2'));
+  static const io1 = EmrClusterType._(TfArgLiteral('io1'));
+  static const io2 = EmrClusterType._(TfArgLiteral('io2'));
+  static const standard = EmrClusterType._(TfArgLiteral('standard'));
+  static const st1 = EmrClusterType._(TfArgLiteral('st1'));
+  static const sc1 = EmrClusterType._(TfArgLiteral('sc1'));
+
+  static const List<EmrClusterType> values = [
+    gp3,
+    gp2,
+    io1,
+    io2,
+    standard,
+    st1,
+    sc1,
+  ];
 }
 
 /// Typed helper for the `core_instance_fleet.launch_specifications` block of
@@ -524,7 +551,7 @@ final class EmrClusterEbsConfig {
 
   final TfArg<num>? throughput;
 
-  final TfArg<String> type;
+  final EmrClusterType type;
 
   final TfArg<num>? volumesPerInstance;
 

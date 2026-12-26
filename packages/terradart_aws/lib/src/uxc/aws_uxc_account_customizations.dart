@@ -24,10 +24,10 @@ extension type const UxcAccountCustomizationsAccountColor._(TfArg<String> _)
   static const purple = UxcAccountCustomizationsAccountColor._(
     TfArgLiteral('purple'),
   );
-  static const darkblue = UxcAccountCustomizationsAccountColor._(
+  static const darkBlue = UxcAccountCustomizationsAccountColor._(
     TfArgLiteral('darkBlue'),
   );
-  static const lightblue = UxcAccountCustomizationsAccountColor._(
+  static const lightBlue = UxcAccountCustomizationsAccountColor._(
     TfArgLiteral('lightBlue'),
   );
   static const teal = UxcAccountCustomizationsAccountColor._(
@@ -50,8 +50,8 @@ extension type const UxcAccountCustomizationsAccountColor._(TfArg<String> _)
     none,
     pink,
     purple,
-    darkblue,
-    lightblue,
+    darkBlue,
+    lightBlue,
     teal,
     green,
     yellow,
