@@ -4,3 +4,22 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// The `.passwordWo` variant of the password stays out of Terraform state.
+  /// Raise [passwordWoVersion] to apply a new one.
+
+paramOrder:
+  - host
+  - port
+  - secure
+  - username
+  - password
+  - password_wo
+  - password_wo_version
+  - sender_email
+  - sender_name
+  - reply_to_email
+  - reply_to_name
+  - enabled
+  - project_id

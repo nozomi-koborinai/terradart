@@ -34,9 +34,9 @@ final class AppwriteEscalation extends Resource {
   AppwriteEscalation(
     super.localName, {
     required TfArg<String> name,
-    TfArg<String>? organizationId,
-    TfArg<num>? repeat,
     required List<EscalationSteps> steps,
+    TfArg<num>? repeat,
+    TfArg<String>? organizationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,9 +45,9 @@ final class AppwriteEscalation extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'organization_id': ?organizationId,
-           'repeat': ?repeat,
            'steps': TfArg.literal([for (final e in steps) e.encode()]),
+           'repeat': ?repeat,
+           'organization_id': ?organizationId,
          },
        );
 

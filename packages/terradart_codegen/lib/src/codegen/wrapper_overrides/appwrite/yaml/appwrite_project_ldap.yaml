@@ -4,3 +4,23 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - hosts
+  - port
+  - encryption
+  - certificate
+  - verification
+  - base_dn
+  - bind_dn
+  - bind_password_wo
+  - bind_password_wo_version
+  - user_filter
+  - required_group_dn
+  - id_attribute
+  - email_attribute
+  - name_attribute
+  - phone_attribute
+  - timeout
+  - enabled
+  - project_id

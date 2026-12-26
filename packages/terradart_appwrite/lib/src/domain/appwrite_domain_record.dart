@@ -43,19 +43,22 @@ extension type const DomainRecordType._(TfArg<String> _)
 /// Factory wrapper for `appwrite_domain_record`.
 ///
 /// Manages a DNS record in the zone Appwrite hosts for an organization domain.
+///
+/// `MX` records need [priority]; `SRV` records need [priority], [weight] and
+/// [port]. The provider rejects those inputs on every other type.
 final class AppwriteDomainRecord extends Resource {
   AppwriteDomainRecord(
     super.localName, {
-    TfArg<String>? comment,
     required RefTo<AppwriteDomain> domainId,
     required TfArg<String> name,
-    TfArg<String>? organizationId,
-    TfArg<num>? port,
-    TfArg<num>? priority,
-    TfArg<num>? ttl,
     required DomainRecordType type,
     required TfArg<String> value,
+    TfArg<num>? ttl,
+    TfArg<num>? priority,
     TfArg<num>? weight,
+    TfArg<num>? port,
+    TfArg<String>? comment,
+    TfArg<String>? organizationId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -63,16 +66,16 @@ final class AppwriteDomainRecord extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'comment': ?comment,
            'domain_id': domainId.encodeAs('id'),
            'name': name,
-           'organization_id': ?organizationId,
-           'port': ?port,
-           'priority': ?priority,
-           'ttl': ?ttl,
            'type': type,
            'value': value,
+           'ttl': ?ttl,
+           'priority': ?priority,
            'weight': ?weight,
+           'port': ?port,
+           'comment': ?comment,
+           'organization_id': ?organizationId,
          },
        );
 

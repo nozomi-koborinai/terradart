@@ -268,30 +268,36 @@ final class ProjectOauthProviderClientSecretWo
 /// Configures an OAuth2 sign-in provider of an Appwrite project. Every provider
 /// exists in every project, so creating this resource sets the provider up and
 /// destroying it disables the provider and clears its credentials.
+///
+/// [providerId] decides which of the other inputs apply; the provider rejects
+/// an input that the chosen provider does not take.
+///
+/// The `.clientSecretWo` variant of the secret stays out of Terraform state.
+/// Raise [clientSecretWoVersion] to apply a new one.
 final class AppwriteProjectOauthProvider extends Resource {
   AppwriteProjectOauthProvider(
     super.localName, {
-    TfArg<String>? authorizationServerId,
-    TfArg<String>? authorizationUrl,
+    required ProjectOauthProviderName providerId,
     TfArg<String>? clientId,
     ProjectOauthProviderClientSecret? clientSecret,
     TfArg<num>? clientSecretWoVersion,
-    TfArg<String>? domain,
     TfArg<bool>? enabled,
-    TfArg<String>? endpoint,
-    TfArg<String>? keyId,
-    TfArg<num>? maxAge,
-    TfArg<List<String>>? nativeClientIds,
-    TfArg<bool>? nativeEnabled,
-    RefTo<AppwriteProject>? projectId,
     TfArg<List<String>>? prompt,
-    required ProjectOauthProviderName providerId,
-    TfArg<String>? realmName,
+    TfArg<num>? maxAge,
+    TfArg<String>? keyId,
     TfArg<String>? teamId,
     TfArg<String>? tenant,
+    TfArg<String>? domain,
+    TfArg<String>? endpoint,
+    TfArg<String>? realmName,
+    TfArg<String>? authorizationServerId,
+    TfArg<String>? wellKnownUrl,
+    TfArg<String>? authorizationUrl,
     TfArg<String>? tokenUrl,
     TfArg<String>? userInfoUrl,
-    TfArg<String>? wellKnownUrl,
+    TfArg<bool>? nativeEnabled,
+    TfArg<List<String>>? nativeClientIds,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -299,27 +305,27 @@ final class AppwriteProjectOauthProvider extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'authorization_server_id': ?authorizationServerId,
-           'authorization_url': ?authorizationUrl,
+           'provider_id': providerId,
            'client_id': ?clientId,
            ...?clientSecret?.argMap,
            'client_secret_wo_version': ?clientSecretWoVersion,
-           'domain': ?domain,
            'enabled': ?enabled,
-           'endpoint': ?endpoint,
-           'key_id': ?keyId,
-           'max_age': ?maxAge,
-           'native_client_ids': ?nativeClientIds,
-           'native_enabled': ?nativeEnabled,
-           'project_id': ?projectId?.encodeAs('id'),
            'prompt': ?prompt,
-           'provider_id': providerId,
-           'realm_name': ?realmName,
+           'max_age': ?maxAge,
+           'key_id': ?keyId,
            'team_id': ?teamId,
            'tenant': ?tenant,
+           'domain': ?domain,
+           'endpoint': ?endpoint,
+           'realm_name': ?realmName,
+           'authorization_server_id': ?authorizationServerId,
+           'well_known_url': ?wellKnownUrl,
+           'authorization_url': ?authorizationUrl,
            'token_url': ?tokenUrl,
            'user_info_url': ?userInfoUrl,
-           'well_known_url': ?wellKnownUrl,
+           'native_enabled': ?nativeEnabled,
+           'native_client_ids': ?nativeClientIds,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

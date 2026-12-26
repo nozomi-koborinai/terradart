@@ -4,3 +4,12 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// The token in [secret] is stored in Terraform state.
+
+paramOrder:
+  - bucket_id
+  - file_id
+  - expire
+  - project_id

@@ -18,11 +18,11 @@ final class AppwriteVectorsdbCollection extends Resource {
   AppwriteVectorsdbCollection(
     super.localName, {
     required RefTo<AppwriteVectorsdb> databaseId,
+    required TfArg<String> name,
     required TfArg<num> dimension,
+    TfArg<List<AppwritePermission>>? permissions,
     TfArg<bool>? documentSecurity,
     TfArg<bool>? enabled,
-    required TfArg<String> name,
-    TfArg<List<AppwritePermission>>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -32,11 +32,11 @@ final class AppwriteVectorsdbCollection extends Resource {
          terraformType: tfType,
          argMap: {
            'database_id': databaseId.encodeAs('id'),
+           'name': name,
            'dimension': dimension,
+           'permissions': ?permissions,
            'document_security': ?documentSecurity,
            'enabled': ?enabled,
-           'name': name,
-           'permissions': ?permissions,
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
