@@ -265,7 +265,7 @@ final class CognitoRiskConfigurationCompromisedCredentialsRiskConfiguration {
     required this.actions,
   });
 
-  final EnumList<CognitoRiskConfigurationEventFilter>? eventFilter;
+  final List<CognitoRiskConfigurationEventFilter>? eventFilter;
 
   final CognitoRiskConfigurationCompromisedCredentialsRiskConfigurationActions
   actions;
@@ -286,6 +286,8 @@ extension type const CognitoRiskConfigurationEventFilter._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CognitoRiskConfigurationEventFilter.arg(TfArg<String> arg)
     : this._(arg);
+  CognitoRiskConfigurationEventFilter.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const signIn = CognitoRiskConfigurationEventFilter._(
     TfArgLiteral('SIGN_IN'),

@@ -31,7 +31,7 @@ extension type const LogAnalyticsWorkspaceInternetIngestionAccessType._(
   static const enabled = LogAnalyticsWorkspaceInternetIngestionAccessType._(
     TfArgLiteral('Enabled'),
   );
-  static const securedbyperimeter =
+  static const securedByPerimeter =
       LogAnalyticsWorkspaceInternetIngestionAccessType._(
         TfArgLiteral('SecuredByPerimeter'),
       );
@@ -39,7 +39,7 @@ extension type const LogAnalyticsWorkspaceInternetIngestionAccessType._(
   static const List<LogAnalyticsWorkspaceInternetIngestionAccessType> values = [
     disabled,
     enabled,
-    securedbyperimeter,
+    securedByPerimeter,
   ];
 }
 
@@ -61,7 +61,7 @@ extension type const LogAnalyticsWorkspaceInternetQueryAccessType._(
   static const enabled = LogAnalyticsWorkspaceInternetQueryAccessType._(
     TfArgLiteral('Enabled'),
   );
-  static const securedbyperimeter =
+  static const securedByPerimeter =
       LogAnalyticsWorkspaceInternetQueryAccessType._(
         TfArgLiteral('SecuredByPerimeter'),
       );
@@ -69,7 +69,7 @@ extension type const LogAnalyticsWorkspaceInternetQueryAccessType._(
   static const List<LogAnalyticsWorkspaceInternetQueryAccessType> values = [
     disabled,
     enabled,
-    securedbyperimeter,
+    securedByPerimeter,
   ];
 }
 
@@ -81,16 +81,16 @@ extension type const LogAnalyticsWorkspaceSku._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsWorkspaceSku.arg(TfArg<String> arg) : this._(arg);
 
-  static const pergb2018 = LogAnalyticsWorkspaceSku._(
+  static const perGb2018 = LogAnalyticsWorkspaceSku._(
     TfArgLiteral('PerGB2018'),
   );
-  static const pernode = LogAnalyticsWorkspaceSku._(TfArgLiteral('PerNode'));
+  static const perNode = LogAnalyticsWorkspaceSku._(TfArgLiteral('PerNode'));
   static const premium = LogAnalyticsWorkspaceSku._(TfArgLiteral('Premium'));
   static const standalone = LogAnalyticsWorkspaceSku._(
     TfArgLiteral('Standalone'),
   );
   static const standard = LogAnalyticsWorkspaceSku._(TfArgLiteral('Standard'));
-  static const capacityreservation = LogAnalyticsWorkspaceSku._(
+  static const capacityReservation = LogAnalyticsWorkspaceSku._(
     TfArgLiteral('CapacityReservation'),
   );
   static const lacluster = LogAnalyticsWorkspaceSku._(
@@ -101,12 +101,12 @@ extension type const LogAnalyticsWorkspaceSku._(TfArg<String> _)
   );
 
   static const List<LogAnalyticsWorkspaceSku> values = [
-    pergb2018,
-    pernode,
+    perGb2018,
+    perNode,
     premium,
     standalone,
     standard,
-    capacityreservation,
+    capacityReservation,
     lacluster,
     unlimited,
   ];
@@ -118,15 +118,37 @@ extension type const LogAnalyticsWorkspaceSku._(TfArg<String> _)
 final class LogAnalyticsWorkspaceIdentity {
   const LogAnalyticsWorkspaceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LogAnalyticsWorkspaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LogAnalyticsWorkspaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  LogAnalyticsWorkspaceType.variable(String name)
+    : this._(TfArg.variable(name));
+  LogAnalyticsWorkspaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LogAnalyticsWorkspaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LogAnalyticsWorkspaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LogAnalyticsWorkspaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<LogAnalyticsWorkspaceType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_log_analytics_workspace`.

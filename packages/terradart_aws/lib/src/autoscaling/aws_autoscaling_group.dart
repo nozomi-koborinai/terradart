@@ -8,6 +8,7 @@ import '../autoscaling/aws_launch_configuration.dart'
 import '../ec2/aws_ec2_capacity_reservation.dart'
     show AwsEc2CapacityReservation;
 import '../ec2/aws_launch_template.dart' show AwsLaunchTemplate;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../elb/aws_lb_target_group.dart' show AwsLbTargetGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -168,7 +169,7 @@ sealed class AutoscalingGroupPlacement {
 
   /// Sets `vpc_zone_identifier`.
   const factory AutoscalingGroupPlacement.vpcZoneIdentifier(
-    TfArg<List<RefTo<AwsSubnet>>> vpcZoneIdentifier,
+    List<RefTo<AwsSubnet>> vpcZoneIdentifier,
   ) = AutoscalingGroupPlacementVpcZoneIdentifier;
 
   /// The Terraform argument this choice sets.
@@ -213,7 +214,7 @@ final class AutoscalingGroupPlacementVpcZoneIdentifier
     extends AutoscalingGroupPlacement {
   const AutoscalingGroupPlacementVpcZoneIdentifier(this.vpcZoneIdentifier);
 
-  final TfArg<List<RefTo<AwsSubnet>>> vpcZoneIdentifier;
+  final List<RefTo<AwsSubnet>> vpcZoneIdentifier;
 
   @internal
   @override
@@ -414,13 +415,12 @@ sealed class AutoscalingGroupCapacityReservationTarget {
 
   /// Sets `capacity_reservation_ids`.
   const factory AutoscalingGroupCapacityReservationTarget.capacityReservationIds(
-    TfArg<List<RefTo<AwsEc2CapacityReservation>>> capacityReservationIds,
+    List<RefTo<AwsEc2CapacityReservation>> capacityReservationIds,
   ) = AutoscalingGroupCapacityReservationTargetCapacityReservationIds;
 
   /// Sets `capacity_reservation_resource_group_arns`.
   const factory AutoscalingGroupCapacityReservationTarget.capacityReservationResourceGroupArns(
-    TfArg<List<RefTo<AwsResourcegroupsGroup>>>
-    capacityReservationResourceGroupArns,
+    List<RefTo<AwsResourcegroupsGroup>> capacityReservationResourceGroupArns,
   ) = AutoscalingGroupCapacityReservationTargetCapacityReservationResourceGroupArns;
 
   /// The Terraform argument this choice sets.
@@ -438,7 +438,7 @@ final class AutoscalingGroupCapacityReservationTargetCapacityReservationIds
     this.capacityReservationIds,
   );
 
-  final TfArg<List<RefTo<AwsEc2CapacityReservation>>> capacityReservationIds;
+  final List<RefTo<AwsEc2CapacityReservation>> capacityReservationIds;
 
   @internal
   @override
@@ -460,7 +460,7 @@ final class AutoscalingGroupCapacityReservationTargetCapacityReservationResource
     this.capacityReservationResourceGroupArns,
   );
 
-  final TfArg<List<RefTo<AwsResourcegroupsGroup>>>
+  final List<RefTo<AwsResourcegroupsGroup>>
   capacityReservationResourceGroupArns;
 
   @internal
@@ -666,13 +666,13 @@ extension type const AutoscalingGroupStrategy._(TfArg<String> _)
   const AutoscalingGroupStrategy.arg(TfArg<String> arg) : this._(arg);
 
   static const rolling = AutoscalingGroupStrategy._(TfArgLiteral('Rolling'));
-  static const replacerootvolume = AutoscalingGroupStrategy._(
+  static const replaceRootVolume = AutoscalingGroupStrategy._(
     TfArgLiteral('ReplaceRootVolume'),
   );
 
   static const List<AutoscalingGroupStrategy> values = [
     rolling,
-    replacerootvolume,
+    replaceRootVolume,
   ];
 }
 
@@ -1026,12 +1026,12 @@ final class AutoscalingGroupInstanceRequirements {
     this.vcpuCount,
   });
 
-  final EnumList<AutoscalingGroupAcceleratorManufacturers>?
+  final List<AutoscalingGroupAcceleratorManufacturers>?
   acceleratorManufacturers;
 
-  final EnumList<AutoscalingGroupAcceleratorNames>? acceleratorNames;
+  final List<AutoscalingGroupAcceleratorNames>? acceleratorNames;
 
-  final EnumList<AutoscalingGroupAcceleratorTypes>? acceleratorTypes;
+  final List<AutoscalingGroupAcceleratorTypes>? acceleratorTypes;
 
   final TfArg<List<String>>? allowedInstanceTypes;
 
@@ -1039,15 +1039,15 @@ final class AutoscalingGroupInstanceRequirements {
 
   final AutoscalingGroupBurstablePerformance? burstablePerformance;
 
-  final EnumList<AutoscalingGroupCpuManufacturers>? cpuManufacturers;
+  final List<AutoscalingGroupCpuManufacturers>? cpuManufacturers;
 
   final TfArg<List<String>>? excludedInstanceTypes;
 
-  final EnumList<AutoscalingGroupInstanceGenerations>? instanceGenerations;
+  final List<AutoscalingGroupInstanceGenerations>? instanceGenerations;
 
   final AutoscalingGroupLocalStorage? localStorage;
 
-  final EnumList<AutoscalingGroupLocalStorageTypes>? localStorageTypes;
+  final List<AutoscalingGroupLocalStorageTypes>? localStorageTypes;
 
   final TfArg<num>? maxSpotPriceAsPercentageOfOptimalOnDemandPrice;
 
@@ -1116,6 +1116,8 @@ extension type const AutoscalingGroupAcceleratorManufacturers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutoscalingGroupAcceleratorManufacturers.arg(TfArg<String> arg)
     : this._(arg);
+  AutoscalingGroupAcceleratorManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nvidia = AutoscalingGroupAcceleratorManufacturers._(
     TfArgLiteral('nvidia'),
@@ -1146,6 +1148,8 @@ extension type const AutoscalingGroupAcceleratorNames._(TfArg<String> _)
   AutoscalingGroupAcceleratorNames.expression(String template)
     : this._(TfArg.expression(template));
   const AutoscalingGroupAcceleratorNames.arg(TfArg<String> arg) : this._(arg);
+  AutoscalingGroupAcceleratorNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const a100 = AutoscalingGroupAcceleratorNames._(TfArgLiteral('a100'));
   static const v100 = AutoscalingGroupAcceleratorNames._(TfArgLiteral('v100'));
@@ -1176,6 +1180,8 @@ extension type const AutoscalingGroupAcceleratorTypes._(TfArg<String> _)
   AutoscalingGroupAcceleratorTypes.expression(String template)
     : this._(TfArg.expression(template));
   const AutoscalingGroupAcceleratorTypes.arg(TfArg<String> arg) : this._(arg);
+  AutoscalingGroupAcceleratorTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const gpu = AutoscalingGroupAcceleratorTypes._(TfArgLiteral('gpu'));
   static const fpga = AutoscalingGroupAcceleratorTypes._(TfArgLiteral('fpga'));
@@ -1245,6 +1251,8 @@ extension type const AutoscalingGroupCpuManufacturers._(TfArg<String> _)
   AutoscalingGroupCpuManufacturers.expression(String template)
     : this._(TfArg.expression(template));
   const AutoscalingGroupCpuManufacturers.arg(TfArg<String> arg) : this._(arg);
+  AutoscalingGroupCpuManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const intel = AutoscalingGroupCpuManufacturers._(
     TfArgLiteral('intel'),
@@ -1274,6 +1282,8 @@ extension type const AutoscalingGroupInstanceGenerations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutoscalingGroupInstanceGenerations.arg(TfArg<String> arg)
     : this._(arg);
+  AutoscalingGroupInstanceGenerations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const current = AutoscalingGroupInstanceGenerations._(
     TfArgLiteral('current'),
@@ -1322,6 +1332,8 @@ extension type const AutoscalingGroupLocalStorageTypes._(TfArg<String> _)
   AutoscalingGroupLocalStorageTypes.expression(String template)
     : this._(TfArg.expression(template));
   const AutoscalingGroupLocalStorageTypes.arg(TfArg<String> arg) : this._(arg);
+  AutoscalingGroupLocalStorageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hdd = AutoscalingGroupLocalStorageTypes._(TfArgLiteral('hdd'));
   static const ssd = AutoscalingGroupLocalStorageTypes._(TfArgLiteral('ssd'));
@@ -1612,12 +1624,12 @@ final class AwsAutoscalingGroup extends Resource {
     TfArg<num>? minElbCapacity,
     required TfArg<num> minSize,
     AutoscalingGroupName? name,
-    TfArg<String>? placementGroup,
+    RefTo<AwsPlacementGroup>? placementGroup,
     TfArg<bool>? protectFromScaleIn,
     TfArg<String>? region,
     RefTo<AwsIamRole>? serviceLinkedRoleArn,
     TfArg<List<String>>? suspendedProcesses,
-    TfArg<List<RefTo<AwsLbTargetGroup>>>? targetGroupArns,
+    List<RefTo<AwsLbTargetGroup>>? targetGroupArns,
     TfArg<List<String>>? terminationPolicies,
     TfArg<String>? waitForCapacityTimeout,
     TfArg<num>? waitForElbCapacity,
@@ -1659,7 +1671,7 @@ final class AwsAutoscalingGroup extends Resource {
            'min_elb_capacity': ?minElbCapacity,
            'min_size': minSize,
            ...?name?.argMap,
-           'placement_group': ?placementGroup,
+           'placement_group': ?placementGroup?.encodeAs('name'),
            'protect_from_scale_in': ?protectFromScaleIn,
            'region': ?region,
            'service_linked_role_arn': ?serviceLinkedRoleArn?.encodeAs('arn'),

@@ -14,7 +14,7 @@ final class KmsOrganizationKajPolicyConfigDefaultKeyAccessJustificationPolicy {
     this.allowedAccessReasons,
   });
 
-  final EnumList<KmsOrganizationKajPolicyConfigAllowedAccessReasons>?
+  final List<KmsOrganizationKajPolicyConfigAllowedAccessReasons>?
   allowedAccessReasons;
 
   @internal
@@ -35,6 +35,9 @@ extension type const KmsOrganizationKajPolicyConfigAllowedAccessReasons._(
   const KmsOrganizationKajPolicyConfigAllowedAccessReasons.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  KmsOrganizationKajPolicyConfigAllowedAccessReasons.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const customerInitiatedSupport =
       KmsOrganizationKajPolicyConfigAllowedAccessReasons._(

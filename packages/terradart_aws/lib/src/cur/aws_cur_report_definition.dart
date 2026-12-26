@@ -16,6 +16,8 @@ extension type const CurReportDefinitionAdditionalArtifacts._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CurReportDefinitionAdditionalArtifacts.arg(TfArg<String> arg)
     : this._(arg);
+  CurReportDefinitionAdditionalArtifacts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const redshift = CurReportDefinitionAdditionalArtifacts._(
     TfArgLiteral('REDSHIFT'),
@@ -45,6 +47,8 @@ extension type const CurReportDefinitionAdditionalSchemaElements._(
     : this._(TfArg.expression(template));
   const CurReportDefinitionAdditionalSchemaElements.arg(TfArg<String> arg)
     : this._(arg);
+  CurReportDefinitionAdditionalSchemaElements.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const resources = CurReportDefinitionAdditionalSchemaElements._(
     TfArgLiteral('RESOURCES'),
@@ -96,12 +100,12 @@ extension type const CurReportDefinitionFormat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CurReportDefinitionFormat.arg(TfArg<String> arg) : this._(arg);
 
-  static const textorcsv = CurReportDefinitionFormat._(
+  static const textOrcsv = CurReportDefinitionFormat._(
     TfArgLiteral('textORcsv'),
   );
   static const parquet = CurReportDefinitionFormat._(TfArgLiteral('Parquet'));
 
-  static const List<CurReportDefinitionFormat> values = [textorcsv, parquet];
+  static const List<CurReportDefinitionFormat> values = [textOrcsv, parquet];
 }
 
 /// Cur Report Definition Report enum for `report_versioning`.
@@ -151,8 +155,8 @@ extension type const CurReportDefinitionTimeUnit._(TfArg<String> _)
 final class AwsCurReportDefinition extends Resource {
   AwsCurReportDefinition(
     super.localName, {
-    EnumList<CurReportDefinitionAdditionalArtifacts>? additionalArtifacts,
-    required EnumList<CurReportDefinitionAdditionalSchemaElements>
+    List<CurReportDefinitionAdditionalArtifacts>? additionalArtifacts,
+    required List<CurReportDefinitionAdditionalSchemaElements>
     additionalSchemaElements,
     required CurReportDefinitionCompression compression,
     required CurReportDefinitionFormat format,
@@ -171,8 +175,8 @@ final class AwsCurReportDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'additional_artifacts': ?additionalArtifacts,
-           'additional_schema_elements': additionalSchemaElements,
+           'additional_artifacts': ?additionalArtifacts?.encode(),
+           'additional_schema_elements': additionalSchemaElements.encode(),
            'compression': compression,
            'format': format,
            'refresh_closed_reports': ?refreshClosedReports,

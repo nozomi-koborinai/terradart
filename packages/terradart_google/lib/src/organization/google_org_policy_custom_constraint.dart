@@ -34,6 +34,8 @@ extension type const OrgPolicyCustomConstraintMethodTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OrgPolicyCustomConstraintMethodTypes.arg(TfArg<String> arg)
     : this._(arg);
+  OrgPolicyCustomConstraintMethodTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const create = OrgPolicyCustomConstraintMethodTypes._(
     TfArgLiteral('CREATE'),
@@ -80,7 +82,7 @@ final class GoogleOrgPolicyCustomConstraint extends Resource {
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     TfArg<String>? displayName,
-    required EnumList<OrgPolicyCustomConstraintMethodTypes> methodTypes,
+    required List<OrgPolicyCustomConstraintMethodTypes> methodTypes,
     required TfArg<String> name,
     required TfArg<String> parent,
     required TfArg<List<String>> resourceTypes,
@@ -96,7 +98,7 @@ final class GoogleOrgPolicyCustomConstraint extends Resource {
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'display_name': ?displayName,
-           'method_types': methodTypes,
+           'method_types': methodTypes.encode(),
            'name': name,
            'parent': parent,
            'resource_types': resourceTypes,

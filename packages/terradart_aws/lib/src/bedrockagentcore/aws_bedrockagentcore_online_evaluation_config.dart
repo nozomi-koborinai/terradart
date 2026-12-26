@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bedrockagentcore/aws_bedrockagentcore_evaluator.dart'
+    show AwsBedrockagentcoreEvaluator;
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
@@ -45,13 +47,11 @@ final class BedrockagentcoreOnlineEvaluationConfigDataSourceConfig {
     this.cloudwatchLogs,
   });
 
-  final List<BedrockagentcoreOnlineEvaluationConfigCloudwatchLogs>?
-  cloudwatchLogs;
+  final BedrockagentcoreOnlineEvaluationConfigCloudwatchLogs? cloudwatchLogs;
 
   @internal
   Map<String, Object?> encode() => {
-    if (cloudwatchLogs != null)
-      'cloudwatch_logs': [for (final e in cloudwatchLogs!) e.encode()],
+    if (cloudwatchLogs != null) 'cloudwatch_logs': [cloudwatchLogs!.encode()],
   };
 }
 
@@ -64,7 +64,7 @@ final class BedrockagentcoreOnlineEvaluationConfigCloudwatchLogs {
     required this.serviceNames,
   });
 
-  final TfArg<List<RefTo<AwsCloudwatchLogGroup>>> logGroupNames;
+  final List<RefTo<AwsCloudwatchLogGroup>> logGroupNames;
 
   final TfArg<List<String>> serviceNames;
 
@@ -83,10 +83,12 @@ final class BedrockagentcoreOnlineEvaluationConfigEvaluator {
     required this.evaluatorId,
   });
 
-  final TfArg<String> evaluatorId;
+  final RefTo<AwsBedrockagentcoreEvaluator> evaluatorId;
 
   @internal
-  Map<String, Object?> encode() => {'evaluator_id': evaluatorId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'evaluator_id': evaluatorId.encodeAs('evaluator_id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `rule` block of
@@ -95,25 +97,21 @@ final class BedrockagentcoreOnlineEvaluationConfigEvaluator {
 final class BedrockagentcoreOnlineEvaluationConfigRule {
   const BedrockagentcoreOnlineEvaluationConfigRule({
     this.filter,
-    this.samplingConfig,
+    required this.samplingConfig,
     this.sessionConfig,
   });
 
   final List<BedrockagentcoreOnlineEvaluationConfigFilter>? filter;
 
-  final List<BedrockagentcoreOnlineEvaluationConfigSamplingConfig>?
-  samplingConfig;
+  final BedrockagentcoreOnlineEvaluationConfigSamplingConfig samplingConfig;
 
-  final List<BedrockagentcoreOnlineEvaluationConfigSessionConfig>?
-  sessionConfig;
+  final BedrockagentcoreOnlineEvaluationConfigSessionConfig? sessionConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (filter != null) 'filter': [for (final e in filter!) e.encode()],
-    if (samplingConfig != null)
-      'sampling_config': [for (final e in samplingConfig!) e.encode()],
-    if (sessionConfig != null)
-      'session_config': [for (final e in sessionConfig!) e.encode()],
+    'sampling_config': [samplingConfig.encode()],
+    if (sessionConfig != null) 'session_config': [sessionConfig!.encode()],
   };
 }
 
@@ -124,20 +122,20 @@ final class BedrockagentcoreOnlineEvaluationConfigFilter {
   const BedrockagentcoreOnlineEvaluationConfigFilter({
     required this.key,
     required this.operator,
-    this.value,
+    required this.value,
   });
 
   final TfArg<String> key;
 
   final BedrockagentcoreOnlineEvaluationConfigOperator operator;
 
-  final List<BedrockagentcoreOnlineEvaluationConfigValue>? value;
+  final BedrockagentcoreOnlineEvaluationConfigValue value;
 
   @internal
   Map<String, Object?> encode() => {
     'key': key.toTfJson(),
     'operator': operator.toTfJson(),
-    if (value != null) 'value': [for (final e in value!) e.encode()],
+    'value': [value.encode()],
   };
 }
 
@@ -156,39 +154,39 @@ extension type const BedrockagentcoreOnlineEvaluationConfigOperator._(
   static const equals = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('Equals'),
   );
-  static const notequals = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const notEquals = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('NotEquals'),
   );
-  static const greaterthan = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const greaterThan = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const lessthan = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const lessThan = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const greaterthanorequal =
+  static const greaterThanOrEqual =
       BedrockagentcoreOnlineEvaluationConfigOperator._(
         TfArgLiteral('GreaterThanOrEqual'),
       );
-  static const lessthanorequal =
+  static const lessThanOrEqual =
       BedrockagentcoreOnlineEvaluationConfigOperator._(
         TfArgLiteral('LessThanOrEqual'),
       );
   static const contains = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('Contains'),
   );
-  static const notcontains = BedrockagentcoreOnlineEvaluationConfigOperator._(
+  static const notContains = BedrockagentcoreOnlineEvaluationConfigOperator._(
     TfArgLiteral('NotContains'),
   );
 
   static const List<BedrockagentcoreOnlineEvaluationConfigOperator> values = [
     equals,
-    notequals,
-    greaterthan,
-    lessthan,
-    greaterthanorequal,
-    lessthanorequal,
+    notEquals,
+    greaterThan,
+    lessThan,
+    greaterThanOrEqual,
+    lessThanOrEqual,
     contains,
-    notcontains,
+    notContains,
   ];
 }
 
@@ -259,10 +257,10 @@ final class AwsBedrockagentcoreOnlineEvaluationConfig extends Resource {
     required TfArg<String> onlineEvaluationConfigName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentcoreOnlineEvaluationConfigDataSourceConfig>?
+    required BedrockagentcoreOnlineEvaluationConfigDataSourceConfig
     dataSourceConfig,
-    List<BedrockagentcoreOnlineEvaluationConfigEvaluator>? evaluator,
-    List<BedrockagentcoreOnlineEvaluationConfigRule>? rule,
+    required List<BedrockagentcoreOnlineEvaluationConfigEvaluator> evaluator,
+    required BedrockagentcoreOnlineEvaluationConfigRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -279,16 +277,9 @@ final class AwsBedrockagentcoreOnlineEvaluationConfig extends Resource {
            'online_evaluation_config_name': onlineEvaluationConfigName,
            'region': ?region,
            'tags': ?tags,
-           if (dataSourceConfig != null)
-             'data_source_config': TfArg.literal([
-               for (final e in dataSourceConfig) e.encode(),
-             ]),
-           if (evaluator != null)
-             'evaluator': TfArg.literal([
-               for (final e in evaluator) e.encode(),
-             ]),
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'data_source_config': TfArg.literal([dataSourceConfig.encode()]),
+           'evaluator': TfArg.literal([for (final e in evaluator) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

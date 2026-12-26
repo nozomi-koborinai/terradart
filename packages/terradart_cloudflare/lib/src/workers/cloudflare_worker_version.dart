@@ -4,7 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart' show CloudflareQueue;
 import '../workers/cloudflare_worker.dart' show CloudflareWorker;
+import '../workflow/cloudflare_workflow.dart' show CloudflareWorkflow;
 
 /// Sensitive field paths for `cloudflare_worker_version`.
 const Set<String> _cloudflareWorkerVersionSensitive = <String>{
@@ -327,7 +329,7 @@ final class WorkerVersionBindings {
 
   final TfArg<String>? pipeline;
 
-  final TfArg<String>? queueName;
+  final RefTo<CloudflareQueue>? queueName;
 
   final TfArg<String>? scriptName;
 
@@ -351,7 +353,7 @@ final class WorkerVersionBindings {
 
   final TfArg<String>? versionId;
 
-  final TfArg<String>? workflowName;
+  final RefTo<CloudflareWorkflow>? workflowName;
 
   final WorkerVersionOutbound? outbound;
 
@@ -388,7 +390,7 @@ final class WorkerVersionBindings {
     'old_name': ?oldName?.toTfJson(),
     'part': ?part?.toTfJson(),
     'pipeline': ?pipeline?.toTfJson(),
-    'queue_name': ?queueName?.toTfJson(),
+    'queue_name': ?queueName?.encodeAs('queue_name').toTfJson(),
     'script_name': ?scriptName?.toTfJson(),
     'secret_name': ?secretName?.toTfJson(),
     'service': ?service?.toTfJson(),
@@ -400,7 +402,7 @@ final class WorkerVersionBindings {
     'type': type.toTfJson(),
     'usages': ?usages?.toTfJson(),
     'version_id': ?versionId?.toTfJson(),
-    'workflow_name': ?workflowName?.toTfJson(),
+    'workflow_name': ?workflowName?.encodeAs('name').toTfJson(),
     'outbound': ?outbound?.encode(),
     'simple': ?simple?.encode(),
   };

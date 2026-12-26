@@ -21,12 +21,12 @@ extension type const ImagebuilderComponentPlatform._(TfArg<String> _)
     TfArgLiteral('Windows'),
   );
   static const linux = ImagebuilderComponentPlatform._(TfArgLiteral('Linux'));
-  static const macos = ImagebuilderComponentPlatform._(TfArgLiteral('macOS'));
+  static const macOs = ImagebuilderComponentPlatform._(TfArgLiteral('macOS'));
 
   static const List<ImagebuilderComponentPlatform> values = [
     windows,
     linux,
-    macos,
+    macOs,
   ];
 }
 

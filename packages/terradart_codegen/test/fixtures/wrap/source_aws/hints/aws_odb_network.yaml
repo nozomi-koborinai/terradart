@@ -11,6 +11,15 @@ properties:
     enum_values:
       - "ENABLED"
       - "DISABLED"
+  - api_name: status
+    enum_values:
+      - "AVAILABLE"
+      - "FAILED"
+      - "PROVISIONING"
+      - "TERMINATED"
+      - "TERMINATING"
+      - "UPDATING"
+      - "MAINTENANCE_IN_PROGRESS"
   - api_name: sts_access
     enum_values:
       - "ENABLED"

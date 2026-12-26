@@ -19,13 +19,15 @@ part 'tf_ref.dart';
 ///
 /// | The value is | Write |
 /// |---|---|
-/// | known when you synth | `.literal(...)` |
+/// | a plain Dart value: a string, a number, a bool, or a list or map of them | `.literal(...)` |
 /// | another resource of this Stack (a `RefTo<R>` input) | its `ref` |
 /// | one attribute of another block | its getter |
 /// | a resource outside this Stack (a `RefTo<R>` input) | `.literal(...)` with its name, ID or ARN |
 /// | one of a fixed set (an enum) | the member |
 /// | one of several exclusive arguments (a sealed type) | the variant |
 /// | a nested block | its helper class; `.new(...)` inside another block or a variant |
+/// | several references, enum members, principals or blocks | a Dart list of them: `[a.ref, .literal('subnet-1')]` |
+/// | a whole list Terraform resolves, in such a list | `[.allOf(handle)]` |
 /// | a Terraform variable | the handle `variable<T>()` returns |
 /// | a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
 /// | a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
@@ -33,11 +35,14 @@ part 'tf_ref.dart';
 /// | a reference inside a literal list or map | the getter's `.interpolation` |
 /// | anything else Terraform evaluates | `.expression(...)` |
 ///
+/// `type` is always its own argument; inputs of which the provider takes only one are one sealed argument beside it.
+///
 /// Each row is an argument of this Stack body, marked with its row:
 ///
 /// ```dart
 /// final memory = variable<num>('memory_mb');
 /// final runtimeName = variable<String>('runtime');
+/// final groupIds = variable<List<String>>('security_group_ids');
 /// final dbPassword = variable<String>('db_password', sensitive: true);
 ///
 /// final trust = add(
@@ -45,7 +50,7 @@ part 'tf_ref.dart';
 ///     'trust',
 ///     statement: [
 ///       DataIamPolicyDocumentStatement(
-///         actions: .literal(['sts:AssumeRole']), // known when you synth
+///         actions: .literal(['sts:AssumeRole']), // a plain Dart value
 ///         principals: [
 ///           // a nested block inside another block
 ///           .new(
@@ -67,10 +72,16 @@ part 'tf_ref.dart';
 ///     runtime: .arg(runtimeName), // a variable in an enum input
 ///     code: .filename(.literal('build/fn.zip')), // a variant
 ///     memorySize: memory, // a Terraform variable
+///     architectures: [.arm64], // several enum members
 ///     // a nested block
 ///     environment: LambdaFunctionEnvironment(
 ///       // a reference inside a literal map
 ///       variables: .literal({'ROLE_ARN': role.arn.interpolation}),
+///     ),
+///     vpcConfig: LambdaFunctionVpcConfig(
+///       // several references
+///       subnetIds: [.literal('subnet-0a1b'), .literal('subnet-0c2d')],
+///       securityGroupIds: [.allOf(groupIds)], // a whole list Terraform resolves
 ///     ),
 ///   ),
 /// );
@@ -79,7 +90,7 @@ part 'tf_ref.dart';
 ///     'db_password',
 ///     // a string with a reference inside
 ///     name: .expression('/${role.name.interpolation}/db_password'),
-///     type: .securestring, // one of a fixed set
+///     type: .secureString, // one of a fixed set
 ///     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
 ///     value: .value(dbPassword), // a secret
 ///   ),
@@ -190,6 +201,8 @@ sealed class TfArg<T> {
   /// - `TfRef`           → an interpolation string `'${...}'`
   /// - `TfArgVariable`   → an interpolation string `'${var.<name>}'`
   /// - `TfArgExpression` → its template string, verbatim
+  /// - `TfArgAll`        → throws: it is no value of its own, see
+  ///   [TfArgAll.join]
   Object? toTfJson();
 }
 
@@ -313,4 +326,58 @@ final class TfArgExpression<T> extends TfArg<T> implements Sensitive<T> {
 
   @override
   Object? toTfJson() => template;
+}
+
+/// Every element of [whole], a list Terraform resolves, as one element of a
+/// Dart list argument. The `.allOf` of a `RefTo`, a principal and each enum a
+/// list argument takes builds one:
+///
+/// ```dart
+/// final sharedIds = variable<List<String>>('shared_subnet_ids');
+/// LambdaFunctionVpcConfig(
+///   subnetIds: [.literal('subnet-0a1b'), .allOf(sharedIds)],
+///   securityGroupIds: [.literal('sg-0a1b')],
+/// );
+/// ```
+@immutable
+final class TfArgAll extends TfArg<String> {
+  const TfArgAll(this.whole);
+
+  final TfArg<List<String>> whole;
+
+  /// The value of a list argument that holds [items]: a literal list without
+  /// a [TfArgAll], the whole list itself where that is the only item, and
+  /// otherwise one `flatten([...])` expression. `concat` would reject a set.
+  static TfArg<Object?> join(List<TfArg<String>> items) {
+    final elements = <TfArg<String>>[
+      for (final item in items)
+        if (item case TfArgAll(whole: TfArgLiteral(:final value)))
+          for (final e in value) TfArgLiteral(e)
+        else
+          item,
+    ];
+    if (elements case [TfArgAll(:final whole)]) return whole;
+    if (!elements.any((e) => e is TfArgAll)) return TfArg.literal(elements);
+    final parts = [
+      for (final e in elements)
+        templateExpression((e is TfArgAll ? e.whole : e).toTfJson()! as String),
+    ];
+    return TfArg.expression('\${flatten([${parts.join(', ')}])}');
+  }
+
+  @override
+  Object? toTfJson() => throw StateError(
+    '.allOf(...) stands for the elements of a whole list (${whole.toTfJson()}) '
+    'and fits only inside a list argument. A single argument takes one value.',
+  );
+}
+
+/// A list argument of enum members, principals or permissions, each a
+/// `TfArg<String>`: `[.read, .variable('extra'), .allOf(handle)]`.
+extension ArgList on List<TfArg<String>> {
+  /// The argument value, joined as [TfArgAll.join] does.
+  TfArg<Object?> encode() => TfArgAll.join(this);
+
+  /// The value [encode] writes into Terraform JSON.
+  Object? toTfJson() => encode().toTfJson();
 }

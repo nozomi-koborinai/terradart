@@ -23,13 +23,13 @@ extension type const CloudwatchLogSubscriptionFilterDistribution._(
   static const random = CloudwatchLogSubscriptionFilterDistribution._(
     TfArgLiteral('Random'),
   );
-  static const bylogstream = CloudwatchLogSubscriptionFilterDistribution._(
+  static const byLogStream = CloudwatchLogSubscriptionFilterDistribution._(
     TfArgLiteral('ByLogStream'),
   );
 
   static const List<CloudwatchLogSubscriptionFilterDistribution> values = [
     random,
-    bylogstream,
+    byLogStream,
   ];
 }
 
@@ -44,6 +44,9 @@ extension type const CloudwatchLogSubscriptionFilterEmitSystemFields._(
     : this._(TfArg.expression(template));
   const CloudwatchLogSubscriptionFilterEmitSystemFields.arg(TfArg<String> arg)
     : this._(arg);
+  CloudwatchLogSubscriptionFilterEmitSystemFields.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const awsAccount = CloudwatchLogSubscriptionFilterEmitSystemFields._(
     TfArgLiteral('@aws.account'),
@@ -69,7 +72,7 @@ final class AwsCloudwatchLogSubscriptionFilter extends Resource {
     TfArg<bool>? applyOnTransformedLogs,
     required TfArg<String> destinationArn,
     CloudwatchLogSubscriptionFilterDistribution? distribution,
-    EnumList<CloudwatchLogSubscriptionFilterEmitSystemFields>? emitSystemFields,
+    List<CloudwatchLogSubscriptionFilterEmitSystemFields>? emitSystemFields,
     required TfArg<String> filterPattern,
     required RefTo<AwsCloudwatchLogGroup> logGroupName,
     required TfArg<String> name,
@@ -85,7 +88,7 @@ final class AwsCloudwatchLogSubscriptionFilter extends Resource {
            'apply_on_transformed_logs': ?applyOnTransformedLogs,
            'destination_arn': destinationArn,
            'distribution': ?distribution,
-           'emit_system_fields': ?emitSystemFields,
+           'emit_system_fields': ?emitSystemFields?.encode(),
            'filter_pattern': filterPattern,
            'log_group_name': logGroupName.encodeAs('name'),
            'name': name,

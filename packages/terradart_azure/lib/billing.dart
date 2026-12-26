@@ -9,7 +9,11 @@ export 'src/billing/azurerm_billing_account_cost_management_export.dart'
     show
         AzurermBillingAccountCostManagementExport,
         BillingAccountCostManagementExportDataOptions,
-        BillingAccountCostManagementExportDataStorageLocation;
+        BillingAccountCostManagementExportDataStorageLocation,
+        BillingAccountCostManagementExportFileFormat,
+        BillingAccountCostManagementExportRecurrenceType,
+        BillingAccountCostManagementExportTimeFrame,
+        BillingAccountCostManagementExportType;
 export 'src/data/azurerm_billing_enrollment_account_scope.dart'
     show DataAzurermBillingEnrollmentAccountScope;
 export 'src/data/azurerm_billing_mca_account_scope.dart'

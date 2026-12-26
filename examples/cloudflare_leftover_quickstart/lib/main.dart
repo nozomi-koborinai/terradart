@@ -39,7 +39,7 @@ final class CloudflareLeftoverStack extends Stack {
         'account_dns_settings_internal_view',
         accountId: .literal(accountId),
         name: .literal(leftover),
-        zones: .literal([leftover]),
+        zones: [.literal(leftover)],
       ),
     );
 
@@ -497,7 +497,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareDnsZoneTransfersIncoming(
         'dns_zone_transfers_incoming',
         name: .literal(leftover),
-        peers: .literal([.literal(leftover)]),
+        peers: [.literal(leftover)],
         zoneId: .literal(zoneId),
       ),
     );
@@ -506,7 +506,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareDnsZoneTransfersOutgoing(
         'dns_zone_transfers_outgoing',
         name: .literal(leftover),
-        peers: .literal([.literal(leftover)]),
+        peers: [.literal(leftover)],
         zoneId: .literal(zoneId),
       ),
     );
@@ -794,7 +794,7 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       CloudflareLoadBalancer(
         'load_balancer',
-        defaultPools: .literal([.literal(leftover)]),
+        defaultPools: [.literal(leftover)],
         fallbackPool: .literal(leftover),
         name: .literal(leftover),
         zoneId: .literal(zoneId),
@@ -1053,9 +1053,9 @@ final class CloudflareLeftoverStack extends Stack {
         'oauth_client',
         accountId: .literal(accountId),
         clientName: .literal(leftover),
-        grantTypes: .literal([.authorizationCode]),
+        grantTypes: [.authorizationCode],
         redirectUris: .literal([leftover]),
-        responseTypes: .literal([.token]),
+        responseTypes: [.token],
         scopes: .literal([leftover]),
         tokenEndpointAuthMethod: .none,
       ),
@@ -1213,7 +1213,7 @@ final class CloudflareLeftoverStack extends Stack {
         bucketName: .literal(leftover),
         queueId: .literal('00000000000000000000000000000001'),
         rules: [
-          R2BucketEventNotificationRules(actions: .literal([.putobject])),
+          R2BucketEventNotificationRules(actions: [.putObject]),
         ],
       ),
     );
@@ -1364,10 +1364,10 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       CloudflareSecurityTxt(
         'security_txt',
-        contact: .literal([leftover]),
-        enabled: .literal(true),
-        expires: .literal('2024-01-01T00:00:00Z'),
         zoneId: .literal(zoneId),
+        enabled: .literal(true),
+        contact: .literal([leftover]),
+        expires: .literal('2024-01-01T00:00:00Z'),
       ),
     );
 
@@ -1531,7 +1531,7 @@ final class CloudflareLeftoverStack extends Stack {
         zoneId: .literal(zoneId),
         selector: TokenValidationRulesSelector(
           exclude: [
-            .new(operationIds: .literal([.literal(leftover)])),
+            .new(operationIds: [.literal(leftover)]),
           ],
         ),
       ),
@@ -1636,8 +1636,8 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       CloudflareWafPayloadLoggingKey(
         'waf_payload_logging_key',
+        scope: .accountId(.literal(accountId)),
         publicKey: .literal(leftover),
-        accountId: .literal(accountId),
       ),
     );
 
@@ -1957,13 +1957,13 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCasbFindingType(
         'zero_trust_casb_finding_type',
         accountId: .literal(accountId),
-        appliesToAllIntegrations: .literal(true),
-        assetClass: .literal(leftover),
-        assetVendor: .anthropic,
-        description: .literal(leftover),
-        expression: .literal(leftover),
         name: .literal(leftover),
+        description: .literal(leftover),
+        assetVendor: .anthropic,
+        assetClass: .literal(leftover),
         severity: .critical,
+        expression: .literal(leftover),
+        appliesToAllIntegrations: .literal(true),
       ),
     );
 
@@ -1972,10 +1972,8 @@ final class CloudflareLeftoverStack extends Stack {
         'zero_trust_casb_integration',
         accountId: .literal(accountId),
         name: .literal(leftover),
+        vendor: .anthropic(.anthropicAdminApiKey(.new(apiKey: leftoverSecret))),
         paused: .literal(true),
-        anthropic: ZeroTrustCasbIntegrationAnthropic(
-          anthropicAdminApiKey: .new(apiKey: leftoverSecret),
-        ),
       ),
     );
 
@@ -2034,10 +2032,10 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsDeployment(
         'zero_trust_cws_deployment',
         accountId: .literal(accountId),
-        basicAuthCredentialIds: .literal([leftover]),
-        defaultMode: .allow,
         name: .literal(leftover),
-        policySetIds: .literal([leftover]),
+        defaultMode: .allow,
+        policySetIds: [.literal(leftover)],
+        basicAuthCredentialIds: [.literal(leftover)],
       ),
     );
 
@@ -2045,8 +2043,8 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsDomainAcl(
         'zero_trust_cws_domain_acl',
         accountId: .literal(accountId),
-        defaultAction: .allow,
         name: .literal(leftover),
+        defaultAction: .allow,
         entries: [
           ZeroTrustCwsDomainAclEntries(
             action: .allow,
@@ -2060,10 +2058,10 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsPolicy(
         'zero_trust_cws_policy',
         accountId: .literal(accountId),
-        entrypoint: .literal(leftover),
-        filter: .literal(leftover),
         name: .literal(leftover),
+        filter: .literal(leftover),
         regoSource: .literal(leftover),
+        entrypoint: .literal(leftover),
       ),
     );
 
@@ -2084,9 +2082,9 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsRegoMetadata(
         'zero_trust_cws_rego_metadata',
         accountId: .literal(accountId),
-        data: .literal('{}'),
-        importPath: .literal(leftover),
         name: .literal(leftover),
+        importPath: .literal(leftover),
+        data: .literal('{}'),
       ),
     );
 
@@ -2103,8 +2101,8 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsTenantStructure(
         'zero_trust_cws_tenant_structure',
         accountId: .literal(accountId),
-        application: .aws,
         name: .literal(leftover),
+        application: .aws,
       ),
     );
 
@@ -2112,9 +2110,9 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsTenantStructureNode(
         'zero_trust_cws_tenant_structure_node',
         accountId: .literal(accountId),
+        structureId: .literal('00000000000000000000000000000001'),
         nativeId: .literal('00000000000000000000000000000001'),
         nodeKind: .literal(leftover),
-        structureId: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -2122,8 +2120,8 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustCwsWorkload(
         'zero_trust_cws_workload',
         accountId: .literal(accountId),
-        filter: .literal(leftover),
         name: .literal(leftover),
+        filter: .literal(leftover),
       ),
     );
 
@@ -2291,7 +2289,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustDlpDataClass(
         'zero_trust_dlp_data_class',
         accountId: .literal(accountId),
-        dataTags: .literal([.literal(leftover)]),
+        dataTags: [.literal(leftover)],
         expression: .literal(leftover),
         name: .literal(leftover),
         sensitivityLevels: [
@@ -2399,7 +2397,7 @@ final class CloudflareLeftoverStack extends Stack {
       CloudflareZeroTrustDlpSensitivityLevelOrder(
         'zero_trust_dlp_sensitivity_level_order',
         accountId: .literal(accountId),
-        levelIds: .literal([.literal(leftover)]),
+        levelIds: [.literal(leftover)],
         sensitivityGroupId: .literal('00000000000000000000000000000001'),
       ),
     );
@@ -3768,7 +3766,7 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       DataCloudflareLogExplorerDatasets(
         'd_log_explorer_datasets',
-        accountId: .literal(accountId),
+        scope: .accountId(.literal(accountId)),
       ),
     );
 
@@ -4845,7 +4843,7 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       DataCloudflareWafPayloadLoggingKey(
         'd_waf_payload_logging_key',
-        accountId: .literal(accountId),
+        scope: .accountId(.literal(accountId)),
       ),
     );
 
@@ -5274,7 +5272,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCasbFindingType(
         'd_zero_trust_casb_finding_type',
         accountId: .literal(accountId),
-        findingTypeId: .literal('00000000000000000000000000000001'),
+        lookup: .filter(.new(direction: .asc)),
       ),
     );
 
@@ -5289,7 +5287,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCasbIntegration(
         'd_zero_trust_casb_integration',
         accountId: .literal(accountId),
-        id: .literal('00000000000000000000000000000001'),
+        lookup: .filter(.new(application: .literal(leftover))),
       ),
     );
 
@@ -5341,7 +5339,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsBasicAuthCredential(
         'd_zero_trust_cws_basic_auth_credential',
         accountId: .literal(accountId),
-        credentialId: .literal('00000000000000000000000000000001'),
+        lookup: .credentialId(.literal('00000000000000000000000000000001')),
       ),
     );
 
@@ -5358,7 +5356,7 @@ final class CloudflareLeftoverStack extends Stack {
         'd_zero_trust_cws_basic_auth_secret',
         accountId: .literal(accountId),
         credentialId: .literal('00000000000000000000000000000001'),
-        secretId: .literal('00000000000000000000000000000001'),
+        lookup: .filter(.new(direction: .asc)),
       ),
     );
 
@@ -5374,7 +5372,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsDeployment(
         'd_zero_trust_cws_deployment',
         accountId: .literal(accountId),
-        deploymentId: .literal('00000000000000000000000000000001'),
+        lookup: .deploymentId(.literal('00000000000000000000000000000001')),
       ),
     );
 
@@ -5389,7 +5387,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsDomainAcl(
         'd_zero_trust_cws_domain_acl',
         accountId: .literal(accountId),
-        domainAclId: .literal('00000000000000000000000000000001'),
+        lookup: .domainAclId(.literal('00000000000000000000000000000001')),
       ),
     );
 
@@ -5413,7 +5411,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsPolicy(
         'd_zero_trust_cws_policy',
         accountId: .literal(accountId),
-        policyId: .literal('00000000000000000000000000000001'),
+        lookup: .findOneBy(.new(direction: .asc)),
       ),
     );
 
@@ -5421,7 +5419,9 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsPolicySet(
         'd_zero_trust_cws_policy_set',
         accountId: .literal(accountId),
-        policySetId: .literal('00000000000000000000000000000001'),
+        lookup: .filter(
+          .new(deploymentId: .literal('00000000000000000000000000000001')),
+        ),
       ),
     );
 
@@ -5437,7 +5437,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsRegoMetadata(
         'd_zero_trust_cws_rego_metadata',
         accountId: .literal(accountId),
-        regoMetadataId: .literal('00000000000000000000000000000001'),
+        lookup: .filter(.new(direction: .asc)),
       ),
     );
 
@@ -5452,7 +5452,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsRegoModule(
         'd_zero_trust_cws_rego_module',
         accountId: .literal(accountId),
-        regoModuleId: .literal('00000000000000000000000000000001'),
+        lookup: .filter(.new(direction: .asc)),
       ),
     );
 
@@ -5467,7 +5467,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsTenantStructure(
         'd_zero_trust_cws_tenant_structure',
         accountId: .literal(accountId),
-        structureId: .literal('00000000000000000000000000000001'),
+        lookup: .filter(.new(direction: .asc)),
       ),
     );
 
@@ -5475,8 +5475,8 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsTenantStructureNode(
         'd_zero_trust_cws_tenant_structure_node',
         accountId: .literal(accountId),
+        lookup: .filter(.new(direction: .asc)),
         structureId: .literal('00000000000000000000000000000001'),
-        nodeId: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -5500,7 +5500,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCwsWorkload(
         'd_zero_trust_cws_workload',
         accountId: .literal(accountId),
-        workloadId: .literal('00000000000000000000000000000001'),
+        lookup: .findOneBy(.new(direction: .asc)),
       ),
     );
 

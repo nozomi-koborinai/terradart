@@ -28,7 +28,7 @@ final class ShapesGoogleStack extends Stack {
       ) {
     variable<String>('repository_mode');
     variable<String>('deletion_policy');
-    variable<List<String>>('purge_data_types');
+    final purgeDataTypes = variable<List<String>>('purge_data_types');
     final secretData = variable<String>('secret_data', sensitive: true);
     final ring = add(
       GoogleKmsKeyRing(
@@ -88,7 +88,7 @@ final class ShapesGoogleStack extends Stack {
         displayName: repo.name,
         location: .literal('global'),
         retention: .retentionWindowDays(.literal(30)),
-        purgeDataTypes: .literal([.dialogflowHistory]),
+        purgeDataTypes: [.dialogflowHistory],
       ),
     );
     add(
@@ -96,7 +96,7 @@ final class ShapesGoogleStack extends Stack {
         'variable',
         displayName: .literal('variable'),
         location: .literal('global'),
-        purgeDataTypes: .variable('purge_data_types'),
+        purgeDataTypes: [.allOf(purgeDataTypes)],
       ),
     );
     add(
@@ -104,7 +104,9 @@ final class ShapesGoogleStack extends Stack {
         'expression',
         displayName: .literal('expression'),
         location: .literal('global'),
-        purgeDataTypes: .expression(r'${slice(var.purge_data_types, 0, 1)}'),
+        purgeDataTypes: [
+          .allOf(.expression(r'${slice(var.purge_data_types, 0, 1)}')),
+        ],
       ),
     );
     add(
@@ -114,7 +116,7 @@ final class ShapesGoogleStack extends Stack {
         location: .literal('global'),
         redactionScope: .arg(.literal('UNLISTED_SCOPE')),
         retention: .retentionWindowDays(.literal(30)),
-        purgeDataTypes: .literal([.dialogflowHistory]),
+        purgeDataTypes: [.dialogflowHistory],
       ),
     );
     add(

@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../escalation/appwrite_escalation.dart' show AppwriteEscalation;
@@ -8,36 +9,220 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_monitor`.
 const Set<String> _appwriteMonitorSensitive = <String>{'headers'};
 
+/// Monitor enum for `method`.
+extension type const MonitorMethod._(TfArg<String> _) implements TfArg<String> {
+  MonitorMethod.variable(String name) : this._(TfArg.variable(name));
+  MonitorMethod.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorMethod.arg(TfArg<String> arg) : this._(arg);
+
+  static const get = MonitorMethod._(TfArgLiteral('GET'));
+  static const head = MonitorMethod._(TfArgLiteral('HEAD'));
+  static const post = MonitorMethod._(TfArgLiteral('POST'));
+  static const put = MonitorMethod._(TfArgLiteral('PUT'));
+  static const patch = MonitorMethod._(TfArgLiteral('PATCH'));
+  static const delete = MonitorMethod._(TfArgLiteral('DELETE'));
+  static const options = MonitorMethod._(TfArgLiteral('OPTIONS'));
+
+  static const List<MonitorMethod> values = [
+    get,
+    head,
+    post,
+    put,
+    patch,
+    delete,
+    options,
+  ];
+}
+
+/// Monitor enum for `record`.
+extension type const MonitorRecord._(TfArg<String> _) implements TfArg<String> {
+  MonitorRecord.variable(String name) : this._(TfArg.variable(name));
+  MonitorRecord.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorRecord.arg(TfArg<String> arg) : this._(arg);
+
+  static const a = MonitorRecord._(TfArgLiteral('A'));
+  static const aaaa = MonitorRecord._(TfArgLiteral('AAAA'));
+  static const cname = MonitorRecord._(TfArgLiteral('CNAME'));
+  static const mx = MonitorRecord._(TfArgLiteral('MX'));
+  static const txt = MonitorRecord._(TfArgLiteral('TXT'));
+  static const ns = MonitorRecord._(TfArgLiteral('NS'));
+
+  static const List<MonitorRecord> values = [a, aaaa, cname, mx, txt, ns];
+}
+
+/// Monitor enum for `severity`.
+extension type const MonitorSeverity._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorSeverity.variable(String name) : this._(TfArg.variable(name));
+  MonitorSeverity.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorSeverity.arg(TfArg<String> arg) : this._(arg);
+
+  static const info = MonitorSeverity._(TfArgLiteral('info'));
+  static const warning = MonitorSeverity._(TfArgLiteral('warning'));
+  static const error = MonitorSeverity._(TfArgLiteral('error'));
+  static const critical = MonitorSeverity._(TfArgLiteral('critical'));
+
+  static const List<MonitorSeverity> values = [info, warning, error, critical];
+}
+
+/// Monitor Tls enum for `tls_mode`.
+extension type const MonitorTlsMode._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorTlsMode.variable(String name) : this._(TfArg.variable(name));
+  MonitorTlsMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorTlsMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const auto = MonitorTlsMode._(TfArgLiteral('auto'));
+  static const none = MonitorTlsMode._(TfArgLiteral('none'));
+  static const starttls = MonitorTlsMode._(TfArgLiteral('starttls'));
+  static const implicit = MonitorTlsMode._(TfArgLiteral('implicit'));
+
+  static const List<MonitorTlsMode> values = [auto, none, starttls, implicit];
+}
+
+/// Monitor enum for `type`.
+extension type const MonitorType._(TfArg<String> _) implements TfArg<String> {
+  MonitorType.variable(String name) : this._(TfArg.variable(name));
+  MonitorType.expression(String template) : this._(TfArg.expression(template));
+  const MonitorType.arg(TfArg<String> arg) : this._(arg);
+
+  static const http = MonitorType._(TfArgLiteral('http'));
+  static const dns = MonitorType._(TfArgLiteral('dns'));
+  static const tcp = MonitorType._(TfArgLiteral('tcp'));
+  static const smtp = MonitorType._(TfArgLiteral('smtp'));
+  static const usage = MonitorType._(TfArgLiteral('usage'));
+
+  static const List<MonitorType> values = [http, dns, tcp, smtp, usage];
+}
+
+/// At most one of `domain`, `host`, `url` on `appwrite_monitor`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.domain(...)`.
+sealed class MonitorTarget {
+  const MonitorTarget();
+
+  /// Sets `domain`.
+  const factory MonitorTarget.domain(TfArg<String> domain) =
+      MonitorTargetDomain;
+
+  /// Sets `host`.
+  const factory MonitorTarget.host(TfArg<String> host) = MonitorTargetHost;
+
+  /// Sets `url`.
+  const factory MonitorTarget.url(TfArg<String> url) = MonitorTargetUrl;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [MonitorTarget.domain] choice: sets `domain`.
+final class MonitorTargetDomain extends MonitorTarget {
+  const MonitorTargetDomain(this.domain);
+
+  final TfArg<String> domain;
+
+  @internal
+  @override
+  String get blockKey => 'domain';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain': domain.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain': domain};
+}
+
+/// The [MonitorTarget.host] choice: sets `host`.
+final class MonitorTargetHost extends MonitorTarget {
+  const MonitorTargetHost(this.host);
+
+  final TfArg<String> host;
+
+  @internal
+  @override
+  String get blockKey => 'host';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'host': host.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'host': host};
+}
+
+/// The [MonitorTarget.url] choice: sets `url`.
+final class MonitorTargetUrl extends MonitorTarget {
+  const MonitorTargetUrl(this.url);
+
+  final TfArg<String> url;
+
+  @internal
+  @override
+  String get blockKey => 'url';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'url': url.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'url': url};
+}
+
 /// Factory wrapper for `appwrite_monitor`.
 ///
 /// Manages a monitor on an Appwrite project: an HTTP, DNS, TCP or SMTP probe of
 /// a target, or a check of the project's usage, that opens an alert when its
 /// rules match.
+///
+/// [type] decides which inputs apply, and the provider rejects the others:
+///
+/// - `http` takes the `.url` target, [method], [headers] and [body].
+/// - `dns` takes the `.domain` target, [record] and [resolver].
+/// - `tcp` and `smtp` take the `.host` target and need [port]; `smtp` also
+///   takes [tlsMode].
+/// - `usage` takes no target. It needs [rules] and also takes [window].
 final class AppwriteMonitor extends Resource {
   AppwriteMonitor(
     super.localName, {
+    required TfArg<String> name,
+    required MonitorType type,
+    MonitorTarget? target,
+    TfArg<num>? port,
+    MonitorMethod? method,
+    Sensitive<Map<String, String>>? headers,
     TfArg<String>? body,
+    MonitorRecord? record,
+    TfArg<String>? resolver,
+    MonitorTlsMode? tlsMode,
+    TfArg<num>? window,
+    TfArg<List<String>>? rules,
+    MonitorSeverity? severity,
+    TfArg<num>? interval,
+    TfArg<num>? timeout,
     TfArg<num>? cooldown,
-    TfArg<String>? domain,
     TfArg<bool>? enabled,
     RefTo<AppwriteEscalation>? escalationId,
-    Sensitive<Map<String, String>>? headers,
-    TfArg<String>? host,
-    TfArg<num>? interval,
-    TfArg<String>? method,
-    required TfArg<String> name,
     TfArg<List<String>>? notify,
-    TfArg<num>? port,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? record,
-    TfArg<String>? resolver,
-    TfArg<List<String>>? rules,
-    TfArg<String>? severity,
-    TfArg<num>? timeout,
-    TfArg<String>? tlsMode,
-    required TfArg<String> type,
-    TfArg<String>? url,
-    TfArg<num>? window,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,28 +230,26 @@ final class AppwriteMonitor extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'body': ?body,
-           'cooldown': ?cooldown,
-           'domain': ?domain,
-           'enabled': ?enabled,
-           'escalation_id': ?escalationId?.encodeAs('id'),
-           'headers': ?headers,
-           'host': ?host,
-           'interval': ?interval,
-           'method': ?method,
            'name': name,
-           'notify': ?notify,
+           'type': type,
+           ...?target?.argMap,
            'port': ?port,
-           'project_id': ?projectId?.encodeAs('id'),
+           'method': ?method,
+           'headers': ?headers,
+           'body': ?body,
            'record': ?record,
            'resolver': ?resolver,
+           'tls_mode': ?tlsMode,
+           'window': ?window,
            'rules': ?rules,
            'severity': ?severity,
+           'interval': ?interval,
            'timeout': ?timeout,
-           'tls_mode': ?tlsMode,
-           'type': type,
-           'url': ?url,
-           'window': ?window,
+           'cooldown': ?cooldown,
+           'enabled': ?enabled,
+           'escalation_id': ?escalationId?.encodeAs('id'),
+           'notify': ?notify,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

@@ -240,6 +240,206 @@ func split(s string) []string { return strings.FieldsFunc(s, func(r rune) bool {
     });
   });
 
+  group('scanFrameworkProvider', () {
+    late Directory root;
+    setUp(() => root = Directory.systemTemp.createTempSync('hints_fw_'));
+    tearDown(() => root.deleteSync(recursive: true));
+
+    void write(String path, String src) => File(p.join(root.path, path))
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync(src);
+
+    test('evaluates non-literal OneOf sets and records unreadable ones', () {
+      write('go.mod', 'module example.com/terraform-provider-demo\n');
+      write('internal/shared/values.go', '''
+package shared
+
+const (
+	KindSite     = "site"
+	KindFunction = "function"
+)
+''');
+      write('internal/services/proxy/values.go', '''
+package proxy
+
+import "example.com/terraform-provider-demo/internal/shared"
+
+var ruleTypes = []string{shared.KindSite, shared.KindFunction}
+''');
+      write('internal/services/proxy/resource.go', '''
+package proxy
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *rule) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_proxy_rule"
+}
+
+func (r *rule) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"type": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf(ruleTypes...),
+				},
+			},
+			"dynamic": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf(runtimeValues()...),
+				},
+			},
+		},
+	}
+}
+''');
+
+      final scan = scanFrameworkProvider(
+        root,
+        provider: 'demo',
+        knownTypes: const ['demo_proxy_rule'],
+      );
+      expect(scan.byType.keys, {'demo_proxy_rule'});
+      final byPath = {
+        for (final h in scan.byType['demo_proxy_rule']!.hints)
+          h.dotted: h.values,
+      };
+      expect(byPath, {
+        'type': ['site', 'function'],
+      });
+      expect(scan.unresolvedSites, ['demo_proxy_rule dynamic']);
+      expect(unresolvedSiteErrors(scan.unresolvedSites, const {}), [
+        contains('unresolved validator: demo_proxy_rule dynamic'),
+      ]);
+      expect(
+        unresolvedSiteErrors(scan.unresolvedSites, {
+          'demo_proxy_rule dynamic': 'returned by the API at run time',
+        }),
+        isEmpty,
+      );
+    });
+
+    test('computed TypeName skips types claimed by literal resources', () {
+      write('go.mod', 'module example.com/terraform-provider-demo\n');
+      write('internal/services/app/app_resource.go', '''
+package app
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *app) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_app"
+}
+
+func (r *app) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"type": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf("confidential", "public"),
+				},
+			},
+		},
+	}
+}
+''');
+      write('internal/services/docdb/resource.go', '''
+package docdb
+
+import (
+	"fmt"
+
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *docdb) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = fmt.Sprintf("%s_%s", req.ProviderTypeName, r.prefix)
+}
+
+func (r *docdb) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"sync_mode": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf("async", "quorum"),
+				},
+			},
+		},
+	}
+}
+''');
+      write('internal/services/monitor/resource.go', '''
+package monitor
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+)
+
+func (r *monitor) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
+	resp.TypeName = req.ProviderTypeName + "_monitor"
+}
+
+func (r *monitor) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"type": schema.StringAttribute{
+				Validators: []validator.String{
+					stringvalidator.OneOf("http", "dns"),
+				},
+			},
+		},
+	}
+}
+''');
+
+      final scan = scanFrameworkProvider(
+        root,
+        provider: 'demo',
+        knownTypes: const [
+          'demo_app',
+          'demo_documentsdb',
+          'demo_monitor',
+          'demo_vectorsdb',
+        ],
+      );
+      Map<String, List<String>> hintsOf(String type) => {
+        for (final h in scan.byType[type]!.hints) h.dotted: h.values,
+      };
+      expect(scan.byType.keys, {
+        'demo_app',
+        'demo_documentsdb',
+        'demo_monitor',
+        'demo_vectorsdb',
+      });
+      expect(hintsOf('demo_app'), {
+        'type': ['confidential', 'public'],
+      });
+      expect(hintsOf('demo_monitor'), {
+        'type': ['http', 'dns'],
+      });
+      expect(hintsOf('demo_documentsdb'), {
+        'sync_mode': ['async', 'quorum'],
+      });
+      expect(hintsOf('demo_vectorsdb'), {
+        'sync_mode': ['async', 'quorum'],
+      });
+    });
+  });
+
   group('scanAwsProvider', () {
     late Directory root;
     late String sdkDir;
@@ -489,6 +689,193 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
         reason: 'unknownKeys() is not evaluable',
       );
     });
+
+    test(
+      'inlines local variables and no-arg closures in framework schemas',
+      () {
+        writeProvider();
+        write('internal/service/widget/inlined.go', '''
+package widget
+
+import (
+	awstypes "github.com/aws/aws-sdk-go-v2/service/widget/types"
+	fwtypes "github.com/hashicorp/terraform-provider-aws/internal/framework/types"
+)
+
+// @FrameworkResource("aws_widget_inlined", name="Inlined")
+func newInlinedResource(context.Context) (resource.ResourceWithConfigure, error) {
+	return &inlinedResource{}, nil
+}
+
+func (r *inlinedResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+	modeType := fwtypes.StringEnumType[awstypes.Mode]()
+	peerPath := path.MatchRelative().AtParent().AtName("secondary")
+	exclusive := stringvalidator.ExactlyOneOf(peerPath)
+	tierValidator := func() validator.String {
+		return stringvalidator.OneOf("gold", "silver")
+	}
+	nestedExclusive := func() validator.List {
+		return listvalidator.ConflictsWith(path.MatchRelative().AtParent().AtName("alt"))
+	}
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"mode": schema.StringAttribute{
+				CustomType: modeType,
+			},
+			"primary": schema.StringAttribute{
+				Validators: []validator.String{exclusive},
+			},
+			"secondary": schema.StringAttribute{
+				Optional: true,
+			},
+			"tier": schema.StringAttribute{
+				Validators: []validator.String{tierValidator()},
+			},
+		},
+		Blocks: map[string]schema.Block{
+			"main": schema.ListNestedBlock{
+				Validators: []validator.List{nestedExclusive()},
+			},
+			"alt": schema.ListNestedBlock{},
+		},
+	}
+}
+''');
+        final scan = scanAwsProvider(root, sdkDir: sdkDir);
+        final hints = {
+          for (final h in scan.byType['aws_widget_inlined']!.hints)
+            h.path.join('.'): h.values.join('|'),
+        };
+        expect(hints, {'mode': 'FAST|SLOW', 'tier': 'gold|silver'});
+        expect(
+          {
+            for (final g in scan.byType['aws_widget_inlined']!.groups)
+              g.map((m) => m.join('.')).join(','),
+          },
+          {'primary,secondary'},
+        );
+        expect(
+          {
+            for (final g in scan.byType['aws_widget_inlined']!.atMostOne)
+              g.map((m) => m.join('.')).join(','),
+          },
+          {'alt,main'},
+        );
+      },
+    );
+
+    test('reads tfobjectvalidator child relation validators', () {
+      writeProvider();
+      write('internal/service/widget/children.go', '''
+package widget
+
+// @FrameworkResource("aws_widget_children", name="Children")
+func newChildrenResource(context.Context) (resource.ResourceWithConfigure, error) {
+	return &childrenResource{}, nil
+}
+
+func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Blocks: map[string]schema.Block{
+			"provider_configuration": schema.ListNestedBlock{
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.ExactlyOneOfChildren(
+							path.MatchRelative().AtName("github"),
+							path.MatchRelative().AtName("gitlab"),
+							path.MatchRelative().AtName("s3"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"github": schema.ListNestedBlock{},
+						"gitlab": schema.ListNestedBlock{},
+						"s3":     schema.ListNestedBlock{},
+					},
+				},
+			},
+			"pair": schema.ListNestedBlock{
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.AtLeastOneOfChildren(
+							path.MatchRelative().AtName("left"),
+							path.MatchRelative().AtName("right"),
+						),
+						tfobjectvalidator.AtMostOneOfChildren(
+							path.MatchRelative().AtName("left"),
+							path.MatchRelative().AtName("right"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"left":  schema.ListNestedBlock{},
+						"right": schema.ListNestedBlock{},
+					},
+				},
+			},
+			"optional_choice": schema.ListNestedBlock{
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.AtMostOneOfChildren(
+							path.MatchRelative().AtName("alpha"),
+							path.MatchRelative().AtName("beta"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"alpha": schema.ListNestedBlock{},
+						"beta":  schema.ListNestedBlock{},
+					},
+				},
+			},
+		},
+	}
+}
+''');
+      final scan = scanAwsProvider(root, sdkDir: sdkDir);
+      final found = scan.byType['aws_widget_children']!;
+      expect(
+        {for (final g in found.groups) g.map((m) => m.join('.')).join(',')},
+        {
+          'provider_configuration.github,provider_configuration.gitlab,provider_configuration.s3',
+          'pair.left,pair.right',
+        },
+      );
+      expect(
+        {for (final g in found.atMostOne) g.map((m) => m.join('.')).join(',')},
+        {'optional_choice.alpha,optional_choice.beta'},
+      );
+    });
+
+    test('reads block limits, also when the annotation has no quotes', () {
+      writeProvider();
+      write('internal/service/widget/gizmo.go', '''
+package widget
+
+import (
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+)
+
+// @FrameworkResource(aws_widget_gizmo, name="Gizmo")
+func newGizmoResource(context.Context) (resource.ResourceWithConfigure, error) {
+	return &gizmoResource{}, nil
+}
+
+func (r *gizmoResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Blocks: map[string]schema.Block{
+			"rule": schema.ListNestedBlock{
+				Validators: []validator.List{listvalidator.IsRequired()},
+			},
+		},
+	}
+}
+''');
+      final scan = scanAwsProvider(root, sdkDir: sdkDir);
+      expect(scan.blockLimits, {
+        'aws_widget_gadget': isEmpty,
+        'aws_widget_gizmo': {
+          'rule': (required: true, single: false, unread: null),
+        },
+      });
+    });
   });
 
   test('resourceTypeName reads the TypeName suffix', () {
@@ -582,6 +969,20 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
     expect(doc['at_most_one_of_groups'], [
       ['d', 'c'],
     ]);
+  });
+
+  test('renderHintsYaml writes the block limits in path order', () {
+    final yaml = renderHintsYaml(
+      repo: 'hashicorp/terraform-provider-aws',
+      version: '1.0.0',
+      sourcePath: 'internal/service/thing/thing.go',
+      hints: const [],
+      requiredBlocks: const ['rule.filter', 'rule'],
+      singleBlocks: const ['rule'],
+    );
+    final doc = loadYaml(yaml) as YamlMap;
+    expect(doc['required_blocks'], ['rule', 'rule.filter']);
+    expect(doc['single_blocks'], ['rule']);
   });
 
   test('groupSkipReason keeps sibling inputs that schema.json declares', () {
@@ -729,6 +1130,48 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
       expect(values('x_lookup', resource, 'mode'), isNull);
     });
 
+    test('writes the limits of list blocks and reports the others', () {
+      final report = writeProviderHints(
+        schemaDir: dir.path,
+        repo: 'example/terraform-provider-x',
+        version: '1.0.0',
+        found: (
+          resources: {'x_widget': typeHints(const {})},
+          dataSources: const {},
+        ),
+        blockLimits: const {
+          'x_widget': {
+            'rule': (required: true, single: true, unread: null),
+            'free': (required: false, single: false, unread: null),
+            'gone': (required: false, single: true, unread: null),
+          },
+        },
+        schemas: (
+          resources: {
+            'x_widget': {
+              'block_types': {
+                for (final name in ['rule', 'free'])
+                  name: {'nesting_mode': 'list', 'block': <String, dynamic>{}},
+              },
+            },
+          },
+          dataSources: const {},
+        ),
+        readme: 'readme\n',
+      );
+      final hints =
+          loadYaml(
+                File(
+                  p.join(dir.path, 'hints', 'x_widget.yaml'),
+                ).readAsStringSync(),
+              )
+              as YamlMap;
+      expect(hints['required_blocks'], ['rule']);
+      expect(hints['single_blocks'], ['rule']);
+      expect((report.requiredBlocks, report.singleBlocks), (1, 1));
+      expect(report.skipped, ['x_widget.gone (no list or set block)']);
+    });
+
     test('rejects a data source hint on a non-string input and keeps no '
         'hints', () {
       expect(
@@ -836,7 +1279,7 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
         {'azurerm_a x': 'computed at run time', 'azurerm_c z': 'gone'},
       ),
       [
-        contains('unresolved value-set validator: azurerm_b y'),
+        contains('unresolved validator: azurerm_b y'),
         contains(
           'stale tool/provider_hints_unresolved.yaml entry: azurerm_c z',
         ),
@@ -848,7 +1291,13 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
     );
   });
 
-  for (final provider in ['appwrite', 'azurerm', 'cloudflare', 'supabase']) {
+  for (final provider in [
+    'appwrite',
+    'aws',
+    'azurerm',
+    'cloudflare',
+    'supabase',
+  ]) {
     test('the $provider unresolved ledger gives every entry a reason', () {
       final ledger = readUnresolvedLedger(provider);
       expect(ledger.values.where((r) => r.trim().length < 20), isEmpty);

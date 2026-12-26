@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../bedrockagentcore/aws_bedrockagentcore_policy_engine.dart'
     show AwsBedrockagentcorePolicyEngine;
+import '../bedrockagentcore/aws_bedrockagentcore_workload_identity.dart'
+    show AwsBedrockagentcoreWorkloadIdentity;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -85,14 +87,12 @@ final class BedrockagentcoreGatewayAuthorizerConfiguration {
     this.customJwtAuthorizer,
   });
 
-  final List<BedrockagentcoreGatewayCustomJwtAuthorizer>? customJwtAuthorizer;
+  final BedrockagentcoreGatewayCustomJwtAuthorizer? customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
     if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [
-        for (final e in customJwtAuthorizer!) e.encode(),
-      ],
+      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
   };
 }
 
@@ -119,12 +119,12 @@ final class BedrockagentcoreGatewayCustomJwtAuthorizer {
 
   final TfArg<String> discoveryUrl;
 
-  final List<BedrockagentcoreGatewayAllowedWorkloadConfiguration>?
+  final BedrockagentcoreGatewayAllowedWorkloadConfiguration?
   allowedWorkloadConfiguration;
 
   final List<BedrockagentcoreGatewayCustomClaim>? customClaim;
 
-  final List<BedrockagentcoreGatewayPrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreGatewayPrivateEndpoint? privateEndpoint;
 
   final List<BedrockagentcoreGatewayPrivateEndpointOverrides>?
   privateEndpointOverrides;
@@ -137,12 +137,12 @@ final class BedrockagentcoreGatewayCustomJwtAuthorizer {
     'discovery_url': discoveryUrl.toTfJson(),
     if (allowedWorkloadConfiguration != null)
       'allowed_workload_configuration': [
-        for (final e in allowedWorkloadConfiguration!) e.encode(),
+        allowedWorkloadConfiguration!.encode(),
       ],
     if (customClaim != null)
       'custom_claim': [for (final e in customClaim!) e.encode()],
     if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+      'private_endpoint': [privateEndpoint!.encode()],
     if (privateEndpointOverrides != null)
       'private_endpoint_overrides': [
         for (final e in privateEndpointOverrides!) e.encode(),
@@ -159,13 +159,13 @@ final class BedrockagentcoreGatewayAllowedWorkloadConfiguration {
     this.hostingEnvironment,
   });
 
-  final TfArg<List<String>>? workloadIdentities;
+  final List<RefTo<AwsBedrockagentcoreWorkloadIdentity>>? workloadIdentities;
 
   final List<BedrockagentcoreGatewayHostingEnvironment>? hostingEnvironment;
 
   @internal
   Map<String, Object?> encode() => {
-    'workload_identities': ?workloadIdentities?.toTfJson(),
+    'workload_identities': ?workloadIdentities?.encodeAs('name').toTfJson(),
     if (hostingEnvironment != null)
       'hosting_environment': [for (final e in hostingEnvironment!) e.encode()],
   };
@@ -190,7 +190,7 @@ final class BedrockagentcoreGatewayCustomClaim {
   const BedrockagentcoreGatewayCustomClaim({
     required this.inboundTokenClaimName,
     required this.inboundTokenClaimValueType,
-    this.authorizingClaimMatchValue,
+    required this.authorizingClaimMatchValue,
   });
 
   final TfArg<String> inboundTokenClaimName;
@@ -198,17 +198,14 @@ final class BedrockagentcoreGatewayCustomClaim {
   final BedrockagentcoreGatewayInboundTokenClaimValueType
   inboundTokenClaimValueType;
 
-  final List<BedrockagentcoreGatewayAuthorizingClaimMatchValue>?
+  final BedrockagentcoreGatewayAuthorizingClaimMatchValue
   authorizingClaimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'inbound_token_claim_name': inboundTokenClaimName.toTfJson(),
     'inbound_token_claim_value_type': inboundTokenClaimValueType.toTfJson(),
-    if (authorizingClaimMatchValue != null)
-      'authorizing_claim_match_value': [
-        for (final e in authorizingClaimMatchValue!) e.encode(),
-      ],
+    'authorizing_claim_match_value': [authorizingClaimMatchValue.encode()],
   };
 }
 
@@ -242,18 +239,17 @@ extension type const BedrockagentcoreGatewayInboundTokenClaimValueType._(
 final class BedrockagentcoreGatewayAuthorizingClaimMatchValue {
   const BedrockagentcoreGatewayAuthorizingClaimMatchValue({
     required this.claimMatchOperator,
-    this.claimMatchValue,
+    required this.claimMatchValue,
   });
 
   final BedrockagentcoreGatewayClaimMatchOperator claimMatchOperator;
 
-  final List<BedrockagentcoreGatewayClaimMatchValue>? claimMatchValue;
+  final BedrockagentcoreGatewayClaimMatchValue claimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_match_operator': claimMatchOperator.toTfJson(),
-    if (claimMatchValue != null)
-      'claim_match_value': [for (final e in claimMatchValue!) e.encode()],
+    'claim_match_value': [claimMatchValue.encode()],
   };
 }
 
@@ -306,29 +302,70 @@ final class BedrockagentcoreGatewayClaimMatchValue {
   };
 }
 
-/// Typed helper for the `authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of
-/// `aws_bedrockagentcore_gateway` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreGatewayPrivateEndpoint {
-  const BedrockagentcoreGatewayPrivateEndpoint({
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of `aws_bedrockagentcore_gateway`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class BedrockagentcoreGatewayPrivateEndpoint {
+  const BedrockagentcoreGatewayPrivateEndpoint();
+
+  /// Sets `managed_vpc_resource`.
+  const factory BedrockagentcoreGatewayPrivateEndpoint.managedVpcResource(
+    BedrockagentcoreGatewayManagedVpcResource managedVpcResource,
+  ) = BedrockagentcoreGatewayPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory BedrockagentcoreGatewayPrivateEndpoint.selfManagedLatticeResource(
+    BedrockagentcoreGatewaySelfManagedLatticeResource
+    selfManagedLatticeResource,
+  ) = BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreGatewayPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class BedrockagentcoreGatewayPrivateEndpointManagedVpcResource
+    extends BedrockagentcoreGatewayPrivateEndpoint {
+  const BedrockagentcoreGatewayPrivateEndpointManagedVpcResource(
     this.managedVpcResource,
+  );
+
+  final BedrockagentcoreGatewayManagedVpcResource managedVpcResource;
+
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [BedrockagentcoreGatewayPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource
+    extends BedrockagentcoreGatewayPrivateEndpoint {
+  const BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource(
     this.selfManagedLatticeResource,
-  });
+  );
 
-  final List<BedrockagentcoreGatewayManagedVpcResource>? managedVpcResource;
-
-  final List<BedrockagentcoreGatewaySelfManagedLatticeResource>?
+  final BedrockagentcoreGatewaySelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [for (final e in managedVpcResource!) e.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [
-        for (final e in selfManagedLatticeResource!) e.encode(),
-      ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -350,9 +387,9 @@ final class BedrockagentcoreGatewayManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -418,18 +455,17 @@ final class BedrockagentcoreGatewaySelfManagedLatticeResource {
 final class BedrockagentcoreGatewayPrivateEndpointOverrides {
   const BedrockagentcoreGatewayPrivateEndpointOverrides({
     required this.domain,
-    this.privateEndpoint,
+    required this.privateEndpoint,
   });
 
   final TfArg<String> domain;
 
-  final List<BedrockagentcoreGatewayPrivateEndpoint>? privateEndpoint;
+  final BedrockagentcoreGatewayPrivateEndpoint privateEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+    'private_endpoint': [privateEndpoint.encode()],
   };
 }
 
@@ -443,19 +479,18 @@ final class BedrockagentcoreGatewayInterceptorConfiguration {
     this.interceptor,
   });
 
-  final EnumList<BedrockagentcoreGatewayInterceptionPoints> interceptionPoints;
+  final List<BedrockagentcoreGatewayInterceptionPoints> interceptionPoints;
 
-  final List<BedrockagentcoreGatewayInputConfiguration>? inputConfiguration;
+  final BedrockagentcoreGatewayInputConfiguration? inputConfiguration;
 
-  final List<BedrockagentcoreGatewayInterceptor>? interceptor;
+  final BedrockagentcoreGatewayInterceptor? interceptor;
 
   @internal
   Map<String, Object?> encode() => {
     'interception_points': interceptionPoints.toTfJson(),
     if (inputConfiguration != null)
-      'input_configuration': [for (final e in inputConfiguration!) e.encode()],
-    if (interceptor != null)
-      'interceptor': [for (final e in interceptor!) e.encode()],
+      'input_configuration': [inputConfiguration!.encode()],
+    if (interceptor != null) 'interceptor': [interceptor!.encode()],
   };
 }
 
@@ -470,6 +505,8 @@ extension type const BedrockagentcoreGatewayInterceptionPoints._(
     : this._(TfArg.expression(template));
   const BedrockagentcoreGatewayInterceptionPoints.arg(TfArg<String> arg)
     : this._(arg);
+  BedrockagentcoreGatewayInterceptionPoints.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const request = BedrockagentcoreGatewayInterceptionPoints._(
     TfArgLiteral('REQUEST'),
@@ -506,11 +543,11 @@ final class BedrockagentcoreGatewayInputConfiguration {
 final class BedrockagentcoreGatewayInterceptor {
   const BedrockagentcoreGatewayInterceptor({this.lambda});
 
-  final List<BedrockagentcoreGatewayLambda>? lambda;
+  final BedrockagentcoreGatewayLambda? lambda;
 
   @internal
   Map<String, Object?> encode() => {
-    if (lambda != null) 'lambda': [for (final e in lambda!) e.encode()],
+    if (lambda != null) 'lambda': [lambda!.encode()],
   };
 }
 
@@ -569,11 +606,11 @@ extension type const BedrockagentcoreGatewayMode._(TfArg<String> _)
 final class BedrockagentcoreGatewayProtocolConfiguration {
   const BedrockagentcoreGatewayProtocolConfiguration({this.mcp});
 
-  final List<BedrockagentcoreGatewayMcp>? mcp;
+  final BedrockagentcoreGatewayMcp? mcp;
 
   @internal
   Map<String, Object?> encode() => {
-    if (mcp != null) 'mcp': [for (final e in mcp!) e.encode()],
+    if (mcp != null) 'mcp': [mcp!.encode()],
   };
 }
 
@@ -595,10 +632,9 @@ final class BedrockagentcoreGatewayMcp {
 
   final TfArg<List<String>>? supportedVersions;
 
-  final List<BedrockagentcoreGatewaySessionConfiguration>? sessionConfiguration;
+  final BedrockagentcoreGatewaySessionConfiguration? sessionConfiguration;
 
-  final List<BedrockagentcoreGatewayStreamingConfiguration>?
-  streamingConfiguration;
+  final BedrockagentcoreGatewayStreamingConfiguration? streamingConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -606,13 +642,9 @@ final class BedrockagentcoreGatewayMcp {
     'search_type': ?searchType?.toTfJson(),
     'supported_versions': ?supportedVersions?.toTfJson(),
     if (sessionConfiguration != null)
-      'session_configuration': [
-        for (final e in sessionConfiguration!) e.encode(),
-      ],
+      'session_configuration': [sessionConfiguration!.encode()],
     if (streamingConfiguration != null)
-      'streaming_configuration': [
-        for (final e in streamingConfiguration!) e.encode(),
-      ],
+      'streaming_configuration': [streamingConfiguration!.encode()],
   };
 }
 
@@ -677,13 +709,11 @@ final class AwsBedrockagentcoreGateway extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentcoreGatewayAuthorizerConfiguration>?
-    authorizerConfiguration,
+    BedrockagentcoreGatewayAuthorizerConfiguration? authorizerConfiguration,
     List<BedrockagentcoreGatewayInterceptorConfiguration>?
     interceptorConfiguration,
-    List<BedrockagentcoreGatewayPolicyEngineConfiguration>?
-    policyEngineConfiguration,
-    List<BedrockagentcoreGatewayProtocolConfiguration>? protocolConfiguration,
+    BedrockagentcoreGatewayPolicyEngineConfiguration? policyEngineConfiguration,
+    BedrockagentcoreGatewayProtocolConfiguration? protocolConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -702,7 +732,7 @@ final class AwsBedrockagentcoreGateway extends Resource {
            'tags': ?tags,
            if (authorizerConfiguration != null)
              'authorizer_configuration': TfArg.literal([
-               for (final e in authorizerConfiguration) e.encode(),
+               authorizerConfiguration.encode(),
              ]),
            if (interceptorConfiguration != null)
              'interceptor_configuration': TfArg.literal([
@@ -710,11 +740,11 @@ final class AwsBedrockagentcoreGateway extends Resource {
              ]),
            if (policyEngineConfiguration != null)
              'policy_engine_configuration': TfArg.literal([
-               for (final e in policyEngineConfiguration) e.encode(),
+               policyEngineConfiguration.encode(),
              ]),
            if (protocolConfiguration != null)
              'protocol_configuration': TfArg.literal([
-               for (final e in protocolConfiguration) e.encode(),
+               protocolConfiguration.encode(),
              ]),
          },
        );

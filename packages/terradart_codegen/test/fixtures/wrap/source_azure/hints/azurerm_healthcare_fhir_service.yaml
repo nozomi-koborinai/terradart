@@ -15,6 +15,12 @@ properties:
           - "OPTIONS"
           - "PUT"
           - "PATCH"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: kind
     enum_values:
       - "fhir-R4"

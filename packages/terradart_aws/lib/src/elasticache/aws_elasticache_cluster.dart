@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
+import '../elasticache/aws_elasticache_parameter_group.dart'
+    show AwsElasticacheParameterGroup;
 import '../elasticache/aws_elasticache_replication_group.dart'
     show AwsElasticacheReplicationGroup;
 import '../elasticache/aws_elasticache_subnet_group.dart'
@@ -276,12 +278,12 @@ final class AwsElasticacheCluster extends Resource {
     RefTo<AwsSnsTopic>? notificationTopicArn,
     TfArg<num>? numCacheNodes,
     ElasticacheClusterOutpostMode? outpostMode,
-    TfArg<String>? parameterGroupName,
+    RefTo<AwsElasticacheParameterGroup>? parameterGroupName,
     TfArg<num>? port,
     TfArg<List<String>>? preferredAvailabilityZones,
     TfArg<String>? preferredOutpostArn,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     TfArg<List<String>>? snapshotArns,
     TfArg<String>? snapshotName,
     TfArg<num>? snapshotRetentionLimit,
@@ -312,7 +314,7 @@ final class AwsElasticacheCluster extends Resource {
            'notification_topic_arn': ?notificationTopicArn?.encodeAs('arn'),
            'num_cache_nodes': ?numCacheNodes,
            'outpost_mode': ?outpostMode,
-           'parameter_group_name': ?parameterGroupName,
+           'parameter_group_name': ?parameterGroupName?.encodeAs('name'),
            'port': ?port,
            'preferred_availability_zones': ?preferredAvailabilityZones,
            'preferred_outpost_arn': ?preferredOutpostArn,

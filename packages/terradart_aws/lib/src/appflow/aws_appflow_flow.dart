@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../appflow/aws_appflow_connector_profile.dart'
+    show AwsAppflowConnectorProfile;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
@@ -23,7 +25,7 @@ final class AppflowFlowDestinationFlowConfig {
 
   final TfArg<String>? apiVersion;
 
-  final TfArg<String>? connectorProfileName;
+  final RefTo<AwsAppflowConnectorProfile>? connectorProfileName;
 
   final AppflowFlowConnectorType connectorType;
 
@@ -33,7 +35,9 @@ final class AppflowFlowDestinationFlowConfig {
   @internal
   Map<String, Object?> encode() => {
     'api_version': ?apiVersion?.toTfJson(),
-    'connector_profile_name': ?connectorProfileName?.toTfJson(),
+    'connector_profile_name': ?connectorProfileName
+        ?.encodeAs('name')
+        .toTfJson(),
     'connector_type': connectorType.toTfJson(),
     'destination_connector_properties': destinationConnectorProperties.encode(),
   };
@@ -79,21 +83,21 @@ extension type const AppflowFlowConnectorType._(TfArg<String> _)
     TfArgLiteral('Amplitude'),
   );
   static const veeva = AppflowFlowConnectorType._(TfArgLiteral('Veeva'));
-  static const eventbridge = AppflowFlowConnectorType._(
+  static const eventBridge = AppflowFlowConnectorType._(
     TfArgLiteral('EventBridge'),
   );
-  static const lookoutmetrics = AppflowFlowConnectorType._(
+  static const lookoutMetrics = AppflowFlowConnectorType._(
     TfArgLiteral('LookoutMetrics'),
   );
   static const upsolver = AppflowFlowConnectorType._(TfArgLiteral('Upsolver'));
   static const honeycode = AppflowFlowConnectorType._(
     TfArgLiteral('Honeycode'),
   );
-  static const customerprofiles = AppflowFlowConnectorType._(
+  static const customerProfiles = AppflowFlowConnectorType._(
     TfArgLiteral('CustomerProfiles'),
   );
   static const sapodata = AppflowFlowConnectorType._(TfArgLiteral('SAPOData'));
-  static const customconnector = AppflowFlowConnectorType._(
+  static const customConnector = AppflowFlowConnectorType._(
     TfArgLiteral('CustomConnector'),
   );
   static const pardot = AppflowFlowConnectorType._(TfArgLiteral('Pardot'));
@@ -115,13 +119,13 @@ extension type const AppflowFlowConnectorType._(TfArg<String> _)
     infornexus,
     amplitude,
     veeva,
-    eventbridge,
-    lookoutmetrics,
+    eventBridge,
+    lookoutMetrics,
     upsolver,
     honeycode,
-    customerprofiles,
+    customerProfiles,
     sapodata,
-    customconnector,
+    customConnector,
     pardot,
   ];
 }
@@ -483,11 +487,11 @@ extension type const AppflowFlowAggregationType._(TfArg<String> _)
   const AppflowFlowAggregationType.arg(TfArg<String> arg) : this._(arg);
 
   static const none = AppflowFlowAggregationType._(TfArgLiteral('None'));
-  static const singlefile = AppflowFlowAggregationType._(
+  static const singleFile = AppflowFlowAggregationType._(
     TfArgLiteral('SingleFile'),
   );
 
-  static const List<AppflowFlowAggregationType> values = [none, singlefile];
+  static const List<AppflowFlowAggregationType> values = [none, singleFile];
 }
 
 /// Typed helper for the `destination_flow_config.destination_connector_properties.s3.s3_output_format_config.prefix_config` block of
@@ -502,7 +506,7 @@ final class AppflowFlowS3PrefixConfig {
 
   final AppflowFlowPrefixFormat? prefixFormat;
 
-  final EnumList<AppflowFlowPrefixHierarchy>? prefixHierarchy;
+  final List<AppflowFlowPrefixHierarchy>? prefixHierarchy;
 
   final AppflowFlowPrefixType? prefixType;
 
@@ -545,6 +549,8 @@ extension type const AppflowFlowPrefixHierarchy._(TfArg<String> _)
   AppflowFlowPrefixHierarchy.expression(String template)
     : this._(TfArg.expression(template));
   const AppflowFlowPrefixHierarchy.arg(TfArg<String> arg) : this._(arg);
+  AppflowFlowPrefixHierarchy.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const executionId = AppflowFlowPrefixHierarchy._(
     TfArgLiteral('EXECUTION_ID'),
@@ -791,7 +797,7 @@ final class AppflowFlowUpsolverPrefixConfig {
 
   final AppflowFlowPrefixFormat? prefixFormat;
 
-  final EnumList<AppflowFlowPrefixHierarchy>? prefixHierarchy;
+  final List<AppflowFlowPrefixHierarchy>? prefixHierarchy;
 
   final AppflowFlowPrefixType prefixType;
 
@@ -883,7 +889,7 @@ final class AppflowFlowSourceFlowConfig {
 
   final TfArg<String>? apiVersion;
 
-  final TfArg<String>? connectorProfileName;
+  final RefTo<AwsAppflowConnectorProfile>? connectorProfileName;
 
   final AppflowFlowConnectorType connectorType;
 
@@ -894,7 +900,9 @@ final class AppflowFlowSourceFlowConfig {
   @internal
   Map<String, Object?> encode() => {
     'api_version': ?apiVersion?.toTfJson(),
-    'connector_profile_name': ?connectorProfileName?.toTfJson(),
+    'connector_profile_name': ?connectorProfileName
+        ?.encodeAs('name')
+        .toTfJson(),
     'connector_type': connectorType.toTfJson(),
     'incremental_pull_config': ?incrementalPullConfig?.encode(),
     'source_connector_properties': sourceConnectorProperties.encode(),
@@ -2718,12 +2726,12 @@ extension type const AppflowFlowTriggerType._(TfArg<String> _)
 
   static const scheduled = AppflowFlowTriggerType._(TfArgLiteral('Scheduled'));
   static const event = AppflowFlowTriggerType._(TfArgLiteral('Event'));
-  static const ondemand = AppflowFlowTriggerType._(TfArgLiteral('OnDemand'));
+  static const onDemand = AppflowFlowTriggerType._(TfArgLiteral('OnDemand'));
 
   static const List<AppflowFlowTriggerType> values = [
     scheduled,
     event,
-    ondemand,
+    onDemand,
   ];
 }
 

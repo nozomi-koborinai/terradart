@@ -8,6 +8,13 @@ import 'generate_drift_report.dart';
 
 const _noBreaks = <String, dynamic>{'breaking': <String>[], 'added': 0};
 
+const _noReferences = <String, dynamic>{
+  'typed': <String, String>{},
+  'paramOrder': <String>[],
+  'awaitingReview': <String, String>{},
+  'maybe': <String, String>{},
+};
+
 const _validated = CoverageGreen(
   slug: 'data_source_leftover',
   engine: 'tofu 1.13.1',
@@ -20,6 +27,7 @@ const _validated = CoverageGreen(
 ReportInputs inputs({
   Map<String, dynamic>? betaBump,
   Map<String, dynamic>? apiDiff = _noBreaks,
+  Map<String, dynamic>? references = _noReferences,
   List<String> added = const [],
   int wrapCheckExitCode = 0,
   Map<String, dynamic>? newFactories,
@@ -53,6 +61,7 @@ ReportInputs inputs({
   },
   betaBump: betaBump,
   apiDiff: apiDiff,
+  references: references,
   newFactories: newFactories,
   scaffold: scaffold,
   coverage: coverage,
@@ -247,6 +256,59 @@ void main() {
   test('a missing API comparison blocks auto-merge', () {
     expect(autoMergeBlockers(inputs(apiDiff: null)), [
       'the generated API surface was not compared',
+    ]);
+  });
+
+  test('a new awaiting-review line blocks auto-merge and is listed', () {
+    final i = inputs(
+      references: {
+        ..._noReferences,
+        'awaitingReview': {
+          'google_a.topic_id': 'awaiting-review: is it a google_pubsub_topic?',
+        },
+      },
+    );
+    expect(autoMergeBlockers(i), [
+      startsWith('1 new string input(s) may name a resource'),
+    ]);
+    expect(
+      buildReport(i),
+      contains('- `google_a.topic_id`: is it a google_pubsub_topic?'),
+    );
+  });
+
+  test('a guess and a typed reference are listed and block nothing', () {
+    final i = inputs(
+      references: {
+        'typed': {
+          'google_a.topic': 'GooglePubsubTopic',
+          'google_b.network': 'GoogleComputeNetwork',
+        },
+        'paramOrder': ['google_a.topic'],
+        'awaitingReview': <String, String>{},
+        'maybe': {'google_b.source_uri': 'ends in `_uri`'},
+      },
+    );
+    expect(autoMergeBlockers(i), isEmpty);
+    expect(buildReferenceSection(i), '''
+## ✅ References in new inputs
+
+Other plain strings that may name a resource (a guess, and it blocks nothing):
+
+- `google_b.source_uri`: ends in `_uri`
+
+Typed, and added to the `paramOrder` of its override by this bump:
+
+- `google_a.topic` → `RefTo<GooglePubsubTopic>`
+
+Typed:
+
+- `google_b.network` → `RefTo<GoogleComputeNetwork>`''');
+  });
+
+  test('a missing reference check blocks auto-merge', () {
+    expect(autoMergeBlockers(inputs(references: null)), [
+      'the new inputs were not checked for references',
     ]);
   });
 
@@ -517,6 +579,60 @@ providers:
       );
     });
 
+    test('a lane with two coverage stacks renders both rows and ledgers', () {
+      final i = ReportInputs(
+        state: const {'current': '8.12.0', 'latest': '8.13.0'},
+        wrapCheckStdout: '',
+        wrapCheckExitCode: 0,
+        gatesStdout: '',
+        gatesExitCode: 0,
+        schemaDiff: const {'added_resources': <String>[]},
+        coverages: const [
+          CoverageGreen(
+            slug: 'google_leftover',
+            dummiesPath: 'tool/coverage_dummies/google_leftover.yaml',
+            covers: {FactoryKind.resource},
+            engine: 'tofu 1.13.1',
+            providers: {'hashicorp/google': '8.13.0'},
+            learned: [],
+            excluded: [
+              ExcludedFactory(
+                className: 'GoogleFoo',
+                tfType: 'google_foo',
+                kind: FactoryKind.resource,
+                cause: ProviderRejected(
+                  'google_foo.foo.bar',
+                  'leftover',
+                  'bad',
+                ),
+              ),
+            ],
+            pruned: [],
+          ),
+          CoverageGreen(
+            slug: 'data_source_leftover',
+            covers: {FactoryKind.dataSource},
+            engine: 'tofu 1.13.1',
+            providers: {'hashicorp/google': '8.13.0'},
+            learned: [],
+            excluded: [],
+            pruned: [],
+          ),
+        ],
+      );
+      expect(coverageBlockers(i), [
+        '1 factory left the coverage stack `google_leftover`: the provider '
+            'rejects its dummy value',
+      ]);
+      final section = buildCoverageSection(i)!;
+      expect(section, contains('## ⚠️ Coverage stack `google_leftover`'));
+      expect(section, contains('`tool/coverage_dummies/google_leftover.yaml`'));
+      expect(section, contains('## ✅ Coverage stack `data_source_leftover`'));
+      final table = buildSummaryTable(i);
+      expect(table, contains('| coverage stack `google_leftover` | ⚠️ '));
+      expect(table, contains('| coverage stack `data_source_leftover` | ✅ '));
+    });
+
     test('readInputs reads coverage_stack.json', () {
       final dir = Directory.systemTemp.createTempSync('drift');
       addTearDown(() => dir.deleteSync(recursive: true));
@@ -558,6 +674,14 @@ providers:
         ],
         'pruned': <Object>[],
       });
+      put(
+        'coverage_stack.json',
+        jsonEncode(encodeVerdicts([_validated, awsGreen(const [])])),
+      );
+      expect(readInputs(dir.path).coverages.map((v) => v.slug), [
+        'data_source_leftover',
+        'aws_leftover',
+      ]);
     });
   });
 }

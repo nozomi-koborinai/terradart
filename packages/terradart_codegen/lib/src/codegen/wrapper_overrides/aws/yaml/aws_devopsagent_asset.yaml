@@ -4,3 +4,8 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [content] and [metadata] are stored in Terraform state, and changes made
+  /// outside Terraform are not detected. Updating ZIP content replaces every
+  /// file of the asset, including those that an [AwsDevopsagentAssetFile] manages.

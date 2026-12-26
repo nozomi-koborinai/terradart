@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../container_registry/azurerm_container_registry.dart'
     show AzurermContainerRegistry;
+import '../container_registry/azurerm_container_registry_agent_pool.dart'
+    show AzurermContainerRegistryAgentPool;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
 
@@ -32,7 +34,7 @@ sealed class ContainerRegistryTaskAgent {
 
   /// Sets `agent_pool_name`.
   const factory ContainerRegistryTaskAgent.agentPoolName(
-    TfArg<String> agentPoolName,
+    RefTo<AzurermContainerRegistryAgentPool> agentPoolName,
   ) = ContainerRegistryTaskAgentPoolName;
 
   /// Sets `agent_setting`.
@@ -58,7 +60,7 @@ final class ContainerRegistryTaskAgentPoolName
     extends ContainerRegistryTaskAgent {
   const ContainerRegistryTaskAgentPoolName(this.agentPoolName);
 
-  final TfArg<String> agentPoolName;
+  final RefTo<AzurermContainerRegistryAgentPool> agentPoolName;
 
   @internal
   @override
@@ -67,12 +69,14 @@ final class ContainerRegistryTaskAgentPoolName
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agent_pool_name': agentPoolName.toTfJson(),
+    'agent_pool_name': agentPoolName.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'agent_pool_name': agentPoolName};
+  Map<String, TfArg<Object?>> get argMap => {
+    'agent_pool_name': agentPoolName.encodeAs('name'),
+  };
 }
 
 /// The [ContainerRegistryTaskAgent.agentSetting] choice: sets `agent_setting`.
@@ -227,7 +231,7 @@ final class ContainerRegistryTaskBaseImageTrigger {
 
   final TfArg<String> name;
 
-  final ContainerRegistryTaskType type;
+  final ContainerRegistryTaskBaseImageTriggerType type;
 
   final Sensitive<String>? updateTriggerEndpoint;
 
@@ -244,18 +248,28 @@ final class ContainerRegistryTaskBaseImageTrigger {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const ContainerRegistryTaskType._(TfArg<String> _)
+extension type const ContainerRegistryTaskBaseImageTriggerType._(
+  TfArg<String> _
+)
     implements TfArg<String> {
-  ContainerRegistryTaskType.variable(String name)
+  ContainerRegistryTaskBaseImageTriggerType.variable(String name)
     : this._(TfArg.variable(name));
-  ContainerRegistryTaskType.expression(String template)
+  ContainerRegistryTaskBaseImageTriggerType.expression(String template)
     : this._(TfArg.expression(template));
-  const ContainerRegistryTaskType.arg(TfArg<String> arg) : this._(arg);
+  const ContainerRegistryTaskBaseImageTriggerType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const all = ContainerRegistryTaskType._(TfArgLiteral('All'));
-  static const runtime = ContainerRegistryTaskType._(TfArgLiteral('Runtime'));
+  static const all = ContainerRegistryTaskBaseImageTriggerType._(
+    TfArgLiteral('All'),
+  );
+  static const runtime = ContainerRegistryTaskBaseImageTriggerType._(
+    TfArgLiteral('Runtime'),
+  );
 
-  static const List<ContainerRegistryTaskType> values = [all, runtime];
+  static const List<ContainerRegistryTaskBaseImageTriggerType> values = [
+    all,
+    runtime,
+  ];
 }
 
 /// `update_trigger_payload_type` — derived from the provider schema description.
@@ -409,15 +423,41 @@ final class ContainerRegistryTaskFileStep {
 final class ContainerRegistryTaskIdentity {
   const ContainerRegistryTaskIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerRegistryTaskIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerRegistryTaskIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerRegistryTaskIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  ContainerRegistryTaskIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerRegistryTaskIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerRegistryTaskIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerRegistryTaskIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerRegistryTaskIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerRegistryTaskIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `platform` block of
@@ -597,7 +637,7 @@ final class ContainerRegistryTaskSourceTrigger {
 
   final TfArg<bool>? enabled;
 
-  final EnumList<ContainerRegistryTaskEvents> events;
+  final List<ContainerRegistryTaskEvents> events;
 
   final TfArg<String> name;
 
@@ -627,6 +667,8 @@ extension type const ContainerRegistryTaskEvents._(TfArg<String> _)
   ContainerRegistryTaskEvents.expression(String template)
     : this._(TfArg.expression(template));
   const ContainerRegistryTaskEvents.arg(TfArg<String> arg) : this._(arg);
+  ContainerRegistryTaskEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const commit = ContainerRegistryTaskEvents._(TfArgLiteral('commit'));
   static const pullrequest = ContainerRegistryTaskEvents._(
@@ -648,13 +690,13 @@ extension type const ContainerRegistryTaskSourceType._(TfArg<String> _)
   static const github = ContainerRegistryTaskSourceType._(
     TfArgLiteral('Github'),
   );
-  static const visualstudioteamservice = ContainerRegistryTaskSourceType._(
+  static const visualStudioTeamService = ContainerRegistryTaskSourceType._(
     TfArgLiteral('VisualStudioTeamService'),
   );
 
   static const List<ContainerRegistryTaskSourceType> values = [
     github,
-    visualstudioteamservice,
+    visualStudioTeamService,
   ];
 }
 

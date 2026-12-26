@@ -13,7 +13,7 @@ final class AwsLoadBalancerBackendServerPolicy extends Resource {
     super.localName, {
     required TfArg<num> instancePort,
     required TfArg<String> loadBalancerName,
-    TfArg<List<RefTo<AwsLoadBalancerPolicy>>>? policyNames,
+    List<RefTo<AwsLoadBalancerPolicy>>? policyNames,
     TfArg<String>? region,
     super.lifecycle,
     super.dependsOn,

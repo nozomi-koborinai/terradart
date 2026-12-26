@@ -103,7 +103,7 @@ final class OsConfigPatchDeploymentInstanceFilter {
 
   final TfArg<List<String>>? instanceNamePrefixes;
 
-  final TfArg<List<RefTo<GoogleComputeInstance>>>? instances;
+  final List<RefTo<GoogleComputeInstance>>? instances;
 
   final TfArg<List<String>>? zones;
 
@@ -543,7 +543,7 @@ final class OsConfigPatchDeploymentWindowsUpdate {
     this.exclusivePatches,
   });
 
-  final EnumList<OsConfigPatchDeploymentClassifications>? classifications;
+  final List<OsConfigPatchDeploymentClassifications>? classifications;
 
   final TfArg<List<String>>? excludes;
 
@@ -566,6 +566,8 @@ extension type const OsConfigPatchDeploymentClassifications._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const OsConfigPatchDeploymentClassifications.arg(TfArg<String> arg)
     : this._(arg);
+  OsConfigPatchDeploymentClassifications.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const critical = OsConfigPatchDeploymentClassifications._(
     TfArgLiteral('CRITICAL'),

@@ -14,7 +14,7 @@ final class AwsDatasyncLocationFsxLustreFileSystem extends Resource {
     super.localName, {
     required RefTo<AwsFsxLustreFileSystem> fsxFilesystemArn,
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns,
+    required List<RefTo<AwsSecurityGroup>> securityGroupArns,
     TfArg<String>? subdirectory,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,

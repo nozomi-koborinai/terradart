@@ -19,6 +19,8 @@ extension type const LambdaLayerVersionCompatibleArchitectures._(
     : this._(TfArg.expression(template));
   const LambdaLayerVersionCompatibleArchitectures.arg(TfArg<String> arg)
     : this._(arg);
+  LambdaLayerVersionCompatibleArchitectures.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const x8664 = LambdaLayerVersionCompatibleArchitectures._(
     TfArgLiteral('x86_64'),
@@ -42,6 +44,8 @@ extension type const LambdaLayerVersionCompatibleRuntimes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LambdaLayerVersionCompatibleRuntimes.arg(TfArg<String> arg)
     : this._(arg);
+  LambdaLayerVersionCompatibleRuntimes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nodejs = LambdaLayerVersionCompatibleRuntimes._(
     TfArgLiteral('nodejs'),
@@ -260,9 +264,8 @@ extension type const LambdaLayerVersionCompatibleRuntimes._(TfArg<String> _)
 final class AwsLambdaLayerVersion extends Resource {
   AwsLambdaLayerVersion(
     super.localName, {
-    EnumList<LambdaLayerVersionCompatibleArchitectures>?
-    compatibleArchitectures,
-    EnumList<LambdaLayerVersionCompatibleRuntimes>? compatibleRuntimes,
+    List<LambdaLayerVersionCompatibleArchitectures>? compatibleArchitectures,
+    List<LambdaLayerVersionCompatibleRuntimes>? compatibleRuntimes,
     TfArg<String>? description,
     TfArg<String>? filename,
     required TfArg<String> layerName,
@@ -280,8 +283,8 @@ final class AwsLambdaLayerVersion extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'compatible_architectures': ?compatibleArchitectures,
-           'compatible_runtimes': ?compatibleRuntimes,
+           'compatible_architectures': ?compatibleArchitectures?.encode(),
+           'compatible_runtimes': ?compatibleRuntimes?.encode(),
            'description': ?description,
            'filename': ?filename,
            'layer_name': layerName,

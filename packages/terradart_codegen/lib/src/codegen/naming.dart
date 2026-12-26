@@ -39,12 +39,16 @@ class EnumName {
     required this.dartMembers,
     required this.rawValues,
     required this.fieldPath,
+    this.inList = false,
   });
 
   final String dartName;
   final List<String> dartMembers;
   final List<String> rawValues;
   final String fieldPath;
+
+  /// Whether an argument takes a list of this enum's members.
+  final bool inList;
 }
 
 String shortResourcePascal(String terraformType, {Iterable<String>? prefixes}) {
@@ -84,6 +88,7 @@ EnumName enumName({
   required String fieldPath,
   required List<String> members,
   String? dartName,
+  bool inList = false,
 }) {
   final leaf = fieldPath.split('.').last;
   final leafPascal = snakeToPascal(leaf);
@@ -93,11 +98,19 @@ EnumName enumName({
     dartMembers: dartMembers,
     rawValues: List<String>.from(members),
     fieldPath: fieldPath,
+    inList: inList,
   );
 }
 
+final RegExp _camelBoundary = RegExp(r'([a-z])([A-Z])');
+
+String _splitCamelBoundaries(String value) =>
+    value.replaceAllMapped(_camelBoundary, (m) => '${m[1]}_${m[2]}');
+
 String screamingToCamel(String screaming) {
-  final parts = screaming.toLowerCase().replaceAll('-', '_').split('_');
+  final parts = _splitCamelBoundaries(
+    screaming,
+  ).toLowerCase().replaceAll('-', '_').split('_');
   final camel = snakeToCamel(parts.join('_'));
   return safeDartIdentifier(camel);
 }
@@ -157,15 +170,16 @@ String _fallbackMemberName(String value) {
   final op = _operatorMembers[value.trim()];
   if (op != null) return op;
 
+  final split = _splitCamelBoundaries(value);
   final words = <String>[];
   final run = RegExp(r'[A-Za-z0-9]+');
   var previousEnd = -1;
-  for (final m in run.allMatches(value)) {
+  for (final m in run.allMatches(split)) {
     final word = m.group(0)!.toLowerCase();
     if (words.isNotEmpty &&
-        _isDigit(value[previousEnd - 1]) &&
+        _isDigit(split[previousEnd - 1]) &&
         _isDigit(word[0])) {
-      final separator = value.substring(previousEnd, m.start);
+      final separator = split.substring(previousEnd, m.start);
       words[words.length - 1] += separator == '.' ? 'p' : 'x';
       words[words.length - 1] += word;
     } else {

@@ -5,6 +5,7 @@ import 'package:terradart_codegen/src/codegen/exclusive_groups.dart';
 
 import 'extract_provider_hints.dart';
 import 'http_retry.dart';
+import 'provider_hints_aws_blocks.dart';
 
 bool isAwsProviderSource(Directory root) =>
     Directory(p.join(root.path, 'internal', 'service')).existsSync() &&
@@ -30,6 +31,9 @@ final class GoPackage {
   final Map<String, GoFunc> funcs = {};
   final Map<String, List<String>> resourceFuncs = {};
 
+  /// The functions of [resourceFuncs] that build a plugin-framework resource.
+  final Set<String> frameworkFuncs = {};
+
   void addFile(String src, {required String file}) {
     final imports = parseGoImports(src);
     for (final m in _annotatedFunc.allMatches(src)) {
@@ -39,6 +43,9 @@ final class GoPackage {
       ];
       if (types.isNotEmpty) {
         (resourceFuncs[m.group(2)!] ??= []).addAll(types);
+        if (m.group(1)!.contains('@FrameworkResource(')) {
+          frameworkFuncs.add(m.group(2)!);
+        }
       }
     }
     final toks = tokenizeGo(src);
@@ -150,7 +157,7 @@ final _annotatedFunc = RegExp(
   multiLine: true,
 );
 final _resourceAnnotation = RegExp(
-  r'@(SDKResource|FrameworkResource)\("([a-z0-9_]+)"',
+  r'@(SDKResource|FrameworkResource)\("?([a-z0-9_]+)"?',
 );
 final _importBlock = RegExp(r'^import\s*\(([^)]*)\)', multiLine: true);
 final _importLine = RegExp(r'^\s*(\w+|\.|_)?\s*"([^"]+)"', multiLine: true);
@@ -383,13 +390,96 @@ const _frameworkRelations = {
   'Conflicting',
 };
 
+/// [body] with each local that names a type, validator or path expression
+/// (`x := listvalidator.ExactlyOneOf(...)`, or a closure without arguments
+/// that returns one) replaced by that expression at each use.
+List<GoToken> _inlineLocals(List<GoToken> body) {
+  final locals = <String, ({List<GoToken> value, bool call})>{};
+  bool inlined(String head) =>
+      head == 'fwtypes' ||
+      head == 'path' ||
+      attributeValidatorKinds.contains(head);
+  int exprEnd(int at) {
+    var k = at;
+    while (k < body.length) {
+      final t = body[k];
+      if (t.kind == GoTok.punct && goClosers.containsKey(t.text)) {
+        k = _matching(body, k) + 1;
+      } else if (_isPunct(body, k, '.') ||
+          (t.kind == GoTok.ident && (k == at || _isPunct(body, k - 1, '.')))) {
+        k++;
+      } else {
+        break;
+      }
+    }
+    return k;
+  }
+
+  List<GoToken> expand(List<GoToken> t) {
+    final out = <GoToken>[];
+    for (var i = 0; i < t.length; i++) {
+      final local = t[i].kind == GoTok.ident && !_isPunct(t, i - 1, '.')
+          ? locals[t[i].text]
+          : null;
+      if (local == null || _isPunct(t, i + 1, ':')) {
+        out.add(t[i]);
+      } else if (local.call) {
+        if (_isPunct(t, i + 1, '(') && _isPunct(t, i + 2, ')')) {
+          out.addAll(local.value);
+          i += 2;
+        } else {
+          out.add(t[i]);
+        }
+      } else {
+        out.addAll(local.value);
+      }
+    }
+    return out;
+  }
+
+  for (var i = 0; i + 4 < body.length; i++) {
+    if (!_isIdent(body, i) ||
+        !_isPunct(body, i + 1, ':') ||
+        !_isPunct(body, i + 2, '=') ||
+        !_isIdent(body, i + 3)) {
+      continue;
+    }
+    final at = i + 3;
+    if (inlined(body[at].text)) {
+      locals[body[i].text] = (
+        value: expand(body.sublist(at, exprEnd(at))),
+        call: false,
+      );
+    } else if (_isIdent(body, at, 'func') &&
+        _isPunct(body, at + 1, '(') &&
+        _isPunct(body, at + 2, ')')) {
+      final open = body.indexWhere(
+        (t) => t.kind == GoTok.punct && t.text == '{',
+        at,
+      );
+      if (open < 0 || !_isIdent(body, open + 1, 'return')) continue;
+      locals[body[i].text] = (
+        value: expand(body.sublist(open + 2, _matching(body, open))),
+        call: true,
+      );
+    }
+  }
+  return locals.isEmpty ? body : expand(body);
+}
+
+const _childRelations = {
+  'ExactlyOneOfChildren',
+  'AtLeastOneOfChildren',
+  'AtMostOneOfChildren',
+};
+
 _FuncScan _scanFunc(
   GoFunc f,
   GoPackage self,
   GoPackage names,
   _Evaluator eval,
 ) {
-  final t = f.body;
+  final t = _inlineLocals(f.body);
   final scan = _FuncScan();
   final frames = <({String? key, String closer})>[];
   List<String> openKeys() => [
@@ -536,6 +626,33 @@ _FuncScan _scanFunc(
             for (var a = 0; a < (attribute ? 1 : all.length); a++) {
               for (var b = a + 1; b < all.length; b++) {
                 scan.conflicts.add((all[a], all[b]));
+              }
+            }
+        }
+      }
+      i = close + 1;
+      continue;
+    }
+    // An object validator on a NestedObject lists the block's own children.
+    if (_isIdent(t, i, 'tfobjectvalidator') &&
+        _isPunct(t, i + 1, '.') &&
+        _isIdent(t, i + 2) &&
+        _childRelations.contains(t[i + 2].text) &&
+        _isPunct(t, i + 3, '(')) {
+      final close = _matching(t, i + 3);
+      final members = _pathExprs(t, i + 4, close, openKeys(), names);
+      if (members == null) {
+        scan.unresolvedGroups++;
+      } else {
+        switch (t[i + 2].text) {
+          case 'ExactlyOneOfChildren':
+            scan.groups.add(members);
+          case 'AtLeastOneOfChildren':
+            scan.atLeast.add(members);
+          default:
+            for (var a = 0; a < members.length; a++) {
+              for (var b = a + 1; b < members.length; b++) {
+                scan.conflicts.add((members[a], members[b]));
               }
             }
         }
@@ -754,6 +871,7 @@ final class AwsHintsScan {
 
   final Map<String, AwsTypeHints> byType;
   final Map<String, AwsTypeHints> dataSourcesByType = {};
+  final Map<String, BlockLimits> blockLimits = {};
   final unsealed = <String>[];
   var validators = 0;
   var unresolved = 0;
@@ -818,9 +936,10 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       dir: load(dir, '$module/internal/service/${p.basename(dir.path)}'),
   };
   final eval = _Evaluator(packages);
+  final blockLimits = AwsBlockLimits(root, module);
   final result = AwsHintsScan({});
 
-  for (final pkg in servicePkgs.values) {
+  for (final MapEntry(key: dir, value: pkg) in servicePkgs.entries) {
     final scans = <String, _FuncScan>{};
     _FuncScan scanOf(String key) => scans[key] ??= () {
       final s = _scanFunc(pkg.funcs[key]!, pkg, names, eval);
@@ -925,7 +1044,11 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
       List<List<List<String>>> split(List<List<String>> gs) => [
         for (final g in gs) ([...g]..sort()).map((m) => m.split('.')).toList(),
       ];
+      final limits = pkg.frameworkFuncs.contains(fn)
+          ? blockLimits.read(p.basename(dir.path), fn)
+          : null;
       for (final type in types) {
+        if (limits != null) result.blockLimits[type] = limits;
         result.byType[type] = (
           sourcePath: ctor.file,
           hints: byPath.values.toList(),

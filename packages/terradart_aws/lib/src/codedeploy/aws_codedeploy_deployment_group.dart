@@ -480,7 +480,7 @@ final class CodedeployDeploymentGroupTargetGroupPairInfo {
 final class CodedeployDeploymentGroupProdTrafficRoute {
   const CodedeployDeploymentGroupProdTrafficRoute({required this.listenerArns});
 
-  final TfArg<List<RefTo<AwsLbListener>>> listenerArns;
+  final List<RefTo<AwsLbListener>> listenerArns;
 
   @internal
   Map<String, Object?> encode() => {
@@ -546,7 +546,7 @@ final class CodedeployDeploymentGroupTriggerConfiguration {
     required this.triggerTargetArn,
   });
 
-  final EnumList<CodedeployDeploymentGroupTriggerEvents> triggerEvents;
+  final List<CodedeployDeploymentGroupTriggerEvents> triggerEvents;
 
   final TfArg<String> triggerName;
 
@@ -569,49 +569,51 @@ extension type const CodedeployDeploymentGroupTriggerEvents._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CodedeployDeploymentGroupTriggerEvents.arg(TfArg<String> arg)
     : this._(arg);
+  CodedeployDeploymentGroupTriggerEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const deploymentstart = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentStart = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentStart'),
   );
-  static const deploymentsuccess = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentSuccess = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentSuccess'),
   );
-  static const deploymentfailure = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentFailure = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentFailure'),
   );
-  static const deploymentstop = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentStop = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentStop'),
   );
-  static const deploymentrollback = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentRollback = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentRollback'),
   );
-  static const deploymentready = CodedeployDeploymentGroupTriggerEvents._(
+  static const deploymentReady = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('DeploymentReady'),
   );
-  static const instancestart = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceStart = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceStart'),
   );
-  static const instancesuccess = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceSuccess = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceSuccess'),
   );
-  static const instancefailure = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceFailure = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceFailure'),
   );
-  static const instanceready = CodedeployDeploymentGroupTriggerEvents._(
+  static const instanceReady = CodedeployDeploymentGroupTriggerEvents._(
     TfArgLiteral('InstanceReady'),
   );
 
   static const List<CodedeployDeploymentGroupTriggerEvents> values = [
-    deploymentstart,
-    deploymentsuccess,
-    deploymentfailure,
-    deploymentstop,
-    deploymentrollback,
-    deploymentready,
-    instancestart,
-    instancesuccess,
-    instancefailure,
-    instanceready,
+    deploymentStart,
+    deploymentSuccess,
+    deploymentFailure,
+    deploymentStop,
+    deploymentRollback,
+    deploymentReady,
+    instanceStart,
+    instanceSuccess,
+    instanceFailure,
+    instanceReady,
   ];
 }
 
@@ -620,7 +622,7 @@ final class AwsCodedeployDeploymentGroup extends Resource {
   AwsCodedeployDeploymentGroup(
     super.localName, {
     required RefTo<AwsCodedeployApp> appName,
-    TfArg<List<RefTo<AwsAutoscalingGroup>>>? autoscalingGroups,
+    List<RefTo<AwsAutoscalingGroup>>? autoscalingGroups,
     RefTo<AwsCodedeployDeploymentConfig>? deploymentConfigName,
     required TfArg<String> deploymentGroupName,
     CodedeployDeploymentGroupOutdatedInstancesStrategy?

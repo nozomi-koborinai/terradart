@@ -19,6 +19,8 @@ extension type const EksClusterEnabledClusterLogTypes._(TfArg<String> _)
   EksClusterEnabledClusterLogTypes.expression(String template)
     : this._(TfArg.expression(template));
   const EksClusterEnabledClusterLogTypes.arg(TfArg<String> arg) : this._(arg);
+  EksClusterEnabledClusterLogTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const api = EksClusterEnabledClusterLogTypes._(TfArgLiteral('api'));
   static const audit = EksClusterEnabledClusterLogTypes._(
@@ -27,7 +29,7 @@ extension type const EksClusterEnabledClusterLogTypes._(TfArg<String> _)
   static const authenticator = EksClusterEnabledClusterLogTypes._(
     TfArgLiteral('authenticator'),
   );
-  static const controllermanager = EksClusterEnabledClusterLogTypes._(
+  static const controllerManager = EksClusterEnabledClusterLogTypes._(
     TfArgLiteral('controllerManager'),
   );
   static const scheduler = EksClusterEnabledClusterLogTypes._(
@@ -38,7 +40,7 @@ extension type const EksClusterEnabledClusterLogTypes._(TfArg<String> _)
     api,
     audit,
     authenticator,
-    controllermanager,
+    controllerManager,
     scheduler,
   ];
 }
@@ -100,7 +102,7 @@ final class EksClusterComputeConfig {
 
   final TfArg<bool>? enabled;
 
-  final EnumList<EksClusterNodePools>? nodePools;
+  final List<EksClusterNodePools>? nodePools;
 
   final RefTo<AwsIamRole>? nodeRoleArn;
 
@@ -119,6 +121,8 @@ extension type const EksClusterNodePools._(TfArg<String> _)
   EksClusterNodePools.expression(String template)
     : this._(TfArg.expression(template));
   const EksClusterNodePools.arg(TfArg<String> arg) : this._(arg);
+  EksClusterNodePools.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const generalPurpose = EksClusterNodePools._(
     TfArgLiteral('general-purpose'),
@@ -172,7 +176,7 @@ final class EksClusterEncryptionConfig {
     required this.provider,
   });
 
-  final EnumList<EksClusterResources> resources;
+  final List<EksClusterResources> resources;
 
   final EksClusterProvider provider;
 
@@ -190,6 +194,8 @@ extension type const EksClusterResources._(TfArg<String> _)
   EksClusterResources.expression(String template)
     : this._(TfArg.expression(template));
   const EksClusterResources.arg(TfArg<String> arg) : this._(arg);
+  EksClusterResources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const secrets = EksClusterResources._(TfArgLiteral('secrets'));
 
@@ -353,12 +359,12 @@ extension type const EksClusterType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EksClusterType.arg(TfArg<String> arg) : this._(arg);
 
-  static const leastallocated = EksClusterType._(
+  static const leastAllocated = EksClusterType._(
     TfArgLiteral('LeastAllocated'),
   );
-  static const mostallocated = EksClusterType._(TfArgLiteral('MostAllocated'));
+  static const mostAllocated = EksClusterType._(TfArgLiteral('MostAllocated'));
 
-  static const List<EksClusterType> values = [leastallocated, mostallocated];
+  static const List<EksClusterType> values = [leastAllocated, mostAllocated];
 }
 
 /// Typed helper for the `kube_scheduler_config.node_resources_fit.scoring_strategy.resource` block of
@@ -618,9 +624,9 @@ final class EksClusterVpcConfig {
 
   final TfArg<List<String>>? publicAccessCidrs;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -677,7 +683,7 @@ final class AwsEksCluster extends Resource {
     super.localName, {
     TfArg<bool>? bootstrapSelfManagedAddons,
     TfArg<bool>? deletionProtection,
-    EnumList<EksClusterEnabledClusterLogTypes>? enabledClusterLogTypes,
+    List<EksClusterEnabledClusterLogTypes>? enabledClusterLogTypes,
     TfArg<bool>? forceUpdateVersion,
     required TfArg<String> name,
     TfArg<String>? region,
@@ -707,7 +713,7 @@ final class AwsEksCluster extends Resource {
          argMap: {
            'bootstrap_self_managed_addons': ?bootstrapSelfManagedAddons,
            'deletion_protection': ?deletionProtection,
-           'enabled_cluster_log_types': ?enabledClusterLogTypes,
+           'enabled_cluster_log_types': ?enabledClusterLogTypes?.encode(),
            'force_update_version': ?forceUpdateVersion,
            'name': name,
            'region': ?region,

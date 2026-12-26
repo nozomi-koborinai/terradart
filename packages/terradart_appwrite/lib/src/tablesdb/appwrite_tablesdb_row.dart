@@ -18,7 +18,7 @@ final class AppwriteTablesdbRow extends Resource {
     super.localName, {
     required TfArg<String> data,
     required RefTo<AppwriteTablesdb> databaseId,
-    TfArg<List<AppwritePermission>>? permissions,
+    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     required RefTo<AppwriteTablesdbTable> tableId,
     super.lifecycle,
@@ -30,7 +30,7 @@ final class AppwriteTablesdbRow extends Resource {
          argMap: {
            'data': data,
            'database_id': databaseId.encodeAs('id'),
-           'permissions': ?permissions,
+           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
            'table_id': tableId.encodeAs('id'),
          },

@@ -49,7 +49,7 @@ final class GoogleBiglakeIcebergNamespaceIamBinding extends Resource {
     TfArg<String>? catalog,
     required RefTo<GoogleBiglakeIcebergNamespace> namespace,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     BiglakeIcebergNamespaceIamBindingCondition? condition,
     super.lifecycle,
@@ -62,7 +62,7 @@ final class GoogleBiglakeIcebergNamespaceIamBinding extends Resource {
            'catalog': ?(catalog ?? namespace.alsoAs('catalog')),
            'namespace_id': namespace.encodeAs('namespace_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? namespace.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

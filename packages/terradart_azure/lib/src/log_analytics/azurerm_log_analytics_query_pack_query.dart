@@ -17,6 +17,8 @@ extension type const LogAnalyticsQueryPackQueryCategories._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsQueryPackQueryCategories.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsQueryPackQueryCategories.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const applications = LogAnalyticsQueryPackQueryCategories._(
     TfArgLiteral('applications'),
@@ -84,6 +86,8 @@ extension type const LogAnalyticsQueryPackQueryResourceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsQueryPackQueryResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsQueryPackQueryResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const defaultCase = LogAnalyticsQueryPackQueryResourceTypes._(
     TfArgLiteral('default'),
@@ -757,152 +761,154 @@ extension type const LogAnalyticsQueryPackQuerySolutions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogAnalyticsQueryPackQuerySolutions.arg(TfArg<String> arg)
     : this._(arg);
+  LogAnalyticsQueryPackQuerySolutions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const aaddomainservices = LogAnalyticsQueryPackQuerySolutions._(
+  static const aaddomainServices = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AADDomainServices'),
   );
   static const adassessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ADAssessment'),
   );
-  static const adassessmentplus = LogAnalyticsQueryPackQuerySolutions._(
+  static const adassessmentPlus = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ADAssessmentPlus'),
   );
   static const adreplication = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ADReplication'),
   );
-  static const adsecurityassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const adsecurityAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ADSecurityAssessment'),
   );
-  static const alertmanagement = LogAnalyticsQueryPackQuerySolutions._(
+  static const alertManagement = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AlertManagement'),
   );
-  static const antimalware = LogAnalyticsQueryPackQuerySolutions._(
+  static const antiMalware = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AntiMalware'),
   );
-  static const applicationinsights = LogAnalyticsQueryPackQuerySolutions._(
+  static const applicationInsights = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ApplicationInsights'),
   );
-  static const azureassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const azureAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AzureAssessment'),
   );
-  static const azuresecurityofthings = LogAnalyticsQueryPackQuerySolutions._(
+  static const azureSecurityOfThings = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AzureSecurityOfThings'),
   );
-  static const azuresentineldsre = LogAnalyticsQueryPackQuerySolutions._(
+  static const azureSentinelDsre = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('AzureSentinelDSRE'),
   );
-  static const azuresentinelprivatepreview =
+  static const azureSentinelPrivatePreview =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('AzureSentinelPrivatePreview'),
       );
-  static const behavioranalyticsinsights =
+  static const behaviorAnalyticsInsights =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('BehaviorAnalyticsInsights'),
       );
-  static const changetracking = LogAnalyticsQueryPackQuerySolutions._(
+  static const changeTracking = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ChangeTracking'),
   );
-  static const compatibilityassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const compatibilityAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('CompatibilityAssessment'),
   );
-  static const containerinsights = LogAnalyticsQueryPackQuerySolutions._(
+  static const containerInsights = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ContainerInsights'),
   );
   static const containers = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('Containers'),
   );
-  static const customizedwindowseventsfiltering =
+  static const customizedWindowsEventsFiltering =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('CustomizedWindowsEventsFiltering'),
       );
-  static const devicehealthprod = LogAnalyticsQueryPackQuerySolutions._(
+  static const deviceHealthProd = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('DeviceHealthProd'),
   );
-  static const dnsanalytics = LogAnalyticsQueryPackQuerySolutions._(
+  static const dnsAnalytics = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('DnsAnalytics'),
   );
-  static const exchangeassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const exchangeAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ExchangeAssessment'),
   );
-  static const exchangeonlineassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const exchangeOnlineAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ExchangeOnlineAssessment'),
   );
-  static const iisassessmentplus = LogAnalyticsQueryPackQuerySolutions._(
+  static const iisassessmentPlus = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('IISAssessmentPlus'),
   );
-  static const infrastructureinsights = LogAnalyticsQueryPackQuerySolutions._(
+  static const infrastructureInsights = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('InfrastructureInsights'),
   );
-  static const internalwindowsevent = LogAnalyticsQueryPackQuerySolutions._(
+  static const internalWindowsEvent = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('InternalWindowsEvent'),
   );
-  static const logmanagement = LogAnalyticsQueryPackQuerySolutions._(
+  static const logManagement = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('LogManagement'),
   );
   static const microsoft365analytics = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('Microsoft365Analytics'),
   );
-  static const networkmonitoring = LogAnalyticsQueryPackQuerySolutions._(
+  static const networkMonitoring = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('NetworkMonitoring'),
   );
-  static const sccmassessmentplus = LogAnalyticsQueryPackQuerySolutions._(
+  static const sccmassessmentPlus = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SCCMAssessmentPlus'),
   );
   static const scomassessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SCOMAssessment'),
   );
-  static const scomassessmentplus = LogAnalyticsQueryPackQuerySolutions._(
+  static const scomassessmentPlus = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SCOMAssessmentPlus'),
   );
   static const security = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('Security'),
   );
-  static const securitycenter = LogAnalyticsQueryPackQuerySolutions._(
+  static const securityCenter = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SecurityCenter'),
   );
-  static const securitycenterfree = LogAnalyticsQueryPackQuerySolutions._(
+  static const securityCenterFree = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SecurityCenterFree'),
   );
-  static const securityinsights = LogAnalyticsQueryPackQuerySolutions._(
+  static const securityInsights = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SecurityInsights'),
   );
-  static const servicemap = LogAnalyticsQueryPackQuerySolutions._(
+  static const serviceMap = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('ServiceMap'),
   );
-  static const sfbassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const sfBassessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SfBAssessment'),
   );
-  static const sfbonlineassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const sfBonlineAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SfBOnlineAssessment'),
   );
-  static const sharepointonlineassessment =
+  static const sharePointOnlineAssessment =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('SharePointOnlineAssessment'),
       );
   static const spassessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SPAssessment'),
   );
-  static const sqladvancedthreatprotection =
+  static const sqladvancedThreatProtection =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('SQLAdvancedThreatProtection'),
       );
   static const sqlassessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SQLAssessment'),
   );
-  static const sqlassessmentplus = LogAnalyticsQueryPackQuerySolutions._(
+  static const sqlassessmentPlus = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SQLAssessmentPlus'),
   );
-  static const sqldataclassification = LogAnalyticsQueryPackQuerySolutions._(
+  static const sqldataClassification = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SQLDataClassification'),
   );
-  static const sqlthreatdetection = LogAnalyticsQueryPackQuerySolutions._(
+  static const sqlthreatDetection = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SQLThreatDetection'),
   );
-  static const sqlvulnerabilityassessment =
+  static const sqlvulnerabilityAssessment =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('SQLVulnerabilityAssessment'),
       );
-  static const surfacehub = LogAnalyticsQueryPackQuerySolutions._(
+  static const surfaceHub = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('SurfaceHub'),
   );
   static const updates = LogAnalyticsQueryPackQuerySolutions._(
@@ -911,102 +917,102 @@ extension type const LogAnalyticsQueryPackQuerySolutions._(TfArg<String> _)
   static const vminsights = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('VMInsights'),
   );
-  static const wefinternaluat = LogAnalyticsQueryPackQuerySolutions._(
+  static const wefinternalUat = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WEFInternalUat'),
   );
   static const wef10x = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WEF_10x'),
   );
-  static const wef10xdsre = LogAnalyticsQueryPackQuerySolutions._(
+  static const wef10xDsre = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WEF_10xDSRE'),
   );
-  static const waasupdateinsights = LogAnalyticsQueryPackQuerySolutions._(
+  static const waaSupdateInsights = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WaaSUpdateInsights'),
   );
-  static const winlog = LogAnalyticsQueryPackQuerySolutions._(
+  static const winLog = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WinLog'),
   );
-  static const windowsclientassessmentplus =
+  static const windowsClientAssessmentPlus =
       LogAnalyticsQueryPackQuerySolutions._(
         TfArgLiteral('WindowsClientAssessmentPlus'),
       );
-  static const windowseventforwarding = LogAnalyticsQueryPackQuerySolutions._(
+  static const windowsEventForwarding = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WindowsEventForwarding'),
   );
-  static const windowsfirewall = LogAnalyticsQueryPackQuerySolutions._(
+  static const windowsFirewall = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WindowsFirewall'),
   );
-  static const windowsserverassessment = LogAnalyticsQueryPackQuerySolutions._(
+  static const windowsServerAssessment = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WindowsServerAssessment'),
   );
-  static const wiredata = LogAnalyticsQueryPackQuerySolutions._(
+  static const wireData = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WireData'),
   );
-  static const wiredata2 = LogAnalyticsQueryPackQuerySolutions._(
+  static const wireData2 = LogAnalyticsQueryPackQuerySolutions._(
     TfArgLiteral('WireData2'),
   );
 
   static const List<LogAnalyticsQueryPackQuerySolutions> values = [
-    aaddomainservices,
+    aaddomainServices,
     adassessment,
-    adassessmentplus,
+    adassessmentPlus,
     adreplication,
-    adsecurityassessment,
-    alertmanagement,
-    antimalware,
-    applicationinsights,
-    azureassessment,
-    azuresecurityofthings,
-    azuresentineldsre,
-    azuresentinelprivatepreview,
-    behavioranalyticsinsights,
-    changetracking,
-    compatibilityassessment,
-    containerinsights,
+    adsecurityAssessment,
+    alertManagement,
+    antiMalware,
+    applicationInsights,
+    azureAssessment,
+    azureSecurityOfThings,
+    azureSentinelDsre,
+    azureSentinelPrivatePreview,
+    behaviorAnalyticsInsights,
+    changeTracking,
+    compatibilityAssessment,
+    containerInsights,
     containers,
-    customizedwindowseventsfiltering,
-    devicehealthprod,
-    dnsanalytics,
-    exchangeassessment,
-    exchangeonlineassessment,
-    iisassessmentplus,
-    infrastructureinsights,
-    internalwindowsevent,
-    logmanagement,
+    customizedWindowsEventsFiltering,
+    deviceHealthProd,
+    dnsAnalytics,
+    exchangeAssessment,
+    exchangeOnlineAssessment,
+    iisassessmentPlus,
+    infrastructureInsights,
+    internalWindowsEvent,
+    logManagement,
     microsoft365analytics,
-    networkmonitoring,
-    sccmassessmentplus,
+    networkMonitoring,
+    sccmassessmentPlus,
     scomassessment,
-    scomassessmentplus,
+    scomassessmentPlus,
     security,
-    securitycenter,
-    securitycenterfree,
-    securityinsights,
-    servicemap,
-    sfbassessment,
-    sfbonlineassessment,
-    sharepointonlineassessment,
+    securityCenter,
+    securityCenterFree,
+    securityInsights,
+    serviceMap,
+    sfBassessment,
+    sfBonlineAssessment,
+    sharePointOnlineAssessment,
     spassessment,
-    sqladvancedthreatprotection,
+    sqladvancedThreatProtection,
     sqlassessment,
-    sqlassessmentplus,
-    sqldataclassification,
-    sqlthreatdetection,
-    sqlvulnerabilityassessment,
-    surfacehub,
+    sqlassessmentPlus,
+    sqldataClassification,
+    sqlthreatDetection,
+    sqlvulnerabilityAssessment,
+    surfaceHub,
     updates,
     vminsights,
-    wefinternaluat,
+    wefinternalUat,
     wef10x,
-    wef10xdsre,
-    waasupdateinsights,
-    winlog,
-    windowsclientassessmentplus,
-    windowseventforwarding,
-    windowsfirewall,
-    windowsserverassessment,
-    wiredata,
-    wiredata2,
+    wef10xDsre,
+    waaSupdateInsights,
+    winLog,
+    windowsClientAssessmentPlus,
+    windowsEventForwarding,
+    windowsFirewall,
+    windowsServerAssessment,
+    wireData,
+    wireData2,
   ];
 }
 
@@ -1016,13 +1022,13 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
     super.localName, {
     TfArg<String>? additionalSettingsJson,
     required TfArg<String> body,
-    EnumList<LogAnalyticsQueryPackQueryCategories>? categories,
+    List<LogAnalyticsQueryPackQueryCategories>? categories,
     TfArg<String>? description,
     required TfArg<String> displayName,
     TfArg<String>? name,
     required RefTo<AzurermLogAnalyticsQueryPack> queryPackId,
-    EnumList<LogAnalyticsQueryPackQueryResourceTypes>? resourceTypes,
-    EnumList<LogAnalyticsQueryPackQuerySolutions>? solutions,
+    List<LogAnalyticsQueryPackQueryResourceTypes>? resourceTypes,
+    List<LogAnalyticsQueryPackQuerySolutions>? solutions,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
     super.dependsOn,
@@ -1033,13 +1039,13 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
          argMap: {
            'additional_settings_json': ?additionalSettingsJson,
            'body': body,
-           'categories': ?categories,
+           'categories': ?categories?.encode(),
            'description': ?description,
            'display_name': displayName,
            'name': ?name,
            'query_pack_id': queryPackId.encodeAs('id'),
-           'resource_types': ?resourceTypes,
-           'solutions': ?solutions,
+           'resource_types': ?resourceTypes?.encode(),
+           'solutions': ?solutions?.encode(),
            'tags': ?tags,
          },
        );

@@ -26,13 +26,13 @@ sealed class ComputeRegionTargetHttpsProxyCertificates {
 
   /// Sets `certificate_manager_certificates`.
   const factory ComputeRegionTargetHttpsProxyCertificates.certificateManagerCertificates(
-    TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+    List<RefTo<GoogleCertificateManagerCertificate>>
     certificateManagerCertificates,
   ) = ComputeRegionTargetHttpsProxyCertificateManagerCertificates;
 
   /// Sets `ssl_certificates`.
   const factory ComputeRegionTargetHttpsProxyCertificates.sslCertificates(
-    TfArg<List<RefTo<GoogleComputeRegionSslCertificate>>> sslCertificates,
+    List<RefTo<GoogleComputeRegionSslCertificate>> sslCertificates,
   ) = ComputeRegionTargetHttpsProxySslCertificates;
 
   /// The Terraform argument this choice sets.
@@ -55,7 +55,7 @@ final class ComputeRegionTargetHttpsProxyCertificateManagerCertificates
     this.certificateManagerCertificates,
   );
 
-  final TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+  final List<RefTo<GoogleCertificateManagerCertificate>>
   certificateManagerCertificates;
 
   @internal
@@ -84,7 +84,7 @@ final class ComputeRegionTargetHttpsProxySslCertificates
     extends ComputeRegionTargetHttpsProxyCertificates {
   const ComputeRegionTargetHttpsProxySslCertificates(this.sslCertificates);
 
-  final TfArg<List<RefTo<GoogleComputeRegionSslCertificate>>> sslCertificates;
+  final List<RefTo<GoogleComputeRegionSslCertificate>> sslCertificates;
 
   @internal
   @override
@@ -159,7 +159,7 @@ final class ComputeRegionTargetHttpsProxySslCertificates
 /// final cert = add(GoogleComputeRegionSslCertificate(
 ///   'cert',
 ///   certificate: .variable('cert_pem'),
-///   privateKey: .privateKeyWo(.literal('key')),
+///   privateKey: .privateKeyWo(.variable('cert_key')),
 /// ));
 /// final regionSslPolicy = add(GoogleComputeRegionSslPolicy(
 ///   'region_ssl_policy',
@@ -170,7 +170,7 @@ final class ComputeRegionTargetHttpsProxySslCertificates
 ///   name: TfArg.literal('lb-https-proxy'),
 ///   urlMap: regionUrlMap.ref,
 ///   region: TfArg.literal('us-central1'),
-///   certificates: .sslCertificates(.literal([cert.ref])),
+///   certificates: .sslCertificates([cert.ref]),
 ///   sslPolicy: regionSslPolicy.ref,
 /// );
 /// ```

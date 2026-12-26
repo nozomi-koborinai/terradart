@@ -103,13 +103,13 @@ extension type const MonitorAutoscaleSettingScaleMode._(TfArg<String> _)
   static const enabled = MonitorAutoscaleSettingScaleMode._(
     TfArgLiteral('Enabled'),
   );
-  static const forecastonly = MonitorAutoscaleSettingScaleMode._(
+  static const forecastOnly = MonitorAutoscaleSettingScaleMode._(
     TfArgLiteral('ForecastOnly'),
   );
 
   static const List<MonitorAutoscaleSettingScaleMode> values = [
     enabled,
-    forecastonly,
+    forecastOnly,
   ];
 }
 
@@ -204,7 +204,7 @@ final class MonitorAutoscaleSettingRecurrence {
     this.timezone,
   });
 
-  final EnumList<MonitorAutoscaleSettingDays> days;
+  final List<MonitorAutoscaleSettingDays> days;
 
   final TfArg<List<num>> hours;
 
@@ -229,6 +229,8 @@ extension type const MonitorAutoscaleSettingDays._(TfArg<String> _)
   MonitorAutoscaleSettingDays.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorAutoscaleSettingDays.arg(TfArg<String> arg) : this._(arg);
+  MonitorAutoscaleSettingDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = MonitorAutoscaleSettingDays._(TfArgLiteral('Monday'));
   static const tuesday = MonitorAutoscaleSettingDays._(TfArgLiteral('Tuesday'));
@@ -344,29 +346,29 @@ extension type const MonitorAutoscaleSettingOperator._(TfArg<String> _)
   static const equals = MonitorAutoscaleSettingOperator._(
     TfArgLiteral('Equals'),
   );
-  static const greaterthan = MonitorAutoscaleSettingOperator._(
+  static const greaterThan = MonitorAutoscaleSettingOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal = MonitorAutoscaleSettingOperator._(
+  static const greaterThanOrEqual = MonitorAutoscaleSettingOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const lessthan = MonitorAutoscaleSettingOperator._(
+  static const lessThan = MonitorAutoscaleSettingOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal = MonitorAutoscaleSettingOperator._(
+  static const lessThanOrEqual = MonitorAutoscaleSettingOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
-  static const notequals = MonitorAutoscaleSettingOperator._(
+  static const notEquals = MonitorAutoscaleSettingOperator._(
     TfArgLiteral('NotEquals'),
   );
 
   static const List<MonitorAutoscaleSettingOperator> values = [
     equals,
-    greaterthan,
-    greaterthanorequal,
-    lessthan,
-    lessthanorequal,
-    notequals,
+    greaterThan,
+    greaterThanOrEqual,
+    lessThan,
+    lessThanOrEqual,
+    notEquals,
   ];
 }
 
@@ -472,13 +474,13 @@ extension type const MonitorAutoscaleSettingDimensionsOperator._(
   static const equals = MonitorAutoscaleSettingDimensionsOperator._(
     TfArgLiteral('Equals'),
   );
-  static const notequals = MonitorAutoscaleSettingDimensionsOperator._(
+  static const notEquals = MonitorAutoscaleSettingDimensionsOperator._(
     TfArgLiteral('NotEquals'),
   );
 
   static const List<MonitorAutoscaleSettingDimensionsOperator> values = [
     equals,
-    notequals,
+    notEquals,
   ];
 }
 
@@ -541,24 +543,24 @@ extension type const MonitorAutoscaleSettingType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MonitorAutoscaleSettingType.arg(TfArg<String> arg) : this._(arg);
 
-  static const changecount = MonitorAutoscaleSettingType._(
+  static const changeCount = MonitorAutoscaleSettingType._(
     TfArgLiteral('ChangeCount'),
   );
-  static const exactcount = MonitorAutoscaleSettingType._(
+  static const exactCount = MonitorAutoscaleSettingType._(
     TfArgLiteral('ExactCount'),
   );
-  static const percentchangecount = MonitorAutoscaleSettingType._(
+  static const percentChangeCount = MonitorAutoscaleSettingType._(
     TfArgLiteral('PercentChangeCount'),
   );
-  static const serviceallowednextvalue = MonitorAutoscaleSettingType._(
+  static const serviceAllowedNextValue = MonitorAutoscaleSettingType._(
     TfArgLiteral('ServiceAllowedNextValue'),
   );
 
   static const List<MonitorAutoscaleSettingType> values = [
-    changecount,
-    exactcount,
-    percentchangecount,
-    serviceallowednextvalue,
+    changeCount,
+    exactCount,
+    percentChangeCount,
+    serviceAllowedNextValue,
   ];
 }
 

@@ -37,3 +37,9 @@ properties:
       - "IGW_FIREWALL"
 exactly_one_of_groups:
   - ["template_or_rule.rule_identifier", "template_or_rule.template_identifier"]
+required_blocks:
+  - "configuration"
+single_blocks:
+  - "configuration"
+  - "configuration.igw_firewall_config"
+  - "configuration.waf_config"

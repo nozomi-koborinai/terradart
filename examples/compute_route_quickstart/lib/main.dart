@@ -144,7 +144,7 @@ final class NetworkRouteStack extends Stack {
         'edge_policy_viewer',
         firewallPolicy: edgePolicy.ref,
         role: .literal('roles/compute.viewer'),
-        members: .literal([edgeViewer.principal]),
+        members: [edgeViewer.principal],
         dependsOn: [edgePolicy, edgeViewer],
       ),
     );
@@ -179,7 +179,7 @@ final class NetworkRouteStack extends Stack {
         'regional_edge_policy_viewer',
         firewallPolicy: regionalEdgePolicy.ref,
         role: .literal('roles/compute.viewer'),
-        members: .literal([edgeViewer.principal]),
+        members: [edgeViewer.principal],
         dependsOn: [regionalEdgePolicy, edgeViewer],
       ),
     );

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codecatalyst/aws_codecatalyst_project.dart'
+    show AwsCodecatalystProject;
+
 /// Sensitive field paths for `aws_codecatalyst_dev_environment`.
 const Set<String> _awsCodecatalystDevEnvironmentSensitive = <String>{};
 
@@ -93,7 +96,7 @@ final class AwsCodecatalystDevEnvironment extends Resource {
     TfArg<String>? alias,
     TfArg<num>? inactivityTimeoutMinutes,
     required CodecatalystDevEnvironmentInstanceType instanceType,
-    required TfArg<String> projectName,
+    required RefTo<AwsCodecatalystProject> projectName,
     TfArg<String>? region,
     required TfArg<String> spaceName,
     required CodecatalystDevEnvironmentIdes ides,
@@ -109,7 +112,7 @@ final class AwsCodecatalystDevEnvironment extends Resource {
            'alias': ?alias,
            'inactivity_timeout_minutes': ?inactivityTimeoutMinutes,
            'instance_type': instanceType,
-           'project_name': projectName,
+           'project_name': projectName.encodeAs('name'),
            'region': ?region,
            'space_name': spaceName,
            'ides': TfArg.literal(ides.encode()),

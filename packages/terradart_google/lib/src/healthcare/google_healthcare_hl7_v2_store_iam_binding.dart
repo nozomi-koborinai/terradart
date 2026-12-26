@@ -46,7 +46,7 @@ final class GoogleHealthcareHl7V2StoreIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleHealthcareHl7V2Store> hl7V2Store,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     HealthcareHl7V2StoreIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -57,7 +57,7 @@ final class GoogleHealthcareHl7V2StoreIamBinding extends Resource {
          argMap: {
            'hl7_v2_store_id': hl7V2Store.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

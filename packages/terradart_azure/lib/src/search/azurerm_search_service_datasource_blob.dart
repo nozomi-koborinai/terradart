@@ -9,6 +9,7 @@ import '../storage/azurerm_storage_container.dart' show AzurermStorageContainer;
 
 /// Sensitive field paths for `azurerm_search_service_datasource_blob`.
 const Set<String> _azurermSearchServiceDatasourceBlobSensitive = <String>{
+  'connection_string_wo',
   'encryption_key.client_secret',
 };
 
@@ -37,10 +38,17 @@ final class SearchServiceDatasourceBlobEncryptionKey {
 }
 
 /// Factory wrapper for `azurerm_search_service_datasource_blob`.
+///
+/// A blob container that an Azure AI Search indexer reads. The connection
+/// string is write-only: raise [connectionStringWoVersion] to apply a new one.
+///
+/// [softDeleteMarkerValue] needs [softDeleteColumnName]. In [encryptionKey], set
+/// the client ID and the client secret together, or neither to use the search
+/// service's system-assigned identity.
 final class AzurermSearchServiceDatasourceBlob extends Resource {
   AzurermSearchServiceDatasourceBlob(
     super.localName, {
-    required TfArg<String> connectionStringWo,
+    required Sensitive<String> connectionStringWo,
     required TfArg<num> connectionStringWoVersion,
     required RefTo<AzurermStorageContainer> containerName,
     TfArg<String>? containerQuery,

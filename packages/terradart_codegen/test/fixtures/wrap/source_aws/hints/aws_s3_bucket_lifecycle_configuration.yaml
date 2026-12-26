@@ -33,3 +33,10 @@ properties:
     enum_values:
       - "varies_by_storage_class"
       - "all_storage_classes_128K"
+single_blocks:
+  - "rule.abort_incomplete_multipart_upload"
+  - "rule.expiration"
+  - "rule.filter"
+  - "rule.filter.and"
+  - "rule.filter.tag"
+  - "rule.noncurrent_version_expiration"

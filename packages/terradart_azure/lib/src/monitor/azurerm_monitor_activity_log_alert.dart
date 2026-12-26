@@ -187,7 +187,7 @@ sealed class MonitorActivityLogAlertCriteriaLevel {
 
   /// Sets `levels`.
   const factory MonitorActivityLogAlertCriteriaLevel.levels(
-    EnumList<MonitorActivityLogAlertLevels> levels,
+    List<MonitorActivityLogAlertLevels> levels,
   ) = MonitorActivityLogAlertCriteriaLevelLevels;
 
   /// The Terraform argument this choice sets.
@@ -219,7 +219,7 @@ final class MonitorActivityLogAlertCriteriaLevelLevels
     extends MonitorActivityLogAlertCriteriaLevel {
   const MonitorActivityLogAlertCriteriaLevelLevels(this.levels);
 
-  final EnumList<MonitorActivityLogAlertLevels> levels;
+  final List<MonitorActivityLogAlertLevels> levels;
 
   @internal
   @override
@@ -245,7 +245,7 @@ sealed class MonitorActivityLogAlertResourceGroup {
 
   /// Sets `resource_groups`.
   const factory MonitorActivityLogAlertResourceGroup.resourceGroups(
-    TfArg<List<RefTo<AzurermResourceGroup>>> resourceGroups,
+    List<RefTo<AzurermResourceGroup>> resourceGroups,
   ) = MonitorActivityLogAlertResourceGroupResourceGroups;
 
   /// The Terraform argument this choice sets.
@@ -279,7 +279,7 @@ final class MonitorActivityLogAlertResourceGroupResourceGroups
     extends MonitorActivityLogAlertResourceGroup {
   const MonitorActivityLogAlertResourceGroupResourceGroups(this.resourceGroups);
 
-  final TfArg<List<RefTo<AzurermResourceGroup>>> resourceGroups;
+  final List<RefTo<AzurermResourceGroup>> resourceGroups;
 
   @internal
   @override
@@ -607,13 +607,13 @@ extension type const MonitorActivityLogAlertCategory._(TfArg<String> _)
   static const recommendation = MonitorActivityLogAlertCategory._(
     TfArgLiteral('Recommendation'),
   );
-  static const resourcehealth = MonitorActivityLogAlertCategory._(
+  static const resourceHealth = MonitorActivityLogAlertCategory._(
     TfArgLiteral('ResourceHealth'),
   );
   static const security = MonitorActivityLogAlertCategory._(
     TfArgLiteral('Security'),
   );
-  static const servicehealth = MonitorActivityLogAlertCategory._(
+  static const serviceHealth = MonitorActivityLogAlertCategory._(
     TfArgLiteral('ServiceHealth'),
   );
 
@@ -622,9 +622,9 @@ extension type const MonitorActivityLogAlertCategory._(TfArg<String> _)
     autoscale,
     policy,
     recommendation,
-    resourcehealth,
+    resourceHealth,
     security,
-    servicehealth,
+    serviceHealth,
   ];
 }
 
@@ -668,6 +668,8 @@ extension type const MonitorActivityLogAlertLevels._(TfArg<String> _)
   MonitorActivityLogAlertLevels.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorActivityLogAlertLevels.arg(TfArg<String> arg) : this._(arg);
+  MonitorActivityLogAlertLevels.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const verbose = MonitorActivityLogAlertLevels._(
     TfArgLiteral('Verbose'),
@@ -710,14 +712,14 @@ extension type const MonitorActivityLogAlertRecommendationCategory._(
   static const reliability = MonitorActivityLogAlertRecommendationCategory._(
     TfArgLiteral('Reliability'),
   );
-  static const operationalexcellence =
+  static const operationalExcellence =
       MonitorActivityLogAlertRecommendationCategory._(
         TfArgLiteral('OperationalExcellence'),
       );
   static const performance = MonitorActivityLogAlertRecommendationCategory._(
     TfArgLiteral('Performance'),
   );
-  static const highavailability =
+  static const highAvailability =
       MonitorActivityLogAlertRecommendationCategory._(
         TfArgLiteral('HighAvailability'),
       );
@@ -728,9 +730,9 @@ extension type const MonitorActivityLogAlertRecommendationCategory._(
   static const List<MonitorActivityLogAlertRecommendationCategory> values = [
     cost,
     reliability,
-    operationalexcellence,
+    operationalExcellence,
     performance,
-    highavailability,
+    highAvailability,
     security,
   ];
 }
@@ -774,11 +776,11 @@ final class MonitorActivityLogAlertResourceHealth {
     this.reason,
   });
 
-  final EnumList<MonitorActivityLogAlertCurrent>? current;
+  final List<MonitorActivityLogAlertCurrent>? current;
 
-  final EnumList<MonitorActivityLogAlertPrevious>? previous;
+  final List<MonitorActivityLogAlertPrevious>? previous;
 
-  final EnumList<MonitorActivityLogAlertReason>? reason;
+  final List<MonitorActivityLogAlertReason>? reason;
 
   @internal
   Map<String, Object?> encode() => {
@@ -796,6 +798,8 @@ extension type const MonitorActivityLogAlertCurrent._(TfArg<String> _)
   MonitorActivityLogAlertCurrent.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorActivityLogAlertCurrent.arg(TfArg<String> arg) : this._(arg);
+  MonitorActivityLogAlertCurrent.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const available = MonitorActivityLogAlertCurrent._(
     TfArgLiteral('Available'),
@@ -826,6 +830,8 @@ extension type const MonitorActivityLogAlertPrevious._(TfArg<String> _)
   MonitorActivityLogAlertPrevious.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorActivityLogAlertPrevious.arg(TfArg<String> arg) : this._(arg);
+  MonitorActivityLogAlertPrevious.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const available = MonitorActivityLogAlertPrevious._(
     TfArgLiteral('Available'),
@@ -856,11 +862,13 @@ extension type const MonitorActivityLogAlertReason._(TfArg<String> _)
   MonitorActivityLogAlertReason.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorActivityLogAlertReason.arg(TfArg<String> arg) : this._(arg);
+  MonitorActivityLogAlertReason.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const platforminitiated = MonitorActivityLogAlertReason._(
+  static const platformInitiated = MonitorActivityLogAlertReason._(
     TfArgLiteral('PlatformInitiated'),
   );
-  static const userinitiated = MonitorActivityLogAlertReason._(
+  static const userInitiated = MonitorActivityLogAlertReason._(
     TfArgLiteral('UserInitiated'),
   );
   static const unknown = MonitorActivityLogAlertReason._(
@@ -868,8 +876,8 @@ extension type const MonitorActivityLogAlertReason._(TfArg<String> _)
   );
 
   static const List<MonitorActivityLogAlertReason> values = [
-    platforminitiated,
-    userinitiated,
+    platformInitiated,
+    userInitiated,
     unknown,
   ];
 }
@@ -884,7 +892,7 @@ final class MonitorActivityLogAlertServiceHealth {
     this.services,
   });
 
-  final EnumList<MonitorActivityLogAlertEvents>? events;
+  final List<MonitorActivityLogAlertEvents>? events;
 
   final TfArg<List<String>>? locations;
 
@@ -906,6 +914,8 @@ extension type const MonitorActivityLogAlertEvents._(TfArg<String> _)
   MonitorActivityLogAlertEvents.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorActivityLogAlertEvents.arg(TfArg<String> arg) : this._(arg);
+  MonitorActivityLogAlertEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const incident = MonitorActivityLogAlertEvents._(
     TfArgLiteral('Incident'),
@@ -916,7 +926,7 @@ extension type const MonitorActivityLogAlertEvents._(TfArg<String> _)
   static const informational = MonitorActivityLogAlertEvents._(
     TfArgLiteral('Informational'),
   );
-  static const actionrequired = MonitorActivityLogAlertEvents._(
+  static const actionRequired = MonitorActivityLogAlertEvents._(
     TfArgLiteral('ActionRequired'),
   );
   static const security = MonitorActivityLogAlertEvents._(
@@ -927,7 +937,7 @@ extension type const MonitorActivityLogAlertEvents._(TfArg<String> _)
     incident,
     maintenance,
     informational,
-    actionrequired,
+    actionRequired,
     security,
   ];
 }

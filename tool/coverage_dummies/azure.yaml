@@ -755,6 +755,15 @@ AzurermDataProtectionBackupInstanceBlobStorage.storageAccountId:
 AzurermDataProtectionBackupInstanceBlobStorage.vaultId:
   value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DataProtection/backupVaults/backupVaultName'
   why: 'azurerm_data_protection_backup_instance_blob_storage.data_protection_backup_instance_blob_storage.vault_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the BackupVault ID: the number of segments didn''t match (family azure-resource-id)'
+AzurermDataProtectionBackupInstanceCosmosdbAccount.cosmosdbAccountId:
+  value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DocumentDB/databaseAccounts/databaseAccountName'
+  why: 'azurerm_data_protection_backup_instance_cosmosdb_account.data_protection_backup_instance_cosmosdb_account.cosmosdb_account_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the DatabaseAccount ID: the number of segments didn''t match (family azure-resource-id)'
+AzurermDataProtectionBackupInstanceCosmosdbAccount.dataProtectionBackupPolicyCosmosdbAccountId:
+  value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DataProtection/backupVaults/backupVaultName/backupPolicies/backupPolicyName'
+  why: 'azurerm_data_protection_backup_instance_cosmosdb_account.data_protection_backup_instance_cosmosdb_account.data_protection_backup_policy_cosmosdb_account_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the BackupPolicy ID: the number of segments didn''t match (family azure-resource-id)'
+AzurermDataProtectionBackupInstanceCosmosdbAccount.dataProtectionBackupVaultId:
+  value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DataProtection/backupVaults/backupVaultName'
+  why: 'azurerm_data_protection_backup_instance_cosmosdb_account.data_protection_backup_instance_cosmosdb_account.data_protection_backup_vault_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the BackupVault ID: the number of segments didn''t match (family azure-resource-id)'
 AzurermDataProtectionBackupInstanceDataLakeStorage.backupPolicyDataLakeStorageId:
   value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.DataProtection/backupVaults/backupVaultName/backupPolicies/backupPolicyName'
   why: 'azurerm_data_protection_backup_instance_data_lake_storage.data_protection_backup_instance_data_lake_storag.backup_policy_data_lake_storage_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the BackupPolicy ID: the number of segments didn''t match (family azure-resource-id)'
@@ -1664,6 +1673,12 @@ AzurermNetappVolume.serviceLevel:
 AzurermNetappVolume.subnetId:
   value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.Network/virtualNetworks/virtualNetworksValue/subnets/subnetValue'
   why: 'azurerm_netapp_volume.netapp_volume.subnet_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the Subnet ID: the number of segments didn''t match (family azure-resource-id)'
+AzurermNetappVolumeBucket.volumeId:
+  value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.NetApp/netAppAccounts/netAppAccountName/capacityPools/capacityPoolName/volumes/volumeName'
+  why: 'azurerm_netapp_volume_bucket.netapp_volume_bucket.volume_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the Volume ID: the number of segments didn''t match (family azure-resource-id)'
+AzurermNetappVolumeBucketWithServer.volumeId:
+  value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.NetApp/netAppAccounts/netAppAccountName/capacityPools/capacityPoolName/volumes/volumeName'
+  why: 'azurerm_netapp_volume_bucket_with_server.netapp_volume_bucket_with_server.volume_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the Volume ID: the number of segments didn''t match (family azure-resource-id)'
 AzurermNetappVolumeQuotaRule.volumeId:
   value: '/subscriptions/12345678-1234-9876-4563-123456789012/resourceGroups/example-resource-group/providers/Microsoft.NetApp/netAppAccounts/netAppAccountName/capacityPools/capacityPoolName/volumes/volumeName'
   why: 'azurerm_netapp_volume_quota_rule.netapp_volume_quota_rule.volume_id rejected /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": parsing the Volume ID: the number of segments didn''t match (family azure-resource-id)'
@@ -2012,6 +2027,12 @@ AzurermRedisLinkedServer.linkedRedisCacheId:
 AzurermRelayNamespace.skuName:
   value: 'Standard'
   why: 'azurerm_relay_namespace.relay_namespace.sku_name rejected leftover: expected sku_name to be one of ["Standard"], got leftover (family one-of)'
+AzurermResourceDeploymentScriptAzurePowerShell.retentionInterval:
+  value: 'P1D'
+  why: 'azurerm_resource_deployment_script_azure_power_shell.resource_deployment_script_azure_power_shell.retention_interval rejected leftover: leftover: expected ''P'' period mark at the start (family iso8601-duration)'
+AzurermResourceDeploymentScriptAzurePowerShell.version:
+  value: '0.1'
+  why: 'azurerm_resource_deployment_script_azure_power_shell.resource_deployment_script_azure_power_shell.version rejected leftover: invalid value for version (should be in the format `X.Y` (e.g. `9.7`)) (sibling WebApplicationFirewallPolicyManagedRuleSet.version)'
 AzurermResourceGroupCostManagementExport.recurrencePeriodEndDate:
   value: '2024-01-01T00:00:00Z'
   why: 'azurerm_resource_group_cost_management_export.resource_group_cost_management_export.recurrence_period_end_date rejected leftover: expected "recurrence_period_end_date" to be a valid RFC3339 date, got "leftover": parsing time "leftover" as "2006-01-02T15:04:05Z07:00": cannot parse "leftover" as "2006" (family rfc3339)'

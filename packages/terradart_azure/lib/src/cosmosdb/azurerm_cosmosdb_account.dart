@@ -56,15 +56,15 @@ extension type const CosmosdbAccountKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CosmosdbAccountKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const globaldocumentdb = CosmosdbAccountKind._(
+  static const globalDocumentDb = CosmosdbAccountKind._(
     TfArgLiteral('GlobalDocumentDB'),
   );
-  static const mongodb = CosmosdbAccountKind._(TfArgLiteral('MongoDB'));
+  static const mongoDb = CosmosdbAccountKind._(TfArgLiteral('MongoDB'));
   static const parse = CosmosdbAccountKind._(TfArgLiteral('Parse'));
 
   static const List<CosmosdbAccountKind> values = [
-    globaldocumentdb,
-    mongodb,
+    globalDocumentDb,
+    mongoDb,
     parse,
   ];
 }
@@ -147,16 +147,16 @@ extension type const CosmosdbAccountSchemaType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CosmosdbAccountSchemaType.arg(TfArg<String> arg) : this._(arg);
 
-  static const fullfidelity = CosmosdbAccountSchemaType._(
+  static const fullFidelity = CosmosdbAccountSchemaType._(
     TfArgLiteral('FullFidelity'),
   );
-  static const welldefined = CosmosdbAccountSchemaType._(
+  static const wellDefined = CosmosdbAccountSchemaType._(
     TfArgLiteral('WellDefined'),
   );
 
   static const List<CosmosdbAccountSchemaType> values = [
-    fullfidelity,
-    welldefined,
+    fullFidelity,
+    wellDefined,
   ];
 }
 
@@ -180,7 +180,7 @@ final class CosmosdbAccountBackup {
 
   final CosmosdbAccountTier? tier;
 
-  final CosmosdbAccountType type;
+  final CosmosdbAccountBackupType type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -236,17 +236,20 @@ extension type const CosmosdbAccountTier._(TfArg<String> _)
 }
 
 /// `type` — derived from the provider schema description.
-extension type const CosmosdbAccountType._(TfArg<String> _)
+extension type const CosmosdbAccountBackupType._(TfArg<String> _)
     implements TfArg<String> {
-  CosmosdbAccountType.variable(String name) : this._(TfArg.variable(name));
-  CosmosdbAccountType.expression(String template)
+  CosmosdbAccountBackupType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbAccountBackupType.expression(String template)
     : this._(TfArg.expression(template));
-  const CosmosdbAccountType.arg(TfArg<String> arg) : this._(arg);
+  const CosmosdbAccountBackupType.arg(TfArg<String> arg) : this._(arg);
 
-  static const continuous = CosmosdbAccountType._(TfArgLiteral('Continuous'));
-  static const periodic = CosmosdbAccountType._(TfArgLiteral('Periodic'));
+  static const continuous = CosmosdbAccountBackupType._(
+    TfArgLiteral('Continuous'),
+  );
+  static const periodic = CosmosdbAccountBackupType._(TfArgLiteral('Periodic'));
 
-  static const List<CosmosdbAccountType> values = [continuous, periodic];
+  static const List<CosmosdbAccountBackupType> values = [continuous, periodic];
 }
 
 /// Typed helper for the `capabilities` block of
@@ -270,92 +273,92 @@ extension type const CosmosdbAccountCapabilitiesName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CosmosdbAccountCapabilitiesName.arg(TfArg<String> arg) : this._(arg);
 
-  static const enableaggregationpipeline = CosmosdbAccountCapabilitiesName._(
+  static const enableAggregationPipeline = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableAggregationPipeline'),
   );
-  static const enablecassandra = CosmosdbAccountCapabilitiesName._(
+  static const enableCassandra = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableCassandra'),
   );
-  static const enablegremlin = CosmosdbAccountCapabilitiesName._(
+  static const enableGremlin = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableGremlin'),
   );
-  static const enabletable = CosmosdbAccountCapabilitiesName._(
+  static const enableTable = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableTable'),
   );
-  static const enableserverless = CosmosdbAccountCapabilitiesName._(
+  static const enableServerless = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableServerless'),
   );
-  static const enablemongo = CosmosdbAccountCapabilitiesName._(
+  static const enableMongo = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableMongo'),
   );
-  static const enablemongo16mbdocumentsupport =
+  static const enableMongo16mbdocumentSupport =
       CosmosdbAccountCapabilitiesName._(
         TfArgLiteral('EnableMongo16MBDocumentSupport'),
       );
-  static const mongodbv3p4 = CosmosdbAccountCapabilitiesName._(
+  static const mongoDbv3p4 = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('MongoDBv3.4'),
   );
-  static const mongoenabledoclevelttl = CosmosdbAccountCapabilitiesName._(
+  static const mongoEnableDocLevelTtl = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('mongoEnableDocLevelTTL'),
   );
-  static const deleteallitemsbypartitionkey = CosmosdbAccountCapabilitiesName._(
+  static const deleteAllItemsByPartitionKey = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('DeleteAllItemsByPartitionKey'),
   );
-  static const disableratelimitingresponses = CosmosdbAccountCapabilitiesName._(
+  static const disableRateLimitingResponses = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('DisableRateLimitingResponses'),
   );
-  static const allowselfserveupgradetomongo36 =
+  static const allowSelfServeUpgradeToMongo36 =
       CosmosdbAccountCapabilitiesName._(
         TfArgLiteral('AllowSelfServeUpgradeToMongo36'),
       );
-  static const enablemongoretryablewrites = CosmosdbAccountCapabilitiesName._(
+  static const enableMongoRetryableWrites = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableMongoRetryableWrites'),
   );
-  static const enablemongorolebasedaccesscontrol =
+  static const enableMongoRoleBasedAccessControl =
       CosmosdbAccountCapabilitiesName._(
         TfArgLiteral('EnableMongoRoleBasedAccessControl'),
       );
-  static const enableuniquecompoundnesteddocs =
+  static const enableUniqueCompoundNestedDocs =
       CosmosdbAccountCapabilitiesName._(
         TfArgLiteral('EnableUniqueCompoundNestedDocs'),
       );
-  static const enablenosqlvectorsearch = CosmosdbAccountCapabilitiesName._(
+  static const enableNoSqlvectorSearch = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableNoSQLVectorSearch'),
   );
-  static const enablenosqlfulltextsearch = CosmosdbAccountCapabilitiesName._(
+  static const enableNoSqlfullTextSearch = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableNoSQLFullTextSearch'),
   );
-  static const enablettloncustompath = CosmosdbAccountCapabilitiesName._(
+  static const enableTtlOnCustomPath = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableTtlOnCustomPath'),
   );
-  static const enablepartialuniqueindex = CosmosdbAccountCapabilitiesName._(
+  static const enablePartialUniqueIndex = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnablePartialUniqueIndex'),
   );
-  static const enablefabricnetworkaclbypass = CosmosdbAccountCapabilitiesName._(
+  static const enableFabricNetworkAclBypass = CosmosdbAccountCapabilitiesName._(
     TfArgLiteral('EnableFabricNetworkAclBypass'),
   );
 
   static const List<CosmosdbAccountCapabilitiesName> values = [
-    enableaggregationpipeline,
-    enablecassandra,
-    enablegremlin,
-    enabletable,
-    enableserverless,
-    enablemongo,
-    enablemongo16mbdocumentsupport,
-    mongodbv3p4,
-    mongoenabledoclevelttl,
-    deleteallitemsbypartitionkey,
-    disableratelimitingresponses,
-    allowselfserveupgradetomongo36,
-    enablemongoretryablewrites,
-    enablemongorolebasedaccesscontrol,
-    enableuniquecompoundnesteddocs,
-    enablenosqlvectorsearch,
-    enablenosqlfulltextsearch,
-    enablettloncustompath,
-    enablepartialuniqueindex,
-    enablefabricnetworkaclbypass,
+    enableAggregationPipeline,
+    enableCassandra,
+    enableGremlin,
+    enableTable,
+    enableServerless,
+    enableMongo,
+    enableMongo16mbdocumentSupport,
+    mongoDbv3p4,
+    mongoEnableDocLevelTtl,
+    deleteAllItemsByPartitionKey,
+    disableRateLimitingResponses,
+    allowSelfServeUpgradeToMongo36,
+    enableMongoRetryableWrites,
+    enableMongoRoleBasedAccessControl,
+    enableUniqueCompoundNestedDocs,
+    enableNoSqlvectorSearch,
+    enableNoSqlfullTextSearch,
+    enableTtlOnCustomPath,
+    enablePartialUniqueIndex,
+    enableFabricNetworkAclBypass,
   ];
 }
 
@@ -406,10 +409,10 @@ extension type const CosmosdbAccountConsistencyLevel._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CosmosdbAccountConsistencyLevel.arg(TfArg<String> arg) : this._(arg);
 
-  static const boundedstaleness = CosmosdbAccountConsistencyLevel._(
+  static const boundedStaleness = CosmosdbAccountConsistencyLevel._(
     TfArgLiteral('BoundedStaleness'),
   );
-  static const consistentprefix = CosmosdbAccountConsistencyLevel._(
+  static const consistentPrefix = CosmosdbAccountConsistencyLevel._(
     TfArgLiteral('ConsistentPrefix'),
   );
   static const eventual = CosmosdbAccountConsistencyLevel._(
@@ -423,8 +426,8 @@ extension type const CosmosdbAccountConsistencyLevel._(TfArg<String> _)
   );
 
   static const List<CosmosdbAccountConsistencyLevel> values = [
-    boundedstaleness,
-    consistentprefix,
+    boundedStaleness,
+    consistentPrefix,
     eventual,
     session,
     strong,
@@ -445,7 +448,7 @@ final class CosmosdbAccountCorsRule {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<CosmosdbAccountAllowedMethods> allowedMethods;
+  final List<CosmosdbAccountAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -471,6 +474,8 @@ extension type const CosmosdbAccountAllowedMethods._(TfArg<String> _)
   CosmosdbAccountAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const CosmosdbAccountAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  CosmosdbAccountAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = CosmosdbAccountAllowedMethods._(TfArgLiteral('DELETE'));
   static const get = CosmosdbAccountAllowedMethods._(TfArgLiteral('GET'));
@@ -525,15 +530,41 @@ final class CosmosdbAccountGeoLocation {
 final class CosmosdbAccountIdentity {
   const CosmosdbAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final CosmosdbAccountIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CosmosdbAccountIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  CosmosdbAccountIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbAccountIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CosmosdbAccountIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = CosmosdbAccountIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<CosmosdbAccountIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `restore` block of
@@ -552,7 +583,7 @@ final class CosmosdbAccountRestore {
 
   final TfArg<String> sourceCosmosdbAccountId;
 
-  final TfArg<List<RefTo<AzurermCosmosdbTable>>>? tablesToRestore;
+  final List<RefTo<AzurermCosmosdbTable>>? tablesToRestore;
 
   final List<CosmosdbAccountDatabase>? database;
 
@@ -575,7 +606,7 @@ final class CosmosdbAccountRestore {
 final class CosmosdbAccountDatabase {
   const CosmosdbAccountDatabase({this.collectionNames, required this.name});
 
-  final TfArg<List<RefTo<AzurermCosmosdbMongoCollection>>>? collectionNames;
+  final List<RefTo<AzurermCosmosdbMongoCollection>>? collectionNames;
 
   final TfArg<String> name;
 
@@ -592,7 +623,7 @@ final class CosmosdbAccountDatabase {
 final class CosmosdbAccountGremlinDatabase {
   const CosmosdbAccountGremlinDatabase({this.graphNames, required this.name});
 
-  final TfArg<List<RefTo<AzurermCosmosdbGremlinGraph>>>? graphNames;
+  final List<RefTo<AzurermCosmosdbGremlinGraph>>? graphNames;
 
   final RefTo<AzurermCosmosdbGremlinDatabase> name;
 

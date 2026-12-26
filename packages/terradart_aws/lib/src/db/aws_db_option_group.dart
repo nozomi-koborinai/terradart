@@ -96,7 +96,7 @@ final class DbOptionGroupOption {
 
   final TfArg<String>? version;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupMemberships;
+  final List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupMemberships;
 
   final List<DbOptionGroupOptionSettings>? optionSettings;
 

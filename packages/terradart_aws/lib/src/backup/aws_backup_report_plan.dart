@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup/aws_backup_framework.dart' show AwsBackupFramework;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_backup_report_plan`.
@@ -18,7 +19,7 @@ final class BackupReportPlanReportDeliveryChannel {
     this.s3KeyPrefix,
   });
 
-  final EnumList<BackupReportPlanFormats>? formats;
+  final List<BackupReportPlanFormats>? formats;
 
   final RefTo<AwsS3Bucket> s3BucketName;
 
@@ -39,6 +40,8 @@ extension type const BackupReportPlanFormats._(TfArg<String> _)
   BackupReportPlanFormats.expression(String template)
     : this._(TfArg.expression(template));
   const BackupReportPlanFormats.arg(TfArg<String> arg) : this._(arg);
+  BackupReportPlanFormats.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const csv = BackupReportPlanFormats._(TfArgLiteral('CSV'));
   static const json = BackupReportPlanFormats._(TfArgLiteral('JSON'));
@@ -61,7 +64,7 @@ final class BackupReportPlanReportSetting {
 
   final TfArg<List<String>>? accounts;
 
-  final TfArg<List<String>>? frameworkArns;
+  final List<RefTo<AwsBackupFramework>>? frameworkArns;
 
   final TfArg<num>? numberOfFrameworks;
 
@@ -74,7 +77,7 @@ final class BackupReportPlanReportSetting {
   @internal
   Map<String, Object?> encode() => {
     'accounts': ?accounts?.toTfJson(),
-    'framework_arns': ?frameworkArns?.toTfJson(),
+    'framework_arns': ?frameworkArns?.encodeAs('arn').toTfJson(),
     'number_of_frameworks': ?numberOfFrameworks?.toTfJson(),
     'organization_units': ?organizationUnits?.toTfJson(),
     'regions': ?regions?.toTfJson(),

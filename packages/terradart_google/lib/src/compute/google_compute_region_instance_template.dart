@@ -230,7 +230,7 @@ final class ComputeRegionInstanceTemplateDisk {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
+  final List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies;
 
   final TfArg<String>? source;
 
@@ -1175,7 +1175,7 @@ final class GoogleComputeRegionInstanceTemplate extends Resource {
     TfArg<bool>? canIpForward,
     TfArg<String>? minCpuPlatform,
     TfArg<Map<String, String>>? resourceManagerTags,
-    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
+    List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies,
     ComputeRegionInstanceTemplateKeyRevocationActionType?
     keyRevocationActionType,
     TfArg<String>? instanceDescription,

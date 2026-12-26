@@ -4,3 +4,6 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["authentication.no_authentication", "authentication.secret_arn"]
+single_blocks:
+  - "authentication"
+  - "authentication.no_authentication"

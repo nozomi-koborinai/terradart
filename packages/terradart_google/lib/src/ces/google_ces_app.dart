@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ces/google_ces_guardrail.dart' show GoogleCesGuardrail;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_ces_app`.
@@ -1137,7 +1138,7 @@ final class GoogleCesApp extends Resource {
     CesAppTimeZoneSettings? timeZoneSettings,
     CesAppModelSettings? modelSettings,
     TfArg<String>? globalInstruction,
-    TfArg<List<String>>? guardrails,
+    List<RefTo<GoogleCesGuardrail>>? guardrails,
     TfArg<String>? rootAgent,
     TfArg<bool>? pinned,
     TfArg<Map<String, String>>? metadata,
@@ -1171,7 +1172,7 @@ final class GoogleCesApp extends Resource {
            if (modelSettings != null)
              'model_settings': TfArg.literal(modelSettings.encode()),
            'global_instruction': ?globalInstruction,
-           'guardrails': ?guardrails,
+           'guardrails': ?guardrails?.encodeAs('id'),
            'root_agent': ?rootAgent,
            'pinned': ?pinned,
            'metadata': ?metadata,

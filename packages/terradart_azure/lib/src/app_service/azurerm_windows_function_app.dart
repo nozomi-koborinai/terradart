@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
 import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
@@ -42,7 +44,7 @@ extension type const WindowsFunctionAppClientCertificateMode._(TfArg<String> _)
   static const optional = WindowsFunctionAppClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser =
+  static const optionalInteractiveUser =
       WindowsFunctionAppClientCertificateMode._(
         TfArgLiteral('OptionalInteractiveUser'),
       );
@@ -52,7 +54,7 @@ extension type const WindowsFunctionAppClientCertificateMode._(TfArg<String> _)
 
   static const List<WindowsFunctionAppClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -300,7 +302,7 @@ extension type const WindowsFunctionAppDefaultProvider._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsFunctionAppDefaultProvider.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureactivedirectory = WindowsFunctionAppDefaultProvider._(
+  static const azureActiveDirectory = WindowsFunctionAppDefaultProvider._(
     TfArgLiteral('AzureActiveDirectory'),
   );
   static const facebook = WindowsFunctionAppDefaultProvider._(
@@ -312,7 +314,7 @@ extension type const WindowsFunctionAppDefaultProvider._(TfArg<String> _)
   static const google = WindowsFunctionAppDefaultProvider._(
     TfArgLiteral('Google'),
   );
-  static const microsoftaccount = WindowsFunctionAppDefaultProvider._(
+  static const microsoftAccount = WindowsFunctionAppDefaultProvider._(
     TfArgLiteral('MicrosoftAccount'),
   );
   static const twitter = WindowsFunctionAppDefaultProvider._(
@@ -320,11 +322,11 @@ extension type const WindowsFunctionAppDefaultProvider._(TfArg<String> _)
   );
 
   static const List<WindowsFunctionAppDefaultProvider> values = [
-    azureactivedirectory,
+    azureActiveDirectory,
     facebook,
     github,
     google,
-    microsoftaccount,
+    microsoftAccount,
     twitter,
   ];
 }
@@ -341,17 +343,17 @@ extension type const WindowsFunctionAppUnauthenticatedClientAction._(
   const WindowsFunctionAppUnauthenticatedClientAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = WindowsFunctionAppUnauthenticatedClientAction._(
+  static const allowAnonymous = WindowsFunctionAppUnauthenticatedClientAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage =
+  static const redirectToLoginPage =
       WindowsFunctionAppUnauthenticatedClientAction._(
         TfArgLiteral('RedirectToLoginPage'),
       );
 
   static const List<WindowsFunctionAppUnauthenticatedClientAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
   ];
 }
 
@@ -977,7 +979,7 @@ extension type const WindowsFunctionAppForwardProxyConvention._(TfArg<String> _)
   static const custom = WindowsFunctionAppForwardProxyConvention._(
     TfArgLiteral('Custom'),
   );
-  static const noproxy = WindowsFunctionAppForwardProxyConvention._(
+  static const noProxy = WindowsFunctionAppForwardProxyConvention._(
     TfArgLiteral('NoProxy'),
   );
   static const standard = WindowsFunctionAppForwardProxyConvention._(
@@ -986,7 +988,7 @@ extension type const WindowsFunctionAppForwardProxyConvention._(TfArg<String> _)
 
   static const List<WindowsFunctionAppForwardProxyConvention> values = [
     custom,
-    noproxy,
+    noProxy,
     standard,
   ];
 }
@@ -1001,10 +1003,10 @@ extension type const WindowsFunctionAppUnauthenticatedAction._(TfArg<String> _)
   const WindowsFunctionAppUnauthenticatedAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = WindowsFunctionAppUnauthenticatedAction._(
+  static const allowAnonymous = WindowsFunctionAppUnauthenticatedAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage = WindowsFunctionAppUnauthenticatedAction._(
+  static const redirectToLoginPage = WindowsFunctionAppUnauthenticatedAction._(
     TfArgLiteral('RedirectToLoginPage'),
   );
   static const return401 = WindowsFunctionAppUnauthenticatedAction._(
@@ -1015,8 +1017,8 @@ extension type const WindowsFunctionAppUnauthenticatedAction._(TfArg<String> _)
   );
 
   static const List<WindowsFunctionAppUnauthenticatedAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
     return401,
     return403,
   ];
@@ -1420,17 +1422,17 @@ extension type const WindowsFunctionAppCookieExpirationConvention._(
   const WindowsFunctionAppCookieExpirationConvention.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fixedtime = WindowsFunctionAppCookieExpirationConvention._(
+  static const fixedTime = WindowsFunctionAppCookieExpirationConvention._(
     TfArgLiteral('FixedTime'),
   );
-  static const identityproviderderived =
+  static const identityProviderDerived =
       WindowsFunctionAppCookieExpirationConvention._(
         TfArgLiteral('IdentityProviderDerived'),
       );
 
   static const List<WindowsFunctionAppCookieExpirationConvention> values = [
-    fixedtime,
-    identityproviderderived,
+    fixedTime,
+    identityProviderDerived,
   ];
 }
 
@@ -1591,28 +1593,28 @@ extension type const WindowsFunctionAppConnectionStringType._(TfArg<String> _)
   const WindowsFunctionAppConnectionStringType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const apihub = WindowsFunctionAppConnectionStringType._(
+  static const apiHub = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
   static const custom = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docdb = WindowsFunctionAppConnectionStringType._(
+  static const docDb = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('DocDb'),
   );
-  static const eventhub = WindowsFunctionAppConnectionStringType._(
+  static const eventHub = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mysql = WindowsFunctionAppConnectionStringType._(
+  static const mySql = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('MySql'),
   );
-  static const notificationhub = WindowsFunctionAppConnectionStringType._(
+  static const notificationHub = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgresql = WindowsFunctionAppConnectionStringType._(
+  static const postgreSql = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const rediscache = WindowsFunctionAppConnectionStringType._(
+  static const redisCache = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
   static const sqlazure = WindowsFunctionAppConnectionStringType._(
@@ -1621,22 +1623,22 @@ extension type const WindowsFunctionAppConnectionStringType._(TfArg<String> _)
   static const sqlserver = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const servicebus = WindowsFunctionAppConnectionStringType._(
+  static const serviceBus = WindowsFunctionAppConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
   static const List<WindowsFunctionAppConnectionStringType> values = [
-    apihub,
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -1646,15 +1648,41 @@ extension type const WindowsFunctionAppConnectionStringType._(TfArg<String> _)
 final class WindowsFunctionAppIdentity {
   const WindowsFunctionAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final WindowsFunctionAppIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WindowsFunctionAppIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  WindowsFunctionAppIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  WindowsFunctionAppIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WindowsFunctionAppIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WindowsFunctionAppIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = WindowsFunctionAppIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = WindowsFunctionAppIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<WindowsFunctionAppIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of
@@ -1702,7 +1730,7 @@ final class WindowsFunctionAppSiteConfig {
 
   final TfArg<String>? apiDefinitionUrl;
 
-  final TfArg<String>? apiManagementApiId;
+  final RefTo<AzurermApiManagementApi>? apiManagementApiId;
 
   final TfArg<String>? appCommandLine;
 
@@ -1772,7 +1800,7 @@ final class WindowsFunctionAppSiteConfig {
   Map<String, Object?> encode() => {
     'always_on': ?alwaysOn?.toTfJson(),
     'api_definition_url': ?apiDefinitionUrl?.toTfJson(),
-    'api_management_api_id': ?apiManagementApiId?.toTfJson(),
+    'api_management_api_id': ?apiManagementApiId?.encodeAs('id').toTfJson(),
     'app_command_line': ?appCommandLine?.toTfJson(),
     'app_scale_limit': ?appScaleLimit?.toTfJson(),
     'application_insights_connection_string':
@@ -1822,20 +1850,20 @@ extension type const WindowsFunctionAppFtpsState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WindowsFunctionAppFtpsState.arg(TfArg<String> arg) : this._(arg);
 
-  static const allallowed = WindowsFunctionAppFtpsState._(
+  static const allAllowed = WindowsFunctionAppFtpsState._(
     TfArgLiteral('AllAllowed'),
   );
   static const disabled = WindowsFunctionAppFtpsState._(
     TfArgLiteral('Disabled'),
   );
-  static const ftpsonly = WindowsFunctionAppFtpsState._(
+  static const ftpsOnly = WindowsFunctionAppFtpsState._(
     TfArgLiteral('FtpsOnly'),
   );
 
   static const List<WindowsFunctionAppFtpsState> values = [
-    allallowed,
+    allAllowed,
     disabled,
-    ftpsonly,
+    ftpsOnly,
   ];
 }
 
@@ -1874,32 +1902,32 @@ extension type const WindowsFunctionAppLoadBalancingMode._(TfArg<String> _)
   const WindowsFunctionAppLoadBalancingMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const leastrequests = WindowsFunctionAppLoadBalancingMode._(
+  static const leastRequests = WindowsFunctionAppLoadBalancingMode._(
     TfArgLiteral('LeastRequests'),
   );
-  static const weightedroundrobin = WindowsFunctionAppLoadBalancingMode._(
+  static const weightedRoundRobin = WindowsFunctionAppLoadBalancingMode._(
     TfArgLiteral('WeightedRoundRobin'),
   );
-  static const leastresponsetime = WindowsFunctionAppLoadBalancingMode._(
+  static const leastResponseTime = WindowsFunctionAppLoadBalancingMode._(
     TfArgLiteral('LeastResponseTime'),
   );
-  static const weightedtotaltraffic = WindowsFunctionAppLoadBalancingMode._(
+  static const weightedTotalTraffic = WindowsFunctionAppLoadBalancingMode._(
     TfArgLiteral('WeightedTotalTraffic'),
   );
-  static const requesthash = WindowsFunctionAppLoadBalancingMode._(
+  static const requestHash = WindowsFunctionAppLoadBalancingMode._(
     TfArgLiteral('RequestHash'),
   );
-  static const persiteroundrobin = WindowsFunctionAppLoadBalancingMode._(
+  static const perSiteRoundRobin = WindowsFunctionAppLoadBalancingMode._(
     TfArgLiteral('PerSiteRoundRobin'),
   );
 
   static const List<WindowsFunctionAppLoadBalancingMode> values = [
-    leastrequests,
-    weightedroundrobin,
-    leastresponsetime,
-    weightedtotaltraffic,
-    requesthash,
-    persiteroundrobin,
+    leastRequests,
+    weightedRoundRobin,
+    leastResponseTime,
+    weightedTotalTraffic,
+    requestHash,
+    perSiteRoundRobin,
   ];
 }
 
@@ -2596,11 +2624,11 @@ extension type const WindowsFunctionAppStorageAccountType._(TfArg<String> _)
   const WindowsFunctionAppStorageAccountType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azurefiles = WindowsFunctionAppStorageAccountType._(
+  static const azureFiles = WindowsFunctionAppStorageAccountType._(
     TfArgLiteral('AzureFiles'),
   );
 
-  static const List<WindowsFunctionAppStorageAccountType> values = [azurefiles];
+  static const List<WindowsFunctionAppStorageAccountType> values = [azureFiles];
 }
 
 /// Factory wrapper for `azurerm_windows_function_app`.

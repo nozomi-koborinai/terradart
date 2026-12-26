@@ -31,7 +31,7 @@ final class AwsQuicksightKeyRegistration extends Resource {
     super.localName, {
     TfArg<String>? awsAccountId,
     TfArg<String>? region,
-    List<QuicksightKeyRegistration>? keyRegistration,
+    required List<QuicksightKeyRegistration> keyRegistration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -41,10 +41,9 @@ final class AwsQuicksightKeyRegistration extends Resource {
          argMap: {
            'aws_account_id': ?awsAccountId,
            'region': ?region,
-           if (keyRegistration != null)
-             'key_registration': TfArg.literal([
-               for (final e in keyRegistration) e.encode(),
-             ]),
+           'key_registration': TfArg.literal([
+             for (final e in keyRegistration) e.encode(),
+           ]),
          },
        );
 

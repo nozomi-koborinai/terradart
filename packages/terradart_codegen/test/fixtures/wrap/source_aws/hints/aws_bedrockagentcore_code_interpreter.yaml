@@ -10,3 +10,11 @@ properties:
           - "PUBLIC"
           - "SANDBOX"
           - "VPC"
+required_blocks:
+  - "certificate.location"
+  - "network_configuration"
+single_blocks:
+  - "certificate.location"
+  - "certificate.location.secrets_manager"
+  - "network_configuration"
+  - "network_configuration.vpc_config"

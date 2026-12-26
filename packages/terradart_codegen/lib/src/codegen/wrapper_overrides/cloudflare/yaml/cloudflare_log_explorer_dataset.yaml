@@ -7,3 +7,13 @@ deriveExactlyOne: true
 
 sealedNames:
   "account_id, zone_id": scope
+
+paramOrder:
+  - account_id
+  - zone_id
+  - dataset
+  - enabled
+  - fields
+  - filter
+  - filter_attack_traffic
+  - deletion_protection

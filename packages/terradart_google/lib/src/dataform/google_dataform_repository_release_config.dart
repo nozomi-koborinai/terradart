@@ -59,16 +59,16 @@ final class DataformRepositoryReleaseConfigCodeCompilationConfig {
 final class GoogleDataformRepositoryReleaseConfig extends Resource {
   GoogleDataformRepositoryReleaseConfig(
     super.localName, {
-    TfArg<String>? cronSchedule,
-    TfArg<String>? deletionPolicy,
-    TfArg<bool>? disabled,
-    required TfArg<String> gitCommitish,
     required TfArg<String> name,
-    TfArg<String>? project,
+    required RefTo<GoogleDataformRepository> repository,
     TfArg<String>? region,
-    RefTo<GoogleDataformRepository>? repository,
+    required TfArg<String> gitCommitish,
+    TfArg<String>? cronSchedule,
     TfArg<String>? timeZone,
     DataformRepositoryReleaseConfigCodeCompilationConfig? codeCompilationConfig,
+    TfArg<bool>? disabled,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -76,19 +76,19 @@ final class GoogleDataformRepositoryReleaseConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cron_schedule': ?cronSchedule,
-           'deletion_policy': ?deletionPolicy,
-           'disabled': ?disabled,
-           'git_commitish': gitCommitish,
            'name': name,
-           'project': ?project,
+           'repository': repository.encodeAs('name'),
            'region': ?region,
-           'repository': ?repository?.encodeAs('name'),
+           'git_commitish': gitCommitish,
+           'cron_schedule': ?cronSchedule,
            'time_zone': ?timeZone,
            if (codeCompilationConfig != null)
              'code_compilation_config': TfArg.literal(
                codeCompilationConfig.encode(),
              ),
+           'disabled': ?disabled,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

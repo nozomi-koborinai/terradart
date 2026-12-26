@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cloudfront/aws_cloudfront_connection_group.dart'
+    show AwsCloudfrontConnectionGroup;
 import '../cloudfront/aws_cloudfront_multitenant_distribution.dart'
     show AwsCloudfrontMultitenantDistribution;
 import '../wafv2/aws_wafv2_web_acl.dart' show AwsWafv2WebAcl;
@@ -21,19 +23,17 @@ final class CloudfrontDistributionTenantCustomizations {
     this.webAcl,
   });
 
-  final List<CloudfrontDistributionTenantCertificate>? certificate;
+  final CloudfrontDistributionTenantCertificate? certificate;
 
-  final List<CloudfrontDistributionTenantGeoRestriction>? geoRestriction;
+  final CloudfrontDistributionTenantGeoRestriction? geoRestriction;
 
-  final List<CloudfrontDistributionTenantWebAcl>? webAcl;
+  final CloudfrontDistributionTenantWebAcl? webAcl;
 
   @internal
   Map<String, Object?> encode() => {
-    if (certificate != null)
-      'certificate': [for (final e in certificate!) e.encode()],
-    if (geoRestriction != null)
-      'geo_restriction': [for (final e in geoRestriction!) e.encode()],
-    if (webAcl != null) 'web_acl': [for (final e in webAcl!) e.encode()],
+    if (certificate != null) 'certificate': [certificate!.encode()],
+    if (geoRestriction != null) 'geo_restriction': [geoRestriction!.encode()],
+    if (webAcl != null) 'web_acl': [webAcl!.encode()],
   };
 }
 
@@ -254,15 +254,15 @@ final class CloudfrontDistributionTenantParameter {
 final class AwsCloudfrontDistributionTenant extends Resource {
   AwsCloudfrontDistributionTenant(
     super.localName, {
-    TfArg<String>? connectionGroupId,
+    RefTo<AwsCloudfrontConnectionGroup>? connectionGroupId,
     required RefTo<AwsCloudfrontMultitenantDistribution> distributionId,
     TfArg<bool>? enabled,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? waitForDeployment,
-    List<CloudfrontDistributionTenantCustomizations>? customizations,
+    CloudfrontDistributionTenantCustomizations? customizations,
     List<CloudfrontDistributionTenantDomain>? domain,
-    List<CloudfrontDistributionTenantManagedCertificateRequest>?
+    CloudfrontDistributionTenantManagedCertificateRequest?
     managedCertificateRequest,
     List<CloudfrontDistributionTenantParameter>? parameter,
     super.lifecycle,
@@ -272,21 +272,19 @@ final class AwsCloudfrontDistributionTenant extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connection_group_id': ?connectionGroupId,
+           'connection_group_id': ?connectionGroupId?.encodeAs('id'),
            'distribution_id': distributionId.encodeAs('id'),
            'enabled': ?enabled,
            'name': name,
            'tags': ?tags,
            'wait_for_deployment': ?waitForDeployment,
            if (customizations != null)
-             'customizations': TfArg.literal([
-               for (final e in customizations) e.encode(),
-             ]),
+             'customizations': TfArg.literal([customizations.encode()]),
            if (domain != null)
              'domain': TfArg.literal([for (final e in domain) e.encode()]),
            if (managedCertificateRequest != null)
              'managed_certificate_request': TfArg.literal([
-               for (final e in managedCertificateRequest) e.encode(),
+               managedCertificateRequest.encode(),
              ]),
            if (parameter != null)
              'parameter': TfArg.literal([

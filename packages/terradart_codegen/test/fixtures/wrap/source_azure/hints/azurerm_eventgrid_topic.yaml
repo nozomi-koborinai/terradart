@@ -7,6 +7,12 @@ properties:
     enum_values:
       - "WithinGeopair"
       - "WithinRegion"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
   - api_name: input_schema
     enum_values:
       - "CloudEventSchemaV1_0"

@@ -48,7 +48,7 @@ final class GoogleSecureSourceManagerRepositoryIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleSecureSourceManagerRepository> repository,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     TfArg<String>? project,
     SecureSourceManagerRepositoryIamBindingCondition? condition,
@@ -61,7 +61,7 @@ final class GoogleSecureSourceManagerRepositoryIamBinding extends Resource {
          argMap: {
            'repository_id': repository.encodeAs('repository_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? repository.alsoAs('location')),
            'project': ?(project ?? repository.alsoAs('project')),
            if (condition != null)

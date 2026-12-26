@@ -46,7 +46,7 @@ final class GoogleDataCatalogTagTemplateIamBinding extends Resource {
     required RefTo<GoogleDataCatalogTagTemplate> tagTemplate,
     TfArg<String>? region,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     DataCatalogTagTemplateIamBindingCondition? condition,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleDataCatalogTagTemplateIamBinding extends Resource {
            'tag_template': tagTemplate.encodeAs('id'),
            'region': ?region,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?project,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

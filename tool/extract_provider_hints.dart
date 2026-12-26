@@ -12,6 +12,7 @@ import 'package:yaml/yaml.dart';
 import 'fixture_digests.dart';
 import 'http_retry.dart';
 import 'provider_hints_aws.dart';
+import 'provider_hints_aws_blocks.dart';
 import 'provider_hints_azurerm.dart';
 import 'provider_hints_framework_flat.dart';
 import 'provider_hints_switch.dart';
@@ -34,13 +35,23 @@ final class GoEnumHint {
   String get dotted => path.join('.');
 }
 
-enum GoTok { string, ident, punct }
+enum GoTok { string, ident, punct, number }
 
 typedef GoToken = ({GoTok kind, String text});
 
-List<GoToken> tokenizeGo(String src) {
+/// [full] also keeps the numbers and puts a `;` at each line end that ends a
+/// statement.
+List<GoToken> tokenizeGo(String src, {bool full = false}) {
   final out = <GoToken>[];
   var i = 0;
+  void endStatement() {
+    final last = out.lastOrNull;
+    if (!full || last == null) return;
+    if (last.kind != GoTok.punct || const {')', ']', '}'}.contains(last.text)) {
+      out.add((kind: GoTok.punct, text: ';'));
+    }
+  }
+
   bool isIdentStart(int c) =>
       (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || c == 0x5f;
   bool isIdentPart(int c) => isIdentStart(c) || (c >= 0x30 && c <= 0x39);
@@ -48,7 +59,7 @@ List<GoToken> tokenizeGo(String src) {
     final c = src.codeUnitAt(i);
     if (c == 0x2f && i + 1 < src.length && src[i + 1] == '/') {
       final end = src.indexOf('\n', i);
-      i = end < 0 ? src.length : end + 1;
+      i = end < 0 ? src.length : end;
     } else if (c == 0x2f && i + 1 < src.length && src[i + 1] == '*') {
       final end = src.indexOf('*/', i + 2);
       i = end < 0 ? src.length : end + 2;
@@ -85,6 +96,7 @@ List<GoToken> tokenizeGo(String src) {
         i += src[i] == r'\' ? 2 : 1;
       }
       i++;
+      if (full) out.add((kind: GoTok.number, text: "'"));
     } else if (c == 0x60) {
       final end = src.indexOf('`', i + 1);
       out.add((kind: GoTok.string, text: src.substring(i + 1, end)));
@@ -96,11 +108,14 @@ List<GoToken> tokenizeGo(String src) {
       }
       out.add((kind: GoTok.ident, text: src.substring(start, i)));
     } else if (c >= 0x30 && c <= 0x39) {
+      final start = i;
       while (i < src.length &&
           (isIdentPart(src.codeUnitAt(i)) || src[i] == '.')) {
         i++;
       }
+      if (full) out.add((kind: GoTok.number, text: src.substring(start, i)));
     } else if (' \t\r\n'.contains(src[i])) {
+      if (src[i] == '\n') endStatement();
       i++;
     } else {
       out.add((kind: GoTok.punct, text: src[i]));
@@ -493,6 +508,8 @@ String renderHintsYaml({
   required List<GoEnumHint> hints,
   List<List<List<String>>> groups = const [],
   List<List<List<String>>> atMostOne = const [],
+  List<String> requiredBlocks = const [],
+  List<String> singleBlocks = const [],
 }) {
   final tree = <String, Object?>{};
   for (final h in [...hints]..sort((a, b) => a.dotted.compareTo(b.dotted))) {
@@ -543,6 +560,16 @@ String renderHintsYaml({
     ]..sort((a, b) => a.join(',').compareTo(b.join(',')));
     for (final g in sorted) {
       buf.writeln('  - [${g.map(jsonEncode).join(', ')}]');
+    }
+  }
+  for (final (key, paths) in [
+    ('required_blocks', requiredBlocks),
+    ('single_blocks', singleBlocks),
+  ]) {
+    if (paths.isEmpty) continue;
+    buf.writeln('$key:');
+    for (final path in [...paths]..sort()) {
+      buf.writeln('  - ${jsonEncode(path)}');
     }
   }
   return buf.toString();
@@ -601,7 +628,8 @@ enforces (${switch (dialect) {
 and the nested helper types. `provider_version` must match
 `../provider_version.txt`; `wrap` fails otherwise.${switch (dialect) {
       _HintDialect.framework || _HintDialect.flatFramework => _frameworkGroups,
-      _HintDialect.aws || _HintDialect.azurerm => _awsGroups,
+      _HintDialect.aws => '$_awsGroups$_awsBlockLimits',
+      _HintDialect.azurerm => _awsGroups,
     }}
 
 Never hand-edit. Re-extract at the fixture's pin with:
@@ -646,6 +674,14 @@ const _awsGroups =
     '`wrap` turns each into a nullable sealed type. A conflict neither\n'
     'expresses is listed on stdout.';
 
+const _awsBlockLimits =
+    '\n\n`required_blocks` and `single_blocks` list the plugin-framework blocks,\n'
+    'as dotted paths, that `<kind>validator.IsRequired` makes required and\n'
+    'that `<kind>validator.SizeAtMost(1)` or `SizeBetween(n, 1)` limits to\n'
+    'one. `schema.json` shows neither. `wrap` makes the first a required\n'
+    'parameter and gives the second one helper in place of a `List`.\n'
+    '`SizeAtLeast` makes no block required: it accepts an absent block.';
+
 enum _HintDialect { framework, flatFramework, aws, azurerm }
 
 const _azurermSources =
@@ -683,7 +719,7 @@ List<String> unresolvedSiteErrors(
   return [
     for (final site in found.toList()..sort())
       if (!ledger.containsKey(site))
-        'unresolved value-set validator: $site (resolve it in the scanner, '
+        'unresolved validator: $site (resolve it in the scanner, '
             'or give a reason in tool/provider_hints_unresolved.yaml)',
     for (final key in ledger.keys.toList()..sort())
       if (!found.contains(key))
@@ -721,6 +757,99 @@ Future<Directory> _download(String repo, String version) async {
   ]);
   if (tar.exitCode != 0) _fail(_exitFetch, 'tar: ${tar.stderr}');
   return tmp;
+}
+
+/// Scans a plugin-framework provider whose resources live under
+/// `internal/services/`.
+AwsHintsScan scanFrameworkProvider(
+  Directory root, {
+  required String provider,
+  required Iterable<String> knownTypes,
+}) {
+  final services = Directory(p.join(root.path, 'internal', 'services'));
+  if (!services.existsSync()) {
+    throw FileSystemException(
+      'no internal/services and no internal/provider/*_resource.go',
+      root.path,
+    );
+  }
+  final goMod = File(p.join(root.path, 'go.mod')).readAsStringSync();
+  final module = RegExp(
+    r'^module\s+(\S+)',
+    multiLine: true,
+  ).firstMatch(goMod)!.group(1)!;
+  final sets = FrameworkValueSets(root, module, external: (_) => null);
+  final dirs = services.listSync().whereType<Directory>().toList()
+    ..sort((a, b) => a.path.compareTo(b.path));
+  final sources = [
+    for (final dir in dirs)
+      for (final source in resourceSources(dir))
+        (source: source, typeNameSrc: source.typeName.readAsStringSync()),
+  ];
+  final claimed = {
+    for (final s in sources)
+      ?resourceTypeName(s.typeNameSrc, provider: provider),
+  };
+  final unclaimed = [
+    for (final t in knownTypes)
+      if (!claimed.contains(t)) t,
+  ];
+  final result = AwsHintsScan({});
+  for (final s in sources) {
+    final types = resourceTypeNames(
+      s.typeNameSrc,
+      provider: provider,
+      knownTypes: unclaimed,
+    );
+    if (types.isEmpty) continue;
+    final sourcePath = p.relative(s.source.schema.path, from: root.path);
+    final src = s.source.schema.readAsStringSync();
+    final imports = parseGoImports(src);
+    final packageDir = p.posix.joinAll(
+      p.split(p.relative(s.source.schema.parent.path, from: root.path)),
+    );
+    final FrameworkSchemaScan scan;
+    try {
+      scan = scanFrameworkSchema(
+        src,
+        readValueSet: (toks, i) => sets.read(
+          toks,
+          i,
+          imports: imports,
+          packagePath: '$module/$packageDir',
+        ),
+      );
+    } on FormatException catch (e) {
+      throw FormatException('$sourcePath: ${e.message}');
+    }
+    result
+      ..groupValidators += scan.groups.length + scan.atMostOne.length
+      ..unresolvedGroups += scan.unresolved;
+    final switches = scanCreateSwitches(s.source.typeName);
+    final validated = {
+      for (final h in scan.hints) h.dotted,
+      ...scan.unresolvedSites,
+    };
+    for (final type in types) {
+      result.unresolvedSites.addAll([
+        for (final site in scan.unresolvedSites) '$type $site',
+        for (final site in switches.unresolvedSites)
+          if (!validated.contains(site)) '$type $site',
+      ]);
+      result.byType[type] = (
+        sourcePath: sourcePath,
+        hints: [
+          ...scan.hints,
+          for (final h in switches.hints)
+            if (!validated.contains(h.dotted)) h,
+        ],
+        groups: scan.groups,
+        atMostOne: scan.atMostOne,
+      );
+      result.unsealed.addAll([for (final u in scan.unsealed) '$type $u']);
+    }
+  }
+  return result;
 }
 
 Future<void> main(List<String> args) async {
@@ -783,8 +912,7 @@ Future<void> main(List<String> args) async {
       : _HintDialect.framework;
   final found = byKind((_) => <String, AwsTypeHints>{});
   final unsealed = <String>[];
-  var groupValidators = 0;
-  var unresolvedGroups = 0;
+  var blockLimits = const <String, BlockLimits>{};
   if (dialect == _HintDialect.aws) {
     var sdk = sdkDir;
     if (sdk == null) {
@@ -808,6 +936,22 @@ Future<void> main(List<String> args) async {
       'validator(s), ${scan.unresolvedGroups} relation validator(s) not '
       'evaluable (dropped)',
     );
+    final unread = unreadBlockLimits(
+      schemas.resources,
+      scan.blockLimits,
+      scanned: scan.byType.keys.toSet(),
+    );
+    for (final MapEntry(:key, :value) in unread.entries) {
+      print('block limit not read: $key ($value)');
+    }
+    final unresolved = unresolvedSiteErrors(
+      unread.keys.toList(),
+      readUnresolvedLedger(provider),
+    );
+    if (unresolved.isNotEmpty) {
+      _fail(_exitData, unresolved.join('\n'));
+    }
+    blockLimits = scan.blockLimits;
   } else if (dialect == _HintDialect.azurerm) {
     final scan = scanAzurermProvider(root);
     found.resources.addAll(scan.byType);
@@ -860,77 +1004,32 @@ Future<void> main(List<String> args) async {
       'relation validator(s) not evaluable (dropped)',
     );
   } else {
-    final services = Directory(p.join(root.path, 'internal', 'services'));
-    if (!services.existsSync()) {
-      _fail(
-        _exitFetch,
-        'no internal/services and no internal/provider/*_resource.go under '
-        '${root.path}',
+    final AwsHintsScan scan;
+    try {
+      scan = scanFrameworkProvider(
+        root,
+        provider: provider,
+        knownTypes: schemas.resources.keys,
       );
-    }
-    final unread = <String>[];
-    final unresolvedSites = <String>[];
-    final dirs = services.listSync().whereType<Directory>().toList()
-      ..sort((a, b) => a.path.compareTo(b.path));
-    for (final dir in dirs) {
-      for (final source in resourceSources(dir)) {
-        final types = resourceTypeNames(
-          source.typeName.readAsStringSync(),
-          provider: provider,
-          knownTypes: schemas.resources.keys,
-        );
-        if (types.isEmpty) continue;
-        final sourcePath = p.relative(source.schema.path, from: root.path);
-        final FrameworkSchemaScan scan;
-        try {
-          scan = scanFrameworkSchema(source.schema.readAsStringSync());
-        } on FormatException catch (e) {
-          _fail(_exitData, '$sourcePath: ${e.message}');
-        }
-        groupValidators += scan.groups.length + scan.atMostOne.length;
-        unresolvedGroups += scan.unresolved;
-        final switches = scanCreateSwitches(source.typeName);
-        final validated = {
-          for (final h in scan.hints) h.dotted,
-          ...scan.unresolvedSites,
-        };
-        for (final type in types) {
-          unread.addAll([for (final s in scan.unresolvedSites) '$type.$s']);
-          unresolvedSites.addAll([
-            for (final s in switches.unresolvedSites)
-              if (!validated.contains(s)) '$type $s',
-          ]);
-          found.resources[type] = (
-            sourcePath: sourcePath,
-            hints: [
-              ...scan.hints,
-              for (final h in switches.hints)
-                if (!validated.contains(h.dotted)) h,
-            ],
-            groups: scan.groups,
-            atMostOne: scan.atMostOne,
-          );
-          for (final s in scan.unsealed) {
-            unsealed.add('$type $s');
-          }
-        }
-      }
+    } on FileSystemException catch (e) {
+      _fail(_exitFetch, '${e.message} under ${e.path}');
+    } on FormatException catch (e) {
+      _fail(_exitData, e.message);
     }
     final unresolved = unresolvedSiteErrors(
-      unresolvedSites,
+      scan.unresolvedSites,
       readUnresolvedLedger(provider),
     );
     if (unresolved.isNotEmpty) {
       _fail(_exitData, unresolved.join('\n'));
     }
+    found.resources.addAll(scan.byType);
+    unsealed.addAll(scan.unsealed);
     print(
-      'extract_provider_hints: $groupValidators exactly-one / '
-      'at-most-one group(s) in resource schemas, $unresolvedGroups '
+      'extract_provider_hints: ${scan.groupValidators} exactly-one / '
+      'at-most-one group(s) in resource schemas, ${scan.unresolvedGroups} '
       'relation validator(s) not evaluable (dropped)',
     );
-    for (final s in unread) {
-      print('skipped: $s (a value-set validator without literal values)');
-    }
   }
 
   final HintsWriteReport report;
@@ -940,6 +1039,7 @@ Future<void> main(List<String> args) async {
       repo: repo,
       version: version,
       found: found,
+      blockLimits: blockLimits,
       schemas: schemas,
       readme: _readme(repo: repo, schemaDir: schemaDir, dialect: dialect),
     );
@@ -954,8 +1054,9 @@ Future<void> main(List<String> args) async {
   }
   print(
     'extract_provider_hints: wrote ${report.hints} enum hint(s), '
-    '${report.groups} exactly-one group(s) and ${report.atMostOne} '
-    'at-most-one group(s) for ${report.files} type(s) to '
+    '${report.groups} exactly-one group(s), ${report.atMostOne} '
+    'at-most-one group(s), ${report.requiredBlocks} required block(s) and '
+    '${report.singleBlocks} single block(s) for ${report.files} type(s) to '
     '${providerHintsDir(schemaDir, WrapperOverrideKind.resource)}',
   );
 }
@@ -965,8 +1066,22 @@ final class HintsWriteReport {
   var hints = 0;
   var groups = 0;
   var atMostOne = 0;
+  var requiredBlocks = 0;
+  var singleBlocks = 0;
 
   final skipped = <String>[];
+}
+
+bool _isListBlock(Map<String, dynamic> block, List<String> path) {
+  Map<String, dynamic>? current = block;
+  Map<String, dynamic>? body;
+  for (final name in path) {
+    body =
+        (current?['block_types'] as Map<String, dynamic>?)?[name]
+            as Map<String, dynamic>?;
+    current = body?['block'] as Map<String, dynamic>?;
+  }
+  return const {'list', 'set'}.contains(body?['nesting_mode']);
 }
 
 HintsWriteReport writeProviderHints({
@@ -976,6 +1091,7 @@ HintsWriteReport writeProviderHints({
   required ByKind<Map<String, AwsTypeHints>> found,
   required ByKind<Map<String, Map<String, dynamic>>> schemas,
   required String readme,
+  Map<String, BlockLimits> blockLimits = const {},
 }) {
   final root = Directory(providerHintsDir(schemaDir, .resource));
   if (root.existsSync()) root.deleteSync(recursive: true);
@@ -1026,7 +1142,29 @@ HintsWriteReport writeProviderHints({
             notString.add('$label.${h.dotted}');
         }
       }
-      if (kept.isEmpty && keptGroups.isEmpty && keptAtMostOne.isEmpty) {
+      final limits = kind == WrapperOverrideKind.resource
+          ? blockLimits[type] ?? const <String, BlockLimit>{}
+          : const <String, BlockLimit>{};
+      final listed = <String, BlockLimit>{};
+      for (final MapEntry(key: path, value: limit) in limits.entries) {
+        if (!limit.required && !limit.single) continue;
+        if (_isListBlock(block, path.split('.'))) {
+          listed[path] = limit;
+        } else {
+          report.skipped.add('$label.$path (no list or set block)');
+        }
+      }
+      List<String> limited(bool Function(BlockLimit limit) test) => [
+        for (final MapEntry(key: path, value: limit) in listed.entries)
+          if (test(limit)) path,
+      ];
+      final requiredBlocks = limited((l) => l.required);
+      final singleBlocks = limited((l) => l.single);
+      if (kept.isEmpty &&
+          keptGroups.isEmpty &&
+          keptAtMostOne.isEmpty &&
+          requiredBlocks.isEmpty &&
+          singleBlocks.isEmpty) {
         continue;
       }
       out.createSync(recursive: true);
@@ -1038,13 +1176,17 @@ HintsWriteReport writeProviderHints({
           hints: kept,
           groups: keptGroups,
           atMostOne: keptAtMostOne,
+          requiredBlocks: requiredBlocks,
+          singleBlocks: singleBlocks,
         ),
       );
       report
         ..files += 1
         ..hints += kept.length
         ..groups += keptGroups.length
-        ..atMostOne += keptAtMostOne.length;
+        ..atMostOne += keptAtMostOne.length
+        ..requiredBlocks += requiredBlocks.length
+        ..singleBlocks += singleBlocks.length;
     }
   }
   if (notString.isNotEmpty) {

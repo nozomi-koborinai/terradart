@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
 import '../apigee/google_apigee_space.dart' show GoogleApigeeSpace;
 
 /// Sensitive field paths for `google_apigee_api_product`.
@@ -180,7 +181,7 @@ final class ApigeeApiProductGraphqlOperationGroupOperations {
 
   final TfArg<String>? operation;
 
-  final EnumList<ApigeeApiProductOperationTypes>? operationTypes;
+  final List<ApigeeApiProductOperationTypes>? operationTypes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -197,6 +198,8 @@ extension type const ApigeeApiProductOperationTypes._(TfArg<String> _)
   ApigeeApiProductOperationTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ApigeeApiProductOperationTypes.arg(TfArg<String> arg) : this._(arg);
+  ApigeeApiProductOperationTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const query = ApigeeApiProductOperationTypes._(TfArgLiteral('query'));
   static const mutation = ApigeeApiProductOperationTypes._(
@@ -394,7 +397,7 @@ final class GoogleApigeeApiProduct extends Resource {
     TfArg<String>? description,
     ApigeeApiProductApprovalType? approvalType,
     TfArg<List<String>>? apiResources,
-    TfArg<List<String>>? environments,
+    List<RefTo<GoogleApigeeEnvironment>>? environments,
     TfArg<List<String>>? proxies,
     TfArg<List<String>>? scopes,
     RefTo<GoogleApigeeSpace>? space,
@@ -420,7 +423,7 @@ final class GoogleApigeeApiProduct extends Resource {
            'description': ?description,
            'approval_type': ?approvalType,
            'api_resources': ?apiResources,
-           'environments': ?environments,
+           'environments': ?environments?.encodeAs('name'),
            'proxies': ?proxies,
            'scopes': ?scopes,
            'space': ?space?.encodeAs('space_id'),

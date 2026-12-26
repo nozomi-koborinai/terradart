@@ -201,8 +201,7 @@ final class SharedImageVersionUefi {
     this.additionalSignatures,
   });
 
-  final EnumList<SharedImageVersionSignatureTemplateNames>
-  signatureTemplateNames;
+  final List<SharedImageVersionSignatureTemplateNames> signatureTemplateNames;
 
   final SharedImageVersionAdditionalSignatures? additionalSignatures;
 
@@ -222,23 +221,25 @@ extension type const SharedImageVersionSignatureTemplateNames._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SharedImageVersionSignatureTemplateNames.arg(TfArg<String> arg)
     : this._(arg);
+  SharedImageVersionSignatureTemplateNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const microsoftueficertificateauthoritytemplate =
+  static const microsoftUefiCertificateAuthorityTemplate =
       SharedImageVersionSignatureTemplateNames._(
         TfArgLiteral('MicrosoftUefiCertificateAuthorityTemplate'),
       );
-  static const microsoftwindowstemplate =
+  static const microsoftWindowsTemplate =
       SharedImageVersionSignatureTemplateNames._(
         TfArgLiteral('MicrosoftWindowsTemplate'),
       );
-  static const nosignaturetemplate = SharedImageVersionSignatureTemplateNames._(
+  static const noSignatureTemplate = SharedImageVersionSignatureTemplateNames._(
     TfArgLiteral('NoSignatureTemplate'),
   );
 
   static const List<SharedImageVersionSignatureTemplateNames> values = [
-    microsoftueficertificateauthoritytemplate,
-    microsoftwindowstemplate,
-    nosignaturetemplate,
+    microsoftUefiCertificateAuthorityTemplate,
+    microsoftWindowsTemplate,
+    noSignatureTemplate,
   ];
 }
 

@@ -69,8 +69,7 @@ final class ZeroTrustOrganizationMfaConfig {
     this.sessionDuration,
   });
 
-  final EnumList<ZeroTrustOrganizationAllowedAuthenticators>?
-  allowedAuthenticators;
+  final List<ZeroTrustOrganizationAllowedAuthenticators>? allowedAuthenticators;
 
   final TfArg<String>? amrMatchingSessionDuration;
 
@@ -98,6 +97,8 @@ extension type const ZeroTrustOrganizationAllowedAuthenticators._(
     : this._(TfArg.expression(template));
   const ZeroTrustOrganizationAllowedAuthenticators.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustOrganizationAllowedAuthenticators.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const totp = ZeroTrustOrganizationAllowedAuthenticators._(
     TfArgLiteral('totp'),
@@ -142,7 +143,7 @@ final class ZeroTrustOrganizationMfaPivKeyRequirements {
 
   final TfArg<List<num>>? sshKeySize;
 
-  final EnumList<ZeroTrustOrganizationSshKeyType>? sshKeyType;
+  final List<ZeroTrustOrganizationSshKeyType>? sshKeyType;
 
   final ZeroTrustOrganizationTouchPolicy? touchPolicy;
 
@@ -186,6 +187,8 @@ extension type const ZeroTrustOrganizationSshKeyType._(TfArg<String> _)
   ZeroTrustOrganizationSshKeyType.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustOrganizationSshKeyType.arg(TfArg<String> arg) : this._(arg);
+  ZeroTrustOrganizationSshKeyType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ecdsa = ZeroTrustOrganizationSshKeyType._(TfArgLiteral('ecdsa'));
   static const ed25519 = ZeroTrustOrganizationSshKeyType._(

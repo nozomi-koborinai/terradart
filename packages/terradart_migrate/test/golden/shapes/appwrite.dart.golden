@@ -7,6 +7,7 @@ library;
 
 import 'package:terradart_appwrite/functions.dart';
 import 'package:terradart_appwrite/mongo.dart';
+import 'package:terradart_appwrite/project.dart';
 import 'package:terradart_appwrite/provider.dart';
 import 'package:terradart_appwrite/storage.dart';
 
@@ -25,6 +26,7 @@ final class ShapesAppwriteStack extends Stack {
       'backup_secret_key',
       sensitive: true,
     );
+    final envResources = variable<List<String>>('env_resources');
     final fn = add(
       AppwriteFunction(
         'fn',
@@ -46,7 +48,7 @@ final class ShapesAppwriteStack extends Stack {
         'literal',
         name: .literal('literal'),
         compression: .gzip,
-        permissions: .literal([.read(.any), .write(.users())]),
+        permissions: [.read(.any), .write(.users())],
       ),
     );
     add(
@@ -68,7 +70,7 @@ final class ShapesAppwriteStack extends Stack {
         'unlisted',
         name: .literal('unlisted'),
         compression: .arg(.literal('unlisted')),
-        permissions: .literal([.read(.any), .write(.users())]),
+        permissions: [.read(.any), .write(.users())],
       ),
     );
     final mongo = add(AppwriteMongoDatabase('mongo', name: .literal('shapes')));
@@ -80,6 +82,27 @@ final class ShapesAppwriteStack extends Stack {
         databaseId: mongo.ref,
         secretKey: backupSecretKey,
         storageProvider: .s3,
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'literal',
+        name: .literal('literal'),
+        resources: [.user, .database],
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'variable',
+        name: .literal('variable'),
+        resources: [.allOf(envResources)],
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'expression',
+        name: .literal('expression'),
+        resources: [.allOf(.expression(r'${distinct(var.env_resources)}'))],
       ),
     );
   }

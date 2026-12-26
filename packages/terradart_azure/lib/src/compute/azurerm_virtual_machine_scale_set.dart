@@ -185,15 +185,41 @@ final class VirtualMachineScaleSetExtension {
 final class VirtualMachineScaleSetIdentity {
   const VirtualMachineScaleSetIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final VirtualMachineScaleSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const VirtualMachineScaleSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  VirtualMachineScaleSetType.variable(String name)
+    : this._(TfArg.variable(name));
+  VirtualMachineScaleSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const VirtualMachineScaleSetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = VirtualMachineScaleSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = VirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = VirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<VirtualMachineScaleSetType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_profile` block of
@@ -267,13 +293,13 @@ final class VirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
-  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  final List<RefTo<AzurermLbBackendAddressPool>>?
   loadBalancerBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermLbNatPool>>>? loadBalancerInboundNatRulesIds;
+  final List<RefTo<AzurermLbNatPool>>? loadBalancerInboundNatRulesIds;
 
   final TfArg<String> name;
 
@@ -640,14 +666,14 @@ extension type const VirtualMachineScaleSetManagedDiskType._(TfArg<String> _)
   static const standardLrs = VirtualMachineScaleSetManagedDiskType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = VirtualMachineScaleSetManagedDiskType._(
+  static const standardSsdLrs = VirtualMachineScaleSetManagedDiskType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
 
   static const List<VirtualMachineScaleSetManagedDiskType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
+    standardSsdLrs,
   ];
 }
 

@@ -112,7 +112,7 @@ extension type const ComputeoptimizerRecommendationPreferencesResourceType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const autoscalinggroup =
+  static const autoScalingGroup =
       ComputeoptimizerRecommendationPreferencesResourceType._(
         TfArgLiteral('AutoScalingGroup'),
       );
@@ -120,21 +120,21 @@ extension type const ComputeoptimizerRecommendationPreferencesResourceType._(
       ComputeoptimizerRecommendationPreferencesResourceType._(
         TfArgLiteral('Ec2Instance'),
       );
-  static const rdsdbinstance =
+  static const rdsDbinstance =
       ComputeoptimizerRecommendationPreferencesResourceType._(
         TfArgLiteral('RdsDBInstance'),
       );
-  static const auroradbclusterstorage =
+  static const auroraDbclusterStorage =
       ComputeoptimizerRecommendationPreferencesResourceType._(
         TfArgLiteral('AuroraDBClusterStorage'),
       );
 
   static const List<ComputeoptimizerRecommendationPreferencesResourceType>
   values = [
-    autoscalinggroup,
+    autoScalingGroup,
     ec2instance,
-    rdsdbinstance,
-    auroradbclusterstorage,
+    rdsDbinstance,
+    auroraDbclusterStorage,
   ];
 }
 
@@ -153,11 +153,11 @@ extension type const ComputeoptimizerRecommendationPreferencesSavingsEstimationM
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const afterdiscounts =
+  static const afterDiscounts =
       ComputeoptimizerRecommendationPreferencesSavingsEstimationMode._(
         TfArgLiteral('AfterDiscounts'),
       );
-  static const beforediscounts =
+  static const beforeDiscounts =
       ComputeoptimizerRecommendationPreferencesSavingsEstimationMode._(
         TfArgLiteral('BeforeDiscounts'),
       );
@@ -165,7 +165,7 @@ extension type const ComputeoptimizerRecommendationPreferencesSavingsEstimationM
   static const List<
     ComputeoptimizerRecommendationPreferencesSavingsEstimationMode
   >
-  values = [afterdiscounts, beforediscounts];
+  values = [afterDiscounts, beforeDiscounts];
 }
 
 /// Typed helper for the `external_metrics_preference` block of
@@ -200,7 +200,7 @@ extension type const ComputeoptimizerRecommendationPreferencesSource._(
   static const dynatrace = ComputeoptimizerRecommendationPreferencesSource._(
     TfArgLiteral('Dynatrace'),
   );
-  static const newrelic = ComputeoptimizerRecommendationPreferencesSource._(
+  static const newRelic = ComputeoptimizerRecommendationPreferencesSource._(
     TfArgLiteral('NewRelic'),
   );
   static const instana = ComputeoptimizerRecommendationPreferencesSource._(
@@ -210,7 +210,7 @@ extension type const ComputeoptimizerRecommendationPreferencesSource._(
   static const List<ComputeoptimizerRecommendationPreferencesSource> values = [
     datadog,
     dynatrace,
-    newrelic,
+    newRelic,
     instana,
   ];
 }
@@ -312,7 +312,7 @@ extension type const ComputeoptimizerRecommendationPreferencesPreferredResourceN
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const ec2instancetypes =
+  static const ec2instanceTypes =
       ComputeoptimizerRecommendationPreferencesPreferredResourceName._(
         TfArgLiteral('Ec2InstanceTypes'),
       );
@@ -320,7 +320,7 @@ extension type const ComputeoptimizerRecommendationPreferencesPreferredResourceN
   static const List<
     ComputeoptimizerRecommendationPreferencesPreferredResourceName
   >
-  values = [ec2instancetypes];
+  values = [ec2instanceTypes];
 }
 
 /// Typed helper for the `scope` block of
@@ -360,16 +360,16 @@ extension type const ComputeoptimizerRecommendationPreferencesScopeName._(
       ComputeoptimizerRecommendationPreferencesScopeName._(
         TfArgLiteral('Organization'),
       );
-  static const accountid = ComputeoptimizerRecommendationPreferencesScopeName._(
+  static const accountId = ComputeoptimizerRecommendationPreferencesScopeName._(
     TfArgLiteral('AccountId'),
   );
-  static const resourcearn =
+  static const resourceArn =
       ComputeoptimizerRecommendationPreferencesScopeName._(
         TfArgLiteral('ResourceArn'),
       );
 
   static const List<ComputeoptimizerRecommendationPreferencesScopeName> values =
-      [organization, accountid, resourcearn];
+      [organization, accountId, resourceArn];
 }
 
 /// Typed helper for the `utilization_preference` block of
@@ -378,19 +378,18 @@ extension type const ComputeoptimizerRecommendationPreferencesScopeName._(
 final class ComputeoptimizerRecommendationPreferencesUtilizationPreference {
   const ComputeoptimizerRecommendationPreferencesUtilizationPreference({
     required this.metricName,
-    this.metricParameters,
+    required this.metricParameters,
   });
 
   final ComputeoptimizerRecommendationPreferencesMetricName metricName;
 
-  final List<ComputeoptimizerRecommendationPreferencesMetricParameters>?
+  final ComputeoptimizerRecommendationPreferencesMetricParameters
   metricParameters;
 
   @internal
   Map<String, Object?> encode() => {
     'metric_name': metricName.toTfJson(),
-    if (metricParameters != null)
-      'metric_parameters': [for (final e in metricParameters!) e.encode()],
+    'metric_parameters': [metricParameters.encode()],
   };
 }
 
@@ -408,17 +407,17 @@ extension type const ComputeoptimizerRecommendationPreferencesMetricName._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const cpuutilization =
+  static const cpuUtilization =
       ComputeoptimizerRecommendationPreferencesMetricName._(
         TfArgLiteral('CpuUtilization'),
       );
-  static const memoryutilization =
+  static const memoryUtilization =
       ComputeoptimizerRecommendationPreferencesMetricName._(
         TfArgLiteral('MemoryUtilization'),
       );
 
   static const List<ComputeoptimizerRecommendationPreferencesMetricName>
-  values = [cpuutilization, memoryutilization];
+  values = [cpuUtilization, memoryUtilization];
 }
 
 /// Typed helper for the `utilization_preference.metric_parameters` block of
@@ -510,11 +509,11 @@ final class AwsComputeoptimizerRecommendationPreferences extends Resource {
     required ComputeoptimizerRecommendationPreferencesResourceType resourceType,
     ComputeoptimizerRecommendationPreferencesSavingsEstimationMode?
     savingsEstimationMode,
-    List<ComputeoptimizerRecommendationPreferencesExternalMetricsPreference>?
+    ComputeoptimizerRecommendationPreferencesExternalMetricsPreference?
     externalMetricsPreference,
     List<ComputeoptimizerRecommendationPreferencesPreferredResource>?
     preferredResource,
-    List<ComputeoptimizerRecommendationPreferencesScope>? scope,
+    required ComputeoptimizerRecommendationPreferencesScope scope,
     List<ComputeoptimizerRecommendationPreferencesUtilizationPreference>?
     utilizationPreference,
     super.lifecycle,
@@ -532,14 +531,13 @@ final class AwsComputeoptimizerRecommendationPreferences extends Resource {
            'savings_estimation_mode': ?savingsEstimationMode,
            if (externalMetricsPreference != null)
              'external_metrics_preference': TfArg.literal([
-               for (final e in externalMetricsPreference) e.encode(),
+               externalMetricsPreference.encode(),
              ]),
            if (preferredResource != null)
              'preferred_resource': TfArg.literal([
                for (final e in preferredResource) e.encode(),
              ]),
-           if (scope != null)
-             'scope': TfArg.literal([for (final e in scope) e.encode()]),
+           'scope': TfArg.literal([scope.encode()]),
            if (utilizationPreference != null)
              'utilization_preference': TfArg.literal([
                for (final e in utilizationPreference) e.encode(),

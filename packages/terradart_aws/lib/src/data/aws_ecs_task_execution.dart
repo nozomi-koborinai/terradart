@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../ecs/aws_ecs_capacity_provider.dart' show AwsEcsCapacityProvider;
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
 import '../ecs/aws_ecs_task_definition.dart' show AwsEcsTaskDefinition;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
@@ -24,14 +25,14 @@ final class DataEcsTaskExecutionCapacityProviderStrategy {
 
   final TfArg<num>? base;
 
-  final TfArg<String> capacityProvider;
+  final RefTo<AwsEcsCapacityProvider> capacityProvider;
 
   final TfArg<num>? weight;
 
   @internal
   Map<String, Object?> encode() => {
     'base': ?base?.toTfJson(),
-    'capacity_provider': capacityProvider.toTfJson(),
+    'capacity_provider': capacityProvider.encodeAs('name').toTfJson(),
     'weight': ?weight?.toTfJson(),
   };
 }
@@ -48,9 +49,9 @@ final class DataEcsTaskExecutionNetworkConfiguration {
 
   final TfArg<bool>? assignPublicIp;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

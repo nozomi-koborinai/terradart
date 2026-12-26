@@ -40,7 +40,7 @@ final class KeyVaultNetworkAcls {
 
   final TfArg<List<String>>? ipRules;
 
-  final TfArg<List<RefTo<AzurermSubnet>>>? virtualNetworkSubnetIds;
+  final List<RefTo<AzurermSubnet>>? virtualNetworkSubnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -61,10 +61,10 @@ extension type const KeyVaultBypass._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KeyVaultBypass.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureservices = KeyVaultBypass._(TfArgLiteral('AzureServices'));
+  static const azureServices = KeyVaultBypass._(TfArgLiteral('AzureServices'));
   static const none = KeyVaultBypass._(TfArgLiteral('None'));
 
-  static const List<KeyVaultBypass> values = [azureservices, none];
+  static const List<KeyVaultBypass> values = [azureServices, none];
 }
 
 /// `default_action` — derived from the provider schema description.

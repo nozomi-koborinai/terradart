@@ -22,16 +22,16 @@ extension type const StoragegatewaySmbFileShareAuthentication._(TfArg<String> _)
   const StoragegatewaySmbFileShareAuthentication.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const activedirectory = StoragegatewaySmbFileShareAuthentication._(
+  static const activeDirectory = StoragegatewaySmbFileShareAuthentication._(
     TfArgLiteral('ActiveDirectory'),
   );
-  static const guestaccess = StoragegatewaySmbFileShareAuthentication._(
+  static const guestAccess = StoragegatewaySmbFileShareAuthentication._(
     TfArgLiteral('GuestAccess'),
   );
 
   static const List<StoragegatewaySmbFileShareAuthentication> values = [
-    activedirectory,
-    guestaccess,
+    activeDirectory,
+    guestAccess,
   ];
 }
 
@@ -47,16 +47,16 @@ extension type const StoragegatewaySmbFileShareCaseSensitivity._(
   const StoragegatewaySmbFileShareCaseSensitivity.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const clientspecified = StoragegatewaySmbFileShareCaseSensitivity._(
+  static const clientSpecified = StoragegatewaySmbFileShareCaseSensitivity._(
     TfArgLiteral('ClientSpecified'),
   );
-  static const casesensitive = StoragegatewaySmbFileShareCaseSensitivity._(
+  static const caseSensitive = StoragegatewaySmbFileShareCaseSensitivity._(
     TfArgLiteral('CaseSensitive'),
   );
 
   static const List<StoragegatewaySmbFileShareCaseSensitivity> values = [
-    clientspecified,
-    casesensitive,
+    clientSpecified,
+    caseSensitive,
   ];
 }
 

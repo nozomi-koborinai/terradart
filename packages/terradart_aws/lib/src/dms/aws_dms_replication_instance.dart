@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dms/aws_dms_replication_subnet_group.dart'
+    show AwsDmsReplicationSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
@@ -70,9 +72,9 @@ final class AwsDmsReplicationInstance extends Resource {
     TfArg<String>? region,
     required TfArg<String> replicationInstanceClass,
     required TfArg<String> replicationInstanceId,
-    TfArg<String>? replicationSubnetGroupId,
+    RefTo<AwsDmsReplicationSubnetGroup>? replicationSubnetGroupId,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     DmsReplicationInstanceKerberosAuthenticationSettings?
     kerberosAuthenticationSettings,
     super.lifecycle,
@@ -97,7 +99,9 @@ final class AwsDmsReplicationInstance extends Resource {
            'region': ?region,
            'replication_instance_class': replicationInstanceClass,
            'replication_instance_id': replicationInstanceId,
-           'replication_subnet_group_id': ?replicationSubnetGroupId,
+           'replication_subnet_group_id': ?replicationSubnetGroupId?.encodeAs(
+             'replication_subnet_group_id',
+           ),
            'tags': ?tags,
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
            if (kerberosAuthenticationSettings != null)

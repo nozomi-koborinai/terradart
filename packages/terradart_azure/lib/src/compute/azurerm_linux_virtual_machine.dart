@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
 import '../compute/azurerm_dedicated_host.dart' show AzurermDedicatedHost;
 import '../compute/azurerm_dedicated_host_group.dart'
     show AzurermDedicatedHostGroup;
@@ -144,16 +146,16 @@ extension type const LinuxVirtualMachinePatchAssessmentMode._(TfArg<String> _)
   const LinuxVirtualMachinePatchAssessmentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const automaticbyplatform = LinuxVirtualMachinePatchAssessmentMode._(
+  static const automaticByPlatform = LinuxVirtualMachinePatchAssessmentMode._(
     TfArgLiteral('AutomaticByPlatform'),
   );
-  static const imagedefault = LinuxVirtualMachinePatchAssessmentMode._(
+  static const imageDefault = LinuxVirtualMachinePatchAssessmentMode._(
     TfArgLiteral('ImageDefault'),
   );
 
   static const List<LinuxVirtualMachinePatchAssessmentMode> values = [
-    automaticbyplatform,
-    imagedefault,
+    automaticByPlatform,
+    imageDefault,
   ];
 }
 
@@ -166,16 +168,16 @@ extension type const LinuxVirtualMachinePatchMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxVirtualMachinePatchMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const automaticbyplatform = LinuxVirtualMachinePatchMode._(
+  static const automaticByPlatform = LinuxVirtualMachinePatchMode._(
     TfArgLiteral('AutomaticByPlatform'),
   );
-  static const imagedefault = LinuxVirtualMachinePatchMode._(
+  static const imageDefault = LinuxVirtualMachinePatchMode._(
     TfArgLiteral('ImageDefault'),
   );
 
   static const List<LinuxVirtualMachinePatchMode> values = [
-    automaticbyplatform,
-    imagedefault,
+    automaticByPlatform,
+    imageDefault,
   ];
 }
 
@@ -206,7 +208,7 @@ extension type const LinuxVirtualMachineRebootSetting._(TfArg<String> _)
   static const always = LinuxVirtualMachineRebootSetting._(
     TfArgLiteral('Always'),
   );
-  static const ifrequired = LinuxVirtualMachineRebootSetting._(
+  static const ifRequired = LinuxVirtualMachineRebootSetting._(
     TfArgLiteral('IfRequired'),
   );
   static const never = LinuxVirtualMachineRebootSetting._(
@@ -215,7 +217,7 @@ extension type const LinuxVirtualMachineRebootSetting._(TfArg<String> _)
 
   static const List<LinuxVirtualMachineRebootSetting> values = [
     always,
-    ifrequired,
+    ifRequired,
     never,
   ];
 }
@@ -564,15 +566,40 @@ final class LinuxVirtualMachineGalleryApplication {
 final class LinuxVirtualMachineIdentity {
   const LinuxVirtualMachineIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxVirtualMachineType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxVirtualMachineType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxVirtualMachineType.variable(String name) : this._(TfArg.variable(name));
+  LinuxVirtualMachineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxVirtualMachineType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxVirtualMachineType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxVirtualMachineType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxVirtualMachineType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxVirtualMachineType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `os_disk` block of
@@ -697,17 +724,17 @@ extension type const LinuxVirtualMachineCaching._(TfArg<String> _)
   const LinuxVirtualMachineCaching.arg(TfArg<String> arg) : this._(arg);
 
   static const none = LinuxVirtualMachineCaching._(TfArgLiteral('None'));
-  static const readonly = LinuxVirtualMachineCaching._(
+  static const readOnly = LinuxVirtualMachineCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = LinuxVirtualMachineCaching._(
+  static const readWrite = LinuxVirtualMachineCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<LinuxVirtualMachineCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 
@@ -723,17 +750,17 @@ extension type const LinuxVirtualMachineSecurityEncryptionType._(
   const LinuxVirtualMachineSecurityEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const vmgueststateonly = LinuxVirtualMachineSecurityEncryptionType._(
+  static const vmguestStateOnly = LinuxVirtualMachineSecurityEncryptionType._(
     TfArgLiteral('VMGuestStateOnly'),
   );
-  static const diskwithvmgueststate =
+  static const diskWithVmguestState =
       LinuxVirtualMachineSecurityEncryptionType._(
         TfArgLiteral('DiskWithVMGuestState'),
       );
 
   static const List<LinuxVirtualMachineSecurityEncryptionType> values = [
-    vmgueststateonly,
-    diskwithvmgueststate,
+    vmguestStateOnly,
+    diskWithVmguestState,
   ];
 }
 
@@ -753,10 +780,10 @@ extension type const LinuxVirtualMachineStorageAccountType._(TfArg<String> _)
   static const standardLrs = LinuxVirtualMachineStorageAccountType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = LinuxVirtualMachineStorageAccountType._(
+  static const standardSsdLrs = LinuxVirtualMachineStorageAccountType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = LinuxVirtualMachineStorageAccountType._(
+  static const standardSsdZrs = LinuxVirtualMachineStorageAccountType._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
   static const premiumZrs = LinuxVirtualMachineStorageAccountType._(
@@ -766,8 +793,8 @@ extension type const LinuxVirtualMachineStorageAccountType._(TfArg<String> _)
   static const List<LinuxVirtualMachineStorageAccountType> values = [
     premiumLrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
     premiumZrs,
   ];
 }
@@ -815,20 +842,20 @@ extension type const LinuxVirtualMachinePlacement._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxVirtualMachinePlacement.arg(TfArg<String> arg) : this._(arg);
 
-  static const cachedisk = LinuxVirtualMachinePlacement._(
+  static const cacheDisk = LinuxVirtualMachinePlacement._(
     TfArgLiteral('CacheDisk'),
   );
-  static const nvmedisk = LinuxVirtualMachinePlacement._(
+  static const nvmeDisk = LinuxVirtualMachinePlacement._(
     TfArgLiteral('NvmeDisk'),
   );
-  static const resourcedisk = LinuxVirtualMachinePlacement._(
+  static const resourceDisk = LinuxVirtualMachinePlacement._(
     TfArgLiteral('ResourceDisk'),
   );
 
   static const List<LinuxVirtualMachinePlacement> values = [
-    cachedisk,
-    nvmedisk,
-    resourcedisk,
+    cacheDisk,
+    nvmeDisk,
+    resourceDisk,
   ];
 }
 
@@ -975,7 +1002,7 @@ final class AzurermLinuxVirtualMachine extends Resource {
     TfArg<bool>? allowExtensionOperations,
     RefTo<AzurermAvailabilitySet>? availabilitySetId,
     TfArg<bool>? bypassPlatformSafetyChecksOnUserScheduleEnabled,
-    TfArg<String>? capacityReservationGroupId,
+    RefTo<AzurermCapacityReservationGroup>? capacityReservationGroupId,
     TfArg<String>? computerName,
     Sensitive<String>? customData,
     LinuxVirtualMachineDedicatedHost? dedicatedHost,
@@ -989,7 +1016,7 @@ final class AzurermLinuxVirtualMachine extends Resource {
     required TfArg<String> location,
     TfArg<num>? maxBidPrice,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkInterface>>> networkInterfaceIds,
+    required List<RefTo<AzurermNetworkInterface>> networkInterfaceIds,
     LinuxVirtualMachinePatchAssessmentMode? patchAssessmentMode,
     LinuxVirtualMachinePatchMode? patchMode,
     TfArg<num>? platformFaultDomain,
@@ -1028,7 +1055,8 @@ final class AzurermLinuxVirtualMachine extends Resource {
            'availability_set_id': ?availabilitySetId?.encodeAs('id'),
            'bypass_platform_safety_checks_on_user_schedule_enabled':
                ?bypassPlatformSafetyChecksOnUserScheduleEnabled,
-           'capacity_reservation_group_id': ?capacityReservationGroupId,
+           'capacity_reservation_group_id': ?capacityReservationGroupId
+               ?.encodeAs('id'),
            'computer_name': ?computerName,
            'custom_data': ?customData,
            ...?dedicatedHost?.argMap,

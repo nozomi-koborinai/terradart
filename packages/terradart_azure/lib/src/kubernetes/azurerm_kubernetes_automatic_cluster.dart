@@ -67,15 +67,37 @@ final class KubernetesAutomaticClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final KubernetesAutomaticClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const KubernetesAutomaticClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  KubernetesAutomaticClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  KubernetesAutomaticClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const KubernetesAutomaticClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = KubernetesAutomaticClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = KubernetesAutomaticClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<KubernetesAutomaticClusterType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `private_cluster` block of
@@ -149,14 +171,14 @@ extension type const KubernetesAutomaticClusterProxyRedirectMechanism._(
   static const cnichaining = KubernetesAutomaticClusterProxyRedirectMechanism._(
     TfArgLiteral('CNIChaining'),
   );
-  static const initcontainers =
+  static const initContainers =
       KubernetesAutomaticClusterProxyRedirectMechanism._(
         TfArgLiteral('InitContainers'),
       );
 
   static const List<KubernetesAutomaticClusterProxyRedirectMechanism> values = [
     cnichaining,
-    initcontainers,
+    initContainers,
   ];
 }
 
@@ -205,7 +227,7 @@ final class KubernetesAutomaticClusterWebAppRoutingIngress {
   final KubernetesAutomaticClusterDefaultNginxController?
   defaultNginxController;
 
-  final TfArg<List<RefTo<AzurermDnsZone>>>? dnsZoneIds;
+  final List<RefTo<AzurermDnsZone>>? dnsZoneIds;
 
   final TfArg<bool>? istioEnabled;
 
@@ -229,7 +251,7 @@ extension type const KubernetesAutomaticClusterDefaultNginxController._(
   const KubernetesAutomaticClusterDefaultNginxController.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const annotationcontrolled =
+  static const annotationControlled =
       KubernetesAutomaticClusterDefaultNginxController._(
         TfArgLiteral('AnnotationControlled'),
       );
@@ -241,7 +263,7 @@ extension type const KubernetesAutomaticClusterDefaultNginxController._(
   );
 
   static const List<KubernetesAutomaticClusterDefaultNginxController> values = [
-    annotationcontrolled,
+    annotationControlled,
     internal,
     external,
   ];

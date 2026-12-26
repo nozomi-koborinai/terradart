@@ -59,24 +59,24 @@ extension type const DirectoryServiceDirectoryType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DirectoryServiceDirectoryType.arg(TfArg<String> arg) : this._(arg);
 
-  static const simplead = DirectoryServiceDirectoryType._(
+  static const simpleAd = DirectoryServiceDirectoryType._(
     TfArgLiteral('SimpleAD'),
   );
   static const adconnector = DirectoryServiceDirectoryType._(
     TfArgLiteral('ADConnector'),
   );
-  static const microsoftad = DirectoryServiceDirectoryType._(
+  static const microsoftAd = DirectoryServiceDirectoryType._(
     TfArgLiteral('MicrosoftAD'),
   );
-  static const sharedmicrosoftad = DirectoryServiceDirectoryType._(
+  static const sharedMicrosoftAd = DirectoryServiceDirectoryType._(
     TfArgLiteral('SharedMicrosoftAD'),
   );
 
   static const List<DirectoryServiceDirectoryType> values = [
-    simplead,
+    simpleAd,
     adconnector,
-    microsoftad,
-    sharedmicrosoftad,
+    microsoftAd,
+    sharedMicrosoftAd,
   ];
 }
 
@@ -95,7 +95,7 @@ final class DirectoryServiceDirectoryConnectSettings {
 
   final TfArg<String> customerUsername;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final RefTo<AwsVpc> vpcId;
 
@@ -117,7 +117,7 @@ final class DirectoryServiceDirectoryVpcSettings {
     required this.vpcId,
   });
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final RefTo<AwsVpc> vpcId;
 

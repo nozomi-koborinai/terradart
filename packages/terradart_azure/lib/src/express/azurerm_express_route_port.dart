@@ -20,16 +20,16 @@ extension type const ExpressRoutePortBillingType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ExpressRoutePortBillingType.arg(TfArg<String> arg) : this._(arg);
 
-  static const metereddata = ExpressRoutePortBillingType._(
+  static const meteredData = ExpressRoutePortBillingType._(
     TfArgLiteral('MeteredData'),
   );
-  static const unlimiteddata = ExpressRoutePortBillingType._(
+  static const unlimitedData = ExpressRoutePortBillingType._(
     TfArgLiteral('UnlimitedData'),
   );
 
   static const List<ExpressRoutePortBillingType> values = [
-    metereddata,
-    unlimiteddata,
+    meteredData,
+    unlimitedData,
   ];
 }
 
@@ -43,9 +43,9 @@ extension type const ExpressRoutePortEncapsulation._(TfArg<String> _)
   const ExpressRoutePortEncapsulation.arg(TfArg<String> arg) : this._(arg);
 
   static const dot1q = ExpressRoutePortEncapsulation._(TfArgLiteral('Dot1Q'));
-  static const qinq = ExpressRoutePortEncapsulation._(TfArgLiteral('QinQ'));
+  static const qinQ = ExpressRoutePortEncapsulation._(TfArgLiteral('QinQ'));
 
-  static const List<ExpressRoutePortEncapsulation> values = [dot1q, qinq];
+  static const List<ExpressRoutePortEncapsulation> values = [dot1q, qinQ];
 }
 
 /// Typed helper for the `identity` block of
@@ -54,15 +54,40 @@ extension type const ExpressRoutePortEncapsulation._(TfArg<String> _)
 final class ExpressRoutePortIdentity {
   const ExpressRoutePortIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ExpressRoutePortType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ExpressRoutePortType._(TfArg<String> _)
+    implements TfArg<String> {
+  ExpressRoutePortType.variable(String name) : this._(TfArg.variable(name));
+  ExpressRoutePortType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ExpressRoutePortType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ExpressRoutePortType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ExpressRoutePortType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ExpressRoutePortType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ExpressRoutePortType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `link1` block of

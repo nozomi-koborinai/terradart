@@ -22,29 +22,29 @@ extension type const CodeconnectionsHostProviderType._(TfArg<String> _)
   static const bitbucket = CodeconnectionsHostProviderType._(
     TfArgLiteral('Bitbucket'),
   );
-  static const github = CodeconnectionsHostProviderType._(
+  static const gitHub = CodeconnectionsHostProviderType._(
     TfArgLiteral('GitHub'),
   );
-  static const githubenterpriseserver = CodeconnectionsHostProviderType._(
+  static const gitHubEnterpriseServer = CodeconnectionsHostProviderType._(
     TfArgLiteral('GitHubEnterpriseServer'),
   );
-  static const gitlab = CodeconnectionsHostProviderType._(
+  static const gitLab = CodeconnectionsHostProviderType._(
     TfArgLiteral('GitLab'),
   );
-  static const gitlabselfmanaged = CodeconnectionsHostProviderType._(
+  static const gitLabSelfManaged = CodeconnectionsHostProviderType._(
     TfArgLiteral('GitLabSelfManaged'),
   );
-  static const azuredevops = CodeconnectionsHostProviderType._(
+  static const azureDevOps = CodeconnectionsHostProviderType._(
     TfArgLiteral('AzureDevOps'),
   );
 
   static const List<CodeconnectionsHostProviderType> values = [
     bitbucket,
-    github,
-    githubenterpriseserver,
-    gitlab,
-    gitlabselfmanaged,
-    azuredevops,
+    gitHub,
+    gitHubEnterpriseServer,
+    gitLab,
+    gitLabSelfManaged,
+    azureDevOps,
   ];
 }
 
@@ -59,9 +59,9 @@ final class CodeconnectionsHostVpcConfiguration {
     required this.vpcId,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<String>? tlsCertificate;
 
@@ -85,7 +85,7 @@ final class AwsCodeconnectionsHost extends Resource {
     required CodeconnectionsHostProviderType providerType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<CodeconnectionsHostVpcConfiguration>? vpcConfiguration,
+    CodeconnectionsHostVpcConfiguration? vpcConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -99,9 +99,7 @@ final class AwsCodeconnectionsHost extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (vpcConfiguration != null)
-             'vpc_configuration': TfArg.literal([
-               for (final e in vpcConfiguration) e.encode(),
-             ]),
+             'vpc_configuration': TfArg.literal([vpcConfiguration.encode()]),
          },
        );
 

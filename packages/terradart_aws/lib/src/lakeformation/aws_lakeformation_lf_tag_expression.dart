@@ -39,7 +39,7 @@ final class AwsLakeformationLfTagExpression extends Resource {
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<LakeformationLfTagExpression>? expression,
+    required List<LakeformationLfTagExpression> expression,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -51,10 +51,9 @@ final class AwsLakeformationLfTagExpression extends Resource {
            'description': ?description,
            'name': name,
            'region': ?region,
-           if (expression != null)
-             'expression': TfArg.literal([
-               for (final e in expression) e.encode(),
-             ]),
+           'expression': TfArg.literal([
+             for (final e in expression) e.encode(),
+           ]),
          },
        );
 

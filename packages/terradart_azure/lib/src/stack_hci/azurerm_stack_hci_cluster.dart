@@ -16,10 +16,25 @@ const Set<String> _azurermStackHciClusterSensitive = <String>{};
 final class StackHciClusterIdentity {
   const StackHciClusterIdentity({required this.type});
 
-  final TfArg<String> type;
+  final StackHciClusterType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const StackHciClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  StackHciClusterType.variable(String name) : this._(TfArg.variable(name));
+  StackHciClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const StackHciClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = StackHciClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<StackHciClusterType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_stack_hci_cluster`.

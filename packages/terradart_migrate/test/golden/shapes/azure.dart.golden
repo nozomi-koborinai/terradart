@@ -18,7 +18,7 @@ final class ShapesAzureStack extends Stack {
         requiredVersion: '>= 1.11.0',
       ) {
     variable<String>('default_action');
-    variable<List<String>>('bypass');
+    final bypass = variable<List<String>>('bypass');
     final serviceEndpoint = variable<String>(
       'service_endpoint',
       sensitive: true,
@@ -43,7 +43,7 @@ final class ShapesAzureStack extends Stack {
     add(
       AzurermStorageAccountNetworkRules(
         'literal',
-        bypass: .literal([.azureservices]),
+        bypass: [.azureServices],
         defaultAction: .deny,
         storageAccountId: sa.ref,
       ),
@@ -51,7 +51,7 @@ final class ShapesAzureStack extends Stack {
     add(
       AzurermStorageAccountNetworkRules(
         'variable',
-        bypass: .variable('bypass'),
+        bypass: [.allOf(bypass)],
         defaultAction: .variable('default_action'),
         storageAccountId: sa.ref,
       ),
@@ -59,7 +59,7 @@ final class ShapesAzureStack extends Stack {
     add(
       AzurermStorageAccountNetworkRules(
         'expression',
-        bypass: .expression(r'${distinct(var.bypass)}'),
+        bypass: [.allOf(.expression(r'${distinct(var.bypass)}'))],
         defaultAction: .expression(r'${title(var.default_action)}'),
         storageAccountId: sa.ref,
       ),
@@ -67,7 +67,7 @@ final class ShapesAzureStack extends Stack {
     add(
       AzurermStorageAccountNetworkRules(
         'unlisted',
-        bypass: .literal([.azureservices]),
+        bypass: [.azureServices],
         defaultAction: .arg(.literal('Unlisted')),
         storageAccountId: sa.ref,
       ),

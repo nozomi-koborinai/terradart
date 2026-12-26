@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
+
 /// Sensitive field paths for `aws_glue_catalog_database`.
 const Set<String> _awsGlueCatalogDatabaseSensitive = <String>{};
 
@@ -15,7 +17,7 @@ final class GlueCatalogDatabaseCreateTableDefaultPermission {
     this.principal,
   });
 
-  final EnumList<GlueCatalogDatabasePermissions>? permissions;
+  final List<GlueCatalogDatabasePermissions>? permissions;
 
   final GlueCatalogDatabasePrincipal? principal;
 
@@ -34,6 +36,8 @@ extension type const GlueCatalogDatabasePermissions._(TfArg<String> _)
   GlueCatalogDatabasePermissions.expression(String template)
     : this._(TfArg.expression(template));
   const GlueCatalogDatabasePermissions.arg(TfArg<String> arg) : this._(arg);
+  GlueCatalogDatabasePermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = GlueCatalogDatabasePermissions._(TfArgLiteral('ALL'));
   static const select = GlueCatalogDatabasePermissions._(
@@ -93,13 +97,13 @@ final class GlueCatalogDatabaseFederatedDatabase {
     this.identifier,
   });
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final TfArg<String>? identifier;
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'identifier': ?identifier?.toTfJson(),
   };
 }

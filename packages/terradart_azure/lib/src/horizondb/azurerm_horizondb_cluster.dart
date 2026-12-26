@@ -10,6 +10,7 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 /// Sensitive field paths for `azurerm_horizondb_cluster`.
 const Set<String> _azurermHorizondbClusterSensitive = <String>{
   'administrator_password',
+  'administrator_password_wo',
 };
 
 /// Horizondb Cluster Postgresql enum for `postgresql_version`.
@@ -64,7 +65,7 @@ sealed class HorizondbClusterAdministratorPassword {
 
   /// Sets `administrator_password_wo`.
   const factory HorizondbClusterAdministratorPassword.administratorPasswordWo(
-    TfArg<String> administratorPasswordWo,
+    Sensitive<String> administratorPasswordWo,
   ) = HorizondbClusterAdministratorPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -109,7 +110,7 @@ final class HorizondbClusterAdministratorPasswordWo
     extends HorizondbClusterAdministratorPassword {
   const HorizondbClusterAdministratorPasswordWo(this.administratorPasswordWo);
 
-  final TfArg<String> administratorPasswordWo;
+  final Sensitive<String> administratorPasswordWo;
 
   @internal
   @override
@@ -215,15 +216,30 @@ final class HorizondbClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final HorizondbClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const HorizondbClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  HorizondbClusterType.variable(String name) : this._(TfArg.variable(name));
+  HorizondbClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const HorizondbClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = HorizondbClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<HorizondbClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `point_in_time_restore` block of
@@ -290,20 +306,20 @@ extension type const HorizondbClusterHighAvailabilityMode._(TfArg<String> _)
   const HorizondbClusterHighAvailabilityMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const anyzone = HorizondbClusterHighAvailabilityMode._(
+  static const anyZone = HorizondbClusterHighAvailabilityMode._(
     TfArgLiteral('AnyZone'),
   );
   static const disabled = HorizondbClusterHighAvailabilityMode._(
     TfArgLiteral('Disabled'),
   );
-  static const zoneredundant = HorizondbClusterHighAvailabilityMode._(
+  static const zoneRedundant = HorizondbClusterHighAvailabilityMode._(
     TfArgLiteral('ZoneRedundant'),
   );
 
   static const List<HorizondbClusterHighAvailabilityMode> values = [
-    anyzone,
+    anyZone,
     disabled,
-    zoneredundant,
+    zoneRedundant,
   ];
 }
 
@@ -347,6 +363,15 @@ extension type const HorizondbClusterProcessor._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_horizondb_cluster`.
+///
+/// An Azure HorizonDB cluster with its read/write pool. A password set with
+/// [HorizondbClusterAdministratorPassword.administratorPassword] is stored in
+/// Terraform state. The write-only choice keeps it out of state and also needs
+/// [administratorPasswordWoVersion]: raise that number to apply a new password.
+///
+/// A cluster restored with [HorizondbClusterCreation.pointInTimeRestore] takes
+/// the PostgreSQL version of its backup. A restore from another region also needs
+/// [HorizondbClusterPointInTimeRestore.sourceLocation].
 final class AzurermHorizondbCluster extends Resource {
   AzurermHorizondbCluster(
     super.localName, {

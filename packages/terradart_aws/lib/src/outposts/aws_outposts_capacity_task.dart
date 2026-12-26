@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_instance.dart' show AwsInstance;
+
 /// Sensitive field paths for `aws_outposts_capacity_task`.
 const Set<String> _awsOutpostsCapacityTaskSensitive = <String>{};
 
@@ -58,10 +60,12 @@ final class OutpostsCapacityTaskInstancePool {
 final class OutpostsCapacityTaskInstancesToExclude {
   const OutpostsCapacityTaskInstancesToExclude({required this.instances});
 
-  final TfArg<List<String>> instances;
+  final List<RefTo<AwsInstance>> instances;
 
   @internal
-  Map<String, Object?> encode() => {'instances': instances.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instances': instances.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `aws_outposts_capacity_task`.
@@ -75,7 +79,7 @@ final class AwsOutpostsCapacityTask extends Resource {
     OutpostsCapacityTaskActionOnBlockingInstances?
     taskActionOnBlockingInstances,
     List<OutpostsCapacityTaskInstancePool>? instancePool,
-    List<OutpostsCapacityTaskInstancesToExclude>? instancesToExclude,
+    OutpostsCapacityTaskInstancesToExclude? instancesToExclude,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -94,7 +98,7 @@ final class AwsOutpostsCapacityTask extends Resource {
              ]),
            if (instancesToExclude != null)
              'instances_to_exclude': TfArg.literal([
-               for (final e in instancesToExclude) e.encode(),
+               instancesToExclude.encode(),
              ]),
          },
        );

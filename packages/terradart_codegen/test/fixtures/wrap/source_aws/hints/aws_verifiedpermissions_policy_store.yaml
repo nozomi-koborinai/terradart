@@ -13,3 +13,7 @@ properties:
         enum_values:
           - "OFF"
           - "STRICT"
+required_blocks:
+  - "validation_settings"
+single_blocks:
+  - "validation_settings"

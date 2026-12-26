@@ -38,16 +38,16 @@ extension type const BedrockagentcoreTokenVaultCmkKeyType._(TfArg<String> _)
   const BedrockagentcoreTokenVaultCmkKeyType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customermanagedkey = BedrockagentcoreTokenVaultCmkKeyType._(
+  static const customerManagedKey = BedrockagentcoreTokenVaultCmkKeyType._(
     TfArgLiteral('CustomerManagedKey'),
   );
-  static const servicemanagedkey = BedrockagentcoreTokenVaultCmkKeyType._(
+  static const serviceManagedKey = BedrockagentcoreTokenVaultCmkKeyType._(
     TfArgLiteral('ServiceManagedKey'),
   );
 
   static const List<BedrockagentcoreTokenVaultCmkKeyType> values = [
-    customermanagedkey,
-    servicemanagedkey,
+    customerManagedKey,
+    serviceManagedKey,
   ];
 }
 
@@ -57,7 +57,7 @@ final class AwsBedrockagentcoreTokenVaultCmk extends Resource {
     super.localName, {
     TfArg<String>? region,
     TfArg<String>? tokenVaultId,
-    List<BedrockagentcoreTokenVaultCmkKmsConfiguration>? kmsConfiguration,
+    required BedrockagentcoreTokenVaultCmkKmsConfiguration kmsConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -67,10 +67,7 @@ final class AwsBedrockagentcoreTokenVaultCmk extends Resource {
          argMap: {
            'region': ?region,
            'token_vault_id': ?tokenVaultId,
-           if (kmsConfiguration != null)
-             'kms_configuration': TfArg.literal([
-               for (final e in kmsConfiguration) e.encode(),
-             ]),
+           'kms_configuration': TfArg.literal([kmsConfiguration.encode()]),
          },
        );
 

@@ -10,6 +10,8 @@ import '../compute/google_compute_network_attachment.dart'
     show GoogleComputeNetworkAttachment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../vertex_ai/google_vertex_ai_persistent_resource.dart'
+    show GoogleVertexAiPersistentResource;
 import '../vertex_ai/google_vertex_ai_tensorboard.dart'
     show GoogleVertexAiTensorboard;
 
@@ -64,11 +66,11 @@ final class VertexAiCustomJobSpec {
 
   final RefTo<GoogleComputeNetwork>? network;
 
-  final TfArg<String>? persistentResourceId;
+  final RefTo<GoogleVertexAiPersistentResource>? persistentResourceId;
 
   final TfArg<String>? protectedArtifactLocationId;
 
-  final TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges;
+  final List<RefTo<GoogleComputeGlobalAddress>>? reservedIpRanges;
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
@@ -90,7 +92,9 @@ final class VertexAiCustomJobSpec {
     'experiment_run': ?experimentRun?.toTfJson(),
     'models': ?models?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
-    'persistent_resource_id': ?persistentResourceId?.toTfJson(),
+    'persistent_resource_id': ?persistentResourceId
+        ?.encodeAs('name')
+        .toTfJson(),
     'protected_artifact_location_id': ?protectedArtifactLocationId?.toTfJson(),
     'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name').toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),
@@ -613,16 +617,19 @@ final class VertexAiCustomJobPythonPackageSpec {
 /// Python package. A CustomJob can have multiple worker pools and each worker
 /// pool can have its own machine and input spec. A CustomJob will be cleaned up
 /// once the job enters terminal state (failed or succeeded).
+///
+/// No input can change in place. A change replaces the resource, which starts
+/// a new run. Destroying it cancels a run that is still active.
 final class GoogleVertexAiCustomJob extends Resource {
   GoogleVertexAiCustomJob(
     super.localName, {
-    TfArg<String>? deletionPolicy,
     required TfArg<String> displayName,
-    TfArg<Map<String, String>>? labels,
-    TfArg<String>? project,
     required TfArg<String> region,
-    VertexAiCustomJobEncryptionSpec? encryptionSpec,
     required VertexAiCustomJobSpec jobSpec,
+    VertexAiCustomJobEncryptionSpec? encryptionSpec,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -630,14 +637,14 @@ final class GoogleVertexAiCustomJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
            'display_name': displayName,
-           'labels': ?labels,
-           'project': ?project,
            'region': region,
+           'job_spec': TfArg.literal(jobSpec.encode()),
            if (encryptionSpec != null)
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
-           'job_spec': TfArg.literal(jobSpec.encode()),
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

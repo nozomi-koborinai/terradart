@@ -33,21 +33,21 @@ extension type const DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allrules =
+  static const allRules =
       DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
         TfArgLiteral('AllRules'),
       );
-  static const noazuredatabricksrules =
+  static const noAzureDatabricksRules =
       DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
         TfArgLiteral('NoAzureDatabricksRules'),
       );
-  static const noazureservicerules =
+  static const noAzureServiceRules =
       DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
         TfArgLiteral('NoAzureServiceRules'),
       );
 
   static const List<DatabricksWorkspaceNetworkSecurityGroupRulesRequired>
-  values = [allrules, noazuredatabricksrules, noazureservicerules];
+  values = [allRules, noAzureDatabricksRules, noAzureServiceRules];
 }
 
 /// Databricks Workspace enum for `sku`.
@@ -150,7 +150,7 @@ final class DatabricksWorkspaceEnhancedSecurityCompliance {
 
   final TfArg<bool>? complianceSecurityProfileEnabled;
 
-  final EnumList<DatabricksWorkspaceComplianceSecurityProfileStandards>?
+  final List<DatabricksWorkspaceComplianceSecurityProfileStandards>?
   complianceSecurityProfileStandards;
 
   final TfArg<bool>? enhancedSecurityMonitoringEnabled;
@@ -181,6 +181,9 @@ extension type const DatabricksWorkspaceComplianceSecurityProfileStandards._(
   const DatabricksWorkspaceComplianceSecurityProfileStandards.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DatabricksWorkspaceComplianceSecurityProfileStandards.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const hipaa = DatabricksWorkspaceComplianceSecurityProfileStandards._(
     TfArgLiteral('HIPAA'),

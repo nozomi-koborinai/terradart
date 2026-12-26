@@ -8,6 +8,12 @@
       }
     }
   },
+  "variable": {
+    "api_key": {
+      "type": "string",
+      "sensitive": true
+    }
+  },
   "provider": {
     "google": {
       "project": "demo"
@@ -70,7 +76,7 @@
     "google_secret_manager_secret_version": {
       "api_key_v1": {
         "secret": "${google_secret_manager_secret.api_key.id}",
-        "secret_data_wo": "REPLACE_ME",
+        "secret_data_wo": "${var.api_key}",
         "secret_data_wo_version": "1"
       }
     },

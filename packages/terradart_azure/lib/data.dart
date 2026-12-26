@@ -151,7 +151,10 @@ export 'src/data/azurerm_cosmosdb_sql_database.dart'
 export 'src/data/azurerm_cosmosdb_sql_role_definition.dart'
     show DataAzurermCosmosdbSqlRoleDefinition;
 export 'src/data/azurerm_dashboard_grafana.dart'
-    show DataAzurermDashboardGrafana, DataDashboardGrafanaIdentity;
+    show
+        DataAzurermDashboardGrafana,
+        DataDashboardGrafanaIdentity,
+        DataDashboardGrafanaType;
 export 'src/data/azurerm_data_factory.dart' show DataAzurermDataFactory;
 export 'src/data/azurerm_data_factory_trigger_schedule.dart'
     show DataAzurermDataFactoryTriggerSchedule;
@@ -412,7 +415,10 @@ export 'src/data/azurerm_mysql_flexible_server.dart'
     show DataAzurermMysqlFlexibleServer;
 export 'src/data/azurerm_nat_gateway.dart' show DataAzurermNatGateway;
 export 'src/data/azurerm_netapp_account.dart'
-    show DataAzurermNetappAccount, DataNetappAccountIdentity;
+    show
+        DataAzurermNetappAccount,
+        DataNetappAccountIdentity,
+        DataNetappAccountType;
 export 'src/data/azurerm_netapp_account_encryption.dart'
     show DataAzurermNetappAccountEncryption;
 export 'src/data/azurerm_netapp_backup_policy.dart'

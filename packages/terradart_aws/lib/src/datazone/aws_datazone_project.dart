@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../datazone/aws_datazone_domain.dart' show AwsDatazoneDomain;
+import '../datazone/aws_datazone_glossary_term.dart'
+    show AwsDatazoneGlossaryTerm;
 
 /// Sensitive field paths for `aws_datazone_project`.
 const Set<String> _awsDatazoneProjectSensitive = <String>{};
@@ -13,7 +15,7 @@ final class AwsDatazoneProject extends Resource {
     super.localName, {
     TfArg<String>? description,
     required RefTo<AwsDatazoneDomain> domainIdentifier,
-    TfArg<List<String>>? glossaryTerms,
+    List<RefTo<AwsDatazoneGlossaryTerm>>? glossaryTerms,
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<bool>? skipDeletionCheck,
@@ -26,7 +28,7 @@ final class AwsDatazoneProject extends Resource {
          argMap: {
            'description': ?description,
            'domain_identifier': domainIdentifier.encodeAs('id'),
-           'glossary_terms': ?glossaryTerms,
+           'glossary_terms': ?glossaryTerms?.encodeAs('id'),
            'name': name,
            'region': ?region,
            'skip_deletion_check': ?skipDeletionCheck,

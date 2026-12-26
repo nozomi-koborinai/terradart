@@ -26,12 +26,15 @@ extension type const SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
   const SpringCloudGatewayApplicationPerformanceMonitoringTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  SpringCloudGatewayApplicationPerformanceMonitoringTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
-  static const appdynamics =
+  static const appDynamics =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('AppDynamics'),
       );
-  static const applicationinsights =
+  static const applicationInsights =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('ApplicationInsights'),
       );
@@ -39,17 +42,17 @@ extension type const SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('Dynatrace'),
       );
-  static const elasticapm =
+  static const elasticApm =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('ElasticAPM'),
       );
-  static const newrelic =
+  static const newRelic =
       SpringCloudGatewayApplicationPerformanceMonitoringTypes._(
         TfArgLiteral('NewRelic'),
       );
 
   static const List<SpringCloudGatewayApplicationPerformanceMonitoringTypes>
-  values = [appdynamics, applicationinsights, dynatrace, elasticapm, newrelic];
+  values = [appDynamics, applicationInsights, dynatrace, elasticApm, newRelic];
 }
 
 /// Spring Cloud Gateway enum for `name`.
@@ -195,7 +198,7 @@ final class SpringCloudGatewayClientAuthorization {
     this.verificationEnabled,
   });
 
-  final TfArg<List<RefTo<AzurermSpringCloudCertificate>>>? certificateIds;
+  final List<RefTo<AzurermSpringCloudCertificate>>? certificateIds;
 
   final TfArg<bool>? verificationEnabled;
 
@@ -222,7 +225,7 @@ final class SpringCloudGatewayCors {
 
   final TfArg<List<String>>? allowedHeaders;
 
-  final EnumList<SpringCloudGatewayAllowedMethods>? allowedMethods;
+  final List<SpringCloudGatewayAllowedMethods>? allowedMethods;
 
   final TfArg<List<String>>? allowedOriginPatterns;
 
@@ -254,6 +257,8 @@ extension type const SpringCloudGatewayAllowedMethods._(TfArg<String> _)
   SpringCloudGatewayAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const SpringCloudGatewayAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  SpringCloudGatewayAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = SpringCloudGatewayAllowedMethods._(
     TfArgLiteral('DELETE'),
@@ -370,7 +375,7 @@ final class AzurermSpringCloudGateway extends Resource {
   AzurermSpringCloudGateway(
     super.localName, {
     TfArg<List<String>>? applicationPerformanceMonitoringIds,
-    EnumList<SpringCloudGatewayApplicationPerformanceMonitoringTypes>?
+    List<SpringCloudGatewayApplicationPerformanceMonitoringTypes>?
     applicationPerformanceMonitoringTypes,
     TfArg<Map<String, String>>? environmentVariables,
     TfArg<bool>? httpsOnly,
@@ -395,7 +400,7 @@ final class AzurermSpringCloudGateway extends Resource {
            'application_performance_monitoring_ids':
                ?applicationPerformanceMonitoringIds,
            'application_performance_monitoring_types':
-               ?applicationPerformanceMonitoringTypes,
+               ?applicationPerformanceMonitoringTypes?.encode(),
            'environment_variables': ?environmentVariables,
            'https_only': ?httpsOnly,
            'instance_count': ?instanceCount,

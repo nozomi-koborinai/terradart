@@ -30,17 +30,17 @@ extension type const VirtualNetworkGatewayConnectionMode._(TfArg<String> _)
   static const defaultCase = VirtualNetworkGatewayConnectionMode._(
     TfArgLiteral('Default'),
   );
-  static const initiatoronly = VirtualNetworkGatewayConnectionMode._(
+  static const initiatorOnly = VirtualNetworkGatewayConnectionMode._(
     TfArgLiteral('InitiatorOnly'),
   );
-  static const responderonly = VirtualNetworkGatewayConnectionMode._(
+  static const responderOnly = VirtualNetworkGatewayConnectionMode._(
     TfArgLiteral('ResponderOnly'),
   );
 
   static const List<VirtualNetworkGatewayConnectionMode> values = [
     defaultCase,
-    initiatoronly,
-    responderonly,
+    initiatorOnly,
+    responderOnly,
   ];
 }
 
@@ -77,7 +77,7 @@ extension type const VirtualNetworkGatewayConnectionType._(TfArg<String> _)
   const VirtualNetworkGatewayConnectionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const expressroute = VirtualNetworkGatewayConnectionType._(
+  static const expressRoute = VirtualNetworkGatewayConnectionType._(
     TfArgLiteral('ExpressRoute'),
   );
   static const ipsec = VirtualNetworkGatewayConnectionType._(
@@ -88,7 +88,7 @@ extension type const VirtualNetworkGatewayConnectionType._(TfArg<String> _)
   );
 
   static const List<VirtualNetworkGatewayConnectionType> values = [
-    expressroute,
+    expressRoute,
     ipsec,
     vnet2vnet,
   ];
@@ -467,10 +467,10 @@ final class AzurermVirtualNetworkGatewayConnection extends Resource {
     VirtualNetworkGatewayConnectionMode? connectionMode,
     VirtualNetworkGatewayConnectionProtocol? connectionProtocol,
     TfArg<num>? dpdTimeoutSeconds,
-    TfArg<List<RefTo<AzurermVirtualNetworkGatewayNatRule>>>? egressNatRuleIds,
+    List<RefTo<AzurermVirtualNetworkGatewayNatRule>>? egressNatRuleIds,
     TfArg<String>? expressRouteCircuitId,
     TfArg<bool>? expressRouteGatewayBypass,
-    TfArg<List<RefTo<AzurermVirtualNetworkGatewayNatRule>>>? ingressNatRuleIds,
+    List<RefTo<AzurermVirtualNetworkGatewayNatRule>>? ingressNatRuleIds,
     TfArg<bool>? localAzureIpAddressEnabled,
     RefTo<AzurermLocalNetworkGateway>? localNetworkGatewayId,
     required TfArg<String> location,

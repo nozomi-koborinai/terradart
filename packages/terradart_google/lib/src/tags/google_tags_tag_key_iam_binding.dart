@@ -45,7 +45,7 @@ final class GoogleTagsTagKeyIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleTagsTagKey> tagKey,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TagsTagKeyIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -56,7 +56,7 @@ final class GoogleTagsTagKeyIamBinding extends Resource {
          argMap: {
            'tag_key': tagKey.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

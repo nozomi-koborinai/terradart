@@ -16,15 +16,40 @@ const Set<String> _azurermAiFoundryProjectSensitive = <String>{};
 final class AiFoundryProjectIdentity {
   const AiFoundryProjectIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final AiFoundryProjectType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const AiFoundryProjectType._(TfArg<String> _)
+    implements TfArg<String> {
+  AiFoundryProjectType.variable(String name) : this._(TfArg.variable(name));
+  AiFoundryProjectType.expression(String template)
+    : this._(TfArg.expression(template));
+  const AiFoundryProjectType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = AiFoundryProjectType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = AiFoundryProjectType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = AiFoundryProjectType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<AiFoundryProjectType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_ai_foundry_project`.

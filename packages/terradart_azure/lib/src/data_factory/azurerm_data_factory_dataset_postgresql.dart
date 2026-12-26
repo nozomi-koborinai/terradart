@@ -51,10 +51,10 @@ extension type const DataFactoryDatasetPostgresqlType._(TfArg<String> _)
     TfArgLiteral('Boolean'),
   );
   static const date = DataFactoryDatasetPostgresqlType._(TfArgLiteral('Date'));
-  static const datetime = DataFactoryDatasetPostgresqlType._(
+  static const dateTime = DataFactoryDatasetPostgresqlType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetPostgresqlType._(
+  static const dateTimeOffset = DataFactoryDatasetPostgresqlType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetPostgresqlType._(
@@ -79,7 +79,7 @@ extension type const DataFactoryDatasetPostgresqlType._(TfArg<String> _)
   static const string = DataFactoryDatasetPostgresqlType._(
     TfArgLiteral('String'),
   );
-  static const timespan = DataFactoryDatasetPostgresqlType._(
+  static const timeSpan = DataFactoryDatasetPostgresqlType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -88,8 +88,8 @@ extension type const DataFactoryDatasetPostgresqlType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -98,7 +98,7 @@ extension type const DataFactoryDatasetPostgresqlType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

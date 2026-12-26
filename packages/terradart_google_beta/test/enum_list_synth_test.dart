@@ -10,7 +10,7 @@ final class _EnumListStack extends Stack {
         'literal',
         displayName: const .literal('scan'),
         startingUrls: const .literal(['https://example.com']),
-        targetPlatforms: const .literal([.appEngine, .compute]),
+        targetPlatforms: const [.appEngine, .compute],
       ),
     );
     add(
@@ -18,7 +18,7 @@ final class _EnumListStack extends Stack {
         'variable',
         displayName: const .literal('scan'),
         startingUrls: const .literal(['https://example.com']),
-        targetPlatforms: .variable('platforms'),
+        targetPlatforms: [.allOf(.variable('platforms'))],
       ),
     );
     add(
@@ -26,7 +26,7 @@ final class _EnumListStack extends Stack {
         'expression',
         displayName: const .literal('scan'),
         startingUrls: const .literal(['https://example.com']),
-        targetPlatforms: .expression(r'${tolist(var.platforms)}'),
+        targetPlatforms: [.allOf(.expression(r'${tolist(var.platforms)}'))],
       ),
     );
   }

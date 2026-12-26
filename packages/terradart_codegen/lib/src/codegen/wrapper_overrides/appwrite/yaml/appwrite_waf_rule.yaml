@@ -4,3 +4,44 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+typeNames:
+  type: WafRuleAction
+
+curatedDoc: |-
+  /// [type] decides which inputs apply, and the provider rejects the others:
+  ///
+  /// - `rateLimit`: [limit] and [interval] are required; [key], [strategy] and
+  ///   [maxBucketSize] are optional.
+  /// - `redirect`: [location] and [statusCode] are required.
+  /// - `challenge`: [challengeType], [difficulty], [ttl], [password], [attempts]
+  ///   and [attemptsInterval].
+  ///
+  /// The `.passwordWo` variant of the password stays out of Terraform state.
+  /// Raise [passwordWoVersion] to apply a new one.
+
+paramOrder:
+  - name
+  - type
+  - description
+  - enabled
+  - priority
+  - conditions
+  - resource_type
+  - resource_id
+  - limit
+  - interval
+  - key
+  - strategy
+  - max_bucket_size
+  - location
+  - status_code
+  - challenge_type
+  - difficulty
+  - ttl
+  - password
+  - password_wo
+  - password_wo_version
+  - attempts
+  - attempts_interval
+  - project_id

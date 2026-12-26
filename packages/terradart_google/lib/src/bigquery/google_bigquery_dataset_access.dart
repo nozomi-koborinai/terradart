@@ -60,6 +60,8 @@ extension type const BigqueryDatasetAccessDatasetTargetType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BigqueryDatasetAccessDatasetTargetType.arg(TfArg<String> arg)
     : this._(arg);
+  BigqueryDatasetAccessDatasetTargetType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   /// The entry applies to views in the dataset.
   static const views = BigqueryDatasetAccessDatasetTargetType._(
@@ -109,7 +111,7 @@ class BigqueryDatasetAccessAuthorizedDataset {
 
   /// Which resource types the entry applies to (currently
   /// [BigqueryDatasetAccessDatasetTargetType.views]).
-  final EnumList<BigqueryDatasetAccessDatasetTargetType> targetTypes;
+  final List<BigqueryDatasetAccessDatasetTargetType> targetTypes;
 
   @internal
   Map<String, Object?> encode() => {

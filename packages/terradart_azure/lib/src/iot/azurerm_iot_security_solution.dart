@@ -19,12 +19,14 @@ extension type const IotSecuritySolutionEventsToExport._(TfArg<String> _)
   IotSecuritySolutionEventsToExport.expression(String template)
     : this._(TfArg.expression(template));
   const IotSecuritySolutionEventsToExport.arg(TfArg<String> arg) : this._(arg);
+  IotSecuritySolutionEventsToExport.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const rawevents = IotSecuritySolutionEventsToExport._(
+  static const rawEvents = IotSecuritySolutionEventsToExport._(
     TfArgLiteral('RawEvents'),
   );
 
-  static const List<IotSecuritySolutionEventsToExport> values = [rawevents];
+  static const List<IotSecuritySolutionEventsToExport> values = [rawEvents];
 }
 
 /// Typed helper for the `additional_workspace` block of
@@ -134,8 +136,8 @@ final class AzurermIotSecuritySolution extends Resource {
     TfArg<List<String>>? disabledDataSources,
     required TfArg<String> displayName,
     TfArg<bool>? enabled,
-    EnumList<IotSecuritySolutionEventsToExport>? eventsToExport,
-    required TfArg<List<RefTo<AzurermIothub>>> iothubIds,
+    List<IotSecuritySolutionEventsToExport>? eventsToExport,
+    required List<RefTo<AzurermIothub>> iothubIds,
     required TfArg<String> location,
     RefTo<AzurermLogAnalyticsWorkspace>? logAnalyticsWorkspaceId,
     TfArg<bool>? logUnmaskedIpsEnabled,
@@ -156,7 +158,7 @@ final class AzurermIotSecuritySolution extends Resource {
            'disabled_data_sources': ?disabledDataSources,
            'display_name': displayName,
            'enabled': ?enabled,
-           'events_to_export': ?eventsToExport,
+           'events_to_export': ?eventsToExport?.encode(),
            'iothub_ids': iothubIds.encodeAs('id'),
            'location': location,
            'log_analytics_workspace_id': ?logAnalyticsWorkspaceId?.encodeAs(

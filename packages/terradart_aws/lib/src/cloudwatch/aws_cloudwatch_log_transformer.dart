@@ -38,9 +38,9 @@ final class CloudwatchLogTransformerConfig {
     this.upperCaseString,
   });
 
-  final List<CloudwatchLogTransformerAddKeys>? addKeys;
+  final CloudwatchLogTransformerAddKeys? addKeys;
 
-  final List<CloudwatchLogTransformerCopyValue>? copyValue;
+  final CloudwatchLogTransformerCopyValue? copyValue;
 
   final List<CloudwatchLogTransformerCsv>? csv;
 
@@ -48,7 +48,7 @@ final class CloudwatchLogTransformerConfig {
 
   final List<CloudwatchLogTransformerDeleteKeys>? deleteKeys;
 
-  final List<CloudwatchLogTransformerGrok>? grok;
+  final CloudwatchLogTransformerGrok? grok;
 
   final List<CloudwatchLogTransformerListToMap>? listToMap;
 
@@ -56,21 +56,21 @@ final class CloudwatchLogTransformerConfig {
 
   final List<CloudwatchLogTransformerMoveKeys>? moveKeys;
 
-  final List<CloudwatchLogTransformerParseCloudfront>? parseCloudfront;
+  final CloudwatchLogTransformerParseCloudfront? parseCloudfront;
 
   final List<CloudwatchLogTransformerParseJson>? parseJson;
 
   final List<CloudwatchLogTransformerParseKeyValue>? parseKeyValue;
 
-  final List<CloudwatchLogTransformerParsePostgres>? parsePostgres;
+  final CloudwatchLogTransformerParsePostgres? parsePostgres;
 
-  final List<CloudwatchLogTransformerParseRoute53>? parseRoute53;
+  final CloudwatchLogTransformerParseRoute53? parseRoute53;
 
-  final List<CloudwatchLogTransformerParseToOcsf>? parseToOcsf;
+  final CloudwatchLogTransformerParseToOcsf? parseToOcsf;
 
-  final List<CloudwatchLogTransformerParseVpc>? parseVpc;
+  final CloudwatchLogTransformerParseVpc? parseVpc;
 
-  final List<CloudwatchLogTransformerParseWaf>? parseWaf;
+  final CloudwatchLogTransformerParseWaf? parseWaf;
 
   final List<CloudwatchLogTransformerRenameKeys>? renameKeys;
 
@@ -86,34 +86,30 @@ final class CloudwatchLogTransformerConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    if (addKeys != null) 'add_keys': [for (final e in addKeys!) e.encode()],
-    if (copyValue != null)
-      'copy_value': [for (final e in copyValue!) e.encode()],
+    if (addKeys != null) 'add_keys': [addKeys!.encode()],
+    if (copyValue != null) 'copy_value': [copyValue!.encode()],
     if (csv != null) 'csv': [for (final e in csv!) e.encode()],
     if (dateTimeConverter != null)
       'date_time_converter': [for (final e in dateTimeConverter!) e.encode()],
     if (deleteKeys != null)
       'delete_keys': [for (final e in deleteKeys!) e.encode()],
-    if (grok != null) 'grok': [for (final e in grok!) e.encode()],
+    if (grok != null) 'grok': [grok!.encode()],
     if (listToMap != null)
       'list_to_map': [for (final e in listToMap!) e.encode()],
     if (lowerCaseString != null)
       'lower_case_string': [for (final e in lowerCaseString!) e.encode()],
     if (moveKeys != null) 'move_keys': [for (final e in moveKeys!) e.encode()],
     if (parseCloudfront != null)
-      'parse_cloudfront': [for (final e in parseCloudfront!) e.encode()],
+      'parse_cloudfront': [parseCloudfront!.encode()],
     if (parseJson != null)
       'parse_json': [for (final e in parseJson!) e.encode()],
     if (parseKeyValue != null)
       'parse_key_value': [for (final e in parseKeyValue!) e.encode()],
-    if (parsePostgres != null)
-      'parse_postgres': [for (final e in parsePostgres!) e.encode()],
-    if (parseRoute53 != null)
-      'parse_route53': [for (final e in parseRoute53!) e.encode()],
-    if (parseToOcsf != null)
-      'parse_to_ocsf': [for (final e in parseToOcsf!) e.encode()],
-    if (parseVpc != null) 'parse_vpc': [for (final e in parseVpc!) e.encode()],
-    if (parseWaf != null) 'parse_waf': [for (final e in parseWaf!) e.encode()],
+    if (parsePostgres != null) 'parse_postgres': [parsePostgres!.encode()],
+    if (parseRoute53 != null) 'parse_route53': [parseRoute53!.encode()],
+    if (parseToOcsf != null) 'parse_to_ocsf': [parseToOcsf!.encode()],
+    if (parseVpc != null) 'parse_vpc': [parseVpc!.encode()],
+    if (parseWaf != null) 'parse_waf': [parseWaf!.encode()],
     if (renameKeys != null)
       'rename_keys': [for (final e in renameKeys!) e.encode()],
     if (splitString != null)
@@ -133,13 +129,13 @@ final class CloudwatchLogTransformerConfig {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerAddKeys {
-  const CloudwatchLogTransformerAddKeys({this.entry});
+  const CloudwatchLogTransformerAddKeys({required this.entry});
 
-  final List<CloudwatchLogTransformerAddKeysEntry>? entry;
+  final List<CloudwatchLogTransformerAddKeysEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -171,13 +167,13 @@ final class CloudwatchLogTransformerAddKeysEntry {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerCopyValue {
-  const CloudwatchLogTransformerCopyValue({this.entry});
+  const CloudwatchLogTransformerCopyValue({required this.entry});
 
-  final List<CloudwatchLogTransformerCopyValueEntry>? entry;
+  final List<CloudwatchLogTransformerCopyValueEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -378,13 +374,13 @@ final class CloudwatchLogTransformerLowerCaseString {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerMoveKeys {
-  const CloudwatchLogTransformerMoveKeys({this.entry});
+  const CloudwatchLogTransformerMoveKeys({required this.entry});
 
-  final List<CloudwatchLogTransformerCopyValueEntry>? entry;
+  final List<CloudwatchLogTransformerCopyValueEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -515,7 +511,7 @@ extension type const CloudwatchLogTransformerEventSource._(TfArg<String> _)
   const CloudwatchLogTransformerEventSource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cloudtrail = CloudwatchLogTransformerEventSource._(
+  static const cloudTrail = CloudwatchLogTransformerEventSource._(
     TfArgLiteral('CloudTrail'),
   );
   static const route53resolver = CloudwatchLogTransformerEventSource._(
@@ -532,7 +528,7 @@ extension type const CloudwatchLogTransformerEventSource._(TfArg<String> _)
   );
 
   static const List<CloudwatchLogTransformerEventSource> values = [
-    cloudtrail,
+    cloudTrail,
     route53resolver,
     vpcflow,
     eksaudit,
@@ -588,13 +584,13 @@ final class CloudwatchLogTransformerParseWaf {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerRenameKeys {
-  const CloudwatchLogTransformerRenameKeys({this.entry});
+  const CloudwatchLogTransformerRenameKeys({required this.entry});
 
-  final List<CloudwatchLogTransformerRenameKeysEntry>? entry;
+  final List<CloudwatchLogTransformerRenameKeysEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -626,13 +622,13 @@ final class CloudwatchLogTransformerRenameKeysEntry {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerSplitString {
-  const CloudwatchLogTransformerSplitString({this.entry});
+  const CloudwatchLogTransformerSplitString({required this.entry});
 
-  final List<CloudwatchLogTransformerSplitStringEntry>? entry;
+  final List<CloudwatchLogTransformerSplitStringEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -660,13 +656,13 @@ final class CloudwatchLogTransformerSplitStringEntry {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerSubstituteString {
-  const CloudwatchLogTransformerSubstituteString({this.entry});
+  const CloudwatchLogTransformerSubstituteString({required this.entry});
 
-  final List<CloudwatchLogTransformerSubstituteStringEntry>? entry;
+  final List<CloudwatchLogTransformerSubstituteStringEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -710,13 +706,13 @@ final class CloudwatchLogTransformerTrimString {
 /// `aws_cloudwatch_log_transformer` (derived from provider schema).
 @immutable
 final class CloudwatchLogTransformerTypeConverter {
-  const CloudwatchLogTransformerTypeConverter({this.entry});
+  const CloudwatchLogTransformerTypeConverter({required this.entry});
 
-  final List<CloudwatchLogTransformerTypeConverterEntry>? entry;
+  final List<CloudwatchLogTransformerTypeConverterEntry> entry;
 
   @internal
   Map<String, Object?> encode() => {
-    if (entry != null) 'entry': [for (final e in entry!) e.encode()],
+    'entry': [for (final e in entry) e.encode()],
   };
 }
 
@@ -784,7 +780,7 @@ final class AwsCloudwatchLogTransformer extends Resource {
     super.localName, {
     required RefTo<AwsCloudwatchLogGroup> logGroupArn,
     TfArg<String>? region,
-    List<CloudwatchLogTransformerConfig>? transformerConfig,
+    required List<CloudwatchLogTransformerConfig> transformerConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -794,10 +790,9 @@ final class AwsCloudwatchLogTransformer extends Resource {
          argMap: {
            'log_group_arn': logGroupArn.encodeAs('arn'),
            'region': ?region,
-           if (transformerConfig != null)
-             'transformer_config': TfArg.literal([
-               for (final e in transformerConfig) e.encode(),
-             ]),
+           'transformer_config': TfArg.literal([
+             for (final e in transformerConfig) e.encode(),
+           ]),
          },
        );
 

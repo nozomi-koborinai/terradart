@@ -11,6 +11,20 @@ const Set<String> _appwriteWafRuleSensitive = <String>{
   'password_wo',
 };
 
+/// Waf Rule Challenge enum for `challenge_type`.
+extension type const WafRuleChallengeType._(TfArg<String> _)
+    implements TfArg<String> {
+  WafRuleChallengeType.variable(String name) : this._(TfArg.variable(name));
+  WafRuleChallengeType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleChallengeType.arg(TfArg<String> arg) : this._(arg);
+
+  static const compute = WafRuleChallengeType._(TfArgLiteral('compute'));
+  static const password = WafRuleChallengeType._(TfArgLiteral('password'));
+
+  static const List<WafRuleChallengeType> values = [compute, password];
+}
+
 /// Waf Rule enum for `key`.
 extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
   WafRuleKey.variable(String name) : this._(TfArg.variable(name));
@@ -18,9 +32,65 @@ extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
   const WafRuleKey.arg(TfArg<String> arg) : this._(arg);
 
   static const ip = WafRuleKey._(TfArgLiteral('ip'));
-  static const userid = WafRuleKey._(TfArgLiteral('userId'));
+  static const userId = WafRuleKey._(TfArgLiteral('userId'));
 
-  static const List<WafRuleKey> values = [ip, userid];
+  static const List<WafRuleKey> values = [ip, userId];
+}
+
+/// Waf Rule Resource enum for `resource_type`.
+extension type const WafRuleResourceType._(TfArg<String> _)
+    implements TfArg<String> {
+  WafRuleResourceType.variable(String name) : this._(TfArg.variable(name));
+  WafRuleResourceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleResourceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const api = WafRuleResourceType._(TfArgLiteral('api'));
+  static const functions = WafRuleResourceType._(TfArgLiteral('functions'));
+  static const sites = WafRuleResourceType._(TfArgLiteral('sites'));
+
+  static const List<WafRuleResourceType> values = [api, functions, sites];
+}
+
+/// Waf Rule enum for `strategy`.
+extension type const WafRuleStrategy._(TfArg<String> _)
+    implements TfArg<String> {
+  WafRuleStrategy.variable(String name) : this._(TfArg.variable(name));
+  WafRuleStrategy.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleStrategy.arg(TfArg<String> arg) : this._(arg);
+
+  static const fixedWindow = WafRuleStrategy._(TfArgLiteral('fixedWindow'));
+  static const slidingWindow = WafRuleStrategy._(TfArgLiteral('slidingWindow'));
+  static const tokenBucket = WafRuleStrategy._(TfArgLiteral('tokenBucket'));
+
+  static const List<WafRuleStrategy> values = [
+    fixedWindow,
+    slidingWindow,
+    tokenBucket,
+  ];
+}
+
+/// Waf Rule enum for `type`.
+extension type const WafRuleAction._(TfArg<String> _) implements TfArg<String> {
+  WafRuleAction.variable(String name) : this._(TfArg.variable(name));
+  WafRuleAction.expression(String template)
+    : this._(TfArg.expression(template));
+  const WafRuleAction.arg(TfArg<String> arg) : this._(arg);
+
+  static const bypass = WafRuleAction._(TfArgLiteral('bypass'));
+  static const challenge = WafRuleAction._(TfArgLiteral('challenge'));
+  static const deny = WafRuleAction._(TfArgLiteral('deny'));
+  static const rateLimit = WafRuleAction._(TfArgLiteral('rateLimit'));
+  static const redirect = WafRuleAction._(TfArgLiteral('redirect'));
+
+  static const List<WafRuleAction> values = [
+    bypass,
+    challenge,
+    deny,
+    rateLimit,
+    redirect,
+  ];
 }
 
 /// At most one of `password`, `password_wo` on `appwrite_waf_rule`: the provider rejects
@@ -93,32 +163,43 @@ final class WafRulePasswordWo extends WafRulePassword {
 /// Factory wrapper for `appwrite_waf_rule`.
 ///
 /// Manages a web application firewall (WAF) rule on an Appwrite Cloud project.
+///
+/// [type] decides which inputs apply, and the provider rejects the others:
+///
+/// - `rateLimit`: [limit] and [interval] are required; [key], [strategy] and
+///   [maxBucketSize] are optional.
+/// - `redirect`: [location] and [statusCode] are required.
+/// - `challenge`: [challengeType], [difficulty], [ttl], [password], [attempts]
+///   and [attemptsInterval].
+///
+/// The `.passwordWo` variant of the password stays out of Terraform state.
+/// Raise [passwordWoVersion] to apply a new one.
 final class AppwriteWafRule extends Resource {
   AppwriteWafRule(
     super.localName, {
-    TfArg<num>? attempts,
-    TfArg<num>? attemptsInterval,
-    TfArg<String>? challengeType,
-    TfArg<List<String>>? conditions,
+    required TfArg<String> name,
+    required WafRuleAction type,
     TfArg<String>? description,
-    TfArg<num>? difficulty,
     TfArg<bool>? enabled,
+    TfArg<num>? priority,
+    TfArg<List<String>>? conditions,
+    WafRuleResourceType? resourceType,
+    TfArg<String>? resourceId,
+    TfArg<num>? limit,
     TfArg<num>? interval,
     WafRuleKey? key,
-    TfArg<num>? limit,
-    TfArg<String>? location,
+    WafRuleStrategy? strategy,
     TfArg<num>? maxBucketSize,
-    required TfArg<String> name,
+    TfArg<String>? location,
+    TfArg<num>? statusCode,
+    WafRuleChallengeType? challengeType,
+    TfArg<num>? difficulty,
+    TfArg<num>? ttl,
     WafRulePassword? password,
     TfArg<num>? passwordWoVersion,
-    TfArg<num>? priority,
+    TfArg<num>? attempts,
+    TfArg<num>? attemptsInterval,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? resourceId,
-    TfArg<String>? resourceType,
-    TfArg<num>? statusCode,
-    TfArg<String>? strategy,
-    TfArg<num>? ttl,
-    required TfArg<String> type,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -126,29 +207,29 @@ final class AppwriteWafRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'attempts': ?attempts,
-           'attempts_interval': ?attemptsInterval,
-           'challenge_type': ?challengeType,
-           'conditions': ?conditions,
+           'name': name,
+           'type': type,
            'description': ?description,
-           'difficulty': ?difficulty,
            'enabled': ?enabled,
+           'priority': ?priority,
+           'conditions': ?conditions,
+           'resource_type': ?resourceType,
+           'resource_id': ?resourceId,
+           'limit': ?limit,
            'interval': ?interval,
            'key': ?key,
-           'limit': ?limit,
-           'location': ?location,
+           'strategy': ?strategy,
            'max_bucket_size': ?maxBucketSize,
-           'name': name,
+           'location': ?location,
+           'status_code': ?statusCode,
+           'challenge_type': ?challengeType,
+           'difficulty': ?difficulty,
+           'ttl': ?ttl,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
-           'priority': ?priority,
+           'attempts': ?attempts,
+           'attempts_interval': ?attemptsInterval,
            'project_id': ?projectId?.encodeAs('id'),
-           'resource_id': ?resourceId,
-           'resource_type': ?resourceType,
-           'status_code': ?statusCode,
-           'strategy': ?strategy,
-           'ttl': ?ttl,
-           'type': type,
          },
        );
 

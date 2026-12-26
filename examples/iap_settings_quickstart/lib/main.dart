@@ -70,7 +70,7 @@ final class IapSettingsStack extends Stack {
         'location_web_invokers',
         location: .literal('us-central1'),
         role: .literal('roles/iap.httpsResourceAccessor'),
-        members: .literal([webInvoker.principal]),
+        members: [webInvoker.principal],
         dependsOn: [apiIap, webInvoker],
       ),
     );

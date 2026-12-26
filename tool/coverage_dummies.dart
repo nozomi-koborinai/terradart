@@ -302,12 +302,17 @@ final class CoverageDummies {
     return list && value.json is! List ? LiteralDummy([value.json]) : value;
   }
 
+  /// The entries that no longer say anything: a value for a slot the owner does
+  /// not have, and an `include:` of a parameter that is required now.
   Set<DummyKey> get stale {
     final params = _paramsByOwner(_manifest);
+    final required = _requiredByOwner(_manifest);
     return {
       for (final e in _entries)
         if (e.key case _ExactKey(:final owner, :final param))
-          if (params[owner] case final known? when !known.contains(param))
+          if ((params[owner] != null && !params[owner]!.contains(param)) ||
+              (e.value == const IncludeDummy() &&
+                  (required[owner]?.contains(param) ?? false)))
             DummyKey._(e.key.text),
     };
   }
@@ -510,6 +515,17 @@ Map<String, Set<String>> _paramsByOwner(MigrateManifest manifest) {
   return {
     for (final e in manifest.entries) e.className: params(e.slots),
     for (final h in manifest.helpers.values) h.className: params(h.slots),
+  };
+}
+
+Map<String, Set<String>> _requiredByOwner(MigrateManifest manifest) {
+  Set<String> required(List<MigrateSlot> slots) => {
+    for (final s in slots)
+      if (s.required) s.dartName,
+  };
+  return {
+    for (final e in manifest.entries) e.className: required(e.slots),
+    for (final h in manifest.helpers.values) h.className: required(h.slots),
   };
 }
 

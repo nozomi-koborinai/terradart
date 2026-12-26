@@ -21,18 +21,18 @@ extension type const ElasticSanVolumeGroupEncryptionType._(TfArg<String> _)
   const ElasticSanVolumeGroupEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const encryptionatrestwithcustomermanagedkey =
+  static const encryptionAtRestWithCustomerManagedKey =
       ElasticSanVolumeGroupEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithCustomerManagedKey'),
       );
-  static const encryptionatrestwithplatformkey =
+  static const encryptionAtRestWithPlatformKey =
       ElasticSanVolumeGroupEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithPlatformKey'),
       );
 
   static const List<ElasticSanVolumeGroupEncryptionType> values = [
-    encryptionatrestwithcustomermanagedkey,
-    encryptionatrestwithplatformkey,
+    encryptionAtRestWithCustomerManagedKey,
+    encryptionAtRestWithPlatformKey,
   ];
 }
 
@@ -80,15 +80,37 @@ final class ElasticSanVolumeGroupEncryption {
 final class ElasticSanVolumeGroupIdentity {
   const ElasticSanVolumeGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ElasticSanVolumeGroupType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ElasticSanVolumeGroupType._(TfArg<String> _)
+    implements TfArg<String> {
+  ElasticSanVolumeGroupType.variable(String name)
+    : this._(TfArg.variable(name));
+  ElasticSanVolumeGroupType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ElasticSanVolumeGroupType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ElasticSanVolumeGroupType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ElasticSanVolumeGroupType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ElasticSanVolumeGroupType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `network_rule` block of

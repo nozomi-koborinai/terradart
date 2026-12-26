@@ -2206,16 +2206,16 @@ extension type const GameliftFleetNewGameSessionProtectionPolicy._(
   const GameliftFleetNewGameSessionProtectionPolicy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const noprotection = GameliftFleetNewGameSessionProtectionPolicy._(
+  static const noProtection = GameliftFleetNewGameSessionProtectionPolicy._(
     TfArgLiteral('NoProtection'),
   );
-  static const fullprotection = GameliftFleetNewGameSessionProtectionPolicy._(
+  static const fullProtection = GameliftFleetNewGameSessionProtectionPolicy._(
     TfArgLiteral('FullProtection'),
   );
 
   static const List<GameliftFleetNewGameSessionProtectionPolicy> values = [
-    noprotection,
-    fullprotection,
+    noProtection,
+    fullProtection,
   ];
 }
 

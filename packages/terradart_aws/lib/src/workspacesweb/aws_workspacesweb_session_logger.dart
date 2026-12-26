@@ -17,13 +17,13 @@ sealed class WorkspaceswebSessionLoggerEventFilter {
   const WorkspaceswebSessionLoggerEventFilter();
 
   /// Sets `all`.
-  const factory WorkspaceswebSessionLoggerEventFilter.all(
-    List<WorkspaceswebSessionLoggerAll> all,
-  ) = WorkspaceswebSessionLoggerEventFilterAll;
+  const factory WorkspaceswebSessionLoggerEventFilter.all([
+    WorkspaceswebSessionLoggerAll all,
+  ]) = WorkspaceswebSessionLoggerEventFilterAll;
 
   /// Sets `include`.
   const factory WorkspaceswebSessionLoggerEventFilter.include(
-    EnumList<WorkspaceswebSessionLoggerInclude> include,
+    List<WorkspaceswebSessionLoggerInclude> include,
   ) = WorkspaceswebSessionLoggerEventFilterInclude;
 
   /// The Terraform argument this choice sets.
@@ -37,9 +37,11 @@ sealed class WorkspaceswebSessionLoggerEventFilter {
 /// The [WorkspaceswebSessionLoggerEventFilter.all] choice: sets `all`.
 final class WorkspaceswebSessionLoggerEventFilterAll
     extends WorkspaceswebSessionLoggerEventFilter {
-  const WorkspaceswebSessionLoggerEventFilterAll(this.all);
+  const WorkspaceswebSessionLoggerEventFilterAll([
+    this.all = const WorkspaceswebSessionLoggerAll(),
+  ]);
 
-  final List<WorkspaceswebSessionLoggerAll> all;
+  final WorkspaceswebSessionLoggerAll all;
 
   @internal
   @override
@@ -48,7 +50,7 @@ final class WorkspaceswebSessionLoggerEventFilterAll
   @internal
   @override
   Map<String, Object?> encode() => {
-    'all': [for (final e in all) e.encode()],
+    'all': [all.encode()],
   };
 }
 
@@ -57,7 +59,7 @@ final class WorkspaceswebSessionLoggerEventFilterInclude
     extends WorkspaceswebSessionLoggerEventFilter {
   const WorkspaceswebSessionLoggerEventFilterInclude(this.include);
 
-  final EnumList<WorkspaceswebSessionLoggerInclude> include;
+  final List<WorkspaceswebSessionLoggerInclude> include;
 
   @internal
   @override
@@ -76,82 +78,84 @@ extension type const WorkspaceswebSessionLoggerInclude._(TfArg<String> _)
   WorkspaceswebSessionLoggerInclude.expression(String template)
     : this._(TfArg.expression(template));
   const WorkspaceswebSessionLoggerInclude.arg(TfArg<String> arg) : this._(arg);
+  WorkspaceswebSessionLoggerInclude.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const websiteinteract = WorkspaceswebSessionLoggerInclude._(
+  static const websiteInteract = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('WebsiteInteract'),
   );
-  static const filedownloadfromsecurebrowsertoremotedisk =
+  static const fileDownloadFromSecureBrowserToRemoteDisk =
       WorkspaceswebSessionLoggerInclude._(
         TfArgLiteral('FileDownloadFromSecureBrowserToRemoteDisk'),
       );
-  static const filetransferfromremotetolocaldisk =
+  static const fileTransferFromRemoteToLocalDisk =
       WorkspaceswebSessionLoggerInclude._(
         TfArgLiteral('FileTransferFromRemoteToLocalDisk'),
       );
-  static const filetransferfromlocaltoremotedisk =
+  static const fileTransferFromLocalToRemoteDisk =
       WorkspaceswebSessionLoggerInclude._(
         TfArgLiteral('FileTransferFromLocalToRemoteDisk'),
       );
-  static const fileuploadfromremotedisktosecurebrowser =
+  static const fileUploadFromRemoteDiskToSecureBrowser =
       WorkspaceswebSessionLoggerInclude._(
         TfArgLiteral('FileUploadFromRemoteDiskToSecureBrowser'),
       );
-  static const contentpastetowebsite = WorkspaceswebSessionLoggerInclude._(
+  static const contentPasteToWebsite = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('ContentPasteToWebsite'),
   );
-  static const contenttransferfromlocaltoremoteclipboard =
+  static const contentTransferFromLocalToRemoteClipboard =
       WorkspaceswebSessionLoggerInclude._(
         TfArgLiteral('ContentTransferFromLocalToRemoteClipboard'),
       );
-  static const contentcopyfromwebsite = WorkspaceswebSessionLoggerInclude._(
+  static const contentCopyFromWebsite = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('ContentCopyFromWebsite'),
   );
-  static const urlload = WorkspaceswebSessionLoggerInclude._(
+  static const urlLoad = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('UrlLoad'),
   );
-  static const tabopen = WorkspaceswebSessionLoggerInclude._(
+  static const tabOpen = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('TabOpen'),
   );
-  static const tabclose = WorkspaceswebSessionLoggerInclude._(
+  static const tabClose = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('TabClose'),
   );
-  static const printjobsubmit = WorkspaceswebSessionLoggerInclude._(
+  static const printJobSubmit = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('PrintJobSubmit'),
   );
-  static const sessionconnect = WorkspaceswebSessionLoggerInclude._(
+  static const sessionConnect = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('SessionConnect'),
   );
-  static const sessionstart = WorkspaceswebSessionLoggerInclude._(
+  static const sessionStart = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('SessionStart'),
   );
-  static const sessiondisconnect = WorkspaceswebSessionLoggerInclude._(
+  static const sessionDisconnect = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('SessionDisconnect'),
   );
-  static const sessionend = WorkspaceswebSessionLoggerInclude._(
+  static const sessionEnd = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('SessionEnd'),
   );
-  static const urlblockbycontentfilter = WorkspaceswebSessionLoggerInclude._(
+  static const urlBlockByContentFilter = WorkspaceswebSessionLoggerInclude._(
     TfArgLiteral('UrlBlockByContentFilter'),
   );
 
   static const List<WorkspaceswebSessionLoggerInclude> values = [
-    websiteinteract,
-    filedownloadfromsecurebrowsertoremotedisk,
-    filetransferfromremotetolocaldisk,
-    filetransferfromlocaltoremotedisk,
-    fileuploadfromremotedisktosecurebrowser,
-    contentpastetowebsite,
-    contenttransferfromlocaltoremoteclipboard,
-    contentcopyfromwebsite,
-    urlload,
-    tabopen,
-    tabclose,
-    printjobsubmit,
-    sessionconnect,
-    sessionstart,
-    sessiondisconnect,
-    sessionend,
-    urlblockbycontentfilter,
+    websiteInteract,
+    fileDownloadFromSecureBrowserToRemoteDisk,
+    fileTransferFromRemoteToLocalDisk,
+    fileTransferFromLocalToRemoteDisk,
+    fileUploadFromRemoteDiskToSecureBrowser,
+    contentPasteToWebsite,
+    contentTransferFromLocalToRemoteClipboard,
+    contentCopyFromWebsite,
+    urlLoad,
+    tabOpen,
+    tabClose,
+    printJobSubmit,
+    sessionConnect,
+    sessionStart,
+    sessionDisconnect,
+    sessionEnd,
+    urlBlockByContentFilter,
   ];
 }
 
@@ -171,11 +175,11 @@ final class WorkspaceswebSessionLoggerAll {
 final class WorkspaceswebSessionLoggerLogConfiguration {
   const WorkspaceswebSessionLoggerLogConfiguration({this.s3});
 
-  final List<WorkspaceswebSessionLoggerS3>? s3;
+  final WorkspaceswebSessionLoggerS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -226,13 +230,13 @@ extension type const WorkspaceswebSessionLoggerFolderStructure._(
   static const flat = WorkspaceswebSessionLoggerFolderStructure._(
     TfArgLiteral('Flat'),
   );
-  static const nestedbydate = WorkspaceswebSessionLoggerFolderStructure._(
+  static const nestedByDate = WorkspaceswebSessionLoggerFolderStructure._(
     TfArgLiteral('NestedByDate'),
   );
 
   static const List<WorkspaceswebSessionLoggerFolderStructure> values = [
     flat,
-    nestedbydate,
+    nestedByDate,
   ];
 }
 
@@ -268,8 +272,8 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
     TfArg<String>? displayName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<WorkspaceswebSessionLoggerEventFilter>? eventFilter,
-    List<WorkspaceswebSessionLoggerLogConfiguration>? logConfiguration,
+    required WorkspaceswebSessionLoggerEventFilter eventFilter,
+    required WorkspaceswebSessionLoggerLogConfiguration logConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -282,14 +286,8 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
            'display_name': ?displayName,
            'region': ?region,
            'tags': ?tags,
-           if (eventFilter != null)
-             'event_filter': TfArg.literal([
-               for (final e in eventFilter) e.encode(),
-             ]),
-           if (logConfiguration != null)
-             'log_configuration': TfArg.literal([
-               for (final e in logConfiguration) e.encode(),
-             ]),
+           'event_filter': TfArg.literal([eventFilter.encode()]),
+           'log_configuration': TfArg.literal([logConfiguration.encode()]),
          },
        );
 

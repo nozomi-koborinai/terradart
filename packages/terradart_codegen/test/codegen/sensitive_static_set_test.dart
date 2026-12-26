@@ -45,6 +45,32 @@ void main() {
       );
     });
 
+    test('write-only fields are sensitive even when sensitive is false', () {
+      const res = ResourceDef(
+        terraformType: 'google_sql_user',
+        root: BlockDef(
+          attributes: [
+            Attribute(
+              name: 'password',
+              type: StringType(),
+              constraints: Constraints(optional: true, sensitive: true),
+            ),
+            Attribute(
+              name: 'password_wo',
+              type: StringType(),
+              constraints: Constraints(optional: true, writeOnly: true),
+            ),
+            Attribute(
+              name: 'password_wo_version',
+              type: NumberType(),
+              constraints: Constraints(optional: true),
+            ),
+          ],
+        ),
+      );
+      expect(sensitiveFieldPaths(res), ['password', 'password_wo']);
+    });
+
     test('a map of blocks contributes a * segment', () {
       const res = ResourceDef(
         terraformType: 'cloudflare_pages_project',

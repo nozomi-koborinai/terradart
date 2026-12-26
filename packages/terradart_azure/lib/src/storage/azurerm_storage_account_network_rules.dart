@@ -17,8 +17,10 @@ extension type const StorageAccountNetworkRulesBypass._(TfArg<String> _)
   StorageAccountNetworkRulesBypass.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountNetworkRulesBypass.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountNetworkRulesBypass.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const azureservices = StorageAccountNetworkRulesBypass._(
+  static const azureServices = StorageAccountNetworkRulesBypass._(
     TfArgLiteral('AzureServices'),
   );
   static const logging = StorageAccountNetworkRulesBypass._(
@@ -30,7 +32,7 @@ extension type const StorageAccountNetworkRulesBypass._(TfArg<String> _)
   static const none = StorageAccountNetworkRulesBypass._(TfArgLiteral('None'));
 
   static const List<StorageAccountNetworkRulesBypass> values = [
-    azureservices,
+    azureServices,
     logging,
     metrics,
     none,
@@ -86,11 +88,11 @@ final class StorageAccountNetworkRulesPrivateLinkAccess {
 final class AzurermStorageAccountNetworkRules extends Resource {
   AzurermStorageAccountNetworkRules(
     super.localName, {
-    EnumList<StorageAccountNetworkRulesBypass>? bypass,
+    List<StorageAccountNetworkRulesBypass>? bypass,
     required StorageAccountNetworkRulesDefaultAction defaultAction,
     TfArg<List<String>>? ipRules,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    TfArg<List<RefTo<AzurermSubnet>>>? virtualNetworkSubnetIds,
+    List<RefTo<AzurermSubnet>>? virtualNetworkSubnetIds,
     List<StorageAccountNetworkRulesPrivateLinkAccess>? privateLinkAccess,
     super.lifecycle,
     super.dependsOn,
@@ -99,7 +101,7 @@ final class AzurermStorageAccountNetworkRules extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bypass': ?bypass,
+           'bypass': ?bypass?.encode(),
            'default_action': defaultAction,
            'ip_rules': ?ipRules,
            'storage_account_id': storageAccountId.encodeAs('id'),

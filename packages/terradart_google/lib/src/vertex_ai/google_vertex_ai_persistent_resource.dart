@@ -360,7 +360,7 @@ final class GoogleVertexAiPersistentResource extends Resource {
     TfArg<String>? displayName,
     required List<VertexAiPersistentResourcePools> resourcePools,
     RefTo<GoogleComputeNetwork>? network,
-    TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges,
+    List<RefTo<GoogleComputeGlobalAddress>>? reservedIpRanges,
     VertexAiPersistentResourceEncryptionSpec? encryptionSpec,
     VertexAiPersistentResourcePscInterfaceConfig? pscInterfaceConfig,
     VertexAiPersistentResourceRuntimeSpec? resourceRuntimeSpec,

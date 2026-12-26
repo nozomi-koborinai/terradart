@@ -8,6 +8,8 @@ import '../identity/azurerm_user_assigned_identity.dart'
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../spring_cloud/azurerm_spring_cloud_service.dart'
     show AzurermSpringCloudService;
+import '../spring_cloud/azurerm_spring_cloud_storage.dart'
+    show AzurermSpringCloudStorage;
 
 /// Sensitive field paths for `azurerm_spring_cloud_app`.
 const Set<String> _azurermSpringCloudAppSensitive = <String>{};
@@ -32,7 +34,7 @@ final class SpringCloudAppCustomPersistentDisk {
 
   final TfArg<String> shareName;
 
-  final TfArg<String> storageName;
+  final RefTo<AzurermSpringCloudStorage> storageName;
 
   @internal
   Map<String, Object?> encode() => {
@@ -40,7 +42,7 @@ final class SpringCloudAppCustomPersistentDisk {
     'mount_path': mountPath.toTfJson(),
     'read_only_enabled': ?readOnlyEnabled?.toTfJson(),
     'share_name': shareName.toTfJson(),
-    'storage_name': storageName.toTfJson(),
+    'storage_name': storageName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -50,15 +52,40 @@ final class SpringCloudAppCustomPersistentDisk {
 final class SpringCloudAppIdentity {
   const SpringCloudAppIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final SpringCloudAppType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SpringCloudAppType._(TfArg<String> _)
+    implements TfArg<String> {
+  SpringCloudAppType.variable(String name) : this._(TfArg.variable(name));
+  SpringCloudAppType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SpringCloudAppType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SpringCloudAppType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = SpringCloudAppType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = SpringCloudAppType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<SpringCloudAppType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `ingress_settings` block of

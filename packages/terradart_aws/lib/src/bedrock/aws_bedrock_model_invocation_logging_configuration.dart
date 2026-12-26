@@ -32,10 +32,10 @@ final class BedrockModelInvocationLoggingConfigurationLoggingConfig {
 
   final TfArg<bool>? videoDataDeliveryEnabled;
 
-  final List<BedrockModelInvocationLoggingConfigurationCloudwatchConfig>?
+  final BedrockModelInvocationLoggingConfigurationCloudwatchConfig?
   cloudwatchConfig;
 
-  final List<BedrockModelInvocationLoggingConfigurationS3Config>? s3Config;
+  final BedrockModelInvocationLoggingConfigurationS3Config? s3Config;
 
   @internal
   Map<String, Object?> encode() => {
@@ -45,8 +45,8 @@ final class BedrockModelInvocationLoggingConfigurationLoggingConfig {
     'text_data_delivery_enabled': ?textDataDeliveryEnabled?.toTfJson(),
     'video_data_delivery_enabled': ?videoDataDeliveryEnabled?.toTfJson(),
     if (cloudwatchConfig != null)
-      'cloudwatch_config': [for (final e in cloudwatchConfig!) e.encode()],
-    if (s3Config != null) 's3_config': [for (final e in s3Config!) e.encode()],
+      'cloudwatch_config': [cloudwatchConfig!.encode()],
+    if (s3Config != null) 's3_config': [s3Config!.encode()],
   };
 }
 
@@ -64,9 +64,7 @@ final class BedrockModelInvocationLoggingConfigurationCloudwatchConfig {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final List<
-    BedrockModelInvocationLoggingConfigurationLargeDataDeliveryS3Config
-  >?
+  final BedrockModelInvocationLoggingConfigurationLargeDataDeliveryS3Config?
   largeDataDeliveryS3Config;
 
   @internal
@@ -74,9 +72,7 @@ final class BedrockModelInvocationLoggingConfigurationCloudwatchConfig {
     'log_group_name': logGroupName.encodeAs('name').toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
     if (largeDataDeliveryS3Config != null)
-      'large_data_delivery_s3_config': [
-        for (final e in largeDataDeliveryS3Config!) e.encode(),
-      ],
+      'large_data_delivery_s3_config': [largeDataDeliveryS3Config!.encode()],
   };
 }
 
@@ -125,7 +121,7 @@ final class AwsBedrockModelInvocationLoggingConfiguration extends Resource {
   AwsBedrockModelInvocationLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
-    List<BedrockModelInvocationLoggingConfigurationLoggingConfig>?
+    required BedrockModelInvocationLoggingConfigurationLoggingConfig
     loggingConfig,
     super.lifecycle,
     super.dependsOn,
@@ -135,10 +131,7 @@ final class AwsBedrockModelInvocationLoggingConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (loggingConfig != null)
-             'logging_config': TfArg.literal([
-               for (final e in loggingConfig) e.encode(),
-             ]),
+           'logging_config': TfArg.literal([loggingConfig.encode()]),
          },
        );
 

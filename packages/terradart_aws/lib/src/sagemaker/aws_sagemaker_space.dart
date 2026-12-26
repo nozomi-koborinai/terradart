@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../efs/aws_efs_file_system.dart' show AwsEfsFileSystem;
+import '../sagemaker/aws_sagemaker_app_image_config.dart'
+    show AwsSagemakerAppImageConfig;
 import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
+import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
 import '../sagemaker/aws_sagemaker_image_version.dart'
     show AwsSagemakerImageVersion;
 import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
@@ -80,37 +83,37 @@ extension type const SagemakerSpaceAppType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerSpaceAppType.arg(TfArg<String> arg) : this._(arg);
 
-  static const jupyterserver = SagemakerSpaceAppType._(
+  static const jupyterServer = SagemakerSpaceAppType._(
     TfArgLiteral('JupyterServer'),
   );
-  static const kernelgateway = SagemakerSpaceAppType._(
+  static const kernelGateway = SagemakerSpaceAppType._(
     TfArgLiteral('KernelGateway'),
   );
-  static const detailedprofiler = SagemakerSpaceAppType._(
+  static const detailedProfiler = SagemakerSpaceAppType._(
     TfArgLiteral('DetailedProfiler'),
   );
-  static const tensorboard = SagemakerSpaceAppType._(
+  static const tensorBoard = SagemakerSpaceAppType._(
     TfArgLiteral('TensorBoard'),
   );
-  static const codeeditor = SagemakerSpaceAppType._(TfArgLiteral('CodeEditor'));
-  static const jupyterlab = SagemakerSpaceAppType._(TfArgLiteral('JupyterLab'));
-  static const rstudioserverpro = SagemakerSpaceAppType._(
+  static const codeEditor = SagemakerSpaceAppType._(TfArgLiteral('CodeEditor'));
+  static const jupyterLab = SagemakerSpaceAppType._(TfArgLiteral('JupyterLab'));
+  static const rstudioServerPro = SagemakerSpaceAppType._(
     TfArgLiteral('RStudioServerPro'),
   );
-  static const rsessiongateway = SagemakerSpaceAppType._(
+  static const rsessionGateway = SagemakerSpaceAppType._(
     TfArgLiteral('RSessionGateway'),
   );
   static const canvas = SagemakerSpaceAppType._(TfArgLiteral('Canvas'));
 
   static const List<SagemakerSpaceAppType> values = [
-    jupyterserver,
-    kernelgateway,
-    detailedprofiler,
-    tensorboard,
-    codeeditor,
-    jupyterlab,
-    rstudioserverpro,
-    rsessiongateway,
+    jupyterServer,
+    kernelGateway,
+    detailedProfiler,
+    tensorBoard,
+    codeEditor,
+    jupyterLab,
+    rstudioServerPro,
+    rsessionGateway,
     canvas,
   ];
 }
@@ -180,7 +183,7 @@ final class SagemakerSpaceDefaultResourceSpec {
 
   final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
-  final TfArg<String>? sagemakerImageArn;
+  final RefTo<AwsSagemakerImage>? sagemakerImageArn;
 
   final TfArg<String>? sagemakerImageVersionAlias;
 
@@ -190,7 +193,7 @@ final class SagemakerSpaceDefaultResourceSpec {
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
     'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
-    'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
+    'sagemaker_image_arn': ?sagemakerImageArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
     'sagemaker_image_version_arn': ?sagemakerImageVersionArn
         ?.encodeAs('arn')
@@ -1013,8 +1016,7 @@ final class SagemakerSpaceKernelGatewayAppSettings {
     required this.defaultResourceSpec,
   });
 
-  final TfArg<List<RefTo<AwsSagemakerStudioLifecycleConfig>>>?
-  lifecycleConfigArns;
+  final List<RefTo<AwsSagemakerStudioLifecycleConfig>>? lifecycleConfigArns;
 
   final List<SagemakerSpaceCustomImage>? customImage;
 
@@ -1039,16 +1041,18 @@ final class SagemakerSpaceCustomImage {
     this.imageVersionNumber,
   });
 
-  final TfArg<String> appImageConfigName;
+  final RefTo<AwsSagemakerAppImageConfig> appImageConfigName;
 
-  final TfArg<String> imageName;
+  final RefTo<AwsSagemakerImage> imageName;
 
   final TfArg<num>? imageVersionNumber;
 
   @internal
   Map<String, Object?> encode() => {
-    'app_image_config_name': appImageConfigName.toTfJson(),
-    'image_name': imageName.toTfJson(),
+    'app_image_config_name': appImageConfigName
+        .encodeAs('app_image_config_name')
+        .toTfJson(),
+    'image_name': imageName.encodeAs('image_name').toTfJson(),
     'image_version_number': ?imageVersionNumber?.toTfJson(),
   };
 }

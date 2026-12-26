@@ -154,7 +154,7 @@ final class PipesPipeLogConfiguration {
     this.s3LogDestination,
   });
 
-  final EnumList<PipesPipeIncludeExecutionData>? includeExecutionData;
+  final List<PipesPipeIncludeExecutionData>? includeExecutionData;
 
   final PipesPipeLevel level;
 
@@ -182,6 +182,8 @@ extension type const PipesPipeIncludeExecutionData._(TfArg<String> _)
   PipesPipeIncludeExecutionData.expression(String template)
     : this._(TfArg.expression(template));
   const PipesPipeIncludeExecutionData.arg(TfArg<String> arg) : this._(arg);
+  PipesPipeIncludeExecutionData.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = PipesPipeIncludeExecutionData._(TfArgLiteral('ALL'));
 
@@ -905,9 +907,9 @@ final class PipesPipeSelfManagedKafkaParametersCredentials {
 final class PipesPipeVpc {
   const PipesPipeVpc({this.securityGroups, this.subnets});
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnets;
+  final List<RefTo<AwsSubnet>>? subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1608,9 +1610,9 @@ final class PipesPipeAwsVpcConfiguration {
 
   final PipesPipeAssignPublicIp? assignPublicIp;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>>? subnets;
+  final List<RefTo<AwsSubnet>>? subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1790,13 +1792,13 @@ extension type const PipesPipeContainerOverrideType._(TfArg<String> _)
   const PipesPipeContainerOverrideType.arg(TfArg<String> arg) : this._(arg);
 
   static const gpu = PipesPipeContainerOverrideType._(TfArgLiteral('GPU'));
-  static const inferenceaccelerator = PipesPipeContainerOverrideType._(
+  static const inferenceAccelerator = PipesPipeContainerOverrideType._(
     TfArgLiteral('InferenceAccelerator'),
   );
 
   static const List<PipesPipeContainerOverrideType> values = [
     gpu,
-    inferenceaccelerator,
+    inferenceAccelerator,
   ];
 }
 
@@ -1858,16 +1860,16 @@ extension type const PipesPipePlacementConstraintType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const PipesPipePlacementConstraintType.arg(TfArg<String> arg) : this._(arg);
 
-  static const distinctinstance = PipesPipePlacementConstraintType._(
+  static const distinctInstance = PipesPipePlacementConstraintType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = PipesPipePlacementConstraintType._(
+  static const memberOf = PipesPipePlacementConstraintType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<PipesPipePlacementConstraintType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

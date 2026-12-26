@@ -9,3 +9,7 @@ properties:
       - "bluage"
 exactly_one_of_groups:
   - ["definition.content", "definition.s3_location"]
+required_blocks:
+  - "definition"
+single_blocks:
+  - "definition"

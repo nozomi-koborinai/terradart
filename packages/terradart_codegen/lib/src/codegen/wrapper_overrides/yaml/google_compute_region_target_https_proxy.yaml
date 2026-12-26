@@ -56,7 +56,7 @@ curatedDoc: |-
   /// final cert = add(GoogleComputeRegionSslCertificate(
   ///   'cert',
   ///   certificate: .variable('cert_pem'),
-  ///   privateKey: .privateKeyWo(.literal('key')),
+  ///   privateKey: .privateKeyWo(.variable('cert_key')),
   /// ));
   /// final regionSslPolicy = add(GoogleComputeRegionSslPolicy(
   ///   'region_ssl_policy',
@@ -67,7 +67,7 @@ curatedDoc: |-
   ///   name: TfArg.literal('lb-https-proxy'),
   ///   urlMap: regionUrlMap.ref,
   ///   region: TfArg.literal('us-central1'),
-  ///   certificates: .sslCertificates(.literal([cert.ref])),
+  ///   certificates: .sslCertificates([cert.ref]),
   ///   sslPolicy: regionSslPolicy.ref,
   /// );
   /// ```

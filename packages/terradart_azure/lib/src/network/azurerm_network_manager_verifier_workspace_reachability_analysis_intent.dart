@@ -27,9 +27,7 @@ final class NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentIpTraffic {
 
   final TfArg<List<String>> destinationPorts;
 
-  final EnumList<
-    NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentProtocols
-  >
+  final List<NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentProtocols>
   protocols;
 
   final TfArg<List<String>> sourceIps;
@@ -60,6 +58,9 @@ extension type const NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentPr
   const NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentProtocols.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentProtocols.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const any =
       NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentProtocols._(

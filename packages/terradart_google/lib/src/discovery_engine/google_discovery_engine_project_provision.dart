@@ -53,15 +53,18 @@ final class DiscoveryEngineProjectProvisionSaasParams {
 ///
 /// Provisions a Google Cloud project for Discovery Engine and prepares and
 /// initializes related systems.
+///
+/// The API can only create the provisioning, not read, update or delete it.
+/// Destroying this resource only removes it from the Terraform state.
 final class GoogleDiscoveryEngineProjectProvision extends Resource {
   GoogleDiscoveryEngineProjectProvision(
     super.localName, {
-    TfArg<bool>? acceptDataUseTerms,
-    TfArg<String>? dataUseTermsVersion,
     TfArg<String>? location,
     DiscoveryEngineProjectProvisionIntent? provisionIntent,
-    TfArg<String>? project,
+    TfArg<bool>? acceptDataUseTerms,
+    TfArg<String>? dataUseTermsVersion,
     DiscoveryEngineProjectProvisionSaasParams? saasParams,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -69,13 +72,13 @@ final class GoogleDiscoveryEngineProjectProvision extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'accept_data_use_terms': ?acceptDataUseTerms,
-           'data_use_terms_version': ?dataUseTermsVersion,
            'location': ?location,
            'provision_intent': ?provisionIntent,
-           'project': ?project,
+           'accept_data_use_terms': ?acceptDataUseTerms,
+           'data_use_terms_version': ?dataUseTermsVersion,
            if (saasParams != null)
              'saas_params': TfArg.literal(saasParams.encode()),
+           'project': ?project,
          },
        );
 

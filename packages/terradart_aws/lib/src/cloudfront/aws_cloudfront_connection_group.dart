@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfront/aws_cloudfront_anycast_ip_list.dart'
+    show AwsCloudfrontAnycastIpList;
+
 /// Sensitive field paths for `aws_cloudfront_connection_group`.
 const Set<String> _awsCloudfrontConnectionGroupSensitive = <String>{};
 
@@ -9,7 +12,7 @@ const Set<String> _awsCloudfrontConnectionGroupSensitive = <String>{};
 final class AwsCloudfrontConnectionGroup extends Resource {
   AwsCloudfrontConnectionGroup(
     super.localName, {
-    TfArg<String>? anycastIpListId,
+    RefTo<AwsCloudfrontAnycastIpList>? anycastIpListId,
     TfArg<bool>? enabled,
     TfArg<bool>? ipv6Enabled,
     required TfArg<String> name,
@@ -22,7 +25,7 @@ final class AwsCloudfrontConnectionGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'anycast_ip_list_id': ?anycastIpListId,
+           'anycast_ip_list_id': ?anycastIpListId?.encodeAs('id'),
            'enabled': ?enabled,
            'ipv6_enabled': ?ipv6Enabled,
            'name': name,

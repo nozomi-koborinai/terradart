@@ -136,7 +136,7 @@ final class NatGatewayAvailabilityZoneAddress {
     this.availabilityZoneId,
   });
 
-  final TfArg<List<RefTo<AwsEip>>>? allocationIds;
+  final List<RefTo<AwsEip>>? allocationIds;
 
   final TfArg<String>? availabilityZone;
 
@@ -159,7 +159,7 @@ final class AwsNatGateway extends Resource {
     NatGatewayConnectivityType? connectivityType,
     TfArg<String>? privateIp,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsEip>>>? secondaryAllocationIds,
+    List<RefTo<AwsEip>>? secondaryAllocationIds,
     NatGatewaySecondaryPrivateIpAddress? secondaryPrivateIpAddress,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,

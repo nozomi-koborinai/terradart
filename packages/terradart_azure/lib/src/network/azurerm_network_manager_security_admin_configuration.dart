@@ -22,12 +22,15 @@ extension type const NetworkManagerSecurityAdminConfigurationApplyOnNetworkInten
   const NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const all =
       NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices._(
         TfArgLiteral('All'),
       );
-  static const allowrulesonly =
+  static const allowRulesOnly =
       NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices._(
         TfArgLiteral('AllowRulesOnly'),
       );
@@ -39,14 +42,14 @@ extension type const NetworkManagerSecurityAdminConfigurationApplyOnNetworkInten
   static const List<
     NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices
   >
-  values = [all, allowrulesonly, none];
+  values = [all, allowRulesOnly, none];
 }
 
 /// Factory wrapper for `azurerm_network_manager_security_admin_configuration`.
 final class AzurermNetworkManagerSecurityAdminConfiguration extends Resource {
   AzurermNetworkManagerSecurityAdminConfiguration(
     super.localName, {
-    EnumList<
+    List<
       NetworkManagerSecurityAdminConfigurationApplyOnNetworkIntentPolicyBasedServices
     >?
     applyOnNetworkIntentPolicyBasedServices,
@@ -61,7 +64,7 @@ final class AzurermNetworkManagerSecurityAdminConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'apply_on_network_intent_policy_based_services':
-               ?applyOnNetworkIntentPolicyBasedServices,
+               ?applyOnNetworkIntentPolicyBasedServices?.encode(),
            'description': ?description,
            'name': name,
            'network_manager_id': networkManagerId.encodeAs('id'),

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/azurerm_capacity_reservation_group.dart'
+    show AzurermCapacityReservationGroup;
 import '../compute/azurerm_dedicated_host_group.dart'
     show AzurermDedicatedHostGroup;
 import '../compute/azurerm_disk_encryption_set.dart'
@@ -200,7 +202,7 @@ sealed class LinuxVirtualMachineScaleSetGroupId {
 
   /// Sets `capacity_reservation_group_id`.
   const factory LinuxVirtualMachineScaleSetGroupId.capacityReservationGroupId(
-    TfArg<String> capacityReservationGroupId,
+    RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId,
   ) = LinuxVirtualMachineScaleSetCapacityReservationGroupId;
 
   /// Sets `proximity_placement_group_id`.
@@ -228,7 +230,7 @@ final class LinuxVirtualMachineScaleSetCapacityReservationGroupId
     this.capacityReservationGroupId,
   );
 
-  final TfArg<String> capacityReservationGroupId;
+  final RefTo<AzurermCapacityReservationGroup> capacityReservationGroupId;
 
   @internal
   @override
@@ -237,13 +239,15 @@ final class LinuxVirtualMachineScaleSetCapacityReservationGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'capacity_reservation_group_id': capacityReservationGroupId.toTfJson(),
+    'capacity_reservation_group_id': capacityReservationGroupId
+        .encodeAs('id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'capacity_reservation_group_id': capacityReservationGroupId,
+    'capacity_reservation_group_id': capacityReservationGroupId.encodeAs('id'),
   };
 }
 
@@ -462,17 +466,17 @@ extension type const LinuxVirtualMachineScaleSetCaching._(TfArg<String> _)
   static const none = LinuxVirtualMachineScaleSetCaching._(
     TfArgLiteral('None'),
   );
-  static const readonly = LinuxVirtualMachineScaleSetCaching._(
+  static const readOnly = LinuxVirtualMachineScaleSetCaching._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = LinuxVirtualMachineScaleSetCaching._(
+  static const readWrite = LinuxVirtualMachineScaleSetCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<LinuxVirtualMachineScaleSetCaching> values = [
     none,
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 
@@ -489,13 +493,13 @@ extension type const LinuxVirtualMachineScaleSetCreateOption._(TfArg<String> _)
   static const empty = LinuxVirtualMachineScaleSetCreateOption._(
     TfArgLiteral('Empty'),
   );
-  static const fromimage = LinuxVirtualMachineScaleSetCreateOption._(
+  static const fromImage = LinuxVirtualMachineScaleSetCreateOption._(
     TfArgLiteral('FromImage'),
   );
 
   static const List<LinuxVirtualMachineScaleSetCreateOption> values = [
     empty,
-    fromimage,
+    fromImage,
   ];
 }
 
@@ -517,7 +521,7 @@ extension type const LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
       LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('Premium_LRS'),
       );
-  static const premiumv2Lrs =
+  static const premiumV2Lrs =
       LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('PremiumV2_LRS'),
       );
@@ -529,15 +533,15 @@ extension type const LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
       LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
-  static const ultrassdLrs =
+  static const ultraSsdLrs =
       LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
         TfArgLiteral('UltraSSD_LRS'),
       );
@@ -545,12 +549,12 @@ extension type const LinuxVirtualMachineScaleSetDataDiskStorageAccountType._(
   static const List<LinuxVirtualMachineScaleSetDataDiskStorageAccountType>
   values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -731,15 +735,41 @@ final class LinuxVirtualMachineScaleSetIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxVirtualMachineScaleSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxVirtualMachineScaleSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxVirtualMachineScaleSetType.variable(String name)
+    : this._(TfArg.variable(name));
+  LinuxVirtualMachineScaleSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxVirtualMachineScaleSetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxVirtualMachineScaleSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxVirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxVirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxVirtualMachineScaleSetType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_interface` block of
@@ -802,7 +832,7 @@ extension type const LinuxVirtualMachineScaleSetAuxiliaryMode._(TfArg<String> _)
   const LinuxVirtualMachineScaleSetAuxiliaryMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const acceleratedconnections =
+  static const acceleratedConnections =
       LinuxVirtualMachineScaleSetAuxiliaryMode._(
         TfArgLiteral('AcceleratedConnections'),
       );
@@ -811,7 +841,7 @@ extension type const LinuxVirtualMachineScaleSetAuxiliaryMode._(TfArg<String> _)
   );
 
   static const List<LinuxVirtualMachineScaleSetAuxiliaryMode> values = [
-    acceleratedconnections,
+    acceleratedConnections,
     floating,
   ];
 }
@@ -865,13 +895,13 @@ final class LinuxVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
-  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  final List<RefTo<AzurermLbBackendAddressPool>>?
   loadBalancerBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermLbNatPool>>>? loadBalancerInboundNatRulesIds;
+  final List<RefTo<AzurermLbNatPool>>? loadBalancerInboundNatRulesIds;
 
   final TfArg<String> name;
 
@@ -1099,17 +1129,17 @@ extension type const LinuxVirtualMachineScaleSetSecurityEncryptionType._(
   const LinuxVirtualMachineScaleSetSecurityEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const vmgueststateonly =
+  static const vmguestStateOnly =
       LinuxVirtualMachineScaleSetSecurityEncryptionType._(
         TfArgLiteral('VMGuestStateOnly'),
       );
-  static const diskwithvmgueststate =
+  static const diskWithVmguestState =
       LinuxVirtualMachineScaleSetSecurityEncryptionType._(
         TfArgLiteral('DiskWithVMGuestState'),
       );
 
   static const List<LinuxVirtualMachineScaleSetSecurityEncryptionType> values =
-      [vmgueststateonly, diskwithvmgueststate];
+      [vmguestStateOnly, diskWithVmguestState];
 }
 
 /// `storage_account_type` — derived from the provider schema description.
@@ -1138,11 +1168,11 @@ extension type const LinuxVirtualMachineScaleSetOsDiskStorageAccountType._(
       LinuxVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('Standard_LRS'),
       );
-  static const standardssdLrs =
+  static const standardSsdLrs =
       LinuxVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_LRS'),
       );
-  static const standardssdZrs =
+  static const standardSsdZrs =
       LinuxVirtualMachineScaleSetOsDiskStorageAccountType._(
         TfArgLiteral('StandardSSD_ZRS'),
       );
@@ -1152,8 +1182,8 @@ extension type const LinuxVirtualMachineScaleSetOsDiskStorageAccountType._(
     premiumLrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
   ];
 }
 
@@ -1203,20 +1233,20 @@ extension type const LinuxVirtualMachineScaleSetPlacement._(TfArg<String> _)
   const LinuxVirtualMachineScaleSetPlacement.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cachedisk = LinuxVirtualMachineScaleSetPlacement._(
+  static const cacheDisk = LinuxVirtualMachineScaleSetPlacement._(
     TfArgLiteral('CacheDisk'),
   );
-  static const nvmedisk = LinuxVirtualMachineScaleSetPlacement._(
+  static const nvmeDisk = LinuxVirtualMachineScaleSetPlacement._(
     TfArgLiteral('NvmeDisk'),
   );
-  static const resourcedisk = LinuxVirtualMachineScaleSetPlacement._(
+  static const resourceDisk = LinuxVirtualMachineScaleSetPlacement._(
     TfArgLiteral('ResourceDisk'),
   );
 
   static const List<LinuxVirtualMachineScaleSetPlacement> values = [
-    cachedisk,
-    nvmedisk,
-    resourcedisk,
+    cacheDisk,
+    nvmeDisk,
+    resourceDisk,
   ];
 }
 
@@ -1319,17 +1349,17 @@ extension type const LinuxVirtualMachineScaleSetRule._(TfArg<String> _)
   static const defaultCase = LinuxVirtualMachineScaleSetRule._(
     TfArgLiteral('Default'),
   );
-  static const newestvm = LinuxVirtualMachineScaleSetRule._(
+  static const newestVm = LinuxVirtualMachineScaleSetRule._(
     TfArgLiteral('NewestVM'),
   );
-  static const oldestvm = LinuxVirtualMachineScaleSetRule._(
+  static const oldestVm = LinuxVirtualMachineScaleSetRule._(
     TfArgLiteral('OldestVM'),
   );
 
   static const List<LinuxVirtualMachineScaleSetRule> values = [
     defaultCase,
-    newestvm,
-    oldestvm,
+    newestVm,
+    oldestVm,
   ];
 }
 

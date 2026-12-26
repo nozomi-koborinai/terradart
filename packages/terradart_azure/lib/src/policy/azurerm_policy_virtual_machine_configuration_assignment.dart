@@ -52,27 +52,27 @@ extension type const PolicyVirtualMachineConfigurationAssignmentType._(
   const PolicyVirtualMachineConfigurationAssignmentType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const applyandautocorrect =
+  static const applyAndAutoCorrect =
       PolicyVirtualMachineConfigurationAssignmentType._(
         TfArgLiteral('ApplyAndAutoCorrect'),
       );
-  static const applyandmonitor =
+  static const applyAndMonitor =
       PolicyVirtualMachineConfigurationAssignmentType._(
         TfArgLiteral('ApplyAndMonitor'),
       );
   static const audit = PolicyVirtualMachineConfigurationAssignmentType._(
     TfArgLiteral('Audit'),
   );
-  static const deployandautocorrect =
+  static const deployAndAutoCorrect =
       PolicyVirtualMachineConfigurationAssignmentType._(
         TfArgLiteral('DeployAndAutoCorrect'),
       );
 
   static const List<PolicyVirtualMachineConfigurationAssignmentType> values = [
-    applyandautocorrect,
-    applyandmonitor,
+    applyAndAutoCorrect,
+    applyAndMonitor,
     audit,
-    deployandautocorrect,
+    deployAndAutoCorrect,
   ];
 }
 

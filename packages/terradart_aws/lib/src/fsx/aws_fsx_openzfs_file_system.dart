@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_route_table.dart' show AwsRouteTable;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
+import '../fsx/aws_fsx_backup.dart' show AwsFsxBackup;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_fsx_openzfs_file_system`.
@@ -19,6 +20,8 @@ extension type const FsxOpenzfsFileSystemDeleteOptions._(TfArg<String> _)
   FsxOpenzfsFileSystemDeleteOptions.expression(String template)
     : this._(TfArg.expression(template));
   const FsxOpenzfsFileSystemDeleteOptions.arg(TfArg<String> arg) : this._(arg);
+  FsxOpenzfsFileSystemDeleteOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const deleteChildVolumesAndSnapshots =
       FsxOpenzfsFileSystemDeleteOptions._(
@@ -329,11 +332,11 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
   AwsFsxOpenzfsFileSystem(
     super.localName, {
     TfArg<num>? automaticBackupRetentionDays,
-    TfArg<String>? backupId,
+    RefTo<AwsFsxBackup>? backupId,
     TfArg<bool>? copyTagsToBackups,
     TfArg<bool>? copyTagsToVolumes,
     TfArg<String>? dailyAutomaticBackupStartTime,
-    EnumList<FsxOpenzfsFileSystemDeleteOptions>? deleteOptions,
+    List<FsxOpenzfsFileSystemDeleteOptions>? deleteOptions,
     required FsxOpenzfsFileSystemDeploymentType deploymentType,
     TfArg<String>? endpointIpAddressRange,
     TfArg<Map<String, String>>? finalBackupTags,
@@ -341,12 +344,12 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
     FsxOpenzfsFileSystemNetworkType? networkType,
     RefTo<AwsSubnet>? preferredSubnetId,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsRouteTable>>>? routeTableIds,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsRouteTable>>? routeTableIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     TfArg<bool>? skipFinalBackup,
     TfArg<num>? storageCapacity,
     FsxOpenzfsFileSystemStorageType? storageType,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     required TfArg<num> throughputCapacity,
     TfArg<String>? weeklyMaintenanceStartTime,
@@ -361,11 +364,11 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
          terraformType: tfType,
          argMap: {
            'automatic_backup_retention_days': ?automaticBackupRetentionDays,
-           'backup_id': ?backupId,
+           'backup_id': ?backupId?.encodeAs('id'),
            'copy_tags_to_backups': ?copyTagsToBackups,
            'copy_tags_to_volumes': ?copyTagsToVolumes,
            'daily_automatic_backup_start_time': ?dailyAutomaticBackupStartTime,
-           'delete_options': ?deleteOptions,
+           'delete_options': ?deleteOptions?.encode(),
            'deployment_type': deploymentType,
            'endpoint_ip_address_range': ?endpointIpAddressRange,
            'final_backup_tags': ?finalBackupTags,

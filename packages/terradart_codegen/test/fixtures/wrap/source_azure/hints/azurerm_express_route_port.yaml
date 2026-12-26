@@ -11,3 +11,10 @@ properties:
     enum_values:
       - "Dot1Q"
       - "QinQ"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"

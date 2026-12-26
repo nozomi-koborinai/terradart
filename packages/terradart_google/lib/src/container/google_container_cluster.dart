@@ -1507,8 +1507,7 @@ final class ContainerClusterPodCidrOverprovisionConfig {
 final class ContainerClusterLoggingConfig {
   const ContainerClusterLoggingConfig({required this.enableComponents});
 
-  final EnumList<ContainerClusterLoggingConfigEnableComponents>
-  enableComponents;
+  final List<ContainerClusterLoggingConfigEnableComponents> enableComponents;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1527,6 +1526,8 @@ extension type const ContainerClusterLoggingConfigEnableComponents._(
     : this._(TfArg.expression(template));
   const ContainerClusterLoggingConfigEnableComponents.arg(TfArg<String> arg)
     : this._(arg);
+  ContainerClusterLoggingConfigEnableComponents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const systemComponents =
       ContainerClusterLoggingConfigEnableComponents._(
@@ -1961,7 +1962,7 @@ final class ContainerClusterMonitoringConfig {
     this.managedPrometheus,
   });
 
-  final EnumList<ContainerClusterMonitoringConfigEnableComponents>?
+  final List<ContainerClusterMonitoringConfigEnableComponents>?
   enableComponents;
 
   final ContainerClusterAdvancedDatapathObservabilityConfig?
@@ -1989,6 +1990,9 @@ extension type const ContainerClusterMonitoringConfigEnableComponents._(
     : this._(TfArg.expression(template));
   const ContainerClusterMonitoringConfigEnableComponents.arg(TfArg<String> arg)
     : this._(arg);
+  ContainerClusterMonitoringConfigEnableComponents.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const systemComponents =
       ContainerClusterMonitoringConfigEnableComponents._(
@@ -2664,7 +2668,7 @@ final class ContainerClusterHosts {
     this.header,
   });
 
-  final EnumList<ContainerClusterCapabilities>? capabilities;
+  final List<ContainerClusterCapabilities>? capabilities;
 
   final TfArg<String>? dialTimeout;
 
@@ -2698,6 +2702,8 @@ extension type const ContainerClusterCapabilities._(TfArg<String> _)
   ContainerClusterCapabilities.expression(String template)
     : this._(TfArg.expression(template));
   const ContainerClusterCapabilities.arg(TfArg<String> arg) : this._(arg);
+  ContainerClusterCapabilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hostCapabilityPull = ContainerClusterCapabilities._(
     TfArgLiteral('HOST_CAPABILITY_PULL'),
@@ -4670,7 +4676,7 @@ final class ContainerClusterPubsub {
 final class ContainerClusterFilter {
   const ContainerClusterFilter({required this.eventType});
 
-  final EnumList<ContainerClusterEventType> eventType;
+  final List<ContainerClusterEventType> eventType;
 
   @internal
   Map<String, Object?> encode() => {'event_type': eventType.toTfJson()};
@@ -4684,6 +4690,8 @@ extension type const ContainerClusterEventType._(TfArg<String> _)
   ContainerClusterEventType.expression(String template)
     : this._(TfArg.expression(template));
   const ContainerClusterEventType.arg(TfArg<String> arg) : this._(arg);
+  ContainerClusterEventType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const upgradeAvailableEvent = ContainerClusterEventType._(
     TfArgLiteral('UPGRADE_AVAILABLE_EVENT'),

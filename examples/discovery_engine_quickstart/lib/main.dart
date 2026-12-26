@@ -63,7 +63,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         displayName: .literal('Quickstart documents'),
         industryVertical: .generic,
         contentConfig: .noContent,
-        solutionTypes: .literal([.solutionTypeSearch]),
+        solutionTypes: [.solutionTypeSearch],
         dependsOn: apiDeps,
       ),
     );
@@ -75,7 +75,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         collectionId: .literal('default_collection'),
         engineId: .literal('quickstart-search'),
         displayName: .literal('Quickstart site search'),
-        dataStoreIds: .literal([dataStore.ref]),
+        dataStoreIds: [dataStore.ref],
         searchEngineConfig: DiscoveryEngineSearchEngineConfig(
           searchTier: .searchTierStandard,
         ),
@@ -98,7 +98,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         'search_reader_binding',
         engine: searchEngine.ref,
         role: .literal('roles/discoveryengine.viewer'),
-        members: .literal([reader.principal]),
+        members: [reader.principal],
         dependsOn: [searchEngine, reader, searchReaderMember],
       ),
     );
@@ -126,7 +126,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         displayName: .literal('Quickstart schema store'),
         industryVertical: .generic,
         contentConfig: .noContent,
-        solutionTypes: .literal([.solutionTypeSearch]),
+        solutionTypes: [.solutionTypeSearch],
         skipDefaultSchemaCreation: .literal(true),
         dependsOn: apiDeps,
       ),
@@ -154,7 +154,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         controlId: .literal('terradart-synonyms'),
         displayName: .literal('terradart synonyms'),
         solutionType: .solutionTypeSearch,
-        useCases: .literal([.searchUseCaseSearch]),
+        useCases: [.searchUseCaseSearch],
         action: .synonymsAction(
           .new(synonyms: .literal(['quickstart', 'demo'])),
         ),
@@ -169,7 +169,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         collectionId: .literal('default_collection'),
         engineId: searchEngine.ref,
         servingConfigId: .literal('default_search'),
-        synonymsControlIds: .literal([synonyms.ref]),
+        synonymsControlIds: [synonyms.ref],
         dependsOn: [searchEngine, synonyms],
       ),
     );

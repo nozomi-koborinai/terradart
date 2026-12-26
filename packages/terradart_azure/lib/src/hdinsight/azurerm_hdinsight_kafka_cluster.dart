@@ -7,6 +7,7 @@ import '../active_directory/azurerm_active_directory_domain_service.dart'
     show AzurermActiveDirectoryDomainService;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
+import '../key_vault/azurerm_key_vault_key.dart' show AzurermKeyVaultKey;
 import '../log_analytics/azurerm_log_analytics_workspace.dart'
     show AzurermLogAnalyticsWorkspace;
 import '../mssql/azurerm_mssql_database.dart' show AzurermMssqlDatabase;
@@ -118,7 +119,7 @@ final class HdinsightKafkaClusterDiskEncryption {
 
   final TfArg<bool>? encryptionAtHostEnabled;
 
-  final TfArg<String>? keyVaultKeyId;
+  final RefTo<AzurermKeyVaultKey>? keyVaultKeyId;
 
   final TfArg<String>? keyVaultManagedIdentityId;
 
@@ -126,7 +127,7 @@ final class HdinsightKafkaClusterDiskEncryption {
   Map<String, Object?> encode() => {
     'encryption_algorithm': ?encryptionAlgorithm?.toTfJson(),
     'encryption_at_host_enabled': ?encryptionAtHostEnabled?.toTfJson(),
-    'key_vault_key_id': ?keyVaultKeyId?.toTfJson(),
+    'key_vault_key_id': ?keyVaultKeyId?.encodeAs('id').toTfJson(),
     'key_vault_managed_identity_id': ?keyVaultManagedIdentityId?.toTfJson(),
   };
 }
@@ -549,13 +550,13 @@ extension type const HdinsightKafkaClusterVmSize._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const HdinsightKafkaClusterVmSize.arg(TfArg<String> arg) : this._(arg);
 
-  static const extrasmall = HdinsightKafkaClusterVmSize._(
+  static const extraSmall = HdinsightKafkaClusterVmSize._(
     TfArgLiteral('ExtraSmall'),
   );
   static const small = HdinsightKafkaClusterVmSize._(TfArgLiteral('Small'));
   static const medium = HdinsightKafkaClusterVmSize._(TfArgLiteral('Medium'));
   static const large = HdinsightKafkaClusterVmSize._(TfArgLiteral('Large'));
-  static const extralarge = HdinsightKafkaClusterVmSize._(
+  static const extraLarge = HdinsightKafkaClusterVmSize._(
     TfArgLiteral('ExtraLarge'),
   );
   static const a5 = HdinsightKafkaClusterVmSize._(TfArgLiteral('A5'));
@@ -873,11 +874,11 @@ extension type const HdinsightKafkaClusterVmSize._(TfArg<String> _)
   );
 
   static const List<HdinsightKafkaClusterVmSize> values = [
-    extrasmall,
+    extraSmall,
     small,
     medium,
     large,
-    extralarge,
+    extraLarge,
     a5,
     a6,
     a7,

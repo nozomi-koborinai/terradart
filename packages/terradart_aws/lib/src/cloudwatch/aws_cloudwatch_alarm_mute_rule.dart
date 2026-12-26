@@ -15,7 +15,7 @@ const Set<String> _awsCloudwatchAlarmMuteRuleSensitive = <String>{};
 final class CloudwatchAlarmMuteRuleMuteTargets {
   const CloudwatchAlarmMuteRuleMuteTargets({required this.alarmNames});
 
-  final TfArg<List<RefTo<AwsCloudwatchMetricAlarm>>> alarmNames;
+  final List<RefTo<AwsCloudwatchMetricAlarm>> alarmNames;
 
   @internal
   Map<String, Object?> encode() => {
@@ -29,11 +29,11 @@ final class CloudwatchAlarmMuteRuleMuteTargets {
 final class CloudwatchAlarmMuteRule {
   const CloudwatchAlarmMuteRule({this.schedule});
 
-  final List<CloudwatchAlarmMuteRuleSchedule>? schedule;
+  final CloudwatchAlarmMuteRuleSchedule? schedule;
 
   @internal
   Map<String, Object?> encode() => {
-    if (schedule != null) 'schedule': [for (final e in schedule!) e.encode()],
+    if (schedule != null) 'schedule': [schedule!.encode()],
   };
 }
 
@@ -71,8 +71,8 @@ final class AwsCloudwatchAlarmMuteRule extends Resource {
     TfArg<String>? region,
     TfArg<String>? startDate,
     TfArg<Map<String, String>>? tags,
-    List<CloudwatchAlarmMuteRuleMuteTargets>? muteTargets,
-    List<CloudwatchAlarmMuteRule>? rule,
+    CloudwatchAlarmMuteRuleMuteTargets? muteTargets,
+    CloudwatchAlarmMuteRule? rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -87,11 +87,8 @@ final class AwsCloudwatchAlarmMuteRule extends Resource {
            'start_date': ?startDate,
            'tags': ?tags,
            if (muteTargets != null)
-             'mute_targets': TfArg.literal([
-               for (final e in muteTargets) e.encode(),
-             ]),
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+             'mute_targets': TfArg.literal([muteTargets.encode()]),
+           if (rule != null) 'rule': TfArg.literal([rule.encode()]),
          },
        );
 

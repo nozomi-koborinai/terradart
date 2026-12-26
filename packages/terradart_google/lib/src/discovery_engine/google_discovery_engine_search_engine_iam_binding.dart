@@ -49,7 +49,7 @@ final class GoogleDiscoveryEngineSearchEngineIamBinding extends Resource {
     TfArg<String>? collectionId,
     required RefTo<GoogleDiscoveryEngineSearchEngine> engine,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DiscoveryEngineSearchEngineIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -63,7 +63,7 @@ final class GoogleDiscoveryEngineSearchEngineIamBinding extends Resource {
            'collection_id': ?(collectionId ?? engine.alsoAs('collection_id')),
            'engine_id': engine.encodeAs('engine_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? engine.alsoAs('project')),

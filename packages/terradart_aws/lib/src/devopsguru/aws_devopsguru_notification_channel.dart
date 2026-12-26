@@ -17,9 +17,9 @@ final class DevopsguruNotificationChannelFilters {
     this.severities,
   });
 
-  final EnumList<DevopsguruNotificationChannelMessageTypes>? messageTypes;
+  final List<DevopsguruNotificationChannelMessageTypes>? messageTypes;
 
-  final EnumList<DevopsguruNotificationChannelSeverities>? severities;
+  final List<DevopsguruNotificationChannelSeverities>? severities;
 
   @internal
   Map<String, Object?> encode() => {
@@ -39,6 +39,8 @@ extension type const DevopsguruNotificationChannelMessageTypes._(
     : this._(TfArg.expression(template));
   const DevopsguruNotificationChannelMessageTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DevopsguruNotificationChannelMessageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const newInsight = DevopsguruNotificationChannelMessageTypes._(
     TfArgLiteral('NEW_INSIGHT'),
@@ -74,6 +76,8 @@ extension type const DevopsguruNotificationChannelSeverities._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DevopsguruNotificationChannelSeverities.arg(TfArg<String> arg)
     : this._(arg);
+  DevopsguruNotificationChannelSeverities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const low = DevopsguruNotificationChannelSeverities._(
     TfArgLiteral('LOW'),
@@ -111,8 +115,8 @@ final class AwsDevopsguruNotificationChannel extends Resource {
   AwsDevopsguruNotificationChannel(
     super.localName, {
     TfArg<String>? region,
-    List<DevopsguruNotificationChannelFilters>? filters,
-    List<DevopsguruNotificationChannelSns>? sns,
+    DevopsguruNotificationChannelFilters? filters,
+    required DevopsguruNotificationChannelSns sns,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -121,10 +125,8 @@ final class AwsDevopsguruNotificationChannel extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (filters != null)
-             'filters': TfArg.literal([for (final e in filters) e.encode()]),
-           if (sns != null)
-             'sns': TfArg.literal([for (final e in sns) e.encode()]),
+           if (filters != null) 'filters': TfArg.literal([filters.encode()]),
+           'sns': TfArg.literal([sns.encode()]),
          },
        );
 

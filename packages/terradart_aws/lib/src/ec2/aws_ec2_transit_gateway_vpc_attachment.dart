@@ -121,7 +121,7 @@ final class AwsEc2TransitGatewayVpcAttachment extends Resource {
     TfArg<String>? region,
     Ec2TransitGatewayVpcAttachmentSecurityGroupReferencingSupport?
     securityGroupReferencingSupport,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? transitGatewayDefaultRouteTableAssociation,
     TfArg<bool>? transitGatewayDefaultRouteTablePropagation,

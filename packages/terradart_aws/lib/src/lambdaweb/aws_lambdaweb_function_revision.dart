@@ -6,7 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function.dart' show AwsLambdawebFunction;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../s3/aws_s3_object.dart' show AwsS3Object;
 
@@ -20,20 +20,18 @@ const Set<String> _awsLambdawebFunctionRevisionSensitive = <String>{
 @immutable
 final class LambdawebFunctionRevisionBuildConfig {
   const LambdawebFunctionRevisionBuildConfig({
-    this.codeConfig,
-    this.runtimeConfig,
+    required this.codeConfig,
+    required this.runtimeConfig,
   });
 
-  final List<LambdawebFunctionRevisionCodeConfig>? codeConfig;
+  final LambdawebFunctionRevisionCodeConfig codeConfig;
 
-  final List<LambdawebFunctionRevisionRuntimeConfig>? runtimeConfig;
+  final LambdawebFunctionRevisionRuntimeConfig runtimeConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (codeConfig != null)
-      'code_config': [for (final e in codeConfig!) e.encode()],
-    if (runtimeConfig != null)
-      'runtime_config': [for (final e in runtimeConfig!) e.encode()],
+    'code_config': [codeConfig.encode()],
+    'runtime_config': [runtimeConfig.encode()],
   };
 }
 
@@ -41,13 +39,13 @@ final class LambdawebFunctionRevisionBuildConfig {
 /// `aws_lambdaweb_function_revision` (derived from provider schema).
 @immutable
 final class LambdawebFunctionRevisionCodeConfig {
-  const LambdawebFunctionRevisionCodeConfig({this.s3Object});
+  const LambdawebFunctionRevisionCodeConfig({required this.s3Object});
 
-  final List<LambdawebFunctionRevisionS3Object>? s3Object;
+  final LambdawebFunctionRevisionS3Object s3Object;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3Object != null) 's3_object': [for (final e in s3Object!) e.encode()],
+    's3_object': [s3Object.encode()],
   };
 }
 
@@ -110,7 +108,7 @@ final class LambdawebFunctionRevisionServiceConfig {
 
   final TfArg<num>? timeoutSeconds;
 
-  final List<LambdawebFunctionRevisionTelemetryConfig>? telemetryConfig;
+  final LambdawebFunctionRevisionTelemetryConfig? telemetryConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -121,7 +119,7 @@ final class LambdawebFunctionRevisionServiceConfig {
         ?.toTfJson(),
     'timeout_seconds': ?timeoutSeconds?.toTfJson(),
     if (telemetryConfig != null)
-      'telemetry_config': [for (final e in telemetryConfig!) e.encode()],
+      'telemetry_config': [telemetryConfig!.encode()],
   };
 }
 
@@ -131,12 +129,11 @@ final class LambdawebFunctionRevisionServiceConfig {
 final class LambdawebFunctionRevisionTelemetryConfig {
   const LambdawebFunctionRevisionTelemetryConfig({this.loggingConfig});
 
-  final List<LambdawebFunctionRevisionLoggingConfig>? loggingConfig;
+  final LambdawebFunctionRevisionLoggingConfig? loggingConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (loggingConfig != null)
-      'logging_config': [for (final e in loggingConfig!) e.encode()],
+    if (loggingConfig != null) 'logging_config': [loggingConfig!.encode()],
   };
 }
 
@@ -233,15 +230,19 @@ extension type const LambdawebFunctionRevisionSystemLogLevel._(TfArg<String> _)
 }
 
 /// Factory wrapper for `aws_lambdaweb_function_revision`.
+///
+/// A revision is immutable: changing any input replaces it.
+/// [environmentVariables] is stored in Terraform state, so pass secrets another
+/// way.
 final class AwsLambdawebFunctionRevision extends Resource {
   AwsLambdawebFunctionRevision(
     super.localName, {
     TfArg<String>? description,
-    required RefTo<AwsLambdaFunction> functionName,
+    required RefTo<AwsLambdawebFunction> functionName,
     RefTo<AwsKmsKey>? kmsKeyArn,
     TfArg<String>? region,
-    List<LambdawebFunctionRevisionBuildConfig>? buildConfig,
-    List<LambdawebFunctionRevisionServiceConfig>? serviceConfig,
+    required LambdawebFunctionRevisionBuildConfig buildConfig,
+    required LambdawebFunctionRevisionServiceConfig serviceConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -253,14 +254,8 @@ final class AwsLambdawebFunctionRevision extends Resource {
            'function_name': functionName.encodeAs('function_name'),
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            'region': ?region,
-           if (buildConfig != null)
-             'build_config': TfArg.literal([
-               for (final e in buildConfig) e.encode(),
-             ]),
-           if (serviceConfig != null)
-             'service_config': TfArg.literal([
-               for (final e in serviceConfig) e.encode(),
-             ]),
+           'build_config': TfArg.literal([buildConfig.encode()]),
+           'service_config': TfArg.literal([serviceConfig.encode()]),
          },
        );
 

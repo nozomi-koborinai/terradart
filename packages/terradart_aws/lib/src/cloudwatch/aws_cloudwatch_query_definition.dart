@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
+
 /// Sensitive field paths for `aws_cloudwatch_query_definition`.
 const Set<String> _awsCloudwatchQueryDefinitionSensitive = <String>{};
 
@@ -9,7 +11,7 @@ const Set<String> _awsCloudwatchQueryDefinitionSensitive = <String>{};
 final class AwsCloudwatchQueryDefinition extends Resource {
   AwsCloudwatchQueryDefinition(
     super.localName, {
-    TfArg<List<String>>? logGroupNames,
+    List<RefTo<AwsCloudwatchLogGroup>>? logGroupNames,
     required TfArg<String> name,
     required TfArg<String> queryString,
     TfArg<String>? region,
@@ -20,7 +22,7 @@ final class AwsCloudwatchQueryDefinition extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'log_group_names': ?logGroupNames,
+           'log_group_names': ?logGroupNames?.encodeAs('name'),
            'name': name,
            'query_string': queryString,
            'region': ?region,

@@ -141,7 +141,7 @@ final class AccessanalyzerAnalyzerInclusion {
 
   final TfArg<List<String>>? resourceArns;
 
-  final EnumList<AccessanalyzerAnalyzerResourceTypes>? resourceTypes;
+  final List<AccessanalyzerAnalyzerResourceTypes>? resourceTypes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -160,6 +160,8 @@ extension type const AccessanalyzerAnalyzerResourceTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AccessanalyzerAnalyzerResourceTypes.arg(TfArg<String> arg)
     : this._(arg);
+  AccessanalyzerAnalyzerResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const awsS3Bucket = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::S3::Bucket'),
@@ -173,16 +175,16 @@ extension type const AccessanalyzerAnalyzerResourceTypes._(TfArg<String> _)
   static const awsLambdaFunction = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::Lambda::Function'),
   );
-  static const awsLambdaLayerversion = AccessanalyzerAnalyzerResourceTypes._(
+  static const awsLambdaLayerVersion = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::Lambda::LayerVersion'),
   );
   static const awsKmsKey = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::KMS::Key'),
   );
-  static const awsSecretsmanagerSecret = AccessanalyzerAnalyzerResourceTypes._(
+  static const awsSecretsManagerSecret = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::SecretsManager::Secret'),
   );
-  static const awsEfsFilesystem = AccessanalyzerAnalyzerResourceTypes._(
+  static const awsEfsFileSystem = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::EFS::FileSystem'),
   );
   static const awsEc2Snapshot = AccessanalyzerAnalyzerResourceTypes._(
@@ -194,20 +196,20 @@ extension type const AccessanalyzerAnalyzerResourceTypes._(TfArg<String> _)
   static const awsRdsDbsnapshot = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::RDS::DBSnapshot'),
   );
-  static const awsRdsDbclustersnapshot = AccessanalyzerAnalyzerResourceTypes._(
+  static const awsRdsDbclusterSnapshot = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::RDS::DBClusterSnapshot'),
   );
   static const awsSnsTopic = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::SNS::Topic'),
   );
-  static const awsS3expressDirectorybucket =
+  static const awsS3expressDirectoryBucket =
       AccessanalyzerAnalyzerResourceTypes._(
         TfArgLiteral('AWS::S3Express::DirectoryBucket'),
       );
-  static const awsDynamodbTable = AccessanalyzerAnalyzerResourceTypes._(
+  static const awsDynamoDbTable = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::DynamoDB::Table'),
   );
-  static const awsDynamodbStream = AccessanalyzerAnalyzerResourceTypes._(
+  static const awsDynamoDbStream = AccessanalyzerAnalyzerResourceTypes._(
     TfArgLiteral('AWS::DynamoDB::Stream'),
   );
   static const awsIamUser = AccessanalyzerAnalyzerResourceTypes._(
@@ -219,18 +221,18 @@ extension type const AccessanalyzerAnalyzerResourceTypes._(TfArg<String> _)
     awsIamRole,
     awsSqsQueue,
     awsLambdaFunction,
-    awsLambdaLayerversion,
+    awsLambdaLayerVersion,
     awsKmsKey,
-    awsSecretsmanagerSecret,
-    awsEfsFilesystem,
+    awsSecretsManagerSecret,
+    awsEfsFileSystem,
     awsEc2Snapshot,
     awsEcrRepository,
     awsRdsDbsnapshot,
-    awsRdsDbclustersnapshot,
+    awsRdsDbclusterSnapshot,
     awsSnsTopic,
-    awsS3expressDirectorybucket,
-    awsDynamodbTable,
-    awsDynamodbStream,
+    awsS3expressDirectoryBucket,
+    awsDynamoDbTable,
+    awsDynamoDbStream,
     awsIamUser,
   ];
 }

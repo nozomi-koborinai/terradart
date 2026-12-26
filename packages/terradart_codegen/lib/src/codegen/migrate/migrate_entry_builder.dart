@@ -357,6 +357,7 @@ MigrateSlotData _attributeSlot(
         kind: MigrateSlotKind.principal,
         required: required,
         repeated: reference.list,
+        wrapped: !reference.list,
         dartType: reference.className,
       );
     }
@@ -366,6 +367,7 @@ MigrateSlotData _attributeSlot(
       kind: MigrateSlotKind.reference,
       required: required,
       repeated: reference.list,
+      wrapped: !reference.list,
       dartType: reference.className,
       attribute: reference.attribute,
     );
@@ -413,6 +415,7 @@ MigrateHelperData _helper(ExtractedHelper h, ShapeContext ctx) {
               kind: MigrateSlotKind.reference,
               dartType: shape.dartType,
               repeated: shape.repeated,
+              wrapped: shape.wrapped,
               attribute: attribute,
             );
     }

@@ -43,7 +43,7 @@ final class GoogleApiGatewayApiIamBinding extends Resource {
   GoogleApiGatewayApiIamBinding(
     super.localName, {
     required RefTo<GoogleApiGatewayApi> api,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     ApiGatewayApiIamBindingCondition? condition,
@@ -55,7 +55,7 @@ final class GoogleApiGatewayApiIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'api': api.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? api.alsoAs('project')),
            'role': role,
            if (condition != null)

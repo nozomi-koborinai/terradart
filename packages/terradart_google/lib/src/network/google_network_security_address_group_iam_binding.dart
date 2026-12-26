@@ -47,7 +47,7 @@ final class GoogleNetworkSecurityAddressGroupIamBinding extends Resource {
     required RefTo<GoogleNetworkSecurityAddressGroup> addressGroup,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     NetworkSecurityAddressGroupIamBindingCondition? condition,
     super.lifecycle,
@@ -60,7 +60,7 @@ final class GoogleNetworkSecurityAddressGroupIamBinding extends Resource {
            'name': addressGroup.encodeAs('name'),
            'location': ?(location ?? addressGroup.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?project,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

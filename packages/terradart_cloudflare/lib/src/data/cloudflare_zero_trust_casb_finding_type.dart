@@ -9,6 +9,80 @@ import '../zero_trust/cloudflare_zero_trust_casb_finding_type.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_casb_finding_type`.
 const Set<String> _cloudflareZeroTrustCasbFindingTypeSensitive = <String>{};
 
+/// Exactly one of `filter`, `finding_type_id` on `data.cloudflare_zero_trust_casb_finding_type`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.filter(...)`.
+sealed class DataZeroTrustCasbFindingTypeLookup {
+  const DataZeroTrustCasbFindingTypeLookup();
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCasbFindingTypeLookup.filter(
+    DataZeroTrustCasbFindingTypeFilter filter,
+  ) = DataZeroTrustCasbFindingTypeLookupFilter;
+
+  /// Sets `finding_type_id`.
+  const factory DataZeroTrustCasbFindingTypeLookup.findingTypeId(
+    TfArg<String> findingTypeId,
+  ) = DataZeroTrustCasbFindingTypeLookupFindingTypeId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCasbFindingTypeLookup.filter] choice: sets `filter`.
+final class DataZeroTrustCasbFindingTypeLookupFilter
+    extends DataZeroTrustCasbFindingTypeLookup {
+  const DataZeroTrustCasbFindingTypeLookupFilter(this.filter);
+
+  final DataZeroTrustCasbFindingTypeFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
+/// The [DataZeroTrustCasbFindingTypeLookup.findingTypeId] choice: sets `finding_type_id`.
+final class DataZeroTrustCasbFindingTypeLookupFindingTypeId
+    extends DataZeroTrustCasbFindingTypeLookup {
+  const DataZeroTrustCasbFindingTypeLookupFindingTypeId(this.findingTypeId);
+
+  final TfArg<String> findingTypeId;
+
+  @internal
+  @override
+  String get blockKey => 'finding_type_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'finding_type_id': findingTypeId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'finding_type_id': findingTypeId};
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_casb_finding_type` (derived from provider schema).
 @immutable
@@ -132,18 +206,13 @@ final class DataCloudflareZeroTrustCasbFindingType extends Data {
   DataCloudflareZeroTrustCasbFindingType(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? findingTypeId,
-    DataZeroTrustCasbFindingTypeFilter? filter,
+    required DataZeroTrustCasbFindingTypeLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'finding_type_id': ?findingTypeId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_casb_finding_type';

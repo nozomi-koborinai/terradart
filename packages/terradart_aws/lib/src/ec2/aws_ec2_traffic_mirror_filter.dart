@@ -14,6 +14,8 @@ extension type const Ec2TrafficMirrorFilterNetworkServices._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const Ec2TrafficMirrorFilterNetworkServices.arg(TfArg<String> arg)
     : this._(arg);
+  Ec2TrafficMirrorFilterNetworkServices.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonDns = Ec2TrafficMirrorFilterNetworkServices._(
     TfArgLiteral('amazon-dns'),
@@ -27,7 +29,7 @@ final class AwsEc2TrafficMirrorFilter extends Resource {
   AwsEc2TrafficMirrorFilter(
     super.localName, {
     TfArg<String>? description,
-    EnumList<Ec2TrafficMirrorFilterNetworkServices>? networkServices,
+    List<Ec2TrafficMirrorFilterNetworkServices>? networkServices,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -38,7 +40,7 @@ final class AwsEc2TrafficMirrorFilter extends Resource {
          terraformType: tfType,
          argMap: {
            'description': ?description,
-           'network_services': ?networkServices,
+           'network_services': ?networkServices?.encode(),
            'region': ?region,
            'tags': ?tags,
          },

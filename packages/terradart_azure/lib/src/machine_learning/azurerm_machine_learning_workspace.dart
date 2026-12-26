@@ -30,13 +30,13 @@ extension type const MachineLearningWorkspaceKind._(TfArg<String> _)
   static const defaultCase = MachineLearningWorkspaceKind._(
     TfArgLiteral('Default'),
   );
-  static const featurestore = MachineLearningWorkspaceKind._(
+  static const featureStore = MachineLearningWorkspaceKind._(
     TfArgLiteral('FeatureStore'),
   );
 
   static const List<MachineLearningWorkspaceKind> values = [
     defaultCase,
-    featurestore,
+    featureStore,
   ];
 }
 
@@ -66,7 +66,7 @@ extension type const MachineLearningWorkspaceStorageAccountAccessType._(
   const MachineLearningWorkspaceStorageAccountAccessType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const accesskey = MachineLearningWorkspaceStorageAccountAccessType._(
+  static const accessKey = MachineLearningWorkspaceStorageAccountAccessType._(
     TfArgLiteral('AccessKey'),
   );
   static const identity = MachineLearningWorkspaceStorageAccountAccessType._(
@@ -74,7 +74,7 @@ extension type const MachineLearningWorkspaceStorageAccountAccessType._(
   );
 
   static const List<MachineLearningWorkspaceStorageAccountAccessType> values = [
-    accesskey,
+    accessKey,
     identity,
   ];
 }
@@ -138,15 +138,41 @@ final class MachineLearningWorkspaceIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningWorkspaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningWorkspaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningWorkspaceType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningWorkspaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningWorkspaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MachineLearningWorkspaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningWorkspaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MachineLearningWorkspaceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MachineLearningWorkspaceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `managed_network` block of
@@ -179,10 +205,10 @@ extension type const MachineLearningWorkspaceIsolationMode._(TfArg<String> _)
   const MachineLearningWorkspaceIsolationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowinternetoutbound = MachineLearningWorkspaceIsolationMode._(
+  static const allowInternetOutbound = MachineLearningWorkspaceIsolationMode._(
     TfArgLiteral('AllowInternetOutbound'),
   );
-  static const allowonlyapprovedoutbound =
+  static const allowOnlyApprovedOutbound =
       MachineLearningWorkspaceIsolationMode._(
         TfArgLiteral('AllowOnlyApprovedOutbound'),
       );
@@ -191,8 +217,8 @@ extension type const MachineLearningWorkspaceIsolationMode._(TfArg<String> _)
   );
 
   static const List<MachineLearningWorkspaceIsolationMode> values = [
-    allowinternetoutbound,
-    allowonlyapprovedoutbound,
+    allowInternetOutbound,
+    allowOnlyApprovedOutbound,
     disabled,
   ];
 }

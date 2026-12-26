@@ -44,7 +44,7 @@ final class GoogleKmsCryptoKeyIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     KmsCryptoKeyIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -55,7 +55,7 @@ final class GoogleKmsCryptoKeyIamBinding extends Resource {
          argMap: {
            'crypto_key_id': cryptoKey.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

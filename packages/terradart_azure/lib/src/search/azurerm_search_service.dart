@@ -23,7 +23,7 @@ extension type const SearchServiceAuthenticationFailureMode._(TfArg<String> _)
   const SearchServiceAuthenticationFailureMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const http401withbearerchallenge =
+  static const http401withBearerChallenge =
       SearchServiceAuthenticationFailureMode._(
         TfArgLiteral('http401WithBearerChallenge'),
       );
@@ -32,7 +32,7 @@ extension type const SearchServiceAuthenticationFailureMode._(TfArg<String> _)
   );
 
   static const List<SearchServiceAuthenticationFailureMode> values = [
-    http401withbearerchallenge,
+    http401withBearerChallenge,
     http403,
   ];
 }
@@ -48,13 +48,13 @@ extension type const SearchServiceHostingMode._(TfArg<String> _)
   static const defaultCase = SearchServiceHostingMode._(
     TfArgLiteral('Default'),
   );
-  static const highdensity = SearchServiceHostingMode._(
+  static const highDensity = SearchServiceHostingMode._(
     TfArgLiteral('HighDensity'),
   );
 
   static const List<SearchServiceHostingMode> values = [
     defaultCase,
-    highdensity,
+    highDensity,
   ];
 }
 
@@ -68,7 +68,7 @@ extension type const SearchServiceNetworkRuleBypassOption._(TfArg<String> _)
   const SearchServiceNetworkRuleBypassOption.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureservices = SearchServiceNetworkRuleBypassOption._(
+  static const azureServices = SearchServiceNetworkRuleBypassOption._(
     TfArgLiteral('AzureServices'),
   );
   static const none = SearchServiceNetworkRuleBypassOption._(
@@ -76,7 +76,7 @@ extension type const SearchServiceNetworkRuleBypassOption._(TfArg<String> _)
   );
 
   static const List<SearchServiceNetworkRuleBypassOption> values = [
-    azureservices,
+    azureServices,
     none,
   ];
 }
@@ -135,15 +135,38 @@ extension type const SearchServiceSku._(TfArg<String> _)
 final class SearchServiceIdentity {
   const SearchServiceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final SearchServiceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const SearchServiceType._(TfArg<String> _)
+    implements TfArg<String> {
+  SearchServiceType.variable(String name) : this._(TfArg.variable(name));
+  SearchServiceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const SearchServiceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = SearchServiceType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = SearchServiceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = SearchServiceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<SearchServiceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_search_service`.

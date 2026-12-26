@@ -17,3 +17,9 @@ properties:
       - "DELETED"
       - "FAILED"
       - "IMPAIRED"
+required_blocks:
+  - "target_definition"
+  - "target_definition.kinesis"
+single_blocks:
+  - "target_definition"
+  - "target_definition.kinesis"

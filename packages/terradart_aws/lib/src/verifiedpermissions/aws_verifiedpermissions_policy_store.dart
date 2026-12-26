@@ -68,7 +68,8 @@ final class AwsVerifiedpermissionsPolicyStore extends Resource {
     TfArg<String>? description,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<VerifiedpermissionsPolicyStoreValidationSettings>? validationSettings,
+    required VerifiedpermissionsPolicyStoreValidationSettings
+    validationSettings,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -80,10 +81,7 @@ final class AwsVerifiedpermissionsPolicyStore extends Resource {
            'description': ?description,
            'region': ?region,
            'tags': ?tags,
-           if (validationSettings != null)
-             'validation_settings': TfArg.literal([
-               for (final e in validationSettings) e.encode(),
-             ]),
+           'validation_settings': TfArg.literal([validationSettings.encode()]),
          },
        );
 

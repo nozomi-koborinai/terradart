@@ -18,16 +18,16 @@ extension type const ManagedApplicationKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedApplicationKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const marketplace = ManagedApplicationKind._(
+  static const marketPlace = ManagedApplicationKind._(
     TfArgLiteral('MarketPlace'),
   );
-  static const servicecatalog = ManagedApplicationKind._(
+  static const serviceCatalog = ManagedApplicationKind._(
     TfArgLiteral('ServiceCatalog'),
   );
 
   static const List<ManagedApplicationKind> values = [
-    marketplace,
-    servicecatalog,
+    marketPlace,
+    serviceCatalog,
   ];
 }
 
@@ -39,13 +39,38 @@ final class ManagedApplicationIdentity {
 
   final TfArg<List<String>>? identityIds;
 
-  final TfArg<String> type;
+  final ManagedApplicationType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ManagedApplicationType._(TfArg<String> _)
+    implements TfArg<String> {
+  ManagedApplicationType.variable(String name) : this._(TfArg.variable(name));
+  ManagedApplicationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ManagedApplicationType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ManagedApplicationType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ManagedApplicationType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ManagedApplicationType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ManagedApplicationType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `plan` block of

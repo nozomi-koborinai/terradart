@@ -3,7 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
-import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function.dart' show AwsLambdawebFunction;
 import '../lambdaweb/aws_lambdaweb_function_revision.dart'
     show AwsLambdawebFunctionRevision;
 
@@ -19,16 +19,16 @@ extension type const LambdawebFunctionEndpointAuthType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LambdawebFunctionEndpointAuthType.arg(TfArg<String> arg) : this._(arg);
 
-  static const applicationmanaged = LambdawebFunctionEndpointAuthType._(
+  static const applicationManaged = LambdawebFunctionEndpointAuthType._(
     TfArgLiteral('ApplicationManaged'),
   );
-  static const iamauth = LambdawebFunctionEndpointAuthType._(
+  static const iamAuth = LambdawebFunctionEndpointAuthType._(
     TfArgLiteral('IamAuth'),
   );
 
   static const List<LambdawebFunctionEndpointAuthType> values = [
-    applicationmanaged,
-    iamauth,
+    applicationManaged,
+    iamAuth,
   ];
 }
 
@@ -44,7 +44,7 @@ extension type const LambdawebFunctionEndpointAutoDeploymentMode._(
   const LambdawebFunctionEndpointAutoDeploymentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const latestrevision = LambdawebFunctionEndpointAutoDeploymentMode._(
+  static const latestRevision = LambdawebFunctionEndpointAutoDeploymentMode._(
     TfArgLiteral('LatestRevision'),
   );
   static const disabled = LambdawebFunctionEndpointAutoDeploymentMode._(
@@ -52,7 +52,7 @@ extension type const LambdawebFunctionEndpointAutoDeploymentMode._(
   );
 
   static const List<LambdawebFunctionEndpointAutoDeploymentMode> values = [
-    latestrevision,
+    latestRevision,
     disabled,
   ];
 }
@@ -66,20 +66,20 @@ extension type const LambdawebFunctionEndpointType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LambdawebFunctionEndpointType.arg(TfArg<String> arg) : this._(arg);
 
-  static const homeregion = LambdawebFunctionEndpointType._(
+  static const homeRegion = LambdawebFunctionEndpointType._(
     TfArgLiteral('HomeRegion'),
   );
-  static const multiregion = LambdawebFunctionEndpointType._(
+  static const multiRegion = LambdawebFunctionEndpointType._(
     TfArgLiteral('MultiRegion'),
   );
-  static const perregion = LambdawebFunctionEndpointType._(
+  static const perRegion = LambdawebFunctionEndpointType._(
     TfArgLiteral('PerRegion'),
   );
 
   static const List<LambdawebFunctionEndpointType> values = [
-    homeregion,
-    multiregion,
-    perregion,
+    homeRegion,
+    multiRegion,
+    perRegion,
   ];
 }
 
@@ -130,6 +130,13 @@ final class LambdawebFunctionEndpointThrottleConfig {
 }
 
 /// Factory wrapper for `aws_lambdaweb_function_endpoint`.
+///
+/// [revisionWeight] is required when [autoDeploymentMode] is `Disabled` and must
+/// be left out when it is `LatestRevision`, the default. With `Disabled`,
+/// traffic moves to a new revision only when the weights change.
+///
+/// A `MultiRegion` or `PerRegion` endpoint needs [autoDeploymentMode]
+/// `Disabled`, and `PerRegion` also needs [regions].
 final class AwsLambdawebFunctionEndpoint extends Resource {
   AwsLambdawebFunctionEndpoint(
     super.localName, {
@@ -138,12 +145,12 @@ final class AwsLambdawebFunctionEndpoint extends Resource {
     TfArg<String>? description,
     required TfArg<String> endpointName,
     required LambdawebFunctionEndpointType endpointType,
-    required RefTo<AwsLambdaFunction> functionName,
+    required RefTo<AwsLambdawebFunction> functionName,
     TfArg<String>? region,
     TfArg<List<String>>? regions,
     List<LambdawebFunctionEndpointRevisionWeight>? revisionWeight,
-    List<LambdawebFunctionEndpointScalingConfig>? scalingConfig,
-    List<LambdawebFunctionEndpointThrottleConfig>? throttleConfig,
+    LambdawebFunctionEndpointScalingConfig? scalingConfig,
+    LambdawebFunctionEndpointThrottleConfig? throttleConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -164,13 +171,9 @@ final class AwsLambdawebFunctionEndpoint extends Resource {
                for (final e in revisionWeight) e.encode(),
              ]),
            if (scalingConfig != null)
-             'scaling_config': TfArg.literal([
-               for (final e in scalingConfig) e.encode(),
-             ]),
+             'scaling_config': TfArg.literal([scalingConfig.encode()]),
            if (throttleConfig != null)
-             'throttle_config': TfArg.literal([
-               for (final e in throttleConfig) e.encode(),
-             ]),
+             'throttle_config': TfArg.literal([throttleConfig.encode()]),
          },
        );
 

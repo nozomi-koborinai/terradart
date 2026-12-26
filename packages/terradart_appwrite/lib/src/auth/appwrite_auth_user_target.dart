@@ -10,6 +10,22 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_auth_user_target`.
 const Set<String> _appwriteAuthUserTargetSensitive = <String>{};
 
+/// Auth User Target Provider enum for `provider_type`.
+extension type const AuthUserTargetProviderType._(TfArg<String> _)
+    implements TfArg<String> {
+  AuthUserTargetProviderType.variable(String name)
+    : this._(TfArg.variable(name));
+  AuthUserTargetProviderType.expression(String template)
+    : this._(TfArg.expression(template));
+  const AuthUserTargetProviderType.arg(TfArg<String> arg) : this._(arg);
+
+  static const email = AuthUserTargetProviderType._(TfArgLiteral('email'));
+  static const sms = AuthUserTargetProviderType._(TfArgLiteral('sms'));
+  static const push = AuthUserTargetProviderType._(TfArgLiteral('push'));
+
+  static const List<AuthUserTargetProviderType> values = [email, sms, push];
+}
+
 /// Factory wrapper for `appwrite_auth_user_target`.
 ///
 /// Manages a messaging target of an Appwrite user: an email address, phone
@@ -18,12 +34,12 @@ const Set<String> _appwriteAuthUserTargetSensitive = <String>{};
 final class AppwriteAuthUserTarget extends Resource {
   AppwriteAuthUserTarget(
     super.localName, {
+    required RefTo<AppwriteAuthUser> userId,
+    required AuthUserTargetProviderType providerType,
     required TfArg<String> identifier,
     TfArg<String>? name,
-    RefTo<AppwriteProject>? projectId,
     RefTo<AppwriteMessagingProvider>? providerId,
-    required TfArg<String> providerType,
-    required RefTo<AppwriteAuthUser> userId,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -31,12 +47,12 @@ final class AppwriteAuthUserTarget extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'user_id': userId.encodeAs('id'),
+           'provider_type': providerType,
            'identifier': identifier,
            'name': ?name,
-           'project_id': ?projectId?.encodeAs('id'),
            'provider_id': ?providerId?.encodeAs('id'),
-           'provider_type': providerType,
-           'user_id': userId.encodeAs('id'),
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

@@ -61,7 +61,7 @@ extension type const MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointS
       MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointSubResourceTarget._(
         TfArgLiteral('dfs'),
       );
-  static const rediscache =
+  static const redisCache =
       MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointSubResourceTarget._(
         TfArgLiteral('redisCache'),
       );
@@ -79,7 +79,7 @@ extension type const MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointS
     file,
     web,
     dfs,
-    rediscache,
+    redisCache,
   ];
 }
 

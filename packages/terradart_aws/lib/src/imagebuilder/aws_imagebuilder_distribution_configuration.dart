@@ -33,7 +33,7 @@ final class ImagebuilderDistributionConfigurationDistribution {
     this.ssmParameterConfiguration,
   });
 
-  final TfArg<List<RefTo<AwsLicensemanagerLicenseConfiguration>>>?
+  final List<RefTo<AwsLicensemanagerLicenseConfiguration>>?
   licenseConfigurationArns;
 
   final TfArg<String> region;
@@ -128,10 +128,9 @@ final class ImagebuilderDistributionConfigurationLaunchPermission {
     this.userIds,
   });
 
-  final TfArg<List<RefTo<AwsOrganizationsOrganization>>>? organizationArns;
+  final List<RefTo<AwsOrganizationsOrganization>>? organizationArns;
 
-  final TfArg<List<RefTo<AwsOrganizationsOrganizationalUnit>>>?
-  organizationalUnitArns;
+  final List<RefTo<AwsOrganizationsOrganizationalUnit>>? organizationalUnitArns;
 
   final TfArg<List<String>>? userGroups;
 

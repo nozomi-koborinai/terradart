@@ -76,20 +76,20 @@ extension type const TimestreaminfluxdbDbInstanceDbStorageType._(
   const TimestreaminfluxdbDbInstanceDbStorageType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const influxioincludedt1 = TimestreaminfluxdbDbInstanceDbStorageType._(
+  static const influxIoincludedT1 = TimestreaminfluxdbDbInstanceDbStorageType._(
     TfArgLiteral('InfluxIOIncludedT1'),
   );
-  static const influxioincludedt2 = TimestreaminfluxdbDbInstanceDbStorageType._(
+  static const influxIoincludedT2 = TimestreaminfluxdbDbInstanceDbStorageType._(
     TfArgLiteral('InfluxIOIncludedT2'),
   );
-  static const influxioincludedt3 = TimestreaminfluxdbDbInstanceDbStorageType._(
+  static const influxIoincludedT3 = TimestreaminfluxdbDbInstanceDbStorageType._(
     TfArgLiteral('InfluxIOIncludedT3'),
   );
 
   static const List<TimestreaminfluxdbDbInstanceDbStorageType> values = [
-    influxioincludedt1,
-    influxioincludedt2,
-    influxioincludedt3,
+    influxIoincludedT1,
+    influxIoincludedT2,
+    influxIoincludedT3,
   ];
 }
 
@@ -218,12 +218,12 @@ final class TimestreaminfluxdbDbInstanceLogDeliveryConfiguration {
     this.s3Configuration,
   });
 
-  final List<TimestreaminfluxdbDbInstanceS3Configuration>? s3Configuration;
+  final TimestreaminfluxdbDbInstanceS3Configuration? s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
     if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+      's3_configuration': [s3Configuration!.encode()],
   };
 }
 
@@ -333,14 +333,14 @@ final class AwsTimestreaminfluxdbDbInstance extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
-    TfArg<List<RefTo<AwsSubnet>>>? vpcSubnetIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSubnet>>? vpcSubnetIds,
     List<TimestreaminfluxdbDbInstanceDbBackupConfiguration>?
     dbBackupConfiguration,
-    List<TimestreaminfluxdbDbInstanceLogDeliveryConfiguration>?
+    TimestreaminfluxdbDbInstanceLogDeliveryConfiguration?
     logDeliveryConfiguration,
-    List<TimestreaminfluxdbDbInstanceMaintenanceSchedule>? maintenanceSchedule,
-    List<TimestreaminfluxdbDbInstanceRestore>? restore,
+    TimestreaminfluxdbDbInstanceMaintenanceSchedule? maintenanceSchedule,
+    TimestreaminfluxdbDbInstanceRestore? restore,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -371,14 +371,13 @@ final class AwsTimestreaminfluxdbDbInstance extends Resource {
              ]),
            if (logDeliveryConfiguration != null)
              'log_delivery_configuration': TfArg.literal([
-               for (final e in logDeliveryConfiguration) e.encode(),
+               logDeliveryConfiguration.encode(),
              ]),
            if (maintenanceSchedule != null)
              'maintenance_schedule': TfArg.literal([
-               for (final e in maintenanceSchedule) e.encode(),
+               maintenanceSchedule.encode(),
              ]),
-           if (restore != null)
-             'restore': TfArg.literal([for (final e in restore) e.encode()]),
+           if (restore != null) 'restore': TfArg.literal([restore.encode()]),
          },
        );
 

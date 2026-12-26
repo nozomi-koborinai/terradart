@@ -116,7 +116,7 @@ extension type const SystemCenterVirtualMachineManagerVirtualMachineInstanceChec
       SystemCenterVirtualMachineManagerVirtualMachineInstanceCheckpointType._(
         TfArgLiteral('Production'),
       );
-  static const productiononly =
+  static const productionOnly =
       SystemCenterVirtualMachineManagerVirtualMachineInstanceCheckpointType._(
         TfArgLiteral('ProductionOnly'),
       );
@@ -128,7 +128,7 @@ extension type const SystemCenterVirtualMachineManagerVirtualMachineInstanceChec
   static const List<
     SystemCenterVirtualMachineManagerVirtualMachineInstanceCheckpointType
   >
-  values = [disabled, production, productiononly, standard];
+  values = [disabled, production, productionOnly, standard];
 }
 
 /// Typed helper for the `network_interface` block of
@@ -388,7 +388,7 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualMachineInstance
     super.localName, {
     required TfArg<String> customLocationId,
     required TfArg<String> scopedResourceId,
-    TfArg<List<RefTo<AzurermSystemCenterVirtualMachineManagerAvailabilitySet>>>?
+    List<RefTo<AzurermSystemCenterVirtualMachineManagerAvailabilitySet>>?
     systemCenterVirtualMachineManagerAvailabilitySetIds,
     SystemCenterVirtualMachineManagerVirtualMachineInstanceHardware? hardware,
     required SystemCenterVirtualMachineManagerVirtualMachineInstanceInfrastructure

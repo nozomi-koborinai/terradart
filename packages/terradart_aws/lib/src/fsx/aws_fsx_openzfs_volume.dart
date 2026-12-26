@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../fsx/aws_fsx_openzfs_snapshot.dart' show AwsFsxOpenzfsSnapshot;
+
 /// Sensitive field paths for `aws_fsx_openzfs_volume`.
 const Set<String> _awsFsxOpenzfsVolumeSensitive = <String>{};
 
@@ -40,6 +42,8 @@ extension type const FsxOpenzfsVolumeDeleteVolumeOptions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FsxOpenzfsVolumeDeleteVolumeOptions.arg(TfArg<String> arg)
     : this._(arg);
+  FsxOpenzfsVolumeDeleteVolumeOptions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const deleteChildVolumesAndSnapshots =
       FsxOpenzfsVolumeDeleteVolumeOptions._(
@@ -110,12 +114,12 @@ final class FsxOpenzfsVolumeOriginSnapshot {
 
   final FsxOpenzfsVolumeCopyStrategy copyStrategy;
 
-  final TfArg<String> snapshotArn;
+  final RefTo<AwsFsxOpenzfsSnapshot> snapshotArn;
 
   @internal
   Map<String, Object?> encode() => {
     'copy_strategy': copyStrategy.toTfJson(),
-    'snapshot_arn': snapshotArn.toTfJson(),
+    'snapshot_arn': snapshotArn.encodeAs('arn').toTfJson(),
   };
 }
 
@@ -196,7 +200,7 @@ final class AwsFsxOpenzfsVolume extends Resource {
     super.localName, {
     TfArg<bool>? copyTagsToSnapshots,
     FsxOpenzfsVolumeDataCompressionType? dataCompressionType,
-    EnumList<FsxOpenzfsVolumeDeleteVolumeOptions>? deleteVolumeOptions,
+    List<FsxOpenzfsVolumeDeleteVolumeOptions>? deleteVolumeOptions,
     required TfArg<String> name,
     required TfArg<String> parentVolumeId,
     TfArg<bool>? readOnly,
@@ -218,7 +222,7 @@ final class AwsFsxOpenzfsVolume extends Resource {
          argMap: {
            'copy_tags_to_snapshots': ?copyTagsToSnapshots,
            'data_compression_type': ?dataCompressionType,
-           'delete_volume_options': ?deleteVolumeOptions,
+           'delete_volume_options': ?deleteVolumeOptions?.encode(),
            'name': name,
            'parent_volume_id': parentVolumeId,
            'read_only': ?readOnly,

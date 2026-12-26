@@ -71,7 +71,7 @@ final Map<String, Object? Function()> _syntheticInstances = {
         projectId: const TfArg.literal('p'),
         datasetId: RefTo.literal('d'),
       ),
-      targetTypes: const .literal([.views]),
+      targetTypes: const [.views],
     ),
   ).encode(),
   'BigqueryDatasetAccessRoutine': () => BigqueryDatasetAccessRoutine(
@@ -242,9 +242,7 @@ final Map<String, Object? Function()> _syntheticInstances = {
   'BigqueryConnectionCloudSqlPasswordChoice': () =>
       BigqueryConnectionCloudSqlPasswordChoice(.variable('secret')).encode(),
   'BigqueryConnectionCloudSqlPasswordWo': () =>
-      const BigqueryConnectionCloudSqlPasswordWo(
-        TfArg.literal('secret'),
-      ).encode(),
+      BigqueryConnectionCloudSqlPasswordWo(.variable('secret')).encode(),
   'BigqueryConnectionConfiguration': () =>
       const BigqueryConnectionConfiguration(
         connectorId: TfArg.literal('google-cloudsql-postgres'),
@@ -276,9 +274,9 @@ final Map<String, Object? Function()> _syntheticInstances = {
   'SpannerBackupScheduleIncrementalBackupSpec': () =>
       const SpannerBackupScheduleIncrementalBackupSpec().encode(),
   'SecretManagerSecretVersionWriteOnlyPayload': () =>
-      const SecretManagerSecretVersionWriteOnlyPayload(
-        secretDataWo: TfArg.literal('mock-secret'),
-        secretDataWoVersion: TfArg.literal('1'),
+      SecretManagerSecretVersionWriteOnlyPayload(
+        secretDataWo: .variable('mock_secret'),
+        secretDataWoVersion: const TfArg.literal('1'),
       ).encode(),
   'SecretManagerSecretVersionPlaintextPayload': () =>
       SecretManagerSecretVersionPlaintextPayload(
@@ -340,12 +338,10 @@ final Map<String, Object? Function()> _syntheticInstances = {
         .literal('projects/p/locations/global/mirroringDeploymentGroups/dg'),
       ).encode(),
   'NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink': () =>
-      NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink(
-        TfArg.literal([
-          .literal('projects/p/locations/global/mirroringDeploymentGroups/dg1'),
-          .literal('projects/p/locations/global/mirroringDeploymentGroups/dg2'),
-        ]),
-      ).encode(),
+      NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink([
+        .literal('projects/p/locations/global/mirroringDeploymentGroups/dg1'),
+        .literal('projects/p/locations/global/mirroringDeploymentGroups/dg2'),
+      ]).encode(),
   'VertexAiFeatureOnlineStoreBigtable': () =>
       const VertexAiFeatureOnlineStoreBigtable(
         autoScaling: VertexAiFeatureOnlineStoreBigtableAutoScaling(

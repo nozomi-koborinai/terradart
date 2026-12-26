@@ -7,6 +7,21 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_project_ldap`.
 const Set<String> _appwriteProjectLdapSensitive = <String>{'bind_password_wo'};
 
+/// Project Ldap enum for `encryption`.
+extension type const ProjectLdapEncryption._(TfArg<String> _)
+    implements TfArg<String> {
+  ProjectLdapEncryption.variable(String name) : this._(TfArg.variable(name));
+  ProjectLdapEncryption.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProjectLdapEncryption.arg(TfArg<String> arg) : this._(arg);
+
+  static const none = ProjectLdapEncryption._(TfArgLiteral('none'));
+  static const ldaps = ProjectLdapEncryption._(TfArgLiteral('ldaps'));
+  static const starttls = ProjectLdapEncryption._(TfArgLiteral('starttls'));
+
+  static const List<ProjectLdapEncryption> values = [none, ldaps, starttls];
+}
+
 /// Factory wrapper for `appwrite_project_ldap`.
 ///
 /// Manages a project's LDAP directory, which users can sign in with using their
@@ -17,24 +32,24 @@ const Set<String> _appwriteProjectLdapSensitive = <String>{'bind_password_wo'};
 final class AppwriteProjectLdap extends Resource {
   AppwriteProjectLdap(
     super.localName, {
+    required TfArg<List<String>> hosts,
+    TfArg<num>? port,
+    ProjectLdapEncryption? encryption,
+    TfArg<String>? certificate,
+    TfArg<bool>? verification,
     required TfArg<String> baseDn,
     TfArg<String>? bindDn,
     Sensitive<String>? bindPasswordWo,
     TfArg<num>? bindPasswordWoVersion,
-    TfArg<String>? certificate,
-    TfArg<String>? emailAttribute,
-    TfArg<bool>? enabled,
-    TfArg<String>? encryption,
-    required TfArg<List<String>> hosts,
+    TfArg<String>? userFilter,
+    TfArg<String>? requiredGroupDn,
     TfArg<String>? idAttribute,
+    TfArg<String>? emailAttribute,
     TfArg<String>? nameAttribute,
     TfArg<String>? phoneAttribute,
-    TfArg<num>? port,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<String>? requiredGroupDn,
     TfArg<num>? timeout,
-    TfArg<String>? userFilter,
-    TfArg<bool>? verification,
+    TfArg<bool>? enabled,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -42,24 +57,24 @@ final class AppwriteProjectLdap extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'hosts': hosts,
+           'port': ?port,
+           'encryption': ?encryption,
+           'certificate': ?certificate,
+           'verification': ?verification,
            'base_dn': baseDn,
            'bind_dn': ?bindDn,
            'bind_password_wo': ?bindPasswordWo,
            'bind_password_wo_version': ?bindPasswordWoVersion,
-           'certificate': ?certificate,
-           'email_attribute': ?emailAttribute,
-           'enabled': ?enabled,
-           'encryption': ?encryption,
-           'hosts': hosts,
+           'user_filter': ?userFilter,
+           'required_group_dn': ?requiredGroupDn,
            'id_attribute': ?idAttribute,
+           'email_attribute': ?emailAttribute,
            'name_attribute': ?nameAttribute,
            'phone_attribute': ?phoneAttribute,
-           'port': ?port,
-           'project_id': ?projectId?.encodeAs('id'),
-           'required_group_dn': ?requiredGroupDn,
            'timeout': ?timeout,
-           'user_filter': ?userFilter,
-           'verification': ?verification,
+           'enabled': ?enabled,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

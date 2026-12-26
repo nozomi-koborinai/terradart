@@ -31,40 +31,42 @@ extension type const KinesisStreamShardLevelMetrics._(TfArg<String> _)
   KinesisStreamShardLevelMetrics.expression(String template)
     : this._(TfArg.expression(template));
   const KinesisStreamShardLevelMetrics.arg(TfArg<String> arg) : this._(arg);
+  KinesisStreamShardLevelMetrics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const incomingbytes = KinesisStreamShardLevelMetrics._(
+  static const incomingBytes = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IncomingBytes'),
   );
-  static const incomingrecords = KinesisStreamShardLevelMetrics._(
+  static const incomingRecords = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IncomingRecords'),
   );
-  static const outgoingbytes = KinesisStreamShardLevelMetrics._(
+  static const outgoingBytes = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('OutgoingBytes'),
   );
-  static const outgoingrecords = KinesisStreamShardLevelMetrics._(
+  static const outgoingRecords = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('OutgoingRecords'),
   );
-  static const writeprovisionedthroughputexceeded =
+  static const writeProvisionedThroughputExceeded =
       KinesisStreamShardLevelMetrics._(
         TfArgLiteral('WriteProvisionedThroughputExceeded'),
       );
-  static const readprovisionedthroughputexceeded =
+  static const readProvisionedThroughputExceeded =
       KinesisStreamShardLevelMetrics._(
         TfArgLiteral('ReadProvisionedThroughputExceeded'),
       );
-  static const iteratoragemilliseconds = KinesisStreamShardLevelMetrics._(
+  static const iteratorAgeMilliseconds = KinesisStreamShardLevelMetrics._(
     TfArgLiteral('IteratorAgeMilliseconds'),
   );
   static const all = KinesisStreamShardLevelMetrics._(TfArgLiteral('ALL'));
 
   static const List<KinesisStreamShardLevelMetrics> values = [
-    incomingbytes,
-    incomingrecords,
-    outgoingbytes,
-    outgoingrecords,
-    writeprovisionedthroughputexceeded,
-    readprovisionedthroughputexceeded,
-    iteratoragemilliseconds,
+    incomingBytes,
+    incomingRecords,
+    outgoingBytes,
+    outgoingRecords,
+    writeProvisionedThroughputExceeded,
+    readProvisionedThroughputExceeded,
+    iteratorAgeMilliseconds,
     all,
   ];
 }
@@ -181,7 +183,7 @@ final class AwsKinesisStream extends Resource {
     TfArg<String>? region,
     TfArg<num>? retentionPeriod,
     KinesisStreamCapacity? capacity,
-    EnumList<KinesisStreamShardLevelMetrics>? shardLevelMetrics,
+    List<KinesisStreamShardLevelMetrics>? shardLevelMetrics,
     TfArg<Map<String, String>>? tags,
     KinesisStreamModeDetails? streamModeDetails,
     super.lifecycle,
@@ -200,7 +202,7 @@ final class AwsKinesisStream extends Resource {
            'region': ?region,
            'retention_period': ?retentionPeriod,
            ...?capacity?.argMap,
-           'shard_level_metrics': ?shardLevelMetrics,
+           'shard_level_metrics': ?shardLevelMetrics?.encode(),
            'tags': ?tags,
            if (streamModeDetails != null)
              'stream_mode_details': TfArg.literal(streamModeDetails.encode()),

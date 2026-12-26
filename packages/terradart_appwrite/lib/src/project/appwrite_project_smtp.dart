@@ -11,6 +11,20 @@ const Set<String> _appwriteProjectSmtpSensitive = <String>{
   'password_wo',
 };
 
+/// Project Smtp enum for `secure`.
+extension type const ProjectSmtpSecure._(TfArg<String> _)
+    implements TfArg<String> {
+  ProjectSmtpSecure.variable(String name) : this._(TfArg.variable(name));
+  ProjectSmtpSecure.expression(String template)
+    : this._(TfArg.expression(template));
+  const ProjectSmtpSecure.arg(TfArg<String> arg) : this._(arg);
+
+  static const tls = ProjectSmtpSecure._(TfArgLiteral('tls'));
+  static const ssl = ProjectSmtpSecure._(TfArgLiteral('ssl'));
+
+  static const List<ProjectSmtpSecure> values = [tls, ssl];
+}
+
 /// At most one of `password`, `password_wo` on `appwrite_project_smtp`: the provider rejects
 /// more than one, so each variant sets one of them and a
 /// null choice sets none.
@@ -82,21 +96,24 @@ final class ProjectSmtpPasswordWo extends ProjectSmtpPassword {
 ///
 /// Manages a project's custom SMTP server, which Appwrite sends the project's
 /// emails through instead of its own.
+///
+/// The `.passwordWo` variant of the password stays out of Terraform state.
+/// Raise [passwordWoVersion] to apply a new one.
 final class AppwriteProjectSmtp extends Resource {
   AppwriteProjectSmtp(
     super.localName, {
-    TfArg<bool>? enabled,
     required TfArg<String> host,
+    required TfArg<num> port,
+    ProjectSmtpSecure? secure,
+    TfArg<String>? username,
     ProjectSmtpPassword? password,
     TfArg<num>? passwordWoVersion,
-    required TfArg<num> port,
-    RefTo<AppwriteProject>? projectId,
-    TfArg<String>? replyToEmail,
-    TfArg<String>? replyToName,
-    TfArg<String>? secure,
     required TfArg<String> senderEmail,
     TfArg<String>? senderName,
-    TfArg<String>? username,
+    TfArg<String>? replyToEmail,
+    TfArg<String>? replyToName,
+    TfArg<bool>? enabled,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -104,18 +121,18 @@ final class AppwriteProjectSmtp extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'enabled': ?enabled,
            'host': host,
+           'port': port,
+           'secure': ?secure,
+           'username': ?username,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
-           'port': port,
-           'project_id': ?projectId?.encodeAs('id'),
-           'reply_to_email': ?replyToEmail,
-           'reply_to_name': ?replyToName,
-           'secure': ?secure,
            'sender_email': senderEmail,
            'sender_name': ?senderName,
-           'username': ?username,
+           'reply_to_email': ?replyToEmail,
+           'reply_to_name': ?replyToName,
+           'enabled': ?enabled,
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

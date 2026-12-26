@@ -20,22 +20,22 @@ extension type const StorageSyncServerEndpointInitialDownloadPolicy._(
   const StorageSyncServerEndpointInitialDownloadPolicy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const avoidtieredfiles =
+  static const avoidTieredFiles =
       StorageSyncServerEndpointInitialDownloadPolicy._(
         TfArgLiteral('AvoidTieredFiles'),
       );
-  static const namespaceonly = StorageSyncServerEndpointInitialDownloadPolicy._(
+  static const namespaceOnly = StorageSyncServerEndpointInitialDownloadPolicy._(
     TfArgLiteral('NamespaceOnly'),
   );
-  static const namespacethenmodifiedfiles =
+  static const namespaceThenModifiedFiles =
       StorageSyncServerEndpointInitialDownloadPolicy._(
         TfArgLiteral('NamespaceThenModifiedFiles'),
       );
 
   static const List<StorageSyncServerEndpointInitialDownloadPolicy> values = [
-    avoidtieredfiles,
-    namespaceonly,
-    namespacethenmodifiedfiles,
+    avoidTieredFiles,
+    namespaceOnly,
+    namespaceThenModifiedFiles,
   ];
 }
 
@@ -49,18 +49,18 @@ extension type const StorageSyncServerEndpointLocalCacheMode._(TfArg<String> _)
   const StorageSyncServerEndpointLocalCacheMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const downloadnewandmodifiedfiles =
+  static const downloadNewAndModifiedFiles =
       StorageSyncServerEndpointLocalCacheMode._(
         TfArgLiteral('DownloadNewAndModifiedFiles'),
       );
-  static const updatelocallycachedfiles =
+  static const updateLocallyCachedFiles =
       StorageSyncServerEndpointLocalCacheMode._(
         TfArgLiteral('UpdateLocallyCachedFiles'),
       );
 
   static const List<StorageSyncServerEndpointLocalCacheMode> values = [
-    downloadnewandmodifiedfiles,
-    updatelocallycachedfiles,
+    downloadNewAndModifiedFiles,
+    updateLocallyCachedFiles,
   ];
 }
 

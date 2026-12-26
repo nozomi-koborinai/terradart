@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zero_trust/cloudflare_zero_trust_access_group.dart'
     show CloudflareZeroTrustAccessGroup;
+import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
+    show CloudflareZeroTrustAccessIdentityProvider;
 import '../zero_trust/cloudflare_zero_trust_access_service_token.dart'
     show CloudflareZeroTrustAccessServiceToken;
 
@@ -81,10 +83,10 @@ final class ZeroTrustAccessPolicyRdp {
     this.allowedClipboardRemoteToLocalFormats,
   });
 
-  final EnumList<ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats>?
+  final List<ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats>?
   allowedClipboardLocalToRemoteFormats;
 
-  final EnumList<ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats>?
+  final List<ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats>?
   allowedClipboardRemoteToLocalFormats;
 
   @internal
@@ -110,6 +112,9 @@ extension type const ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats._
   const ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessPolicyAllowedClipboardLocalToRemoteFormats._(
@@ -138,6 +143,9 @@ extension type const ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats._
   const ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessPolicyAllowedClipboardRemoteToLocalFormats._(
@@ -298,13 +306,13 @@ final class ZeroTrustAccessPolicyAuthContext {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'ac_id': acId.toTfJson(),
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -333,12 +341,12 @@ final class ZeroTrustAccessPolicyAzureAd {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -497,7 +505,7 @@ final class ZeroTrustAccessPolicyGithubOrganization {
     this.team,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
@@ -505,7 +513,7 @@ final class ZeroTrustAccessPolicyGithubOrganization {
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
     'team': ?team?.toTfJson(),
   };
@@ -536,12 +544,12 @@ final class ZeroTrustAccessPolicyGsuite {
 
   final TfArg<String> email;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'email': email.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -612,13 +620,13 @@ final class ZeroTrustAccessPolicyOidc {
 
   final TfArg<String> claimValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_name': claimName.toTfJson(),
     'claim_value': claimValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -632,13 +640,13 @@ final class ZeroTrustAccessPolicyOkta {
     required this.name,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -658,13 +666,13 @@ final class ZeroTrustAccessPolicySaml {
 
   final TfArg<String> attributeValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'attribute_name': attributeName.toTfJson(),
     'attribute_value': attributeValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -711,7 +719,7 @@ final class ZeroTrustAccessPolicyServiceTokenTag {
 final class ZeroTrustAccessPolicyUserRiskScore {
   const ZeroTrustAccessPolicyUserRiskScore({required this.userRiskScore});
 
-  final EnumList<ZeroTrustAccessPolicyUserRiskScoreUserRiskScore> userRiskScore;
+  final List<ZeroTrustAccessPolicyUserRiskScoreUserRiskScore> userRiskScore;
 
   @internal
   Map<String, Object?> encode() => {
@@ -730,6 +738,9 @@ extension type const ZeroTrustAccessPolicyUserRiskScoreUserRiskScore._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessPolicyUserRiskScoreUserRiskScore.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessPolicyUserRiskScoreUserRiskScore.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const low = ZeroTrustAccessPolicyUserRiskScoreUserRiskScore._(
     TfArgLiteral('low'),
@@ -882,8 +893,7 @@ final class ZeroTrustAccessPolicyMfaConfig {
     this.sessionDuration,
   });
 
-  final EnumList<ZeroTrustAccessPolicyAllowedAuthenticators>?
-  allowedAuthenticators;
+  final List<ZeroTrustAccessPolicyAllowedAuthenticators>? allowedAuthenticators;
 
   final TfArg<bool>? mfaDisabled;
 
@@ -908,6 +918,8 @@ extension type const ZeroTrustAccessPolicyAllowedAuthenticators._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessPolicyAllowedAuthenticators.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessPolicyAllowedAuthenticators.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const totp = ZeroTrustAccessPolicyAllowedAuthenticators._(
     TfArgLiteral('totp'),

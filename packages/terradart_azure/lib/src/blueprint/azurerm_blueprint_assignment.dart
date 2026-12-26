@@ -18,17 +18,17 @@ extension type const BlueprintAssignmentLockMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BlueprintAssignmentLockMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const allresourcesdonotdelete = BlueprintAssignmentLockMode._(
+  static const allResourcesDoNotDelete = BlueprintAssignmentLockMode._(
     TfArgLiteral('AllResourcesDoNotDelete'),
   );
-  static const allresourcesreadonly = BlueprintAssignmentLockMode._(
+  static const allResourcesReadOnly = BlueprintAssignmentLockMode._(
     TfArgLiteral('AllResourcesReadOnly'),
   );
   static const none = BlueprintAssignmentLockMode._(TfArgLiteral('None'));
 
   static const List<BlueprintAssignmentLockMode> values = [
-    allresourcesdonotdelete,
-    allresourcesreadonly,
+    allResourcesDoNotDelete,
+    allResourcesReadOnly,
     none,
   ];
 }
@@ -39,15 +39,37 @@ extension type const BlueprintAssignmentLockMode._(TfArg<String> _)
 final class BlueprintAssignmentIdentity {
   const BlueprintAssignmentIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final BlueprintAssignmentIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const BlueprintAssignmentIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  BlueprintAssignmentIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  BlueprintAssignmentIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const BlueprintAssignmentIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = BlueprintAssignmentIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = BlueprintAssignmentIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<BlueprintAssignmentIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_blueprint_assignment`.

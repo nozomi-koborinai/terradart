@@ -437,11 +437,11 @@ final class RulesetActionParameters {
 
   final TfArg<bool>? originErrorPagePassthru;
 
-  final EnumList<RulesetPhases>? phases;
+  final List<RulesetPhases>? phases;
 
   final RulesetPolish? polish;
 
-  final EnumList<RulesetProducts>? products;
+  final List<RulesetProducts>? products;
 
   final TfArg<num>? readTimeout;
 
@@ -459,7 +459,7 @@ final class RulesetActionParameters {
 
   final Ruleset? ruleset;
 
-  final TfArg<List<String>>? rulesets;
+  final List<RefTo<CloudflareRuleset>>? rulesets;
 
   final RulesetSecurityLevel? securityLevel;
 
@@ -586,7 +586,7 @@ final class RulesetActionParameters {
     'rocket_loader': ?rocketLoader?.toTfJson(),
     'rules': ?rules?.toTfJson(),
     'ruleset': ?ruleset?.toTfJson(),
-    'rulesets': ?rulesets?.toTfJson(),
+    'rulesets': ?rulesets?.encodeAs('id').toTfJson(),
     'security_level': ?securityLevel?.toTfJson(),
     'server_side_excludes': ?serverSideExcludes?.toTfJson(),
     'ssl': ?ssl?.toTfJson(),
@@ -849,6 +849,7 @@ extension type const RulesetPhases._(TfArg<String> _) implements TfArg<String> {
   RulesetPhases.expression(String template)
     : this._(TfArg.expression(template));
   const RulesetPhases.arg(TfArg<String> arg) : this._(arg);
+  RulesetPhases.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const ddosL4 = RulesetPhases._(TfArgLiteral('ddos_l4'));
   static const ddosL7 = RulesetPhases._(TfArgLiteral('ddos_l7'));
@@ -965,23 +966,24 @@ extension type const RulesetProducts._(TfArg<String> _)
   RulesetProducts.expression(String template)
     : this._(TfArg.expression(template));
   const RulesetProducts.arg(TfArg<String> arg) : this._(arg);
+  RulesetProducts.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const bic = RulesetProducts._(TfArgLiteral('bic'));
   static const hot = RulesetProducts._(TfArgLiteral('hot'));
-  static const ratelimit = RulesetProducts._(TfArgLiteral('rateLimit'));
-  static const securitylevel = RulesetProducts._(TfArgLiteral('securityLevel'));
-  static const uablock = RulesetProducts._(TfArgLiteral('uaBlock'));
+  static const rateLimit = RulesetProducts._(TfArgLiteral('rateLimit'));
+  static const securityLevel = RulesetProducts._(TfArgLiteral('securityLevel'));
+  static const uaBlock = RulesetProducts._(TfArgLiteral('uaBlock'));
   static const waf = RulesetProducts._(TfArgLiteral('waf'));
-  static const zonelockdown = RulesetProducts._(TfArgLiteral('zoneLockdown'));
+  static const zoneLockdown = RulesetProducts._(TfArgLiteral('zoneLockdown'));
 
   static const List<RulesetProducts> values = [
     bic,
     hot,
-    ratelimit,
-    securitylevel,
-    uablock,
+    rateLimit,
+    securityLevel,
+    uaBlock,
     waf,
-    zonelockdown,
+    zoneLockdown,
   ];
 }
 

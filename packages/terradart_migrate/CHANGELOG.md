@@ -5,6 +5,9 @@
 - First beta release.
 - The new `supabase` manifest covers every factory of `terradart_supabase`, so a Supabase module migrates to Dart.
 - On an input that now takes a `RefTo<R>`, the migrated code passes the `ref` of a resource in the same module.
+- A splat, `for`, `values`, `element`, `one` or `concat` over a literal `count` / `for_each` is written as the `ref` of each instance (`.literal([web0.ref, web1.ref])`) in an argument that names other resources, instead of an `.expression`.
+- An Appwrite permission that interpolates the ID of a migrated team or user is written with its `ref`: `.write(.team(editors.ref))`.
+- An attribute read in brackets (`aws_vpc.main["id"]`) is written like `aws_vpc.main.id`. It was written as `pinned('["id"]')`, which synthesized an invalid expression.
 - The `google` manifest covers the 397 inputs that `terradart_google` now takes, so a `google` resource that sets one of them, such as `deletion_policy`, is migrated to Dart instead of staying in Terraform.
 
 ## 0.39.0 - 2026-12-24

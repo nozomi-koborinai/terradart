@@ -19,23 +19,23 @@ extension type const DiskEncryptionSetEncryptionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DiskEncryptionSetEncryptionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const confidentialvmencryptedwithcustomerkey =
+  static const confidentialVmEncryptedWithCustomerKey =
       DiskEncryptionSetEncryptionType._(
         TfArgLiteral('ConfidentialVmEncryptedWithCustomerKey'),
       );
-  static const encryptionatrestwithcustomerkey =
+  static const encryptionAtRestWithCustomerKey =
       DiskEncryptionSetEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithCustomerKey'),
       );
-  static const encryptionatrestwithplatformandcustomerkeys =
+  static const encryptionAtRestWithPlatformAndCustomerKeys =
       DiskEncryptionSetEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithPlatformAndCustomerKeys'),
       );
 
   static const List<DiskEncryptionSetEncryptionType> values = [
-    confidentialvmencryptedwithcustomerkey,
-    encryptionatrestwithcustomerkey,
-    encryptionatrestwithplatformandcustomerkeys,
+    confidentialVmEncryptedWithCustomerKey,
+    encryptionAtRestWithCustomerKey,
+    encryptionAtRestWithPlatformAndCustomerKeys,
   ];
 }
 
@@ -45,15 +45,40 @@ extension type const DiskEncryptionSetEncryptionType._(TfArg<String> _)
 final class DiskEncryptionSetIdentity {
   const DiskEncryptionSetIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final DiskEncryptionSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DiskEncryptionSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  DiskEncryptionSetType.variable(String name) : this._(TfArg.variable(name));
+  DiskEncryptionSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DiskEncryptionSetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DiskEncryptionSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DiskEncryptionSetType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = DiskEncryptionSetType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<DiskEncryptionSetType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_disk_encryption_set`.

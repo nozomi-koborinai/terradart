@@ -97,29 +97,29 @@ extension type const CosmosdbPostgresqlClusterCoordinatorServerEdition._(
   const CosmosdbPostgresqlClusterCoordinatorServerEdition.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const burstablegeneralpurpose =
+  static const burstableGeneralPurpose =
       CosmosdbPostgresqlClusterCoordinatorServerEdition._(
         TfArgLiteral('BurstableGeneralPurpose'),
       );
-  static const burstablememoryoptimized =
+  static const burstableMemoryOptimized =
       CosmosdbPostgresqlClusterCoordinatorServerEdition._(
         TfArgLiteral('BurstableMemoryOptimized'),
       );
-  static const generalpurpose =
+  static const generalPurpose =
       CosmosdbPostgresqlClusterCoordinatorServerEdition._(
         TfArgLiteral('GeneralPurpose'),
       );
-  static const memoryoptimized =
+  static const memoryOptimized =
       CosmosdbPostgresqlClusterCoordinatorServerEdition._(
         TfArgLiteral('MemoryOptimized'),
       );
 
   static const List<CosmosdbPostgresqlClusterCoordinatorServerEdition> values =
       [
-        burstablegeneralpurpose,
-        burstablememoryoptimized,
-        generalpurpose,
-        memoryoptimized,
+        burstableGeneralPurpose,
+        burstableMemoryOptimized,
+        generalPurpose,
+        memoryOptimized,
       ];
 }
 
@@ -135,26 +135,26 @@ extension type const CosmosdbPostgresqlClusterNodeServerEdition._(
   const CosmosdbPostgresqlClusterNodeServerEdition.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const burstablegeneralpurpose =
+  static const burstableGeneralPurpose =
       CosmosdbPostgresqlClusterNodeServerEdition._(
         TfArgLiteral('BurstableGeneralPurpose'),
       );
-  static const burstablememoryoptimized =
+  static const burstableMemoryOptimized =
       CosmosdbPostgresqlClusterNodeServerEdition._(
         TfArgLiteral('BurstableMemoryOptimized'),
       );
-  static const generalpurpose = CosmosdbPostgresqlClusterNodeServerEdition._(
+  static const generalPurpose = CosmosdbPostgresqlClusterNodeServerEdition._(
     TfArgLiteral('GeneralPurpose'),
   );
-  static const memoryoptimized = CosmosdbPostgresqlClusterNodeServerEdition._(
+  static const memoryOptimized = CosmosdbPostgresqlClusterNodeServerEdition._(
     TfArgLiteral('MemoryOptimized'),
   );
 
   static const List<CosmosdbPostgresqlClusterNodeServerEdition> values = [
-    burstablegeneralpurpose,
-    burstablememoryoptimized,
-    generalpurpose,
-    memoryoptimized,
+    burstableGeneralPurpose,
+    burstableMemoryOptimized,
+    generalPurpose,
+    memoryOptimized,
   ];
 }
 

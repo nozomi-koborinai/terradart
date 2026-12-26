@@ -55,6 +55,8 @@ extension type const StorageNotificationEventType._(TfArg<String> _)
   StorageNotificationEventType.expression(String template)
     : this._(TfArg.expression(template));
   const StorageNotificationEventType.arg(TfArg<String> arg) : this._(arg);
+  StorageNotificationEventType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const objectFinalize = StorageNotificationEventType._(
     TfArgLiteral('OBJECT_FINALIZE'),
@@ -116,7 +118,7 @@ extension type const StorageNotificationEventType._(TfArg<String> _)
 ///   // the full path the API expects.
 ///   topic: ingestTopic.ref,
 ///   payloadFormat: StorageNotificationPayloadFormat.jsonApiV1,
-///   eventTypes: .literal([.objectFinalize, .objectMetadataUpdate]),
+///   eventTypes: [.objectFinalize, .objectMetadataUpdate],
 ///   objectNamePrefix: TfArg.literal('incoming/'),
 ///   customAttributes: TfArg.literal(const {'source': 'gcs-ingest'}),
 /// );
@@ -138,7 +140,7 @@ final class GoogleStorageNotification extends Resource {
     required RefTo<GoogleStorageBucket> bucket,
     required RefTo<GooglePubsubTopic> topic,
     required StorageNotificationPayloadFormat payloadFormat,
-    EnumList<StorageNotificationEventType>? eventTypes,
+    List<StorageNotificationEventType>? eventTypes,
     TfArg<String>? objectNamePrefix,
     TfArg<Map<String, String>>? customAttributes,
     super.lifecycle,
@@ -151,7 +153,7 @@ final class GoogleStorageNotification extends Resource {
            'bucket': bucket.encodeAs('name'),
            'topic': topic.encodeAs('id'),
            'payload_format': payloadFormat,
-           'event_types': ?eventTypes,
+           'event_types': ?eventTypes?.encode(),
            'object_name_prefix': ?objectNamePrefix,
            'custom_attributes': ?customAttributes,
          },

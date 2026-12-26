@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../codecommit/aws_codecommit_repository.dart'
+    show AwsCodecommitRepository;
+
 /// Sensitive field paths for `aws_codecommit_trigger`.
 const Set<String> _awsCodecommitTriggerSensitive = <String>{};
 
@@ -24,7 +27,7 @@ final class CodecommitTrigger {
 
   final TfArg<String> destinationArn;
 
-  final EnumList<CodecommitTriggerEvents> events;
+  final List<CodecommitTriggerEvents> events;
 
   final TfArg<String> name;
 
@@ -45,23 +48,25 @@ extension type const CodecommitTriggerEvents._(TfArg<String> _)
   CodecommitTriggerEvents.expression(String template)
     : this._(TfArg.expression(template));
   const CodecommitTriggerEvents.arg(TfArg<String> arg) : this._(arg);
+  CodecommitTriggerEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = CodecommitTriggerEvents._(TfArgLiteral('all'));
-  static const updatereference = CodecommitTriggerEvents._(
+  static const updateReference = CodecommitTriggerEvents._(
     TfArgLiteral('updateReference'),
   );
-  static const createreference = CodecommitTriggerEvents._(
+  static const createReference = CodecommitTriggerEvents._(
     TfArgLiteral('createReference'),
   );
-  static const deletereference = CodecommitTriggerEvents._(
+  static const deleteReference = CodecommitTriggerEvents._(
     TfArgLiteral('deleteReference'),
   );
 
   static const List<CodecommitTriggerEvents> values = [
     all,
-    updatereference,
-    createreference,
-    deletereference,
+    updateReference,
+    createReference,
+    deleteReference,
   ];
 }
 
@@ -70,7 +75,7 @@ final class AwsCodecommitTrigger extends Resource {
   AwsCodecommitTrigger(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<String> repositoryName,
+    required RefTo<AwsCodecommitRepository> repositoryName,
     required List<CodecommitTrigger> trigger,
     super.lifecycle,
     super.dependsOn,
@@ -80,7 +85,7 @@ final class AwsCodecommitTrigger extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           'repository_name': repositoryName,
+           'repository_name': repositoryName.encodeAs('repository_name'),
            'trigger': TfArg.literal([for (final e in trigger) e.encode()]),
          },
        );

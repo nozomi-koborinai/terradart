@@ -9,7 +9,13 @@ properties:
       - "V2"
   - api_name: single_sign_on
     properties:
+      - api_name: type
+        enum_values:
+          - "IAM_IDC"
+          - "DISABLED"
       - api_name: user_assignment
         enum_values:
           - "AUTOMATIC"
           - "MANUAL"
+single_blocks:
+  - "single_sign_on"

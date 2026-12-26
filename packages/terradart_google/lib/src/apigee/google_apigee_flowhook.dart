@@ -17,24 +17,24 @@ extension type const ApigeeFlowhookFlowHookPoint._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApigeeFlowhookFlowHookPoint.arg(TfArg<String> arg) : this._(arg);
 
-  static const preproxyflowhook = ApigeeFlowhookFlowHookPoint._(
+  static const preProxyFlowHook = ApigeeFlowhookFlowHookPoint._(
     TfArgLiteral('PreProxyFlowHook'),
   );
-  static const postproxyflowhook = ApigeeFlowhookFlowHookPoint._(
+  static const postProxyFlowHook = ApigeeFlowhookFlowHookPoint._(
     TfArgLiteral('PostProxyFlowHook'),
   );
-  static const pretargetflowhook = ApigeeFlowhookFlowHookPoint._(
+  static const preTargetFlowHook = ApigeeFlowhookFlowHookPoint._(
     TfArgLiteral('PreTargetFlowHook'),
   );
-  static const posttargetflowhook = ApigeeFlowhookFlowHookPoint._(
+  static const postTargetFlowHook = ApigeeFlowhookFlowHookPoint._(
     TfArgLiteral('PostTargetFlowHook'),
   );
 
   static const List<ApigeeFlowhookFlowHookPoint> values = [
-    preproxyflowhook,
-    postproxyflowhook,
-    pretargetflowhook,
-    posttargetflowhook,
+    preProxyFlowHook,
+    postProxyFlowHook,
+    preTargetFlowHook,
+    postTargetFlowHook,
   ];
 }
 

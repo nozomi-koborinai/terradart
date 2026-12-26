@@ -26,29 +26,29 @@ extension type const SpotFleetRequestAllocationStrategy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAllocationStrategy.arg(TfArg<String> arg) : this._(arg);
 
-  static const lowestprice = SpotFleetRequestAllocationStrategy._(
+  static const lowestPrice = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('lowestPrice'),
   );
   static const diversified = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('diversified'),
   );
-  static const capacityoptimized = SpotFleetRequestAllocationStrategy._(
+  static const capacityOptimized = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('capacityOptimized'),
   );
-  static const capacityoptimizedprioritized =
+  static const capacityOptimizedPrioritized =
       SpotFleetRequestAllocationStrategy._(
         TfArgLiteral('capacityOptimizedPrioritized'),
       );
-  static const pricecapacityoptimized = SpotFleetRequestAllocationStrategy._(
+  static const priceCapacityOptimized = SpotFleetRequestAllocationStrategy._(
     TfArgLiteral('priceCapacityOptimized'),
   );
 
   static const List<SpotFleetRequestAllocationStrategy> values = [
-    lowestprice,
+    lowestPrice,
     diversified,
-    capacityoptimized,
-    capacityoptimizedprioritized,
-    pricecapacityoptimized,
+    capacityOptimized,
+    capacityOptimizedPrioritized,
+    priceCapacityOptimized,
   ];
 }
 
@@ -67,14 +67,14 @@ extension type const SpotFleetRequestExcessCapacityTerminationPolicy._(
   static const defaultCase = SpotFleetRequestExcessCapacityTerminationPolicy._(
     TfArgLiteral('Default'),
   );
-  static const notermination =
+  static const noTermination =
       SpotFleetRequestExcessCapacityTerminationPolicy._(
         TfArgLiteral('NoTermination'),
       );
 
   static const List<SpotFleetRequestExcessCapacityTerminationPolicy> values = [
     defaultCase,
-    notermination,
+    noTermination,
   ];
 }
 
@@ -139,7 +139,7 @@ extension type const SpotFleetRequestOnDemandAllocationStrategy._(
   const SpotFleetRequestOnDemandAllocationStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const lowestprice = SpotFleetRequestOnDemandAllocationStrategy._(
+  static const lowestPrice = SpotFleetRequestOnDemandAllocationStrategy._(
     TfArgLiteral('lowestPrice'),
   );
   static const prioritized = SpotFleetRequestOnDemandAllocationStrategy._(
@@ -147,7 +147,7 @@ extension type const SpotFleetRequestOnDemandAllocationStrategy._(
   );
 
   static const List<SpotFleetRequestOnDemandAllocationStrategy> values = [
-    lowestprice,
+    lowestPrice,
     prioritized,
   ];
 }
@@ -298,7 +298,7 @@ final class SpotFleetRequestLaunchSpecification {
 
   final TfArg<bool>? ebsOptimized;
 
-  final TfArg<String>? iamInstanceProfile;
+  final RefTo<AwsIamInstanceProfile>? iamInstanceProfile;
 
   final RefTo<AwsIamInstanceProfile>? iamInstanceProfileArn;
 
@@ -320,7 +320,7 @@ final class SpotFleetRequestLaunchSpecification {
 
   final TfArg<String>? userData;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds;
 
   final TfArg<String>? weightedCapacity;
 
@@ -336,7 +336,7 @@ final class SpotFleetRequestLaunchSpecification {
     'associate_public_ip_address': ?associatePublicIpAddress?.toTfJson(),
     'availability_zone': ?availabilityZone?.toTfJson(),
     'ebs_optimized': ?ebsOptimized?.toTfJson(),
-    'iam_instance_profile': ?iamInstanceProfile?.toTfJson(),
+    'iam_instance_profile': ?iamInstanceProfile?.encodeAs('name').toTfJson(),
     'iam_instance_profile_arn': ?iamInstanceProfileArn
         ?.encodeAs('arn')
         .toTfJson(),
@@ -639,12 +639,12 @@ final class SpotFleetRequestInstanceRequirements {
     this.vcpuCount,
   });
 
-  final EnumList<SpotFleetRequestAcceleratorManufacturers>?
+  final List<SpotFleetRequestAcceleratorManufacturers>?
   acceleratorManufacturers;
 
-  final EnumList<SpotFleetRequestAcceleratorNames>? acceleratorNames;
+  final List<SpotFleetRequestAcceleratorNames>? acceleratorNames;
 
-  final EnumList<SpotFleetRequestAcceleratorTypes>? acceleratorTypes;
+  final List<SpotFleetRequestAcceleratorTypes>? acceleratorTypes;
 
   final TfArg<List<String>>? allowedInstanceTypes;
 
@@ -652,15 +652,15 @@ final class SpotFleetRequestInstanceRequirements {
 
   final SpotFleetRequestBurstablePerformance? burstablePerformance;
 
-  final EnumList<SpotFleetRequestCpuManufacturers>? cpuManufacturers;
+  final List<SpotFleetRequestCpuManufacturers>? cpuManufacturers;
 
   final TfArg<List<String>>? excludedInstanceTypes;
 
-  final EnumList<SpotFleetRequestInstanceGenerations>? instanceGenerations;
+  final List<SpotFleetRequestInstanceGenerations>? instanceGenerations;
 
   final SpotFleetRequestLocalStorage? localStorage;
 
-  final EnumList<SpotFleetRequestLocalStorageTypes>? localStorageTypes;
+  final List<SpotFleetRequestLocalStorageTypes>? localStorageTypes;
 
   final TfArg<num>? onDemandMaxPricePercentageOverLowestPrice;
 
@@ -725,6 +725,8 @@ extension type const SpotFleetRequestAcceleratorManufacturers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAcceleratorManufacturers.arg(TfArg<String> arg)
     : this._(arg);
+  SpotFleetRequestAcceleratorManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonWebServices = SpotFleetRequestAcceleratorManufacturers._(
     TfArgLiteral('amazon-web-services'),
@@ -759,6 +761,8 @@ extension type const SpotFleetRequestAcceleratorNames._(TfArg<String> _)
   SpotFleetRequestAcceleratorNames.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAcceleratorNames.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestAcceleratorNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const a100 = SpotFleetRequestAcceleratorNames._(TfArgLiteral('a100'));
   static const inferentia = SpotFleetRequestAcceleratorNames._(
@@ -823,6 +827,8 @@ extension type const SpotFleetRequestAcceleratorTypes._(TfArg<String> _)
   SpotFleetRequestAcceleratorTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestAcceleratorTypes.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestAcceleratorTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const gpu = SpotFleetRequestAcceleratorTypes._(TfArgLiteral('gpu'));
   static const fpga = SpotFleetRequestAcceleratorTypes._(TfArgLiteral('fpga'));
@@ -896,6 +902,8 @@ extension type const SpotFleetRequestCpuManufacturers._(TfArg<String> _)
   SpotFleetRequestCpuManufacturers.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestCpuManufacturers.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestCpuManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const intel = SpotFleetRequestCpuManufacturers._(
     TfArgLiteral('intel'),
@@ -925,6 +933,8 @@ extension type const SpotFleetRequestInstanceGenerations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SpotFleetRequestInstanceGenerations.arg(TfArg<String> arg)
     : this._(arg);
+  SpotFleetRequestInstanceGenerations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const current = SpotFleetRequestInstanceGenerations._(
     TfArgLiteral('current'),
@@ -973,6 +983,8 @@ extension type const SpotFleetRequestLocalStorageTypes._(TfArg<String> _)
   SpotFleetRequestLocalStorageTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SpotFleetRequestLocalStorageTypes.arg(TfArg<String> arg) : this._(arg);
+  SpotFleetRequestLocalStorageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hdd = SpotFleetRequestLocalStorageTypes._(TfArgLiteral('hdd'));
   static const ssd = SpotFleetRequestLocalStorageTypes._(TfArgLiteral('ssd'));
@@ -1207,7 +1219,7 @@ final class AwsSpotFleetRequest extends Resource {
     TfArg<Map<String, String>>? tags,
     required TfArg<num> targetCapacity,
     SpotFleetRequestTargetCapacityUnitType? targetCapacityUnitType,
-    TfArg<List<RefTo<AwsAlbTargetGroup>>>? targetGroupArns,
+    List<RefTo<AwsAlbTargetGroup>>? targetGroupArns,
     TfArg<String>? terminateInstancesOnDelete,
     TfArg<bool>? terminateInstancesWithExpiration,
     TfArg<String>? validFrom,

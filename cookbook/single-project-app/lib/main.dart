@@ -20,17 +20,15 @@ import 'observability.dart';
 import 'service.dart';
 
 final class SingleProjectAppStack extends Stack {
-  SingleProjectAppStack({
-    required this.projectId,
-    required this.dbPassword,
-    required this.alertEmail,
-  }) : super(
-         providers: [
-           GoogleProvider(project: projectId, region: 'asia-northeast1'),
-         ],
-         backend: const LocalBackend(),
-         appExports: AppExports('lib/generated/single_project_app.app.dart'),
-       ) {
+  SingleProjectAppStack({required this.projectId, required this.alertEmail})
+    : super(
+        providers: [
+          GoogleProvider(project: projectId, region: 'asia-northeast1'),
+        ],
+        backend: const LocalBackend(),
+        appExports: AppExports('lib/generated/single_project_app.app.dart'),
+      ) {
+    final dbPassword = variable<String>('db_password', sensitive: true);
     // ===== Tier 1 — API enablement (8 services) ===========================
     for (final api in buildProjectServices()) {
       add(api);
@@ -132,6 +130,5 @@ final class SingleProjectAppStack extends Stack {
   }
 
   final String projectId;
-  final String dbPassword;
   final String alertEmail;
 }

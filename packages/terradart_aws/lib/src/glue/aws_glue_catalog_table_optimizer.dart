@@ -52,31 +52,26 @@ final class GlueCatalogTableOptimizerConfiguration {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final List<GlueCatalogTableOptimizerCompactionConfiguration>?
+  final GlueCatalogTableOptimizerCompactionConfiguration?
   compactionConfiguration;
 
-  final List<GlueCatalogTableOptimizerOrphanFileDeletionConfiguration>?
+  final GlueCatalogTableOptimizerOrphanFileDeletionConfiguration?
   orphanFileDeletionConfiguration;
 
-  final List<GlueCatalogTableOptimizerRetentionConfiguration>?
-  retentionConfiguration;
+  final GlueCatalogTableOptimizerRetentionConfiguration? retentionConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
     'role_arn': roleArn.encodeAs('arn').toTfJson(),
     if (compactionConfiguration != null)
-      'compaction_configuration': [
-        for (final e in compactionConfiguration!) e.encode(),
-      ],
+      'compaction_configuration': [compactionConfiguration!.encode()],
     if (orphanFileDeletionConfiguration != null)
       'orphan_file_deletion_configuration': [
-        for (final e in orphanFileDeletionConfiguration!) e.encode(),
+        orphanFileDeletionConfiguration!.encode(),
       ],
     if (retentionConfiguration != null)
-      'retention_configuration': [
-        for (final e in retentionConfiguration!) e.encode(),
-      ],
+      'retention_configuration': [retentionConfiguration!.encode()],
   };
 }
 
@@ -88,17 +83,13 @@ final class GlueCatalogTableOptimizerCompactionConfiguration {
     this.icebergConfiguration,
   });
 
-  final List<
-    GlueCatalogTableOptimizerCompactionConfigurationIcebergConfiguration
-  >?
+  final GlueCatalogTableOptimizerCompactionConfigurationIcebergConfiguration?
   icebergConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (icebergConfiguration != null)
-      'iceberg_configuration': [
-        for (final e in icebergConfiguration!) e.encode(),
-      ],
+      'iceberg_configuration': [icebergConfiguration!.encode()],
   };
 }
 
@@ -158,17 +149,13 @@ final class GlueCatalogTableOptimizerOrphanFileDeletionConfiguration {
     this.icebergConfiguration,
   });
 
-  final List<
-    GlueCatalogTableOptimizerOrphanFileDeletionConfigurationIcebergConfiguration
-  >?
+  final GlueCatalogTableOptimizerOrphanFileDeletionConfigurationIcebergConfiguration?
   icebergConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (icebergConfiguration != null)
-      'iceberg_configuration': [
-        for (final e in icebergConfiguration!) e.encode(),
-      ],
+      'iceberg_configuration': [icebergConfiguration!.encode()],
   };
 }
 
@@ -205,17 +192,13 @@ final class GlueCatalogTableOptimizerRetentionConfiguration {
     this.icebergConfiguration,
   });
 
-  final List<
-    GlueCatalogTableOptimizerRetentionConfigurationIcebergConfiguration
-  >?
+  final GlueCatalogTableOptimizerRetentionConfigurationIcebergConfiguration?
   icebergConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (icebergConfiguration != null)
-      'iceberg_configuration': [
-        for (final e in icebergConfiguration!) e.encode(),
-      ],
+      'iceberg_configuration': [icebergConfiguration!.encode()],
   };
 }
 
@@ -257,7 +240,7 @@ final class AwsGlueCatalogTableOptimizer extends Resource {
     TfArg<String>? region,
     required RefTo<AwsGlueCatalogTable> tableName,
     required GlueCatalogTableOptimizerType type,
-    List<GlueCatalogTableOptimizerConfiguration>? configuration,
+    required GlueCatalogTableOptimizerConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -270,10 +253,7 @@ final class AwsGlueCatalogTableOptimizer extends Resource {
            'region': ?region,
            'table_name': tableName.encodeAs('name'),
            'type': type,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

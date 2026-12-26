@@ -955,3 +955,32 @@ properties:
       - api_name: peft
         enum_values:
           - "LORA"
+exactly_one_of_groups:
+  - ["algorithm_specification.algorithm_name", "algorithm_specification.training_image"]
+single_blocks:
+  - "algorithm_specification"
+  - "algorithm_specification.training_image_config"
+  - "algorithm_specification.training_image_config.training_repository_auth_config"
+  - "checkpoint_config"
+  - "debug_hook_config"
+  - "experiment_config"
+  - "infra_check_config"
+  - "input_data_config.data_source"
+  - "input_data_config.data_source.file_system_data_source"
+  - "input_data_config.data_source.s3_data_source"
+  - "input_data_config.data_source.s3_data_source.hub_access_config"
+  - "input_data_config.data_source.s3_data_source.model_access_config"
+  - "input_data_config.shuffle_config"
+  - "mlflow_config"
+  - "model_package_config"
+  - "output_data_config"
+  - "profiler_config"
+  - "remote_debug_config"
+  - "resource_config"
+  - "resource_config.instance_placement_config"
+  - "retry_strategy"
+  - "serverless_job_config"
+  - "session_chaining_config"
+  - "stopping_condition"
+  - "tensor_board_output_config"
+  - "vpc_config"

@@ -103,6 +103,7 @@ export 'src/network/azurerm_application_gateway.dart'
         ApplicationGatewayTier,
         ApplicationGatewayTrustedClientCertificate,
         ApplicationGatewayTrustedRootCertificate,
+        ApplicationGatewayType,
         ApplicationGatewayUrl,
         ApplicationGatewayUrlPathMap,
         ApplicationGatewayVerifyClientCertificateRevocation,

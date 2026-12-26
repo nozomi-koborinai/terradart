@@ -96,6 +96,7 @@ workspace:
   - examples/dataproc_autoscaling_quickstart
   - examples/deferred_leftover_quickstart
   - examples/data_source_leftover_quickstart
+  - examples/google_leftover_quickstart
   - examples/gke_hub_quickstart
   - examples/gke_quickstart
   - examples/healthcare_quickstart

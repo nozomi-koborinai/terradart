@@ -45,7 +45,7 @@ final class GoogleApiGatewayApiConfigIamBinding extends Resource {
     super.localName, {
     TfArg<String>? api,
     required RefTo<GoogleApiGatewayApiConfig> apiConfig,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     ApiGatewayApiConfigIamBindingCondition? condition,
@@ -58,7 +58,7 @@ final class GoogleApiGatewayApiConfigIamBinding extends Resource {
          argMap: {
            'api': ?(api ?? apiConfig.alsoAs('api')),
            'api_config': apiConfig.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? apiConfig.alsoAs('project')),
            'role': role,
            if (condition != null)

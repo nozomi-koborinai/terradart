@@ -227,8 +227,7 @@ final class WorkspaceswebUserSettingsToolbarConfiguration {
     this.visualMode,
   });
 
-  final EnumList<WorkspaceswebUserSettingsHiddenToolbarItems>?
-  hiddenToolbarItems;
+  final List<WorkspaceswebUserSettingsHiddenToolbarItems>? hiddenToolbarItems;
 
   final WorkspaceswebUserSettingsMaxDisplayResolution? maxDisplayResolution;
 
@@ -256,14 +255,16 @@ extension type const WorkspaceswebUserSettingsHiddenToolbarItems._(
     : this._(TfArg.expression(template));
   const WorkspaceswebUserSettingsHiddenToolbarItems.arg(TfArg<String> arg)
     : this._(arg);
+  WorkspaceswebUserSettingsHiddenToolbarItems.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const windows = WorkspaceswebUserSettingsHiddenToolbarItems._(
     TfArgLiteral('Windows'),
   );
-  static const dualmonitor = WorkspaceswebUserSettingsHiddenToolbarItems._(
+  static const dualMonitor = WorkspaceswebUserSettingsHiddenToolbarItems._(
     TfArgLiteral('DualMonitor'),
   );
-  static const fullscreen = WorkspaceswebUserSettingsHiddenToolbarItems._(
+  static const fullScreen = WorkspaceswebUserSettingsHiddenToolbarItems._(
     TfArgLiteral('FullScreen'),
   );
   static const webcam = WorkspaceswebUserSettingsHiddenToolbarItems._(
@@ -275,8 +276,8 @@ extension type const WorkspaceswebUserSettingsHiddenToolbarItems._(
 
   static const List<WorkspaceswebUserSettingsHiddenToolbarItems> values = [
     windows,
-    dualmonitor,
-    fullscreen,
+    dualMonitor,
+    fullScreen,
     webcam,
     microphone,
   ];
@@ -390,9 +391,9 @@ final class AwsWorkspaceswebUserSettings extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     required WorkspaceswebUserSettingsUploadAllowed uploadAllowed,
-    List<WorkspaceswebUserSettingsCookieSynchronizationConfiguration>?
+    WorkspaceswebUserSettingsCookieSynchronizationConfiguration?
     cookieSynchronizationConfiguration,
-    List<WorkspaceswebUserSettingsToolbarConfiguration>? toolbarConfiguration,
+    WorkspaceswebUserSettingsToolbarConfiguration? toolbarConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -415,11 +416,11 @@ final class AwsWorkspaceswebUserSettings extends Resource {
            'upload_allowed': uploadAllowed,
            if (cookieSynchronizationConfiguration != null)
              'cookie_synchronization_configuration': TfArg.literal([
-               for (final e in cookieSynchronizationConfiguration) e.encode(),
+               cookieSynchronizationConfiguration.encode(),
              ]),
            if (toolbarConfiguration != null)
              'toolbar_configuration': TfArg.literal([
-               for (final e in toolbarConfiguration) e.encode(),
+               toolbarConfiguration.encode(),
              ]),
          },
        );

@@ -9,6 +9,14 @@ import '../cloudfront/aws_cloudfront_cache_policy.dart'
 import '../cloudfront/aws_cloudfront_function.dart' show AwsCloudfrontFunction;
 import '../cloudfront/aws_cloudfront_origin_access_control.dart'
     show AwsCloudfrontOriginAccessControl;
+import '../cloudfront/aws_cloudfront_origin_request_policy.dart'
+    show AwsCloudfrontOriginRequestPolicy;
+import '../cloudfront/aws_cloudfront_realtime_log_config.dart'
+    show AwsCloudfrontRealtimeLogConfig;
+import '../cloudfront/aws_cloudfront_response_headers_policy.dart'
+    show AwsCloudfrontResponseHeadersPolicy;
+import '../cloudfront/aws_cloudfront_vpc_origin.dart'
+    show AwsCloudfrontVpcOrigin;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
 /// Sensitive field paths for `aws_cloudfront_multitenant_distribution`.
@@ -85,7 +93,7 @@ final class CloudfrontMultitenantDistributionCacheBehavior {
     this.responseHeadersPolicyId,
     required this.targetOriginId,
     required this.viewerProtocolPolicy,
-    this.allowedMethods,
+    required this.allowedMethods,
     this.functionAssociation,
     this.lambdaFunctionAssociation,
     this.trustedKeyGroups,
@@ -97,20 +105,20 @@ final class CloudfrontMultitenantDistributionCacheBehavior {
 
   final TfArg<String>? fieldLevelEncryptionId;
 
-  final TfArg<String>? originRequestPolicyId;
+  final RefTo<AwsCloudfrontOriginRequestPolicy>? originRequestPolicyId;
 
   final TfArg<String> pathPattern;
 
-  final TfArg<String>? realtimeLogConfigArn;
+  final RefTo<AwsCloudfrontRealtimeLogConfig>? realtimeLogConfigArn;
 
-  final TfArg<String>? responseHeadersPolicyId;
+  final RefTo<AwsCloudfrontResponseHeadersPolicy>? responseHeadersPolicyId;
 
   final TfArg<String> targetOriginId;
 
   final CloudfrontMultitenantDistributionViewerProtocolPolicy
   viewerProtocolPolicy;
 
-  final List<CloudfrontMultitenantDistributionAllowedMethods>? allowedMethods;
+  final CloudfrontMultitenantDistributionAllowedMethods allowedMethods;
 
   final List<CloudfrontMultitenantDistributionFunctionAssociation>?
   functionAssociation;
@@ -118,22 +126,26 @@ final class CloudfrontMultitenantDistributionCacheBehavior {
   final List<CloudfrontMultitenantDistributionLambdaFunctionAssociation>?
   lambdaFunctionAssociation;
 
-  final List<CloudfrontMultitenantDistributionTrustedKeyGroups>?
-  trustedKeyGroups;
+  final CloudfrontMultitenantDistributionTrustedKeyGroups? trustedKeyGroups;
 
   @internal
   Map<String, Object?> encode() => {
     'cache_policy_id': ?cachePolicyId?.encodeAs('id').toTfJson(),
     'compress': ?compress?.toTfJson(),
     'field_level_encryption_id': ?fieldLevelEncryptionId?.toTfJson(),
-    'origin_request_policy_id': ?originRequestPolicyId?.toTfJson(),
+    'origin_request_policy_id': ?originRequestPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'path_pattern': pathPattern.toTfJson(),
-    'realtime_log_config_arn': ?realtimeLogConfigArn?.toTfJson(),
-    'response_headers_policy_id': ?responseHeadersPolicyId?.toTfJson(),
+    'realtime_log_config_arn': ?realtimeLogConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'response_headers_policy_id': ?responseHeadersPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'target_origin_id': targetOriginId.toTfJson(),
     'viewer_protocol_policy': viewerProtocolPolicy.toTfJson(),
-    if (allowedMethods != null)
-      'allowed_methods': [for (final e in allowedMethods!) e.encode()],
+    'allowed_methods': [allowedMethods.encode()],
     if (functionAssociation != null)
       'function_association': [
         for (final e in functionAssociation!) e.encode(),
@@ -143,7 +155,7 @@ final class CloudfrontMultitenantDistributionCacheBehavior {
         for (final e in lambdaFunctionAssociation!) e.encode(),
       ],
     if (trustedKeyGroups != null)
-      'trusted_key_groups': [for (final e in trustedKeyGroups!) e.encode()],
+      'trusted_key_groups': [trustedKeyGroups!.encode()],
   };
 }
 
@@ -188,7 +200,7 @@ final class CloudfrontMultitenantDistributionAllowedMethods {
     required this.items,
   });
 
-  final EnumList<CloudfrontMultitenantDistributionCachedMethods> cachedMethods;
+  final List<CloudfrontMultitenantDistributionCachedMethods> cachedMethods;
 
   final TfArg<List<String>> items;
 
@@ -210,6 +222,9 @@ extension type const CloudfrontMultitenantDistributionCachedMethods._(
     : this._(TfArg.expression(template));
   const CloudfrontMultitenantDistributionCachedMethods.arg(TfArg<String> arg)
     : this._(arg);
+  CloudfrontMultitenantDistributionCachedMethods.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const get = CloudfrontMultitenantDistributionCachedMethods._(
     TfArgLiteral('GET'),
@@ -385,7 +400,7 @@ final class CloudfrontMultitenantDistributionDefaultCacheBehavior {
     this.responseHeadersPolicyId,
     required this.targetOriginId,
     required this.viewerProtocolPolicy,
-    this.allowedMethods,
+    required this.allowedMethods,
     this.functionAssociation,
     this.lambdaFunctionAssociation,
     this.trustedKeyGroups,
@@ -397,18 +412,18 @@ final class CloudfrontMultitenantDistributionDefaultCacheBehavior {
 
   final TfArg<String>? fieldLevelEncryptionId;
 
-  final TfArg<String>? originRequestPolicyId;
+  final RefTo<AwsCloudfrontOriginRequestPolicy>? originRequestPolicyId;
 
-  final TfArg<String>? realtimeLogConfigArn;
+  final RefTo<AwsCloudfrontRealtimeLogConfig>? realtimeLogConfigArn;
 
-  final TfArg<String>? responseHeadersPolicyId;
+  final RefTo<AwsCloudfrontResponseHeadersPolicy>? responseHeadersPolicyId;
 
   final TfArg<String> targetOriginId;
 
   final CloudfrontMultitenantDistributionViewerProtocolPolicy
   viewerProtocolPolicy;
 
-  final List<CloudfrontMultitenantDistributionAllowedMethods>? allowedMethods;
+  final CloudfrontMultitenantDistributionAllowedMethods allowedMethods;
 
   final List<CloudfrontMultitenantDistributionFunctionAssociation>?
   functionAssociation;
@@ -416,21 +431,25 @@ final class CloudfrontMultitenantDistributionDefaultCacheBehavior {
   final List<CloudfrontMultitenantDistributionLambdaFunctionAssociation>?
   lambdaFunctionAssociation;
 
-  final List<CloudfrontMultitenantDistributionTrustedKeyGroups>?
-  trustedKeyGroups;
+  final CloudfrontMultitenantDistributionTrustedKeyGroups? trustedKeyGroups;
 
   @internal
   Map<String, Object?> encode() => {
     'cache_policy_id': ?cachePolicyId?.encodeAs('id').toTfJson(),
     'compress': ?compress?.toTfJson(),
     'field_level_encryption_id': ?fieldLevelEncryptionId?.toTfJson(),
-    'origin_request_policy_id': ?originRequestPolicyId?.toTfJson(),
-    'realtime_log_config_arn': ?realtimeLogConfigArn?.toTfJson(),
-    'response_headers_policy_id': ?responseHeadersPolicyId?.toTfJson(),
+    'origin_request_policy_id': ?originRequestPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
+    'realtime_log_config_arn': ?realtimeLogConfigArn
+        ?.encodeAs('arn')
+        .toTfJson(),
+    'response_headers_policy_id': ?responseHeadersPolicyId
+        ?.encodeAs('id')
+        .toTfJson(),
     'target_origin_id': targetOriginId.toTfJson(),
     'viewer_protocol_policy': viewerProtocolPolicy.toTfJson(),
-    if (allowedMethods != null)
-      'allowed_methods': [for (final e in allowedMethods!) e.encode()],
+    'allowed_methods': [allowedMethods.encode()],
     if (functionAssociation != null)
       'function_association': [
         for (final e in functionAssociation!) e.encode(),
@@ -440,7 +459,7 @@ final class CloudfrontMultitenantDistributionDefaultCacheBehavior {
         for (final e in lambdaFunctionAssociation!) e.encode(),
       ],
     if (trustedKeyGroups != null)
-      'trusted_key_groups': [for (final e in trustedKeyGroups!) e.encode()],
+      'trusted_key_groups': [trustedKeyGroups!.encode()],
   };
 }
 
@@ -478,12 +497,11 @@ final class CloudfrontMultitenantDistributionOrigin {
 
   final List<CloudfrontMultitenantDistributionCustomHeader>? customHeader;
 
-  final List<CloudfrontMultitenantDistributionCustomOriginConfig>?
-  customOriginConfig;
+  final CloudfrontMultitenantDistributionCustomOriginConfig? customOriginConfig;
 
-  final List<CloudfrontMultitenantDistributionOriginShield>? originShield;
+  final CloudfrontMultitenantDistributionOriginShield? originShield;
 
-  final List<CloudfrontMultitenantDistributionVpcOriginConfig>? vpcOriginConfig;
+  final CloudfrontMultitenantDistributionVpcOriginConfig? vpcOriginConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -499,11 +517,10 @@ final class CloudfrontMultitenantDistributionOrigin {
     if (customHeader != null)
       'custom_header': [for (final e in customHeader!) e.encode()],
     if (customOriginConfig != null)
-      'custom_origin_config': [for (final e in customOriginConfig!) e.encode()],
-    if (originShield != null)
-      'origin_shield': [for (final e in originShield!) e.encode()],
+      'custom_origin_config': [customOriginConfig!.encode()],
+    if (originShield != null) 'origin_shield': [originShield!.encode()],
     if (vpcOriginConfig != null)
-      'vpc_origin_config': [for (final e in vpcOriginConfig!) e.encode()],
+      'vpc_origin_config': [vpcOriginConfig!.encode()],
   };
 }
 
@@ -555,11 +572,10 @@ final class CloudfrontMultitenantDistributionCustomOriginConfig {
 
   final TfArg<num>? originReadTimeout;
 
-  final EnumList<CloudfrontMultitenantDistributionOriginSslProtocols>
+  final List<CloudfrontMultitenantDistributionOriginSslProtocols>
   originSslProtocols;
 
-  final List<CloudfrontMultitenantDistributionOriginMtlsConfig>?
-  originMtlsConfig;
+  final CloudfrontMultitenantDistributionOriginMtlsConfig? originMtlsConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -571,7 +587,7 @@ final class CloudfrontMultitenantDistributionCustomOriginConfig {
     'origin_read_timeout': ?originReadTimeout?.toTfJson(),
     'origin_ssl_protocols': originSslProtocols.toTfJson(),
     if (originMtlsConfig != null)
-      'origin_mtls_config': [for (final e in originMtlsConfig!) e.encode()],
+      'origin_mtls_config': [originMtlsConfig!.encode()],
   };
 }
 
@@ -648,6 +664,9 @@ extension type const CloudfrontMultitenantDistributionOriginSslProtocols._(
   const CloudfrontMultitenantDistributionOriginSslProtocols.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  CloudfrontMultitenantDistributionOriginSslProtocols.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const sslv3 = CloudfrontMultitenantDistributionOriginSslProtocols._(
     TfArgLiteral('SSLv3'),
@@ -716,13 +735,13 @@ final class CloudfrontMultitenantDistributionVpcOriginConfig {
 
   final TfArg<num>? originReadTimeout;
 
-  final TfArg<String> vpcOriginId;
+  final RefTo<AwsCloudfrontVpcOrigin> vpcOriginId;
 
   @internal
   Map<String, Object?> encode() => {
     'origin_keepalive_timeout': ?originKeepaliveTimeout?.toTfJson(),
     'origin_read_timeout': ?originReadTimeout?.toTfJson(),
-    'vpc_origin_id': vpcOriginId.toTfJson(),
+    'vpc_origin_id': vpcOriginId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -732,23 +751,21 @@ final class CloudfrontMultitenantDistributionVpcOriginConfig {
 final class CloudfrontMultitenantDistributionOriginGroup {
   const CloudfrontMultitenantDistributionOriginGroup({
     required this.id,
-    this.failoverCriteria,
-    this.member,
+    required this.failoverCriteria,
+    required this.member,
   });
 
   final TfArg<String> id;
 
-  final List<CloudfrontMultitenantDistributionFailoverCriteria>?
-  failoverCriteria;
+  final CloudfrontMultitenantDistributionFailoverCriteria failoverCriteria;
 
-  final List<CloudfrontMultitenantDistributionMember>? member;
+  final List<CloudfrontMultitenantDistributionMember> member;
 
   @internal
   Map<String, Object?> encode() => {
     'id': id.toTfJson(),
-    if (failoverCriteria != null)
-      'failover_criteria': [for (final e in failoverCriteria!) e.encode()],
-    if (member != null) 'member': [for (final e in member!) e.encode()],
+    'failover_criteria': [failoverCriteria.encode()],
+    'member': [for (final e in member) e.encode()],
   };
 }
 
@@ -782,14 +799,15 @@ final class CloudfrontMultitenantDistributionMember {
 /// `aws_cloudfront_multitenant_distribution` (derived from provider schema).
 @immutable
 final class CloudfrontMultitenantDistributionRestrictions {
-  const CloudfrontMultitenantDistributionRestrictions({this.geoRestriction});
+  const CloudfrontMultitenantDistributionRestrictions({
+    required this.geoRestriction,
+  });
 
-  final List<CloudfrontMultitenantDistributionGeoRestriction>? geoRestriction;
+  final CloudfrontMultitenantDistributionGeoRestriction geoRestriction;
 
   @internal
   Map<String, Object?> encode() => {
-    if (geoRestriction != null)
-      'geo_restriction': [for (final e in geoRestriction!) e.encode()],
+    'geo_restriction': [geoRestriction.encode()],
   };
 }
 
@@ -1057,13 +1075,14 @@ final class AwsCloudfrontMultitenantDistribution extends Resource {
     List<CloudfrontMultitenantDistributionCacheBehavior>? cacheBehavior,
     List<CloudfrontMultitenantDistributionCustomErrorResponse>?
     customErrorResponse,
-    List<CloudfrontMultitenantDistributionDefaultCacheBehavior>?
+    required CloudfrontMultitenantDistributionDefaultCacheBehavior
     defaultCacheBehavior,
     List<CloudfrontMultitenantDistributionOrigin>? origin,
     List<CloudfrontMultitenantDistributionOriginGroup>? originGroup,
-    List<CloudfrontMultitenantDistributionRestrictions>? restrictions,
-    List<CloudfrontMultitenantDistributionTenantConfig>? tenantConfig,
-    List<CloudfrontMultitenantDistributionViewerCertificate>? viewerCertificate,
+    CloudfrontMultitenantDistributionRestrictions? restrictions,
+    required CloudfrontMultitenantDistributionTenantConfig tenantConfig,
+    required CloudfrontMultitenantDistributionViewerCertificate
+    viewerCertificate,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1089,10 +1108,9 @@ final class AwsCloudfrontMultitenantDistribution extends Resource {
              'custom_error_response': TfArg.literal([
                for (final e in customErrorResponse) e.encode(),
              ]),
-           if (defaultCacheBehavior != null)
-             'default_cache_behavior': TfArg.literal([
-               for (final e in defaultCacheBehavior) e.encode(),
-             ]),
+           'default_cache_behavior': TfArg.literal([
+             defaultCacheBehavior.encode(),
+           ]),
            if (origin != null)
              'origin': TfArg.literal([for (final e in origin) e.encode()]),
            if (originGroup != null)
@@ -1100,17 +1118,9 @@ final class AwsCloudfrontMultitenantDistribution extends Resource {
                for (final e in originGroup) e.encode(),
              ]),
            if (restrictions != null)
-             'restrictions': TfArg.literal([
-               for (final e in restrictions) e.encode(),
-             ]),
-           if (tenantConfig != null)
-             'tenant_config': TfArg.literal([
-               for (final e in tenantConfig) e.encode(),
-             ]),
-           if (viewerCertificate != null)
-             'viewer_certificate': TfArg.literal([
-               for (final e in viewerCertificate) e.encode(),
-             ]),
+             'restrictions': TfArg.literal([restrictions.encode()]),
+           'tenant_config': TfArg.literal([tenantConfig.encode()]),
+           'viewer_certificate': TfArg.literal([viewerCertificate.encode()]),
          },
        );
 

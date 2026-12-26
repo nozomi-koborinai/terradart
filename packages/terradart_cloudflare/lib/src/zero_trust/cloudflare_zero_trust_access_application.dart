@@ -5,10 +5,14 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../workers/cloudflare_worker.dart' show CloudflareWorker;
+import '../zero_trust/cloudflare_zero_trust_access_custom_page.dart'
+    show CloudflareZeroTrustAccessCustomPage;
 import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart'
     show CloudflareZeroTrustAccessIdentityProvider;
 import '../zero_trust/cloudflare_zero_trust_access_policy.dart'
     show CloudflareZeroTrustAccessPolicy;
+import '../zero_trust/cloudflare_zero_trust_access_tag.dart'
+    show CloudflareZeroTrustAccessTag;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_application`.
@@ -202,7 +206,7 @@ sealed class ZeroTrustAccessApplicationMethods {
 
   /// Sets `allowed_methods`.
   const factory ZeroTrustAccessApplicationMethods.allowedMethods(
-    EnumList<ZeroTrustAccessApplicationAllowedMethods> allowedMethods,
+    List<ZeroTrustAccessApplicationAllowedMethods> allowedMethods,
   ) = ZeroTrustAccessApplicationAllowedMethodsChoice;
 
   /// The Terraform argument this choice sets.
@@ -236,7 +240,7 @@ final class ZeroTrustAccessApplicationAllowedMethodsChoice
     extends ZeroTrustAccessApplicationMethods {
   const ZeroTrustAccessApplicationAllowedMethodsChoice(this.allowedMethods);
 
-  final EnumList<ZeroTrustAccessApplicationAllowedMethods> allowedMethods;
+  final List<ZeroTrustAccessApplicationAllowedMethods> allowedMethods;
 
   @internal
   @override
@@ -385,6 +389,8 @@ extension type const ZeroTrustAccessApplicationAllowedMethods._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationAllowedMethods.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessApplicationAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const get = ZeroTrustAccessApplicationAllowedMethods._(
     TfArgLiteral('GET'),
@@ -645,7 +651,7 @@ final class ZeroTrustAccessApplicationMfaConfig {
     this.sessionDuration,
   });
 
-  final EnumList<ZeroTrustAccessApplicationAllowedAuthenticators>?
+  final List<ZeroTrustAccessApplicationAllowedAuthenticators>?
   allowedAuthenticators;
 
   final TfArg<bool>? mfaDisabled;
@@ -671,6 +677,9 @@ extension type const ZeroTrustAccessApplicationAllowedAuthenticators._(
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationAllowedAuthenticators.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessApplicationAllowedAuthenticators.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const totp = ZeroTrustAccessApplicationAllowedAuthenticators._(
     TfArgLiteral('totp'),
@@ -933,14 +942,10 @@ final class ZeroTrustAccessApplicationRdp {
     this.allowedClipboardRemoteToLocalFormats,
   });
 
-  final EnumList<
-    ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats
-  >?
+  final List<ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats>?
   allowedClipboardLocalToRemoteFormats;
 
-  final EnumList<
-    ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats
-  >?
+  final List<ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats>?
   allowedClipboardRemoteToLocalFormats;
 
   @internal
@@ -966,6 +971,9 @@ extension type const ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteForm
   const ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessApplicationAllowedClipboardLocalToRemoteFormats._(
@@ -996,6 +1004,9 @@ extension type const ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalForm
   const ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const text =
       ZeroTrustAccessApplicationAllowedClipboardRemoteToLocalFormats._(
@@ -1166,13 +1177,13 @@ final class ZeroTrustAccessApplicationAuthContext {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'ac_id': acId.toTfJson(),
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1201,12 +1212,12 @@ final class ZeroTrustAccessApplicationAzureAd {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1344,7 +1355,7 @@ final class ZeroTrustAccessApplicationGithubOrganization {
     this.team,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
@@ -1352,7 +1363,7 @@ final class ZeroTrustAccessApplicationGithubOrganization {
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
     'team': ?team?.toTfJson(),
   };
@@ -1383,12 +1394,12 @@ final class ZeroTrustAccessApplicationGsuite {
 
   final TfArg<String> email;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'email': email.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1459,13 +1470,13 @@ final class ZeroTrustAccessApplicationOidc {
 
   final TfArg<String> claimValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_name': claimName.toTfJson(),
     'claim_value': claimValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1479,13 +1490,13 @@ final class ZeroTrustAccessApplicationOkta {
     required this.name,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -1505,13 +1516,13 @@ final class ZeroTrustAccessApplicationSaml {
 
   final TfArg<String> attributeValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'attribute_name': attributeName.toTfJson(),
     'attribute_value': attributeValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1783,7 +1794,7 @@ final class ZeroTrustAccessApplicationSaasApp {
 
   final TfArg<String>? defaultRelayState;
 
-  final EnumList<ZeroTrustAccessApplicationGrantTypes>? grantTypes;
+  final List<ZeroTrustAccessApplicationGrantTypes>? grantTypes;
 
   final TfArg<String>? groupFilterRegex;
 
@@ -1797,7 +1808,7 @@ final class ZeroTrustAccessApplicationSaasApp {
 
   final TfArg<String>? samlAttributeTransformJsonata;
 
-  final EnumList<ZeroTrustAccessApplicationScopes>? scopes;
+  final List<ZeroTrustAccessApplicationScopes>? scopes;
 
   final TfArg<String>? spEntityId;
 
@@ -1869,6 +1880,8 @@ extension type const ZeroTrustAccessApplicationGrantTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationGrantTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ZeroTrustAccessApplicationGrantTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const authorizationCode = ZeroTrustAccessApplicationGrantTypes._(
     TfArgLiteral('authorization_code'),
@@ -1927,6 +1940,8 @@ extension type const ZeroTrustAccessApplicationScopes._(TfArg<String> _)
   ZeroTrustAccessApplicationScopes.expression(String template)
     : this._(TfArg.expression(template));
   const ZeroTrustAccessApplicationScopes.arg(TfArg<String> arg) : this._(arg);
+  ZeroTrustAccessApplicationScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const openid = ZeroTrustAccessApplicationScopes._(
     TfArgLiteral('openid'),
@@ -2487,7 +2502,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     RefTo<CloudflareAccount>? accountId,
     TfArg<bool>? allowAuthenticateViaWarp,
     TfArg<bool>? allowIframe,
-    TfArg<List<RefTo<CloudflareZeroTrustAccessIdentityProvider>>>? allowedIdps,
+    List<RefTo<CloudflareZeroTrustAccessIdentityProvider>>? allowedIdps,
     TfArg<String>? appLauncherLogoUrl,
     TfArg<bool>? appLauncherVisible,
     TfArg<bool>? autoRedirectToIdentity,
@@ -2495,7 +2510,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<String>? customDenyMessage,
     TfArg<String>? customDenyUrl,
     TfArg<String>? customNonIdentityDenyUrl,
-    TfArg<List<String>>? customPages,
+    List<RefTo<CloudflareZeroTrustAccessCustomPage>>? customPages,
     TfArg<String>? domain,
     TfArg<bool>? enableBindingCookie,
     TfArg<String>? headerBgColor,
@@ -2511,7 +2526,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<String>? sessionDuration,
     TfArg<bool>? skipAppLauncherLoginPage,
     TfArg<bool>? skipInterstitial,
-    TfArg<List<String>>? tags,
+    List<RefTo<CloudflareZeroTrustAccessTag>>? tags,
     ZeroTrustAccessApplicationType? type,
     RefTo<CloudflareZone>? zoneId,
     ZeroTrustAccessApplicationCorsHeaders? corsHeaders,
@@ -2541,7 +2556,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
            'custom_deny_message': ?customDenyMessage,
            'custom_deny_url': ?customDenyUrl,
            'custom_non_identity_deny_url': ?customNonIdentityDenyUrl,
-           'custom_pages': ?customPages,
+           'custom_pages': ?customPages?.encodeAs('id'),
            'domain': ?domain,
            'enable_binding_cookie': ?enableBindingCookie,
            'header_bg_color': ?headerBgColor,
@@ -2557,7 +2572,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
            'session_duration': ?sessionDuration,
            'skip_app_launcher_login_page': ?skipAppLauncherLoginPage,
            'skip_interstitial': ?skipInterstitial,
-           'tags': ?tags,
+           'tags': ?tags?.encodeAs('name'),
            'type': ?type,
            'zone_id': ?zoneId?.encodeAs('id'),
            if (corsHeaders != null)

@@ -23,20 +23,20 @@ extension type const MachineLearningInferenceClusterPurpose._(TfArg<String> _)
   const MachineLearningInferenceClusterPurpose.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const denseprod = MachineLearningInferenceClusterPurpose._(
+  static const denseProd = MachineLearningInferenceClusterPurpose._(
     TfArgLiteral('DenseProd'),
   );
-  static const devtest = MachineLearningInferenceClusterPurpose._(
+  static const devTest = MachineLearningInferenceClusterPurpose._(
     TfArgLiteral('DevTest'),
   );
-  static const fastprod = MachineLearningInferenceClusterPurpose._(
+  static const fastProd = MachineLearningInferenceClusterPurpose._(
     TfArgLiteral('FastProd'),
   );
 
   static const List<MachineLearningInferenceClusterPurpose> values = [
-    denseprod,
-    devtest,
-    fastprod,
+    denseProd,
+    devTest,
+    fastProd,
   ];
 }
 
@@ -49,15 +49,43 @@ final class MachineLearningInferenceClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningInferenceClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningInferenceClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningInferenceClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningInferenceClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningInferenceClusterType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = MachineLearningInferenceClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningInferenceClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned =
+      MachineLearningInferenceClusterType._(
+        TfArgLiteral('SystemAssigned, UserAssigned'),
+      );
+
+  static const List<MachineLearningInferenceClusterType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `ssl` block of

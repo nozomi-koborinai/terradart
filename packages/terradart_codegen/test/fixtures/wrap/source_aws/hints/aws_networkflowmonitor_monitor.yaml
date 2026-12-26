@@ -21,3 +21,5 @@ properties:
           - "AWS::EC2::Subnet"
           - "AWS::AWSService"
           - "AWS::Region"
+required_blocks:
+  - "local_resource"

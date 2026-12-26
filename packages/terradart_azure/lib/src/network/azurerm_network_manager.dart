@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../management/azurerm_management_group.dart'
+    show AzurermManagementGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_network_manager`.
@@ -16,19 +18,21 @@ extension type const NetworkManagerScopeAccesses._(TfArg<String> _)
   NetworkManagerScopeAccesses.expression(String template)
     : this._(TfArg.expression(template));
   const NetworkManagerScopeAccesses.arg(TfArg<String> arg) : this._(arg);
+  NetworkManagerScopeAccesses.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connectivity = NetworkManagerScopeAccesses._(
     TfArgLiteral('Connectivity'),
   );
   static const routing = NetworkManagerScopeAccesses._(TfArgLiteral('Routing'));
-  static const securityadmin = NetworkManagerScopeAccesses._(
+  static const securityAdmin = NetworkManagerScopeAccesses._(
     TfArgLiteral('SecurityAdmin'),
   );
 
   static const List<NetworkManagerScopeAccesses> values = [
     connectivity,
     routing,
-    securityadmin,
+    securityAdmin,
   ];
 }
 
@@ -38,13 +42,13 @@ extension type const NetworkManagerScopeAccesses._(TfArg<String> _)
 final class NetworkManagerScope {
   const NetworkManagerScope({this.managementGroupIds, this.subscriptionIds});
 
-  final TfArg<List<String>>? managementGroupIds;
+  final List<RefTo<AzurermManagementGroup>>? managementGroupIds;
 
   final TfArg<List<String>>? subscriptionIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'management_group_ids': ?managementGroupIds?.toTfJson(),
+    'management_group_ids': ?managementGroupIds?.encodeAs('id').toTfJson(),
     'subscription_ids': ?subscriptionIds?.toTfJson(),
   };
 }
@@ -57,7 +61,7 @@ final class AzurermNetworkManager extends Resource {
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    EnumList<NetworkManagerScopeAccesses>? scopeAccesses,
+    List<NetworkManagerScopeAccesses>? scopeAccesses,
     TfArg<Map<String, String>>? tags,
     required NetworkManagerScope scope,
     super.lifecycle,
@@ -71,7 +75,7 @@ final class AzurermNetworkManager extends Resource {
            'location': location,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),
-           'scope_accesses': ?scopeAccesses,
+           'scope_accesses': ?scopeAccesses?.encode(),
            'tags': ?tags,
            'scope': TfArg.literal(scope.encode()),
          },

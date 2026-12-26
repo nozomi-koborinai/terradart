@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../network/google_network_security_firewall_endpoint.dart'
     show GoogleNetworkSecurityFirewallEndpoint;
+import '../network/google_network_security_tls_inspection_policy.dart'
+    show GoogleNetworkSecurityTlsInspectionPolicy;
 
 /// Sensitive field paths for `google_network_security_firewall_endpoint_association`.
 const Set<String> _googleNetworkSecurityFirewallEndpointAssociationSensitive =
@@ -37,7 +39,7 @@ final class GoogleNetworkSecurityFirewallEndpointAssociation extends Resource {
     required RefTo<GoogleNetworkSecurityFirewallEndpoint> firewallEndpoint,
     required RefTo<GoogleComputeNetwork> network,
     TfArg<String>? parent,
-    TfArg<String>? tlsInspectionPolicy,
+    RefTo<GoogleNetworkSecurityTlsInspectionPolicy>? tlsInspectionPolicy,
     TfArg<bool>? disabled,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
@@ -53,7 +55,7 @@ final class GoogleNetworkSecurityFirewallEndpointAssociation extends Resource {
            'firewall_endpoint': firewallEndpoint.encodeAs('id'),
            'network': network.encodeAs('id'),
            'parent': ?parent,
-           'tls_inspection_policy': ?tlsInspectionPolicy,
+           'tls_inspection_policy': ?tlsInspectionPolicy?.encodeAs('id'),
            'disabled': ?disabled,
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,

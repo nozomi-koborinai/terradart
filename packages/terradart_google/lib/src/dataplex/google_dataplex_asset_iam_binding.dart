@@ -46,7 +46,7 @@ final class GoogleDataplexAssetIamBinding extends Resource {
     TfArg<String>? dataplexZone,
     TfArg<String>? lake,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexAssetIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -61,7 +61,7 @@ final class GoogleDataplexAssetIamBinding extends Resource {
            'dataplex_zone': ?(dataplexZone ?? asset.alsoAs('dataplex_zone')),
            'lake': ?(lake ?? asset.alsoAs('lake')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? asset.alsoAs('location')),

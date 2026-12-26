@@ -37,12 +37,12 @@ final class Lexv2modelsSlotTypeSubSlots {
 
   final TfArg<String> name;
 
-  final TfArg<String> slotTypeId;
+  final RefTo<AwsLexv2modelsSlotType> slotTypeId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'slot_type_id': slotTypeId.toTfJson(),
+    'slot_type_id': slotTypeId.encodeAs('slot_type_id').toTfJson(),
   };
 }
 
@@ -182,10 +182,10 @@ extension type const Lexv2modelsSlotTypeResolutionStrategy._(TfArg<String> _)
   const Lexv2modelsSlotTypeResolutionStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const originalvalue = Lexv2modelsSlotTypeResolutionStrategy._(
+  static const originalValue = Lexv2modelsSlotTypeResolutionStrategy._(
     TfArgLiteral('OriginalValue'),
   );
-  static const topresolution = Lexv2modelsSlotTypeResolutionStrategy._(
+  static const topResolution = Lexv2modelsSlotTypeResolutionStrategy._(
     TfArgLiteral('TopResolution'),
   );
   static const concatenation = Lexv2modelsSlotTypeResolutionStrategy._(
@@ -193,8 +193,8 @@ extension type const Lexv2modelsSlotTypeResolutionStrategy._(TfArg<String> _)
   );
 
   static const List<Lexv2modelsSlotTypeResolutionStrategy> values = [
-    originalvalue,
-    topresolution,
+    originalValue,
+    topResolution,
     concatenation,
   ];
 }
@@ -227,13 +227,13 @@ extension type const Lexv2modelsSlotTypeAudioRecognitionStrategy._(
   const Lexv2modelsSlotTypeAudioRecognitionStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const useslotvaluesascustomvocabulary =
+  static const useSlotValuesAsCustomVocabulary =
       Lexv2modelsSlotTypeAudioRecognitionStrategy._(
         TfArgLiteral('UseSlotValuesAsCustomVocabulary'),
       );
 
   static const List<Lexv2modelsSlotTypeAudioRecognitionStrategy> values = [
-    useslotvaluesascustomvocabulary,
+    useSlotValuesAsCustomVocabulary,
   ];
 }
 
@@ -263,7 +263,7 @@ final class AwsLexv2modelsSlotType extends Resource {
     List<Lexv2modelsSlotTypeCompositeSlotTypeSetting>? compositeSlotTypeSetting,
     List<Lexv2modelsSlotTypeExternalSourceSetting>? externalSourceSetting,
     List<Lexv2modelsSlotTypeValues>? slotTypeValues,
-    List<Lexv2modelsSlotTypeValueSelectionSetting>? valueSelectionSetting,
+    Lexv2modelsSlotTypeValueSelectionSetting? valueSelectionSetting,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -292,7 +292,7 @@ final class AwsLexv2modelsSlotType extends Resource {
              ]),
            if (valueSelectionSetting != null)
              'value_selection_setting': TfArg.literal([
-               for (final e in valueSelectionSetting) e.encode(),
+               valueSelectionSetting.encode(),
              ]),
          },
        );

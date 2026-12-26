@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_data_class.dart'
+    show CloudflareZeroTrustDlpDataClass;
+import '../zero_trust/cloudflare_zero_trust_dlp_data_tag.dart'
+    show CloudflareZeroTrustDlpDataTag;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_custom_profile`.
 const Set<String> _cloudflareZeroTrustDlpCustomProfileSensitive = <String>{};
@@ -196,8 +200,8 @@ final class CloudflareZeroTrustDlpCustomProfile extends Resource {
     TfArg<bool>? aiContextEnabled,
     TfArg<num>? allowedMatchCount,
     TfArg<String>? confidenceThreshold,
-    TfArg<List<String>>? dataClasses,
-    TfArg<List<String>>? dataTags,
+    List<RefTo<CloudflareZeroTrustDlpDataClass>>? dataClasses,
+    List<RefTo<CloudflareZeroTrustDlpDataTag>>? dataTags,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<bool>? ocrEnabled,
@@ -216,8 +220,8 @@ final class CloudflareZeroTrustDlpCustomProfile extends Resource {
            'ai_context_enabled': ?aiContextEnabled,
            'allowed_match_count': ?allowedMatchCount,
            'confidence_threshold': ?confidenceThreshold,
-           'data_classes': ?dataClasses,
-           'data_tags': ?dataTags,
+           'data_classes': ?dataClasses?.encodeAs('id'),
+           'data_tags': ?dataTags?.encodeAs('id'),
            'description': ?description,
            'name': name,
            'ocr_enabled': ?ocrEnabled,

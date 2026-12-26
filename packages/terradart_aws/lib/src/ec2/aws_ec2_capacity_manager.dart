@@ -6,6 +6,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _awsEc2CapacityManagerSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_capacity_manager`.
+///
+/// Only one Region of an account can have Capacity Manager on. Destroying this
+/// resource turns it off, together with its access to AWS Organizations.
 final class AwsEc2CapacityManager extends Resource {
   AwsEc2CapacityManager(
     super.localName, {

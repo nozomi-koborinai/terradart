@@ -45,7 +45,7 @@ final class GoogleIapAgentRegistryAgentIamBinding extends Resource {
     super.localName, {
     required TfArg<String> agentId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     TfArg<String>? project,
     IapAgentRegistryAgentIamBindingCondition? condition,
@@ -58,7 +58,7 @@ final class GoogleIapAgentRegistryAgentIamBinding extends Resource {
          argMap: {
            'agent_id': agentId,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?location,
            'project': ?project,
            if (condition != null)

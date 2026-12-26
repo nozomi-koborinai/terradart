@@ -42,19 +42,18 @@ sealed class OpensearchserverlessSecurityConfigOptions {
 
   /// Sets `iam_federation_options`.
   const factory OpensearchserverlessSecurityConfigOptions.iamFederationOptions(
-    List<OpensearchserverlessSecurityConfigIamFederationOptions>
-    iamFederationOptions,
+    OpensearchserverlessSecurityConfigIamFederationOptions iamFederationOptions,
   ) = OpensearchserverlessSecurityConfigIamFederationOptionsChoice;
 
   /// Sets `iam_identity_center_options`.
   const factory OpensearchserverlessSecurityConfigOptions.iamIdentityCenterOptions(
-    List<OpensearchserverlessSecurityConfigIamIdentityCenterOptions>
+    OpensearchserverlessSecurityConfigIamIdentityCenterOptions
     iamIdentityCenterOptions,
   ) = OpensearchserverlessSecurityConfigIamIdentityCenterOptionsChoice;
 
   /// Sets `saml_options`.
   const factory OpensearchserverlessSecurityConfigOptions.samlOptions(
-    List<OpensearchserverlessSecurityConfigSamlOptions> samlOptions,
+    OpensearchserverlessSecurityConfigSamlOptions samlOptions,
   ) = OpensearchserverlessSecurityConfigSamlOptionsChoice;
 
   /// The Terraform argument this choice sets.
@@ -77,7 +76,7 @@ final class OpensearchserverlessSecurityConfigIamFederationOptionsChoice
     this.iamFederationOptions,
   );
 
-  final List<OpensearchserverlessSecurityConfigIamFederationOptions>
+  final OpensearchserverlessSecurityConfigIamFederationOptions
   iamFederationOptions;
 
   @internal
@@ -87,17 +86,13 @@ final class OpensearchserverlessSecurityConfigIamFederationOptionsChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'iam_federation_options': [
-      for (final e in iamFederationOptions) e.encode(),
-    ],
+    'iam_federation_options': [iamFederationOptions.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'iam_federation_options': TfArg.literal([
-      for (final e in iamFederationOptions) e.encode(),
-    ]),
+    'iam_federation_options': TfArg.literal([iamFederationOptions.encode()]),
   };
 }
 
@@ -108,7 +103,7 @@ final class OpensearchserverlessSecurityConfigIamIdentityCenterOptionsChoice
     this.iamIdentityCenterOptions,
   );
 
-  final List<OpensearchserverlessSecurityConfigIamIdentityCenterOptions>
+  final OpensearchserverlessSecurityConfigIamIdentityCenterOptions
   iamIdentityCenterOptions;
 
   @internal
@@ -118,16 +113,14 @@ final class OpensearchserverlessSecurityConfigIamIdentityCenterOptionsChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'iam_identity_center_options': [
-      for (final e in iamIdentityCenterOptions) e.encode(),
-    ],
+    'iam_identity_center_options': [iamIdentityCenterOptions.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
     'iam_identity_center_options': TfArg.literal([
-      for (final e in iamIdentityCenterOptions) e.encode(),
+      iamIdentityCenterOptions.encode(),
     ]),
   };
 }
@@ -137,7 +130,7 @@ final class OpensearchserverlessSecurityConfigSamlOptionsChoice
     extends OpensearchserverlessSecurityConfigOptions {
   const OpensearchserverlessSecurityConfigSamlOptionsChoice(this.samlOptions);
 
-  final List<OpensearchserverlessSecurityConfigSamlOptions> samlOptions;
+  final OpensearchserverlessSecurityConfigSamlOptions samlOptions;
 
   @internal
   @override
@@ -146,13 +139,13 @@ final class OpensearchserverlessSecurityConfigSamlOptionsChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'saml_options': [for (final e in samlOptions) e.encode()],
+    'saml_options': [samlOptions.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'saml_options': TfArg.literal([for (final e in samlOptions) e.encode()]),
+    'saml_options': TfArg.literal([samlOptions.encode()]),
   };
 }
 
@@ -212,16 +205,16 @@ extension type const OpensearchserverlessSecurityConfigGroupAttribute._(
   const OpensearchserverlessSecurityConfigGroupAttribute.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const groupid = OpensearchserverlessSecurityConfigGroupAttribute._(
+  static const groupId = OpensearchserverlessSecurityConfigGroupAttribute._(
     TfArgLiteral('GroupId'),
   );
-  static const groupname = OpensearchserverlessSecurityConfigGroupAttribute._(
+  static const groupName = OpensearchserverlessSecurityConfigGroupAttribute._(
     TfArgLiteral('GroupName'),
   );
 
   static const List<OpensearchserverlessSecurityConfigGroupAttribute> values = [
-    groupid,
-    groupname,
+    groupId,
+    groupName,
   ];
 }
 
@@ -237,10 +230,10 @@ extension type const OpensearchserverlessSecurityConfigUserAttribute._(
   const OpensearchserverlessSecurityConfigUserAttribute.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const userid = OpensearchserverlessSecurityConfigUserAttribute._(
+  static const userId = OpensearchserverlessSecurityConfigUserAttribute._(
     TfArgLiteral('UserId'),
   );
-  static const username = OpensearchserverlessSecurityConfigUserAttribute._(
+  static const userName = OpensearchserverlessSecurityConfigUserAttribute._(
     TfArgLiteral('UserName'),
   );
   static const email = OpensearchserverlessSecurityConfigUserAttribute._(
@@ -248,8 +241,8 @@ extension type const OpensearchserverlessSecurityConfigUserAttribute._(
   );
 
   static const List<OpensearchserverlessSecurityConfigUserAttribute> values = [
-    userid,
-    username,
+    userId,
+    userName,
     email,
   ];
 }

@@ -41,7 +41,7 @@ final class AwsDatazoneEnvironment extends Resource {
     RefTo<AwsDatazoneEnvironmentBlueprintConfiguration>? blueprintIdentifier,
     TfArg<String>? description,
     required RefTo<AwsDatazoneDomain> domainIdentifier,
-    TfArg<List<RefTo<AwsDatazoneGlossaryTerm>>>? glossaryTerms,
+    List<RefTo<AwsDatazoneGlossaryTerm>>? glossaryTerms,
     required TfArg<String> name,
     required RefTo<AwsDatazoneEnvironmentProfile> profileIdentifier,
     required RefTo<AwsDatazoneProject> projectIdentifier,

@@ -16,7 +16,7 @@ Set<MigratedShape> requiredShapes(MigrateManifest manifest) {
   void scan(Iterable<MigrateSlot> slots) {
     for (final s in slots) {
       switch (s.kind) {
-        case MigrateSlotKind.enumValue when s.repeated && s.wrapped:
+        case MigrateSlotKind.enumValue when s.repeated:
           out.addAll(const [
             MigratedShape.enumListLiteral,
             MigratedShape.enumListVariable,

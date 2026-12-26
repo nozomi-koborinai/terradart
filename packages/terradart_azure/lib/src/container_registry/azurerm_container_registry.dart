@@ -22,7 +22,7 @@ extension type const ContainerRegistryNetworkRuleBypassOption._(TfArg<String> _)
   const ContainerRegistryNetworkRuleBypassOption.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureservices = ContainerRegistryNetworkRuleBypassOption._(
+  static const azureServices = ContainerRegistryNetworkRuleBypassOption._(
     TfArgLiteral('AzureServices'),
   );
   static const none = ContainerRegistryNetworkRuleBypassOption._(
@@ -30,7 +30,7 @@ extension type const ContainerRegistryNetworkRuleBypassOption._(TfArg<String> _)
   );
 
   static const List<ContainerRegistryNetworkRuleBypassOption> values = [
-    azureservices,
+    azureServices,
     none,
   ];
 }
@@ -45,18 +45,18 @@ extension type const ContainerRegistryRoleAssignmentMode._(TfArg<String> _)
   const ContainerRegistryRoleAssignmentMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const abacrepositorypermissions =
+  static const abacRepositoryPermissions =
       ContainerRegistryRoleAssignmentMode._(
         TfArgLiteral('AbacRepositoryPermissions'),
       );
-  static const legacyregistrypermissions =
+  static const legacyRegistryPermissions =
       ContainerRegistryRoleAssignmentMode._(
         TfArgLiteral('LegacyRegistryPermissions'),
       );
 
   static const List<ContainerRegistryRoleAssignmentMode> values = [
-    abacrepositorypermissions,
-    legacyregistrypermissions,
+    abacRepositoryPermissions,
+    legacyRegistryPermissions,
   ];
 }
 
@@ -109,15 +109,40 @@ final class ContainerRegistryGeoreplications {
 final class ContainerRegistryIdentity {
   const ContainerRegistryIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerRegistryType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerRegistryType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerRegistryType.variable(String name) : this._(TfArg.variable(name));
+  ContainerRegistryType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerRegistryType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerRegistryType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerRegistryType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerRegistryType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerRegistryType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_container_registry`.

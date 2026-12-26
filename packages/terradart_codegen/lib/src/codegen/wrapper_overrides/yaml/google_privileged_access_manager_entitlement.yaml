@@ -33,9 +33,9 @@ curatedDoc: |-
   ///   maxRequestDuration: TfArg.literal('1800s'),
   ///   eligibleUsers: [
   ///     PrivilegedAccessManagerEntitlementEligibleUsers(
-  ///       principals: .literal([
+  ///       principals: [
   ///         .serviceAccount('pam-requester@my-project.iam.gserviceaccount.com'),
-  ///       ]),
+  ///       ],
   ///     ),
   ///   ],
   ///   privilegedAccess:

@@ -49,11 +49,11 @@ final class FirewallNatRuleCollectionRule {
 
   final TfArg<String> name;
 
-  final EnumList<FirewallNatRuleCollectionProtocols> protocols;
+  final List<FirewallNatRuleCollectionProtocols> protocols;
 
   final TfArg<List<String>>? sourceAddresses;
 
-  final TfArg<List<RefTo<AzurermIpGroup>>>? sourceIpGroups;
+  final List<RefTo<AzurermIpGroup>>? sourceIpGroups;
 
   final TfArg<String> translatedAddress;
 
@@ -81,6 +81,8 @@ extension type const FirewallNatRuleCollectionProtocols._(TfArg<String> _)
   FirewallNatRuleCollectionProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const FirewallNatRuleCollectionProtocols.arg(TfArg<String> arg) : this._(arg);
+  FirewallNatRuleCollectionProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const any = FirewallNatRuleCollectionProtocols._(TfArgLiteral('Any'));
   static const icmp = FirewallNatRuleCollectionProtocols._(

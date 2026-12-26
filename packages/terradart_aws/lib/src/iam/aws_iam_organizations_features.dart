@@ -14,18 +14,20 @@ extension type const IamOrganizationsFeaturesEnabledFeatures._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const IamOrganizationsFeaturesEnabledFeatures.arg(TfArg<String> arg)
     : this._(arg);
+  IamOrganizationsFeaturesEnabledFeatures.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const rootcredentialsmanagement =
+  static const rootCredentialsManagement =
       IamOrganizationsFeaturesEnabledFeatures._(
         TfArgLiteral('RootCredentialsManagement'),
       );
-  static const rootsessions = IamOrganizationsFeaturesEnabledFeatures._(
+  static const rootSessions = IamOrganizationsFeaturesEnabledFeatures._(
     TfArgLiteral('RootSessions'),
   );
 
   static const List<IamOrganizationsFeaturesEnabledFeatures> values = [
-    rootcredentialsmanagement,
-    rootsessions,
+    rootCredentialsManagement,
+    rootSessions,
   ];
 }
 
@@ -33,14 +35,14 @@ extension type const IamOrganizationsFeaturesEnabledFeatures._(TfArg<String> _)
 final class AwsIamOrganizationsFeatures extends Resource {
   AwsIamOrganizationsFeatures(
     super.localName, {
-    required EnumList<IamOrganizationsFeaturesEnabledFeatures> enabledFeatures,
+    required List<IamOrganizationsFeaturesEnabledFeatures> enabledFeatures,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'enabled_features': enabledFeatures},
+         argMap: {'enabled_features': enabledFeatures.encode()},
        );
 
   static const String tfType = 'aws_iam_organizations_features';

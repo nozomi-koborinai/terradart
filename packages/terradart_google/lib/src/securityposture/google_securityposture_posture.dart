@@ -278,7 +278,7 @@ final class SecurityposturePostureCustomConstraint {
 
   final TfArg<String>? displayName;
 
-  final EnumList<SecurityposturePostureMethodTypes> methodTypes;
+  final List<SecurityposturePostureMethodTypes> methodTypes;
 
   final TfArg<String> name;
 
@@ -321,6 +321,8 @@ extension type const SecurityposturePostureMethodTypes._(TfArg<String> _)
   SecurityposturePostureMethodTypes.expression(String template)
     : this._(TfArg.expression(template));
   const SecurityposturePostureMethodTypes.arg(TfArg<String> arg) : this._(arg);
+  SecurityposturePostureMethodTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const create = SecurityposturePostureMethodTypes._(
     TfArgLiteral('CREATE'),

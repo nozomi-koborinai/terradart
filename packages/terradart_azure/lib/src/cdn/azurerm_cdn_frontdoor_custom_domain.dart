@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../cdn/azurerm_cdn_frontdoor_profile.dart'
     show AzurermCdnFrontdoorProfile;
+import '../cdn/azurerm_cdn_frontdoor_secret.dart'
+    show AzurermCdnFrontdoorSecret;
 import '../dns/azurerm_dns_zone.dart' show AzurermDnsZone;
 
 /// Sensitive field paths for `azurerm_cdn_frontdoor_custom_domain`.
@@ -21,7 +23,7 @@ final class CdnFrontdoorCustomDomainTls {
     this.cipherSuite,
   });
 
-  final TfArg<String>? cdnFrontdoorSecretId;
+  final RefTo<AzurermCdnFrontdoorSecret>? cdnFrontdoorSecretId;
 
   final CdnFrontdoorCustomDomainCertificateType? certificateType;
 
@@ -31,7 +33,7 @@ final class CdnFrontdoorCustomDomainTls {
 
   @internal
   Map<String, Object?> encode() => {
-    'cdn_frontdoor_secret_id': ?cdnFrontdoorSecretId?.toTfJson(),
+    'cdn_frontdoor_secret_id': ?cdnFrontdoorSecretId?.encodeAs('id').toTfJson(),
     'certificate_type': ?certificateType?.toTfJson(),
     'minimum_version': ?minimumVersion?.toTfJson(),
     'cipher_suite': ?cipherSuite?.encode(),
@@ -48,16 +50,16 @@ extension type const CdnFrontdoorCustomDomainCertificateType._(TfArg<String> _)
   const CdnFrontdoorCustomDomainCertificateType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customercertificate = CdnFrontdoorCustomDomainCertificateType._(
+  static const customerCertificate = CdnFrontdoorCustomDomainCertificateType._(
     TfArgLiteral('CustomerCertificate'),
   );
-  static const managedcertificate = CdnFrontdoorCustomDomainCertificateType._(
+  static const managedCertificate = CdnFrontdoorCustomDomainCertificateType._(
     TfArgLiteral('ManagedCertificate'),
   );
 
   static const List<CdnFrontdoorCustomDomainCertificateType> values = [
-    customercertificate,
-    managedcertificate,
+    customerCertificate,
+    managedCertificate,
   ];
 }
 
@@ -130,9 +132,9 @@ extension type const CdnFrontdoorCustomDomainType._(TfArg<String> _)
 final class CdnFrontdoorCustomDomainCustomCiphers {
   const CdnFrontdoorCustomDomainCustomCiphers({this.tls12, this.tls13});
 
-  final EnumList<CdnFrontdoorCustomDomainTls12>? tls12;
+  final List<CdnFrontdoorCustomDomainTls12>? tls12;
 
-  final EnumList<CdnFrontdoorCustomDomainTls13>? tls13;
+  final List<CdnFrontdoorCustomDomainTls13>? tls13;
 
   @internal
   Map<String, Object?> encode() => {
@@ -149,6 +151,8 @@ extension type const CdnFrontdoorCustomDomainTls12._(TfArg<String> _)
   CdnFrontdoorCustomDomainTls12.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorCustomDomainTls12.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorCustomDomainTls12.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ecdheRsaAes128GcmSha256 = CdnFrontdoorCustomDomainTls12._(
     TfArgLiteral('ECDHE_RSA_AES128_GCM_SHA256'),
@@ -179,6 +183,8 @@ extension type const CdnFrontdoorCustomDomainTls13._(TfArg<String> _)
   CdnFrontdoorCustomDomainTls13.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorCustomDomainTls13.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorCustomDomainTls13.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsAes128GcmSha256 = CdnFrontdoorCustomDomainTls13._(
     TfArgLiteral('TLS_AES_128_GCM_SHA256'),

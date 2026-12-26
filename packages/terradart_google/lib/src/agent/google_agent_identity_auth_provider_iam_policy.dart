@@ -11,17 +11,17 @@ const Set<String> _googleAgentIdentityAuthProviderIamPolicySensitive =
 
 /// Factory wrapper for `google_agent_identity_auth_provider_iam_policy`.
 ///
-/// Authoritative IAM policy.
+/// Authoritative IAM policy for an Agent Identity auth provider.
 ///
-/// Replaces the entire IAM policy, overwriting grants
-/// made outside this stack. Prefer the additive
-/// `google_agent_identity_auth_provider_iam_member` for single grants.
+/// `policy_data` replaces the entire IAM policy, also grants made outside
+/// this stack. Prefer [GoogleAgentIdentityAuthProviderIamMember] for
+/// single-principal grants.
 final class GoogleAgentIdentityAuthProviderIamPolicy extends Resource {
   GoogleAgentIdentityAuthProviderIamPolicy(
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
-    TfArg<String>? location,
     required TfArg<String> policyData,
+    TfArg<String>? location,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -31,8 +31,8 @@ final class GoogleAgentIdentityAuthProviderIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'auth_provider_id': authProvider.encodeAs('auth_provider_id'),
-           'location': ?(location ?? authProvider.alsoAs('location')),
            'policy_data': policyData,
+           'location': ?(location ?? authProvider.alsoAs('location')),
            'project': ?(project ?? authProvider.alsoAs('project')),
          },
        );

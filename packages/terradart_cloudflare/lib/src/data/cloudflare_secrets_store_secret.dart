@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../secrets/cloudflare_secrets_store.dart' show CloudflareSecretsStore;
 import '../secrets/cloudflare_secrets_store_secret.dart';
 
 /// Sensitive field paths for `cloudflare_secrets_store_secret`.
@@ -88,7 +89,7 @@ final class DataCloudflareSecretsStoreSecret extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     TfArg<String>? secretId,
-    required TfArg<String> storeId,
+    required RefTo<CloudflareSecretsStore> storeId,
     DataSecretsStoreSecretFilter? filter,
     super.dependsOn,
     super.provider,
@@ -98,7 +99,7 @@ final class DataCloudflareSecretsStoreSecret extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'secret_id': ?secretId,
-           'store_id': storeId,
+           'store_id': storeId.encodeAs('id'),
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );

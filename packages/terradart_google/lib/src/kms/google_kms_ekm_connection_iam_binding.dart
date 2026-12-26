@@ -45,7 +45,7 @@ final class GoogleKmsEkmConnectionIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleKmsEkmConnection> connection,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     TfArg<String>? project,
     KmsEkmConnectionIamBindingCondition? condition,
@@ -58,7 +58,7 @@ final class GoogleKmsEkmConnectionIamBinding extends Resource {
          argMap: {
            'name': connection.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? connection.alsoAs('location')),
            'project': ?(project ?? connection.alsoAs('project')),
            if (condition != null)

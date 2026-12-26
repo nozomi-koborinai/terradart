@@ -15,57 +15,58 @@ extension type const KmsGrantOperations._(TfArg<String> _)
   KmsGrantOperations.expression(String template)
     : this._(TfArg.expression(template));
   const KmsGrantOperations.arg(TfArg<String> arg) : this._(arg);
+  KmsGrantOperations.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const decrypt = KmsGrantOperations._(TfArgLiteral('Decrypt'));
   static const encrypt = KmsGrantOperations._(TfArgLiteral('Encrypt'));
-  static const generatedatakey = KmsGrantOperations._(
+  static const generateDataKey = KmsGrantOperations._(
     TfArgLiteral('GenerateDataKey'),
   );
-  static const generatedatakeywithoutplaintext = KmsGrantOperations._(
+  static const generateDataKeyWithoutPlaintext = KmsGrantOperations._(
     TfArgLiteral('GenerateDataKeyWithoutPlaintext'),
   );
-  static const reencryptfrom = KmsGrantOperations._(
+  static const reEncryptFrom = KmsGrantOperations._(
     TfArgLiteral('ReEncryptFrom'),
   );
-  static const reencryptto = KmsGrantOperations._(TfArgLiteral('ReEncryptTo'));
+  static const reEncryptTo = KmsGrantOperations._(TfArgLiteral('ReEncryptTo'));
   static const sign = KmsGrantOperations._(TfArgLiteral('Sign'));
   static const verify = KmsGrantOperations._(TfArgLiteral('Verify'));
-  static const getpublickey = KmsGrantOperations._(
+  static const getPublicKey = KmsGrantOperations._(
     TfArgLiteral('GetPublicKey'),
   );
-  static const creategrant = KmsGrantOperations._(TfArgLiteral('CreateGrant'));
-  static const retiregrant = KmsGrantOperations._(TfArgLiteral('RetireGrant'));
-  static const describekey = KmsGrantOperations._(TfArgLiteral('DescribeKey'));
-  static const generatedatakeypair = KmsGrantOperations._(
+  static const createGrant = KmsGrantOperations._(TfArgLiteral('CreateGrant'));
+  static const retireGrant = KmsGrantOperations._(TfArgLiteral('RetireGrant'));
+  static const describeKey = KmsGrantOperations._(TfArgLiteral('DescribeKey'));
+  static const generateDataKeyPair = KmsGrantOperations._(
     TfArgLiteral('GenerateDataKeyPair'),
   );
-  static const generatedatakeypairwithoutplaintext = KmsGrantOperations._(
+  static const generateDataKeyPairWithoutPlaintext = KmsGrantOperations._(
     TfArgLiteral('GenerateDataKeyPairWithoutPlaintext'),
   );
-  static const generatemac = KmsGrantOperations._(TfArgLiteral('GenerateMac'));
-  static const verifymac = KmsGrantOperations._(TfArgLiteral('VerifyMac'));
-  static const derivesharedsecret = KmsGrantOperations._(
+  static const generateMac = KmsGrantOperations._(TfArgLiteral('GenerateMac'));
+  static const verifyMac = KmsGrantOperations._(TfArgLiteral('VerifyMac'));
+  static const deriveSharedSecret = KmsGrantOperations._(
     TfArgLiteral('DeriveSharedSecret'),
   );
 
   static const List<KmsGrantOperations> values = [
     decrypt,
     encrypt,
-    generatedatakey,
-    generatedatakeywithoutplaintext,
-    reencryptfrom,
-    reencryptto,
+    generateDataKey,
+    generateDataKeyWithoutPlaintext,
+    reEncryptFrom,
+    reEncryptTo,
     sign,
     verify,
-    getpublickey,
-    creategrant,
-    retiregrant,
-    describekey,
-    generatedatakeypair,
-    generatedatakeypairwithoutplaintext,
-    generatemac,
-    verifymac,
-    derivesharedsecret,
+    getPublicKey,
+    createGrant,
+    retireGrant,
+    describeKey,
+    generateDataKeyPair,
+    generateDataKeyPairWithoutPlaintext,
+    generateMac,
+    verifyMac,
+    deriveSharedSecret,
   ];
 }
 
@@ -97,7 +98,7 @@ final class AwsKmsGrant extends Resource {
     required TfArg<String> granteePrincipal,
     required RefTo<AwsKmsKey> keyId,
     TfArg<String>? name,
-    required EnumList<KmsGrantOperations> operations,
+    required List<KmsGrantOperations> operations,
     TfArg<String>? region,
     TfArg<bool>? retireOnDelete,
     TfArg<String>? retiringPrincipal,
@@ -113,7 +114,7 @@ final class AwsKmsGrant extends Resource {
            'grantee_principal': granteePrincipal,
            'key_id': keyId.encodeAs('key_id'),
            'name': ?name,
-           'operations': operations,
+           'operations': operations.encode(),
            'region': ?region,
            'retire_on_delete': ?retireOnDelete,
            'retiring_principal': ?retiringPrincipal,

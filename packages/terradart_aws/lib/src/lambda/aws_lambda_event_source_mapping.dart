@@ -21,14 +21,16 @@ extension type const LambdaEventSourceMappingFunctionResponseTypes._(
     : this._(TfArg.expression(template));
   const LambdaEventSourceMappingFunctionResponseTypes.arg(TfArg<String> arg)
     : this._(arg);
+  LambdaEventSourceMappingFunctionResponseTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const reportbatchitemfailures =
+  static const reportBatchItemFailures =
       LambdaEventSourceMappingFunctionResponseTypes._(
         TfArgLiteral('ReportBatchItemFailures'),
       );
 
   static const List<LambdaEventSourceMappingFunctionResponseTypes> values = [
-    reportbatchitemfailures,
+    reportBatchItemFailures,
   ];
 }
 
@@ -452,7 +454,7 @@ extension type const LambdaEventSourceMappingFullDocument._(TfArg<String> _)
   const LambdaEventSourceMappingFullDocument.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const updatelookup = LambdaEventSourceMappingFullDocument._(
+  static const updateLookup = LambdaEventSourceMappingFullDocument._(
     TfArgLiteral('UpdateLookup'),
   );
   static const defaultCase = LambdaEventSourceMappingFullDocument._(
@@ -460,7 +462,7 @@ extension type const LambdaEventSourceMappingFullDocument._(TfArg<String> _)
   );
 
   static const List<LambdaEventSourceMappingFullDocument> values = [
-    updatelookup,
+    updateLookup,
     defaultCase,
   ];
 }
@@ -497,7 +499,7 @@ final class LambdaEventSourceMappingFilter {
 final class LambdaEventSourceMappingMetricsConfig {
   const LambdaEventSourceMappingMetricsConfig({required this.metrics});
 
-  final EnumList<LambdaEventSourceMappingMetrics> metrics;
+  final List<LambdaEventSourceMappingMetrics> metrics;
 
   @internal
   Map<String, Object?> encode() => {'metrics': metrics.toTfJson()};
@@ -511,21 +513,23 @@ extension type const LambdaEventSourceMappingMetrics._(TfArg<String> _)
   LambdaEventSourceMappingMetrics.expression(String template)
     : this._(TfArg.expression(template));
   const LambdaEventSourceMappingMetrics.arg(TfArg<String> arg) : this._(arg);
+  LambdaEventSourceMappingMetrics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const eventcount = LambdaEventSourceMappingMetrics._(
+  static const eventCount = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('EventCount'),
   );
-  static const errorcount = LambdaEventSourceMappingMetrics._(
+  static const errorCount = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('ErrorCount'),
   );
-  static const kafkametrics = LambdaEventSourceMappingMetrics._(
+  static const kafkaMetrics = LambdaEventSourceMappingMetrics._(
     TfArgLiteral('KafkaMetrics'),
   );
 
   static const List<LambdaEventSourceMappingMetrics> values = [
-    eventcount,
-    errorcount,
-    kafkametrics,
+    eventCount,
+    errorCount,
+    kafkaMetrics,
   ];
 }
 
@@ -704,8 +708,7 @@ final class AwsLambdaEventSourceMapping extends Resource {
     TfArg<bool>? enabled,
     required LambdaEventSourceMappingEventSource eventSource,
     required RefTo<AwsLambdaFunction> functionName,
-    EnumList<LambdaEventSourceMappingFunctionResponseTypes>?
-    functionResponseTypes,
+    List<LambdaEventSourceMappingFunctionResponseTypes>? functionResponseTypes,
     RefTo<AwsKmsKey>? kmsKeyArn,
     TfArg<num>? maximumBatchingWindowInSeconds,
     TfArg<num>? maximumRecordAgeInSeconds,
@@ -742,7 +745,7 @@ final class AwsLambdaEventSourceMapping extends Resource {
            'enabled': ?enabled,
            ...eventSource.argMap,
            'function_name': functionName.encodeAs('function_name'),
-           'function_response_types': ?functionResponseTypes,
+           'function_response_types': ?functionResponseTypes?.encode(),
            'kms_key_arn': ?kmsKeyArn?.encodeAs('arn'),
            'maximum_batching_window_in_seconds':
                ?maximumBatchingWindowInSeconds,

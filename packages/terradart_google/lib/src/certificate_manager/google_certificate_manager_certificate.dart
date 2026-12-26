@@ -12,6 +12,7 @@ import '../certificate_manager/google_certificate_manager_dns_authorization.dart
 const Set<String> _googleCertificateManagerCertificateSensitive = <String>{
   'self_managed.certificate_pem',
   'self_managed.pem_private_key',
+  'self_managed.pem_private_key_wo',
   'self_managed.private_key_pem',
 };
 
@@ -130,7 +131,7 @@ final class CertificateManagerCertificateManaged {
     this.issuanceConfig,
   });
 
-  final TfArg<List<RefTo<GoogleCertificateManagerDnsAuthorization>>>?
+  final List<RefTo<GoogleCertificateManagerDnsAuthorization>>?
   dnsAuthorizations;
 
   final TfArg<List<String>>? domains;
@@ -254,7 +255,7 @@ sealed class CertificateManagerCertificatePrivateKey {
 
   /// Sets `pem_private_key_wo`.
   const factory CertificateManagerCertificatePrivateKey.pemPrivateKeyWo(
-    TfArg<String> pemPrivateKeyWo,
+    Sensitive<String> pemPrivateKeyWo,
   ) = CertificateManagerCertificatePrivateKeyPemPrivateKeyWo;
 
   /// The Terraform argument this choice sets.
@@ -308,7 +309,7 @@ final class CertificateManagerCertificatePrivateKeyPemPrivateKeyWo
     this.pemPrivateKeyWo,
   );
 
-  final TfArg<String> pemPrivateKeyWo;
+  final Sensitive<String> pemPrivateKeyWo;
 
   @internal
   @override
@@ -354,7 +355,7 @@ final class CertificateManagerCertificatePrivateKeyPemPrivateKeyWo
 ///   provisioning: .managed(
 ///     .new(
 ///       domains: .literal(['app.example.com']),
-///       dnsAuthorizations: .literal([dnsAuth.ref]),
+///       dnsAuthorizations: [dnsAuth.ref],
 ///     ),
 ///   ),
 /// );

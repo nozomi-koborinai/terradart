@@ -18,8 +18,7 @@ final class S3controlDirectoryBucketAccessPointScope {
     this.prefixes,
   });
 
-  final EnumList<S3controlDirectoryBucketAccessPointScopePermissions>?
-  permissions;
+  final List<S3controlDirectoryBucketAccessPointScopePermissions>? permissions;
 
   final TfArg<List<String>>? prefixes;
 
@@ -43,50 +42,53 @@ extension type const S3controlDirectoryBucketAccessPointScopePermissions._(
   const S3controlDirectoryBucketAccessPointScopePermissions.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  S3controlDirectoryBucketAccessPointScopePermissions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
-  static const getobject =
+  static const getObject =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('GetObject'),
       );
-  static const getobjectattributes =
+  static const getObjectAttributes =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('GetObjectAttributes'),
       );
-  static const listmultipartuploadparts =
+  static const listMultipartUploadParts =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('ListMultipartUploadParts'),
       );
-  static const listbucket =
+  static const listBucket =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('ListBucket'),
       );
-  static const listbucketmultipartuploads =
+  static const listBucketMultipartUploads =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('ListBucketMultipartUploads'),
       );
-  static const putobject =
+  static const putObject =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('PutObject'),
       );
-  static const deleteobject =
+  static const deleteObject =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('DeleteObject'),
       );
-  static const abortmultipartupload =
+  static const abortMultipartUpload =
       S3controlDirectoryBucketAccessPointScopePermissions._(
         TfArgLiteral('AbortMultipartUpload'),
       );
 
   static const List<S3controlDirectoryBucketAccessPointScopePermissions>
   values = [
-    getobject,
-    getobjectattributes,
-    listmultipartuploadparts,
-    listbucket,
-    listbucketmultipartuploads,
-    putobject,
-    deleteobject,
-    abortmultipartupload,
+    getObject,
+    getObjectAttributes,
+    listMultipartUploadParts,
+    listBucket,
+    listBucketMultipartUploads,
+    putObject,
+    deleteObject,
+    abortMultipartUpload,
   ];
 }
 
@@ -97,7 +99,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
     required TfArg<String> accountId,
     required RefTo<AwsS3AccessPoint> name,
     TfArg<String>? region,
-    List<S3controlDirectoryBucketAccessPointScope>? scope,
+    required S3controlDirectoryBucketAccessPointScope scope,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -108,8 +110,7 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
            'account_id': accountId,
            'name': name.encodeAs('name'),
            'region': ?region,
-           if (scope != null)
-             'scope': TfArg.literal([for (final e in scope) e.encode()]),
+           'scope': TfArg.literal([scope.encode()]),
          },
        );
 

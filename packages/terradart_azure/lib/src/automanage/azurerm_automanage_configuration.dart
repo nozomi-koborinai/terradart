@@ -115,24 +115,24 @@ extension type const AutomanageConfigurationAssignmentType._(TfArg<String> _)
   const AutomanageConfigurationAssignmentType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const applyandautocorrect = AutomanageConfigurationAssignmentType._(
+  static const applyAndAutoCorrect = AutomanageConfigurationAssignmentType._(
     TfArgLiteral('ApplyAndAutoCorrect'),
   );
-  static const applyandmonitor = AutomanageConfigurationAssignmentType._(
+  static const applyAndMonitor = AutomanageConfigurationAssignmentType._(
     TfArgLiteral('ApplyAndMonitor'),
   );
   static const audit = AutomanageConfigurationAssignmentType._(
     TfArgLiteral('Audit'),
   );
-  static const deployandautocorrect = AutomanageConfigurationAssignmentType._(
+  static const deployAndAutoCorrect = AutomanageConfigurationAssignmentType._(
     TfArgLiteral('DeployAndAutoCorrect'),
   );
 
   static const List<AutomanageConfigurationAssignmentType> values = [
-    applyandautocorrect,
-    applyandmonitor,
+    applyAndAutoCorrect,
+    applyAndMonitor,
     audit,
-    deployandautocorrect,
+    deployAndAutoCorrect,
   ];
 }
 
@@ -205,13 +205,13 @@ extension type const AutomanageConfigurationRetentionPolicyType._(
   const AutomanageConfigurationRetentionPolicyType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const longtermretentionpolicy =
+  static const longTermRetentionPolicy =
       AutomanageConfigurationRetentionPolicyType._(
         TfArgLiteral('LongTermRetentionPolicy'),
       );
 
   static const List<AutomanageConfigurationRetentionPolicyType> values = [
-    longtermretentionpolicy,
+    longTermRetentionPolicy,
   ];
 }
 
@@ -351,7 +351,7 @@ final class AutomanageConfigurationSchedulePolicy {
 
   final AutomanageConfigurationSchedulePolicyType? schedulePolicyType;
 
-  final EnumList<AutomanageConfigurationScheduleRunDays>? scheduleRunDays;
+  final List<AutomanageConfigurationScheduleRunDays>? scheduleRunDays;
 
   final AutomanageConfigurationScheduleRunFrequency? scheduleRunFrequency;
 
@@ -378,13 +378,13 @@ extension type const AutomanageConfigurationSchedulePolicyType._(
   const AutomanageConfigurationSchedulePolicyType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const simpleschedulepolicy =
+  static const simpleSchedulePolicy =
       AutomanageConfigurationSchedulePolicyType._(
         TfArgLiteral('SimpleSchedulePolicy'),
       );
 
   static const List<AutomanageConfigurationSchedulePolicyType> values = [
-    simpleschedulepolicy,
+    simpleSchedulePolicy,
   ];
 }
 
@@ -397,6 +397,8 @@ extension type const AutomanageConfigurationScheduleRunDays._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutomanageConfigurationScheduleRunDays.arg(TfArg<String> arg)
     : this._(arg);
+  AutomanageConfigurationScheduleRunDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sunday = AutomanageConfigurationScheduleRunDays._(
     TfArgLiteral('Sunday'),

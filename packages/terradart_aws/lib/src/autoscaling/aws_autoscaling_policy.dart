@@ -16,24 +16,24 @@ extension type const AutoscalingPolicyType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutoscalingPolicyType.arg(TfArg<String> arg) : this._(arg);
 
-  static const predictivescaling = AutoscalingPolicyType._(
+  static const predictiveScaling = AutoscalingPolicyType._(
     TfArgLiteral('PredictiveScaling'),
   );
-  static const simplescaling = AutoscalingPolicyType._(
+  static const simpleScaling = AutoscalingPolicyType._(
     TfArgLiteral('SimpleScaling'),
   );
-  static const stepscaling = AutoscalingPolicyType._(
+  static const stepScaling = AutoscalingPolicyType._(
     TfArgLiteral('StepScaling'),
   );
-  static const targettrackingscaling = AutoscalingPolicyType._(
+  static const targetTrackingScaling = AutoscalingPolicyType._(
     TfArgLiteral('TargetTrackingScaling'),
   );
 
   static const List<AutoscalingPolicyType> values = [
-    predictivescaling,
-    simplescaling,
-    stepscaling,
-    targettrackingscaling,
+    predictiveScaling,
+    simpleScaling,
+    stepScaling,
+    targetTrackingScaling,
   ];
 }
 
@@ -163,17 +163,17 @@ extension type const AutoscalingPolicyMaxCapacityBreachBehavior._(
   const AutoscalingPolicyMaxCapacityBreachBehavior.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const honormaxcapacity = AutoscalingPolicyMaxCapacityBreachBehavior._(
+  static const honorMaxCapacity = AutoscalingPolicyMaxCapacityBreachBehavior._(
     TfArgLiteral('HonorMaxCapacity'),
   );
-  static const increasemaxcapacity =
+  static const increaseMaxCapacity =
       AutoscalingPolicyMaxCapacityBreachBehavior._(
         TfArgLiteral('IncreaseMaxCapacity'),
       );
 
   static const List<AutoscalingPolicyMaxCapacityBreachBehavior> values = [
-    honormaxcapacity,
-    increasemaxcapacity,
+    honorMaxCapacity,
+    increaseMaxCapacity,
   ];
 }
 
@@ -185,16 +185,16 @@ extension type const AutoscalingPolicyMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutoscalingPolicyMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const forecastandscale = AutoscalingPolicyMode._(
+  static const forecastAndScale = AutoscalingPolicyMode._(
     TfArgLiteral('ForecastAndScale'),
   );
-  static const forecastonly = AutoscalingPolicyMode._(
+  static const forecastOnly = AutoscalingPolicyMode._(
     TfArgLiteral('ForecastOnly'),
   );
 
   static const List<AutoscalingPolicyMode> values = [
-    forecastandscale,
-    forecastonly,
+    forecastAndScale,
+    forecastOnly,
   ];
 }
 
@@ -500,19 +500,19 @@ extension type const AutoscalingPolicyPredefinedLoadMetricSpecificationPredefine
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const asgtotalcpuutilization =
+  static const asgtotalCpuutilization =
       AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGTotalCPUUtilization'),
       );
-  static const asgtotalnetworkin =
+  static const asgtotalNetworkIn =
       AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGTotalNetworkIn'),
       );
-  static const asgtotalnetworkout =
+  static const asgtotalNetworkOut =
       AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGTotalNetworkOut'),
       );
-  static const albtargetgrouprequestcount =
+  static const albtargetGroupRequestCount =
       AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ALBTargetGroupRequestCount'),
       );
@@ -521,10 +521,10 @@ extension type const AutoscalingPolicyPredefinedLoadMetricSpecificationPredefine
     AutoscalingPolicyPredefinedLoadMetricSpecificationPredefinedMetricType
   >
   values = [
-    asgtotalcpuutilization,
-    asgtotalnetworkin,
-    asgtotalnetworkout,
-    albtargetgrouprequestcount,
+    asgtotalCpuutilization,
+    asgtotalNetworkIn,
+    asgtotalNetworkOut,
+    albtargetGroupRequestCount,
   ];
 }
 
@@ -568,15 +568,15 @@ extension type const AutoscalingPolicyPredefinedMetricPairSpecificationPredefine
       AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGCPUUtilization'),
       );
-  static const asgnetworkin =
+  static const asgnetworkIn =
       AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGNetworkIn'),
       );
-  static const asgnetworkout =
+  static const asgnetworkOut =
       AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGNetworkOut'),
       );
-  static const albrequestcount =
+  static const albrequestCount =
       AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType._(
         TfArgLiteral('ALBRequestCount'),
       );
@@ -584,7 +584,7 @@ extension type const AutoscalingPolicyPredefinedMetricPairSpecificationPredefine
   static const List<
     AutoscalingPolicyPredefinedMetricPairSpecificationPredefinedMetricType
   >
-  values = [asgcpuutilization, asgnetworkin, asgnetworkout, albrequestcount];
+  values = [asgcpuutilization, asgnetworkIn, asgnetworkOut, albrequestCount];
 }
 
 /// Typed helper for the `predictive_scaling_configuration.metric_specification.predefined_scaling_metric_specification` block of
@@ -623,19 +623,19 @@ extension type const AutoscalingPolicyPredefinedScalingMetricSpecificationPredef
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const asgaveragecpuutilization =
+  static const asgaverageCpuutilization =
       AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGAverageCPUUtilization'),
       );
-  static const asgaveragenetworkin =
+  static const asgaverageNetworkIn =
       AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGAverageNetworkIn'),
       );
-  static const asgaveragenetworkout =
+  static const asgaverageNetworkOut =
       AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ASGAverageNetworkOut'),
       );
-  static const albrequestcountpertarget =
+  static const albrequestCountPerTarget =
       AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType._(
         TfArgLiteral('ALBRequestCountPerTarget'),
       );
@@ -644,10 +644,10 @@ extension type const AutoscalingPolicyPredefinedScalingMetricSpecificationPredef
     AutoscalingPolicyPredefinedScalingMetricSpecificationPredefinedMetricType
   >
   values = [
-    asgaveragecpuutilization,
-    asgaveragenetworkin,
-    asgaveragenetworkout,
-    albrequestcountpertarget,
+    asgaverageCpuutilization,
+    asgaverageNetworkIn,
+    asgaverageNetworkOut,
+    albrequestCountPerTarget,
   ];
 }
 

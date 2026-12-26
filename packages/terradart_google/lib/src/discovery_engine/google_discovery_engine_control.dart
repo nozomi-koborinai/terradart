@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
 import '../discovery_engine/google_discovery_engine_search_engine.dart'
     show GoogleDiscoveryEngineSearchEngine;
 
@@ -67,6 +69,8 @@ extension type const DiscoveryEngineControlUseCases._(TfArg<String> _)
   DiscoveryEngineControlUseCases.expression(String template)
     : this._(TfArg.expression(template));
   const DiscoveryEngineControlUseCases.arg(TfArg<String> arg) : this._(arg);
+  DiscoveryEngineControlUseCases.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const searchUseCaseSearch = DiscoveryEngineControlUseCases._(
     TfArgLiteral('SEARCH_USE_CASE_SEARCH'),
@@ -246,7 +250,7 @@ final class DiscoveryEngineControlBoostAction {
     required this.boost,
   });
 
-  final TfArg<String> dataStore;
+  final RefTo<GoogleDiscoveryEngineDataStore> dataStore;
 
   final TfArg<String> filter;
 
@@ -254,7 +258,7 @@ final class DiscoveryEngineControlBoostAction {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_store': dataStore.toTfJson(),
+    'data_store': dataStore.encodeAs('name').toTfJson(),
     'filter': filter.toTfJson(),
     ...boost.encode(),
   };
@@ -474,13 +478,13 @@ final class DiscoveryEngineControlFilterAction {
     required this.filter,
   });
 
-  final TfArg<String> dataStore;
+  final RefTo<GoogleDiscoveryEngineDataStore> dataStore;
 
   final TfArg<String> filter;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_store': dataStore.toTfJson(),
+    'data_store': dataStore.encodeAs('name').toTfJson(),
     'filter': filter.toTfJson(),
   };
 }
@@ -494,13 +498,13 @@ final class DiscoveryEngineControlPromoteAction {
     required this.searchLinkPromotion,
   });
 
-  final TfArg<String> dataStore;
+  final RefTo<GoogleDiscoveryEngineDataStore> dataStore;
 
   final DiscoveryEngineControlSearchLinkPromotion searchLinkPromotion;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_store': dataStore.toTfJson(),
+    'data_store': dataStore.encodeAs('name').toTfJson(),
     'search_link_promotion': searchLinkPromotion.encode(),
   };
 }
@@ -587,7 +591,7 @@ final class GoogleDiscoveryEngineControl extends Resource {
     required TfArg<String> displayName,
     required DiscoveryEngineControlSolutionType solutionType,
     required DiscoveryEngineControlAction action,
-    EnumList<DiscoveryEngineControlUseCases>? useCases,
+    List<DiscoveryEngineControlUseCases>? useCases,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     List<DiscoveryEngineControlConditions>? conditions,
@@ -604,7 +608,7 @@ final class GoogleDiscoveryEngineControl extends Resource {
            'control_id': controlId,
            'display_name': displayName,
            'solution_type': solutionType,
-           'use_cases': ?useCases,
+           'use_cases': ?useCases?.encode(),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            ...action.argMap,

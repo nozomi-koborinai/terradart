@@ -58,8 +58,7 @@ final class EcsExpressGatewayServicePrimaryContainer {
 
   final List<EcsExpressGatewayServiceEnvironment>? environment;
 
-  final List<EcsExpressGatewayServiceRepositoryCredentials>?
-  repositoryCredentials;
+  final EcsExpressGatewayServiceRepositoryCredentials? repositoryCredentials;
 
   final List<EcsExpressGatewayServiceSecret>? secret;
 
@@ -72,9 +71,7 @@ final class EcsExpressGatewayServicePrimaryContainer {
     if (environment != null)
       'environment': [for (final e in environment!) e.encode()],
     if (repositoryCredentials != null)
-      'repository_credentials': [
-        for (final e in repositoryCredentials!) e.encode(),
-      ],
+      'repository_credentials': [repositoryCredentials!.encode()],
     if (secret != null) 'secret': [for (final e in secret!) e.encode()],
   };
 }
@@ -153,7 +150,7 @@ final class AwsEcsExpressGatewayService extends Resource {
     TfArg<Map<String, String>>? tags,
     RefTo<AwsIamRole>? taskRoleArn,
     TfArg<bool>? waitForSteadyState,
-    List<EcsExpressGatewayServicePrimaryContainer>? primaryContainer,
+    required EcsExpressGatewayServicePrimaryContainer primaryContainer,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -175,10 +172,7 @@ final class AwsEcsExpressGatewayService extends Resource {
            'tags': ?tags,
            'task_role_arn': ?taskRoleArn?.encodeAs('arn'),
            'wait_for_steady_state': ?waitForSteadyState,
-           if (primaryContainer != null)
-             'primary_container': TfArg.literal([
-               for (final e in primaryContainer) e.encode(),
-             ]),
+           'primary_container': TfArg.literal([primaryContainer.encode()]),
          },
        );
 

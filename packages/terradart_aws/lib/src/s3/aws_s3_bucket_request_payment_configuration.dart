@@ -20,13 +20,13 @@ extension type const S3BucketRequestPaymentConfigurationPayer._(TfArg<String> _)
   static const requester = S3BucketRequestPaymentConfigurationPayer._(
     TfArgLiteral('Requester'),
   );
-  static const bucketowner = S3BucketRequestPaymentConfigurationPayer._(
+  static const bucketOwner = S3BucketRequestPaymentConfigurationPayer._(
     TfArgLiteral('BucketOwner'),
   );
 
   static const List<S3BucketRequestPaymentConfigurationPayer> values = [
     requester,
-    bucketowner,
+    bucketOwner,
   ];
 }
 

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'catalog_class_names.dart';
 import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
+import 'coverage_verdict.dart' show FactoryKind;
 
 const _dataDir = 'packages/terradart_google/lib/src/data';
 
@@ -49,6 +50,12 @@ final class _GoogleDataSourceStack implements CoverageStackGenerator {
   String get slug => 'data_source_leftover';
 
   @override
+  String get dummiesName => 'google';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {FactoryKind.dataSource};
+
+  @override
   Set<String> get bindings => const {
     'projectId',
     'saEmail',
@@ -76,7 +83,7 @@ final class _GoogleDataSourceStack implements CoverageStackGenerator {
     final unplaceable = <String, String>{};
 
     for (final file in files) {
-      final src = readWrapperSource(file);
+      final src = file.readAsStringSync();
       final classMatch = RegExp(
         r'final class (\w+)\s+extends Data \{',
       ).firstMatch(src);

@@ -64,13 +64,13 @@ extension type const NetworkConnectionMonitorCoverageLevel._(TfArg<String> _)
   const NetworkConnectionMonitorCoverageLevel.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const aboveaverage = NetworkConnectionMonitorCoverageLevel._(
+  static const aboveAverage = NetworkConnectionMonitorCoverageLevel._(
     TfArgLiteral('AboveAverage'),
   );
   static const average = NetworkConnectionMonitorCoverageLevel._(
     TfArgLiteral('Average'),
   );
-  static const belowaverage = NetworkConnectionMonitorCoverageLevel._(
+  static const belowAverage = NetworkConnectionMonitorCoverageLevel._(
     TfArgLiteral('BelowAverage'),
   );
   static const defaultCase = NetworkConnectionMonitorCoverageLevel._(
@@ -84,9 +84,9 @@ extension type const NetworkConnectionMonitorCoverageLevel._(TfArg<String> _)
   );
 
   static const List<NetworkConnectionMonitorCoverageLevel> values = [
-    aboveaverage,
+    aboveAverage,
     average,
-    belowaverage,
+    belowAverage,
     defaultCase,
     full,
     low,
@@ -105,38 +105,38 @@ extension type const NetworkConnectionMonitorTargetResourceType._(
   const NetworkConnectionMonitorTargetResourceType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azurearcvm = NetworkConnectionMonitorTargetResourceType._(
+  static const azureArcVm = NetworkConnectionMonitorTargetResourceType._(
     TfArgLiteral('AzureArcVM'),
   );
-  static const azuresubnet = NetworkConnectionMonitorTargetResourceType._(
+  static const azureSubnet = NetworkConnectionMonitorTargetResourceType._(
     TfArgLiteral('AzureSubnet'),
   );
-  static const azurevm = NetworkConnectionMonitorTargetResourceType._(
+  static const azureVm = NetworkConnectionMonitorTargetResourceType._(
     TfArgLiteral('AzureVM'),
   );
-  static const azurevnet = NetworkConnectionMonitorTargetResourceType._(
+  static const azureVnet = NetworkConnectionMonitorTargetResourceType._(
     TfArgLiteral('AzureVNet'),
   );
-  static const externaladdress = NetworkConnectionMonitorTargetResourceType._(
+  static const externalAddress = NetworkConnectionMonitorTargetResourceType._(
     TfArgLiteral('ExternalAddress'),
   );
-  static const mmaworkspacemachine =
+  static const mmaworkspaceMachine =
       NetworkConnectionMonitorTargetResourceType._(
         TfArgLiteral('MMAWorkspaceMachine'),
       );
-  static const mmaworkspacenetwork =
+  static const mmaworkspaceNetwork =
       NetworkConnectionMonitorTargetResourceType._(
         TfArgLiteral('MMAWorkspaceNetwork'),
       );
 
   static const List<NetworkConnectionMonitorTargetResourceType> values = [
-    azurearcvm,
-    azuresubnet,
-    azurevm,
-    azurevnet,
-    externaladdress,
-    mmaworkspacemachine,
-    mmaworkspacenetwork,
+    azureArcVm,
+    azureSubnet,
+    azureVm,
+    azureVnet,
+    externalAddress,
+    mmaworkspaceMachine,
+    mmaworkspaceNetwork,
   ];
 }
 
@@ -199,11 +199,11 @@ extension type const NetworkConnectionMonitorItemType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkConnectionMonitorItemType.arg(TfArg<String> arg) : this._(arg);
 
-  static const agentaddress = NetworkConnectionMonitorItemType._(
+  static const agentAddress = NetworkConnectionMonitorItemType._(
     TfArgLiteral('AgentAddress'),
   );
 
-  static const List<NetworkConnectionMonitorItemType> values = [agentaddress];
+  static const List<NetworkConnectionMonitorItemType> values = [agentAddress];
 }
 
 /// Typed helper for the `test_configuration` block of
@@ -438,7 +438,7 @@ extension type const NetworkConnectionMonitorDestinationPortBehavior._(
   const NetworkConnectionMonitorDestinationPortBehavior.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const listenifavailable =
+  static const listenIfAvailable =
       NetworkConnectionMonitorDestinationPortBehavior._(
         TfArgLiteral('ListenIfAvailable'),
       );
@@ -447,7 +447,7 @@ extension type const NetworkConnectionMonitorDestinationPortBehavior._(
   );
 
   static const List<NetworkConnectionMonitorDestinationPortBehavior> values = [
-    listenifavailable,
+    listenIfAvailable,
     none,
   ];
 }
@@ -494,8 +494,7 @@ final class AzurermNetworkConnectionMonitor extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermNetworkWatcher> networkWatcherId,
     TfArg<String>? notes,
-    TfArg<List<RefTo<AzurermLogAnalyticsWorkspace>>>?
-    outputWorkspaceResourceIds,
+    List<RefTo<AzurermLogAnalyticsWorkspace>>? outputWorkspaceResourceIds,
     TfArg<Map<String, String>>? tags,
     required List<NetworkConnectionMonitorEndpoint> endpoint,
     required List<NetworkConnectionMonitorTestConfiguration> testConfiguration,

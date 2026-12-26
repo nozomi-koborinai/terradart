@@ -18,12 +18,12 @@ extension type const KustoClusterPublicIpType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KustoClusterPublicIpType.arg(TfArg<String> arg) : this._(arg);
 
-  static const dualstack = KustoClusterPublicIpType._(
+  static const dualStack = KustoClusterPublicIpType._(
     TfArgLiteral('DualStack'),
   );
   static const ipv4 = KustoClusterPublicIpType._(TfArgLiteral('IPv4'));
 
-  static const List<KustoClusterPublicIpType> values = [dualstack, ipv4];
+  static const List<KustoClusterPublicIpType> values = [dualStack, ipv4];
 }
 
 /// Typed helper for the `identity` block of
@@ -32,15 +32,38 @@ extension type const KustoClusterPublicIpType._(TfArg<String> _)
 final class KustoClusterIdentity {
   const KustoClusterIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final KustoClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const KustoClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  KustoClusterType.variable(String name) : this._(TfArg.variable(name));
+  KustoClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const KustoClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = KustoClusterType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = KustoClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = KustoClusterType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<KustoClusterType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `language_extension` block of
@@ -71,7 +94,7 @@ extension type const KustoClusterImage._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KustoClusterImage.arg(TfArg<String> arg) : this._(arg);
 
-  static const pythoncustomimage = KustoClusterImage._(
+  static const pythonCustomImage = KustoClusterImage._(
     TfArgLiteral('PythonCustomImage'),
   );
   static const python3117 = KustoClusterImage._(TfArgLiteral('Python3_11_7'));
@@ -86,7 +109,7 @@ extension type const KustoClusterImage._(TfArg<String> _)
   static const r = KustoClusterImage._(TfArgLiteral('R'));
 
   static const List<KustoClusterImage> values = [
-    pythoncustomimage,
+    pythonCustomImage,
     python3117,
     python3117Dl,
     python3108,

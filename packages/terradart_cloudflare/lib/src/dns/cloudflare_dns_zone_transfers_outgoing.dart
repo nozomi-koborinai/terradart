@@ -19,7 +19,7 @@ final class CloudflareDnsZoneTransfersOutgoing extends Resource {
   CloudflareDnsZoneTransfersOutgoing(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<List<RefTo<CloudflareDnsZoneTransfersPeer>>> peers,
+    required List<RefTo<CloudflareDnsZoneTransfersPeer>> peers,
     required RefTo<CloudflareZone> zoneId,
     super.lifecycle,
     super.dependsOn,

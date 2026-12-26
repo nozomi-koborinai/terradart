@@ -19,7 +19,7 @@ extension type const StorageShareAccessTier._(TfArg<String> _)
   static const premium = StorageShareAccessTier._(TfArgLiteral('Premium'));
   static const hot = StorageShareAccessTier._(TfArgLiteral('Hot'));
   static const cool = StorageShareAccessTier._(TfArgLiteral('Cool'));
-  static const transactionoptimized = StorageShareAccessTier._(
+  static const transactionOptimized = StorageShareAccessTier._(
     TfArgLiteral('TransactionOptimized'),
   );
 
@@ -27,7 +27,7 @@ extension type const StorageShareAccessTier._(TfArg<String> _)
     premium,
     hot,
     cool,
-    transactionoptimized,
+    transactionOptimized,
   ];
 }
 

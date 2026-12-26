@@ -123,7 +123,7 @@ final class EcsServiceAlarms {
     required this.rollback,
   });
 
-  final TfArg<List<RefTo<AwsCloudwatchMetricAlarm>>> alarmNames;
+  final List<RefTo<AwsCloudwatchMetricAlarm>> alarmNames;
 
   final TfArg<bool> enable;
 
@@ -272,7 +272,7 @@ final class EcsServiceLifecycleHook {
 
   final RefTo<AwsLambdaFunction>? hookTargetArn;
 
-  final EnumList<EcsServiceLifecycleStages> lifecycleStages;
+  final List<EcsServiceLifecycleStages> lifecycleStages;
 
   final RefTo<AwsIamRole>? roleArn;
 
@@ -299,6 +299,8 @@ extension type const EcsServiceLifecycleStages._(TfArg<String> _)
   EcsServiceLifecycleStages.expression(String template)
     : this._(TfArg.expression(template));
   const EcsServiceLifecycleStages.arg(TfArg<String> arg) : this._(arg);
+  EcsServiceLifecycleStages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const reconcileService = EcsServiceLifecycleStages._(
     TfArgLiteral('RECONCILE_SERVICE'),
@@ -514,9 +516,9 @@ final class EcsServiceNetworkConfiguration {
 
   final TfArg<bool>? assignPublicIp;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -596,16 +598,16 @@ extension type const EcsServicePlacementConstraintsType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsServicePlacementConstraintsType.arg(TfArg<String> arg) : this._(arg);
 
-  static const distinctinstance = EcsServicePlacementConstraintsType._(
+  static const distinctInstance = EcsServicePlacementConstraintsType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = EcsServicePlacementConstraintsType._(
+  static const memberOf = EcsServicePlacementConstraintsType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<EcsServicePlacementConstraintsType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 
@@ -1151,7 +1153,7 @@ final class AwsEcsService extends Resource {
     TfArg<bool>? forceDelete,
     TfArg<bool>? forceNewDeployment,
     TfArg<num>? healthCheckGracePeriodSeconds,
-    TfArg<String>? iamRole,
+    RefTo<AwsIamRole>? iamRole,
     EcsServiceLaunchType? launchType,
     required TfArg<String> name,
     TfArg<String>? platformVersion,
@@ -1194,7 +1196,7 @@ final class AwsEcsService extends Resource {
            'force_delete': ?forceDelete,
            'force_new_deployment': ?forceNewDeployment,
            'health_check_grace_period_seconds': ?healthCheckGracePeriodSeconds,
-           'iam_role': ?iamRole,
+           'iam_role': ?iamRole?.encodeAs('arn'),
            'launch_type': ?launchType,
            'name': name,
            'platform_version': ?platformVersion,

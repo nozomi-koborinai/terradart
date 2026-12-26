@@ -4,10 +4,84 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart'
+    show CloudflareZeroTrustCwsPolicySet;
 import '../zero_trust/cloudflare_zero_trust_cws_workload.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_workload`.
 const Set<String> _cloudflareZeroTrustCwsWorkloadSensitive = <String>{};
+
+/// Exactly one of `find_one_by`, `workload_id` on `data.cloudflare_zero_trust_cws_workload`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.findOneBy(...)`.
+sealed class DataZeroTrustCwsWorkloadLookup {
+  const DataZeroTrustCwsWorkloadLookup();
+
+  /// Sets `find_one_by`.
+  const factory DataZeroTrustCwsWorkloadLookup.findOneBy(
+    DataZeroTrustCwsWorkloadFindOneBy findOneBy,
+  ) = DataZeroTrustCwsWorkloadLookupFindOneBy;
+
+  /// Sets `workload_id`.
+  const factory DataZeroTrustCwsWorkloadLookup.workloadId(
+    TfArg<String> workloadId,
+  ) = DataZeroTrustCwsWorkloadLookupWorkloadId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsWorkloadLookup.findOneBy] choice: sets `find_one_by`.
+final class DataZeroTrustCwsWorkloadLookupFindOneBy
+    extends DataZeroTrustCwsWorkloadLookup {
+  const DataZeroTrustCwsWorkloadLookupFindOneBy(this.findOneBy);
+
+  final DataZeroTrustCwsWorkloadFindOneBy findOneBy;
+
+  @internal
+  @override
+  String get blockKey => 'find_one_by';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'find_one_by': findOneBy.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'find_one_by': TfArg.literal(findOneBy.encode()),
+  };
+}
+
+/// The [DataZeroTrustCwsWorkloadLookup.workloadId] choice: sets `workload_id`.
+final class DataZeroTrustCwsWorkloadLookupWorkloadId
+    extends DataZeroTrustCwsWorkloadLookup {
+  const DataZeroTrustCwsWorkloadLookupWorkloadId(this.workloadId);
+
+  final TfArg<String> workloadId;
+
+  @internal
+  @override
+  String get blockKey => 'workload_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'workload_id': workloadId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'workload_id': workloadId};
+}
 
 /// Typed helper for the `find_one_by` block of
 /// `cloudflare_zero_trust_cws_workload` (derived from provider schema).
@@ -26,14 +100,14 @@ final class DataZeroTrustCwsWorkloadFindOneBy {
 
   final DataZeroTrustCwsWorkloadOrder? order;
 
-  final TfArg<String>? policySetId;
+  final RefTo<CloudflareZeroTrustCwsPolicySet>? policySetId;
 
   @internal
   Map<String, Object?> encode() => {
     'direction': ?direction?.toTfJson(),
     'name': ?name?.toTfJson(),
     'order': ?order?.toTfJson(),
-    'policy_set_id': ?policySetId?.toTfJson(),
+    'policy_set_id': ?policySetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -81,19 +155,13 @@ final class DataCloudflareZeroTrustCwsWorkload extends Data {
   DataCloudflareZeroTrustCwsWorkload(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? workloadId,
-    DataZeroTrustCwsWorkloadFindOneBy? findOneBy,
+    required DataZeroTrustCwsWorkloadLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'workload_id': ?workloadId,
-           if (findOneBy != null)
-             'find_one_by': TfArg.literal(findOneBy.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_cws_workload';

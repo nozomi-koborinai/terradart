@@ -25,7 +25,7 @@ export 'src/data/azurerm_dev_center_project_environment_type.dart'
 export 'src/data/azurerm_dev_center_project_pool.dart'
     show DataAzurermDevCenterProjectPool;
 export 'src/dev_center/azurerm_dev_center.dart'
-    show AzurermDevCenter, DevCenterIdentity;
+    show AzurermDevCenter, DevCenterIdentity, DevCenterType;
 export 'src/dev_center/azurerm_dev_center_attached_network.dart'
     show AzurermDevCenterAttachedNetwork;
 export 'src/dev_center/azurerm_dev_center_catalog.dart'
@@ -44,10 +44,14 @@ export 'src/dev_center/azurerm_dev_center_network_connection.dart'
         AzurermDevCenterNetworkConnection,
         DevCenterNetworkConnectionDomainJoinType;
 export 'src/dev_center/azurerm_dev_center_project.dart'
-    show AzurermDevCenterProject, DevCenterProjectIdentity;
+    show
+        AzurermDevCenterProject,
+        DevCenterProjectIdentity,
+        DevCenterProjectType;
 export 'src/dev_center/azurerm_dev_center_project_environment_type.dart'
     show
         AzurermDevCenterProjectEnvironmentType,
+        DevCenterProjectEnvironmentType,
         DevCenterProjectEnvironmentTypeIdentity,
         DevCenterProjectEnvironmentTypeUserRoleAssignment;
 export 'src/dev_center/azurerm_dev_center_project_pool.dart'

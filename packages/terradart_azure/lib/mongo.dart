@@ -17,6 +17,7 @@ export 'src/mongo/azurerm_mongo_cluster.dart'
         MongoClusterPublicNetworkAccess,
         MongoClusterRestore,
         MongoClusterStorageType,
+        MongoClusterType,
         MongoClusterVersion;
 export 'src/mongo/azurerm_mongo_cluster_firewall_rule.dart'
     show AzurermMongoClusterFirewallRule;

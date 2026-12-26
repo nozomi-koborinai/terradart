@@ -12,6 +12,7 @@ import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 /// Sensitive field paths for `google_alloydb_cluster`.
 const Set<String> _googleAlloydbClusterSensitive = <String>{
   'initial_user.password',
+  'initial_user.password_wo',
 };
 
 /// Alloydb Cluster Database enum for `database_version`.
@@ -412,7 +413,7 @@ final class AlloydbClusterWeeklySchedule {
     required this.startTimes,
   });
 
-  final EnumList<AlloydbClusterDaysOfWeek>? daysOfWeek;
+  final List<AlloydbClusterDaysOfWeek>? daysOfWeek;
 
   final List<AlloydbClusterStartTimes> startTimes;
 
@@ -430,6 +431,8 @@ extension type const AlloydbClusterDaysOfWeek._(TfArg<String> _)
   AlloydbClusterDaysOfWeek.expression(String template)
     : this._(TfArg.expression(template));
   const AlloydbClusterDaysOfWeek.arg(TfArg<String> arg) : this._(arg);
+  AlloydbClusterDaysOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = AlloydbClusterDaysOfWeek._(TfArgLiteral('MONDAY'));
   static const tuesday = AlloydbClusterDaysOfWeek._(TfArgLiteral('TUESDAY'));
@@ -553,8 +556,9 @@ sealed class AlloydbClusterPassword {
       AlloydbClusterPasswordChoice;
 
   /// Sets `password_wo`.
-  const factory AlloydbClusterPassword.passwordWo(TfArg<String> passwordWo) =
-      AlloydbClusterPasswordWo;
+  const factory AlloydbClusterPassword.passwordWo(
+    Sensitive<String> passwordWo,
+  ) = AlloydbClusterPasswordWo;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -583,7 +587,7 @@ final class AlloydbClusterPasswordChoice extends AlloydbClusterPassword {
 final class AlloydbClusterPasswordWo extends AlloydbClusterPassword {
   const AlloydbClusterPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override
@@ -789,12 +793,12 @@ final class AlloydbClusterSecondaryConfig {
 /// ```dart
 /// final vpc = add(GoogleComputeNetwork('vpc', name: .literal('vpc')));
 /// final psaRange = add(GoogleComputeGlobalAddress('psa_range', name: .literal('psa-range')));
-/// const dbPassword = 'db-password';
+/// final dbPassword = variable<String>('db_password', sensitive: true);
 /// final psaConnection = add(GoogleServiceNetworkingConnection(
 ///   'psa',
 ///   network: vpc.ref,
 ///   service: .literal('servicenetworking.googleapis.com'),
-///   reservedPeeringRanges: .literal([.literal('psa-range')]),
+///   reservedPeeringRanges: [.literal('psa-range')],
 /// ));
 /// GoogleAlloydbCluster(
 ///   'app',
@@ -806,7 +810,7 @@ final class AlloydbClusterSecondaryConfig {
 ///   ),
 ///   initialUser: AlloydbClusterInitialUser(
 ///     user: .literal('postgres'),
-///     password: .passwordWo(.literal(dbPassword)),
+///     password: .passwordWo(dbPassword),
 ///     passwordWoVersion: .literal('1'),
 ///   ),
 ///   dependsOn: [psaConnection],

@@ -97,7 +97,7 @@ extension type const LogicAppIntegrationAccountBatchConfigurationFrequency._(
   static const month = LogicAppIntegrationAccountBatchConfigurationFrequency._(
     TfArgLiteral('Month'),
   );
-  static const notspecified =
+  static const notSpecified =
       LogicAppIntegrationAccountBatchConfigurationFrequency._(
         TfArgLiteral('NotSpecified'),
       );
@@ -112,7 +112,7 @@ extension type const LogicAppIntegrationAccountBatchConfigurationFrequency._(
   );
 
   static const List<LogicAppIntegrationAccountBatchConfigurationFrequency>
-  values = [day, hour, minute, month, notspecified, second, week, year];
+  values = [day, hour, minute, month, notSpecified, second, week, year];
 }
 
 /// Typed helper for the `release_criteria.recurrence.schedule` block of
@@ -133,8 +133,7 @@ final class LogicAppIntegrationAccountBatchConfigurationSchedule {
 
   final TfArg<List<num>>? monthDays;
 
-  final EnumList<LogicAppIntegrationAccountBatchConfigurationWeekDays>?
-  weekDays;
+  final List<LogicAppIntegrationAccountBatchConfigurationWeekDays>? weekDays;
 
   final List<LogicAppIntegrationAccountBatchConfigurationMonthly>? monthly;
 
@@ -161,6 +160,9 @@ extension type const LogicAppIntegrationAccountBatchConfigurationWeekDays._(
   const LogicAppIntegrationAccountBatchConfigurationWeekDays.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  LogicAppIntegrationAccountBatchConfigurationWeekDays.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday = LogicAppIntegrationAccountBatchConfigurationWeekDays._(
     TfArgLiteral('Friday'),

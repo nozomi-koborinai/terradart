@@ -151,7 +151,7 @@ final class FrontdoorRulesEngineMatchCondition {
 
   final TfArg<String>? selector;
 
-  final EnumList<FrontdoorRulesEngineTransform>? transform;
+  final List<FrontdoorRulesEngineTransform>? transform;
 
   final TfArg<List<String>>? value;
 
@@ -181,44 +181,44 @@ extension type const FrontdoorRulesEngineOperator._(TfArg<String> _)
   static const ipmatch = FrontdoorRulesEngineOperator._(
     TfArgLiteral('IPMatch'),
   );
-  static const geomatch = FrontdoorRulesEngineOperator._(
+  static const geoMatch = FrontdoorRulesEngineOperator._(
     TfArgLiteral('GeoMatch'),
   );
   static const equal = FrontdoorRulesEngineOperator._(TfArgLiteral('Equal'));
   static const contains = FrontdoorRulesEngineOperator._(
     TfArgLiteral('Contains'),
   );
-  static const lessthan = FrontdoorRulesEngineOperator._(
+  static const lessThan = FrontdoorRulesEngineOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const greaterthan = FrontdoorRulesEngineOperator._(
+  static const greaterThan = FrontdoorRulesEngineOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const lessthanorequal = FrontdoorRulesEngineOperator._(
+  static const lessThanOrEqual = FrontdoorRulesEngineOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
-  static const greaterthanorequal = FrontdoorRulesEngineOperator._(
+  static const greaterThanOrEqual = FrontdoorRulesEngineOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const beginswith = FrontdoorRulesEngineOperator._(
+  static const beginsWith = FrontdoorRulesEngineOperator._(
     TfArgLiteral('BeginsWith'),
   );
-  static const endswith = FrontdoorRulesEngineOperator._(
+  static const endsWith = FrontdoorRulesEngineOperator._(
     TfArgLiteral('EndsWith'),
   );
 
   static const List<FrontdoorRulesEngineOperator> values = [
     any,
     ipmatch,
-    geomatch,
+    geoMatch,
     equal,
     contains,
-    lessthan,
-    greaterthan,
-    lessthanorequal,
-    greaterthanorequal,
-    beginswith,
-    endswith,
+    lessThan,
+    greaterThan,
+    lessThanOrEqual,
+    greaterThanOrEqual,
+    beginsWith,
+    endsWith,
   ];
 }
 
@@ -230,31 +230,33 @@ extension type const FrontdoorRulesEngineTransform._(TfArg<String> _)
   FrontdoorRulesEngineTransform.expression(String template)
     : this._(TfArg.expression(template));
   const FrontdoorRulesEngineTransform.arg(TfArg<String> arg) : this._(arg);
+  FrontdoorRulesEngineTransform.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const lowercase = FrontdoorRulesEngineTransform._(
     TfArgLiteral('Lowercase'),
   );
-  static const removenulls = FrontdoorRulesEngineTransform._(
+  static const removeNulls = FrontdoorRulesEngineTransform._(
     TfArgLiteral('RemoveNulls'),
   );
   static const trim = FrontdoorRulesEngineTransform._(TfArgLiteral('Trim'));
   static const uppercase = FrontdoorRulesEngineTransform._(
     TfArgLiteral('Uppercase'),
   );
-  static const urldecode = FrontdoorRulesEngineTransform._(
+  static const urlDecode = FrontdoorRulesEngineTransform._(
     TfArgLiteral('UrlDecode'),
   );
-  static const urlencode = FrontdoorRulesEngineTransform._(
+  static const urlEncode = FrontdoorRulesEngineTransform._(
     TfArgLiteral('UrlEncode'),
   );
 
   static const List<FrontdoorRulesEngineTransform> values = [
     lowercase,
-    removenulls,
+    removeNulls,
     trim,
     uppercase,
-    urldecode,
-    urlencode,
+    urlDecode,
+    urlEncode,
   ];
 }
 
@@ -267,56 +269,56 @@ extension type const FrontdoorRulesEngineVariable._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FrontdoorRulesEngineVariable.arg(TfArg<String> arg) : this._(arg);
 
-  static const ismobile = FrontdoorRulesEngineVariable._(
+  static const isMobile = FrontdoorRulesEngineVariable._(
     TfArgLiteral('IsMobile'),
   );
-  static const remoteaddr = FrontdoorRulesEngineVariable._(
+  static const remoteAddr = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RemoteAddr'),
   );
-  static const requestmethod = FrontdoorRulesEngineVariable._(
+  static const requestMethod = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestMethod'),
   );
-  static const querystring = FrontdoorRulesEngineVariable._(
+  static const queryString = FrontdoorRulesEngineVariable._(
     TfArgLiteral('QueryString'),
   );
-  static const postargs = FrontdoorRulesEngineVariable._(
+  static const postArgs = FrontdoorRulesEngineVariable._(
     TfArgLiteral('PostArgs'),
   );
-  static const requesturi = FrontdoorRulesEngineVariable._(
+  static const requestUri = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestUri'),
   );
-  static const requestpath = FrontdoorRulesEngineVariable._(
+  static const requestPath = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestPath'),
   );
-  static const requestfilename = FrontdoorRulesEngineVariable._(
+  static const requestFilename = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestFilename'),
   );
-  static const requestfilenameextension = FrontdoorRulesEngineVariable._(
+  static const requestFilenameExtension = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestFilenameExtension'),
   );
-  static const requestheader = FrontdoorRulesEngineVariable._(
+  static const requestHeader = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestHeader'),
   );
-  static const requestbody = FrontdoorRulesEngineVariable._(
+  static const requestBody = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestBody'),
   );
-  static const requestscheme = FrontdoorRulesEngineVariable._(
+  static const requestScheme = FrontdoorRulesEngineVariable._(
     TfArgLiteral('RequestScheme'),
   );
 
   static const List<FrontdoorRulesEngineVariable> values = [
-    ismobile,
-    remoteaddr,
-    requestmethod,
-    querystring,
-    postargs,
-    requesturi,
-    requestpath,
-    requestfilename,
-    requestfilenameextension,
-    requestheader,
-    requestbody,
-    requestscheme,
+    isMobile,
+    remoteAddr,
+    requestMethod,
+    queryString,
+    postArgs,
+    requestUri,
+    requestPath,
+    requestFilename,
+    requestFilenameExtension,
+    requestHeader,
+    requestBody,
+    requestScheme,
   ];
 }
 

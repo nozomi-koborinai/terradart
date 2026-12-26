@@ -36,7 +36,7 @@ final class AwsCloudfrontFunction extends Resource {
     super.localName, {
     required TfArg<String> code,
     TfArg<String>? comment,
-    TfArg<List<RefTo<AwsCloudfrontKeyValueStore>>>? keyValueStoreAssociations,
+    List<RefTo<AwsCloudfrontKeyValueStore>>? keyValueStoreAssociations,
     required TfArg<String> name,
     TfArg<bool>? publish,
     required CloudfrontFunctionRuntime runtime,

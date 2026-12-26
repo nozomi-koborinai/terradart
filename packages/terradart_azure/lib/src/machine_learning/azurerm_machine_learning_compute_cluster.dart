@@ -27,13 +27,13 @@ extension type const MachineLearningComputeClusterVmPriority._(TfArg<String> _)
   static const dedicated = MachineLearningComputeClusterVmPriority._(
     TfArgLiteral('Dedicated'),
   );
-  static const lowpriority = MachineLearningComputeClusterVmPriority._(
+  static const lowPriority = MachineLearningComputeClusterVmPriority._(
     TfArgLiteral('LowPriority'),
   );
 
   static const List<MachineLearningComputeClusterVmPriority> values = [
     dedicated,
-    lowpriority,
+    lowPriority,
   ];
 }
 
@@ -46,15 +46,41 @@ final class MachineLearningComputeClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MachineLearningComputeClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MachineLearningComputeClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  MachineLearningComputeClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  MachineLearningComputeClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MachineLearningComputeClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MachineLearningComputeClusterType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MachineLearningComputeClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MachineLearningComputeClusterType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MachineLearningComputeClusterType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `scale_settings` block of

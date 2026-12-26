@@ -7,6 +7,21 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_analytics_property`.
 const Set<String> _appwriteAnalyticsPropertySensitive = <String>{};
 
+/// Analytics Property enum for `type`.
+extension type const AnalyticsPropertyType._(TfArg<String> _)
+    implements TfArg<String> {
+  AnalyticsPropertyType.variable(String name) : this._(TfArg.variable(name));
+  AnalyticsPropertyType.expression(String template)
+    : this._(TfArg.expression(template));
+  const AnalyticsPropertyType.arg(TfArg<String> arg) : this._(arg);
+
+  static const web = AnalyticsPropertyType._(TfArgLiteral('web'));
+  static const mobile = AnalyticsPropertyType._(TfArgLiteral('mobile'));
+  static const agent = AnalyticsPropertyType._(TfArgLiteral('agent'));
+
+  static const List<AnalyticsPropertyType> values = [web, mobile, agent];
+}
+
 /// Factory wrapper for `appwrite_analytics_property`.
 ///
 /// Manages an analytics property on an Appwrite Cloud project: one website, app
@@ -14,13 +29,13 @@ const Set<String> _appwriteAnalyticsPropertySensitive = <String>{};
 final class AppwriteAnalyticsProperty extends Resource {
   AppwriteAnalyticsProperty(
     super.localName, {
-    TfArg<List<String>>? allowedOrigins,
+    required TfArg<String> name,
+    AnalyticsPropertyType? type,
     TfArg<String>? domain,
+    TfArg<List<String>>? allowedOrigins,
     TfArg<bool>? enabled,
     TfArg<bool>? identifyUsers,
-    required TfArg<String> name,
     RefTo<AppwriteProject>? projectId,
-    TfArg<String>? type,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,13 +43,13 @@ final class AppwriteAnalyticsProperty extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allowed_origins': ?allowedOrigins,
+           'name': name,
+           'type': ?type,
            'domain': ?domain,
+           'allowed_origins': ?allowedOrigins,
            'enabled': ?enabled,
            'identify_users': ?identifyUsers,
-           'name': name,
            'project_id': ?projectId?.encodeAs('id'),
-           'type': ?type,
          },
        );
 

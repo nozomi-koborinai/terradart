@@ -96,17 +96,17 @@ extension type const WebApplicationFirewallPolicyGroupRateLimitBy._(
   const WebApplicationFirewallPolicyGroupRateLimitBy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const clientaddr = WebApplicationFirewallPolicyGroupRateLimitBy._(
+  static const clientAddr = WebApplicationFirewallPolicyGroupRateLimitBy._(
     TfArgLiteral('ClientAddr'),
   );
-  static const clientaddrxffheader =
+  static const clientAddrXffheader =
       WebApplicationFirewallPolicyGroupRateLimitBy._(
         TfArgLiteral('ClientAddrXFFHeader'),
       );
-  static const geolocation = WebApplicationFirewallPolicyGroupRateLimitBy._(
+  static const geoLocation = WebApplicationFirewallPolicyGroupRateLimitBy._(
     TfArgLiteral('GeoLocation'),
   );
-  static const geolocationxffheader =
+  static const geoLocationXffheader =
       WebApplicationFirewallPolicyGroupRateLimitBy._(
         TfArgLiteral('GeoLocationXFFHeader'),
       );
@@ -115,10 +115,10 @@ extension type const WebApplicationFirewallPolicyGroupRateLimitBy._(
   );
 
   static const List<WebApplicationFirewallPolicyGroupRateLimitBy> values = [
-    clientaddr,
-    clientaddrxffheader,
-    geolocation,
-    geolocationxffheader,
+    clientAddr,
+    clientAddrXffheader,
+    geoLocation,
+    geoLocationXffheader,
     none,
   ];
 }
@@ -135,16 +135,16 @@ extension type const WebApplicationFirewallPolicyRateLimitDuration._(
   const WebApplicationFirewallPolicyRateLimitDuration.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fivemins = WebApplicationFirewallPolicyRateLimitDuration._(
+  static const fiveMins = WebApplicationFirewallPolicyRateLimitDuration._(
     TfArgLiteral('FiveMins'),
   );
-  static const onemin = WebApplicationFirewallPolicyRateLimitDuration._(
+  static const oneMin = WebApplicationFirewallPolicyRateLimitDuration._(
     TfArgLiteral('OneMin'),
   );
 
   static const List<WebApplicationFirewallPolicyRateLimitDuration> values = [
-    fivemins,
-    onemin,
+    fiveMins,
+    oneMin,
   ];
 }
 
@@ -161,17 +161,17 @@ extension type const WebApplicationFirewallPolicyRuleType._(TfArg<String> _)
   static const invalid = WebApplicationFirewallPolicyRuleType._(
     TfArgLiteral('Invalid'),
   );
-  static const matchrule = WebApplicationFirewallPolicyRuleType._(
+  static const matchRule = WebApplicationFirewallPolicyRuleType._(
     TfArgLiteral('MatchRule'),
   );
-  static const ratelimitrule = WebApplicationFirewallPolicyRuleType._(
+  static const rateLimitRule = WebApplicationFirewallPolicyRuleType._(
     TfArgLiteral('RateLimitRule'),
   );
 
   static const List<WebApplicationFirewallPolicyRuleType> values = [
     invalid,
-    matchrule,
-    ratelimitrule,
+    matchRule,
+    rateLimitRule,
   ];
 }
 
@@ -193,7 +193,7 @@ final class WebApplicationFirewallPolicyMatchConditions {
 
   final WebApplicationFirewallPolicyOperator operator;
 
-  final EnumList<WebApplicationFirewallPolicyTransforms>? transforms;
+  final List<WebApplicationFirewallPolicyTransforms>? transforms;
 
   final List<WebApplicationFirewallPolicyMatchVariables> matchVariables;
 
@@ -220,34 +220,34 @@ extension type const WebApplicationFirewallPolicyOperator._(TfArg<String> _)
   static const any = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('Any'),
   );
-  static const beginswith = WebApplicationFirewallPolicyOperator._(
+  static const beginsWith = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('BeginsWith'),
   );
   static const contains = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('Contains'),
   );
-  static const endswith = WebApplicationFirewallPolicyOperator._(
+  static const endsWith = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('EndsWith'),
   );
   static const equal = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('Equal'),
   );
-  static const geomatch = WebApplicationFirewallPolicyOperator._(
+  static const geoMatch = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('GeoMatch'),
   );
-  static const greaterthan = WebApplicationFirewallPolicyOperator._(
+  static const greaterThan = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal = WebApplicationFirewallPolicyOperator._(
+  static const greaterThanOrEqual = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
   static const ipmatch = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('IPMatch'),
   );
-  static const lessthan = WebApplicationFirewallPolicyOperator._(
+  static const lessThan = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal = WebApplicationFirewallPolicyOperator._(
+  static const lessThanOrEqual = WebApplicationFirewallPolicyOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
   static const regex = WebApplicationFirewallPolicyOperator._(
@@ -256,16 +256,16 @@ extension type const WebApplicationFirewallPolicyOperator._(TfArg<String> _)
 
   static const List<WebApplicationFirewallPolicyOperator> values = [
     any,
-    beginswith,
+    beginsWith,
     contains,
-    endswith,
+    endsWith,
     equal,
-    geomatch,
-    greaterthan,
-    greaterthanorequal,
+    geoMatch,
+    greaterThan,
+    greaterThanOrEqual,
     ipmatch,
-    lessthan,
-    lessthanorequal,
+    lessThan,
+    lessThanOrEqual,
     regex,
   ];
 }
@@ -279,23 +279,25 @@ extension type const WebApplicationFirewallPolicyTransforms._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const WebApplicationFirewallPolicyTransforms.arg(TfArg<String> arg)
     : this._(arg);
+  WebApplicationFirewallPolicyTransforms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const htmlentitydecode = WebApplicationFirewallPolicyTransforms._(
+  static const htmlEntityDecode = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('HtmlEntityDecode'),
   );
   static const lowercase = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('Lowercase'),
   );
-  static const removenulls = WebApplicationFirewallPolicyTransforms._(
+  static const removeNulls = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('RemoveNulls'),
   );
   static const trim = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('Trim'),
   );
-  static const urldecode = WebApplicationFirewallPolicyTransforms._(
+  static const urlDecode = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('UrlDecode'),
   );
-  static const urlencode = WebApplicationFirewallPolicyTransforms._(
+  static const urlEncode = WebApplicationFirewallPolicyTransforms._(
     TfArgLiteral('UrlEncode'),
   );
   static const uppercase = WebApplicationFirewallPolicyTransforms._(
@@ -303,12 +305,12 @@ extension type const WebApplicationFirewallPolicyTransforms._(TfArg<String> _)
   );
 
   static const List<WebApplicationFirewallPolicyTransforms> values = [
-    htmlentitydecode,
+    htmlEntityDecode,
     lowercase,
-    removenulls,
+    removeNulls,
     trim,
-    urldecode,
-    urlencode,
+    urlDecode,
+    urlEncode,
     uppercase,
   ];
 }
@@ -343,40 +345,40 @@ extension type const WebApplicationFirewallPolicyVariableName._(TfArg<String> _)
   const WebApplicationFirewallPolicyVariableName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const postargs = WebApplicationFirewallPolicyVariableName._(
+  static const postArgs = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('PostArgs'),
   );
-  static const querystring = WebApplicationFirewallPolicyVariableName._(
+  static const queryString = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('QueryString'),
   );
-  static const remoteaddr = WebApplicationFirewallPolicyVariableName._(
+  static const remoteAddr = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('RemoteAddr'),
   );
-  static const requestbody = WebApplicationFirewallPolicyVariableName._(
+  static const requestBody = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('RequestBody'),
   );
-  static const requestcookies = WebApplicationFirewallPolicyVariableName._(
+  static const requestCookies = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('RequestCookies'),
   );
-  static const requestheaders = WebApplicationFirewallPolicyVariableName._(
+  static const requestHeaders = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('RequestHeaders'),
   );
-  static const requestmethod = WebApplicationFirewallPolicyVariableName._(
+  static const requestMethod = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('RequestMethod'),
   );
-  static const requesturi = WebApplicationFirewallPolicyVariableName._(
+  static const requestUri = WebApplicationFirewallPolicyVariableName._(
     TfArgLiteral('RequestUri'),
   );
 
   static const List<WebApplicationFirewallPolicyVariableName> values = [
-    postargs,
-    querystring,
-    remoteaddr,
-    requestbody,
-    requestcookies,
-    requestheaders,
-    requestmethod,
-    requesturi,
+    postArgs,
+    queryString,
+    remoteAddr,
+    requestBody,
+    requestCookies,
+    requestHeaders,
+    requestMethod,
+    requestUri,
   ];
 }
 
@@ -456,21 +458,21 @@ extension type const WebApplicationFirewallPolicyExceptionMatchVariable._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const remoteaddr =
+  static const remoteAddr =
       WebApplicationFirewallPolicyExceptionMatchVariable._(
         TfArgLiteral('RemoteAddr'),
       );
-  static const requestheader =
+  static const requestHeader =
       WebApplicationFirewallPolicyExceptionMatchVariable._(
         TfArgLiteral('RequestHeader'),
       );
-  static const requesturi =
+  static const requestUri =
       WebApplicationFirewallPolicyExceptionMatchVariable._(
         TfArgLiteral('RequestURI'),
       );
 
   static const List<WebApplicationFirewallPolicyExceptionMatchVariable> values =
-      [remoteaddr, requestheader, requesturi];
+      [remoteAddr, requestHeader, requestUri];
 }
 
 /// `selector_match_operator` — derived from the provider schema description.
@@ -492,7 +494,7 @@ extension type const WebApplicationFirewallPolicyExceptionSelectorMatchOperator.
       WebApplicationFirewallPolicyExceptionSelectorMatchOperator._(
         TfArgLiteral('Contains'),
       );
-  static const endswith =
+  static const endsWith =
       WebApplicationFirewallPolicyExceptionSelectorMatchOperator._(
         TfArgLiteral('EndsWith'),
       );
@@ -500,13 +502,13 @@ extension type const WebApplicationFirewallPolicyExceptionSelectorMatchOperator.
       WebApplicationFirewallPolicyExceptionSelectorMatchOperator._(
         TfArgLiteral('Equals'),
       );
-  static const startswith =
+  static const startsWith =
       WebApplicationFirewallPolicyExceptionSelectorMatchOperator._(
         TfArgLiteral('StartsWith'),
       );
 
   static const List<WebApplicationFirewallPolicyExceptionSelectorMatchOperator>
-  values = [contains, endswith, equals, startswith];
+  values = [contains, endsWith, equals, startsWith];
 }
 
 /// `value_match_operator` — derived from the provider schema description.
@@ -524,7 +526,7 @@ extension type const WebApplicationFirewallPolicyValueMatchOperator._(
   static const contains = WebApplicationFirewallPolicyValueMatchOperator._(
     TfArgLiteral('Contains'),
   );
-  static const endswith = WebApplicationFirewallPolicyValueMatchOperator._(
+  static const endsWith = WebApplicationFirewallPolicyValueMatchOperator._(
     TfArgLiteral('EndsWith'),
   );
   static const equals = WebApplicationFirewallPolicyValueMatchOperator._(
@@ -533,16 +535,16 @@ extension type const WebApplicationFirewallPolicyValueMatchOperator._(
   static const ipmatch = WebApplicationFirewallPolicyValueMatchOperator._(
     TfArgLiteral('IPMatch'),
   );
-  static const startswith = WebApplicationFirewallPolicyValueMatchOperator._(
+  static const startsWith = WebApplicationFirewallPolicyValueMatchOperator._(
     TfArgLiteral('StartsWith'),
   );
 
   static const List<WebApplicationFirewallPolicyValueMatchOperator> values = [
     contains,
-    endswith,
+    endsWith,
     equals,
     ipmatch,
-    startswith,
+    startsWith,
   ];
 }
 
@@ -633,54 +635,54 @@ extension type const WebApplicationFirewallPolicyExclusionMatchVariable._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const requestargkeys =
+  static const requestArgKeys =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestArgKeys'),
       );
-  static const requestargnames =
+  static const requestArgNames =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestArgNames'),
       );
-  static const requestargvalues =
+  static const requestArgValues =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestArgValues'),
       );
-  static const requestcookiekeys =
+  static const requestCookieKeys =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestCookieKeys'),
       );
-  static const requestcookienames =
+  static const requestCookieNames =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestCookieNames'),
       );
-  static const requestcookievalues =
+  static const requestCookieValues =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestCookieValues'),
       );
-  static const requestheaderkeys =
+  static const requestHeaderKeys =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestHeaderKeys'),
       );
-  static const requestheadernames =
+  static const requestHeaderNames =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestHeaderNames'),
       );
-  static const requestheadervalues =
+  static const requestHeaderValues =
       WebApplicationFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestHeaderValues'),
       );
 
   static const List<WebApplicationFirewallPolicyExclusionMatchVariable> values =
       [
-        requestargkeys,
-        requestargnames,
-        requestargvalues,
-        requestcookiekeys,
-        requestcookienames,
-        requestcookievalues,
-        requestheaderkeys,
-        requestheadernames,
-        requestheadervalues,
+        requestArgKeys,
+        requestArgNames,
+        requestArgValues,
+        requestCookieKeys,
+        requestCookieNames,
+        requestCookieValues,
+        requestHeaderKeys,
+        requestHeaderNames,
+        requestHeaderValues,
       ];
 }
 
@@ -703,7 +705,7 @@ extension type const WebApplicationFirewallPolicyExclusionSelectorMatchOperator.
       WebApplicationFirewallPolicyExclusionSelectorMatchOperator._(
         TfArgLiteral('Contains'),
       );
-  static const endswith =
+  static const endsWith =
       WebApplicationFirewallPolicyExclusionSelectorMatchOperator._(
         TfArgLiteral('EndsWith'),
       );
@@ -711,17 +713,17 @@ extension type const WebApplicationFirewallPolicyExclusionSelectorMatchOperator.
       WebApplicationFirewallPolicyExclusionSelectorMatchOperator._(
         TfArgLiteral('Equals'),
       );
-  static const equalsany =
+  static const equalsAny =
       WebApplicationFirewallPolicyExclusionSelectorMatchOperator._(
         TfArgLiteral('EqualsAny'),
       );
-  static const startswith =
+  static const startsWith =
       WebApplicationFirewallPolicyExclusionSelectorMatchOperator._(
         TfArgLiteral('StartsWith'),
       );
 
   static const List<WebApplicationFirewallPolicyExclusionSelectorMatchOperator>
-  values = [contains, endswith, equals, equalsany, startswith];
+  values = [contains, endsWith, equals, equalsAny, startsWith];
 }
 
 /// Typed helper for the `managed_rules.exclusion.excluded_rule_set` block of
@@ -851,7 +853,7 @@ extension type const WebApplicationFirewallPolicyRuleAction._(TfArg<String> _)
   static const allow = WebApplicationFirewallPolicyRuleAction._(
     TfArgLiteral('Allow'),
   );
-  static const anomalyscoring = WebApplicationFirewallPolicyRuleAction._(
+  static const anomalyScoring = WebApplicationFirewallPolicyRuleAction._(
     TfArgLiteral('AnomalyScoring'),
   );
   static const block = WebApplicationFirewallPolicyRuleAction._(
@@ -869,7 +871,7 @@ extension type const WebApplicationFirewallPolicyRuleAction._(TfArg<String> _)
 
   static const List<WebApplicationFirewallPolicyRuleAction> values = [
     allow,
-    anomalyscoring,
+    anomalyScoring,
     block,
     captcha,
     jschallenge,
@@ -1011,38 +1013,38 @@ extension type const WebApplicationFirewallPolicyRuleMatchVariable._(
   const WebApplicationFirewallPolicyRuleMatchVariable.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const requestargnames =
+  static const requestArgNames =
       WebApplicationFirewallPolicyRuleMatchVariable._(
         TfArgLiteral('RequestArgNames'),
       );
-  static const requestcookienames =
+  static const requestCookieNames =
       WebApplicationFirewallPolicyRuleMatchVariable._(
         TfArgLiteral('RequestCookieNames'),
       );
-  static const requestheadernames =
+  static const requestHeaderNames =
       WebApplicationFirewallPolicyRuleMatchVariable._(
         TfArgLiteral('RequestHeaderNames'),
       );
-  static const requestipaddress =
+  static const requestIpaddress =
       WebApplicationFirewallPolicyRuleMatchVariable._(
         TfArgLiteral('RequestIPAddress'),
       );
-  static const requestjsonargnames =
+  static const requestJsonargNames =
       WebApplicationFirewallPolicyRuleMatchVariable._(
         TfArgLiteral('RequestJSONArgNames'),
       );
-  static const requestpostargnames =
+  static const requestPostArgNames =
       WebApplicationFirewallPolicyRuleMatchVariable._(
         TfArgLiteral('RequestPostArgNames'),
       );
 
   static const List<WebApplicationFirewallPolicyRuleMatchVariable> values = [
-    requestargnames,
-    requestcookienames,
-    requestheadernames,
-    requestipaddress,
-    requestjsonargnames,
-    requestpostargnames,
+    requestArgNames,
+    requestCookieNames,
+    requestHeaderNames,
+    requestIpaddress,
+    requestJsonargNames,
+    requestPostArgNames,
   ];
 }
 
@@ -1063,13 +1065,13 @@ extension type const WebApplicationFirewallPolicyRuleSelectorMatchOperator._(
   static const equals = WebApplicationFirewallPolicyRuleSelectorMatchOperator._(
     TfArgLiteral('Equals'),
   );
-  static const equalsany =
+  static const equalsAny =
       WebApplicationFirewallPolicyRuleSelectorMatchOperator._(
         TfArgLiteral('EqualsAny'),
       );
 
   static const List<WebApplicationFirewallPolicyRuleSelectorMatchOperator>
-  values = [equals, equalsany];
+  values = [equals, equalsAny];
 }
 
 /// Factory wrapper for `azurerm_web_application_firewall_policy`.

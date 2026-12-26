@@ -13,6 +13,111 @@ const Set<String> _azurermNetappVolumeBucketWithServerSensitive = <String>{
   'server.certificate_pem',
 };
 
+/// Netapp Volume Bucket With Server enum for `permissions`.
+extension type const NetappVolumeBucketWithServerPermissions._(TfArg<String> _)
+    implements TfArg<String> {
+  NetappVolumeBucketWithServerPermissions.variable(String name)
+    : this._(TfArg.variable(name));
+  NetappVolumeBucketWithServerPermissions.expression(String template)
+    : this._(TfArg.expression(template));
+  const NetappVolumeBucketWithServerPermissions.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const readOnly = NetappVolumeBucketWithServerPermissions._(
+    TfArgLiteral('ReadOnly'),
+  );
+  static const readWrite = NetappVolumeBucketWithServerPermissions._(
+    TfArgLiteral('ReadWrite'),
+  );
+
+  static const List<NetappVolumeBucketWithServerPermissions> values = [
+    readOnly,
+    readWrite,
+  ];
+}
+
+/// Exactly one of `file_system_cifs_username`, `file_system_nfs_user` on `azurerm_netapp_volume_bucket_with_server`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.fileSystemCifsUsername(...)`.
+sealed class NetappVolumeBucketWithServerFileSystem {
+  const NetappVolumeBucketWithServerFileSystem();
+
+  /// Sets `file_system_cifs_username`.
+  const factory NetappVolumeBucketWithServerFileSystem.fileSystemCifsUsername(
+    TfArg<String> fileSystemCifsUsername,
+  ) = NetappVolumeBucketWithServerFileSystemCifsUsername;
+
+  /// Sets `file_system_nfs_user`.
+  const factory NetappVolumeBucketWithServerFileSystem.fileSystemNfsUser(
+    NetappVolumeBucketWithServerFileSystemNfsUser fileSystemNfsUser,
+  ) = NetappVolumeBucketWithServerFileSystemNfsUserChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [NetappVolumeBucketWithServerFileSystem.fileSystemCifsUsername] choice: sets `file_system_cifs_username`.
+final class NetappVolumeBucketWithServerFileSystemCifsUsername
+    extends NetappVolumeBucketWithServerFileSystem {
+  const NetappVolumeBucketWithServerFileSystemCifsUsername(
+    this.fileSystemCifsUsername,
+  );
+
+  final TfArg<String> fileSystemCifsUsername;
+
+  @internal
+  @override
+  String get blockKey => 'file_system_cifs_username';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'file_system_cifs_username': fileSystemCifsUsername.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'file_system_cifs_username': fileSystemCifsUsername,
+  };
+}
+
+/// The [NetappVolumeBucketWithServerFileSystem.fileSystemNfsUser] choice: sets `file_system_nfs_user`.
+final class NetappVolumeBucketWithServerFileSystemNfsUserChoice
+    extends NetappVolumeBucketWithServerFileSystem {
+  const NetappVolumeBucketWithServerFileSystemNfsUserChoice(
+    this.fileSystemNfsUser,
+  );
+
+  final NetappVolumeBucketWithServerFileSystemNfsUser fileSystemNfsUser;
+
+  @internal
+  @override
+  String get blockKey => 'file_system_nfs_user';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'file_system_nfs_user': fileSystemNfsUser.encode(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'file_system_nfs_user': TfArg.literal(fileSystemNfsUser.encode()),
+  };
+}
+
 /// Typed helper for the `file_system_nfs_user` block of
 /// `azurerm_netapp_volume_bucket_with_server` (derived from provider schema).
 @immutable
@@ -79,7 +184,8 @@ final class NetappVolumeBucketWithServer {
 
   final TfArg<String> fqdn;
 
-  final TfArg<String>? onCertificateConflictAction;
+  final NetappVolumeBucketWithServerOnCertificateConflictAction?
+  onCertificateConflictAction;
 
   @internal
   Map<String, Object?> encode() => {
@@ -89,16 +195,41 @@ final class NetappVolumeBucketWithServer {
   };
 }
 
+/// `on_certificate_conflict_action` — derived from the provider schema description.
+extension type const NetappVolumeBucketWithServerOnCertificateConflictAction._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  NetappVolumeBucketWithServerOnCertificateConflictAction.variable(String name)
+    : this._(TfArg.variable(name));
+  NetappVolumeBucketWithServerOnCertificateConflictAction.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const NetappVolumeBucketWithServerOnCertificateConflictAction.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const fail = NetappVolumeBucketWithServerOnCertificateConflictAction._(
+    TfArgLiteral('Fail'),
+  );
+  static const update =
+      NetappVolumeBucketWithServerOnCertificateConflictAction._(
+        TfArgLiteral('Update'),
+      );
+
+  static const List<NetappVolumeBucketWithServerOnCertificateConflictAction>
+  values = [fail, update];
+}
+
 /// Factory wrapper for `azurerm_netapp_volume_bucket_with_server`.
 final class AzurermNetappVolumeBucketWithServer extends Resource {
   AzurermNetappVolumeBucketWithServer(
     super.localName, {
-    TfArg<String>? fileSystemCifsUsername,
+    required NetappVolumeBucketWithServerFileSystem fileSystem,
     required TfArg<String> name,
     TfArg<String>? path,
-    TfArg<String>? permissions,
+    NetappVolumeBucketWithServerPermissions? permissions,
     required RefTo<AzurermNetappVolume> volumeId,
-    NetappVolumeBucketWithServerFileSystemNfsUser? fileSystemNfsUser,
     NetappVolumeBucketWithServerKeyVault? keyVault,
     required NetappVolumeBucketWithServer server,
     super.lifecycle,
@@ -108,13 +239,11 @@ final class AzurermNetappVolumeBucketWithServer extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'file_system_cifs_username': ?fileSystemCifsUsername,
+           ...fileSystem.argMap,
            'name': name,
            'path': ?path,
            'permissions': ?permissions,
            'volume_id': volumeId.encodeAs('id'),
-           if (fileSystemNfsUser != null)
-             'file_system_nfs_user': TfArg.literal(fileSystemNfsUser.encode()),
            if (keyVault != null) 'key_vault': TfArg.literal(keyVault.encode()),
            'server': TfArg.literal(server.encode()),
          },

@@ -48,6 +48,18 @@ void main() {
     });
   });
 
+  test('templateExpression unwraps one interpolation and quotes the rest', () {
+    expect(templateExpression(r'${var.a}'), 'var.a');
+    expect(templateExpression(r'${var.m["}"]}'), r'var.m["}"]');
+    expect(templateExpression(r'${var.a}${var.b}'), r'"${var.a}${var.b}"');
+    expect(templateExpression(r'${~ var.a ~}'), r'"${~ var.a ~}"');
+    expect(templateExpression('a "b" \\ c\n'), r'"a \"b\" \\ c\n"');
+    expect(
+      templateExpression(r'%{ if var.a == "x" }"y"%{ endif } $${z}'),
+      r'"%{ if var.a == "x" }\"y\"%{ endif } $${z}"',
+    );
+  });
+
   group('templateVariableNames', () {
     test('finds var.<name> in interpolations and directives', () {
       expect(

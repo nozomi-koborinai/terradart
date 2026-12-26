@@ -45,7 +45,7 @@ final class GoogleCloudRunServiceIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleCloudRunService> service,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     CloudRunServiceIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleCloudRunServiceIamBinding extends Resource {
          argMap: {
            'service': service.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? service.alsoAs('location')),

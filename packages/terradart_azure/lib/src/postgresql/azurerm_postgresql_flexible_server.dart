@@ -13,6 +13,7 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 /// Sensitive field paths for `azurerm_postgresql_flexible_server`.
 const Set<String> _azurermPostgresqlFlexibleServerSensitive = <String>{
   'administrator_password',
+  'administrator_password_wo',
 };
 
 /// Postgresql Flexible Server Create enum for `create_mode`.
@@ -27,16 +28,16 @@ extension type const PostgresqlFlexibleServerCreateMode._(TfArg<String> _)
   static const defaultCase = PostgresqlFlexibleServerCreateMode._(
     TfArgLiteral('Default'),
   );
-  static const pointintimerestore = PostgresqlFlexibleServerCreateMode._(
+  static const pointInTimeRestore = PostgresqlFlexibleServerCreateMode._(
     TfArgLiteral('PointInTimeRestore'),
   );
   static const replica = PostgresqlFlexibleServerCreateMode._(
     TfArgLiteral('Replica'),
   );
-  static const revivedropped = PostgresqlFlexibleServerCreateMode._(
+  static const reviveDropped = PostgresqlFlexibleServerCreateMode._(
     TfArgLiteral('ReviveDropped'),
   );
-  static const georestore = PostgresqlFlexibleServerCreateMode._(
+  static const geoRestore = PostgresqlFlexibleServerCreateMode._(
     TfArgLiteral('GeoRestore'),
   );
   static const update = PostgresqlFlexibleServerCreateMode._(
@@ -45,10 +46,10 @@ extension type const PostgresqlFlexibleServerCreateMode._(TfArg<String> _)
 
   static const List<PostgresqlFlexibleServerCreateMode> values = [
     defaultCase,
-    pointintimerestore,
+    pointInTimeRestore,
     replica,
-    revivedropped,
-    georestore,
+    reviveDropped,
+    geoRestore,
     update,
   ];
 }
@@ -120,13 +121,13 @@ extension type const PostgresqlFlexibleServerStorageType._(TfArg<String> _)
   static const premiumLrs = PostgresqlFlexibleServerStorageType._(
     TfArgLiteral('Premium_LRS'),
   );
-  static const premiumv2Lrs = PostgresqlFlexibleServerStorageType._(
+  static const premiumV2Lrs = PostgresqlFlexibleServerStorageType._(
     TfArgLiteral('PremiumV2_LRS'),
   );
 
   static const List<PostgresqlFlexibleServerStorageType> values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
   ];
 }
 
@@ -175,7 +176,7 @@ sealed class PostgresqlFlexibleServerAdministratorPassword {
 
   /// Sets `administrator_password_wo`.
   const factory PostgresqlFlexibleServerAdministratorPassword.administratorPasswordWo(
-    TfArg<String> administratorPasswordWo,
+    Sensitive<String> administratorPasswordWo,
   ) = PostgresqlFlexibleServerAdministratorPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -224,7 +225,7 @@ final class PostgresqlFlexibleServerAdministratorPasswordWo
     this.administratorPasswordWo,
   );
 
-  final TfArg<String> administratorPasswordWo;
+  final Sensitive<String> administratorPasswordWo;
 
   @internal
   @override
@@ -348,16 +349,16 @@ extension type const PostgresqlFlexibleServerMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const PostgresqlFlexibleServerMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const samezone = PostgresqlFlexibleServerMode._(
+  static const sameZone = PostgresqlFlexibleServerMode._(
     TfArgLiteral('SameZone'),
   );
-  static const zoneredundant = PostgresqlFlexibleServerMode._(
+  static const zoneRedundant = PostgresqlFlexibleServerMode._(
     TfArgLiteral('ZoneRedundant'),
   );
 
   static const List<PostgresqlFlexibleServerMode> values = [
-    samezone,
-    zoneredundant,
+    sameZone,
+    zoneRedundant,
   ];
 }
 
@@ -370,15 +371,41 @@ final class PostgresqlFlexibleServerIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final PostgresqlFlexibleServerType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const PostgresqlFlexibleServerType._(TfArg<String> _)
+    implements TfArg<String> {
+  PostgresqlFlexibleServerType.variable(String name)
+    : this._(TfArg.variable(name));
+  PostgresqlFlexibleServerType.expression(String template)
+    : this._(TfArg.expression(template));
+  const PostgresqlFlexibleServerType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = PostgresqlFlexibleServerType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = PostgresqlFlexibleServerType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = PostgresqlFlexibleServerType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<PostgresqlFlexibleServerType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `maintenance_window` block of

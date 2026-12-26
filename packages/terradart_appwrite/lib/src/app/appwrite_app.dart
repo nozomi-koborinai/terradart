@@ -8,6 +8,18 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_app`.
 const Set<String> _appwriteAppSensitive = <String>{};
 
+/// App enum for `type`.
+extension type const AppType._(TfArg<String> _) implements TfArg<String> {
+  AppType.variable(String name) : this._(TfArg.variable(name));
+  AppType.expression(String template) : this._(TfArg.expression(template));
+  const AppType.arg(TfArg<String> arg) : this._(arg);
+
+  static const confidential = AppType._(TfArgLiteral('confidential'));
+  static const public = AppType._(TfArgLiteral('public'));
+
+  static const List<AppType> values = [confidential, public];
+}
+
 /// Factory wrapper for `appwrite_app`.
 ///
 /// Manages an app on an Appwrite Cloud project: an OAuth2 client the project's
@@ -15,28 +27,28 @@ const Set<String> _appwriteAppSensitive = <String>{};
 final class AppwriteApp extends Resource {
   AppwriteApp(
     super.localName, {
-    TfArg<String>? clientUri,
-    TfArg<List<String>>? contacts,
-    TfArg<String>? dataDeletionUrl,
-    TfArg<String>? description,
-    TfArg<bool>? deviceFlow,
-    TfArg<bool>? enabled,
-    TfArg<List<String>>? images,
-    TfArg<String>? installationRedirectUrl,
-    TfArg<List<String>>? installationScopes,
-    TfArg<List<String>>? labels,
-    TfArg<String>? logoUri,
     required TfArg<String> name,
-    TfArg<List<String>>? postLogoutRedirectUris,
-    TfArg<String>? privacyPolicyUrl,
-    RefTo<AppwriteProject>? projectId,
     required TfArg<List<String>> redirectUris,
-    TfArg<String>? supportUrl,
+    AppType? type,
+    TfArg<String>? description,
+    TfArg<bool>? enabled,
+    TfArg<bool>? deviceFlow,
+    TfArg<List<String>>? installationScopes,
+    TfArg<String>? installationRedirectUrl,
+    TfArg<List<String>>? postLogoutRedirectUris,
+    TfArg<String>? clientUri,
+    TfArg<String>? logoUri,
+    TfArg<List<String>>? images,
     TfArg<String>? tagline,
     TfArg<List<String>>? tags,
-    RefTo<AppwriteAuthTeam>? teamId,
+    TfArg<List<String>>? labels,
+    TfArg<List<String>>? contacts,
+    TfArg<String>? supportUrl,
+    TfArg<String>? privacyPolicyUrl,
     TfArg<String>? termsUrl,
-    TfArg<String>? type,
+    TfArg<String>? dataDeletionUrl,
+    RefTo<AppwriteAuthTeam>? teamId,
+    RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -44,28 +56,28 @@ final class AppwriteApp extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'client_uri': ?clientUri,
-           'contacts': ?contacts,
-           'data_deletion_url': ?dataDeletionUrl,
-           'description': ?description,
-           'device_flow': ?deviceFlow,
-           'enabled': ?enabled,
-           'images': ?images,
-           'installation_redirect_url': ?installationRedirectUrl,
-           'installation_scopes': ?installationScopes,
-           'labels': ?labels,
-           'logo_uri': ?logoUri,
            'name': name,
-           'post_logout_redirect_uris': ?postLogoutRedirectUris,
-           'privacy_policy_url': ?privacyPolicyUrl,
-           'project_id': ?projectId?.encodeAs('id'),
            'redirect_uris': redirectUris,
-           'support_url': ?supportUrl,
+           'type': ?type,
+           'description': ?description,
+           'enabled': ?enabled,
+           'device_flow': ?deviceFlow,
+           'installation_scopes': ?installationScopes,
+           'installation_redirect_url': ?installationRedirectUrl,
+           'post_logout_redirect_uris': ?postLogoutRedirectUris,
+           'client_uri': ?clientUri,
+           'logo_uri': ?logoUri,
+           'images': ?images,
            'tagline': ?tagline,
            'tags': ?tags,
-           'team_id': ?teamId?.encodeAs('id'),
+           'labels': ?labels,
+           'contacts': ?contacts,
+           'support_url': ?supportUrl,
+           'privacy_policy_url': ?privacyPolicyUrl,
            'terms_url': ?termsUrl,
-           'type': ?type,
+           'data_deletion_url': ?dataDeletionUrl,
+           'team_id': ?teamId?.encodeAs('id'),
+           'project_id': ?projectId?.encodeAs('id'),
          },
        );
 

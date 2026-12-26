@@ -295,8 +295,7 @@ final class SsmMaintenanceWindowTaskNotificationConfig {
 
   final RefTo<AwsSnsTopic>? notificationArn;
 
-  final EnumList<SsmMaintenanceWindowTaskNotificationEvents>?
-  notificationEvents;
+  final List<SsmMaintenanceWindowTaskNotificationEvents>? notificationEvents;
 
   final SsmMaintenanceWindowTaskNotificationType? notificationType;
 
@@ -319,17 +318,19 @@ extension type const SsmMaintenanceWindowTaskNotificationEvents._(
     : this._(TfArg.expression(template));
   const SsmMaintenanceWindowTaskNotificationEvents.arg(TfArg<String> arg)
     : this._(arg);
+  SsmMaintenanceWindowTaskNotificationEvents.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('All'),
   );
-  static const inprogress = SsmMaintenanceWindowTaskNotificationEvents._(
+  static const inProgress = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('InProgress'),
   );
   static const success = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('Success'),
   );
-  static const timedout = SsmMaintenanceWindowTaskNotificationEvents._(
+  static const timedOut = SsmMaintenanceWindowTaskNotificationEvents._(
     TfArgLiteral('TimedOut'),
   );
   static const cancelled = SsmMaintenanceWindowTaskNotificationEvents._(
@@ -341,9 +342,9 @@ extension type const SsmMaintenanceWindowTaskNotificationEvents._(
 
   static const List<SsmMaintenanceWindowTaskNotificationEvents> values = [
     all,
-    inprogress,
+    inProgress,
     success,
-    timedout,
+    timedOut,
     cancelled,
     failed,
   ];

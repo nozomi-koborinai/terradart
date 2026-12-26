@@ -18,6 +18,8 @@ extension type const LakeformationPermissions._(TfArg<String> _)
   LakeformationPermissions.expression(String template)
     : this._(TfArg.expression(template));
   const LakeformationPermissions.arg(TfArg<String> arg) : this._(arg);
+  LakeformationPermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = LakeformationPermissions._(TfArgLiteral('ALL'));
   static const select = LakeformationPermissions._(TfArgLiteral('SELECT'));
@@ -83,6 +85,8 @@ extension type const LakeformationPermissionsWithGrantOption._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LakeformationPermissionsWithGrantOption.arg(TfArg<String> arg)
     : this._(arg);
+  LakeformationPermissionsWithGrantOption.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const all = LakeformationPermissionsWithGrantOption._(
     TfArgLiteral('ALL'),
@@ -623,9 +627,8 @@ final class AwsLakeformationPermissions extends Resource {
     super.localName, {
     TfArg<String>? catalogId,
     required LakeformationPermissionsResource resource,
-    required EnumList<LakeformationPermissions> permissions,
-    EnumList<LakeformationPermissionsWithGrantOption>?
-    permissionsWithGrantOption,
+    required List<LakeformationPermissions> permissions,
+    List<LakeformationPermissionsWithGrantOption>? permissionsWithGrantOption,
     required TfArg<String> principal,
     TfArg<String>? region,
     super.lifecycle,
@@ -637,8 +640,9 @@ final class AwsLakeformationPermissions extends Resource {
          argMap: {
            'catalog_id': ?catalogId,
            ...resource.argMap,
-           'permissions': permissions,
-           'permissions_with_grant_option': ?permissionsWithGrantOption,
+           'permissions': permissions.encode(),
+           'permissions_with_grant_option': ?permissionsWithGrantOption
+               ?.encode(),
            'principal': principal,
            'region': ?region,
          },

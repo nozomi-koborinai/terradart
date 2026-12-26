@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ram/aws_ram_permission.dart' show AwsRamPermission;
+
 /// Sensitive field paths for `aws_ram_resource_share`.
 const Set<String> _awsRamResourceShareSensitive = <String>{};
 
@@ -29,7 +31,7 @@ final class AwsRamResourceShare extends Resource {
     super.localName, {
     TfArg<bool>? allowExternalPrincipals,
     required TfArg<String> name,
-    TfArg<List<String>>? permissionArns,
+    List<RefTo<AwsRamPermission>>? permissionArns,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     RamResourceShareConfiguration? resourceShareConfiguration,
@@ -42,7 +44,7 @@ final class AwsRamResourceShare extends Resource {
          argMap: {
            'allow_external_principals': ?allowExternalPrincipals,
            'name': name,
-           'permission_arns': ?permissionArns,
+           'permission_arns': ?permissionArns?.encodeAs('arn'),
            'region': ?region,
            'tags': ?tags,
            if (resourceShareConfiguration != null)

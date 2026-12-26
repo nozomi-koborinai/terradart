@@ -39,11 +39,49 @@ final class LoadTestEncryptionIdentity {
 
   final RefTo<AzurermUserAssignedIdentity> identityId;
 
-  final LoadTestType type;
+  final LoadTestIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_id': identityId.encodeAs('id').toTfJson(),
+    'type': type.toTfJson(),
+  };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LoadTestIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  LoadTestIdentityType.variable(String name) : this._(TfArg.variable(name));
+  LoadTestIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LoadTestIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = LoadTestIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const userAssigned = LoadTestIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<LoadTestIdentityType> values = [
+    systemAssigned,
+    userAssigned,
+  ];
+}
+
+/// Typed helper for the `identity` block of
+/// `azurerm_load_test` (derived from provider schema).
+@immutable
+final class LoadTestIdentity {
+  const LoadTestIdentity({this.identityIds, required this.type});
+
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
+
+  final LoadTestType type;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
 }
@@ -54,27 +92,17 @@ extension type const LoadTestType._(TfArg<String> _) implements TfArg<String> {
   LoadTestType.expression(String template) : this._(TfArg.expression(template));
   const LoadTestType.arg(TfArg<String> arg) : this._(arg);
 
-  static const systemassigned = LoadTestType._(TfArgLiteral('SystemAssigned'));
-  static const userassigned = LoadTestType._(TfArgLiteral('UserAssigned'));
+  static const userAssigned = LoadTestType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = LoadTestType._(TfArgLiteral('SystemAssigned'));
+  static const systemAssignedUserAssigned = LoadTestType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
 
-  static const List<LoadTestType> values = [systemassigned, userassigned];
-}
-
-/// Typed helper for the `identity` block of
-/// `azurerm_load_test` (derived from provider schema).
-@immutable
-final class LoadTestIdentity {
-  const LoadTestIdentity({this.identityIds, required this.type});
-
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
-
-  final TfArg<String> type;
-
-  @internal
-  Map<String, Object?> encode() => {
-    'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
-    'type': type.toTfJson(),
-  };
+  static const List<LoadTestType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_load_test`.

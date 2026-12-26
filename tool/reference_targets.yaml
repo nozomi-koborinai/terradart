@@ -3,7 +3,7 @@
 # `terradart wrap --reference-targets` reads the section of the lane's
 # provider source. Each rule types every curated resource and data source
 # input whose dotted path (from the root, `network_interface.subnetwork`)
-# matches `slots` as `RefTo<Target>` — `TfArg<List<RefTo<Target>>>` for a list — and
+# matches `slots` as `RefTo<Target>` — `List<RefTo<Target>>` for a list — and
 # encodes it as `attribute` of the referenced block. The rules are name
 # patterns on purpose: a resource a later provider pin adds gets typed
 # references by the weekly schema bump with no edit here.
@@ -48,12 +48,12 @@
 #
 # A section entry `- principals: IamPrincipal` types every input whose path
 # matches its `slots`, on a type its `types` matches, as the hand-written
-# `IamPrincipal` of `terradart_google` (`TfArg<List<IamPrincipal>>` for a
+# `IamPrincipal` of `terradart_google` (`List<IamPrincipal>` for a
 # list): `member: runtime.principal`, `member: .user('a@example.com')`. A
 # curated block with a computed `member` attribute (a service account, a
 # service agent) carries the `principal` getter. On appwrite the entry names
 # `AppwritePermission` of `terradart_appwrite`:
-# `permissions: .literal([.read(.any), .write(.team(editors.ref))])`.
+# `permissions: [.read(.any), .write(.team(editors.ref))]`.
 #
 # A section entry `- inherit: <provider source>` takes that section's rules
 # for a lane whose inputs name the other lane's resources (google-beta →
@@ -77,8 +77,8 @@
 # quotes, where `\.` is the dot). Enum-typed inputs and inputs an override
 # types by hand stay as they are; a member of a sealed group is typed inside
 # its variant.
-# Sensitive inputs stay `Sensitive<String>` and match no rule: a `RefTo`
-# takes the `.literal` synth rejects at a sensitive path.
+# Sensitive and write-only inputs stay `Sensitive<String>` and match no rule:
+# a `RefTo` takes the `.literal` synth rejects at a sensitive path.
 # wrap also fails on a matched input that stays a string
 # (`reference input not typed:`): type it, or exclude it with the reason.
 # An input of a derived helper no constructor input takes is typed in that
@@ -641,6 +641,7 @@ hashicorp/google:
       data.google_artifact_registry_repository_iam_policy.repository: google_artifact_registry_repository.name
       data.google_backup_dr_backup.backup_vault_id: google_backup_dr_backup_vault.backup_vault_id
       data.google_backup_dr_data_source.backup_vault_id: google_backup_dr_backup_vault.backup_vault_id
+      data.google_backup_dr_data_sources.backup_vault_id: google_backup_dr_backup_vault.backup_vault_id
       data.google_beyondcorp_security_gateway_application_iam_policy.application_id: google_beyondcorp_security_gateway_application.application_id
       data.google_beyondcorp_security_gateway_application_iam_policy.security_gateway_id: google_beyondcorp_security_gateway.security_gateway_id
       data.google_beyondcorp_security_gateway_iam_policy.security_gateway_id: google_beyondcorp_security_gateway.security_gateway_id
@@ -759,6 +760,7 @@ hashicorp/google:
       data.google_network_connectivity_hub_iam_policy.hub: google_network_connectivity_hub.name
       data.google_network_management_connectivity_test_run.name: google_network_management_connectivity_test.name
       data.google_network_security_address_group_iam_policy.name: google_network_security_address_group.name
+      data.google_oracle_database_db_nodes.cloud_vm_cluster: google_oracle_database_cloud_vm_cluster.cloud_vm_cluster_id
       data.google_oracle_database_db_servers.cloud_exadata_infrastructure: google_oracle_database_cloud_exadata_infrastructure.cloud_exadata_infrastructure_id
       data.google_parameter_manager_parameter_version.parameter: google_parameter_manager_parameter.parameter_id
       data.google_parameter_manager_parameter_version_render.parameter: google_parameter_manager_parameter.parameter_id
@@ -830,6 +832,7 @@ hashicorp/google:
       google_access_context_manager_service_perimeters.service_perimeters.status.egress_policies.egress_from.sources.access_level: google_access_context_manager_access_level.name
       google_access_context_manager_service_perimeters.service_perimeters.status.ingress_policies.ingress_from.sources.access_level: google_access_context_manager_access_level.name
       google_active_directory_domain.authorized_networks: google_compute_network.id
+      google_active_directory_domain_trust.domain: google_active_directory_domain.domain_name
       google_agent_identity_auth_provider.auth_provider_type_params.xaa_auth_provider.id_token_input.id_jag_auth_provider: google_agent_identity_auth_provider.id
       google_agent_registry_binding.auth_provider_binding.auth_provider: google_agent_identity_auth_provider.id
       google_agentic_applications_analyst_agent_persona.artifact_examples.resource.bigquery_resource.bigquery_dataset: google_bigquery_dataset.id
@@ -850,6 +853,7 @@ hashicorp/google:
       google_apigee_addons_config.org: google_apigee_organization.name
       google_apigee_api_deployment.environment: google_apigee_environment.name
       google_apigee_api_deployment.proxy_id: google_apigee_api.name
+      google_apigee_api_product.environments: google_apigee_environment.name
       google_apigee_api_product.space: google_apigee_space.space_id
       google_apigee_control_plane_access.name: google_apigee_organization.name
       google_apigee_datastore.datastore_config.dataset_name: google_bigquery_dataset.dataset_id
@@ -958,6 +962,7 @@ hashicorp/google:
       google_ces_agent.remote_dialogflow_agent.agent: google_dialogflow_cx_agent.id
       google_ces_agent.tools: google_ces_tool.id
       google_ces_agent.transfer_rules.child_agent: google_ces_agent.id
+      google_ces_app.guardrails: google_ces_guardrail.id
       google_ces_app_root_agent_association.agent_id: google_ces_agent.agent_id
       google_ces_example.messages.chunks.agent_transfer.target_agent: google_ces_agent.id
       google_ces_example.messages.chunks.tool_call.tool: google_ces_tool.id
@@ -976,6 +981,7 @@ hashicorp/google:
       google_chronicle_data_table_row.data_table_id: google_chronicle_data_table.data_table_id
       google_chronicle_findings_refinement_deployment.detection_exclusion_application.rules: google_chronicle_rule.id
       google_chronicle_findings_refinement_deployment.findings_refinement: google_chronicle_findings_refinement.name
+      google_chronicle_native_dashboard.charts.dashboard_chart: google_chronicle_dashboard_chart.name
       google_chronicle_reference_list.scope_info.reference_list_scope.scope_names: google_chronicle_data_access_scope.name
       google_chronicle_retrohunt.rule: google_chronicle_rule.rule_id
       google_chronicle_rule.scope: google_chronicle_data_access_scope.id
@@ -983,6 +989,7 @@ hashicorp/google:
       google_cloud_run_service.template.spec.containers.env.value_from.secret_key_ref.name: google_secret_manager_secret.secret_id
       google_cloud_run_service.template.spec.service_account_name: google_service_account.email
       google_cloud_run_service.template.spec.volumes.secret.secret_name: google_secret_manager_secret.secret_id
+      google_cloud_run_v2_instance.volumes.cloud_sql_instance.instances: google_sql_database_instance.connection_name
       google_cloud_run_v2_instance.volumes.secret.secret: google_secret_manager_secret.secret_id
       google_cloud_run_v2_job.template.template.volumes.cloud_sql_instance.instances: google_sql_database_instance.connection_name
       google_cloud_run_v2_job.template.template.vpc_access.connector: google_vpc_access_connector.id
@@ -1024,6 +1031,7 @@ hashicorp/google:
       google_clouddeploy_target.execution_configs.private_pool.worker_pool: google_cloudbuild_worker_pool.id
       google_clouddeploy_target.execution_configs.worker_pool: google_cloudbuild_worker_pool.id
       google_clouddeploy_target.gke.cluster: google_container_cluster.id
+      google_clouddeploy_target.multi_target.target_ids: google_clouddeploy_target.name
       google_cloudfunctions2_function.build_config.docker_repository: google_artifact_registry_repository.id
       google_cloudfunctions2_function.build_config.worker_pool: google_cloudbuild_worker_pool.id
       google_cloudfunctions2_function.service_config.secret_environment_variables.secret: google_secret_manager_secret.secret_id
@@ -1077,7 +1085,11 @@ hashicorp/google:
       google_compute_instance.boot_disk.initialize_params.storage_pool: google_compute_storage_pool.id
       google_compute_instance.resource_policies: google_compute_resource_policy.self_link
       google_compute_instance_from_template.boot_disk.initialize_params.image: google_compute_image.self_link
+      google_compute_instance_from_template.boot_disk.initialize_params.resource_policies: google_compute_resource_policy.id
+      google_compute_instance_from_template.boot_disk.initialize_params.snapshot: google_compute_snapshot.name
+      google_compute_instance_from_template.boot_disk.initialize_params.storage_pool: google_compute_storage_pool.id
       google_compute_instance_from_template.network_interface.network_attachment: google_compute_network_attachment.self_link
+      google_compute_instance_from_template.resource_policies: google_compute_resource_policy.self_link
       google_compute_instance_group.instances: google_compute_instance.id
       google_compute_instance_group_manager.resource_policies.workload_policy: google_compute_resource_policy.self_link
       google_compute_instance_template.disk.disk_encryption_key.kms_key_service_account: google_service_account.email
@@ -1090,6 +1102,9 @@ hashicorp/google:
       google_compute_instance_template.network_interface.network_attachment: google_compute_network_attachment.id
       google_compute_instance_template.resource_policies: google_compute_resource_policy.self_link
       google_compute_interconnect_attachment.interconnect: google_compute_interconnect.id
+      google_compute_interconnect_attachment_group.attachments.attachment: google_compute_interconnect_attachment.self_link
+      google_compute_interconnect_attachment_group.interconnect_group: google_compute_interconnect_group.id
+      google_compute_interconnect_group.interconnects.interconnect: google_compute_interconnect.id
       google_compute_network_edge_security_service.security_policy: google_compute_region_security_policy.self_link
       google_compute_network_firewall_policy_rule.match.dest_address_groups: google_network_security_address_group.id
       google_compute_network_firewall_policy_rule.match.src_address_groups: google_network_security_address_group.id
@@ -1134,6 +1149,7 @@ hashicorp/google:
       google_compute_region_network_firewall_policy_with_rules.rule.target_secure_tag.name: google_tags_tag_value.id
       google_compute_region_target_https_proxy.certificate_manager_certificates: google_certificate_manager_certificate.id
       google_compute_router.ncc_gateway: google_network_connectivity_spoke.id
+      google_compute_router_interface.interconnect_attachment: google_compute_interconnect_attachment.self_link
       google_compute_router_interface.redundant_interface: google_compute_router_interface.name
       google_compute_router_interface.vpn_tunnel: google_compute_vpn_tunnel.name
       google_compute_router_peer.export_policies: google_compute_router_route_policy.name
@@ -1152,6 +1168,7 @@ hashicorp/google:
       google_compute_target_pool.health_checks: google_compute_http_health_check.self_link
       google_compute_target_pool.instances: google_compute_instance.self_link
       google_compute_target_ssl_proxy.certificate_map: google_certificate_manager_certificate_map.id
+      google_compute_wire_group.endpoints.interconnects.interconnect: google_compute_interconnect.id
       google_config_deployment.worker_pool: google_cloudbuild_worker_pool.id
       google_contact_center_insights_analysis_rule.annotator_selector.summarization_config.conversation_profile: google_dialogflow_conversation_profile.id
       google_contact_center_insights_qa_question.qa_scorecard: google_contact_center_insights_qa_scorecard.qa_scorecard_id
@@ -1196,10 +1213,12 @@ hashicorp/google:
       google_data_loss_prevention_content_policy.logging_configs.log_to_big_query.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_discovery_config.targets.big_query_target.filter.table_reference.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_discovery_config.targets.cloud_sql_target.filter.database_resource_reference.instance: google_sql_database_instance.name
+      google_data_loss_prevention_job_trigger.inspect_job.actions.deidentify.transformation_config.deidentify_template: google_data_loss_prevention_deidentify_template.id
       google_data_loss_prevention_job_trigger.inspect_job.actions.deidentify.transformation_details_storage_config.table.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_job_trigger.inspect_job.actions.save_findings.output_config.table.table_id: google_bigquery_table.table_id
       google_data_loss_prevention_job_trigger.inspect_job.inspect_config.custom_info_types.stored_type.name: google_data_loss_prevention_stored_info_type.id
       google_database_migration_service_connection_profile.oracle.private_connectivity.private_connection: google_database_migration_service_private_connection.id
+      google_database_migration_service_connection_profile.postgresql.alloydb_cluster_id: google_alloydb_cluster.cluster_id
       google_database_migration_service_connection_profile.postgresql.cloud_sql_id: google_sql_database_instance.name
       google_database_migration_service_connection_profile.postgresql.private_connectivity.private_connection: google_database_migration_service_private_connection.id
       google_database_migration_service_migration_job.destination: google_database_migration_service_connection_profile.name
@@ -1237,6 +1256,7 @@ hashicorp/google:
       google_dataproc_cluster.cluster_config.staging_bucket: google_storage_bucket.name
       google_dataproc_cluster.cluster_config.temp_bucket: google_storage_bucket.name
       google_dataproc_cluster.virtual_cluster_config.auxiliary_services_config.metastore_config.dataproc_metastore_service: google_dataproc_metastore_service.id
+      google_dataproc_cluster.virtual_cluster_config.auxiliary_services_config.spark_history_server_config.dataproc_cluster: google_dataproc_cluster.id
       google_dataproc_cluster.virtual_cluster_config.kubernetes_cluster_config.gke_cluster_config.gke_cluster_target: google_container_cluster.id
       google_dataproc_gdc_spark_application.application_environment: google_dataproc_gdc_application_environment.name
       google_dataproc_job.placement.cluster_name: google_dataproc_cluster.name
@@ -1256,6 +1276,7 @@ hashicorp/google:
       google_datastream_private_connection.vpc_peering_config.vpc: google_compute_network.id
       google_datastream_stream.destination_config.destination_connection_profile: google_datastream_connection_profile.id
       google_datastream_stream.source_config.source_connection_profile: google_datastream_connection_profile.id
+      google_design_center_application.space: google_design_center_space.space_id
       google_developer_connect_connection.bitbucket_cloud_config.authorizer_credential.user_token_secret_version: google_secret_manager_secret_version.id
       google_developer_connect_connection.bitbucket_cloud_config.read_authorizer_credential.user_token_secret_version: google_secret_manager_secret_version.id
       google_developer_connect_connection.bitbucket_cloud_config.webhook_secret_secret_version: google_secret_manager_secret_version.id
@@ -1320,6 +1341,7 @@ hashicorp/google:
       google_dialogflow_cx_tool_version.parent: google_dialogflow_cx_tool.id
       google_dialogflow_cx_tool_version.tool.data_store_spec.data_store_connections.data_store: google_discovery_engine_data_store.id
       google_dialogflow_cx_webhook.parent: google_dialogflow_cx_agent.id
+      google_dialogflow_cx_webhook.security_settings: google_dialogflow_cx_security_settings.id
       google_dialogflow_generator.tools: google_dialogflow_tool.name
       google_dialogflow_intent.parent_followup_intent_name: google_dialogflow_intent.name
       google_dialogflow_tool.connector_spec.name: google_integration_connectors_connection.id
@@ -1329,6 +1351,9 @@ hashicorp/google:
       google_discovery_engine_assistant.engine_id: google_discovery_engine_search_engine.engine_id
       google_discovery_engine_chat_engine.chat_engine_config.dialogflow_agent_to_link: google_dialogflow_cx_agent.id
       google_discovery_engine_chat_engine.data_store_ids: google_discovery_engine_data_store.data_store_id
+      google_discovery_engine_control.boost_action.data_store: google_discovery_engine_data_store.name
+      google_discovery_engine_control.filter_action.data_store: google_discovery_engine_data_store.name
+      google_discovery_engine_control.promote_action.data_store: google_discovery_engine_data_store.name
       google_discovery_engine_recommendation_engine.data_store_ids: google_discovery_engine_data_store.data_store_id
       google_discovery_engine_search_engine.data_store_ids: google_discovery_engine_data_store.data_store_id
       google_discovery_engine_serving_config.boost_control_ids: google_discovery_engine_control.control_id
@@ -1464,9 +1489,11 @@ hashicorp/google:
       google_netapp_volume_snapshot.volume_name: google_netapp_volume.name
       google_network_connectivity_destination.multicloud_data_transfer_config: google_network_connectivity_multicloud_data_transfer_config.name
       google_network_connectivity_gateway_advertised_route.spoke: google_network_connectivity_spoke.name
+      google_network_connectivity_spoke.group: google_network_connectivity_group.id
       google_network_connectivity_spoke.linked_interconnect_attachments.uris: google_compute_interconnect_attachment.self_link
       google_network_connectivity_spoke.linked_router_appliance_instances.instances.virtual_machine: google_compute_instance.self_link
       google_network_connectivity_spoke.linked_vpn_tunnels.uris: google_compute_vpn_tunnel.self_link
+      google_network_connectivity_transport.hub: google_network_connectivity_hub.id
       google_network_management_connectivity_test.destination.instance: google_compute_instance.id
       google_network_management_connectivity_test.destination.redis_cluster: google_redis_cluster.id
       google_network_management_connectivity_test.destination.redis_instance: google_redis_instance.id
@@ -1478,6 +1505,7 @@ hashicorp/google:
       google_network_security_backend_authentication_config.trust_config: google_certificate_manager_trust_config.id
       google_network_security_dns_threat_detector.excluded_networks: google_compute_network.id
       google_network_security_firewall_endpoint_association.firewall_endpoint: google_network_security_firewall_endpoint.id
+      google_network_security_firewall_endpoint_association.tls_inspection_policy: google_network_security_tls_inspection_policy.id
       google_network_security_gateway_security_policy.tls_inspection_policy: google_network_security_tls_inspection_policy.id
       google_network_security_intercept_deployment.forwarding_rule: google_compute_forwarding_rule.id
       google_network_security_intercept_deployment.intercept_deployment_group: google_network_security_intercept_deployment_group.id
@@ -1515,6 +1543,8 @@ hashicorp/google:
       google_network_services_edge_cache_service.routing.path_matcher.route_rule.route_action.cdn_policy.signed_request_keyset: google_network_services_edge_cache_keyset.id
       google_network_services_gateway.certificate_urls: google_certificate_manager_certificate.id
       google_network_services_gateway.server_tls_policy: google_network_security_server_tls_policy.id
+      google_network_services_grpc_route.gateways: google_network_services_gateway.id
+      google_network_services_grpc_route.meshes: google_network_services_mesh.id
       google_network_services_http_route.gateways: google_network_services_gateway.id
       google_network_services_http_route.meshes: google_network_services_mesh.id
       google_network_services_lb_edge_extension.extension_chains.extensions.service: google_network_services_wasm_plugin.id
@@ -1538,6 +1568,7 @@ hashicorp/google:
       google_network_services_tcp_route.meshes: google_network_services_mesh.id
       google_network_services_tls_route.gateways: google_network_services_gateway.id
       google_network_services_tls_route.meshes: google_network_services_mesh.id
+      google_oracle_database_autonomous_database.source_config.autonomous_database: google_oracle_database_autonomous_database.name
       google_oracle_database_cloud_vm_cluster.odb_dns_zone: google_oracle_database_odb_dns_zone.id
       google_oracle_database_goldengate_connection.properties.goldengate_connection_properties.goldengate_deployment_id: google_oracle_database_goldengate_deployment.id
       google_organization_access_approval_settings.active_key_version: google_kms_crypto_key_version.name
@@ -1590,6 +1621,7 @@ hashicorp/google:
       google_securityposture_posture_deployment.posture_id: google_securityposture_posture.name
       google_service_networking_connection.reserved_peering_ranges: google_compute_global_address.name
       google_site_verification_owner.web_resource_id: google_site_verification_web_resource.id
+      google_sql_database_instance.clone.database_names: google_sql_database.name
       google_sql_database_instance.clone.source_instance_name: google_sql_database_instance.name
       google_sql_database_instance.master_instance_name: google_sql_database_instance.name
       google_sql_database_instance.replica_names: google_sql_database_instance.name
@@ -1609,6 +1641,7 @@ hashicorp/google:
       google_transcoder_job.config.encryptions.secret_manager_key_source.secret_version: google_secret_manager_secret_version.name
       google_transcoder_job.template_id: google_transcoder_job_template.name
       google_transcoder_job_template.config.encryptions.secret_manager_key_source.secret_version: google_secret_manager_secret_version.name
+      google_vertex_ai_custom_job.job_spec.persistent_resource_id: google_vertex_ai_persistent_resource.name
       google_vertex_ai_custom_job.job_spec.psc_interface_config.network_attachment: google_compute_network_attachment.id
       google_vertex_ai_custom_job.job_spec.reserved_ip_ranges: google_compute_global_address.name
       google_vertex_ai_custom_job.job_spec.tensorboard: google_vertex_ai_tensorboard.id
@@ -1760,6 +1793,15 @@ hashicorp/aws:
   - target: aws_lambda_function
     attribute: function_name
     slots: '(^|\.)function_name$'
+    exclude:
+      # Lambda Web functions.
+      - aws_lambdaweb_function.function_name
+      - aws_lambdaweb_function_endpoint.function_name
+      - aws_lambdaweb_function_revision.function_name
+  - target: aws_lambdaweb_function
+    attribute: function_name
+    slots: '^function_name$'
+    types: '^aws_lambdaweb_'
   - target: aws_lambda_function
     attribute: arn
     slots: '(^|\.)(lambda_function_arn|function_arn|lambda_arn)$'
@@ -1812,6 +1854,8 @@ hashicorp/aws:
       aws_acmpca_certificate.certificate_authority_arn: aws_acmpca_certificate_authority.arn
       aws_acmpca_certificate_authority_certificate.certificate_authority_arn: aws_acmpca_certificate_authority.arn
       aws_acmpca_permission.certificate_authority_arn: aws_acmpca_certificate_authority.arn
+      aws_alb_listener.default_action.target_group_arn: aws_alb_target_group.arn
+      aws_alb_listener_certificate.listener_arn: aws_alb_listener.arn
       aws_alb_listener_rule.action.target_group_arn: aws_alb_target_group.arn
       aws_alb_listener_rule.listener_arn: aws_alb_listener.arn
       aws_alb_target_group_attachment.target_group_arn: aws_lb_target_group.arn
@@ -1866,7 +1910,9 @@ hashicorp/aws:
       aws_api_gateway_rest_api_policy.rest_api_id: aws_api_gateway_rest_api.id
       aws_api_gateway_rest_api_put.rest_api_id: aws_api_gateway_rest_api.id
       aws_api_gateway_stage.canary_settings.deployment_id: aws_api_gateway_deployment.id
+      aws_api_gateway_stage.client_certificate_id: aws_api_gateway_client_certificate.id
       aws_api_gateway_stage.deployment_id: aws_api_gateway_deployment.id
+      aws_api_gateway_stage.documentation_version: aws_api_gateway_documentation_version.version
       aws_api_gateway_stage.rest_api_id: aws_api_gateway_rest_api.id
       aws_api_gateway_usage_plan.api_stages.api_id: aws_api_gateway_rest_api.id
       aws_api_gateway_usage_plan.api_stages.stage: aws_api_gateway_stage.stage_name
@@ -1918,6 +1964,8 @@ hashicorp/aws:
       aws_appfabric_ingestion_destination.ingestion_arn: aws_appfabric_ingestion.arn
       aws_appflow_connector_profile.connector_profile_config.connector_profile_properties.redshift.cluster_identifier: aws_redshift_cluster.cluster_identifier
       aws_appflow_connector_profile.connector_profile_config.connector_profile_properties.redshift.data_api_role_arn: aws_iam_role.arn
+      aws_appflow_flow.destination_flow_config.connector_profile_name: aws_appflow_connector_profile.name
+      aws_appflow_flow.source_flow_config.connector_profile_name: aws_appflow_connector_profile.name
       aws_applicationinsights_application.resource_group_name: aws_resourcegroups_group.name
       aws_appmesh_gateway_route.mesh_name: aws_appmesh_mesh.name
       aws_appmesh_gateway_route.spec.grpc_route.action.target.virtual_service.virtual_service_name: aws_appmesh_virtual_service.name
@@ -1930,12 +1978,17 @@ hashicorp/aws:
       aws_appmesh_route.spec.http_route.action.weighted_target.virtual_node: aws_appmesh_virtual_node.name
       aws_appmesh_route.spec.tcp_route.action.weighted_target.virtual_node: aws_appmesh_virtual_node.name
       aws_appmesh_route.virtual_router_name: aws_appmesh_virtual_router.name
+      aws_appmesh_virtual_gateway.mesh_name: aws_appmesh_mesh.name
       aws_appmesh_virtual_gateway.spec.listener.tls.certificate.acm.certificate_arn: aws_acm_certificate.arn
+      aws_appmesh_virtual_node.mesh_name: aws_appmesh_mesh.name
       aws_appmesh_virtual_node.spec.backend.virtual_service.client_policy.tls.validation.trust.acm.certificate_authority_arns: aws_acmpca_certificate_authority.arn
+      aws_appmesh_virtual_node.spec.backend.virtual_service.virtual_service_name: aws_appmesh_virtual_service.name
       aws_appmesh_virtual_node.spec.backend_defaults.client_policy.tls.validation.trust.acm.certificate_authority_arns: aws_acmpca_certificate_authority.arn
       aws_appmesh_virtual_node.spec.listener.tls.certificate.acm.certificate_arn: aws_acm_certificate.arn
       aws_appmesh_virtual_node.spec.service_discovery.aws_cloud_map.namespace_name: aws_service_discovery_http_namespace.name
+      aws_appmesh_virtual_node.spec.service_discovery.aws_cloud_map.service_name: aws_service_discovery_service.name
       aws_appmesh_virtual_router.mesh_name: aws_appmesh_mesh.id
+      aws_appmesh_virtual_service.mesh_name: aws_appmesh_mesh.name
       aws_appmesh_virtual_service.spec.provider.virtual_node.virtual_node_name: aws_appmesh_virtual_node.name
       aws_appmesh_virtual_service.spec.provider.virtual_router.virtual_router_name: aws_appmesh_virtual_router.name
       aws_apprunner_custom_domain_association.service_arn: aws_apprunner_service.arn
@@ -2019,6 +2072,7 @@ hashicorp/aws:
       aws_autoscaling_group.mixed_instances_policy.launch_template.launch_template_specification.launch_template_name: aws_launch_template.name
       aws_autoscaling_group.mixed_instances_policy.launch_template.override.launch_template_specification.launch_template_id: aws_launch_template.id
       aws_autoscaling_group.mixed_instances_policy.launch_template.override.launch_template_specification.launch_template_name: aws_launch_template.name
+      aws_autoscaling_group.placement_group: aws_placement_group.name
       aws_autoscaling_group.service_linked_role_arn: aws_iam_role.arn
       aws_autoscaling_group.target_group_arns: aws_lb_target_group.arn
       aws_autoscaling_group.vpc_zone_identifier: aws_subnet.id
@@ -2029,10 +2083,12 @@ hashicorp/aws:
       aws_autoscaling_policy.autoscaling_group_name: aws_autoscaling_group.name
       aws_autoscaling_schedule.autoscaling_group_name: aws_autoscaling_group.name
       aws_autoscaling_traffic_source_attachment.autoscaling_group_name: aws_autoscaling_group.id
+      aws_autoscalingplans_scaling_plan.application_source.cloudformation_stack_arn: aws_cloudformation_stack.id
       aws_backup_plan.rule.copy_action.destination_vault_arn: aws_backup_vault.arn
       aws_backup_plan.rule.target_logically_air_gapped_backup_vault_arn: aws_backup_logically_air_gapped_vault.arn
       aws_backup_plan.rule.target_vault_name: aws_backup_vault.name
       aws_backup_plan.scan_setting.scanner_role_arn: aws_iam_role.arn
+      aws_backup_report_plan.report_setting.framework_arns: aws_backup_framework.arn
       aws_backup_restore_testing_selection.restore_testing_plan_name: aws_backup_restore_testing_plan.name
       aws_backup_selection.plan_id: aws_backup_plan.id
       aws_backup_vault_lock_configuration.backup_vault_name: aws_backup_vault.name
@@ -2051,6 +2107,7 @@ hashicorp/aws:
       aws_batch_job_queue.scheduling_policy_arn: aws_batch_scheduling_policy.arn
       aws_bedrock_custom_model.custom_model_kms_key_id: aws_kms_key.arn
       aws_bedrock_enforced_guardrail_configuration.guardrail_arn: aws_bedrock_guardrail.guardrail_arn
+      aws_bedrock_enforced_guardrail_configuration.guardrail_version: aws_bedrock_guardrail_version.version
       aws_bedrock_guardrail_version.guardrail_arn: aws_bedrock_guardrail.guardrail_arn
       aws_bedrockagent_agent.agent_resource_role_arn: aws_iam_role.arn
       aws_bedrockagent_agent.customer_encryption_key_arn: aws_kms_key.arn
@@ -2064,7 +2121,10 @@ hashicorp/aws:
       aws_bedrockagent_agent_knowledge_base_association.knowledge_base_id: aws_bedrockagent_knowledge_base.id
       aws_bedrockagent_data_source.knowledge_base_id: aws_bedrockagent_knowledge_base.id
       aws_bedrockagent_flow.customer_encryption_key_arn: aws_kms_key.arn
+      aws_bedrockagent_flow.definition.node.configuration.agent.agent_alias_arn: aws_bedrockagent_agent_alias.agent_alias_arn
+      aws_bedrockagent_flow.definition.node.configuration.knowledge_base.knowledge_base_id: aws_bedrockagent_knowledge_base.id
       aws_bedrockagent_flow.definition.node.configuration.prompt.source_configuration.resource.prompt_arn: aws_bedrockagent_prompt.arn
+      aws_bedrockagent_knowledge_base.knowledge_base_configuration.kendra_knowledge_base_configuration.kendra_index_arn: aws_kendra_index.arn
       aws_bedrockagent_knowledge_base.knowledge_base_configuration.sql_knowledge_base_configuration.redshift_configuration.query_engine_configuration.provisioned_configuration.cluster_identifier: aws_redshift_cluster.cluster_identifier
       aws_bedrockagent_knowledge_base.knowledge_base_configuration.sql_knowledge_base_configuration.redshift_configuration.query_engine_configuration.serverless_configuration.workgroup_arn: aws_redshiftserverless_workgroup.arn
       aws_bedrockagent_knowledge_base.storage_configuration.neptune_analytics_configuration.graph_arn: aws_neptunegraph_graph.arn
@@ -2077,12 +2137,14 @@ hashicorp/aws:
       aws_bedrockagent_knowledge_base.storage_configuration.s3_vectors_configuration.vector_bucket_arn: aws_s3vectors_vector_bucket.vector_bucket_arn
       aws_bedrockagent_prompt.customer_encryption_key_arn: aws_kms_key.arn
       aws_bedrockagent_prompt.variant.gen_ai_resource.agent.agent_identifier: aws_bedrockagent_agent_alias.agent_alias_arn
+      aws_bedrockagentcore_agent_runtime.authorizer_configuration.custom_jwt_authorizer.allowed_workload_configuration.workload_identities: aws_bedrockagentcore_workload_identity.name
       aws_bedrockagentcore_agent_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint.managed_vpc_resource.vpc_identifier: aws_vpc.id
       aws_bedrockagentcore_agent_runtime.authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.managed_vpc_resource.vpc_identifier: aws_vpc.id
       aws_bedrockagentcore_agent_runtime_endpoint.agent_runtime_id: aws_bedrockagentcore_agent_runtime.agent_runtime_id
       aws_bedrockagentcore_api_key_credential_provider.api_key_secret_config.secret_id: aws_secretsmanager_secret.id
       aws_bedrockagentcore_browser.certificate.location.secrets_manager.secret_arn: aws_secretsmanager_secret_version.arn
       aws_bedrockagentcore_code_interpreter.certificate.location.secrets_manager.secret_arn: aws_secretsmanager_secret_version.arn
+      aws_bedrockagentcore_gateway.authorizer_configuration.custom_jwt_authorizer.allowed_workload_configuration.workload_identities: aws_bedrockagentcore_workload_identity.name
       aws_bedrockagentcore_gateway.interceptor_configuration.interceptor.lambda.arn: aws_lambda_function.arn
       aws_bedrockagentcore_gateway.policy_engine_configuration.arn: aws_bedrockagentcore_policy_engine.policy_engine_arn
       aws_bedrockagentcore_gateway_rule.action.route_to_target.static_route.target_name: aws_bedrockagentcore_gateway_target.name
@@ -2096,9 +2158,13 @@ hashicorp/aws:
       aws_bedrockagentcore_gateway_target.target_configuration.http.agentcore_runtime.arn: aws_bedrockagentcore_agent_runtime.agent_runtime_arn
       aws_bedrockagentcore_gateway_target.target_configuration.mcp.api_gateway.rest_api_id: aws_api_gateway_rest_api.id
       aws_bedrockagentcore_gateway_target.target_configuration.mcp.api_gateway.stage: aws_api_gateway_stage.stage_name
+      aws_bedrockagentcore_harness.authorizer_configuration.custom_jwt_authorizer.allowed_workload_configuration.workload_identities: aws_bedrockagentcore_workload_identity.name
       aws_bedrockagentcore_harness.environment.agentcore_runtime_environment.filesystem_configuration.efs_access_point.access_point_arn: aws_efs_access_point.arn
       aws_bedrockagentcore_harness.environment.agentcore_runtime_environment.filesystem_configuration.s3_files_access_point.access_point_arn: aws_s3files_access_point.arn
       aws_bedrockagentcore_harness.memory.agentcore_memory_configuration.arn: aws_bedrockagentcore_memory.arn
+      aws_bedrockagentcore_harness.tool.config.agentcore_browser.browser_arn: aws_bedrockagentcore_browser.browser_arn
+      aws_bedrockagentcore_harness.tool.config.agentcore_code_interpreter.code_interpreter_arn: aws_bedrockagentcore_code_interpreter.code_interpreter_arn
+      aws_bedrockagentcore_harness.tool.config.agentcore_gateway.gateway_arn: aws_bedrockagentcore_gateway.gateway_arn
       aws_bedrockagentcore_memory.memory_execution_role_arn: aws_iam_role.arn
       aws_bedrockagentcore_memory.stream_delivery_resources.resource.kinesis.data_stream_arn: aws_kinesis_stream.arn
       aws_bedrockagentcore_memory_strategy.configuration.self_managed_configuration.invocation_configuration.payload_delivery_bucket_name: aws_s3_bucket.bucket
@@ -2106,9 +2172,13 @@ hashicorp/aws:
       aws_bedrockagentcore_memory_strategy.memory_id: aws_bedrockagentcore_memory.id
       aws_bedrockagentcore_online_evaluation_config.data_source_config.cloudwatch_logs.log_group_names: aws_cloudwatch_log_group.name
       aws_bedrockagentcore_online_evaluation_config.evaluation_execution_role_arn: aws_iam_role.arn
+      aws_bedrockagentcore_online_evaluation_config.evaluator.evaluator_id: aws_bedrockagentcore_evaluator.evaluator_id
       aws_bedrockagentcore_policy.policy_engine_id: aws_bedrockagentcore_policy_engine.policy_engine_id
+      aws_bedrockagentcore_registry.authorizer_configuration.custom_jwt_authorizer.allowed_workload_configuration.workload_identities: aws_bedrockagentcore_workload_identity.name
       aws_bedrockdataautomation_project.custom_output_configuration.blueprint.blueprint_arn: aws_bedrockdataautomation_blueprint.arn
+      aws_bedrockdataautomation_project.custom_output_configuration.document.fallback_blueprint.blueprint_arn: aws_bedrockdataautomation_blueprint.arn
       aws_bedrockdataautomation_project.data_automation_library_configuration.library.library_arn: aws_bedrockdataautomation_library.arn
+      aws_budgets_budget.billing_view_arn: aws_billing_view.arn
       aws_budgets_budget.notification.subscriber_sns_topic_arns: aws_sns_topic.arn
       aws_budgets_budget_action.budget_name: aws_budgets_budget.name
       aws_ce_anomaly_subscription.monitor_arn_list: aws_ce_anomaly_monitor.arn
@@ -2125,6 +2195,7 @@ hashicorp/aws:
       aws_chimesdkmediapipelines_media_insights_pipeline_configuration.resource_access_role_arn: aws_iam_role.arn
       aws_chimesdkvoice_global_settings.voice_connector.cdr_bucket: aws_s3_bucket.id
       aws_chimesdkvoice_sip_rule.target_applications.sip_media_application_id: aws_chimesdkvoice_sip_media_application.id
+      aws_cleanrooms_configured_table.table_reference.table_name: aws_glue_catalog_table.name
       aws_cleanrooms_membership.collaboration_id: aws_cleanrooms_collaboration.id
       aws_cloud9_environment_membership.environment_id: aws_cloud9_environment_ec2.id
       aws_cloud9_environment_membership.user_arn: aws_iam_user.arn
@@ -2136,7 +2207,9 @@ hashicorp/aws:
       aws_cloudformation_stack_set_instance.stack_set_name: aws_cloudformation_stack_set.name
       aws_cloudformation_type.logging_config.log_role_arn: aws_iam_role.arn
       aws_cloudfront_connection_function.connection_function_config.key_value_store_association.key_value_store_arn: aws_cloudfront_key_value_store.arn
+      aws_cloudfront_connection_group.anycast_ip_list_id: aws_cloudfront_anycast_ip_list.id
       aws_cloudfront_continuous_deployment_policy.staging_distribution_dns_names.items: aws_cloudfront_distribution.domain_name
+      aws_cloudfront_distribution.anycast_ip_list_id: aws_cloudfront_anycast_ip_list.id
       aws_cloudfront_distribution.connection_function_association.id: aws_cloudfront_connection_function.id
       aws_cloudfront_distribution.continuous_deployment_policy_id: aws_cloudfront_continuous_deployment_policy.id
       aws_cloudfront_distribution.default_cache_behavior.function_association.function_arn: aws_cloudfront_function.arn
@@ -2148,9 +2221,11 @@ hashicorp/aws:
       aws_cloudfront_distribution.ordered_cache_behavior.origin_request_policy_id: aws_cloudfront_origin_request_policy.id
       aws_cloudfront_distribution.ordered_cache_behavior.realtime_log_config_arn: aws_cloudfront_realtime_log_config.arn
       aws_cloudfront_distribution.ordered_cache_behavior.response_headers_policy_id: aws_cloudfront_response_headers_policy.id
+      aws_cloudfront_distribution.origin.s3_origin_config.origin_access_identity: aws_cloudfront_origin_access_identity.cloudfront_access_identity_path
       aws_cloudfront_distribution.origin.vpc_origin_config.vpc_origin_id: aws_cloudfront_vpc_origin.id
       aws_cloudfront_distribution.viewer_mtls_config.trust_store_config.trust_store_id: aws_cloudfront_trust_store.id
       aws_cloudfront_distribution.web_acl_id: aws_wafv2_web_acl.arn
+      aws_cloudfront_distribution_tenant.connection_group_id: aws_cloudfront_connection_group.id
       aws_cloudfront_distribution_tenant.customizations.certificate.arn: aws_acm_certificate.arn
       aws_cloudfront_distribution_tenant.customizations.web_acl.arn: aws_wafv2_web_acl.arn
       aws_cloudfront_distribution_tenant.distribution_id: aws_cloudfront_multitenant_distribution.id
@@ -2161,7 +2236,14 @@ hashicorp/aws:
       aws_cloudfront_key_group.items: aws_cloudfront_public_key.id
       aws_cloudfront_monitoring_subscription.distribution_id: aws_cloudfront_distribution.id
       aws_cloudfront_multitenant_distribution.cache_behavior.function_association.function_arn: aws_cloudfront_function.arn
+      aws_cloudfront_multitenant_distribution.cache_behavior.origin_request_policy_id: aws_cloudfront_origin_request_policy.id
+      aws_cloudfront_multitenant_distribution.cache_behavior.realtime_log_config_arn: aws_cloudfront_realtime_log_config.arn
+      aws_cloudfront_multitenant_distribution.cache_behavior.response_headers_policy_id: aws_cloudfront_response_headers_policy.id
       aws_cloudfront_multitenant_distribution.default_cache_behavior.function_association.function_arn: aws_cloudfront_function.arn
+      aws_cloudfront_multitenant_distribution.default_cache_behavior.origin_request_policy_id: aws_cloudfront_origin_request_policy.id
+      aws_cloudfront_multitenant_distribution.default_cache_behavior.realtime_log_config_arn: aws_cloudfront_realtime_log_config.arn
+      aws_cloudfront_multitenant_distribution.default_cache_behavior.response_headers_policy_id: aws_cloudfront_response_headers_policy.id
+      aws_cloudfront_multitenant_distribution.origin.vpc_origin_config.vpc_origin_id: aws_cloudfront_vpc_origin.id
       aws_cloudfront_realtime_log_config.endpoint.kinesis_stream_config.stream_arn: aws_kinesis_stream.arn
       aws_cloudfront_trust_store.ca_certificates_bundle_source.ca_certificates_bundle_s3_location.key: aws_s3_object.key
       aws_cloudfront_trust_store.ca_certificates_bundle_source.ca_certificates_bundle_s3_location.version: aws_s3_object.version_id
@@ -2182,9 +2264,11 @@ hashicorp/aws:
       aws_cloudwatch_event_endpoint.event_bus.event_bus_arn: aws_cloudwatch_event_bus.arn
       aws_cloudwatch_event_endpoint.routing_config.failover_config.primary.health_check: aws_route53_health_check.arn
       aws_cloudwatch_event_permission.event_bus_name: aws_cloudwatch_event_bus.name
+      aws_cloudwatch_event_rule.event_bus_name: aws_cloudwatch_event_bus.name
       aws_cloudwatch_event_target.batch_target.job_definition: aws_batch_job_definition.arn
       aws_cloudwatch_event_target.dead_letter_config.arn: aws_sqs_queue.arn
       aws_cloudwatch_event_target.ecs_target.task_definition_arn: aws_ecs_task_definition.arn
+      aws_cloudwatch_event_target.rule: aws_cloudwatch_event_rule.name
       aws_cloudwatch_log_anomaly_detector.log_group_arn_list: aws_cloudwatch_log_group.arn
       aws_cloudwatch_log_delivery.delivery_destination_arn: aws_cloudwatch_log_delivery_destination.arn
       aws_cloudwatch_log_delivery.delivery_source_name: aws_cloudwatch_log_delivery_source.name
@@ -2192,6 +2276,7 @@ hashicorp/aws:
       aws_cloudwatch_log_destination_policy.destination_name: aws_cloudwatch_log_destination.name
       aws_cloudwatch_log_s3_table_integration_source.integration_arn: aws_observabilityadmin_s3_table_integration.arn
       aws_cloudwatch_metric_stream.firehose_arn: aws_kinesis_firehose_delivery_stream.arn
+      aws_cloudwatch_query_definition.log_group_names: aws_cloudwatch_log_group.name
       aws_cloudwatchomni_access_grant.domain_id: aws_cloudwatchomni_domain.domain_id
       aws_cloudwatchomni_access_grant.space_id: aws_cloudwatchomni_space.space_id
       aws_cloudwatchomni_access_profile.space_id: aws_cloudwatchomni_space.space_id
@@ -2215,8 +2300,11 @@ hashicorp/aws:
       aws_codebuild_project.resource_access_role: aws_iam_role.arn
       aws_codebuild_report_group.export_config.s3_destination.encryption_key: aws_kms_key.arn
       aws_codebuild_webhook.project_name: aws_codebuild_project.name
+      aws_codecatalyst_dev_environment.project_name: aws_codecatalyst_project.name
+      aws_codecatalyst_source_repository.project_name: aws_codecatalyst_project.name
       aws_codecommit_approval_rule_template_association.approval_rule_template_name: aws_codecommit_approval_rule_template.name
       aws_codecommit_approval_rule_template_association.repository_name: aws_codecommit_repository.repository_name
+      aws_codecommit_trigger.repository_name: aws_codecommit_repository.repository_name
       aws_codeconnections_connection.host_arn: aws_codeconnections_host.arn
       aws_codedeploy_deployment_group.app_name: aws_codedeploy_app.name
       aws_codedeploy_deployment_group.autoscaling_groups: aws_autoscaling_group.name
@@ -2288,6 +2376,10 @@ hashicorp/aws:
       aws_connect_queue.instance_id: aws_connect_instance.id
       aws_connect_queue.quick_connect_ids: aws_connect_quick_connect.quick_connect_id
       aws_connect_quick_connect.instance_id: aws_connect_instance.id
+      aws_connect_quick_connect.quick_connect_config.queue_config.contact_flow_id: aws_connect_contact_flow.contact_flow_id
+      aws_connect_quick_connect.quick_connect_config.queue_config.queue_id: aws_connect_queue.queue_id
+      aws_connect_quick_connect.quick_connect_config.user_config.contact_flow_id: aws_connect_contact_flow.contact_flow_id
+      aws_connect_quick_connect.quick_connect_config.user_config.user_id: aws_connect_user.user_id
       aws_connect_routing_profile.default_outbound_queue_id: aws_connect_queue.queue_id
       aws_connect_routing_profile.instance_id: aws_connect_instance.id
       aws_connect_routing_profile.queue_configs.queue_id: aws_connect_queue.queue_id
@@ -2356,8 +2448,12 @@ hashicorp/aws:
       aws_datazone_policy_grant.domain_identifier: aws_datazone_domain.id
       aws_datazone_policy_grant.principal.project.project_identifier: aws_datazone_project.id
       aws_datazone_project.domain_identifier: aws_datazone_domain.id
+      aws_datazone_project.glossary_terms: aws_datazone_glossary_term.id
       aws_datazone_user_profile.domain_identifier: aws_datazone_domain.id
       aws_datazone_user_profile.user_identifier: aws_iam_user.arn
+      aws_dax_cluster.parameter_group_name: aws_dax_parameter_group.name
+      aws_dax_cluster.subnet_group_name: aws_dax_subnet_group.name
+      aws_db_instance.db_subnet_group_name: aws_db_subnet_group.name
       aws_db_instance.domain_auth_secret_arn: aws_secretsmanager_secret_version.arn
       aws_db_instance.domain_iam_role_name: aws_iam_role.name
       aws_db_instance.monitoring_role_arn: aws_iam_role.arn
@@ -2376,6 +2472,7 @@ hashicorp/aws:
       aws_db_proxy_target.db_cluster_identifier: aws_rds_cluster.cluster_identifier
       aws_db_proxy_target.db_proxy_name: aws_db_proxy.name
       aws_db_proxy_target.target_group_name: aws_db_proxy_default_target_group.name
+      aws_db_snapshot_copy.option_group_name: aws_db_option_group.name
       aws_db_snapshot_copy.source_db_snapshot_identifier: aws_db_snapshot.db_snapshot_arn
       aws_detective_invitation_accepter.graph_arn: aws_detective_graph.graph_arn
       aws_detective_member.graph_arn: aws_detective_graph.graph_arn
@@ -2401,6 +2498,16 @@ hashicorp/aws:
       aws_directoryservicedata_user.directory_id: aws_directory_service_directory.id
       aws_dlm_lifecycle_policy.policy_details.schedule.create_rule.scripts.execution_handler: aws_ssm_document.arn
       aws_dlm_lifecycle_policy.policy_details.schedule.cross_region_copy_rule.cmk_arn: aws_kms_key.arn
+      aws_dms_data_provider.settings.doc_db_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.ibm_db2_luw_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.ibm_db2_zos_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.maria_db_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.microsoft_sql_server_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.mongo_db_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.mysql_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.oracle_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.postgresql_settings.certificate_arn: aws_dms_certificate.certificate_arn
+      aws_dms_data_provider.settings.sybase_ase_settings.certificate_arn: aws_dms_certificate.certificate_arn
       aws_dms_endpoint.certificate_arn: aws_dms_certificate.certificate_arn
       aws_dms_endpoint.elasticsearch_settings.service_access_role_arn: aws_iam_role.arn
       aws_dms_endpoint.kinesis_settings.service_access_role_arn: aws_iam_role.arn
@@ -2422,8 +2529,10 @@ hashicorp/aws:
       aws_dms_replication_config.target_endpoint_arn: aws_dms_endpoint.endpoint_arn
       aws_dms_replication_instance.kerberos_authentication_settings.key_cache_secret_iam_arn: aws_iam_role.arn
       aws_dms_replication_instance.kerberos_authentication_settings.key_cache_secret_id: aws_secretsmanager_secret.id
+      aws_dms_replication_instance.replication_subnet_group_id: aws_dms_replication_subnet_group.replication_subnet_group_id
       aws_dms_replication_task.replication_instance_arn: aws_dms_replication_instance.replication_instance_arn
       aws_dms_replication_task.target_endpoint_arn: aws_dms_endpoint.endpoint_arn
+      aws_dms_s3_endpoint.certificate_arn: aws_dms_certificate.certificate_arn
       aws_dms_s3_endpoint.server_side_encryption_kms_key_id: aws_kms_key.arn
       aws_dms_s3_endpoint.service_access_role_arn: aws_iam_role.arn
       aws_docdb_cluster.db_subnet_group_name: aws_docdb_subnet_group.name
@@ -2435,6 +2544,7 @@ hashicorp/aws:
       aws_drs_replication_configuration_template.replication_servers_security_groups_ids: aws_security_group.id
       aws_drs_replication_configuration_template.staging_area_subnet_id: aws_subnet.id
       aws_dsql_cluster.kms_encryption_key: aws_kms_key.arn
+      aws_dsql_cluster.multi_region_properties.clusters: aws_dsql_cluster.arn
       aws_dsql_cluster_peering.clusters: aws_dsql_cluster.arn
       aws_dsql_cluster_peering.identifier: aws_dsql_cluster.identifier
       aws_dsql_cluster_policy.identifier: aws_dsql_cluster.identifier
@@ -2448,6 +2558,7 @@ hashicorp/aws:
       aws_dx_gateway_association.proposal_id: aws_dx_gateway_association_proposal.id
       aws_dx_gateway_association_proposal.dx_gateway_id: aws_dx_gateway.id
       aws_dx_gateway_association_proposal.dx_gateway_owner_account_id: aws_dx_gateway.owner_account_id
+      aws_dx_hosted_private_virtual_interface_accepter.dx_gateway_id: aws_dx_gateway.id
       aws_dx_hosted_private_virtual_interface_accepter.virtual_interface_id: aws_dx_hosted_private_virtual_interface.id
       aws_dx_hosted_private_virtual_interface_accepter.vpn_gateway_id: aws_vpn_gateway.id
       aws_dx_hosted_public_virtual_interface_accepter.virtual_interface_id: aws_dx_hosted_public_virtual_interface.id
@@ -2477,6 +2588,7 @@ hashicorp/aws:
       aws_ebs_snapshot_import.disk_container.user_bucket.s3_key: aws_s3_object.key
       aws_ebs_volume.snapshot_id: aws_ebs_snapshot.id
       aws_ebs_volume_copy.source_volume_id: aws_ebs_volume.id
+      aws_ec2_capacity_reservation.placement_group_arn: aws_placement_group.arn
       aws_ec2_client_vpn_authorization_rule.client_vpn_endpoint_id: aws_ec2_client_vpn_endpoint.id
       aws_ec2_client_vpn_endpoint.authentication_options.active_directory_id: aws_directory_service_directory.id
       aws_ec2_client_vpn_endpoint.authentication_options.root_certificate_chain_arn: aws_acm_certificate.arn
@@ -2485,10 +2597,12 @@ hashicorp/aws:
       aws_ec2_client_vpn_endpoint.connection_log_options.cloudwatch_log_group: aws_cloudwatch_log_group.name
       aws_ec2_client_vpn_endpoint.connection_log_options.cloudwatch_log_stream: aws_cloudwatch_log_stream.name
       aws_ec2_client_vpn_endpoint.server_certificate_arn: aws_acm_certificate.arn
+      aws_ec2_client_vpn_endpoint.transit_gateway_configuration.transit_gateway_id: aws_ec2_transit_gateway.id
       aws_ec2_client_vpn_network_association.client_vpn_endpoint_id: aws_ec2_client_vpn_endpoint.id
       aws_ec2_client_vpn_route.client_vpn_endpoint_id: aws_ec2_client_vpn_endpoint.id
       aws_ec2_client_vpn_route.target_vpc_subnet_id: aws_subnet.id
       aws_ec2_fleet.launch_template_config.launch_template_specification.launch_template_id: aws_launch_template.id
+      aws_ec2_fleet.launch_template_config.launch_template_specification.launch_template_name: aws_launch_template.name
       aws_ec2_instance_state.instance_id: aws_instance.id
       aws_ec2_managed_prefix_list_entry.prefix_list_id: aws_ec2_managed_prefix_list.id
       aws_ec2_network_insights_analysis.network_insights_path_id: aws_ec2_network_insights_path.id
@@ -2549,6 +2663,7 @@ hashicorp/aws:
       aws_ecs_service.alarms.alarm_names: aws_cloudwatch_metric_alarm.alarm_name
       aws_ecs_service.capacity_provider_strategy.capacity_provider: aws_ecs_capacity_provider.name
       aws_ecs_service.deployment_configuration.lifecycle_hook.hook_target_arn: aws_lambda_function.arn
+      aws_ecs_service.iam_role: aws_iam_role.arn
       aws_ecs_service.load_balancer.advanced_configuration.alternate_target_group_arn: aws_lb_target_group.arn
       aws_ecs_service.load_balancer.advanced_configuration.production_listener_rule: aws_lb_listener_rule.arn
       aws_ecs_service.load_balancer.advanced_configuration.test_listener_rule: aws_lb_listener_rule.arn
@@ -2599,14 +2714,17 @@ hashicorp/aws:
       aws_elastic_beanstalk_application_version.application: aws_elastic_beanstalk_application.name
       aws_elastic_beanstalk_application_version.key: aws_s3_object.key
       aws_elastic_beanstalk_configuration_template.application: aws_elastic_beanstalk_application.name
+      aws_elastic_beanstalk_configuration_template.environment_id: aws_elastic_beanstalk_environment.id
       aws_elastic_beanstalk_environment.application: aws_elastic_beanstalk_application.name
       aws_elastic_beanstalk_environment.template_name: aws_elastic_beanstalk_configuration_template.name
       aws_elastic_beanstalk_environment.version_label: aws_elastic_beanstalk_application_version.name
       aws_elasticache_cluster.notification_topic_arn: aws_sns_topic.arn
+      aws_elasticache_cluster.parameter_group_name: aws_elasticache_parameter_group.name
       aws_elasticache_cluster.replication_group_id: aws_elasticache_replication_group.id
       aws_elasticache_cluster.subnet_group_name: aws_elasticache_subnet_group.name
       aws_elasticache_global_replication_group.parameter_group_name: aws_elasticache_parameter_group.name
       aws_elasticache_global_replication_group.primary_replication_group_id: aws_elasticache_replication_group.id
+      aws_elasticache_replication_group.global_replication_group_id: aws_elasticache_global_replication_group.global_replication_group_id
       aws_elasticache_replication_group.parameter_group_name: aws_elasticache_parameter_group.name
       aws_elasticache_replication_group.subnet_group_name: aws_elasticache_subnet_group.name
       aws_elasticache_replication_group.user_group_ids: aws_elasticache_user_group.id
@@ -2681,8 +2799,10 @@ hashicorp/aws:
       aws_fsx_ontap_file_system.route_table_ids: aws_route_table.id
       aws_fsx_ontap_storage_virtual_machine.file_system_id: aws_fsx_ontap_file_system.id
       aws_fsx_ontap_volume.storage_virtual_machine_id: aws_fsx_ontap_storage_virtual_machine.id
+      aws_fsx_openzfs_file_system.backup_id: aws_fsx_backup.id
       aws_fsx_openzfs_file_system.preferred_subnet_id: aws_subnet.id
       aws_fsx_openzfs_file_system.route_table_ids: aws_route_table.id
+      aws_fsx_openzfs_volume.origin_snapshot.snapshot_arn: aws_fsx_openzfs_snapshot.arn
       aws_fsx_s3_access_point_attachment.ontap_configuration.volume_id: aws_fsx_ontap_volume.id
       aws_fsx_s3_access_point_attachment.openzfs_configuration.volume_id: aws_fsx_openzfs_volume.id
       aws_fsx_windows_file_system.active_directory_id: aws_directory_service_directory.id
@@ -2709,6 +2829,7 @@ hashicorp/aws:
       aws_glue_catalog.catalog_properties.data_lake_access_properties.data_transfer_role: aws_iam_role.arn
       aws_glue_catalog.federated_catalog.connection_name: aws_glue_connection.name
       aws_glue_catalog.federated_catalog.identifier: aws_glue_connection.name
+      aws_glue_catalog_database.federated_database.connection_name: aws_glue_connection.name
       aws_glue_catalog_database.target_database.database_name: aws_glue_catalog_database.name
       aws_glue_catalog_table.database_name: aws_glue_catalog_database.name
       aws_glue_catalog_table.storage_descriptor.schema_reference.schema_id.registry_name: aws_glue_schema.registry_name
@@ -2721,6 +2842,7 @@ hashicorp/aws:
       aws_glue_catalog_table_optimizer.table_name: aws_glue_catalog_table.name
       aws_glue_connection.authentication_configuration.secret_arn: aws_secretsmanager_secret.arn
       aws_glue_connection.physical_connection_requirements.security_group_id_list: aws_security_group.id
+      aws_glue_crawler.catalog_target.connection_name: aws_glue_connection.name
       aws_glue_crawler.catalog_target.database_name: aws_glue_catalog_database.name
       aws_glue_crawler.catalog_target.dlq_event_queue_arn: aws_sqs_queue.arn
       aws_glue_crawler.catalog_target.event_queue_arn: aws_sqs_queue.arn
@@ -2744,6 +2866,8 @@ hashicorp/aws:
       aws_glue_data_quality_ruleset.target_table.table_name: aws_glue_catalog_table.name
       aws_glue_dev_endpoint.security_configuration: aws_glue_security_configuration.name
       aws_glue_job.connections: aws_glue_connection.name
+      aws_glue_job.security_configuration: aws_glue_security_configuration.name
+      aws_glue_ml_transform.input_record_tables.connection_name: aws_glue_connection.name
       aws_glue_ml_transform.input_record_tables.database_name: aws_glue_catalog_database.name
       aws_glue_ml_transform.input_record_tables.table_name: aws_glue_catalog_table.name
       aws_glue_partition.database_name: aws_glue_catalog_database.name
@@ -2815,6 +2939,7 @@ hashicorp/aws:
       aws_imagebuilder_lifecycle_policy.resource_selection.recipe.name: aws_imagebuilder_image_recipe.name
       aws_inspector_assessment_target.resource_group_arn: aws_inspector_resource_group.arn
       aws_inspector_assessment_template.target_arn: aws_inspector_assessment_target.arn
+      aws_instance.ami: aws_ami.id
       aws_instance.capacity_reservation_specification.capacity_reservation_target.capacity_reservation_id: aws_ec2_capacity_reservation.id
       aws_instance.iam_instance_profile: aws_iam_instance_profile.name
       aws_instance.key_name: aws_key_pair.key_name
@@ -2838,9 +2963,11 @@ hashicorp/aws:
       aws_iot_thing_principal_attachment.thing: aws_iot_thing.name
       aws_iot_topic_rule.error_action.sns.target_arn: aws_sns_topic.arn
       aws_iot_topic_rule.sns.target_arn: aws_sns_topic.arn
+      aws_ivs_channel.recording_configuration_arn: aws_ivs_recording_configuration.arn
       aws_ivschat_logging_configuration.destination_configuration.firehose.delivery_stream_name: aws_kinesis_firehose_delivery_stream.name
       aws_ivschat_room.logging_configuration_identifiers: aws_ivschat_logging_configuration.arn
       aws_kendra_data_source.index_id: aws_kendra_index.id
+      aws_kendra_experience.configuration.content_source_configuration.data_source_ids: aws_kendra_data_source.data_source_id
       aws_kendra_experience.configuration.content_source_configuration.faq_ids: aws_kendra_faq.faq_id
       aws_kendra_experience.index_id: aws_kendra_index.id
       aws_kendra_faq.index_id: aws_kendra_index.id
@@ -2899,6 +3026,7 @@ hashicorp/aws:
       aws_kinesisanalyticsv2_application.cloudwatch_logging_options.log_stream_arn: aws_cloudwatch_log_stream.arn
       aws_kinesisanalyticsv2_application.service_execution_role: aws_iam_role.arn
       aws_kinesisanalyticsv2_application_snapshot.application_name: aws_kinesisanalyticsv2_application.name
+      aws_kms_key.custom_key_store_id: aws_kms_custom_key_store.id
       aws_kms_replica_external_key.primary_key_arn: aws_kms_external_key.arn
       aws_kms_replica_key.primary_key_arn: aws_kms_key.arn
       aws_lakeformation_data_cells_filter.table_data.database_name: aws_glue_catalog_database.name
@@ -2951,12 +3079,14 @@ hashicorp/aws:
       aws_launch_template.placement.group_id: aws_placement_group.placement_group_id
       aws_launch_template.placement.host_resource_group_arn: aws_resourcegroups_group.arn
       aws_launch_template.secondary_interfaces.secondary_subnet_id: aws_ec2_secondary_subnet.id
+      aws_launch_template.security_group_names: aws_security_group.name
       aws_lb.ipam_pools.ipv4_ipam_pool_id: aws_vpc_ipam_pool.id
       aws_lb.subnet_mapping.allocation_id: aws_eip.id
       aws_lb_listener.default_action.authenticate_cognito.user_pool_arn: aws_cognito_user_pool.arn
       aws_lb_listener.default_action.authenticate_cognito.user_pool_client_id: aws_cognito_user_pool_client.id
       aws_lb_listener.default_action.authenticate_cognito.user_pool_domain: aws_cognito_user_pool_domain.domain
       aws_lb_listener.default_action.forward.target_group.arn: aws_lb_target_group.arn
+      aws_lb_listener.default_action.target_group_arn: aws_lb_target_group.arn
       aws_lb_listener.mutual_authentication.trust_store_arn: aws_lb_trust_store.arn
       aws_lb_listener_certificate.listener_arn: aws_lb_listener.arn
       aws_lb_listener_rule.action.authenticate_cognito.user_pool_arn: aws_cognito_user_pool.arn
@@ -2979,19 +3109,27 @@ hashicorp/aws:
       aws_lexv2models_bot_locale.bot_id: aws_lexv2models_bot.id
       aws_lexv2models_bot_version.bot_id: aws_lexv2models_bot.id
       aws_lexv2models_intent.bot_id: aws_lexv2models_bot.id
+      aws_lexv2models_intent.kendra_configuration.kendra_index: aws_kendra_index.arn
       aws_lexv2models_intent.locale_id: aws_lexv2models_bot_locale.locale_id
       aws_lexv2models_intent.qna_intent_configuration.data_source_configuration.kendra_configuration.kendra_index: aws_kendra_index.arn
       aws_lexv2models_slot.bot_id: aws_lexv2models_bot.id
+      aws_lexv2models_slot.intent_id: aws_lexv2models_intent.intent_id
       aws_lexv2models_slot.locale_id: aws_lexv2models_bot_locale.locale_id
+      aws_lexv2models_slot.slot_type_id: aws_lexv2models_slot_type.slot_type_id
       aws_lexv2models_slot.sub_slot_setting.slot_specification.slot_type_id: aws_lexv2models_slot_type.slot_type_id
       aws_lexv2models_slot_type.bot_id: aws_lexv2models_bot.id
+      aws_lexv2models_slot_type.composite_slot_type_setting.sub_slots.slot_type_id: aws_lexv2models_slot_type.slot_type_id
       aws_lexv2models_slot_type.locale_id: aws_lexv2models_bot_locale.locale_id
+      aws_licensemanager_association.license_configuration_arn: aws_licensemanager_license_configuration.arn
       aws_licensemanager_grant_accepter.grant_arn: aws_licensemanager_grant.arn
       aws_lightsail_bucket_access_key.bucket_name: aws_lightsail_bucket.id
       aws_lightsail_bucket_resource_access.bucket_name: aws_lightsail_bucket.id
+      aws_lightsail_container_service.public_domain_names.certificate.certificate_name: aws_lightsail_certificate.name
       aws_lightsail_container_service_deployment_version.service_name: aws_lightsail_container_service.name
       aws_lightsail_disk_attachment.disk_name: aws_lightsail_disk.name
       aws_lightsail_disk_attachment.instance_name: aws_lightsail_instance.name
+      aws_lightsail_distribution.certificate_name: aws_lightsail_certificate.name
+      aws_lightsail_domain_entry.domain_name: aws_lightsail_domain.domain_name
       aws_lightsail_instance.key_pair_name: aws_lightsail_key_pair.name
       aws_lightsail_instance_public_ports.instance_name: aws_lightsail_instance.name
       aws_lightsail_lb_attachment.instance_name: aws_lightsail_instance.name
@@ -3017,14 +3155,18 @@ hashicorp/aws:
       aws_mailmanager_ingress_point.rule_set_id: aws_mailmanager_rule_set.id
       aws_mailmanager_ingress_point.traffic_policy_id: aws_mailmanager_traffic_policy.id
       aws_mailmanager_relay.authentication.secret_arn: aws_secretsmanager_secret_version.arn
+      aws_mailmanager_rule_set.rule.action.relay.relay: aws_mailmanager_relay.id
       aws_main_route_table_association.route_table_id: aws_route_table.id
       aws_media_store_container_policy.container_name: aws_media_store_container.name
+      aws_medialive_channel.destinations.media_package_settings.channel_id: aws_media_package_channel.channel_id
+      aws_medialive_channel.destinations.multiplex_settings.multiplex_id: aws_medialive_multiplex.id
       aws_medialive_channel.input_attachments.input_id: aws_medialive_input.id
       aws_medialive_input.input_security_groups: aws_medialive_input_security_group.id
       aws_medialive_multiplex_program.multiplex_id: aws_medialive_multiplex.id
       aws_memorydb_acl.user_names: aws_memorydb_user.id
       aws_memorydb_cluster.acl_name: aws_memorydb_acl.id
       aws_memorydb_cluster.multi_region_cluster_name: aws_memorydb_multi_region_cluster.multi_region_cluster_name
+      aws_memorydb_cluster.parameter_group_name: aws_memorydb_parameter_group.name
       aws_memorydb_cluster.snapshot_name: aws_memorydb_snapshot.name
       aws_memorydb_cluster.subnet_group_name: aws_memorydb_subnet_group.id
       aws_memorydb_snapshot.cluster_name: aws_memorydb_cluster.name
@@ -3078,6 +3220,7 @@ hashicorp/aws:
       aws_neptune_cluster.neptune_subnet_group_name: aws_neptune_subnet_group.name
       aws_neptune_cluster.snapshot_identifier: aws_neptune_cluster_snapshot.id
       aws_neptune_cluster_endpoint.cluster_identifier: aws_neptune_cluster.cluster_identifier
+      aws_neptune_cluster_instance.neptune_subnet_group_name: aws_neptune_subnet_group.name
       aws_neptune_cluster_snapshot.db_cluster_identifier: aws_neptune_cluster.id
       aws_neptune_global_cluster.source_db_cluster_identifier: aws_neptune_cluster.arn
       aws_neptunegraph_private_graph_endpoint.graph_identifier: aws_neptunegraph_graph.id
@@ -3091,6 +3234,7 @@ hashicorp/aws:
       aws_networkfirewall_firewall_policy.firewall_policy.route53_resolved_ip_validation.dns_firewall_rule_group_id: aws_route53_resolver_firewall_rule_group.id
       aws_networkfirewall_firewall_policy.firewall_policy.stateful_rule_group_reference.resource_arn: aws_networkfirewall_rule_group.arn
       aws_networkfirewall_firewall_policy.firewall_policy.stateless_rule_group_reference.resource_arn: aws_networkfirewall_rule_group.arn
+      aws_networkfirewall_firewall_policy.firewall_policy.tls_inspection_configuration_arn: aws_networkfirewall_tls_inspection_configuration.arn
       aws_networkfirewall_logging_configuration.firewall_arn: aws_networkfirewall_firewall.arn
       aws_networkfirewall_tls_inspection_configuration.tls_inspection_configuration.server_certificate_configuration.certificate_authority_arn: aws_acm_certificate.arn
       aws_networkfirewall_tls_inspection_configuration.tls_inspection_configuration.server_certificate_configuration.server_certificate.resource_arn: aws_acm_certificate.arn
@@ -3109,6 +3253,7 @@ hashicorp/aws:
       aws_networkmanager_customer_gateway_association.customer_gateway_arn: aws_customer_gateway.arn
       aws_networkmanager_customer_gateway_association.device_id: aws_networkmanager_device.id
       aws_networkmanager_customer_gateway_association.global_network_id: aws_networkmanager_global_network.id
+      aws_networkmanager_customer_gateway_association.link_id: aws_networkmanager_link.id
       aws_networkmanager_device.aws_location.subnet_arn: aws_subnet.arn
       aws_networkmanager_device.global_network_id: aws_networkmanager_global_network.id
       aws_networkmanager_device.site_id: aws_networkmanager_site.id
@@ -3124,6 +3269,7 @@ hashicorp/aws:
       aws_networkmanager_site_to_site_vpn_attachment.core_network_id: aws_networkmanager_core_network_policy_attachment.core_network_id
       aws_networkmanager_transit_gateway_connect_peer_association.device_id: aws_networkmanager_device.id
       aws_networkmanager_transit_gateway_connect_peer_association.global_network_id: aws_networkmanager_global_network.id
+      aws_networkmanager_transit_gateway_connect_peer_association.link_id: aws_networkmanager_link.id
       aws_networkmanager_transit_gateway_connect_peer_association.transit_gateway_connect_peer_arn: aws_ec2_transit_gateway_connect_peer.arn
       aws_networkmanager_transit_gateway_peering.transit_gateway_arn: aws_ec2_transit_gateway.arn
       aws_networkmanager_transit_gateway_registration.global_network_id: aws_networkmanager_global_network.id
@@ -3154,6 +3300,8 @@ hashicorp/aws:
       aws_odb_cloud_vm_cluster.cloud_exadata_infrastructure_id: aws_odb_cloud_exadata_infrastructure.id
       aws_odb_cloud_vm_cluster.odb_network_arn: aws_odb_network.arn
       aws_odb_cloud_vm_cluster.odb_network_id: aws_odb_network.id
+      aws_odb_network_peering_connection.odb_network_arn: aws_odb_network.arn
+      aws_odb_network_peering_connection.odb_network_id: aws_odb_network.id
       aws_odb_network_peering_connection.peer_network_id: aws_vpc.id
       aws_opensearch_application.data_source.data_source_arn: aws_opensearch_domain.arn
       aws_opensearch_application.iam_identity_center_options.iam_role_for_identity_center_application_arn: aws_iam_role.arn
@@ -3174,12 +3322,14 @@ hashicorp/aws:
       aws_opensearchserverless_collection.collection_group_name: aws_opensearchserverless_collection_group.name
       aws_organizations_policy_attachment.policy_id: aws_organizations_policy.id
       aws_osis_pipeline_endpoint.pipeline_arn: aws_osis_pipeline.pipeline_arn
+      aws_outposts_capacity_task.instances_to_exclude.instances: aws_instance.id
       aws_paymentcryptography_key_alias.key_arn: aws_paymentcryptography_key.arn
       aws_pinpoint_app.campaign_hook.lambda_function_name: aws_lambda_function.arn
       aws_pinpoint_email_channel.identity: aws_ses_domain_identity.arn
       aws_pinpoint_email_channel.orchestration_sending_role_arn: aws_iam_role.arn
       aws_pinpoint_event_stream.destination_stream_arn: aws_kinesis_stream.arn
       aws_pinpointsmsvoicev2_account_default_protect_configuration.protect_configuration_id: aws_pinpointsmsvoicev2_protect_configuration.id
+      aws_pinpointsmsvoicev2_event_destination.configuration_set_name: aws_pinpointsmsvoicev2_configuration_set.name
       aws_pinpointsmsvoicev2_event_destination.kinesis_firehose_destination.delivery_stream_arn: aws_kinesis_firehose_delivery_stream.arn
       aws_pinpointsmsvoicev2_phone_number.opt_out_list_name: aws_pinpointsmsvoicev2_opt_out_list.name
       aws_pinpointsmsvoicev2_phone_number.two_way_channel_role: aws_iam_role.arn
@@ -3208,14 +3358,18 @@ hashicorp/aws:
       aws_quicksight_analysis.definition.data_set_identifiers_declarations.data_set_arn: aws_quicksight_data_set.arn
       aws_quicksight_analysis.source_entity.source_template.arn: aws_quicksight_template.arn
       aws_quicksight_analysis.source_entity.source_template.data_set_references.data_set_arn: aws_quicksight_data_set.arn
+      aws_quicksight_analysis.theme_arn: aws_quicksight_theme.arn
       aws_quicksight_dashboard.definition.data_set_identifiers_declarations.data_set_arn: aws_quicksight_data_set.arn
       aws_quicksight_dashboard.source_entity.source_template.arn: aws_quicksight_template.arn
       aws_quicksight_dashboard.source_entity.source_template.data_set_references.data_set_arn: aws_quicksight_data_set.arn
+      aws_quicksight_dashboard.theme_arn: aws_quicksight_theme.arn
       aws_quicksight_data_set.column_level_permission_rules.principals: aws_quicksight_user.arn
       aws_quicksight_data_set.logical_table_map.source.data_set_arn: aws_quicksight_data_set.arn
+      aws_quicksight_data_set.physical_table_map.custom_sql.data_source_arn: aws_quicksight_data_source.arn
       aws_quicksight_data_set.physical_table_map.relational_table.data_source_arn: aws_quicksight_data_source.arn
       aws_quicksight_data_set.physical_table_map.relational_table.name: aws_glue_catalog_table.name
       aws_quicksight_data_set.physical_table_map.s3_source.data_source_arn: aws_quicksight_data_source.arn
+      aws_quicksight_data_set.row_level_permission_data_set.namespace: aws_quicksight_namespace.namespace
       aws_quicksight_data_source.credentials.secret_arn: aws_secretsmanager_secret.arn
       aws_quicksight_data_source.parameters.athena.work_group: aws_athena_workgroup.name
       aws_quicksight_data_source.parameters.rds.database: aws_rds_cluster.database_name
@@ -3226,20 +3380,28 @@ hashicorp/aws:
       aws_quicksight_group.namespace: aws_quicksight_namespace.namespace
       aws_quicksight_group_membership.group_name: aws_quicksight_group.group_name
       aws_quicksight_group_membership.namespace: aws_quicksight_namespace.namespace
+      aws_quicksight_iam_policy_assignment.identities.group: aws_quicksight_group.group_name
+      aws_quicksight_iam_policy_assignment.namespace: aws_quicksight_namespace.namespace
       aws_quicksight_ingestion.data_set_id: aws_quicksight_data_set.data_set_id
       aws_quicksight_refresh_schedule.data_set_id: aws_quicksight_data_set.data_set_id
       aws_quicksight_role_custom_permission.custom_permissions_name: aws_quicksight_custom_permissions.custom_permissions_name
+      aws_quicksight_role_custom_permission.namespace: aws_quicksight_namespace.namespace
+      aws_quicksight_role_membership.namespace: aws_quicksight_namespace.namespace
+      aws_quicksight_template.source_entity.source_analysis.data_set_references.data_set_arn: aws_quicksight_data_set.arn
       aws_quicksight_template.source_entity.source_template.arn: aws_quicksight_template.arn
       aws_quicksight_template_alias.template_id: aws_quicksight_template.template_id
       aws_quicksight_user.namespace: aws_quicksight_namespace.namespace
       aws_quicksight_user_custom_permission.custom_permissions_name: aws_quicksight_custom_permissions.custom_permissions_name
+      aws_quicksight_user_custom_permission.namespace: aws_quicksight_namespace.namespace
       aws_quicksight_user_custom_permission.user_name: aws_quicksight_user.user_name
+      aws_ram_resource_share.permission_arns: aws_ram_permission.arn
       aws_ram_resource_share_accepter.share_arn: aws_ram_principal_association.resource_share_arn
       aws_ram_resource_share_associations_exclusive.principals: aws_organizations_organization.arn
       aws_ram_resource_share_associations_exclusive.resource_share_arn: aws_ram_resource_share.arn
       aws_rds_cluster.ca_certificate_identifier: aws_rds_certificate.id
       aws_rds_cluster.db_cluster_parameter_group_name: aws_rds_cluster_parameter_group.name
       aws_rds_cluster.db_instance_parameter_group_name: aws_db_parameter_group.name
+      aws_rds_cluster.db_subnet_group_name: aws_db_subnet_group.name
       aws_rds_cluster.domain_iam_role_name: aws_iam_role.name
       aws_rds_cluster.iam_roles: aws_iam_role.arn
       aws_rds_cluster.monitoring_role_arn: aws_iam_role.arn
@@ -3271,6 +3433,7 @@ hashicorp/aws:
       aws_redshift_partner.cluster_identifier: aws_redshift_cluster.id
       aws_redshift_scheduled_action.iam_role: aws_iam_role.arn
       aws_redshift_snapshot_copy.cluster_identifier: aws_redshift_cluster.id
+      aws_redshift_snapshot_copy.snapshot_copy_grant_name: aws_redshift_snapshot_copy_grant.snapshot_copy_grant_name
       aws_redshift_snapshot_schedule_association.cluster_identifier: aws_redshift_cluster.id
       aws_redshift_snapshot_schedule_association.schedule_identifier: aws_redshift_snapshot_schedule.id
       aws_redshift_usage_limit.cluster_identifier: aws_redshift_cluster.id
@@ -3289,6 +3452,7 @@ hashicorp/aws:
       aws_resiliencehubv2_assertion.service_arn: aws_resiliencehubv2_service.arn
       aws_resiliencehubv2_input_source.service_arn: aws_resiliencehubv2_service.arn
       aws_resiliencehubv2_service.associated_system.system_arn: aws_resiliencehubv2_system.arn
+      aws_resiliencehubv2_service.associated_system.user_journey_ids: aws_resiliencehubv2_user_journey.user_journey_id
       aws_resiliencehubv2_service.policy_arn: aws_resiliencehubv2_policy.arn
       aws_resiliencehubv2_service_function.service_arn: aws_resiliencehubv2_service.arn
       aws_resiliencehubv2_user_journey.policy_arn: aws_resiliencehubv2_policy.arn
@@ -3300,6 +3464,7 @@ hashicorp/aws:
       aws_route.destination_prefix_list_id: aws_ec2_managed_prefix_list.id
       aws_route.egress_only_gateway_id: aws_egress_only_internet_gateway.id
       aws_route.nat_gateway_id: aws_nat_gateway.id
+      aws_route.odb_network_arn: aws_odb_network.arn
       aws_route.transit_gateway_id: aws_ec2_transit_gateway.id
       aws_route.vpc_endpoint_id: aws_vpc_endpoint.id
       aws_route.vpc_peering_connection_id: aws_vpc_peering_connection.id
@@ -3313,6 +3478,7 @@ hashicorp/aws:
       aws_route53_record.health_check_id: aws_route53_health_check.id
       aws_route53_records_exclusive.resource_record_set.alias_target.hosted_zone_id: aws_elb.zone_id
       aws_route53_records_exclusive.resource_record_set.health_check_id: aws_route53_health_check.id
+      aws_route53_records_exclusive.resource_record_set.traffic_policy_instance_id: aws_route53_traffic_policy_instance.id
       aws_route53_resolver_firewall_rule.firewall_domain_list_id: aws_route53_resolver_firewall_domain_list.id
       aws_route53_resolver_firewall_rule.firewall_rule_group_id: aws_route53_resolver_firewall_rule_group.id
       aws_route53_resolver_firewall_rule_group_association.firewall_rule_group_id: aws_route53_resolver_firewall_rule_group.id
@@ -3363,18 +3529,23 @@ hashicorp/aws:
       aws_s3tables_table_bucket_policy.table_bucket_arn: aws_s3tables_table_bucket.arn
       aws_s3tables_table_bucket_replication.rule.destination.destination_table_bucket_arn: aws_s3tables_table_bucket.arn
       aws_s3tables_table_bucket_replication.table_bucket_arn: aws_s3tables_table_bucket.arn
+      aws_s3tables_table_policy.namespace: aws_s3tables_namespace.namespace
       aws_s3tables_table_policy.table_bucket_arn: aws_s3tables_table_bucket.arn
       aws_s3tables_table_replication.rule.destination.destination_table_bucket_arn: aws_s3tables_table_bucket.arn
       aws_s3tables_table_replication.table_arn: aws_s3tables_table.arn
       aws_s3vectors_index.vector_bucket_name: aws_s3vectors_vector_bucket.vector_bucket_name
+      aws_s3vectors_vector_bucket_policy.vector_bucket_arn: aws_s3vectors_vector_bucket.vector_bucket_arn
       aws_sagemaker_algorithm.validation_specification.validation_role: aws_iam_role.arn
       aws_sagemaker_app.domain_id: aws_sagemaker_domain.id
       aws_sagemaker_app.resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_app.resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
+      aws_sagemaker_app.resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_app.space_name: aws_sagemaker_space.space_name
       aws_sagemaker_app.user_profile_name: aws_sagemaker_user_profile.user_profile_name
       aws_sagemaker_code_repository.git_config.secret_arn: aws_secretsmanager_secret.arn
       aws_sagemaker_data_quality_job_definition.data_quality_job_input.endpoint_input.endpoint_name: aws_sagemaker_endpoint.name
       aws_sagemaker_data_quality_job_definition.job_resources.cluster_config.volume_kms_key_id: aws_kms_key.arn
+      aws_sagemaker_device.device.iot_thing_name: aws_iot_thing.name
       aws_sagemaker_device.device_fleet_name: aws_sagemaker_device_fleet.device_fleet_name
       aws_sagemaker_domain.default_space_settings.custom_file_system_config.efs_file_system_config.file_system_id: aws_efs_file_system.id
       aws_sagemaker_domain.default_space_settings.execution_role: aws_iam_role.arn
@@ -3450,11 +3621,13 @@ hashicorp/aws:
       aws_sagemaker_hyper_parameter_tuning_job.training_job_definition.algorithm_specification.algorithm_name: aws_sagemaker_algorithm.arn
       aws_sagemaker_hyper_parameter_tuning_job.training_job_definitions.algorithm_specification.algorithm_name: aws_sagemaker_algorithm.arn
       aws_sagemaker_hyper_parameter_tuning_job.warm_start_config.parent_hyper_parameter_tuning_jobs.name: aws_sagemaker_hyper_parameter_tuning_job.name
+      aws_sagemaker_image_version.image_name: aws_sagemaker_image.image_name
       aws_sagemaker_inference_component.deployment_config.auto_rollback_configuration.alarms.alarm_name: aws_cloudwatch_metric_alarm.alarm_name
       aws_sagemaker_inference_component.endpoint_name: aws_sagemaker_endpoint.name
       aws_sagemaker_inference_component.specification.base_inference_component_name: aws_sagemaker_inference_component.name
       aws_sagemaker_inference_component.specification.model_name: aws_sagemaker_model.name
       aws_sagemaker_inference_component.specifications.model_name: aws_sagemaker_model.name
+      aws_sagemaker_labeling_job.human_task_config.ui_config.human_task_ui_arn: aws_sagemaker_human_task_ui.arn
       aws_sagemaker_labeling_job.human_task_config.workteam_arn: aws_sagemaker_workteam.arn
       aws_sagemaker_model.container.additional_model_data_source.s3_data_source.hub_access_config.hub_content_arn: aws_sagemaker_hub_content_reference.versioned_hub_content_arn
       aws_sagemaker_model.container.model_data_source.s3_data_source.hub_access_config.hub_content_arn: aws_sagemaker_hub_content_reference.versioned_hub_content_arn
@@ -3470,23 +3643,34 @@ hashicorp/aws:
       aws_sagemaker_space.domain_id: aws_sagemaker_domain.id
       aws_sagemaker_space.ownership_settings.owner_user_profile_name: aws_sagemaker_user_profile.user_profile_name
       aws_sagemaker_space.space_settings.code_editor_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_space.space_settings.code_editor_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_space.space_settings.code_editor_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_space.space_settings.custom_file_system.efs_file_system.file_system_id: aws_efs_file_system.id
       aws_sagemaker_space.space_settings.jupyter_lab_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_space.space_settings.jupyter_lab_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_space.space_settings.jupyter_lab_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_space.space_settings.jupyter_server_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_space.space_settings.jupyter_server_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_space.space_settings.jupyter_server_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
+      aws_sagemaker_space.space_settings.kernel_gateway_app_settings.custom_image.app_image_config_name: aws_sagemaker_app_image_config.app_image_config_name
+      aws_sagemaker_space.space_settings.kernel_gateway_app_settings.custom_image.image_name: aws_sagemaker_image.image_name
       aws_sagemaker_space.space_settings.kernel_gateway_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_space.space_settings.kernel_gateway_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_space.space_settings.kernel_gateway_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_space.space_settings.kernel_gateway_app_settings.lifecycle_config_arns: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_training_job.algorithm_specification.algorithm_name: aws_sagemaker_algorithm.arn
       aws_sagemaker_training_job.mlflow_config.mlflow_resource_arn: aws_sagemaker_mlflow_tracking_server.arn
       aws_sagemaker_training_job.model_package_config.model_package_group_arn: aws_sagemaker_model_package_group.arn
       aws_sagemaker_training_job.resource_config.volume_kms_key_id: aws_kms_key.arn
       aws_sagemaker_user_profile.domain_id: aws_sagemaker_domain.id
+      aws_sagemaker_user_profile.user_settings.code_editor_app_settings.custom_image.app_image_config_name: aws_sagemaker_app_image_config.app_image_config_name
+      aws_sagemaker_user_profile.user_settings.code_editor_app_settings.custom_image.image_name: aws_sagemaker_image.image_name
       aws_sagemaker_user_profile.user_settings.code_editor_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
       aws_sagemaker_user_profile.user_settings.code_editor_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_user_profile.user_settings.code_editor_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_user_profile.user_settings.execution_role: aws_iam_role.arn
+      aws_sagemaker_user_profile.user_settings.jupyter_lab_app_settings.custom_image.app_image_config_name: aws_sagemaker_app_image_config.app_image_config_name
+      aws_sagemaker_user_profile.user_settings.jupyter_lab_app_settings.custom_image.image_name: aws_sagemaker_image.image_name
       aws_sagemaker_user_profile.user_settings.jupyter_lab_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
       aws_sagemaker_user_profile.user_settings.jupyter_lab_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_user_profile.user_settings.jupyter_lab_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
@@ -3494,10 +3678,14 @@ hashicorp/aws:
       aws_sagemaker_user_profile.user_settings.jupyter_server_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_user_profile.user_settings.jupyter_server_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_user_profile.user_settings.jupyter_server_app_settings.lifecycle_config_arns: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_user_profile.user_settings.kernel_gateway_app_settings.custom_image.app_image_config_name: aws_sagemaker_app_image_config.app_image_config_name
+      aws_sagemaker_user_profile.user_settings.kernel_gateway_app_settings.custom_image.image_name: aws_sagemaker_image.image_name
       aws_sagemaker_user_profile.user_settings.kernel_gateway_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
       aws_sagemaker_user_profile.user_settings.kernel_gateway_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_user_profile.user_settings.kernel_gateway_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
       aws_sagemaker_user_profile.user_settings.kernel_gateway_app_settings.lifecycle_config_arns: aws_sagemaker_studio_lifecycle_config.arn
+      aws_sagemaker_user_profile.user_settings.r_session_app_settings.custom_image.app_image_config_name: aws_sagemaker_app_image_config.app_image_config_name
+      aws_sagemaker_user_profile.user_settings.r_session_app_settings.custom_image.image_name: aws_sagemaker_image.image_name
       aws_sagemaker_user_profile.user_settings.r_session_app_settings.default_resource_spec.lifecycle_config_arn: aws_sagemaker_studio_lifecycle_config.arn
       aws_sagemaker_user_profile.user_settings.r_session_app_settings.default_resource_spec.sagemaker_image_arn: aws_sagemaker_image.arn
       aws_sagemaker_user_profile.user_settings.r_session_app_settings.default_resource_spec.sagemaker_image_version_arn: aws_sagemaker_image_version.arn
@@ -3512,6 +3700,7 @@ hashicorp/aws:
       aws_sagemaker_workteam.workforce_name: aws_sagemaker_workforce.id
       aws_scheduler_schedule.group_name: aws_scheduler_schedule_group.name
       aws_scheduler_schedule.target.ecs_parameters.task_definition_arn: aws_ecs_task_definition.arn
+      aws_schemas_registry_policy.registry_name: aws_schemas_registry.name
       aws_schemas_schema.registry_name: aws_schemas_registry.name
       aws_secretsmanager_secret_policy.secret_arn: aws_secretsmanager_secret.arn
       aws_secretsmanager_secret_rotation.external_secret_rotation_role_arn: aws_iam_role.arn
@@ -3533,6 +3722,7 @@ hashicorp/aws:
       aws_servicecatalog_product_portfolio_association.product_id: aws_servicecatalog_product.id
       aws_servicecatalog_provisioned_product.product_id: aws_servicecatalog_product.id
       aws_servicecatalog_provisioned_product.product_name: aws_servicecatalog_product.name
+      aws_servicecatalog_provisioned_product.provisioning_artifact_id: aws_servicecatalog_provisioning_artifact.provisioning_artifact_id
       aws_servicecatalog_provisioning_artifact.product_id: aws_servicecatalog_product.id
       aws_servicecatalog_provisioning_artifact.template_physical_id: aws_cloudformation_stack.id
       aws_servicecatalog_service_action.definition.assume_role: aws_iam_role.arn
@@ -3585,6 +3775,7 @@ hashicorp/aws:
       aws_sns_topic_subscription.subscription_role_arn: aws_iam_role.arn
       aws_spot_fleet_request.iam_fleet_role: aws_iam_role.arn
       aws_spot_fleet_request.launch_specification.ami: aws_ami.id
+      aws_spot_fleet_request.launch_specification.iam_instance_profile: aws_iam_instance_profile.name
       aws_spot_fleet_request.launch_specification.iam_instance_profile_arn: aws_iam_instance_profile.arn
       aws_spot_fleet_request.launch_specification.key_name: aws_key_pair.key_name
       aws_spot_fleet_request.launch_specification.placement_group: aws_placement_group.name
@@ -3595,9 +3786,12 @@ hashicorp/aws:
       aws_spot_instance_request.iam_instance_profile: aws_iam_instance_profile.name
       aws_spot_instance_request.key_name: aws_key_pair.key_name
       aws_spot_instance_request.network_interface.network_interface_id: aws_network_interface.id
+      aws_spot_instance_request.placement_group: aws_placement_group.name
+      aws_spot_instance_request.placement_group_id: aws_placement_group.placement_group_id
       aws_sqs_queue_policy.queue_url: aws_sqs_queue.id
       aws_sqs_queue_redrive_allow_policy.queue_url: aws_sqs_queue.id
       aws_sqs_queue_redrive_policy.queue_url: aws_sqs_queue.id
+      aws_ssm_activation.iam_role: aws_iam_role.name
       aws_ssm_association.name: aws_ssm_document.name
       aws_ssm_maintenance_window_target.window_id: aws_ssm_maintenance_window.id
       aws_ssm_maintenance_window_task.task_invocation_parameters.run_command_parameters.notification_config.notification_arn: aws_sns_topic.arn
@@ -3702,6 +3896,7 @@ hashicorp/aws:
       aws_vpc_endpoint_connection_accepter.vpc_endpoint_id: aws_vpc_endpoint.id
       aws_vpc_endpoint_connection_accepter.vpc_endpoint_service_id: aws_vpc_endpoint_service.id
       aws_vpc_endpoint_connection_notification.connection_notification_arn: aws_sns_topic.arn
+      aws_vpc_endpoint_connection_notification.vpc_endpoint_id: aws_vpc_endpoint.id
       aws_vpc_endpoint_connection_notification.vpc_endpoint_service_id: aws_vpc_endpoint_service.id
       aws_vpc_endpoint_policy.vpc_endpoint_id: aws_vpc_endpoint.id
       aws_vpc_endpoint_private_dns.vpc_endpoint_id: aws_vpc_endpoint.id
@@ -3969,6 +4164,8 @@ hashicorp/aws:
       aws_wafv2_web_acl_rule.web_acl_arn: aws_wafv2_web_acl.arn
       aws_wafv2_web_acl_rule_group_association.rule_group_reference.arn: aws_wafv2_rule_group.arn
       aws_wafv2_web_acl_rule_group_association.web_acl_arn: aws_wafv2_web_acl.arn
+      aws_workmail_default_domain.organization_id: aws_workmail_organization.organization_id
+      aws_workmail_domain.organization_id: aws_workmail_organization.organization_id
       aws_workmail_group.organization_id: aws_workmail_organization.organization_id
       aws_workmail_user.organization_id: aws_workmail_organization.organization_id
       aws_workspaces_directory.active_directory_config.service_account_secret_arn: aws_secretsmanager_secret.arn
@@ -3991,6 +4188,7 @@ hashicorp/aws:
       aws_workspacesweb_ip_access_settings_association.portal_arn: aws_workspacesweb_portal.portal_arn
       aws_workspacesweb_network_settings_association.network_settings_arn: aws_workspacesweb_network_settings.network_settings_arn
       aws_workspacesweb_network_settings_association.portal_arn: aws_workspacesweb_portal.portal_arn
+      aws_workspacesweb_portal.browser_settings_arn: aws_workspacesweb_browser_settings.browser_settings_arn
       aws_workspacesweb_portal.customer_managed_key: aws_kms_key.arn
       aws_workspacesweb_session_logger.customer_managed_key: aws_kms_key.arn
       aws_workspacesweb_session_logger_association.portal_arn: aws_workspacesweb_portal.portal_arn
@@ -4028,6 +4226,7 @@ hashicorp/aws:
       data.aws_cloudwatch_event_buses.name_prefix: aws_cloudwatch_event_bus.name
       data.aws_cloudwatch_log_data_protection_policy_document.statement.operation.audit.findings_destination.firehose.delivery_stream: aws_kinesis_firehose_delivery_stream.name
       data.aws_codeartifact_repository_endpoint.repository: aws_codeartifact_repository.repository
+      data.aws_codecatalyst_dev_environment.project_name: aws_codecatalyst_project.name
       data.aws_cognito_user_groups.user_pool_id: aws_cognito_user_pool.id
       data.aws_cognito_user_pool_client.user_pool_id: aws_cognito_user_pool.id
       data.aws_cognito_user_pool_clients.user_pool_id: aws_cognito_user_pool.id
@@ -4050,6 +4249,7 @@ hashicorp/aws:
       data.aws_datazone_environment_blueprint.domain_id: aws_datazone_domain.id
       data.aws_dynamodb_backups.table_name: aws_dynamodb_table.name
       data.aws_dynamodb_table_item.table_name: aws_dynamodb_table.name
+      data.aws_ec2_coip_pool.local_gateway_route_table_id: aws_ec2_local_gateway_route_table.local_gateway_route_table_id
       data.aws_ec2_local_gateway_virtual_interface_group.local_gateway_id: aws_ec2_local_gateway_route_table.local_gateway_id
       data.aws_ec2_transit_gateway_attachment.transit_gateway_attachment_id: aws_ec2_transit_gateway_vpc_attachment.id
       data.aws_ec2_transit_gateway_dx_gateway_attachment.dx_gateway_id: aws_dx_gateway.id
@@ -4062,6 +4262,7 @@ hashicorp/aws:
       data.aws_ecrpublic_images.repository_name: aws_ecrpublic_repository.repository_name
       data.aws_ecs_container_definition.task_definition: aws_ecs_task_definition.id
       data.aws_ecs_service.cluster_arn: aws_ecs_cluster.arn
+      data.aws_ecs_task_execution.capacity_provider_strategy.capacity_provider: aws_ecs_capacity_provider.name
       data.aws_ecs_task_execution.task_definition: aws_ecs_task_definition.arn
       data.aws_efs_access_points.file_system_id: aws_efs_file_system.id
       data.aws_efs_mount_target.access_point_id: aws_efs_access_point.id
@@ -4094,28 +4295,40 @@ hashicorp/aws:
       data.aws_msk_bootstrap_brokers.cluster_arn: aws_msk_cluster.arn
       data.aws_msk_broker_nodes.cluster_arn: aws_msk_cluster.arn
       data.aws_networkmanager_connection.global_network_id: aws_networkmanager_global_network.id
+      data.aws_networkmanager_connections.device_id: aws_networkmanager_device.id
       data.aws_networkmanager_connections.global_network_id: aws_networkmanager_global_network.id
       data.aws_networkmanager_device.global_network_id: aws_networkmanager_global_network.id
       data.aws_networkmanager_devices.global_network_id: aws_networkmanager_global_network.id
+      data.aws_networkmanager_devices.site_id: aws_networkmanager_site.id
       data.aws_networkmanager_link.global_network_id: aws_networkmanager_global_network.id
       data.aws_networkmanager_links.global_network_id: aws_networkmanager_global_network.id
+      data.aws_networkmanager_links.site_id: aws_networkmanager_site.id
       data.aws_networkmanager_site.global_network_id: aws_networkmanager_global_network.id
       data.aws_networkmanager_sites.global_network_id: aws_networkmanager_global_network.id
       data.aws_odb_db_node.cloud_vm_cluster_id: aws_odb_cloud_vm_cluster.id
       data.aws_odb_db_nodes.cloud_vm_cluster_id: aws_odb_cloud_vm_cluster.id
       data.aws_odb_db_server.cloud_exadata_infrastructure_id: aws_odb_cloud_exadata_infrastructure.id
+      data.aws_odb_db_servers.cloud_exadata_infrastructure_id: aws_odb_cloud_exadata_infrastructure.id
       data.aws_organizations_entity_path.entity_id: aws_organizations_organizational_unit.id
       data.aws_rds_snapshots.db_instance_identifier: aws_db_snapshot.db_instance_identifier
       data.aws_redshift_cluster_credentials.cluster_identifier: aws_redshift_cluster.cluster_identifier
       data.aws_redshiftserverless_credentials.workgroup_name: aws_redshiftserverless_workgroup.workgroup_name
+      data.aws_route.odb_network_arn: aws_odb_network.arn
       data.aws_route53_resolver_firewall_rules.firewall_rule_group_id: aws_route53_resolver_firewall_rule_group.id
       data.aws_route53_resolver_rules.resolver_endpoint_id: aws_route53_resolver_endpoint.id
+      data.aws_route53_traffic_policy_document.rule.geo_proximity_location.health_check: aws_route53_health_check.id
+      data.aws_route53_traffic_policy_document.rule.items.health_check: aws_route53_health_check.id
+      data.aws_route53_traffic_policy_document.rule.location.health_check: aws_route53_health_check.id
+      data.aws_route53_traffic_policy_document.rule.primary.health_check: aws_route53_health_check.id
+      data.aws_route53_traffic_policy_document.rule.region.health_check: aws_route53_health_check.id
+      data.aws_route53_traffic_policy_document.rule.secondary.health_check: aws_route53_health_check.id
       data.aws_route_table.gateway_id: aws_internet_gateway.id
       data.aws_sagemaker_hub_content.hub_content_name: aws_sagemaker_hub_content_reference.hub_content_name
       data.aws_sagemaker_hub_content.hub_name: aws_sagemaker_hub.hub_name
       data.aws_secretsmanager_secret_versions.secret_id: aws_secretsmanager_secret.id
       data.aws_servicecatalog_launch_paths.product_id: aws_servicecatalog_product.id
       data.aws_servicecatalog_portfolio_constraints.portfolio_id: aws_servicecatalog_constraint.portfolio_id
+      data.aws_servicecatalog_portfolio_constraints.product_id: aws_servicecatalog_product.id
       data.aws_servicecatalog_provisioning_artifacts.product_id: aws_servicecatalog_product.id
       data.aws_sfn_alias.statemachine_arn: aws_sfn_state_machine.arn
       data.aws_sfn_state_machine_versions.statemachine_arn: aws_sfn_state_machine.arn
@@ -4148,20 +4361,43 @@ cloudflare/cloudflare:
   # Inputs listed one by one, each with the attribute that the provider's
   # docs or acceptance tests pass it: its name alone does not tell.
   - inputs:
+      cloudflare_account_dns_settings_internal_view.zones: cloudflare_zone.id
+      cloudflare_ai_gateway_dynamic_routing.gateway_id: cloudflare_ai_gateway.id
+      cloudflare_ai_search_instance.ai_gateway_id: cloudflare_ai_gateway.id
       cloudflare_ai_search_instance.namespace: cloudflare_ai_search_namespace.name
       cloudflare_ai_search_instance.token_id: cloudflare_ai_search_token.id
       cloudflare_ai_search_token.cf_api_id: cloudflare_api_token.id
       cloudflare_api_shield_operation_schema_validation_settings.operation_id: cloudflare_api_shield_operation.id
       cloudflare_authenticated_origin_pulls.config.cert_id: cloudflare_authenticated_origin_pulls_hostname_certificate.id
+      cloudflare_certificate_authorities_hostname_associations.mtls_certificate_id: cloudflare_mtls_certificate.id
+      cloudflare_cloudforce_one_request_asset.request_id: cloudflare_cloudforce_one_request.id
+      cloudflare_cloudforce_one_request_message.request_id: cloudflare_cloudforce_one_request.id
       cloudflare_connectivity_directory_service.host.resolver_network.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      cloudflare_connectivity_directory_service.tls_settings.client_certificate: cloudflare_mtls_certificate.id
+      cloudflare_custom_hostname.ssl.custom_csr_id: cloudflare_custom_csr.id
+      cloudflare_custom_ssl.custom_csr_id: cloudflare_custom_csr.id
       cloudflare_dns_zone_transfers_incoming.peers: cloudflare_dns_zone_transfers_peer.id
       cloudflare_dns_zone_transfers_outgoing.peers: cloudflare_dns_zone_transfers_peer.id
+      cloudflare_dns_zone_transfers_peer.tsig_id: cloudflare_dns_zone_transfers_tsig.id
+      cloudflare_flagship_flag.app_id: cloudflare_flagship_app.id
+      cloudflare_hyperdrive_config.mtls.mtls_certificate_id: cloudflare_mtls_certificate.id
       cloudflare_list_item.list_id: cloudflare_list.id
       cloudflare_load_balancer.default_pools: cloudflare_load_balancer_pool.id
       cloudflare_load_balancer.fallback_pool: cloudflare_load_balancer_pool.id
       cloudflare_load_balancer_monitor_group.members.monitor_id: cloudflare_load_balancer_monitor.id
+      cloudflare_load_balancer_pool.monitor: cloudflare_load_balancer_monitor.id
+      cloudflare_load_balancer_pool.monitor_group: cloudflare_load_balancer_monitor_group.id
       cloudflare_load_balancer_pool.origins.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      cloudflare_magic_transit_site.connector_id: cloudflare_magic_transit_connector.id
+      cloudflare_magic_transit_site_acl.lan_1.lan_id: cloudflare_magic_transit_site_lan.id
+      cloudflare_magic_transit_site_acl.lan_1.lan_name: cloudflare_magic_transit_site_lan.name
+      cloudflare_magic_transit_site_acl.lan_2.lan_id: cloudflare_magic_transit_site_lan.id
+      cloudflare_magic_transit_site_acl.lan_2.lan_name: cloudflare_magic_transit_site_lan.name
+      cloudflare_magic_transit_site_acl.site_id: cloudflare_magic_transit_site.id
+      cloudflare_magic_transit_site_lan.site_id: cloudflare_magic_transit_site.id
+      cloudflare_magic_transit_site_wan.site_id: cloudflare_magic_transit_site.id
       cloudflare_notification_policy.mechanisms.webhooks.id: cloudflare_notification_policy_webhooks.id
+      cloudflare_organization_profile.organization_id: cloudflare_organization.id
       cloudflare_pages_domain.project_name: cloudflare_pages_project.name
       cloudflare_pages_project.deployment_configs.preview.kv_namespaces.namespace_id: cloudflare_workers_kv_namespace.id
       cloudflare_pages_project.deployment_configs.production.kv_namespaces.namespace_id: cloudflare_workers_kv_namespace.id
@@ -4169,50 +4405,134 @@ cloudflare/cloudflare:
       cloudflare_queue_consumer.dead_letter_queue: cloudflare_queue.queue_name
       cloudflare_queue_consumer.queue_id: cloudflare_queue.id
       cloudflare_r2_bucket_cors.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_bucket_event_notification.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_bucket_event_notification.queue_id: cloudflare_queue.id
       cloudflare_r2_bucket_lifecycle.bucket_name: cloudflare_r2_bucket.name
       cloudflare_r2_bucket_lock.bucket_name: cloudflare_r2_bucket.name
+      cloudflare_r2_bucket_sippy.bucket_name: cloudflare_r2_bucket.name
       cloudflare_r2_custom_domain.bucket_name: cloudflare_r2_bucket.name
       cloudflare_r2_data_catalog.bucket_name: cloudflare_r2_bucket.name
       cloudflare_r2_managed_domain.bucket_name: cloudflare_r2_bucket.name
       cloudflare_ruleset.rules.action_parameters.from_list.name: cloudflare_list.name
       cloudflare_ruleset.rules.action_parameters.id: cloudflare_ruleset.id
+      cloudflare_ruleset.rules.action_parameters.rulesets: cloudflare_ruleset.id
       cloudflare_schema_validation_operation_settings.operation_id: cloudflare_api_shield_operation.operation_id
+      cloudflare_secrets_store_secret.store_id: cloudflare_secrets_store.id
+      cloudflare_share.recipients.organization_id: cloudflare_organization.id
+      cloudflare_share_recipient.share_id: cloudflare_share.id
+      cloudflare_share_resource.share_id: cloudflare_share.id
+      cloudflare_snippet_rules.rules.snippet_name: cloudflare_snippet.snippet_name
       cloudflare_token_validation_rules.selector.exclude.operation_ids: cloudflare_api_shield_operation.id
       cloudflare_vulnerability_scanner_credential.credential_set_id: cloudflare_vulnerability_scanner_credential_set.id
       cloudflare_waiting_room_event.waiting_room_id: cloudflare_waiting_room.id
       cloudflare_waiting_room_rules.waiting_room_id: cloudflare_waiting_room.id
+      cloudflare_worker_version.bindings.queue_name: cloudflare_queue.queue_name
+      cloudflare_worker_version.bindings.workflow_name: cloudflare_workflow.name
       cloudflare_worker_version.worker_id: cloudflare_worker.id
+      cloudflare_workers_custom_domain.zone_name: cloudflare_zone.name
       cloudflare_workers_deployment.script_name: cloudflare_worker.name
       cloudflare_workers_deployment.versions.version_id: cloudflare_worker_version.id
       cloudflare_workers_kv.namespace_id: cloudflare_workers_kv_namespace.id
       cloudflare_workers_script.bindings.queue_name: cloudflare_queue.queue_name
+      cloudflare_workers_script.bindings.workflow_name: cloudflare_workflow.name
       cloudflare_zero_trust_access_ai_controls_mcp_portal.servers.server_id: cloudflare_zero_trust_access_ai_controls_mcp_server.id
       cloudflare_zero_trust_access_application.allowed_idps: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.custom_pages: cloudflare_zero_trust_access_custom_page.id
       cloudflare_zero_trust_access_application.destinations.worker_id: cloudflare_worker.id
+      cloudflare_zero_trust_access_application.policies.exclude.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.exclude.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.exclude.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.exclude.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.exclude.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.exclude.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.exclude.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_application.policies.id: cloudflare_zero_trust_access_policy.id
+      cloudflare_zero_trust_access_application.policies.include.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.include.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.include.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.include.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.include.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.include.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.include.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.policies.require.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_application.scim_config.idp_uid: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_application.tags: cloudflare_zero_trust_access_tag.name
       cloudflare_zero_trust_access_group.exclude.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_group.exclude.email_list.id: cloudflare_zero_trust_list.id
       cloudflare_zero_trust_access_group.exclude.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.exclude.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_group.include.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_group.include.email_list.id: cloudflare_zero_trust_list.id
       cloudflare_zero_trust_access_group.include.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.include.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_group.require.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_group.require.email_list.id: cloudflare_zero_trust_list.id
       cloudflare_zero_trust_access_group.require.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_group.require.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_infrastructure_target.ip.ipv4.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      cloudflare_zero_trust_access_policy.exclude.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.exclude.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.exclude.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_policy.exclude.group.id: cloudflare_zero_trust_access_group.id
+      cloudflare_zero_trust_access_policy.exclude.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.exclude.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.exclude.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.exclude.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_policy.exclude.service_token.token_id: cloudflare_zero_trust_access_service_token.id
+      cloudflare_zero_trust_access_policy.include.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.include.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.include.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_policy.include.group.id: cloudflare_zero_trust_access_group.id
+      cloudflare_zero_trust_access_policy.include.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.include.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.include.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.include.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_policy.include.service_token.token_id: cloudflare_zero_trust_access_service_token.id
+      cloudflare_zero_trust_access_policy.require.auth_context.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.require.azure_ad.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.require.github_organization.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_policy.require.group.id: cloudflare_zero_trust_access_group.id
+      cloudflare_zero_trust_access_policy.require.gsuite.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.require.oidc.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.require.okta.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
+      cloudflare_zero_trust_access_policy.require.saml.identity_provider_id: cloudflare_zero_trust_access_identity_provider.id
       cloudflare_zero_trust_access_policy.require.service_token.token_id: cloudflare_zero_trust_access_service_token.id
       cloudflare_zero_trust_access_short_lived_certificate.app_id: cloudflare_zero_trust_access_application.id
+      cloudflare_zero_trust_casb_finding_type.integration_ids: cloudflare_zero_trust_casb_integration.id
+      cloudflare_zero_trust_casb_policy.finding_type_id: cloudflare_zero_trust_casb_finding_type.id
+      cloudflare_zero_trust_casb_policy.integration_ids: cloudflare_zero_trust_casb_integration.id
+      cloudflare_zero_trust_cws_basic_auth_secret.credential_id: cloudflare_zero_trust_cws_basic_auth_credential.id
+      cloudflare_zero_trust_cws_deployment.basic_auth_credential_ids: cloudflare_zero_trust_cws_basic_auth_credential.id
+      cloudflare_zero_trust_cws_deployment.domain_acl_id: cloudflare_zero_trust_cws_domain_acl.id
+      cloudflare_zero_trust_cws_deployment.policy_set_ids: cloudflare_zero_trust_cws_policy_set.id
+      cloudflare_zero_trust_cws_policy_set.policies.policy_id: cloudflare_zero_trust_cws_policy.id
+      cloudflare_zero_trust_cws_tenant_structure_node.structure_id: cloudflare_zero_trust_cws_tenant_structure.id
       cloudflare_zero_trust_device_custom_profile.virtual_networks.allowed: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
       cloudflare_zero_trust_device_custom_profile.virtual_networks.default: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
       cloudflare_zero_trust_device_custom_profile_local_domain_fallback.policy_id: cloudflare_zero_trust_device_custom_profile.id
+      cloudflare_zero_trust_device_ip_profile.subnet_id: cloudflare_zero_trust_device_subnet.id
       cloudflare_zero_trust_dex_test.target_policies.id: cloudflare_zero_trust_dex_rule.id
       cloudflare_zero_trust_dlp_custom_entry.profile_id: cloudflare_zero_trust_dlp_custom_profile.id
+      cloudflare_zero_trust_dlp_custom_profile.data_classes: cloudflare_zero_trust_dlp_data_class.id
+      cloudflare_zero_trust_dlp_custom_profile.data_tags: cloudflare_zero_trust_dlp_data_tag.id
       cloudflare_zero_trust_dlp_data_class.data_tags: cloudflare_zero_trust_dlp_data_tag.id
       cloudflare_zero_trust_dlp_data_class.sensitivity_levels.group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
       cloudflare_zero_trust_dlp_data_class.sensitivity_levels.level_id: cloudflare_zero_trust_dlp_sensitivity_level.id
@@ -4220,17 +4540,58 @@ cloudflare/cloudflare:
       cloudflare_zero_trust_dlp_sensitivity_level.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
       cloudflare_zero_trust_dlp_sensitivity_level_order.level_ids: cloudflare_zero_trust_dlp_sensitivity_level.id
       cloudflare_zero_trust_dlp_sensitivity_level_order.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      cloudflare_zero_trust_gateway_policy.rule_settings.forward.worker_id: cloudflare_worker.id
       cloudflare_zero_trust_gateway_policy.rule_settings.resolve_dns_internally.view_id: cloudflare_account_dns_settings_internal_view.id
       cloudflare_zero_trust_tunnel_cloudflared_config.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
       cloudflare_zero_trust_tunnel_cloudflared_route.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
       cloudflare_zero_trust_tunnel_cloudflared_route.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      data.cloudflare_account_dns_settings_internal_view.filter.zone_name: cloudflare_zone.name
+      data.cloudflare_account_dns_settings_internal_views.zone_name: cloudflare_zone.name
+      data.cloudflare_ai_search_instances.namespace: cloudflare_ai_search_namespace.name
+      data.cloudflare_flagship_flags.app_id: cloudflare_flagship_app.id
+      data.cloudflare_list_items.list_id: cloudflare_list.id
+      data.cloudflare_load_balancer_pool.filter.monitor: cloudflare_load_balancer_monitor.id
+      data.cloudflare_load_balancer_pools.monitor: cloudflare_load_balancer_monitor.id
+      data.cloudflare_magic_transit_site_acls.site_id: cloudflare_magic_transit_site.id
+      data.cloudflare_magic_transit_site_lans.site_id: cloudflare_magic_transit_site.id
+      data.cloudflare_magic_transit_site_wans.site_id: cloudflare_magic_transit_site.id
+      data.cloudflare_mtls_certificate_associations.mtls_certificate_id: cloudflare_mtls_certificate.id
+      data.cloudflare_pages_domains.project_name: cloudflare_pages_project.name
+      data.cloudflare_pipeline_sink.filter.pipeline_id: cloudflare_pipeline.id
+      data.cloudflare_pipeline_sinks.pipeline_id: cloudflare_pipeline.id
+      data.cloudflare_pipeline_stream.filter.pipeline_id: cloudflare_pipeline.id
+      data.cloudflare_pipeline_streams.pipeline_id: cloudflare_pipeline.id
       data.cloudflare_queue_consumers.queue_id: cloudflare_queue.id
       data.cloudflare_r2_custom_domain.bucket_name: cloudflare_r2_bucket.name
+      data.cloudflare_secrets_store_secrets.store_id: cloudflare_secrets_store.id
+      data.cloudflare_share_recipients.share_id: cloudflare_share.id
+      data.cloudflare_share_resources.share_id: cloudflare_share.id
+      data.cloudflare_vulnerability_scanner_credentials.credential_set_id: cloudflare_vulnerability_scanner_credential_set.id
+      data.cloudflare_waiting_room_events.waiting_room_id: cloudflare_waiting_room.id
       data.cloudflare_worker_version.worker_id: cloudflare_worker.id
+      data.cloudflare_worker_versions.worker_id: cloudflare_worker.id
+      data.cloudflare_workers_custom_domain.filter.zone_name: cloudflare_zone.name
+      data.cloudflare_workers_custom_domains.zone_name: cloudflare_zone.name
+      data.cloudflare_workers_deployments.script_name: cloudflare_worker.name
+      data.cloudflare_zero_trust_cws_basic_auth_credential.filter.deployment_id: cloudflare_zero_trust_cws_deployment.id
+      data.cloudflare_zero_trust_cws_basic_auth_credentials.deployment_id: cloudflare_zero_trust_cws_deployment.id
+      data.cloudflare_zero_trust_cws_basic_auth_secrets.credential_id: cloudflare_zero_trust_cws_basic_auth_credential.id
+      data.cloudflare_zero_trust_cws_domain_acl.filter.deployment_id: cloudflare_zero_trust_cws_deployment.id
+      data.cloudflare_zero_trust_cws_domain_acls.deployment_id: cloudflare_zero_trust_cws_deployment.id
+      data.cloudflare_zero_trust_cws_policies.policy_set_id: cloudflare_zero_trust_cws_policy_set.id
+      data.cloudflare_zero_trust_cws_policy.find_one_by.policy_set_id: cloudflare_zero_trust_cws_policy_set.id
+      data.cloudflare_zero_trust_cws_policy_set.filter.deployment_id: cloudflare_zero_trust_cws_deployment.id
+      data.cloudflare_zero_trust_cws_policy_sets.deployment_id: cloudflare_zero_trust_cws_deployment.id
+      data.cloudflare_zero_trust_cws_tenant_structure_nodes.structure_id: cloudflare_zero_trust_cws_tenant_structure.id
+      data.cloudflare_zero_trust_cws_workload.find_one_by.policy_set_id: cloudflare_zero_trust_cws_policy_set.id
+      data.cloudflare_zero_trust_cws_workloads.policy_set_id: cloudflare_zero_trust_cws_policy_set.id
       data.cloudflare_zero_trust_dlp_data_tag.category_id: cloudflare_zero_trust_dlp_data_tag_category.id
       data.cloudflare_zero_trust_dlp_sensitivity_level.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
       data.cloudflare_zero_trust_dlp_sensitivity_level_order.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
+      data.cloudflare_zero_trust_dlp_sensitivity_levels.sensitivity_group_id: cloudflare_zero_trust_dlp_sensitivity_group.id
       data.cloudflare_zero_trust_tunnel_cloudflared_config.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
+      data.cloudflare_zero_trust_tunnel_cloudflared_route.filter.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
+      data.cloudflare_zero_trust_tunnel_cloudflared_routes.virtual_network_id: cloudflare_zero_trust_tunnel_cloudflared_virtual_network.id
       data.cloudflare_zero_trust_tunnel_cloudflared_token.tunnel_id: cloudflare_zero_trust_tunnel_cloudflared.id
       data.cloudflare_zero_trust_tunnel_warp_connector_token.tunnel_id: cloudflare_zero_trust_tunnel_warp_connector.id
 
@@ -4346,6 +4707,8 @@ hashicorp/google-beta:
       google_ces_evaluation.scenario.scenario_expectations.tool_expectation.expected_tool_call.tool: google_ces_tool.id
       google_ces_evaluation.scenario.scenario_expectations.tool_expectation.mock_tool_response.tool: google_ces_tool.id
       google_compute_instance_from_machine_image.network_interface.network_attachment: google_compute_network_attachment.self_link
+      google_compute_instance_from_machine_image.network_interface.security_policy: google_compute_region_security_policy.self_link
+      google_compute_instance_from_machine_image.resource_policies: google_compute_resource_policy.self_link
       google_compute_instance_from_machine_image.source_machine_image: google_compute_machine_image.self_link
       google_compute_instance_from_machine_image.source_machine_image_encryption_key.kms_key_service_account: google_service_account.email
       google_compute_machine_image.machine_image_encryption_key.kms_key_service_account: google_service_account.email
@@ -4426,7 +4789,13 @@ hashicorp/azurerm:
       azurerm_api_management_api_operation.api_management_name: azurerm_api_management.name
       azurerm_api_management_api_operation.api_name: azurerm_api_management_api.name
       azurerm_api_management_api_operation.request.header.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.request.query_parameter.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.request.representation.form_parameter.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.request.representation.schema_id: azurerm_api_management_api_schema.schema_id
       azurerm_api_management_api_operation.response.header.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.response.representation.form_parameter.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.response.representation.schema_id: azurerm_api_management_api_schema.schema_id
+      azurerm_api_management_api_operation.template_parameter.schema_id: azurerm_api_management_api_schema.schema_id
       azurerm_api_management_api_operation_policy.api_management_name: azurerm_api_management.name
       azurerm_api_management_api_operation_policy.api_name: azurerm_api_management_api.name
       azurerm_api_management_api_operation_policy.operation_id: azurerm_api_management_api_operation.operation_id
@@ -4440,6 +4809,7 @@ hashicorp/azurerm:
       azurerm_api_management_api_version_set.api_management_name: azurerm_api_management.name
       azurerm_api_management_authorization_server.api_management_name: azurerm_api_management.name
       azurerm_api_management_backend.api_management_name: azurerm_api_management.name
+      azurerm_api_management_backend.credentials.certificate: azurerm_api_management_certificate.thumbprint
       azurerm_api_management_backend.service_fabric_cluster.client_certificate_id: azurerm_api_management_certificate.id
       azurerm_api_management_certificate.api_management_name: azurerm_api_management.name
       azurerm_api_management_certificate.key_vault_identity_client_id: azurerm_user_assigned_identity.client_id
@@ -4602,6 +4972,7 @@ hashicorp/azurerm:
       azurerm_batch_pool.mount.azure_blob_file_system.identity_id: azurerm_user_assigned_identity.id
       azurerm_batch_pool.mount.azure_file_share.account_name: azurerm_storage_account.name
       azurerm_batch_pool.network_configuration.public_ips: azurerm_public_ip.id
+      azurerm_batch_pool.start_task.container.registry.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_batch_pool.start_task.resource_file.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_billing_account_cost_management_export.export_data_storage_location.container_id: azurerm_storage_container.id
       azurerm_blueprint_assignment.identity.identity_ids: azurerm_user_assigned_identity.id
@@ -4620,6 +4991,7 @@ hashicorp/azurerm:
       azurerm_cdn_frontdoor_batch_rule_set.rule.actions.route_configuration_override.origin_group.cdn_frontdoor_origin_group_id: azurerm_cdn_frontdoor_origin_group.id
       azurerm_cdn_frontdoor_custom_domain.cdn_frontdoor_profile_id: azurerm_cdn_frontdoor_profile.id
       azurerm_cdn_frontdoor_custom_domain.dns_zone_id: azurerm_dns_zone.id
+      azurerm_cdn_frontdoor_custom_domain.tls.cdn_frontdoor_secret_id: azurerm_cdn_frontdoor_secret.id
       azurerm_cdn_frontdoor_custom_domain_association.cdn_frontdoor_custom_domain_id: azurerm_cdn_frontdoor_custom_domain.id
       azurerm_cdn_frontdoor_custom_domain_association.cdn_frontdoor_route_ids: azurerm_cdn_frontdoor_route.id
       azurerm_cdn_frontdoor_endpoint.cdn_frontdoor_profile_id: azurerm_cdn_frontdoor_profile.id
@@ -4693,16 +5065,19 @@ hashicorp/azurerm:
       azurerm_container_group.container.volume.share_name: azurerm_storage_share.name
       azurerm_container_group.diagnostics.log_analytics.workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_container_group.identity.identity_ids: azurerm_user_assigned_identity.id
+      azurerm_container_group.image_registry_credential.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_container_group.init_container.volume.share_name: azurerm_storage_share.name
       azurerm_container_group.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_container_group.key_vault_user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_container_registry.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_container_registry_agent_pool.container_registry_name: azurerm_container_registry.name
       azurerm_container_registry_cache_rule.container_registry_id: azurerm_container_registry.id
+      azurerm_container_registry_cache_rule.credential_set_id: azurerm_container_registry_credential_set.id
       azurerm_container_registry_credential_set.authentication_credentials.password_secret_id: azurerm_key_vault_secret.versionless_id
       azurerm_container_registry_credential_set.authentication_credentials.username_secret_id: azurerm_key_vault_secret.versionless_id
       azurerm_container_registry_credential_set.container_registry_id: azurerm_container_registry.id
       azurerm_container_registry_scope_map.container_registry_name: azurerm_container_registry.name
+      azurerm_container_registry_task.agent_pool_name: azurerm_container_registry_agent_pool.name
       azurerm_container_registry_task.container_registry_id: azurerm_container_registry.id
       azurerm_container_registry_task.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_container_registry_task_schedule_run_now.container_registry_task_id: azurerm_container_registry_task.id
@@ -5061,12 +5436,14 @@ hashicorp/azurerm:
       azurerm_frontdoor_custom_https_configuration.custom_https_configuration.azure_key_vault_certificate_vault_id: azurerm_key_vault.id
       azurerm_frontdoor_rules_engine.frontdoor_name: azurerm_frontdoor.name
       azurerm_function_app_flex_consumption.service_plan_id: azurerm_service_plan.id
+      azurerm_function_app_flex_consumption.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_function_app_flex_consumption.storage_user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_function_app_hybrid_connection.relay_id: azurerm_relay_hybrid_connection.id
       azurerm_gallery_application.gallery_id: azurerm_shared_image_gallery.id
       azurerm_gallery_application_version.gallery_application_id: azurerm_gallery_application.id
       azurerm_gallery_application_version.source.default_configuration_link: azurerm_storage_blob.id
       azurerm_gallery_application_version.source.media_link: azurerm_storage_blob.id
+      azurerm_hdinsight_hadoop_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_hadoop_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_hadoop_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_hadoop_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5078,6 +5455,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_hadoop_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_hadoop_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_hadoop_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_hbase_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_hbase_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_hbase_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_hbase_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5089,6 +5467,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_hbase_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_hbase_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_hbase_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_interactive_query_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_interactive_query_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_interactive_query_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_interactive_query_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5100,6 +5479,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_interactive_query_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_interactive_query_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_interactive_query_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_kafka_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_kafka_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_kafka_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_kafka_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5111,6 +5491,7 @@ hashicorp/azurerm:
       azurerm_hdinsight_kafka_cluster.storage_account.storage_container_url: azurerm_storage_container.url
       azurerm_hdinsight_kafka_cluster.storage_account_gen2.filesystem_id: azurerm_storage_data_lake_gen2_filesystem.id
       azurerm_hdinsight_kafka_cluster.storage_account_gen2.user_assigned_identity_id: azurerm_user_assigned_identity.id
+      azurerm_hdinsight_spark_cluster.disk_encryption.key_vault_key_id: azurerm_key_vault_key.id
       azurerm_hdinsight_spark_cluster.extension.log_analytics_workspace_id: azurerm_log_analytics_workspace.workspace_id
       azurerm_hdinsight_spark_cluster.metastores.ambari.database_name: azurerm_mssql_database.name
       azurerm_hdinsight_spark_cluster.metastores.hive.database_name: azurerm_mssql_database.name
@@ -5139,6 +5520,9 @@ hashicorp/azurerm:
       azurerm_healthcare_service.cosmosdb_key_vault_key_versionless_id: azurerm_key_vault_key.versionless_id
       azurerm_horizondb_cluster.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_horizondb_cluster.point_in_time_restore.source_horizondb_cluster_id: azurerm_horizondb_cluster.id
+      azurerm_image.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
+      azurerm_image.data_disk.managed_disk_id: azurerm_managed_disk.id
+      azurerm_image.os_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_image.os_disk.managed_disk_id: azurerm_managed_disk.id
       azurerm_iot_security_device_group.iothub_id: azurerm_iothub.id
       azurerm_iot_security_solution.additional_workspace.workspace_id: azurerm_log_analytics_workspace.id
@@ -5196,6 +5580,7 @@ hashicorp/azurerm:
       azurerm_kubernetes_cluster.default_node_pool.host_group_id: azurerm_dedicated_host_group.id
       azurerm_kubernetes_cluster.default_node_pool.node_network_profile.application_security_group_ids: azurerm_application_security_group.id
       azurerm_kubernetes_cluster.default_node_pool.node_public_ip_prefix_id: azurerm_public_ip_prefix.id
+      azurerm_kubernetes_cluster.default_node_pool.proximity_placement_group_id: azurerm_proximity_placement_group.id
       azurerm_kubernetes_cluster.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_kubernetes_cluster.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_kubernetes_cluster.ingress_application_gateway.gateway_id: azurerm_application_gateway.id
@@ -5278,17 +5663,21 @@ hashicorp/azurerm:
       azurerm_linux_function_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_function_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_function_app.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_function_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_function_app.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_function_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_function_app.storage_account.share_name: azurerm_storage_share.name
+      azurerm_linux_function_app_slot.function_app_id: azurerm_linux_function_app.id
       azurerm_linux_function_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_function_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_function_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_function_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_function_app_slot.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_function_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_function_app_slot.storage_account.share_name: azurerm_storage_share.name
       azurerm_linux_virtual_machine.availability_set_id: azurerm_availability_set.id
       azurerm_linux_virtual_machine.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_linux_virtual_machine.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_linux_virtual_machine.dedicated_host_group_id: azurerm_dedicated_host_group.id
       azurerm_linux_virtual_machine.dedicated_host_id: azurerm_dedicated_host.id
       azurerm_linux_virtual_machine.gallery_application.configuration_blob_uri: azurerm_storage_blob.id
@@ -5301,6 +5690,7 @@ hashicorp/azurerm:
       azurerm_linux_virtual_machine.secret.certificate.url: azurerm_key_vault_certificate.secret_id
       azurerm_linux_virtual_machine.virtual_machine_scale_set_id: azurerm_orchestrated_virtual_machine_scale_set.id
       azurerm_linux_virtual_machine_scale_set.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_linux_virtual_machine_scale_set.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_linux_virtual_machine_scale_set.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_linux_virtual_machine_scale_set.gallery_application.configuration_blob_uri: azurerm_storage_blob.id
       azurerm_linux_virtual_machine_scale_set.gallery_application.version_id: azurerm_gallery_application_version.id
@@ -5317,6 +5707,7 @@ hashicorp/azurerm:
       azurerm_linux_web_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_web_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_web_app.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_web_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_web_app.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_web_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_web_app.storage_account.share_name: azurerm_storage_share.name
@@ -5324,6 +5715,7 @@ hashicorp/azurerm:
       azurerm_linux_web_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_linux_web_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_linux_web_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_linux_web_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_linux_web_app_slot.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_linux_web_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_linux_web_app_slot.storage_account.share_name: azurerm_storage_share.name
@@ -5405,6 +5797,7 @@ hashicorp/azurerm:
       azurerm_maintenance_assignment_virtual_machine.maintenance_configuration_id: azurerm_maintenance_configuration.id
       azurerm_maintenance_assignment_virtual_machine_scale_set.maintenance_configuration_id: azurerm_maintenance_configuration.id
       azurerm_managed_application.application_definition_id: azurerm_managed_application_definition.id
+      azurerm_managed_application_definition.authorization.role_definition_id: azurerm_role_definition.role_definition_id
       azurerm_managed_devops_pool.dev_center_project_id: azurerm_dev_center_project.id
       azurerm_managed_devops_pool.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_managed_devops_pool.virtual_machine_scale_set_fabric.security.key_vault_management.key_vault_certificate_ids: azurerm_key_vault_certificate.versionless_secret_id
@@ -5441,6 +5834,7 @@ hashicorp/azurerm:
       azurerm_management_group_template_deployment.management_group_id: azurerm_management_group.id
       azurerm_maps_account.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_marketplace_role_assignment.role_definition_id: azurerm_role_definition.id
+      azurerm_marketplace_role_assignment.role_definition_name: azurerm_role_definition.name
       azurerm_mongo_cluster.customer_managed_key.key_vault_key_id: azurerm_key_vault_key.versionless_id
       azurerm_mongo_cluster.customer_managed_key.user_assigned_identity_id: azurerm_user_assigned_identity.id
       azurerm_mongo_cluster.identity.identity_ids: azurerm_user_assigned_identity.id
@@ -5602,6 +5996,7 @@ hashicorp/azurerm:
       azurerm_network_interface_nat_rule_association.nat_rule_id: azurerm_lb_nat_rule.id
       azurerm_network_interface_nat_rule_association.network_interface_id: azurerm_network_interface.id
       azurerm_network_interface_security_group_association.network_interface_id: azurerm_network_interface.id
+      azurerm_network_manager.scope.management_group_ids: azurerm_management_group.id
       azurerm_network_manager_admin_rule.admin_rule_collection_id: azurerm_network_manager_admin_rule_collection.id
       azurerm_network_manager_admin_rule_collection.network_group_ids: azurerm_network_manager_network_group.id
       azurerm_network_manager_admin_rule_collection.security_admin_configuration_id: azurerm_network_manager_security_admin_configuration.id
@@ -5648,9 +6043,12 @@ hashicorp/azurerm:
       azurerm_oracle_cloud_vm_cluster.cloud_exadata_infrastructure_id: azurerm_oracle_exadata_infrastructure.id
       azurerm_orchestrated_virtual_machine_scale_set.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
       azurerm_orchestrated_virtual_machine_scale_set.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
+      azurerm_orchestrated_virtual_machine_scale_set.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_orchestrated_virtual_machine_scale_set.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_orchestrated_virtual_machine_scale_set.network_interface.ip_configuration.application_security_group_ids: azurerm_application_security_group.id
       azurerm_orchestrated_virtual_machine_scale_set.network_interface.ip_configuration.load_balancer_backend_address_pool_ids: azurerm_lb_backend_address_pool.id
+      azurerm_orchestrated_virtual_machine_scale_set.network_interface.ip_configuration.public_ip_address.public_ip_prefix_id: azurerm_public_ip_prefix.id
+      azurerm_orchestrated_virtual_machine_scale_set.os_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_orchestrated_virtual_machine_scale_set.proximity_placement_group_id: azurerm_proximity_placement_group.id
       azurerm_palo_alto_local_rulestack_certificate.key_vault_certificate_id: azurerm_key_vault_certificate.versionless_id
       azurerm_palo_alto_local_rulestack_certificate.rulestack_id: azurerm_palo_alto_local_rulestack.id
@@ -5730,6 +6128,7 @@ hashicorp/azurerm:
       azurerm_private_endpoint_application_security_group_association.private_endpoint_id: azurerm_private_endpoint.id
       azurerm_public_ip.ddos_protection_plan_id: azurerm_network_ddos_protection_plan.id
       azurerm_public_ip.public_ip_prefix_id: azurerm_public_ip_prefix.id
+      azurerm_public_ip_prefix.custom_ip_prefix_id: azurerm_custom_ip_prefix.id
       azurerm_purview_account.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_recovery_services_vault.encryption.key_id: azurerm_key_vault_key.id
       azurerm_recovery_services_vault.encryption.user_assigned_identity_id: azurerm_user_assigned_identity.id
@@ -5768,6 +6167,7 @@ hashicorp/azurerm:
       azurerm_resource_management_private_link_association.resource_management_private_link_id: azurerm_resource_management_private_link.id
       azurerm_resource_policy_assignment.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_resource_policy_exemption.policy_assignment_id: azurerm_resource_policy_assignment.id
+      azurerm_role_assignment.role_definition_id: azurerm_role_definition.role_definition_resource_id
       azurerm_role_assignment.role_definition_name: azurerm_role_definition.name
       azurerm_role_management_policy.role_definition_id: azurerm_role_definition.id
       azurerm_route.route_table_name: azurerm_route_table.name
@@ -5907,6 +6307,7 @@ hashicorp/azurerm:
       azurerm_spring_cloud_api_portal.gateway_ids: azurerm_spring_cloud_gateway.id
       azurerm_spring_cloud_api_portal.spring_cloud_service_id: azurerm_spring_cloud_service.id
       azurerm_spring_cloud_api_portal_custom_domain.spring_cloud_api_portal_id: azurerm_spring_cloud_api_portal.id
+      azurerm_spring_cloud_app.custom_persistent_disk.storage_name: azurerm_spring_cloud_storage.name
       azurerm_spring_cloud_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_spring_cloud_app.service_name: azurerm_spring_cloud_service.name
       azurerm_spring_cloud_app_cosmosdb_association.cosmosdb_account_id: azurerm_cosmosdb_account.id
@@ -6035,8 +6436,6 @@ hashicorp/azurerm:
       azurerm_stream_analytics_stream_input_iothub.iothub_namespace: azurerm_iothub.name
       azurerm_stream_analytics_stream_input_iothub.stream_analytics_job_name: azurerm_stream_analytics_job.name
       azurerm_subnet.ip_address_pool.id: azurerm_network_manager_ipam_pool.id
-      azurerm_subnet.network_security_group_id_wo: azurerm_network_security_group.id
-      azurerm_subnet.route_table_id_wo: azurerm_route_table.id
       azurerm_subnet.service_endpoint_policy_ids: azurerm_subnet_service_endpoint_storage_policy.id
       azurerm_subnet.virtual_network_name: azurerm_virtual_network.name
       azurerm_subnet_nat_gateway_association.nat_gateway_id: azurerm_nat_gateway.id
@@ -6107,6 +6506,7 @@ hashicorp/azurerm:
       azurerm_virtual_hub_route_table.virtual_hub_id: azurerm_virtual_hub.id
       azurerm_virtual_hub_routing_intent.virtual_hub_id: azurerm_virtual_hub.id
       azurerm_virtual_hub_security_partner_provider.virtual_hub_id: azurerm_virtual_hub.id
+      azurerm_virtual_machine.availability_set_id: azurerm_availability_set.id
       azurerm_virtual_machine.boot_diagnostics.storage_uri: azurerm_storage_account.primary_blob_endpoint
       azurerm_virtual_machine.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_virtual_machine.network_interface_ids: azurerm_network_interface.id
@@ -6116,6 +6516,7 @@ hashicorp/azurerm:
       azurerm_virtual_machine.primary_network_interface_id: azurerm_network_interface.id
       azurerm_virtual_machine.proximity_placement_group_id: azurerm_proximity_placement_group.id
       azurerm_virtual_machine.storage_data_disk.managed_disk_id: azurerm_managed_disk.id
+      azurerm_virtual_machine.storage_os_disk.managed_disk_id: azurerm_managed_disk.id
       azurerm_virtual_machine_automanage_configuration_assignment.configuration_id: azurerm_automanage_configuration.id
       azurerm_virtual_machine_data_disk_attachment.managed_disk_id: azurerm_managed_disk.id
       azurerm_virtual_machine_gallery_application_assignment.configuration_blob_uri: azurerm_storage_blob.id
@@ -6175,16 +6576,19 @@ hashicorp/azurerm:
       azurerm_windows_function_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_function_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_function_app.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_function_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_function_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_function_app.storage_account.share_name: azurerm_storage_share.name
       azurerm_windows_function_app_slot.function_app_id: azurerm_windows_function_app.id
       azurerm_windows_function_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_function_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_function_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_function_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_function_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_function_app_slot.storage_account.share_name: azurerm_storage_share.name
       azurerm_windows_virtual_machine.availability_set_id: azurerm_availability_set.id
       azurerm_windows_virtual_machine.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_windows_virtual_machine.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_windows_virtual_machine.dedicated_host_group_id: azurerm_dedicated_host_group.id
       azurerm_windows_virtual_machine.dedicated_host_id: azurerm_dedicated_host.id
       azurerm_windows_virtual_machine.gallery_application.version_id: azurerm_gallery_application_version.id
@@ -6197,6 +6601,7 @@ hashicorp/azurerm:
       azurerm_windows_virtual_machine.virtual_machine_scale_set_id: azurerm_orchestrated_virtual_machine_scale_set.id
       azurerm_windows_virtual_machine.winrm_listener.certificate_url: azurerm_key_vault_certificate.secret_id
       azurerm_windows_virtual_machine_scale_set.boot_diagnostics.storage_account_uri: azurerm_storage_account.primary_blob_endpoint
+      azurerm_windows_virtual_machine_scale_set.capacity_reservation_group_id: azurerm_capacity_reservation_group.id
       azurerm_windows_virtual_machine_scale_set.data_disk.disk_encryption_set_id: azurerm_disk_encryption_set.id
       azurerm_windows_virtual_machine_scale_set.gallery_application.configuration_blob_uri: azurerm_storage_blob.id
       azurerm_windows_virtual_machine_scale_set.gallery_application.version_id: azurerm_gallery_application_version.id
@@ -6214,12 +6619,14 @@ hashicorp/azurerm:
       azurerm_windows_web_app.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_web_app.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_web_app.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_web_app.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_web_app.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_windows_web_app.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_web_app.storage_account.share_name: azurerm_storage_share.name
       azurerm_windows_web_app_slot.identity.identity_ids: azurerm_user_assigned_identity.id
       azurerm_windows_web_app_slot.key_vault_reference_identity_id: azurerm_user_assigned_identity.id
       azurerm_windows_web_app_slot.service_plan_id: azurerm_service_plan.id
+      azurerm_windows_web_app_slot.site_config.api_management_api_id: azurerm_api_management_api.id
       azurerm_windows_web_app_slot.site_config.container_registry_managed_identity_client_id: azurerm_user_assigned_identity.client_id
       azurerm_windows_web_app_slot.storage_account.account_name: azurerm_storage_account.name
       azurerm_windows_web_app_slot.storage_account.share_name: azurerm_storage_share.name
@@ -6245,6 +6652,7 @@ hashicorp/azurerm:
       data.azurerm_cdn_frontdoor_endpoint.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cdn_frontdoor_origin_group.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cdn_frontdoor_rule_set.profile_name: azurerm_cdn_frontdoor_profile.name
+      data.azurerm_cdn_frontdoor_secret.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cdn_frontdoor_security_policy.profile_name: azurerm_cdn_frontdoor_profile.name
       data.azurerm_cognitive_account_project.cognitive_account_name: azurerm_cognitive_account.name
       data.azurerm_container_registry_scope_map.container_registry_name: azurerm_container_registry.name
@@ -6300,6 +6708,9 @@ hashicorp/azurerm:
       data.azurerm_oracle_autonomous_database_backups.autonomous_database_id: azurerm_oracle_autonomous_database.id
       data.azurerm_oracle_db_nodes.cloud_vm_cluster_id: azurerm_oracle_cloud_vm_cluster.id
       data.azurerm_oracle_db_servers.cloud_exadata_infrastructure_name: azurerm_oracle_exadata_infrastructure.name
+      data.azurerm_policy_definition.management_group_name: azurerm_management_group.name
+      data.azurerm_policy_definition_built_in.management_group_name: azurerm_management_group.name
+      data.azurerm_policy_set_definition.management_group_name: azurerm_management_group.name
       data.azurerm_private_dns_a_record.zone_name: azurerm_private_dns_zone.name
       data.azurerm_private_dns_aaaa_record.zone_name: azurerm_private_dns_zone.name
       data.azurerm_private_dns_cname_record.zone_name: azurerm_private_dns_zone.name
@@ -6325,7 +6736,9 @@ hashicorp/azurerm:
       data.azurerm_servicebus_queue_authorization_rule.queue_name: azurerm_servicebus_queue.name
       data.azurerm_servicebus_subscription.topic_id: azurerm_servicebus_topic.id
       data.azurerm_servicebus_topic.namespace_id: azurerm_servicebus_namespace.id
+      data.azurerm_servicebus_topic_authorization_rule.namespace_name: azurerm_servicebus_namespace.name
       data.azurerm_servicebus_topic_authorization_rule.topic_id: azurerm_servicebus_topic.id
+      data.azurerm_servicebus_topic_authorization_rule.topic_name: azurerm_servicebus_topic.name
       data.azurerm_shared_image_versions.gallery_name: azurerm_shared_image_gallery.name
       data.azurerm_shared_image_versions.image_name: azurerm_shared_image.name
       data.azurerm_site_recovery_fabric.recovery_vault_name: azurerm_recovery_services_vault.name

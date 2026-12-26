@@ -17,6 +17,8 @@ extension type const ResourceManagerCapabilityConfigTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ResourceManagerCapabilityConfigTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ResourceManagerCapabilityConfigTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const appManagement = ResourceManagerCapabilityConfigTypes._(
     TfArgLiteral('APP_MANAGEMENT'),
@@ -36,16 +38,19 @@ extension type const ResourceManagerCapabilityConfigTypes._(TfArg<String> _)
 /// Capability configs define the enabled capabilities and their scope of
 /// enforcement for folders, organizations, or projects within the resource
 /// hierarchy.
+///
+/// Without [managementProject], Google creates a management project.
+/// Terraform does not manage that project.
 final class GoogleResourceManagerCapabilityConfig extends Resource {
   GoogleResourceManagerCapabilityConfig(
     super.localName, {
     required TfArg<String> capabilityConfigId,
-    TfArg<List<RefTo<GoogleResourceManagerBoundary>>>? boundaries,
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? displayName,
-    TfArg<String>? managementProject,
     required TfArg<String> parent,
-    required EnumList<ResourceManagerCapabilityConfigTypes> types,
+    required List<ResourceManagerCapabilityConfigTypes> types,
+    List<RefTo<GoogleResourceManagerBoundary>>? boundaries,
+    TfArg<String>? managementProject,
+    TfArg<String>? displayName,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -54,12 +59,12 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'capability_config_id': capabilityConfigId,
-           'boundaries': ?boundaries?.encodeAs('name'),
-           'deletion_policy': ?deletionPolicy,
-           'display_name': ?displayName,
-           'management_project': ?managementProject,
            'parent': parent,
-           'types': types,
+           'types': types.encode(),
+           'boundaries': ?boundaries?.encodeAs('name'),
+           'management_project': ?managementProject,
+           'display_name': ?displayName,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

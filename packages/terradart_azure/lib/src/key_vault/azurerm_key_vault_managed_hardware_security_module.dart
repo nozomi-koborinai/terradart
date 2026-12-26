@@ -64,7 +64,7 @@ extension type const KeyVaultManagedHardwareSecurityModuleBypass._(
   const KeyVaultManagedHardwareSecurityModuleBypass.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureservices = KeyVaultManagedHardwareSecurityModuleBypass._(
+  static const azureServices = KeyVaultManagedHardwareSecurityModuleBypass._(
     TfArgLiteral('AzureServices'),
   );
   static const none = KeyVaultManagedHardwareSecurityModuleBypass._(
@@ -72,7 +72,7 @@ extension type const KeyVaultManagedHardwareSecurityModuleBypass._(
   );
 
   static const List<KeyVaultManagedHardwareSecurityModuleBypass> values = [
-    azureservices,
+    azureServices,
     none,
   ];
 }
@@ -111,7 +111,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModule extends Resource {
     TfArg<bool>? publicNetworkAccessEnabled,
     TfArg<bool>? purgeProtectionEnabled,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    TfArg<List<RefTo<AzurermKeyVaultCertificate>>>?
+    List<RefTo<AzurermKeyVaultCertificate>>?
     securityDomainKeyVaultCertificateIds,
     TfArg<num>? securityDomainQuorum,
     required KeyVaultManagedHardwareSecurityModuleSkuName skuName,

@@ -337,7 +337,7 @@ final class MonitorScheduledQueryRulesAlertV2Action {
     this.emailSubject,
   });
 
-  final TfArg<List<RefTo<AzurermMonitorActionGroup>>>? actionGroups;
+  final List<RefTo<AzurermMonitorActionGroup>>? actionGroups;
 
   final TfArg<Map<String, String>>? customProperties;
 
@@ -412,25 +412,25 @@ extension type const MonitorScheduledQueryRulesAlertV2Operator._(
   static const equal = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('Equal'),
   );
-  static const greaterthan = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const greaterThan = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const greaterThanOrEqual = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const lessthan = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const lessThan = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal = MonitorScheduledQueryRulesAlertV2Operator._(
+  static const lessThanOrEqual = MonitorScheduledQueryRulesAlertV2Operator._(
     TfArgLiteral('LessThanOrEqual'),
   );
 
   static const List<MonitorScheduledQueryRulesAlertV2Operator> values = [
     equal,
-    greaterthan,
-    greaterthanorequal,
-    lessthan,
-    lessthanorequal,
+    greaterThan,
+    greaterThanOrEqual,
+    lessThan,
+    lessThanOrEqual,
   ];
 }
 
@@ -549,15 +549,38 @@ final class MonitorScheduledQueryRulesAlertV2Identity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MonitorScheduledQueryRulesAlertV2Type type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MonitorScheduledQueryRulesAlertV2Type._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorScheduledQueryRulesAlertV2Type.variable(String name)
+    : this._(TfArg.variable(name));
+  MonitorScheduledQueryRulesAlertV2Type.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorScheduledQueryRulesAlertV2Type.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = MonitorScheduledQueryRulesAlertV2Type._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MonitorScheduledQueryRulesAlertV2Type._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<MonitorScheduledQueryRulesAlertV2Type> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert_v2`.

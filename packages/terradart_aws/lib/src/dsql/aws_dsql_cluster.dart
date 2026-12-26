@@ -14,13 +14,13 @@ const Set<String> _awsDsqlClusterSensitive = <String>{};
 final class DsqlClusterMultiRegionProperties {
   const DsqlClusterMultiRegionProperties({this.clusters, this.witnessRegion});
 
-  final TfArg<List<String>>? clusters;
+  final List<RefTo<AwsDsqlCluster>>? clusters;
 
   final TfArg<String>? witnessRegion;
 
   @internal
   Map<String, Object?> encode() => {
-    'clusters': ?clusters?.toTfJson(),
+    'clusters': ?clusters?.encodeAs('arn').toTfJson(),
     'witness_region': ?witnessRegion?.toTfJson(),
   };
 }
@@ -34,7 +34,7 @@ final class AwsDsqlCluster extends Resource {
     RefTo<AwsKmsKey>? kmsEncryptionKey,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<DsqlClusterMultiRegionProperties>? multiRegionProperties,
+    DsqlClusterMultiRegionProperties? multiRegionProperties,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -49,7 +49,7 @@ final class AwsDsqlCluster extends Resource {
            'tags': ?tags,
            if (multiRegionProperties != null)
              'multi_region_properties': TfArg.literal([
-               for (final e in multiRegionProperties) e.encode(),
+               multiRegionProperties.encode(),
              ]),
          },
        );

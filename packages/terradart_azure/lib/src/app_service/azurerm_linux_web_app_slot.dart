@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
 import '../app_service/azurerm_linux_web_app.dart' show AzurermLinuxWebApp;
 import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
 import '../identity/azurerm_user_assigned_identity.dart'
@@ -41,7 +43,7 @@ extension type const LinuxWebAppSlotClientCertificateMode._(TfArg<String> _)
   static const optional = LinuxWebAppSlotClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser = LinuxWebAppSlotClientCertificateMode._(
+  static const optionalInteractiveUser = LinuxWebAppSlotClientCertificateMode._(
     TfArgLiteral('OptionalInteractiveUser'),
   );
   static const required = LinuxWebAppSlotClientCertificateMode._(
@@ -50,7 +52,7 @@ extension type const LinuxWebAppSlotClientCertificateMode._(TfArg<String> _)
 
   static const List<LinuxWebAppSlotClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -136,7 +138,7 @@ extension type const LinuxWebAppSlotDefaultProvider._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppSlotDefaultProvider.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureactivedirectory = LinuxWebAppSlotDefaultProvider._(
+  static const azureActiveDirectory = LinuxWebAppSlotDefaultProvider._(
     TfArgLiteral('AzureActiveDirectory'),
   );
   static const facebook = LinuxWebAppSlotDefaultProvider._(
@@ -148,7 +150,7 @@ extension type const LinuxWebAppSlotDefaultProvider._(TfArg<String> _)
   static const google = LinuxWebAppSlotDefaultProvider._(
     TfArgLiteral('Google'),
   );
-  static const microsoftaccount = LinuxWebAppSlotDefaultProvider._(
+  static const microsoftAccount = LinuxWebAppSlotDefaultProvider._(
     TfArgLiteral('MicrosoftAccount'),
   );
   static const twitter = LinuxWebAppSlotDefaultProvider._(
@@ -156,11 +158,11 @@ extension type const LinuxWebAppSlotDefaultProvider._(TfArg<String> _)
   );
 
   static const List<LinuxWebAppSlotDefaultProvider> values = [
-    azureactivedirectory,
+    azureActiveDirectory,
     facebook,
     github,
     google,
-    microsoftaccount,
+    microsoftAccount,
     twitter,
   ];
 }
@@ -177,17 +179,17 @@ extension type const LinuxWebAppSlotUnauthenticatedClientAction._(
   const LinuxWebAppSlotUnauthenticatedClientAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = LinuxWebAppSlotUnauthenticatedClientAction._(
+  static const allowAnonymous = LinuxWebAppSlotUnauthenticatedClientAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage =
+  static const redirectToLoginPage =
       LinuxWebAppSlotUnauthenticatedClientAction._(
         TfArgLiteral('RedirectToLoginPage'),
       );
 
   static const List<LinuxWebAppSlotUnauthenticatedClientAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
   ];
 }
 
@@ -813,7 +815,7 @@ extension type const LinuxWebAppSlotForwardProxyConvention._(TfArg<String> _)
   static const custom = LinuxWebAppSlotForwardProxyConvention._(
     TfArgLiteral('Custom'),
   );
-  static const noproxy = LinuxWebAppSlotForwardProxyConvention._(
+  static const noProxy = LinuxWebAppSlotForwardProxyConvention._(
     TfArgLiteral('NoProxy'),
   );
   static const standard = LinuxWebAppSlotForwardProxyConvention._(
@@ -822,7 +824,7 @@ extension type const LinuxWebAppSlotForwardProxyConvention._(TfArg<String> _)
 
   static const List<LinuxWebAppSlotForwardProxyConvention> values = [
     custom,
-    noproxy,
+    noProxy,
     standard,
   ];
 }
@@ -837,10 +839,10 @@ extension type const LinuxWebAppSlotUnauthenticatedAction._(TfArg<String> _)
   const LinuxWebAppSlotUnauthenticatedAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous = LinuxWebAppSlotUnauthenticatedAction._(
+  static const allowAnonymous = LinuxWebAppSlotUnauthenticatedAction._(
     TfArgLiteral('AllowAnonymous'),
   );
-  static const redirecttologinpage = LinuxWebAppSlotUnauthenticatedAction._(
+  static const redirectToLoginPage = LinuxWebAppSlotUnauthenticatedAction._(
     TfArgLiteral('RedirectToLoginPage'),
   );
   static const return401 = LinuxWebAppSlotUnauthenticatedAction._(
@@ -851,8 +853,8 @@ extension type const LinuxWebAppSlotUnauthenticatedAction._(TfArg<String> _)
   );
 
   static const List<LinuxWebAppSlotUnauthenticatedAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
     return401,
     return403,
   ];
@@ -1252,17 +1254,17 @@ extension type const LinuxWebAppSlotCookieExpirationConvention._(
   const LinuxWebAppSlotCookieExpirationConvention.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const fixedtime = LinuxWebAppSlotCookieExpirationConvention._(
+  static const fixedTime = LinuxWebAppSlotCookieExpirationConvention._(
     TfArgLiteral('FixedTime'),
   );
-  static const identityproviderderived =
+  static const identityProviderDerived =
       LinuxWebAppSlotCookieExpirationConvention._(
         TfArgLiteral('IdentityProviderDerived'),
       );
 
   static const List<LinuxWebAppSlotCookieExpirationConvention> values = [
-    fixedtime,
-    identityproviderderived,
+    fixedTime,
+    identityProviderDerived,
   ];
 }
 
@@ -1423,28 +1425,28 @@ extension type const LinuxWebAppSlotConnectionStringType._(TfArg<String> _)
   const LinuxWebAppSlotConnectionStringType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const apihub = LinuxWebAppSlotConnectionStringType._(
+  static const apiHub = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
   static const custom = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docdb = LinuxWebAppSlotConnectionStringType._(
+  static const docDb = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('DocDb'),
   );
-  static const eventhub = LinuxWebAppSlotConnectionStringType._(
+  static const eventHub = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mysql = LinuxWebAppSlotConnectionStringType._(
+  static const mySql = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('MySql'),
   );
-  static const notificationhub = LinuxWebAppSlotConnectionStringType._(
+  static const notificationHub = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgresql = LinuxWebAppSlotConnectionStringType._(
+  static const postgreSql = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const rediscache = LinuxWebAppSlotConnectionStringType._(
+  static const redisCache = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
   static const sqlazure = LinuxWebAppSlotConnectionStringType._(
@@ -1453,22 +1455,22 @@ extension type const LinuxWebAppSlotConnectionStringType._(TfArg<String> _)
   static const sqlserver = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const servicebus = LinuxWebAppSlotConnectionStringType._(
+  static const serviceBus = LinuxWebAppSlotConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
   static const List<LinuxWebAppSlotConnectionStringType> values = [
-    apihub,
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -1478,15 +1480,41 @@ extension type const LinuxWebAppSlotConnectionStringType._(TfArg<String> _)
 final class LinuxWebAppSlotIdentity {
   const LinuxWebAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LinuxWebAppSlotIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LinuxWebAppSlotIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  LinuxWebAppSlotIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  LinuxWebAppSlotIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LinuxWebAppSlotIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LinuxWebAppSlotIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LinuxWebAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LinuxWebAppSlotIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LinuxWebAppSlotIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `logs` block of
@@ -1756,7 +1784,7 @@ final class LinuxWebAppSlotSiteConfig {
 
   final TfArg<String>? apiDefinitionUrl;
 
-  final TfArg<String>? apiManagementApiId;
+  final RefTo<AzurermApiManagementApi>? apiManagementApiId;
 
   final TfArg<String>? appCommandLine;
 
@@ -1822,7 +1850,7 @@ final class LinuxWebAppSlotSiteConfig {
   Map<String, Object?> encode() => {
     'always_on': ?alwaysOn?.toTfJson(),
     'api_definition_url': ?apiDefinitionUrl?.toTfJson(),
-    'api_management_api_id': ?apiManagementApiId?.toTfJson(),
+    'api_management_api_id': ?apiManagementApiId?.encodeAs('id').toTfJson(),
     'app_command_line': ?appCommandLine?.toTfJson(),
     'auto_swap_slot_name': ?autoSwapSlotName?.toTfJson(),
     'container_registry_managed_identity_client_id':
@@ -1871,16 +1899,16 @@ extension type const LinuxWebAppSlotFtpsState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppSlotFtpsState.arg(TfArg<String> arg) : this._(arg);
 
-  static const allallowed = LinuxWebAppSlotFtpsState._(
+  static const allAllowed = LinuxWebAppSlotFtpsState._(
     TfArgLiteral('AllAllowed'),
   );
   static const disabled = LinuxWebAppSlotFtpsState._(TfArgLiteral('Disabled'));
-  static const ftpsonly = LinuxWebAppSlotFtpsState._(TfArgLiteral('FtpsOnly'));
+  static const ftpsOnly = LinuxWebAppSlotFtpsState._(TfArgLiteral('FtpsOnly'));
 
   static const List<LinuxWebAppSlotFtpsState> values = [
-    allallowed,
+    allAllowed,
     disabled,
-    ftpsonly,
+    ftpsOnly,
   ];
 }
 
@@ -1918,32 +1946,32 @@ extension type const LinuxWebAppSlotLoadBalancingMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppSlotLoadBalancingMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const leastrequests = LinuxWebAppSlotLoadBalancingMode._(
+  static const leastRequests = LinuxWebAppSlotLoadBalancingMode._(
     TfArgLiteral('LeastRequests'),
   );
-  static const leastresponsetime = LinuxWebAppSlotLoadBalancingMode._(
+  static const leastResponseTime = LinuxWebAppSlotLoadBalancingMode._(
     TfArgLiteral('LeastResponseTime'),
   );
-  static const persiteroundrobin = LinuxWebAppSlotLoadBalancingMode._(
+  static const perSiteRoundRobin = LinuxWebAppSlotLoadBalancingMode._(
     TfArgLiteral('PerSiteRoundRobin'),
   );
-  static const requesthash = LinuxWebAppSlotLoadBalancingMode._(
+  static const requestHash = LinuxWebAppSlotLoadBalancingMode._(
     TfArgLiteral('RequestHash'),
   );
-  static const weightedroundrobin = LinuxWebAppSlotLoadBalancingMode._(
+  static const weightedRoundRobin = LinuxWebAppSlotLoadBalancingMode._(
     TfArgLiteral('WeightedRoundRobin'),
   );
-  static const weightedtotaltraffic = LinuxWebAppSlotLoadBalancingMode._(
+  static const weightedTotalTraffic = LinuxWebAppSlotLoadBalancingMode._(
     TfArgLiteral('WeightedTotalTraffic'),
   );
 
   static const List<LinuxWebAppSlotLoadBalancingMode> values = [
-    leastrequests,
-    leastresponsetime,
-    persiteroundrobin,
-    requesthash,
-    weightedroundrobin,
-    weightedtotaltraffic,
+    leastRequests,
+    leastResponseTime,
+    perSiteRoundRobin,
+    requestHash,
+    weightedRoundRobin,
+    weightedTotalTraffic,
   ];
 }
 
@@ -2757,16 +2785,16 @@ extension type const LinuxWebAppSlotStorageAccountType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LinuxWebAppSlotStorageAccountType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azureblob = LinuxWebAppSlotStorageAccountType._(
+  static const azureBlob = LinuxWebAppSlotStorageAccountType._(
     TfArgLiteral('AzureBlob'),
   );
-  static const azurefiles = LinuxWebAppSlotStorageAccountType._(
+  static const azureFiles = LinuxWebAppSlotStorageAccountType._(
     TfArgLiteral('AzureFiles'),
   );
 
   static const List<LinuxWebAppSlotStorageAccountType> values = [
-    azureblob,
-    azurefiles,
+    azureBlob,
+    azureFiles,
   ];
 }
 

@@ -3,6 +3,12 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_credential.dart'
+    show CloudflareZeroTrustCwsBasicAuthCredential;
+import '../zero_trust/cloudflare_zero_trust_cws_domain_acl.dart'
+    show CloudflareZeroTrustCwsDomainAcl;
+import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart'
+    show CloudflareZeroTrustCwsPolicySet;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_deployment`.
 const Set<String> _cloudflareZeroTrustCwsDeploymentSensitive = <String>{};
@@ -51,13 +57,14 @@ final class CloudflareZeroTrustCwsDeployment extends Resource {
   CloudflareZeroTrustCwsDeployment(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<List<String>> basicAuthCredentialIds,
-    required ZeroTrustCwsDeploymentDefaultMode defaultMode,
-    TfArg<String>? description,
-    TfArg<String>? domainAclId,
     required TfArg<String> name,
+    TfArg<String>? description,
+    required ZeroTrustCwsDeploymentDefaultMode defaultMode,
+    required List<RefTo<CloudflareZeroTrustCwsPolicySet>> policySetIds,
+    RefTo<CloudflareZeroTrustCwsDomainAcl>? domainAclId,
+    required List<RefTo<CloudflareZeroTrustCwsBasicAuthCredential>>
+    basicAuthCredentialIds,
     ZeroTrustCwsDeploymentOnErrorAction? onErrorAction,
-    required TfArg<List<String>> policySetIds,
     TfArg<bool>? regoRaiseError,
     TfArg<Map<String, String>>? tags,
     super.lifecycle,
@@ -68,13 +75,13 @@ final class CloudflareZeroTrustCwsDeployment extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'basic_auth_credential_ids': basicAuthCredentialIds,
-           'default_mode': defaultMode,
-           'description': ?description,
-           'domain_acl_id': ?domainAclId,
            'name': name,
+           'description': ?description,
+           'default_mode': defaultMode,
+           'policy_set_ids': policySetIds.encodeAs('id'),
+           'domain_acl_id': ?domainAclId?.encodeAs('id'),
+           'basic_auth_credential_ids': basicAuthCredentialIds.encodeAs('id'),
            'on_error_action': ?onErrorAction,
-           'policy_set_ids': policySetIds,
            'rego_raise_error': ?regoRaiseError,
            'tags': ?tags,
          },

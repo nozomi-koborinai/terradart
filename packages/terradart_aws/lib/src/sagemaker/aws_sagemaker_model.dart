@@ -81,16 +81,16 @@ extension type const SagemakerModelContainerMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerModelContainerMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const singlemodel = SagemakerModelContainerMode._(
+  static const singleModel = SagemakerModelContainerMode._(
     TfArgLiteral('SingleModel'),
   );
-  static const multimodel = SagemakerModelContainerMode._(
+  static const multiModel = SagemakerModelContainerMode._(
     TfArgLiteral('MultiModel'),
   );
 
   static const List<SagemakerModelContainerMode> values = [
-    singlemodel,
-    multimodel,
+    singleModel,
+    multiModel,
   ];
 }
 
@@ -419,9 +419,9 @@ final class SagemakerModelVpcConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

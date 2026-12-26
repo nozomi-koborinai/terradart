@@ -83,17 +83,17 @@ extension type const OracleAutonomousDatabaseCloneFromBackupLicenseModel._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const bringyourownlicense =
+  static const bringYourOwnLicense =
       OracleAutonomousDatabaseCloneFromBackupLicenseModel._(
         TfArgLiteral('BringYourOwnLicense'),
       );
-  static const licenseincluded =
+  static const licenseIncluded =
       OracleAutonomousDatabaseCloneFromBackupLicenseModel._(
         TfArgLiteral('LicenseIncluded'),
       );
 
   static const List<OracleAutonomousDatabaseCloneFromBackupLicenseModel>
-  values = [bringyourownlicense, licenseincluded];
+  values = [bringYourOwnLicense, licenseIncluded];
 }
 
 /// Exactly one of `allowed_ip_addresses`, `virtual_network_id` on `azurerm_oracle_autonomous_database_clone_from_backup`: the provider rejects

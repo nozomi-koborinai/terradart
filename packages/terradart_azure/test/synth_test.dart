@@ -9,6 +9,7 @@ import 'package:terradart_azure/network.dart';
 import 'package:terradart_azure/provider.dart';
 import 'package:terradart_azure/resource.dart';
 import 'package:terradart_azure/site_recovery.dart';
+import 'package:terradart_azure/storage.dart';
 import 'package:terradart_azure/subnet.dart';
 import 'package:test/test.dart';
 
@@ -194,9 +195,9 @@ final class _NestedReferenceStack extends Stack {
         location: const .literal('eastus'),
         name: const .literal('app'),
         networkAcls: .new(
-          bypass: .azureservices,
+          bypass: .azureServices,
           defaultAction: .deny,
-          virtualNetworkSubnetIds: .literal([subnet.ref, shared.ref]),
+          virtualNetworkSubnetIds: [subnet.ref, shared.ref],
         ),
         rbacAuthorizationEnabled: const .literal(true),
         resourceGroupName: group.ref,
@@ -247,10 +248,10 @@ AzurermLinuxVirtualMachine _linuxVm(LinuxVirtualMachineOsSource osSource) =>
       osSource: osSource,
       location: const .literal('eastus'),
       name: const .literal('vm'),
-      networkInterfaceIds: .literal([.literal('nic')]),
+      networkInterfaceIds: [.literal('nic')],
       resourceGroupName: .literal('app'),
       size: const .literal('Standard_B1s'),
-      osDisk: const LinuxVirtualMachineOsDisk(caching: .readwrite),
+      osDisk: const LinuxVirtualMachineOsDisk(caching: .readWrite),
     );
 
 AzurermWindowsVirtualMachine _windowsVm(
@@ -260,10 +261,10 @@ AzurermWindowsVirtualMachine _windowsVm(
   osSource: osSource,
   location: const .literal('eastus'),
   name: const .literal('vm'),
-  networkInterfaceIds: .literal([.literal('nic')]),
+  networkInterfaceIds: [.literal('nic')],
   resourceGroupName: .literal('app'),
   size: const .literal('Standard_B1s'),
-  osDisk: const WindowsVirtualMachineOsDisk(caching: .readwrite),
+  osDisk: const WindowsVirtualMachineOsDisk(caching: .readWrite),
 );
 
 AzurermSiteRecoveryVmwareReplicatedVm _vmwareVm(
@@ -527,4 +528,67 @@ void main() {
       ],
     });
   });
+
+  test('managed identity type enum synthesizes the provider wire values', () {
+    final account = AzurermStorageAccount(
+      'app',
+      accountReplicationType: .lrs,
+      accountTier: .standard,
+      identity: const StorageAccountIdentity(type: .systemAssignedUserAssigned),
+      location: const .literal('eastus'),
+      name: const .literal('appstorage'),
+      resourceGroupName: .literal('app'),
+    );
+    expect(_synthedArgs(account, const {'identity'}), {
+      'identity': {'type': 'SystemAssigned, UserAssigned'},
+    });
+  });
+
+  test(
+    'policy assignment identity enum and deployment script sealed group synthesize wire values',
+    () {
+      final policy = AzurermResourcePolicyAssignment(
+        'enforce',
+        identity: const ResourcePolicyAssignmentIdentity(type: .systemAssigned),
+        location: const .literal('eastus'),
+        name: const .literal('enforce-policy'),
+        policyDefinitionId: const .literal(
+          '/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000',
+        ),
+        resourceId: const .literal(
+          '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/app/providers/Microsoft.Storage/storageAccounts/appstorage',
+        ),
+      );
+      expect(_synthedArgs(policy, const {'identity'}), {
+        'identity': {'type': 'SystemAssigned'},
+      });
+
+      final script = AzurermResourceDeploymentScriptAzureCli(
+        'run',
+        cleanupPreference: .onSuccess,
+        identity: const ResourceDeploymentScriptAzureCliIdentity(
+          type: .userAssigned,
+          identityIds: [],
+        ),
+        location: const .literal('eastus'),
+        name: const .literal('run-script'),
+        resourceGroupName: .literal('app'),
+        retentionInterval: const .literal('P1D'),
+        script: const .scriptContent(.literal('echo ok')),
+        version: const .literal('2.40.0'),
+      );
+      expect(
+        _synthedArgs(script, const {
+          'cleanup_preference',
+          'identity',
+          'script_content',
+        }),
+        {
+          'cleanup_preference': 'OnSuccess',
+          'identity': {'type': 'UserAssigned', 'identity_ids': <Object>[]},
+          'script_content': 'echo ok',
+        },
+      );
+    },
+  );
 }

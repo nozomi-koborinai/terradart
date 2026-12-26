@@ -238,7 +238,7 @@ final class FrontdoorRoutingRule {
     this.redirectConfiguration,
   });
 
-  final EnumList<FrontdoorAcceptedProtocols> acceptedProtocols;
+  final List<FrontdoorAcceptedProtocols> acceptedProtocols;
 
   final TfArg<bool>? enabled;
 
@@ -272,6 +272,8 @@ extension type const FrontdoorAcceptedProtocols._(TfArg<String> _)
   FrontdoorAcceptedProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const FrontdoorAcceptedProtocols.arg(TfArg<String> arg) : this._(arg);
+  FrontdoorAcceptedProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = FrontdoorAcceptedProtocols._(TfArgLiteral('Http'));
   static const https = FrontdoorAcceptedProtocols._(TfArgLiteral('Https'));
@@ -337,24 +339,24 @@ extension type const FrontdoorCacheQueryParameterStripDirective._(
   const FrontdoorCacheQueryParameterStripDirective.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const stripall = FrontdoorCacheQueryParameterStripDirective._(
+  static const stripAll = FrontdoorCacheQueryParameterStripDirective._(
     TfArgLiteral('StripAll'),
   );
-  static const stripallexcept = FrontdoorCacheQueryParameterStripDirective._(
+  static const stripAllExcept = FrontdoorCacheQueryParameterStripDirective._(
     TfArgLiteral('StripAllExcept'),
   );
-  static const stripnone = FrontdoorCacheQueryParameterStripDirective._(
+  static const stripNone = FrontdoorCacheQueryParameterStripDirective._(
     TfArgLiteral('StripNone'),
   );
-  static const striponly = FrontdoorCacheQueryParameterStripDirective._(
+  static const stripOnly = FrontdoorCacheQueryParameterStripDirective._(
     TfArgLiteral('StripOnly'),
   );
 
   static const List<FrontdoorCacheQueryParameterStripDirective> values = [
-    stripall,
-    stripallexcept,
-    stripnone,
-    striponly,
+    stripAll,
+    stripAllExcept,
+    stripNone,
+    stripOnly,
   ];
 }
 
@@ -367,20 +369,20 @@ extension type const FrontdoorForwardingProtocol._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FrontdoorForwardingProtocol.arg(TfArg<String> arg) : this._(arg);
 
-  static const httponly = FrontdoorForwardingProtocol._(
+  static const httpOnly = FrontdoorForwardingProtocol._(
     TfArgLiteral('HttpOnly'),
   );
-  static const httpsonly = FrontdoorForwardingProtocol._(
+  static const httpsOnly = FrontdoorForwardingProtocol._(
     TfArgLiteral('HttpsOnly'),
   );
-  static const matchrequest = FrontdoorForwardingProtocol._(
+  static const matchRequest = FrontdoorForwardingProtocol._(
     TfArgLiteral('MatchRequest'),
   );
 
   static const List<FrontdoorForwardingProtocol> values = [
-    httponly,
-    httpsonly,
-    matchrequest,
+    httpOnly,
+    httpsOnly,
+    matchRequest,
   ];
 }
 
@@ -429,18 +431,18 @@ extension type const FrontdoorRedirectProtocol._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FrontdoorRedirectProtocol.arg(TfArg<String> arg) : this._(arg);
 
-  static const httponly = FrontdoorRedirectProtocol._(TfArgLiteral('HttpOnly'));
-  static const httpsonly = FrontdoorRedirectProtocol._(
+  static const httpOnly = FrontdoorRedirectProtocol._(TfArgLiteral('HttpOnly'));
+  static const httpsOnly = FrontdoorRedirectProtocol._(
     TfArgLiteral('HttpsOnly'),
   );
-  static const matchrequest = FrontdoorRedirectProtocol._(
+  static const matchRequest = FrontdoorRedirectProtocol._(
     TfArgLiteral('MatchRequest'),
   );
 
   static const List<FrontdoorRedirectProtocol> values = [
-    httponly,
-    httpsonly,
-    matchrequest,
+    httpOnly,
+    httpsOnly,
+    matchRequest,
   ];
 }
 
@@ -454,18 +456,18 @@ extension type const FrontdoorRedirectType._(TfArg<String> _)
 
   static const found = FrontdoorRedirectType._(TfArgLiteral('Found'));
   static const moved = FrontdoorRedirectType._(TfArgLiteral('Moved'));
-  static const permanentredirect = FrontdoorRedirectType._(
+  static const permanentRedirect = FrontdoorRedirectType._(
     TfArgLiteral('PermanentRedirect'),
   );
-  static const temporaryredirect = FrontdoorRedirectType._(
+  static const temporaryRedirect = FrontdoorRedirectType._(
     TfArgLiteral('TemporaryRedirect'),
   );
 
   static const List<FrontdoorRedirectType> values = [
     found,
     moved,
-    permanentredirect,
-    temporaryredirect,
+    permanentRedirect,
+    temporaryRedirect,
   ];
 }
 

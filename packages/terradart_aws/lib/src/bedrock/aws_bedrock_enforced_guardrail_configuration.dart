@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bedrock/aws_bedrock_guardrail.dart' show AwsBedrockGuardrail;
+import '../bedrock/aws_bedrock_guardrail_version.dart'
+    show AwsBedrockGuardrailVersion;
 
 /// Sensitive field paths for `aws_bedrock_enforced_guardrail_configuration`.
 const Set<String> _awsBedrockEnforcedGuardrailConfigurationSensitive =
@@ -100,15 +102,18 @@ extension type const BedrockEnforcedGuardrailConfigurationSystem._(
 }
 
 /// Factory wrapper for `aws_bedrock_enforced_guardrail_configuration`.
+///
+/// An account has one enforced guardrail configuration in each Region, and it
+/// applies to every Bedrock inference call there. Declare it in one Stack
+/// only: a second one overwrites the first.
 final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
   AwsBedrockEnforcedGuardrailConfiguration(
     super.localName, {
     required RefTo<AwsBedrockGuardrail> guardrailArn,
-    required TfArg<String> guardrailVersion,
+    required RefTo<AwsBedrockGuardrailVersion> guardrailVersion,
     TfArg<String>? region,
-    List<BedrockEnforcedGuardrailConfigurationModelEnforcement>?
-    modelEnforcement,
-    List<BedrockEnforcedGuardrailConfigurationSelectiveContentGuarding>?
+    BedrockEnforcedGuardrailConfigurationModelEnforcement? modelEnforcement,
+    BedrockEnforcedGuardrailConfigurationSelectiveContentGuarding?
     selectiveContentGuarding,
     super.lifecycle,
     super.dependsOn,
@@ -118,15 +123,13 @@ final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
          terraformType: tfType,
          argMap: {
            'guardrail_arn': guardrailArn.encodeAs('guardrail_arn'),
-           'guardrail_version': guardrailVersion,
+           'guardrail_version': guardrailVersion.encodeAs('version'),
            'region': ?region,
            if (modelEnforcement != null)
-             'model_enforcement': TfArg.literal([
-               for (final e in modelEnforcement) e.encode(),
-             ]),
+             'model_enforcement': TfArg.literal([modelEnforcement.encode()]),
            if (selectiveContentGuarding != null)
              'selective_content_guarding': TfArg.literal([
-               for (final e in selectiveContentGuarding) e.encode(),
+               selectiveContentGuarding.encode(),
              ]),
          },
        );

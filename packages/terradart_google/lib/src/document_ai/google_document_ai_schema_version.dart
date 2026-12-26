@@ -208,13 +208,13 @@ final class DocumentAiSchemaVersionMetadata {
 final class GoogleDocumentAiSchemaVersion extends Resource {
   GoogleDocumentAiSchemaVersion(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    required TfArg<String> displayName,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    TfArg<String>? project,
     required RefTo<GoogleDocumentAiSchema> schemaId,
+    required TfArg<String> location,
+    required TfArg<String> displayName,
     required DocumentAiSchemaVersionSchema schema,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -222,13 +222,13 @@ final class GoogleDocumentAiSchemaVersion extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'display_name': displayName,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
            'schema_id': schemaId.encodeAs('name'),
+           'location': location,
+           'display_name': displayName,
            'schema': TfArg.literal(schema.encode()),
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

@@ -26,10 +26,10 @@ extension type const LogAnalyticsLinkedStorageAccountDataSourceType._(
   static const alerts = LogAnalyticsLinkedStorageAccountDataSourceType._(
     TfArgLiteral('Alerts'),
   );
-  static const azurewatson = LogAnalyticsLinkedStorageAccountDataSourceType._(
+  static const azureWatson = LogAnalyticsLinkedStorageAccountDataSourceType._(
     TfArgLiteral('AzureWatson'),
   );
-  static const customlogs = LogAnalyticsLinkedStorageAccountDataSourceType._(
+  static const customLogs = LogAnalyticsLinkedStorageAccountDataSourceType._(
     TfArgLiteral('CustomLogs'),
   );
   static const ingestion = LogAnalyticsLinkedStorageAccountDataSourceType._(
@@ -41,8 +41,8 @@ extension type const LogAnalyticsLinkedStorageAccountDataSourceType._(
 
   static const List<LogAnalyticsLinkedStorageAccountDataSourceType> values = [
     alerts,
-    azurewatson,
-    customlogs,
+    azureWatson,
+    customLogs,
     ingestion,
     query,
   ];
@@ -56,7 +56,7 @@ final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
     super.localName, {
     required LogAnalyticsLinkedStorageAccountDataSourceType dataSourceType,
     required RefTo<AzurermResourceGroup> resourceGroupName,
-    required TfArg<List<RefTo<AzurermStorageAccount>>> storageAccountIds,
+    required List<RefTo<AzurermStorageAccount>> storageAccountIds,
     required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
     super.lifecycle,
     super.dependsOn,

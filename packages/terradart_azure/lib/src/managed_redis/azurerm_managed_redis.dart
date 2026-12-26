@@ -78,94 +78,94 @@ extension type const ManagedRedisSkuName._(TfArg<String> _)
   static const balancedB700 = ManagedRedisSkuName._(
     TfArgLiteral('Balanced_B700'),
   );
-  static const computeoptimizedX10 = ManagedRedisSkuName._(
+  static const computeOptimizedX10 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X10'),
   );
-  static const computeoptimizedX100 = ManagedRedisSkuName._(
+  static const computeOptimizedX100 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X100'),
   );
-  static const computeoptimizedX150 = ManagedRedisSkuName._(
+  static const computeOptimizedX150 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X150'),
   );
-  static const computeoptimizedX20 = ManagedRedisSkuName._(
+  static const computeOptimizedX20 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X20'),
   );
-  static const computeoptimizedX250 = ManagedRedisSkuName._(
+  static const computeOptimizedX250 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X250'),
   );
-  static const computeoptimizedX3 = ManagedRedisSkuName._(
+  static const computeOptimizedX3 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X3'),
   );
-  static const computeoptimizedX350 = ManagedRedisSkuName._(
+  static const computeOptimizedX350 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X350'),
   );
-  static const computeoptimizedX5 = ManagedRedisSkuName._(
+  static const computeOptimizedX5 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X5'),
   );
-  static const computeoptimizedX50 = ManagedRedisSkuName._(
+  static const computeOptimizedX50 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X50'),
   );
-  static const computeoptimizedX500 = ManagedRedisSkuName._(
+  static const computeOptimizedX500 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X500'),
   );
-  static const computeoptimizedX700 = ManagedRedisSkuName._(
+  static const computeOptimizedX700 = ManagedRedisSkuName._(
     TfArgLiteral('ComputeOptimized_X700'),
   );
-  static const flashoptimizedA1000 = ManagedRedisSkuName._(
+  static const flashOptimizedA1000 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A1000'),
   );
-  static const flashoptimizedA1500 = ManagedRedisSkuName._(
+  static const flashOptimizedA1500 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A1500'),
   );
-  static const flashoptimizedA2000 = ManagedRedisSkuName._(
+  static const flashOptimizedA2000 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A2000'),
   );
-  static const flashoptimizedA250 = ManagedRedisSkuName._(
+  static const flashOptimizedA250 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A250'),
   );
-  static const flashoptimizedA4500 = ManagedRedisSkuName._(
+  static const flashOptimizedA4500 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A4500'),
   );
-  static const flashoptimizedA500 = ManagedRedisSkuName._(
+  static const flashOptimizedA500 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A500'),
   );
-  static const flashoptimizedA700 = ManagedRedisSkuName._(
+  static const flashOptimizedA700 = ManagedRedisSkuName._(
     TfArgLiteral('FlashOptimized_A700'),
   );
-  static const memoryoptimizedM10 = ManagedRedisSkuName._(
+  static const memoryOptimizedM10 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M10'),
   );
-  static const memoryoptimizedM100 = ManagedRedisSkuName._(
+  static const memoryOptimizedM100 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M100'),
   );
-  static const memoryoptimizedM1000 = ManagedRedisSkuName._(
+  static const memoryOptimizedM1000 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M1000'),
   );
-  static const memoryoptimizedM150 = ManagedRedisSkuName._(
+  static const memoryOptimizedM150 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M150'),
   );
-  static const memoryoptimizedM1500 = ManagedRedisSkuName._(
+  static const memoryOptimizedM1500 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M1500'),
   );
-  static const memoryoptimizedM20 = ManagedRedisSkuName._(
+  static const memoryOptimizedM20 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M20'),
   );
-  static const memoryoptimizedM2000 = ManagedRedisSkuName._(
+  static const memoryOptimizedM2000 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M2000'),
   );
-  static const memoryoptimizedM250 = ManagedRedisSkuName._(
+  static const memoryOptimizedM250 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M250'),
   );
-  static const memoryoptimizedM350 = ManagedRedisSkuName._(
+  static const memoryOptimizedM350 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M350'),
   );
-  static const memoryoptimizedM50 = ManagedRedisSkuName._(
+  static const memoryOptimizedM50 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M50'),
   );
-  static const memoryoptimizedM500 = ManagedRedisSkuName._(
+  static const memoryOptimizedM500 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M500'),
   );
-  static const memoryoptimizedM700 = ManagedRedisSkuName._(
+  static const memoryOptimizedM700 = ManagedRedisSkuName._(
     TfArgLiteral('MemoryOptimized_M700'),
   );
 
@@ -184,36 +184,36 @@ extension type const ManagedRedisSkuName._(TfArg<String> _)
     balancedB50,
     balancedB500,
     balancedB700,
-    computeoptimizedX10,
-    computeoptimizedX100,
-    computeoptimizedX150,
-    computeoptimizedX20,
-    computeoptimizedX250,
-    computeoptimizedX3,
-    computeoptimizedX350,
-    computeoptimizedX5,
-    computeoptimizedX50,
-    computeoptimizedX500,
-    computeoptimizedX700,
-    flashoptimizedA1000,
-    flashoptimizedA1500,
-    flashoptimizedA2000,
-    flashoptimizedA250,
-    flashoptimizedA4500,
-    flashoptimizedA500,
-    flashoptimizedA700,
-    memoryoptimizedM10,
-    memoryoptimizedM100,
-    memoryoptimizedM1000,
-    memoryoptimizedM150,
-    memoryoptimizedM1500,
-    memoryoptimizedM20,
-    memoryoptimizedM2000,
-    memoryoptimizedM250,
-    memoryoptimizedM350,
-    memoryoptimizedM50,
-    memoryoptimizedM500,
-    memoryoptimizedM700,
+    computeOptimizedX10,
+    computeOptimizedX100,
+    computeOptimizedX150,
+    computeOptimizedX20,
+    computeOptimizedX250,
+    computeOptimizedX3,
+    computeOptimizedX350,
+    computeOptimizedX5,
+    computeOptimizedX50,
+    computeOptimizedX500,
+    computeOptimizedX700,
+    flashOptimizedA1000,
+    flashOptimizedA1500,
+    flashOptimizedA2000,
+    flashOptimizedA250,
+    flashOptimizedA4500,
+    flashOptimizedA500,
+    flashOptimizedA700,
+    memoryOptimizedM10,
+    memoryOptimizedM100,
+    memoryOptimizedM1000,
+    memoryOptimizedM150,
+    memoryOptimizedM1500,
+    memoryOptimizedM20,
+    memoryOptimizedM2000,
+    memoryOptimizedM250,
+    memoryOptimizedM350,
+    memoryOptimizedM50,
+    memoryOptimizedM500,
+    memoryOptimizedM700,
   ];
 }
 
@@ -401,10 +401,10 @@ extension type const ManagedRedisClusteringPolicy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedRedisClusteringPolicy.arg(TfArg<String> arg) : this._(arg);
 
-  static const enterprisecluster = ManagedRedisClusteringPolicy._(
+  static const enterpriseCluster = ManagedRedisClusteringPolicy._(
     TfArgLiteral('EnterpriseCluster'),
   );
-  static const nocluster = ManagedRedisClusteringPolicy._(
+  static const noCluster = ManagedRedisClusteringPolicy._(
     TfArgLiteral('NoCluster'),
   );
   static const osscluster = ManagedRedisClusteringPolicy._(
@@ -412,8 +412,8 @@ extension type const ManagedRedisClusteringPolicy._(TfArg<String> _)
   );
 
   static const List<ManagedRedisClusteringPolicy> values = [
-    enterprisecluster,
-    nocluster,
+    enterpriseCluster,
+    noCluster,
     osscluster,
   ];
 }
@@ -427,40 +427,40 @@ extension type const ManagedRedisEvictionPolicy._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedRedisEvictionPolicy.arg(TfArg<String> arg) : this._(arg);
 
-  static const allkeyslfu = ManagedRedisEvictionPolicy._(
+  static const allKeysLfu = ManagedRedisEvictionPolicy._(
     TfArgLiteral('AllKeysLFU'),
   );
-  static const allkeyslru = ManagedRedisEvictionPolicy._(
+  static const allKeysLru = ManagedRedisEvictionPolicy._(
     TfArgLiteral('AllKeysLRU'),
   );
-  static const allkeysrandom = ManagedRedisEvictionPolicy._(
+  static const allKeysRandom = ManagedRedisEvictionPolicy._(
     TfArgLiteral('AllKeysRandom'),
   );
-  static const noeviction = ManagedRedisEvictionPolicy._(
+  static const noEviction = ManagedRedisEvictionPolicy._(
     TfArgLiteral('NoEviction'),
   );
-  static const volatilelfu = ManagedRedisEvictionPolicy._(
+  static const volatileLfu = ManagedRedisEvictionPolicy._(
     TfArgLiteral('VolatileLFU'),
   );
-  static const volatilelru = ManagedRedisEvictionPolicy._(
+  static const volatileLru = ManagedRedisEvictionPolicy._(
     TfArgLiteral('VolatileLRU'),
   );
-  static const volatilerandom = ManagedRedisEvictionPolicy._(
+  static const volatileRandom = ManagedRedisEvictionPolicy._(
     TfArgLiteral('VolatileRandom'),
   );
-  static const volatilettl = ManagedRedisEvictionPolicy._(
+  static const volatileTtl = ManagedRedisEvictionPolicy._(
     TfArgLiteral('VolatileTTL'),
   );
 
   static const List<ManagedRedisEvictionPolicy> values = [
-    allkeyslfu,
-    allkeyslru,
-    allkeysrandom,
-    noeviction,
-    volatilelfu,
-    volatilelru,
-    volatilerandom,
-    volatilettl,
+    allKeysLfu,
+    allKeysLru,
+    allKeysRandom,
+    noEviction,
+    volatileLfu,
+    volatileLru,
+    volatileRandom,
+    volatileTtl,
   ];
 }
 
@@ -539,22 +539,22 @@ extension type const ManagedRedisModuleName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedRedisModuleName.arg(TfArg<String> arg) : this._(arg);
 
-  static const redisbloom = ManagedRedisModuleName._(
+  static const redisBloom = ManagedRedisModuleName._(
     TfArgLiteral('RedisBloom'),
   );
-  static const redistimeseries = ManagedRedisModuleName._(
+  static const redisTimeSeries = ManagedRedisModuleName._(
     TfArgLiteral('RedisTimeSeries'),
   );
-  static const redisearch = ManagedRedisModuleName._(
+  static const rediSearch = ManagedRedisModuleName._(
     TfArgLiteral('RediSearch'),
   );
-  static const redisjson = ManagedRedisModuleName._(TfArgLiteral('RedisJSON'));
+  static const redisJson = ManagedRedisModuleName._(TfArgLiteral('RedisJSON'));
 
   static const List<ManagedRedisModuleName> values = [
-    redisbloom,
-    redistimeseries,
-    redisearch,
-    redisjson,
+    redisBloom,
+    redisTimeSeries,
+    rediSearch,
+    redisJson,
   ];
 }
 
@@ -564,15 +564,38 @@ extension type const ManagedRedisModuleName._(TfArg<String> _)
 final class ManagedRedisIdentity {
   const ManagedRedisIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ManagedRedisType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ManagedRedisType._(TfArg<String> _)
+    implements TfArg<String> {
+  ManagedRedisType.variable(String name) : this._(TfArg.variable(name));
+  ManagedRedisType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ManagedRedisType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ManagedRedisType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = ManagedRedisType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ManagedRedisType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ManagedRedisType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_managed_redis`.

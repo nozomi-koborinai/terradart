@@ -71,10 +71,10 @@ final class GoogleDataflowConfigStoreSetting extends Resource {
   GoogleDataflowConfigStoreSetting(
     super.localName, {
     required TfArg<String> configStoreSettingId,
-    TfArg<String>? deletionPolicy,
-    required TfArg<String> location,
     required TfArg<String> parent,
+    required TfArg<String> location,
     required DataflowConfigStoreSettingValue value,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -83,10 +83,10 @@ final class GoogleDataflowConfigStoreSetting extends Resource {
          terraformType: tfType,
          argMap: {
            'config_store_setting_id': configStoreSettingId,
-           'deletion_policy': ?deletionPolicy,
-           'location': location,
            'parent': parent,
+           'location': location,
            'value': TfArg.literal(value.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

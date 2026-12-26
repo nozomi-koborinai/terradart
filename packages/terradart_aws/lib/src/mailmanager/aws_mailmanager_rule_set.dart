@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../mailmanager/aws_mailmanager_relay.dart' show AwsMailmanagerRelay;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 import '../sns/aws_sns_topic.dart' show AwsSnsTopic;
 
@@ -59,53 +60,47 @@ final class MailmanagerRuleSetAction {
     this.writeToS3,
   });
 
-  final List<MailmanagerRuleSetAddHeader>? addHeader;
+  final MailmanagerRuleSetAddHeader? addHeader;
 
-  final List<MailmanagerRuleSetArchive>? archive;
+  final MailmanagerRuleSetArchive? archive;
 
-  final List<MailmanagerRuleSetBounce>? bounce;
+  final MailmanagerRuleSetBounce? bounce;
 
-  final List<MailmanagerRuleSetDeliverToMailbox>? deliverToMailbox;
+  final MailmanagerRuleSetDeliverToMailbox? deliverToMailbox;
 
-  final List<MailmanagerRuleSetDeliverToQBusiness>? deliverToQBusiness;
+  final MailmanagerRuleSetDeliverToQBusiness? deliverToQBusiness;
 
-  final List<MailmanagerRuleSetDrop>? drop;
+  final MailmanagerRuleSetDrop? drop;
 
-  final List<MailmanagerRuleSetInvokeLambda>? invokeLambda;
+  final MailmanagerRuleSetInvokeLambda? invokeLambda;
 
-  final List<MailmanagerRuleSetPublishToSns>? publishToSns;
+  final MailmanagerRuleSetPublishToSns? publishToSns;
 
-  final List<MailmanagerRuleSetRelay>? relay;
+  final MailmanagerRuleSetRelay? relay;
 
-  final List<MailmanagerRuleSetReplaceRecipient>? replaceRecipient;
+  final MailmanagerRuleSetReplaceRecipient? replaceRecipient;
 
-  final List<MailmanagerRuleSetSend>? send;
+  final MailmanagerRuleSetSend? send;
 
-  final List<MailmanagerRuleSetWriteToS3>? writeToS3;
+  final MailmanagerRuleSetWriteToS3? writeToS3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (addHeader != null)
-      'add_header': [for (final e in addHeader!) e.encode()],
-    if (archive != null) 'archive': [for (final e in archive!) e.encode()],
-    if (bounce != null) 'bounce': [for (final e in bounce!) e.encode()],
+    if (addHeader != null) 'add_header': [addHeader!.encode()],
+    if (archive != null) 'archive': [archive!.encode()],
+    if (bounce != null) 'bounce': [bounce!.encode()],
     if (deliverToMailbox != null)
-      'deliver_to_mailbox': [for (final e in deliverToMailbox!) e.encode()],
+      'deliver_to_mailbox': [deliverToMailbox!.encode()],
     if (deliverToQBusiness != null)
-      'deliver_to_q_business': [
-        for (final e in deliverToQBusiness!) e.encode(),
-      ],
-    if (drop != null) 'drop': [for (final e in drop!) e.encode()],
-    if (invokeLambda != null)
-      'invoke_lambda': [for (final e in invokeLambda!) e.encode()],
-    if (publishToSns != null)
-      'publish_to_sns': [for (final e in publishToSns!) e.encode()],
-    if (relay != null) 'relay': [for (final e in relay!) e.encode()],
+      'deliver_to_q_business': [deliverToQBusiness!.encode()],
+    if (drop != null) 'drop': [drop!.encode()],
+    if (invokeLambda != null) 'invoke_lambda': [invokeLambda!.encode()],
+    if (publishToSns != null) 'publish_to_sns': [publishToSns!.encode()],
+    if (relay != null) 'relay': [relay!.encode()],
     if (replaceRecipient != null)
-      'replace_recipient': [for (final e in replaceRecipient!) e.encode()],
-    if (send != null) 'send': [for (final e in send!) e.encode()],
-    if (writeToS3 != null)
-      'write_to_s3': [for (final e in writeToS3!) e.encode()],
+      'replace_recipient': [replaceRecipient!.encode()],
+    if (send != null) 'send': [send!.encode()],
+    if (writeToS3 != null) 'write_to_s3': [writeToS3!.encode()],
   };
 }
 
@@ -408,13 +403,13 @@ final class MailmanagerRuleSetRelay {
 
   final MailmanagerRuleSetMailFrom? mailFrom;
 
-  final TfArg<String> relay;
+  final RefTo<AwsMailmanagerRelay> relay;
 
   @internal
   Map<String, Object?> encode() => {
     'action_failure_policy': ?actionFailurePolicy?.toTfJson(),
     'mail_from': ?mailFrom?.toTfJson(),
-    'relay': relay.toTfJson(),
+    'relay': relay.encodeAs('id').toTfJson(),
   };
 }
 
@@ -512,32 +507,31 @@ final class MailmanagerRuleSetCondition {
     this.verdictExpression,
   });
 
-  final List<MailmanagerRuleSetBooleanExpression>? booleanExpression;
+  final MailmanagerRuleSetBooleanExpression? booleanExpression;
 
-  final List<MailmanagerRuleSetDmarcExpression>? dmarcExpression;
+  final MailmanagerRuleSetDmarcExpression? dmarcExpression;
 
-  final List<MailmanagerRuleSetIpExpression>? ipExpression;
+  final MailmanagerRuleSetIpExpression? ipExpression;
 
-  final List<MailmanagerRuleSetNumberExpression>? numberExpression;
+  final MailmanagerRuleSetNumberExpression? numberExpression;
 
-  final List<MailmanagerRuleSetStringExpression>? stringExpression;
+  final MailmanagerRuleSetStringExpression? stringExpression;
 
-  final List<MailmanagerRuleSetVerdictExpression>? verdictExpression;
+  final MailmanagerRuleSetVerdictExpression? verdictExpression;
 
   @internal
   Map<String, Object?> encode() => {
     if (booleanExpression != null)
-      'boolean_expression': [for (final e in booleanExpression!) e.encode()],
+      'boolean_expression': [booleanExpression!.encode()],
     if (dmarcExpression != null)
-      'dmarc_expression': [for (final e in dmarcExpression!) e.encode()],
-    if (ipExpression != null)
-      'ip_expression': [for (final e in ipExpression!) e.encode()],
+      'dmarc_expression': [dmarcExpression!.encode()],
+    if (ipExpression != null) 'ip_expression': [ipExpression!.encode()],
     if (numberExpression != null)
-      'number_expression': [for (final e in numberExpression!) e.encode()],
+      'number_expression': [numberExpression!.encode()],
     if (stringExpression != null)
-      'string_expression': [for (final e in stringExpression!) e.encode()],
+      'string_expression': [stringExpression!.encode()],
     if (verdictExpression != null)
-      'verdict_expression': [for (final e in verdictExpression!) e.encode()],
+      'verdict_expression': [verdictExpression!.encode()],
   };
 }
 
@@ -553,12 +547,12 @@ final class MailmanagerRuleSetBooleanExpression {
 
   final MailmanagerRuleSetBooleanExpressionOperator operator;
 
-  final List<MailmanagerRuleSetBooleanExpressionEvaluate>? evaluate;
+  final MailmanagerRuleSetBooleanExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -596,7 +590,7 @@ sealed class MailmanagerRuleSetBooleanExpressionEvaluate {
 
   /// Sets `analysis`.
   const factory MailmanagerRuleSetBooleanExpressionEvaluate.analysis(
-    List<MailmanagerRuleSetAnalysis> analysis,
+    MailmanagerRuleSetAnalysis analysis,
   ) = MailmanagerRuleSetBooleanExpressionEvaluateAnalysis;
 
   /// Sets `attribute`.
@@ -606,7 +600,7 @@ sealed class MailmanagerRuleSetBooleanExpressionEvaluate {
 
   /// Sets `is_in_address_list`.
   const factory MailmanagerRuleSetBooleanExpressionEvaluate.isInAddressList(
-    List<MailmanagerRuleSetIsInAddressList> isInAddressList,
+    MailmanagerRuleSetIsInAddressList isInAddressList,
   ) = MailmanagerRuleSetBooleanExpressionEvaluateIsInAddressList;
 
   /// The Terraform argument this choice sets.
@@ -622,7 +616,7 @@ final class MailmanagerRuleSetBooleanExpressionEvaluateAnalysis
     extends MailmanagerRuleSetBooleanExpressionEvaluate {
   const MailmanagerRuleSetBooleanExpressionEvaluateAnalysis(this.analysis);
 
-  final List<MailmanagerRuleSetAnalysis> analysis;
+  final MailmanagerRuleSetAnalysis analysis;
 
   @internal
   @override
@@ -631,7 +625,7 @@ final class MailmanagerRuleSetBooleanExpressionEvaluateAnalysis
   @internal
   @override
   Map<String, Object?> encode() => {
-    'analysis': [for (final e in analysis) e.encode()],
+    'analysis': [analysis.encode()],
   };
 }
 
@@ -658,7 +652,7 @@ final class MailmanagerRuleSetBooleanExpressionEvaluateIsInAddressList
     this.isInAddressList,
   );
 
-  final List<MailmanagerRuleSetIsInAddressList> isInAddressList;
+  final MailmanagerRuleSetIsInAddressList isInAddressList;
 
   @internal
   @override
@@ -667,7 +661,7 @@ final class MailmanagerRuleSetBooleanExpressionEvaluateIsInAddressList
   @internal
   @override
   Map<String, Object?> encode() => {
-    'is_in_address_list': [for (final e in isInAddressList) e.encode()],
+    'is_in_address_list': [isInAddressList.encode()],
   };
 }
 
@@ -796,7 +790,7 @@ final class MailmanagerRuleSetDmarcExpression {
 
   final MailmanagerRuleSetDmarcExpressionOperator operator;
 
-  final EnumList<MailmanagerRuleSetDmarcExpressionValues> values;
+  final List<MailmanagerRuleSetDmarcExpressionValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -839,6 +833,8 @@ extension type const MailmanagerRuleSetDmarcExpressionValues._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MailmanagerRuleSetDmarcExpressionValues.arg(TfArg<String> arg)
     : this._(arg);
+  MailmanagerRuleSetDmarcExpressionValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const none = MailmanagerRuleSetDmarcExpressionValues._(
     TfArgLiteral('NONE'),
@@ -872,13 +868,13 @@ final class MailmanagerRuleSetIpExpression {
 
   final TfArg<List<String>> values;
 
-  final List<MailmanagerRuleSetIpExpressionEvaluate>? evaluate;
+  final MailmanagerRuleSetIpExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -952,13 +948,13 @@ final class MailmanagerRuleSetNumberExpression {
 
   final TfArg<num> value;
 
-  final List<MailmanagerRuleSetNumberExpressionEvaluate>? evaluate;
+  final MailmanagerRuleSetNumberExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'value': value.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -1053,13 +1049,13 @@ final class MailmanagerRuleSetStringExpression {
 
   final TfArg<List<String>> values;
 
-  final List<MailmanagerRuleSetStringExpressionEvaluate>? evaluate;
+  final MailmanagerRuleSetStringExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -1109,7 +1105,7 @@ sealed class MailmanagerRuleSetStringExpressionEvaluate {
 
   /// Sets `analysis`.
   const factory MailmanagerRuleSetStringExpressionEvaluate.analysis(
-    List<MailmanagerRuleSetAnalysis> analysis,
+    MailmanagerRuleSetAnalysis analysis,
   ) = MailmanagerRuleSetStringExpressionEvaluateAnalysis;
 
   /// Sets `attribute`.
@@ -1140,7 +1136,7 @@ final class MailmanagerRuleSetStringExpressionEvaluateAnalysis
     extends MailmanagerRuleSetStringExpressionEvaluate {
   const MailmanagerRuleSetStringExpressionEvaluateAnalysis(this.analysis);
 
-  final List<MailmanagerRuleSetAnalysis> analysis;
+  final MailmanagerRuleSetAnalysis analysis;
 
   @internal
   @override
@@ -1149,7 +1145,7 @@ final class MailmanagerRuleSetStringExpressionEvaluateAnalysis
   @internal
   @override
   Map<String, Object?> encode() => {
-    'analysis': [for (final e in analysis) e.encode()],
+    'analysis': [analysis.encode()],
   };
 }
 
@@ -1322,15 +1318,15 @@ final class MailmanagerRuleSetVerdictExpression {
 
   final MailmanagerRuleSetDmarcExpressionOperator operator;
 
-  final EnumList<MailmanagerRuleSetVerdictExpressionValues> values;
+  final List<MailmanagerRuleSetVerdictExpressionValues> values;
 
-  final List<MailmanagerRuleSetVerdictExpressionEvaluate>? evaluate;
+  final MailmanagerRuleSetVerdictExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -1345,6 +1341,8 @@ extension type const MailmanagerRuleSetVerdictExpressionValues._(
     : this._(TfArg.expression(template));
   const MailmanagerRuleSetVerdictExpressionValues.arg(TfArg<String> arg)
     : this._(arg);
+  MailmanagerRuleSetVerdictExpressionValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pass = MailmanagerRuleSetVerdictExpressionValues._(
     TfArgLiteral('PASS'),
@@ -1376,7 +1374,7 @@ sealed class MailmanagerRuleSetVerdictExpressionEvaluate {
 
   /// Sets `analysis`.
   const factory MailmanagerRuleSetVerdictExpressionEvaluate.analysis(
-    List<MailmanagerRuleSetAnalysis> analysis,
+    MailmanagerRuleSetAnalysis analysis,
   ) = MailmanagerRuleSetVerdictExpressionEvaluateAnalysis;
 
   /// Sets `attribute`.
@@ -1397,7 +1395,7 @@ final class MailmanagerRuleSetVerdictExpressionEvaluateAnalysis
     extends MailmanagerRuleSetVerdictExpressionEvaluate {
   const MailmanagerRuleSetVerdictExpressionEvaluateAnalysis(this.analysis);
 
-  final List<MailmanagerRuleSetAnalysis> analysis;
+  final MailmanagerRuleSetAnalysis analysis;
 
   @internal
   @override
@@ -1406,7 +1404,7 @@ final class MailmanagerRuleSetVerdictExpressionEvaluateAnalysis
   @internal
   @override
   Map<String, Object?> encode() => {
-    'analysis': [for (final e in analysis) e.encode()],
+    'analysis': [analysis.encode()],
   };
 }
 
@@ -1464,32 +1462,31 @@ final class MailmanagerRuleSetUnless {
     this.verdictExpression,
   });
 
-  final List<MailmanagerRuleSetBooleanExpression>? booleanExpression;
+  final MailmanagerRuleSetBooleanExpression? booleanExpression;
 
-  final List<MailmanagerRuleSetDmarcExpression>? dmarcExpression;
+  final MailmanagerRuleSetDmarcExpression? dmarcExpression;
 
-  final List<MailmanagerRuleSetIpExpression>? ipExpression;
+  final MailmanagerRuleSetIpExpression? ipExpression;
 
-  final List<MailmanagerRuleSetNumberExpression>? numberExpression;
+  final MailmanagerRuleSetNumberExpression? numberExpression;
 
-  final List<MailmanagerRuleSetStringExpression>? stringExpression;
+  final MailmanagerRuleSetStringExpression? stringExpression;
 
-  final List<MailmanagerRuleSetVerdictExpression>? verdictExpression;
+  final MailmanagerRuleSetVerdictExpression? verdictExpression;
 
   @internal
   Map<String, Object?> encode() => {
     if (booleanExpression != null)
-      'boolean_expression': [for (final e in booleanExpression!) e.encode()],
+      'boolean_expression': [booleanExpression!.encode()],
     if (dmarcExpression != null)
-      'dmarc_expression': [for (final e in dmarcExpression!) e.encode()],
-    if (ipExpression != null)
-      'ip_expression': [for (final e in ipExpression!) e.encode()],
+      'dmarc_expression': [dmarcExpression!.encode()],
+    if (ipExpression != null) 'ip_expression': [ipExpression!.encode()],
     if (numberExpression != null)
-      'number_expression': [for (final e in numberExpression!) e.encode()],
+      'number_expression': [numberExpression!.encode()],
     if (stringExpression != null)
-      'string_expression': [for (final e in stringExpression!) e.encode()],
+      'string_expression': [stringExpression!.encode()],
     if (verdictExpression != null)
-      'verdict_expression': [for (final e in verdictExpression!) e.encode()],
+      'verdict_expression': [verdictExpression!.encode()],
   };
 }
 

@@ -240,7 +240,7 @@ resource "aws_s3_bucket" "logs" {
       expect(src, contains('.protocolBuffer'));
       expect(src, contains('.pushConfig(.new('));
       expect(src, contains('ackDeadlineSeconds: .literal(60)'));
-      expect(src, contains('members: .literal([ordersPublisher.principal])'));
+      expect(src, contains('members: [ordersPublisher.principal]'));
       expect(src, contains('dependsOn: [ordersProto, ordersPublisher]'));
       expect(
         src,
@@ -348,7 +348,7 @@ resource "aws_s3_bucket" "logs" {
       expect(
         src,
         contains(
-          "members: .literal([.user('a@example.com'), "
+          "members: [.user('a@example.com'), "
           ".group('sre@example.com'), ",
         ),
       );
@@ -363,7 +363,7 @@ resource "aws_s3_bucket" "logs" {
           r"member: .arg(.expression(r'serviceAccount:${google_service_account.runtime.email}')))",
         ),
       );
-      expect(src, contains("members: .variable('admins'))"));
+      expect(src, contains('members: [.allOf(admins)])'));
     });
   });
 
@@ -385,6 +385,9 @@ resource "aws_s3_bucket" "logs" {
         'appwrite_auth_team': {
           'editors': {'name': 'Editors'},
         },
+        'appwrite_auth_user': {
+          'ann': {'name': 'Ann'},
+        },
         'appwrite_storage_bucket': {
           'uploads': {
             'name': 'Uploads',
@@ -399,6 +402,12 @@ resource "aws_s3_bucket" "logs" {
               'read("somebody")',
               'share("any")',
               r'write("team:${appwrite_auth_team.editors.id}")',
+              r'delete("team:${appwrite_auth_team.editors.id}/owner")',
+              r'update("user:${appwrite_auth_user.ann.id}/verified")',
+              r'read("user:${appwrite_auth_user.ann.id}/other")',
+              r'read("user:${appwrite_auth_team.editors.id}")',
+              r'read("team:${appwrite_auth_team.editors.name}")',
+              r'read("team:x-${appwrite_auth_team.editors.id}")',
             ],
           },
         },
@@ -425,7 +434,7 @@ resource "aws_s3_bucket" "logs" {
       expect(
         src,
         contains(
-          'permissions: .literal([.read(.any), '
+          'permissions: [.read(.any), '
           '.create(.users(verified: true)), '
           ".update(.user(.literal('u1'))), "
           ".delete(.team(.literal('t1'), role: 'owner')), "
@@ -441,14 +450,22 @@ resource "aws_s3_bucket" "logs" {
       expect(src, contains(""".literal('share("any")')"""));
     });
 
-    test('a template and a whole-list variable stay as they are', () {
-      expect(
-        src,
-        contains(
-          r"""arg(.expression(r'write("team:${appwrite_auth_team.editors.id}")'))""",
-        ),
-      );
-      expect(src, contains("permissions: .variable('grants')"));
+    test("an id inside the string is the team's or user's ref", () {
+      expect(src, contains('.write(.team(editors.ref))'));
+      expect(src, contains(".delete(.team(editors.ref, role: 'owner'))"));
+      expect(src, contains('.update(.user(ann.ref, verified: true))'));
+    });
+
+    test('another template and a whole-list variable stay as they are', () {
+      for (final permission in [
+        r'read("user:${appwrite_auth_user.ann.id}/other")',
+        r'read("user:${appwrite_auth_team.editors.id}")',
+        r'read("team:${appwrite_auth_team.editors.name}")',
+        r'read("team:x-${appwrite_auth_team.editors.id}")',
+      ]) {
+        expect(src, contains("arg(.expression(r'$permission'))"));
+      }
+      expect(src, contains('permissions: [.allOf(grants)]'));
     });
   });
 
@@ -859,7 +876,7 @@ resource "google_datastream_connection_profile" "warehouse" {
         );
         expect(
           r.files['lib/demo_stack.dart'],
-          contains('selectedRegions: .literal([.usa, .europe])'),
+          contains('selectedRegions: [.usa, .europe]'),
         );
       });
 
@@ -887,7 +904,7 @@ resource "google_datastream_connection_profile" "warehouse" {
         });
         expect(
           r.files['lib/demo_stack.dart'],
-          contains("selectedRegions: .variable('regions')"),
+          contains('selectedRegions: [.allOf(regions)]'),
         );
         expect(r.report.shapes, contains(MigratedShape.enumListVariable));
       });
@@ -1119,6 +1136,83 @@ resource "google_pubsub_topic" "x" {
       expect(reasonOf(r, 'google_sql_user.u'), contains('sensitive'));
       expect(r.stackSource, isNot(contains('hunter2')));
     });
+
+    test(
+      'a write-only literal is never copied, while *_wo_version stays literal',
+      () {
+        final literal = _migrateJson({
+          'terraform': _google,
+          'resource': {
+            'google_sql_user': {
+              'u': {
+                'name': 'u',
+                'instance': 'i',
+                'password_wo': 'hunter2',
+                'password_wo_version': 1,
+              },
+            },
+          },
+        });
+        expect(reasonOf(literal, 'google_sql_user.u'), contains('sensitive'));
+        expect(literal.stackSource, isNot(contains('hunter2')));
+
+        final withVar = _migrateJson({
+          'terraform': _google,
+          'variable': {
+            'db_password': {'type': 'string', 'sensitive': true},
+          },
+          'resource': {
+            'google_sql_user': {
+              'u': {
+                'name': 'u',
+                'instance': 'i',
+                'password_wo': r'${var.db_password}',
+                'password_wo_version': 1,
+              },
+            },
+          },
+        });
+        expect(
+          withVar.report.isComplete,
+          isTrue,
+          reason: withVar.report.renderText(),
+        );
+        expect(withVar.stackSource, contains('passwordWo: dbPassword'));
+        expect(withVar.stackSource, contains('passwordWoVersion: .literal(1)'));
+
+        final withWorkspace = migrateModule(
+          TfModule.fromHcl('''
+terraform {
+  required_providers {
+    google = { source = "hashicorp/google", version = "~> 8.0" }
+  }
+}
+resource "google_sql_user" "u" {
+  name                = "u"
+  instance            = "i"
+  password_wo         = terraform.workspace
+  password_wo_version = 1
+}
+'''),
+          name: 'test',
+          liftWorkspace: true,
+        );
+        expect(
+          withWorkspace.report.isComplete,
+          isTrue,
+          reason: withWorkspace.report.renderText(),
+        );
+        expect(
+          withWorkspace.stackSource,
+          contains(r"passwordWo: .expression(r'${terraform.workspace}')"),
+        );
+        expect(withWorkspace.stackSource, isNot(contains('.workspace()')));
+        expect(
+          withWorkspace.stackSource,
+          isNot(contains('.literal(workspace)')),
+        );
+      },
+    );
   });
 
   group('a map of blocks (nesting_mode map)', () {

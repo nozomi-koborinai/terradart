@@ -17,16 +17,16 @@ extension type const AppServiceCustomHostnameBindingSslState._(TfArg<String> _)
   const AppServiceCustomHostnameBindingSslState.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const ipbasedenabled = AppServiceCustomHostnameBindingSslState._(
+  static const ipBasedEnabled = AppServiceCustomHostnameBindingSslState._(
     TfArgLiteral('IpBasedEnabled'),
   );
-  static const snienabled = AppServiceCustomHostnameBindingSslState._(
+  static const sniEnabled = AppServiceCustomHostnameBindingSslState._(
     TfArgLiteral('SniEnabled'),
   );
 
   static const List<AppServiceCustomHostnameBindingSslState> values = [
-    ipbasedenabled,
-    snienabled,
+    ipBasedEnabled,
+    sniEnabled,
   ];
 }
 

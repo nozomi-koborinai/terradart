@@ -18,16 +18,16 @@ extension type const CosmosdbSqlRoleDefinitionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CosmosdbSqlRoleDefinitionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const builtinrole = CosmosdbSqlRoleDefinitionType._(
+  static const builtInRole = CosmosdbSqlRoleDefinitionType._(
     TfArgLiteral('BuiltInRole'),
   );
-  static const customrole = CosmosdbSqlRoleDefinitionType._(
+  static const customRole = CosmosdbSqlRoleDefinitionType._(
     TfArgLiteral('CustomRole'),
   );
 
   static const List<CosmosdbSqlRoleDefinitionType> values = [
-    builtinrole,
-    customrole,
+    builtInRole,
+    customRole,
   ];
 }
 

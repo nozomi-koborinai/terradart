@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../glue/aws_glue_catalog_database.dart' show AwsGlueCatalogDatabase;
 import '../glue/aws_glue_catalog_table.dart' show AwsGlueCatalogTable;
+import '../glue/aws_glue_connection.dart' show AwsGlueConnection;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_glue_ml_transform`.
@@ -63,7 +64,7 @@ final class GlueMlTransformInputRecordTables {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String>? connectionName;
+  final RefTo<AwsGlueConnection>? connectionName;
 
   final RefTo<AwsGlueCatalogDatabase> databaseName;
 
@@ -72,7 +73,7 @@ final class GlueMlTransformInputRecordTables {
   @internal
   Map<String, Object?> encode() => {
     'catalog_id': ?catalogId?.toTfJson(),
-    'connection_name': ?connectionName?.toTfJson(),
+    'connection_name': ?connectionName?.encodeAs('name').toTfJson(),
     'database_name': databaseName.encodeAs('name').toTfJson(),
     'table_name': tableName.encodeAs('name').toTfJson(),
   };

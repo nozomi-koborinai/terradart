@@ -143,7 +143,7 @@ final class AccessContextManagerGcpUserAccessBindingActiveSettings {
     this.sessionSettings,
   });
 
-  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
+  final List<RefTo<GoogleAccessContextManagerAccessLevel>>? accessLevels;
 
   final AccessContextManagerGcpUserAccessBindingSessionSettings?
   sessionSettings;
@@ -229,7 +229,7 @@ final class AccessContextManagerGcpUserAccessBindingDryRunSettings {
     this.accessLevels,
   });
 
-  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
+  final List<RefTo<GoogleAccessContextManagerAccessLevel>>? accessLevels;
 
   @internal
   Map<String, Object?> encode() => {
@@ -318,15 +318,14 @@ final class AccessContextManagerGcpUserAccessBindingRestrictedProject {
 final class GoogleAccessContextManagerGcpUserAccessBinding extends Resource {
   GoogleAccessContextManagerGcpUserAccessBinding(
     super.localName, {
-    TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels,
+    List<RefTo<GoogleAccessContextManagerAccessLevel>>? accessLevels,
     TfArg<String>? deletionPolicy,
     AccessContextManagerGcpUserAccessBindingSubject? subject,
     required TfArg<String> organizationId,
     List<AccessContextManagerGcpUserAccessBindingScopedAccessSettings>?
     scopedAccessSettings,
     AccessContextManagerGcpUserAccessBindingSessionSettings? sessionSettings,
-    TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>?
-    dryRunAccessLevels,
+    List<RefTo<GoogleAccessContextManagerAccessLevel>>? dryRunAccessLevels,
     super.lifecycle,
     super.dependsOn,
     super.provider,

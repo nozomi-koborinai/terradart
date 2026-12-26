@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_gateway.dart' show CloudflareAiGateway;
 import '../ai/cloudflare_ai_gateway_dynamic_routing.dart';
 
 /// Sensitive field paths for `cloudflare_ai_gateway_dynamic_routing`.
@@ -18,7 +19,7 @@ final class DataCloudflareAiGatewayDynamicRouting extends Data {
   DataCloudflareAiGatewayDynamicRouting(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    required TfArg<String> gatewayId,
+    required RefTo<CloudflareAiGateway> gatewayId,
     required TfArg<String> id,
     super.dependsOn,
     super.provider,
@@ -27,7 +28,7 @@ final class DataCloudflareAiGatewayDynamicRouting extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
-           'gateway_id': gatewayId,
+           'gateway_id': gatewayId.encodeAs('id'),
            'id': id,
          },
        );

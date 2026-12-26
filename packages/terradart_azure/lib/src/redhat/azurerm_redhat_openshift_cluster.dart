@@ -169,7 +169,7 @@ final class RedhatOpenshiftClusterIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
   final RedhatOpenshiftClusterType type;
 
@@ -189,11 +189,11 @@ extension type const RedhatOpenshiftClusterType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RedhatOpenshiftClusterType.arg(TfArg<String> arg) : this._(arg);
 
-  static const userassigned = RedhatOpenshiftClusterType._(
+  static const userAssigned = RedhatOpenshiftClusterType._(
     TfArgLiteral('UserAssigned'),
   );
 
-  static const List<RedhatOpenshiftClusterType> values = [userassigned];
+  static const List<RedhatOpenshiftClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `ingress_profile` block of
@@ -281,13 +281,13 @@ extension type const RedhatOpenshiftClusterOutboundType._(TfArg<String> _)
   static const loadbalancer = RedhatOpenshiftClusterOutboundType._(
     TfArgLiteral('Loadbalancer'),
   );
-  static const userdefinedrouting = RedhatOpenshiftClusterOutboundType._(
+  static const userDefinedRouting = RedhatOpenshiftClusterOutboundType._(
     TfArgLiteral('UserDefinedRouting'),
   );
 
   static const List<RedhatOpenshiftClusterOutboundType> values = [
     loadbalancer,
-    userdefinedrouting,
+    userDefinedRouting,
   ];
 }
 

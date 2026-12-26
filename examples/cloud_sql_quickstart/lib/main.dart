@@ -13,8 +13,10 @@
 ///    (`ipv4_enabled: false`, `private_network` pinned at the VPC).
 /// 5. `google_sql_database` -- one application database inside the
 ///    instance.
-/// 6. `google_sql_user` -- one built-in DB user. The password is sourced
-///    from `DB_PASSWORD`; it is sensitive and masked at synth time.
+/// 6. `google_sql_user` -- one built-in DB user. The password comes from
+///    the sensitive `db_password` Terraform variable (`TF_VAR_db_password`)
+///    and is passed through `password_wo`, so it never enters `main.tf.json`
+///    or Terraform state.
 ///
 /// Wave 33 adds AlloyDB on the same PSA chain: cluster, primary instance,
 /// and an application user.
@@ -27,12 +29,13 @@ import 'package:terradart_google/provider.dart';
 import 'package:terradart_google/service_networking.dart';
 
 final class CloudSqlStack extends Stack {
-  CloudSqlStack({required String projectId, required String dbPassword})
+  CloudSqlStack({required String projectId})
     : super(
         providers: [
           GoogleProvider(project: projectId, region: 'asia-northeast1'),
         ],
       ) {
+    final dbPassword = variable<String>('db_password', sensitive: true);
     final sourceRepPassword = variable<String>(
       'source_rep_password',
       sensitive: true,
@@ -68,11 +71,11 @@ final class CloudSqlStack extends Stack {
         'psa',
         network: vpc.ref,
         service: .literal('servicenetworking.googleapis.com'),
-        reservedPeeringRanges: .literal([
+        reservedPeeringRanges: [
           // ServiceNetworking expects the *name* of the global_address, not
           // its self_link. Wrap in a list for the schema's repeated string.
           psaRange.ref,
-        ]),
+        ],
       ),
     );
 
@@ -138,7 +141,7 @@ final class CloudSqlStack extends Stack {
         instance: primary.ref,
         name: .literal('app'),
         type: .builtIn,
-        passwordWo: .literal(dbPassword),
+        passwordWo: dbPassword,
         passwordWoVersion: .literal(1),
       ),
     );
@@ -179,7 +182,7 @@ final class CloudSqlStack extends Stack {
         ),
         initialUser: AlloydbClusterInitialUser(
           user: .literal('postgres'),
-          password: .passwordWo(.literal(dbPassword)),
+          password: .passwordWo(dbPassword),
           passwordWoVersion: .literal('1'),
         ),
         dependsOn: [psaConnection],
@@ -202,7 +205,7 @@ final class CloudSqlStack extends Stack {
         cluster: alloyCluster.ref,
         userId: .literal('app'),
         userType: .alloydbBuiltIn,
-        password: .passwordWo(.literal(dbPassword)),
+        password: .passwordWo(dbPassword),
         passwordWoVersion: .literal('1'),
       ),
     );

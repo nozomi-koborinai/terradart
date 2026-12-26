@@ -53,7 +53,7 @@ final class NetappVolumeGroupSapHanaVolume {
 
   final NetappVolumeGroupSapHanaNetworkFeatures? networkFeatures;
 
-  final EnumList<NetappVolumeGroupSapHanaProtocols> protocols;
+  final List<NetappVolumeGroupSapHanaProtocols> protocols;
 
   final RefTo<AzurermProximityPlacementGroup>? proximityPlacementGroupId;
 
@@ -126,17 +126,17 @@ extension type const NetappVolumeGroupSapHanaEncryptionKeySource._(
   const NetappVolumeGroupSapHanaEncryptionKeySource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const microsoftKeyvault =
+  static const microsoftKeyVault =
       NetappVolumeGroupSapHanaEncryptionKeySource._(
         TfArgLiteral('Microsoft.KeyVault'),
       );
-  static const microsoftNetapp = NetappVolumeGroupSapHanaEncryptionKeySource._(
+  static const microsoftNetApp = NetappVolumeGroupSapHanaEncryptionKeySource._(
     TfArgLiteral('Microsoft.NetApp'),
   );
 
   static const List<NetappVolumeGroupSapHanaEncryptionKeySource> values = [
-    microsoftKeyvault,
-    microsoftNetapp,
+    microsoftKeyVault,
+    microsoftNetApp,
   ];
 }
 
@@ -179,6 +179,8 @@ extension type const NetappVolumeGroupSapHanaProtocols._(TfArg<String> _)
   NetappVolumeGroupSapHanaProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const NetappVolumeGroupSapHanaProtocols.arg(TfArg<String> arg) : this._(arg);
+  NetappVolumeGroupSapHanaProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const nfsv4p1 = NetappVolumeGroupSapHanaProtocols._(
     TfArgLiteral('NFSv4.1'),

@@ -182,13 +182,13 @@ extension type const KubernetesFleetUpdateRunUpgradeType._(TfArg<String> _)
   static const full = KubernetesFleetUpdateRunUpgradeType._(
     TfArgLiteral('Full'),
   );
-  static const nodeimageonly = KubernetesFleetUpdateRunUpgradeType._(
+  static const nodeImageOnly = KubernetesFleetUpdateRunUpgradeType._(
     TfArgLiteral('NodeImageOnly'),
   );
 
   static const List<KubernetesFleetUpdateRunUpgradeType> values = [
     full,
-    nodeimageonly,
+    nodeImageOnly,
   ];
 }
 

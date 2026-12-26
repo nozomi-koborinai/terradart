@@ -10,6 +10,10 @@ const Set<String> _awsOdbAutonomousDatabaseSecretsManagerIntegrationSensitive =
 ///
 /// Enables the Oracle Database@AWS Autonomous Database Serverless integration
 /// with AWS Secrets Manager.
+///
+/// All Autonomous Databases of the account and Region share this integration.
+/// Creating it adopts one that is already on, and destroying it turns the
+/// integration off for all of them. Declare it in one Stack only.
 final class AwsOdbAutonomousDatabaseSecretsManagerIntegration extends Resource {
   AwsOdbAutonomousDatabaseSecretsManagerIntegration(
     super.localName, {

@@ -213,7 +213,7 @@ final class MssqlVirtualMachineManualSchedule {
     required this.logBackupFrequencyInMinutes,
   });
 
-  final EnumList<MssqlVirtualMachineDaysOfWeek>? daysOfWeek;
+  final List<MssqlVirtualMachineDaysOfWeek>? daysOfWeek;
 
   final MssqlVirtualMachineFullBackupFrequency fullBackupFrequency;
 
@@ -241,6 +241,8 @@ extension type const MssqlVirtualMachineDaysOfWeek._(TfArg<String> _)
   MssqlVirtualMachineDaysOfWeek.expression(String template)
     : this._(TfArg.expression(template));
   const MssqlVirtualMachineDaysOfWeek.arg(TfArg<String> arg) : this._(arg);
+  MssqlVirtualMachineDaysOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const friday = MssqlVirtualMachineDaysOfWeek._(TfArgLiteral('Friday'));
   static const monday = MssqlVirtualMachineDaysOfWeek._(TfArgLiteral('Monday'));

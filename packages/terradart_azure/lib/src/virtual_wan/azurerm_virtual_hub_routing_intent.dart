@@ -18,7 +18,7 @@ final class VirtualHubRoutingIntentRoutingPolicy {
     required this.nextHop,
   });
 
-  final EnumList<VirtualHubRoutingIntentDestinations> destinations;
+  final List<VirtualHubRoutingIntentDestinations> destinations;
 
   final TfArg<String> name;
 
@@ -41,17 +41,19 @@ extension type const VirtualHubRoutingIntentDestinations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const VirtualHubRoutingIntentDestinations.arg(TfArg<String> arg)
     : this._(arg);
+  VirtualHubRoutingIntentDestinations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const internet = VirtualHubRoutingIntentDestinations._(
     TfArgLiteral('Internet'),
   );
-  static const privatetraffic = VirtualHubRoutingIntentDestinations._(
+  static const privateTraffic = VirtualHubRoutingIntentDestinations._(
     TfArgLiteral('PrivateTraffic'),
   );
 
   static const List<VirtualHubRoutingIntentDestinations> values = [
     internet,
-    privatetraffic,
+    privateTraffic,
   ];
 }
 

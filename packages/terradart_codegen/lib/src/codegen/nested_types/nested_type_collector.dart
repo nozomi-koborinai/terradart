@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../ir/nested_block.dart';
 import '../enum_value_parser.dart';
 import '../exactly_one_placement.dart';
 import '../exactly_one_types.dart';
@@ -43,17 +44,22 @@ final class NestedBlockSpec {
     required this.children,
     required this.excludedChildren,
     this.keyed = false,
+    this.singleInList = false,
     this.shared = false,
     this.exactlyOne = const [],
     this.atMostOne = const [],
     this.sealedNames = const {},
     this.sealedTypeNames = const {},
-  }) : assert(!(repeated && keyed));
+  }) : assert(!(repeated && keyed)),
+       assert(!(repeated && singleInList));
 
   final String tfName;
   final List<String> path;
   final String className;
   final bool repeated;
+
+  /// Takes one helper and synthesizes a one-element list.
+  final bool singleInList;
 
   final bool keyed;
   final bool required;
@@ -277,6 +283,7 @@ List<NestedBlockSpec> _renameConcisely(
       className: classNames[s.className]!,
       repeated: s.repeated,
       keyed: s.keyed,
+      singleInList: s.singleInList,
       required: s.required,
       attrs: [
         for (final a in s.attrs)
@@ -332,7 +339,14 @@ List<NestedBlockSpec> _shareIdenticalShapes(
     ]..sort();
     final childKeys = [
       for (final c in spec.children)
-        [c.tfName, c.repeated, c.keyed, c.required, visit(c)].join('|'),
+        [
+          c.tfName,
+          c.repeated,
+          c.keyed,
+          c.singleInList,
+          c.required,
+          visit(c),
+        ].join('|'),
       for (final e in spec.excludedChildren)
         [e.tfName, e.repeated, e.keyed, e.required, 'excluded'].join('|'),
     ]..sort();
@@ -368,6 +382,7 @@ List<NestedBlockSpec> _shareIdenticalShapes(
       className: shape.className,
       repeated: spec.repeated,
       keyed: spec.keyed,
+      singleInList: spec.singleInList,
       required: spec.required,
       attrs: [
         for (final a in shape.attrs)
@@ -460,7 +475,7 @@ _ChildScan _scanChildren(
       excludedChildren.add(
         ExcludedNestedBlock(
           tfName: tfName,
-          repeated: cardinality.repeated,
+          repeated: cardinality.repeated || cardinality.singleInList,
           keyed: cardinality.keyed,
           required: cardinality.required,
         ),
@@ -539,7 +554,8 @@ Map<String, dynamic> _nestedTypeAsBlockBody(
 
 const _knownNestingModes = {'single', 'list', 'set', 'map', 'group'};
 
-({bool repeated, bool keyed, bool required}) _blockCardinality(
+({bool repeated, bool keyed, bool singleInList, bool required})
+_blockCardinality(
   Map<String, dynamic> nestedBlockBody, {
   required String tfName,
 }) {
@@ -554,6 +570,7 @@ const _knownNestingModes = {'single', 'list', 'set', 'map', 'group'};
   return (
     repeated: (nestingMode == 'list' || nestingMode == 'set') && maxItems != 1,
     keyed: nestingMode == 'map',
+    singleInList: nestedBlockBody[singleInListKey] == true,
     required: (minItems ?? 0) >= 1,
   );
 }
@@ -599,6 +616,7 @@ NestedBlockSpec _buildSpec(
     className: className,
     repeated: cardinality.repeated,
     keyed: cardinality.keyed,
+    singleInList: cardinality.singleInList,
     required: cardinality.required,
     attrs: _collectAttrs(
       block,
@@ -685,7 +703,7 @@ List<NestedAttrSpec> _collectAttrs(
         reference: typeInfo.enumValues == null && override == null
             ? references([...path, tfName])
             : null,
-        sensitive: body['sensitive'] == true,
+        sensitive: body['sensitive'] == true || body['write_only'] == true,
       ),
     );
   }

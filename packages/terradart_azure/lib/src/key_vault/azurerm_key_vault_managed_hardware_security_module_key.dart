@@ -53,6 +53,8 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     : this._(TfArg.expression(template));
   const KeyVaultManagedHardwareSecurityModuleKeyOpts.arg(TfArg<String> arg)
     : this._(arg);
+  KeyVaultManagedHardwareSecurityModuleKeyOpts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const decrypt = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('decrypt'),
@@ -63,13 +65,13 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyOpts._(
   static const sign = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('sign'),
   );
-  static const unwrapkey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
+  static const unwrapKey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('unwrapKey'),
   );
   static const verify = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('verify'),
   );
-  static const wrapkey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
+  static const wrapKey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('wrapKey'),
   );
   static const import = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
@@ -80,9 +82,9 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     decrypt,
     encrypt,
     sign,
-    unwrapkey,
+    unwrapKey,
     verify,
-    wrapkey,
+    wrapKey,
     import,
   ];
 }
@@ -122,7 +124,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
     super.localName, {
     KeyVaultManagedHardwareSecurityModuleKeyCurve? curve,
     TfArg<String>? expirationDate,
-    required EnumList<KeyVaultManagedHardwareSecurityModuleKeyOpts> keyOpts,
+    required List<KeyVaultManagedHardwareSecurityModuleKeyOpts> keyOpts,
     TfArg<num>? keySize,
     required KeyVaultManagedHardwareSecurityModuleKeyType keyType,
     required RefTo<AzurermKeyVaultManagedHardwareSecurityModule> managedHsmId,
@@ -138,7 +140,7 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
          argMap: {
            'curve': ?curve,
            'expiration_date': ?expirationDate,
-           'key_opts': keyOpts,
+           'key_opts': keyOpts.encode(),
            'key_size': ?keySize,
            'key_type': keyType,
            'managed_hsm_id': managedHsmId.encodeAs('id'),

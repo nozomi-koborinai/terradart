@@ -4,3 +4,11 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [revisionWeight] is required when [autoDeploymentMode] is `Disabled` and must
+  /// be left out when it is `LatestRevision`, the default. With `Disabled`,
+  /// traffic moves to a new revision only when the weights change.
+  ///
+  /// A `MultiRegion` or `PerRegion` endpoint needs [autoDeploymentMode]
+  /// `Disabled`, and `PerRegion` also needs [regions].

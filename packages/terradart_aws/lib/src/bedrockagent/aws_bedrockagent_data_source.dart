@@ -41,55 +41,183 @@ extension type const BedrockagentDataSourceDataDeletionPolicy._(TfArg<String> _)
 final class BedrockagentDataSourceConfiguration {
   const BedrockagentDataSourceConfiguration({
     required this.type,
-    this.confluenceConfiguration,
-    this.managedKnowledgeBaseConnectorConfiguration,
-    this.s3Configuration,
-    this.salesforceConfiguration,
-    this.sharePointConfiguration,
-    this.webConfiguration,
+    this.connector,
   });
 
   final BedrockagentDataSourceType type;
 
-  final List<BedrockagentDataSourceConfluenceConfiguration>?
-  confluenceConfiguration;
-
-  final List<BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration>?
-  managedKnowledgeBaseConnectorConfiguration;
-
-  final List<BedrockagentDataSourceS3Configuration>? s3Configuration;
-
-  final List<BedrockagentDataSourceSalesforceConfiguration>?
-  salesforceConfiguration;
-
-  final List<BedrockagentDataSourceSharePointConfiguration>?
-  sharePointConfiguration;
-
-  final List<BedrockagentDataSourceWebConfiguration>? webConfiguration;
+  final BedrockagentDataSourceConnector? connector;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (confluenceConfiguration != null)
-      'confluence_configuration': [
-        for (final e in confluenceConfiguration!) e.encode(),
-      ],
-    if (managedKnowledgeBaseConnectorConfiguration != null)
-      'managed_knowledge_base_connector_configuration': [
-        for (final e in managedKnowledgeBaseConnectorConfiguration!) e.encode(),
-      ],
-    if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
-    if (salesforceConfiguration != null)
-      'salesforce_configuration': [
-        for (final e in salesforceConfiguration!) e.encode(),
-      ],
-    if (sharePointConfiguration != null)
-      'share_point_configuration': [
-        for (final e in sharePointConfiguration!) e.encode(),
-      ],
-    if (webConfiguration != null)
-      'web_configuration': [for (final e in webConfiguration!) e.encode()],
+    ...?connector?.encode(),
+  };
+}
+
+/// At most one of `confluence_configuration`, `managed_knowledge_base_connector_configuration`, `s3_configuration`, `salesforce_configuration`, `share_point_configuration`, `web_configuration` on the `data_source_configuration` block of `aws_bedrockagent_data_source`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.confluenceConfiguration(...)`.
+sealed class BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnector();
+
+  /// Sets `confluence_configuration`.
+  const factory BedrockagentDataSourceConnector.confluenceConfiguration(
+    BedrockagentDataSourceConfluenceConfiguration confluenceConfiguration,
+  ) = BedrockagentDataSourceConnectorConfluenceConfiguration;
+
+  /// Sets `managed_knowledge_base_connector_configuration`.
+  const factory BedrockagentDataSourceConnector.managedKnowledgeBaseConnectorConfiguration(
+    BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration
+    managedKnowledgeBaseConnectorConfiguration,
+  ) = BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration;
+
+  /// Sets `s3_configuration`.
+  const factory BedrockagentDataSourceConnector.s3Configuration(
+    BedrockagentDataSourceS3Configuration s3Configuration,
+  ) = BedrockagentDataSourceConnectorS3Configuration;
+
+  /// Sets `salesforce_configuration`.
+  const factory BedrockagentDataSourceConnector.salesforceConfiguration(
+    BedrockagentDataSourceSalesforceConfiguration salesforceConfiguration,
+  ) = BedrockagentDataSourceConnectorSalesforceConfiguration;
+
+  /// Sets `share_point_configuration`.
+  const factory BedrockagentDataSourceConnector.sharePointConfiguration(
+    BedrockagentDataSourceSharePointConfiguration sharePointConfiguration,
+  ) = BedrockagentDataSourceConnectorSharePointConfiguration;
+
+  /// Sets `web_configuration`.
+  const factory BedrockagentDataSourceConnector.webConfiguration(
+    BedrockagentDataSourceWebConfiguration webConfiguration,
+  ) = BedrockagentDataSourceConnectorWebConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceConnector.confluenceConfiguration] choice: sets `confluence_configuration`.
+final class BedrockagentDataSourceConnectorConfluenceConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorConfluenceConfiguration(
+    this.confluenceConfiguration,
+  );
+
+  final BedrockagentDataSourceConfluenceConfiguration confluenceConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'confluence_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'confluence_configuration': [confluenceConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.managedKnowledgeBaseConnectorConfiguration] choice: sets `managed_knowledge_base_connector_configuration`.
+final class BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration(
+    this.managedKnowledgeBaseConnectorConfiguration,
+  );
+
+  final BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration
+  managedKnowledgeBaseConnectorConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'managed_knowledge_base_connector_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_knowledge_base_connector_configuration': [
+      managedKnowledgeBaseConnectorConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.s3Configuration] choice: sets `s3_configuration`.
+final class BedrockagentDataSourceConnectorS3Configuration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorS3Configuration(this.s3Configuration);
+
+  final BedrockagentDataSourceS3Configuration s3Configuration;
+
+  @internal
+  @override
+  String get blockKey => 's3_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3_configuration': [s3Configuration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.salesforceConfiguration] choice: sets `salesforce_configuration`.
+final class BedrockagentDataSourceConnectorSalesforceConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorSalesforceConfiguration(
+    this.salesforceConfiguration,
+  );
+
+  final BedrockagentDataSourceSalesforceConfiguration salesforceConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'salesforce_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'salesforce_configuration': [salesforceConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.sharePointConfiguration] choice: sets `share_point_configuration`.
+final class BedrockagentDataSourceConnectorSharePointConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorSharePointConfiguration(
+    this.sharePointConfiguration,
+  );
+
+  final BedrockagentDataSourceSharePointConfiguration sharePointConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'share_point_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'share_point_configuration': [sharePointConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceConnector.webConfiguration] choice: sets `web_configuration`.
+final class BedrockagentDataSourceConnectorWebConfiguration
+    extends BedrockagentDataSourceConnector {
+  const BedrockagentDataSourceConnectorWebConfiguration(this.webConfiguration);
+
+  final BedrockagentDataSourceWebConfiguration webConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'web_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'web_configuration': [webConfiguration.encode()],
   };
 }
 
@@ -142,22 +270,18 @@ final class BedrockagentDataSourceConfluenceConfiguration {
     this.sourceConfiguration,
   });
 
-  final List<BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration>?
+  final BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration?
   crawlerConfiguration;
 
-  final List<BedrockagentDataSourceConfluenceConfigurationSourceConfiguration>?
+  final BedrockagentDataSourceConfluenceConfigurationSourceConfiguration?
   sourceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (crawlerConfiguration != null)
-      'crawler_configuration': [
-        for (final e in crawlerConfiguration!) e.encode(),
-      ],
+      'crawler_configuration': [crawlerConfiguration!.encode()],
     if (sourceConfiguration != null)
-      'source_configuration': [
-        for (final e in sourceConfiguration!) e.encode(),
-      ],
+      'source_configuration': [sourceConfiguration!.encode()],
   };
 }
 
@@ -170,14 +294,12 @@ final class BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration {
     this.filterConfiguration,
   });
 
-  final List<BedrockagentDataSourceFilterConfiguration>? filterConfiguration;
+  final BedrockagentDataSourceFilterConfiguration? filterConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (filterConfiguration != null)
-      'filter_configuration': [
-        for (final e in filterConfiguration!) e.encode(),
-      ],
+      'filter_configuration': [filterConfiguration!.encode()],
   };
 }
 
@@ -334,27 +456,26 @@ final class BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration {
 
   final TfArg<String>? connectorParameters;
 
-  final List<BedrockagentDataSourceDeletionProtectionConfiguration>?
+  final BedrockagentDataSourceDeletionProtectionConfiguration?
   deletionProtectionConfiguration;
 
-  final List<BedrockagentDataSourceMediaExtractionConfiguration>?
+  final BedrockagentDataSourceMediaExtractionConfiguration?
   mediaExtractionConfiguration;
 
-  final List<BedrockagentDataSourceSyncSchedule>? syncSchedule;
+  final BedrockagentDataSourceSyncSchedule? syncSchedule;
 
   @internal
   Map<String, Object?> encode() => {
     'connector_parameters': ?connectorParameters?.toTfJson(),
     if (deletionProtectionConfiguration != null)
       'deletion_protection_configuration': [
-        for (final e in deletionProtectionConfiguration!) e.encode(),
+        deletionProtectionConfiguration!.encode(),
       ],
     if (mediaExtractionConfiguration != null)
       'media_extraction_configuration': [
-        for (final e in mediaExtractionConfiguration!) e.encode(),
+        mediaExtractionConfiguration!.encode(),
       ],
-    if (syncSchedule != null)
-      'sync_schedule': [for (final e in syncSchedule!) e.encode()],
+    if (syncSchedule != null) 'sync_schedule': [syncSchedule!.encode()],
   };
 }
 
@@ -413,28 +534,28 @@ final class BedrockagentDataSourceMediaExtractionConfiguration {
     this.videoExtractionConfiguration,
   });
 
-  final List<BedrockagentDataSourceAudioExtractionConfiguration>?
+  final BedrockagentDataSourceAudioExtractionConfiguration?
   audioExtractionConfiguration;
 
-  final List<BedrockagentDataSourceImageExtractionConfiguration>?
+  final BedrockagentDataSourceImageExtractionConfiguration?
   imageExtractionConfiguration;
 
-  final List<BedrockagentDataSourceVideoExtractionConfiguration>?
+  final BedrockagentDataSourceVideoExtractionConfiguration?
   videoExtractionConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (audioExtractionConfiguration != null)
       'audio_extraction_configuration': [
-        for (final e in audioExtractionConfiguration!) e.encode(),
+        audioExtractionConfiguration!.encode(),
       ],
     if (imageExtractionConfiguration != null)
       'image_extraction_configuration': [
-        for (final e in imageExtractionConfiguration!) e.encode(),
+        imageExtractionConfiguration!.encode(),
       ],
     if (videoExtractionConfiguration != null)
       'video_extraction_configuration': [
-        for (final e in videoExtractionConfiguration!) e.encode(),
+        videoExtractionConfiguration!.encode(),
       ],
   };
 }
@@ -562,27 +683,89 @@ extension type const BedrockagentDataSourceVideoExtractionStatus._(
   ];
 }
 
-/// Typed helper for the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule` block of
-/// `aws_bedrockagent_data_source` (derived from provider schema).
-@immutable
-final class BedrockagentDataSourceSyncSchedule {
-  const BedrockagentDataSourceSyncSchedule({
-    this.daily,
-    this.monthly,
-    this.weekly,
-  });
+/// Exactly one of `daily`, `monthly`, `weekly` on the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule` block of `aws_bedrockagent_data_source`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.daily(...)`.
+sealed class BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncSchedule();
 
-  final List<BedrockagentDataSourceDaily>? daily;
+  /// Sets `daily`.
+  const factory BedrockagentDataSourceSyncSchedule.daily([
+    BedrockagentDataSourceDaily daily,
+  ]) = BedrockagentDataSourceSyncScheduleDaily;
 
-  final List<BedrockagentDataSourceMonthly>? monthly;
+  /// Sets `monthly`.
+  const factory BedrockagentDataSourceSyncSchedule.monthly(
+    BedrockagentDataSourceMonthly monthly,
+  ) = BedrockagentDataSourceSyncScheduleMonthly;
 
-  final List<BedrockagentDataSourceWeekly>? weekly;
+  /// Sets `weekly`.
+  const factory BedrockagentDataSourceSyncSchedule.weekly(
+    BedrockagentDataSourceWeekly weekly,
+  ) = BedrockagentDataSourceSyncScheduleWeekly;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceSyncSchedule.daily] choice: sets `daily`.
+final class BedrockagentDataSourceSyncScheduleDaily
+    extends BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncScheduleDaily([
+    this.daily = const BedrockagentDataSourceDaily(),
+  ]);
+
+  final BedrockagentDataSourceDaily daily;
+
+  @internal
+  @override
+  String get blockKey => 'daily';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (daily != null) 'daily': [for (final e in daily!) e.encode()],
-    if (monthly != null) 'monthly': [for (final e in monthly!) e.encode()],
-    if (weekly != null) 'weekly': [for (final e in weekly!) e.encode()],
+    'daily': [daily.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceSyncSchedule.monthly] choice: sets `monthly`.
+final class BedrockagentDataSourceSyncScheduleMonthly
+    extends BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncScheduleMonthly(this.monthly);
+
+  final BedrockagentDataSourceMonthly monthly;
+
+  @internal
+  @override
+  String get blockKey => 'monthly';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'monthly': [monthly.encode()],
+  };
+}
+
+/// The [BedrockagentDataSourceSyncSchedule.weekly] choice: sets `weekly`.
+final class BedrockagentDataSourceSyncScheduleWeekly
+    extends BedrockagentDataSourceSyncSchedule {
+  const BedrockagentDataSourceSyncScheduleWeekly(this.weekly);
+
+  final BedrockagentDataSourceWeekly weekly;
+
+  @internal
+  @override
+  String get blockKey => 'weekly';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'weekly': [weekly.encode()],
   };
 }
 
@@ -600,32 +783,74 @@ final class BedrockagentDataSourceDaily {
 /// `aws_bedrockagent_data_source` (derived from provider schema).
 @immutable
 final class BedrockagentDataSourceMonthly {
-  const BedrockagentDataSourceMonthly({this.dayOfMonth});
+  const BedrockagentDataSourceMonthly({required this.dayOfMonth});
 
-  final List<BedrockagentDataSourceDayOfMonth>? dayOfMonth;
+  final BedrockagentDataSourceDayOfMonth dayOfMonth;
 
   @internal
   Map<String, Object?> encode() => {
-    if (dayOfMonth != null)
-      'day_of_month': [for (final e in dayOfMonth!) e.encode()],
+    'day_of_month': [dayOfMonth.encode()],
   };
 }
 
-/// Typed helper for the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month` block of
-/// `aws_bedrockagent_data_source` (derived from provider schema).
-@immutable
-final class BedrockagentDataSourceDayOfMonth {
-  const BedrockagentDataSourceDayOfMonth({this.dayNumber, this.lastDayOfMonth});
+/// Exactly one of `day_number`, `last_day_of_month` on the `data_source_configuration.managed_knowledge_base_connector_configuration.sync_schedule.monthly.day_of_month` block of `aws_bedrockagent_data_source`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.dayNumber(...)`.
+sealed class BedrockagentDataSourceDayOfMonth {
+  const BedrockagentDataSourceDayOfMonth();
 
-  final TfArg<num>? dayNumber;
+  /// Sets `day_number`.
+  const factory BedrockagentDataSourceDayOfMonth.dayNumber(
+    TfArg<num> dayNumber,
+  ) = BedrockagentDataSourceDayOfMonthDayNumber;
 
-  final List<BedrockagentDataSourceLastDayOfMonth>? lastDayOfMonth;
+  /// Sets `last_day_of_month`.
+  const factory BedrockagentDataSourceDayOfMonth.lastDayOfMonth([
+    BedrockagentDataSourceLastDayOfMonth lastDayOfMonth,
+  ]) = BedrockagentDataSourceLastDayOfMonthChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceDayOfMonth.dayNumber] choice: sets `day_number`.
+final class BedrockagentDataSourceDayOfMonthDayNumber
+    extends BedrockagentDataSourceDayOfMonth {
+  const BedrockagentDataSourceDayOfMonthDayNumber(this.dayNumber);
+
+  final TfArg<num> dayNumber;
+
+  @internal
+  @override
+  String get blockKey => 'day_number';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'day_number': dayNumber.toTfJson()};
+}
+
+/// The [BedrockagentDataSourceDayOfMonth.lastDayOfMonth] choice: sets `last_day_of_month`.
+final class BedrockagentDataSourceLastDayOfMonthChoice
+    extends BedrockagentDataSourceDayOfMonth {
+  const BedrockagentDataSourceLastDayOfMonthChoice([
+    this.lastDayOfMonth = const BedrockagentDataSourceLastDayOfMonth(),
+  ]);
+
+  final BedrockagentDataSourceLastDayOfMonth lastDayOfMonth;
+
+  @internal
+  @override
+  String get blockKey => 'last_day_of_month';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'day_number': ?dayNumber?.toTfJson(),
-    if (lastDayOfMonth != null)
-      'last_day_of_month': [for (final e in lastDayOfMonth!) e.encode()],
+    'last_day_of_month': [lastDayOfMonth.encode()],
   };
 }
 
@@ -726,22 +951,18 @@ final class BedrockagentDataSourceSalesforceConfiguration {
     this.sourceConfiguration,
   });
 
-  final List<BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration>?
+  final BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration?
   crawlerConfiguration;
 
-  final List<BedrockagentDataSourceSalesforceConfigurationSourceConfiguration>?
+  final BedrockagentDataSourceSalesforceConfigurationSourceConfiguration?
   sourceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (crawlerConfiguration != null)
-      'crawler_configuration': [
-        for (final e in crawlerConfiguration!) e.encode(),
-      ],
+      'crawler_configuration': [crawlerConfiguration!.encode()],
     if (sourceConfiguration != null)
-      'source_configuration': [
-        for (final e in sourceConfiguration!) e.encode(),
-      ],
+      'source_configuration': [sourceConfiguration!.encode()],
   };
 }
 
@@ -801,22 +1022,18 @@ final class BedrockagentDataSourceSharePointConfiguration {
     this.sourceConfiguration,
   });
 
-  final List<BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration>?
+  final BedrockagentDataSourceConfluenceConfigurationCrawlerConfiguration?
   crawlerConfiguration;
 
-  final List<BedrockagentDataSourceSharePointConfigurationSourceConfiguration>?
+  final BedrockagentDataSourceSharePointConfigurationSourceConfiguration?
   sourceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (crawlerConfiguration != null)
-      'crawler_configuration': [
-        for (final e in crawlerConfiguration!) e.encode(),
-      ],
+      'crawler_configuration': [crawlerConfiguration!.encode()],
     if (sourceConfiguration != null)
-      'source_configuration': [
-        for (final e in sourceConfiguration!) e.encode(),
-      ],
+      'source_configuration': [sourceConfiguration!.encode()],
   };
 }
 
@@ -914,22 +1131,18 @@ final class BedrockagentDataSourceWebConfiguration {
     this.sourceConfiguration,
   });
 
-  final List<BedrockagentDataSourceWebConfigurationCrawlerConfiguration>?
+  final BedrockagentDataSourceWebConfigurationCrawlerConfiguration?
   crawlerConfiguration;
 
-  final List<BedrockagentDataSourceWebConfigurationSourceConfiguration>?
+  final BedrockagentDataSourceWebConfigurationSourceConfiguration?
   sourceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (crawlerConfiguration != null)
-      'crawler_configuration': [
-        for (final e in crawlerConfiguration!) e.encode(),
-      ],
+      'crawler_configuration': [crawlerConfiguration!.encode()],
     if (sourceConfiguration != null)
-      'source_configuration': [
-        for (final e in sourceConfiguration!) e.encode(),
-      ],
+      'source_configuration': [sourceConfiguration!.encode()],
   };
 }
 
@@ -953,7 +1166,7 @@ final class BedrockagentDataSourceWebConfigurationCrawlerConfiguration {
 
   final TfArg<String>? userAgent;
 
-  final List<BedrockagentDataSourceCrawlerLimits>? crawlerLimits;
+  final BedrockagentDataSourceCrawlerLimits? crawlerLimits;
 
   @internal
   Map<String, Object?> encode() => {
@@ -961,8 +1174,7 @@ final class BedrockagentDataSourceWebConfigurationCrawlerConfiguration {
     'inclusion_filters': ?inclusionFilters?.toTfJson(),
     'scope': ?scope?.toTfJson(),
     'user_agent': ?userAgent?.toTfJson(),
-    if (crawlerLimits != null)
-      'crawler_limits': [for (final e in crawlerLimits!) e.encode()],
+    if (crawlerLimits != null) 'crawler_limits': [crawlerLimits!.encode()],
   };
 }
 
@@ -1010,15 +1222,14 @@ final class BedrockagentDataSourceCrawlerLimits {
 @immutable
 final class BedrockagentDataSourceWebConfigurationSourceConfiguration {
   const BedrockagentDataSourceWebConfigurationSourceConfiguration({
-    this.urlConfiguration,
+    required this.urlConfiguration,
   });
 
-  final List<BedrockagentDataSourceUrlConfiguration>? urlConfiguration;
+  final BedrockagentDataSourceUrlConfiguration urlConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (urlConfiguration != null)
-      'url_configuration': [for (final e in urlConfiguration!) e.encode()],
+    'url_configuration': [urlConfiguration.encode()],
   };
 }
 
@@ -1075,35 +1286,30 @@ final class BedrockagentDataSourceVectorIngestionConfiguration {
     this.parsingConfiguration,
   });
 
-  final List<BedrockagentDataSourceChunkingConfiguration>?
-  chunkingConfiguration;
+  final BedrockagentDataSourceChunkingConfiguration? chunkingConfiguration;
 
-  final List<BedrockagentDataSourceContextEnrichmentConfiguration>?
+  final BedrockagentDataSourceContextEnrichmentConfiguration?
   contextEnrichmentConfiguration;
 
-  final List<BedrockagentDataSourceCustomTransformationConfiguration>?
+  final BedrockagentDataSourceCustomTransformationConfiguration?
   customTransformationConfiguration;
 
-  final List<BedrockagentDataSourceParsingConfiguration>? parsingConfiguration;
+  final BedrockagentDataSourceParsingConfiguration? parsingConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (chunkingConfiguration != null)
-      'chunking_configuration': [
-        for (final e in chunkingConfiguration!) e.encode(),
-      ],
+      'chunking_configuration': [chunkingConfiguration!.encode()],
     if (contextEnrichmentConfiguration != null)
       'context_enrichment_configuration': [
-        for (final e in contextEnrichmentConfiguration!) e.encode(),
+        contextEnrichmentConfiguration!.encode(),
       ],
     if (customTransformationConfiguration != null)
       'custom_transformation_configuration': [
-        for (final e in customTransformationConfiguration!) e.encode(),
+        customTransformationConfiguration!.encode(),
       ],
     if (parsingConfiguration != null)
-      'parsing_configuration': [
-        for (final e in parsingConfiguration!) e.encode(),
-      ],
+      'parsing_configuration': [parsingConfiguration!.encode()],
   };
 }
 
@@ -1137,19 +1343,19 @@ sealed class BedrockagentDataSourceStrategy {
 
   /// Sets `fixed_size_chunking_configuration`.
   const factory BedrockagentDataSourceStrategy.fixedSizeChunkingConfiguration(
-    List<BedrockagentDataSourceFixedSizeChunkingConfiguration>
+    BedrockagentDataSourceFixedSizeChunkingConfiguration
     fixedSizeChunkingConfiguration,
   ) = BedrockagentDataSourceStrategyFixedSizeChunkingConfiguration;
 
   /// Sets `hierarchical_chunking_configuration`.
   const factory BedrockagentDataSourceStrategy.hierarchicalChunkingConfiguration(
-    List<BedrockagentDataSourceHierarchicalChunkingConfiguration>
+    BedrockagentDataSourceHierarchicalChunkingConfiguration
     hierarchicalChunkingConfiguration,
   ) = BedrockagentDataSourceStrategyHierarchicalChunkingConfiguration;
 
   /// Sets `semantic_chunking_configuration`.
   const factory BedrockagentDataSourceStrategy.semanticChunkingConfiguration(
-    List<BedrockagentDataSourceSemanticChunkingConfiguration>
+    BedrockagentDataSourceSemanticChunkingConfiguration
     semanticChunkingConfiguration,
   ) = BedrockagentDataSourceStrategySemanticChunkingConfiguration;
 
@@ -1168,7 +1374,7 @@ final class BedrockagentDataSourceStrategyFixedSizeChunkingConfiguration
     this.fixedSizeChunkingConfiguration,
   );
 
-  final List<BedrockagentDataSourceFixedSizeChunkingConfiguration>
+  final BedrockagentDataSourceFixedSizeChunkingConfiguration
   fixedSizeChunkingConfiguration;
 
   @internal
@@ -1179,7 +1385,7 @@ final class BedrockagentDataSourceStrategyFixedSizeChunkingConfiguration
   @override
   Map<String, Object?> encode() => {
     'fixed_size_chunking_configuration': [
-      for (final e in fixedSizeChunkingConfiguration) e.encode(),
+      fixedSizeChunkingConfiguration.encode(),
     ],
   };
 }
@@ -1191,7 +1397,7 @@ final class BedrockagentDataSourceStrategyHierarchicalChunkingConfiguration
     this.hierarchicalChunkingConfiguration,
   );
 
-  final List<BedrockagentDataSourceHierarchicalChunkingConfiguration>
+  final BedrockagentDataSourceHierarchicalChunkingConfiguration
   hierarchicalChunkingConfiguration;
 
   @internal
@@ -1202,7 +1408,7 @@ final class BedrockagentDataSourceStrategyHierarchicalChunkingConfiguration
   @override
   Map<String, Object?> encode() => {
     'hierarchical_chunking_configuration': [
-      for (final e in hierarchicalChunkingConfiguration) e.encode(),
+      hierarchicalChunkingConfiguration.encode(),
     ],
   };
 }
@@ -1214,7 +1420,7 @@ final class BedrockagentDataSourceStrategySemanticChunkingConfiguration
     this.semanticChunkingConfiguration,
   );
 
-  final List<BedrockagentDataSourceSemanticChunkingConfiguration>
+  final BedrockagentDataSourceSemanticChunkingConfiguration
   semanticChunkingConfiguration;
 
   @internal
@@ -1224,9 +1430,7 @@ final class BedrockagentDataSourceStrategySemanticChunkingConfiguration
   @internal
   @override
   Map<String, Object?> encode() => {
-    'semantic_chunking_configuration': [
-      for (final e in semanticChunkingConfiguration) e.encode(),
-    ],
+    'semantic_chunking_configuration': [semanticChunkingConfiguration.encode()],
   };
 }
 
@@ -1349,7 +1553,7 @@ final class BedrockagentDataSourceContextEnrichmentConfiguration {
 
   final BedrockagentDataSourceContextEnrichmentConfigurationType type;
 
-  final List<BedrockagentDataSourceContextEnrichmentModelConfiguration>?
+  final BedrockagentDataSourceContextEnrichmentModelConfiguration?
   bedrockFoundationModelConfiguration;
 
   @internal
@@ -1357,7 +1561,7 @@ final class BedrockagentDataSourceContextEnrichmentConfiguration {
     'type': type.toTfJson(),
     if (bedrockFoundationModelConfiguration != null)
       'bedrock_foundation_model_configuration': [
-        for (final e in bedrockFoundationModelConfiguration!) e.encode(),
+        bedrockFoundationModelConfiguration!.encode(),
       ],
   };
 }
@@ -1391,21 +1595,20 @@ extension type const BedrockagentDataSourceContextEnrichmentConfigurationType._(
 final class BedrockagentDataSourceContextEnrichmentModelConfiguration {
   const BedrockagentDataSourceContextEnrichmentModelConfiguration({
     required this.modelArn,
-    this.enrichmentStrategyConfiguration,
+    required this.enrichmentStrategyConfiguration,
   });
 
   final TfArg<String> modelArn;
 
-  final List<BedrockagentDataSourceEnrichmentStrategyConfiguration>?
+  final BedrockagentDataSourceEnrichmentStrategyConfiguration
   enrichmentStrategyConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'model_arn': modelArn.toTfJson(),
-    if (enrichmentStrategyConfiguration != null)
-      'enrichment_strategy_configuration': [
-        for (final e in enrichmentStrategyConfiguration!) e.encode(),
-      ],
+    'enrichment_strategy_configuration': [
+      enrichmentStrategyConfiguration.encode(),
+    ],
   };
 }
 
@@ -1450,18 +1653,15 @@ final class BedrockagentDataSourceCustomTransformationConfiguration {
     this.transformation,
   });
 
-  final List<BedrockagentDataSourceIntermediateStorage>? intermediateStorage;
+  final BedrockagentDataSourceIntermediateStorage? intermediateStorage;
 
-  final List<BedrockagentDataSourceTransformation>? transformation;
+  final BedrockagentDataSourceTransformation? transformation;
 
   @internal
   Map<String, Object?> encode() => {
     if (intermediateStorage != null)
-      'intermediate_storage': [
-        for (final e in intermediateStorage!) e.encode(),
-      ],
-    if (transformation != null)
-      'transformation': [for (final e in transformation!) e.encode()],
+      'intermediate_storage': [intermediateStorage!.encode()],
+    if (transformation != null) 'transformation': [transformation!.encode()],
   };
 }
 
@@ -1471,12 +1671,11 @@ final class BedrockagentDataSourceCustomTransformationConfiguration {
 final class BedrockagentDataSourceIntermediateStorage {
   const BedrockagentDataSourceIntermediateStorage({this.s3Location});
 
-  final List<BedrockagentDataSourceS3Location>? s3Location;
+  final BedrockagentDataSourceS3Location? s3Location;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3Location != null)
-      's3_location': [for (final e in s3Location!) e.encode()],
+    if (s3Location != null) 's3_location': [s3Location!.encode()],
   };
 }
 
@@ -1503,16 +1702,13 @@ final class BedrockagentDataSourceTransformation {
 
   final BedrockagentDataSourceStepToApply stepToApply;
 
-  final List<BedrockagentDataSourceTransformationFunction>?
-  transformationFunction;
+  final BedrockagentDataSourceTransformationFunction? transformationFunction;
 
   @internal
   Map<String, Object?> encode() => {
     'step_to_apply': stepToApply.toTfJson(),
     if (transformationFunction != null)
-      'transformation_function': [
-        for (final e in transformationFunction!) e.encode(),
-      ],
+      'transformation_function': [transformationFunction!.encode()],
   };
 }
 
@@ -1540,14 +1736,14 @@ final class BedrockagentDataSourceTransformationFunction {
     this.transformationLambdaConfiguration,
   });
 
-  final List<BedrockagentDataSourceTransformationLambdaConfiguration>?
+  final BedrockagentDataSourceTransformationLambdaConfiguration?
   transformationLambdaConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (transformationLambdaConfiguration != null)
       'transformation_lambda_configuration': [
-        for (final e in transformationLambdaConfiguration!) e.encode(),
+        transformationLambdaConfiguration!.encode(),
       ],
   };
 }
@@ -1574,31 +1770,91 @@ final class BedrockagentDataSourceTransformationLambdaConfiguration {
 final class BedrockagentDataSourceParsingConfiguration {
   const BedrockagentDataSourceParsingConfiguration({
     required this.parsingStrategy,
-    this.bedrockDataAutomationConfiguration,
-    this.bedrockFoundationModelConfiguration,
+    this.bedrock,
   });
 
   final BedrockagentDataSourceParsingStrategy parsingStrategy;
 
-  final List<BedrockagentDataSourceBedrockDataAutomationConfiguration>?
-  bedrockDataAutomationConfiguration;
-
-  final List<
-    BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration
-  >?
-  bedrockFoundationModelConfiguration;
+  final BedrockagentDataSourceBedrock? bedrock;
 
   @internal
   Map<String, Object?> encode() => {
     'parsing_strategy': parsingStrategy.toTfJson(),
-    if (bedrockDataAutomationConfiguration != null)
-      'bedrock_data_automation_configuration': [
-        for (final e in bedrockDataAutomationConfiguration!) e.encode(),
-      ],
-    if (bedrockFoundationModelConfiguration != null)
-      'bedrock_foundation_model_configuration': [
-        for (final e in bedrockFoundationModelConfiguration!) e.encode(),
-      ],
+    ...?bedrock?.encode(),
+  };
+}
+
+/// At most one of `bedrock_data_automation_configuration`, `bedrock_foundation_model_configuration` on the `vector_ingestion_configuration.parsing_configuration` block of `aws_bedrockagent_data_source`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.bedrockDataAutomationConfiguration(...)`.
+sealed class BedrockagentDataSourceBedrock {
+  const BedrockagentDataSourceBedrock();
+
+  /// Sets `bedrock_data_automation_configuration`.
+  const factory BedrockagentDataSourceBedrock.bedrockDataAutomationConfiguration(
+    BedrockagentDataSourceBedrockDataAutomationConfiguration
+    bedrockDataAutomationConfiguration,
+  ) = BedrockagentDataSourceBedrockDataAutomationConfigurationChoice;
+
+  /// Sets `bedrock_foundation_model_configuration`.
+  const factory BedrockagentDataSourceBedrock.bedrockFoundationModelConfiguration(
+    BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration
+    bedrockFoundationModelConfiguration,
+  ) = BedrockagentDataSourceBedrockFoundationModelConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentDataSourceBedrock.bedrockDataAutomationConfiguration] choice: sets `bedrock_data_automation_configuration`.
+final class BedrockagentDataSourceBedrockDataAutomationConfigurationChoice
+    extends BedrockagentDataSourceBedrock {
+  const BedrockagentDataSourceBedrockDataAutomationConfigurationChoice(
+    this.bedrockDataAutomationConfiguration,
+  );
+
+  final BedrockagentDataSourceBedrockDataAutomationConfiguration
+  bedrockDataAutomationConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'bedrock_data_automation_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'bedrock_data_automation_configuration': [
+      bedrockDataAutomationConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentDataSourceBedrock.bedrockFoundationModelConfiguration] choice: sets `bedrock_foundation_model_configuration`.
+final class BedrockagentDataSourceBedrockFoundationModelConfiguration
+    extends BedrockagentDataSourceBedrock {
+  const BedrockagentDataSourceBedrockFoundationModelConfiguration(
+    this.bedrockFoundationModelConfiguration,
+  );
+
+  final BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration
+  bedrockFoundationModelConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'bedrock_foundation_model_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'bedrock_foundation_model_configuration': [
+      bedrockFoundationModelConfiguration.encode(),
+    ],
   };
 }
 
@@ -1682,14 +1938,13 @@ final class BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConf
 
   final BedrockagentDataSourceParsingModality? parsingModality;
 
-  final List<BedrockagentDataSourceParsingPrompt>? parsingPrompt;
+  final BedrockagentDataSourceParsingPrompt? parsingPrompt;
 
   @internal
   Map<String, Object?> encode() => {
     'model_arn': modelArn.toTfJson(),
     'parsing_modality': ?parsingModality?.toTfJson(),
-    if (parsingPrompt != null)
-      'parsing_prompt': [for (final e in parsingPrompt!) e.encode()],
+    if (parsingPrompt != null) 'parsing_prompt': [parsingPrompt!.encode()],
   };
 }
 
@@ -1718,10 +1973,10 @@ final class AwsBedrockagentDataSource extends Resource {
     required RefTo<AwsBedrockagentKnowledgeBase> knowledgeBaseId,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<BedrockagentDataSourceConfiguration>? dataSourceConfiguration,
-    List<BedrockagentDataSourceServerSideEncryptionConfiguration>?
+    required BedrockagentDataSourceConfiguration dataSourceConfiguration,
+    BedrockagentDataSourceServerSideEncryptionConfiguration?
     serverSideEncryptionConfiguration,
-    List<BedrockagentDataSourceVectorIngestionConfiguration>?
+    BedrockagentDataSourceVectorIngestionConfiguration?
     vectorIngestionConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -1735,17 +1990,16 @@ final class AwsBedrockagentDataSource extends Resource {
            'knowledge_base_id': knowledgeBaseId.encodeAs('id'),
            'name': name,
            'region': ?region,
-           if (dataSourceConfiguration != null)
-             'data_source_configuration': TfArg.literal([
-               for (final e in dataSourceConfiguration) e.encode(),
-             ]),
+           'data_source_configuration': TfArg.literal([
+             dataSourceConfiguration.encode(),
+           ]),
            if (serverSideEncryptionConfiguration != null)
              'server_side_encryption_configuration': TfArg.literal([
-               for (final e in serverSideEncryptionConfiguration) e.encode(),
+               serverSideEncryptionConfiguration.encode(),
              ]),
            if (vectorIngestionConfiguration != null)
              'vector_ingestion_configuration': TfArg.literal([
-               for (final e in vectorIngestionConfiguration) e.encode(),
+               vectorIngestionConfiguration.encode(),
              ]),
          },
        );

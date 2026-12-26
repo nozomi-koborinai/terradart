@@ -34,11 +34,11 @@ final class AwsNetworksecuritymanagerDeployment extends Resource {
     TfArg<String>? description,
     TfArg<bool>? isPublished,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AwsNetworksecuritymanagerPolicy>>> policyArns,
+    required List<RefTo<AwsNetworksecuritymanagerPolicy>> policyArns,
     TfArg<String>? region,
     required RefTo<AwsNetworksecuritymanagerScope> scopeArn,
     TfArg<Map<String, String>>? tags,
-    List<NetworksecuritymanagerDeploymentConfiguration>? configuration,
+    required NetworksecuritymanagerDeploymentConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,10 +53,7 @@ final class AwsNetworksecuritymanagerDeployment extends Resource {
            'region': ?region,
            'scope_arn': scopeArn.encodeAs('arn'),
            'tags': ?tags,
-           if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+           'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

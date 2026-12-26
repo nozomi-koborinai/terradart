@@ -110,9 +110,9 @@ final class VpnGatewayConnectionVpnLink {
 
   final TfArg<num>? dpdTimeoutSeconds;
 
-  final TfArg<List<RefTo<AzurermVpnGatewayNatRule>>>? egressNatRuleIds;
+  final List<RefTo<AzurermVpnGatewayNatRule>>? egressNatRuleIds;
 
-  final TfArg<List<RefTo<AzurermVpnGatewayNatRule>>>? ingressNatRuleIds;
+  final List<RefTo<AzurermVpnGatewayNatRule>>? ingressNatRuleIds;
 
   final TfArg<bool>? localAzureIpAddressEnabled;
 
@@ -169,17 +169,17 @@ extension type const VpnGatewayConnectionMode._(TfArg<String> _)
   static const defaultCase = VpnGatewayConnectionMode._(
     TfArgLiteral('Default'),
   );
-  static const initiatoronly = VpnGatewayConnectionMode._(
+  static const initiatorOnly = VpnGatewayConnectionMode._(
     TfArgLiteral('InitiatorOnly'),
   );
-  static const responderonly = VpnGatewayConnectionMode._(
+  static const responderOnly = VpnGatewayConnectionMode._(
     TfArgLiteral('ResponderOnly'),
   );
 
   static const List<VpnGatewayConnectionMode> values = [
     defaultCase,
-    initiatoronly,
-    responderonly,
+    initiatorOnly,
+    responderOnly,
   ];
 }
 

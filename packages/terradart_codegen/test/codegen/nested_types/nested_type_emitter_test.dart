@@ -355,7 +355,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
       expect(formatted, isNot(contains('resources!')));
     });
 
-    test('a repeated enum attribute renders EnumList<EnumClass>?', () {
+    test('a repeated enum attribute renders List<EnumClass>? and allOf', () {
       const repeatedEnumAttr = NestedAttrSpec(
         tfName: 'allowed_statuses',
         dartName: 'allowedStatuses',
@@ -381,7 +381,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
       expect(
         formatted,
-        contains('final EnumList<FooThingAllowedStatuses>? allowedStatuses;'),
+        contains('final List<FooThingAllowedStatuses>? allowedStatuses;'),
       );
       expect(
         formatted,
@@ -391,6 +391,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         formatted,
         contains('extension type const FooThingAllowedStatuses._('),
       );
+      expect(formatted, contains('FooThingAllowedStatuses.allOf('));
       expect(formatted, contains("TfArgLiteral('ESSENTIAL')"));
       expect(formatted, contains("TfArgLiteral('FULL')"));
     });

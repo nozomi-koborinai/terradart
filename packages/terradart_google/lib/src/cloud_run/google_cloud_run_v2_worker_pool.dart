@@ -829,7 +829,7 @@ final class CloudRunV2WorkerPoolSourceSecret
 final class CloudRunV2WorkerPoolCloudSqlInstance {
   const CloudRunV2WorkerPoolCloudSqlInstance({this.instances});
 
-  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
+  final List<RefTo<GoogleSqlDatabaseInstance>>? instances;
 
   @internal
   Map<String, Object?> encode() => {

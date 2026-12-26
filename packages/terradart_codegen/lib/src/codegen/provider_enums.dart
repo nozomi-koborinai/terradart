@@ -612,6 +612,7 @@ Map<String, EnumName> topLevelEnums(
             fieldPath: attr.name,
             members: values,
             dartName: names[attr.name],
+            inList: attr.type is! StringType,
           ),
   };
 }
@@ -686,13 +687,14 @@ bool isEnumTypeName(String dartType) =>
 
 String argTypeFor(String dartType, {bool sensitive = false}) =>
     switch (_enumListElement(dartType)) {
-      final element? => 'EnumList<$element>',
+      final element? => 'List<$element>',
       null when isEnumTypeName(dartType) => dartType,
       null when sensitive => 'Sensitive<$dartType>',
       null => 'TfArg<$dartType>',
     };
 
-bool takesSensitive(Attribute attr) => attr.constraints.sensitive;
+bool takesSensitive(Attribute attr) =>
+    attr.constraints.sensitive || attr.constraints.writeOnly;
 
 /// [ir] with each top-level `extraSensitiveFields` entry of [overrides]
 /// marked sensitive, so the input takes `Sensitive<T>` as a

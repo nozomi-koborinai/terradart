@@ -23,7 +23,7 @@ final class IapSettingsAccessSettings {
     this.workforceIdentitySettings,
   });
 
-  final EnumList<IapSettingsIdentitySources>? identitySources;
+  final List<IapSettingsIdentitySources>? identitySources;
 
   final IapSettingsAllowedDomainsSettings? allowedDomainsSettings;
 
@@ -57,6 +57,8 @@ extension type const IapSettingsIdentitySources._(TfArg<String> _)
   IapSettingsIdentitySources.expression(String template)
     : this._(TfArg.expression(template));
   const IapSettingsIdentitySources.arg(TfArg<String> arg) : this._(arg);
+  IapSettingsIdentitySources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const workforceIdentityFederation = IapSettingsIdentitySources._(
     TfArgLiteral('WORKFORCE_IDENTITY_FEDERATION'),
@@ -306,7 +308,7 @@ final class IapSettingsAttributePropagationSettings {
 
   final TfArg<String>? expression;
 
-  final EnumList<IapSettingsOutputCredentials>? outputCredentials;
+  final List<IapSettingsOutputCredentials>? outputCredentials;
 
   @internal
   Map<String, Object?> encode() => {
@@ -324,6 +326,8 @@ extension type const IapSettingsOutputCredentials._(TfArg<String> _)
   IapSettingsOutputCredentials.expression(String template)
     : this._(TfArg.expression(template));
   const IapSettingsOutputCredentials.arg(TfArg<String> arg) : this._(arg);
+  IapSettingsOutputCredentials.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const header = IapSettingsOutputCredentials._(TfArgLiteral('HEADER'));
   static const jwt = IapSettingsOutputCredentials._(TfArgLiteral('JWT'));

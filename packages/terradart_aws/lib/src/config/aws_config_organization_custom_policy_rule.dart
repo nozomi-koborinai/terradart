@@ -36,13 +36,13 @@ extension type const ConfigOrganizationCustomPolicyRuleMaximumExecutionFrequency
       ConfigOrganizationCustomPolicyRuleMaximumExecutionFrequency._(
         TfArgLiteral('Twelve_Hours'),
       );
-  static const twentyfourHours =
+  static const twentyFourHours =
       ConfigOrganizationCustomPolicyRuleMaximumExecutionFrequency._(
         TfArgLiteral('TwentyFour_Hours'),
       );
 
   static const List<ConfigOrganizationCustomPolicyRuleMaximumExecutionFrequency>
-  values = [oneHour, threeHours, sixHours, twelveHours, twentyfourHours];
+  values = [oneHour, threeHours, sixHours, twelveHours, twentyFourHours];
 }
 
 /// Config Organization Custom Policy Rule Trigger enum for `trigger_types`.
@@ -56,19 +56,22 @@ extension type const ConfigOrganizationCustomPolicyRuleTriggerTypes._(
     : this._(TfArg.expression(template));
   const ConfigOrganizationCustomPolicyRuleTriggerTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ConfigOrganizationCustomPolicyRuleTriggerTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
-  static const configurationitemchangenotification =
+  static const configurationItemChangeNotification =
       ConfigOrganizationCustomPolicyRuleTriggerTypes._(
         TfArgLiteral('ConfigurationItemChangeNotification'),
       );
-  static const oversizedconfigurationitemchangenotification =
+  static const oversizedConfigurationItemChangeNotification =
       ConfigOrganizationCustomPolicyRuleTriggerTypes._(
         TfArgLiteral('OversizedConfigurationItemChangeNotification'),
       );
 
   static const List<ConfigOrganizationCustomPolicyRuleTriggerTypes> values = [
-    configurationitemchangenotification,
-    oversizedconfigurationitemchangenotification,
+    configurationItemChangeNotification,
+    oversizedConfigurationItemChangeNotification,
   ];
 }
 
@@ -90,8 +93,7 @@ final class AwsConfigOrganizationCustomPolicyRule extends Resource {
     TfArg<List<String>>? resourceTypesScope,
     TfArg<String>? tagKeyScope,
     TfArg<String>? tagValueScope,
-    required EnumList<ConfigOrganizationCustomPolicyRuleTriggerTypes>
-    triggerTypes,
+    required List<ConfigOrganizationCustomPolicyRuleTriggerTypes> triggerTypes,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -112,7 +114,7 @@ final class AwsConfigOrganizationCustomPolicyRule extends Resource {
            'resource_types_scope': ?resourceTypesScope,
            'tag_key_scope': ?tagKeyScope,
            'tag_value_scope': ?tagValueScope,
-           'trigger_types': triggerTypes,
+           'trigger_types': triggerTypes.encode(),
          },
        );
 

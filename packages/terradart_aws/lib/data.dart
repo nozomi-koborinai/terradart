@@ -1100,7 +1100,7 @@ export 'src/data/aws_s3files_file_systems.dart'
     show DataAwsS3filesFileSystems, DataS3filesFileSystems;
 export 'src/data/aws_s3files_mount_target.dart' show DataAwsS3filesMountTarget;
 export 'src/data/aws_sagemaker_hub_content.dart'
-    show DataAwsSagemakerHubContent;
+    show DataAwsSagemakerHubContent, DataSagemakerHubContentType;
 export 'src/data/aws_sagemaker_prebuilt_ecr_image.dart'
     show DataAwsSagemakerPrebuiltEcrImage;
 export 'src/data/aws_savingsplans_offerings.dart'

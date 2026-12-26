@@ -97,12 +97,15 @@ class ReportLane {
       throw FormatException('unknown lane "$name" in tool/providers.yaml');
     }
     final bump = entry['bump'];
+    final gen = bump is YamlMap ? bump['exampleGenerator'] : null;
     return ReportLane(
       name: name,
       source: entry['source'] as String,
       schemaDir: entry['schemaDir'] as String,
       prOnly: bump is YamlMap && bump['mode'] == 'pr-only',
-      hasCoverageStack: bump is YamlMap && bump['exampleGenerator'] is String,
+      hasCoverageStack:
+          (gen is String && gen.isNotEmpty) ||
+          (gen is YamlList && gen.isNotEmpty),
     );
   }
 
@@ -138,9 +141,11 @@ class ReportInputs {
     this.apiDiff,
     this.scaffold,
     this.newFactories,
-    this.coverage,
+    CoverageVerdict? coverage,
+    List<CoverageVerdict>? coverages,
+    this.references,
     this.lane = ReportLane.google,
-  });
+  }) : coverages = coverages ?? [?coverage];
   final Map<String, dynamic> state;
   final String wrapCheckStdout;
   final int wrapCheckExitCode;
@@ -153,7 +158,13 @@ class ReportInputs {
   final Map<String, dynamic>? apiDiff;
   final Map<String, dynamic>? scaffold;
   final Map<String, dynamic>? newFactories;
-  final CoverageVerdict? coverage;
+  final List<CoverageVerdict> coverages;
+
+  CoverageVerdict? get coverage =>
+      coverages.length == 1 ? coverages.single : null;
+
+  /// What `tool/bump_references.dart diff` found.
+  final Map<String, dynamic>? references;
 }
 
 ReportInputs readInputs(String dir, {ReportLane lane = ReportLane.google}) {
@@ -200,9 +211,10 @@ ReportInputs readInputs(String dir, {ReportLane lane = ReportLane.google}) {
     apiDiff: api,
     scaffold: optional('scaffold.json'),
     newFactories: optional('new_factories.json'),
-    coverage: coverage.existsSync()
-        ? decodeVerdict(jsonDecode(coverage.readAsStringSync()))
-        : null,
+    coverages: coverage.existsSync()
+        ? decodeVerdicts(jsonDecode(coverage.readAsStringSync()))
+        : const [],
+    references: optional('references.json'),
     lane: lane,
   );
 }
@@ -223,6 +235,8 @@ String buildReport(ReportInputs i) {
   b.writeln(buildSummaryTable(i));
   b.writeln();
   b.writeln(buildApiSection(i));
+  b.writeln();
+  b.writeln(buildReferenceSection(i));
   b.writeln();
   b.writeln(buildSchemaSection(i));
   b.writeln();
@@ -298,43 +312,73 @@ List<String> autoMergeBlockers(ReportInputs i) {
     final breaking = (api['breaking'] as List?)?.length ?? 0;
     if (breaking > 0) blockers.add('$breaking breaking API change(s)');
   }
+  final references = i.references;
+  if (references == null) {
+    blockers.add('the new inputs were not checked for references');
+  } else if ((references['awaitingReview'] as Map).length case final n
+      when n > 0) {
+    blockers.add(
+      '$n new string input(s) may name a resource: type each, or give the '
+      'reason it stays a string (`awaiting-review:` in '
+      'tool/reference_debt.yaml)',
+    );
+  }
   return [...blockers, ...coverageBlockers(i)];
 }
 
 List<String> coverageBlockers(ReportInputs i) {
   if (!i.lane.hasCoverageStack) return const [];
-  return switch (i.coverage) {
-    null => const ['the coverage stack was not validated'],
-    CoverageBroken(:final slug, :final stage) => [
-      'the coverage stack `$slug` fails ${stage.name}',
-    ],
-    CoverageGreen(:final slug, :final excluded) => switch (excluded
-        .where((f) => f.cause is ProviderRejected)
-        .length) {
-      0 => const [],
-      1 => [
-        '1 factory left the coverage stack `$slug`: the provider rejects its '
-            'dummy value',
-      ],
-      final n => [
-        '$n factories left the coverage stack `$slug`: the provider rejects '
-            'their dummy values',
-      ],
-    },
-  };
+  if (i.coverages.isEmpty) {
+    return const ['the coverage stack was not validated'];
+  }
+  return [
+    for (final coverage in i.coverages)
+      ...switch (coverage) {
+        CoverageBroken(:final slug, :final stage) => [
+          'the coverage stack `$slug` fails ${stage.name}',
+        ],
+        CoverageGreen(:final slug, :final excluded) => switch (excluded
+            .where((f) => f.cause is ProviderRejected)
+            .length) {
+          0 => const <String>[],
+          1 => [
+            '1 factory left the coverage stack `$slug`: the provider rejects '
+                'its dummy value',
+          ],
+          final n => [
+            '$n factories left the coverage stack `$slug`: the provider '
+                'rejects their dummy values',
+          ],
+        },
+      },
+  ];
 }
 
 String? buildCoverageSection(ReportInputs i) {
   if (!i.lane.hasCoverageStack) return null;
   final lane = i.lane.name;
   final rerun = 'dart tool/coverage_stack.dart --lane $lane';
-  final ledger = '`tool/coverage_dummies/$lane.yaml`';
-  switch (i.coverage) {
-    case null:
-      return '## ❌ Coverage stack\n\n'
-          'Not validated: `tool/coverage_stack.dart` wrote no verdict (it '
-          'crashed, or the regenerate failed before it ran), so the stack is '
-          'as the bump found it. Reproduce with `$rerun`.';
+  if (i.coverages.isEmpty) {
+    return '## ❌ Coverage stack\n\n'
+        'Not validated: `tool/coverage_stack.dart` wrote no verdict (it '
+        'crashed, or the regenerate failed before it ran), so the stack is '
+        'as the bump found it. Reproduce with `$rerun`.';
+  }
+  return [
+    for (final coverage in i.coverages)
+      _buildCoverageVerdictSection(i, coverage, lane: lane, rerun: rerun),
+  ].join('\n\n');
+}
+
+String _buildCoverageVerdictSection(
+  ReportInputs i,
+  CoverageVerdict coverage, {
+  required String lane,
+  required String rerun,
+}) {
+  final ledger =
+      '`${coverage.dummiesPath ?? 'tool/coverage_dummies/$lane.yaml'}`';
+  switch (coverage) {
     case CoverageBroken(:final slug, :final stage, :final logExcerpt):
       return '## ❌ Coverage stack `$slug`\n\n'
           'Fails `${stage.name}`; the stack and $ledger are as the bump found '
@@ -428,23 +472,28 @@ String? buildCoverageSection(ReportInputs i) {
 
 String? _coverageRow(ReportInputs i) {
   if (!i.lane.hasCoverageStack) return null;
-  return switch (i.coverage) {
-    null => '| coverage stack | ❌ not validated |',
-    CoverageBroken(:final slug, :final stage) =>
-      '| coverage stack `$slug` | ❌ fails ${stage.name} |',
-    CoverageGreen(
-      :final slug,
-      :final engine,
-      :final providers,
-      :final learned,
-      :final excluded,
-    ) =>
-      '| coverage stack `$slug` | '
-          '${excluded.isEmpty ? '✅' : '⚠️'} validated ($engine, '
-          '${_providerList(providers)})'
-          '${learned.isEmpty ? '' : ' · ${learned.length} learned'}'
-          '${excluded.isEmpty ? '' : ' · ${excluded.length} left out'} |',
-  };
+  if (i.coverages.isEmpty) {
+    return '| coverage stack | ❌ not validated |';
+  }
+  return [
+    for (final coverage in i.coverages)
+      switch (coverage) {
+        CoverageBroken(:final slug, :final stage) =>
+          '| coverage stack `$slug` | ❌ fails ${stage.name} |',
+        CoverageGreen(
+          :final slug,
+          :final engine,
+          :final providers,
+          :final learned,
+          :final excluded,
+        ) =>
+          '| coverage stack `$slug` | '
+              '${excluded.isEmpty ? '✅' : '⚠️'} validated ($engine, '
+              '${_providerList(providers)})'
+              '${learned.isEmpty ? '' : ' · ${learned.length} learned'}'
+              '${excluded.isEmpty ? '' : ' · ${excluded.length} left out'} |',
+      },
+  ].join('\n');
 }
 
 Set<String> _addedTypeKeys(ReportInputs i) => {
@@ -505,6 +554,68 @@ String buildApiSection(ReportInputs i) {
   b.writeln();
   b.write('A breaking change needs a `MIGRATING.md` entry.');
   return b.toString();
+}
+
+String buildReferenceSection(ReportInputs i) {
+  final references = i.references;
+  if (references == null) {
+    return '## ⚠️ References in new inputs\n\n- not checked this run.';
+  }
+  Map<String, String> byInput(String key) => (references[key] as Map).cast();
+  final typed = byInput('typed');
+  final awaitingReview = byInput('awaitingReview');
+  final maybe = byInput('maybe');
+  final added = (references['paramOrder'] as List).cast<String>().toSet();
+  if (typed.isEmpty && awaitingReview.isEmpty && maybe.isEmpty) {
+    return '## ✅ References in new inputs\n\n- none in this bump.';
+  }
+
+  List<String> lines(
+    Iterable<String> inputs,
+    String Function(String input) detail,
+  ) => [
+    for (final input in inputs.toList()..sort()) '- `$input`${detail(input)}',
+  ];
+  final b = StringBuffer(
+    '## ${awaitingReview.isEmpty ? '✅' : '✋'} References in new inputs\n',
+  );
+  void list(String intro, List<String> lines) {
+    if (lines.isEmpty) return;
+    b
+      ..writeln()
+      ..writeln(intro)
+      ..writeln();
+    lines.take(200).forEach(b.writeln);
+    if (lines.length > 200) b.writeln('- ... and ${lines.length - 200} more');
+  }
+
+  list(
+    '**Decide before this merges.** Each is a plain string named after a '
+    'factory. Type it in `tool/reference_targets.yaml`, or replace its '
+    '`awaiting-review:` line in `tool/reference_debt.yaml` with the reason it '
+    'stays a string. Typing it after a release breaks the API.',
+    lines(
+      awaitingReview.keys,
+      (k) => ': ${awaitingReview[k]!.replaceFirst('awaiting-review: ', '')}',
+    ),
+  );
+  list(
+    'Other plain strings that may name a resource (a guess, and it blocks '
+    'nothing):',
+    lines(maybe.keys, (k) => ': ${maybe[k]}'),
+  );
+  list(
+    'Typed, and added to the `paramOrder` of its override by this bump:',
+    lines(added, (k) => ' → `RefTo<${typed[k]}>`'),
+  );
+  list(
+    'Typed:',
+    lines(
+      typed.keys.where((k) => !added.contains(k)),
+      (k) => ' → `RefTo<${typed[k]}>`',
+    ),
+  );
+  return b.toString().trimRight();
 }
 
 String? buildNewMajorBanner(ReportInputs i) {

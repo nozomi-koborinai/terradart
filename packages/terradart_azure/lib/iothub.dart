@@ -19,6 +19,7 @@ export 'src/iothub/azurerm_iothub.dart'
         IothubFeedback,
         IothubFileUpload,
         IothubIdentity,
+        IothubIdentityType,
         IothubIpRule,
         IothubMinTlsVersion,
         IothubNetworkRuleSet,
@@ -32,7 +33,8 @@ export 'src/iothub/azurerm_iothub_device_update_account.dart'
     show
         AzurermIothubDeviceUpdateAccount,
         IothubDeviceUpdateAccountIdentity,
-        IothubDeviceUpdateAccountSku;
+        IothubDeviceUpdateAccountSku,
+        IothubDeviceUpdateAccountType;
 export 'src/iothub/azurerm_iothub_device_update_instance.dart'
     show
         AzurermIothubDeviceUpdateInstance,

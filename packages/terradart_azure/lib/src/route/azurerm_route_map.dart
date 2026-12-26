@@ -158,17 +158,17 @@ extension type const RouteMapMatchCondition._(TfArg<String> _)
 
   static const contains = RouteMapMatchCondition._(TfArgLiteral('Contains'));
   static const equals = RouteMapMatchCondition._(TfArgLiteral('Equals'));
-  static const notcontains = RouteMapMatchCondition._(
+  static const notContains = RouteMapMatchCondition._(
     TfArgLiteral('NotContains'),
   );
-  static const notequals = RouteMapMatchCondition._(TfArgLiteral('NotEquals'));
+  static const notEquals = RouteMapMatchCondition._(TfArgLiteral('NotEquals'));
   static const unknown = RouteMapMatchCondition._(TfArgLiteral('Unknown'));
 
   static const List<RouteMapMatchCondition> values = [
     contains,
     equals,
-    notcontains,
-    notequals,
+    notContains,
+    notEquals,
     unknown,
   ];
 }

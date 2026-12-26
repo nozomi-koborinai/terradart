@@ -18,7 +18,7 @@ final class AwsRedshiftEndpointAccess extends Resource {
     TfArg<String>? region,
     TfArg<String>? resourceOwner,
     required RefTo<AwsRedshiftSubnetGroup> subnetGroupName,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

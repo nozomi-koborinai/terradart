@@ -74,14 +74,13 @@ final class BedrockCustomModelTrainingDataConfig {
 /// `aws_bedrock_custom_model` (derived from provider schema).
 @immutable
 final class BedrockCustomModelValidationDataConfig {
-  const BedrockCustomModelValidationDataConfig({this.validator});
+  const BedrockCustomModelValidationDataConfig({required this.validator});
 
-  final List<BedrockCustomModelValidator>? validator;
+  final List<BedrockCustomModelValidator> validator;
 
   @internal
   Map<String, Object?> encode() => {
-    if (validator != null)
-      'validator': [for (final e in validator!) e.encode()],
+    'validator': [for (final e in validator) e.encode()],
   };
 }
 
@@ -106,9 +105,9 @@ final class BedrockCustomModelVpcConfig {
     required this.subnetIds,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -130,10 +129,10 @@ final class AwsBedrockCustomModel extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
-    List<BedrockCustomModelOutputDataConfig>? outputDataConfig,
-    List<BedrockCustomModelTrainingDataConfig>? trainingDataConfig,
-    List<BedrockCustomModelValidationDataConfig>? validationDataConfig,
-    List<BedrockCustomModelVpcConfig>? vpcConfig,
+    required BedrockCustomModelOutputDataConfig outputDataConfig,
+    required BedrockCustomModelTrainingDataConfig trainingDataConfig,
+    BedrockCustomModelValidationDataConfig? validationDataConfig,
+    BedrockCustomModelVpcConfig? vpcConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -150,22 +149,14 @@ final class AwsBedrockCustomModel extends Resource {
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
            'tags': ?tags,
-           if (outputDataConfig != null)
-             'output_data_config': TfArg.literal([
-               for (final e in outputDataConfig) e.encode(),
-             ]),
-           if (trainingDataConfig != null)
-             'training_data_config': TfArg.literal([
-               for (final e in trainingDataConfig) e.encode(),
-             ]),
+           'output_data_config': TfArg.literal([outputDataConfig.encode()]),
+           'training_data_config': TfArg.literal([trainingDataConfig.encode()]),
            if (validationDataConfig != null)
              'validation_data_config': TfArg.literal([
-               for (final e in validationDataConfig) e.encode(),
+               validationDataConfig.encode(),
              ]),
            if (vpcConfig != null)
-             'vpc_config': TfArg.literal([
-               for (final e in vpcConfig) e.encode(),
-             ]),
+             'vpc_config': TfArg.literal([vpcConfig.encode()]),
          },
        );
 

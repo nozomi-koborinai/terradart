@@ -14,6 +14,8 @@ extension type const OauthClientGrantTypes._(TfArg<String> _)
   OauthClientGrantTypes.expression(String template)
     : this._(TfArg.expression(template));
   const OauthClientGrantTypes.arg(TfArg<String> arg) : this._(arg);
+  OauthClientGrantTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const authorizationCode = OauthClientGrantTypes._(
     TfArgLiteral('authorization_code'),
@@ -35,6 +37,8 @@ extension type const OauthClientResponseTypes._(TfArg<String> _)
   OauthClientResponseTypes.expression(String template)
     : this._(TfArg.expression(template));
   const OauthClientResponseTypes.arg(TfArg<String> arg) : this._(arg);
+  OauthClientResponseTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const token = OauthClientResponseTypes._(TfArgLiteral('token'));
   static const idToken = OauthClientResponseTypes._(TfArgLiteral('id_token'));
@@ -94,14 +98,14 @@ final class CloudflareOauthClient extends Resource {
     TfArg<List<String>>? allowedCorsOrigins,
     required TfArg<String> clientName,
     TfArg<String>? clientUri,
-    required EnumList<OauthClientGrantTypes> grantTypes,
+    required List<OauthClientGrantTypes> grantTypes,
     TfArg<String>? logoUri,
     TfArg<String>? oauthClientId,
     TfArg<List<String>>? optionalScopes,
     TfArg<String>? policyUri,
     TfArg<List<String>>? postLogoutRedirectUris,
     required TfArg<List<String>> redirectUris,
-    required EnumList<OauthClientResponseTypes> responseTypes,
+    required List<OauthClientResponseTypes> responseTypes,
     required TfArg<List<String>> scopes,
     required OauthClientTokenEndpointAuthMethod tokenEndpointAuthMethod,
     TfArg<String>? tosUri,
@@ -117,14 +121,14 @@ final class CloudflareOauthClient extends Resource {
            'allowed_cors_origins': ?allowedCorsOrigins,
            'client_name': clientName,
            'client_uri': ?clientUri,
-           'grant_types': grantTypes,
+           'grant_types': grantTypes.encode(),
            'logo_uri': ?logoUri,
            'oauth_client_id': ?oauthClientId,
            'optional_scopes': ?optionalScopes,
            'policy_uri': ?policyUri,
            'post_logout_redirect_uris': ?postLogoutRedirectUris,
            'redirect_uris': redirectUris,
-           'response_types': responseTypes,
+           'response_types': responseTypes.encode(),
            'scopes': scopes,
            'token_endpoint_auth_method': tokenEndpointAuthMethod,
            'tos_uri': ?tosUri,

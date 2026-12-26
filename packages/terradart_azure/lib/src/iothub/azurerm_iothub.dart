@@ -108,32 +108,32 @@ extension type const IothubSource._(TfArg<String> _) implements TfArg<String> {
   IothubSource.expression(String template) : this._(TfArg.expression(template));
   const IothubSource.arg(TfArg<String> arg) : this._(arg);
 
-  static const deviceconnectionstateevents = IothubSource._(
+  static const deviceConnectionStateEvents = IothubSource._(
     TfArgLiteral('DeviceConnectionStateEvents'),
   );
-  static const devicejoblifecycleevents = IothubSource._(
+  static const deviceJobLifecycleEvents = IothubSource._(
     TfArgLiteral('DeviceJobLifecycleEvents'),
   );
-  static const devicelifecycleevents = IothubSource._(
+  static const deviceLifecycleEvents = IothubSource._(
     TfArgLiteral('DeviceLifecycleEvents'),
   );
-  static const devicemessages = IothubSource._(TfArgLiteral('DeviceMessages'));
-  static const digitaltwinchangeevents = IothubSource._(
+  static const deviceMessages = IothubSource._(TfArgLiteral('DeviceMessages'));
+  static const digitalTwinChangeEvents = IothubSource._(
     TfArgLiteral('DigitalTwinChangeEvents'),
   );
   static const invalid = IothubSource._(TfArgLiteral('Invalid'));
-  static const twinchangeevents = IothubSource._(
+  static const twinChangeEvents = IothubSource._(
     TfArgLiteral('TwinChangeEvents'),
   );
 
   static const List<IothubSource> values = [
-    deviceconnectionstateevents,
-    devicejoblifecycleevents,
-    devicelifecycleevents,
-    devicemessages,
-    digitaltwinchangeevents,
+    deviceConnectionStateEvents,
+    deviceJobLifecycleEvents,
+    deviceLifecycleEvents,
+    deviceMessages,
+    digitalTwinChangeEvents,
     invalid,
-    twinchangeevents,
+    twinChangeEvents,
   ];
 }
 
@@ -191,15 +191,40 @@ final class IothubFileUpload {
 final class IothubIdentity {
   const IothubIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final IothubIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const IothubIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  IothubIdentityType.variable(String name) : this._(TfArg.variable(name));
+  IothubIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const IothubIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = IothubIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = IothubIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = IothubIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<IothubIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_rule_set` block of

@@ -31,6 +31,11 @@ extension type const PricingplanmanagerSubscriptionApprovalMode._(
 }
 
 /// Factory wrapper for `aws_pricingplanmanager_subscription`.
+///
+/// [approvalMode] decides when billing starts: with `IMMEDIATE` at creation, with
+/// `MANUAL` after a separate approval outside Terraform. Paid tiers default to
+/// `MANUAL`. Destroying a paid subscription cancels it at the end of the billing
+/// period.
 final class AwsPricingplanmanagerSubscription extends Resource {
   AwsPricingplanmanagerSubscription(
     super.localName, {

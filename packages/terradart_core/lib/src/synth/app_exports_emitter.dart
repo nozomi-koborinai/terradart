@@ -412,6 +412,7 @@ enum _Source { terraform, environment, dartDefine }
       TfRef(:final bareAddress) => 'a reference to $bareAddress',
       TfArgVariable(:final name) => 'the variable "$name"',
       TfArgExpression(:final template) => 'the expression $template',
+      TfArgAll() => 'the elements of a whole list',
     };
     return fail(
       'it reads $address, which is $setBy — a Dart constant needs a value '

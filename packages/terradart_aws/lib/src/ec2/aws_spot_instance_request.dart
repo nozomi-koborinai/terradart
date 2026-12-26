@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_ami.dart' show AwsAmi;
 import '../ec2/aws_key_pair.dart' show AwsKeyPair;
 import '../ec2/aws_network_interface.dart' show AwsNetworkInterface;
+import '../ec2/aws_placement_group.dart' show AwsPlacementGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_instance_profile.dart' show AwsIamInstanceProfile;
@@ -53,12 +54,12 @@ sealed class SpotInstanceRequestPlacement {
 
   /// Sets `placement_group`.
   const factory SpotInstanceRequestPlacement.placementGroup(
-    TfArg<String> placementGroup,
+    RefTo<AwsPlacementGroup> placementGroup,
   ) = SpotInstanceRequestPlacementGroup;
 
   /// Sets `placement_group_id`.
   const factory SpotInstanceRequestPlacement.placementGroupId(
-    TfArg<String> placementGroupId,
+    RefTo<AwsPlacementGroup> placementGroupId,
   ) = SpotInstanceRequestPlacementGroupId;
 
   /// The Terraform argument this choice sets.
@@ -105,7 +106,7 @@ final class SpotInstanceRequestPlacementGroup
     extends SpotInstanceRequestPlacement {
   const SpotInstanceRequestPlacementGroup(this.placementGroup);
 
-  final TfArg<String> placementGroup;
+  final RefTo<AwsPlacementGroup> placementGroup;
 
   @internal
   @override
@@ -114,12 +115,14 @@ final class SpotInstanceRequestPlacementGroup
   @internal
   @override
   Map<String, Object?> encode() => {
-    'placement_group': placementGroup.toTfJson(),
+    'placement_group': placementGroup.encodeAs('name').toTfJson(),
   };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'placement_group': placementGroup};
+  Map<String, TfArg<Object?>> get argMap => {
+    'placement_group': placementGroup.encodeAs('name'),
+  };
 }
 
 /// The [SpotInstanceRequestPlacement.placementGroupId] choice: sets `placement_group_id`.
@@ -127,7 +130,7 @@ final class SpotInstanceRequestPlacementGroupId
     extends SpotInstanceRequestPlacement {
   const SpotInstanceRequestPlacementGroupId(this.placementGroupId);
 
-  final TfArg<String> placementGroupId;
+  final RefTo<AwsPlacementGroup> placementGroupId;
 
   @internal
   @override
@@ -136,13 +139,15 @@ final class SpotInstanceRequestPlacementGroupId
   @internal
   @override
   Map<String, Object?> encode() => {
-    'placement_group_id': placementGroupId.toTfJson(),
+    'placement_group_id': placementGroupId
+        .encodeAs('placement_group_id')
+        .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'placement_group_id': placementGroupId,
+    'placement_group_id': placementGroupId.encodeAs('placement_group_id'),
   };
 }
 
@@ -1042,7 +1047,7 @@ final class AwsSpotInstanceRequest extends Resource {
     TfArg<String>? privateIp,
     TfArg<String>? region,
     TfArg<List<String>>? secondaryPrivateIps,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     TfArg<bool>? sourceDestCheck,
     TfArg<String>? spotPrice,
     TfArg<String>? spotType,
@@ -1054,7 +1059,7 @@ final class AwsSpotInstanceRequest extends Resource {
     TfArg<String>? validFrom,
     TfArg<String>? validUntil,
     TfArg<Map<String, String>>? volumeTags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     TfArg<bool>? waitForFulfillment,
     SpotInstanceRequestCapacityReservationSpecification?
     capacityReservationSpecification,

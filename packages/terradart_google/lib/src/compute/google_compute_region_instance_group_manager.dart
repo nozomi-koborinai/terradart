@@ -924,7 +924,7 @@ final class GoogleComputeRegionInstanceGroupManager extends Resource {
     TfArg<List<String>>? distributionPolicyZones,
     RegionInstanceGroupManagerDistributionPolicyTargetShape?
     distributionPolicyTargetShape,
-    TfArg<List<RefTo<GoogleComputeTargetPool>>>? targetPools,
+    List<RefTo<GoogleComputeTargetPool>>? targetPools,
     required List<ComputeRegionInstanceGroupManagerVersion> versions,
     List<ComputeRegionInstanceGroupManagerNamedPort>? namedPorts,
     ComputeRegionInstanceGroupManagerAutoHealingPolicy? autoHealingPolicies,

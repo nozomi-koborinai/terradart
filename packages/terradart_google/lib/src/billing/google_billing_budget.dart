@@ -52,7 +52,7 @@ final class BillingBudgetAllUpdatesRule {
 
   final TfArg<bool>? enableProjectLevelRecipients;
 
-  final TfArg<List<RefTo<GoogleMonitoringNotificationChannel>>>?
+  final List<RefTo<GoogleMonitoringNotificationChannel>>?
   monitoringNotificationChannels;
 
   final RefTo<GooglePubsubTopic>? pubsubTopic;

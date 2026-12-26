@@ -143,6 +143,7 @@ export 'src/imagebuilder/aws_imagebuilder_lifecycle_policy.dart'
         ImagebuilderLifecyclePolicyRecipe,
         ImagebuilderLifecyclePolicyResourceSelection,
         ImagebuilderLifecyclePolicyResourceType,
+        ImagebuilderLifecyclePolicyStatus,
         ImagebuilderLifecyclePolicyUnit;
 export 'src/imagebuilder/aws_imagebuilder_workflow.dart'
     show

@@ -14,10 +14,25 @@ const Set<String> _azurermArcKubernetesClusterSensitive = <String>{};
 final class ArcKubernetesClusterIdentity {
   const ArcKubernetesClusterIdentity({required this.type});
 
-  final TfArg<String> type;
+  final ArcKubernetesClusterType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ArcKubernetesClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  ArcKubernetesClusterType.variable(String name) : this._(TfArg.variable(name));
+  ArcKubernetesClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ArcKubernetesClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = ArcKubernetesClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ArcKubernetesClusterType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_arc_kubernetes_cluster`.

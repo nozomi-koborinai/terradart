@@ -48,7 +48,7 @@ final class GoogleComputeInstanceGroup extends Resource {
     required TfArg<String> name,
     TfArg<String>? zone,
     RefTo<GoogleComputeNetwork>? network,
-    TfArg<List<RefTo<GoogleComputeInstance>>>? instances,
+    List<RefTo<GoogleComputeInstance>>? instances,
     List<ComputeInstanceGroupNamedPort>? namedPort,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,

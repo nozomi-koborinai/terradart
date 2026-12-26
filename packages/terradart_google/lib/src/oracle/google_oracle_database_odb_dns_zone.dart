@@ -12,13 +12,13 @@ const Set<String> _googleOracleDatabaseOdbDnsZoneSensitive = <String>{};
 final class GoogleOracleDatabaseOdbDnsZone extends Resource {
   GoogleOracleDatabaseOdbDnsZone(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    TfArg<bool>? deletionProtection,
-    required TfArg<String> domain,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
     required TfArg<String> odbDnsZoneId,
     required TfArg<String> odbnetwork,
+    required TfArg<String> location,
+    required TfArg<String> domain,
+    TfArg<Map<String, String>>? labels,
+    TfArg<bool>? deletionProtection,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -27,13 +27,13 @@ final class GoogleOracleDatabaseOdbDnsZone extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'deletion_protection': ?deletionProtection,
-           'domain': domain,
-           'labels': ?labels,
-           'location': location,
            'odb_dns_zone_id': odbDnsZoneId,
            'odbnetwork': odbnetwork,
+           'location': location,
+           'domain': domain,
+           'labels': ?labels,
+           'deletion_protection': ?deletionProtection,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

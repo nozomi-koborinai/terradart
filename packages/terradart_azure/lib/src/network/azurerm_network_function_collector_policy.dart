@@ -17,8 +17,7 @@ final class NetworkFunctionCollectorPolicyIpfxEmission {
     required this.destinationTypes,
   });
 
-  final EnumList<NetworkFunctionCollectorPolicyDestinationTypes>
-  destinationTypes;
+  final List<NetworkFunctionCollectorPolicyDestinationTypes> destinationTypes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -37,13 +36,16 @@ extension type const NetworkFunctionCollectorPolicyDestinationTypes._(
     : this._(TfArg.expression(template));
   const NetworkFunctionCollectorPolicyDestinationTypes.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkFunctionCollectorPolicyDestinationTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
-  static const azuremonitor = NetworkFunctionCollectorPolicyDestinationTypes._(
+  static const azureMonitor = NetworkFunctionCollectorPolicyDestinationTypes._(
     TfArgLiteral('AzureMonitor'),
   );
 
   static const List<NetworkFunctionCollectorPolicyDestinationTypes> values = [
-    azuremonitor,
+    azureMonitor,
   ];
 }
 

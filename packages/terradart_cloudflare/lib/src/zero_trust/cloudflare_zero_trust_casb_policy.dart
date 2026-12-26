@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_casb_finding_type.dart'
+    show CloudflareZeroTrustCasbFindingType;
+import '../zero_trust/cloudflare_zero_trust_casb_integration.dart'
+    show CloudflareZeroTrustCasbIntegration;
 
 /// Sensitive field paths for `cloudflare_zero_trust_casb_policy`.
 const Set<String> _cloudflareZeroTrustCasbPolicySensitive = <String>{};
@@ -75,10 +79,10 @@ final class CloudflareZeroTrustCasbPolicy extends Resource {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required TfArg<String> displayName,
-    required TfArg<String> findingTypeId,
+    required RefTo<CloudflareZeroTrustCasbFindingType> findingTypeId,
     required TfArg<bool> enabled,
     required TfArg<bool> appliesToAllIntegrations,
-    TfArg<List<String>>? integrationIds,
+    List<RefTo<CloudflareZeroTrustCasbIntegration>>? integrationIds,
     required ZeroTrustCasbPolicyActions actions,
     TfArg<String>? description,
     super.lifecycle,
@@ -90,10 +94,10 @@ final class CloudflareZeroTrustCasbPolicy extends Resource {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'display_name': displayName,
-           'finding_type_id': findingTypeId,
+           'finding_type_id': findingTypeId.encodeAs('id'),
            'enabled': enabled,
            'applies_to_all_integrations': appliesToAllIntegrations,
-           'integration_ids': ?integrationIds,
+           'integration_ids': ?integrationIds?.encodeAs('id'),
            'actions': TfArg.literal(actions.encode()),
            'description': ?description,
          },

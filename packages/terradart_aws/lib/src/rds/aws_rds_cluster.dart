@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../db/aws_db_cluster_snapshot.dart' show AwsDbClusterSnapshot;
 import '../db/aws_db_parameter_group.dart' show AwsDbParameterGroup;
+import '../db/aws_db_subnet_group.dart' show AwsDbSubnetGroup;
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
@@ -67,6 +68,8 @@ extension type const RdsClusterEnabledCloudwatchLogsExports._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RdsClusterEnabledCloudwatchLogsExports.arg(TfArg<String> arg)
     : this._(arg);
+  RdsClusterEnabledCloudwatchLogsExports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const audit = RdsClusterEnabledCloudwatchLogsExports._(
     TfArgLiteral('audit'),
@@ -594,16 +597,16 @@ extension type const RdsClusterTimeoutAction._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RdsClusterTimeoutAction.arg(TfArg<String> arg) : this._(arg);
 
-  static const forceapplycapacitychange = RdsClusterTimeoutAction._(
+  static const forceApplyCapacityChange = RdsClusterTimeoutAction._(
     TfArgLiteral('ForceApplyCapacityChange'),
   );
-  static const rollbackcapacitychange = RdsClusterTimeoutAction._(
+  static const rollbackCapacityChange = RdsClusterTimeoutAction._(
     TfArgLiteral('RollbackCapacityChange'),
   );
 
   static const List<RdsClusterTimeoutAction> values = [
-    forceapplycapacitychange,
-    rollbackcapacitychange,
+    forceApplyCapacityChange,
+    rollbackCapacityChange,
   ];
 }
 
@@ -652,7 +655,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<String>? dbClusterInstanceClass,
     RefTo<AwsRdsClusterParameterGroup>? dbClusterParameterGroupName,
     RefTo<AwsDbParameterGroup>? dbInstanceParameterGroupName,
-    TfArg<String>? dbSubnetGroupName,
+    RefTo<AwsDbSubnetGroup>? dbSubnetGroupName,
     TfArg<String>? dbSystemId,
     TfArg<bool>? deleteAutomatedBackups,
     TfArg<bool>? deletionProtection,
@@ -661,8 +664,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<bool>? enableGlobalWriteForwarding,
     TfArg<bool>? enableHttpEndpoint,
     TfArg<bool>? enableLocalWriteForwarding,
-    EnumList<RdsClusterEnabledCloudwatchLogsExports>?
-    enabledCloudwatchLogsExports,
+    List<RdsClusterEnabledCloudwatchLogsExports>? enabledCloudwatchLogsExports,
     required TfArg<String> engine,
     RdsClusterEngineLifecycleSupport? engineLifecycleSupport,
     RdsClusterEngineMode? engineMode,
@@ -670,7 +672,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<String>? finalSnapshotIdentifier,
     TfArg<String>? globalClusterIdentifier,
     TfArg<bool>? iamDatabaseAuthenticationEnabled,
-    TfArg<List<RefTo<AwsIamRole>>>? iamRoles,
+    List<RefTo<AwsIamRole>>? iamRoles,
     TfArg<num>? iops,
     RefTo<AwsKmsKey>? kmsKeyId,
     RdsClusterMasterPassword? masterPassword,
@@ -695,7 +697,7 @@ final class AwsRdsCluster extends Resource {
     TfArg<bool>? storageEncrypted,
     TfArg<String>? storageType,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     TfArg<List<String>>? warningEventCategories,
     RdsClusterRestoreToPointInTime? restoreToPointInTime,
     RdsClusterS3Import? s3Import,
@@ -730,7 +732,7 @@ final class AwsRdsCluster extends Resource {
                ?.encodeAs('name'),
            'db_instance_parameter_group_name': ?dbInstanceParameterGroupName
                ?.encodeAs('name'),
-           'db_subnet_group_name': ?dbSubnetGroupName,
+           'db_subnet_group_name': ?dbSubnetGroupName?.encodeAs('name'),
            'db_system_id': ?dbSystemId,
            'delete_automated_backups': ?deleteAutomatedBackups,
            'deletion_protection': ?deletionProtection,
@@ -739,7 +741,8 @@ final class AwsRdsCluster extends Resource {
            'enable_global_write_forwarding': ?enableGlobalWriteForwarding,
            'enable_http_endpoint': ?enableHttpEndpoint,
            'enable_local_write_forwarding': ?enableLocalWriteForwarding,
-           'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports,
+           'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports
+               ?.encode(),
            'engine': engine,
            'engine_lifecycle_support': ?engineLifecycleSupport,
            'engine_mode': ?engineMode,

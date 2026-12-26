@@ -12,11 +12,11 @@ const Set<String> _awsConfigConnectorSensitive = <String>{};
 final class ConfigConnectorConfiguration {
   const ConfigConnectorConfiguration({this.azure});
 
-  final List<ConfigConnectorAzure>? azure;
+  final ConfigConnectorAzure? azure;
 
   @internal
   Map<String, Object?> encode() => {
-    if (azure != null) 'azure': [for (final e in azure!) e.encode()],
+    if (azure != null) 'azure': [azure!.encode()],
   };
 }
 
@@ -41,12 +41,17 @@ final class ConfigConnectorAzure {
 }
 
 /// Factory wrapper for `aws_config_connector`.
+///
+/// Set up the application and its federated credentials in Azure first; this
+/// resource does not do it. Creating the connector also creates the
+/// `AWSServiceRoleForConfigThirdParty` service-linked role. Changing the Azure
+/// configuration replaces the connector.
 final class AwsConfigConnector extends Resource {
   AwsConfigConnector(
     super.localName, {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<ConfigConnectorConfiguration>? connectorConfiguration,
+    required ConfigConnectorConfiguration connectorConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -56,10 +61,9 @@ final class AwsConfigConnector extends Resource {
          argMap: {
            'region': ?region,
            'tags': ?tags,
-           if (connectorConfiguration != null)
-             'connector_configuration': TfArg.literal([
-               for (final e in connectorConfiguration) e.encode(),
-             ]),
+           'connector_configuration': TfArg.literal([
+             connectorConfiguration.encode(),
+           ]),
          },
        );
 

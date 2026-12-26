@@ -9,6 +9,7 @@ import 'generate_aws_leftover_example.dart';
 import 'generate_azure_leftover_example.dart';
 import 'generate_cloudflare_leftover_example.dart';
 import 'generate_data_source_leftover_example.dart';
+import 'generate_google_leftover_example.dart';
 import 'generate_supabase_leftover_example.dart';
 import 'provider_diagnostics.dart' show AttrPath, TfAddress;
 
@@ -46,6 +47,7 @@ CoverageDummies _parse(String source, {Set<String> bindings = const {}}) =>
 void main() {
   final lanes = {
     'google': (googleMigrateManifest, googleDataSourceStack.bindings),
+    'google_leftover': (googleMigrateManifest, googleLeftoverStack.bindings),
     'appwrite': (appwriteMigrateManifest, appwriteLeftoverStack.bindings),
     'aws': (awsMigrateManifest, awsLeftoverStack.bindings),
     'azure': (azureMigrateManifest, azureLeftoverStack.bindings),
@@ -170,6 +172,45 @@ ExampleQueue.queueName: 'renamed-away'
 ExampleQueueScope.zoneId: 'unjudged'
 ''');
     expect(dummies.stale.map((k) => k.value), ['ExampleQueue.queueName']);
+  });
+
+  test('an include of a parameter that is required now is stale', () {
+    const manifest = MigrateManifest(
+      package: 'terradart_example',
+      enums: {},
+      helpers: {},
+      entries: [
+        MigrateEntry(
+          tfType: 'example_route',
+          className: 'ExampleRoute',
+          barrel: 'example',
+          kind: CatalogKind.resource,
+          getters: [],
+          slots: [
+            MigrateSlot(
+              tfName: 'config',
+              dartName: 'config',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+            ),
+            MigrateSlot(
+              tfName: 'filter',
+              dartName: 'filter',
+              kind: MigrateSlotKind.scalar,
+              required: false,
+            ),
+          ],
+        ),
+      ],
+    );
+    final dummies = CoverageDummies.parse(
+      'ExampleRoute.config:\n  include: true\n'
+      'ExampleRoute.filter:\n  include: true\n',
+      path: 'ledger.yaml',
+      manifest: manifest,
+      bindings: const {},
+    );
+    expect(dummies.stale.map((k) => k.value), ['ExampleRoute.config']);
   });
 
   group('keyAt', () {

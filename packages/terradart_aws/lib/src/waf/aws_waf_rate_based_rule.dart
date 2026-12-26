@@ -39,25 +39,25 @@ extension type const WafRateBasedRuleType._(TfArg<String> _)
   const WafRateBasedRuleType.arg(TfArg<String> arg) : this._(arg);
 
   static const ipmatch = WafRateBasedRuleType._(TfArgLiteral('IPMatch'));
-  static const bytematch = WafRateBasedRuleType._(TfArgLiteral('ByteMatch'));
-  static const sqlinjectionmatch = WafRateBasedRuleType._(
+  static const byteMatch = WafRateBasedRuleType._(TfArgLiteral('ByteMatch'));
+  static const sqlInjectionMatch = WafRateBasedRuleType._(
     TfArgLiteral('SqlInjectionMatch'),
   );
-  static const geomatch = WafRateBasedRuleType._(TfArgLiteral('GeoMatch'));
-  static const sizeconstraint = WafRateBasedRuleType._(
+  static const geoMatch = WafRateBasedRuleType._(TfArgLiteral('GeoMatch'));
+  static const sizeConstraint = WafRateBasedRuleType._(
     TfArgLiteral('SizeConstraint'),
   );
-  static const xssmatch = WafRateBasedRuleType._(TfArgLiteral('XssMatch'));
-  static const regexmatch = WafRateBasedRuleType._(TfArgLiteral('RegexMatch'));
+  static const xssMatch = WafRateBasedRuleType._(TfArgLiteral('XssMatch'));
+  static const regexMatch = WafRateBasedRuleType._(TfArgLiteral('RegexMatch'));
 
   static const List<WafRateBasedRuleType> values = [
     ipmatch,
-    bytematch,
-    sqlinjectionmatch,
-    geomatch,
-    sizeconstraint,
-    xssmatch,
-    regexmatch,
+    byteMatch,
+    sqlInjectionMatch,
+    geoMatch,
+    sizeConstraint,
+    xssMatch,
+    regexMatch,
   ];
 }
 

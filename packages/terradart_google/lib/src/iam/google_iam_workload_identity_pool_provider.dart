@@ -304,7 +304,7 @@ final class GoogleIamWorkloadIdentityPoolProvider extends Resource {
     TfArg<String>? attributeCondition,
     TfArg<Map<String, String>>? attributeMapping,
     required IamWorkloadIdentityPoolProviderTrustSource trustSource,
-    TfArg<List<RefTo<GoogleIamWorkloadIdentityPoolProvider>>>? actorProviders,
+    List<RefTo<GoogleIamWorkloadIdentityPoolProvider>>? actorProviders,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,

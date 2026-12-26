@@ -29,13 +29,12 @@ String _iamPolicyDataJson({required String role, required String member}) {
 
 /// Secret Manager secret + version + IAM accessor Stack.
 final class DbCredentialsStack extends Stack {
-  DbCredentialsStack({
-    required String projectId,
-    required String dbPasswordCleartext,
-    int secretVersion = 1,
-  }) : super(
-         providers: [GoogleProvider(project: projectId, region: 'us-central1')],
-       ) {
+  DbCredentialsStack({required String projectId, int secretVersion = 1})
+    : super(
+        providers: [GoogleProvider(project: projectId, region: 'us-central1')],
+      ) {
+    final dbPassword = variable<String>('db_password', sensitive: true);
+
     // 1. The secret resource itself (auto-replicated).
     final secret = add(
       GoogleSecretManagerSecret(
@@ -49,13 +48,15 @@ final class DbCredentialsStack extends Stack {
     );
 
     // 2. The version. Use secretDataWo (write-only) so the plaintext is
-    //    not stored in Terraform state. Bump secretDataWoVersion to rotate.
+    //    not stored in Terraform state, and supply it via a sensitive
+    //    Terraform variable so it never enters main.tf.json either. Bump
+    //    secretDataWoVersion to rotate.
     add(
       GoogleSecretManagerSecretVersion(
         'db_password_v$secretVersion',
         secret: secret.ref,
         payload: .writeOnly(
-          secretDataWo: .literal(dbPasswordCleartext),
+          secretDataWo: dbPassword,
           secretDataWoVersion: .literal('$secretVersion'),
         ),
       ),
@@ -95,7 +96,7 @@ final class DbCredentialsStack extends Stack {
         'db_password_accessor_binding',
         secret: secret.ref,
         role: .literal('roles/secretmanager.secretAccessor'),
-        members: .literal([appSa.principal]),
+        members: [appSa.principal],
         dependsOn: [secret, appSa],
       ),
     );
@@ -152,7 +153,7 @@ final class DbCredentialsStack extends Stack {
         'db_password_regional_accessor_binding',
         secret: regionalSecret.ref,
         role: .literal('roles/secretmanager.secretAccessor'),
-        members: .literal([appSa.principal]),
+        members: [appSa.principal],
         dependsOn: [regionalSecret, appSa],
       ),
     );

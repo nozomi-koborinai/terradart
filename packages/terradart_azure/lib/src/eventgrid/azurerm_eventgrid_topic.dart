@@ -23,16 +23,16 @@ extension type const EventgridTopicDataResidencyBoundary._(TfArg<String> _)
   const EventgridTopicDataResidencyBoundary.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const withingeopair = EventgridTopicDataResidencyBoundary._(
+  static const withinGeopair = EventgridTopicDataResidencyBoundary._(
     TfArgLiteral('WithinGeopair'),
   );
-  static const withinregion = EventgridTopicDataResidencyBoundary._(
+  static const withinRegion = EventgridTopicDataResidencyBoundary._(
     TfArgLiteral('WithinRegion'),
   );
 
   static const List<EventgridTopicDataResidencyBoundary> values = [
-    withingeopair,
-    withinregion,
+    withinGeopair,
+    withinRegion,
   ];
 }
 
@@ -45,20 +45,20 @@ extension type const EventgridTopicInputSchema._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EventgridTopicInputSchema.arg(TfArg<String> arg) : this._(arg);
 
-  static const cloudeventschemav10 = EventgridTopicInputSchema._(
+  static const cloudEventSchemaV10 = EventgridTopicInputSchema._(
     TfArgLiteral('CloudEventSchemaV1_0'),
   );
-  static const customeventschema = EventgridTopicInputSchema._(
+  static const customEventSchema = EventgridTopicInputSchema._(
     TfArgLiteral('CustomEventSchema'),
   );
-  static const eventgridschema = EventgridTopicInputSchema._(
+  static const eventGridSchema = EventgridTopicInputSchema._(
     TfArgLiteral('EventGridSchema'),
   );
 
   static const List<EventgridTopicInputSchema> values = [
-    cloudeventschemav10,
-    customeventschema,
-    eventgridschema,
+    cloudEventSchemaV10,
+    customEventSchema,
+    eventGridSchema,
   ];
 }
 
@@ -88,15 +88,33 @@ extension type const EventgridTopicMinimumTlsVersion._(TfArg<String> _)
 final class EventgridTopicIdentity {
   const EventgridTopicIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final EventgridTopicType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EventgridTopicType._(TfArg<String> _)
+    implements TfArg<String> {
+  EventgridTopicType.variable(String name) : this._(TfArg.variable(name));
+  EventgridTopicType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EventgridTopicType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = EventgridTopicType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = EventgridTopicType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<EventgridTopicType> values = [userAssigned, systemAssigned];
 }
 
 /// Typed helper for the `input_mapping_default_values` block of

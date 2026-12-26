@@ -161,18 +161,18 @@ extension type const ManagedDevopsPoolKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedDevopsPoolKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const creatoronly = ManagedDevopsPoolKind._(
+  static const creatorOnly = ManagedDevopsPoolKind._(
     TfArgLiteral('CreatorOnly'),
   );
   static const inherit = ManagedDevopsPoolKind._(TfArgLiteral('Inherit'));
-  static const specificaccounts = ManagedDevopsPoolKind._(
+  static const specificAccounts = ManagedDevopsPoolKind._(
     TfArgLiteral('SpecificAccounts'),
   );
 
   static const List<ManagedDevopsPoolKind> values = [
-    creatoronly,
+    creatorOnly,
     inherit,
-    specificaccounts,
+    specificAccounts,
   ];
 }
 
@@ -202,15 +202,30 @@ final class ManagedDevopsPoolIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final ManagedDevopsPoolType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ManagedDevopsPoolType._(TfArg<String> _)
+    implements TfArg<String> {
+  ManagedDevopsPoolType.variable(String name) : this._(TfArg.variable(name));
+  ManagedDevopsPoolType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ManagedDevopsPoolType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ManagedDevopsPoolType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<ManagedDevopsPoolType> values = [userAssigned];
 }
 
 /// Typed helper for the `stateful_agent` block of
@@ -272,25 +287,25 @@ extension type const ManagedDevopsPoolPredictionPreference._(TfArg<String> _)
   static const balanced = ManagedDevopsPoolPredictionPreference._(
     TfArgLiteral('Balanced'),
   );
-  static const bestperformance = ManagedDevopsPoolPredictionPreference._(
+  static const bestPerformance = ManagedDevopsPoolPredictionPreference._(
     TfArgLiteral('BestPerformance'),
   );
-  static const morecosteffective = ManagedDevopsPoolPredictionPreference._(
+  static const moreCostEffective = ManagedDevopsPoolPredictionPreference._(
     TfArgLiteral('MoreCostEffective'),
   );
-  static const moreperformance = ManagedDevopsPoolPredictionPreference._(
+  static const morePerformance = ManagedDevopsPoolPredictionPreference._(
     TfArgLiteral('MorePerformance'),
   );
-  static const mostcosteffective = ManagedDevopsPoolPredictionPreference._(
+  static const mostCostEffective = ManagedDevopsPoolPredictionPreference._(
     TfArgLiteral('MostCostEffective'),
   );
 
   static const List<ManagedDevopsPoolPredictionPreference> values = [
     balanced,
-    bestperformance,
-    morecosteffective,
-    moreperformance,
-    mostcosteffective,
+    bestPerformance,
+    moreCostEffective,
+    morePerformance,
+    mostCostEffective,
   ];
 }
 
@@ -572,14 +587,14 @@ extension type const ManagedDevopsPoolOsDiskStorageAccountType._(
   static const standard = ManagedDevopsPoolOsDiskStorageAccountType._(
     TfArgLiteral('Standard'),
   );
-  static const standardssd = ManagedDevopsPoolOsDiskStorageAccountType._(
+  static const standardSsd = ManagedDevopsPoolOsDiskStorageAccountType._(
     TfArgLiteral('StandardSSD'),
   );
 
   static const List<ManagedDevopsPoolOsDiskStorageAccountType> values = [
     premium,
     standard,
-    standardssd,
+    standardSsd,
   ];
 }
 
@@ -648,7 +663,7 @@ final class ManagedDevopsPoolKeyVaultManagement {
 
   final TfArg<bool>? keyExportEnabled;
 
-  final TfArg<List<RefTo<AzurermKeyVaultCertificate>>> keyVaultCertificateIds;
+  final List<RefTo<AzurermKeyVaultCertificate>> keyVaultCertificateIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -715,12 +730,12 @@ extension type const ManagedDevopsPoolCaching._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ManagedDevopsPoolCaching.arg(TfArg<String> arg) : this._(arg);
 
-  static const readonly = ManagedDevopsPoolCaching._(TfArgLiteral('ReadOnly'));
-  static const readwrite = ManagedDevopsPoolCaching._(
+  static const readOnly = ManagedDevopsPoolCaching._(TfArgLiteral('ReadOnly'));
+  static const readWrite = ManagedDevopsPoolCaching._(
     TfArgLiteral('ReadWrite'),
   );
 
-  static const List<ManagedDevopsPoolCaching> values = [readonly, readwrite];
+  static const List<ManagedDevopsPoolCaching> values = [readOnly, readWrite];
 }
 
 /// `storage_account_type` — derived from the provider schema description.
@@ -742,10 +757,10 @@ extension type const ManagedDevopsPoolStorageAccountType._(TfArg<String> _)
   static const standardLrs = ManagedDevopsPoolStorageAccountType._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = ManagedDevopsPoolStorageAccountType._(
+  static const standardSsdLrs = ManagedDevopsPoolStorageAccountType._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = ManagedDevopsPoolStorageAccountType._(
+  static const standardSsdZrs = ManagedDevopsPoolStorageAccountType._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
 
@@ -753,8 +768,8 @@ extension type const ManagedDevopsPoolStorageAccountType._(TfArg<String> _)
     premiumLrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
+    standardSsdLrs,
+    standardSsdZrs,
   ];
 }
 

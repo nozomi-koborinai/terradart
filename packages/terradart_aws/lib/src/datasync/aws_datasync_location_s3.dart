@@ -74,7 +74,7 @@ final class DatasyncLocationS3Config {
 final class AwsDatasyncLocationS3 extends Resource {
   AwsDatasyncLocationS3(
     super.localName, {
-    TfArg<List<RefTo<AwsDatasyncAgent>>>? agentArns,
+    List<RefTo<AwsDatasyncAgent>>? agentArns,
     TfArg<String>? region,
     required RefTo<AwsS3Bucket> s3BucketArn,
     DatasyncLocationS3StorageClass? s3StorageClass,

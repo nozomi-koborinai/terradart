@@ -55,6 +55,10 @@ extension type const CloudwatchomniSpaceEncryptionStrategy._(TfArg<String> _)
 }
 
 /// Factory wrapper for `aws_cloudwatchomni_space`.
+///
+/// [kmsKeyArn] is required when [encryptionStrategy] is
+/// [CloudwatchomniSpaceEncryptionStrategy.customerManaged]. An account can have one space in each
+/// Region.
 final class AwsCloudwatchomniSpace extends Resource {
   AwsCloudwatchomniSpace(
     super.localName, {
@@ -63,7 +67,7 @@ final class AwsCloudwatchomniSpace extends Resource {
     required RefTo<AwsCloudwatchomniDomain> domainId,
     required TfArg<String> name,
     TfArg<String>? region,
-    List<CloudwatchomniSpaceEncryptionConfiguration>? encryptionConfiguration,
+    CloudwatchomniSpaceEncryptionConfiguration? encryptionConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -79,7 +83,7 @@ final class AwsCloudwatchomniSpace extends Resource {
            'region': ?region,
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
          },
        );

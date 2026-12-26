@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../quicksight/aws_quicksight_namespace.dart'
+    show AwsQuicksightNamespace;
+
 /// Sensitive field paths for `aws_quicksight_role_membership`.
 const Set<String> _awsQuicksightRoleMembershipSensitive = <String>{};
 
@@ -43,7 +46,7 @@ final class AwsQuicksightRoleMembership extends Resource {
     super.localName, {
     TfArg<String>? awsAccountId,
     required TfArg<String> memberName,
-    TfArg<String>? namespace,
+    RefTo<AwsQuicksightNamespace>? namespace,
     TfArg<String>? region,
     required QuicksightRoleMembershipRole role,
     super.lifecycle,
@@ -55,7 +58,7 @@ final class AwsQuicksightRoleMembership extends Resource {
          argMap: {
            'aws_account_id': ?awsAccountId,
            'member_name': memberName,
-           'namespace': ?namespace,
+           'namespace': ?namespace?.encodeAs('namespace'),
            'region': ?region,
            'role': role,
          },

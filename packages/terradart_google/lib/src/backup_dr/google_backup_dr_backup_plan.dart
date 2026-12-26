@@ -50,11 +50,11 @@ final class BackupDrBackupPlanStandardSchedule {
 
   final TfArg<List<num>>? daysOfMonth;
 
-  final EnumList<BackupDrBackupPlanDaysOfWeek>? daysOfWeek;
+  final List<BackupDrBackupPlanDaysOfWeek>? daysOfWeek;
 
   final TfArg<num>? hourlyFrequency;
 
-  final EnumList<BackupDrBackupPlanMonths>? months;
+  final List<BackupDrBackupPlanMonths>? months;
 
   final BackupDrBackupPlanRecurrenceType recurrenceType;
 
@@ -85,6 +85,8 @@ extension type const BackupDrBackupPlanDaysOfWeek._(TfArg<String> _)
   BackupDrBackupPlanDaysOfWeek.expression(String template)
     : this._(TfArg.expression(template));
   const BackupDrBackupPlanDaysOfWeek.arg(TfArg<String> arg) : this._(arg);
+  BackupDrBackupPlanDaysOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const dayOfWeekUnspecified = BackupDrBackupPlanDaysOfWeek._(
     TfArgLiteral('DAY_OF_WEEK_UNSPECIFIED'),
@@ -124,6 +126,8 @@ extension type const BackupDrBackupPlanMonths._(TfArg<String> _)
   BackupDrBackupPlanMonths.expression(String template)
     : this._(TfArg.expression(template));
   const BackupDrBackupPlanMonths.arg(TfArg<String> arg) : this._(arg);
+  BackupDrBackupPlanMonths.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monthUnspecified = BackupDrBackupPlanMonths._(
     TfArgLiteral('MONTH_UNSPECIFIED'),

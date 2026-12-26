@@ -16,7 +16,7 @@ final class LambdaCodeSigningConfigAllowedPublishers {
     required this.signingProfileVersionArns,
   });
 
-  final TfArg<List<RefTo<AwsSignerSigningProfile>>> signingProfileVersionArns;
+  final List<RefTo<AwsSignerSigningProfile>> signingProfileVersionArns;
 
   @internal
   Map<String, Object?> encode() => {

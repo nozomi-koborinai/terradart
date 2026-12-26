@@ -466,15 +466,40 @@ final class ContainerAppJobAuthentication {
 final class ContainerAppJobIdentity {
   const ContainerAppJobIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerAppJobType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerAppJobType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerAppJobType.variable(String name) : this._(TfArg.variable(name));
+  ContainerAppJobType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerAppJobType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerAppJobType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerAppJobType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerAppJobType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerAppJobType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `manual_trigger_config` block of
@@ -971,21 +996,21 @@ extension type const ContainerAppJobStorageType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ContainerAppJobStorageType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azurefile = ContainerAppJobStorageType._(
+  static const azureFile = ContainerAppJobStorageType._(
     TfArgLiteral('AzureFile'),
   );
-  static const emptydir = ContainerAppJobStorageType._(
+  static const emptyDir = ContainerAppJobStorageType._(
     TfArgLiteral('EmptyDir'),
   );
-  static const nfsazurefile = ContainerAppJobStorageType._(
+  static const nfsAzureFile = ContainerAppJobStorageType._(
     TfArgLiteral('NfsAzureFile'),
   );
   static const secret = ContainerAppJobStorageType._(TfArgLiteral('Secret'));
 
   static const List<ContainerAppJobStorageType> values = [
-    azurefile,
-    emptydir,
-    nfsazurefile,
+    azureFile,
+    emptyDir,
+    nfsAzureFile,
     secret,
   ];
 }

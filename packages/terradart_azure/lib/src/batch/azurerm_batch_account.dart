@@ -24,22 +24,24 @@ extension type const BatchAccountAllowedAuthenticationModes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchAccountAllowedAuthenticationModes.arg(TfArg<String> arg)
     : this._(arg);
+  BatchAccountAllowedAuthenticationModes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aad = BatchAccountAllowedAuthenticationModes._(
     TfArgLiteral('AAD'),
   );
-  static const sharedkey = BatchAccountAllowedAuthenticationModes._(
+  static const sharedKey = BatchAccountAllowedAuthenticationModes._(
     TfArgLiteral('SharedKey'),
   );
-  static const taskauthenticationtoken =
+  static const taskAuthenticationToken =
       BatchAccountAllowedAuthenticationModes._(
         TfArgLiteral('TaskAuthenticationToken'),
       );
 
   static const List<BatchAccountAllowedAuthenticationModes> values = [
     aad,
-    sharedkey,
-    taskauthenticationtoken,
+    sharedKey,
+    taskAuthenticationToken,
   ];
 }
 
@@ -52,16 +54,16 @@ extension type const BatchAccountPoolAllocationMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchAccountPoolAllocationMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const batchservice = BatchAccountPoolAllocationMode._(
+  static const batchService = BatchAccountPoolAllocationMode._(
     TfArgLiteral('BatchService'),
   );
-  static const usersubscription = BatchAccountPoolAllocationMode._(
+  static const userSubscription = BatchAccountPoolAllocationMode._(
     TfArgLiteral('UserSubscription'),
   );
 
   static const List<BatchAccountPoolAllocationMode> values = [
-    batchservice,
-    usersubscription,
+    batchService,
+    userSubscription,
   ];
 }
 
@@ -77,17 +79,17 @@ extension type const BatchAccountStorageAccountAuthenticationMode._(
   const BatchAccountStorageAccountAuthenticationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const batchaccountmanagedidentity =
+  static const batchAccountManagedIdentity =
       BatchAccountStorageAccountAuthenticationMode._(
         TfArgLiteral('BatchAccountManagedIdentity'),
       );
-  static const storagekeys = BatchAccountStorageAccountAuthenticationMode._(
+  static const storageKeys = BatchAccountStorageAccountAuthenticationMode._(
     TfArgLiteral('StorageKeys'),
   );
 
   static const List<BatchAccountStorageAccountAuthenticationMode> values = [
-    batchaccountmanagedidentity,
-    storagekeys,
+    batchAccountManagedIdentity,
+    storageKeys,
   ];
 }
 
@@ -97,15 +99,31 @@ extension type const BatchAccountStorageAccountAuthenticationMode._(
 final class BatchAccountIdentity {
   const BatchAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final BatchAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const BatchAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  BatchAccountType.variable(String name) : this._(TfArg.variable(name));
+  BatchAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const BatchAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = BatchAccountType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = BatchAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<BatchAccountType> values = [userAssigned, systemAssigned];
 }
 
 /// Typed helper for the `key_vault_reference` block of
@@ -231,8 +249,7 @@ final class BatchAccountNodeManagementAccess {
 final class AzurermBatchAccount extends Resource {
   AzurermBatchAccount(
     super.localName, {
-    EnumList<BatchAccountAllowedAuthenticationModes>?
-    allowedAuthenticationModes,
+    List<BatchAccountAllowedAuthenticationModes>? allowedAuthenticationModes,
     TfArg<List<Map<String, Object?>>>? encryption,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -254,7 +271,8 @@ final class AzurermBatchAccount extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'allowed_authentication_modes': ?allowedAuthenticationModes,
+           'allowed_authentication_modes': ?allowedAuthenticationModes
+               ?.encode(),
            'encryption': ?encryption,
            'location': location,
            'name': name,

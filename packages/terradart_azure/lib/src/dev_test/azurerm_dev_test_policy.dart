@@ -17,16 +17,16 @@ extension type const DevTestPolicyEvaluatorType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DevTestPolicyEvaluatorType.arg(TfArg<String> arg) : this._(arg);
 
-  static const allowedvaluespolicy = DevTestPolicyEvaluatorType._(
+  static const allowedValuesPolicy = DevTestPolicyEvaluatorType._(
     TfArgLiteral('AllowedValuesPolicy'),
   );
-  static const maxvaluepolicy = DevTestPolicyEvaluatorType._(
+  static const maxValuePolicy = DevTestPolicyEvaluatorType._(
     TfArgLiteral('MaxValuePolicy'),
   );
 
   static const List<DevTestPolicyEvaluatorType> values = [
-    allowedvaluespolicy,
-    maxvaluepolicy,
+    allowedValuesPolicy,
+    maxValuePolicy,
   ];
 }
 
@@ -38,34 +38,34 @@ extension type const DevTestPolicyName._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DevTestPolicyName.arg(TfArg<String> arg) : this._(arg);
 
-  static const galleryimage = DevTestPolicyName._(TfArgLiteral('GalleryImage'));
-  static const labpremiumvmcount = DevTestPolicyName._(
+  static const galleryImage = DevTestPolicyName._(TfArgLiteral('GalleryImage'));
+  static const labPremiumVmCount = DevTestPolicyName._(
     TfArgLiteral('LabPremiumVmCount'),
   );
-  static const labtargetcost = DevTestPolicyName._(
+  static const labTargetCost = DevTestPolicyName._(
     TfArgLiteral('LabTargetCost'),
   );
-  static const labvmcount = DevTestPolicyName._(TfArgLiteral('LabVmCount'));
-  static const labvmsize = DevTestPolicyName._(TfArgLiteral('LabVmSize'));
-  static const userownedlabpremiumvmcount = DevTestPolicyName._(
+  static const labVmCount = DevTestPolicyName._(TfArgLiteral('LabVmCount'));
+  static const labVmSize = DevTestPolicyName._(TfArgLiteral('LabVmSize'));
+  static const userOwnedLabPremiumVmCount = DevTestPolicyName._(
     TfArgLiteral('UserOwnedLabPremiumVmCount'),
   );
-  static const userownedlabvmcount = DevTestPolicyName._(
+  static const userOwnedLabVmCount = DevTestPolicyName._(
     TfArgLiteral('UserOwnedLabVmCount'),
   );
-  static const userownedlabvmcountinsubnet = DevTestPolicyName._(
+  static const userOwnedLabVmCountInSubnet = DevTestPolicyName._(
     TfArgLiteral('UserOwnedLabVmCountInSubnet'),
   );
 
   static const List<DevTestPolicyName> values = [
-    galleryimage,
-    labpremiumvmcount,
-    labtargetcost,
-    labvmcount,
-    labvmsize,
-    userownedlabpremiumvmcount,
-    userownedlabvmcount,
-    userownedlabvmcountinsubnet,
+    galleryImage,
+    labPremiumVmCount,
+    labTargetCost,
+    labVmCount,
+    labVmSize,
+    userOwnedLabPremiumVmCount,
+    userOwnedLabVmCount,
+    userOwnedLabVmCountInSubnet,
   ];
 }
 

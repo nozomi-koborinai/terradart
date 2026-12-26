@@ -106,7 +106,7 @@ final class AccessContextManagerAccessLevelsConditions {
 
   final TfArg<List<String>>? regions;
 
-  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>?
+  final List<RefTo<GoogleAccessContextManagerAccessLevel>>?
   requiredAccessLevels;
 
   final AccessContextManagerAccessLevelsDevicePolicy? devicePolicy;
@@ -142,10 +142,10 @@ final class AccessContextManagerAccessLevelsDevicePolicy {
     this.osConstraints,
   });
 
-  final EnumList<AccessContextManagerAccessLevelsAllowedDeviceManagementLevels>?
+  final List<AccessContextManagerAccessLevelsAllowedDeviceManagementLevels>?
   allowedDeviceManagementLevels;
 
-  final EnumList<AccessContextManagerAccessLevelsAllowedEncryptionStatuses>?
+  final List<AccessContextManagerAccessLevelsAllowedEncryptionStatuses>?
   allowedEncryptionStatuses;
 
   final TfArg<bool>? requireAdminApproval;
@@ -183,6 +183,9 @@ extension type const AccessContextManagerAccessLevelsAllowedDeviceManagementLeve
   const AccessContextManagerAccessLevelsAllowedDeviceManagementLevels.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  AccessContextManagerAccessLevelsAllowedDeviceManagementLevels.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const managementUnspecified =
       AccessContextManagerAccessLevelsAllowedDeviceManagementLevels._(
@@ -221,6 +224,9 @@ extension type const AccessContextManagerAccessLevelsAllowedEncryptionStatuses._
   const AccessContextManagerAccessLevelsAllowedEncryptionStatuses.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  AccessContextManagerAccessLevelsAllowedEncryptionStatuses.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const encryptionUnspecified =
       AccessContextManagerAccessLevelsAllowedEncryptionStatuses._(

@@ -17,64 +17,64 @@ extension type const SentinelMetadataKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SentinelMetadataKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const analyticsrule = SentinelMetadataKind._(
+  static const analyticsRule = SentinelMetadataKind._(
     TfArgLiteral('AnalyticsRule'),
   );
-  static const analyticsruletemplate = SentinelMetadataKind._(
+  static const analyticsRuleTemplate = SentinelMetadataKind._(
     TfArgLiteral('AnalyticsRuleTemplate'),
   );
-  static const automationrule = SentinelMetadataKind._(
+  static const automationRule = SentinelMetadataKind._(
     TfArgLiteral('AutomationRule'),
   );
-  static const azurefunction = SentinelMetadataKind._(
+  static const azureFunction = SentinelMetadataKind._(
     TfArgLiteral('AzureFunction'),
   );
-  static const dataconnector = SentinelMetadataKind._(
+  static const dataConnector = SentinelMetadataKind._(
     TfArgLiteral('DataConnector'),
   );
-  static const datatype = SentinelMetadataKind._(TfArgLiteral('DataType'));
-  static const huntingquery = SentinelMetadataKind._(
+  static const dataType = SentinelMetadataKind._(TfArgLiteral('DataType'));
+  static const huntingQuery = SentinelMetadataKind._(
     TfArgLiteral('HuntingQuery'),
   );
-  static const investigationquery = SentinelMetadataKind._(
+  static const investigationQuery = SentinelMetadataKind._(
     TfArgLiteral('InvestigationQuery'),
   );
-  static const logicappscustomconnector = SentinelMetadataKind._(
+  static const logicAppsCustomConnector = SentinelMetadataKind._(
     TfArgLiteral('LogicAppsCustomConnector'),
   );
   static const parser = SentinelMetadataKind._(TfArgLiteral('Parser'));
   static const playbook = SentinelMetadataKind._(TfArgLiteral('Playbook'));
-  static const playbooktemplate = SentinelMetadataKind._(
+  static const playbookTemplate = SentinelMetadataKind._(
     TfArgLiteral('PlaybookTemplate'),
   );
   static const solution = SentinelMetadataKind._(TfArgLiteral('Solution'));
   static const watchlist = SentinelMetadataKind._(TfArgLiteral('Watchlist'));
-  static const watchlisttemplate = SentinelMetadataKind._(
+  static const watchlistTemplate = SentinelMetadataKind._(
     TfArgLiteral('WatchlistTemplate'),
   );
   static const workbook = SentinelMetadataKind._(TfArgLiteral('Workbook'));
-  static const workbooktemplate = SentinelMetadataKind._(
+  static const workbookTemplate = SentinelMetadataKind._(
     TfArgLiteral('WorkbookTemplate'),
   );
 
   static const List<SentinelMetadataKind> values = [
-    analyticsrule,
-    analyticsruletemplate,
-    automationrule,
-    azurefunction,
-    dataconnector,
-    datatype,
-    huntingquery,
-    investigationquery,
-    logicappscustomconnector,
+    analyticsRule,
+    analyticsRuleTemplate,
+    automationRule,
+    azureFunction,
+    dataConnector,
+    dataType,
+    huntingQuery,
+    investigationQuery,
+    logicAppsCustomConnector,
     parser,
     playbook,
-    playbooktemplate,
+    playbookTemplate,
     solution,
     watchlist,
-    watchlisttemplate,
+    watchlistTemplate,
     workbook,
-    workbooktemplate,
+    workbookTemplate,
   ];
 }
 
@@ -87,14 +87,16 @@ extension type const SentinelMetadataThreatAnalysisTactics._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SentinelMetadataThreatAnalysisTactics.arg(TfArg<String> arg)
     : this._(arg);
+  SentinelMetadataThreatAnalysisTactics.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const reconnaissance = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('Reconnaissance'),
   );
-  static const resourcedevelopment = SentinelMetadataThreatAnalysisTactics._(
+  static const resourceDevelopment = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('ResourceDevelopment'),
   );
-  static const initialaccess = SentinelMetadataThreatAnalysisTactics._(
+  static const initialAccess = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('InitialAccess'),
   );
   static const execution = SentinelMetadataThreatAnalysisTactics._(
@@ -103,25 +105,25 @@ extension type const SentinelMetadataThreatAnalysisTactics._(TfArg<String> _)
   static const persistence = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('Persistence'),
   );
-  static const privilegeescalation = SentinelMetadataThreatAnalysisTactics._(
+  static const privilegeEscalation = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('PrivilegeEscalation'),
   );
-  static const defenseevasion = SentinelMetadataThreatAnalysisTactics._(
+  static const defenseEvasion = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('DefenseEvasion'),
   );
-  static const credentialaccess = SentinelMetadataThreatAnalysisTactics._(
+  static const credentialAccess = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('CredentialAccess'),
   );
   static const discovery = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('Discovery'),
   );
-  static const lateralmovement = SentinelMetadataThreatAnalysisTactics._(
+  static const lateralMovement = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('LateralMovement'),
   );
   static const collection = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('Collection'),
   );
-  static const commandandcontrol = SentinelMetadataThreatAnalysisTactics._(
+  static const commandAndControl = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('CommandAndControl'),
   );
   static const exfiltration = SentinelMetadataThreatAnalysisTactics._(
@@ -130,31 +132,31 @@ extension type const SentinelMetadataThreatAnalysisTactics._(TfArg<String> _)
   static const impact = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('Impact'),
   );
-  static const impairprocesscontrol = SentinelMetadataThreatAnalysisTactics._(
+  static const impairProcessControl = SentinelMetadataThreatAnalysisTactics._(
     TfArgLiteral('ImpairProcessControl'),
   );
-  static const inhibitresponsefunction =
+  static const inhibitResponseFunction =
       SentinelMetadataThreatAnalysisTactics._(
         TfArgLiteral('InhibitResponseFunction'),
       );
 
   static const List<SentinelMetadataThreatAnalysisTactics> values = [
     reconnaissance,
-    resourcedevelopment,
-    initialaccess,
+    resourceDevelopment,
+    initialAccess,
     execution,
     persistence,
-    privilegeescalation,
-    defenseevasion,
-    credentialaccess,
+    privilegeEscalation,
+    defenseEvasion,
+    credentialAccess,
     discovery,
-    lateralmovement,
+    lateralMovement,
     collection,
-    commandandcontrol,
+    commandAndControl,
     exfiltration,
     impact,
-    impairprocesscontrol,
-    inhibitresponsefunction,
+    impairProcessControl,
+    inhibitResponseFunction,
   ];
 }
 
@@ -227,21 +229,21 @@ extension type const SentinelMetadataSourceKind._(TfArg<String> _)
   static const community = SentinelMetadataSourceKind._(
     TfArgLiteral('Community'),
   );
-  static const localworkspace = SentinelMetadataSourceKind._(
+  static const localWorkspace = SentinelMetadataSourceKind._(
     TfArgLiteral('LocalWorkspace'),
   );
   static const solution = SentinelMetadataSourceKind._(
     TfArgLiteral('Solution'),
   );
-  static const sourcerepository = SentinelMetadataSourceKind._(
+  static const sourceRepository = SentinelMetadataSourceKind._(
     TfArgLiteral('SourceRepository'),
   );
 
   static const List<SentinelMetadataSourceKind> values = [
     community,
-    localworkspace,
+    localWorkspace,
     solution,
-    sourcerepository,
+    sourceRepository,
   ];
 }
 
@@ -309,7 +311,7 @@ final class AzurermSentinelMetadata extends Resource {
     TfArg<List<String>>? previewImages,
     TfArg<List<String>>? previewImagesDark,
     TfArg<List<String>>? providers,
-    EnumList<SentinelMetadataThreatAnalysisTactics>? threatAnalysisTactics,
+    List<SentinelMetadataThreatAnalysisTactics>? threatAnalysisTactics,
     TfArg<List<String>>? threatAnalysisTechniques,
     TfArg<String>? version,
     required RefTo<AzurermLogAnalyticsWorkspace> workspaceId,
@@ -337,7 +339,7 @@ final class AzurermSentinelMetadata extends Resource {
            'preview_images': ?previewImages,
            'preview_images_dark': ?previewImagesDark,
            'providers': ?providers,
-           'threat_analysis_tactics': ?threatAnalysisTactics,
+           'threat_analysis_tactics': ?threatAnalysisTactics?.encode(),
            'threat_analysis_techniques': ?threatAnalysisTechniques,
            'version': ?version,
            'workspace_id': workspaceId.encodeAs('id'),

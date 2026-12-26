@@ -165,13 +165,13 @@ extension type const StackHciDeploymentSettingWitnessType._(TfArg<String> _)
   static const cloud = StackHciDeploymentSettingWitnessType._(
     TfArgLiteral('Cloud'),
   );
-  static const fileshare = StackHciDeploymentSettingWitnessType._(
+  static const fileShare = StackHciDeploymentSettingWitnessType._(
     TfArgLiteral('FileShare'),
   );
 
   static const List<StackHciDeploymentSettingWitnessType> values = [
     cloud,
-    fileshare,
+    fileShare,
   ];
 }
 
@@ -228,7 +228,7 @@ final class StackHciDeploymentSettingIntent {
 
   final TfArg<bool>? qosPolicyOverrideEnabled;
 
-  final EnumList<StackHciDeploymentSettingTrafficType> trafficType;
+  final List<StackHciDeploymentSettingTrafficType> trafficType;
 
   final TfArg<bool>? virtualSwitchConfigurationOverrideEnabled;
 
@@ -266,6 +266,8 @@ extension type const StackHciDeploymentSettingTrafficType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StackHciDeploymentSettingTrafficType.arg(TfArg<String> arg)
     : this._(arg);
+  StackHciDeploymentSettingTrafficType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const compute = StackHciDeploymentSettingTrafficType._(
     TfArgLiteral('Compute'),
@@ -494,17 +496,17 @@ extension type const StackHciDeploymentSettingConfigurationMode._(
   static const express = StackHciDeploymentSettingConfigurationMode._(
     TfArgLiteral('Express'),
   );
-  static const infraonly = StackHciDeploymentSettingConfigurationMode._(
+  static const infraOnly = StackHciDeploymentSettingConfigurationMode._(
     TfArgLiteral('InfraOnly'),
   );
-  static const keepstorage = StackHciDeploymentSettingConfigurationMode._(
+  static const keepStorage = StackHciDeploymentSettingConfigurationMode._(
     TfArgLiteral('KeepStorage'),
   );
 
   static const List<StackHciDeploymentSettingConfigurationMode> values = [
     express,
-    infraonly,
-    keepstorage,
+    infraOnly,
+    keepStorage,
   ];
 }
 

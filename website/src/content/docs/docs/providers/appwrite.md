@@ -96,11 +96,11 @@ final class UploadsStack extends Stack {
     add(AppwriteStorageBucket(
       'uploads',
       name: .literal('uploads'),
-      permissions: .literal([
+      permissions: [
         .read(.any),
         .create(.users(verified: true)),
         .write(.team(editors.ref, role: 'owner')),
-      ]),
+      ],
     ));
   }
 }

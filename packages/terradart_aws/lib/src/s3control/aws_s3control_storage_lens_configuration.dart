@@ -339,9 +339,10 @@ final class S3controlStorageLensConfigurationS3BucketDestination {
 
   final RefTo<AwsS3Bucket> arn;
 
-  final TfArg<String> format;
+  final S3controlStorageLensConfigurationFormat format;
 
-  final TfArg<String> outputSchemaVersion;
+  final S3controlStorageLensConfigurationOutputSchemaVersion
+  outputSchemaVersion;
 
   final TfArg<String>? prefix;
 
@@ -356,6 +357,51 @@ final class S3controlStorageLensConfigurationS3BucketDestination {
     'prefix': ?prefix?.toTfJson(),
     'encryption': ?encryption?.encode(),
   };
+}
+
+/// `format` — derived from the provider schema description.
+extension type const S3controlStorageLensConfigurationFormat._(TfArg<String> _)
+    implements TfArg<String> {
+  S3controlStorageLensConfigurationFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  S3controlStorageLensConfigurationFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const S3controlStorageLensConfigurationFormat.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const csv = S3controlStorageLensConfigurationFormat._(
+    TfArgLiteral('CSV'),
+  );
+  static const parquet = S3controlStorageLensConfigurationFormat._(
+    TfArgLiteral('Parquet'),
+  );
+
+  static const List<S3controlStorageLensConfigurationFormat> values = [
+    csv,
+    parquet,
+  ];
+}
+
+/// `output_schema_version` — derived from the provider schema description.
+extension type const S3controlStorageLensConfigurationOutputSchemaVersion._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  S3controlStorageLensConfigurationOutputSchemaVersion.variable(String name)
+    : this._(TfArg.variable(name));
+  S3controlStorageLensConfigurationOutputSchemaVersion.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const S3controlStorageLensConfigurationOutputSchemaVersion.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const v1 = S3controlStorageLensConfigurationOutputSchemaVersion._(
+    TfArgLiteral('V_1'),
+  );
+
+  static const List<S3controlStorageLensConfigurationOutputSchemaVersion>
+  values = [v1];
 }
 
 /// Typed helper for the `storage_lens_configuration.data_export.s3_bucket_destination.encryption` block of
@@ -427,7 +473,7 @@ final class S3controlStorageLensConfigurationStorageLensTableDestination {
 final class S3controlStorageLensConfigurationExclude {
   const S3controlStorageLensConfigurationExclude({this.buckets, this.regions});
 
-  final TfArg<List<RefTo<AwsS3Bucket>>>? buckets;
+  final List<RefTo<AwsS3Bucket>>? buckets;
 
   final TfArg<List<String>>? regions;
 
@@ -466,7 +512,7 @@ final class S3controlStorageLensConfigurationExpandedPrefixesDataExport {
 final class S3controlStorageLensConfigurationInclude {
   const S3controlStorageLensConfigurationInclude({this.buckets, this.regions});
 
-  final TfArg<List<RefTo<AwsS3Bucket>>>? buckets;
+  final List<RefTo<AwsS3Bucket>>? buckets;
 
   final TfArg<List<String>>? regions;
 

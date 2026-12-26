@@ -47,11 +47,11 @@ extension type const BedrockagentAgentActionGroupParentActionGroupSignature._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const amazonUserinput =
+  static const amazonUserInput =
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('AMAZON.UserInput'),
       );
-  static const amazonCodeinterpreter =
+  static const amazonCodeInterpreter =
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('AMAZON.CodeInterpreter'),
       );
@@ -63,18 +63,18 @@ extension type const BedrockagentAgentActionGroupParentActionGroupSignature._(
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('ANTHROPIC.Bash'),
       );
-  static const anthropicTexteditor =
+  static const anthropicTextEditor =
       BedrockagentAgentActionGroupParentActionGroupSignature._(
         TfArgLiteral('ANTHROPIC.TextEditor'),
       );
 
   static const List<BedrockagentAgentActionGroupParentActionGroupSignature>
   values = [
-    amazonUserinput,
-    amazonCodeinterpreter,
+    amazonUserInput,
+    amazonCodeInterpreter,
     anthropicComputer,
     anthropicBash,
-    anthropicTexteditor,
+    anthropicTextEditor,
   ];
 }
 
@@ -210,7 +210,7 @@ sealed class BedrockagentAgentActionGroupApiSchema {
 
   /// Sets `s3`.
   const factory BedrockagentAgentActionGroupApiSchema.s3(
-    List<BedrockagentAgentActionGroupS3> s3,
+    BedrockagentAgentActionGroupS3 s3,
   ) = BedrockagentAgentActionGroupApiSchemaS3;
 
   /// The Terraform argument this choice sets.
@@ -242,7 +242,7 @@ final class BedrockagentAgentActionGroupApiSchemaS3
     extends BedrockagentAgentActionGroupApiSchema {
   const BedrockagentAgentActionGroupApiSchemaS3(this.s3);
 
-  final List<BedrockagentAgentActionGroupS3> s3;
+  final BedrockagentAgentActionGroupS3 s3;
 
   @internal
   @override
@@ -251,7 +251,7 @@ final class BedrockagentAgentActionGroupApiSchemaS3
   @internal
   @override
   Map<String, Object?> encode() => {
-    's3': [for (final e in s3) e.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -278,12 +278,12 @@ final class BedrockagentAgentActionGroupS3 {
 final class BedrockagentAgentActionGroupFunctionSchema {
   const BedrockagentAgentActionGroupFunctionSchema({this.memberFunctions});
 
-  final List<BedrockagentAgentActionGroupMemberFunctions>? memberFunctions;
+  final BedrockagentAgentActionGroupMemberFunctions? memberFunctions;
 
   @internal
   Map<String, Object?> encode() => {
     if (memberFunctions != null)
-      'member_functions': [for (final e in memberFunctions!) e.encode()],
+      'member_functions': [memberFunctions!.encode()],
   };
 }
 
@@ -401,9 +401,9 @@ final class AwsBedrockagentAgentActionGroup extends Resource {
     TfArg<bool>? prepareAgent,
     TfArg<String>? region,
     TfArg<bool>? skipResourceInUseCheck,
-    List<BedrockagentAgentActionGroupExecutor>? actionGroupExecutor,
-    List<BedrockagentAgentActionGroupApiSchema>? apiSchema,
-    List<BedrockagentAgentActionGroupFunctionSchema>? functionSchema,
+    BedrockagentAgentActionGroupExecutor? actionGroupExecutor,
+    BedrockagentAgentActionGroupApiSchema? apiSchema,
+    BedrockagentAgentActionGroupFunctionSchema? functionSchema,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -421,16 +421,12 @@ final class AwsBedrockagentAgentActionGroup extends Resource {
            'skip_resource_in_use_check': ?skipResourceInUseCheck,
            if (actionGroupExecutor != null)
              'action_group_executor': TfArg.literal([
-               for (final e in actionGroupExecutor) e.encode(),
+               actionGroupExecutor.encode(),
              ]),
            if (apiSchema != null)
-             'api_schema': TfArg.literal([
-               for (final e in apiSchema) e.encode(),
-             ]),
+             'api_schema': TfArg.literal([apiSchema.encode()]),
            if (functionSchema != null)
-             'function_schema': TfArg.literal([
-               for (final e in functionSchema) e.encode(),
-             ]),
+             'function_schema': TfArg.literal([functionSchema.encode()]),
          },
        );
 

@@ -4,3 +4,37 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+typeNames:
+  provider_id: ProjectOauthProviderName
+
+curatedDoc: |-
+  /// [providerId] decides which of the other inputs apply; the provider rejects
+  /// an input that the chosen provider does not take.
+  ///
+  /// The `.clientSecretWo` variant of the secret stays out of Terraform state.
+  /// Raise [clientSecretWoVersion] to apply a new one.
+
+paramOrder:
+  - provider_id
+  - client_id
+  - client_secret
+  - client_secret_wo
+  - client_secret_wo_version
+  - enabled
+  - prompt
+  - max_age
+  - key_id
+  - team_id
+  - tenant
+  - domain
+  - endpoint
+  - realm_name
+  - authorization_server_id
+  - well_known_url
+  - authorization_url
+  - token_url
+  - user_info_url
+  - native_enabled
+  - native_client_ids
+  - project_id

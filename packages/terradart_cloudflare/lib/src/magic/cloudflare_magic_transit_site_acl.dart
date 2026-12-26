@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_site.dart'
+    show CloudflareMagicTransitSite;
+import '../magic/cloudflare_magic_transit_site_lan.dart'
+    show CloudflareMagicTransitSiteLan;
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_acl`.
 const Set<String> _cloudflareMagicTransitSiteAclSensitive = <String>{};
@@ -16,6 +20,8 @@ extension type const MagicTransitSiteAclProtocols._(TfArg<String> _)
   MagicTransitSiteAclProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const MagicTransitSiteAclProtocols.arg(TfArg<String> arg) : this._(arg);
+  MagicTransitSiteAclProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tcp = MagicTransitSiteAclProtocols._(TfArgLiteral('tcp'));
   static const udp = MagicTransitSiteAclProtocols._(TfArgLiteral('udp'));
@@ -36,9 +42,9 @@ final class MagicTransitSiteAclLan1 {
     this.subnets,
   });
 
-  final TfArg<String> lanId;
+  final RefTo<CloudflareMagicTransitSiteLan> lanId;
 
-  final TfArg<String>? lanName;
+  final RefTo<CloudflareMagicTransitSiteLan>? lanName;
 
   final TfArg<List<String>>? portRanges;
 
@@ -48,8 +54,8 @@ final class MagicTransitSiteAclLan1 {
 
   @internal
   Map<String, Object?> encode() => {
-    'lan_id': lanId.toTfJson(),
-    'lan_name': ?lanName?.toTfJson(),
+    'lan_id': lanId.encodeAs('id').toTfJson(),
+    'lan_name': ?lanName?.encodeAs('name').toTfJson(),
     'port_ranges': ?portRanges?.toTfJson(),
     'ports': ?ports?.toTfJson(),
     'subnets': ?subnets?.toTfJson(),
@@ -68,9 +74,9 @@ final class MagicTransitSiteAclLan2 {
     this.subnets,
   });
 
-  final TfArg<String> lanId;
+  final RefTo<CloudflareMagicTransitSiteLan> lanId;
 
-  final TfArg<String>? lanName;
+  final RefTo<CloudflareMagicTransitSiteLan>? lanName;
 
   final TfArg<List<String>>? portRanges;
 
@@ -80,8 +86,8 @@ final class MagicTransitSiteAclLan2 {
 
   @internal
   Map<String, Object?> encode() => {
-    'lan_id': lanId.toTfJson(),
-    'lan_name': ?lanName?.toTfJson(),
+    'lan_id': lanId.encodeAs('id').toTfJson(),
+    'lan_name': ?lanName?.encodeAs('name').toTfJson(),
     'port_ranges': ?portRanges?.toTfJson(),
     'ports': ?ports?.toTfJson(),
     'subnets': ?subnets?.toTfJson(),
@@ -101,8 +107,8 @@ final class CloudflareMagicTransitSiteAcl extends Resource {
     TfArg<String>? description,
     TfArg<bool>? forwardLocally,
     required TfArg<String> name,
-    EnumList<MagicTransitSiteAclProtocols>? protocols,
-    required TfArg<String> siteId,
+    List<MagicTransitSiteAclProtocols>? protocols,
+    required RefTo<CloudflareMagicTransitSite> siteId,
     TfArg<bool>? unidirectional,
     required MagicTransitSiteAclLan1 lan1,
     required MagicTransitSiteAclLan2 lan2,
@@ -117,8 +123,8 @@ final class CloudflareMagicTransitSiteAcl extends Resource {
            'description': ?description,
            'forward_locally': ?forwardLocally,
            'name': name,
-           'protocols': ?protocols,
-           'site_id': siteId,
+           'protocols': ?protocols?.encode(),
+           'site_id': siteId.encodeAs('id'),
            'unidirectional': ?unidirectional,
            'lan_1': TfArg.literal(lan1.encode()),
            'lan_2': TfArg.literal(lan2.encode()),

@@ -18,12 +18,16 @@ export 'src/project/appwrite_project_auth_policies.dart'
         ProjectAuthPoliciesPasswordRotation,
         ProjectAuthPoliciesPasswordStrength;
 export 'src/project/appwrite_project_email_template.dart'
-    show AppwriteProjectEmailTemplate;
+    show
+        AppwriteProjectEmailTemplate,
+        ProjectEmailTemplateLocale,
+        ProjectEmailTemplateType;
 export 'src/project/appwrite_project_environment.dart'
-    show AppwriteProjectEnvironment;
+    show AppwriteProjectEnvironment, ProjectEnvironmentResources;
 export 'src/project/appwrite_project_key.dart' show AppwriteProjectKey;
 export 'src/project/appwrite_project_labels.dart' show AppwriteProjectLabels;
-export 'src/project/appwrite_project_ldap.dart' show AppwriteProjectLdap;
+export 'src/project/appwrite_project_ldap.dart'
+    show AppwriteProjectLdap, ProjectLdapEncryption;
 export 'src/project/appwrite_project_mock_phone.dart'
     show AppwriteProjectMockPhone;
 export 'src/project/appwrite_project_oauth_provider.dart'
@@ -31,9 +35,18 @@ export 'src/project/appwrite_project_oauth_provider.dart'
         AppwriteProjectOauthProvider,
         ProjectOauthProviderClientSecret,
         ProjectOauthProviderClientSecretChoice,
-        ProjectOauthProviderClientSecretWo;
+        ProjectOauthProviderClientSecretWo,
+        ProjectOauthProviderName;
 export 'src/project/appwrite_project_platform.dart'
-    show AppwriteProjectPlatform;
+    show
+        AppwriteProjectPlatform,
+        ProjectPlatformBundleIdentifier,
+        ProjectPlatformIdentifier,
+        ProjectPlatformIdentifierApplicationId,
+        ProjectPlatformIdentifierHostname,
+        ProjectPlatformIdentifierPackageIdentifierName,
+        ProjectPlatformIdentifierPackageName,
+        ProjectPlatformType;
 export 'src/project/appwrite_project_prefs.dart' show AppwriteProjectPrefs;
 export 'src/project/appwrite_project_protocols.dart'
     show AppwriteProjectProtocols;
@@ -44,7 +57,8 @@ export 'src/project/appwrite_project_smtp.dart'
         AppwriteProjectSmtp,
         ProjectSmtpPassword,
         ProjectSmtpPasswordChoice,
-        ProjectSmtpPasswordWo;
+        ProjectSmtpPasswordWo,
+        ProjectSmtpSecure;
 export 'src/project/appwrite_project_variable.dart'
     show
         AppwriteProjectVariable,

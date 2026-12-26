@@ -18,16 +18,16 @@ extension type const BedrockEvaluationJobApplicationType._(TfArg<String> _)
   const BedrockEvaluationJobApplicationType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const modelevaluation = BedrockEvaluationJobApplicationType._(
+  static const modelEvaluation = BedrockEvaluationJobApplicationType._(
     TfArgLiteral('ModelEvaluation'),
   );
-  static const ragevaluation = BedrockEvaluationJobApplicationType._(
+  static const ragEvaluation = BedrockEvaluationJobApplicationType._(
     TfArgLiteral('RagEvaluation'),
   );
 
   static const List<BedrockEvaluationJobApplicationType> values = [
-    modelevaluation,
-    ragevaluation,
+    modelEvaluation,
+    ragEvaluation,
   ];
 }
 
@@ -40,12 +40,12 @@ sealed class BedrockEvaluationJobEvaluationConfig {
 
   /// Sets `automated`.
   const factory BedrockEvaluationJobEvaluationConfig.automated(
-    List<BedrockEvaluationJobAutomated> automated,
+    BedrockEvaluationJobAutomated automated,
   ) = BedrockEvaluationJobEvaluationConfigAutomated;
 
   /// Sets `human`.
   const factory BedrockEvaluationJobEvaluationConfig.human(
-    List<BedrockEvaluationJobHuman> human,
+    BedrockEvaluationJobHuman human,
   ) = BedrockEvaluationJobEvaluationConfigHuman;
 
   /// The Terraform argument this choice sets.
@@ -61,7 +61,7 @@ final class BedrockEvaluationJobEvaluationConfigAutomated
     extends BedrockEvaluationJobEvaluationConfig {
   const BedrockEvaluationJobEvaluationConfigAutomated(this.automated);
 
-  final List<BedrockEvaluationJobAutomated> automated;
+  final BedrockEvaluationJobAutomated automated;
 
   @internal
   @override
@@ -70,7 +70,7 @@ final class BedrockEvaluationJobEvaluationConfigAutomated
   @internal
   @override
   Map<String, Object?> encode() => {
-    'automated': [for (final e in automated) e.encode()],
+    'automated': [automated.encode()],
   };
 }
 
@@ -79,7 +79,7 @@ final class BedrockEvaluationJobEvaluationConfigHuman
     extends BedrockEvaluationJobEvaluationConfig {
   const BedrockEvaluationJobEvaluationConfigHuman(this.human);
 
-  final List<BedrockEvaluationJobHuman> human;
+  final BedrockEvaluationJobHuman human;
 
   @internal
   @override
@@ -88,7 +88,7 @@ final class BedrockEvaluationJobEvaluationConfigHuman
   @internal
   @override
   Map<String, Object?> encode() => {
-    'human': [for (final e in human) e.encode()],
+    'human': [human.encode()],
   };
 }
 
@@ -98,28 +98,23 @@ final class BedrockEvaluationJobEvaluationConfigHuman
 final class BedrockEvaluationJobAutomated {
   const BedrockEvaluationJobAutomated({
     this.customMetricConfig,
-    this.datasetMetricConfig,
+    required this.datasetMetricConfig,
     this.evaluatorModelConfig,
   });
 
-  final List<BedrockEvaluationJobCustomMetricConfig>? customMetricConfig;
+  final BedrockEvaluationJobCustomMetricConfig? customMetricConfig;
 
-  final List<BedrockEvaluationJobDatasetMetricConfig>? datasetMetricConfig;
+  final List<BedrockEvaluationJobDatasetMetricConfig> datasetMetricConfig;
 
-  final List<BedrockEvaluationJobEvaluatorModelConfig>? evaluatorModelConfig;
+  final BedrockEvaluationJobEvaluatorModelConfig? evaluatorModelConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (customMetricConfig != null)
-      'custom_metric_config': [for (final e in customMetricConfig!) e.encode()],
-    if (datasetMetricConfig != null)
-      'dataset_metric_config': [
-        for (final e in datasetMetricConfig!) e.encode(),
-      ],
+      'custom_metric_config': [customMetricConfig!.encode()],
+    'dataset_metric_config': [for (final e in datasetMetricConfig) e.encode()],
     if (evaluatorModelConfig != null)
-      'evaluator_model_config': [
-        for (final e in evaluatorModelConfig!) e.encode(),
-      ],
+      'evaluator_model_config': [evaluatorModelConfig!.encode()],
   };
 }
 
@@ -128,22 +123,18 @@ final class BedrockEvaluationJobAutomated {
 @immutable
 final class BedrockEvaluationJobCustomMetricConfig {
   const BedrockEvaluationJobCustomMetricConfig({
-    this.customMetric,
-    this.evaluatorModelConfig,
+    required this.customMetric,
+    required this.evaluatorModelConfig,
   });
 
-  final List<BedrockEvaluationJobCustomMetricConfigCustomMetric>? customMetric;
+  final List<BedrockEvaluationJobCustomMetricConfigCustomMetric> customMetric;
 
-  final List<BedrockEvaluationJobEvaluatorModelConfig>? evaluatorModelConfig;
+  final BedrockEvaluationJobEvaluatorModelConfig evaluatorModelConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customMetric != null)
-      'custom_metric': [for (final e in customMetric!) e.encode()],
-    if (evaluatorModelConfig != null)
-      'evaluator_model_config': [
-        for (final e in evaluatorModelConfig!) e.encode(),
-      ],
+    'custom_metric': [for (final e in customMetric) e.encode()],
+    'evaluator_model_config': [evaluatorModelConfig.encode()],
   };
 }
 
@@ -152,18 +143,14 @@ final class BedrockEvaluationJobCustomMetricConfig {
 @immutable
 final class BedrockEvaluationJobCustomMetricConfigCustomMetric {
   const BedrockEvaluationJobCustomMetricConfigCustomMetric({
-    this.customMetricDefinition,
+    required this.customMetricDefinition,
   });
 
-  final List<BedrockEvaluationJobCustomMetricDefinition>?
-  customMetricDefinition;
+  final BedrockEvaluationJobCustomMetricDefinition customMetricDefinition;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customMetricDefinition != null)
-      'custom_metric_definition': [
-        for (final e in customMetricDefinition!) e.encode(),
-      ],
+    'custom_metric_definition': [customMetricDefinition.encode()],
   };
 }
 
@@ -196,16 +183,19 @@ final class BedrockEvaluationJobCustomMetricDefinition {
 /// `aws_bedrock_evaluation_job` (derived from provider schema).
 @immutable
 final class BedrockEvaluationJobRatingScale {
-  const BedrockEvaluationJobRatingScale({required this.definition, this.value});
+  const BedrockEvaluationJobRatingScale({
+    required this.definition,
+    required this.value,
+  });
 
   final TfArg<String> definition;
 
-  final List<BedrockEvaluationJobValue>? value;
+  final BedrockEvaluationJobValue value;
 
   @internal
   Map<String, Object?> encode() => {
     'definition': definition.toTfJson(),
-    if (value != null) 'value': [for (final e in value!) e.encode()],
+    'value': [value.encode()],
   };
 }
 
@@ -268,16 +258,15 @@ final class BedrockEvaluationJobStringValue extends BedrockEvaluationJobValue {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class BedrockEvaluationJobEvaluatorModelConfig {
-  const BedrockEvaluationJobEvaluatorModelConfig({this.bedrockEvaluatorModel});
+  const BedrockEvaluationJobEvaluatorModelConfig({
+    required this.bedrockEvaluatorModel,
+  });
 
-  final List<BedrockEvaluationJobBedrockEvaluatorModel>? bedrockEvaluatorModel;
+  final BedrockEvaluationJobBedrockEvaluatorModel bedrockEvaluatorModel;
 
   @internal
   Map<String, Object?> encode() => {
-    if (bedrockEvaluatorModel != null)
-      'bedrock_evaluator_model': [
-        for (final e in bedrockEvaluatorModel!) e.encode(),
-      ],
+    'bedrock_evaluator_model': [bedrockEvaluatorModel.encode()],
   };
 }
 
@@ -306,20 +295,20 @@ final class BedrockEvaluationJobDatasetMetricConfig {
   const BedrockEvaluationJobDatasetMetricConfig({
     required this.metricNames,
     required this.taskType,
-    this.dataset,
+    required this.dataset,
   });
 
   final TfArg<List<String>> metricNames;
 
   final BedrockEvaluationJobTaskType taskType;
 
-  final List<BedrockEvaluationJobDataset>? dataset;
+  final BedrockEvaluationJobDataset dataset;
 
   @internal
   Map<String, Object?> encode() => {
     'metric_names': metricNames.toTfJson(),
     'task_type': taskType.toTfJson(),
-    if (dataset != null) 'dataset': [for (final e in dataset!) e.encode()],
+    'dataset': [dataset.encode()],
   };
 }
 
@@ -338,7 +327,7 @@ extension type const BedrockEvaluationJobTaskType._(TfArg<String> _)
   static const classification = BedrockEvaluationJobTaskType._(
     TfArgLiteral('Classification'),
   );
-  static const questionandanswer = BedrockEvaluationJobTaskType._(
+  static const questionAndAnswer = BedrockEvaluationJobTaskType._(
     TfArgLiteral('QuestionAndAnswer'),
   );
   static const generation = BedrockEvaluationJobTaskType._(
@@ -349,7 +338,7 @@ extension type const BedrockEvaluationJobTaskType._(TfArg<String> _)
   static const List<BedrockEvaluationJobTaskType> values = [
     summarization,
     classification,
-    questionandanswer,
+    questionAndAnswer,
     generation,
     custom,
   ];
@@ -364,13 +353,13 @@ final class BedrockEvaluationJobDataset {
 
   final TfArg<String> name;
 
-  final List<BedrockEvaluationJobDatasetLocation>? datasetLocation;
+  final BedrockEvaluationJobDatasetLocation? datasetLocation;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
     if (datasetLocation != null)
-      'dataset_location': [for (final e in datasetLocation!) e.encode()],
+      'dataset_location': [datasetLocation!.encode()],
   };
 }
 
@@ -393,28 +382,23 @@ final class BedrockEvaluationJobDatasetLocation {
 final class BedrockEvaluationJobHuman {
   const BedrockEvaluationJobHuman({
     this.customMetric,
-    this.datasetMetricConfig,
+    required this.datasetMetricConfig,
     this.humanWorkflowConfig,
   });
 
   final List<BedrockEvaluationJobCustomMetric>? customMetric;
 
-  final List<BedrockEvaluationJobDatasetMetricConfig>? datasetMetricConfig;
+  final List<BedrockEvaluationJobDatasetMetricConfig> datasetMetricConfig;
 
-  final List<BedrockEvaluationJobHumanWorkflowConfig>? humanWorkflowConfig;
+  final BedrockEvaluationJobHumanWorkflowConfig? humanWorkflowConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (customMetric != null)
       'custom_metric': [for (final e in customMetric!) e.encode()],
-    if (datasetMetricConfig != null)
-      'dataset_metric_config': [
-        for (final e in datasetMetricConfig!) e.encode(),
-      ],
+    'dataset_metric_config': [for (final e in datasetMetricConfig) e.encode()],
     if (humanWorkflowConfig != null)
-      'human_workflow_config': [
-        for (final e in humanWorkflowConfig!) e.encode(),
-      ],
+      'human_workflow_config': [humanWorkflowConfig!.encode()],
   };
 }
 
@@ -451,28 +435,28 @@ extension type const BedrockEvaluationJobRatingMethod._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockEvaluationJobRatingMethod.arg(TfArg<String> arg) : this._(arg);
 
-  static const thumbsupdown = BedrockEvaluationJobRatingMethod._(
+  static const thumbsUpDown = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ThumbsUpDown'),
   );
-  static const individuallikertscale = BedrockEvaluationJobRatingMethod._(
+  static const individualLikertScale = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('IndividualLikertScale'),
   );
-  static const comparisonlikertscale = BedrockEvaluationJobRatingMethod._(
+  static const comparisonLikertScale = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ComparisonLikertScale'),
   );
-  static const comparisonchoice = BedrockEvaluationJobRatingMethod._(
+  static const comparisonChoice = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ComparisonChoice'),
   );
-  static const comparisonrank = BedrockEvaluationJobRatingMethod._(
+  static const comparisonRank = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ComparisonRank'),
   );
 
   static const List<BedrockEvaluationJobRatingMethod> values = [
-    thumbsupdown,
-    individuallikertscale,
-    comparisonlikertscale,
-    comparisonchoice,
-    comparisonrank,
+    thumbsUpDown,
+    individualLikertScale,
+    comparisonLikertScale,
+    comparisonChoice,
+    comparisonRank,
   ];
 }
 
@@ -510,7 +494,7 @@ sealed class BedrockEvaluationJobInferenceConfig {
 
   /// Sets `rag_config`.
   const factory BedrockEvaluationJobInferenceConfig.ragConfig(
-    List<BedrockEvaluationJobRagConfig> ragConfig,
+    BedrockEvaluationJobRagConfig ragConfig,
   ) = BedrockEvaluationJobInferenceConfigRagConfig;
 
   /// The Terraform argument this choice sets.
@@ -544,7 +528,7 @@ final class BedrockEvaluationJobInferenceConfigRagConfig
     extends BedrockEvaluationJobInferenceConfig {
   const BedrockEvaluationJobInferenceConfigRagConfig(this.ragConfig);
 
-  final List<BedrockEvaluationJobRagConfig> ragConfig;
+  final BedrockEvaluationJobRagConfig ragConfig;
 
   @internal
   @override
@@ -553,7 +537,7 @@ final class BedrockEvaluationJobInferenceConfigRagConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'rag_config': [for (final e in ragConfig) e.encode()],
+    'rag_config': [ragConfig.encode()],
   };
 }
 
@@ -566,13 +550,12 @@ sealed class BedrockEvaluationJobModel {
 
   /// Sets `bedrock_model`.
   const factory BedrockEvaluationJobModel.bedrockModel(
-    List<BedrockEvaluationJobBedrockModel> bedrockModel,
+    BedrockEvaluationJobBedrockModel bedrockModel,
   ) = BedrockEvaluationJobBedrockModelChoice;
 
   /// Sets `precomputed_inference_source`.
   const factory BedrockEvaluationJobModel.precomputedInferenceSource(
-    List<BedrockEvaluationJobPrecomputedInferenceSource>
-    precomputedInferenceSource,
+    BedrockEvaluationJobPrecomputedInferenceSource precomputedInferenceSource,
   ) = BedrockEvaluationJobModelPrecomputedInferenceSource;
 
   /// The Terraform argument this choice sets.
@@ -588,7 +571,7 @@ final class BedrockEvaluationJobBedrockModelChoice
     extends BedrockEvaluationJobModel {
   const BedrockEvaluationJobBedrockModelChoice(this.bedrockModel);
 
-  final List<BedrockEvaluationJobBedrockModel> bedrockModel;
+  final BedrockEvaluationJobBedrockModel bedrockModel;
 
   @internal
   @override
@@ -597,7 +580,7 @@ final class BedrockEvaluationJobBedrockModelChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'bedrock_model': [for (final e in bedrockModel) e.encode()],
+    'bedrock_model': [bedrockModel.encode()],
   };
 }
 
@@ -608,7 +591,7 @@ final class BedrockEvaluationJobModelPrecomputedInferenceSource
     this.precomputedInferenceSource,
   );
 
-  final List<BedrockEvaluationJobPrecomputedInferenceSource>
+  final BedrockEvaluationJobPrecomputedInferenceSource
   precomputedInferenceSource;
 
   @internal
@@ -618,9 +601,7 @@ final class BedrockEvaluationJobModelPrecomputedInferenceSource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'precomputed_inference_source': [
-      for (final e in precomputedInferenceSource) e.encode(),
-    ],
+    'precomputed_inference_source': [precomputedInferenceSource.encode()],
   };
 }
 
@@ -638,14 +619,14 @@ final class BedrockEvaluationJobBedrockModel {
 
   final TfArg<String> modelIdentifier;
 
-  final List<BedrockEvaluationJobPerformanceConfig>? performanceConfig;
+  final BedrockEvaluationJobPerformanceConfig? performanceConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'inference_params': ?inferenceParams?.toTfJson(),
     'model_identifier': modelIdentifier.toTfJson(),
     if (performanceConfig != null)
-      'performance_config': [for (final e in performanceConfig!) e.encode()],
+      'performance_config': [performanceConfig!.encode()],
   };
 }
 
@@ -705,13 +686,12 @@ sealed class BedrockEvaluationJobRagConfig {
 
   /// Sets `knowledge_base_config`.
   const factory BedrockEvaluationJobRagConfig.knowledgeBaseConfig(
-    List<BedrockEvaluationJobKnowledgeBaseConfig> knowledgeBaseConfig,
+    BedrockEvaluationJobKnowledgeBaseConfig knowledgeBaseConfig,
   ) = BedrockEvaluationJobRagConfigKnowledgeBaseConfig;
 
   /// Sets `precomputed_rag_source_config`.
   const factory BedrockEvaluationJobRagConfig.precomputedRagSourceConfig(
-    List<BedrockEvaluationJobPrecomputedRagSourceConfig>
-    precomputedRagSourceConfig,
+    BedrockEvaluationJobPrecomputedRagSourceConfig precomputedRagSourceConfig,
   ) = BedrockEvaluationJobRagConfigPrecomputedRagSourceConfig;
 
   /// The Terraform argument this choice sets.
@@ -729,7 +709,7 @@ final class BedrockEvaluationJobRagConfigKnowledgeBaseConfig
     this.knowledgeBaseConfig,
   );
 
-  final List<BedrockEvaluationJobKnowledgeBaseConfig> knowledgeBaseConfig;
+  final BedrockEvaluationJobKnowledgeBaseConfig knowledgeBaseConfig;
 
   @internal
   @override
@@ -738,7 +718,7 @@ final class BedrockEvaluationJobRagConfigKnowledgeBaseConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'knowledge_base_config': [for (final e in knowledgeBaseConfig) e.encode()],
+    'knowledge_base_config': [knowledgeBaseConfig.encode()],
   };
 }
 
@@ -749,7 +729,7 @@ final class BedrockEvaluationJobRagConfigPrecomputedRagSourceConfig
     this.precomputedRagSourceConfig,
   );
 
-  final List<BedrockEvaluationJobPrecomputedRagSourceConfig>
+  final BedrockEvaluationJobPrecomputedRagSourceConfig
   precomputedRagSourceConfig;
 
   @internal
@@ -759,9 +739,7 @@ final class BedrockEvaluationJobRagConfigPrecomputedRagSourceConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'precomputed_rag_source_config': [
-      for (final e in precomputedRagSourceConfig) e.encode(),
-    ],
+    'precomputed_rag_source_config': [precomputedRagSourceConfig.encode()],
   };
 }
 
@@ -774,13 +752,12 @@ sealed class BedrockEvaluationJobKnowledgeBaseConfig {
 
   /// Sets `retrieve_and_generate_config`.
   const factory BedrockEvaluationJobKnowledgeBaseConfig.retrieveAndGenerateConfig(
-    List<BedrockEvaluationJobRetrieveAndGenerateConfig>
-    retrieveAndGenerateConfig,
+    BedrockEvaluationJobRetrieveAndGenerateConfig retrieveAndGenerateConfig,
   ) = BedrockEvaluationJobKnowledgeBaseConfigRetrieveAndGenerateConfig;
 
   /// Sets `retrieve_config`.
   const factory BedrockEvaluationJobKnowledgeBaseConfig.retrieveConfig(
-    List<BedrockEvaluationJobRetrieveConfig> retrieveConfig,
+    BedrockEvaluationJobRetrieveConfig retrieveConfig,
   ) = BedrockEvaluationJobKnowledgeBaseConfigRetrieveConfig;
 
   /// The Terraform argument this choice sets.
@@ -798,8 +775,7 @@ final class BedrockEvaluationJobKnowledgeBaseConfigRetrieveAndGenerateConfig
     this.retrieveAndGenerateConfig,
   );
 
-  final List<BedrockEvaluationJobRetrieveAndGenerateConfig>
-  retrieveAndGenerateConfig;
+  final BedrockEvaluationJobRetrieveAndGenerateConfig retrieveAndGenerateConfig;
 
   @internal
   @override
@@ -808,9 +784,7 @@ final class BedrockEvaluationJobKnowledgeBaseConfigRetrieveAndGenerateConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'retrieve_and_generate_config': [
-      for (final e in retrieveAndGenerateConfig) e.encode(),
-    ],
+    'retrieve_and_generate_config': [retrieveAndGenerateConfig.encode()],
   };
 }
 
@@ -821,7 +795,7 @@ final class BedrockEvaluationJobKnowledgeBaseConfigRetrieveConfig
     this.retrieveConfig,
   );
 
-  final List<BedrockEvaluationJobRetrieveConfig> retrieveConfig;
+  final BedrockEvaluationJobRetrieveConfig retrieveConfig;
 
   @internal
   @override
@@ -830,7 +804,7 @@ final class BedrockEvaluationJobKnowledgeBaseConfigRetrieveConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'retrieve_config': [for (final e in retrieveConfig) e.encode()],
+    'retrieve_config': [retrieveConfig.encode()],
   };
 }
 
@@ -848,17 +822,14 @@ final class BedrockEvaluationJobRetrieveAndGenerateConfig {
 
   final TfArg<String> modelArn;
 
-  final List<BedrockEvaluationJobRetrievalConfiguration>?
-  retrievalConfiguration;
+  final BedrockEvaluationJobRetrievalConfiguration? retrievalConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'knowledge_base_id': knowledgeBaseId.toTfJson(),
     'model_arn': modelArn.toTfJson(),
     if (retrievalConfiguration != null)
-      'retrieval_configuration': [
-        for (final e in retrievalConfiguration!) e.encode(),
-      ],
+      'retrieval_configuration': [retrievalConfiguration!.encode()],
   };
 }
 
@@ -867,18 +838,14 @@ final class BedrockEvaluationJobRetrieveAndGenerateConfig {
 @immutable
 final class BedrockEvaluationJobRetrievalConfiguration {
   const BedrockEvaluationJobRetrievalConfiguration({
-    this.vectorSearchConfiguration,
+    required this.vectorSearchConfiguration,
   });
 
-  final List<BedrockEvaluationJobVectorSearchConfiguration>?
-  vectorSearchConfiguration;
+  final BedrockEvaluationJobVectorSearchConfiguration vectorSearchConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (vectorSearchConfiguration != null)
-      'vector_search_configuration': [
-        for (final e in vectorSearchConfiguration!) e.encode(),
-      ],
+    'vector_search_configuration': [vectorSearchConfiguration.encode()],
   };
 }
 
@@ -908,7 +875,7 @@ final class BedrockEvaluationJobRetrieveConfig {
 
   final TfArg<String> knowledgeBaseId;
 
-  final List<BedrockEvaluationJobKnowledgeBaseRetrievalConfiguration>?
+  final BedrockEvaluationJobKnowledgeBaseRetrievalConfiguration?
   knowledgeBaseRetrievalConfiguration;
 
   @internal
@@ -916,7 +883,7 @@ final class BedrockEvaluationJobRetrieveConfig {
     'knowledge_base_id': knowledgeBaseId.toTfJson(),
     if (knowledgeBaseRetrievalConfiguration != null)
       'knowledge_base_retrieval_configuration': [
-        for (final e in knowledgeBaseRetrievalConfiguration!) e.encode(),
+        knowledgeBaseRetrievalConfiguration!.encode(),
       ],
   };
 }
@@ -926,18 +893,14 @@ final class BedrockEvaluationJobRetrieveConfig {
 @immutable
 final class BedrockEvaluationJobKnowledgeBaseRetrievalConfiguration {
   const BedrockEvaluationJobKnowledgeBaseRetrievalConfiguration({
-    this.vectorSearchConfiguration,
+    required this.vectorSearchConfiguration,
   });
 
-  final List<BedrockEvaluationJobVectorSearchConfiguration>?
-  vectorSearchConfiguration;
+  final BedrockEvaluationJobVectorSearchConfiguration vectorSearchConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (vectorSearchConfiguration != null)
-      'vector_search_configuration': [
-        for (final e in vectorSearchConfiguration!) e.encode(),
-      ],
+    'vector_search_configuration': [vectorSearchConfiguration.encode()],
   };
 }
 
@@ -950,13 +913,13 @@ sealed class BedrockEvaluationJobPrecomputedRagSourceConfig {
 
   /// Sets `retrieve_and_generate_source_config`.
   const factory BedrockEvaluationJobPrecomputedRagSourceConfig.retrieveAndGenerateSourceConfig(
-    List<BedrockEvaluationJobRetrieveAndGenerateSourceConfig>
+    BedrockEvaluationJobRetrieveAndGenerateSourceConfig
     retrieveAndGenerateSourceConfig,
   ) = BedrockEvaluationJobPrecomputedRagSourceConfigRetrieveAndGenerateSourceConfig;
 
   /// Sets `retrieve_source_config`.
   const factory BedrockEvaluationJobPrecomputedRagSourceConfig.retrieveSourceConfig(
-    List<BedrockEvaluationJobRetrieveSourceConfig> retrieveSourceConfig,
+    BedrockEvaluationJobRetrieveSourceConfig retrieveSourceConfig,
   ) = BedrockEvaluationJobPrecomputedRagSourceConfigRetrieveSourceConfig;
 
   /// The Terraform argument this choice sets.
@@ -974,7 +937,7 @@ final class BedrockEvaluationJobPrecomputedRagSourceConfigRetrieveAndGenerateSou
     this.retrieveAndGenerateSourceConfig,
   );
 
-  final List<BedrockEvaluationJobRetrieveAndGenerateSourceConfig>
+  final BedrockEvaluationJobRetrieveAndGenerateSourceConfig
   retrieveAndGenerateSourceConfig;
 
   @internal
@@ -985,7 +948,7 @@ final class BedrockEvaluationJobPrecomputedRagSourceConfigRetrieveAndGenerateSou
   @override
   Map<String, Object?> encode() => {
     'retrieve_and_generate_source_config': [
-      for (final e in retrieveAndGenerateSourceConfig) e.encode(),
+      retrieveAndGenerateSourceConfig.encode(),
     ],
   };
 }
@@ -997,7 +960,7 @@ final class BedrockEvaluationJobPrecomputedRagSourceConfigRetrieveSourceConfig
     this.retrieveSourceConfig,
   );
 
-  final List<BedrockEvaluationJobRetrieveSourceConfig> retrieveSourceConfig;
+  final BedrockEvaluationJobRetrieveSourceConfig retrieveSourceConfig;
 
   @internal
   @override
@@ -1006,9 +969,7 @@ final class BedrockEvaluationJobPrecomputedRagSourceConfigRetrieveSourceConfig
   @internal
   @override
   Map<String, Object?> encode() => {
-    'retrieve_source_config': [
-      for (final e in retrieveSourceConfig) e.encode(),
-    ],
+    'retrieve_source_config': [retrieveSourceConfig.encode()],
   };
 }
 
@@ -1068,9 +1029,9 @@ final class AwsBedrockEvaluationJob extends Resource {
     required RefTo<AwsIamRole> roleArn,
     TfArg<bool>? skipDestroy,
     TfArg<Map<String, String>>? tags,
-    List<BedrockEvaluationJobEvaluationConfig>? evaluationConfig,
-    List<BedrockEvaluationJobInferenceConfig>? inferenceConfig,
-    List<BedrockEvaluationJobOutputDataConfig>? outputDataConfig,
+    required BedrockEvaluationJobEvaluationConfig evaluationConfig,
+    required BedrockEvaluationJobInferenceConfig inferenceConfig,
+    required BedrockEvaluationJobOutputDataConfig outputDataConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1086,18 +1047,9 @@ final class AwsBedrockEvaluationJob extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
            'skip_destroy': ?skipDestroy,
            'tags': ?tags,
-           if (evaluationConfig != null)
-             'evaluation_config': TfArg.literal([
-               for (final e in evaluationConfig) e.encode(),
-             ]),
-           if (inferenceConfig != null)
-             'inference_config': TfArg.literal([
-               for (final e in inferenceConfig) e.encode(),
-             ]),
-           if (outputDataConfig != null)
-             'output_data_config': TfArg.literal([
-               for (final e in outputDataConfig) e.encode(),
-             ]),
+           'evaluation_config': TfArg.literal([evaluationConfig.encode()]),
+           'inference_config': TfArg.literal([inferenceConfig.encode()]),
+           'output_data_config': TfArg.literal([outputDataConfig.encode()]),
          },
        );
 

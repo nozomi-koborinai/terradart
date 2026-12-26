@@ -28,28 +28,24 @@ final class CognitoLogDeliveryConfigurationLogConfigurations {
 
   final CognitoLogDeliveryConfigurationLogLevel logLevel;
 
-  final List<CognitoLogDeliveryConfigurationCloudWatchLogsConfiguration>?
+  final CognitoLogDeliveryConfigurationCloudWatchLogsConfiguration?
   cloudWatchLogsConfiguration;
 
-  final List<CognitoLogDeliveryConfigurationFirehoseConfiguration>?
+  final CognitoLogDeliveryConfigurationFirehoseConfiguration?
   firehoseConfiguration;
 
-  final List<CognitoLogDeliveryConfigurationS3Configuration>? s3Configuration;
+  final CognitoLogDeliveryConfigurationS3Configuration? s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
     'event_source': eventSource.toTfJson(),
     'log_level': logLevel.toTfJson(),
     if (cloudWatchLogsConfiguration != null)
-      'cloud_watch_logs_configuration': [
-        for (final e in cloudWatchLogsConfiguration!) e.encode(),
-      ],
+      'cloud_watch_logs_configuration': [cloudWatchLogsConfiguration!.encode()],
     if (firehoseConfiguration != null)
-      'firehose_configuration': [
-        for (final e in firehoseConfiguration!) e.encode(),
-      ],
+      'firehose_configuration': [firehoseConfiguration!.encode()],
     if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+      's3_configuration': [s3Configuration!.encode()],
   };
 }
 
@@ -65,16 +61,16 @@ extension type const CognitoLogDeliveryConfigurationEventSource._(
   const CognitoLogDeliveryConfigurationEventSource.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const usernotification = CognitoLogDeliveryConfigurationEventSource._(
+  static const userNotification = CognitoLogDeliveryConfigurationEventSource._(
     TfArgLiteral('userNotification'),
   );
-  static const userauthevents = CognitoLogDeliveryConfigurationEventSource._(
+  static const userAuthEvents = CognitoLogDeliveryConfigurationEventSource._(
     TfArgLiteral('userAuthEvents'),
   );
 
   static const List<CognitoLogDeliveryConfigurationEventSource> values = [
-    usernotification,
-    userauthevents,
+    userNotification,
+    userAuthEvents,
   ];
 }
 
@@ -151,7 +147,8 @@ final class AwsCognitoLogDeliveryConfiguration extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsCognitoUserPool> userPoolId,
-    List<CognitoLogDeliveryConfigurationLogConfigurations>? logConfigurations,
+    required List<CognitoLogDeliveryConfigurationLogConfigurations>
+    logConfigurations,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -161,10 +158,9 @@ final class AwsCognitoLogDeliveryConfiguration extends Resource {
          argMap: {
            'region': ?region,
            'user_pool_id': userPoolId.encodeAs('id'),
-           if (logConfigurations != null)
-             'log_configurations': TfArg.literal([
-               for (final e in logConfigurations) e.encode(),
-             ]),
+           'log_configurations': TfArg.literal([
+             for (final e in logConfigurations) e.encode(),
+           ]),
          },
        );
 

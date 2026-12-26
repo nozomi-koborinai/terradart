@@ -101,6 +101,7 @@ class IrMerger {
       nesting: n.nesting,
       minItems: n.minItems,
       maxItems: n.maxItems,
+      singleInList: n.singleInList,
       block: _mergeBlock(n.block, overrides, myKey),
       constraints: mergedConstraints,
       description: n.description,

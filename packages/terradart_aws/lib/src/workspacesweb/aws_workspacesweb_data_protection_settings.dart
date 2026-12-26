@@ -16,7 +16,7 @@ final class WorkspaceswebDataProtectionSettingsInlineRedactionConfiguration {
     this.globalConfidenceLevel,
     this.globalEnforcedUrls,
     this.globalExemptUrls,
-    this.inlineRedactionPattern,
+    required this.inlineRedactionPattern,
   });
 
   final TfArg<num>? globalConfidenceLevel;
@@ -25,7 +25,7 @@ final class WorkspaceswebDataProtectionSettingsInlineRedactionConfiguration {
 
   final TfArg<List<String>>? globalExemptUrls;
 
-  final List<WorkspaceswebDataProtectionSettingsInlineRedactionPattern>?
+  final List<WorkspaceswebDataProtectionSettingsInlineRedactionPattern>
   inlineRedactionPattern;
 
   @internal
@@ -33,10 +33,9 @@ final class WorkspaceswebDataProtectionSettingsInlineRedactionConfiguration {
     'global_confidence_level': ?globalConfidenceLevel?.toTfJson(),
     'global_enforced_urls': ?globalEnforcedUrls?.toTfJson(),
     'global_exempt_urls': ?globalExemptUrls?.toTfJson(),
-    if (inlineRedactionPattern != null)
-      'inline_redaction_pattern': [
-        for (final e in inlineRedactionPattern!) e.encode(),
-      ],
+    'inline_redaction_pattern': [
+      for (final e in inlineRedactionPattern) e.encode(),
+    ],
   };
 }
 
@@ -61,7 +60,7 @@ final class WorkspaceswebDataProtectionSettingsInlineRedactionPattern {
 
   final TfArg<List<String>>? exemptUrls;
 
-  final List<WorkspaceswebDataProtectionSettingsCustomPattern>? customPattern;
+  final WorkspaceswebDataProtectionSettingsCustomPattern? customPattern;
 
   final List<WorkspaceswebDataProtectionSettingsRedactionPlaceHolder>?
   redactionPlaceHolder;
@@ -72,8 +71,7 @@ final class WorkspaceswebDataProtectionSettingsInlineRedactionPattern {
     'confidence_level': ?confidenceLevel?.toTfJson(),
     'enforced_urls': ?enforcedUrls?.toTfJson(),
     'exempt_urls': ?exemptUrls?.toTfJson(),
-    if (customPattern != null)
-      'custom_pattern': [for (final e in customPattern!) e.encode()],
+    if (customPattern != null) 'custom_pattern': [customPattern!.encode()],
     if (redactionPlaceHolder != null)
       'redaction_place_holder': [
         for (final e in redactionPlaceHolder!) e.encode(),
@@ -145,13 +143,13 @@ extension type const WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const customtext =
+  static const customText =
       WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType._(
         TfArgLiteral('CustomText'),
       );
 
   static const List<WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType>
-  values = [customtext];
+  values = [customText];
 }
 
 /// Factory wrapper for `aws_workspacesweb_data_protection_settings`.
@@ -164,7 +162,7 @@ final class AwsWorkspaceswebDataProtectionSettings extends Resource {
     required TfArg<String> displayName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<WorkspaceswebDataProtectionSettingsInlineRedactionConfiguration>?
+    WorkspaceswebDataProtectionSettingsInlineRedactionConfiguration?
     inlineRedactionConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -181,7 +179,7 @@ final class AwsWorkspaceswebDataProtectionSettings extends Resource {
            'tags': ?tags,
            if (inlineRedactionConfiguration != null)
              'inline_redaction_configuration': TfArg.literal([
-               for (final e in inlineRedactionConfiguration) e.encode(),
+               inlineRedactionConfiguration.encode(),
              ]),
          },
        );

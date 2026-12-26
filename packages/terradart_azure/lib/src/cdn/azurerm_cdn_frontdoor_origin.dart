@@ -53,7 +53,7 @@ extension type const CdnFrontdoorOriginTargetType._(TfArg<String> _)
   static const gateway = CdnFrontdoorOriginTargetType._(
     TfArgLiteral('Gateway'),
   );
-  static const managedenvironments = CdnFrontdoorOriginTargetType._(
+  static const managedEnvironments = CdnFrontdoorOriginTargetType._(
     TfArgLiteral('managedEnvironments'),
   );
   static const sites = CdnFrontdoorOriginTargetType._(TfArgLiteral('sites'));
@@ -66,7 +66,7 @@ extension type const CdnFrontdoorOriginTargetType._(TfArg<String> _)
     blob,
     blobSecondary,
     gateway,
-    managedenvironments,
+    managedEnvironments,
     sites,
     web,
     webSecondary,

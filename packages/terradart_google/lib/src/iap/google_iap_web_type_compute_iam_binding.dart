@@ -43,7 +43,7 @@ final class GoogleIapWebTypeComputeIamBinding extends Resource {
   GoogleIapWebTypeComputeIamBinding(
     super.localName, {
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapWebTypeComputeIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -54,7 +54,7 @@ final class GoogleIapWebTypeComputeIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

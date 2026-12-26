@@ -294,7 +294,7 @@ extension type const DatasyncLocationHdfsRpcProtection._(TfArg<String> _)
 final class AwsDatasyncLocationHdfs extends Resource {
   AwsDatasyncLocationHdfs(
     super.localName, {
-    required TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns,
+    required List<RefTo<AwsDatasyncAgent>> agentArns,
     DatasyncLocationHdfsAuthenticationType? authenticationType,
     TfArg<num>? blockSize,
     DatasyncLocationHdfsKerberosKeytab? kerberosKeytab,

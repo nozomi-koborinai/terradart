@@ -36,7 +36,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationRule {
 
   final TfArg<String>? selectionCriteria;
 
-  final EnumList<
+  final List<
     ObservabilityadminTelemetryRuleForOrganizationTelemetrySourceTypes
   >?
   telemetrySourceTypes;
@@ -44,9 +44,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationRule {
   final ObservabilityadminTelemetryRuleForOrganizationTelemetryType
   telemetryType;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationDestinationConfiguration
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationDestinationConfiguration?
   destinationConfiguration;
 
   @internal
@@ -60,9 +58,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationRule {
     'telemetry_source_types': ?telemetrySourceTypes?.toTfJson(),
     'telemetry_type': telemetryType.toTfJson(),
     if (destinationConfiguration != null)
-      'destination_configuration': [
-        for (final e in destinationConfiguration!) e.encode(),
-      ],
+      'destination_configuration': [destinationConfiguration!.encode()],
   };
 }
 
@@ -93,7 +89,7 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::Lambda::Function'),
       );
-  static const awsCloudtrail =
+  static const awsCloudTrail =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::CloudTrail'),
       );
@@ -101,59 +97,59 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::EKS::Cluster'),
       );
-  static const awsWafv2Webacl =
+  static const awsWafv2WebAcl =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::WAFv2::WebACL'),
       );
-  static const awsElasticloadbalancingv2Loadbalancer =
+  static const awsElasticLoadBalancingV2LoadBalancer =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::ElasticLoadBalancingV2::LoadBalancer'),
       );
-  static const awsRoute53resolverResolverendpoint =
+  static const awsRoute53resolverResolverEndpoint =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::Route53Resolver::ResolverEndpoint'),
       );
-  static const awsBedrockagentcoreRuntime =
+  static const awsBedrockAgentCoreRuntime =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Runtime'),
       );
-  static const awsBedrockagentcoreBrowser =
+  static const awsBedrockAgentCoreBrowser =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Browser'),
       );
-  static const awsBedrockagentcoreCodeinterpreter =
+  static const awsBedrockAgentCoreCodeInterpreter =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::CodeInterpreter'),
       );
-  static const awsBedrockagentcoreGateway =
+  static const awsBedrockAgentCoreGateway =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Gateway'),
       );
-  static const awsBedrockagentcoreMemory =
+  static const awsBedrockAgentCoreMemory =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::Memory'),
       );
-  static const awsBedrockagentcoreWorkloadidentity =
+  static const awsBedrockAgentCoreWorkloadIdentity =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::WorkloadIdentity'),
       );
-  static const awsBedrockagentcorePaymentmanager =
+  static const awsBedrockAgentCorePaymentManager =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::BedrockAgentCore::PaymentManager'),
       );
-  static const awsSecurityhubHub =
+  static const awsSecurityHubHub =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::SecurityHub::Hub'),
       );
-  static const awsCloudfrontDistribution =
+  static const awsCloudFrontDistribution =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::CloudFront::Distribution'),
       );
-  static const awsSecurityhubHubv2 =
+  static const awsSecurityHubHubV2 =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::SecurityHub::HubV2'),
       );
-  static const awsCloudwatchOtelenrichment =
+  static const awsCloudWatchOtelEnrichment =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::CloudWatch::OTelEnrichment'),
       );
@@ -165,11 +161,11 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::S3::Bucket'),
       );
-  static const awsBedrockKnowledgebase =
+  static const awsBedrockKnowledgeBase =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::Bedrock::KnowledgeBase'),
       );
-  static const awsXrayTransactionsearchconfig =
+  static const awsXrayTransactionSearchConfig =
       ObservabilityadminTelemetryRuleForOrganizationResourceType._(
         TfArgLiteral('AWS::XRay::TransactionSearchConfig'),
       );
@@ -179,26 +175,26 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationResourceType.
     awsEc2Instance,
     awsEc2Vpc,
     awsLambdaFunction,
-    awsCloudtrail,
+    awsCloudTrail,
     awsEksCluster,
-    awsWafv2Webacl,
-    awsElasticloadbalancingv2Loadbalancer,
-    awsRoute53resolverResolverendpoint,
-    awsBedrockagentcoreRuntime,
-    awsBedrockagentcoreBrowser,
-    awsBedrockagentcoreCodeinterpreter,
-    awsBedrockagentcoreGateway,
-    awsBedrockagentcoreMemory,
-    awsBedrockagentcoreWorkloadidentity,
-    awsBedrockagentcorePaymentmanager,
-    awsSecurityhubHub,
-    awsCloudfrontDistribution,
-    awsSecurityhubHubv2,
-    awsCloudwatchOtelenrichment,
+    awsWafv2WebAcl,
+    awsElasticLoadBalancingV2LoadBalancer,
+    awsRoute53resolverResolverEndpoint,
+    awsBedrockAgentCoreRuntime,
+    awsBedrockAgentCoreBrowser,
+    awsBedrockAgentCoreCodeInterpreter,
+    awsBedrockAgentCoreGateway,
+    awsBedrockAgentCoreMemory,
+    awsBedrockAgentCoreWorkloadIdentity,
+    awsBedrockAgentCorePaymentManager,
+    awsSecurityHubHub,
+    awsCloudFrontDistribution,
+    awsSecurityHubHubV2,
+    awsCloudWatchOtelEnrichment,
     awsMskCluster,
     awsS3Bucket,
-    awsBedrockKnowledgebase,
-    awsXrayTransactionsearchconfig,
+    awsBedrockKnowledgeBase,
+    awsXrayTransactionSearchConfig,
   ];
 }
 
@@ -216,6 +212,9 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationTelemetrySour
   const ObservabilityadminTelemetryRuleForOrganizationTelemetrySourceTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ObservabilityadminTelemetryRuleForOrganizationTelemetrySourceTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const vpcFlowLogs =
       ObservabilityadminTelemetryRuleForOrganizationTelemetrySourceTypes._(
@@ -319,34 +318,22 @@ final class ObservabilityadminTelemetryRuleForOrganizationDestinationConfigurati
 
   final TfArg<num>? retentionInDays;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationCloudtrailParameters
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationCloudtrailParameters?
   cloudtrailParameters;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationElbLoadBalancerLoggingParameters
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationElbLoadBalancerLoggingParameters?
   elbLoadBalancerLoggingParameters;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationLogDeliveryParameters
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationLogDeliveryParameters?
   logDeliveryParameters;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationMskMonitoringParameters
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationMskMonitoringParameters?
   mskMonitoringParameters;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationVpcFlowLogParameters
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationVpcFlowLogParameters?
   vpcFlowLogParameters;
 
-  final List<
-    ObservabilityadminTelemetryRuleForOrganizationWafLoggingParameters
-  >?
+  final ObservabilityadminTelemetryRuleForOrganizationWafLoggingParameters?
   wafLoggingParameters;
 
   @internal
@@ -355,29 +342,19 @@ final class ObservabilityadminTelemetryRuleForOrganizationDestinationConfigurati
     'destination_type': ?destinationType?.toTfJson(),
     'retention_in_days': ?retentionInDays?.toTfJson(),
     if (cloudtrailParameters != null)
-      'cloudtrail_parameters': [
-        for (final e in cloudtrailParameters!) e.encode(),
-      ],
+      'cloudtrail_parameters': [cloudtrailParameters!.encode()],
     if (elbLoadBalancerLoggingParameters != null)
       'elb_load_balancer_logging_parameters': [
-        for (final e in elbLoadBalancerLoggingParameters!) e.encode(),
+        elbLoadBalancerLoggingParameters!.encode(),
       ],
     if (logDeliveryParameters != null)
-      'log_delivery_parameters': [
-        for (final e in logDeliveryParameters!) e.encode(),
-      ],
+      'log_delivery_parameters': [logDeliveryParameters!.encode()],
     if (mskMonitoringParameters != null)
-      'msk_monitoring_parameters': [
-        for (final e in mskMonitoringParameters!) e.encode(),
-      ],
+      'msk_monitoring_parameters': [mskMonitoringParameters!.encode()],
     if (vpcFlowLogParameters != null)
-      'vpc_flow_log_parameters': [
-        for (final e in vpcFlowLogParameters!) e.encode(),
-      ],
+      'vpc_flow_log_parameters': [vpcFlowLogParameters!.encode()],
     if (wafLoggingParameters != null)
-      'waf_logging_parameters': [
-        for (final e in wafLoggingParameters!) e.encode(),
-      ],
+      'waf_logging_parameters': [wafLoggingParameters!.encode()],
   };
 }
 
@@ -548,8 +525,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationLogDeliveryParameters 
     this.logTypes,
   });
 
-  final EnumList<ObservabilityadminTelemetryRuleForOrganizationLogTypes>?
-  logTypes;
+  final List<ObservabilityadminTelemetryRuleForOrganizationLogTypes>? logTypes;
 
   @internal
   Map<String, Object?> encode() => {'log_types': ?logTypes?.toTfJson()};
@@ -568,6 +544,9 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationLogTypes._(
   const ObservabilityadminTelemetryRuleForOrganizationLogTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  ObservabilityadminTelemetryRuleForOrganizationLogTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const applicationLogs =
       ObservabilityadminTelemetryRuleForOrganizationLogTypes._(
@@ -711,7 +690,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationWafLoggingParameters {
 
   final ObservabilityadminTelemetryRuleForOrganizationLogType? logType;
 
-  final List<ObservabilityadminTelemetryRuleForOrganizationLoggingFilter>?
+  final ObservabilityadminTelemetryRuleForOrganizationLoggingFilter?
   loggingFilter;
 
   final List<ObservabilityadminTelemetryRuleForOrganizationRedactedFields>?
@@ -720,8 +699,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationWafLoggingParameters {
   @internal
   Map<String, Object?> encode() => {
     'log_type': ?logType?.toTfJson(),
-    if (loggingFilter != null)
-      'logging_filter': [for (final e in loggingFilter!) e.encode()],
+    if (loggingFilter != null) 'logging_filter': [loggingFilter!.encode()],
     if (redactedFields != null)
       'redacted_fields': [for (final e in redactedFields!) e.encode()],
   };
@@ -880,27 +858,72 @@ extension type const ObservabilityadminTelemetryRuleForOrganizationRequirement._
   values = [meetsAll, meetsAny];
 }
 
-/// Typed helper for the `rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions` block of
-/// `aws_observabilityadmin_telemetry_rule_for_organization` (derived from provider schema).
-@immutable
-final class ObservabilityadminTelemetryRuleForOrganizationConditions {
-  const ObservabilityadminTelemetryRuleForOrganizationConditions({
-    this.actionCondition,
-    this.labelNameCondition,
-  });
+/// Exactly one of `action_condition`, `label_name_condition` on the `rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions` block of `aws_observabilityadmin_telemetry_rule_for_organization`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.actionCondition(...)`.
+sealed class ObservabilityadminTelemetryRuleForOrganizationConditions {
+  const ObservabilityadminTelemetryRuleForOrganizationConditions();
 
-  final List<ObservabilityadminTelemetryRuleForOrganizationActionCondition>?
+  /// Sets `action_condition`.
+  const factory ObservabilityadminTelemetryRuleForOrganizationConditions.actionCondition(
+    ObservabilityadminTelemetryRuleForOrganizationActionCondition
+    actionCondition,
+  ) = ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition;
+
+  /// Sets `label_name_condition`.
+  const factory ObservabilityadminTelemetryRuleForOrganizationConditions.labelNameCondition(
+    ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition
+    labelNameCondition,
+  ) = ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ObservabilityadminTelemetryRuleForOrganizationConditions.actionCondition] choice: sets `action_condition`.
+final class ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition
+    extends ObservabilityadminTelemetryRuleForOrganizationConditions {
+  const ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition(
+    this.actionCondition,
+  );
+
+  final ObservabilityadminTelemetryRuleForOrganizationActionCondition
   actionCondition;
 
-  final List<ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition>?
+  @internal
+  @override
+  String get blockKey => 'action_condition';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'action_condition': [actionCondition.encode()],
+  };
+}
+
+/// The [ObservabilityadminTelemetryRuleForOrganizationConditions.labelNameCondition] choice: sets `label_name_condition`.
+final class ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition
+    extends ObservabilityadminTelemetryRuleForOrganizationConditions {
+  const ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition(
+    this.labelNameCondition,
+  );
+
+  final ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition
   labelNameCondition;
 
   @internal
+  @override
+  String get blockKey => 'label_name_condition';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (actionCondition != null)
-      'action_condition': [for (final e in actionCondition!) e.encode()],
-    if (labelNameCondition != null)
-      'label_name_condition': [for (final e in labelNameCondition!) e.encode()],
+    'label_name_condition': [labelNameCondition.encode()],
   };
 }
 
@@ -988,7 +1011,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationRedactedFields {
 
   final TfArg<String>? uriPath;
 
-  final List<ObservabilityadminTelemetryRuleForOrganizationSingleHeader>?
+  final ObservabilityadminTelemetryRuleForOrganizationSingleHeader?
   singleHeader;
 
   @internal
@@ -996,8 +1019,7 @@ final class ObservabilityadminTelemetryRuleForOrganizationRedactedFields {
     'method': ?method?.toTfJson(),
     'query_string': ?queryString?.toTfJson(),
     'uri_path': ?uriPath?.toTfJson(),
-    if (singleHeader != null)
-      'single_header': [for (final e in singleHeader!) e.encode()],
+    if (singleHeader != null) 'single_header': [singleHeader!.encode()],
   };
 }
 
@@ -1022,7 +1044,7 @@ final class AwsObservabilityadminTelemetryRuleForOrganization extends Resource {
     TfArg<String>? region,
     required TfArg<String> ruleName,
     TfArg<Map<String, String>>? tags,
-    List<ObservabilityadminTelemetryRuleForOrganizationRule>? rule,
+    required ObservabilityadminTelemetryRuleForOrganizationRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1033,8 +1055,7 @@ final class AwsObservabilityadminTelemetryRuleForOrganization extends Resource {
            'region': ?region,
            'rule_name': ruleName,
            'tags': ?tags,
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

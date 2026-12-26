@@ -97,15 +97,31 @@ final class ManagedLustreFileSystemIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final ManagedLustreFileSystemType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ManagedLustreFileSystemType._(TfArg<String> _)
+    implements TfArg<String> {
+  ManagedLustreFileSystemType.variable(String name)
+    : this._(TfArg.variable(name));
+  ManagedLustreFileSystemType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ManagedLustreFileSystemType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ManagedLustreFileSystemType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<ManagedLustreFileSystemType> values = [userAssigned];
 }
 
 /// Typed helper for the `maintenance_window` block of
@@ -208,11 +224,11 @@ extension type const ManagedLustreFileSystemMode._(TfArg<String> _)
   const ManagedLustreFileSystemMode.arg(TfArg<String> arg) : this._(arg);
 
   static const all = ManagedLustreFileSystemMode._(TfArgLiteral('All'));
-  static const rootonly = ManagedLustreFileSystemMode._(
+  static const rootOnly = ManagedLustreFileSystemMode._(
     TfArgLiteral('RootOnly'),
   );
 
-  static const List<ManagedLustreFileSystemMode> values = [all, rootonly];
+  static const List<ManagedLustreFileSystemMode> values = [all, rootOnly];
 }
 
 /// Factory wrapper for `azurerm_managed_lustre_file_system`.

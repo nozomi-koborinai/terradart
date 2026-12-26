@@ -45,7 +45,7 @@ final class GoogleDataplexEntryGroupIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataplexEntryGroup> entryGroup,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexEntryGroupIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -58,7 +58,7 @@ final class GoogleDataplexEntryGroupIamBinding extends Resource {
          argMap: {
            'entry_group_id': entryGroup.encodeAs('entry_group_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? entryGroup.alsoAs('location')),

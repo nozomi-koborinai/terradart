@@ -3,6 +3,29 @@
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
 properties:
+  - api_name: core_instance_fleet
+    properties:
+      - api_name: launch_specifications
+        properties:
+          - api_name: on_demand_specification
+            properties:
+              - api_name: allocation_strategy
+                enum_values:
+                  - "lowest-price"
+                  - "prioritized"
+          - api_name: spot_specification
+            properties:
+              - api_name: allocation_strategy
+                enum_values:
+                  - "capacity-optimized"
+                  - "price-capacity-optimized"
+                  - "lowest-price"
+                  - "diversified"
+                  - "capacity-optimized-prioritized"
+              - api_name: timeout_action
+                enum_values:
+                  - "SWITCH_TO_ON_DEMAND"
+                  - "TERMINATE_CLUSTER"
   - api_name: list_steps_states
     enum_values:
       - "PENDING"
@@ -12,6 +35,29 @@ properties:
       - "CANCELLED"
       - "FAILED"
       - "INTERRUPTED"
+  - api_name: master_instance_fleet
+    properties:
+      - api_name: launch_specifications
+        properties:
+          - api_name: on_demand_specification
+            properties:
+              - api_name: allocation_strategy
+                enum_values:
+                  - "lowest-price"
+                  - "prioritized"
+          - api_name: spot_specification
+            properties:
+              - api_name: allocation_strategy
+                enum_values:
+                  - "capacity-optimized"
+                  - "price-capacity-optimized"
+                  - "lowest-price"
+                  - "diversified"
+                  - "capacity-optimized-prioritized"
+              - api_name: timeout_action
+                enum_values:
+                  - "SWITCH_TO_ON_DEMAND"
+                  - "TERMINATE_CLUSTER"
   - api_name: scale_down_behavior
     enum_values:
       - "TERMINATE_AT_INSTANCE_HOUR"

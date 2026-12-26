@@ -28,16 +28,16 @@ extension type const ArcregionswitchPlanRecoveryApproach._(TfArg<String> _)
   const ArcregionswitchPlanRecoveryApproach.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const activeactive = ArcregionswitchPlanRecoveryApproach._(
+  static const activeActive = ArcregionswitchPlanRecoveryApproach._(
     TfArgLiteral('activeActive'),
   );
-  static const activepassive = ArcregionswitchPlanRecoveryApproach._(
+  static const activePassive = ArcregionswitchPlanRecoveryApproach._(
     TfArgLiteral('activePassive'),
   );
 
   static const List<ArcregionswitchPlanRecoveryApproach> values = [
-    activeactive,
-    activepassive,
+    activeActive,
+    activePassive,
   ];
 }
 
@@ -82,7 +82,7 @@ extension type const ArcregionswitchPlanAlarmType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ArcregionswitchPlanAlarmType.arg(TfArg<String> arg) : this._(arg);
 
-  static const applicationhealth = ArcregionswitchPlanAlarmType._(
+  static const applicationHealth = ArcregionswitchPlanAlarmType._(
     TfArgLiteral('applicationHealth'),
   );
   static const trigger = ArcregionswitchPlanAlarmType._(
@@ -90,7 +90,7 @@ extension type const ArcregionswitchPlanAlarmType._(TfArg<String> _)
   );
 
   static const List<ArcregionswitchPlanAlarmType> values = [
-    applicationhealth,
+    applicationHealth,
     trigger,
   ];
 }
@@ -116,12 +116,12 @@ final class ArcregionswitchPlanReportConfiguration {
 final class ArcregionswitchPlanReportOutput {
   const ArcregionswitchPlanReportOutput({this.s3Configuration});
 
-  final List<ArcregionswitchPlanS3Configuration>? s3Configuration;
+  final ArcregionswitchPlanS3Configuration? s3Configuration;
 
   @internal
   Map<String, Object?> encode() => {
     if (s3Configuration != null)
-      's3_configuration': [for (final e in s3Configuration!) e.encode()],
+      's3_configuration': [s3Configuration!.encode()],
   };
 }
 
@@ -192,14 +192,14 @@ extension type const ArcregionswitchPlanAction._(TfArg<String> _)
   static const deactivate = ArcregionswitchPlanAction._(
     TfArgLiteral('deactivate'),
   );
-  static const postrecovery = ArcregionswitchPlanAction._(
+  static const postRecovery = ArcregionswitchPlanAction._(
     TfArgLiteral('postRecovery'),
   );
 
   static const List<ArcregionswitchPlanAction> values = [
     activate,
     deactivate,
-    postrecovery,
+    postRecovery,
   ];
 }
 
@@ -282,14 +282,14 @@ extension type const ArcregionswitchPlanWorkflowTargetAction._(TfArg<String> _)
   static const deactivate = ArcregionswitchPlanWorkflowTargetAction._(
     TfArgLiteral('deactivate'),
   );
-  static const postrecovery = ArcregionswitchPlanWorkflowTargetAction._(
+  static const postRecovery = ArcregionswitchPlanWorkflowTargetAction._(
     TfArgLiteral('postRecovery'),
   );
 
   static const List<ArcregionswitchPlanWorkflowTargetAction> values = [
     activate,
     deactivate,
-    postrecovery,
+    postRecovery,
   ];
 }
 
@@ -369,7 +369,7 @@ final class ArcregionswitchPlanStep {
   final List<ArcregionswitchPlanRdsPromoteReadReplicaConfig>?
   rdsPromoteReadReplicaConfig;
 
-  final List<ArcregionswitchPlanRdsSwitchoverReadReplicaConfig>?
+  final ArcregionswitchPlanRdsSwitchoverReadReplicaConfig?
   rdsSwitchoverReadReplicaConfig;
 
   final List<ArcregionswitchPlanRegionSwitchPlanConfig>? regionSwitchPlanConfig;
@@ -438,7 +438,7 @@ final class ArcregionswitchPlanStep {
       ],
     if (rdsSwitchoverReadReplicaConfig != null)
       'rds_switchover_read_replica_config': [
-        for (final e in rdsSwitchoverReadReplicaConfig!) e.encode(),
+        rdsSwitchoverReadReplicaConfig!.encode(),
       ],
     if (regionSwitchPlanConfig != null)
       'region_switch_plan_config': [
@@ -461,89 +461,89 @@ extension type const ArcregionswitchPlanExecutionBlockType._(TfArg<String> _)
   const ArcregionswitchPlanExecutionBlockType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const customactionlambda = ArcregionswitchPlanExecutionBlockType._(
+  static const customActionLambda = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('CustomActionLambda'),
   );
-  static const manualapproval = ArcregionswitchPlanExecutionBlockType._(
+  static const manualApproval = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('ManualApproval'),
   );
-  static const auroraglobaldatabase = ArcregionswitchPlanExecutionBlockType._(
+  static const auroraGlobalDatabase = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('AuroraGlobalDatabase'),
   );
-  static const ec2autoscaling = ArcregionswitchPlanExecutionBlockType._(
+  static const ec2autoScaling = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('EC2AutoScaling'),
   );
-  static const arcroutingcontrol = ArcregionswitchPlanExecutionBlockType._(
+  static const arcroutingControl = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('ARCRoutingControl'),
   );
-  static const arcregionswitchplan = ArcregionswitchPlanExecutionBlockType._(
+  static const arcregionSwitchPlan = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('ARCRegionSwitchPlan'),
   );
   static const parallel = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('Parallel'),
   );
-  static const ecsservicescaling = ArcregionswitchPlanExecutionBlockType._(
+  static const ecsserviceScaling = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('ECSServiceScaling'),
   );
-  static const eksresourcescaling = ArcregionswitchPlanExecutionBlockType._(
+  static const eksresourceScaling = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('EKSResourceScaling'),
   );
-  static const route53healthcheck = ArcregionswitchPlanExecutionBlockType._(
+  static const route53healthCheck = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('Route53HealthCheck'),
   );
-  static const documentdb = ArcregionswitchPlanExecutionBlockType._(
+  static const documentDb = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('DocumentDb'),
   );
-  static const rdspromotereadreplica = ArcregionswitchPlanExecutionBlockType._(
+  static const rdsPromoteReadReplica = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('RdsPromoteReadReplica'),
   );
-  static const rdscreatecrossregionreplica =
+  static const rdsCreateCrossRegionReplica =
       ArcregionswitchPlanExecutionBlockType._(
         TfArgLiteral('RdsCreateCrossRegionReplica'),
       );
-  static const lambdaeventsourcemapping =
+  static const lambdaEventSourceMapping =
       ArcregionswitchPlanExecutionBlockType._(
         TfArgLiteral('LambdaEventSourceMapping'),
       );
-  static const auroraserverlessscaling =
+  static const auroraServerlessScaling =
       ArcregionswitchPlanExecutionBlockType._(
         TfArgLiteral('AuroraServerlessScaling'),
       );
-  static const auroraprovisionedscaling =
+  static const auroraProvisionedScaling =
       ArcregionswitchPlanExecutionBlockType._(
         TfArgLiteral('AuroraProvisionedScaling'),
       );
-  static const neptuneglobaldatabase = ArcregionswitchPlanExecutionBlockType._(
+  static const neptuneGlobalDatabase = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('NeptuneGlobalDatabase'),
   );
-  static const rdsswitchoverreadreplica =
+  static const rdsSwitchoverReadReplica =
       ArcregionswitchPlanExecutionBlockType._(
         TfArgLiteral('RdsSwitchoverReadReplica'),
       );
-  static const ssmsendcommand = ArcregionswitchPlanExecutionBlockType._(
+  static const ssmsendCommand = ArcregionswitchPlanExecutionBlockType._(
     TfArgLiteral('SSMSendCommand'),
   );
 
   static const List<ArcregionswitchPlanExecutionBlockType> values = [
-    customactionlambda,
-    manualapproval,
-    auroraglobaldatabase,
-    ec2autoscaling,
-    arcroutingcontrol,
-    arcregionswitchplan,
+    customActionLambda,
+    manualApproval,
+    auroraGlobalDatabase,
+    ec2autoScaling,
+    arcroutingControl,
+    arcregionSwitchPlan,
     parallel,
-    ecsservicescaling,
-    eksresourcescaling,
-    route53healthcheck,
-    documentdb,
-    rdspromotereadreplica,
-    rdscreatecrossregionreplica,
-    lambdaeventsourcemapping,
-    auroraserverlessscaling,
-    auroraprovisionedscaling,
-    neptuneglobaldatabase,
-    rdsswitchoverreadreplica,
-    ssmsendcommand,
+    ecsserviceScaling,
+    eksresourceScaling,
+    route53healthCheck,
+    documentDb,
+    rdsPromoteReadReplica,
+    rdsCreateCrossRegionReplica,
+    lambdaEventSourceMapping,
+    auroraServerlessScaling,
+    auroraProvisionedScaling,
+    neptuneGlobalDatabase,
+    rdsSwitchoverReadReplica,
+    ssmsendCommand,
   ];
 }
 
@@ -754,24 +754,24 @@ extension type const ArcregionswitchPlanRegionToRun._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ArcregionswitchPlanRegionToRun.arg(TfArg<String> arg) : this._(arg);
 
-  static const activatingregion = ArcregionswitchPlanRegionToRun._(
+  static const activatingRegion = ArcregionswitchPlanRegionToRun._(
     TfArgLiteral('activatingRegion'),
   );
-  static const deactivatingregion = ArcregionswitchPlanRegionToRun._(
+  static const deactivatingRegion = ArcregionswitchPlanRegionToRun._(
     TfArgLiteral('deactivatingRegion'),
   );
-  static const activeregion = ArcregionswitchPlanRegionToRun._(
+  static const activeRegion = ArcregionswitchPlanRegionToRun._(
     TfArgLiteral('activeRegion'),
   );
-  static const inactiveregion = ArcregionswitchPlanRegionToRun._(
+  static const inactiveRegion = ArcregionswitchPlanRegionToRun._(
     TfArgLiteral('inactiveRegion'),
   );
 
   static const List<ArcregionswitchPlanRegionToRun> values = [
-    activatingregion,
-    deactivatingregion,
-    activeregion,
-    inactiveregion,
+    activatingRegion,
+    deactivatingRegion,
+    activeRegion,
+    inactiveRegion,
   ];
 }
 
@@ -887,7 +887,7 @@ extension type const ArcregionswitchPlanBehavior._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ArcregionswitchPlanBehavior.arg(TfArg<String> arg) : this._(arg);
 
-  static const switchoveronly = ArcregionswitchPlanBehavior._(
+  static const switchoverOnly = ArcregionswitchPlanBehavior._(
     TfArgLiteral('switchoverOnly'),
   );
   static const failover = ArcregionswitchPlanBehavior._(
@@ -895,7 +895,7 @@ extension type const ArcregionswitchPlanBehavior._(TfArg<String> _)
   );
 
   static const List<ArcregionswitchPlanBehavior> values = [
-    switchoveronly,
+    switchoverOnly,
     failover,
   ];
 }
@@ -963,8 +963,7 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
 
   final List<ArcregionswitchPlanAsg>? asg;
 
-  final List<ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful>?
-  ungraceful;
+  final ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful? ungraceful;
 
   @internal
   Map<String, Object?> encode() => {
@@ -973,8 +972,7 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
     'wait_elb_target_group_healthy': ?waitElbTargetGroupHealthy?.toTfJson(),
     if (asg != null) 'asg': [for (final e in asg!) e.encode()],
-    if (ungraceful != null)
-      'ungraceful': [for (final e in ungraceful!) e.encode()],
+    if (ungraceful != null) 'ungraceful': [ungraceful!.encode()],
   };
 }
 
@@ -993,11 +991,11 @@ extension type const ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMoni
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const sampledmaxinlast24hours =
+  static const sampledMaxInLast24hours =
       ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach._(
         TfArgLiteral('sampledMaxInLast24Hours'),
       );
-  static const autoscalingmaxinlast24hours =
+  static const autoscalingMaxInLast24hours =
       ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach._(
         TfArgLiteral('autoscalingMaxInLast24Hours'),
       );
@@ -1005,7 +1003,7 @@ extension type const ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMoni
   static const List<
     ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach
   >
-  values = [sampledmaxinlast24hours, autoscalingmaxinlast24hours];
+  values = [sampledMaxInLast24hours, autoscalingMaxInLast24hours];
 }
 
 /// `wait_elb_target_group_healthy` — derived from the provider schema description.
@@ -1100,8 +1098,7 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
 
   final List<ArcregionswitchPlanService>? service;
 
-  final List<ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful>?
-  ungraceful;
+  final ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful? ungraceful;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1110,8 +1107,7 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
     'wait_elb_target_group_healthy': ?waitElbTargetGroupHealthy?.toTfJson(),
     if (service != null) 'service': [for (final e in service!) e.encode()],
-    if (ungraceful != null)
-      'ungraceful': [for (final e in ungraceful!) e.encode()],
+    if (ungraceful != null) 'ungraceful': [ungraceful!.encode()],
   };
 }
 
@@ -1130,11 +1126,11 @@ extension type const ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitor
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const sampledmaxinlast24hours =
+  static const sampledMaxInLast24hours =
       ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach._(
         TfArgLiteral('sampledMaxInLast24Hours'),
       );
-  static const containerinsightsmaxinlast24hours =
+  static const containerInsightsMaxInLast24hours =
       ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach._(
         TfArgLiteral('containerInsightsMaxInLast24Hours'),
       );
@@ -1142,7 +1138,7 @@ extension type const ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitor
   static const List<
     ArcregionswitchPlanEcsCapacityIncreaseConfigCapacityMonitoringApproach
   >
-  values = [sampledmaxinlast24hours, containerinsightsmaxinlast24hours];
+  values = [sampledMaxInLast24hours, containerInsightsMaxInLast24hours];
 }
 
 /// Typed helper for the `workflow.step.ecs_capacity_increase_config.service` block of
@@ -1238,7 +1234,7 @@ extension type const ArcregionswitchPlanEksResourceScalingConfigCapacityMonitori
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const sampledmaxinlast24hours =
+  static const sampledMaxInLast24hours =
       ArcregionswitchPlanEksResourceScalingConfigCapacityMonitoringApproach._(
         TfArgLiteral('sampledMaxInLast24Hours'),
       );
@@ -1246,7 +1242,7 @@ extension type const ArcregionswitchPlanEksResourceScalingConfigCapacityMonitori
   static const List<
     ArcregionswitchPlanEksResourceScalingConfigCapacityMonitoringApproach
   >
-  values = [sampledmaxinlast24hours];
+  values = [sampledMaxInLast24hours];
 }
 
 /// Typed helper for the `workflow.step.eks_resource_scaling_config.eks_clusters` block of
@@ -1628,7 +1624,7 @@ final class ArcregionswitchPlanParallelConfigStep {
   final List<ArcregionswitchPlanRdsPromoteReadReplicaConfig>?
   rdsPromoteReadReplicaConfig;
 
-  final List<ArcregionswitchPlanRdsSwitchoverReadReplicaConfig>?
+  final ArcregionswitchPlanRdsSwitchoverReadReplicaConfig?
   rdsSwitchoverReadReplicaConfig;
 
   final List<ArcregionswitchPlanRegionSwitchPlanConfig>? regionSwitchPlanConfig;
@@ -1695,7 +1691,7 @@ final class ArcregionswitchPlanParallelConfigStep {
       ],
     if (rdsSwitchoverReadReplicaConfig != null)
       'rds_switchover_read_replica_config': [
-        for (final e in rdsSwitchoverReadReplicaConfig!) e.encode(),
+        rdsSwitchoverReadReplicaConfig!.encode(),
       ],
     if (regionSwitchPlanConfig != null)
       'region_switch_plan_config': [
@@ -1787,8 +1783,7 @@ final class ArcregionswitchPlanRdsSwitchoverReadReplicaConfig {
 
   final TfArg<num>? timeoutMinutes;
 
-  final List<ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngraceful>?
-  ungraceful;
+  final ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngraceful? ungraceful;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1796,8 +1791,7 @@ final class ArcregionswitchPlanRdsSwitchoverReadReplicaConfig {
     'db_instance_arn_map': dbInstanceArnMap.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
-    if (ungraceful != null)
-      'ungraceful': [for (final e in ungraceful!) e.encode()],
+    if (ungraceful != null) 'ungraceful': [ungraceful!.encode()],
   };
 }
 
@@ -1832,7 +1826,7 @@ extension type const ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngraceful
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const promotereadreplica =
+  static const promoteReadReplica =
       ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngracefulUngraceful._(
         TfArgLiteral('promoteReadReplica'),
       );
@@ -1840,7 +1834,7 @@ extension type const ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngraceful
   static const List<
     ArcregionswitchPlanRdsSwitchoverReadReplicaConfigUngracefulUngraceful
   >
-  values = [promotereadreplica];
+  values = [promoteReadReplica];
 }
 
 /// Typed helper for the `workflow.step.region_switch_plan_config` block of
@@ -1942,7 +1936,7 @@ final class AwsArcregionswitchPlan extends Resource {
     TfArg<bool>? serviceQuotaChecksEnabled,
     TfArg<Map<String, String>>? tags,
     List<ArcregionswitchPlanAssociatedAlarms>? associatedAlarms,
-    List<ArcregionswitchPlanReportConfiguration>? reportConfiguration,
+    ArcregionswitchPlanReportConfiguration? reportConfiguration,
     List<ArcregionswitchPlanTriggers>? triggers,
     List<ArcregionswitchPlanWorkflow>? workflow,
     super.lifecycle,
@@ -1968,7 +1962,7 @@ final class AwsArcregionswitchPlan extends Resource {
              ]),
            if (reportConfiguration != null)
              'report_configuration': TfArg.literal([
-               for (final e in reportConfiguration) e.encode(),
+               reportConfiguration.encode(),
              ]),
            if (triggers != null)
              'triggers': TfArg.literal([for (final e in triggers) e.encode()]),

@@ -58,12 +58,12 @@ curatedDoc: |-
   /// ```dart
   /// final vpc = add(GoogleComputeNetwork('vpc', name: .literal('vpc')));
   /// final psaRange = add(GoogleComputeGlobalAddress('psa_range', name: .literal('psa-range')));
-  /// const dbPassword = 'db-password';
+  /// final dbPassword = variable<String>('db_password', sensitive: true);
   /// final psaConnection = add(GoogleServiceNetworkingConnection(
   ///   'psa',
   ///   network: vpc.ref,
   ///   service: .literal('servicenetworking.googleapis.com'),
-  ///   reservedPeeringRanges: .literal([.literal('psa-range')]),
+  ///   reservedPeeringRanges: [.literal('psa-range')],
   /// ));
   /// GoogleAlloydbCluster(
   ///   'app',
@@ -75,7 +75,7 @@ curatedDoc: |-
   ///   ),
   ///   initialUser: AlloydbClusterInitialUser(
   ///     user: .literal('postgres'),
-  ///     password: .passwordWo(.literal(dbPassword)),
+  ///     password: .passwordWo(dbPassword),
   ///     passwordWoVersion: .literal('1'),
   ///   ),
   ///   dependsOn: [psaConnection],

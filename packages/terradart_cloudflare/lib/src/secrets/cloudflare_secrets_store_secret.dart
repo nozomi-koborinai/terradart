@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../secrets/cloudflare_secrets_store.dart' show CloudflareSecretsStore;
 
 /// Sensitive field paths for `cloudflare_secrets_store_secret`.
 const Set<String> _cloudflareSecretsStoreSecretSensitive = <String>{'value'};
@@ -14,6 +15,8 @@ extension type const SecretsStoreSecretScopes._(TfArg<String> _)
   SecretsStoreSecretScopes.expression(String template)
     : this._(TfArg.expression(template));
   const SecretsStoreSecretScopes.arg(TfArg<String> arg) : this._(arg);
+  SecretsStoreSecretScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const workers = SecretsStoreSecretScopes._(TfArgLiteral('workers'));
   static const aiGateway = SecretsStoreSecretScopes._(
@@ -51,8 +54,8 @@ final class CloudflareSecretsStoreSecret extends Resource {
     required RefTo<CloudflareAccount> accountId,
     TfArg<String>? comment,
     required TfArg<String> name,
-    EnumList<SecretsStoreSecretScopes>? scopes,
-    required TfArg<String> storeId,
+    List<SecretsStoreSecretScopes>? scopes,
+    required RefTo<CloudflareSecretsStore> storeId,
     required Sensitive<String> value,
     super.lifecycle,
     super.dependsOn,
@@ -64,8 +67,8 @@ final class CloudflareSecretsStoreSecret extends Resource {
            'account_id': accountId.encodeAs('id'),
            'comment': ?comment,
            'name': name,
-           'scopes': ?scopes,
-           'store_id': storeId,
+           'scopes': ?scopes?.encode(),
+           'store_id': storeId.encodeAs('id'),
            'value': value,
          },
        );

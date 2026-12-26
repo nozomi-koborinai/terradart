@@ -38,13 +38,13 @@ extension type const ContainerGroupDnsNameLabelReusePolicy._(TfArg<String> _)
   static const noreuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('Noreuse'),
   );
-  static const resourcegroupreuse = ContainerGroupDnsNameLabelReusePolicy._(
+  static const resourceGroupReuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('ResourceGroupReuse'),
   );
-  static const subscriptionreuse = ContainerGroupDnsNameLabelReusePolicy._(
+  static const subscriptionReuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('SubscriptionReuse'),
   );
-  static const tenantreuse = ContainerGroupDnsNameLabelReusePolicy._(
+  static const tenantReuse = ContainerGroupDnsNameLabelReusePolicy._(
     TfArgLiteral('TenantReuse'),
   );
   static const unsecure = ContainerGroupDnsNameLabelReusePolicy._(
@@ -53,9 +53,9 @@ extension type const ContainerGroupDnsNameLabelReusePolicy._(TfArg<String> _)
 
   static const List<ContainerGroupDnsNameLabelReusePolicy> values = [
     noreuse,
-    resourcegroupreuse,
-    subscriptionreuse,
-    tenantreuse,
+    resourceGroupReuse,
+    subscriptionReuse,
+    tenantReuse,
     unsecure,
   ];
 }
@@ -119,14 +119,14 @@ extension type const ContainerGroupRestartPolicy._(TfArg<String> _)
 
   static const always = ContainerGroupRestartPolicy._(TfArgLiteral('Always'));
   static const never = ContainerGroupRestartPolicy._(TfArgLiteral('Never'));
-  static const onfailure = ContainerGroupRestartPolicy._(
+  static const onFailure = ContainerGroupRestartPolicy._(
     TfArgLiteral('OnFailure'),
   );
 
   static const List<ContainerGroupRestartPolicy> values = [
     always,
     never,
-    onfailure,
+    onFailure,
   ];
 }
 
@@ -140,13 +140,13 @@ extension type const ContainerGroupSku._(TfArg<String> _)
 
   static const confidential = ContainerGroupSku._(TfArgLiteral('Confidential'));
   static const dedicated = ContainerGroupSku._(TfArgLiteral('Dedicated'));
-  static const notspecified = ContainerGroupSku._(TfArgLiteral('NotSpecified'));
+  static const notSpecified = ContainerGroupSku._(TfArgLiteral('NotSpecified'));
   static const standard = ContainerGroupSku._(TfArgLiteral('Standard'));
 
   static const List<ContainerGroupSku> values = [
     confidential,
     dedicated,
-    notspecified,
+    notSpecified,
     standard,
   ];
 }
@@ -165,7 +165,7 @@ sealed class ContainerGroupAddress {
 
   /// Sets `subnet_ids`.
   const factory ContainerGroupAddress.subnetIds(
-    TfArg<List<RefTo<AzurermSubnet>>> subnetIds,
+    List<RefTo<AzurermSubnet>> subnetIds,
   ) = ContainerGroupAddressSubnetIds;
 
   /// The Terraform argument this choice sets.
@@ -204,7 +204,7 @@ final class ContainerGroupAddressDnsNameLabel extends ContainerGroupAddress {
 final class ContainerGroupAddressSubnetIds extends ContainerGroupAddress {
   const ContainerGroupAddressSubnetIds(this.subnetIds);
 
-  final TfArg<List<RefTo<AzurermSubnet>>> subnetIds;
+  final List<RefTo<AzurermSubnet>> subnetIds;
 
   @internal
   @override
@@ -582,16 +582,16 @@ extension type const ContainerGroupLogType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ContainerGroupLogType.arg(TfArg<String> arg) : this._(arg);
 
-  static const containerinsights = ContainerGroupLogType._(
+  static const containerInsights = ContainerGroupLogType._(
     TfArgLiteral('ContainerInsights'),
   );
-  static const containerinstancelogs = ContainerGroupLogType._(
+  static const containerInstanceLogs = ContainerGroupLogType._(
     TfArgLiteral('ContainerInstanceLogs'),
   );
 
   static const List<ContainerGroupLogType> values = [
-    containerinsights,
-    containerinstancelogs,
+    containerInsights,
+    containerInstanceLogs,
   ];
 }
 
@@ -625,15 +625,40 @@ final class ContainerGroupDnsConfig {
 final class ContainerGroupIdentity {
   const ContainerGroupIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ContainerGroupType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ContainerGroupType._(TfArg<String> _)
+    implements TfArg<String> {
+  ContainerGroupType.variable(String name) : this._(TfArg.variable(name));
+  ContainerGroupType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ContainerGroupType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ContainerGroupType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ContainerGroupType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = ContainerGroupType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<ContainerGroupType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `image_registry_credential` block of
@@ -651,7 +676,7 @@ final class ContainerGroupImageRegistryCredential {
 
   final TfArg<String> server;
 
-  final TfArg<String>? userAssignedIdentityId;
+  final RefTo<AzurermUserAssignedIdentity>? userAssignedIdentityId;
 
   final TfArg<String>? username;
 
@@ -659,7 +684,9 @@ final class ContainerGroupImageRegistryCredential {
   Map<String, Object?> encode() => {
     'password': ?password?.toTfJson(),
     'server': server.toTfJson(),
-    'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
+    'user_assigned_identity_id': ?userAssignedIdentityId
+        ?.encodeAs('id')
+        .toTfJson(),
     'username': ?username?.toTfJson(),
   };
 }

@@ -50,3 +50,15 @@ properties:
               - "ALL"
               - "INFO"
               - "DEBUG"
+required_blocks:
+  - "event_config"
+  - "event_config.auth_provider"
+  - "event_config.connection_auth_mode"
+  - "event_config.default_publish_auth_mode"
+  - "event_config.default_subscribe_auth_mode"
+single_blocks:
+  - "event_config"
+  - "event_config.auth_provider.cognito_config"
+  - "event_config.auth_provider.lambda_authorizer_config"
+  - "event_config.auth_provider.openid_connect_config"
+  - "event_config.log_config"

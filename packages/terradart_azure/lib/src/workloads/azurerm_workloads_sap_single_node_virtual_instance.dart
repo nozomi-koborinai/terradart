@@ -26,7 +26,7 @@ extension type const WorkloadsSapSingleNodeVirtualInstanceEnvironment._(
   const WorkloadsSapSingleNodeVirtualInstanceEnvironment.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const nonprod = WorkloadsSapSingleNodeVirtualInstanceEnvironment._(
+  static const nonProd = WorkloadsSapSingleNodeVirtualInstanceEnvironment._(
     TfArgLiteral('NonProd'),
   );
   static const prod = WorkloadsSapSingleNodeVirtualInstanceEnvironment._(
@@ -34,7 +34,7 @@ extension type const WorkloadsSapSingleNodeVirtualInstanceEnvironment._(
   );
 
   static const List<WorkloadsSapSingleNodeVirtualInstanceEnvironment> values = [
-    nonprod,
+    nonProd,
     prod,
   ];
 }
@@ -107,15 +107,36 @@ final class WorkloadsSapSingleNodeVirtualInstanceIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final WorkloadsSapSingleNodeVirtualInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WorkloadsSapSingleNodeVirtualInstanceType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  WorkloadsSapSingleNodeVirtualInstanceType.variable(String name)
+    : this._(TfArg.variable(name));
+  WorkloadsSapSingleNodeVirtualInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WorkloadsSapSingleNodeVirtualInstanceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = WorkloadsSapSingleNodeVirtualInstanceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<WorkloadsSapSingleNodeVirtualInstanceType> values = [
+    userAssigned,
+  ];
 }
 
 /// Typed helper for the `single_server_configuration` block of
@@ -230,7 +251,7 @@ extension type const WorkloadsSapSingleNodeVirtualInstanceSkuName._(
   static const premiumLrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
     TfArgLiteral('Premium_LRS'),
   );
-  static const premiumv2Lrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
+  static const premiumV2Lrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
     TfArgLiteral('PremiumV2_LRS'),
   );
   static const premiumZrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
@@ -239,24 +260,24 @@ extension type const WorkloadsSapSingleNodeVirtualInstanceSkuName._(
   static const standardLrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
+  static const standardSsdLrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
+  static const standardSsdZrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
-  static const ultrassdLrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
+  static const ultraSsdLrs = WorkloadsSapSingleNodeVirtualInstanceSkuName._(
     TfArgLiteral('UltraSSD_LRS'),
   );
 
   static const List<WorkloadsSapSingleNodeVirtualInstanceSkuName> values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -365,7 +386,7 @@ extension type const WorkloadsSapSingleNodeVirtualInstancePublisher._(
   const WorkloadsSapSingleNodeVirtualInstancePublisher.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const redhat = WorkloadsSapSingleNodeVirtualInstancePublisher._(
+  static const redHat = WorkloadsSapSingleNodeVirtualInstancePublisher._(
     TfArgLiteral('RedHat'),
   );
   static const suse = WorkloadsSapSingleNodeVirtualInstancePublisher._(
@@ -373,7 +394,7 @@ extension type const WorkloadsSapSingleNodeVirtualInstancePublisher._(
   );
 
   static const List<WorkloadsSapSingleNodeVirtualInstancePublisher> values = [
-    redhat,
+    redHat,
     suse,
   ];
 }

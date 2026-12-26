@@ -215,7 +215,7 @@ final class AwsImagebuilderInfrastructureConfiguration extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? resourceTags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     RefTo<AwsSnsTopic>? snsTopicArn,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,

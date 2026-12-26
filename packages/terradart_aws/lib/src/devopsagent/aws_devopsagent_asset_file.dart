@@ -74,7 +74,7 @@ final class AwsDevopsagentAssetFile extends Resource {
     TfArg<String>? metadata,
     required TfArg<String> path,
     TfArg<String>? region,
-    List<DevopsagentAssetFileContent>? content,
+    required DevopsagentAssetFileContent content,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -87,8 +87,7 @@ final class AwsDevopsagentAssetFile extends Resource {
            'metadata': ?metadata,
            'path': path,
            'region': ?region,
-           if (content != null)
-             'content': TfArg.literal([for (final e in content) e.encode()]),
+           'content': TfArg.literal([content.encode()]),
          },
        );
 

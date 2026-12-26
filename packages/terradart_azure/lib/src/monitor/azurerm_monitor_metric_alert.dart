@@ -310,25 +310,25 @@ extension type const MonitorMetricAlertCriteriaOperator._(TfArg<String> _)
   static const equals = MonitorMetricAlertCriteriaOperator._(
     TfArgLiteral('Equals'),
   );
-  static const greaterthan = MonitorMetricAlertCriteriaOperator._(
+  static const greaterThan = MonitorMetricAlertCriteriaOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal = MonitorMetricAlertCriteriaOperator._(
+  static const greaterThanOrEqual = MonitorMetricAlertCriteriaOperator._(
     TfArgLiteral('GreaterThanOrEqual'),
   );
-  static const lessthan = MonitorMetricAlertCriteriaOperator._(
+  static const lessThan = MonitorMetricAlertCriteriaOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal = MonitorMetricAlertCriteriaOperator._(
+  static const lessThanOrEqual = MonitorMetricAlertCriteriaOperator._(
     TfArgLiteral('LessThanOrEqual'),
   );
 
   static const List<MonitorMetricAlertCriteriaOperator> values = [
     equals,
-    greaterthan,
-    greaterthanorequal,
-    lessthan,
-    lessthanorequal,
+    greaterThan,
+    greaterThanOrEqual,
+    lessThan,
+    lessThanOrEqual,
   ];
 }
 
@@ -373,14 +373,14 @@ extension type const MonitorMetricAlertDimensionOperator._(TfArg<String> _)
   static const exclude = MonitorMetricAlertDimensionOperator._(
     TfArgLiteral('Exclude'),
   );
-  static const startswith = MonitorMetricAlertDimensionOperator._(
+  static const startsWith = MonitorMetricAlertDimensionOperator._(
     TfArgLiteral('StartsWith'),
   );
 
   static const List<MonitorMetricAlertDimensionOperator> values = [
     include,
     exclude,
-    startswith,
+    startsWith,
   ];
 }
 
@@ -465,20 +465,20 @@ extension type const MonitorMetricAlertDynamicCriteriaOperator._(
   const MonitorMetricAlertDynamicCriteriaOperator.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const greaterorlessthan = MonitorMetricAlertDynamicCriteriaOperator._(
+  static const greaterOrLessThan = MonitorMetricAlertDynamicCriteriaOperator._(
     TfArgLiteral('GreaterOrLessThan'),
   );
-  static const greaterthan = MonitorMetricAlertDynamicCriteriaOperator._(
+  static const greaterThan = MonitorMetricAlertDynamicCriteriaOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const lessthan = MonitorMetricAlertDynamicCriteriaOperator._(
+  static const lessThan = MonitorMetricAlertDynamicCriteriaOperator._(
     TfArgLiteral('LessThan'),
   );
 
   static const List<MonitorMetricAlertDynamicCriteriaOperator> values = [
-    greaterorlessthan,
-    greaterthan,
-    lessthan,
+    greaterOrLessThan,
+    greaterThan,
+    lessThan,
   ];
 }
 

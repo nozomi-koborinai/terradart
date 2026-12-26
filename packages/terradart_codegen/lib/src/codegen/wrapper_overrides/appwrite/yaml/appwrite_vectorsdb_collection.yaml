@@ -4,3 +4,12 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - database_id
+  - name
+  - dimension
+  - permissions
+  - document_security
+  - enabled
+  - project_id

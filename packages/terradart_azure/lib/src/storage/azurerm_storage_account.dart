@@ -49,16 +49,16 @@ extension type const StorageAccountKind._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageAccountKind.arg(TfArg<String> arg) : this._(arg);
 
-  static const blockblobstorage = StorageAccountKind._(
+  static const blockBlobStorage = StorageAccountKind._(
     TfArgLiteral('BlockBlobStorage'),
   );
-  static const filestorage = StorageAccountKind._(TfArgLiteral('FileStorage'));
-  static const storagev2 = StorageAccountKind._(TfArgLiteral('StorageV2'));
+  static const fileStorage = StorageAccountKind._(TfArgLiteral('FileStorage'));
+  static const storageV2 = StorageAccountKind._(TfArgLiteral('StorageV2'));
 
   static const List<StorageAccountKind> values = [
-    blockblobstorage,
-    filestorage,
-    storagev2,
+    blockBlobStorage,
+    fileStorage,
+    storageV2,
   ];
 }
 
@@ -113,14 +113,14 @@ extension type const StorageAccountAllowedCopyScope._(TfArg<String> _)
 
   static const aad = StorageAccountAllowedCopyScope._(TfArgLiteral('AAD'));
   static const all = StorageAccountAllowedCopyScope._(TfArgLiteral('All'));
-  static const privatelink = StorageAccountAllowedCopyScope._(
+  static const privateLink = StorageAccountAllowedCopyScope._(
     TfArgLiteral('PrivateLink'),
   );
 
   static const List<StorageAccountAllowedCopyScope> values = [
     aad,
     all,
-    privatelink,
+    privateLink,
   ];
 }
 
@@ -133,7 +133,7 @@ extension type const StorageAccountDnsEndpointType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageAccountDnsEndpointType.arg(TfArg<String> arg) : this._(arg);
 
-  static const azurednszone = StorageAccountDnsEndpointType._(
+  static const azureDnsZone = StorageAccountDnsEndpointType._(
     TfArgLiteral('AzureDnsZone'),
   );
   static const standard = StorageAccountDnsEndpointType._(
@@ -141,7 +141,7 @@ extension type const StorageAccountDnsEndpointType._(TfArg<String> _)
   );
 
   static const List<StorageAccountDnsEndpointType> values = [
-    azurednszone,
+    azureDnsZone,
     standard,
   ];
 }
@@ -194,14 +194,14 @@ extension type const StorageAccountPublicNetworkAccess._(TfArg<String> _)
   static const enabled = StorageAccountPublicNetworkAccess._(
     TfArgLiteral('Enabled'),
   );
-  static const securedbyperimeter = StorageAccountPublicNetworkAccess._(
+  static const securedByPerimeter = StorageAccountPublicNetworkAccess._(
     TfArgLiteral('SecuredByPerimeter'),
   );
 
   static const List<StorageAccountPublicNetworkAccess> values = [
     disabled,
     enabled,
-    securedbyperimeter,
+    securedByPerimeter,
   ];
 }
 
@@ -290,24 +290,24 @@ extension type const StorageAccountDefaultShareLevelPermission._(
   static const none = StorageAccountDefaultShareLevelPermission._(
     TfArgLiteral('None'),
   );
-  static const storagefiledatasmbsharecontributor =
+  static const storageFileDataSmbShareContributor =
       StorageAccountDefaultShareLevelPermission._(
         TfArgLiteral('StorageFileDataSmbShareContributor'),
       );
-  static const storagefiledatasmbshareelevatedcontributor =
+  static const storageFileDataSmbShareElevatedContributor =
       StorageAccountDefaultShareLevelPermission._(
         TfArgLiteral('StorageFileDataSmbShareElevatedContributor'),
       );
-  static const storagefiledatasmbsharereader =
+  static const storageFileDataSmbShareReader =
       StorageAccountDefaultShareLevelPermission._(
         TfArgLiteral('StorageFileDataSmbShareReader'),
       );
 
   static const List<StorageAccountDefaultShareLevelPermission> values = [
     none,
-    storagefiledatasmbsharecontributor,
-    storagefiledatasmbshareelevatedcontributor,
-    storagefiledatasmbsharereader,
+    storageFileDataSmbShareContributor,
+    storageFileDataSmbShareElevatedContributor,
+    storageFileDataSmbShareReader,
   ];
 }
 
@@ -440,7 +440,7 @@ final class StorageAccountCorsRule {
 
   final TfArg<List<String>> allowedHeaders;
 
-  final EnumList<StorageAccountAllowedMethods> allowedMethods;
+  final List<StorageAccountAllowedMethods> allowedMethods;
 
   final TfArg<List<String>> allowedOrigins;
 
@@ -466,6 +466,8 @@ extension type const StorageAccountAllowedMethods._(TfArg<String> _)
   StorageAccountAllowedMethods.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountAllowedMethods.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountAllowedMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = StorageAccountAllowedMethods._(TfArgLiteral('DELETE'));
   static const get = StorageAccountAllowedMethods._(TfArgLiteral('GET'));
@@ -565,15 +567,40 @@ final class StorageAccountCustomerManagedKey {
 final class StorageAccountIdentity {
   const StorageAccountIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final StorageAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const StorageAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  StorageAccountType.variable(String name) : this._(TfArg.variable(name));
+  StorageAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const StorageAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = StorageAccountType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = StorageAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = StorageAccountType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<StorageAccountType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `immutability_policy` block of
@@ -627,13 +654,13 @@ final class StorageAccountNetworkRules {
     this.privateLinkAccess,
   });
 
-  final EnumList<StorageAccountBypass>? bypass;
+  final List<StorageAccountBypass>? bypass;
 
   final StorageAccountDefaultAction defaultAction;
 
   final TfArg<List<String>>? ipRules;
 
-  final TfArg<List<RefTo<AzurermSubnet>>>? virtualNetworkSubnetIds;
+  final List<RefTo<AzurermSubnet>>? virtualNetworkSubnetIds;
 
   final List<StorageAccountPrivateLinkAccess>? privateLinkAccess;
 
@@ -657,8 +684,10 @@ extension type const StorageAccountBypass._(TfArg<String> _)
   StorageAccountBypass.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountBypass.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountBypass.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const azureservices = StorageAccountBypass._(
+  static const azureServices = StorageAccountBypass._(
     TfArgLiteral('AzureServices'),
   );
   static const logging = StorageAccountBypass._(TfArgLiteral('Logging'));
@@ -666,7 +695,7 @@ extension type const StorageAccountBypass._(TfArg<String> _)
   static const none = StorageAccountBypass._(TfArgLiteral('None'));
 
   static const List<StorageAccountBypass> values = [
-    azureservices,
+    azureServices,
     logging,
     metrics,
     none,
@@ -740,16 +769,16 @@ extension type const StorageAccountChoice._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageAccountChoice.arg(TfArg<String> arg) : this._(arg);
 
-  static const internetrouting = StorageAccountChoice._(
+  static const internetRouting = StorageAccountChoice._(
     TfArgLiteral('InternetRouting'),
   );
-  static const microsoftrouting = StorageAccountChoice._(
+  static const microsoftRouting = StorageAccountChoice._(
     TfArgLiteral('MicrosoftRouting'),
   );
 
   static const List<StorageAccountChoice> values = [
-    internetrouting,
-    microsoftrouting,
+    internetRouting,
+    microsoftRouting,
   ];
 }
 
@@ -836,16 +865,16 @@ final class StorageAccountSmb {
     this.versions,
   });
 
-  final EnumList<StorageAccountAuthenticationTypes>? authenticationTypes;
+  final List<StorageAccountAuthenticationTypes>? authenticationTypes;
 
-  final EnumList<StorageAccountChannelEncryptionType>? channelEncryptionType;
+  final List<StorageAccountChannelEncryptionType>? channelEncryptionType;
 
-  final EnumList<StorageAccountKerberosTicketEncryptionType>?
+  final List<StorageAccountKerberosTicketEncryptionType>?
   kerberosTicketEncryptionType;
 
   final TfArg<bool>? multichannelEnabled;
 
-  final EnumList<StorageAccountVersions>? versions;
+  final List<StorageAccountVersions>? versions;
 
   @internal
   Map<String, Object?> encode() => {
@@ -866,6 +895,8 @@ extension type const StorageAccountAuthenticationTypes._(TfArg<String> _)
   StorageAccountAuthenticationTypes.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountAuthenticationTypes.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountAuthenticationTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const kerberos = StorageAccountAuthenticationTypes._(
     TfArgLiteral('Kerberos'),
@@ -889,6 +920,8 @@ extension type const StorageAccountChannelEncryptionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const StorageAccountChannelEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
+  StorageAccountChannelEncryptionType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aes128Ccm = StorageAccountChannelEncryptionType._(
     TfArgLiteral('AES-128-CCM'),
@@ -918,6 +951,8 @@ extension type const StorageAccountKerberosTicketEncryptionType._(
     : this._(TfArg.expression(template));
   const StorageAccountKerberosTicketEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
+  StorageAccountKerberosTicketEncryptionType.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const aes256 = StorageAccountKerberosTicketEncryptionType._(
     TfArgLiteral('AES-256'),
@@ -939,6 +974,8 @@ extension type const StorageAccountVersions._(TfArg<String> _)
   StorageAccountVersions.expression(String template)
     : this._(TfArg.expression(template));
   const StorageAccountVersions.arg(TfArg<String> arg) : this._(arg);
+  StorageAccountVersions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const smb2p1 = StorageAccountVersions._(TfArgLiteral('SMB2.1'));
   static const smb3p0 = StorageAccountVersions._(TfArgLiteral('SMB3.0'));

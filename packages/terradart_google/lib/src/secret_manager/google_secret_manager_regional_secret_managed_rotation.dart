@@ -10,7 +10,10 @@ import '../sql/google_sql_database_instance.dart'
 
 /// Sensitive field paths for `google_secret_manager_regional_secret_managed_rotation`.
 const Set<String> _googleSecretManagerRegionalSecretManagedRotationSensitive =
-    <String>{'cloud_sql_single_user_credentials.password'};
+    <String>{
+      'cloud_sql_single_user_credentials.password',
+      'cloud_sql_single_user_credentials.password_wo',
+    };
 
 /// Typed helper for the `cloud_sql_single_user_credentials` block of
 /// `google_secret_manager_regional_secret_managed_rotation` (derived from provider schema).
@@ -55,7 +58,7 @@ sealed class SecretManagerRegionalSecretManagedRotationPassword {
 
   /// Sets `password_wo`.
   const factory SecretManagerRegionalSecretManagedRotationPassword.passwordWo(
-    TfArg<String> passwordWo,
+    Sensitive<String> passwordWo,
   ) = SecretManagerRegionalSecretManagedRotationPasswordWo;
 
   /// The Terraform argument this choice sets.
@@ -87,7 +90,7 @@ final class SecretManagerRegionalSecretManagedRotationPasswordWo
     extends SecretManagerRegionalSecretManagedRotationPassword {
   const SecretManagerRegionalSecretManagedRotationPasswordWo(this.passwordWo);
 
-  final TfArg<String> passwordWo;
+  final Sensitive<String> passwordWo;
 
   @internal
   @override
@@ -104,14 +107,26 @@ final class SecretManagerRegionalSecretManagedRotationPasswordWo
 /// secret of type `CLOUD_SQL_DB_CREDENTIALS`. When managed rotation is enabled,
 /// Secret Manager adds a new secret version containing the credentials and
 /// updates the password of the Cloud SQL database user.
+///
+/// Rotation can be enabled only once for a secret and cannot be disabled.
+/// Destroying this resource only removes it from the Terraform state, and a
+/// new Cloud SQL instance or user needs a new secret.
+///
+/// Before the apply, grant the secret's own principal
+/// (`policy_member[0].iam_policy_uid_principal` of
+/// [GoogleSecretManagerRegionalSecret]) the Cloud SQL permissions to update
+/// the user's password.
+///
+/// A `password` is stored in the Terraform state in plain text; `password_wo`
+/// is not, and needs `password_wo_version` beside it.
 final class GoogleSecretManagerRegionalSecretManagedRotation extends Resource {
   GoogleSecretManagerRegionalSecretManagedRotation(
     super.localName, {
-    required TfArg<String> location,
-    TfArg<String>? project,
     required RefTo<GoogleSecretManagerRegionalSecret> secretId,
+    required TfArg<String> location,
     required SecretManagerRegionalSecretManagedRotationCloudSqlSingleUserCredentials
     cloudSqlSingleUserCredentials,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -119,12 +134,12 @@ final class GoogleSecretManagerRegionalSecretManagedRotation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': location,
-           'project': ?project,
            'secret_id': secretId.encodeAs('secret_id'),
+           'location': location,
            'cloud_sql_single_user_credentials': TfArg.literal(
              cloudSqlSingleUserCredentials.encode(),
            ),
+           'project': ?project,
          },
        );
 

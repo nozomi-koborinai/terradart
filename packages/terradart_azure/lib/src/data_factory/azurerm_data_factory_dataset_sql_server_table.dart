@@ -57,10 +57,10 @@ extension type const DataFactoryDatasetSqlServerTableType._(TfArg<String> _)
   static const date = DataFactoryDatasetSqlServerTableType._(
     TfArgLiteral('Date'),
   );
-  static const datetime = DataFactoryDatasetSqlServerTableType._(
+  static const dateTime = DataFactoryDatasetSqlServerTableType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetSqlServerTableType._(
+  static const dateTimeOffset = DataFactoryDatasetSqlServerTableType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetSqlServerTableType._(
@@ -87,7 +87,7 @@ extension type const DataFactoryDatasetSqlServerTableType._(TfArg<String> _)
   static const string = DataFactoryDatasetSqlServerTableType._(
     TfArgLiteral('String'),
   );
-  static const timespan = DataFactoryDatasetSqlServerTableType._(
+  static const timeSpan = DataFactoryDatasetSqlServerTableType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -96,8 +96,8 @@ extension type const DataFactoryDatasetSqlServerTableType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -106,7 +106,7 @@ extension type const DataFactoryDatasetSqlServerTableType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

@@ -76,11 +76,11 @@ final class MskClusterBrokerNodeGroupInfo {
 
   final MskClusterAzDistribution? azDistribution;
 
-  final TfArg<List<RefTo<AwsSubnet>>> clientSubnets;
+  final List<RefTo<AwsSubnet>> clientSubnets;
 
   final TfArg<String> instanceType;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups;
+  final List<RefTo<AwsSecurityGroup>> securityGroups;
 
   final MskClusterConnectivityInfo? connectivityInfo;
 
@@ -305,8 +305,7 @@ final class MskClusterClientAuthentication {
 final class MskClusterTls {
   const MskClusterTls({this.certificateAuthorityArns});
 
-  final TfArg<List<RefTo<AwsAcmpcaCertificateAuthority>>>?
-  certificateAuthorityArns;
+  final List<RefTo<AwsAcmpcaCertificateAuthority>>? certificateAuthorityArns;
 
   @internal
   Map<String, Object?> encode() => {

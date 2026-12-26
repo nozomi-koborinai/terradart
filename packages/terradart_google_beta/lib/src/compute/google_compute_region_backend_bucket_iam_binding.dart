@@ -44,7 +44,7 @@ final class ComputeRegionBackendBucketIamBindingCondition {
 final class GoogleComputeRegionBackendBucketIamBinding extends Resource {
   GoogleComputeRegionBackendBucketIamBinding(
     super.localName, {
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     required RefTo<GoogleComputeRegionBackendBucket> backendBucket,
     TfArg<String>? project,
     TfArg<String>? region,
@@ -57,7 +57,7 @@ final class GoogleComputeRegionBackendBucketIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'members': members,
+           'members': members.encode(),
            'name': backendBucket.encodeAs('name'),
            'project': ?(project ?? backendBucket.alsoAs('project')),
            'region': ?(region ?? backendBucket.alsoAs('region')),

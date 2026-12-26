@@ -173,7 +173,7 @@ final class ApiManagementBackendCredentials {
     this.authorization,
   });
 
-  final TfArg<List<String>>? certificate;
+  final List<RefTo<AzurermApiManagementCertificate>>? certificate;
 
   final TfArg<Map<String, String>>? header;
 
@@ -183,7 +183,7 @@ final class ApiManagementBackendCredentials {
 
   @internal
   Map<String, Object?> encode() => {
-    'certificate': ?certificate?.toTfJson(),
+    'certificate': ?certificate?.encodeAs('thumbprint').toTfJson(),
     'header': ?header?.toTfJson(),
     'query': ?query?.toTfJson(),
     'authorization': ?authorization?.encode(),

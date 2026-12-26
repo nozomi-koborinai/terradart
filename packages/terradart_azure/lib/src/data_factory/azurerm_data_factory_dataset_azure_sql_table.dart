@@ -56,10 +56,10 @@ extension type const DataFactoryDatasetAzureSqlTableType._(TfArg<String> _)
   static const date = DataFactoryDatasetAzureSqlTableType._(
     TfArgLiteral('Date'),
   );
-  static const datetime = DataFactoryDatasetAzureSqlTableType._(
+  static const dateTime = DataFactoryDatasetAzureSqlTableType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetAzureSqlTableType._(
+  static const dateTimeOffset = DataFactoryDatasetAzureSqlTableType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetAzureSqlTableType._(
@@ -86,7 +86,7 @@ extension type const DataFactoryDatasetAzureSqlTableType._(TfArg<String> _)
   static const string = DataFactoryDatasetAzureSqlTableType._(
     TfArgLiteral('String'),
   );
-  static const timespan = DataFactoryDatasetAzureSqlTableType._(
+  static const timeSpan = DataFactoryDatasetAzureSqlTableType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -95,8 +95,8 @@ extension type const DataFactoryDatasetAzureSqlTableType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -105,7 +105,7 @@ extension type const DataFactoryDatasetAzureSqlTableType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

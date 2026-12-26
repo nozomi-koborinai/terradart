@@ -43,17 +43,19 @@ extension type const Route53ResolverEndpointProtocols._(TfArg<String> _)
   Route53ResolverEndpointProtocols.expression(String template)
     : this._(TfArg.expression(template));
   const Route53ResolverEndpointProtocols.arg(TfArg<String> arg) : this._(arg);
+  Route53ResolverEndpointProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const doh = Route53ResolverEndpointProtocols._(TfArgLiteral('DoH'));
+  static const doH = Route53ResolverEndpointProtocols._(TfArgLiteral('DoH'));
   static const do53 = Route53ResolverEndpointProtocols._(TfArgLiteral('Do53'));
-  static const dohFips = Route53ResolverEndpointProtocols._(
+  static const doHFips = Route53ResolverEndpointProtocols._(
     TfArgLiteral('DoH-FIPS'),
   );
 
   static const List<Route53ResolverEndpointProtocols> values = [
-    doh,
+    doH,
     do53,
-    dohFips,
+    doHFips,
   ];
 }
 
@@ -109,11 +111,11 @@ final class AwsRoute53ResolverEndpoint extends Resource {
     super.localName, {
     required Route53ResolverEndpointDirection direction,
     TfArg<String>? name,
-    EnumList<Route53ResolverEndpointProtocols>? protocols,
+    List<Route53ResolverEndpointProtocols>? protocols,
     TfArg<String>? region,
     Route53ResolverEndpointType? resolverEndpointType,
     TfArg<bool>? rniEnhancedMetricsEnabled,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds,
+    required List<RefTo<AwsSecurityGroup>> securityGroupIds,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? targetNameServerMetricsEnabled,
     required List<Route53ResolverEndpointIpAddress> ipAddress,
@@ -126,7 +128,7 @@ final class AwsRoute53ResolverEndpoint extends Resource {
          argMap: {
            'direction': direction,
            'name': ?name,
-           'protocols': ?protocols,
+           'protocols': ?protocols?.encode(),
            'region': ?region,
            'resolver_endpoint_type': ?resolverEndpointType,
            'rni_enhanced_metrics_enabled': ?rniEnhancedMetricsEnabled,

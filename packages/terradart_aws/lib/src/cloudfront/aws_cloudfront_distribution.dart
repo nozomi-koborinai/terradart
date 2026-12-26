@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../acm/aws_acm_certificate.dart' show AwsAcmCertificate;
+import '../cloudfront/aws_cloudfront_anycast_ip_list.dart'
+    show AwsCloudfrontAnycastIpList;
 import '../cloudfront/aws_cloudfront_cache_policy.dart'
     show AwsCloudfrontCachePolicy;
 import '../cloudfront/aws_cloudfront_connection_function.dart'
@@ -14,6 +16,8 @@ import '../cloudfront/aws_cloudfront_function.dart' show AwsCloudfrontFunction;
 import '../cloudfront/aws_cloudfront_key_group.dart' show AwsCloudfrontKeyGroup;
 import '../cloudfront/aws_cloudfront_origin_access_control.dart'
     show AwsCloudfrontOriginAccessControl;
+import '../cloudfront/aws_cloudfront_origin_access_identity.dart'
+    show AwsCloudfrontOriginAccessIdentity;
 import '../cloudfront/aws_cloudfront_origin_request_policy.dart'
     show AwsCloudfrontOriginRequestPolicy;
 import '../cloudfront/aws_cloudfront_realtime_log_config.dart'
@@ -70,21 +74,21 @@ extension type const CloudfrontDistributionPriceClass._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudfrontDistributionPriceClass.arg(TfArg<String> arg) : this._(arg);
 
-  static const priceclass100 = CloudfrontDistributionPriceClass._(
+  static const priceClass100 = CloudfrontDistributionPriceClass._(
     TfArgLiteral('PriceClass_100'),
   );
-  static const priceclass200 = CloudfrontDistributionPriceClass._(
+  static const priceClass200 = CloudfrontDistributionPriceClass._(
     TfArgLiteral('PriceClass_200'),
   );
-  static const priceclassAll = CloudfrontDistributionPriceClass._(
+  static const priceClassAll = CloudfrontDistributionPriceClass._(
     TfArgLiteral('PriceClass_All'),
   );
   static const none = CloudfrontDistributionPriceClass._(TfArgLiteral('None'));
 
   static const List<CloudfrontDistributionPriceClass> values = [
-    priceclass100,
-    priceclass200,
-    priceclassAll,
+    priceClass100,
+    priceClass200,
+    priceClassAll,
     none,
   ];
 }
@@ -194,7 +198,7 @@ final class CloudfrontDistributionDefaultCacheBehavior {
 
   final TfArg<String> targetOriginId;
 
-  final TfArg<List<RefTo<AwsCloudfrontKeyGroup>>>? trustedKeyGroups;
+  final List<RefTo<AwsCloudfrontKeyGroup>>? trustedKeyGroups;
 
   final TfArg<List<String>>? trustedSigners;
 
@@ -679,7 +683,7 @@ final class CloudfrontDistributionCustomOriginConfig {
 
   final TfArg<num>? originReadTimeout;
 
-  final EnumList<CloudfrontDistributionOriginSslProtocols> originSslProtocols;
+  final List<CloudfrontDistributionOriginSslProtocols> originSslProtocols;
 
   final CloudfrontDistributionOriginMtlsConfig? originMtlsConfig;
 
@@ -761,6 +765,8 @@ extension type const CloudfrontDistributionOriginSslProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudfrontDistributionOriginSslProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  CloudfrontDistributionOriginSslProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sslv3 = CloudfrontDistributionOriginSslProtocols._(
     TfArgLiteral('SSLv3'),
@@ -827,11 +833,13 @@ final class CloudfrontDistributionS3OriginConfig {
     required this.originAccessIdentity,
   });
 
-  final TfArg<String> originAccessIdentity;
+  final RefTo<AwsCloudfrontOriginAccessIdentity> originAccessIdentity;
 
   @internal
   Map<String, Object?> encode() => {
-    'origin_access_identity': originAccessIdentity.toTfJson(),
+    'origin_access_identity': originAccessIdentity
+        .encodeAs('cloudfront_access_identity_path')
+        .toTfJson(),
   };
 }
 
@@ -1157,7 +1165,7 @@ final class AwsCloudfrontDistribution extends Resource {
   AwsCloudfrontDistribution(
     super.localName, {
     TfArg<List<String>>? aliases,
-    TfArg<String>? anycastIpListId,
+    RefTo<AwsCloudfrontAnycastIpList>? anycastIpListId,
     TfArg<String>? comment,
     RefTo<AwsCloudfrontContinuousDeploymentPolicy>?
     continuousDeploymentPolicyId,
@@ -1191,7 +1199,7 @@ final class AwsCloudfrontDistribution extends Resource {
          terraformType: tfType,
          argMap: {
            'aliases': ?aliases,
-           'anycast_ip_list_id': ?anycastIpListId,
+           'anycast_ip_list_id': ?anycastIpListId?.encodeAs('id'),
            'comment': ?comment,
            'continuous_deployment_policy_id': ?continuousDeploymentPolicyId
                ?.encodeAs('id'),

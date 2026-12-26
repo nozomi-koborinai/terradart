@@ -25,32 +25,32 @@ extension type const SecurityCenterSubscriptionPricingResourceType._(
   static const api = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('Api'),
   );
-  static const appservices = SecurityCenterSubscriptionPricingResourceType._(
+  static const appServices = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('AppServices'),
   );
-  static const containerregistry =
+  static const containerRegistry =
       SecurityCenterSubscriptionPricingResourceType._(
         TfArgLiteral('ContainerRegistry'),
       );
-  static const keyvaults = SecurityCenterSubscriptionPricingResourceType._(
+  static const keyVaults = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('KeyVaults'),
   );
-  static const kubernetesservice =
+  static const kubernetesService =
       SecurityCenterSubscriptionPricingResourceType._(
         TfArgLiteral('KubernetesService'),
       );
-  static const sqlservers = SecurityCenterSubscriptionPricingResourceType._(
+  static const sqlServers = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('SqlServers'),
   );
-  static const sqlservervirtualmachines =
+  static const sqlServerVirtualMachines =
       SecurityCenterSubscriptionPricingResourceType._(
         TfArgLiteral('SqlServerVirtualMachines'),
       );
-  static const storageaccounts =
+  static const storageAccounts =
       SecurityCenterSubscriptionPricingResourceType._(
         TfArgLiteral('StorageAccounts'),
       );
-  static const virtualmachines =
+  static const virtualMachines =
       SecurityCenterSubscriptionPricingResourceType._(
         TfArgLiteral('VirtualMachines'),
       );
@@ -60,37 +60,37 @@ extension type const SecurityCenterSubscriptionPricingResourceType._(
   static const dns = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('Dns'),
   );
-  static const opensourcerelationaldatabases =
+  static const openSourceRelationalDatabases =
       SecurityCenterSubscriptionPricingResourceType._(
         TfArgLiteral('OpenSourceRelationalDatabases'),
       );
   static const containers = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('Containers'),
   );
-  static const cosmosdbs = SecurityCenterSubscriptionPricingResourceType._(
+  static const cosmosDbs = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('CosmosDbs'),
   );
-  static const cloudposture = SecurityCenterSubscriptionPricingResourceType._(
+  static const cloudPosture = SecurityCenterSubscriptionPricingResourceType._(
     TfArgLiteral('CloudPosture'),
   );
 
   static const List<SecurityCenterSubscriptionPricingResourceType> values = [
     ai,
     api,
-    appservices,
-    containerregistry,
-    keyvaults,
-    kubernetesservice,
-    sqlservers,
-    sqlservervirtualmachines,
-    storageaccounts,
-    virtualmachines,
+    appServices,
+    containerRegistry,
+    keyVaults,
+    kubernetesService,
+    sqlServers,
+    sqlServerVirtualMachines,
+    storageAccounts,
+    virtualMachines,
     arm,
     dns,
-    opensourcerelationaldatabases,
+    openSourceRelationalDatabases,
     containers,
-    cosmosdbs,
-    cloudposture,
+    cosmosDbs,
+    cloudPosture,
   ];
 }
 

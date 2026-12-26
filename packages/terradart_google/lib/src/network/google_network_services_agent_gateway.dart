@@ -21,6 +21,8 @@ extension type const NetworkServicesAgentGatewayProtocols._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const NetworkServicesAgentGatewayProtocols.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesAgentGatewayProtocols.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const mcp = NetworkServicesAgentGatewayProtocols._(
     TfArgLiteral('MCP'),
@@ -204,7 +206,7 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
     required TfArg<String> location,
     required NetworkServicesAgentGatewayDeployment deployment,
     TfArg<String>? description,
-    EnumList<NetworkServicesAgentGatewayProtocols>? protocols,
+    List<NetworkServicesAgentGatewayProtocols>? protocols,
     TfArg<List<String>>? registries,
     NetworkServicesAgentGatewayNetworkConfig? networkConfig,
     TfArg<Map<String, String>>? labels,
@@ -222,7 +224,7 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
            'name': name,
            'location': location,
            'description': ?description,
-           'protocols': ?protocols,
+           'protocols': ?protocols?.encode(),
            'registries': ?registries,
            if (networkConfig != null)
              'network_config': TfArg.literal(networkConfig.encode()),

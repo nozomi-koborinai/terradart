@@ -63,13 +63,13 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType.
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const vaultstore =
+  static const vaultStore =
       DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType._(
         TfArgLiteral('VaultStore'),
       );
 
   static const List<DataProtectionBackupPolicyMysqlFlexibleServerDataStoreType>
-  values = [vaultstore];
+  values = [vaultStore];
 }
 
 /// Typed helper for the `retention_rule` block of
@@ -115,15 +115,15 @@ final class DataProtectionBackupPolicyMysqlFlexibleServerCriteria {
   final DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria?
   absoluteCriteria;
 
-  final EnumList<DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek>?
+  final List<DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek>?
   daysOfWeek;
 
-  final EnumList<DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear>?
+  final List<DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear>?
   monthsOfYear;
 
   final TfArg<List<String>>? scheduledBackupTimes;
 
-  final EnumList<DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth>?
+  final List<DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth>?
   weeksOfMonth;
 
   @internal
@@ -151,23 +151,23 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriter
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allbackup =
+  static const allBackup =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('AllBackup'),
       );
-  static const firstofday =
+  static const firstOfDay =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfDay'),
       );
-  static const firstofmonth =
+  static const firstOfMonth =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfMonth'),
       );
-  static const firstofweek =
+  static const firstOfWeek =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfWeek'),
       );
-  static const firstofyear =
+  static const firstOfYear =
       DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria._(
         TfArgLiteral('FirstOfYear'),
       );
@@ -175,7 +175,7 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriter
   static const List<
     DataProtectionBackupPolicyMysqlFlexibleServerAbsoluteCriteria
   >
-  values = [allbackup, firstofday, firstofmonth, firstofweek, firstofyear];
+  values = [allBackup, firstOfDay, firstOfMonth, firstOfWeek, firstOfYear];
 }
 
 /// `days_of_week` — derived from the provider schema description.
@@ -191,6 +191,9 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek._(
   const DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const friday =
       DataProtectionBackupPolicyMysqlFlexibleServerDaysOfWeek._(
@@ -239,6 +242,9 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear._
   const DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const april =
       DataProtectionBackupPolicyMysqlFlexibleServerMonthsOfYear._(
@@ -320,6 +326,9 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth._
   const DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const first =
       DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth._(

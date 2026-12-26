@@ -143,7 +143,7 @@ final class AiGatewayPolicies {
 
   final AiGatewayPoliciesAction action;
 
-  final EnumList<AiGatewayCheck> check;
+  final List<AiGatewayCheck> check;
 
   final TfArg<bool> enabled;
 
@@ -182,6 +182,7 @@ extension type const AiGatewayCheck._(TfArg<String> _)
   AiGatewayCheck.expression(String template)
     : this._(TfArg.expression(template));
   const AiGatewayCheck.arg(TfArg<String> arg) : this._(arg);
+  AiGatewayCheck.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const request = AiGatewayCheck._(TfArgLiteral('REQUEST'));
   static const response = AiGatewayCheck._(TfArgLiteral('RESPONSE'));

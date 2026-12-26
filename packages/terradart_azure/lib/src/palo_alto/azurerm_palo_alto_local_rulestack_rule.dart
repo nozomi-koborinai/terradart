@@ -27,21 +27,21 @@ extension type const PaloAltoLocalRulestackRuleAction._(TfArg<String> _)
   static const allow = PaloAltoLocalRulestackRuleAction._(
     TfArgLiteral('Allow'),
   );
-  static const denyresetboth = PaloAltoLocalRulestackRuleAction._(
+  static const denyResetBoth = PaloAltoLocalRulestackRuleAction._(
     TfArgLiteral('DenyResetBoth'),
   );
-  static const denyresetserver = PaloAltoLocalRulestackRuleAction._(
+  static const denyResetServer = PaloAltoLocalRulestackRuleAction._(
     TfArgLiteral('DenyResetServer'),
   );
-  static const denysilent = PaloAltoLocalRulestackRuleAction._(
+  static const denySilent = PaloAltoLocalRulestackRuleAction._(
     TfArgLiteral('DenySilent'),
   );
 
   static const List<PaloAltoLocalRulestackRuleAction> values = [
     allow,
-    denyresetboth,
-    denyresetserver,
-    denysilent,
+    denyResetBoth,
+    denyResetServer,
+    denySilent,
   ];
 }
 
@@ -60,19 +60,19 @@ extension type const PaloAltoLocalRulestackRuleDecryptionRuleType._(
   static const none = PaloAltoLocalRulestackRuleDecryptionRuleType._(
     TfArgLiteral('None'),
   );
-  static const sslinboundinspection =
+  static const sslinboundInspection =
       PaloAltoLocalRulestackRuleDecryptionRuleType._(
         TfArgLiteral('SSLInboundInspection'),
       );
-  static const ssloutboundinspection =
+  static const ssloutboundInspection =
       PaloAltoLocalRulestackRuleDecryptionRuleType._(
         TfArgLiteral('SSLOutboundInspection'),
       );
 
   static const List<PaloAltoLocalRulestackRuleDecryptionRuleType> values = [
     none,
-    sslinboundinspection,
-    ssloutboundinspection,
+    sslinboundInspection,
+    ssloutboundInspection,
   ];
 }
 
@@ -184,10 +184,10 @@ final class PaloAltoLocalRulestackRuleDestination {
 
   final TfArg<List<String>>? feeds;
 
-  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackFqdnList>>>?
+  final List<RefTo<AzurermPaloAltoLocalRulestackFqdnList>>?
   localRulestackFqdnListIds;
 
-  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>>?
+  final List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>?
   localRulestackPrefixListIds;
 
   @internal
@@ -221,7 +221,7 @@ final class PaloAltoLocalRulestackRuleSource {
 
   final TfArg<List<String>>? feeds;
 
-  final TfArg<List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>>?
+  final List<RefTo<AzurermPaloAltoLocalRulestackPrefixList>>?
   localRulestackPrefixListIds;
 
   @internal

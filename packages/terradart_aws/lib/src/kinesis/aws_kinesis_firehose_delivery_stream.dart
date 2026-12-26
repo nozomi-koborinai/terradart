@@ -345,28 +345,28 @@ extension type const KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
   const KinesisFirehoseDeliveryStreamIndexRotationPeriod.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const norotation = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const noRotation = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('NoRotation'),
   );
-  static const onehour = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneHour = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneHour'),
   );
-  static const oneday = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneDay = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneDay'),
   );
-  static const oneweek = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneWeek = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneWeek'),
   );
-  static const onemonth = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
+  static const oneMonth = KinesisFirehoseDeliveryStreamIndexRotationPeriod._(
     TfArgLiteral('OneMonth'),
   );
 
   static const List<KinesisFirehoseDeliveryStreamIndexRotationPeriod> values = [
-    norotation,
-    onehour,
-    oneday,
-    oneweek,
-    onemonth,
+    noRotation,
+    oneHour,
+    oneDay,
+    oneWeek,
+    oneMonth,
   ];
 }
 
@@ -385,11 +385,11 @@ extension type const KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3Ba
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const faileddocumentsonly =
+  static const failedDocumentsOnly =
       KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode._(
         TfArgLiteral('FailedDocumentsOnly'),
       );
-  static const alldocuments =
+  static const allDocuments =
       KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode._(
         TfArgLiteral('AllDocuments'),
       );
@@ -397,7 +397,7 @@ extension type const KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3Ba
   static const List<
     KinesisFirehoseDeliveryStreamElasticsearchConfigurationS3BackupMode
   >
-  values = [faileddocumentsonly, alldocuments];
+  values = [failedDocumentsOnly, allDocuments];
 }
 
 /// Typed helper for the `elasticsearch_configuration.cloudwatch_logging_options` block of
@@ -457,7 +457,7 @@ final class KinesisFirehoseDeliveryStreamProcessors {
     this.parameters,
   });
 
-  final TfArg<String> type;
+  final KinesisFirehoseDeliveryStreamType type;
 
   final List<KinesisFirehoseDeliveryStreamParameters>? parameters;
 
@@ -467,6 +467,44 @@ final class KinesisFirehoseDeliveryStreamProcessors {
     if (parameters != null)
       'parameters': [for (final e in parameters!) e.encode()],
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const KinesisFirehoseDeliveryStreamType._(TfArg<String> _)
+    implements TfArg<String> {
+  KinesisFirehoseDeliveryStreamType.variable(String name)
+    : this._(TfArg.variable(name));
+  KinesisFirehoseDeliveryStreamType.expression(String template)
+    : this._(TfArg.expression(template));
+  const KinesisFirehoseDeliveryStreamType.arg(TfArg<String> arg) : this._(arg);
+
+  static const recordDeAggregation = KinesisFirehoseDeliveryStreamType._(
+    TfArgLiteral('RecordDeAggregation'),
+  );
+  static const decompression = KinesisFirehoseDeliveryStreamType._(
+    TfArgLiteral('Decompression'),
+  );
+  static const cloudWatchLogProcessing = KinesisFirehoseDeliveryStreamType._(
+    TfArgLiteral('CloudWatchLogProcessing'),
+  );
+  static const lambda = KinesisFirehoseDeliveryStreamType._(
+    TfArgLiteral('Lambda'),
+  );
+  static const metadataExtraction = KinesisFirehoseDeliveryStreamType._(
+    TfArgLiteral('MetadataExtraction'),
+  );
+  static const appendDelimiterToRecord = KinesisFirehoseDeliveryStreamType._(
+    TfArgLiteral('AppendDelimiterToRecord'),
+  );
+
+  static const List<KinesisFirehoseDeliveryStreamType> values = [
+    recordDeAggregation,
+    decompression,
+    cloudWatchLogProcessing,
+    lambda,
+    metadataExtraction,
+    appendDelimiterToRecord,
+  ];
 }
 
 /// Typed helper for the `elasticsearch_configuration.processing_configuration.processors.parameters` block of
@@ -479,7 +517,7 @@ final class KinesisFirehoseDeliveryStreamParameters {
     required this.parameterValue,
   });
 
-  final TfArg<String> parameterName;
+  final KinesisFirehoseDeliveryStreamParameterName parameterName;
 
   final TfArg<String> parameterValue;
 
@@ -488,6 +526,70 @@ final class KinesisFirehoseDeliveryStreamParameters {
     'parameter_name': parameterName.toTfJson(),
     'parameter_value': parameterValue.toTfJson(),
   };
+}
+
+/// `parameter_name` — derived from the provider schema description.
+extension type const KinesisFirehoseDeliveryStreamParameterName._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  KinesisFirehoseDeliveryStreamParameterName.variable(String name)
+    : this._(TfArg.variable(name));
+  KinesisFirehoseDeliveryStreamParameterName.expression(String template)
+    : this._(TfArg.expression(template));
+  const KinesisFirehoseDeliveryStreamParameterName.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const lambdaArn = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('LambdaArn'),
+  );
+  static const numberOfRetries = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('NumberOfRetries'),
+  );
+  static const metadataExtractionQuery =
+      KinesisFirehoseDeliveryStreamParameterName._(
+        TfArgLiteral('MetadataExtractionQuery'),
+      );
+  static const jsonParsingEngine = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('JsonParsingEngine'),
+  );
+  static const roleArn = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('RoleArn'),
+  );
+  static const bufferSizeInMbs = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('BufferSizeInMBs'),
+  );
+  static const bufferIntervalInSeconds =
+      KinesisFirehoseDeliveryStreamParameterName._(
+        TfArgLiteral('BufferIntervalInSeconds'),
+      );
+  static const subRecordType = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('SubRecordType'),
+  );
+  static const delimiter = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('Delimiter'),
+  );
+  static const compressionFormat = KinesisFirehoseDeliveryStreamParameterName._(
+    TfArgLiteral('CompressionFormat'),
+  );
+  static const dataMessageExtraction =
+      KinesisFirehoseDeliveryStreamParameterName._(
+        TfArgLiteral('DataMessageExtraction'),
+      );
+
+  static const List<KinesisFirehoseDeliveryStreamParameterName> values = [
+    lambdaArn,
+    numberOfRetries,
+    metadataExtractionQuery,
+    jsonParsingEngine,
+    roleArn,
+    bufferSizeInMbs,
+    bufferIntervalInSeconds,
+    subRecordType,
+    delimiter,
+    compressionFormat,
+    dataMessageExtraction,
+  ];
 }
 
 /// Typed helper for the `elasticsearch_configuration.s3_configuration` block of
@@ -513,7 +615,7 @@ final class KinesisFirehoseDeliveryStreamS3Configuration {
 
   final TfArg<num>? bufferingSize;
 
-  final TfArg<String>? compressionFormat;
+  final KinesisFirehoseDeliveryStreamCompressionFormat? compressionFormat;
 
   final TfArg<String>? errorOutputPrefix;
 
@@ -540,6 +642,43 @@ final class KinesisFirehoseDeliveryStreamS3Configuration {
   };
 }
 
+/// `compression_format` — derived from the provider schema description.
+extension type const KinesisFirehoseDeliveryStreamCompressionFormat._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  KinesisFirehoseDeliveryStreamCompressionFormat.variable(String name)
+    : this._(TfArg.variable(name));
+  KinesisFirehoseDeliveryStreamCompressionFormat.expression(String template)
+    : this._(TfArg.expression(template));
+  const KinesisFirehoseDeliveryStreamCompressionFormat.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const uncompressed = KinesisFirehoseDeliveryStreamCompressionFormat._(
+    TfArgLiteral('UNCOMPRESSED'),
+  );
+  static const gzip = KinesisFirehoseDeliveryStreamCompressionFormat._(
+    TfArgLiteral('GZIP'),
+  );
+  static const zip = KinesisFirehoseDeliveryStreamCompressionFormat._(
+    TfArgLiteral('ZIP'),
+  );
+  static const snappy = KinesisFirehoseDeliveryStreamCompressionFormat._(
+    TfArgLiteral('Snappy'),
+  );
+  static const hadoopSnappy = KinesisFirehoseDeliveryStreamCompressionFormat._(
+    TfArgLiteral('HADOOP_SNAPPY'),
+  );
+
+  static const List<KinesisFirehoseDeliveryStreamCompressionFormat> values = [
+    uncompressed,
+    gzip,
+    zip,
+    snappy,
+    hadoopSnappy,
+  ];
+}
+
 /// Typed helper for the `elasticsearch_configuration.vpc_config` block of
 /// `aws_kinesis_firehose_delivery_stream` (derived from provider schema).
 /// Shared by every block of this shape in the resource.
@@ -553,9 +692,9 @@ final class KinesisFirehoseDeliveryStreamVpcConfig {
 
   final RefTo<AwsIamRole> roleArn;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -647,43 +786,6 @@ final class KinesisFirehoseDeliveryStreamExtendedS3Configuration {
     'processing_configuration': ?processingConfiguration?.encode(),
     's3_backup_configuration': ?s3BackupConfiguration?.encode(),
   };
-}
-
-/// `compression_format` — derived from the provider schema description.
-extension type const KinesisFirehoseDeliveryStreamCompressionFormat._(
-  TfArg<String> _
-)
-    implements TfArg<String> {
-  KinesisFirehoseDeliveryStreamCompressionFormat.variable(String name)
-    : this._(TfArg.variable(name));
-  KinesisFirehoseDeliveryStreamCompressionFormat.expression(String template)
-    : this._(TfArg.expression(template));
-  const KinesisFirehoseDeliveryStreamCompressionFormat.arg(TfArg<String> arg)
-    : this._(arg);
-
-  static const uncompressed = KinesisFirehoseDeliveryStreamCompressionFormat._(
-    TfArgLiteral('UNCOMPRESSED'),
-  );
-  static const gzip = KinesisFirehoseDeliveryStreamCompressionFormat._(
-    TfArgLiteral('GZIP'),
-  );
-  static const zip = KinesisFirehoseDeliveryStreamCompressionFormat._(
-    TfArgLiteral('ZIP'),
-  );
-  static const snappy = KinesisFirehoseDeliveryStreamCompressionFormat._(
-    TfArgLiteral('Snappy'),
-  );
-  static const hadoopSnappy = KinesisFirehoseDeliveryStreamCompressionFormat._(
-    TfArgLiteral('HADOOP_SNAPPY'),
-  );
-
-  static const List<KinesisFirehoseDeliveryStreamCompressionFormat> values = [
-    uncompressed,
-    gzip,
-    zip,
-    snappy,
-    hadoopSnappy,
-  ];
 }
 
 /// `s3_backup_mode` — derived from the provider schema description.
@@ -1235,7 +1337,7 @@ final class KinesisFirehoseDeliveryStreamS3BackupConfiguration {
 
   final TfArg<num>? bufferingSize;
 
-  final TfArg<String>? compressionFormat;
+  final KinesisFirehoseDeliveryStreamCompressionFormat? compressionFormat;
 
   final TfArg<String>? errorOutputPrefix;
 
@@ -1345,11 +1447,11 @@ extension type const KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3Bac
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const faileddataonly =
+  static const failedDataOnly =
       KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode._(
         TfArgLiteral('FailedDataOnly'),
       );
-  static const alldata =
+  static const allData =
       KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode._(
         TfArgLiteral('AllData'),
       );
@@ -1357,7 +1459,7 @@ extension type const KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3Bac
   static const List<
     KinesisFirehoseDeliveryStreamHttpEndpointConfigurationS3BackupMode
   >
-  values = [faileddataonly, alldata];
+  values = [failedDataOnly, allData];
 }
 
 /// Typed helper for the `http_endpoint_configuration.request_configuration` block of
@@ -1369,7 +1471,7 @@ final class KinesisFirehoseDeliveryStreamRequestConfiguration {
     this.commonAttributes,
   });
 
-  final TfArg<String>? contentEncoding;
+  final KinesisFirehoseDeliveryStreamContentEncoding? contentEncoding;
 
   final List<KinesisFirehoseDeliveryStreamCommonAttributes>? commonAttributes;
 
@@ -1379,6 +1481,31 @@ final class KinesisFirehoseDeliveryStreamRequestConfiguration {
     if (commonAttributes != null)
       'common_attributes': [for (final e in commonAttributes!) e.encode()],
   };
+}
+
+/// `content_encoding` — derived from the provider schema description.
+extension type const KinesisFirehoseDeliveryStreamContentEncoding._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  KinesisFirehoseDeliveryStreamContentEncoding.variable(String name)
+    : this._(TfArg.variable(name));
+  KinesisFirehoseDeliveryStreamContentEncoding.expression(String template)
+    : this._(TfArg.expression(template));
+  const KinesisFirehoseDeliveryStreamContentEncoding.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const none = KinesisFirehoseDeliveryStreamContentEncoding._(
+    TfArgLiteral('NONE'),
+  );
+  static const gzip = KinesisFirehoseDeliveryStreamContentEncoding._(
+    TfArgLiteral('GZIP'),
+  );
+
+  static const List<KinesisFirehoseDeliveryStreamContentEncoding> values = [
+    none,
+    gzip,
+  ];
 }
 
 /// Typed helper for the `http_endpoint_configuration.request_configuration.common_attributes` block of
@@ -2244,11 +2371,11 @@ extension type const KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMod
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const failedeventsonly =
+  static const failedEventsOnly =
       KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode._(
         TfArgLiteral('FailedEventsOnly'),
       );
-  static const allevents =
+  static const allEvents =
       KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode._(
         TfArgLiteral('AllEvents'),
       );
@@ -2256,7 +2383,7 @@ extension type const KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMod
   static const List<
     KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode
   >
-  values = [failedeventsonly, allevents];
+  values = [failedEventsOnly, allEvents];
 }
 
 /// Factory wrapper for `aws_kinesis_firehose_delivery_stream`.

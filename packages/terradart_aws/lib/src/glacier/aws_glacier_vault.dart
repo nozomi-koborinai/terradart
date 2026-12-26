@@ -17,7 +17,7 @@ final class GlacierVaultNotification {
     required this.snsTopic,
   });
 
-  final EnumList<GlacierVaultEvents> events;
+  final List<GlacierVaultEvents> events;
 
   final RefTo<AwsSnsTopic> snsTopic;
 
@@ -35,17 +35,18 @@ extension type const GlacierVaultEvents._(TfArg<String> _)
   GlacierVaultEvents.expression(String template)
     : this._(TfArg.expression(template));
   const GlacierVaultEvents.arg(TfArg<String> arg) : this._(arg);
+  GlacierVaultEvents.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
-  static const archiveretrievalcompleted = GlacierVaultEvents._(
+  static const archiveRetrievalCompleted = GlacierVaultEvents._(
     TfArgLiteral('ArchiveRetrievalCompleted'),
   );
-  static const inventoryretrievalcompleted = GlacierVaultEvents._(
+  static const inventoryRetrievalCompleted = GlacierVaultEvents._(
     TfArgLiteral('InventoryRetrievalCompleted'),
   );
 
   static const List<GlacierVaultEvents> values = [
-    archiveretrievalcompleted,
-    inventoryretrievalcompleted,
+    archiveRetrievalCompleted,
+    inventoryRetrievalCompleted,
   ];
 }
 

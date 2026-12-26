@@ -350,7 +350,7 @@ func sizeAttributes() map[string]schema.Attribute {
         'acme_key gone': 'r',
       }),
       [
-        contains('unresolved value-set validator: acme_key type'),
+        contains('unresolved validator: acme_key type'),
         contains('stale tool/provider_hints_unresolved.yaml entry'),
       ],
     );

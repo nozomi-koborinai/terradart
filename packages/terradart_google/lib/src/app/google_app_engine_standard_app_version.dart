@@ -25,6 +25,9 @@ extension type const AppEngineStandardAppVersionAppEngineBundledServices._(
   const AppEngineStandardAppVersionAppEngineBundledServices.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  AppEngineStandardAppVersionAppEngineBundledServices.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const bundledServiceTypeAppIdentityService =
       AppEngineStandardAppVersionAppEngineBundledServices._(
@@ -103,6 +106,8 @@ extension type const AppEngineStandardAppVersionInboundServices._(
     : this._(TfArg.expression(template));
   const AppEngineStandardAppVersionInboundServices.arg(TfArg<String> arg)
     : this._(arg);
+  AppEngineStandardAppVersionInboundServices.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const inboundServiceMail =
       AppEngineStandardAppVersionInboundServices._(
@@ -215,7 +220,7 @@ sealed class AppEngineStandardAppVersionLegacyServices {
 
   /// Sets `app_engine_bundled_services`.
   const factory AppEngineStandardAppVersionLegacyServices.appEngineBundledServices(
-    EnumList<AppEngineStandardAppVersionAppEngineBundledServices>
+    List<AppEngineStandardAppVersionAppEngineBundledServices>
     appEngineBundledServices,
   ) = AppEngineStandardAppVersionLegacyServicesAppEngineBundledServices;
 
@@ -263,7 +268,7 @@ final class AppEngineStandardAppVersionLegacyServicesAppEngineBundledServices
     this.appEngineBundledServices,
   );
 
-  final EnumList<AppEngineStandardAppVersionAppEngineBundledServices>
+  final List<AppEngineStandardAppVersionAppEngineBundledServices>
   appEngineBundledServices;
 
   @internal
@@ -279,7 +284,7 @@ final class AppEngineStandardAppVersionLegacyServicesAppEngineBundledServices
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'app_engine_bundled_services': appEngineBundledServices,
+    'app_engine_bundled_services': appEngineBundledServices.encode(),
   };
 }
 
@@ -1010,7 +1015,7 @@ final class GoogleAppEngineStandardAppVersion extends Resource {
     TfArg<bool>? noopOnDestroy,
     RefTo<GoogleServiceAccount>? serviceAccount,
     TfArg<bool>? threadsafe,
-    EnumList<AppEngineStandardAppVersionInboundServices>? inboundServices,
+    List<AppEngineStandardAppVersionInboundServices>? inboundServices,
     TfArg<String>? project,
     List<AppEngineStandardAppVersionLibraries>? libraries,
     super.lifecycle,
@@ -1038,7 +1043,7 @@ final class GoogleAppEngineStandardAppVersion extends Resource {
            'noop_on_destroy': ?noopOnDestroy,
            'service_account': ?serviceAccount?.encodeAs('email'),
            'threadsafe': ?threadsafe,
-           'inbound_services': ?inboundServices,
+           'inbound_services': ?inboundServices?.encode(),
            'project': ?project,
            if (libraries != null)
              'libraries': TfArg.literal([

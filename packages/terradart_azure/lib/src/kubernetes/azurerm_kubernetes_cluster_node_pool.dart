@@ -169,10 +169,10 @@ extension type const KubernetesClusterNodePoolOsSku._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const KubernetesClusterNodePoolOsSku.arg(TfArg<String> arg) : this._(arg);
 
-  static const azurelinux = KubernetesClusterNodePoolOsSku._(
+  static const azureLinux = KubernetesClusterNodePoolOsSku._(
     TfArgLiteral('AzureLinux'),
   );
-  static const azurelinux3 = KubernetesClusterNodePoolOsSku._(
+  static const azureLinux3 = KubernetesClusterNodePoolOsSku._(
     TfArgLiteral('AzureLinux3'),
   );
   static const ubuntu = KubernetesClusterNodePoolOsSku._(
@@ -195,8 +195,8 @@ extension type const KubernetesClusterNodePoolOsSku._(TfArg<String> _)
   );
 
   static const List<KubernetesClusterNodePoolOsSku> values = [
-    azurelinux,
-    azurelinux3,
+    azureLinux,
+    azureLinux3,
     ubuntu,
     ubuntu2204,
     ubuntu2404,
@@ -273,20 +273,20 @@ extension type const KubernetesClusterNodePoolWorkloadRuntime._(TfArg<String> _)
   const KubernetesClusterNodePoolWorkloadRuntime.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const katavmisolation = KubernetesClusterNodePoolWorkloadRuntime._(
+  static const kataVmIsolation = KubernetesClusterNodePoolWorkloadRuntime._(
     TfArgLiteral('KataVmIsolation'),
   );
   static const ocicontainer = KubernetesClusterNodePoolWorkloadRuntime._(
     TfArgLiteral('OCIContainer'),
   );
-  static const wasmwasi = KubernetesClusterNodePoolWorkloadRuntime._(
+  static const wasmWasi = KubernetesClusterNodePoolWorkloadRuntime._(
     TfArgLiteral('WasmWasi'),
   );
 
   static const List<KubernetesClusterNodePoolWorkloadRuntime> values = [
-    katavmisolation,
+    kataVmIsolation,
     ocicontainer,
-    wasmwasi,
+    wasmWasi,
   ];
 }
 
@@ -635,7 +635,7 @@ final class KubernetesClusterNodePoolNodeNetworkProfile {
     this.allowedHostPorts,
   });
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
   final TfArg<Map<String, String>>? nodePublicIpTags;

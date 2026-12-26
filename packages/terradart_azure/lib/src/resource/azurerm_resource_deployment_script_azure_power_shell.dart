@@ -12,6 +12,115 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermResourceDeploymentScriptAzurePowerShellSensitive =
     <String>{'environment_variable.secure_value', 'storage_account.key'};
 
+/// Resource Deployment Script Azure Power Shell Cleanup enum for `cleanup_preference`.
+extension type const ResourceDeploymentScriptAzurePowerShellCleanupPreference._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourceDeploymentScriptAzurePowerShellCleanupPreference.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceDeploymentScriptAzurePowerShellCleanupPreference.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const ResourceDeploymentScriptAzurePowerShellCleanupPreference.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const always =
+      ResourceDeploymentScriptAzurePowerShellCleanupPreference._(
+        TfArgLiteral('Always'),
+      );
+  static const onExpiration =
+      ResourceDeploymentScriptAzurePowerShellCleanupPreference._(
+        TfArgLiteral('OnExpiration'),
+      );
+  static const onSuccess =
+      ResourceDeploymentScriptAzurePowerShellCleanupPreference._(
+        TfArgLiteral('OnSuccess'),
+      );
+
+  static const List<ResourceDeploymentScriptAzurePowerShellCleanupPreference>
+  values = [always, onExpiration, onSuccess];
+}
+
+/// Exactly one of `primary_script_uri`, `script_content` on `azurerm_resource_deployment_script_azure_power_shell`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.primaryScriptUri(...)`.
+sealed class ResourceDeploymentScriptAzurePowerShellScript {
+  const ResourceDeploymentScriptAzurePowerShellScript();
+
+  /// Sets `primary_script_uri`.
+  const factory ResourceDeploymentScriptAzurePowerShellScript.primaryScriptUri(
+    TfArg<String> primaryScriptUri,
+  ) = ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri;
+
+  /// Sets `script_content`.
+  const factory ResourceDeploymentScriptAzurePowerShellScript.scriptContent(
+    TfArg<String> scriptContent,
+  ) = ResourceDeploymentScriptAzurePowerShellScriptContent;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ResourceDeploymentScriptAzurePowerShellScript.primaryScriptUri] choice: sets `primary_script_uri`.
+final class ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri
+    extends ResourceDeploymentScriptAzurePowerShellScript {
+  const ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri(
+    this.primaryScriptUri,
+  );
+
+  final TfArg<String> primaryScriptUri;
+
+  @internal
+  @override
+  String get blockKey => 'primary_script_uri';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'primary_script_uri': primaryScriptUri.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'primary_script_uri': primaryScriptUri,
+  };
+}
+
+/// The [ResourceDeploymentScriptAzurePowerShellScript.scriptContent] choice: sets `script_content`.
+final class ResourceDeploymentScriptAzurePowerShellScriptContent
+    extends ResourceDeploymentScriptAzurePowerShellScript {
+  const ResourceDeploymentScriptAzurePowerShellScriptContent(
+    this.scriptContent,
+  );
+
+  final TfArg<String> scriptContent;
+
+  @internal
+  @override
+  String get blockKey => 'script_content';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'script_content': scriptContent.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'script_content': scriptContent};
+}
+
 /// Typed helper for the `container` block of
 /// `azurerm_resource_deployment_script_azure_power_shell` (derived from provider schema).
 @immutable
@@ -61,15 +170,36 @@ final class ResourceDeploymentScriptAzurePowerShellIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final ResourceDeploymentScriptAzurePowerShellType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ResourceDeploymentScriptAzurePowerShellType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourceDeploymentScriptAzurePowerShellType.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceDeploymentScriptAzurePowerShellType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceDeploymentScriptAzurePowerShellType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = ResourceDeploymentScriptAzurePowerShellType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<ResourceDeploymentScriptAzurePowerShellType> values = [
+    userAssigned,
+  ];
 }
 
 /// Typed helper for the `storage_account` block of
@@ -96,15 +226,14 @@ final class ResourceDeploymentScriptAzurePowerShellStorageAccount {
 final class AzurermResourceDeploymentScriptAzurePowerShell extends Resource {
   AzurermResourceDeploymentScriptAzurePowerShell(
     super.localName, {
-    TfArg<String>? cleanupPreference,
+    ResourceDeploymentScriptAzurePowerShellCleanupPreference? cleanupPreference,
     TfArg<String>? commandLine,
     TfArg<String>? forceUpdateTag,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? primaryScriptUri,
+    required ResourceDeploymentScriptAzurePowerShellScript script,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> retentionInterval,
-    TfArg<String>? scriptContent,
     TfArg<List<String>>? supportingScriptUris,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timeout,
@@ -126,10 +255,9 @@ final class AzurermResourceDeploymentScriptAzurePowerShell extends Resource {
            'force_update_tag': ?forceUpdateTag,
            'location': location,
            'name': name,
-           'primary_script_uri': ?primaryScriptUri,
+           ...script.argMap,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'retention_interval': retentionInterval,
-           'script_content': ?scriptContent,
            'supporting_script_uris': ?supportingScriptUris,
            'tags': ?tags,
            'timeout': ?timeout,

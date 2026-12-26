@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../elb/aws_alb_target_group.dart' show AwsAlbTargetGroup;
+
 /// Sensitive field paths for `aws_alb_listener`.
 const Set<String> _awsAlbListenerSensitive = <String>{
   'default_action.authenticate_oidc.client_secret',
@@ -84,7 +86,7 @@ final class AlbListenerDefaultAction {
 
   final TfArg<num>? order;
 
-  final TfArg<String>? targetGroupArn;
+  final RefTo<AwsAlbTargetGroup>? targetGroupArn;
 
   final AlbListenerType type;
 
@@ -103,7 +105,7 @@ final class AlbListenerDefaultAction {
   @internal
   Map<String, Object?> encode() => {
     'order': ?order?.toTfJson(),
-    'target_group_arn': ?targetGroupArn?.toTfJson(),
+    'target_group_arn': ?targetGroupArn?.encodeAs('arn').toTfJson(),
     'type': type.toTfJson(),
     'authenticate_cognito': ?authenticateCognito?.encode(),
     'authenticate_oidc': ?authenticateOidc?.encode(),

@@ -17,9 +17,9 @@ extension type const Lexv2modelsBotType._(TfArg<String> _)
   const Lexv2modelsBotType.arg(TfArg<String> arg) : this._(arg);
 
   static const bot = Lexv2modelsBotType._(TfArgLiteral('Bot'));
-  static const botnetwork = Lexv2modelsBotType._(TfArgLiteral('BotNetwork'));
+  static const botNetwork = Lexv2modelsBotType._(TfArgLiteral('BotNetwork'));
 
-  static const List<Lexv2modelsBotType> values = [bot, botnetwork];
+  static const List<Lexv2modelsBotType> values = [bot, botNetwork];
 }
 
 /// Typed helper for the `data_privacy` block of
@@ -78,7 +78,7 @@ final class AwsLexv2modelsBot extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<Map<String, String>>? testBotAliasTags,
     Lexv2modelsBotType? type,
-    List<Lexv2modelsBotDataPrivacy>? dataPrivacy,
+    required List<Lexv2modelsBotDataPrivacy> dataPrivacy,
     List<Lexv2modelsBotMembers>? members,
     super.lifecycle,
     super.dependsOn,
@@ -95,10 +95,9 @@ final class AwsLexv2modelsBot extends Resource {
            'tags': ?tags,
            'test_bot_alias_tags': ?testBotAliasTags,
            'type': ?type,
-           if (dataPrivacy != null)
-             'data_privacy': TfArg.literal([
-               for (final e in dataPrivacy) e.encode(),
-             ]),
+           'data_privacy': TfArg.literal([
+             for (final e in dataPrivacy) e.encode(),
+           ]),
            if (members != null)
              'members': TfArg.literal([for (final e in members) e.encode()]),
          },

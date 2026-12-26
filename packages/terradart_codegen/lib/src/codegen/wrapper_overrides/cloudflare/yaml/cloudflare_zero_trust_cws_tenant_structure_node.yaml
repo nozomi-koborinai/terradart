@@ -4,3 +4,16 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [nodeKind] depends on the application of the tenant structure: `root`, `ou` or
+  /// `account` for `aws`, and `org`, `account` or `zone` for `cloudflare`. Every
+  /// node except the root needs a [parent].
+
+paramOrder:
+  - account_id
+  - structure_id
+  - native_id
+  - node_kind
+  - parent
+  - name

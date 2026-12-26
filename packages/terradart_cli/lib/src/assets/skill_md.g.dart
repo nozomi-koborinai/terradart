@@ -10,7 +10,7 @@ name: terradart
 description: Write Terradart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions Terradart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.40.0"
-  terradart-sha256: "21822b808aeaa87256979dcbf9db1405c51dbd60f0539efe5b1754b4f09affc9"
+  terradart-sha256: "ec16816cb85f683c1de36e8df407b4da2e35becbfe2d67aff067d05b8f74fd41"
 ---
 
 # Terradart
@@ -87,13 +87,15 @@ Pick the form by where the value comes from. The argument's type tells you which
 
 | The value is | Write |
 |---|---|
-| known when you synth | `.literal(...)` |
+| a plain Dart value: a string, a number, a bool, or a list or map of them | `.literal(...)` |
 | another resource of this Stack (a `RefTo<R>` input) | its `ref` |
 | one attribute of another block | its getter |
 | a resource outside this Stack (a `RefTo<R>` input) | `.literal(...)` with its name, ID or ARN |
 | one of a fixed set (an enum) | the member |
 | one of several exclusive arguments (a sealed type) | the variant |
 | a nested block | its helper class; `.new(...)` inside another block or a variant |
+| several references, enum members, principals or blocks | a Dart list of them: `[a.ref, .literal('subnet-1')]` |
+| a whole list Terraform resolves, in such a list | `[.allOf(handle)]` |
 | a Terraform variable | the handle `variable<T>()` returns |
 | a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
 | a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
@@ -101,11 +103,14 @@ Pick the form by where the value comes from. The argument's type tells you which
 | a reference inside a literal list or map | the getter's `.interpolation` |
 | anything else Terraform evaluates | `.expression(...)` |
 
+`type` is always its own argument; inputs of which the provider takes only one are one sealed argument beside it.
+
 Each row is an argument of this Stack body, marked with its row:
 
 ```dart
 final memory = variable<num>('memory_mb');
 final runtimeName = variable<String>('runtime');
+final groupIds = variable<List<String>>('security_group_ids');
 final dbPassword = variable<String>('db_password', sensitive: true);
 
 final trust = add(
@@ -113,7 +118,7 @@ final trust = add(
     'trust',
     statement: [
       DataIamPolicyDocumentStatement(
-        actions: .literal(['sts:AssumeRole']), // known when you synth
+        actions: .literal(['sts:AssumeRole']), // a plain Dart value
         principals: [
           // a nested block inside another block
           .new(
@@ -135,10 +140,16 @@ add(
     runtime: .arg(runtimeName), // a variable in an enum input
     code: .filename(.literal('build/fn.zip')), // a variant
     memorySize: memory, // a Terraform variable
+    architectures: [.arm64], // several enum members
     // a nested block
     environment: LambdaFunctionEnvironment(
       // a reference inside a literal map
       variables: .literal({'ROLE_ARN': role.arn.interpolation}),
+    ),
+    vpcConfig: LambdaFunctionVpcConfig(
+      // several references
+      subnetIds: [.literal('subnet-0a1b'), .literal('subnet-0c2d')],
+      securityGroupIds: [.allOf(groupIds)], // a whole list Terraform resolves
     ),
   ),
 );
@@ -147,7 +158,7 @@ add(
     'db_password',
     // a string with a reference inside
     name: .expression('/${role.name.interpolation}/db_password'),
-    type: .securestring, // one of a fixed set
+    type: .secureString, // one of a fixed set
     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
     value: .value(dbPassword), // a secret
   ),

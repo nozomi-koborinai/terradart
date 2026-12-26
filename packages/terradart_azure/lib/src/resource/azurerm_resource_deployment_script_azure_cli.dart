@@ -14,6 +14,109 @@ const Set<String> _azurermResourceDeploymentScriptAzureCliSensitive = <String>{
   'storage_account.key',
 };
 
+/// Resource Deployment Script Azure Cli Cleanup enum for `cleanup_preference`.
+extension type const ResourceDeploymentScriptAzureCliCleanupPreference._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourceDeploymentScriptAzureCliCleanupPreference.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceDeploymentScriptAzureCliCleanupPreference.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceDeploymentScriptAzureCliCleanupPreference.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const always = ResourceDeploymentScriptAzureCliCleanupPreference._(
+    TfArgLiteral('Always'),
+  );
+  static const onExpiration =
+      ResourceDeploymentScriptAzureCliCleanupPreference._(
+        TfArgLiteral('OnExpiration'),
+      );
+  static const onSuccess = ResourceDeploymentScriptAzureCliCleanupPreference._(
+    TfArgLiteral('OnSuccess'),
+  );
+
+  static const List<ResourceDeploymentScriptAzureCliCleanupPreference> values =
+      [always, onExpiration, onSuccess];
+}
+
+/// Exactly one of `primary_script_uri`, `script_content` on `azurerm_resource_deployment_script_azure_cli`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.primaryScriptUri(...)`.
+sealed class ResourceDeploymentScriptAzureCliScript {
+  const ResourceDeploymentScriptAzureCliScript();
+
+  /// Sets `primary_script_uri`.
+  const factory ResourceDeploymentScriptAzureCliScript.primaryScriptUri(
+    TfArg<String> primaryScriptUri,
+  ) = ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri;
+
+  /// Sets `script_content`.
+  const factory ResourceDeploymentScriptAzureCliScript.scriptContent(
+    TfArg<String> scriptContent,
+  ) = ResourceDeploymentScriptAzureCliScriptContent;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ResourceDeploymentScriptAzureCliScript.primaryScriptUri] choice: sets `primary_script_uri`.
+final class ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri
+    extends ResourceDeploymentScriptAzureCliScript {
+  const ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri(
+    this.primaryScriptUri,
+  );
+
+  final TfArg<String> primaryScriptUri;
+
+  @internal
+  @override
+  String get blockKey => 'primary_script_uri';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'primary_script_uri': primaryScriptUri.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'primary_script_uri': primaryScriptUri,
+  };
+}
+
+/// The [ResourceDeploymentScriptAzureCliScript.scriptContent] choice: sets `script_content`.
+final class ResourceDeploymentScriptAzureCliScriptContent
+    extends ResourceDeploymentScriptAzureCliScript {
+  const ResourceDeploymentScriptAzureCliScriptContent(this.scriptContent);
+
+  final TfArg<String> scriptContent;
+
+  @internal
+  @override
+  String get blockKey => 'script_content';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'script_content': scriptContent.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'script_content': scriptContent};
+}
+
 /// Typed helper for the `container` block of
 /// `azurerm_resource_deployment_script_azure_cli` (derived from provider schema).
 @immutable
@@ -61,15 +164,34 @@ final class ResourceDeploymentScriptAzureCliIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final ResourceDeploymentScriptAzureCliType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ResourceDeploymentScriptAzureCliType._(TfArg<String> _)
+    implements TfArg<String> {
+  ResourceDeploymentScriptAzureCliType.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourceDeploymentScriptAzureCliType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourceDeploymentScriptAzureCliType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = ResourceDeploymentScriptAzureCliType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<ResourceDeploymentScriptAzureCliType> values = [
+    userAssigned,
+  ];
 }
 
 /// Typed helper for the `storage_account` block of
@@ -96,15 +218,14 @@ final class ResourceDeploymentScriptAzureCliStorageAccount {
 final class AzurermResourceDeploymentScriptAzureCli extends Resource {
   AzurermResourceDeploymentScriptAzureCli(
     super.localName, {
-    TfArg<String>? cleanupPreference,
+    ResourceDeploymentScriptAzureCliCleanupPreference? cleanupPreference,
     TfArg<String>? commandLine,
     TfArg<String>? forceUpdateTag,
     required TfArg<String> location,
     required TfArg<String> name,
-    TfArg<String>? primaryScriptUri,
+    required ResourceDeploymentScriptAzureCliScript script,
     required RefTo<AzurermResourceGroup> resourceGroupName,
     required TfArg<String> retentionInterval,
-    TfArg<String>? scriptContent,
     TfArg<List<String>>? supportingScriptUris,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? timeout,
@@ -126,10 +247,9 @@ final class AzurermResourceDeploymentScriptAzureCli extends Resource {
            'force_update_tag': ?forceUpdateTag,
            'location': location,
            'name': name,
-           'primary_script_uri': ?primaryScriptUri,
+           ...script.argMap,
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'retention_interval': retentionInterval,
-           'script_content': ?scriptContent,
            'supporting_script_uris': ?supportingScriptUris,
            'tags': ?tags,
            'timeout': ?timeout,

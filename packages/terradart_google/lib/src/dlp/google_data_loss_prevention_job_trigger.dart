@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
+import '../dlp/google_data_loss_prevention_deidentify_template.dart'
+    show GoogleDataLossPreventionDeidentifyTemplate;
 import '../dlp/google_data_loss_prevention_inspect_template.dart'
     show GoogleDataLossPreventionInspectTemplate;
 import '../dlp/google_data_loss_prevention_stored_info_type.dart'
@@ -125,7 +127,7 @@ final class DataLossPreventionJobTriggerDeidentify {
 
   final TfArg<String> cloudStorageOutput;
 
-  final EnumList<DataLossPreventionJobTriggerFileTypesToTransform>?
+  final List<DataLossPreventionJobTriggerFileTypesToTransform>?
   fileTypesToTransform;
 
   final DataLossPreventionJobTriggerTransformationConfig? transformationConfig;
@@ -154,6 +156,9 @@ extension type const DataLossPreventionJobTriggerFileTypesToTransform._(
     : this._(TfArg.expression(template));
   const DataLossPreventionJobTriggerFileTypesToTransform.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionJobTriggerFileTypesToTransform.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const image = DataLossPreventionJobTriggerFileTypesToTransform._(
     TfArgLiteral('IMAGE'),
@@ -186,7 +191,7 @@ final class DataLossPreventionJobTriggerTransformationConfig {
     this.structuredDeidentifyTemplate,
   });
 
-  final TfArg<String>? deidentifyTemplate;
+  final RefTo<GoogleDataLossPreventionDeidentifyTemplate>? deidentifyTemplate;
 
   final TfArg<String>? imageRedactTemplate;
 
@@ -194,7 +199,7 @@ final class DataLossPreventionJobTriggerTransformationConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'deidentify_template': ?deidentifyTemplate?.toTfJson(),
+    'deidentify_template': ?deidentifyTemplate?.encodeAs('id').toTfJson(),
     'image_redact_template': ?imageRedactTemplate?.toTfJson(),
     'structured_deidentify_template': ?structuredDeidentifyTemplate?.toTfJson(),
   };
@@ -1217,7 +1222,7 @@ final class DataLossPreventionJobTriggerCloudStorageOptions {
 
   final TfArg<num>? bytesLimitPerFilePercent;
 
-  final EnumList<DataLossPreventionJobTriggerFileTypes>? fileTypes;
+  final List<DataLossPreventionJobTriggerFileTypes>? fileTypes;
 
   final TfArg<num>? filesLimitPercent;
 
@@ -1245,6 +1250,8 @@ extension type const DataLossPreventionJobTriggerFileTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataLossPreventionJobTriggerFileTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionJobTriggerFileTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const binaryFile = DataLossPreventionJobTriggerFileTypes._(
     TfArgLiteral('BINARY_FILE'),

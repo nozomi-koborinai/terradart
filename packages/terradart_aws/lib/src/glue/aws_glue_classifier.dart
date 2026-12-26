@@ -153,7 +153,7 @@ final class GlueClassifierCsvClassifier {
 
   final TfArg<bool>? customDatatypeConfigured;
 
-  final EnumList<GlueClassifierCustomDatatypes>? customDatatypes;
+  final List<GlueClassifierCustomDatatypes>? customDatatypes;
 
   final TfArg<String>? delimiter;
 
@@ -211,6 +211,8 @@ extension type const GlueClassifierCustomDatatypes._(TfArg<String> _)
   GlueClassifierCustomDatatypes.expression(String template)
     : this._(TfArg.expression(template));
   const GlueClassifierCustomDatatypes.arg(TfArg<String> arg) : this._(arg);
+  GlueClassifierCustomDatatypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const binary = GlueClassifierCustomDatatypes._(TfArgLiteral('BINARY'));
   static const boolean = GlueClassifierCustomDatatypes._(
@@ -253,17 +255,17 @@ extension type const GlueClassifierSerde._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GlueClassifierSerde.arg(TfArg<String> arg) : this._(arg);
 
-  static const opencsvserde = GlueClassifierSerde._(
+  static const openCsvserDe = GlueClassifierSerde._(
     TfArgLiteral('OpenCSVSerDe'),
   );
-  static const lazysimpleserde = GlueClassifierSerde._(
+  static const lazySimpleSerDe = GlueClassifierSerde._(
     TfArgLiteral('LazySimpleSerDe'),
   );
   static const none = GlueClassifierSerde._(TfArgLiteral('None'));
 
   static const List<GlueClassifierSerde> values = [
-    opencsvserde,
-    lazysimpleserde,
+    openCsvserDe,
+    lazySimpleSerDe,
     none,
   ];
 }

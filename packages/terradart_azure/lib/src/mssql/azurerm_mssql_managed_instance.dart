@@ -22,7 +22,7 @@ extension type const MssqlManagedInstanceDatabaseFormat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MssqlManagedInstanceDatabaseFormat.arg(TfArg<String> arg) : this._(arg);
 
-  static const alwaysuptodate = MssqlManagedInstanceDatabaseFormat._(
+  static const alwaysUpToDate = MssqlManagedInstanceDatabaseFormat._(
     TfArgLiteral('AlwaysUpToDate'),
   );
   static const sqlserver2025 = MssqlManagedInstanceDatabaseFormat._(
@@ -33,7 +33,7 @@ extension type const MssqlManagedInstanceDatabaseFormat._(TfArg<String> _)
   );
 
   static const List<MssqlManagedInstanceDatabaseFormat> values = [
-    alwaysuptodate,
+    alwaysUpToDate,
     sqlserver2025,
     sqlserver2022,
   ];
@@ -71,16 +71,16 @@ extension type const MssqlManagedInstanceLicenseType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MssqlManagedInstanceLicenseType.arg(TfArg<String> arg) : this._(arg);
 
-  static const licenseincluded = MssqlManagedInstanceLicenseType._(
+  static const licenseIncluded = MssqlManagedInstanceLicenseType._(
     TfArgLiteral('LicenseIncluded'),
   );
-  static const baseprice = MssqlManagedInstanceLicenseType._(
+  static const basePrice = MssqlManagedInstanceLicenseType._(
     TfArgLiteral('BasePrice'),
   );
 
   static const List<MssqlManagedInstanceLicenseType> values = [
-    licenseincluded,
-    baseprice,
+    licenseIncluded,
+    basePrice,
   ];
 }
 
@@ -133,12 +133,12 @@ extension type const MssqlManagedInstanceServicePrincipalType._(TfArg<String> _)
   const MssqlManagedInstanceServicePrincipalType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const systemassigned = MssqlManagedInstanceServicePrincipalType._(
+  static const systemAssigned = MssqlManagedInstanceServicePrincipalType._(
     TfArgLiteral('SystemAssigned'),
   );
 
   static const List<MssqlManagedInstanceServicePrincipalType> values = [
-    systemassigned,
+    systemAssigned,
   ];
 }
 
@@ -274,15 +274,40 @@ extension type const MssqlManagedInstancePrincipalType._(TfArg<String> _)
 final class MssqlManagedInstanceIdentity {
   const MssqlManagedInstanceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MssqlManagedInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MssqlManagedInstanceType._(TfArg<String> _)
+    implements TfArg<String> {
+  MssqlManagedInstanceType.variable(String name) : this._(TfArg.variable(name));
+  MssqlManagedInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MssqlManagedInstanceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MssqlManagedInstanceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MssqlManagedInstanceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = MssqlManagedInstanceType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<MssqlManagedInstanceType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_mssql_managed_instance`.

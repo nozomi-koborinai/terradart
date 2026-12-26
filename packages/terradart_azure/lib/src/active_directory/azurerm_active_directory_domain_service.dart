@@ -26,17 +26,17 @@ extension type const ActiveDirectoryDomainServiceDomainConfigurationType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const fullysynced =
+  static const fullySynced =
       ActiveDirectoryDomainServiceDomainConfigurationType._(
         TfArgLiteral('FullySynced'),
       );
-  static const resourcetrusting =
+  static const resourceTrusting =
       ActiveDirectoryDomainServiceDomainConfigurationType._(
         TfArgLiteral('ResourceTrusting'),
       );
 
   static const List<ActiveDirectoryDomainServiceDomainConfigurationType>
-  values = [fullysynced, resourcetrusting];
+  values = [fullySynced, resourceTrusting];
 }
 
 /// Active Directory Domain Service enum for `sku`.

@@ -44,7 +44,7 @@ final class GoogleIapLocationWebIamBinding extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapLocationWebIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -56,7 +56,7 @@ final class GoogleIapLocationWebIamBinding extends Resource {
          argMap: {
            'location': location,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

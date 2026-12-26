@@ -32,7 +32,7 @@ final class DataAccountDnsSettingsInternalViewFilter {
 
   final RefTo<CloudflareZone>? zoneId;
 
-  final TfArg<String>? zoneName;
+  final RefTo<CloudflareZone>? zoneName;
 
   final DataAccountDnsSettingsInternalViewFilterName? name;
 
@@ -42,7 +42,7 @@ final class DataAccountDnsSettingsInternalViewFilter {
     'match': ?match?.toTfJson(),
     'order': ?order?.toTfJson(),
     'zone_id': ?zoneId?.encodeAs('id').toTfJson(),
-    'zone_name': ?zoneName?.toTfJson(),
+    'zone_name': ?zoneName?.encodeAs('name').toTfJson(),
     'name': ?name?.encode(),
   };
 }

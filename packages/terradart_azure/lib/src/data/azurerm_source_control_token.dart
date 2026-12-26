@@ -23,16 +23,16 @@ extension type const DataSourceControlTokenType._(TfArg<String> _)
     TfArgLiteral('Bitbucket'),
   );
   static const dropbox = DataSourceControlTokenType._(TfArgLiteral('Dropbox'));
-  static const github = DataSourceControlTokenType._(TfArgLiteral('GitHub'));
-  static const onedrive = DataSourceControlTokenType._(
+  static const gitHub = DataSourceControlTokenType._(TfArgLiteral('GitHub'));
+  static const oneDrive = DataSourceControlTokenType._(
     TfArgLiteral('OneDrive'),
   );
 
   static const List<DataSourceControlTokenType> values = [
     bitbucket,
     dropbox,
-    github,
-    onedrive,
+    gitHub,
+    oneDrive,
   ];
 }
 

@@ -367,9 +367,9 @@ final class SchedulerScheduleNetworkConfiguration {
 
   final TfArg<bool>? assignPublicIp;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -411,16 +411,16 @@ extension type const SchedulerSchedulePlacementConstraintsType._(
   const SchedulerSchedulePlacementConstraintsType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const distinctinstance = SchedulerSchedulePlacementConstraintsType._(
+  static const distinctInstance = SchedulerSchedulePlacementConstraintsType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = SchedulerSchedulePlacementConstraintsType._(
+  static const memberOf = SchedulerSchedulePlacementConstraintsType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<SchedulerSchedulePlacementConstraintsType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

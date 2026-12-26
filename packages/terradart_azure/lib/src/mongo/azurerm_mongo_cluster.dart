@@ -22,17 +22,19 @@ extension type const MongoClusterAuthenticationMethods._(TfArg<String> _)
   MongoClusterAuthenticationMethods.expression(String template)
     : this._(TfArg.expression(template));
   const MongoClusterAuthenticationMethods.arg(TfArg<String> arg) : this._(arg);
+  MongoClusterAuthenticationMethods.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const microsoftentraid = MongoClusterAuthenticationMethods._(
+  static const microsoftEntraId = MongoClusterAuthenticationMethods._(
     TfArgLiteral('MicrosoftEntraID'),
   );
-  static const nativeauth = MongoClusterAuthenticationMethods._(
+  static const nativeAuth = MongoClusterAuthenticationMethods._(
     TfArgLiteral('NativeAuth'),
   );
 
   static const List<MongoClusterAuthenticationMethods> values = [
-    microsoftentraid,
-    nativeauth,
+    microsoftEntraId,
+    nativeAuth,
   ];
 }
 
@@ -78,17 +80,17 @@ extension type const MongoClusterCreateMode._(TfArg<String> _)
   const MongoClusterCreateMode.arg(TfArg<String> arg) : this._(arg);
 
   static const defaultCase = MongoClusterCreateMode._(TfArgLiteral('Default'));
-  static const georeplica = MongoClusterCreateMode._(
+  static const geoReplica = MongoClusterCreateMode._(
     TfArgLiteral('GeoReplica'),
   );
-  static const pointintimerestore = MongoClusterCreateMode._(
+  static const pointInTimeRestore = MongoClusterCreateMode._(
     TfArgLiteral('PointInTimeRestore'),
   );
 
   static const List<MongoClusterCreateMode> values = [
     defaultCase,
-    georeplica,
-    pointintimerestore,
+    geoReplica,
+    pointInTimeRestore,
   ];
 }
 
@@ -104,13 +106,13 @@ extension type const MongoClusterHighAvailabilityMode._(TfArg<String> _)
   static const disabled = MongoClusterHighAvailabilityMode._(
     TfArgLiteral('Disabled'),
   );
-  static const zoneredundantpreferred = MongoClusterHighAvailabilityMode._(
+  static const zoneRedundantPreferred = MongoClusterHighAvailabilityMode._(
     TfArgLiteral('ZoneRedundantPreferred'),
   );
 
   static const List<MongoClusterHighAvailabilityMode> values = [
     disabled,
-    zoneredundantpreferred,
+    zoneRedundantPreferred,
   ];
 }
 
@@ -144,16 +146,16 @@ extension type const MongoClusterStorageType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MongoClusterStorageType.arg(TfArg<String> arg) : this._(arg);
 
-  static const premiumssd = MongoClusterStorageType._(
+  static const premiumSsd = MongoClusterStorageType._(
     TfArgLiteral('PremiumSSD'),
   );
-  static const premiumssdv2 = MongoClusterStorageType._(
+  static const premiumSsdv2 = MongoClusterStorageType._(
     TfArgLiteral('PremiumSSDv2'),
   );
 
   static const List<MongoClusterStorageType> values = [
-    premiumssd,
-    premiumssdv2,
+    premiumSsd,
+    premiumSsdv2,
   ];
 }
 
@@ -201,15 +203,28 @@ final class MongoClusterCustomerManagedKey {
 final class MongoClusterIdentity {
   const MongoClusterIdentity({required this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>> identityIds;
 
-  final TfArg<String> type;
+  final MongoClusterType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MongoClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  MongoClusterType.variable(String name) : this._(TfArg.variable(name));
+  MongoClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MongoClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MongoClusterType._(TfArgLiteral('UserAssigned'));
+
+  static const List<MongoClusterType> values = [userAssigned];
 }
 
 /// Typed helper for the `restore` block of
@@ -238,7 +253,7 @@ final class AzurermMongoCluster extends Resource {
     super.localName, {
     Sensitive<String>? administratorPassword,
     TfArg<String>? administratorUsername,
-    EnumList<MongoClusterAuthenticationMethods>? authenticationMethods,
+    List<MongoClusterAuthenticationMethods>? authenticationMethods,
     MongoClusterComputeTier? computeTier,
     TfArg<bool>? cosmosDbNetworkBypassEnabled,
     MongoClusterCreateMode? createMode,
@@ -268,7 +283,7 @@ final class AzurermMongoCluster extends Resource {
          argMap: {
            'administrator_password': ?administratorPassword,
            'administrator_username': ?administratorUsername,
-           'authentication_methods': ?authenticationMethods,
+           'authentication_methods': ?authenticationMethods?.encode(),
            'compute_tier': ?computeTier,
            'cosmos_db_network_bypass_enabled': ?cosmosDbNetworkBypassEnabled,
            'create_mode': ?createMode,

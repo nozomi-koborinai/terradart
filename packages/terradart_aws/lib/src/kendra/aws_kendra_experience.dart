@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../kendra/aws_kendra_data_source.dart' show AwsKendraDataSource;
 import '../kendra/aws_kendra_faq.dart' show AwsKendraFaq;
 import '../kendra/aws_kendra_index.dart' show AwsKendraIndex;
 
@@ -40,15 +41,15 @@ final class KendraExperienceContentSourceConfiguration {
     this.faqIds,
   });
 
-  final TfArg<List<String>>? dataSourceIds;
+  final List<RefTo<AwsKendraDataSource>>? dataSourceIds;
 
   final TfArg<bool>? directPutContent;
 
-  final TfArg<List<RefTo<AwsKendraFaq>>>? faqIds;
+  final List<RefTo<AwsKendraFaq>>? faqIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_source_ids': ?dataSourceIds?.toTfJson(),
+    'data_source_ids': ?dataSourceIds?.encodeAs('data_source_id').toTfJson(),
     'direct_put_content': ?directPutContent?.toTfJson(),
     'faq_ids': ?faqIds?.encodeAs('faq_id').toTfJson(),
   };

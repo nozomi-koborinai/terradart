@@ -10,6 +10,45 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 /// Sensitive field paths for `azurerm_consumption_budget_resource_group`.
 const Set<String> _azurermConsumptionBudgetResourceGroupSensitive = <String>{};
 
+/// Consumption Budget Resource Group Time enum for `time_grain`.
+extension type const ConsumptionBudgetResourceGroupTimeGrain._(TfArg<String> _)
+    implements TfArg<String> {
+  ConsumptionBudgetResourceGroupTimeGrain.variable(String name)
+    : this._(TfArg.variable(name));
+  ConsumptionBudgetResourceGroupTimeGrain.expression(String template)
+    : this._(TfArg.expression(template));
+  const ConsumptionBudgetResourceGroupTimeGrain.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const annually = ConsumptionBudgetResourceGroupTimeGrain._(
+    TfArgLiteral('Annually'),
+  );
+  static const billingAnnual = ConsumptionBudgetResourceGroupTimeGrain._(
+    TfArgLiteral('BillingAnnual'),
+  );
+  static const billingMonth = ConsumptionBudgetResourceGroupTimeGrain._(
+    TfArgLiteral('BillingMonth'),
+  );
+  static const billingQuarter = ConsumptionBudgetResourceGroupTimeGrain._(
+    TfArgLiteral('BillingQuarter'),
+  );
+  static const monthly = ConsumptionBudgetResourceGroupTimeGrain._(
+    TfArgLiteral('Monthly'),
+  );
+  static const quarterly = ConsumptionBudgetResourceGroupTimeGrain._(
+    TfArgLiteral('Quarterly'),
+  );
+
+  static const List<ConsumptionBudgetResourceGroupTimeGrain> values = [
+    annually,
+    billingAnnual,
+    billingMonth,
+    billingQuarter,
+    monthly,
+    quarterly,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `azurerm_consumption_budget_resource_group` (derived from provider schema).
 @immutable
@@ -38,9 +77,9 @@ final class ConsumptionBudgetResourceGroupDimension {
     required this.values,
   });
 
-  final TfArg<String> name;
+  final ConsumptionBudgetResourceGroupDimensionName name;
 
-  final TfArg<String>? operator;
+  final ConsumptionBudgetResourceGroupDimensionOperator? operator;
 
   final TfArg<List<String>> values;
 
@@ -50,6 +89,141 @@ final class ConsumptionBudgetResourceGroupDimension {
     'operator': ?operator?.toTfJson(),
     'values': values.toTfJson(),
   };
+}
+
+/// `name` — derived from the provider schema description.
+extension type const ConsumptionBudgetResourceGroupDimensionName._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ConsumptionBudgetResourceGroupDimensionName.variable(String name)
+    : this._(TfArg.variable(name));
+  ConsumptionBudgetResourceGroupDimensionName.expression(String template)
+    : this._(TfArg.expression(template));
+  const ConsumptionBudgetResourceGroupDimensionName.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const chargeType = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ChargeType'),
+  );
+  static const frequency = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('Frequency'),
+  );
+  static const invoiceId = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('InvoiceId'),
+  );
+  static const meter = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('Meter'),
+  );
+  static const meterCategory = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('MeterCategory'),
+  );
+  static const meterSubCategory = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('MeterSubCategory'),
+  );
+  static const partNumber = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('PartNumber'),
+  );
+  static const pricingModel = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('PricingModel'),
+  );
+  static const product = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('Product'),
+  );
+  static const productOrderId = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ProductOrderId'),
+  );
+  static const productOrderName = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ProductOrderName'),
+  );
+  static const publisherType = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('PublisherType'),
+  );
+  static const reservationId = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ReservationId'),
+  );
+  static const reservationName = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ReservationName'),
+  );
+  static const resourceGroupName =
+      ConsumptionBudgetResourceGroupDimensionName._(
+        TfArgLiteral('ResourceGroupName'),
+      );
+  static const resourceGuid = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ResourceGuid'),
+  );
+  static const resourceId = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ResourceId'),
+  );
+  static const resourceLocation = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ResourceLocation'),
+  );
+  static const resourceType = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ResourceType'),
+  );
+  static const serviceFamily = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ServiceFamily'),
+  );
+  static const serviceName = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('ServiceName'),
+  );
+  static const subscriptionId = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('SubscriptionID'),
+  );
+  static const subscriptionName = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('SubscriptionName'),
+  );
+  static const unitOfMeasure = ConsumptionBudgetResourceGroupDimensionName._(
+    TfArgLiteral('UnitOfMeasure'),
+  );
+
+  static const List<ConsumptionBudgetResourceGroupDimensionName> values = [
+    chargeType,
+    frequency,
+    invoiceId,
+    meter,
+    meterCategory,
+    meterSubCategory,
+    partNumber,
+    pricingModel,
+    product,
+    productOrderId,
+    productOrderName,
+    publisherType,
+    reservationId,
+    reservationName,
+    resourceGroupName,
+    resourceGuid,
+    resourceId,
+    resourceLocation,
+    resourceType,
+    serviceFamily,
+    serviceName,
+    subscriptionId,
+    subscriptionName,
+    unitOfMeasure,
+  ];
+}
+
+/// `operator` — derived from the provider schema description.
+extension type const ConsumptionBudgetResourceGroupDimensionOperator._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ConsumptionBudgetResourceGroupDimensionOperator.variable(String name)
+    : this._(TfArg.variable(name));
+  ConsumptionBudgetResourceGroupDimensionOperator.expression(String template)
+    : this._(TfArg.expression(template));
+  const ConsumptionBudgetResourceGroupDimensionOperator.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const inCase = ConsumptionBudgetResourceGroupDimensionOperator._(
+    TfArgLiteral('In'),
+  );
+
+  static const List<ConsumptionBudgetResourceGroupDimensionOperator> values = [
+    inCase,
+  ];
 }
 
 /// Typed helper for the `filter.tag` block of
@@ -64,7 +238,7 @@ final class ConsumptionBudgetResourceGroupTag {
 
   final TfArg<String> name;
 
-  final TfArg<String>? operator;
+  final ConsumptionBudgetResourceGroupDimensionOperator? operator;
 
   final TfArg<List<String>> values;
 
@@ -92,17 +266,17 @@ final class ConsumptionBudgetResourceGroupNotification {
 
   final TfArg<List<String>>? contactEmails;
 
-  final TfArg<List<RefTo<AzurermMonitorActionGroup>>>? contactGroups;
+  final List<RefTo<AzurermMonitorActionGroup>>? contactGroups;
 
   final TfArg<List<String>>? contactRoles;
 
   final TfArg<bool>? enabled;
 
-  final TfArg<String> operator;
+  final ConsumptionBudgetResourceGroupOperator operator;
 
   final TfArg<num> threshold;
 
-  final TfArg<String>? thresholdType;
+  final ConsumptionBudgetResourceGroupThresholdType? thresholdType;
 
   @internal
   Map<String, Object?> encode() => {
@@ -114,6 +288,58 @@ final class ConsumptionBudgetResourceGroupNotification {
     'threshold': threshold.toTfJson(),
     'threshold_type': ?thresholdType?.toTfJson(),
   };
+}
+
+/// `operator` — derived from the provider schema description.
+extension type const ConsumptionBudgetResourceGroupOperator._(TfArg<String> _)
+    implements TfArg<String> {
+  ConsumptionBudgetResourceGroupOperator.variable(String name)
+    : this._(TfArg.variable(name));
+  ConsumptionBudgetResourceGroupOperator.expression(String template)
+    : this._(TfArg.expression(template));
+  const ConsumptionBudgetResourceGroupOperator.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const equalTo = ConsumptionBudgetResourceGroupOperator._(
+    TfArgLiteral('EqualTo'),
+  );
+  static const greaterThan = ConsumptionBudgetResourceGroupOperator._(
+    TfArgLiteral('GreaterThan'),
+  );
+  static const greaterThanOrEqualTo = ConsumptionBudgetResourceGroupOperator._(
+    TfArgLiteral('GreaterThanOrEqualTo'),
+  );
+
+  static const List<ConsumptionBudgetResourceGroupOperator> values = [
+    equalTo,
+    greaterThan,
+    greaterThanOrEqualTo,
+  ];
+}
+
+/// `threshold_type` — derived from the provider schema description.
+extension type const ConsumptionBudgetResourceGroupThresholdType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ConsumptionBudgetResourceGroupThresholdType.variable(String name)
+    : this._(TfArg.variable(name));
+  ConsumptionBudgetResourceGroupThresholdType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ConsumptionBudgetResourceGroupThresholdType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const actual = ConsumptionBudgetResourceGroupThresholdType._(
+    TfArgLiteral('Actual'),
+  );
+  static const forecasted = ConsumptionBudgetResourceGroupThresholdType._(
+    TfArgLiteral('Forecasted'),
+  );
+
+  static const List<ConsumptionBudgetResourceGroupThresholdType> values = [
+    actual,
+    forecasted,
+  ];
 }
 
 /// Typed helper for the `time_period` block of
@@ -144,7 +370,7 @@ final class AzurermConsumptionBudgetResourceGroup extends Resource {
     TfArg<String>? etag,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupId,
-    TfArg<String>? timeGrain,
+    ConsumptionBudgetResourceGroupTimeGrain? timeGrain,
     ConsumptionBudgetResourceGroupFilter? filter,
     required List<ConsumptionBudgetResourceGroupNotification> notification,
     required ConsumptionBudgetResourceGroupTimePeriod timePeriod,

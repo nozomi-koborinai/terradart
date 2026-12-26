@@ -8,6 +8,8 @@ import '../resiliencehubv2/aws_resiliencehubv2_policy.dart'
     show AwsResiliencehubv2Policy;
 import '../resiliencehubv2/aws_resiliencehubv2_system.dart'
     show AwsResiliencehubv2System;
+import '../resiliencehubv2/aws_resiliencehubv2_user_journey.dart'
+    show AwsResiliencehubv2UserJourney;
 
 /// Sensitive field paths for `aws_resiliencehubv2_service`.
 const Set<String> _awsResiliencehubv2ServiceSensitive = <String>{};
@@ -48,12 +50,12 @@ final class Resiliencehubv2ServiceAssociatedSystem {
 
   final RefTo<AwsResiliencehubv2System> systemArn;
 
-  final TfArg<List<String>>? userJourneyIds;
+  final List<RefTo<AwsResiliencehubv2UserJourney>>? userJourneyIds;
 
   @internal
   Map<String, Object?> encode() => {
     'system_arn': systemArn.encodeAs('arn').toTfJson(),
-    'user_journey_ids': ?userJourneyIds?.toTfJson(),
+    'user_journey_ids': ?userJourneyIds?.encodeAs('user_journey_id').toTfJson(),
   };
 }
 
@@ -111,7 +113,7 @@ final class AwsResiliencehubv2Service extends Resource {
     required TfArg<List<String>> regions,
     TfArg<Map<String, String>>? tags,
     List<Resiliencehubv2ServiceAssociatedSystem>? associatedSystem,
-    List<Resiliencehubv2ServicePermissionModel>? permissionModel,
+    required Resiliencehubv2ServicePermissionModel permissionModel,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -131,10 +133,7 @@ final class AwsResiliencehubv2Service extends Resource {
              'associated_system': TfArg.literal([
                for (final e in associatedSystem) e.encode(),
              ]),
-           if (permissionModel != null)
-             'permission_model': TfArg.literal([
-               for (final e in permissionModel) e.encode(),
-             ]),
+           'permission_model': TfArg.literal([permissionModel.encode()]),
          },
        );
 

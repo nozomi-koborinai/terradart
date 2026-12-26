@@ -473,7 +473,11 @@ export 'src/data/cloudflare_load_balancer_pools.dart'
 export 'src/data/cloudflare_load_balancers.dart'
     show DataCloudflareLoadBalancers;
 export 'src/data/cloudflare_log_explorer_datasets.dart'
-    show DataCloudflareLogExplorerDatasets;
+    show
+        DataCloudflareLogExplorerDatasets,
+        DataLogExplorerDatasetsScope,
+        DataLogExplorerDatasetsScopeAccountId,
+        DataLogExplorerDatasetsScopeZoneId;
 export 'src/data/cloudflare_logpull_retention.dart'
     show DataCloudflareLogpullRetention;
 export 'src/data/cloudflare_logpush_dataset_field.dart'
@@ -850,7 +854,11 @@ export 'src/data/cloudflare_vulnerability_scanner_target_environment.dart'
 export 'src/data/cloudflare_vulnerability_scanner_target_environments.dart'
     show DataCloudflareVulnerabilityScannerTargetEnvironments;
 export 'src/data/cloudflare_waf_payload_logging_key.dart'
-    show DataCloudflareWafPayloadLoggingKey;
+    show
+        DataCloudflareWafPayloadLoggingKey,
+        DataWafPayloadLoggingKeyScope,
+        DataWafPayloadLoggingKeyScopeAccountId,
+        DataWafPayloadLoggingKeyScopeZoneId;
 export 'src/data/cloudflare_waiting_room.dart' show DataCloudflareWaitingRoom;
 export 'src/data/cloudflare_waiting_room_event.dart'
     show DataCloudflareWaitingRoomEvent;
@@ -995,6 +1003,9 @@ export 'src/data/cloudflare_zero_trust_casb_finding_type.dart'
         DataCloudflareZeroTrustCasbFindingType,
         DataZeroTrustCasbFindingTypeDirection,
         DataZeroTrustCasbFindingTypeFilter,
+        DataZeroTrustCasbFindingTypeLookup,
+        DataZeroTrustCasbFindingTypeLookupFilter,
+        DataZeroTrustCasbFindingTypeLookupFindingTypeId,
         DataZeroTrustCasbFindingTypeOrder;
 export 'src/data/cloudflare_zero_trust_casb_finding_types.dart'
     show
@@ -1007,6 +1018,9 @@ export 'src/data/cloudflare_zero_trust_casb_integration.dart'
         DataZeroTrustCasbIntegrationDirection,
         DataZeroTrustCasbIntegrationFilter,
         DataZeroTrustCasbIntegrationFilterStatus,
+        DataZeroTrustCasbIntegrationLookup,
+        DataZeroTrustCasbIntegrationLookupFilter,
+        DataZeroTrustCasbIntegrationLookupId,
         DataZeroTrustCasbIntegrationOrder;
 export 'src/data/cloudflare_zero_trust_casb_integrations.dart'
     show
@@ -1029,6 +1043,9 @@ export 'src/data/cloudflare_zero_trust_cws_basic_auth_credential.dart'
         DataCloudflareZeroTrustCwsBasicAuthCredential,
         DataZeroTrustCwsBasicAuthCredentialDirection,
         DataZeroTrustCwsBasicAuthCredentialFilter,
+        DataZeroTrustCwsBasicAuthCredentialLookup,
+        DataZeroTrustCwsBasicAuthCredentialLookupCredentialId,
+        DataZeroTrustCwsBasicAuthCredentialLookupFilter,
         DataZeroTrustCwsBasicAuthCredentialOrder;
 export 'src/data/cloudflare_zero_trust_cws_basic_auth_credentials.dart'
     show
@@ -1040,6 +1057,9 @@ export 'src/data/cloudflare_zero_trust_cws_basic_auth_secret.dart'
         DataCloudflareZeroTrustCwsBasicAuthSecret,
         DataZeroTrustCwsBasicAuthSecretDirection,
         DataZeroTrustCwsBasicAuthSecretFilter,
+        DataZeroTrustCwsBasicAuthSecretLookup,
+        DataZeroTrustCwsBasicAuthSecretLookupFilter,
+        DataZeroTrustCwsBasicAuthSecretLookupSecretId,
         DataZeroTrustCwsBasicAuthSecretOrder;
 export 'src/data/cloudflare_zero_trust_cws_basic_auth_secrets.dart'
     show
@@ -1051,6 +1071,9 @@ export 'src/data/cloudflare_zero_trust_cws_deployment.dart'
         DataCloudflareZeroTrustCwsDeployment,
         DataZeroTrustCwsDeploymentDirection,
         DataZeroTrustCwsDeploymentFilter,
+        DataZeroTrustCwsDeploymentLookup,
+        DataZeroTrustCwsDeploymentLookupDeploymentId,
+        DataZeroTrustCwsDeploymentLookupFilter,
         DataZeroTrustCwsDeploymentOrder;
 export 'src/data/cloudflare_zero_trust_cws_deployments.dart'
     show
@@ -1062,6 +1085,9 @@ export 'src/data/cloudflare_zero_trust_cws_domain_acl.dart'
         DataCloudflareZeroTrustCwsDomainAcl,
         DataZeroTrustCwsDomainAclDirection,
         DataZeroTrustCwsDomainAclFilter,
+        DataZeroTrustCwsDomainAclLookup,
+        DataZeroTrustCwsDomainAclLookupDomainAclId,
+        DataZeroTrustCwsDomainAclLookupFilter,
         DataZeroTrustCwsDomainAclOrder;
 export 'src/data/cloudflare_zero_trust_cws_domain_acls.dart'
     show
@@ -1078,12 +1104,18 @@ export 'src/data/cloudflare_zero_trust_cws_policy.dart'
         DataCloudflareZeroTrustCwsPolicy,
         DataZeroTrustCwsPolicyDirection,
         DataZeroTrustCwsPolicyFindOneBy,
+        DataZeroTrustCwsPolicyLookup,
+        DataZeroTrustCwsPolicyLookupFindOneBy,
+        DataZeroTrustCwsPolicyLookupPolicyId,
         DataZeroTrustCwsPolicyOrder;
 export 'src/data/cloudflare_zero_trust_cws_policy_set.dart'
     show
         DataCloudflareZeroTrustCwsPolicySet,
         DataZeroTrustCwsPolicySetDirection,
         DataZeroTrustCwsPolicySetFilter,
+        DataZeroTrustCwsPolicySetLookup,
+        DataZeroTrustCwsPolicySetLookupFilter,
+        DataZeroTrustCwsPolicySetLookupPolicySetId,
         DataZeroTrustCwsPolicySetOrder;
 export 'src/data/cloudflare_zero_trust_cws_policy_sets.dart'
     show
@@ -1095,6 +1127,9 @@ export 'src/data/cloudflare_zero_trust_cws_rego_metadata.dart'
         DataCloudflareZeroTrustCwsRegoMetadata,
         DataZeroTrustCwsRegoMetadataDirection,
         DataZeroTrustCwsRegoMetadataFilter,
+        DataZeroTrustCwsRegoMetadataLookup,
+        DataZeroTrustCwsRegoMetadataLookupFilter,
+        DataZeroTrustCwsRegoMetadataLookupRegoMetadataId,
         DataZeroTrustCwsRegoMetadataOrder;
 export 'src/data/cloudflare_zero_trust_cws_rego_metadata_list.dart'
     show
@@ -1106,6 +1141,9 @@ export 'src/data/cloudflare_zero_trust_cws_rego_module.dart'
         DataCloudflareZeroTrustCwsRegoModule,
         DataZeroTrustCwsRegoModuleDirection,
         DataZeroTrustCwsRegoModuleFilter,
+        DataZeroTrustCwsRegoModuleLookup,
+        DataZeroTrustCwsRegoModuleLookupFilter,
+        DataZeroTrustCwsRegoModuleLookupRegoModuleId,
         DataZeroTrustCwsRegoModuleOrder;
 export 'src/data/cloudflare_zero_trust_cws_rego_modules.dart'
     show
@@ -1117,12 +1155,18 @@ export 'src/data/cloudflare_zero_trust_cws_tenant_structure.dart'
         DataCloudflareZeroTrustCwsTenantStructure,
         DataZeroTrustCwsTenantStructureDirection,
         DataZeroTrustCwsTenantStructureFilter,
+        DataZeroTrustCwsTenantStructureLookup,
+        DataZeroTrustCwsTenantStructureLookupFilter,
+        DataZeroTrustCwsTenantStructureLookupStructureId,
         DataZeroTrustCwsTenantStructureOrder;
 export 'src/data/cloudflare_zero_trust_cws_tenant_structure_node.dart'
     show
         DataCloudflareZeroTrustCwsTenantStructureNode,
         DataZeroTrustCwsTenantStructureNodeDirection,
         DataZeroTrustCwsTenantStructureNodeFilter,
+        DataZeroTrustCwsTenantStructureNodeLookup,
+        DataZeroTrustCwsTenantStructureNodeLookupFilter,
+        DataZeroTrustCwsTenantStructureNodeLookupNodeId,
         DataZeroTrustCwsTenantStructureNodeOrder;
 export 'src/data/cloudflare_zero_trust_cws_tenant_structure_nodes.dart'
     show
@@ -1139,6 +1183,9 @@ export 'src/data/cloudflare_zero_trust_cws_workload.dart'
         DataCloudflareZeroTrustCwsWorkload,
         DataZeroTrustCwsWorkloadDirection,
         DataZeroTrustCwsWorkloadFindOneBy,
+        DataZeroTrustCwsWorkloadLookup,
+        DataZeroTrustCwsWorkloadLookupFindOneBy,
+        DataZeroTrustCwsWorkloadLookupWorkloadId,
         DataZeroTrustCwsWorkloadOrder;
 export 'src/data/cloudflare_zero_trust_cws_workloads.dart'
     show

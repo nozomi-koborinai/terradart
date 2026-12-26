@@ -45,7 +45,7 @@ final class GoogleBigqueryDatasetIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleBigqueryDataset> dataset,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryDatasetIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -57,7 +57,7 @@ final class GoogleBigqueryDatasetIamBinding extends Resource {
          argMap: {
            'dataset_id': dataset.encodeAs('dataset_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? dataset.alsoAs('project')),

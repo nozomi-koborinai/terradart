@@ -20,14 +20,14 @@ extension type const PrivateEndpointIpVersionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const PrivateEndpointIpVersionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const dualstack = PrivateEndpointIpVersionType._(
+  static const dualStack = PrivateEndpointIpVersionType._(
     TfArgLiteral('DualStack'),
   );
   static const ipv4 = PrivateEndpointIpVersionType._(TfArgLiteral('IPv4'));
   static const ipv6 = PrivateEndpointIpVersionType._(TfArgLiteral('IPv6'));
 
   static const List<PrivateEndpointIpVersionType> values = [
-    dualstack,
+    dualStack,
     ipv4,
     ipv6,
   ];
@@ -72,7 +72,7 @@ final class PrivateEndpointPrivateDnsZoneGroup {
 
   final TfArg<String> name;
 
-  final TfArg<List<RefTo<AzurermPrivateDnsZone>>> privateDnsZoneIds;
+  final List<RefTo<AzurermPrivateDnsZone>> privateDnsZoneIds;
 
   @internal
   Map<String, Object?> encode() => {

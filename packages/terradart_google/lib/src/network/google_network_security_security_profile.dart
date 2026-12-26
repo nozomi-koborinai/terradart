@@ -261,7 +261,7 @@ final class NetworkSecuritySecurityProfileCustomMirroringProfile {
     required this.mirroringEndpointGroup,
   });
 
-  final TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>>?
+  final List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>?
   mirroringDeploymentGroups;
 
   final RefTo<GoogleNetworkSecurityMirroringEndpointGroup>
@@ -724,7 +724,7 @@ final class NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRulesCustom
     required this.fileTypes,
   });
 
-  final EnumList<
+  final List<
     NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRulesFileTypes
   >
   fileTypes;
@@ -747,6 +747,9 @@ extension type const NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRu
   const NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRulesFileTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRulesFileTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const pe =
       NetworkSecuritySecurityProfileWildfireInlineCloudAnalysisRulesFileTypes._(
@@ -1067,7 +1070,7 @@ final class NetworkSecuritySecurityProfileWildfireSubmissionRulesCustomFileTypes
     required this.fileTypes,
   });
 
-  final EnumList<NetworkSecuritySecurityProfileWildfireSubmissionRulesFileTypes>
+  final List<NetworkSecuritySecurityProfileWildfireSubmissionRulesFileTypes>
   fileTypes;
 
   @internal
@@ -1088,6 +1091,9 @@ extension type const NetworkSecuritySecurityProfileWildfireSubmissionRulesFileTy
   const NetworkSecuritySecurityProfileWildfireSubmissionRulesFileTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkSecuritySecurityProfileWildfireSubmissionRulesFileTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const apk =
       NetworkSecuritySecurityProfileWildfireSubmissionRulesFileTypes._(

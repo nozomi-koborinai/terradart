@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../sagemaker/aws_sagemaker_domain.dart' show AwsSagemakerDomain;
+import '../sagemaker/aws_sagemaker_image.dart' show AwsSagemakerImage;
+import '../sagemaker/aws_sagemaker_image_version.dart'
+    show AwsSagemakerImageVersion;
 import '../sagemaker/aws_sagemaker_space.dart' show AwsSagemakerSpace;
 import '../sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
     show AwsSagemakerStudioLifecycleConfig;
@@ -21,35 +24,35 @@ extension type const SagemakerAppType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerAppType.arg(TfArg<String> arg) : this._(arg);
 
-  static const jupyterserver = SagemakerAppType._(
+  static const jupyterServer = SagemakerAppType._(
     TfArgLiteral('JupyterServer'),
   );
-  static const kernelgateway = SagemakerAppType._(
+  static const kernelGateway = SagemakerAppType._(
     TfArgLiteral('KernelGateway'),
   );
-  static const detailedprofiler = SagemakerAppType._(
+  static const detailedProfiler = SagemakerAppType._(
     TfArgLiteral('DetailedProfiler'),
   );
-  static const tensorboard = SagemakerAppType._(TfArgLiteral('TensorBoard'));
-  static const codeeditor = SagemakerAppType._(TfArgLiteral('CodeEditor'));
-  static const jupyterlab = SagemakerAppType._(TfArgLiteral('JupyterLab'));
-  static const rstudioserverpro = SagemakerAppType._(
+  static const tensorBoard = SagemakerAppType._(TfArgLiteral('TensorBoard'));
+  static const codeEditor = SagemakerAppType._(TfArgLiteral('CodeEditor'));
+  static const jupyterLab = SagemakerAppType._(TfArgLiteral('JupyterLab'));
+  static const rstudioServerPro = SagemakerAppType._(
     TfArgLiteral('RStudioServerPro'),
   );
-  static const rsessiongateway = SagemakerAppType._(
+  static const rsessionGateway = SagemakerAppType._(
     TfArgLiteral('RSessionGateway'),
   );
   static const canvas = SagemakerAppType._(TfArgLiteral('Canvas'));
 
   static const List<SagemakerAppType> values = [
-    jupyterserver,
-    kernelgateway,
-    detailedprofiler,
-    tensorboard,
-    codeeditor,
-    jupyterlab,
-    rstudioserverpro,
-    rsessiongateway,
+    jupyterServer,
+    kernelGateway,
+    detailedProfiler,
+    tensorBoard,
+    codeEditor,
+    jupyterLab,
+    rstudioServerPro,
+    rsessionGateway,
     canvas,
   ];
 }
@@ -148,19 +151,21 @@ final class SagemakerAppResourceSpec {
 
   final RefTo<AwsSagemakerStudioLifecycleConfig>? lifecycleConfigArn;
 
-  final TfArg<String>? sagemakerImageArn;
+  final RefTo<AwsSagemakerImage>? sagemakerImageArn;
 
   final TfArg<String>? sagemakerImageVersionAlias;
 
-  final TfArg<String>? sagemakerImageVersionArn;
+  final RefTo<AwsSagemakerImageVersion>? sagemakerImageVersionArn;
 
   @internal
   Map<String, Object?> encode() => {
     'instance_type': ?instanceType?.toTfJson(),
     'lifecycle_config_arn': ?lifecycleConfigArn?.encodeAs('arn').toTfJson(),
-    'sagemaker_image_arn': ?sagemakerImageArn?.toTfJson(),
+    'sagemaker_image_arn': ?sagemakerImageArn?.encodeAs('arn').toTfJson(),
     'sagemaker_image_version_alias': ?sagemakerImageVersionAlias?.toTfJson(),
-    'sagemaker_image_version_arn': ?sagemakerImageVersionArn?.toTfJson(),
+    'sagemaker_image_version_arn': ?sagemakerImageVersionArn
+        ?.encodeAs('arn')
+        .toTfJson(),
   };
 }
 

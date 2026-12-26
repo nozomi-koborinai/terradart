@@ -9,6 +9,82 @@ import '../zero_trust/cloudflare_zero_trust_cws_rego_metadata.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_rego_metadata`.
 const Set<String> _cloudflareZeroTrustCwsRegoMetadataSensitive = <String>{};
 
+/// Exactly one of `filter`, `rego_metadata_id` on `data.cloudflare_zero_trust_cws_rego_metadata`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.filter(...)`.
+sealed class DataZeroTrustCwsRegoMetadataLookup {
+  const DataZeroTrustCwsRegoMetadataLookup();
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsRegoMetadataLookup.filter(
+    DataZeroTrustCwsRegoMetadataFilter filter,
+  ) = DataZeroTrustCwsRegoMetadataLookupFilter;
+
+  /// Sets `rego_metadata_id`.
+  const factory DataZeroTrustCwsRegoMetadataLookup.regoMetadataId(
+    TfArg<String> regoMetadataId,
+  ) = DataZeroTrustCwsRegoMetadataLookupRegoMetadataId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsRegoMetadataLookup.filter] choice: sets `filter`.
+final class DataZeroTrustCwsRegoMetadataLookupFilter
+    extends DataZeroTrustCwsRegoMetadataLookup {
+  const DataZeroTrustCwsRegoMetadataLookupFilter(this.filter);
+
+  final DataZeroTrustCwsRegoMetadataFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
+/// The [DataZeroTrustCwsRegoMetadataLookup.regoMetadataId] choice: sets `rego_metadata_id`.
+final class DataZeroTrustCwsRegoMetadataLookupRegoMetadataId
+    extends DataZeroTrustCwsRegoMetadataLookup {
+  const DataZeroTrustCwsRegoMetadataLookupRegoMetadataId(this.regoMetadataId);
+
+  final TfArg<String> regoMetadataId;
+
+  @internal
+  @override
+  String get blockKey => 'rego_metadata_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'rego_metadata_id': regoMetadataId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'rego_metadata_id': regoMetadataId,
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_cws_rego_metadata` (derived from provider schema).
 @immutable
@@ -86,18 +162,13 @@ final class DataCloudflareZeroTrustCwsRegoMetadata extends Data {
   DataCloudflareZeroTrustCwsRegoMetadata(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? regoMetadataId,
-    DataZeroTrustCwsRegoMetadataFilter? filter,
+    required DataZeroTrustCwsRegoMetadataLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'rego_metadata_id': ?regoMetadataId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_cws_rego_metadata';

@@ -26,7 +26,7 @@ extension type const StreamAnalyticsOutputCosmosdbAuthenticationMode._(
   const StreamAnalyticsOutputCosmosdbAuthenticationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const connectionstring =
+  static const connectionString =
       StreamAnalyticsOutputCosmosdbAuthenticationMode._(
         TfArgLiteral('ConnectionString'),
       );
@@ -35,7 +35,7 @@ extension type const StreamAnalyticsOutputCosmosdbAuthenticationMode._(
   );
 
   static const List<StreamAnalyticsOutputCosmosdbAuthenticationMode> values = [
-    connectionstring,
+    connectionString,
     msi,
   ];
 }

@@ -27,3 +27,12 @@ properties:
               - "FRI"
               - "SAT"
               - "SUN"
+required_blocks:
+  - "recurrence"
+  - "recurrence.shift_coverages.coverage_times"
+single_blocks:
+  - "recurrence"
+  - "recurrence.monthly_settings.hand_off_time"
+  - "recurrence.shift_coverages.coverage_times.end"
+  - "recurrence.shift_coverages.coverage_times.start"
+  - "recurrence.weekly_settings.hand_off_time"

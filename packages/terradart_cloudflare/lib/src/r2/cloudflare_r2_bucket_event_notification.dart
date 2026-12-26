@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart' show CloudflareQueue;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 
 /// Sensitive field paths for `cloudflare_r2_bucket_event_notification`.
 const Set<String> _cloudflareR2BucketEventNotificationSensitive = <String>{};
@@ -44,7 +46,7 @@ final class R2BucketEventNotificationRules {
     this.suffix,
   });
 
-  final EnumList<R2BucketEventNotificationActions> actions;
+  final List<R2BucketEventNotificationActions> actions;
 
   final TfArg<String>? description;
 
@@ -69,29 +71,31 @@ extension type const R2BucketEventNotificationActions._(TfArg<String> _)
   R2BucketEventNotificationActions.expression(String template)
     : this._(TfArg.expression(template));
   const R2BucketEventNotificationActions.arg(TfArg<String> arg) : this._(arg);
+  R2BucketEventNotificationActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const putobject = R2BucketEventNotificationActions._(
+  static const putObject = R2BucketEventNotificationActions._(
     TfArgLiteral('PutObject'),
   );
-  static const copyobject = R2BucketEventNotificationActions._(
+  static const copyObject = R2BucketEventNotificationActions._(
     TfArgLiteral('CopyObject'),
   );
-  static const deleteobject = R2BucketEventNotificationActions._(
+  static const deleteObject = R2BucketEventNotificationActions._(
     TfArgLiteral('DeleteObject'),
   );
-  static const completemultipartupload = R2BucketEventNotificationActions._(
+  static const completeMultipartUpload = R2BucketEventNotificationActions._(
     TfArgLiteral('CompleteMultipartUpload'),
   );
-  static const lifecycledeletion = R2BucketEventNotificationActions._(
+  static const lifecycleDeletion = R2BucketEventNotificationActions._(
     TfArgLiteral('LifecycleDeletion'),
   );
 
   static const List<R2BucketEventNotificationActions> values = [
-    putobject,
-    copyobject,
-    deleteobject,
-    completemultipartupload,
-    lifecycledeletion,
+    putObject,
+    copyObject,
+    deleteObject,
+    completeMultipartUpload,
+    lifecycleDeletion,
   ];
 }
 
@@ -106,9 +110,9 @@ final class CloudflareR2BucketEventNotification extends Resource {
   CloudflareR2BucketEventNotification(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     R2BucketEventNotificationJurisdiction? jurisdiction,
-    required TfArg<String> queueId,
+    required RefTo<CloudflareQueue> queueId,
     required List<R2BucketEventNotificationRules> rules,
     super.lifecycle,
     super.dependsOn,
@@ -118,9 +122,9 @@ final class CloudflareR2BucketEventNotification extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
            'jurisdiction': ?jurisdiction,
-           'queue_id': queueId,
+           'queue_id': queueId.encodeAs('id'),
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );

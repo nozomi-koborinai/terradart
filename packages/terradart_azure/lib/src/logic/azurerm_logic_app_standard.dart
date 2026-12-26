@@ -31,7 +31,7 @@ extension type const LogicAppStandardClientCertificateMode._(TfArg<String> _)
   static const optional = LogicAppStandardClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser =
+  static const optionalInteractiveUser =
       LogicAppStandardClientCertificateMode._(
         TfArgLiteral('OptionalInteractiveUser'),
       );
@@ -41,7 +41,7 @@ extension type const LogicAppStandardClientCertificateMode._(TfArg<String> _)
 
   static const List<LogicAppStandardClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -162,7 +162,7 @@ final class LogicAppStandardConnectionString {
 
   final TfArg<String> name;
 
-  final LogicAppStandardType type;
+  final LogicAppStandardConnectionStringType type;
 
   final Sensitive<String> value;
 
@@ -175,39 +175,61 @@ final class LogicAppStandardConnectionString {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const LogicAppStandardType._(TfArg<String> _)
+extension type const LogicAppStandardConnectionStringType._(TfArg<String> _)
     implements TfArg<String> {
-  LogicAppStandardType.variable(String name) : this._(TfArg.variable(name));
-  LogicAppStandardType.expression(String template)
+  LogicAppStandardConnectionStringType.variable(String name)
+    : this._(TfArg.variable(name));
+  LogicAppStandardConnectionStringType.expression(String template)
     : this._(TfArg.expression(template));
-  const LogicAppStandardType.arg(TfArg<String> arg) : this._(arg);
+  const LogicAppStandardConnectionStringType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const apihub = LogicAppStandardType._(TfArgLiteral('ApiHub'));
-  static const custom = LogicAppStandardType._(TfArgLiteral('Custom'));
-  static const docdb = LogicAppStandardType._(TfArgLiteral('DocDb'));
-  static const eventhub = LogicAppStandardType._(TfArgLiteral('EventHub'));
-  static const mysql = LogicAppStandardType._(TfArgLiteral('MySql'));
-  static const notificationhub = LogicAppStandardType._(
+  static const apiHub = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('ApiHub'),
+  );
+  static const custom = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('Custom'),
+  );
+  static const docDb = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('DocDb'),
+  );
+  static const eventHub = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('EventHub'),
+  );
+  static const mySql = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('MySql'),
+  );
+  static const notificationHub = LogicAppStandardConnectionStringType._(
     TfArgLiteral('NotificationHub'),
   );
-  static const postgresql = LogicAppStandardType._(TfArgLiteral('PostgreSQL'));
-  static const rediscache = LogicAppStandardType._(TfArgLiteral('RedisCache'));
-  static const sqlazure = LogicAppStandardType._(TfArgLiteral('SQLAzure'));
-  static const sqlserver = LogicAppStandardType._(TfArgLiteral('SQLServer'));
-  static const servicebus = LogicAppStandardType._(TfArgLiteral('ServiceBus'));
+  static const postgreSql = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('PostgreSQL'),
+  );
+  static const redisCache = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('RedisCache'),
+  );
+  static const sqlazure = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('SQLAzure'),
+  );
+  static const sqlserver = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('SQLServer'),
+  );
+  static const serviceBus = LogicAppStandardConnectionStringType._(
+    TfArgLiteral('ServiceBus'),
+  );
 
-  static const List<LogicAppStandardType> values = [
-    apihub,
+  static const List<LogicAppStandardConnectionStringType> values = [
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -217,15 +239,41 @@ extension type const LogicAppStandardType._(TfArg<String> _)
 final class LogicAppStandardIdentity {
   const LogicAppStandardIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final LogicAppStandardIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LogicAppStandardIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  LogicAppStandardIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  LogicAppStandardIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LogicAppStandardIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LogicAppStandardIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LogicAppStandardIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = LogicAppStandardIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<LogicAppStandardIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of
@@ -377,16 +425,16 @@ extension type const LogicAppStandardFtpsState._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogicAppStandardFtpsState.arg(TfArg<String> arg) : this._(arg);
 
-  static const allallowed = LogicAppStandardFtpsState._(
+  static const allAllowed = LogicAppStandardFtpsState._(
     TfArgLiteral('AllAllowed'),
   );
   static const disabled = LogicAppStandardFtpsState._(TfArgLiteral('Disabled'));
-  static const ftpsonly = LogicAppStandardFtpsState._(TfArgLiteral('FtpsOnly'));
+  static const ftpsOnly = LogicAppStandardFtpsState._(TfArgLiteral('FtpsOnly'));
 
   static const List<LogicAppStandardFtpsState> values = [
-    allallowed,
+    allAllowed,
     disabled,
-    ftpsonly,
+    ftpsOnly,
   ];
 }
 
@@ -478,45 +526,45 @@ extension type const LogicAppStandardScmType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogicAppStandardScmType.arg(TfArg<String> arg) : this._(arg);
 
-  static const bitbucketgit = LogicAppStandardScmType._(
+  static const bitbucketGit = LogicAppStandardScmType._(
     TfArgLiteral('BitbucketGit'),
   );
-  static const bitbuckethg = LogicAppStandardScmType._(
+  static const bitbucketHg = LogicAppStandardScmType._(
     TfArgLiteral('BitbucketHg'),
   );
-  static const codeplexgit = LogicAppStandardScmType._(
+  static const codePlexGit = LogicAppStandardScmType._(
     TfArgLiteral('CodePlexGit'),
   );
-  static const codeplexhg = LogicAppStandardScmType._(
+  static const codePlexHg = LogicAppStandardScmType._(
     TfArgLiteral('CodePlexHg'),
   );
   static const dropbox = LogicAppStandardScmType._(TfArgLiteral('Dropbox'));
-  static const externalgit = LogicAppStandardScmType._(
+  static const externalGit = LogicAppStandardScmType._(
     TfArgLiteral('ExternalGit'),
   );
-  static const externalhg = LogicAppStandardScmType._(
+  static const externalHg = LogicAppStandardScmType._(
     TfArgLiteral('ExternalHg'),
   );
-  static const github = LogicAppStandardScmType._(TfArgLiteral('GitHub'));
-  static const localgit = LogicAppStandardScmType._(TfArgLiteral('LocalGit'));
+  static const gitHub = LogicAppStandardScmType._(TfArgLiteral('GitHub'));
+  static const localGit = LogicAppStandardScmType._(TfArgLiteral('LocalGit'));
   static const none = LogicAppStandardScmType._(TfArgLiteral('None'));
-  static const onedrive = LogicAppStandardScmType._(TfArgLiteral('OneDrive'));
+  static const oneDrive = LogicAppStandardScmType._(TfArgLiteral('OneDrive'));
   static const tfs = LogicAppStandardScmType._(TfArgLiteral('Tfs'));
   static const vso = LogicAppStandardScmType._(TfArgLiteral('VSO'));
   static const vstsrm = LogicAppStandardScmType._(TfArgLiteral('VSTSRM'));
 
   static const List<LogicAppStandardScmType> values = [
-    bitbucketgit,
-    bitbuckethg,
-    codeplexgit,
-    codeplexhg,
+    bitbucketGit,
+    bitbucketHg,
+    codePlexGit,
+    codePlexHg,
     dropbox,
-    externalgit,
-    externalhg,
-    github,
-    localgit,
+    externalGit,
+    externalHg,
+    gitHub,
+    localGit,
     none,
-    onedrive,
+    oneDrive,
     tfs,
     vso,
     vstsrm,

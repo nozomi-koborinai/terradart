@@ -16,7 +16,9 @@ name: schema-bump
 # default override for it (tool/bump_new_factories.dart scaffold), wraps it
 # into a factory, and records it in tool/curation_backlog.yaml (API polish)
 # and — unless the lane's leftover example covers it — tool/example_debt.yaml
-# (`awaiting-example:`). A removed type or a breaking API diff still blocks.
+# (`awaiting-example:`). A removed type or a breaking API diff still blocks,
+# and so does a new string input named after a factory (an `awaiting-review:`
+# line in tool/reference_debt.yaml).
 #
 # Before the PR opens, the bump validates the lane's leftover example (its
 # coverage stack) the way required CI does (tool/coverage_stack.dart). A
@@ -130,7 +132,9 @@ jobs:
         run: dart pub get
 
       - name: Snapshot generated API surface (before)
-        run: dart tool/bump_api_surface.dart dump --lanes="$API_LANES" --out=/tmp/api_before.json
+        run: |
+          dart tool/bump_api_surface.dart dump --lanes="$API_LANES" --out=/tmp/api_before.json
+          dart tool/bump_references.dart dump --lanes="$API_LANES" --out=/tmp/references_before.json
 
       - name: Read current provider version
         id: current_version
@@ -408,6 +412,15 @@ jobs:
           [ -f /tmp/api_diff.json ] && cat /tmp/api_diff.json
           exit 0
 
+      - name: Check the new inputs for references
+        run: |
+          # Fail-soft like the API diff: without references.json the drift
+          # report blocks auto-merge.
+          dart tool/bump_references.dart diff --lanes="$API_LANES" \
+            --before=/tmp/references_before.json --out=/tmp/references.json \
+            && cat /tmp/references.json \
+            || echo "::warning::tool/bump_references.dart failed."
+
       - name: Run lane QA gates
         run: |
           set +e
@@ -426,11 +439,12 @@ jobs:
           cp /tmp/gates_exit /tmp/inputs/gates_exit
           cp /tmp/schema_diff.json /tmp/inputs/schema_diff.json
           # Optional inputs: MM sync (lanes with Magic Modules YAML), the
-          # ride-along (bump weeks only), the API diff (absent → blocks).
+          # ride-along (bump weeks only), the API diff and the reference
+          # check (absent → blocks).
           # The new-type scaffold and record (absent → nothing new, or wrap
           # failed before record ran). The coverage verdict (absent on a
           # lane with a leftover example → blocks).
-          for f in mm_yaml_sync.json beta_bump.json api_diff.json scaffold.json new_factories.json coverage_stack.json; do
+          for f in mm_yaml_sync.json beta_bump.json api_diff.json references.json scaffold.json new_factories.json coverage_stack.json; do
             if [ -f "/tmp/$f" ]; then cp "/tmp/$f" "/tmp/inputs/$f"; fi
           done
           # Add bump_date to state.json for the report title.

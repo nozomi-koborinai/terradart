@@ -65,8 +65,7 @@ final class BinaryAuthorizationPolicyClusterAdmissionRules {
 
   final BinaryAuthorizationPolicyEvaluationMode evaluationMode;
 
-  final TfArg<List<RefTo<GoogleBinaryAuthorizationAttestor>>>?
-  requireAttestationsBy;
+  final List<RefTo<GoogleBinaryAuthorizationAttestor>>? requireAttestationsBy;
 
   @internal
   Map<String, Object?> encode() => {
@@ -144,8 +143,7 @@ final class BinaryAuthorizationPolicyDefaultAdmissionRule {
 
   final BinaryAuthorizationPolicyEvaluationMode evaluationMode;
 
-  final TfArg<List<RefTo<GoogleBinaryAuthorizationAttestor>>>?
-  requireAttestationsBy;
+  final List<RefTo<GoogleBinaryAuthorizationAttestor>>? requireAttestationsBy;
 
   @internal
   Map<String, Object?> encode() => {

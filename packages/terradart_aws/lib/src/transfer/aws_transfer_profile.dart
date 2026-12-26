@@ -26,7 +26,7 @@ final class AwsTransferProfile extends Resource {
   AwsTransferProfile(
     super.localName, {
     required TfArg<String> as2Id,
-    TfArg<List<RefTo<AwsTransferCertificate>>>? certificateIds,
+    List<RefTo<AwsTransferCertificate>>? certificateIds,
     required TransferProfileType profileType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,

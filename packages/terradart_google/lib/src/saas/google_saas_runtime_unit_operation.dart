@@ -109,20 +109,23 @@ final class SaasRuntimeUnitOperationUpgrade {
 /// A UnitOperation encapsulates the intent to change or interact with a Unit.
 /// Operations such as provisioning, upgrading, or deprovisioning a Unit are
 /// triggered by creating a UnitOperation resource.
+///
+/// No input can change in place. A change replaces the resource, which starts
+/// a new operation on the unit.
 final class GoogleSaasRuntimeUnitOperation extends Resource {
   GoogleSaasRuntimeUnitOperation(
     super.localName, {
-    TfArg<Map<String, String>>? annotations,
-    TfArg<String>? deletionPolicy,
-    TfArg<Map<String, String>>? labels,
-    required TfArg<String> location,
-    TfArg<String>? project,
-    required RefTo<GoogleSaasRuntimeUnit> unit,
     required TfArg<String> unitOperationId,
-    TfArg<bool>? waitForCompletion,
-    SaasRuntimeUnitOperationDeprovision? deprovision,
+    required TfArg<String> location,
+    required RefTo<GoogleSaasRuntimeUnit> unit,
     SaasRuntimeUnitOperationProvision? provision,
     SaasRuntimeUnitOperationUpgrade? upgrade,
+    SaasRuntimeUnitOperationDeprovision? deprovision,
+    TfArg<bool>? waitForCompletion,
+    TfArg<Map<String, String>>? labels,
+    TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -130,19 +133,19 @@ final class GoogleSaasRuntimeUnitOperation extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'annotations': ?annotations,
-           'deletion_policy': ?deletionPolicy,
-           'labels': ?labels,
-           'location': location,
-           'project': ?project,
-           'unit': unit.encodeAs('id'),
            'unit_operation_id': unitOperationId,
-           'wait_for_completion': ?waitForCompletion,
-           if (deprovision != null)
-             'deprovision': TfArg.literal(deprovision.encode()),
+           'location': location,
+           'unit': unit.encodeAs('id'),
            if (provision != null)
              'provision': TfArg.literal(provision.encode()),
            if (upgrade != null) 'upgrade': TfArg.literal(upgrade.encode()),
+           if (deprovision != null)
+             'deprovision': TfArg.literal(deprovision.encode()),
+           'wait_for_completion': ?waitForCompletion,
+           'labels': ?labels,
+           'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

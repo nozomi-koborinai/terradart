@@ -6,3 +6,13 @@ exactly_one_of_groups:
   - ["configuration.random_cut_forest.ignore_near_expected_from_above.amount", "configuration.random_cut_forest.ignore_near_expected_from_above.ratio"]
   - ["configuration.random_cut_forest.ignore_near_expected_from_below.amount", "configuration.random_cut_forest.ignore_near_expected_from_below.ratio"]
   - ["missing_data_action.mark_as_anomaly", "missing_data_action.skip"]
+required_blocks:
+  - "configuration"
+  - "configuration.random_cut_forest"
+  - "missing_data_action"
+single_blocks:
+  - "configuration"
+  - "configuration.random_cut_forest"
+  - "configuration.random_cut_forest.ignore_near_expected_from_above"
+  - "configuration.random_cut_forest.ignore_near_expected_from_below"
+  - "missing_data_action"

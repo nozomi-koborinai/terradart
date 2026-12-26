@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_management/azurerm_api_management_api.dart'
+    show AzurermApiManagementApi;
 import '../app_service/azurerm_service_plan.dart' show AzurermServicePlan;
 import '../identity/azurerm_user_assigned_identity.dart'
     show AzurermUserAssignedIdentity;
@@ -39,7 +41,7 @@ extension type const FunctionAppFlexConsumptionClientCertificateMode._(
   static const optional = FunctionAppFlexConsumptionClientCertificateMode._(
     TfArgLiteral('Optional'),
   );
-  static const optionalinteractiveuser =
+  static const optionalInteractiveUser =
       FunctionAppFlexConsumptionClientCertificateMode._(
         TfArgLiteral('OptionalInteractiveUser'),
       );
@@ -49,7 +51,7 @@ extension type const FunctionAppFlexConsumptionClientCertificateMode._(
 
   static const List<FunctionAppFlexConsumptionClientCertificateMode> values = [
     optional,
-    optionalinteractiveuser,
+    optionalInteractiveUser,
     required,
   ];
 }
@@ -107,24 +109,24 @@ extension type const FunctionAppFlexConsumptionStorageAuthenticationType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const storageaccountconnectionstring =
+  static const storageAccountConnectionString =
       FunctionAppFlexConsumptionStorageAuthenticationType._(
         TfArgLiteral('StorageAccountConnectionString'),
       );
-  static const systemassignedidentity =
+  static const systemAssignedIdentity =
       FunctionAppFlexConsumptionStorageAuthenticationType._(
         TfArgLiteral('SystemAssignedIdentity'),
       );
-  static const userassignedidentity =
+  static const userAssignedIdentity =
       FunctionAppFlexConsumptionStorageAuthenticationType._(
         TfArgLiteral('UserAssignedIdentity'),
       );
 
   static const List<FunctionAppFlexConsumptionStorageAuthenticationType>
   values = [
-    storageaccountconnectionstring,
-    systemassignedidentity,
-    userassignedidentity,
+    storageAccountConnectionString,
+    systemAssignedIdentity,
+    userAssignedIdentity,
   ];
 }
 
@@ -140,12 +142,12 @@ extension type const FunctionAppFlexConsumptionStorageContainerType._(
   const FunctionAppFlexConsumptionStorageContainerType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const blobcontainer = FunctionAppFlexConsumptionStorageContainerType._(
+  static const blobContainer = FunctionAppFlexConsumptionStorageContainerType._(
     TfArgLiteral('blobContainer'),
   );
 
   static const List<FunctionAppFlexConsumptionStorageContainerType> values = [
-    blobcontainer,
+    blobContainer,
   ];
 }
 
@@ -254,7 +256,7 @@ extension type const FunctionAppFlexConsumptionDefaultProvider._(
   const FunctionAppFlexConsumptionDefaultProvider.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azureactivedirectory =
+  static const azureActiveDirectory =
       FunctionAppFlexConsumptionDefaultProvider._(
         TfArgLiteral('AzureActiveDirectory'),
       );
@@ -267,7 +269,7 @@ extension type const FunctionAppFlexConsumptionDefaultProvider._(
   static const google = FunctionAppFlexConsumptionDefaultProvider._(
     TfArgLiteral('Google'),
   );
-  static const microsoftaccount = FunctionAppFlexConsumptionDefaultProvider._(
+  static const microsoftAccount = FunctionAppFlexConsumptionDefaultProvider._(
     TfArgLiteral('MicrosoftAccount'),
   );
   static const twitter = FunctionAppFlexConsumptionDefaultProvider._(
@@ -275,11 +277,11 @@ extension type const FunctionAppFlexConsumptionDefaultProvider._(
   );
 
   static const List<FunctionAppFlexConsumptionDefaultProvider> values = [
-    azureactivedirectory,
+    azureActiveDirectory,
     facebook,
     github,
     google,
-    microsoftaccount,
+    microsoftAccount,
     twitter,
   ];
 }
@@ -298,17 +300,17 @@ extension type const FunctionAppFlexConsumptionUnauthenticatedClientAction._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allowanonymous =
+  static const allowAnonymous =
       FunctionAppFlexConsumptionUnauthenticatedClientAction._(
         TfArgLiteral('AllowAnonymous'),
       );
-  static const redirecttologinpage =
+  static const redirectToLoginPage =
       FunctionAppFlexConsumptionUnauthenticatedClientAction._(
         TfArgLiteral('RedirectToLoginPage'),
       );
 
   static const List<FunctionAppFlexConsumptionUnauthenticatedClientAction>
-  values = [allowanonymous, redirecttologinpage];
+  values = [allowAnonymous, redirectToLoginPage];
 }
 
 /// Typed helper for the `auth_settings.active_directory` block of
@@ -943,7 +945,7 @@ extension type const FunctionAppFlexConsumptionForwardProxyConvention._(
   static const custom = FunctionAppFlexConsumptionForwardProxyConvention._(
     TfArgLiteral('Custom'),
   );
-  static const noproxy = FunctionAppFlexConsumptionForwardProxyConvention._(
+  static const noProxy = FunctionAppFlexConsumptionForwardProxyConvention._(
     TfArgLiteral('NoProxy'),
   );
   static const standard = FunctionAppFlexConsumptionForwardProxyConvention._(
@@ -952,7 +954,7 @@ extension type const FunctionAppFlexConsumptionForwardProxyConvention._(
 
   static const List<FunctionAppFlexConsumptionForwardProxyConvention> values = [
     custom,
-    noproxy,
+    noProxy,
     standard,
   ];
 }
@@ -969,11 +971,11 @@ extension type const FunctionAppFlexConsumptionUnauthenticatedAction._(
   const FunctionAppFlexConsumptionUnauthenticatedAction.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const allowanonymous =
+  static const allowAnonymous =
       FunctionAppFlexConsumptionUnauthenticatedAction._(
         TfArgLiteral('AllowAnonymous'),
       );
-  static const redirecttologinpage =
+  static const redirectToLoginPage =
       FunctionAppFlexConsumptionUnauthenticatedAction._(
         TfArgLiteral('RedirectToLoginPage'),
       );
@@ -985,8 +987,8 @@ extension type const FunctionAppFlexConsumptionUnauthenticatedAction._(
   );
 
   static const List<FunctionAppFlexConsumptionUnauthenticatedAction> values = [
-    allowanonymous,
-    redirecttologinpage,
+    allowAnonymous,
+    redirectToLoginPage,
     return401,
     return403,
   ];
@@ -1392,17 +1394,17 @@ extension type const FunctionAppFlexConsumptionCookieExpirationConvention._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const fixedtime =
+  static const fixedTime =
       FunctionAppFlexConsumptionCookieExpirationConvention._(
         TfArgLiteral('FixedTime'),
       );
-  static const identityproviderderived =
+  static const identityProviderDerived =
       FunctionAppFlexConsumptionCookieExpirationConvention._(
         TfArgLiteral('IdentityProviderDerived'),
       );
 
   static const List<FunctionAppFlexConsumptionCookieExpirationConvention>
-  values = [fixedtime, identityproviderderived];
+  values = [fixedTime, identityProviderDerived];
 }
 
 /// Typed helper for the `auth_settings_v2.microsoft_v2` block of
@@ -1465,7 +1467,7 @@ final class FunctionAppFlexConsumptionConnectionString {
 
   final TfArg<String> name;
 
-  final FunctionAppFlexConsumptionType type;
+  final FunctionAppFlexConsumptionConnectionStringType type;
 
   final Sensitive<String> value;
 
@@ -1478,56 +1480,64 @@ final class FunctionAppFlexConsumptionConnectionString {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const FunctionAppFlexConsumptionType._(TfArg<String> _)
+extension type const FunctionAppFlexConsumptionConnectionStringType._(
+  TfArg<String> _
+)
     implements TfArg<String> {
-  FunctionAppFlexConsumptionType.variable(String name)
+  FunctionAppFlexConsumptionConnectionStringType.variable(String name)
     : this._(TfArg.variable(name));
-  FunctionAppFlexConsumptionType.expression(String template)
+  FunctionAppFlexConsumptionConnectionStringType.expression(String template)
     : this._(TfArg.expression(template));
-  const FunctionAppFlexConsumptionType.arg(TfArg<String> arg) : this._(arg);
+  const FunctionAppFlexConsumptionConnectionStringType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const apihub = FunctionAppFlexConsumptionType._(
+  static const apiHub = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('ApiHub'),
   );
-  static const custom = FunctionAppFlexConsumptionType._(
+  static const custom = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('Custom'),
   );
-  static const docdb = FunctionAppFlexConsumptionType._(TfArgLiteral('DocDb'));
-  static const eventhub = FunctionAppFlexConsumptionType._(
+  static const docDb = FunctionAppFlexConsumptionConnectionStringType._(
+    TfArgLiteral('DocDb'),
+  );
+  static const eventHub = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('EventHub'),
   );
-  static const mysql = FunctionAppFlexConsumptionType._(TfArgLiteral('MySql'));
-  static const notificationhub = FunctionAppFlexConsumptionType._(
-    TfArgLiteral('NotificationHub'),
+  static const mySql = FunctionAppFlexConsumptionConnectionStringType._(
+    TfArgLiteral('MySql'),
   );
-  static const postgresql = FunctionAppFlexConsumptionType._(
+  static const notificationHub =
+      FunctionAppFlexConsumptionConnectionStringType._(
+        TfArgLiteral('NotificationHub'),
+      );
+  static const postgreSql = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('PostgreSQL'),
   );
-  static const rediscache = FunctionAppFlexConsumptionType._(
+  static const redisCache = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('RedisCache'),
   );
-  static const sqlazure = FunctionAppFlexConsumptionType._(
+  static const sqlazure = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('SQLAzure'),
   );
-  static const sqlserver = FunctionAppFlexConsumptionType._(
+  static const sqlserver = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('SQLServer'),
   );
-  static const servicebus = FunctionAppFlexConsumptionType._(
+  static const serviceBus = FunctionAppFlexConsumptionConnectionStringType._(
     TfArgLiteral('ServiceBus'),
   );
 
-  static const List<FunctionAppFlexConsumptionType> values = [
-    apihub,
+  static const List<FunctionAppFlexConsumptionConnectionStringType> values = [
+    apiHub,
     custom,
-    docdb,
-    eventhub,
-    mysql,
-    notificationhub,
-    postgresql,
-    rediscache,
+    docDb,
+    eventHub,
+    mySql,
+    notificationHub,
+    postgreSql,
+    redisCache,
     sqlazure,
     sqlserver,
-    servicebus,
+    serviceBus,
   ];
 }
 
@@ -1542,13 +1552,41 @@ final class FunctionAppFlexConsumptionIdentity {
 
   final TfArg<List<String>>? identityIds;
 
-  final TfArg<String> type;
+  final FunctionAppFlexConsumptionIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const FunctionAppFlexConsumptionIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  FunctionAppFlexConsumptionIdentityType.variable(String name)
+    : this._(TfArg.variable(name));
+  FunctionAppFlexConsumptionIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const FunctionAppFlexConsumptionIdentityType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = FunctionAppFlexConsumptionIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = FunctionAppFlexConsumptionIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned =
+      FunctionAppFlexConsumptionIdentityType._(
+        TfArgLiteral('SystemAssigned, UserAssigned'),
+      );
+
+  static const List<FunctionAppFlexConsumptionIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `site_config` block of
@@ -1590,7 +1628,7 @@ final class FunctionAppFlexConsumptionSiteConfig {
 
   final TfArg<String>? apiDefinitionUrl;
 
-  final TfArg<String>? apiManagementApiId;
+  final RefTo<AzurermApiManagementApi>? apiManagementApiId;
 
   final TfArg<String>? appCommandLine;
 
@@ -1654,7 +1692,7 @@ final class FunctionAppFlexConsumptionSiteConfig {
   @internal
   Map<String, Object?> encode() => {
     'api_definition_url': ?apiDefinitionUrl?.toTfJson(),
-    'api_management_api_id': ?apiManagementApiId?.toTfJson(),
+    'api_management_api_id': ?apiManagementApiId?.encodeAs('id').toTfJson(),
     'app_command_line': ?appCommandLine?.toTfJson(),
     'application_insights_connection_string':
         ?applicationInsightsConnectionString?.toTfJson(),
@@ -1731,36 +1769,36 @@ extension type const FunctionAppFlexConsumptionLoadBalancingMode._(
   const FunctionAppFlexConsumptionLoadBalancingMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const leastrequests = FunctionAppFlexConsumptionLoadBalancingMode._(
+  static const leastRequests = FunctionAppFlexConsumptionLoadBalancingMode._(
     TfArgLiteral('LeastRequests'),
   );
-  static const weightedroundrobin =
+  static const weightedRoundRobin =
       FunctionAppFlexConsumptionLoadBalancingMode._(
         TfArgLiteral('WeightedRoundRobin'),
       );
-  static const leastresponsetime =
+  static const leastResponseTime =
       FunctionAppFlexConsumptionLoadBalancingMode._(
         TfArgLiteral('LeastResponseTime'),
       );
-  static const weightedtotaltraffic =
+  static const weightedTotalTraffic =
       FunctionAppFlexConsumptionLoadBalancingMode._(
         TfArgLiteral('WeightedTotalTraffic'),
       );
-  static const requesthash = FunctionAppFlexConsumptionLoadBalancingMode._(
+  static const requestHash = FunctionAppFlexConsumptionLoadBalancingMode._(
     TfArgLiteral('RequestHash'),
   );
-  static const persiteroundrobin =
+  static const perSiteRoundRobin =
       FunctionAppFlexConsumptionLoadBalancingMode._(
         TfArgLiteral('PerSiteRoundRobin'),
       );
 
   static const List<FunctionAppFlexConsumptionLoadBalancingMode> values = [
-    leastrequests,
-    weightedroundrobin,
-    leastresponsetime,
-    weightedtotaltraffic,
-    requesthash,
-    persiteroundrobin,
+    leastRequests,
+    weightedRoundRobin,
+    leastResponseTime,
+    weightedTotalTraffic,
+    requestHash,
+    perSiteRoundRobin,
   ];
 }
 

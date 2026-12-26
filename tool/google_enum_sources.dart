@@ -23,8 +23,12 @@ String inputLabel(InputKey key) =>
 
 typedef InputSite = List<String>?;
 
-Map<InputKey, InputSite> stringInputs(MigrateManifest manifest) {
-  final out = <InputKey, InputSite>{};
+/// Calls [visit] with every input of [manifest], a nested one under its dotted
+/// Terraform path.
+void visitInputs(
+  MigrateManifest manifest,
+  void Function(InputKey key, MigrateSlot slot) visit,
+) {
   void walk(
     CatalogKind kind,
     String type,
@@ -34,17 +38,8 @@ Map<InputKey, InputSite> stringInputs(MigrateManifest manifest) {
   ) {
     for (final slot in slots) {
       final at = [...path, if (slot.tfName.isNotEmpty) slot.tfName];
-      final key = (kind, type, at.join('.'));
+      visit((kind, type, at.join('.')), slot);
       switch (slot.kind) {
-        // GoogleApi's values are tool/required_apis.yaml, which
-        // tool/required_apis_test.dart checks against Discovery.
-        case MigrateSlotKind.enumValue when slot.dartType != 'GoogleApi':
-          if (manifest.enums[slot.dartType] case final e?) {
-            out[key] = e.members.keys.toList();
-          }
-        case MigrateSlotKind.scalar
-            when slot.dartType == 'String' || slot.dartType == 'List<String>':
-          out.putIfAbsent(key, () => null);
         case MigrateSlotKind.helper:
           final helper = manifest.helpers[slot.helper];
           if (helper != null && onPath.add(helper.className)) {
@@ -73,6 +68,24 @@ Map<InputKey, InputSite> stringInputs(MigrateManifest manifest) {
   for (final entry in manifest.entries) {
     walk(entry.kind, entry.tfType, entry.slots, const [], {});
   }
+}
+
+Map<InputKey, InputSite> stringInputs(MigrateManifest manifest) {
+  final out = <InputKey, InputSite>{};
+  visitInputs(manifest, (key, slot) {
+    switch (slot.kind) {
+      // GoogleApi's values are tool/required_apis.yaml, which
+      // tool/required_apis_test.dart checks against Discovery.
+      case MigrateSlotKind.enumValue when slot.dartType != 'GoogleApi':
+        if (manifest.enums[slot.dartType] case final e?) {
+          out[key] = e.members.keys.toList();
+        }
+      case MigrateSlotKind.scalar
+          when slot.dartType == 'String' || slot.dartType == 'List<String>':
+        out.putIfAbsent(key, () => null);
+      default:
+    }
+  });
   return out;
 }
 

@@ -108,16 +108,16 @@ extension type const FrontdoorFirewallPolicyType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const FrontdoorFirewallPolicyType.arg(TfArg<String> arg) : this._(arg);
 
-  static const matchrule = FrontdoorFirewallPolicyType._(
+  static const matchRule = FrontdoorFirewallPolicyType._(
     TfArgLiteral('MatchRule'),
   );
-  static const ratelimitrule = FrontdoorFirewallPolicyType._(
+  static const rateLimitRule = FrontdoorFirewallPolicyType._(
     TfArgLiteral('RateLimitRule'),
   );
 
   static const List<FrontdoorFirewallPolicyType> values = [
-    matchrule,
-    ratelimitrule,
+    matchRule,
+    rateLimitRule,
   ];
 }
 
@@ -144,7 +144,7 @@ final class FrontdoorFirewallPolicyMatchCondition {
 
   final TfArg<String>? selector;
 
-  final EnumList<FrontdoorFirewallPolicyTransforms>? transforms;
+  final List<FrontdoorFirewallPolicyTransforms>? transforms;
 
   @internal
   Map<String, Object?> encode() => {
@@ -173,34 +173,34 @@ extension type const FrontdoorFirewallPolicyMatchConditionMatchVariable._(
   static const cookies = FrontdoorFirewallPolicyMatchConditionMatchVariable._(
     TfArgLiteral('Cookies'),
   );
-  static const postargs = FrontdoorFirewallPolicyMatchConditionMatchVariable._(
+  static const postArgs = FrontdoorFirewallPolicyMatchConditionMatchVariable._(
     TfArgLiteral('PostArgs'),
   );
-  static const querystring =
+  static const queryString =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('QueryString'),
       );
-  static const remoteaddr =
+  static const remoteAddr =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('RemoteAddr'),
       );
-  static const requestbody =
+  static const requestBody =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('RequestBody'),
       );
-  static const requestheader =
+  static const requestHeader =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('RequestHeader'),
       );
-  static const requestmethod =
+  static const requestMethod =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('RequestMethod'),
       );
-  static const requesturi =
+  static const requestUri =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('RequestUri'),
       );
-  static const socketaddr =
+  static const socketAddr =
       FrontdoorFirewallPolicyMatchConditionMatchVariable._(
         TfArgLiteral('SocketAddr'),
       );
@@ -208,14 +208,14 @@ extension type const FrontdoorFirewallPolicyMatchConditionMatchVariable._(
   static const List<FrontdoorFirewallPolicyMatchConditionMatchVariable> values =
       [
         cookies,
-        postargs,
-        querystring,
-        remoteaddr,
-        requestbody,
-        requestheader,
-        requestmethod,
-        requesturi,
-        socketaddr,
+        postArgs,
+        queryString,
+        remoteAddr,
+        requestBody,
+        requestHeader,
+        requestMethod,
+        requestUri,
+        socketAddr,
       ];
 }
 
@@ -234,55 +234,55 @@ extension type const FrontdoorFirewallPolicyMatchConditionOperator._(
   static const any = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('Any'),
   );
-  static const beginswith = FrontdoorFirewallPolicyMatchConditionOperator._(
+  static const beginsWith = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('BeginsWith'),
   );
   static const contains = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('Contains'),
   );
-  static const endswith = FrontdoorFirewallPolicyMatchConditionOperator._(
+  static const endsWith = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('EndsWith'),
   );
   static const equal = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('Equal'),
   );
-  static const geomatch = FrontdoorFirewallPolicyMatchConditionOperator._(
+  static const geoMatch = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('GeoMatch'),
   );
-  static const greaterthan = FrontdoorFirewallPolicyMatchConditionOperator._(
+  static const greaterThan = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('GreaterThan'),
   );
-  static const greaterthanorequal =
+  static const greaterThanOrEqual =
       FrontdoorFirewallPolicyMatchConditionOperator._(
         TfArgLiteral('GreaterThanOrEqual'),
       );
   static const ipmatch = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('IPMatch'),
   );
-  static const lessthan = FrontdoorFirewallPolicyMatchConditionOperator._(
+  static const lessThan = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('LessThan'),
   );
-  static const lessthanorequal =
+  static const lessThanOrEqual =
       FrontdoorFirewallPolicyMatchConditionOperator._(
         TfArgLiteral('LessThanOrEqual'),
       );
-  static const regex = FrontdoorFirewallPolicyMatchConditionOperator._(
+  static const regEx = FrontdoorFirewallPolicyMatchConditionOperator._(
     TfArgLiteral('RegEx'),
   );
 
   static const List<FrontdoorFirewallPolicyMatchConditionOperator> values = [
     any,
-    beginswith,
+    beginsWith,
     contains,
-    endswith,
+    endsWith,
     equal,
-    geomatch,
-    greaterthan,
-    greaterthanorequal,
+    geoMatch,
+    greaterThan,
+    greaterThanOrEqual,
     ipmatch,
-    lessthan,
-    lessthanorequal,
-    regex,
+    lessThan,
+    lessThanOrEqual,
+    regEx,
   ];
 }
 
@@ -294,18 +294,20 @@ extension type const FrontdoorFirewallPolicyTransforms._(TfArg<String> _)
   FrontdoorFirewallPolicyTransforms.expression(String template)
     : this._(TfArg.expression(template));
   const FrontdoorFirewallPolicyTransforms.arg(TfArg<String> arg) : this._(arg);
+  FrontdoorFirewallPolicyTransforms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const lowercase = FrontdoorFirewallPolicyTransforms._(
     TfArgLiteral('Lowercase'),
   );
-  static const removenulls = FrontdoorFirewallPolicyTransforms._(
+  static const removeNulls = FrontdoorFirewallPolicyTransforms._(
     TfArgLiteral('RemoveNulls'),
   );
   static const trim = FrontdoorFirewallPolicyTransforms._(TfArgLiteral('Trim'));
-  static const urldecode = FrontdoorFirewallPolicyTransforms._(
+  static const urlDecode = FrontdoorFirewallPolicyTransforms._(
     TfArgLiteral('UrlDecode'),
   );
-  static const urlencode = FrontdoorFirewallPolicyTransforms._(
+  static const urlEncode = FrontdoorFirewallPolicyTransforms._(
     TfArgLiteral('UrlEncode'),
   );
   static const uppercase = FrontdoorFirewallPolicyTransforms._(
@@ -314,10 +316,10 @@ extension type const FrontdoorFirewallPolicyTransforms._(TfArg<String> _)
 
   static const List<FrontdoorFirewallPolicyTransforms> values = [
     lowercase,
-    removenulls,
+    removeNulls,
     trim,
-    urldecode,
-    urlencode,
+    urlDecode,
+    urlEncode,
     uppercase,
   ];
 }
@@ -388,28 +390,28 @@ extension type const FrontdoorFirewallPolicyExclusionMatchVariable._(
   const FrontdoorFirewallPolicyExclusionMatchVariable.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const querystringargnames =
+  static const queryStringArgNames =
       FrontdoorFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('QueryStringArgNames'),
       );
-  static const requestbodypostargnames =
+  static const requestBodyPostArgNames =
       FrontdoorFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestBodyPostArgNames'),
       );
-  static const requestcookienames =
+  static const requestCookieNames =
       FrontdoorFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestCookieNames'),
       );
-  static const requestheadernames =
+  static const requestHeaderNames =
       FrontdoorFirewallPolicyExclusionMatchVariable._(
         TfArgLiteral('RequestHeaderNames'),
       );
 
   static const List<FrontdoorFirewallPolicyExclusionMatchVariable> values = [
-    querystringargnames,
-    requestbodypostargnames,
-    requestcookienames,
-    requestheadernames,
+    queryStringArgNames,
+    requestBodyPostArgNames,
+    requestCookieNames,
+    requestHeaderNames,
   ];
 }
 
@@ -426,25 +428,25 @@ extension type const FrontdoorFirewallPolicyExclusionOperator._(TfArg<String> _)
   static const contains = FrontdoorFirewallPolicyExclusionOperator._(
     TfArgLiteral('Contains'),
   );
-  static const endswith = FrontdoorFirewallPolicyExclusionOperator._(
+  static const endsWith = FrontdoorFirewallPolicyExclusionOperator._(
     TfArgLiteral('EndsWith'),
   );
   static const equals = FrontdoorFirewallPolicyExclusionOperator._(
     TfArgLiteral('Equals'),
   );
-  static const equalsany = FrontdoorFirewallPolicyExclusionOperator._(
+  static const equalsAny = FrontdoorFirewallPolicyExclusionOperator._(
     TfArgLiteral('EqualsAny'),
   );
-  static const startswith = FrontdoorFirewallPolicyExclusionOperator._(
+  static const startsWith = FrontdoorFirewallPolicyExclusionOperator._(
     TfArgLiteral('StartsWith'),
   );
 
   static const List<FrontdoorFirewallPolicyExclusionOperator> values = [
     contains,
-    endswith,
+    endsWith,
     equals,
-    equalsany,
-    startswith,
+    equalsAny,
+    startsWith,
   ];
 }
 

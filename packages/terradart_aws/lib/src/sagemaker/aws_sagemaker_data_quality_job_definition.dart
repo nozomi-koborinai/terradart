@@ -154,17 +154,17 @@ extension type const SagemakerDataQualityJobDefinitionS3DataDistributionType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const fullyreplicated =
+  static const fullyReplicated =
       SagemakerDataQualityJobDefinitionS3DataDistributionType._(
         TfArgLiteral('FullyReplicated'),
       );
-  static const shardedbys3key =
+  static const shardedByS3key =
       SagemakerDataQualityJobDefinitionS3DataDistributionType._(
         TfArgLiteral('ShardedByS3Key'),
       );
 
   static const List<SagemakerDataQualityJobDefinitionS3DataDistributionType>
-  values = [fullyreplicated, shardedbys3key];
+  values = [fullyReplicated, shardedByS3key];
 }
 
 /// `s3_input_mode` — derived from the provider schema description.
@@ -335,13 +335,13 @@ extension type const SagemakerDataQualityJobDefinitionS3UploadMode._(
   static const continuous = SagemakerDataQualityJobDefinitionS3UploadMode._(
     TfArgLiteral('Continuous'),
   );
-  static const endofjob = SagemakerDataQualityJobDefinitionS3UploadMode._(
+  static const endOfJob = SagemakerDataQualityJobDefinitionS3UploadMode._(
     TfArgLiteral('EndOfJob'),
   );
 
   static const List<SagemakerDataQualityJobDefinitionS3UploadMode> values = [
     continuous,
-    endofjob,
+    endOfJob,
   ];
 }
 
@@ -1296,9 +1296,9 @@ final class SagemakerDataQualityJobDefinitionVpcConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

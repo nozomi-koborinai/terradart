@@ -22,29 +22,29 @@ extension type const CodeconnectionsConnectionProviderType._(TfArg<String> _)
   static const bitbucket = CodeconnectionsConnectionProviderType._(
     TfArgLiteral('Bitbucket'),
   );
-  static const github = CodeconnectionsConnectionProviderType._(
+  static const gitHub = CodeconnectionsConnectionProviderType._(
     TfArgLiteral('GitHub'),
   );
-  static const githubenterpriseserver = CodeconnectionsConnectionProviderType._(
+  static const gitHubEnterpriseServer = CodeconnectionsConnectionProviderType._(
     TfArgLiteral('GitHubEnterpriseServer'),
   );
-  static const gitlab = CodeconnectionsConnectionProviderType._(
+  static const gitLab = CodeconnectionsConnectionProviderType._(
     TfArgLiteral('GitLab'),
   );
-  static const gitlabselfmanaged = CodeconnectionsConnectionProviderType._(
+  static const gitLabSelfManaged = CodeconnectionsConnectionProviderType._(
     TfArgLiteral('GitLabSelfManaged'),
   );
-  static const azuredevops = CodeconnectionsConnectionProviderType._(
+  static const azureDevOps = CodeconnectionsConnectionProviderType._(
     TfArgLiteral('AzureDevOps'),
   );
 
   static const List<CodeconnectionsConnectionProviderType> values = [
     bitbucket,
-    github,
-    githubenterpriseserver,
-    gitlab,
-    gitlabselfmanaged,
-    azuredevops,
+    gitHub,
+    gitHubEnterpriseServer,
+    gitLab,
+    gitLabSelfManaged,
+    azureDevOps,
   ];
 }
 

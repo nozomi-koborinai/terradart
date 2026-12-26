@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ec2/aws_ami.dart' show AwsAmi;
 import '../ec2/aws_ec2_capacity_reservation.dart'
     show AwsEc2CapacityReservation;
 import '../ec2/aws_ec2_secondary_subnet.dart' show AwsEc2SecondarySubnet;
@@ -994,7 +995,7 @@ final class InstanceSecondaryNetworkInterface {
 final class AwsInstance extends Resource {
   AwsInstance(
     super.localName, {
-    TfArg<String>? ami,
+    RefTo<AwsAmi>? ami,
     TfArg<bool>? associatePublicIpAddress,
     TfArg<String>? availabilityZone,
     TfArg<bool>? disableApiStop,
@@ -1018,7 +1019,7 @@ final class AwsInstance extends Resource {
     TfArg<String>? privateIp,
     TfArg<String>? region,
     TfArg<List<String>>? secondaryPrivateIps,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     TfArg<bool>? sourceDestCheck,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
@@ -1026,7 +1027,7 @@ final class AwsInstance extends Resource {
     InstanceUserData? userData,
     TfArg<bool>? userDataReplaceOnChange,
     TfArg<Map<String, String>>? volumeTags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     InstanceCapacityReservationSpecification? capacityReservationSpecification,
     InstanceCpuOptions? cpuOptions,
     InstanceCreditSpecification? creditSpecification,
@@ -1049,7 +1050,7 @@ final class AwsInstance extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ami': ?ami,
+           'ami': ?ami?.encodeAs('id'),
            'associate_public_ip_address': ?associatePublicIpAddress,
            'availability_zone': ?availabilityZone,
            'disable_api_stop': ?disableApiStop,

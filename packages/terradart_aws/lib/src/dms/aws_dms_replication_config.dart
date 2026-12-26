@@ -69,7 +69,7 @@ final class DmsReplicationConfigComputeConfig {
 
   final RefTo<AwsDmsReplicationSubnetGroup> replicationSubnetGroupId;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds;
 
   @internal
   Map<String, Object?> encode() => {

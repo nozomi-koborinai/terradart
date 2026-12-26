@@ -21,8 +21,11 @@ extension type const ChimeVoiceConnectorStreamingNotificationTargets._(
     : this._(TfArg.expression(template));
   const ChimeVoiceConnectorStreamingNotificationTargets.arg(TfArg<String> arg)
     : this._(arg);
+  ChimeVoiceConnectorStreamingNotificationTargets.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
-  static const eventbridge = ChimeVoiceConnectorStreamingNotificationTargets._(
+  static const eventBridge = ChimeVoiceConnectorStreamingNotificationTargets._(
     TfArgLiteral('EventBridge'),
   );
   static const sns = ChimeVoiceConnectorStreamingNotificationTargets._(
@@ -33,7 +36,7 @@ extension type const ChimeVoiceConnectorStreamingNotificationTargets._(
   );
 
   static const List<ChimeVoiceConnectorStreamingNotificationTargets> values = [
-    eventbridge,
+    eventBridge,
     sns,
     sqs,
   ];
@@ -67,7 +70,7 @@ final class AwsChimeVoiceConnectorStreaming extends Resource {
     required TfArg<num> dataRetention,
     TfArg<bool>? disabled,
     TfArg<String>? region,
-    EnumList<ChimeVoiceConnectorStreamingNotificationTargets>?
+    List<ChimeVoiceConnectorStreamingNotificationTargets>?
     streamingNotificationTargets,
     required RefTo<AwsChimeVoiceConnector> voiceConnectorId,
     ChimeVoiceConnectorStreamingMediaInsightsConfiguration?
@@ -82,7 +85,8 @@ final class AwsChimeVoiceConnectorStreaming extends Resource {
            'data_retention': dataRetention,
            'disabled': ?disabled,
            'region': ?region,
-           'streaming_notification_targets': ?streamingNotificationTargets,
+           'streaming_notification_targets': ?streamingNotificationTargets
+               ?.encode(),
            'voice_connector_id': voiceConnectorId.encodeAs('id'),
            if (mediaInsightsConfiguration != null)
              'media_insights_configuration': TfArg.literal(

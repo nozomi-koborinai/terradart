@@ -4,3 +4,12 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+paramOrder:
+  - account_id
+  - name
+  - description
+  - policies
+  - include_workload_ids
+  - exclude_workload_ids
+  - tags

@@ -46,7 +46,7 @@ final class GoogleSecretManagerSecretIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleSecretManagerSecret> secret,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     SecretManagerSecretIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleSecretManagerSecretIamBinding extends Resource {
          argMap: {
            'secret_id': secret.encodeAs('secret_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? secret.alsoAs('project')),

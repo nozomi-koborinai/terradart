@@ -16,7 +16,7 @@ const Set<String> _awsAgentregistryRegistrySensitive = <String>{};
 final class AgentregistryRegistryApprovalConfiguration {
   const AgentregistryRegistryApprovalConfiguration({this.autoApprovalRules});
 
-  final EnumList<AgentregistryRegistryAutoApprovalRules>? autoApprovalRules;
+  final List<AgentregistryRegistryAutoApprovalRules>? autoApprovalRules;
 
   @internal
   Map<String, Object?> encode() => {
@@ -33,6 +33,8 @@ extension type const AgentregistryRegistryAutoApprovalRules._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AgentregistryRegistryAutoApprovalRules.arg(TfArg<String> arg)
     : this._(arg);
+  AgentregistryRegistryAutoApprovalRules.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const approveAll = AgentregistryRegistryAutoApprovalRules._(
     TfArgLiteral('APPROVE_ALL'),
@@ -90,16 +92,13 @@ final class AgentregistryRegistryDiscoveryConfiguration {
 
   final AgentregistryRegistryAuthorizerType authorizerType;
 
-  final List<AgentregistryRegistryAuthorizerConfiguration>?
-  authorizerConfiguration;
+  final AgentregistryRegistryAuthorizerConfiguration? authorizerConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'authorizer_type': authorizerType.toTfJson(),
     if (authorizerConfiguration != null)
-      'authorizer_configuration': [
-        for (final e in authorizerConfiguration!) e.encode(),
-      ],
+      'authorizer_configuration': [authorizerConfiguration!.encode()],
   };
 }
 
@@ -134,14 +133,12 @@ final class AgentregistryRegistryAuthorizerConfiguration {
     this.customJwtAuthorizer,
   });
 
-  final List<AgentregistryRegistryCustomJwtAuthorizer>? customJwtAuthorizer;
+  final AgentregistryRegistryCustomJwtAuthorizer? customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
     if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [
-        for (final e in customJwtAuthorizer!) e.encode(),
-      ],
+      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
   };
 }
 
@@ -169,7 +166,7 @@ final class AgentregistryRegistryCustomJwtAuthorizer {
 
   final List<AgentregistryRegistryCustomClaim>? customClaim;
 
-  final List<AgentregistryRegistryPrivateEndpoint>? privateEndpoint;
+  final AgentregistryRegistryPrivateEndpoint? privateEndpoint;
 
   final List<AgentregistryRegistryPrivateEndpointOverride>?
   privateEndpointOverride;
@@ -183,7 +180,7 @@ final class AgentregistryRegistryCustomJwtAuthorizer {
     if (customClaim != null)
       'custom_claim': [for (final e in customClaim!) e.encode()],
     if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+      'private_endpoint': [privateEndpoint!.encode()],
     if (privateEndpointOverride != null)
       'private_endpoint_override': [
         for (final e in privateEndpointOverride!) e.encode(),
@@ -198,7 +195,7 @@ final class AgentregistryRegistryCustomClaim {
   const AgentregistryRegistryCustomClaim({
     required this.inboundTokenClaimName,
     required this.inboundTokenClaimValueType,
-    this.authorizingClaimMatchValue,
+    required this.authorizingClaimMatchValue,
   });
 
   final TfArg<String> inboundTokenClaimName;
@@ -206,17 +203,14 @@ final class AgentregistryRegistryCustomClaim {
   final AgentregistryRegistryInboundTokenClaimValueType
   inboundTokenClaimValueType;
 
-  final List<AgentregistryRegistryAuthorizingClaimMatchValue>?
+  final AgentregistryRegistryAuthorizingClaimMatchValue
   authorizingClaimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'inbound_token_claim_name': inboundTokenClaimName.toTfJson(),
     'inbound_token_claim_value_type': inboundTokenClaimValueType.toTfJson(),
-    if (authorizingClaimMatchValue != null)
-      'authorizing_claim_match_value': [
-        for (final e in authorizingClaimMatchValue!) e.encode(),
-      ],
+    'authorizing_claim_match_value': [authorizingClaimMatchValue.encode()],
   };
 }
 
@@ -251,18 +245,17 @@ extension type const AgentregistryRegistryInboundTokenClaimValueType._(
 final class AgentregistryRegistryAuthorizingClaimMatchValue {
   const AgentregistryRegistryAuthorizingClaimMatchValue({
     required this.claimMatchOperator,
-    this.claimMatchValue,
+    required this.claimMatchValue,
   });
 
   final AgentregistryRegistryClaimMatchOperator claimMatchOperator;
 
-  final List<AgentregistryRegistryClaimMatchValue>? claimMatchValue;
+  final AgentregistryRegistryClaimMatchValue claimMatchValue;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_match_operator': claimMatchOperator.toTfJson(),
-    if (claimMatchValue != null)
-      'claim_match_value': [for (final e in claimMatchValue!) e.encode()],
+    'claim_match_value': [claimMatchValue.encode()],
   };
 }
 
@@ -313,29 +306,69 @@ final class AgentregistryRegistryClaimMatchValue {
   };
 }
 
-/// Typed helper for the `discovery_configuration.authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of
-/// `aws_agentregistry_registry` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class AgentregistryRegistryPrivateEndpoint {
-  const AgentregistryRegistryPrivateEndpoint({
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `discovery_configuration.authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of `aws_agentregistry_registry`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class AgentregistryRegistryPrivateEndpoint {
+  const AgentregistryRegistryPrivateEndpoint();
+
+  /// Sets `managed_vpc_resource`.
+  const factory AgentregistryRegistryPrivateEndpoint.managedVpcResource(
+    AgentregistryRegistryManagedVpcResource managedVpcResource,
+  ) = AgentregistryRegistryPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory AgentregistryRegistryPrivateEndpoint.selfManagedLatticeResource(
+    AgentregistryRegistrySelfManagedLatticeResource selfManagedLatticeResource,
+  ) = AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [AgentregistryRegistryPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class AgentregistryRegistryPrivateEndpointManagedVpcResource
+    extends AgentregistryRegistryPrivateEndpoint {
+  const AgentregistryRegistryPrivateEndpointManagedVpcResource(
     this.managedVpcResource,
+  );
+
+  final AgentregistryRegistryManagedVpcResource managedVpcResource;
+
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [AgentregistryRegistryPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource
+    extends AgentregistryRegistryPrivateEndpoint {
+  const AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource(
     this.selfManagedLatticeResource,
-  });
+  );
 
-  final List<AgentregistryRegistryManagedVpcResource>? managedVpcResource;
-
-  final List<AgentregistryRegistrySelfManagedLatticeResource>?
+  final AgentregistryRegistrySelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [for (final e in managedVpcResource!) e.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [
-        for (final e in selfManagedLatticeResource!) e.encode(),
-      ],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -357,9 +390,9 @@ final class AgentregistryRegistryManagedVpcResource {
 
   final TfArg<String>? routingDomain;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -425,18 +458,17 @@ final class AgentregistryRegistrySelfManagedLatticeResource {
 final class AgentregistryRegistryPrivateEndpointOverride {
   const AgentregistryRegistryPrivateEndpointOverride({
     required this.domain,
-    this.privateEndpoint,
+    required this.privateEndpoint,
   });
 
   final TfArg<String> domain;
 
-  final List<AgentregistryRegistryPrivateEndpoint>? privateEndpoint;
+  final AgentregistryRegistryPrivateEndpoint privateEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    if (privateEndpoint != null)
-      'private_endpoint': [for (final e in privateEndpoint!) e.encode()],
+    'private_endpoint': [privateEndpoint.encode()],
   };
 }
 
@@ -462,11 +494,10 @@ final class AwsAgentregistryRegistry extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AgentregistryRegistryApprovalConfiguration>? approvalConfiguration,
-    List<AgentregistryRegistryAutoDetectionConfiguration>?
-    autoDetectionConfiguration,
-    List<AgentregistryRegistryDiscoveryConfiguration>? discoveryConfiguration,
-    List<AgentregistryRegistryEncryptionConfiguration>? encryptionConfiguration,
+    AgentregistryRegistryApprovalConfiguration? approvalConfiguration,
+    AgentregistryRegistryAutoDetectionConfiguration? autoDetectionConfiguration,
+    required AgentregistryRegistryDiscoveryConfiguration discoveryConfiguration,
+    AgentregistryRegistryEncryptionConfiguration? encryptionConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -480,19 +511,18 @@ final class AwsAgentregistryRegistry extends Resource {
            'tags': ?tags,
            if (approvalConfiguration != null)
              'approval_configuration': TfArg.literal([
-               for (final e in approvalConfiguration) e.encode(),
+               approvalConfiguration.encode(),
              ]),
            if (autoDetectionConfiguration != null)
              'auto_detection_configuration': TfArg.literal([
-               for (final e in autoDetectionConfiguration) e.encode(),
+               autoDetectionConfiguration.encode(),
              ]),
-           if (discoveryConfiguration != null)
-             'discovery_configuration': TfArg.literal([
-               for (final e in discoveryConfiguration) e.encode(),
-             ]),
+           'discovery_configuration': TfArg.literal([
+             discoveryConfiguration.encode(),
+           ]),
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
          },
        );

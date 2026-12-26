@@ -30,10 +30,10 @@ extension type const MonitorDataCollectionRuleKind._(TfArg<String> _)
   static const windows = MonitorDataCollectionRuleKind._(
     TfArgLiteral('Windows'),
   );
-  static const agentdirecttostore = MonitorDataCollectionRuleKind._(
+  static const agentDirectToStore = MonitorDataCollectionRuleKind._(
     TfArgLiteral('AgentDirectToStore'),
   );
-  static const workspacetransforms = MonitorDataCollectionRuleKind._(
+  static const workspaceTransforms = MonitorDataCollectionRuleKind._(
     TfArgLiteral('WorkspaceTransforms'),
   );
   static const direct = MonitorDataCollectionRuleKind._(TfArgLiteral('Direct'));
@@ -41,8 +41,8 @@ extension type const MonitorDataCollectionRuleKind._(TfArg<String> _)
   static const List<MonitorDataCollectionRuleKind> values = [
     linux,
     windows,
-    agentdirecttostore,
-    workspacetransforms,
+    agentDirectToStore,
+    workspaceTransforms,
     direct,
   ];
 }
@@ -327,7 +327,7 @@ extension type const MonitorDataCollectionRuleRecordStartTimestampFormat._(
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('dd/MMM/yyyy:HH:mm:ss zzz'),
       );
-  static const ddmmyyHhMmSs =
+  static const ddMmyyHhMmSs =
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('ddMMyy HH:mm:ss'),
       );
@@ -350,11 +350,11 @@ extension type const MonitorDataCollectionRuleRecordStartTimestampFormat._(
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('YYYY-MM-DD HH:MM:SS'),
       );
-  static const yymmddHhMmSs =
+  static const yyMmddHhMmSs =
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('yyMMdd HH:mm:ss'),
       );
-  static const yyyyMmDdthhMmSsk =
+  static const yyyyMmDdThhMmSsK =
       MonitorDataCollectionRuleRecordStartTimestampFormat._(
         TfArgLiteral('yyyy-MM-ddTHH:mm:ssK'),
       );
@@ -362,14 +362,14 @@ extension type const MonitorDataCollectionRuleRecordStartTimestampFormat._(
   static const List<MonitorDataCollectionRuleRecordStartTimestampFormat>
   values = [
     ddMmmYyyyHhMmSsZzz,
-    ddmmyyHhMmSs,
+    ddMmyyHhMmSs,
     iso8601,
     mDYyyyHhMmSsAmPm,
     mmmDHhMmSs,
     monDdYyyyHhMmSs,
     yyyyMmDdHhMmSs,
-    yymmddHhMmSs,
-    yyyyMmDdthhMmSsk,
+    yyMmddHhMmSs,
+    yyyyMmDdThhMmSsK,
   ];
 }
 
@@ -433,7 +433,7 @@ final class MonitorDataCollectionRulePrometheusForwarder {
 
   final TfArg<String> name;
 
-  final EnumList<MonitorDataCollectionRuleStreams> streams;
+  final List<MonitorDataCollectionRuleStreams> streams;
 
   final List<MonitorDataCollectionRuleLabelIncludeFilter>? labelIncludeFilter;
 
@@ -454,13 +454,15 @@ extension type const MonitorDataCollectionRuleStreams._(TfArg<String> _)
   MonitorDataCollectionRuleStreams.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorDataCollectionRuleStreams.arg(TfArg<String> arg) : this._(arg);
+  MonitorDataCollectionRuleStreams.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
-  static const microsoftPrometheusmetrics = MonitorDataCollectionRuleStreams._(
+  static const microsoftPrometheusMetrics = MonitorDataCollectionRuleStreams._(
     TfArgLiteral('Microsoft-PrometheusMetrics'),
   );
 
   static const List<MonitorDataCollectionRuleStreams> values = [
-    microsoftPrometheusmetrics,
+    microsoftPrometheusMetrics,
   ];
 }
 
@@ -513,9 +515,9 @@ final class MonitorDataCollectionRuleSyslog {
     required this.streams,
   });
 
-  final EnumList<MonitorDataCollectionRuleFacilityNames> facilityNames;
+  final List<MonitorDataCollectionRuleFacilityNames> facilityNames;
 
-  final EnumList<MonitorDataCollectionRuleLogLevels> logLevels;
+  final List<MonitorDataCollectionRuleLogLevels> logLevels;
 
   final TfArg<String> name;
 
@@ -539,6 +541,8 @@ extension type const MonitorDataCollectionRuleFacilityNames._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const MonitorDataCollectionRuleFacilityNames.arg(TfArg<String> arg)
     : this._(arg);
+  MonitorDataCollectionRuleFacilityNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const alert = MonitorDataCollectionRuleFacilityNames._(
     TfArgLiteral('alert'),
@@ -661,6 +665,8 @@ extension type const MonitorDataCollectionRuleLogLevels._(TfArg<String> _)
   MonitorDataCollectionRuleLogLevels.expression(String template)
     : this._(TfArg.expression(template));
   const MonitorDataCollectionRuleLogLevels.arg(TfArg<String> arg) : this._(arg);
+  MonitorDataCollectionRuleLogLevels.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const alert = MonitorDataCollectionRuleLogLevels._(
     TfArgLiteral('Alert'),
@@ -967,15 +973,37 @@ final class MonitorDataCollectionRuleIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final MonitorDataCollectionRuleType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const MonitorDataCollectionRuleType._(TfArg<String> _)
+    implements TfArg<String> {
+  MonitorDataCollectionRuleType.variable(String name)
+    : this._(TfArg.variable(name));
+  MonitorDataCollectionRuleType.expression(String template)
+    : this._(TfArg.expression(template));
+  const MonitorDataCollectionRuleType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = MonitorDataCollectionRuleType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = MonitorDataCollectionRuleType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<MonitorDataCollectionRuleType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `stream_declaration` block of
@@ -1009,7 +1037,7 @@ final class MonitorDataCollectionRuleColumn {
 
   final TfArg<String> name;
 
-  final MonitorDataCollectionRuleType type;
+  final MonitorDataCollectionRuleColumnType type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1019,29 +1047,36 @@ final class MonitorDataCollectionRuleColumn {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const MonitorDataCollectionRuleType._(TfArg<String> _)
+extension type const MonitorDataCollectionRuleColumnType._(TfArg<String> _)
     implements TfArg<String> {
-  MonitorDataCollectionRuleType.variable(String name)
+  MonitorDataCollectionRuleColumnType.variable(String name)
     : this._(TfArg.variable(name));
-  MonitorDataCollectionRuleType.expression(String template)
+  MonitorDataCollectionRuleColumnType.expression(String template)
     : this._(TfArg.expression(template));
-  const MonitorDataCollectionRuleType.arg(TfArg<String> arg) : this._(arg);
+  const MonitorDataCollectionRuleColumnType.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const boolean = MonitorDataCollectionRuleType._(
+  static const boolean = MonitorDataCollectionRuleColumnType._(
     TfArgLiteral('boolean'),
   );
-  static const datetime = MonitorDataCollectionRuleType._(
+  static const datetime = MonitorDataCollectionRuleColumnType._(
     TfArgLiteral('datetime'),
   );
-  static const dynamic = MonitorDataCollectionRuleType._(
+  static const dynamic = MonitorDataCollectionRuleColumnType._(
     TfArgLiteral('dynamic'),
   );
-  static const int = MonitorDataCollectionRuleType._(TfArgLiteral('int'));
-  static const long = MonitorDataCollectionRuleType._(TfArgLiteral('long'));
-  static const real = MonitorDataCollectionRuleType._(TfArgLiteral('real'));
-  static const string = MonitorDataCollectionRuleType._(TfArgLiteral('string'));
+  static const int = MonitorDataCollectionRuleColumnType._(TfArgLiteral('int'));
+  static const long = MonitorDataCollectionRuleColumnType._(
+    TfArgLiteral('long'),
+  );
+  static const real = MonitorDataCollectionRuleColumnType._(
+    TfArgLiteral('real'),
+  );
+  static const string = MonitorDataCollectionRuleColumnType._(
+    TfArgLiteral('string'),
+  );
 
-  static const List<MonitorDataCollectionRuleType> values = [
+  static const List<MonitorDataCollectionRuleColumnType> values = [
     boolean,
     datetime,
     dynamic,

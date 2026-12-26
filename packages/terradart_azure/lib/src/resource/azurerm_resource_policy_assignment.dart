@@ -18,15 +18,37 @@ final class ResourcePolicyAssignmentIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
-  final TfArg<String> type;
+  final ResourcePolicyAssignmentType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const ResourcePolicyAssignmentType._(TfArg<String> _)
+    implements TfArg<String> {
+  ResourcePolicyAssignmentType.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourcePolicyAssignmentType.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourcePolicyAssignmentType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = ResourcePolicyAssignmentType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = ResourcePolicyAssignmentType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<ResourcePolicyAssignmentType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Typed helper for the `non_compliance_message` block of
@@ -82,7 +104,7 @@ final class ResourcePolicyAssignmentOverridesSelectors {
 
   final TfArg<List<String>>? inCase;
 
-  final TfArg<String>? kind;
+  final ResourcePolicyAssignmentOverridesKind? kind;
 
   final TfArg<List<String>>? notIn;
 
@@ -92,6 +114,30 @@ final class ResourcePolicyAssignmentOverridesSelectors {
     'kind': ?kind?.toTfJson(),
     'not_in': ?notIn?.toTfJson(),
   };
+}
+
+/// `kind` — derived from the provider schema description.
+extension type const ResourcePolicyAssignmentOverridesKind._(TfArg<String> _)
+    implements TfArg<String> {
+  ResourcePolicyAssignmentOverridesKind.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourcePolicyAssignmentOverridesKind.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourcePolicyAssignmentOverridesKind.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const policyDefinitionReferenceId =
+      ResourcePolicyAssignmentOverridesKind._(
+        TfArgLiteral('policyDefinitionReferenceId'),
+      );
+  static const resourceLocation = ResourcePolicyAssignmentOverridesKind._(
+    TfArgLiteral('resourceLocation'),
+  );
+
+  static const List<ResourcePolicyAssignmentOverridesKind> values = [
+    policyDefinitionReferenceId,
+    resourceLocation,
+  ];
 }
 
 /// Typed helper for the `resource_selectors` block of
@@ -126,7 +172,7 @@ final class ResourcePolicyAssignmentResourceSelectorsSelectors {
 
   final TfArg<List<String>>? inCase;
 
-  final TfArg<String> kind;
+  final ResourcePolicyAssignmentResourceSelectorsKind kind;
 
   final TfArg<List<String>>? notIn;
 
@@ -136,6 +182,37 @@ final class ResourcePolicyAssignmentResourceSelectorsSelectors {
     'kind': kind.toTfJson(),
     'not_in': ?notIn?.toTfJson(),
   };
+}
+
+/// `kind` — derived from the provider schema description.
+extension type const ResourcePolicyAssignmentResourceSelectorsKind._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ResourcePolicyAssignmentResourceSelectorsKind.variable(String name)
+    : this._(TfArg.variable(name));
+  ResourcePolicyAssignmentResourceSelectorsKind.expression(String template)
+    : this._(TfArg.expression(template));
+  const ResourcePolicyAssignmentResourceSelectorsKind.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const resourceLocation =
+      ResourcePolicyAssignmentResourceSelectorsKind._(
+        TfArgLiteral('resourceLocation'),
+      );
+  static const resourceType = ResourcePolicyAssignmentResourceSelectorsKind._(
+    TfArgLiteral('resourceType'),
+  );
+  static const resourceWithoutLocation =
+      ResourcePolicyAssignmentResourceSelectorsKind._(
+        TfArgLiteral('resourceWithoutLocation'),
+      );
+
+  static const List<ResourcePolicyAssignmentResourceSelectorsKind> values = [
+    resourceLocation,
+    resourceType,
+    resourceWithoutLocation,
+  ];
 }
 
 /// Factory wrapper for `azurerm_resource_policy_assignment`.

@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../queues/cloudflare_queue.dart' show CloudflareQueue;
+import '../workflow/cloudflare_workflow.dart' show CloudflareWorkflow;
 
 /// Sensitive field paths for `cloudflare_workers_script`.
 const Set<String> _cloudflareWorkersScriptSensitive = <String>{
@@ -454,11 +455,11 @@ final class WorkersScriptBindings {
 
   final WorkersScriptType type;
 
-  final EnumList<WorkersScriptUsages>? usages;
+  final List<WorkersScriptUsages>? usages;
 
   final TfArg<String>? versionId;
 
-  final TfArg<String>? workflowName;
+  final RefTo<CloudflareWorkflow>? workflowName;
 
   final WorkersScriptOutbound? outbound;
 
@@ -508,7 +509,7 @@ final class WorkersScriptBindings {
     'type': type.toTfJson(),
     'usages': ?usages?.toTfJson(),
     'version_id': ?versionId?.toTfJson(),
-    'workflow_name': ?workflowName?.toTfJson(),
+    'workflow_name': ?workflowName?.encodeAs('name').toTfJson(),
     'outbound': ?outbound?.encode(),
     'retry': ?retry?.encode(),
     'simple': ?simple?.encode(),
@@ -673,25 +674,27 @@ extension type const WorkersScriptUsages._(TfArg<String> _)
   WorkersScriptUsages.expression(String template)
     : this._(TfArg.expression(template));
   const WorkersScriptUsages.arg(TfArg<String> arg) : this._(arg);
+  WorkersScriptUsages.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const encrypt = WorkersScriptUsages._(TfArgLiteral('encrypt'));
   static const decrypt = WorkersScriptUsages._(TfArgLiteral('decrypt'));
   static const sign = WorkersScriptUsages._(TfArgLiteral('sign'));
   static const verify = WorkersScriptUsages._(TfArgLiteral('verify'));
-  static const derivekey = WorkersScriptUsages._(TfArgLiteral('deriveKey'));
-  static const derivebits = WorkersScriptUsages._(TfArgLiteral('deriveBits'));
-  static const wrapkey = WorkersScriptUsages._(TfArgLiteral('wrapKey'));
-  static const unwrapkey = WorkersScriptUsages._(TfArgLiteral('unwrapKey'));
+  static const deriveKey = WorkersScriptUsages._(TfArgLiteral('deriveKey'));
+  static const deriveBits = WorkersScriptUsages._(TfArgLiteral('deriveBits'));
+  static const wrapKey = WorkersScriptUsages._(TfArgLiteral('wrapKey'));
+  static const unwrapKey = WorkersScriptUsages._(TfArgLiteral('unwrapKey'));
 
   static const List<WorkersScriptUsages> values = [
     encrypt,
     decrypt,
     sign,
     verify,
-    derivekey,
-    derivebits,
-    wrapkey,
-    unwrapkey,
+    deriveKey,
+    deriveBits,
+    wrapKey,
+    unwrapKey,
   ];
 }
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../schemas/aws_schemas_registry.dart' show AwsSchemasRegistry;
+
 /// Sensitive field paths for `aws_schemas_registry_policy`.
 const Set<String> _awsSchemasRegistryPolicySensitive = <String>{};
 
@@ -11,7 +13,7 @@ final class AwsSchemasRegistryPolicy extends Resource {
     super.localName, {
     required TfArg<String> policy,
     TfArg<String>? region,
-    required TfArg<String> registryName,
+    required RefTo<AwsSchemasRegistry> registryName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -21,7 +23,7 @@ final class AwsSchemasRegistryPolicy extends Resource {
          argMap: {
            'policy': policy,
            'region': ?region,
-           'registry_name': registryName,
+           'registry_name': registryName.encodeAs('name'),
          },
        );
 

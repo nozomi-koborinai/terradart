@@ -6,7 +6,9 @@ import 'package:terradart_core/terradart_core.dart';
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../media/aws_media_package_channel.dart' show AwsMediaPackageChannel;
 import '../medialive/aws_medialive_input.dart' show AwsMedialiveInput;
+import '../medialive/aws_medialive_multiplex.dart' show AwsMedialiveMultiplex;
 
 /// Sensitive field paths for `aws_medialive_channel`.
 const Set<String> _awsMedialiveChannelSensitive = <String>{};
@@ -116,10 +118,12 @@ final class MedialiveChannelDestinations {
 final class MedialiveChannelMediaPackageSettings {
   const MedialiveChannelMediaPackageSettings({required this.channelId});
 
-  final TfArg<String> channelId;
+  final RefTo<AwsMediaPackageChannel> channelId;
 
   @internal
-  Map<String, Object?> encode() => {'channel_id': channelId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'channel_id': channelId.encodeAs('channel_id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `destinations.multiplex_settings` block of
@@ -131,13 +135,13 @@ final class MedialiveChannelMultiplexSettings {
     required this.programName,
   });
 
-  final TfArg<String> multiplexId;
+  final RefTo<AwsMedialiveMultiplex> multiplexId;
 
   final TfArg<String> programName;
 
   @internal
   Map<String, Object?> encode() => {
-    'multiplex_id': multiplexId.toTfJson(),
+    'multiplex_id': multiplexId.encodeAs('id').toTfJson(),
     'program_name': programName.toTfJson(),
   };
 }
@@ -4726,9 +4730,9 @@ final class MedialiveChannelVpc {
 
   final TfArg<List<String>> publicAddressAllocationIds;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
