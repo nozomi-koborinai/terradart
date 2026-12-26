@@ -10,7 +10,10 @@ export 'src/data/azurerm_log_analytics_workspace.dart'
 export 'src/data/azurerm_log_analytics_workspace_table.dart'
     show DataAzurermLogAnalyticsWorkspaceTable;
 export 'src/log_analytics/azurerm_log_analytics_cluster.dart'
-    show AzurermLogAnalyticsCluster, LogAnalyticsClusterIdentity;
+    show
+        AzurermLogAnalyticsCluster,
+        LogAnalyticsClusterIdentity,
+        LogAnalyticsClusterType;
 export 'src/log_analytics/azurerm_log_analytics_cluster_customer_managed_key.dart'
     show AzurermLogAnalyticsClusterCustomerManagedKey;
 export 'src/log_analytics/azurerm_log_analytics_data_export_rule.dart'
@@ -51,7 +54,8 @@ export 'src/log_analytics/azurerm_log_analytics_workspace.dart'
         LogAnalyticsWorkspaceIdentity,
         LogAnalyticsWorkspaceInternetIngestionAccessType,
         LogAnalyticsWorkspaceInternetQueryAccessType,
-        LogAnalyticsWorkspaceSku;
+        LogAnalyticsWorkspaceSku,
+        LogAnalyticsWorkspaceType;
 export 'src/log_analytics/azurerm_log_analytics_workspace_table.dart'
     show AzurermLogAnalyticsWorkspaceTable, LogAnalyticsWorkspaceTablePlan;
 export 'src/log_analytics/azurerm_log_analytics_workspace_table_custom_log.dart'

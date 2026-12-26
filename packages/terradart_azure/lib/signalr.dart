@@ -15,6 +15,7 @@ export 'src/signalr/azurerm_signalr_service.dart'
         SignalrServiceMode,
         SignalrServiceSku,
         SignalrServiceSkuName,
+        SignalrServiceType,
         SignalrServiceUpstreamEndpoint;
 export 'src/signalr/azurerm_signalr_service_custom_certificate.dart'
     show AzurermSignalrServiceCustomCertificate;

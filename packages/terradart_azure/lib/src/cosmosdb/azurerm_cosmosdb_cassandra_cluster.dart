@@ -64,10 +64,26 @@ extension type const CosmosdbCassandraClusterVersion._(TfArg<String> _)
 final class CosmosdbCassandraClusterIdentity {
   const CosmosdbCassandraClusterIdentity({required this.type});
 
-  final TfArg<String> type;
+  final CosmosdbCassandraClusterType type;
 
   @internal
   Map<String, Object?> encode() => {'type': type.toTfJson()};
+}
+
+/// `type` — derived from the provider schema description.
+extension type const CosmosdbCassandraClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  CosmosdbCassandraClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  CosmosdbCassandraClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CosmosdbCassandraClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const systemAssigned = CosmosdbCassandraClusterType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<CosmosdbCassandraClusterType> values = [systemAssigned];
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_cassandra_cluster`.

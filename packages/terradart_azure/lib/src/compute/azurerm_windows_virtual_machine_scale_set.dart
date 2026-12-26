@@ -792,13 +792,39 @@ final class WindowsVirtualMachineScaleSetIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final WindowsVirtualMachineScaleSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WindowsVirtualMachineScaleSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  WindowsVirtualMachineScaleSetType.variable(String name)
+    : this._(TfArg.variable(name));
+  WindowsVirtualMachineScaleSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WindowsVirtualMachineScaleSetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = WindowsVirtualMachineScaleSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = WindowsVirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = WindowsVirtualMachineScaleSetType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<WindowsVirtualMachineScaleSetType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `network_interface` block of

@@ -120,13 +120,35 @@ final class LogAnalyticsWorkspaceIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final LogAnalyticsWorkspaceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const LogAnalyticsWorkspaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  LogAnalyticsWorkspaceType.variable(String name)
+    : this._(TfArg.variable(name));
+  LogAnalyticsWorkspaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const LogAnalyticsWorkspaceType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = LogAnalyticsWorkspaceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = LogAnalyticsWorkspaceType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<LogAnalyticsWorkspaceType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_log_analytics_workspace`.

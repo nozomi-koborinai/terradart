@@ -142,7 +142,7 @@ final class DataFactoryGlobalParameter {
 
   final TfArg<String> name;
 
-  final DataFactoryType type;
+  final DataFactoryGlobalParameterType type;
 
   final TfArg<String> value;
 
@@ -155,21 +155,26 @@ final class DataFactoryGlobalParameter {
 }
 
 /// `type` — derived from the provider schema description.
-extension type const DataFactoryType._(TfArg<String> _)
+extension type const DataFactoryGlobalParameterType._(TfArg<String> _)
     implements TfArg<String> {
-  DataFactoryType.variable(String name) : this._(TfArg.variable(name));
-  DataFactoryType.expression(String template)
+  DataFactoryGlobalParameterType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataFactoryGlobalParameterType.expression(String template)
     : this._(TfArg.expression(template));
-  const DataFactoryType.arg(TfArg<String> arg) : this._(arg);
+  const DataFactoryGlobalParameterType.arg(TfArg<String> arg) : this._(arg);
 
-  static const array = DataFactoryType._(TfArgLiteral('Array'));
-  static const bool = DataFactoryType._(TfArgLiteral('Bool'));
-  static const float = DataFactoryType._(TfArgLiteral('Float'));
-  static const int = DataFactoryType._(TfArgLiteral('Int'));
-  static const object = DataFactoryType._(TfArgLiteral('Object'));
-  static const string = DataFactoryType._(TfArgLiteral('String'));
+  static const array = DataFactoryGlobalParameterType._(TfArgLiteral('Array'));
+  static const bool = DataFactoryGlobalParameterType._(TfArgLiteral('Bool'));
+  static const float = DataFactoryGlobalParameterType._(TfArgLiteral('Float'));
+  static const int = DataFactoryGlobalParameterType._(TfArgLiteral('Int'));
+  static const object = DataFactoryGlobalParameterType._(
+    TfArgLiteral('Object'),
+  );
+  static const string = DataFactoryGlobalParameterType._(
+    TfArgLiteral('String'),
+  );
 
-  static const List<DataFactoryType> values = [
+  static const List<DataFactoryGlobalParameterType> values = [
     array,
     bool,
     float,
@@ -187,13 +192,38 @@ final class DataFactoryIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final DataFactoryIdentityType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataFactoryIdentityType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataFactoryIdentityType.variable(String name) : this._(TfArg.variable(name));
+  DataFactoryIdentityType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataFactoryIdentityType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DataFactoryIdentityType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DataFactoryIdentityType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+  static const systemAssignedUserAssigned = DataFactoryIdentityType._(
+    TfArgLiteral('SystemAssigned, UserAssigned'),
+  );
+
+  static const List<DataFactoryIdentityType> values = [
+    userAssigned,
+    systemAssigned,
+    systemAssignedUserAssigned,
+  ];
 }
 
 /// Typed helper for the `vsts_configuration` block of

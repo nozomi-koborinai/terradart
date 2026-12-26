@@ -42,6 +42,13 @@ properties:
       - "SubscriptionReuse"
       - "TenantReuse"
       - "Unsecure"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: ip_address_type
     enum_values:
       - "Public"

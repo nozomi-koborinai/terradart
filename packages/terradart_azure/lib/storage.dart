@@ -81,6 +81,7 @@ export 'src/storage/azurerm_storage_account.dart'
         StorageAccountState,
         StorageAccountTableEncryptionKeyType,
         StorageAccountTier,
+        StorageAccountType,
         StorageAccountVersions;
 export 'src/storage/azurerm_storage_account_customer_managed_key.dart'
     show AzurermStorageAccountCustomerManagedKey;

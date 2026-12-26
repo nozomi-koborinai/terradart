@@ -38,6 +38,7 @@ export 'src/container_app/azurerm_container_app.dart'
         ContainerAppTemplate,
         ContainerAppTrafficWeight,
         ContainerAppTransport,
+        ContainerAppType,
         ContainerAppVolume,
         ContainerAppVolumeMounts;
 export 'src/container_app/azurerm_container_app_custom_domain.dart'
@@ -50,6 +51,7 @@ export 'src/container_app/azurerm_container_app_environment.dart'
         ContainerAppEnvironmentIdentity,
         ContainerAppEnvironmentLogsDestination,
         ContainerAppEnvironmentPublicNetworkAccess,
+        ContainerAppEnvironmentType,
         ContainerAppEnvironmentWorkloadProfile,
         ContainerAppEnvironmentWorkloadProfileType;
 export 'src/container_app/azurerm_container_app_environment_certificate.dart'
@@ -104,6 +106,7 @@ export 'src/container_app/azurerm_container_app_job.dart'
         ContainerAppJobTemplate,
         ContainerAppJobTransport,
         ContainerAppJobTriggerConfig,
+        ContainerAppJobType,
         ContainerAppJobVolume,
         ContainerAppJobVolumeMounts;
 export 'src/data/azurerm_container_app.dart' show DataAzurermContainerApp;

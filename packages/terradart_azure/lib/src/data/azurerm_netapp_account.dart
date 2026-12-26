@@ -19,13 +19,34 @@ final class DataNetappAccountIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final DataNetappAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const DataNetappAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataNetappAccountType.variable(String name) : this._(TfArg.variable(name));
+  DataNetappAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataNetappAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = DataNetappAccountType._(
+    TfArgLiteral('UserAssigned'),
+  );
+  static const systemAssigned = DataNetappAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<DataNetappAccountType> values = [
+    userAssigned,
+    systemAssigned,
+  ];
 }
 
 /// Factory wrapper for `azurerm_netapp_account`.

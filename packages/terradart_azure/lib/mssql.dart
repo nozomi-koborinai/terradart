@@ -39,7 +39,8 @@ export 'src/mssql/azurerm_mssql_database.dart'
         MssqlDatabaseState,
         MssqlDatabaseStorageAccountType,
         MssqlDatabaseStorageKeyType,
-        MssqlDatabaseThreatDetectionPolicy;
+        MssqlDatabaseThreatDetectionPolicy,
+        MssqlDatabaseType;
 export 'src/mssql/azurerm_mssql_database_extended_auditing_policy.dart'
     show AzurermMssqlDatabaseExtendedAuditingPolicy;
 export 'src/mssql/azurerm_mssql_database_vulnerability_assessment_rule_baseline.dart'
@@ -71,7 +72,11 @@ export 'src/mssql/azurerm_mssql_firewall_rule.dart'
     show AzurermMssqlFirewallRule;
 export 'src/mssql/azurerm_mssql_job.dart' show AzurermMssqlJob;
 export 'src/mssql/azurerm_mssql_job_agent.dart'
-    show AzurermMssqlJobAgent, MssqlJobAgentIdentity, MssqlJobAgentSku;
+    show
+        AzurermMssqlJobAgent,
+        MssqlJobAgentIdentity,
+        MssqlJobAgentSku,
+        MssqlJobAgentType;
 export 'src/mssql/azurerm_mssql_job_credential.dart'
     show
         AzurermMssqlJobCredential,
@@ -108,7 +113,8 @@ export 'src/mssql/azurerm_mssql_managed_instance.dart'
         MssqlManagedInstanceProxyOverride,
         MssqlManagedInstanceServicePrincipalType,
         MssqlManagedInstanceSkuName,
-        MssqlManagedInstanceStorageAccountType;
+        MssqlManagedInstanceStorageAccountType,
+        MssqlManagedInstanceType;
 export 'src/mssql/azurerm_mssql_managed_instance_active_directory_administrator.dart'
     show AzurermMssqlManagedInstanceActiveDirectoryAdministrator;
 export 'src/mssql/azurerm_mssql_managed_instance_failover_group.dart'
@@ -145,6 +151,7 @@ export 'src/mssql/azurerm_mssql_server.dart'
         MssqlServerConnectionPolicy,
         MssqlServerIdentity,
         MssqlServerMinimumTlsVersion,
+        MssqlServerType,
         MssqlServerVersion;
 export 'src/mssql/azurerm_mssql_server_dns_alias.dart'
     show AzurermMssqlServerDnsAlias;

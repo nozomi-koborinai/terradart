@@ -14,6 +14,13 @@ properties:
           - "DigitalTwinChangeEvents"
           - "Invalid"
           - "TwinChangeEvents"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
+          - "SystemAssigned"
+          - "SystemAssigned, UserAssigned"
   - api_name: min_tls_version
     enum_values:
       - "1.2"

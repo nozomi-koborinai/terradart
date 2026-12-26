@@ -10,6 +10,7 @@ export 'src/datadog/azurerm_datadog_monitor.dart'
         AzurermDatadogMonitor,
         DatadogMonitorDatadogOrganization,
         DatadogMonitorIdentity,
+        DatadogMonitorType,
         DatadogMonitorUser;
 export 'src/datadog/azurerm_datadog_monitor_sso_configuration.dart'
     show

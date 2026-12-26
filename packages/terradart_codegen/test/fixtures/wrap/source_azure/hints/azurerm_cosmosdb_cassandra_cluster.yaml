@@ -7,6 +7,11 @@ properties:
     enum_values:
       - "None"
       - "Cassandra"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "SystemAssigned"
   - api_name: version
     enum_values:
       - "3.11"

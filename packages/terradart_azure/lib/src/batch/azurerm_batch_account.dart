@@ -99,13 +99,29 @@ final class BatchAccountIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
 
-  final TfArg<String> type;
+  final BatchAccountType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': ?identityIds?.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const BatchAccountType._(TfArg<String> _)
+    implements TfArg<String> {
+  BatchAccountType.variable(String name) : this._(TfArg.variable(name));
+  BatchAccountType.expression(String template)
+    : this._(TfArg.expression(template));
+  const BatchAccountType.arg(TfArg<String> arg) : this._(arg);
+
+  static const userAssigned = BatchAccountType._(TfArgLiteral('UserAssigned'));
+  static const systemAssigned = BatchAccountType._(
+    TfArgLiteral('SystemAssigned'),
+  );
+
+  static const List<BatchAccountType> values = [userAssigned, systemAssigned];
 }
 
 /// Typed helper for the `key_vault_reference` block of

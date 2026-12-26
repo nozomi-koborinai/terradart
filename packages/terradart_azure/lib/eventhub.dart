@@ -43,7 +43,8 @@ export 'src/eventhub/azurerm_eventhub_namespace.dart'
         AzurermEventhubNamespace,
         EventhubNamespaceIdentity,
         EventhubNamespaceMinimumTlsVersion,
-        EventhubNamespaceSku;
+        EventhubNamespaceSku,
+        EventhubNamespaceType;
 export 'src/eventhub/azurerm_eventhub_namespace_authorization_rule.dart'
     show AzurermEventhubNamespaceAuthorizationRule;
 export 'src/eventhub/azurerm_eventhub_namespace_customer_managed_key.dart'

@@ -9,5 +9,10 @@ properties:
         enum_values:
           - "TCP"
           - "UDP"
+  - api_name: identity
+    properties:
+      - api_name: type
+        enum_values:
+          - "UserAssigned"
 at_most_one_of_groups:
   - ["dns_settings.dns_servers", "dns_settings.use_azure_dns"]

@@ -63,10 +63,12 @@ export 'src/logic/azurerm_logic_app_standard.dart'
         LogicAppStandardAction,
         LogicAppStandardClientCertificateMode,
         LogicAppStandardConnectionString,
+        LogicAppStandardConnectionStringType,
         LogicAppStandardCors,
         LogicAppStandardDotnetFrameworkVersion,
         LogicAppStandardFtpsState,
         LogicAppStandardIdentity,
+        LogicAppStandardIdentityType,
         LogicAppStandardIpRestriction,
         LogicAppStandardIpRestrictionDefaultAction,
         LogicAppStandardMinTlsVersion,
@@ -78,8 +80,7 @@ export 'src/logic/azurerm_logic_app_standard.dart'
         LogicAppStandardSiteConfig,
         LogicAppStandardStorage,
         LogicAppStandardStorageAccountName,
-        LogicAppStandardStorageKeyVaultSecretId,
-        LogicAppStandardType;
+        LogicAppStandardStorageKeyVaultSecretId;
 export 'src/logic/azurerm_logic_app_trigger_custom.dart'
     show AzurermLogicAppTriggerCustom;
 export 'src/logic/azurerm_logic_app_trigger_http_request.dart'
@@ -100,4 +101,5 @@ export 'src/logic/azurerm_logic_app_workflow.dart'
         LogicAppWorkflowIdentity,
         LogicAppWorkflowManagement,
         LogicAppWorkflowOpenAuthenticationPolicy,
-        LogicAppWorkflowTrigger;
+        LogicAppWorkflowTrigger,
+        LogicAppWorkflowType;

@@ -736,13 +736,32 @@ final class OrchestratedVirtualMachineScaleSetIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final OrchestratedVirtualMachineScaleSetType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const OrchestratedVirtualMachineScaleSetType._(TfArg<String> _)
+    implements TfArg<String> {
+  OrchestratedVirtualMachineScaleSetType.variable(String name)
+    : this._(TfArg.variable(name));
+  OrchestratedVirtualMachineScaleSetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const OrchestratedVirtualMachineScaleSetType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = OrchestratedVirtualMachineScaleSetType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<OrchestratedVirtualMachineScaleSetType> values = [
+    userAssigned,
+  ];
 }
 
 /// Typed helper for the `network_interface` block of

@@ -25,7 +25,8 @@ export 'src/spring_cloud/azurerm_spring_cloud_app.dart'
         SpringCloudAppCustomPersistentDisk,
         SpringCloudAppIdentity,
         SpringCloudAppIngressSettings,
-        SpringCloudAppPersistentDisk;
+        SpringCloudAppPersistentDisk,
+        SpringCloudAppType;
 export 'src/spring_cloud/azurerm_spring_cloud_app_cosmosdb_association.dart'
     show
         AzurermSpringCloudAppCosmosdbAssociation,

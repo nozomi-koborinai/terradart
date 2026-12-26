@@ -111,13 +111,32 @@ final class WorkloadsSapThreeTierVirtualInstanceIdentity {
 
   final TfArg<List<RefTo<AzurermUserAssignedIdentity>>> identityIds;
 
-  final TfArg<String> type;
+  final WorkloadsSapThreeTierVirtualInstanceType type;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_ids': identityIds.encodeAs('id').toTfJson(),
     'type': type.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const WorkloadsSapThreeTierVirtualInstanceType._(TfArg<String> _)
+    implements TfArg<String> {
+  WorkloadsSapThreeTierVirtualInstanceType.variable(String name)
+    : this._(TfArg.variable(name));
+  WorkloadsSapThreeTierVirtualInstanceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const WorkloadsSapThreeTierVirtualInstanceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const userAssigned = WorkloadsSapThreeTierVirtualInstanceType._(
+    TfArgLiteral('UserAssigned'),
+  );
+
+  static const List<WorkloadsSapThreeTierVirtualInstanceType> values = [
+    userAssigned,
+  ];
 }
 
 /// Typed helper for the `three_tier_configuration` block of
