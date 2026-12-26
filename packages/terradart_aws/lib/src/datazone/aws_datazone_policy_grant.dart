@@ -112,90 +112,370 @@ extension type const DatazonePolicyGrantPolicyType._(TfArg<String> _)
   ];
 }
 
-/// Typed helper for the `detail` block of
-/// `aws_datazone_policy_grant` (derived from provider schema).
-@immutable
-final class DatazonePolicyGrantDetail {
-  const DatazonePolicyGrantDetail({
-    this.addToProjectMemberPool,
-    this.createAssetType,
-    this.createDomainUnit,
-    this.createEnvironment,
-    this.createEnvironmentFromBlueprint,
-    this.createEnvironmentProfile,
-    this.createFormType,
-    this.createGlossary,
-    this.createProject,
-    this.createProjectFromProjectProfile,
-    this.delegateCreateEnvironmentProfile,
-    this.overrideDomainUnitOwners,
-    this.overrideProjectOwners,
-    this.useAssetType,
-  });
+/// Exactly one of `add_to_project_member_pool`, `create_asset_type`, `create_domain_unit`, `create_environment`, `create_environment_from_blueprint`, `create_environment_profile`, `create_form_type`, `create_glossary`, `create_project`, `create_project_from_project_profile`, `delegate_create_environment_profile`, `override_domain_unit_owners`, `override_project_owners`, `use_asset_type` on the `detail` block of `aws_datazone_policy_grant`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.addToProjectMemberPool(...)`.
+sealed class DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetail();
 
-  final DatazonePolicyGrantAddToProjectMemberPool? addToProjectMemberPool;
+  /// Sets `add_to_project_member_pool`.
+  const factory DatazonePolicyGrantDetail.addToProjectMemberPool(
+    DatazonePolicyGrantAddToProjectMemberPool addToProjectMemberPool,
+  ) = DatazonePolicyGrantDetailAddToProjectMemberPool;
 
-  final DatazonePolicyGrantCreateAssetType? createAssetType;
+  /// Sets `create_asset_type`.
+  const factory DatazonePolicyGrantDetail.createAssetType(
+    DatazonePolicyGrantCreateAssetType createAssetType,
+  ) = DatazonePolicyGrantDetailCreateAssetType;
 
-  final DatazonePolicyGrantCreateDomainUnit? createDomainUnit;
+  /// Sets `create_domain_unit`.
+  const factory DatazonePolicyGrantDetail.createDomainUnit(
+    DatazonePolicyGrantCreateDomainUnit createDomainUnit,
+  ) = DatazonePolicyGrantDetailCreateDomainUnit;
 
-  final DatazonePolicyGrantCreateEnvironment? createEnvironment;
+  /// Sets `create_environment`.
+  const factory DatazonePolicyGrantDetail.createEnvironment([
+    DatazonePolicyGrantCreateEnvironment createEnvironment,
+  ]) = DatazonePolicyGrantDetailCreateEnvironment;
 
-  final DatazonePolicyGrantCreateEnvironmentFromBlueprint?
-  createEnvironmentFromBlueprint;
+  /// Sets `create_environment_from_blueprint`.
+  const factory DatazonePolicyGrantDetail.createEnvironmentFromBlueprint([
+    DatazonePolicyGrantCreateEnvironmentFromBlueprint
+    createEnvironmentFromBlueprint,
+  ]) = DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint;
 
-  final DatazonePolicyGrantCreateEnvironmentProfile? createEnvironmentProfile;
+  /// Sets `create_environment_profile`.
+  const factory DatazonePolicyGrantDetail.createEnvironmentProfile(
+    DatazonePolicyGrantCreateEnvironmentProfile createEnvironmentProfile,
+  ) = DatazonePolicyGrantDetailCreateEnvironmentProfile;
 
-  final DatazonePolicyGrantCreateFormType? createFormType;
+  /// Sets `create_form_type`.
+  const factory DatazonePolicyGrantDetail.createFormType(
+    DatazonePolicyGrantCreateFormType createFormType,
+  ) = DatazonePolicyGrantDetailCreateFormType;
 
-  final DatazonePolicyGrantCreateGlossary? createGlossary;
+  /// Sets `create_glossary`.
+  const factory DatazonePolicyGrantDetail.createGlossary(
+    DatazonePolicyGrantCreateGlossary createGlossary,
+  ) = DatazonePolicyGrantDetailCreateGlossary;
 
-  final DatazonePolicyGrantCreateProject? createProject;
+  /// Sets `create_project`.
+  const factory DatazonePolicyGrantDetail.createProject(
+    DatazonePolicyGrantCreateProject createProject,
+  ) = DatazonePolicyGrantDetailCreateProject;
 
-  final DatazonePolicyGrantCreateProjectFromProjectProfile?
-  createProjectFromProjectProfile;
+  /// Sets `create_project_from_project_profile`.
+  const factory DatazonePolicyGrantDetail.createProjectFromProjectProfile(
+    DatazonePolicyGrantCreateProjectFromProjectProfile
+    createProjectFromProjectProfile,
+  ) = DatazonePolicyGrantDetailCreateProjectFromProjectProfile;
 
-  final DatazonePolicyGrantDelegateCreateEnvironmentProfile?
-  delegateCreateEnvironmentProfile;
+  /// Sets `delegate_create_environment_profile`.
+  const factory DatazonePolicyGrantDetail.delegateCreateEnvironmentProfile([
+    DatazonePolicyGrantDelegateCreateEnvironmentProfile
+    delegateCreateEnvironmentProfile,
+  ]) = DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile;
 
-  final DatazonePolicyGrantOverrideDomainUnitOwners? overrideDomainUnitOwners;
+  /// Sets `override_domain_unit_owners`.
+  const factory DatazonePolicyGrantDetail.overrideDomainUnitOwners(
+    DatazonePolicyGrantOverrideDomainUnitOwners overrideDomainUnitOwners,
+  ) = DatazonePolicyGrantDetailOverrideDomainUnitOwners;
 
-  final DatazonePolicyGrantOverrideProjectOwners? overrideProjectOwners;
+  /// Sets `override_project_owners`.
+  const factory DatazonePolicyGrantDetail.overrideProjectOwners(
+    DatazonePolicyGrantOverrideProjectOwners overrideProjectOwners,
+  ) = DatazonePolicyGrantDetailOverrideProjectOwners;
 
-  final DatazonePolicyGrantUseAssetType? useAssetType;
+  /// Sets `use_asset_type`.
+  const factory DatazonePolicyGrantDetail.useAssetType(
+    DatazonePolicyGrantUseAssetType useAssetType,
+  ) = DatazonePolicyGrantDetailUseAssetType;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [DatazonePolicyGrantDetail.addToProjectMemberPool] choice: sets `add_to_project_member_pool`.
+final class DatazonePolicyGrantDetailAddToProjectMemberPool
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailAddToProjectMemberPool(
+    this.addToProjectMemberPool,
+  );
+
+  final DatazonePolicyGrantAddToProjectMemberPool addToProjectMemberPool;
+
+  @internal
+  @override
+  String get blockKey => 'add_to_project_member_pool';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (addToProjectMemberPool != null)
-      'add_to_project_member_pool': [addToProjectMemberPool!.encode()],
-    if (createAssetType != null)
-      'create_asset_type': [createAssetType!.encode()],
-    if (createDomainUnit != null)
-      'create_domain_unit': [createDomainUnit!.encode()],
-    if (createEnvironment != null)
-      'create_environment': [createEnvironment!.encode()],
-    if (createEnvironmentFromBlueprint != null)
-      'create_environment_from_blueprint': [
-        createEnvironmentFromBlueprint!.encode(),
-      ],
-    if (createEnvironmentProfile != null)
-      'create_environment_profile': [createEnvironmentProfile!.encode()],
-    if (createFormType != null) 'create_form_type': [createFormType!.encode()],
-    if (createGlossary != null) 'create_glossary': [createGlossary!.encode()],
-    if (createProject != null) 'create_project': [createProject!.encode()],
-    if (createProjectFromProjectProfile != null)
-      'create_project_from_project_profile': [
-        createProjectFromProjectProfile!.encode(),
-      ],
-    if (delegateCreateEnvironmentProfile != null)
-      'delegate_create_environment_profile': [
-        delegateCreateEnvironmentProfile!.encode(),
-      ],
-    if (overrideDomainUnitOwners != null)
-      'override_domain_unit_owners': [overrideDomainUnitOwners!.encode()],
-    if (overrideProjectOwners != null)
-      'override_project_owners': [overrideProjectOwners!.encode()],
-    if (useAssetType != null) 'use_asset_type': [useAssetType!.encode()],
+    'add_to_project_member_pool': [addToProjectMemberPool.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createAssetType] choice: sets `create_asset_type`.
+final class DatazonePolicyGrantDetailCreateAssetType
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateAssetType(this.createAssetType);
+
+  final DatazonePolicyGrantCreateAssetType createAssetType;
+
+  @internal
+  @override
+  String get blockKey => 'create_asset_type';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_asset_type': [createAssetType.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createDomainUnit] choice: sets `create_domain_unit`.
+final class DatazonePolicyGrantDetailCreateDomainUnit
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateDomainUnit(this.createDomainUnit);
+
+  final DatazonePolicyGrantCreateDomainUnit createDomainUnit;
+
+  @internal
+  @override
+  String get blockKey => 'create_domain_unit';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_domain_unit': [createDomainUnit.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createEnvironment] choice: sets `create_environment`.
+final class DatazonePolicyGrantDetailCreateEnvironment
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateEnvironment([
+    this.createEnvironment = const DatazonePolicyGrantCreateEnvironment(),
+  ]);
+
+  final DatazonePolicyGrantCreateEnvironment createEnvironment;
+
+  @internal
+  @override
+  String get blockKey => 'create_environment';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_environment': [createEnvironment.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createEnvironmentFromBlueprint] choice: sets `create_environment_from_blueprint`.
+final class DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint([
+    this.createEnvironmentFromBlueprint =
+        const DatazonePolicyGrantCreateEnvironmentFromBlueprint(),
+  ]);
+
+  final DatazonePolicyGrantCreateEnvironmentFromBlueprint
+  createEnvironmentFromBlueprint;
+
+  @internal
+  @override
+  String get blockKey => 'create_environment_from_blueprint';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_environment_from_blueprint': [
+      createEnvironmentFromBlueprint.encode(),
+    ],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createEnvironmentProfile] choice: sets `create_environment_profile`.
+final class DatazonePolicyGrantDetailCreateEnvironmentProfile
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateEnvironmentProfile(
+    this.createEnvironmentProfile,
+  );
+
+  final DatazonePolicyGrantCreateEnvironmentProfile createEnvironmentProfile;
+
+  @internal
+  @override
+  String get blockKey => 'create_environment_profile';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_environment_profile': [createEnvironmentProfile.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createFormType] choice: sets `create_form_type`.
+final class DatazonePolicyGrantDetailCreateFormType
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateFormType(this.createFormType);
+
+  final DatazonePolicyGrantCreateFormType createFormType;
+
+  @internal
+  @override
+  String get blockKey => 'create_form_type';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_form_type': [createFormType.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createGlossary] choice: sets `create_glossary`.
+final class DatazonePolicyGrantDetailCreateGlossary
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateGlossary(this.createGlossary);
+
+  final DatazonePolicyGrantCreateGlossary createGlossary;
+
+  @internal
+  @override
+  String get blockKey => 'create_glossary';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_glossary': [createGlossary.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createProject] choice: sets `create_project`.
+final class DatazonePolicyGrantDetailCreateProject
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateProject(this.createProject);
+
+  final DatazonePolicyGrantCreateProject createProject;
+
+  @internal
+  @override
+  String get blockKey => 'create_project';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_project': [createProject.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.createProjectFromProjectProfile] choice: sets `create_project_from_project_profile`.
+final class DatazonePolicyGrantDetailCreateProjectFromProjectProfile
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailCreateProjectFromProjectProfile(
+    this.createProjectFromProjectProfile,
+  );
+
+  final DatazonePolicyGrantCreateProjectFromProjectProfile
+  createProjectFromProjectProfile;
+
+  @internal
+  @override
+  String get blockKey => 'create_project_from_project_profile';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'create_project_from_project_profile': [
+      createProjectFromProjectProfile.encode(),
+    ],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.delegateCreateEnvironmentProfile] choice: sets `delegate_create_environment_profile`.
+final class DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile([
+    this.delegateCreateEnvironmentProfile =
+        const DatazonePolicyGrantDelegateCreateEnvironmentProfile(),
+  ]);
+
+  final DatazonePolicyGrantDelegateCreateEnvironmentProfile
+  delegateCreateEnvironmentProfile;
+
+  @internal
+  @override
+  String get blockKey => 'delegate_create_environment_profile';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'delegate_create_environment_profile': [
+      delegateCreateEnvironmentProfile.encode(),
+    ],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.overrideDomainUnitOwners] choice: sets `override_domain_unit_owners`.
+final class DatazonePolicyGrantDetailOverrideDomainUnitOwners
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailOverrideDomainUnitOwners(
+    this.overrideDomainUnitOwners,
+  );
+
+  final DatazonePolicyGrantOverrideDomainUnitOwners overrideDomainUnitOwners;
+
+  @internal
+  @override
+  String get blockKey => 'override_domain_unit_owners';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'override_domain_unit_owners': [overrideDomainUnitOwners.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.overrideProjectOwners] choice: sets `override_project_owners`.
+final class DatazonePolicyGrantDetailOverrideProjectOwners
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailOverrideProjectOwners(
+    this.overrideProjectOwners,
+  );
+
+  final DatazonePolicyGrantOverrideProjectOwners overrideProjectOwners;
+
+  @internal
+  @override
+  String get blockKey => 'override_project_owners';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'override_project_owners': [overrideProjectOwners.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantDetail.useAssetType] choice: sets `use_asset_type`.
+final class DatazonePolicyGrantDetailUseAssetType
+    extends DatazonePolicyGrantDetail {
+  const DatazonePolicyGrantDetailUseAssetType(this.useAssetType);
+
+  final DatazonePolicyGrantUseAssetType useAssetType;
+
+  @internal
+  @override
+  String get blockKey => 'use_asset_type';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'use_asset_type': [useAssetType.encode()],
   };
 }
 
@@ -395,31 +675,110 @@ final class DatazonePolicyGrantUseAssetType {
   };
 }
 
-/// Typed helper for the `principal` block of
-/// `aws_datazone_policy_grant` (derived from provider schema).
-@immutable
-final class DatazonePolicyGrantPrincipal {
-  const DatazonePolicyGrantPrincipal({
-    this.domainUnit,
-    this.group,
-    this.project,
-    this.user,
-  });
+/// Exactly one of `domain_unit`, `group`, `project`, `user` on the `principal` block of `aws_datazone_policy_grant`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.domainUnit(...)`.
+sealed class DatazonePolicyGrantPrincipal {
+  const DatazonePolicyGrantPrincipal();
 
-  final DatazonePolicyGrantDomainUnit? domainUnit;
+  /// Sets `domain_unit`.
+  const factory DatazonePolicyGrantPrincipal.domainUnit(
+    DatazonePolicyGrantDomainUnit domainUnit,
+  ) = DatazonePolicyGrantPrincipalDomainUnit;
 
-  final DatazonePolicyGrantGroup? group;
+  /// Sets `group`.
+  const factory DatazonePolicyGrantPrincipal.group(
+    DatazonePolicyGrantGroup group,
+  ) = DatazonePolicyGrantPrincipalGroup;
 
-  final DatazonePolicyGrantProject? project;
+  /// Sets `project`.
+  const factory DatazonePolicyGrantPrincipal.project(
+    DatazonePolicyGrantProject project,
+  ) = DatazonePolicyGrantPrincipalProject;
 
-  final DatazonePolicyGrantUser? user;
+  /// Sets `user`.
+  const factory DatazonePolicyGrantPrincipal.user(
+    DatazonePolicyGrantUser user,
+  ) = DatazonePolicyGrantPrincipalUser;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [DatazonePolicyGrantPrincipal.domainUnit] choice: sets `domain_unit`.
+final class DatazonePolicyGrantPrincipalDomainUnit
+    extends DatazonePolicyGrantPrincipal {
+  const DatazonePolicyGrantPrincipalDomainUnit(this.domainUnit);
+
+  final DatazonePolicyGrantDomainUnit domainUnit;
+
+  @internal
+  @override
+  String get blockKey => 'domain_unit';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (domainUnit != null) 'domain_unit': [domainUnit!.encode()],
-    if (group != null) 'group': [group!.encode()],
-    if (project != null) 'project': [project!.encode()],
-    if (user != null) 'user': [user!.encode()],
+    'domain_unit': [domainUnit.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantPrincipal.group] choice: sets `group`.
+final class DatazonePolicyGrantPrincipalGroup
+    extends DatazonePolicyGrantPrincipal {
+  const DatazonePolicyGrantPrincipalGroup(this.group);
+
+  final DatazonePolicyGrantGroup group;
+
+  @internal
+  @override
+  String get blockKey => 'group';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'group': [group.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantPrincipal.project] choice: sets `project`.
+final class DatazonePolicyGrantPrincipalProject
+    extends DatazonePolicyGrantPrincipal {
+  const DatazonePolicyGrantPrincipalProject(this.project);
+
+  final DatazonePolicyGrantProject project;
+
+  @internal
+  @override
+  String get blockKey => 'project';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'project': [project.encode()],
+  };
+}
+
+/// The [DatazonePolicyGrantPrincipal.user] choice: sets `user`.
+final class DatazonePolicyGrantPrincipalUser
+    extends DatazonePolicyGrantPrincipal {
+  const DatazonePolicyGrantPrincipalUser(this.user);
+
+  final DatazonePolicyGrantUser user;
+
+  @internal
+  @override
+  String get blockKey => 'user';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'user': [user.encode()],
   };
 }
 

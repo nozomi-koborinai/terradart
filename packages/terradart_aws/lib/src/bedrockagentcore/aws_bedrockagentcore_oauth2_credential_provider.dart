@@ -436,26 +436,69 @@ extension type const BedrockagentcoreOauth2CredentialProviderClientAuthenticatio
   ];
 }
 
-/// Typed helper for the `oauth2_provider_config.custom_oauth2_provider_config.oauth_discovery` block of
-/// `aws_bedrockagentcore_oauth2_credential_provider` (derived from provider schema).
-@immutable
-final class BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
-  const BedrockagentcoreOauth2CredentialProviderOauthDiscovery({
-    this.discoveryUrl,
+/// Exactly one of `authorization_server_metadata`, `discovery_url` on the `oauth2_provider_config.custom_oauth2_provider_config.oauth_discovery` block of `aws_bedrockagentcore_oauth2_credential_provider`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.authorizationServerMetadata(...)`.
+sealed class BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
+  const BedrockagentcoreOauth2CredentialProviderOauthDiscovery();
+
+  /// Sets `authorization_server_metadata`.
+  const factory BedrockagentcoreOauth2CredentialProviderOauthDiscovery.authorizationServerMetadata(
+    BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
+    authorizationServerMetadata,
+  ) = BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata;
+
+  /// Sets `discovery_url`.
+  const factory BedrockagentcoreOauth2CredentialProviderOauthDiscovery.discoveryUrl(
+    TfArg<String> discoveryUrl,
+  ) = BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderOauthDiscovery.authorizationServerMetadata] choice: sets `authorization_server_metadata`.
+final class BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata
+    extends BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
+  const BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata(
     this.authorizationServerMetadata,
-  });
+  );
 
-  final TfArg<String>? discoveryUrl;
-
-  final BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata?
+  final BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata
   authorizationServerMetadata;
 
   @internal
+  @override
+  String get blockKey => 'authorization_server_metadata';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'discovery_url': ?discoveryUrl?.toTfJson(),
-    if (authorizationServerMetadata != null)
-      'authorization_server_metadata': [authorizationServerMetadata!.encode()],
+    'authorization_server_metadata': [authorizationServerMetadata.encode()],
   };
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderOauthDiscovery.discoveryUrl] choice: sets `discovery_url`.
+final class BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl
+    extends BedrockagentcoreOauth2CredentialProviderOauthDiscovery {
+  const BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl(
+    this.discoveryUrl,
+  );
+
+  final TfArg<String> discoveryUrl;
+
+  @internal
+  @override
+  String get blockKey => 'discovery_url';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'discovery_url': discoveryUrl.toTfJson()};
 }
 
 /// Typed helper for the `oauth2_provider_config.custom_oauth2_provider_config.oauth_discovery.authorization_server_metadata` block of
@@ -592,28 +635,72 @@ extension type const BedrockagentcoreOauth2CredentialProviderActorTokenContent._
   values = [none, m2m, awsIamIdTokenJwt];
 }
 
-/// Typed helper for the `oauth2_provider_config.custom_oauth2_provider_config.private_endpoint` block of
-/// `aws_bedrockagentcore_oauth2_credential_provider` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
-  const BedrockagentcoreOauth2CredentialProviderPrivateEndpoint({
-    this.managedVpcResource,
-    this.selfManagedLatticeResource,
-  });
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `oauth2_provider_config.custom_oauth2_provider_config.private_endpoint` block of `aws_bedrockagentcore_oauth2_credential_provider`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
+  const BedrockagentcoreOauth2CredentialProviderPrivateEndpoint();
 
-  final BedrockagentcoreOauth2CredentialProviderManagedVpcResource?
+  /// Sets `managed_vpc_resource`.
+  const factory BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.managedVpcResource(
+    BedrockagentcoreOauth2CredentialProviderManagedVpcResource
+    managedVpcResource,
+  ) = BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.selfManagedLatticeResource(
+    BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource
+    selfManagedLatticeResource,
+  ) = BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource
+    extends BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
+  const BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource(
+    this.managedVpcResource,
+  );
+
+  final BedrockagentcoreOauth2CredentialProviderManagedVpcResource
   managedVpcResource;
 
-  final BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource?
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [BedrockagentcoreOauth2CredentialProviderPrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource
+    extends BedrockagentcoreOauth2CredentialProviderPrivateEndpoint {
+  const BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource(
+    this.selfManagedLatticeResource,
+  );
+
+  final BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [managedVpcResource!.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [selfManagedLatticeResource!.encode()],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 

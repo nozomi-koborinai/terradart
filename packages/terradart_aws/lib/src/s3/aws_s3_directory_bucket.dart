@@ -6,6 +6,41 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_s3_directory_bucket`.
 const Set<String> _awsS3DirectoryBucketSensitive = <String>{};
 
+/// S3 Directory Bucket Data enum for `data_redundancy`.
+extension type const S3DirectoryBucketDataRedundancy._(TfArg<String> _)
+    implements TfArg<String> {
+  S3DirectoryBucketDataRedundancy.variable(String name)
+    : this._(TfArg.variable(name));
+  S3DirectoryBucketDataRedundancy.expression(String template)
+    : this._(TfArg.expression(template));
+  const S3DirectoryBucketDataRedundancy.arg(TfArg<String> arg) : this._(arg);
+
+  static const singleAvailabilityZone = S3DirectoryBucketDataRedundancy._(
+    TfArgLiteral('SingleAvailabilityZone'),
+  );
+  static const singleLocalZone = S3DirectoryBucketDataRedundancy._(
+    TfArgLiteral('SingleLocalZone'),
+  );
+
+  static const List<S3DirectoryBucketDataRedundancy> values = [
+    singleAvailabilityZone,
+    singleLocalZone,
+  ];
+}
+
+/// S3 Directory Bucket enum for `type`.
+extension type const S3DirectoryBucketType._(TfArg<String> _)
+    implements TfArg<String> {
+  S3DirectoryBucketType.variable(String name) : this._(TfArg.variable(name));
+  S3DirectoryBucketType.expression(String template)
+    : this._(TfArg.expression(template));
+  const S3DirectoryBucketType.arg(TfArg<String> arg) : this._(arg);
+
+  static const directory = S3DirectoryBucketType._(TfArgLiteral('Directory'));
+
+  static const List<S3DirectoryBucketType> values = [directory];
+}
+
 /// Typed helper for the `location` block of
 /// `aws_s3_directory_bucket` (derived from provider schema).
 @immutable
@@ -14,7 +49,7 @@ final class S3DirectoryBucketLocation {
 
   final TfArg<String> name;
 
-  final TfArg<String>? type;
+  final S3DirectoryBucketLocationType? type;
 
   @internal
   Map<String, Object?> encode() => {
@@ -23,16 +58,38 @@ final class S3DirectoryBucketLocation {
   };
 }
 
+/// `type` — derived from the provider schema description.
+extension type const S3DirectoryBucketLocationType._(TfArg<String> _)
+    implements TfArg<String> {
+  S3DirectoryBucketLocationType.variable(String name)
+    : this._(TfArg.variable(name));
+  S3DirectoryBucketLocationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const S3DirectoryBucketLocationType.arg(TfArg<String> arg) : this._(arg);
+
+  static const availabilityZone = S3DirectoryBucketLocationType._(
+    TfArgLiteral('AvailabilityZone'),
+  );
+  static const localZone = S3DirectoryBucketLocationType._(
+    TfArgLiteral('LocalZone'),
+  );
+
+  static const List<S3DirectoryBucketLocationType> values = [
+    availabilityZone,
+    localZone,
+  ];
+}
+
 /// Factory wrapper for `aws_s3_directory_bucket`.
 final class AwsS3DirectoryBucket extends Resource {
   AwsS3DirectoryBucket(
     super.localName, {
     required TfArg<String> bucket,
-    TfArg<String>? dataRedundancy,
+    S3DirectoryBucketDataRedundancy? dataRedundancy,
     TfArg<bool>? forceDestroy,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? type,
+    S3DirectoryBucketType? type,
     required S3DirectoryBucketLocation location,
     super.lifecycle,
     super.dependsOn,

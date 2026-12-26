@@ -21,6 +21,11 @@ export 'src/resiliencehubv2/aws_resiliencehubv2_input_source.dart'
         Resiliencehubv2InputSourceMatchExpressions,
         Resiliencehubv2InputSourceOperator,
         Resiliencehubv2InputSourceResourceConfiguration,
+        Resiliencehubv2InputSourceResourceConfigurationCfnStackArn,
+        Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url,
+        Resiliencehubv2InputSourceResourceConfigurationEks,
+        Resiliencehubv2InputSourceResourceConfigurationResourceTag,
+        Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl,
         Resiliencehubv2InputSourceResourceTag;
 export 'src/resiliencehubv2/aws_resiliencehubv2_policy.dart'
     show

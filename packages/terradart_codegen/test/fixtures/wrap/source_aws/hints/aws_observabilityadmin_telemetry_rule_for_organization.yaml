@@ -110,6 +110,8 @@ properties:
           - "Metrics"
           - "Traces"
           - "Insights"
+exactly_one_of_groups:
+  - ["rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions.action_condition", "rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions.label_name_condition"]
 required_blocks:
   - "rule"
 single_blocks:

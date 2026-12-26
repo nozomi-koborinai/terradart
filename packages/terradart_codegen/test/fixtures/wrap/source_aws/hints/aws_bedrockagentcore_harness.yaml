@@ -95,6 +95,15 @@ properties:
           - "agentcore_gateway"
           - "inline_function"
           - "agentcore_code_interpreter"
+exactly_one_of_groups:
+  - ["authorizer_configuration.custom_jwt_authorizer.private_endpoint.managed_vpc_resource", "authorizer_configuration.custom_jwt_authorizer.private_endpoint.self_managed_lattice_resource"]
+  - ["authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.managed_vpc_resource", "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.self_managed_lattice_resource"]
+  - ["environment.agentcore_runtime_environment.filesystem_configuration.efs_access_point", "environment.agentcore_runtime_environment.filesystem_configuration.s3_files_access_point", "environment.agentcore_runtime_environment.filesystem_configuration.session_storage"]
+  - ["memory.agentcore_memory_configuration", "memory.disabled", "memory.managed_memory_configuration"]
+  - ["model.bedrock_model_config", "model.gemini_model_config", "model.litellm_model_config", "model.openai_model_config"]
+  - ["skill.aws_skills", "skill.git", "skill.path", "skill.s3"]
+  - ["tool.config.agentcore_browser", "tool.config.agentcore_code_interpreter", "tool.config.agentcore_gateway", "tool.config.inline_function", "tool.config.remote_mcp"]
+  - ["tool.config.agentcore_gateway.outbound_auth.aws_iam", "tool.config.agentcore_gateway.outbound_auth.none", "tool.config.agentcore_gateway.outbound_auth.oauth"]
 required_blocks:
   - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value"
   - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value.claim_match_value"

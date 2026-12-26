@@ -18,7 +18,9 @@ export 'src/cloudwatch/aws_cloudwatch_contributor_insight_rule.dart'
         AwsCloudwatchContributorInsightRule,
         CloudwatchContributorInsightRuleState;
 export 'src/cloudwatch/aws_cloudwatch_contributor_managed_insight_rule.dart'
-    show AwsCloudwatchContributorManagedInsightRule;
+    show
+        AwsCloudwatchContributorManagedInsightRule,
+        CloudwatchContributorManagedInsightRuleState;
 export 'src/cloudwatch/aws_cloudwatch_dashboard.dart'
     show AwsCloudwatchDashboard;
 export 'src/cloudwatch/aws_cloudwatch_event_api_destination.dart'

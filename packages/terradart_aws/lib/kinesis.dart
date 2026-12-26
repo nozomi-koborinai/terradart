@@ -48,6 +48,7 @@ export 'src/kinesis/aws_kinesis_firehose_delivery_stream.dart'
         KinesisFirehoseDeliveryStreamCommonAttributes,
         KinesisFirehoseDeliveryStreamCompressionFormat,
         KinesisFirehoseDeliveryStreamConnectivity,
+        KinesisFirehoseDeliveryStreamContentEncoding,
         KinesisFirehoseDeliveryStreamDataFormatConversionConfiguration,
         KinesisFirehoseDeliveryStreamDataLoadingOption,
         KinesisFirehoseDeliveryStreamDefaultDocumentIdFormat,
@@ -86,6 +87,7 @@ export 'src/kinesis/aws_kinesis_firehose_delivery_stream.dart'
         KinesisFirehoseDeliveryStreamOrcSerDe,
         KinesisFirehoseDeliveryStreamOrcSerDeCompression,
         KinesisFirehoseDeliveryStreamOutputFormatConfiguration,
+        KinesisFirehoseDeliveryStreamParameterName,
         KinesisFirehoseDeliveryStreamParameters,
         KinesisFirehoseDeliveryStreamParquetSerDe,
         KinesisFirehoseDeliveryStreamParquetSerDeCompression,
@@ -111,6 +113,7 @@ export 'src/kinesis/aws_kinesis_firehose_delivery_stream.dart'
         KinesisFirehoseDeliveryStreamSourceServerSideEncryption,
         KinesisFirehoseDeliveryStreamSplunkConfiguration,
         KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMode,
+        KinesisFirehoseDeliveryStreamType,
         KinesisFirehoseDeliveryStreamVpcConfig,
         KinesisFirehoseDeliveryStreamWriterVersion;
 export 'src/kinesis/aws_kinesis_resource_policy.dart'

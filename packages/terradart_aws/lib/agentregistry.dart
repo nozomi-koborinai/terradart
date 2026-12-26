@@ -23,7 +23,9 @@ export 'src/agentregistry/aws_agentregistry_registry.dart'
         AgentregistryRegistryInboundTokenClaimValueType,
         AgentregistryRegistryManagedVpcResource,
         AgentregistryRegistryPrivateEndpoint,
+        AgentregistryRegistryPrivateEndpointManagedVpcResource,
         AgentregistryRegistryPrivateEndpointOverride,
+        AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource,
         AgentregistryRegistryScope,
         AgentregistryRegistrySelfManagedLatticeResource,
         AwsAgentregistryRegistry;

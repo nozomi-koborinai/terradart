@@ -690,6 +690,160 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
       );
     });
 
+    test(
+      'inlines local variables and no-arg closures in framework schemas',
+      () {
+        writeProvider();
+        write('internal/service/widget/inlined.go', '''
+package widget
+
+import (
+	awstypes "github.com/aws/aws-sdk-go-v2/service/widget/types"
+	fwtypes "github.com/hashicorp/terraform-provider-aws/internal/framework/types"
+)
+
+// @FrameworkResource("aws_widget_inlined", name="Inlined")
+func newInlinedResource(context.Context) (resource.ResourceWithConfigure, error) {
+	return &inlinedResource{}, nil
+}
+
+func (r *inlinedResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+	modeType := fwtypes.StringEnumType[awstypes.Mode]()
+	peerPath := path.MatchRelative().AtParent().AtName("secondary")
+	exclusive := stringvalidator.ExactlyOneOf(peerPath)
+	tierValidator := func() validator.String {
+		return stringvalidator.OneOf("gold", "silver")
+	}
+	nestedExclusive := func() validator.List {
+		return listvalidator.ConflictsWith(path.MatchRelative().AtParent().AtName("alt"))
+	}
+	resp.Schema = schema.Schema{
+		Attributes: map[string]schema.Attribute{
+			"mode": schema.StringAttribute{
+				CustomType: modeType,
+			},
+			"primary": schema.StringAttribute{
+				Validators: []validator.String{exclusive},
+			},
+			"secondary": schema.StringAttribute{
+				Optional: true,
+			},
+			"tier": schema.StringAttribute{
+				Validators: []validator.String{tierValidator()},
+			},
+		},
+		Blocks: map[string]schema.Block{
+			"main": schema.ListNestedBlock{
+				Validators: []validator.List{nestedExclusive()},
+			},
+			"alt": schema.ListNestedBlock{},
+		},
+	}
+}
+''');
+        final scan = scanAwsProvider(root, sdkDir: sdkDir);
+        final hints = {
+          for (final h in scan.byType['aws_widget_inlined']!.hints)
+            h.path.join('.'): h.values.join('|'),
+        };
+        expect(hints, {'mode': 'FAST|SLOW', 'tier': 'gold|silver'});
+        expect(
+          {
+            for (final g in scan.byType['aws_widget_inlined']!.groups)
+              g.map((m) => m.join('.')).join(','),
+          },
+          {'primary,secondary'},
+        );
+        expect(
+          {
+            for (final g in scan.byType['aws_widget_inlined']!.atMostOne)
+              g.map((m) => m.join('.')).join(','),
+          },
+          {'alt,main'},
+        );
+      },
+    );
+
+    test('reads tfobjectvalidator child relation validators', () {
+      writeProvider();
+      write('internal/service/widget/children.go', '''
+package widget
+
+// @FrameworkResource("aws_widget_children", name="Children")
+func newChildrenResource(context.Context) (resource.ResourceWithConfigure, error) {
+	return &childrenResource{}, nil
+}
+
+func (r *childrenResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
+	resp.Schema = schema.Schema{
+		Blocks: map[string]schema.Block{
+			"provider_configuration": schema.ListNestedBlock{
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.ExactlyOneOfChildren(
+							path.MatchRelative().AtName("github"),
+							path.MatchRelative().AtName("gitlab"),
+							path.MatchRelative().AtName("s3"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"github": schema.ListNestedBlock{},
+						"gitlab": schema.ListNestedBlock{},
+						"s3":     schema.ListNestedBlock{},
+					},
+				},
+			},
+			"pair": schema.ListNestedBlock{
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.AtLeastOneOfChildren(
+							path.MatchRelative().AtName("left"),
+							path.MatchRelative().AtName("right"),
+						),
+						tfobjectvalidator.AtMostOneOfChildren(
+							path.MatchRelative().AtName("left"),
+							path.MatchRelative().AtName("right"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"left":  schema.ListNestedBlock{},
+						"right": schema.ListNestedBlock{},
+					},
+				},
+			},
+			"optional_choice": schema.ListNestedBlock{
+				NestedObject: schema.NestedBlockObject{
+					Validators: []validator.Object{
+						tfobjectvalidator.AtMostOneOfChildren(
+							path.MatchRelative().AtName("alpha"),
+							path.MatchRelative().AtName("beta"),
+						),
+					},
+					Blocks: map[string]schema.Block{
+						"alpha": schema.ListNestedBlock{},
+						"beta":  schema.ListNestedBlock{},
+					},
+				},
+			},
+		},
+	}
+}
+''');
+      final scan = scanAwsProvider(root, sdkDir: sdkDir);
+      final found = scan.byType['aws_widget_children']!;
+      expect(
+        {for (final g in found.groups) g.map((m) => m.join('.')).join(',')},
+        {
+          'provider_configuration.github,provider_configuration.gitlab,provider_configuration.s3',
+          'pair.left,pair.right',
+        },
+      );
+      expect(
+        {for (final g in found.atMostOne) g.map((m) => m.join('.')).join(',')},
+        {'optional_choice.alpha,optional_choice.beta'},
+      );
+    });
+
     test('reads block limits, also when the annotation has no quotes', () {
       writeProvider();
       write('internal/service/widget/gizmo.go', '''

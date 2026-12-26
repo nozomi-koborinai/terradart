@@ -2,6 +2,28 @@
 # v6.75.0 internal/service/odb/cloud_vm_cluster.go. Never hand-edit;
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
+properties:
+  - api_name: compute_model
+    enum_values:
+      - "ECPU"
+      - "OCPU"
+  - api_name: disk_redundancy
+    enum_values:
+      - "HIGH"
+      - "NORMAL"
+  - api_name: license_model
+    enum_values:
+      - "BRING_YOUR_OWN_LICENSE"
+      - "LICENSE_INCLUDED"
+  - api_name: status
+    enum_values:
+      - "AVAILABLE"
+      - "FAILED"
+      - "PROVISIONING"
+      - "TERMINATED"
+      - "TERMINATING"
+      - "UPDATING"
+      - "MAINTENANCE_IN_PROGRESS"
 required_blocks:
   - "data_collection_options"
 single_blocks:

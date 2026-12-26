@@ -4,3 +4,9 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+sealedNames:
+  "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items, target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property": nested_schema
+  "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items, target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property": nested_schema
+  "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items, target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.property": nested_schema
+  "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items, target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property": nested_schema

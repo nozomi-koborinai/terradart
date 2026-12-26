@@ -775,25 +775,68 @@ extension type const ObservabilityadminTelemetryRuleRequirement._(
   ];
 }
 
-/// Typed helper for the `rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions` block of
-/// `aws_observabilityadmin_telemetry_rule` (derived from provider schema).
-@immutable
-final class ObservabilityadminTelemetryRuleConditions {
-  const ObservabilityadminTelemetryRuleConditions({
-    this.actionCondition,
-    this.labelNameCondition,
-  });
+/// Exactly one of `action_condition`, `label_name_condition` on the `rule.destination_configuration.waf_logging_parameters.logging_filter.filters.conditions` block of `aws_observabilityadmin_telemetry_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.actionCondition(...)`.
+sealed class ObservabilityadminTelemetryRuleConditions {
+  const ObservabilityadminTelemetryRuleConditions();
 
-  final ObservabilityadminTelemetryRuleActionCondition? actionCondition;
+  /// Sets `action_condition`.
+  const factory ObservabilityadminTelemetryRuleConditions.actionCondition(
+    ObservabilityadminTelemetryRuleActionCondition actionCondition,
+  ) = ObservabilityadminTelemetryRuleConditionsActionCondition;
 
-  final ObservabilityadminTelemetryRuleLabelNameCondition? labelNameCondition;
+  /// Sets `label_name_condition`.
+  const factory ObservabilityadminTelemetryRuleConditions.labelNameCondition(
+    ObservabilityadminTelemetryRuleLabelNameCondition labelNameCondition,
+  ) = ObservabilityadminTelemetryRuleConditionsLabelNameCondition;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [ObservabilityadminTelemetryRuleConditions.actionCondition] choice: sets `action_condition`.
+final class ObservabilityadminTelemetryRuleConditionsActionCondition
+    extends ObservabilityadminTelemetryRuleConditions {
+  const ObservabilityadminTelemetryRuleConditionsActionCondition(
+    this.actionCondition,
+  );
+
+  final ObservabilityadminTelemetryRuleActionCondition actionCondition;
+
+  @internal
+  @override
+  String get blockKey => 'action_condition';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (actionCondition != null)
-      'action_condition': [actionCondition!.encode()],
-    if (labelNameCondition != null)
-      'label_name_condition': [labelNameCondition!.encode()],
+    'action_condition': [actionCondition.encode()],
+  };
+}
+
+/// The [ObservabilityadminTelemetryRuleConditions.labelNameCondition] choice: sets `label_name_condition`.
+final class ObservabilityadminTelemetryRuleConditionsLabelNameCondition
+    extends ObservabilityadminTelemetryRuleConditions {
+  const ObservabilityadminTelemetryRuleConditionsLabelNameCondition(
+    this.labelNameCondition,
+  );
+
+  final ObservabilityadminTelemetryRuleLabelNameCondition labelNameCondition;
+
+  @internal
+  @override
+  String get blockKey => 'label_name_condition';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'label_name_condition': [labelNameCondition.encode()],
   };
 }
 

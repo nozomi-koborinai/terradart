@@ -13897,6 +13897,84 @@ attribute its `ref` emits, and the inputs that take it.
 - `AwsWorkspaceswebBrowserSettings`, `browser_settings_arn`:
   `AwsWorkspaceswebPortal.browserSettingsArn`.
 
+### More AWS inputs are enums or sealed choices
+
+**Breaking (`terradart_aws`).** The AWS provider-hint extractor now follows
+validators and custom enum types held in local variables or no-argument
+closures, and reads `tfobjectvalidator` child-relation validators
+(`ExactlyOneOfChildren`, `AtLeastOneOfChildren`, `AtMostOneOfChildren`). Across
+45 AWS resources, fixed-value inputs now take generated enums (or `EnumList`
+for `CodepipelinePullRequest.events`), exclusive blocks become sealed choices,
+and `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now
+required.
+
+Pass an enum member or sealed variant with a dot shorthand. A value an enum
+does not list goes through `.arg(.literal(...))`. For
+`CodepipelinePullRequest.events`, wrap enum members in `.literal([...])`. The
+Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .literal('SingleAvailabilityZone'), type: .literal('Directory'))` | `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .singleavailabilityzone, type: .directory)` |
+| `CodepipelinePullRequest(events: .literal(['OPEN', 'UPDATED']))` | `CodepipelinePullRequest(events: .literal([.open, .updated]))` |
+| `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: [ContinuumIntegrationProviderConfiguration(github: [ContinuumIntegrationGithub(organizationName: .literal('acme'))])])` | `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: [.github([ContinuumIntegrationGithub(organizationName: .literal('acme'))])])` |
+| `SagemakerTrainingJobAlgorithmSpecification(trainingImage: .literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest'))` | `SagemakerTrainingJobAlgorithmSpecification(algorithm: .trainingImage(.literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest')))` |
+
+Inputs that now take a generated enum:
+
+- `AwsCloudwatchContributorManagedInsightRule.state` → `CloudwatchContributorManagedInsightRuleState`
+- `AwsCodeguruprofilerProfilingGroup.computePlatform` → `CodeguruprofilerProfilingGroupComputePlatform`
+- `AwsDirectoryServiceTrust.trustType` → `DirectoryServiceTrustType`
+- `AwsEc2InstanceMetadataDefaults.httpEndpoint` → `Ec2InstanceMetadataDefaultsHttpEndpoint`, `AwsEc2InstanceMetadataDefaults.httpTokens` → `Ec2InstanceMetadataDefaultsHttpTokens`, `AwsEc2InstanceMetadataDefaults.instanceMetadataTags` → `Ec2InstanceMetadataDefaultsInstanceMetadataTags`
+- `AwsImagebuilderLifecyclePolicy.status` → `ImagebuilderLifecyclePolicyStatus`
+- `AwsOdbAutonomousDatabase.autonomousMaintenanceScheduleType` → `OdbAutonomousDatabaseAutonomousMaintenanceScheduleType`, `AwsOdbAutonomousDatabase.databaseEdition` → `OdbAutonomousDatabaseEdition`, `AwsOdbAutonomousDatabase.dbWorkload` → `OdbAutonomousDatabaseDbWorkload`, `AwsOdbAutonomousDatabase.licenseModel` → `OdbAutonomousDatabaseLicenseModel`, `AwsOdbAutonomousDatabase.openMode` → `OdbAutonomousDatabaseOpenMode`, `AwsOdbAutonomousDatabase.permissionLevel` → `OdbAutonomousDatabasePermissionLevel`, `AwsOdbAutonomousDatabase.refreshableMode` → `OdbAutonomousDatabaseRefreshableMode`, `AwsOdbAutonomousDatabase.source` → `OdbAutonomousDatabaseSource`, `AwsOdbAutonomousDatabase.standbyAllowlistedIpsSource` → `OdbAutonomousDatabaseStandbyAllowlistedIpsSource`
+- `AwsOdbCloudVmCluster.licenseModel` → `OdbCloudVmClusterLicenseModel`
+- `AwsS3DirectoryBucket.dataRedundancy` → `S3DirectoryBucketDataRedundancy`, `AwsS3DirectoryBucket.type` → `S3DirectoryBucketType`, `S3DirectoryBucketLocation.type` → `S3DirectoryBucketLocationType`
+- `AwsUxcAccountCustomizations.accountColor` → `UxcAccountCustomizationsAccountColor`
+- `AwsVpclatticeResourceConfiguration.type` → `VpclatticeResourceConfigurationType`
+- `CodepipelineCondition.result` → `CodepipelineResult`, `CodepipelinePullRequest.events` → `EnumList<CodepipelineEvents>`, `CodepipelineRuleTypeId.category` → `CodepipelineRuleTypeIdCategory`, `CodepipelineRuleTypeId.owner` → `CodepipelineRuleTypeIdOwner`, `CodepipelineTrigger.providerType` → `CodepipelineProviderType`
+- `DatazoneDomainSingleSignOn.type` → `DatazoneDomainType`
+- `EmrClusterOnDemandSpecification.allocationStrategy` → `EmrClusterOnDemandSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.allocationStrategy` → `EmrClusterSpotSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.timeoutAction` → `EmrClusterTimeoutAction`
+- `FmsPolicyFirstEntry.ruleAction` and `FmsPolicyLastEntry.ruleAction` → `FmsPolicyRuleAction`
+- `KinesisFirehoseDeliveryStreamParameters.parameterName` → `KinesisFirehoseDeliveryStreamParameterName`, `KinesisFirehoseDeliveryStreamProcessors.type` → `KinesisFirehoseDeliveryStreamType`, `KinesisFirehoseDeliveryStreamRequestConfiguration.contentEncoding` → `KinesisFirehoseDeliveryStreamContentEncoding`, `KinesisFirehoseDeliveryStreamS3BackupConfiguration.compressionFormat` and `KinesisFirehoseDeliveryStreamS3Configuration.compressionFormat` → `KinesisFirehoseDeliveryStreamCompressionFormat`
+- `Route53domainsRegisteredDomainAdminContact`, `Route53domainsRegisteredDomainBillingContact`, `Route53domainsRegisteredDomainRegistrantContact`, `Route53domainsRegisteredDomainTechContact`: `contactType` → `Route53domainsRegisteredDomainContactType`, `countryCode` → `Route53domainsRegisteredDomainCountryCode`
+- `S3controlStorageLensConfigurationS3BucketDestination.format` → `S3controlStorageLensConfigurationFormat`, `S3controlStorageLensConfigurationS3BucketDestination.outputSchemaVersion` → `S3controlStorageLensConfigurationOutputSchemaVersion`
+- `SecurityhubConfigurationPolicyParameter.valueType` → `SecurityhubConfigurationPolicyValueType`
+
+Blocks and arguments that are now sealed (or newly required):
+
+- `AccountaccessEntitlementPrincipal.identityCenter`: `AccountaccessEntitlementIdentityCenter` is now a sealed choice.
+- `AgentregistryRegistryCustomJwtAuthorizer.privateEndpoint` and `AgentregistryRegistryPrivateEndpointOverride.privateEndpoint`: `AgentregistryRegistryPrivateEndpoint` is now a sealed choice.
+- `AwsApigatewayv2RoutingRule.condition`: `Apigatewayv2RoutingRuleCondition` is now a sealed choice.
+- `AwsBedrockagentcoreAgentRuntime.agentRuntimeArtifact` (`BedrockagentcoreAgentRuntimeArtifact`), `AwsBedrockagentcoreAgentRuntime.filesystemConfiguration` (`BedrockagentcoreAgentRuntimeFilesystemConfiguration`), `BedrockagentcoreAgentRuntimeCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreAgentRuntimePrivateEndpointOverrides.privateEndpoint` (`BedrockagentcoreAgentRuntimePrivateEndpoint`) are now sealed choices.
+- `BedrockagentcoreGatewayCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreGatewayPrivateEndpointOverrides.privateEndpoint`: `BedrockagentcoreGatewayPrivateEndpoint` is now a sealed choice.
+- `AwsBedrockagentcoreGatewayTarget.credentialProviderConfiguration` (`BedrockagentcoreGatewayTargetCredentialProviderConfiguration`), `AwsBedrockagentcoreGatewayTarget.privateEndpoint` (`BedrockagentcoreGatewayTargetPrivateEndpoint`), `AwsBedrockagentcoreGatewayTarget.targetConfiguration` (`BedrockagentcoreGatewayTargetConfiguration`), `BedrockagentcoreGatewayTargetLambda.toolSchema` (`BedrockagentcoreGatewayTargetToolSchema`), `BedrockagentcoreGatewayTargetMcpServer.mcpToolSchema` (`BedrockagentcoreGatewayTargetMcpToolSchema`), and `BedrockagentcoreGatewayTargetSchema.source` (`BedrockagentcoreGatewayTargetSchemaSource`) are now sealed choices.
+- `BedrockagentcoreGatewayTargetInputSchema`, `BedrockagentcoreGatewayTargetItems`, `BedrockagentcoreGatewayTargetOutputSchema`, and `BedrockagentcoreGatewayTargetProperty`: `items` and `property` are replaced by sealed `nestedSchema`.
+- `BedrockagentcoreGatewayTargetItemsItems` and `BedrockagentcoreGatewayTargetItemsProperty`: `itemsJson` and `propertiesJson` are replaced by a sealed choice.
+- `AwsBedrockagentcoreHarness.memory` (`BedrockagentcoreHarnessMemory`), `AwsBedrockagentcoreHarness.model` (`BedrockagentcoreHarnessModel`), `AwsBedrockagentcoreHarness.skill` (`BedrockagentcoreHarnessSkill`), `BedrockagentcoreHarnessAgentcoreGateway.outboundAuth` (`BedrockagentcoreHarnessOutboundAuth`), `BedrockagentcoreHarnessAgentcoreRuntimeEnvironment.filesystemConfiguration` (`BedrockagentcoreHarnessFilesystemConfiguration`), `BedrockagentcoreHarnessCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreHarnessPrivateEndpointOverrides.privateEndpoint` (`BedrockagentcoreHarnessPrivateEndpoint`), and `BedrockagentcoreHarnessTool.config` (`BedrockagentcoreHarnessConfig`) are now sealed choices.
+- `BedrockagentcoreMemoryStrategyLlmExtractionConfig.validation`: `BedrockagentcoreMemoryStrategyValidation` is now a sealed choice.
+- `BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig.oauthDiscovery` (`BedrockagentcoreOauth2CredentialProviderOauthDiscovery`), `BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig.privateEndpoint`, and `BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride.privateEndpoint` (`BedrockagentcoreOauth2CredentialProviderPrivateEndpoint`) are now sealed choices.
+- `BedrockagentcoreRegistryCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreRegistryPrivateEndpointOverrides.privateEndpoint`: `BedrockagentcoreRegistryPrivateEndpoint` is now a sealed choice.
+- `BedrockagentDataSourceConfiguration`: `confluenceConfiguration`, `managedKnowledgeBaseConnectorConfiguration`, `s3Configuration`, `salesforceConfiguration`, `sharePointConfiguration`, and `webConfiguration` are replaced by sealed `connector`.
+- `BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration.syncSchedule` (`BedrockagentDataSourceSyncSchedule`) and `BedrockagentDataSourceMonthly.dayOfMonth` (`BedrockagentDataSourceDayOfMonth`) are now sealed choices.
+- `BedrockagentDataSourceParsingConfiguration`: `bedrockDataAutomationConfiguration` and `bedrockFoundationModelConfiguration` are replaced by a sealed choice.
+- `BedrockagentKnowledgeBaseConfiguration`: `kendraKnowledgeBaseConfiguration`, `managedKnowledgeBaseConfiguration`, `sqlKnowledgeBaseConfiguration`, and `vectorKnowledgeBaseConfiguration` are replaced by required sealed `knowledgeBaseConfiguration`.
+- `BedrockagentKnowledgeBaseQueryEngineConfiguration`: `provisionedConfiguration` and `serverlessConfiguration` are replaced by required sealed `engine`.
+- `BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration`: `awsDataCatalogConfiguration` and `redshiftConfiguration` are replaced by required sealed `storage`.
+- `BedrockagentKnowledgeBaseStorageConfiguration`: `mongoDbAtlasConfiguration`, `neptuneAnalyticsConfiguration`, `opensearchManagedClusterConfiguration`, `opensearchServerlessConfiguration`, `pineconeConfiguration`, `rdsConfiguration`, `redisEnterpriseCloudConfiguration`, and `s3VectorsConfiguration` are replaced by required sealed `vectorStore`.
+- `AwsContinuumIntegration.providerConfiguration`: `ContinuumIntegrationProviderConfiguration` is now a sealed choice.
+- `AwsDatazonePolicyGrant.detail` (`DatazonePolicyGrantDetail`) and `AwsDatazonePolicyGrant.principal` (`DatazonePolicyGrantPrincipal`) are now sealed choices.
+- `AwsLambdamicrovmsMicrovm.logging`: `LambdamicrovmsMicrovmLogging` is now a sealed choice.
+- `NetworksecuritymanagerScopeConfiguration.accountFilter` (`NetworksecuritymanagerScopeAccountFilter`), `NetworksecuritymanagerScopeResourceScopeExclude.expression`, and `NetworksecuritymanagerScopeResourceScopeInclude.expression` (`NetworksecuritymanagerScopeExpression`) are now sealed choices; `NetworksecuritymanagerScopeResourceScope` replaces `exclude`, `include`, and `includeAll` with required sealed `excludeOrIncludeOrIncludeAll`.
+- `ObservabilityadminTelemetryRuleFilters.conditions` (`ObservabilityadminTelemetryRuleConditions`) and `ObservabilityadminTelemetryRuleForOrganizationFilters.conditions` (`ObservabilityadminTelemetryRuleForOrganizationConditions`) are now sealed choices.
+- `AwsOdbAutonomousDatabase.sourceConfiguration`: `OdbAutonomousDatabaseSourceConfiguration` is now a sealed choice.
+- `AwsPrometheusScraper.destination` (`PrometheusScraperDestination`) and `AwsPrometheusScraper.source` (`PrometheusScraperSource`) are now sealed choices.
+- `AwsRedshiftIdcApplication.serviceIntegration`: `RedshiftIdcApplicationServiceIntegration` is now a sealed choice.
+- `AwsResiliencehubv2InputSource.resourceConfiguration`: `Resiliencehubv2InputSourceResourceConfiguration` is now a sealed choice.
+- `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now required.
+- `SagemakerTrainingJobAlgorithmSpecification`: `algorithmName` and `trainingImage` are replaced by required sealed `algorithm`.
+- `AwsSecurityhubConnectorV2.connectorProvider`: `SecurityhubConnectorV2ConnectorProvider` is now a sealed choice.
+
 ### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_cloudflare`, `terradart_appwrite`).** 91 more inputs of

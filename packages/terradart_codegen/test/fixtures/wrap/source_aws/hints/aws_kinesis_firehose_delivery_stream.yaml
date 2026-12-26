@@ -23,10 +23,46 @@ properties:
           - "OneDay"
           - "OneWeek"
           - "OneMonth"
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedDocumentsOnly"
           - "AllDocuments"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: extended_s3_configuration
     properties:
       - api_name: compression_format
@@ -64,22 +100,136 @@ properties:
                         enum_values:
                           - "V1"
                           - "V2"
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
+      - api_name: s3_backup_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
       - api_name: s3_backup_mode
         enum_values:
           - "Disabled"
           - "Enabled"
   - api_name: http_endpoint_configuration
     properties:
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
+      - api_name: request_configuration
+        properties:
+          - api_name: content_encoding
+            enum_values:
+              - "NONE"
+              - "GZIP"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedDataOnly"
           - "AllData"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: iceberg_configuration
     properties:
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedDataOnly"
           - "AllData"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: msk_source_configuration
     properties:
       - api_name: authentication_configuration
@@ -103,22 +253,139 @@ properties:
           - "OneDay"
           - "OneWeek"
           - "OneMonth"
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedDocumentsOnly"
           - "AllDocuments"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: opensearchserverless_configuration
     properties:
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedDocumentsOnly"
           - "AllDocuments"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: redshift_configuration
     properties:
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
+      - api_name: s3_backup_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
       - api_name: s3_backup_mode
         enum_values:
           - "Disabled"
           - "Enabled"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: server_side_encryption
     properties:
       - api_name: key_type
@@ -132,20 +399,92 @@ properties:
           - "JSON_MAPPING"
           - "VARIANT_CONTENT_MAPPING"
           - "VARIANT_CONTENT_AND_METADATA_MAPPING"
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedDataOnly"
           - "AllData"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
   - api_name: splunk_configuration
     properties:
       - api_name: hec_endpoint_type
         enum_values:
           - "Raw"
           - "Event"
+      - api_name: processing_configuration
+        properties:
+          - api_name: processors
+            properties:
+              - api_name: parameters
+                properties:
+                  - api_name: parameter_name
+                    enum_values:
+                      - "LambdaArn"
+                      - "NumberOfRetries"
+                      - "MetadataExtractionQuery"
+                      - "JsonParsingEngine"
+                      - "RoleArn"
+                      - "BufferSizeInMBs"
+                      - "BufferIntervalInSeconds"
+                      - "SubRecordType"
+                      - "Delimiter"
+                      - "CompressionFormat"
+                      - "DataMessageExtraction"
+              - api_name: type
+                enum_values:
+                  - "RecordDeAggregation"
+                  - "Decompression"
+                  - "CloudWatchLogProcessing"
+                  - "Lambda"
+                  - "MetadataExtraction"
+                  - "AppendDelimiterToRecord"
       - api_name: s3_backup_mode
         enum_values:
           - "FailedEventsOnly"
           - "AllEvents"
+      - api_name: s3_configuration
+        properties:
+          - api_name: compression_format
+            enum_values:
+              - "UNCOMPRESSED"
+              - "GZIP"
+              - "ZIP"
+              - "Snappy"
+              - "HADOOP_SNAPPY"
 at_most_one_of_groups:
   - ["elasticsearch_configuration.cluster_endpoint", "elasticsearch_configuration.domain_arn"]
   - ["extended_s3_configuration.data_format_conversion_configuration.input_format_configuration.deserializer.hive_json_ser_de", "extended_s3_configuration.data_format_conversion_configuration.input_format_configuration.deserializer.open_x_json_ser_de"]

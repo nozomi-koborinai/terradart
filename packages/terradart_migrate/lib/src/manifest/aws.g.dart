@@ -10021,11 +10021,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'condition',
           dartName: 'condition',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           repeated: true,
           wrapped: false,
-          helper: 'Apigatewayv2RoutingRuleCondition',
+          variants: <String, String>{
+            'match_base_paths':
+                'Apigatewayv2RoutingRuleConditionMatchBasePaths',
+            'match_headers': 'Apigatewayv2RoutingRuleConditionMatchHeaders',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -24370,10 +24374,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'agent_runtime_artifact',
           dartName: 'agentRuntimeArtifact',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeArtifact',
+          variants: <String, String>{
+            'code_configuration':
+                'BedrockagentcoreAgentRuntimeArtifactCodeConfiguration',
+            'container_configuration':
+                'BedrockagentcoreAgentRuntimeArtifactContainerConfiguration',
+          },
         ),
         MigrateSlot(
           tfName: 'authorizer_configuration',
@@ -24386,11 +24395,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_configuration',
           dartName: 'filesystemConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           repeated: true,
           wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeFilesystemConfiguration',
+          variants: <String, String>{
+            'efs_access_point':
+                'BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint',
+            's3_files_access_point':
+                'BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint',
+            'session_storage':
+                'BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage',
+          },
         ),
         MigrateSlot(
           tfName: 'network_configuration',
@@ -25364,11 +25380,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'credential_provider_configuration',
           dartName: 'credentialProviderConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper:
-              'BedrockagentcoreGatewayTargetCredentialProviderConfiguration',
+          variants: <String, String>{
+            'api_key':
+                'BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey',
+            'caller_iam_credentials':
+                'BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials',
+            'gateway_iam_role':
+                'BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole',
+            'jwt_passthrough':
+                'BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough',
+            'oauth':
+                'BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth',
+          },
         ),
         MigrateSlot(
           tfName: 'metadata_configuration',
@@ -25381,18 +25407,27 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'target_configuration',
           dartName: 'targetConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetConfiguration',
+          variants: <String, String>{
+            'http': 'BedrockagentcoreGatewayTargetConfigurationHttp',
+            'inference': 'BedrockagentcoreGatewayTargetConfigurationInference',
+            'mcp': 'BedrockagentcoreGatewayTargetConfigurationMcp',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -25519,27 +25554,47 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'memory',
           dartName: 'memory',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessMemory',
+          variants: <String, String>{
+            'agentcore_memory_configuration':
+                'BedrockagentcoreHarnessMemoryAgentcoreMemoryConfiguration',
+            'disabled': 'BedrockagentcoreHarnessMemoryDisabled',
+            'managed_memory_configuration':
+                'BedrockagentcoreHarnessMemoryManagedMemoryConfiguration',
+          },
         ),
         MigrateSlot(
           tfName: 'model',
           dartName: 'model',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessModel',
+          variants: <String, String>{
+            'bedrock_model_config':
+                'BedrockagentcoreHarnessModelBedrockModelConfig',
+            'gemini_model_config':
+                'BedrockagentcoreHarnessModelGeminiModelConfig',
+            'litellm_model_config':
+                'BedrockagentcoreHarnessModelLitellmModelConfig',
+            'openai_model_config':
+                'BedrockagentcoreHarnessModelOpenaiModelConfig',
+          },
         ),
         MigrateSlot(
           tfName: 'skill',
           dartName: 'skill',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           repeated: true,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessSkill',
+          variants: <String, String>{
+            'aws_skills': 'BedrockagentcoreHarnessSkillAwsSkills',
+            'git': 'BedrockagentcoreHarnessSkillGit',
+            'path': 'BedrockagentcoreHarnessSkillPath',
+            's3': 'BedrockagentcoreHarnessSkillS3',
+          },
         ),
         MigrateSlot(
           tfName: 'system_prompt',
@@ -33934,9 +33989,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'state',
           dartName: 'state',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'CloudwatchContributorManagedInsightRuleState',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -40343,9 +40398,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'compute_platform',
           dartName: 'computePlatform',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'CodeguruprofilerProfilingGroupComputePlatform',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -48110,10 +48165,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'provider_configuration',
           dartName: 'providerConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'ContinuumIntegrationProviderConfiguration',
+          variants: <String, String>{
+            'github': 'ContinuumIntegrationProviderConfigurationGithub',
+            'gitlab': 'ContinuumIntegrationProviderConfigurationGitlab',
+            's3': 'ContinuumIntegrationProviderConfigurationS3',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -52208,18 +52267,45 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'detail',
           dartName: 'detail',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'DatazonePolicyGrantDetail',
+          variants: <String, String>{
+            'add_to_project_member_pool':
+                'DatazonePolicyGrantDetailAddToProjectMemberPool',
+            'create_asset_type': 'DatazonePolicyGrantDetailCreateAssetType',
+            'create_domain_unit': 'DatazonePolicyGrantDetailCreateDomainUnit',
+            'create_environment': 'DatazonePolicyGrantDetailCreateEnvironment',
+            'create_environment_from_blueprint':
+                'DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint',
+            'create_environment_profile':
+                'DatazonePolicyGrantDetailCreateEnvironmentProfile',
+            'create_form_type': 'DatazonePolicyGrantDetailCreateFormType',
+            'create_glossary': 'DatazonePolicyGrantDetailCreateGlossary',
+            'create_project': 'DatazonePolicyGrantDetailCreateProject',
+            'create_project_from_project_profile':
+                'DatazonePolicyGrantDetailCreateProjectFromProjectProfile',
+            'delegate_create_environment_profile':
+                'DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile',
+            'override_domain_unit_owners':
+                'DatazonePolicyGrantDetailOverrideDomainUnitOwners',
+            'override_project_owners':
+                'DatazonePolicyGrantDetailOverrideProjectOwners',
+            'use_asset_type': 'DatazonePolicyGrantDetailUseAssetType',
+          },
         ),
         MigrateSlot(
           tfName: 'principal',
           dartName: 'principal',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'DatazonePolicyGrantPrincipal',
+          variants: <String, String>{
+            'domain_unit': 'DatazonePolicyGrantPrincipalDomainUnit',
+            'group': 'DatazonePolicyGrantPrincipalGroup',
+            'project': 'DatazonePolicyGrantPrincipalProject',
+            'user': 'DatazonePolicyGrantPrincipalUser',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -58836,9 +58922,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'trust_type',
           dartName: 'trustType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DirectoryServiceTrustType',
         ),
       ],
       getters: <MigrateGetter>[
@@ -70958,9 +71044,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'http_endpoint',
           dartName: 'httpEndpoint',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Ec2InstanceMetadataDefaultsHttpEndpoint',
         ),
         MigrateSlot(
           tfName: 'http_put_response_hop_limit',
@@ -70972,16 +71058,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'http_tokens',
           dartName: 'httpTokens',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Ec2InstanceMetadataDefaultsHttpTokens',
         ),
         MigrateSlot(
           tfName: 'instance_metadata_tags',
           dartName: 'instanceMetadataTags',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Ec2InstanceMetadataDefaultsInstanceMetadataTags',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -105807,9 +105893,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'status',
           dartName: 'status',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ImagebuilderLifecyclePolicyStatus',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -117804,10 +117890,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'logging',
           dartName: 'logging',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'LambdamicrovmsMicrovmLogging',
+          variants: <String, String>{
+            'cloudwatch': 'LambdamicrovmsMicrovmLoggingCloudwatch',
+            'disabled': 'LambdamicrovmsMicrovmLoggingDisabled',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -141698,9 +141787,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'autonomous_maintenance_schedule_type',
           dartName: 'autonomousMaintenanceScheduleType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseAutonomousMaintenanceScheduleType',
         ),
         MigrateSlot(
           tfName: 'backup_retention_period_in_days',
@@ -141754,9 +141843,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'database_edition',
           dartName: 'databaseEdition',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseEdition',
         ),
         MigrateSlot(
           tfName: 'db_name',
@@ -141775,9 +141864,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'db_workload',
           dartName: 'dbWorkload',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseDbWorkload',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -141846,9 +141935,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'license_model',
           dartName: 'licenseModel',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseLicenseModel',
         ),
         MigrateSlot(
           tfName: 'local_adg_auto_failover_max_data_loss_limit',
@@ -141875,16 +141964,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'open_mode',
           dartName: 'openMode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseOpenMode',
         ),
         MigrateSlot(
           tfName: 'permission_level',
           dartName: 'permissionLevel',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabasePermissionLevel',
         ),
         MigrateSlot(
           tfName: 'private_endpoint_ip',
@@ -141903,9 +141992,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'refreshable_mode',
           dartName: 'refreshableMode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseRefreshableMode',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -141924,9 +142013,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source',
           dartName: 'source',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseSource',
         ),
         MigrateSlot(
           tfName: 'standby_allowlisted_ips',
@@ -141938,9 +142027,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'standby_allowlisted_ips_source',
           dartName: 'standbyAllowlistedIpsSource',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbAutonomousDatabaseStandbyAllowlistedIpsSource',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -142002,10 +142091,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_configuration',
           dartName: 'sourceConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'OdbAutonomousDatabaseSourceConfiguration',
+          variants: <String, String>{
+            'clone_to_refreshable':
+                'OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable',
+            'cross_region_data_guard':
+                'OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard',
+            'cross_region_disaster_recovery':
+                'OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery',
+            'database_clone':
+                'OdbAutonomousDatabaseSourceConfigurationDatabaseClone',
+            'point_in_time_restore':
+                'OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore',
+            'restore_from_backup':
+                'OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup',
+          },
         ),
         MigrateSlot(
           tfName: 'transportable_tablespace',
@@ -143937,9 +144039,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'license_model',
           dartName: 'licenseModel',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OdbCloudVmClusterLicenseModel',
         ),
         MigrateSlot(
           tfName: 'memory_size_in_gbs',
@@ -152449,10 +152551,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'destination',
           dartName: 'destination',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'PrometheusScraperDestination',
+          variants: <String, String>{
+            'amp': 'PrometheusScraperDestinationAmp',
+            'cloudwatch': 'PrometheusScraperDestinationCloudwatch',
+          },
         ),
         MigrateSlot(
           tfName: 'exporter',
@@ -152473,10 +152578,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source',
           dartName: 'source',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'PrometheusScraperSource',
+          variants: <String, String>{
+            'eks': 'PrometheusScraperSourceEks',
+            'vpc': 'PrometheusScraperSourceVpc',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -162441,11 +162549,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'service_integration',
           dartName: 'serviceIntegration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           repeated: true,
           wrapped: false,
-          helper: 'RedshiftIdcApplicationServiceIntegration',
+          variants: <String, String>{
+            'lake_formation':
+                'RedshiftIdcApplicationServiceIntegrationLakeFormation',
+            'redshift': 'RedshiftIdcApplicationServiceIntegrationRedshift',
+            's3_access_grants':
+                'RedshiftIdcApplicationServiceIntegrationS3AccessGrants',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -165204,10 +165318,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'resource_configuration',
           dartName: 'resourceConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'Resiliencehubv2InputSourceResourceConfiguration',
+          variants: <String, String>{
+            'cfn_stack_arn':
+                'Resiliencehubv2InputSourceResourceConfigurationCfnStackArn',
+            'design_file_s3_url':
+                'Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url',
+            'eks': 'Resiliencehubv2InputSourceResourceConfigurationEks',
+            'resource_tag':
+                'Resiliencehubv2InputSourceResourceConfigurationResourceTag',
+            'tf_state_file_url':
+                'Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -173941,9 +174065,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_redundancy',
           dartName: 'dataRedundancy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'S3DirectoryBucketDataRedundancy',
         ),
         MigrateSlot(
           tfName: 'force_destroy',
@@ -173969,9 +174093,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'S3DirectoryBucketType',
         ),
         MigrateSlot(
           tfName: 'location',
@@ -184503,10 +184627,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'connector_provider',
           dartName: 'connectorProvider',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'SecurityhubConnectorV2ConnectorProvider',
+          variants: <String, String>{
+            'azure': 'SecurityhubConnectorV2ConnectorProviderAzure',
+            'jira_cloud': 'SecurityhubConnectorV2ConnectorProviderJiraCloud',
+            'service_now': 'SecurityhubConnectorV2ConnectorProviderServiceNow',
+          },
         ),
       ],
       getters: <MigrateGetter>[
@@ -203527,9 +203655,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_color',
           dartName: 'accountColor',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'UxcAccountCustomizationsAccountColor',
         ),
         MigrateSlot(
           tfName: 'visible_regions',
@@ -210021,9 +210149,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'VpclatticeResourceConfigurationType',
         ),
         MigrateSlot(
           tfName: 'resource_configuration_definition',
@@ -218320,24 +218448,33 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'AccountaccessEntitlementIdentityCenter': MigrateHelper(
-      className: 'AccountaccessEntitlementIdentityCenter',
+    'AccountaccessEntitlementIdentityCenterGroupId': MigrateHelper(
+      className: 'AccountaccessEntitlementIdentityCenterGroupId',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'group_id',
           dartName: 'groupId',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
+      ],
+      shorthand: 'groupId',
+    ),
+    'AccountaccessEntitlementIdentityCenterUserId': MigrateHelper(
+      className: 'AccountaccessEntitlementIdentityCenterUserId',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'user_id',
           dartName: 'userId',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
       ],
+      shorthand: 'userId',
     ),
     'AccountaccessEntitlementPrincipal': MigrateHelper(
       className: 'AccountaccessEntitlementPrincipal',
@@ -218345,10 +218482,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'identity_center',
           dartName: 'identityCenter',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'AccountaccessEntitlementIdentityCenter',
+          variants: <String, String>{
+            'group_id': 'AccountaccessEntitlementIdentityCenterGroupId',
+            'user_id': 'AccountaccessEntitlementIdentityCenterUserId',
+          },
         ),
       ],
     ),
@@ -218837,10 +218977,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'AgentregistryRegistryPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'AgentregistryRegistryPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'private_endpoint_override',
@@ -218937,26 +219082,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'AgentregistryRegistryPrivateEndpoint': MigrateHelper(
-      className: 'AgentregistryRegistryPrivateEndpoint',
+    'AgentregistryRegistryPrivateEndpointManagedVpcResource': MigrateHelper(
+      className: 'AgentregistryRegistryPrivateEndpointManagedVpcResource',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'managed_vpc_resource',
           dartName: 'managedVpcResource',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'AgentregistryRegistryManagedVpcResource',
         ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'AgentregistryRegistrySelfManagedLatticeResource',
-        ),
       ],
+      shorthand: 'managedVpcResource',
     ),
     'AgentregistryRegistryPrivateEndpointOverride': MigrateHelper(
       className: 'AgentregistryRegistryPrivateEndpointOverride',
@@ -218971,13 +219110,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'AgentregistryRegistryPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'AgentregistryRegistryPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
       ],
     ),
+    'AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'AgentregistryRegistryPrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'AgentregistryRegistrySelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
+        ),
     'AgentregistryRegistrySelfManagedLatticeResource': MigrateHelper(
       className: 'AgentregistryRegistrySelfManagedLatticeResource',
       slots: <MigrateSlot>[
@@ -221394,26 +221555,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'Apigatewayv2RoutingRuleCondition': MigrateHelper(
-      className: 'Apigatewayv2RoutingRuleCondition',
+    'Apigatewayv2RoutingRuleConditionMatchBasePaths': MigrateHelper(
+      className: 'Apigatewayv2RoutingRuleConditionMatchBasePaths',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'match_base_paths',
           dartName: 'matchBasePaths',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'Apigatewayv2RoutingRuleMatchBasePaths',
         ),
+      ],
+      shorthand: 'matchBasePaths',
+    ),
+    'Apigatewayv2RoutingRuleConditionMatchHeaders': MigrateHelper(
+      className: 'Apigatewayv2RoutingRuleConditionMatchHeaders',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'match_headers',
           dartName: 'matchHeaders',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'Apigatewayv2RoutingRuleMatchHeaders',
         ),
       ],
+      shorthand: 'matchHeaders',
     ),
     'Apigatewayv2RoutingRuleInvokeApi': MigrateHelper(
       className: 'Apigatewayv2RoutingRuleInvokeApi',
@@ -238287,6 +238457,40 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'BedrockagentDataSourceBedrockDataAutomationConfigurationChoice':
+        MigrateHelper(
+          className:
+              'BedrockagentDataSourceBedrockDataAutomationConfigurationChoice',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'bedrock_data_automation_configuration',
+              dartName: 'bedrockDataAutomationConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentDataSourceBedrockDataAutomationConfiguration',
+            ),
+          ],
+          shorthand: 'bedrockDataAutomationConfiguration',
+        ),
+    'BedrockagentDataSourceBedrockFoundationModelConfiguration': MigrateHelper(
+      className: 'BedrockagentDataSourceBedrockFoundationModelConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'bedrock_foundation_model_configuration',
+          dartName: 'bedrockFoundationModelConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper:
+              'BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration',
+        ),
+      ],
+      shorthand: 'bedrockFoundationModelConfiguration',
+    ),
     'BedrockagentDataSourceChunkingConfiguration': MigrateHelper(
       className: 'BedrockagentDataSourceChunkingConfiguration',
       slots: <MigrateSlot>[
@@ -238326,53 +238530,26 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentDataSourceType',
         ),
         MigrateSlot(
-          tfName: 'confluence_configuration',
-          dartName: 'confluenceConfiguration',
-          kind: MigrateSlotKind.helper,
+          tfName: '',
+          dartName: 'connector',
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentDataSourceConfluenceConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'managed_knowledge_base_connector_configuration',
-          dartName: 'managedKnowledgeBaseConnectorConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 's3_configuration',
-          dartName: 's3Configuration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentDataSourceS3Configuration',
-        ),
-        MigrateSlot(
-          tfName: 'salesforce_configuration',
-          dartName: 'salesforceConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentDataSourceSalesforceConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'share_point_configuration',
-          dartName: 'sharePointConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentDataSourceSharePointConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'web_configuration',
-          dartName: 'webConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentDataSourceWebConfiguration',
+          merged: true,
+          variants: <String, String>{
+            'confluence_configuration':
+                'BedrockagentDataSourceConnectorConfluenceConfiguration',
+            'managed_knowledge_base_connector_configuration':
+                'BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration',
+            's3_configuration':
+                'BedrockagentDataSourceConnectorS3Configuration',
+            'salesforce_configuration':
+                'BedrockagentDataSourceConnectorSalesforceConfiguration',
+            'share_point_configuration':
+                'BedrockagentDataSourceConnectorSharePointConfiguration',
+            'web_configuration':
+                'BedrockagentDataSourceConnectorWebConfiguration',
+          },
         ),
       ],
     ),
@@ -238449,6 +238626,99 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             ),
           ],
         ),
+    'BedrockagentDataSourceConnectorConfluenceConfiguration': MigrateHelper(
+      className: 'BedrockagentDataSourceConnectorConfluenceConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'confluence_configuration',
+          dartName: 'confluenceConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentDataSourceConfluenceConfiguration',
+        ),
+      ],
+      shorthand: 'confluenceConfiguration',
+    ),
+    'BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentDataSourceConnectorManagedKnowledgeBaseConnectorConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'managed_knowledge_base_connector_configuration',
+              dartName: 'managedKnowledgeBaseConnectorConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration',
+            ),
+          ],
+          shorthand: 'managedKnowledgeBaseConnectorConfiguration',
+        ),
+    'BedrockagentDataSourceConnectorS3Configuration': MigrateHelper(
+      className: 'BedrockagentDataSourceConnectorS3Configuration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 's3_configuration',
+          dartName: 's3Configuration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentDataSourceS3Configuration',
+        ),
+      ],
+      shorthand: 's3Configuration',
+    ),
+    'BedrockagentDataSourceConnectorSalesforceConfiguration': MigrateHelper(
+      className: 'BedrockagentDataSourceConnectorSalesforceConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'salesforce_configuration',
+          dartName: 'salesforceConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentDataSourceSalesforceConfiguration',
+        ),
+      ],
+      shorthand: 'salesforceConfiguration',
+    ),
+    'BedrockagentDataSourceConnectorSharePointConfiguration': MigrateHelper(
+      className: 'BedrockagentDataSourceConnectorSharePointConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'share_point_configuration',
+          dartName: 'sharePointConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentDataSourceSharePointConfiguration',
+        ),
+      ],
+      shorthand: 'sharePointConfiguration',
+    ),
+    'BedrockagentDataSourceConnectorWebConfiguration': MigrateHelper(
+      className: 'BedrockagentDataSourceConnectorWebConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'web_configuration',
+          dartName: 'webConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentDataSourceWebConfiguration',
+        ),
+      ],
+      shorthand: 'webConfiguration',
+    ),
     'BedrockagentDataSourceContextEnrichmentConfiguration': MigrateHelper(
       className: 'BedrockagentDataSourceContextEnrichmentConfiguration',
       slots: <MigrateSlot>[
@@ -238533,25 +238803,19 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       className: 'BedrockagentDataSourceDaily',
       slots: <MigrateSlot>[],
     ),
-    'BedrockagentDataSourceDayOfMonth': MigrateHelper(
-      className: 'BedrockagentDataSourceDayOfMonth',
+    'BedrockagentDataSourceDayOfMonthDayNumber': MigrateHelper(
+      className: 'BedrockagentDataSourceDayOfMonthDayNumber',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'day_number',
           dartName: 'dayNumber',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'num',
         ),
-        MigrateSlot(
-          tfName: 'last_day_of_month',
-          dartName: 'lastDayOfMonth',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentDataSourceLastDayOfMonth',
-        ),
       ],
+      shorthand: 'dayNumber',
     ),
     'BedrockagentDataSourceDeletionProtectionConfiguration': MigrateHelper(
       className: 'BedrockagentDataSourceDeletionProtectionConfiguration',
@@ -238700,6 +238964,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       className: 'BedrockagentDataSourceLastDayOfMonth',
       slots: <MigrateSlot>[],
     ),
+    'BedrockagentDataSourceLastDayOfMonthChoice': MigrateHelper(
+      className: 'BedrockagentDataSourceLastDayOfMonthChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'last_day_of_month',
+          dartName: 'lastDayOfMonth',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentDataSourceLastDayOfMonth',
+        ),
+      ],
+      shorthand: 'lastDayOfMonth',
+    ),
     'BedrockagentDataSourceLevelConfiguration': MigrateHelper(
       className: 'BedrockagentDataSourceLevelConfiguration',
       slots: <MigrateSlot>[
@@ -238743,10 +239022,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'sync_schedule',
               dartName: 'syncSchedule',
-              kind: MigrateSlotKind.helper,
+              kind: MigrateSlotKind.sealed,
               required: false,
               wrapped: false,
-              helper: 'BedrockagentDataSourceSyncSchedule',
+              variants: <String, String>{
+                'daily': 'BedrockagentDataSourceSyncScheduleDaily',
+                'monthly': 'BedrockagentDataSourceSyncScheduleMonthly',
+                'weekly': 'BedrockagentDataSourceSyncScheduleWeekly',
+              },
             ),
           ],
         ),
@@ -238785,10 +239068,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'day_of_month',
           dartName: 'dayOfMonth',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentDataSourceDayOfMonth',
+          variants: <String, String>{
+            'day_number': 'BedrockagentDataSourceDayOfMonthDayNumber',
+            'last_day_of_month': 'BedrockagentDataSourceLastDayOfMonthChoice',
+          },
         ),
       ],
     ),
@@ -238803,21 +239089,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentDataSourceParsingStrategy',
         ),
         MigrateSlot(
-          tfName: 'bedrock_data_automation_configuration',
-          dartName: 'bedrockDataAutomationConfiguration',
-          kind: MigrateSlotKind.helper,
+          tfName: '',
+          dartName: 'bedrock',
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentDataSourceBedrockDataAutomationConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'bedrock_foundation_model_configuration',
-          dartName: 'bedrockFoundationModelConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'BedrockagentDataSourceParsingConfigurationBedrockFoundationModelConfiguration',
+          merged: true,
+          variants: <String, String>{
+            'bedrock_data_automation_configuration':
+                'BedrockagentDataSourceBedrockDataAutomationConfigurationChoice',
+            'bedrock_foundation_model_configuration':
+                'BedrockagentDataSourceBedrockFoundationModelConfiguration',
+          },
         ),
       ],
     ),
@@ -239140,8 +239423,8 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           ],
           shorthand: 'semanticChunkingConfiguration',
         ),
-    'BedrockagentDataSourceSyncSchedule': MigrateHelper(
-      className: 'BedrockagentDataSourceSyncSchedule',
+    'BedrockagentDataSourceSyncScheduleDaily': MigrateHelper(
+      className: 'BedrockagentDataSourceSyncScheduleDaily',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'daily',
@@ -239149,25 +239432,41 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentDataSourceDaily',
         ),
+      ],
+      shorthand: 'daily',
+    ),
+    'BedrockagentDataSourceSyncScheduleMonthly': MigrateHelper(
+      className: 'BedrockagentDataSourceSyncScheduleMonthly',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'monthly',
           dartName: 'monthly',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentDataSourceMonthly',
         ),
+      ],
+      shorthand: 'monthly',
+    ),
+    'BedrockagentDataSourceSyncScheduleWeekly': MigrateHelper(
+      className: 'BedrockagentDataSourceSyncScheduleWeekly',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'weekly',
           dartName: 'weekly',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentDataSourceWeekly',
         ),
       ],
+      shorthand: 'weekly',
     ),
     'BedrockagentDataSourceTransformation': MigrateHelper(
       className: 'BedrockagentDataSourceTransformation',
@@ -240654,36 +240953,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentKnowledgeBaseConfigurationType',
         ),
         MigrateSlot(
-          tfName: 'kendra_knowledge_base_configuration',
-          dartName: 'kendraKnowledgeBaseConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          tfName: '',
+          dartName: 'knowledgeBaseConfiguration',
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'managed_knowledge_base_configuration',
-          dartName: 'managedKnowledgeBaseConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'sql_knowledge_base_configuration',
-          dartName: 'sqlKnowledgeBaseConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'vector_knowledge_base_configuration',
-          dartName: 'vectorKnowledgeBaseConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration',
+          merged: true,
+          variants: <String, String>{
+            'kendra_knowledge_base_configuration':
+                'BedrockagentKnowledgeBaseKendraKnowledgeBaseConfigurationChoice',
+            'managed_knowledge_base_configuration':
+                'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfigurationChoice',
+            'sql_knowledge_base_configuration':
+                'BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationChoice',
+            'vector_knowledge_base_configuration':
+                'BedrockagentKnowledgeBaseVectorKnowledgeBaseConfigurationChoice',
+          },
         ),
       ],
     ),
@@ -240718,6 +241003,36 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           helper: 'BedrockagentKnowledgeBaseBedrockEmbeddingModelConfiguration',
         ),
       ],
+    ),
+    'BedrockagentKnowledgeBaseEngineProvisionedConfiguration': MigrateHelper(
+      className: 'BedrockagentKnowledgeBaseEngineProvisionedConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'provisioned_configuration',
+          dartName: 'provisionedConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentKnowledgeBaseProvisionedConfiguration',
+        ),
+      ],
+      shorthand: 'provisionedConfiguration',
+    ),
+    'BedrockagentKnowledgeBaseEngineServerlessConfiguration': MigrateHelper(
+      className: 'BedrockagentKnowledgeBaseEngineServerlessConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'serverless_configuration',
+          dartName: 'serverlessConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentKnowledgeBaseServerlessConfiguration',
+        ),
+      ],
+      shorthand: 'serverlessConfiguration',
     ),
     'BedrockagentKnowledgeBaseGenerationContext': MigrateHelper(
       className: 'BedrockagentKnowledgeBaseGenerationContext',
@@ -240755,6 +241070,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'BedrockagentKnowledgeBaseKendraKnowledgeBaseConfigurationChoice':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseKendraKnowledgeBaseConfigurationChoice',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'kendra_knowledge_base_configuration',
+              dartName: 'kendraKnowledgeBaseConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration',
+            ),
+          ],
+          shorthand: 'kendraKnowledgeBaseConfiguration',
+        ),
     'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration': MigrateHelper(
       className: 'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration',
       slots: <MigrateSlot>[
@@ -240790,6 +241123,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfigurationChoice':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfigurationChoice',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'managed_knowledge_base_configuration',
+              dartName: 'managedKnowledgeBaseConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration',
+            ),
+          ],
+          shorthand: 'managedKnowledgeBaseConfiguration',
+        ),
     'BedrockagentKnowledgeBaseMongoDbAtlasConfiguration': MigrateHelper(
       className: 'BedrockagentKnowledgeBaseMongoDbAtlasConfiguration',
       slots: <MigrateSlot>[
@@ -241087,20 +241438,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentKnowledgeBaseQueryEngineConfigurationType',
         ),
         MigrateSlot(
-          tfName: 'provisioned_configuration',
-          dartName: 'provisionedConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          tfName: '',
+          dartName: 'engine',
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseProvisionedConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'serverless_configuration',
-          dartName: 'serverlessConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseServerlessConfiguration',
+          merged: true,
+          variants: <String, String>{
+            'provisioned_configuration':
+                'BedrockagentKnowledgeBaseEngineProvisionedConfiguration',
+            'serverless_configuration':
+                'BedrockagentKnowledgeBaseEngineServerlessConfiguration',
+          },
         ),
       ],
     ),
@@ -241313,21 +241662,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
               dartType: 'BedrockagentKnowledgeBaseRedshiftConfigurationType',
             ),
             MigrateSlot(
-              tfName: 'aws_data_catalog_configuration',
-              dartName: 'awsDataCatalogConfiguration',
-              kind: MigrateSlotKind.helper,
-              required: false,
+              tfName: '',
+              dartName: 'storage',
+              kind: MigrateSlotKind.sealed,
+              required: true,
               wrapped: false,
-              helper: 'BedrockagentKnowledgeBaseAwsDataCatalogConfiguration',
-            ),
-            MigrateSlot(
-              tfName: 'redshift_configuration',
-              dartName: 'redshiftConfiguration',
-              kind: MigrateSlotKind.helper,
-              required: false,
-              wrapped: false,
-              helper:
-                  'BedrockagentKnowledgeBaseStorageConfigurationRedshiftConfiguration',
+              merged: true,
+              variants: <String, String>{
+                'aws_data_catalog_configuration':
+                    'BedrockagentKnowledgeBaseStorageAwsDataCatalogConfiguration',
+                'redshift_configuration':
+                    'BedrockagentKnowledgeBaseStorageRedshiftConfiguration',
+              },
             ),
           ],
         ),
@@ -241461,6 +241807,40 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationChoice':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationChoice',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'sql_knowledge_base_configuration',
+              dartName: 'sqlKnowledgeBaseConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration',
+            ),
+          ],
+          shorthand: 'sqlKnowledgeBaseConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseStorageAwsDataCatalogConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseStorageAwsDataCatalogConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'aws_data_catalog_configuration',
+              dartName: 'awsDataCatalogConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentKnowledgeBaseAwsDataCatalogConfiguration',
+            ),
+          ],
+          shorthand: 'awsDataCatalogConfiguration',
+        ),
     'BedrockagentKnowledgeBaseStorageConfiguration': MigrateHelper(
       className: 'BedrockagentKnowledgeBaseStorageConfiguration',
       slots: <MigrateSlot>[
@@ -241472,69 +241852,30 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentKnowledgeBaseStorageConfigurationType',
         ),
         MigrateSlot(
-          tfName: 'mongo_db_atlas_configuration',
-          dartName: 'mongoDbAtlasConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          tfName: '',
+          dartName: 'vectorStore',
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseMongoDbAtlasConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'neptune_analytics_configuration',
-          dartName: 'neptuneAnalyticsConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'opensearch_managed_cluster_configuration',
-          dartName: 'opensearchManagedClusterConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'opensearch_serverless_configuration',
-          dartName: 'opensearchServerlessConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseOpensearchServerlessConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'pinecone_configuration',
-          dartName: 'pineconeConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBasePineconeConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'rds_configuration',
-          dartName: 'rdsConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseRdsConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 'redis_enterprise_cloud_configuration',
-          dartName: 'redisEnterpriseCloudConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration',
-        ),
-        MigrateSlot(
-          tfName: 's3_vectors_configuration',
-          dartName: 's3VectorsConfiguration',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentKnowledgeBaseS3VectorsConfiguration',
+          merged: true,
+          variants: <String, String>{
+            'mongo_db_atlas_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreMongoDbAtlasConfiguration',
+            'neptune_analytics_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreNeptuneAnalyticsConfiguration',
+            'opensearch_managed_cluster_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreOpensearchManagedClusterConfiguration',
+            'opensearch_serverless_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreOpensearchServerlessConfiguration',
+            'pinecone_configuration':
+                'BedrockagentKnowledgeBaseVectorStorePineconeConfiguration',
+            'rds_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreRdsConfiguration',
+            'redis_enterprise_cloud_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreRedisEnterpriseCloudConfiguration',
+            's3_vectors_configuration':
+                'BedrockagentKnowledgeBaseVectorStoreS3VectorsConfiguration',
+          },
         ),
       ],
     ),
@@ -241571,6 +241912,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           helper: 'BedrockagentKnowledgeBaseS3Location',
         ),
       ],
+    ),
+    'BedrockagentKnowledgeBaseStorageRedshiftConfiguration': MigrateHelper(
+      className: 'BedrockagentKnowledgeBaseStorageRedshiftConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'redshift_configuration',
+          dartName: 'redshiftConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper:
+              'BedrockagentKnowledgeBaseStorageConfigurationRedshiftConfiguration',
+        ),
+      ],
+      shorthand: 'redshiftConfiguration',
     ),
     'BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration':
         MigrateHelper(
@@ -241650,6 +242007,157 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
               'BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration',
         ),
       ],
+    ),
+    'BedrockagentKnowledgeBaseVectorKnowledgeBaseConfigurationChoice':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseVectorKnowledgeBaseConfigurationChoice',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'vector_knowledge_base_configuration',
+              dartName: 'vectorKnowledgeBaseConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration',
+            ),
+          ],
+          shorthand: 'vectorKnowledgeBaseConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseVectorStoreMongoDbAtlasConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseVectorStoreMongoDbAtlasConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'mongo_db_atlas_configuration',
+              dartName: 'mongoDbAtlasConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentKnowledgeBaseMongoDbAtlasConfiguration',
+            ),
+          ],
+          shorthand: 'mongoDbAtlasConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseVectorStoreNeptuneAnalyticsConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseVectorStoreNeptuneAnalyticsConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'neptune_analytics_configuration',
+              dartName: 'neptuneAnalyticsConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration',
+            ),
+          ],
+          shorthand: 'neptuneAnalyticsConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseVectorStoreOpensearchManagedClusterConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseVectorStoreOpensearchManagedClusterConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'opensearch_managed_cluster_configuration',
+              dartName: 'opensearchManagedClusterConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration',
+            ),
+          ],
+          shorthand: 'opensearchManagedClusterConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseVectorStoreOpensearchServerlessConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseVectorStoreOpensearchServerlessConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'opensearch_serverless_configuration',
+              dartName: 'opensearchServerlessConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentKnowledgeBaseOpensearchServerlessConfiguration',
+            ),
+          ],
+          shorthand: 'opensearchServerlessConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseVectorStorePineconeConfiguration': MigrateHelper(
+      className: 'BedrockagentKnowledgeBaseVectorStorePineconeConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'pinecone_configuration',
+          dartName: 'pineconeConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentKnowledgeBasePineconeConfiguration',
+        ),
+      ],
+      shorthand: 'pineconeConfiguration',
+    ),
+    'BedrockagentKnowledgeBaseVectorStoreRdsConfiguration': MigrateHelper(
+      className: 'BedrockagentKnowledgeBaseVectorStoreRdsConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'rds_configuration',
+          dartName: 'rdsConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentKnowledgeBaseRdsConfiguration',
+        ),
+      ],
+      shorthand: 'rdsConfiguration',
+    ),
+    'BedrockagentKnowledgeBaseVectorStoreRedisEnterpriseCloudConfiguration':
+        MigrateHelper(
+          className:
+              'BedrockagentKnowledgeBaseVectorStoreRedisEnterpriseCloudConfiguration',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'redis_enterprise_cloud_configuration',
+              dartName: 'redisEnterpriseCloudConfiguration',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration',
+            ),
+          ],
+          shorthand: 'redisEnterpriseCloudConfiguration',
+        ),
+    'BedrockagentKnowledgeBaseVectorStoreS3VectorsConfiguration': MigrateHelper(
+      className: 'BedrockagentKnowledgeBaseVectorStoreS3VectorsConfiguration',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 's3_vectors_configuration',
+          dartName: 's3VectorsConfiguration',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentKnowledgeBaseS3VectorsConfiguration',
+        ),
+      ],
+      shorthand: 's3VectorsConfiguration',
     ),
     'BedrockagentKnowledgeBaseVideo': MigrateHelper(
       className: 'BedrockagentKnowledgeBaseVideo',
@@ -242243,26 +242751,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreAgentRuntimeArtifact': MigrateHelper(
-      className: 'BedrockagentcoreAgentRuntimeArtifact',
+    'BedrockagentcoreAgentRuntimeArtifactCodeConfiguration': MigrateHelper(
+      className: 'BedrockagentcoreAgentRuntimeArtifactCodeConfiguration',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'code_configuration',
           dartName: 'codeConfiguration',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreAgentRuntimeCodeConfiguration',
         ),
+      ],
+      shorthand: 'codeConfiguration',
+    ),
+    'BedrockagentcoreAgentRuntimeArtifactContainerConfiguration': MigrateHelper(
+      className: 'BedrockagentcoreAgentRuntimeArtifactContainerConfiguration',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'container_configuration',
           dartName: 'containerConfiguration',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreAgentRuntimeContainerConfiguration',
         ),
       ],
+      shorthand: 'containerConfiguration',
     ),
     'BedrockagentcoreAgentRuntimeAuthorizerConfiguration': MigrateHelper(
       className: 'BedrockagentcoreAgentRuntimeAuthorizerConfiguration',
@@ -242446,10 +242963,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimePrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'private_endpoint_overrides',
@@ -242481,35 +243003,57 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreAgentRuntimeFilesystemConfiguration': MigrateHelper(
-      className: 'BedrockagentcoreAgentRuntimeFilesystemConfiguration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'efs_access_point',
-          dartName: 'efsAccessPoint',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeEfsAccessPoint',
+    'BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'efs_access_point',
+              dartName: 'efsAccessPoint',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreAgentRuntimeEfsAccessPoint',
+            ),
+          ],
+          shorthand: 'efsAccessPoint',
         ),
-        MigrateSlot(
-          tfName: 's3_files_access_point',
-          dartName: 's3FilesAccessPoint',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeS3FilesAccessPoint',
+    'BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 's3_files_access_point',
+              dartName: 's3FilesAccessPoint',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreAgentRuntimeS3FilesAccessPoint',
+            ),
+          ],
+          shorthand: 's3FilesAccessPoint',
         ),
-        MigrateSlot(
-          tfName: 'session_storage',
-          dartName: 'sessionStorage',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeSessionStorage',
+    'BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'session_storage',
+              dartName: 'sessionStorage',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreAgentRuntimeSessionStorage',
+            ),
+          ],
+          shorthand: 'sessionStorage',
         ),
-      ],
-    ),
     'BedrockagentcoreAgentRuntimeHostingEnvironment': MigrateHelper(
       className: 'BedrockagentcoreAgentRuntimeHostingEnvironment',
       slots: <MigrateSlot>[
@@ -242617,27 +243161,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreAgentRuntimePrivateEndpoint': MigrateHelper(
-      className: 'BedrockagentcoreAgentRuntimePrivateEndpoint',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'managed_vpc_resource',
-          dartName: 'managedVpcResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeManagedVpcResource',
+    'BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'managed_vpc_resource',
+              dartName: 'managedVpcResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreAgentRuntimeManagedVpcResource',
+            ),
+          ],
+          shorthand: 'managedVpcResource',
         ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimeSelfManagedLatticeResource',
-        ),
-      ],
-    ),
     'BedrockagentcoreAgentRuntimePrivateEndpointOverrides': MigrateHelper(
       className: 'BedrockagentcoreAgentRuntimePrivateEndpointOverrides',
       slots: <MigrateSlot>[
@@ -242651,13 +243191,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreAgentRuntimePrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource',
+          },
         ),
       ],
     ),
+    'BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreAgentRuntimeSelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
+        ),
     'BedrockagentcoreAgentRuntimeProtocolConfiguration': MigrateHelper(
       className: 'BedrockagentcoreAgentRuntimeProtocolConfiguration',
       slots: <MigrateSlot>[
@@ -243491,10 +244053,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreGatewayPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'private_endpoint_overrides',
@@ -243699,26 +244266,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayPrivateEndpoint': MigrateHelper(
-      className: 'BedrockagentcoreGatewayPrivateEndpoint',
+    'BedrockagentcoreGatewayPrivateEndpointManagedVpcResource': MigrateHelper(
+      className: 'BedrockagentcoreGatewayPrivateEndpointManagedVpcResource',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'managed_vpc_resource',
           dartName: 'managedVpcResource',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayManagedVpcResource',
         ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewaySelfManagedLatticeResource',
-        ),
       ],
+      shorthand: 'managedVpcResource',
     ),
     'BedrockagentcoreGatewayPrivateEndpointOverrides': MigrateHelper(
       className: 'BedrockagentcoreGatewayPrivateEndpointOverrides',
@@ -243733,13 +244294,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreGatewayPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
       ],
     ),
+    'BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayPrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreGatewaySelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
+        ),
     'BedrockagentcoreGatewayProtocolConfiguration': MigrateHelper(
       className: 'BedrockagentcoreGatewayProtocolConfiguration',
       slots: <MigrateSlot>[
@@ -244275,34 +244858,65 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetConfiguration': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetConfiguration',
+    'BedrockagentcoreGatewayTargetConfigurationHttp': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetConfigurationHttp',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'http',
           dartName: 'http',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetHttp',
+          positional: true,
+          variants: <String, String>{
+            'agentcore_runtime':
+                'BedrockagentcoreGatewayTargetHttpAgentcoreRuntime',
+            'passthrough': 'BedrockagentcoreGatewayTargetHttpPassthrough',
+          },
         ),
+      ],
+      shorthand: 'http',
+    ),
+    'BedrockagentcoreGatewayTargetConfigurationInference': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetConfigurationInference',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'inference',
           dartName: 'inference',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetInference',
+          positional: true,
+          variants: <String, String>{
+            'connector':
+                'BedrockagentcoreGatewayTargetInferenceConnectorChoice',
+            'provider': 'BedrockagentcoreGatewayTargetInferenceProvider',
+          },
         ),
+      ],
+      shorthand: 'inference',
+    ),
+    'BedrockagentcoreGatewayTargetConfigurationMcp': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetConfigurationMcp',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'mcp',
           dartName: 'mcp',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetMcp',
+          positional: true,
+          variants: <String, String>{
+            'api_gateway': 'BedrockagentcoreGatewayTargetMcpApiGateway',
+            'connector': 'BedrockagentcoreGatewayTargetMcpConnectorChoice',
+            'lambda': 'BedrockagentcoreGatewayTargetMcpLambda',
+            'mcp_server': 'BedrockagentcoreGatewayTargetMcpServerChoice',
+            'open_api_schema': 'BedrockagentcoreGatewayTargetMcpOpenApiSchema',
+            'smithy_model': 'BedrockagentcoreGatewayTargetMcpSmithyModel',
+          },
         ),
       ],
+      shorthand: 'mcp',
     ),
     'BedrockagentcoreGatewayTargetConnectorConfiguration': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetConnectorConfiguration',
@@ -244339,52 +244953,90 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetCredentialProviderConfiguration':
+    'BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey':
         MigrateHelper(
           className:
-              'BedrockagentcoreGatewayTargetCredentialProviderConfiguration',
+              'BedrockagentcoreGatewayTargetCredentialProviderConfigurationApiKey',
           slots: <MigrateSlot>[
             MigrateSlot(
               tfName: 'api_key',
               dartName: 'apiKey',
               kind: MigrateSlotKind.helper,
-              required: false,
+              required: true,
               wrapped: false,
+              positional: true,
               helper: 'BedrockagentcoreGatewayTargetApiKey',
             ),
+          ],
+          shorthand: 'apiKey',
+        ),
+    'BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetCredentialProviderConfigurationCallerIamCredentials',
+          slots: <MigrateSlot>[
             MigrateSlot(
               tfName: 'caller_iam_credentials',
               dartName: 'callerIamCredentials',
               kind: MigrateSlotKind.helper,
-              required: false,
+              required: true,
               wrapped: false,
+              positional: true,
               helper: 'BedrockagentcoreGatewayTargetCallerIamCredentials',
             ),
+          ],
+          shorthand: 'callerIamCredentials',
+        ),
+    'BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetCredentialProviderConfigurationGatewayIamRole',
+          slots: <MigrateSlot>[
             MigrateSlot(
               tfName: 'gateway_iam_role',
               dartName: 'gatewayIamRole',
               kind: MigrateSlotKind.helper,
-              required: false,
+              required: true,
               wrapped: false,
+              positional: true,
               helper: 'BedrockagentcoreGatewayTargetGatewayIamRole',
             ),
+          ],
+          shorthand: 'gatewayIamRole',
+        ),
+    'BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetCredentialProviderConfigurationJwtPassthrough',
+          slots: <MigrateSlot>[
             MigrateSlot(
               tfName: 'jwt_passthrough',
               dartName: 'jwtPassthrough',
               kind: MigrateSlotKind.helper,
               required: false,
               wrapped: false,
+              positional: true,
               helper: 'BedrockagentcoreGatewayTargetJwtPassthrough',
             ),
+          ],
+          shorthand: 'jwtPassthrough',
+        ),
+    'BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetCredentialProviderConfigurationOauth',
+          slots: <MigrateSlot>[
             MigrateSlot(
               tfName: 'oauth',
               dartName: 'oauth',
               kind: MigrateSlotKind.helper,
-              required: false,
+              required: true,
               wrapped: false,
+              positional: true,
               helper: 'BedrockagentcoreGatewayTargetOauth',
             ),
           ],
+          shorthand: 'oauth',
         ),
     'BedrockagentcoreGatewayTargetGatewayIamRole': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetGatewayIamRole',
@@ -244405,47 +245057,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetHttp': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetHttp',
+    'BedrockagentcoreGatewayTargetHttpAgentcoreRuntime': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetHttpAgentcoreRuntime',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'agentcore_runtime',
           dartName: 'agentcoreRuntime',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetAgentcoreRuntime',
         ),
+      ],
+      shorthand: 'agentcoreRuntime',
+    ),
+    'BedrockagentcoreGatewayTargetHttpPassthrough': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetHttpPassthrough',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'passthrough',
           dartName: 'passthrough',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetPassthrough',
         ),
       ],
-    ),
-    'BedrockagentcoreGatewayTargetInference': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetInference',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'connector',
-          dartName: 'connector',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetInferenceConnector',
-        ),
-        MigrateSlot(
-          tfName: 'provider',
-          dartName: 'provider',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetProvider',
-        ),
-      ],
+      shorthand: 'passthrough',
     ),
     'BedrockagentcoreGatewayTargetInferenceConnector': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetInferenceConnector',
@@ -244459,6 +245099,36 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           helper: 'BedrockagentcoreGatewayTargetInferenceSource',
         ),
       ],
+    ),
+    'BedrockagentcoreGatewayTargetInferenceConnectorChoice': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetInferenceConnectorChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'connector',
+          dartName: 'connector',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetInferenceConnector',
+        ),
+      ],
+      shorthand: 'connector',
+    ),
+    'BedrockagentcoreGatewayTargetInferenceProvider': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetInferenceProvider',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'provider',
+          dartName: 'provider',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetProvider',
+        ),
+      ],
+      shorthand: 'provider',
     ),
     'BedrockagentcoreGatewayTargetInferenceSource': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetInferenceSource',
@@ -244502,24 +245172,54 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentcoreGatewayTargetType',
         ),
         MigrateSlot(
-          tfName: 'items',
-          dartName: 'items',
-          kind: MigrateSlotKind.helper,
+          tfName: '',
+          dartName: 'nestedSchema',
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetItems',
-        ),
-        MigrateSlot(
-          tfName: 'property',
-          dartName: 'property',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetProperty',
+          merged: true,
+          variants: <String, String>{
+            'items':
+                'BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems',
+            'property':
+                'BedrockagentcoreGatewayTargetInputSchemaNestedSchemaProperty',
+          },
         ),
       ],
     ),
+    'BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetInputSchemaNestedSchemaItems',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'items',
+          dartName: 'items',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetItems',
+        ),
+      ],
+      shorthand: 'items',
+    ),
+    'BedrockagentcoreGatewayTargetInputSchemaNestedSchemaProperty':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetInputSchemaNestedSchemaProperty',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'property',
+              dartName: 'property',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              repeated: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreGatewayTargetProperty',
+            ),
+          ],
+          shorthand: 'property',
+        ),
     'BedrockagentcoreGatewayTargetItems': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetItems',
       slots: <MigrateSlot>[
@@ -244538,21 +245238,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentcoreGatewayTargetType',
         ),
         MigrateSlot(
-          tfName: 'items',
-          dartName: 'items',
-          kind: MigrateSlotKind.helper,
+          tfName: '',
+          dartName: 'nestedSchema',
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetItemsItems',
-        ),
-        MigrateSlot(
-          tfName: 'property',
-          dartName: 'property',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetItemsProperty',
+          merged: true,
+          variants: <String, String>{
+            'items': 'BedrockagentcoreGatewayTargetItemsNestedSchemaItems',
+            'property':
+                'BedrockagentcoreGatewayTargetItemsNestedSchemaProperty',
+          },
         ),
       ],
     ),
@@ -244567,18 +245263,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'items_json',
-          dartName: 'itemsJson',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'json',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'properties_json',
-          dartName: 'propertiesJson',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'items_json': 'BedrockagentcoreGatewayTargetItemsJsonChoice',
+            'properties_json':
+                'BedrockagentcoreGatewayTargetItemsPropertiesJson',
+          },
         ),
         MigrateSlot(
           tfName: 'type',
@@ -244588,6 +245283,65 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentcoreGatewayTargetType',
         ),
       ],
+    ),
+    'BedrockagentcoreGatewayTargetItemsJsonChoice': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetItemsJsonChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'items_json',
+          dartName: 'itemsJson',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'itemsJson',
+    ),
+    'BedrockagentcoreGatewayTargetItemsNestedSchemaItems': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetItemsNestedSchemaItems',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'items',
+          dartName: 'items',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetItemsItems',
+        ),
+      ],
+      shorthand: 'items',
+    ),
+    'BedrockagentcoreGatewayTargetItemsNestedSchemaProperty': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetItemsNestedSchemaProperty',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'property',
+          dartName: 'property',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          repeated: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetItemsProperty',
+        ),
+      ],
+      shorthand: 'property',
+    ),
+    'BedrockagentcoreGatewayTargetItemsPropertiesJson': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetItemsPropertiesJson',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'properties_json',
+          dartName: 'propertiesJson',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'propertiesJson',
     ),
     'BedrockagentcoreGatewayTargetItemsProperty': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetItemsProperty',
@@ -244600,24 +245354,23 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'items_json',
-          dartName: 'itemsJson',
-          kind: MigrateSlotKind.scalar,
+          tfName: '',
+          dartName: 'json',
+          kind: MigrateSlotKind.sealed,
           required: false,
-          dartType: 'String',
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'items_json': 'BedrockagentcoreGatewayTargetPropertyItemsJson',
+            'properties_json':
+                'BedrockagentcoreGatewayTargetPropertyPropertiesJson',
+          },
         ),
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
           kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'properties_json',
-          dartName: 'propertiesJson',
-          kind: MigrateSlotKind.scalar,
-          required: false,
           dartType: 'String',
         ),
         MigrateSlot(
@@ -244654,10 +245407,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool_schema',
           dartName: 'toolSchema',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetToolSchema',
+          variants: <String, String>{
+            'inline_payload':
+                'BedrockagentcoreGatewayTargetToolSchemaInlinePayloadChoice',
+            's3': 'BedrockagentcoreGatewayTargetToolSchemaS3',
+          },
         ),
       ],
     ),
@@ -244713,58 +245470,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetMcp': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetMcp',
+    'BedrockagentcoreGatewayTargetMcpApiGateway': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpApiGateway',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'api_gateway',
           dartName: 'apiGateway',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetApiGateway',
         ),
-        MigrateSlot(
-          tfName: 'connector',
-          dartName: 'connector',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetMcpConnector',
-        ),
-        MigrateSlot(
-          tfName: 'lambda',
-          dartName: 'lambda',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetLambda',
-        ),
-        MigrateSlot(
-          tfName: 'mcp_server',
-          dartName: 'mcpServer',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetMcpServer',
-        ),
-        MigrateSlot(
-          tfName: 'open_api_schema',
-          dartName: 'openApiSchema',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetOpenApiSchema',
-        ),
-        MigrateSlot(
-          tfName: 'smithy_model',
-          dartName: 'smithyModel',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetSmithyModel',
-        ),
       ],
+      shorthand: 'apiGateway',
     ),
     'BedrockagentcoreGatewayTargetMcpConnector': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetMcpConnector',
@@ -244795,6 +245514,55 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'BedrockagentcoreGatewayTargetMcpConnectorChoice': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpConnectorChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'connector',
+          dartName: 'connector',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetMcpConnector',
+        ),
+      ],
+      shorthand: 'connector',
+    ),
+    'BedrockagentcoreGatewayTargetMcpLambda': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpLambda',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'lambda',
+          dartName: 'lambda',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetLambda',
+        ),
+      ],
+      shorthand: 'lambda',
+    ),
+    'BedrockagentcoreGatewayTargetMcpOpenApiSchema': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpOpenApiSchema',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'open_api_schema',
+          dartName: 'openApiSchema',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          positional: true,
+          variants: <String, String>{
+            'inline_payload':
+                'BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload',
+            's3': 'BedrockagentcoreGatewayTargetOpenApiSchemaS3',
+          },
+        ),
+      ],
+      shorthand: 'openApiSchema',
+    ),
     'BedrockagentcoreGatewayTargetMcpServer': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetMcpServer',
       slots: <MigrateSlot>[
@@ -244822,12 +245590,50 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'mcp_tool_schema',
           dartName: 'mcpToolSchema',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetMcpToolSchema',
+          variants: <String, String>{
+            'inline_payload':
+                'BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload',
+            's3': 'BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice',
+          },
         ),
       ],
+    ),
+    'BedrockagentcoreGatewayTargetMcpServerChoice': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpServerChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'mcp_server',
+          dartName: 'mcpServer',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetMcpServer',
+        ),
+      ],
+      shorthand: 'mcpServer',
+    ),
+    'BedrockagentcoreGatewayTargetMcpSmithyModel': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpSmithyModel',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'smithy_model',
+          dartName: 'smithyModel',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          positional: true,
+          variants: <String, String>{
+            'inline_payload':
+                'BedrockagentcoreGatewayTargetSmithyModelInlinePayload',
+            's3': 'BedrockagentcoreGatewayTargetSmithyModelS3',
+          },
+        ),
+      ],
+      shorthand: 'smithyModel',
     ),
     'BedrockagentcoreGatewayTargetMcpSource': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetMcpSource',
@@ -244848,26 +245654,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetMcpToolSchema': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetMcpToolSchema',
+    'BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpToolSchemaInlinePayload',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'inline_payload',
           dartName: 'inlinePayload',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetInlinePayload',
         ),
-        MigrateSlot(
-          tfName: 's3',
-          dartName: 's3',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetMcpToolSchemaS3',
-        ),
       ],
+      shorthand: 'inlinePayload',
     ),
     'BedrockagentcoreGatewayTargetMcpToolSchemaS3': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetMcpToolSchemaS3',
@@ -244887,6 +245687,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
       ],
+    ),
+    'BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetMcpToolSchemaS3Choice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 's3',
+          dartName: 's3',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetMcpToolSchemaS3',
+        ),
+      ],
+      shorthand: 's3',
     ),
     'BedrockagentcoreGatewayTargetMetadataConfiguration': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetMetadataConfiguration',
@@ -244980,26 +245795,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetOpenApiSchema': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetOpenApiSchema',
+    'BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetOpenApiSchemaInlinePayload',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'inline_payload',
           dartName: 'inlinePayload',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetInlinePayload',
         ),
+      ],
+      shorthand: 'inlinePayload',
+    ),
+    'BedrockagentcoreGatewayTargetOpenApiSchemaS3': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetOpenApiSchemaS3',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3',
           dartName: 's3',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetS3',
         ),
       ],
+      shorthand: 's3',
     ),
     'BedrockagentcoreGatewayTargetOperation': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetOperation',
@@ -245047,24 +245871,54 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentcoreGatewayTargetType',
         ),
         MigrateSlot(
-          tfName: 'items',
-          dartName: 'items',
-          kind: MigrateSlotKind.helper,
+          tfName: '',
+          dartName: 'nestedSchema',
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetItems',
-        ),
-        MigrateSlot(
-          tfName: 'property',
-          dartName: 'property',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetProperty',
+          merged: true,
+          variants: <String, String>{
+            'items':
+                'BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems',
+            'property':
+                'BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaProperty',
+          },
         ),
       ],
     ),
+    'BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaItems',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'items',
+          dartName: 'items',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetItems',
+        ),
+      ],
+      shorthand: 'items',
+    ),
+    'BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaProperty':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetOutputSchemaNestedSchemaProperty',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'property',
+              dartName: 'property',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              repeated: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreGatewayTargetProperty',
+            ),
+          ],
+          shorthand: 'property',
+        ),
     'BedrockagentcoreGatewayTargetParameterOverride': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetParameterOverride',
       slots: <MigrateSlot>[
@@ -245141,27 +245995,40 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetPrivateEndpoint': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetPrivateEndpoint',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'managed_vpc_resource',
-          dartName: 'managedVpcResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetManagedVpcResource',
+    'BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetPrivateEndpointManagedVpcResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'managed_vpc_resource',
+              dartName: 'managedVpcResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreGatewayTargetManagedVpcResource',
+            ),
+          ],
+          shorthand: 'managedVpcResource',
         ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetSelfManagedLatticeResource',
+    'BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreGatewayTargetPrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreGatewayTargetSelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
         ),
-      ],
-    ),
     'BedrockagentcoreGatewayTargetProperty': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetProperty',
       slots: <MigrateSlot>[
@@ -245194,12 +246061,44 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'BedrockagentcoreGatewayTargetType',
         ),
         MigrateSlot(
+          tfName: '',
+          dartName: 'nestedSchema',
+          kind: MigrateSlotKind.sealed,
+          required: false,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'items': 'BedrockagentcoreGatewayTargetPropertyNestedSchemaItems',
+            'property':
+                'BedrockagentcoreGatewayTargetPropertyNestedSchemaProperty',
+          },
+        ),
+      ],
+    ),
+    'BedrockagentcoreGatewayTargetPropertyItems': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetPropertyItems',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'description',
+          dartName: 'description',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'type',
+          dartName: 'type',
+          kind: MigrateSlotKind.enumValue,
+          required: true,
+          dartType: 'BedrockagentcoreGatewayTargetType',
+        ),
+        MigrateSlot(
           tfName: 'items',
           dartName: 'items',
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetItems',
+          helper: 'BedrockagentcoreGatewayTargetItemsItems',
         ),
         MigrateSlot(
           tfName: 'property',
@@ -245211,6 +246110,65 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           helper: 'BedrockagentcoreGatewayTargetItemsProperty',
         ),
       ],
+    ),
+    'BedrockagentcoreGatewayTargetPropertyItemsJson': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetPropertyItemsJson',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'items_json',
+          dartName: 'itemsJson',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'itemsJson',
+    ),
+    'BedrockagentcoreGatewayTargetPropertyNestedSchemaItems': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetPropertyNestedSchemaItems',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'items',
+          dartName: 'items',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetPropertyItems',
+        ),
+      ],
+      shorthand: 'items',
+    ),
+    'BedrockagentcoreGatewayTargetPropertyNestedSchemaProperty': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetPropertyNestedSchemaProperty',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'property',
+          dartName: 'property',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          repeated: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetItemsProperty',
+        ),
+      ],
+      shorthand: 'property',
+    ),
+    'BedrockagentcoreGatewayTargetPropertyPropertiesJson': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetPropertyPropertiesJson',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'properties_json',
+          dartName: 'propertiesJson',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'propertiesJson',
     ),
     'BedrockagentcoreGatewayTargetProvider': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetProvider',
@@ -245285,33 +246243,46 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source',
           dartName: 'source',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetSchemaSource',
+          variants: <String, String>{
+            'inline_payload':
+                'BedrockagentcoreGatewayTargetSchemaSourceInlinePayload',
+            's3': 'BedrockagentcoreGatewayTargetSchemaSourceS3',
+          },
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetSchemaSource': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetSchemaSource',
+    'BedrockagentcoreGatewayTargetSchemaSourceInlinePayload': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetSchemaSourceInlinePayload',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'inline_payload',
           dartName: 'inlinePayload',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetInlinePayload',
         ),
+      ],
+      shorthand: 'inlinePayload',
+    ),
+    'BedrockagentcoreGatewayTargetSchemaSourceS3': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetSchemaSourceS3',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3',
           dartName: 's3',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetS3',
         ),
       ],
+      shorthand: 's3',
     ),
     'BedrockagentcoreGatewayTargetSelfManagedLatticeResource': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetSelfManagedLatticeResource',
@@ -245326,26 +246297,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetSmithyModel': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetSmithyModel',
+    'BedrockagentcoreGatewayTargetSmithyModelInlinePayload': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetSmithyModelInlinePayload',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'inline_payload',
           dartName: 'inlinePayload',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetInlinePayload',
         ),
+      ],
+      shorthand: 'inlinePayload',
+    ),
+    'BedrockagentcoreGatewayTargetSmithyModelS3': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetSmithyModelS3',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3',
           dartName: 's3',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreGatewayTargetS3',
         ),
       ],
+      shorthand: 's3',
     ),
     'BedrockagentcoreGatewayTargetStickinessConfiguration': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetStickinessConfiguration',
@@ -245426,28 +246406,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreGatewayTargetToolSchema': MigrateHelper(
-      className: 'BedrockagentcoreGatewayTargetToolSchema',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'inline_payload',
-          dartName: 'inlinePayload',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          repeated: true,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetToolSchemaInlinePayload',
-        ),
-        MigrateSlot(
-          tfName: 's3',
-          dartName: 's3',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreGatewayTargetS3',
-        ),
-      ],
-    ),
     'BedrockagentcoreGatewayTargetToolSchemaInlinePayload': MigrateHelper(
       className: 'BedrockagentcoreGatewayTargetToolSchemaInlinePayload',
       slots: <MigrateSlot>[
@@ -245482,6 +246440,37 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           helper: 'BedrockagentcoreGatewayTargetOutputSchema',
         ),
       ],
+    ),
+    'BedrockagentcoreGatewayTargetToolSchemaInlinePayloadChoice': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetToolSchemaInlinePayloadChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'inline_payload',
+          dartName: 'inlinePayload',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          repeated: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetToolSchemaInlinePayload',
+        ),
+      ],
+      shorthand: 'inlinePayload',
+    ),
+    'BedrockagentcoreGatewayTargetToolSchemaS3': MigrateHelper(
+      className: 'BedrockagentcoreGatewayTargetToolSchemaS3',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 's3',
+          dartName: 's3',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreGatewayTargetS3',
+        ),
+      ],
+      shorthand: 's3',
     ),
     'BedrockagentcoreHarnessAgentcoreBrowser': MigrateHelper(
       className: 'BedrockagentcoreHarnessAgentcoreBrowser',
@@ -245523,10 +246512,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'outbound_auth',
           dartName: 'outboundAuth',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessOutboundAuth',
+          variants: <String, String>{
+            'aws_iam': 'BedrockagentcoreHarnessOutboundAuthAwsIam',
+            'none': 'BedrockagentcoreHarnessOutboundAuthNone',
+            'oauth': 'BedrockagentcoreHarnessOutboundAuthOauth',
+          },
         ),
       ],
     ),
@@ -245578,11 +246571,18 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'filesystem_configuration',
           dartName: 'filesystemConfiguration',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           repeated: true,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessFilesystemConfiguration',
+          variants: <String, String>{
+            'efs_access_point':
+                'BedrockagentcoreHarnessFilesystemConfigurationEfsAccessPoint',
+            's3_files_access_point':
+                'BedrockagentcoreHarnessFilesystemConfigurationS3FilesAccessPoint',
+            'session_storage':
+                'BedrockagentcoreHarnessFilesystemConfigurationSessionStorage',
+          },
         ),
         MigrateSlot(
           tfName: 'network_configuration',
@@ -245747,50 +246747,80 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreHarnessConfig': MigrateHelper(
-      className: 'BedrockagentcoreHarnessConfig',
+    'BedrockagentcoreHarnessConfigAgentcoreBrowser': MigrateHelper(
+      className: 'BedrockagentcoreHarnessConfigAgentcoreBrowser',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'agentcore_browser',
           dartName: 'agentcoreBrowser',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessAgentcoreBrowser',
         ),
+      ],
+      shorthand: 'agentcoreBrowser',
+    ),
+    'BedrockagentcoreHarnessConfigAgentcoreCodeInterpreter': MigrateHelper(
+      className: 'BedrockagentcoreHarnessConfigAgentcoreCodeInterpreter',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'agentcore_code_interpreter',
           dartName: 'agentcoreCodeInterpreter',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessAgentcoreCodeInterpreter',
         ),
+      ],
+      shorthand: 'agentcoreCodeInterpreter',
+    ),
+    'BedrockagentcoreHarnessConfigAgentcoreGateway': MigrateHelper(
+      className: 'BedrockagentcoreHarnessConfigAgentcoreGateway',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'agentcore_gateway',
           dartName: 'agentcoreGateway',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessAgentcoreGateway',
         ),
+      ],
+      shorthand: 'agentcoreGateway',
+    ),
+    'BedrockagentcoreHarnessConfigInlineFunction': MigrateHelper(
+      className: 'BedrockagentcoreHarnessConfigInlineFunction',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'inline_function',
           dartName: 'inlineFunction',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessInlineFunction',
         ),
+      ],
+      shorthand: 'inlineFunction',
+    ),
+    'BedrockagentcoreHarnessConfigRemoteMcp': MigrateHelper(
+      className: 'BedrockagentcoreHarnessConfigRemoteMcp',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'remote_mcp',
           dartName: 'remoteMcp',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessRemoteMcp',
         ),
       ],
+      shorthand: 'remoteMcp',
     ),
     'BedrockagentcoreHarnessContainerConfiguration': MigrateHelper(
       className: 'BedrockagentcoreHarnessContainerConfiguration',
@@ -245882,10 +246912,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreHarnessPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'private_endpoint_overrides',
@@ -245948,35 +246983,57 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreHarnessFilesystemConfiguration': MigrateHelper(
-      className: 'BedrockagentcoreHarnessFilesystemConfiguration',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'efs_access_point',
-          dartName: 'efsAccessPoint',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreHarnessEfsAccessPoint',
+    'BedrockagentcoreHarnessFilesystemConfigurationEfsAccessPoint':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreHarnessFilesystemConfigurationEfsAccessPoint',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'efs_access_point',
+              dartName: 'efsAccessPoint',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreHarnessEfsAccessPoint',
+            ),
+          ],
+          shorthand: 'efsAccessPoint',
         ),
-        MigrateSlot(
-          tfName: 's3_files_access_point',
-          dartName: 's3FilesAccessPoint',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreHarnessS3FilesAccessPoint',
+    'BedrockagentcoreHarnessFilesystemConfigurationS3FilesAccessPoint':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreHarnessFilesystemConfigurationS3FilesAccessPoint',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 's3_files_access_point',
+              dartName: 's3FilesAccessPoint',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreHarnessS3FilesAccessPoint',
+            ),
+          ],
+          shorthand: 's3FilesAccessPoint',
         ),
-        MigrateSlot(
-          tfName: 'session_storage',
-          dartName: 'sessionStorage',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreHarnessSessionStorage',
+    'BedrockagentcoreHarnessFilesystemConfigurationSessionStorage':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreHarnessFilesystemConfigurationSessionStorage',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'session_storage',
+              dartName: 'sessionStorage',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreHarnessSessionStorage',
+            ),
+          ],
+          shorthand: 'sessionStorage',
         ),
-      ],
-    ),
     'BedrockagentcoreHarnessGeminiModelConfig': MigrateHelper(
       className: 'BedrockagentcoreHarnessGeminiModelConfig',
       slots: <MigrateSlot>[
@@ -246222,71 +247279,110 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreHarnessMemory': MigrateHelper(
-      className: 'BedrockagentcoreHarnessMemory',
+    'BedrockagentcoreHarnessMemoryAgentcoreMemoryConfiguration': MigrateHelper(
+      className: 'BedrockagentcoreHarnessMemoryAgentcoreMemoryConfiguration',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'agentcore_memory_configuration',
           dartName: 'agentcoreMemoryConfiguration',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessAgentcoreMemoryConfiguration',
         ),
+      ],
+      shorthand: 'agentcoreMemoryConfiguration',
+    ),
+    'BedrockagentcoreHarnessMemoryDisabled': MigrateHelper(
+      className: 'BedrockagentcoreHarnessMemoryDisabled',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'disabled',
           dartName: 'disabled',
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessDisabled',
         ),
+      ],
+      shorthand: 'disabled',
+    ),
+    'BedrockagentcoreHarnessMemoryManagedMemoryConfiguration': MigrateHelper(
+      className: 'BedrockagentcoreHarnessMemoryManagedMemoryConfiguration',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'managed_memory_configuration',
           dartName: 'managedMemoryConfiguration',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessManagedMemoryConfiguration',
         ),
       ],
+      shorthand: 'managedMemoryConfiguration',
     ),
-    'BedrockagentcoreHarnessModel': MigrateHelper(
-      className: 'BedrockagentcoreHarnessModel',
+    'BedrockagentcoreHarnessModelBedrockModelConfig': MigrateHelper(
+      className: 'BedrockagentcoreHarnessModelBedrockModelConfig',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'bedrock_model_config',
           dartName: 'bedrockModelConfig',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessBedrockModelConfig',
         ),
+      ],
+      shorthand: 'bedrockModelConfig',
+    ),
+    'BedrockagentcoreHarnessModelGeminiModelConfig': MigrateHelper(
+      className: 'BedrockagentcoreHarnessModelGeminiModelConfig',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'gemini_model_config',
           dartName: 'geminiModelConfig',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessGeminiModelConfig',
         ),
+      ],
+      shorthand: 'geminiModelConfig',
+    ),
+    'BedrockagentcoreHarnessModelLitellmModelConfig': MigrateHelper(
+      className: 'BedrockagentcoreHarnessModelLitellmModelConfig',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'litellm_model_config',
           dartName: 'litellmModelConfig',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessLitellmModelConfig',
         ),
+      ],
+      shorthand: 'litellmModelConfig',
+    ),
+    'BedrockagentcoreHarnessModelOpenaiModelConfig': MigrateHelper(
+      className: 'BedrockagentcoreHarnessModelOpenaiModelConfig',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'openai_model_config',
           dartName: 'openaiModelConfig',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessOpenaiModelConfig',
         ),
       ],
+      shorthand: 'openaiModelConfig',
     ),
     'BedrockagentcoreHarnessNetworkConfiguration': MigrateHelper(
       className: 'BedrockagentcoreHarnessNetworkConfiguration',
@@ -246425,53 +247521,63 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreHarnessOutboundAuth': MigrateHelper(
-      className: 'BedrockagentcoreHarnessOutboundAuth',
+    'BedrockagentcoreHarnessOutboundAuthAwsIam': MigrateHelper(
+      className: 'BedrockagentcoreHarnessOutboundAuthAwsIam',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'aws_iam',
           dartName: 'awsIam',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'bool',
         ),
+      ],
+      shorthand: 'awsIam',
+    ),
+    'BedrockagentcoreHarnessOutboundAuthNone': MigrateHelper(
+      className: 'BedrockagentcoreHarnessOutboundAuthNone',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'none',
           dartName: 'none',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'bool',
         ),
+      ],
+      shorthand: 'none',
+    ),
+    'BedrockagentcoreHarnessOutboundAuthOauth': MigrateHelper(
+      className: 'BedrockagentcoreHarnessOutboundAuthOauth',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'oauth',
           dartName: 'oauth',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessOauth',
         ),
       ],
+      shorthand: 'oauth',
     ),
-    'BedrockagentcoreHarnessPrivateEndpoint': MigrateHelper(
-      className: 'BedrockagentcoreHarnessPrivateEndpoint',
+    'BedrockagentcoreHarnessPrivateEndpointManagedVpcResource': MigrateHelper(
+      className: 'BedrockagentcoreHarnessPrivateEndpointManagedVpcResource',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'managed_vpc_resource',
           dartName: 'managedVpcResource',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessManagedVpcResource',
         ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreHarnessSelfManagedLatticeResource',
-        ),
       ],
+      shorthand: 'managedVpcResource',
     ),
     'BedrockagentcoreHarnessPrivateEndpointOverrides': MigrateHelper(
       className: 'BedrockagentcoreHarnessPrivateEndpointOverrides',
@@ -246486,13 +247592,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreHarnessPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
       ],
     ),
+    'BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreHarnessPrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreHarnessSelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
+        ),
     'BedrockagentcoreHarnessRemoteMcp': MigrateHelper(
       className: 'BedrockagentcoreHarnessRemoteMcp',
       slots: <MigrateSlot>[
@@ -246601,41 +247729,64 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreHarnessSkill': MigrateHelper(
-      className: 'BedrockagentcoreHarnessSkill',
+    'BedrockagentcoreHarnessSkillAwsSkills': MigrateHelper(
+      className: 'BedrockagentcoreHarnessSkillAwsSkills',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'aws_skills',
+          dartName: 'awsSkills',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreHarnessAwsSkills',
+        ),
+      ],
+      shorthand: 'awsSkills',
+    ),
+    'BedrockagentcoreHarnessSkillGit': MigrateHelper(
+      className: 'BedrockagentcoreHarnessSkillGit',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'git',
+          dartName: 'git',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreHarnessGit',
+        ),
+      ],
+      shorthand: 'git',
+    ),
+    'BedrockagentcoreHarnessSkillPath': MigrateHelper(
+      className: 'BedrockagentcoreHarnessSkillPath',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'path',
           dartName: 'path',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
-        MigrateSlot(
-          tfName: 'aws_skills',
-          dartName: 'awsSkills',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreHarnessAwsSkills',
-        ),
-        MigrateSlot(
-          tfName: 'git',
-          dartName: 'git',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreHarnessGit',
-        ),
+      ],
+      shorthand: 'path',
+    ),
+    'BedrockagentcoreHarnessSkillS3': MigrateHelper(
+      className: 'BedrockagentcoreHarnessSkillS3',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3',
           dartName: 's3',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreHarnessS3',
         ),
       ],
+      shorthand: 's3',
     ),
     'BedrockagentcoreHarnessSystemPrompt': MigrateHelper(
       className: 'BedrockagentcoreHarnessSystemPrompt',
@@ -246669,10 +247820,19 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'config',
           dartName: 'config',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreHarnessConfig',
+          variants: <String, String>{
+            'agentcore_browser':
+                'BedrockagentcoreHarnessConfigAgentcoreBrowser',
+            'agentcore_code_interpreter':
+                'BedrockagentcoreHarnessConfigAgentcoreCodeInterpreter',
+            'agentcore_gateway':
+                'BedrockagentcoreHarnessConfigAgentcoreGateway',
+            'inline_function': 'BedrockagentcoreHarnessConfigInlineFunction',
+            'remote_mcp': 'BedrockagentcoreHarnessConfigRemoteMcp',
+          },
         ),
       ],
     ),
@@ -246884,10 +248044,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'validation',
           dartName: 'validation',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreMemoryStrategyValidation',
+          variants: <String, String>{
+            'number_validation':
+                'BedrockagentcoreMemoryStrategyNumberValidationChoice',
+            'string_list_validation':
+                'BedrockagentcoreMemoryStrategyStringListValidationChoice',
+            'string_validation':
+                'BedrockagentcoreMemoryStrategyStringValidationChoice',
+          },
         ),
       ],
     ),
@@ -246969,6 +248136,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
       ],
+    ),
+    'BedrockagentcoreMemoryStrategyNumberValidationChoice': MigrateHelper(
+      className: 'BedrockagentcoreMemoryStrategyNumberValidationChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'number_validation',
+          dartName: 'numberValidation',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreMemoryStrategyNumberValidation',
+        ),
+      ],
+      shorthand: 'numberValidation',
     ),
     'BedrockagentcoreMemoryStrategyReflection': MigrateHelper(
       className: 'BedrockagentcoreMemoryStrategyReflection',
@@ -247055,6 +248237,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'BedrockagentcoreMemoryStrategyStringListValidationChoice': MigrateHelper(
+      className: 'BedrockagentcoreMemoryStrategyStringListValidationChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'string_list_validation',
+          dartName: 'stringListValidation',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreMemoryStrategyStringListValidation',
+        ),
+      ],
+      shorthand: 'stringListValidation',
+    ),
     'BedrockagentcoreMemoryStrategyStringValidation': MigrateHelper(
       className: 'BedrockagentcoreMemoryStrategyStringValidation',
       slots: <MigrateSlot>[
@@ -247066,6 +248263,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'BedrockagentcoreMemoryStrategyStringValidationChoice': MigrateHelper(
+      className: 'BedrockagentcoreMemoryStrategyStringValidationChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'string_validation',
+          dartName: 'stringValidation',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'BedrockagentcoreMemoryStrategyStringValidation',
+        ),
+      ],
+      shorthand: 'stringValidation',
     ),
     'BedrockagentcoreMemoryStrategyTimeBasedTrigger': MigrateHelper(
       className: 'BedrockagentcoreMemoryStrategyTimeBasedTrigger',
@@ -247117,35 +248329,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'BedrockagentcoreMemoryStrategyTokenBasedTrigger',
-        ),
-      ],
-    ),
-    'BedrockagentcoreMemoryStrategyValidation': MigrateHelper(
-      className: 'BedrockagentcoreMemoryStrategyValidation',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'number_validation',
-          dartName: 'numberValidation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreMemoryStrategyNumberValidation',
-        ),
-        MigrateSlot(
-          tfName: 'string_list_validation',
-          dartName: 'stringListValidation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreMemoryStrategyStringListValidation',
-        ),
-        MigrateSlot(
-          tfName: 'string_validation',
-          dartName: 'stringValidation',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreMemoryStrategyStringValidation',
         ),
       ],
     ),
@@ -247346,10 +248529,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'oauth_discovery',
           dartName: 'oauthDiscovery',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreOauth2CredentialProviderOauthDiscovery',
+          variants: <String, String>{
+            'authorization_server_metadata':
+                'BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata',
+            'discovery_url':
+                'BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl',
+          },
         ),
         MigrateSlot(
           tfName: 'on_behalf_of_token_exchange_config',
@@ -247363,10 +248551,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreOauth2CredentialProviderPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'private_endpoint_override',
@@ -247871,26 +249064,37 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreOauth2CredentialProviderOauthDiscovery': MigrateHelper(
-      className: 'BedrockagentcoreOauth2CredentialProviderOauthDiscovery',
+    'BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreOauth2CredentialProviderOauthDiscoveryAuthorizationServerMetadata',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'authorization_server_metadata',
+              dartName: 'authorizationServerMetadata',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata',
+            ),
+          ],
+          shorthand: 'authorizationServerMetadata',
+        ),
+    'BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl': MigrateHelper(
+      className: 'BedrockagentcoreOauth2CredentialProviderOauthDiscoveryUrl',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'discovery_url',
           dartName: 'discoveryUrl',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
-        MigrateSlot(
-          tfName: 'authorization_server_metadata',
-          dartName: 'authorizationServerMetadata',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'BedrockagentcoreOauth2CredentialProviderAuthorizationServerMetadata',
-        ),
       ],
+      shorthand: 'discoveryUrl',
     ),
     'BedrockagentcoreOauth2CredentialProviderOnBehalfOfTokenExchangeConfig':
         MigrateHelper(
@@ -247915,49 +249119,67 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             ),
           ],
         ),
-    'BedrockagentcoreOauth2CredentialProviderPrivateEndpoint': MigrateHelper(
-      className: 'BedrockagentcoreOauth2CredentialProviderPrivateEndpoint',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'managed_vpc_resource',
-          dartName: 'managedVpcResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreOauth2CredentialProviderManagedVpcResource',
-        ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource',
-        ),
-      ],
-    ),
-    'BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride':
+    'BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource':
         MigrateHelper(
           className:
-              'BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride',
+              'BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource',
           slots: <MigrateSlot>[
             MigrateSlot(
-              tfName: 'domain',
-              dartName: 'domain',
-              kind: MigrateSlotKind.scalar,
-              required: true,
-              dartType: 'String',
-            ),
-            MigrateSlot(
-              tfName: 'private_endpoint',
-              dartName: 'privateEndpoint',
+              tfName: 'managed_vpc_resource',
+              dartName: 'managedVpcResource',
               kind: MigrateSlotKind.helper,
               required: true,
               wrapped: false,
-              helper: 'BedrockagentcoreOauth2CredentialProviderPrivateEndpoint',
+              positional: true,
+              helper:
+                  'BedrockagentcoreOauth2CredentialProviderManagedVpcResource',
             ),
           ],
+          shorthand: 'managedVpcResource',
+        ),
+    'BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride': MigrateHelper(
+      className:
+          'BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'domain',
+          dartName: 'domain',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'private_endpoint',
+          dartName: 'privateEndpoint',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreOauth2CredentialProviderPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource',
+          },
+        ),
+      ],
+    ),
+    'BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreOauth2CredentialProviderPrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'BedrockagentcoreOauth2CredentialProviderSelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
         ),
     'BedrockagentcoreOauth2CredentialProviderPrivateKeyJwtConfig':
         MigrateHelper(
@@ -248522,10 +249744,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'BedrockagentcoreRegistryPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreRegistryPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
         MigrateSlot(
           tfName: 'private_endpoint_overrides',
@@ -248601,26 +249828,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'BedrockagentcoreRegistryPrivateEndpoint': MigrateHelper(
-      className: 'BedrockagentcoreRegistryPrivateEndpoint',
+    'BedrockagentcoreRegistryPrivateEndpointManagedVpcResource': MigrateHelper(
+      className: 'BedrockagentcoreRegistryPrivateEndpointManagedVpcResource',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'managed_vpc_resource',
           dartName: 'managedVpcResource',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'BedrockagentcoreRegistryManagedVpcResource',
         ),
-        MigrateSlot(
-          tfName: 'self_managed_lattice_resource',
-          dartName: 'selfManagedLatticeResource',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'BedrockagentcoreRegistrySelfManagedLatticeResource',
-        ),
       ],
+      shorthand: 'managedVpcResource',
     ),
     'BedrockagentcoreRegistryPrivateEndpointOverrides': MigrateHelper(
       className: 'BedrockagentcoreRegistryPrivateEndpointOverrides',
@@ -248635,13 +249856,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint',
           dartName: 'privateEndpoint',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
-          helper: 'BedrockagentcoreRegistryPrivateEndpoint',
+          variants: <String, String>{
+            'managed_vpc_resource':
+                'BedrockagentcoreRegistryPrivateEndpointManagedVpcResource',
+            'self_managed_lattice_resource':
+                'BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource',
+          },
         ),
       ],
     ),
+    'BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource':
+        MigrateHelper(
+          className:
+              'BedrockagentcoreRegistryPrivateEndpointSelfManagedLatticeResource',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'self_managed_lattice_resource',
+              dartName: 'selfManagedLatticeResource',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'BedrockagentcoreRegistrySelfManagedLatticeResource',
+            ),
+          ],
+          shorthand: 'selfManagedLatticeResource',
+        ),
     'BedrockagentcoreRegistrySelfManagedLatticeResource': MigrateHelper(
       className: 'BedrockagentcoreRegistrySelfManagedLatticeResource',
       slots: <MigrateSlot>[
@@ -261562,9 +262805,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'result',
           dartName: 'result',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'CodepipelineResult',
         ),
         MigrateSlot(
           tfName: 'rule',
@@ -261836,9 +263079,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'events',
           dartName: 'events',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'CodepipelineEvents',
         ),
         MigrateSlot(
           tfName: 'branches',
@@ -261987,16 +263231,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'category',
           dartName: 'category',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CodepipelineRuleTypeIdCategory',
         ),
         MigrateSlot(
           tfName: 'owner',
           dartName: 'owner',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'CodepipelineRuleTypeIdOwner',
         ),
         MigrateSlot(
           tfName: 'provider',
@@ -262065,9 +263309,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'provider_type',
           dartName: 'providerType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'CodepipelineProviderType',
         ),
         MigrateSlot(
           tfName: 'git_configuration',
@@ -265636,34 +266880,50 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'ContinuumIntegrationProviderConfiguration': MigrateHelper(
-      className: 'ContinuumIntegrationProviderConfiguration',
+    'ContinuumIntegrationProviderConfigurationGithub': MigrateHelper(
+      className: 'ContinuumIntegrationProviderConfigurationGithub',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'github',
           dartName: 'github',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'ContinuumIntegrationGithub',
         ),
+      ],
+      shorthand: 'github',
+    ),
+    'ContinuumIntegrationProviderConfigurationGitlab': MigrateHelper(
+      className: 'ContinuumIntegrationProviderConfigurationGitlab',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'gitlab',
           dartName: 'gitlab',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'ContinuumIntegrationGitlab',
         ),
+      ],
+      shorthand: 'gitlab',
+    ),
+    'ContinuumIntegrationProviderConfigurationS3': MigrateHelper(
+      className: 'ContinuumIntegrationProviderConfigurationS3',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3',
           dartName: 's3',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'ContinuumIntegrationS3',
         ),
       ],
+      shorthand: 's3',
     ),
     'ContinuumIntegrationS3': MigrateHelper(
       className: 'ContinuumIntegrationS3',
@@ -272439,9 +273699,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'DatazoneDomainType',
         ),
         MigrateSlot(
           tfName: 'user_assignment',
@@ -272648,122 +273908,215 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       className: 'DatazonePolicyGrantDelegateCreateEnvironmentProfile',
       slots: <MigrateSlot>[],
     ),
-    'DatazonePolicyGrantDetail': MigrateHelper(
-      className: 'DatazonePolicyGrantDetail',
+    'DatazonePolicyGrantDetailAddToProjectMemberPool': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailAddToProjectMemberPool',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'add_to_project_member_pool',
           dartName: 'addToProjectMemberPool',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantAddToProjectMemberPool',
         ),
+      ],
+      shorthand: 'addToProjectMemberPool',
+    ),
+    'DatazonePolicyGrantDetailCreateAssetType': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateAssetType',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_asset_type',
           dartName: 'createAssetType',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateAssetType',
         ),
+      ],
+      shorthand: 'createAssetType',
+    ),
+    'DatazonePolicyGrantDetailCreateDomainUnit': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateDomainUnit',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_domain_unit',
           dartName: 'createDomainUnit',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateDomainUnit',
         ),
+      ],
+      shorthand: 'createDomainUnit',
+    ),
+    'DatazonePolicyGrantDetailCreateEnvironment': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateEnvironment',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_environment',
           dartName: 'createEnvironment',
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateEnvironment',
         ),
+      ],
+      shorthand: 'createEnvironment',
+    ),
+    'DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateEnvironmentFromBlueprint',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_environment_from_blueprint',
           dartName: 'createEnvironmentFromBlueprint',
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateEnvironmentFromBlueprint',
         ),
+      ],
+      shorthand: 'createEnvironmentFromBlueprint',
+    ),
+    'DatazonePolicyGrantDetailCreateEnvironmentProfile': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateEnvironmentProfile',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_environment_profile',
           dartName: 'createEnvironmentProfile',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateEnvironmentProfile',
         ),
+      ],
+      shorthand: 'createEnvironmentProfile',
+    ),
+    'DatazonePolicyGrantDetailCreateFormType': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateFormType',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_form_type',
           dartName: 'createFormType',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateFormType',
         ),
+      ],
+      shorthand: 'createFormType',
+    ),
+    'DatazonePolicyGrantDetailCreateGlossary': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateGlossary',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_glossary',
           dartName: 'createGlossary',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateGlossary',
         ),
+      ],
+      shorthand: 'createGlossary',
+    ),
+    'DatazonePolicyGrantDetailCreateProject': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateProject',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_project',
           dartName: 'createProject',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateProject',
         ),
+      ],
+      shorthand: 'createProject',
+    ),
+    'DatazonePolicyGrantDetailCreateProjectFromProjectProfile': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailCreateProjectFromProjectProfile',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'create_project_from_project_profile',
           dartName: 'createProjectFromProjectProfile',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantCreateProjectFromProjectProfile',
         ),
+      ],
+      shorthand: 'createProjectFromProjectProfile',
+    ),
+    'DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailDelegateCreateEnvironmentProfile',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'delegate_create_environment_profile',
           dartName: 'delegateCreateEnvironmentProfile',
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantDelegateCreateEnvironmentProfile',
         ),
+      ],
+      shorthand: 'delegateCreateEnvironmentProfile',
+    ),
+    'DatazonePolicyGrantDetailOverrideDomainUnitOwners': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailOverrideDomainUnitOwners',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'override_domain_unit_owners',
           dartName: 'overrideDomainUnitOwners',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantOverrideDomainUnitOwners',
         ),
+      ],
+      shorthand: 'overrideDomainUnitOwners',
+    ),
+    'DatazonePolicyGrantDetailOverrideProjectOwners': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailOverrideProjectOwners',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'override_project_owners',
           dartName: 'overrideProjectOwners',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantOverrideProjectOwners',
         ),
+      ],
+      shorthand: 'overrideProjectOwners',
+    ),
+    'DatazonePolicyGrantDetailUseAssetType': MigrateHelper(
+      className: 'DatazonePolicyGrantDetailUseAssetType',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'use_asset_type',
           dartName: 'useAssetType',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantUseAssetType',
         ),
       ],
+      shorthand: 'useAssetType',
     ),
     'DatazonePolicyGrantDomainUnit': MigrateHelper(
       className: 'DatazonePolicyGrantDomainUnit',
@@ -272847,42 +274200,65 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'DatazonePolicyGrantPrincipal': MigrateHelper(
-      className: 'DatazonePolicyGrantPrincipal',
+    'DatazonePolicyGrantPrincipalDomainUnit': MigrateHelper(
+      className: 'DatazonePolicyGrantPrincipalDomainUnit',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'domain_unit',
           dartName: 'domainUnit',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantDomainUnit',
         ),
+      ],
+      shorthand: 'domainUnit',
+    ),
+    'DatazonePolicyGrantPrincipalGroup': MigrateHelper(
+      className: 'DatazonePolicyGrantPrincipalGroup',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'group',
           dartName: 'group',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantGroup',
         ),
+      ],
+      shorthand: 'group',
+    ),
+    'DatazonePolicyGrantPrincipalProject': MigrateHelper(
+      className: 'DatazonePolicyGrantPrincipalProject',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'project',
           dartName: 'project',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantProject',
         ),
+      ],
+      shorthand: 'project',
+    ),
+    'DatazonePolicyGrantPrincipalUser': MigrateHelper(
+      className: 'DatazonePolicyGrantPrincipalUser',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'user',
           dartName: 'user',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'DatazonePolicyGrantUser',
         ),
       ],
+      shorthand: 'user',
     ),
     'DatazonePolicyGrantProject': MigrateHelper(
       className: 'DatazonePolicyGrantProject',
@@ -286068,9 +287444,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'allocation_strategy',
           dartName: 'allocationStrategy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrClusterOnDemandSpecificationAllocationStrategy',
         ),
       ],
     ),
@@ -286080,9 +287456,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'allocation_strategy',
           dartName: 'allocationStrategy',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrClusterSpotSpecificationAllocationStrategy',
         ),
         MigrateSlot(
           tfName: 'block_duration_minutes',
@@ -286094,9 +287470,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'timeout_action',
           dartName: 'timeoutAction',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'EmrClusterTimeoutAction',
         ),
         MigrateSlot(
           tfName: 'timeout_duration_minutes',
@@ -288432,9 +289808,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rule_action',
           dartName: 'ruleAction',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FmsPolicyRuleAction',
         ),
         MigrateSlot(
           tfName: 'icmp_type_code',
@@ -288528,9 +289904,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'rule_action',
           dartName: 'ruleAction',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'FmsPolicyRuleAction',
         ),
         MigrateSlot(
           tfName: 'icmp_type_code',
@@ -302082,9 +303458,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parameter_name',
           dartName: 'parameterName',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'KinesisFirehoseDeliveryStreamParameterName',
         ),
         MigrateSlot(
           tfName: 'parameter_value',
@@ -302169,9 +303545,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'KinesisFirehoseDeliveryStreamType',
         ),
         MigrateSlot(
           tfName: 'parameters',
@@ -302300,9 +303676,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'content_encoding',
           dartName: 'contentEncoding',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'KinesisFirehoseDeliveryStreamContentEncoding',
         ),
         MigrateSlot(
           tfName: 'common_attributes',
@@ -302343,9 +303719,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'compression_format',
           dartName: 'compressionFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'KinesisFirehoseDeliveryStreamCompressionFormat',
         ),
         MigrateSlot(
           tfName: 'error_output_prefix',
@@ -302415,9 +303791,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'compression_format',
           dartName: 'compressionFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'KinesisFirehoseDeliveryStreamCompressionFormat',
         ),
         MigrateSlot(
           tfName: 'error_output_prefix',
@@ -306339,26 +307715,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'LambdamicrovmsMicrovmLogging': MigrateHelper(
-      className: 'LambdamicrovmsMicrovmLogging',
+    'LambdamicrovmsMicrovmLoggingCloudwatch': MigrateHelper(
+      className: 'LambdamicrovmsMicrovmLoggingCloudwatch',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cloudwatch',
           dartName: 'cloudwatch',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'LambdamicrovmsMicrovmCloudwatch',
         ),
+      ],
+      shorthand: 'cloudwatch',
+    ),
+    'LambdamicrovmsMicrovmLoggingDisabled': MigrateHelper(
+      className: 'LambdamicrovmsMicrovmLoggingDisabled',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'disabled',
           dartName: 'disabled',
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
+          positional: true,
           helper: 'LambdamicrovmsMicrovmDisabled',
         ),
       ],
+      shorthand: 'disabled',
     ),
     'LambdawebFunctionEndpointRevisionWeight': MigrateHelper(
       className: 'LambdawebFunctionEndpointRevisionWeight',
@@ -326470,34 +327855,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'NetworksecuritymanagerScopeAccountFilter': MigrateHelper(
-      className: 'NetworksecuritymanagerScopeAccountFilter',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'include_all',
-          dartName: 'includeAll',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'exclude',
-          dartName: 'exclude',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAccountFilterExclude',
-        ),
-        MigrateSlot(
-          tfName: 'include',
-          dartName: 'include',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAccountFilterInclude',
-        ),
-      ],
-    ),
     'NetworksecuritymanagerScopeAccountFilterExclude': MigrateHelper(
       className: 'NetworksecuritymanagerScopeAccountFilterExclude',
       slots: <MigrateSlot>[
@@ -326516,6 +327873,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
       ],
+    ),
+    'NetworksecuritymanagerScopeAccountFilterExcludeChoice': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeAccountFilterExcludeChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'exclude',
+          dartName: 'exclude',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeAccountFilterExclude',
+        ),
+      ],
+      shorthand: 'exclude',
     ),
     'NetworksecuritymanagerScopeAccountFilterInclude': MigrateHelper(
       className: 'NetworksecuritymanagerScopeAccountFilterInclude',
@@ -326536,6 +327908,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'NetworksecuritymanagerScopeAccountFilterIncludeAll': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeAccountFilterIncludeAll',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'include_all',
+          dartName: 'includeAll',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'bool',
+        ),
+      ],
+      shorthand: 'includeAll',
+    ),
+    'NetworksecuritymanagerScopeAccountFilterIncludeChoice': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeAccountFilterIncludeChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'include',
+          dartName: 'include',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeAccountFilterInclude',
+        ),
+      ],
+      shorthand: 'include',
+    ),
     'NetworksecuritymanagerScopeAlbConfig': MigrateHelper(
       className: 'NetworksecuritymanagerScopeAlbConfig',
       slots: <MigrateSlot>[
@@ -326555,25 +327956,34 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'NetworksecuritymanagerScopeAnd': MigrateHelper(
-      className: 'NetworksecuritymanagerScopeAnd',
+    'NetworksecuritymanagerScopeAndAlbConfig': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeAndAlbConfig',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'alb_config',
+          dartName: 'albConfig',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeAlbConfig',
+        ),
+      ],
+      shorthand: 'albConfig',
+    ),
+    'NetworksecuritymanagerScopeAndTags': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeAndTags',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'tags',
           dartName: 'tags',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'Map<String, String>',
         ),
-        MigrateSlot(
-          tfName: 'alb_config',
-          dartName: 'albConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAlbConfig',
-        ),
       ],
+      shorthand: 'tags',
     ),
     'NetworksecuritymanagerScopeConfiguration': MigrateHelper(
       className: 'NetworksecuritymanagerScopeConfiguration',
@@ -326581,10 +327991,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'account_filter',
           dartName: 'accountFilter',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAccountFilter',
+          variants: <String, String>{
+            'exclude': 'NetworksecuritymanagerScopeAccountFilterExcludeChoice',
+            'include': 'NetworksecuritymanagerScopeAccountFilterIncludeChoice',
+            'include_all': 'NetworksecuritymanagerScopeAccountFilterIncludeAll',
+          },
         ),
         MigrateSlot(
           tfName: 'resource_scope',
@@ -326597,114 +328011,185 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'NetworksecuritymanagerScopeCriteria': MigrateHelper(
-      className: 'NetworksecuritymanagerScopeCriteria',
+    'NetworksecuritymanagerScopeCriteriaAlbConfig': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeCriteriaAlbConfig',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'alb_config',
+          dartName: 'albConfig',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeAlbConfig',
+        ),
+      ],
+      shorthand: 'albConfig',
+    ),
+    'NetworksecuritymanagerScopeCriteriaTags': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeCriteriaTags',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'tags',
           dartName: 'tags',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'Map<String, String>',
         ),
-        MigrateSlot(
-          tfName: 'alb_config',
-          dartName: 'albConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAlbConfig',
-        ),
       ],
+      shorthand: 'tags',
     ),
-    'NetworksecuritymanagerScopeExpression': MigrateHelper(
-      className: 'NetworksecuritymanagerScopeExpression',
+    'NetworksecuritymanagerScopeExpressionAnd': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeExpressionAnd',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'and',
           dartName: 'and',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           repeated: true,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAnd',
+          positional: true,
+          variants: <String, String>{
+            'alb_config': 'NetworksecuritymanagerScopeAndAlbConfig',
+            'tags': 'NetworksecuritymanagerScopeAndTags',
+          },
         ),
+      ],
+      shorthand: 'and',
+    ),
+    'NetworksecuritymanagerScopeExpressionCriteria': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeExpressionCriteria',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'criteria',
           dartName: 'criteria',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeCriteria',
+          positional: true,
+          variants: <String, String>{
+            'alb_config': 'NetworksecuritymanagerScopeCriteriaAlbConfig',
+            'tags': 'NetworksecuritymanagerScopeCriteriaTags',
+          },
         ),
+      ],
+      shorthand: 'criteria',
+    ),
+    'NetworksecuritymanagerScopeExpressionNot': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeExpressionNot',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'not',
           dartName: 'not',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeNot',
+          positional: true,
+          variants: <String, String>{
+            'alb_config': 'NetworksecuritymanagerScopeNotAlbConfig',
+            'tags': 'NetworksecuritymanagerScopeNotTags',
+          },
         ),
+      ],
+      shorthand: 'not',
+    ),
+    'NetworksecuritymanagerScopeExpressionOr': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeExpressionOr',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'or',
           dartName: 'or',
-          kind: MigrateSlotKind.helper,
-          required: false,
+          kind: MigrateSlotKind.sealed,
+          required: true,
           repeated: true,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeOr',
+          positional: true,
+          variants: <String, String>{
+            'alb_config': 'NetworksecuritymanagerScopeOrAlbConfig',
+            'tags': 'NetworksecuritymanagerScopeOrTags',
+          },
         ),
       ],
+      shorthand: 'or',
     ),
-    'NetworksecuritymanagerScopeNot': MigrateHelper(
-      className: 'NetworksecuritymanagerScopeNot',
+    'NetworksecuritymanagerScopeNotAlbConfig': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeNotAlbConfig',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'alb_config',
+          dartName: 'albConfig',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetworksecuritymanagerScopeAlbConfig',
+        ),
+      ],
+      shorthand: 'albConfig',
+    ),
+    'NetworksecuritymanagerScopeNotTags': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeNotTags',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'tags',
           dartName: 'tags',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'Map<String, String>',
         ),
+      ],
+      shorthand: 'tags',
+    ),
+    'NetworksecuritymanagerScopeOrAlbConfig': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeOrAlbConfig',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'alb_config',
           dartName: 'albConfig',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'NetworksecuritymanagerScopeAlbConfig',
         ),
       ],
+      shorthand: 'albConfig',
     ),
-    'NetworksecuritymanagerScopeOr': MigrateHelper(
-      className: 'NetworksecuritymanagerScopeOr',
+    'NetworksecuritymanagerScopeOrTags': MigrateHelper(
+      className: 'NetworksecuritymanagerScopeOrTags',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'tags',
           dartName: 'tags',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'Map<String, String>',
         ),
-        MigrateSlot(
-          tfName: 'alb_config',
-          dartName: 'albConfig',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeAlbConfig',
-        ),
       ],
+      shorthand: 'tags',
     ),
     'NetworksecuritymanagerScopeResourceScope': MigrateHelper(
       className: 'NetworksecuritymanagerScopeResourceScope',
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'include_all',
-          dartName: 'includeAll',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
+          tfName: '',
+          dartName: 'excludeOrIncludeOrIncludeAll',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'exclude':
+                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
+            'include':
+                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
+            'include_all':
+                'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
+          },
         ),
         MigrateSlot(
           tfName: 'resource_type',
@@ -326712,22 +328197,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: true,
           dartType: 'NetworksecuritymanagerScopeResourceType',
-        ),
-        MigrateSlot(
-          tfName: 'exclude',
-          dartName: 'exclude',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeResourceScopeExclude',
-        ),
-        MigrateSlot(
-          tfName: 'include',
-          dartName: 'include',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetworksecuritymanagerScopeResourceScopeInclude',
         ),
       ],
     ),
@@ -326744,13 +328213,68 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'expression',
           dartName: 'expression',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeExpression',
+          variants: <String, String>{
+            'and': 'NetworksecuritymanagerScopeExpressionAnd',
+            'criteria': 'NetworksecuritymanagerScopeExpressionCriteria',
+            'not': 'NetworksecuritymanagerScopeExpressionNot',
+            'or': 'NetworksecuritymanagerScopeExpressionOr',
+          },
         ),
       ],
     ),
+    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice':
+        MigrateHelper(
+          className:
+              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'include_all',
+              dartName: 'includeAll',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'bool',
+            ),
+          ],
+          shorthand: 'includeAll',
+        ),
+    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude':
+        MigrateHelper(
+          className:
+              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'exclude',
+              dartName: 'exclude',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'NetworksecuritymanagerScopeResourceScopeExclude',
+            ),
+          ],
+          shorthand: 'exclude',
+        ),
+    'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude':
+        MigrateHelper(
+          className:
+              'NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'include',
+              dartName: 'include',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'NetworksecuritymanagerScopeResourceScopeInclude',
+            ),
+          ],
+          shorthand: 'include',
+        ),
     'NetworksecuritymanagerScopeResourceScopeInclude': MigrateHelper(
       className: 'NetworksecuritymanagerScopeResourceScopeInclude',
       slots: <MigrateSlot>[
@@ -326764,10 +328288,15 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'expression',
           dartName: 'expression',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           wrapped: false,
-          helper: 'NetworksecuritymanagerScopeExpression',
+          variants: <String, String>{
+            'and': 'NetworksecuritymanagerScopeExpressionAnd',
+            'criteria': 'NetworksecuritymanagerScopeExpressionCriteria',
+            'not': 'NetworksecuritymanagerScopeExpressionNot',
+            'or': 'NetworksecuritymanagerScopeExpressionOr',
+          },
         ),
       ],
     ),
@@ -327334,27 +328863,38 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'ObservabilityadminTelemetryRuleConditions': MigrateHelper(
-      className: 'ObservabilityadminTelemetryRuleConditions',
+    'ObservabilityadminTelemetryRuleConditionsActionCondition': MigrateHelper(
+      className: 'ObservabilityadminTelemetryRuleConditionsActionCondition',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'action_condition',
           dartName: 'actionCondition',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'ObservabilityadminTelemetryRuleActionCondition',
         ),
-        MigrateSlot(
-          tfName: 'label_name_condition',
-          dartName: 'labelNameCondition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'ObservabilityadminTelemetryRuleLabelNameCondition',
-        ),
       ],
+      shorthand: 'actionCondition',
     ),
+    'ObservabilityadminTelemetryRuleConditionsLabelNameCondition':
+        MigrateHelper(
+          className:
+              'ObservabilityadminTelemetryRuleConditionsLabelNameCondition',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'label_name_condition',
+              dartName: 'labelNameCondition',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'ObservabilityadminTelemetryRuleLabelNameCondition',
+            ),
+          ],
+          shorthand: 'labelNameCondition',
+        ),
     'ObservabilityadminTelemetryRuleDestinationConfiguration': MigrateHelper(
       className: 'ObservabilityadminTelemetryRuleDestinationConfiguration',
       slots: <MigrateSlot>[
@@ -327525,11 +329065,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'conditions',
           dartName: 'conditions',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           repeated: true,
           wrapped: false,
-          helper: 'ObservabilityadminTelemetryRuleConditions',
+          variants: <String, String>{
+            'action_condition':
+                'ObservabilityadminTelemetryRuleConditionsActionCondition',
+            'label_name_condition':
+                'ObservabilityadminTelemetryRuleConditionsLabelNameCondition',
+          },
         ),
       ],
     ),
@@ -327588,29 +329133,42 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
             ),
           ],
         ),
-    'ObservabilityadminTelemetryRuleForOrganizationConditions': MigrateHelper(
-      className: 'ObservabilityadminTelemetryRuleForOrganizationConditions',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'action_condition',
-          dartName: 'actionCondition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'ObservabilityadminTelemetryRuleForOrganizationActionCondition',
+    'ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition':
+        MigrateHelper(
+          className:
+              'ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'action_condition',
+              dartName: 'actionCondition',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'ObservabilityadminTelemetryRuleForOrganizationActionCondition',
+            ),
+          ],
+          shorthand: 'actionCondition',
         ),
-        MigrateSlot(
-          tfName: 'label_name_condition',
-          dartName: 'labelNameCondition',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper:
-              'ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition',
+    'ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition':
+        MigrateHelper(
+          className:
+              'ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'label_name_condition',
+              dartName: 'labelNameCondition',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper:
+                  'ObservabilityadminTelemetryRuleForOrganizationLabelNameCondition',
+            ),
+          ],
+          shorthand: 'labelNameCondition',
         ),
-      ],
-    ),
     'ObservabilityadminTelemetryRuleForOrganizationDestinationConfiguration': MigrateHelper(
       className:
           'ObservabilityadminTelemetryRuleForOrganizationDestinationConfiguration',
@@ -327791,11 +329349,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'conditions',
           dartName: 'conditions',
-          kind: MigrateSlotKind.helper,
+          kind: MigrateSlotKind.sealed,
           required: false,
           repeated: true,
           wrapped: false,
-          helper: 'ObservabilityadminTelemetryRuleForOrganizationConditions',
+          variants: <String, String>{
+            'action_condition':
+                'ObservabilityadminTelemetryRuleForOrganizationConditionsActionCondition',
+            'label_name_condition':
+                'ObservabilityadminTelemetryRuleForOrganizationConditionsLabelNameCondition',
+          },
         ),
       ],
     ),
@@ -328599,58 +330162,99 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'OdbAutonomousDatabaseSourceConfiguration': MigrateHelper(
-      className: 'OdbAutonomousDatabaseSourceConfiguration',
+    'OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable': MigrateHelper(
+      className: 'OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'clone_to_refreshable',
           dartName: 'cloneToRefreshable',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'OdbAutonomousDatabaseCloneToRefreshable',
         ),
-        MigrateSlot(
-          tfName: 'cross_region_data_guard',
-          dartName: 'crossRegionDataGuard',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OdbAutonomousDatabaseCrossRegionDataGuard',
+      ],
+      shorthand: 'cloneToRefreshable',
+    ),
+    'OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard':
+        MigrateHelper(
+          className:
+              'OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'cross_region_data_guard',
+              dartName: 'crossRegionDataGuard',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'OdbAutonomousDatabaseCrossRegionDataGuard',
+            ),
+          ],
+          shorthand: 'crossRegionDataGuard',
         ),
-        MigrateSlot(
-          tfName: 'cross_region_disaster_recovery',
-          dartName: 'crossRegionDisasterRecovery',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'OdbAutonomousDatabaseCrossRegionDisasterRecovery',
+    'OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery':
+        MigrateHelper(
+          className:
+              'OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'cross_region_disaster_recovery',
+              dartName: 'crossRegionDisasterRecovery',
+              kind: MigrateSlotKind.helper,
+              required: true,
+              wrapped: false,
+              positional: true,
+              helper: 'OdbAutonomousDatabaseCrossRegionDisasterRecovery',
+            ),
+          ],
+          shorthand: 'crossRegionDisasterRecovery',
         ),
+    'OdbAutonomousDatabaseSourceConfigurationDatabaseClone': MigrateHelper(
+      className: 'OdbAutonomousDatabaseSourceConfigurationDatabaseClone',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'database_clone',
           dartName: 'databaseClone',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'OdbAutonomousDatabaseClone',
         ),
+      ],
+      shorthand: 'databaseClone',
+    ),
+    'OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore': MigrateHelper(
+      className: 'OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'point_in_time_restore',
           dartName: 'pointInTimeRestore',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'OdbAutonomousDatabasePointInTimeRestore',
         ),
+      ],
+      shorthand: 'pointInTimeRestore',
+    ),
+    'OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup': MigrateHelper(
+      className: 'OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'restore_from_backup',
           dartName: 'restoreFromBackup',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'OdbAutonomousDatabaseRestoreFromBackup',
         ),
       ],
+      shorthand: 'restoreFromBackup',
     ),
     'OdbAutonomousDatabaseTransportableTablespace': MigrateHelper(
       className: 'OdbAutonomousDatabaseTransportableTablespace',
@@ -332527,26 +334131,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'PrometheusScraperDestination': MigrateHelper(
-      className: 'PrometheusScraperDestination',
+    'PrometheusScraperDestinationAmp': MigrateHelper(
+      className: 'PrometheusScraperDestinationAmp',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'amp',
           dartName: 'amp',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'PrometheusScraperAmp',
         ),
+      ],
+      shorthand: 'amp',
+    ),
+    'PrometheusScraperDestinationCloudwatch': MigrateHelper(
+      className: 'PrometheusScraperDestinationCloudwatch',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cloudwatch',
           dartName: 'cloudwatch',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'PrometheusScraperCloudwatch',
         ),
       ],
+      shorthand: 'cloudwatch',
     ),
     'PrometheusScraperEks': MigrateHelper(
       className: 'PrometheusScraperEks',
@@ -332652,26 +334265,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'PrometheusScraperSource': MigrateHelper(
-      className: 'PrometheusScraperSource',
+    'PrometheusScraperSourceEks': MigrateHelper(
+      className: 'PrometheusScraperSourceEks',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'eks',
           dartName: 'eks',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'PrometheusScraperEks',
         ),
+      ],
+      shorthand: 'eks',
+    ),
+    'PrometheusScraperSourceVpc': MigrateHelper(
+      className: 'PrometheusScraperSourceVpc',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'vpc',
           dartName: 'vpc',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'PrometheusScraperVpc',
         ),
       ],
+      shorthand: 'vpc',
     ),
     'PrometheusScraperVpc': MigrateHelper(
       className: 'PrometheusScraperVpc',
@@ -375297,34 +376919,50 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'RedshiftIdcApplicationServiceIntegration': MigrateHelper(
-      className: 'RedshiftIdcApplicationServiceIntegration',
+    'RedshiftIdcApplicationServiceIntegrationLakeFormation': MigrateHelper(
+      className: 'RedshiftIdcApplicationServiceIntegrationLakeFormation',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'lake_formation',
           dartName: 'lakeFormation',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'RedshiftIdcApplicationLakeFormation',
         ),
+      ],
+      shorthand: 'lakeFormation',
+    ),
+    'RedshiftIdcApplicationServiceIntegrationRedshift': MigrateHelper(
+      className: 'RedshiftIdcApplicationServiceIntegrationRedshift',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'redshift',
           dartName: 'redshift',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'RedshiftIdcApplicationRedshift',
         ),
+      ],
+      shorthand: 'redshift',
+    ),
+    'RedshiftIdcApplicationServiceIntegrationS3AccessGrants': MigrateHelper(
+      className: 'RedshiftIdcApplicationServiceIntegrationS3AccessGrants',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 's3_access_grants',
           dartName: 's3AccessGrants',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'RedshiftIdcApplicationS3AccessGrants',
         ),
       ],
+      shorthand: 's3AccessGrants',
     ),
     'RedshiftParameterGroupParameter': MigrateHelper(
       className: 'RedshiftParameterGroupParameter',
@@ -376076,49 +377714,83 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'Resiliencehubv2InputSourceResourceConfiguration': MigrateHelper(
-      className: 'Resiliencehubv2InputSourceResourceConfiguration',
+    'Resiliencehubv2InputSourceResourceConfigurationCfnStackArn': MigrateHelper(
+      className: 'Resiliencehubv2InputSourceResourceConfigurationCfnStackArn',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'cfn_stack_arn',
           dartName: 'cfnStackArn',
           kind: MigrateSlotKind.scalar,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
-        MigrateSlot(
-          tfName: 'design_file_s3_url',
-          dartName: 'designFileS3Url',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+      ],
+      shorthand: 'cfnStackArn',
+    ),
+    'Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url':
+        MigrateHelper(
+          className:
+              'Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'design_file_s3_url',
+              dartName: 'designFileS3Url',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'designFileS3Url',
         ),
-        MigrateSlot(
-          tfName: 'tf_state_file_url',
-          dartName: 'tfStateFileUrl',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
-        ),
+    'Resiliencehubv2InputSourceResourceConfigurationEks': MigrateHelper(
+      className: 'Resiliencehubv2InputSourceResourceConfigurationEks',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'eks',
           dartName: 'eks',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'Resiliencehubv2InputSourceEks',
         ),
+      ],
+      shorthand: 'eks',
+    ),
+    'Resiliencehubv2InputSourceResourceConfigurationResourceTag': MigrateHelper(
+      className: 'Resiliencehubv2InputSourceResourceConfigurationResourceTag',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'resource_tag',
           dartName: 'resourceTag',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           repeated: true,
           wrapped: false,
+          positional: true,
           helper: 'Resiliencehubv2InputSourceResourceTag',
         ),
       ],
+      shorthand: 'resourceTag',
     ),
+    'Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl':
+        MigrateHelper(
+          className:
+              'Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'tf_state_file_url',
+              dartName: 'tfStateFileUrl',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'tfStateFileUrl',
+        ),
     'Resiliencehubv2InputSourceResourceTag': MigrateHelper(
       className: 'Resiliencehubv2InputSourceResourceTag',
       slots: <MigrateSlot>[
@@ -377481,16 +379153,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_type',
           dartName: 'contactType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainContactType',
         ),
         MigrateSlot(
           tfName: 'country_code',
           dartName: 'countryCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainCountryCode',
         ),
         MigrateSlot(
           tfName: 'email',
@@ -377584,16 +379256,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_type',
           dartName: 'contactType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainContactType',
         ),
         MigrateSlot(
           tfName: 'country_code',
           dartName: 'countryCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainCountryCode',
         ),
         MigrateSlot(
           tfName: 'email',
@@ -377706,16 +379378,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_type',
           dartName: 'contactType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainContactType',
         ),
         MigrateSlot(
           tfName: 'country_code',
           dartName: 'countryCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainCountryCode',
         ),
         MigrateSlot(
           tfName: 'email',
@@ -377809,16 +379481,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'contact_type',
           dartName: 'contactType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainContactType',
         ),
         MigrateSlot(
           tfName: 'country_code',
           dartName: 'countryCode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'Route53domainsRegisteredDomainCountryCode',
         ),
         MigrateSlot(
           tfName: 'email',
@@ -380821,9 +382493,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'S3DirectoryBucketLocationType',
         ),
       ],
     ),
@@ -381867,16 +383539,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'format',
           dartName: 'format',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'S3controlStorageLensConfigurationFormat',
         ),
         MigrateSlot(
           tfName: 'output_schema_version',
           dartName: 'outputSchemaVersion',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'S3controlStorageLensConfigurationOutputSchemaVersion',
         ),
         MigrateSlot(
           tfName: 'prefix',
@@ -386548,7 +388220,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           tfName: '',
           dartName: 'algorithm',
           kind: MigrateSlotKind.sealed,
-          required: false,
+          required: true,
           wrapped: false,
           merged: true,
           variants: <String, String>{
@@ -390222,16 +391894,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'SagemakerTrainingJobAlgorithmSpecification': MigrateHelper(
-      className: 'SagemakerTrainingJobAlgorithmSpecification',
+    'SagemakerTrainingJobAlgorithmName': MigrateHelper(
+      className: 'SagemakerTrainingJobAlgorithmName',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'algorithm_name',
           dartName: 'algorithmName',
           kind: MigrateSlotKind.reference,
-          required: false,
+          required: true,
+          positional: true,
           dartType: 'AwsSagemakerAlgorithm',
           attribute: 'arn',
+        ),
+      ],
+      shorthand: 'algorithmName',
+    ),
+    'SagemakerTrainingJobAlgorithmSpecification': MigrateHelper(
+      className: 'SagemakerTrainingJobAlgorithmSpecification',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: '',
+          dartName: 'algorithm',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'algorithm_name': 'SagemakerTrainingJobAlgorithmName',
+            'training_image': 'SagemakerTrainingJobAlgorithmTrainingImage',
+          },
         ),
         MigrateSlot(
           tfName: 'container_arguments',
@@ -390253,13 +391944,6 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'training_image',
-          dartName: 'trainingImage',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'training_input_mode',
@@ -390286,6 +391970,20 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
           helper: 'SagemakerTrainingJobTrainingImageConfig',
         ),
       ],
+    ),
+    'SagemakerTrainingJobAlgorithmTrainingImage': MigrateHelper(
+      className: 'SagemakerTrainingJobAlgorithmTrainingImage',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'training_image',
+          dartName: 'trainingImage',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'trainingImage',
     ),
     'SagemakerTrainingJobCheckpointConfig': MigrateHelper(
       className: 'SagemakerTrainingJobCheckpointConfig',
@@ -394562,9 +396260,9 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'value_type',
           dartName: 'valueType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SecurityhubConfigurationPolicyValueType',
         ),
         MigrateSlot(
           tfName: 'bool',
@@ -394736,34 +396434,50 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         ),
       ],
     ),
-    'SecurityhubConnectorV2ConnectorProvider': MigrateHelper(
-      className: 'SecurityhubConnectorV2ConnectorProvider',
+    'SecurityhubConnectorV2ConnectorProviderAzure': MigrateHelper(
+      className: 'SecurityhubConnectorV2ConnectorProviderAzure',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'azure',
           dartName: 'azure',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'SecurityhubConnectorV2Azure',
         ),
+      ],
+      shorthand: 'azure',
+    ),
+    'SecurityhubConnectorV2ConnectorProviderJiraCloud': MigrateHelper(
+      className: 'SecurityhubConnectorV2ConnectorProviderJiraCloud',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'jira_cloud',
           dartName: 'jiraCloud',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'SecurityhubConnectorV2JiraCloud',
         ),
+      ],
+      shorthand: 'jiraCloud',
+    ),
+    'SecurityhubConnectorV2ConnectorProviderServiceNow': MigrateHelper(
+      className: 'SecurityhubConnectorV2ConnectorProviderServiceNow',
+      slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'service_now',
           dartName: 'serviceNow',
           kind: MigrateSlotKind.helper,
-          required: false,
+          required: true,
           wrapped: false,
+          positional: true,
           helper: 'SecurityhubConnectorV2ServiceNow',
         ),
       ],
+      shorthand: 'serviceNow',
     ),
     'SecurityhubConnectorV2JiraCloud': MigrateHelper(
       className: 'SecurityhubConnectorV2JiraCloud',
@@ -418810,6 +420524,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CloudwatchContributorInsightRuleState',
       members: <String, String>{'ENABLED': 'enabled', 'DISABLED': 'disabled'},
     ),
+    'CloudwatchContributorManagedInsightRuleState': MigrateEnum(
+      name: 'CloudwatchContributorManagedInsightRuleState',
+      members: <String, String>{'ENABLED': 'enabled', 'DISABLED': 'disabled'},
+    ),
     'CloudwatchEventApiDestinationHttpMethod': MigrateEnum(
       name: 'CloudwatchEventApiDestinationHttpMethod',
       members: <String, String>{
@@ -419691,6 +421409,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'KEY_AND_VALUE': 'keyAndValue',
       },
     ),
+    'CodeguruprofilerProfilingGroupComputePlatform': MigrateEnum(
+      name: 'CodeguruprofilerProfilingGroupComputePlatform',
+      members: <String, String>{
+        'Default': 'defaultCase',
+        'AWSLambda': 'awslambda',
+      },
+    ),
     'CodegurureviewerRepositoryAssociationEncryptionOption': MigrateEnum(
       name: 'CodegurureviewerRepositoryAssociationEncryptionOption',
       members: <String, String>{
@@ -419734,6 +421459,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CodepipelineEncryptionKeyType',
       members: <String, String>{'KMS': 'kms'},
     ),
+    'CodepipelineEvents': MigrateEnum(
+      name: 'CodepipelineEvents',
+      members: <String, String>{
+        'OPEN': 'open',
+        'UPDATED': 'updated',
+        'CLOSED': 'closed',
+      },
+    ),
     'CodepipelineExecutionMode': MigrateEnum(
       name: 'CodepipelineExecutionMode',
       members: <String, String>{
@@ -419754,6 +421487,12 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'CodepipelinePipelineType',
       members: <String, String>{'V1': 'v1', 'V2': 'v2'},
     ),
+    'CodepipelineProviderType': MigrateEnum(
+      name: 'CodepipelineProviderType',
+      members: <String, String>{
+        'CodeStarSourceConnection': 'codeStarSourceConnection',
+      },
+    ),
     'CodepipelineResult': MigrateEnum(
       name: 'CodepipelineResult',
       members: <String, String>{
@@ -419769,6 +421508,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'FAILED_ACTIONS': 'failedActions',
         'ALL_ACTIONS': 'allActions',
       },
+    ),
+    'CodepipelineRuleTypeIdCategory': MigrateEnum(
+      name: 'CodepipelineRuleTypeIdCategory',
+      members: <String, String>{'Rule': 'rule'},
+    ),
+    'CodepipelineRuleTypeIdOwner': MigrateEnum(
+      name: 'CodepipelineRuleTypeIdOwner',
+      members: <String, String>{'AWS': 'aws'},
     ),
     'CodepipelineType': MigrateEnum(
       name: 'CodepipelineType',
@@ -421163,6 +422910,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'NONE': 'none',
       },
     ),
+    'DatazoneDomainType': MigrateEnum(
+      name: 'DatazoneDomainType',
+      members: <String, String>{'IAM_IDC': 'iamIdc', 'DISABLED': 'disabled'},
+    ),
     'DatazoneDomainUserAssignment': MigrateEnum(
       name: 'DatazoneDomainUserAssignment',
       members: <String, String>{'AUTOMATIC': 'automatic', 'MANUAL': 'manual'},
@@ -421543,6 +423294,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'DirectoryServiceTrustSelectiveAuth': MigrateEnum(
       name: 'DirectoryServiceTrustSelectiveAuth',
       members: <String, String>{'Enabled': 'enabled', 'Disabled': 'disabled'},
+    ),
+    'DirectoryServiceTrustType': MigrateEnum(
+      name: 'DirectoryServiceTrustType',
+      members: <String, String>{'Forest': 'forest', 'External': 'external'},
     ),
     'DirectoryservicedataGroupScope': MigrateEnum(
       name: 'DirectoryservicedataGroupScope',
@@ -422478,6 +424233,30 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'ipv4': 'ipv4',
         'dualstack': 'dualstack',
         'ipv6': 'ipv6',
+      },
+    ),
+    'Ec2InstanceMetadataDefaultsHttpEndpoint': MigrateEnum(
+      name: 'Ec2InstanceMetadataDefaultsHttpEndpoint',
+      members: <String, String>{
+        'disabled': 'disabled',
+        'enabled': 'enabled',
+        'no-preference': 'noPreference',
+      },
+    ),
+    'Ec2InstanceMetadataDefaultsHttpTokens': MigrateEnum(
+      name: 'Ec2InstanceMetadataDefaultsHttpTokens',
+      members: <String, String>{
+        'optional': 'optional',
+        'required': 'required',
+        'no-preference': 'noPreference',
+      },
+    ),
+    'Ec2InstanceMetadataDefaultsInstanceMetadataTags': MigrateEnum(
+      name: 'Ec2InstanceMetadataDefaultsInstanceMetadataTags',
+      members: <String, String>{
+        'disabled': 'disabled',
+        'enabled': 'enabled',
+        'no-preference': 'noPreference',
       },
     ),
     'Ec2InstanceState': MigrateEnum(
@@ -423791,11 +425570,35 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'INTERRUPTED': 'interrupted',
       },
     ),
+    'EmrClusterOnDemandSpecificationAllocationStrategy': MigrateEnum(
+      name: 'EmrClusterOnDemandSpecificationAllocationStrategy',
+      members: <String, String>{
+        'lowest-price': 'lowestPrice',
+        'prioritized': 'prioritized',
+      },
+    ),
     'EmrClusterScaleDownBehavior': MigrateEnum(
       name: 'EmrClusterScaleDownBehavior',
       members: <String, String>{
         'TERMINATE_AT_INSTANCE_HOUR': 'terminateAtInstanceHour',
         'TERMINATE_AT_TASK_COMPLETION': 'terminateAtTaskCompletion',
+      },
+    ),
+    'EmrClusterSpotSpecificationAllocationStrategy': MigrateEnum(
+      name: 'EmrClusterSpotSpecificationAllocationStrategy',
+      members: <String, String>{
+        'capacity-optimized': 'capacityOptimized',
+        'price-capacity-optimized': 'priceCapacityOptimized',
+        'lowest-price': 'lowestPrice',
+        'diversified': 'diversified',
+        'capacity-optimized-prioritized': 'capacityOptimizedPrioritized',
+      },
+    ),
+    'EmrClusterTimeoutAction': MigrateEnum(
+      name: 'EmrClusterTimeoutAction',
+      members: <String, String>{
+        'SWITCH_TO_ON_DEMAND': 'switchToOnDemand',
+        'TERMINATE_CLUSTER': 'terminateCluster',
       },
     ),
     'EmrInstanceFleetOnDemandSpecificationAllocationStrategy': MigrateEnum(
@@ -423975,6 +425778,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'FmsPolicyResourceTagLogicalOperator': MigrateEnum(
       name: 'FmsPolicyResourceTagLogicalOperator',
       members: <String, String>{'AND': 'and', 'OR': 'or'},
+    ),
+    'FmsPolicyRuleAction': MigrateEnum(
+      name: 'FmsPolicyRuleAction',
+      members: <String, String>{'allow': 'allow', 'deny': 'deny'},
     ),
     'FsxDataRepositoryAssociationEvents': MigrateEnum(
       name: 'FsxDataRepositoryAssociationEvents',
@@ -425682,6 +427489,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'CONTAINER_IMAGE': 'containerImage',
       },
     ),
+    'ImagebuilderLifecyclePolicyStatus': MigrateEnum(
+      name: 'ImagebuilderLifecyclePolicyStatus',
+      members: <String, String>{'DISABLED': 'disabled', 'ENABLED': 'enabled'},
+    ),
     'ImagebuilderLifecyclePolicyUnit': MigrateEnum(
       name: 'ImagebuilderLifecyclePolicyUnit',
       members: <String, String>{
@@ -426131,6 +427942,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'KinesisFirehoseDeliveryStreamConnectivity',
       members: <String, String>{'PUBLIC': 'public', 'PRIVATE': 'private'},
     ),
+    'KinesisFirehoseDeliveryStreamContentEncoding': MigrateEnum(
+      name: 'KinesisFirehoseDeliveryStreamContentEncoding',
+      members: <String, String>{'NONE': 'none', 'GZIP': 'gzip'},
+    ),
     'KinesisFirehoseDeliveryStreamDataLoadingOption': MigrateEnum(
       name: 'KinesisFirehoseDeliveryStreamDataLoadingOption',
       members: <String, String>{
@@ -426221,6 +428036,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'SNAPPY': 'snappy',
       },
     ),
+    'KinesisFirehoseDeliveryStreamParameterName': MigrateEnum(
+      name: 'KinesisFirehoseDeliveryStreamParameterName',
+      members: <String, String>{
+        'LambdaArn': 'lambdaArn',
+        'NumberOfRetries': 'numberOfRetries',
+        'MetadataExtractionQuery': 'metadataExtractionQuery',
+        'JsonParsingEngine': 'jsonParsingEngine',
+        'RoleArn': 'roleArn',
+        'BufferSizeInMBs': 'bufferSizeInMbs',
+        'BufferIntervalInSeconds': 'bufferIntervalInSeconds',
+        'SubRecordType': 'subRecordType',
+        'Delimiter': 'delimiter',
+        'CompressionFormat': 'compressionFormat',
+        'DataMessageExtraction': 'dataMessageExtraction',
+      },
+    ),
     'KinesisFirehoseDeliveryStreamParquetSerDeCompression': MigrateEnum(
       name: 'KinesisFirehoseDeliveryStreamParquetSerDeCompression',
       members: <String, String>{
@@ -426234,6 +428065,17 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'FailedEventsOnly': 'failedEventsOnly',
         'AllEvents': 'allEvents',
+      },
+    ),
+    'KinesisFirehoseDeliveryStreamType': MigrateEnum(
+      name: 'KinesisFirehoseDeliveryStreamType',
+      members: <String, String>{
+        'RecordDeAggregation': 'recordDeAggregation',
+        'Decompression': 'decompression',
+        'CloudWatchLogProcessing': 'cloudWatchLogProcessing',
+        'Lambda': 'lambda',
+        'MetadataExtraction': 'metadataExtraction',
+        'AppendDelimiterToRecord': 'appendDelimiterToRecord',
       },
     ),
     'KinesisFirehoseDeliveryStreamWriterVersion': MigrateEnum(
@@ -429024,6 +430866,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'Insights': 'insights',
       },
     ),
+    'OdbAutonomousDatabaseAutonomousMaintenanceScheduleType': MigrateEnum(
+      name: 'OdbAutonomousDatabaseAutonomousMaintenanceScheduleType',
+      members: <String, String>{'EARLY': 'early', 'REGULAR': 'regular'},
+    ),
     'OdbAutonomousDatabaseCloneToRefreshableMode': MigrateEnum(
       name: 'OdbAutonomousDatabaseCloneToRefreshableMode',
       members: <String, String>{'AUTOMATIC': 'automatic', 'MANUAL': 'manual'},
@@ -429055,6 +430901,22 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'SUNDAY': 'sunday',
       },
     ),
+    'OdbAutonomousDatabaseDbWorkload': MigrateEnum(
+      name: 'OdbAutonomousDatabaseDbWorkload',
+      members: <String, String>{
+        'OLTP': 'oltp',
+        'AJD': 'ajd',
+        'APEX': 'apex',
+        'LH': 'lh',
+      },
+    ),
+    'OdbAutonomousDatabaseEdition': MigrateEnum(
+      name: 'OdbAutonomousDatabaseEdition',
+      members: <String, String>{
+        'STANDARD_EDITION': 'standardEdition',
+        'ENTERPRISE_EDITION': 'enterpriseEdition',
+      },
+    ),
     'OdbAutonomousDatabaseEncryptionKeyProvider': MigrateEnum(
       name: 'OdbAutonomousDatabaseEncryptionKeyProvider',
       members: <String, String>{
@@ -429070,6 +430932,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'tenant_ocid': 'tenantOcid',
       },
     ),
+    'OdbAutonomousDatabaseLicenseModel': MigrateEnum(
+      name: 'OdbAutonomousDatabaseLicenseModel',
+      members: <String, String>{
+        'BRING_YOUR_OWN_LICENSE': 'bringYourOwnLicense',
+        'LICENSE_INCLUDED': 'licenseIncluded',
+      },
+    ),
+    'OdbAutonomousDatabaseOpenMode': MigrateEnum(
+      name: 'OdbAutonomousDatabaseOpenMode',
+      members: <String, String>{
+        'READ_ONLY': 'readOnly',
+        'READ_WRITE': 'readWrite',
+      },
+    ),
+    'OdbAutonomousDatabasePermissionLevel': MigrateEnum(
+      name: 'OdbAutonomousDatabasePermissionLevel',
+      members: <String, String>{
+        'RESTRICTED': 'restricted',
+        'UNRESTRICTED': 'unrestricted',
+      },
+    ),
+    'OdbAutonomousDatabaseRefreshableMode': MigrateEnum(
+      name: 'OdbAutonomousDatabaseRefreshableMode',
+      members: <String, String>{'AUTOMATIC': 'automatic', 'MANUAL': 'manual'},
+    ),
     'OdbAutonomousDatabaseRemoteDisasterRecoveryType': MigrateEnum(
       name: 'OdbAutonomousDatabaseRemoteDisasterRecoveryType',
       members: <String, String>{'ADG': 'adg', 'BACKUP_BASED': 'backupBased'},
@@ -429083,11 +430970,31 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'YEARLY': 'yearly',
       },
     ),
+    'OdbAutonomousDatabaseSource': MigrateEnum(
+      name: 'OdbAutonomousDatabaseSource',
+      members: <String, String>{
+        'NONE': 'none',
+        'DATABASE': 'database',
+        'BACKUP_FROM_ID': 'backupFromId',
+        'BACKUP_FROM_TIMESTAMP': 'backupFromTimestamp',
+        'CROSS_REGION_DATAGUARD': 'crossRegionDataguard',
+        'CROSS_REGION_DISASTER_RECOVERY': 'crossRegionDisasterRecovery',
+        'CLONE_TO_REFRESHABLE': 'cloneToRefreshable',
+      },
+    ),
+    'OdbAutonomousDatabaseStandbyAllowlistedIpsSource': MigrateEnum(
+      name: 'OdbAutonomousDatabaseStandbyAllowlistedIpsSource',
+      members: <String, String>{
+        'PRIMARY': 'primary',
+        'SEPARATE': 'separate',
+        'NOT_APPLICABLE': 'notApplicable',
+      },
+    ),
     'OdbCloudAutonomousVmClusterLicenseModel': MigrateEnum(
       name: 'OdbCloudAutonomousVmClusterLicenseModel',
       members: <String, String>{
-        'LICENSE_INCLUDED': 'licenseIncluded',
         'BRING_YOUR_OWN_LICENSE': 'bringYourOwnLicense',
+        'LICENSE_INCLUDED': 'licenseIncluded',
       },
     ),
     'OdbCloudAutonomousVmClusterPreference': MigrateEnum(
@@ -429109,6 +431016,13 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       members: <String, String>{
         'NO_PREFERENCE': 'noPreference',
         'CUSTOM_PREFERENCE': 'customPreference',
+      },
+    ),
+    'OdbCloudVmClusterLicenseModel': MigrateEnum(
+      name: 'OdbCloudVmClusterLicenseModel',
+      members: <String, String>{
+        'BRING_YOUR_OWN_LICENSE': 'bringYourOwnLicense',
+        'LICENSE_INCLUDED': 'licenseIncluded',
       },
     ),
     'OdbNetworkKmsAccess': MigrateEnum(
@@ -430885,6 +432799,272 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'ZW': 'zw',
       },
     ),
+    'Route53domainsRegisteredDomainContactType': MigrateEnum(
+      name: 'Route53domainsRegisteredDomainContactType',
+      members: <String, String>{
+        'PERSON': 'person',
+        'COMPANY': 'company',
+        'ASSOCIATION': 'association',
+        'PUBLIC_BODY': 'publicBody',
+        'RESELLER': 'reseller',
+      },
+    ),
+    'Route53domainsRegisteredDomainCountryCode': MigrateEnum(
+      name: 'Route53domainsRegisteredDomainCountryCode',
+      members: <String, String>{
+        'AC': 'ac',
+        'AD': 'ad',
+        'AE': 'ae',
+        'AF': 'af',
+        'AG': 'ag',
+        'AI': 'ai',
+        'AL': 'al',
+        'AM': 'am',
+        'AN': 'an',
+        'AO': 'ao',
+        'AQ': 'aq',
+        'AR': 'ar',
+        'AS': 'as',
+        'AT': 'at',
+        'AU': 'au',
+        'AW': 'aw',
+        'AX': 'ax',
+        'AZ': 'az',
+        'BA': 'ba',
+        'BB': 'bb',
+        'BD': 'bd',
+        'BE': 'be',
+        'BF': 'bf',
+        'BG': 'bg',
+        'BH': 'bh',
+        'BI': 'bi',
+        'BJ': 'bj',
+        'BL': 'bl',
+        'BM': 'bm',
+        'BN': 'bn',
+        'BO': 'bo',
+        'BQ': 'bq',
+        'BR': 'br',
+        'BS': 'bs',
+        'BT': 'bt',
+        'BV': 'bv',
+        'BW': 'bw',
+        'BY': 'by',
+        'BZ': 'bz',
+        'CA': 'ca',
+        'CC': 'cc',
+        'CD': 'cd',
+        'CF': 'cf',
+        'CG': 'cg',
+        'CH': 'ch',
+        'CI': 'ci',
+        'CK': 'ck',
+        'CL': 'cl',
+        'CM': 'cm',
+        'CN': 'cn',
+        'CO': 'co',
+        'CR': 'cr',
+        'CU': 'cu',
+        'CV': 'cv',
+        'CW': 'cw',
+        'CX': 'cx',
+        'CY': 'cy',
+        'CZ': 'cz',
+        'DE': 'de',
+        'DJ': 'dj',
+        'DK': 'dk',
+        'DM': 'dm',
+        'DO': 'doCase',
+        'DZ': 'dz',
+        'EC': 'ec',
+        'EE': 'ee',
+        'EG': 'eg',
+        'EH': 'eh',
+        'ER': 'er',
+        'ES': 'es',
+        'ET': 'et',
+        'FI': 'fi',
+        'FJ': 'fj',
+        'FK': 'fk',
+        'FM': 'fm',
+        'FO': 'fo',
+        'FR': 'fr',
+        'GA': 'ga',
+        'GB': 'gb',
+        'GD': 'gd',
+        'GE': 'ge',
+        'GF': 'gf',
+        'GG': 'gg',
+        'GH': 'gh',
+        'GI': 'gi',
+        'GL': 'gl',
+        'GM': 'gm',
+        'GN': 'gn',
+        'GP': 'gp',
+        'GQ': 'gq',
+        'GR': 'gr',
+        'GS': 'gs',
+        'GT': 'gt',
+        'GU': 'gu',
+        'GW': 'gw',
+        'GY': 'gy',
+        'HK': 'hk',
+        'HM': 'hm',
+        'HN': 'hn',
+        'HR': 'hr',
+        'HT': 'ht',
+        'HU': 'hu',
+        'ID': 'id',
+        'IE': 'ie',
+        'IL': 'il',
+        'IM': 'im',
+        'IN': 'inCase',
+        'IO': 'io',
+        'IQ': 'iq',
+        'IR': 'ir',
+        'IS': 'isCase',
+        'IT': 'it',
+        'JE': 'je',
+        'JM': 'jm',
+        'JO': 'jo',
+        'JP': 'jp',
+        'KE': 'ke',
+        'KG': 'kg',
+        'KH': 'kh',
+        'KI': 'ki',
+        'KM': 'km',
+        'KN': 'kn',
+        'KP': 'kp',
+        'KR': 'kr',
+        'KW': 'kw',
+        'KY': 'ky',
+        'KZ': 'kz',
+        'LA': 'la',
+        'LB': 'lb',
+        'LC': 'lc',
+        'LI': 'li',
+        'LK': 'lk',
+        'LR': 'lr',
+        'LS': 'ls',
+        'LT': 'lt',
+        'LU': 'lu',
+        'LV': 'lv',
+        'LY': 'ly',
+        'MA': 'ma',
+        'MC': 'mc',
+        'MD': 'md',
+        'ME': 'me',
+        'MF': 'mf',
+        'MG': 'mg',
+        'MH': 'mh',
+        'MK': 'mk',
+        'ML': 'ml',
+        'MM': 'mm',
+        'MN': 'mn',
+        'MO': 'mo',
+        'MP': 'mp',
+        'MQ': 'mq',
+        'MR': 'mr',
+        'MS': 'ms',
+        'MT': 'mt',
+        'MU': 'mu',
+        'MV': 'mv',
+        'MW': 'mw',
+        'MX': 'mx',
+        'MY': 'my',
+        'MZ': 'mz',
+        'NA': 'na',
+        'NC': 'nc',
+        'NE': 'ne',
+        'NF': 'nf',
+        'NG': 'ng',
+        'NI': 'ni',
+        'NL': 'nl',
+        'NO': 'no',
+        'NP': 'np',
+        'NR': 'nr',
+        'NU': 'nu',
+        'NZ': 'nz',
+        'OM': 'om',
+        'PA': 'pa',
+        'PE': 'pe',
+        'PF': 'pf',
+        'PG': 'pg',
+        'PH': 'ph',
+        'PK': 'pk',
+        'PL': 'pl',
+        'PM': 'pm',
+        'PN': 'pn',
+        'PR': 'pr',
+        'PS': 'ps',
+        'PT': 'pt',
+        'PW': 'pw',
+        'PY': 'py',
+        'QA': 'qa',
+        'RE': 're',
+        'RO': 'ro',
+        'RS': 'rs',
+        'RU': 'ru',
+        'RW': 'rw',
+        'SA': 'sa',
+        'SB': 'sb',
+        'SC': 'sc',
+        'SD': 'sd',
+        'SE': 'se',
+        'SG': 'sg',
+        'SH': 'sh',
+        'SI': 'si',
+        'SJ': 'sj',
+        'SK': 'sk',
+        'SL': 'sl',
+        'SM': 'sm',
+        'SN': 'sn',
+        'SO': 'so',
+        'SR': 'sr',
+        'SS': 'ss',
+        'ST': 'st',
+        'SV': 'sv',
+        'SX': 'sx',
+        'SY': 'sy',
+        'SZ': 'sz',
+        'TC': 'tc',
+        'TD': 'td',
+        'TF': 'tf',
+        'TG': 'tg',
+        'TH': 'th',
+        'TJ': 'tj',
+        'TK': 'tk',
+        'TL': 'tl',
+        'TM': 'tm',
+        'TN': 'tn',
+        'TO': 'to',
+        'TP': 'tp',
+        'TR': 'tr',
+        'TT': 'tt',
+        'TV': 'tv',
+        'TW': 'tw',
+        'TZ': 'tz',
+        'UA': 'ua',
+        'UG': 'ug',
+        'US': 'us',
+        'UY': 'uy',
+        'UZ': 'uz',
+        'VA': 'va',
+        'VC': 'vc',
+        'VE': 've',
+        'VG': 'vg',
+        'VI': 'vi',
+        'VN': 'vn',
+        'VU': 'vu',
+        'WF': 'wf',
+        'WS': 'ws',
+        'YE': 'ye',
+        'YT': 'yt',
+        'ZA': 'za',
+        'ZM': 'zm',
+        'ZW': 'zw',
+      },
+    ),
     'Route53recoverycontrolconfigClusterNetworkType': MigrateEnum(
       name: 'Route53recoverycontrolconfigClusterNetworkType',
       members: <String, String>{'IPV4': 'ipv4', 'DUALSTACK': 'dualstack'},
@@ -431261,6 +433441,24 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
       name: 'S3BucketWebsiteConfigurationProtocol',
       members: <String, String>{'http': 'http', 'https': 'https'},
     ),
+    'S3DirectoryBucketDataRedundancy': MigrateEnum(
+      name: 'S3DirectoryBucketDataRedundancy',
+      members: <String, String>{
+        'SingleAvailabilityZone': 'singleAvailabilityZone',
+        'SingleLocalZone': 'singleLocalZone',
+      },
+    ),
+    'S3DirectoryBucketLocationType': MigrateEnum(
+      name: 'S3DirectoryBucketLocationType',
+      members: <String, String>{
+        'AvailabilityZone': 'availabilityZone',
+        'LocalZone': 'localZone',
+      },
+    ),
+    'S3DirectoryBucketType': MigrateEnum(
+      name: 'S3DirectoryBucketType',
+      members: <String, String>{'Directory': 'directory'},
+    ),
     'S3ObjectAcl': MigrateEnum(
       name: 'S3ObjectAcl',
       members: <String, String>{
@@ -431484,6 +433682,14 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'HeadObject-Range': 'headObjectRange',
         'HeadObject-PartNumber': 'headObjectPartNumber',
       },
+    ),
+    'S3controlStorageLensConfigurationFormat': MigrateEnum(
+      name: 'S3controlStorageLensConfigurationFormat',
+      members: <String, String>{'CSV': 'csv', 'Parquet': 'parquet'},
+    ),
+    'S3controlStorageLensConfigurationOutputSchemaVersion': MigrateEnum(
+      name: 'S3controlStorageLensConfigurationOutputSchemaVersion',
+      members: <String, String>{'V_1': 'v1'},
     ),
     'S3filesMountTargetIpAddressType': MigrateEnum(
       name: 'S3filesMountTargetIpAddressType',
@@ -436190,6 +438396,10 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'RESOURCE_FIELDS_UPDATE': 'resourceFieldsUpdate',
       },
     ),
+    'SecurityhubConfigurationPolicyValueType': MigrateEnum(
+      name: 'SecurityhubConfigurationPolicyValueType',
+      members: <String, String>{'DEFAULT': 'defaultCase', 'CUSTOM': 'custom'},
+    ),
     'SecurityhubConnectorV2ScopeType': MigrateEnum(
       name: 'SecurityhubConnectorV2ScopeType',
       members: <String, String>{
@@ -437741,6 +439951,21 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         'DECRYPT': 'decrypt',
       },
     ),
+    'UxcAccountCustomizationsAccountColor': MigrateEnum(
+      name: 'UxcAccountCustomizationsAccountColor',
+      members: <String, String>{
+        'none': 'none',
+        'pink': 'pink',
+        'purple': 'purple',
+        'darkBlue': 'darkBlue',
+        'lightBlue': 'lightBlue',
+        'teal': 'teal',
+        'green': 'green',
+        'yellow': 'yellow',
+        'orange': 'orange',
+        'red': 'red',
+      },
+    ),
     'VerifiedaccessEndpointAttachmentType': MigrateEnum(
       name: 'VerifiedaccessEndpointAttachmentType',
       members: <String, String>{'vpc': 'vpc'},
@@ -437926,6 +440151,16 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
     'VpclatticeResourceConfigurationProtocol': MigrateEnum(
       name: 'VpclatticeResourceConfigurationProtocol',
       members: <String, String>{'TCP': 'tcp', 'TCP_UDP': 'tcpUdp'},
+    ),
+    'VpclatticeResourceConfigurationType': MigrateEnum(
+      name: 'VpclatticeResourceConfigurationType',
+      members: <String, String>{
+        'GROUP': 'group',
+        'CHILD': 'child',
+        'SINGLE': 'single',
+        'ARN': 'arn',
+        'CIDR': 'cidr',
+      },
     ),
     'VpclatticeResourceGatewayIpAddressType': MigrateEnum(
       name: 'VpclatticeResourceGatewayIpAddressType',

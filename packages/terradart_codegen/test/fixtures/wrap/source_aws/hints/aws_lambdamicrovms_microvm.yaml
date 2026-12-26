@@ -11,6 +11,8 @@ properties:
       - "SUSPENDED"
       - "TERMINATING"
       - "TERMINATED"
+exactly_one_of_groups:
+  - ["logging.cloudwatch", "logging.disabled"]
 single_blocks:
   - "idle_policy"
   - "logging"

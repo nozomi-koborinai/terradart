@@ -39,26 +39,69 @@ extension type const BedrockagentcoreAgentRuntimePlatformVersion._(
   ];
 }
 
-/// Typed helper for the `agent_runtime_artifact` block of
-/// `aws_bedrockagentcore_agent_runtime` (derived from provider schema).
-@immutable
-final class BedrockagentcoreAgentRuntimeArtifact {
-  const BedrockagentcoreAgentRuntimeArtifact({
+/// Exactly one of `code_configuration`, `container_configuration` on the `agent_runtime_artifact` block of `aws_bedrockagentcore_agent_runtime`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.codeConfiguration(...)`.
+sealed class BedrockagentcoreAgentRuntimeArtifact {
+  const BedrockagentcoreAgentRuntimeArtifact();
+
+  /// Sets `code_configuration`.
+  const factory BedrockagentcoreAgentRuntimeArtifact.codeConfiguration(
+    BedrockagentcoreAgentRuntimeCodeConfiguration codeConfiguration,
+  ) = BedrockagentcoreAgentRuntimeArtifactCodeConfiguration;
+
+  /// Sets `container_configuration`.
+  const factory BedrockagentcoreAgentRuntimeArtifact.containerConfiguration(
+    BedrockagentcoreAgentRuntimeContainerConfiguration containerConfiguration,
+  ) = BedrockagentcoreAgentRuntimeArtifactContainerConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreAgentRuntimeArtifact.codeConfiguration] choice: sets `code_configuration`.
+final class BedrockagentcoreAgentRuntimeArtifactCodeConfiguration
+    extends BedrockagentcoreAgentRuntimeArtifact {
+  const BedrockagentcoreAgentRuntimeArtifactCodeConfiguration(
     this.codeConfiguration,
+  );
+
+  final BedrockagentcoreAgentRuntimeCodeConfiguration codeConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'code_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'code_configuration': [codeConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentcoreAgentRuntimeArtifact.containerConfiguration] choice: sets `container_configuration`.
+final class BedrockagentcoreAgentRuntimeArtifactContainerConfiguration
+    extends BedrockagentcoreAgentRuntimeArtifact {
+  const BedrockagentcoreAgentRuntimeArtifactContainerConfiguration(
     this.containerConfiguration,
-  });
+  );
 
-  final BedrockagentcoreAgentRuntimeCodeConfiguration? codeConfiguration;
-
-  final BedrockagentcoreAgentRuntimeContainerConfiguration?
+  final BedrockagentcoreAgentRuntimeContainerConfiguration
   containerConfiguration;
 
   @internal
+  @override
+  String get blockKey => 'container_configuration';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (codeConfiguration != null)
-      'code_configuration': [codeConfiguration!.encode()],
-    if (containerConfiguration != null)
-      'container_configuration': [containerConfiguration!.encode()],
+    'container_configuration': [containerConfiguration.encode()],
   };
 }
 
@@ -402,27 +445,70 @@ final class BedrockagentcoreAgentRuntimeClaimMatchValue {
   };
 }
 
-/// Typed helper for the `authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of
-/// `aws_bedrockagentcore_agent_runtime` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class BedrockagentcoreAgentRuntimePrivateEndpoint {
-  const BedrockagentcoreAgentRuntimePrivateEndpoint({
+/// Exactly one of `managed_vpc_resource`, `self_managed_lattice_resource` on the `authorizer_configuration.custom_jwt_authorizer.private_endpoint` block of `aws_bedrockagentcore_agent_runtime`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.managedVpcResource(...)`.
+sealed class BedrockagentcoreAgentRuntimePrivateEndpoint {
+  const BedrockagentcoreAgentRuntimePrivateEndpoint();
+
+  /// Sets `managed_vpc_resource`.
+  const factory BedrockagentcoreAgentRuntimePrivateEndpoint.managedVpcResource(
+    BedrockagentcoreAgentRuntimeManagedVpcResource managedVpcResource,
+  ) = BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource;
+
+  /// Sets `self_managed_lattice_resource`.
+  const factory BedrockagentcoreAgentRuntimePrivateEndpoint.selfManagedLatticeResource(
+    BedrockagentcoreAgentRuntimeSelfManagedLatticeResource
+    selfManagedLatticeResource,
+  ) = BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreAgentRuntimePrivateEndpoint.managedVpcResource] choice: sets `managed_vpc_resource`.
+final class BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource
+    extends BedrockagentcoreAgentRuntimePrivateEndpoint {
+  const BedrockagentcoreAgentRuntimePrivateEndpointManagedVpcResource(
     this.managedVpcResource,
+  );
+
+  final BedrockagentcoreAgentRuntimeManagedVpcResource managedVpcResource;
+
+  @internal
+  @override
+  String get blockKey => 'managed_vpc_resource';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_vpc_resource': [managedVpcResource.encode()],
+  };
+}
+
+/// The [BedrockagentcoreAgentRuntimePrivateEndpoint.selfManagedLatticeResource] choice: sets `self_managed_lattice_resource`.
+final class BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource
+    extends BedrockagentcoreAgentRuntimePrivateEndpoint {
+  const BedrockagentcoreAgentRuntimePrivateEndpointSelfManagedLatticeResource(
     this.selfManagedLatticeResource,
-  });
+  );
 
-  final BedrockagentcoreAgentRuntimeManagedVpcResource? managedVpcResource;
-
-  final BedrockagentcoreAgentRuntimeSelfManagedLatticeResource?
+  final BedrockagentcoreAgentRuntimeSelfManagedLatticeResource
   selfManagedLatticeResource;
 
   @internal
+  @override
+  String get blockKey => 'self_managed_lattice_resource';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (managedVpcResource != null)
-      'managed_vpc_resource': [managedVpcResource!.encode()],
-    if (selfManagedLatticeResource != null)
-      'self_managed_lattice_resource': [selfManagedLatticeResource!.encode()],
+    'self_managed_lattice_resource': [selfManagedLatticeResource.encode()],
   };
 }
 
@@ -524,28 +610,93 @@ final class BedrockagentcoreAgentRuntimePrivateEndpointOverrides {
   };
 }
 
-/// Typed helper for the `filesystem_configuration` block of
-/// `aws_bedrockagentcore_agent_runtime` (derived from provider schema).
-@immutable
-final class BedrockagentcoreAgentRuntimeFilesystemConfiguration {
-  const BedrockagentcoreAgentRuntimeFilesystemConfiguration({
-    this.efsAccessPoint,
-    this.s3FilesAccessPoint,
-    this.sessionStorage,
-  });
+/// Exactly one of `efs_access_point`, `s3_files_access_point`, `session_storage` on the `filesystem_configuration` block of `aws_bedrockagentcore_agent_runtime`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.efsAccessPoint(...)`.
+sealed class BedrockagentcoreAgentRuntimeFilesystemConfiguration {
+  const BedrockagentcoreAgentRuntimeFilesystemConfiguration();
 
-  final BedrockagentcoreAgentRuntimeEfsAccessPoint? efsAccessPoint;
+  /// Sets `efs_access_point`.
+  const factory BedrockagentcoreAgentRuntimeFilesystemConfiguration.efsAccessPoint(
+    BedrockagentcoreAgentRuntimeEfsAccessPoint efsAccessPoint,
+  ) = BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint;
 
-  final BedrockagentcoreAgentRuntimeS3FilesAccessPoint? s3FilesAccessPoint;
+  /// Sets `s3_files_access_point`.
+  const factory BedrockagentcoreAgentRuntimeFilesystemConfiguration.s3FilesAccessPoint(
+    BedrockagentcoreAgentRuntimeS3FilesAccessPoint s3FilesAccessPoint,
+  ) = BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint;
 
-  final BedrockagentcoreAgentRuntimeSessionStorage? sessionStorage;
+  /// Sets `session_storage`.
+  const factory BedrockagentcoreAgentRuntimeFilesystemConfiguration.sessionStorage(
+    BedrockagentcoreAgentRuntimeSessionStorage sessionStorage,
+  ) = BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreAgentRuntimeFilesystemConfiguration.efsAccessPoint] choice: sets `efs_access_point`.
+final class BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint
+    extends BedrockagentcoreAgentRuntimeFilesystemConfiguration {
+  const BedrockagentcoreAgentRuntimeFilesystemConfigurationEfsAccessPoint(
+    this.efsAccessPoint,
+  );
+
+  final BedrockagentcoreAgentRuntimeEfsAccessPoint efsAccessPoint;
+
+  @internal
+  @override
+  String get blockKey => 'efs_access_point';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (efsAccessPoint != null) 'efs_access_point': [efsAccessPoint!.encode()],
-    if (s3FilesAccessPoint != null)
-      's3_files_access_point': [s3FilesAccessPoint!.encode()],
-    if (sessionStorage != null) 'session_storage': [sessionStorage!.encode()],
+    'efs_access_point': [efsAccessPoint.encode()],
+  };
+}
+
+/// The [BedrockagentcoreAgentRuntimeFilesystemConfiguration.s3FilesAccessPoint] choice: sets `s3_files_access_point`.
+final class BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint
+    extends BedrockagentcoreAgentRuntimeFilesystemConfiguration {
+  const BedrockagentcoreAgentRuntimeFilesystemConfigurationS3FilesAccessPoint(
+    this.s3FilesAccessPoint,
+  );
+
+  final BedrockagentcoreAgentRuntimeS3FilesAccessPoint s3FilesAccessPoint;
+
+  @internal
+  @override
+  String get blockKey => 's3_files_access_point';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3_files_access_point': [s3FilesAccessPoint.encode()],
+  };
+}
+
+/// The [BedrockagentcoreAgentRuntimeFilesystemConfiguration.sessionStorage] choice: sets `session_storage`.
+final class BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage
+    extends BedrockagentcoreAgentRuntimeFilesystemConfiguration {
+  const BedrockagentcoreAgentRuntimeFilesystemConfigurationSessionStorage(
+    this.sessionStorage,
+  );
+
+  final BedrockagentcoreAgentRuntimeSessionStorage sessionStorage;
+
+  @internal
+  @override
+  String get blockKey => 'session_storage';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'session_storage': [sessionStorage.encode()],
   };
 }
 

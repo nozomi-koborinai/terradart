@@ -49,27 +49,91 @@ final class RedshiftIdcApplicationAuthorizedTokenIssuer {
   };
 }
 
-/// Typed helper for the `service_integration` block of
-/// `aws_redshift_idc_application` (derived from provider schema).
-@immutable
-final class RedshiftIdcApplicationServiceIntegration {
-  const RedshiftIdcApplicationServiceIntegration({
-    this.lakeFormation,
-    this.redshift,
-    this.s3AccessGrants,
-  });
+/// Exactly one of `lake_formation`, `redshift`, `s3_access_grants` on the `service_integration` block of `aws_redshift_idc_application`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.lakeFormation(...)`.
+sealed class RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegration();
 
-  final RedshiftIdcApplicationLakeFormation? lakeFormation;
+  /// Sets `lake_formation`.
+  const factory RedshiftIdcApplicationServiceIntegration.lakeFormation(
+    RedshiftIdcApplicationLakeFormation lakeFormation,
+  ) = RedshiftIdcApplicationServiceIntegrationLakeFormation;
 
-  final RedshiftIdcApplicationRedshift? redshift;
+  /// Sets `redshift`.
+  const factory RedshiftIdcApplicationServiceIntegration.redshift(
+    RedshiftIdcApplicationRedshift redshift,
+  ) = RedshiftIdcApplicationServiceIntegrationRedshift;
 
-  final RedshiftIdcApplicationS3AccessGrants? s3AccessGrants;
+  /// Sets `s3_access_grants`.
+  const factory RedshiftIdcApplicationServiceIntegration.s3AccessGrants(
+    RedshiftIdcApplicationS3AccessGrants s3AccessGrants,
+  ) = RedshiftIdcApplicationServiceIntegrationS3AccessGrants;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [RedshiftIdcApplicationServiceIntegration.lakeFormation] choice: sets `lake_formation`.
+final class RedshiftIdcApplicationServiceIntegrationLakeFormation
+    extends RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegrationLakeFormation(
+    this.lakeFormation,
+  );
+
+  final RedshiftIdcApplicationLakeFormation lakeFormation;
+
+  @internal
+  @override
+  String get blockKey => 'lake_formation';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (lakeFormation != null) 'lake_formation': [lakeFormation!.encode()],
-    if (redshift != null) 'redshift': [redshift!.encode()],
-    if (s3AccessGrants != null) 's3_access_grants': [s3AccessGrants!.encode()],
+    'lake_formation': [lakeFormation.encode()],
+  };
+}
+
+/// The [RedshiftIdcApplicationServiceIntegration.redshift] choice: sets `redshift`.
+final class RedshiftIdcApplicationServiceIntegrationRedshift
+    extends RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegrationRedshift(this.redshift);
+
+  final RedshiftIdcApplicationRedshift redshift;
+
+  @internal
+  @override
+  String get blockKey => 'redshift';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'redshift': [redshift.encode()],
+  };
+}
+
+/// The [RedshiftIdcApplicationServiceIntegration.s3AccessGrants] choice: sets `s3_access_grants`.
+final class RedshiftIdcApplicationServiceIntegrationS3AccessGrants
+    extends RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegrationS3AccessGrants(
+    this.s3AccessGrants,
+  );
+
+  final RedshiftIdcApplicationS3AccessGrants s3AccessGrants;
+
+  @internal
+  @override
+  String get blockKey => 's3_access_grants';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3_access_grants': [s3AccessGrants.encode()],
   };
 }
 

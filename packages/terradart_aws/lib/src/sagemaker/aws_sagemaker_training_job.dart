@@ -21,25 +21,22 @@ const Set<String> _awsSagemakerTrainingJobSensitive = <String>{};
 @immutable
 final class SagemakerTrainingJobAlgorithmSpecification {
   const SagemakerTrainingJobAlgorithmSpecification({
-    this.algorithmName,
+    required this.algorithm,
     this.containerArguments,
     this.containerEntrypoint,
     this.enableSagemakerMetricsTimeSeries,
-    this.trainingImage,
     this.trainingInputMode,
     this.metricDefinitions,
     this.trainingImageConfig,
   });
 
-  final RefTo<AwsSagemakerAlgorithm>? algorithmName;
+  final SagemakerTrainingJobAlgorithm algorithm;
 
   final TfArg<List<String>>? containerArguments;
 
   final TfArg<List<String>>? containerEntrypoint;
 
   final TfArg<bool>? enableSagemakerMetricsTimeSeries;
-
-  final TfArg<String>? trainingImage;
 
   final SagemakerTrainingJobTrainingInputMode? trainingInputMode;
 
@@ -49,18 +46,76 @@ final class SagemakerTrainingJobAlgorithmSpecification {
 
   @internal
   Map<String, Object?> encode() => {
-    'algorithm_name': ?algorithmName?.encodeAs('arn').toTfJson(),
+    ...algorithm.encode(),
     'container_arguments': ?containerArguments?.toTfJson(),
     'container_entrypoint': ?containerEntrypoint?.toTfJson(),
     'enable_sagemaker_metrics_time_series': ?enableSagemakerMetricsTimeSeries
         ?.toTfJson(),
-    'training_image': ?trainingImage?.toTfJson(),
     'training_input_mode': ?trainingInputMode?.toTfJson(),
     if (metricDefinitions != null)
       'metric_definitions': [for (final e in metricDefinitions!) e.encode()],
     if (trainingImageConfig != null)
       'training_image_config': [trainingImageConfig!.encode()],
   };
+}
+
+/// Exactly one of `algorithm_name`, `training_image` on the `algorithm_specification` block of `aws_sagemaker_training_job`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.algorithmName(...)`.
+sealed class SagemakerTrainingJobAlgorithm {
+  const SagemakerTrainingJobAlgorithm();
+
+  /// Sets `algorithm_name`.
+  const factory SagemakerTrainingJobAlgorithm.algorithmName(
+    RefTo<AwsSagemakerAlgorithm> algorithmName,
+  ) = SagemakerTrainingJobAlgorithmName;
+
+  /// Sets `training_image`.
+  const factory SagemakerTrainingJobAlgorithm.trainingImage(
+    TfArg<String> trainingImage,
+  ) = SagemakerTrainingJobAlgorithmTrainingImage;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [SagemakerTrainingJobAlgorithm.algorithmName] choice: sets `algorithm_name`.
+final class SagemakerTrainingJobAlgorithmName
+    extends SagemakerTrainingJobAlgorithm {
+  const SagemakerTrainingJobAlgorithmName(this.algorithmName);
+
+  final RefTo<AwsSagemakerAlgorithm> algorithmName;
+
+  @internal
+  @override
+  String get blockKey => 'algorithm_name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'algorithm_name': algorithmName.encodeAs('arn').toTfJson(),
+  };
+}
+
+/// The [SagemakerTrainingJobAlgorithm.trainingImage] choice: sets `training_image`.
+final class SagemakerTrainingJobAlgorithmTrainingImage
+    extends SagemakerTrainingJobAlgorithm {
+  const SagemakerTrainingJobAlgorithmTrainingImage(this.trainingImage);
+
+  final TfArg<String> trainingImage;
+
+  @internal
+  @override
+  String get blockKey => 'training_image';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'training_image': trainingImage.toTfJson()};
 }
 
 /// `training_input_mode` — derived from the provider schema description.

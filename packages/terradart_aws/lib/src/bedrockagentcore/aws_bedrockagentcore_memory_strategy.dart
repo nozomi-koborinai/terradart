@@ -444,31 +444,93 @@ final class BedrockagentcoreMemoryStrategyLlmExtractionConfig {
   };
 }
 
-/// Typed helper for the `memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation` block of
-/// `aws_bedrockagentcore_memory_strategy` (derived from provider schema).
-@immutable
-final class BedrockagentcoreMemoryStrategyValidation {
-  const BedrockagentcoreMemoryStrategyValidation({
-    this.numberValidation,
-    this.stringListValidation,
-    this.stringValidation,
-  });
+/// Exactly one of `number_validation`, `string_list_validation`, `string_validation` on the `memory_record_schema.metadata_schema.extraction_config.llm_extraction_config.validation` block of `aws_bedrockagentcore_memory_strategy`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.numberValidation(...)`.
+sealed class BedrockagentcoreMemoryStrategyValidation {
+  const BedrockagentcoreMemoryStrategyValidation();
 
-  final BedrockagentcoreMemoryStrategyNumberValidation? numberValidation;
+  /// Sets `number_validation`.
+  const factory BedrockagentcoreMemoryStrategyValidation.numberValidation(
+    BedrockagentcoreMemoryStrategyNumberValidation numberValidation,
+  ) = BedrockagentcoreMemoryStrategyNumberValidationChoice;
 
-  final BedrockagentcoreMemoryStrategyStringListValidation?
-  stringListValidation;
+  /// Sets `string_list_validation`.
+  const factory BedrockagentcoreMemoryStrategyValidation.stringListValidation(
+    BedrockagentcoreMemoryStrategyStringListValidation stringListValidation,
+  ) = BedrockagentcoreMemoryStrategyStringListValidationChoice;
 
-  final BedrockagentcoreMemoryStrategyStringValidation? stringValidation;
+  /// Sets `string_validation`.
+  const factory BedrockagentcoreMemoryStrategyValidation.stringValidation(
+    BedrockagentcoreMemoryStrategyStringValidation stringValidation,
+  ) = BedrockagentcoreMemoryStrategyStringValidationChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentcoreMemoryStrategyValidation.numberValidation] choice: sets `number_validation`.
+final class BedrockagentcoreMemoryStrategyNumberValidationChoice
+    extends BedrockagentcoreMemoryStrategyValidation {
+  const BedrockagentcoreMemoryStrategyNumberValidationChoice(
+    this.numberValidation,
+  );
+
+  final BedrockagentcoreMemoryStrategyNumberValidation numberValidation;
+
+  @internal
+  @override
+  String get blockKey => 'number_validation';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (numberValidation != null)
-      'number_validation': [numberValidation!.encode()],
-    if (stringListValidation != null)
-      'string_list_validation': [stringListValidation!.encode()],
-    if (stringValidation != null)
-      'string_validation': [stringValidation!.encode()],
+    'number_validation': [numberValidation.encode()],
+  };
+}
+
+/// The [BedrockagentcoreMemoryStrategyValidation.stringListValidation] choice: sets `string_list_validation`.
+final class BedrockagentcoreMemoryStrategyStringListValidationChoice
+    extends BedrockagentcoreMemoryStrategyValidation {
+  const BedrockagentcoreMemoryStrategyStringListValidationChoice(
+    this.stringListValidation,
+  );
+
+  final BedrockagentcoreMemoryStrategyStringListValidation stringListValidation;
+
+  @internal
+  @override
+  String get blockKey => 'string_list_validation';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'string_list_validation': [stringListValidation.encode()],
+  };
+}
+
+/// The [BedrockagentcoreMemoryStrategyValidation.stringValidation] choice: sets `string_validation`.
+final class BedrockagentcoreMemoryStrategyStringValidationChoice
+    extends BedrockagentcoreMemoryStrategyValidation {
+  const BedrockagentcoreMemoryStrategyStringValidationChoice(
+    this.stringValidation,
+  );
+
+  final BedrockagentcoreMemoryStrategyStringValidation stringValidation;
+
+  @internal
+  @override
+  String get blockKey => 'string_validation';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'string_validation': [stringValidation.encode()],
   };
 }
 

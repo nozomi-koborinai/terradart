@@ -9,36 +9,139 @@ import '../resiliencehubv2/aws_resiliencehubv2_service.dart'
 /// Sensitive field paths for `aws_resiliencehubv2_input_source`.
 const Set<String> _awsResiliencehubv2InputSourceSensitive = <String>{};
 
-/// Typed helper for the `resource_configuration` block of
-/// `aws_resiliencehubv2_input_source` (derived from provider schema).
-@immutable
-final class Resiliencehubv2InputSourceResourceConfiguration {
-  const Resiliencehubv2InputSourceResourceConfiguration({
-    this.cfnStackArn,
-    this.designFileS3Url,
-    this.tfStateFileUrl,
-    this.eks,
-    this.resourceTag,
-  });
+/// Exactly one of `cfn_stack_arn`, `design_file_s3_url`, `eks`, `resource_tag`, `tf_state_file_url` on the `resource_configuration` block of `aws_resiliencehubv2_input_source`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.cfnStackArn(...)`.
+sealed class Resiliencehubv2InputSourceResourceConfiguration {
+  const Resiliencehubv2InputSourceResourceConfiguration();
 
-  final TfArg<String>? cfnStackArn;
+  /// Sets `cfn_stack_arn`.
+  const factory Resiliencehubv2InputSourceResourceConfiguration.cfnStackArn(
+    TfArg<String> cfnStackArn,
+  ) = Resiliencehubv2InputSourceResourceConfigurationCfnStackArn;
 
-  final TfArg<String>? designFileS3Url;
+  /// Sets `design_file_s3_url`.
+  const factory Resiliencehubv2InputSourceResourceConfiguration.designFileS3Url(
+    TfArg<String> designFileS3Url,
+  ) = Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url;
 
-  final TfArg<String>? tfStateFileUrl;
+  /// Sets `eks`.
+  const factory Resiliencehubv2InputSourceResourceConfiguration.eks(
+    Resiliencehubv2InputSourceEks eks,
+  ) = Resiliencehubv2InputSourceResourceConfigurationEks;
 
-  final Resiliencehubv2InputSourceEks? eks;
+  /// Sets `resource_tag`.
+  const factory Resiliencehubv2InputSourceResourceConfiguration.resourceTag(
+    List<Resiliencehubv2InputSourceResourceTag> resourceTag,
+  ) = Resiliencehubv2InputSourceResourceConfigurationResourceTag;
 
-  final List<Resiliencehubv2InputSourceResourceTag>? resourceTag;
+  /// Sets `tf_state_file_url`.
+  const factory Resiliencehubv2InputSourceResourceConfiguration.tfStateFileUrl(
+    TfArg<String> tfStateFileUrl,
+  ) = Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [Resiliencehubv2InputSourceResourceConfiguration.cfnStackArn] choice: sets `cfn_stack_arn`.
+final class Resiliencehubv2InputSourceResourceConfigurationCfnStackArn
+    extends Resiliencehubv2InputSourceResourceConfiguration {
+  const Resiliencehubv2InputSourceResourceConfigurationCfnStackArn(
+    this.cfnStackArn,
+  );
+
+  final TfArg<String> cfnStackArn;
+
+  @internal
+  @override
+  String get blockKey => 'cfn_stack_arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'cfn_stack_arn': cfnStackArn.toTfJson()};
+}
+
+/// The [Resiliencehubv2InputSourceResourceConfiguration.designFileS3Url] choice: sets `design_file_s3_url`.
+final class Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url
+    extends Resiliencehubv2InputSourceResourceConfiguration {
+  const Resiliencehubv2InputSourceResourceConfigurationDesignFileS3Url(
+    this.designFileS3Url,
+  );
+
+  final TfArg<String> designFileS3Url;
+
+  @internal
+  @override
+  String get blockKey => 'design_file_s3_url';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'cfn_stack_arn': ?cfnStackArn?.toTfJson(),
-    'design_file_s3_url': ?designFileS3Url?.toTfJson(),
-    'tf_state_file_url': ?tfStateFileUrl?.toTfJson(),
-    if (eks != null) 'eks': [eks!.encode()],
-    if (resourceTag != null)
-      'resource_tag': [for (final e in resourceTag!) e.encode()],
+    'design_file_s3_url': designFileS3Url.toTfJson(),
+  };
+}
+
+/// The [Resiliencehubv2InputSourceResourceConfiguration.eks] choice: sets `eks`.
+final class Resiliencehubv2InputSourceResourceConfigurationEks
+    extends Resiliencehubv2InputSourceResourceConfiguration {
+  const Resiliencehubv2InputSourceResourceConfigurationEks(this.eks);
+
+  final Resiliencehubv2InputSourceEks eks;
+
+  @internal
+  @override
+  String get blockKey => 'eks';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'eks': [eks.encode()],
+  };
+}
+
+/// The [Resiliencehubv2InputSourceResourceConfiguration.resourceTag] choice: sets `resource_tag`.
+final class Resiliencehubv2InputSourceResourceConfigurationResourceTag
+    extends Resiliencehubv2InputSourceResourceConfiguration {
+  const Resiliencehubv2InputSourceResourceConfigurationResourceTag(
+    this.resourceTag,
+  );
+
+  final List<Resiliencehubv2InputSourceResourceTag> resourceTag;
+
+  @internal
+  @override
+  String get blockKey => 'resource_tag';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'resource_tag': [for (final e in resourceTag) e.encode()],
+  };
+}
+
+/// The [Resiliencehubv2InputSourceResourceConfiguration.tfStateFileUrl] choice: sets `tf_state_file_url`.
+final class Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl
+    extends Resiliencehubv2InputSourceResourceConfiguration {
+  const Resiliencehubv2InputSourceResourceConfigurationTfStateFileUrl(
+    this.tfStateFileUrl,
+  );
+
+  final TfArg<String> tfStateFileUrl;
+
+  @internal
+  @override
+  String get blockKey => 'tf_state_file_url';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'tf_state_file_url': tfStateFileUrl.toTfJson(),
   };
 }
 

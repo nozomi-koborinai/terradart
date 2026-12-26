@@ -262,6 +262,36 @@ properties:
                 enum_values:
                   - "DEFAULT"
                   - "DYNAMIC"
+exactly_one_of_groups:
+  - ["credential_provider_configuration.api_key", "credential_provider_configuration.caller_iam_credentials", "credential_provider_configuration.gateway_iam_role", "credential_provider_configuration.jwt_passthrough", "credential_provider_configuration.oauth"]
+  - ["private_endpoint.managed_vpc_resource", "private_endpoint.self_managed_lattice_resource"]
+  - ["target_configuration.http", "target_configuration.inference", "target_configuration.mcp"]
+  - ["target_configuration.http.agentcore_runtime", "target_configuration.http.passthrough"]
+  - ["target_configuration.http.agentcore_runtime.schema.source.inline_payload", "target_configuration.http.agentcore_runtime.schema.source.s3"]
+  - ["target_configuration.http.passthrough.schema.source.inline_payload", "target_configuration.http.passthrough.schema.source.s3"]
+  - ["target_configuration.inference.connector", "target_configuration.inference.provider"]
+  - ["target_configuration.mcp.api_gateway", "target_configuration.mcp.connector", "target_configuration.mcp.lambda", "target_configuration.mcp.mcp_server", "target_configuration.mcp.open_api_schema", "target_configuration.mcp.smithy_model"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload", "target_configuration.mcp.lambda.tool_schema.s3"]
+  - ["target_configuration.mcp.mcp_server.mcp_tool_schema.inline_payload", "target_configuration.mcp.mcp_server.mcp_tool_schema.s3"]
+  - ["target_configuration.mcp.open_api_schema.inline_payload", "target_configuration.mcp.open_api_schema.s3"]
+  - ["target_configuration.mcp.smithy_model.inline_payload", "target_configuration.mcp.smithy_model.s3"]
+at_most_one_of_groups:
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.items.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.items.property.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.property"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items.items.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items.items.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items.property.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.items.property.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.property.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.input_schema.property.property.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items.items", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items.property"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items.items.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items.items.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items.property.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.items.property.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.items", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.property"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.items.items.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.items.items.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.items.property.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.items.property.properties_json"]
+  - ["target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.property.items_json", "target_configuration.mcp.lambda.tool_schema.inline_payload.output_schema.property.property.properties_json"]
 required_blocks:
   - "target_configuration"
   - "target_configuration.http.agentcore_runtime.schema.source"
