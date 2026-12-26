@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_analysis/google_container_analysis_note.dart'
+    show GoogleContainerAnalysisNote;
 import '../container_analysis/google_container_analysis_note_iam_policy.dart';
 
 /// Sensitive field paths for `google_container_analysis_note_iam_policy`.
@@ -14,14 +16,14 @@ const Set<String> _googleContainerAnalysisNoteIamPolicySensitive = <String>{};
 final class DataGoogleContainerAnalysisNoteIamPolicy extends Data {
   DataGoogleContainerAnalysisNoteIamPolicy(
     super.localName, {
-    required TfArg<String> note,
+    required RefTo<GoogleContainerAnalysisNote> note,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'note': note, 'project': ?project},
+         argMap: {'note': note.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType = 'google_container_analysis_note_iam_policy';

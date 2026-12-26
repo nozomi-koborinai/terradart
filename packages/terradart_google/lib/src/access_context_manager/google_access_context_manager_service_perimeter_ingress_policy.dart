@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../access_context_manager/google_access_context_manager_access_level.dart'
+    show GoogleAccessContextManagerAccessLevel;
 import '../access_context_manager/google_access_context_manager_service_perimeter.dart'
     show GoogleAccessContextManagerServicePerimeter;
 
@@ -79,7 +81,7 @@ final class AccessContextManagerServicePerimeterIngressPolicySources {
     this.pscEndpoint,
   });
 
-  final TfArg<String>? accessLevel;
+  final RefTo<GoogleAccessContextManagerAccessLevel>? accessLevel;
 
   final TfArg<String>? resource;
 
@@ -88,7 +90,7 @@ final class AccessContextManagerServicePerimeterIngressPolicySources {
 
   @internal
   Map<String, Object?> encode() => {
-    'access_level': ?accessLevel?.toTfJson(),
+    'access_level': ?accessLevel?.encodeAs('name').toTfJson(),
     'resource': ?resource?.toTfJson(),
     'psc_endpoint': ?pscEndpoint?.encode(),
   };

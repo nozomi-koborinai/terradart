@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apphub/google_apphub_application.dart' show GoogleApphubApplication;
+
 /// Sensitive field paths for `google_developer_connect_insights_config`.
 const Set<String> _googleDeveloperConnectInsightsConfigSensitive = <String>{};
 
@@ -16,7 +18,7 @@ sealed class DeveloperConnectInsightsConfigScope {
 
   /// Sets `app_hub_application`.
   const factory DeveloperConnectInsightsConfigScope.appHubApplication(
-    TfArg<String> appHubApplication,
+    RefTo<GoogleApphubApplication> appHubApplication,
   ) = DeveloperConnectInsightsConfigScopeAppHubApplication;
 
   /// Sets `target_projects`.
@@ -44,7 +46,7 @@ final class DeveloperConnectInsightsConfigScopeAppHubApplication
     this.appHubApplication,
   );
 
-  final TfArg<String> appHubApplication;
+  final RefTo<GoogleApphubApplication> appHubApplication;
 
   @internal
   @override
@@ -53,13 +55,13 @@ final class DeveloperConnectInsightsConfigScopeAppHubApplication
   @internal
   @override
   Map<String, Object?> encode() => {
-    'app_hub_application': appHubApplication.toTfJson(),
+    'app_hub_application': appHubApplication.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'app_hub_application': appHubApplication,
+    'app_hub_application': appHubApplication.encodeAs('id'),
   };
 }
 

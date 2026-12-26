@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_analysis/google_container_analysis_note.dart'
+    show GoogleContainerAnalysisNote;
+
 /// Sensitive field paths for `google_container_analysis_occurrence`.
 const Set<String> _googleContainerAnalysisOccurrenceSensitive = <String>{};
 
@@ -72,7 +75,7 @@ final class ContainerAnalysisOccurrenceSignatures {
 /// ));
 /// GoogleContainerAnalysisOccurrence(
 ///   'image_attestation',
-///   noteName: note.id,
+///   noteName: note.ref,
 ///   resourceUri: TfArg.literal('https://gcr.io/$projectId/app@sha256:…'),
 ///   attestation: ContainerAnalysisOccurrenceAttestation(
 ///     serializedPayload: TfArg.literal('<base64-payload>'),
@@ -88,7 +91,7 @@ final class ContainerAnalysisOccurrenceSignatures {
 final class GoogleContainerAnalysisOccurrence extends Resource {
   GoogleContainerAnalysisOccurrence(
     super.localName, {
-    required TfArg<String> noteName,
+    required RefTo<GoogleContainerAnalysisNote> noteName,
     required TfArg<String> resourceUri,
     required ContainerAnalysisOccurrenceAttestation attestation,
     TfArg<String>? remediation,
@@ -101,7 +104,7 @@ final class GoogleContainerAnalysisOccurrence extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'note_name': noteName,
+           'note_name': noteName.encodeAs('id'),
            'resource_uri': resourceUri,
            'attestation': TfArg.literal(attestation.encode()),
            'remediation': ?remediation,

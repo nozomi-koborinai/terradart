@@ -4,7 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../alloydb/google_alloydb_cluster.dart' show GoogleAlloydbCluster;
+import '../compute/google_compute_global_address.dart'
+    show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 
 /// Sensitive field paths for `google_alloydb_instance`.
 const Set<String> _googleAlloydbInstanceSensitive = <String>{};
@@ -177,7 +181,7 @@ final class AlloydbInstanceNetworkConfig {
     this.authorizedExternalNetworks,
   });
 
-  final TfArg<String>? allocatedIpRangeOverride;
+  final RefTo<GoogleComputeGlobalAddress>? allocatedIpRangeOverride;
 
   final TfArg<bool>? enableOutboundPublicIp;
 
@@ -188,7 +192,9 @@ final class AlloydbInstanceNetworkConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'allocated_ip_range_override': ?allocatedIpRangeOverride?.toTfJson(),
+    'allocated_ip_range_override': ?allocatedIpRangeOverride
+        ?.encodeAs('name')
+        .toTfJson(),
     'enable_outbound_public_ip': ?enableOutboundPublicIp?.toTfJson(),
     'enable_public_ip': ?enablePublicIp?.toTfJson(),
     if (authorizedExternalNetworks != null)
@@ -264,11 +270,13 @@ final class AlloydbInstancePscAutoConnections {
 final class AlloydbInstancePscInterfaceConfigs {
   const AlloydbInstancePscInterfaceConfigs({this.networkAttachmentResource});
 
-  final TfArg<String>? networkAttachmentResource;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachmentResource;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment_resource': ?networkAttachmentResource?.toTfJson(),
+    'network_attachment_resource': ?networkAttachmentResource
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 

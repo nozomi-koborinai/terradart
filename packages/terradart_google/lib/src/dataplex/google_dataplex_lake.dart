@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
+
 /// Sensitive field paths for `google_dataplex_lake`.
 const Set<String> _googleDataplexLakeSensitive = <String>{};
 
@@ -12,10 +15,12 @@ const Set<String> _googleDataplexLakeSensitive = <String>{};
 final class DataplexLakeMetastore {
   const DataplexLakeMetastore({this.service});
 
-  final TfArg<String>? service;
+  final RefTo<GoogleDataprocMetastoreService>? service;
 
   @internal
-  Map<String, Object?> encode() => {'service': ?service?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'service': ?service?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_dataplex_lake`.

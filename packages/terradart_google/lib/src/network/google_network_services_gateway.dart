@@ -3,10 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate.dart'
+    show GoogleCertificateManagerCertificate;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../network/google_network_security_gateway_security_policy.dart'
     show GoogleNetworkSecurityGatewaySecurityPolicy;
+import '../network/google_network_security_server_tls_policy.dart'
+    show GoogleNetworkSecurityServerTlsPolicy;
 
 /// Sensitive field paths for `google_network_services_gateway`.
 const Set<String> _googleNetworkServicesGatewaySensitive = <String>{};
@@ -189,9 +193,9 @@ final class GoogleNetworkServicesGateway extends Resource {
     RefTo<GoogleComputeNetwork>? network,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
     NetworkServicesGatewayPorts? ports,
-    TfArg<List<String>>? certificateUrls,
+    TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>? certificateUrls,
     RefTo<GoogleNetworkSecurityGatewaySecurityPolicy>? gatewaySecurityPolicy,
-    TfArg<String>? serverTlsPolicy,
+    RefTo<GoogleNetworkSecurityServerTlsPolicy>? serverTlsPolicy,
     TfArg<String>? scope,
     NetworkServicesGatewayRoutingMode? routingMode,
     NetworkServicesGatewayIpVersion? ipVersion,
@@ -216,9 +220,9 @@ final class GoogleNetworkServicesGateway extends Resource {
            'network': ?network?.encodeAs('id'),
            'subnetwork': ?subnetwork?.encodeAs('id'),
            ...?ports?.argMap,
-           'certificate_urls': ?certificateUrls,
+           'certificate_urls': ?certificateUrls?.encodeAs('id'),
            'gateway_security_policy': ?gatewaySecurityPolicy?.encodeAs('name'),
-           'server_tls_policy': ?serverTlsPolicy,
+           'server_tls_policy': ?serverTlsPolicy?.encodeAs('id'),
            'scope': ?scope,
            'routing_mode': ?routingMode,
            'ip_version': ?ipVersion,

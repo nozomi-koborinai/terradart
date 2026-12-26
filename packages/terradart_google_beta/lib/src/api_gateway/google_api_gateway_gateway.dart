@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/google_api_gateway_api_config.dart'
+    show GoogleApiGatewayApiConfig;
+
 /// Sensitive field paths for `google_api_gateway_gateway`.
 const Set<String> _googleApiGatewayGatewaySensitive = <String>{};
 
@@ -11,7 +14,7 @@ const Set<String> _googleApiGatewayGatewaySensitive = <String>{};
 final class GoogleApiGatewayGateway extends Resource {
   GoogleApiGatewayGateway(
     super.localName, {
-    required TfArg<String> apiConfig,
+    required RefTo<GoogleApiGatewayApiConfig> apiConfig,
     TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
     required TfArg<String> gatewayId,
@@ -25,7 +28,7 @@ final class GoogleApiGatewayGateway extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_config': apiConfig,
+           'api_config': apiConfig.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
            'gateway_id': gatewayId,

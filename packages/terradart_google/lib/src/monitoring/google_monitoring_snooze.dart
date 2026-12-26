@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitoring/google_monitoring_alert_policy.dart'
+    show GoogleMonitoringAlertPolicy;
+
 /// Sensitive field paths for `google_monitoring_snooze`.
 const Set<String> _googleMonitoringSnoozeSensitive = <String>{};
 
@@ -14,12 +17,12 @@ final class MonitoringSnoozeCriteria {
 
   final TfArg<String>? filter;
 
-  final TfArg<List<String>>? policies;
+  final TfArg<List<RefTo<GoogleMonitoringAlertPolicy>>>? policies;
 
   @internal
   Map<String, Object?> encode() => {
     'filter': ?filter?.toTfJson(),
-    'policies': ?policies?.toTfJson(),
+    'policies': ?policies?.encodeAs('id').toTfJson(),
   };
 }
 

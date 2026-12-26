@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../developer_connect/google_developer_connect_git_repository_link.dart'
+    show GoogleDeveloperConnectGitRepositoryLink;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_firebase_app_hosting_backend`.
@@ -55,14 +57,14 @@ class FirebaseAppHostingBackendCodebase {
   /// `projects/{project}/locations/{location}/connections/{connection}/gitRepositoryLinks/{repositoryLink}`.
   /// See
   /// https://cloud.google.com/developer-connect/docs/api/reference/rest/v1/projects.locations.connections.gitRepositoryLinks.
-  final TfArg<String> repository;
+  final RefTo<GoogleDeveloperConnectGitRepositoryLink> repository;
 
   /// Sub-directory inside the repository to use as the deployed app root.
   /// Defaults to the repo root.
   final TfArg<String>? rootDirectory;
 
   Map<String, Object?> toArgMap() => {
-    'repository': repository.toTfJson(),
+    'repository': repository.encodeAs('name').toTfJson(),
     if (rootDirectory != null) 'root_directory': rootDirectory!.toTfJson(),
   };
 }
@@ -99,7 +101,7 @@ class FirebaseAppHostingBackendCodebase {
 ///   serviceAccount: sa.ref,
 ///   servingLocality: AppHostingServingLocality.regionalStrict,
 ///   codebase: FirebaseAppHostingBackendCodebase(
-///     repository: TfArg.literal(
+///     repository: .literal(
 ///       'projects/p/locations/us-central1/connections/c/gitRepositoryLinks/r',
 ///     ),
 ///     rootDirectory: TfArg.literal('/'),

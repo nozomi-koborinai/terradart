@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigtable/google_bigtable_instance.dart' show GoogleBigtableInstance;
+import '../bigtable/google_bigtable_table.dart' show GoogleBigtableTable;
 import '../bigtable/google_bigtable_table_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigtable_table_iam_policy`.
@@ -14,18 +16,18 @@ const Set<String> _googleBigtableTableIamPolicySensitive = <String>{};
 final class DataGoogleBigtableTableIamPolicy extends Data {
   DataGoogleBigtableTableIamPolicy(
     super.localName, {
-    required TfArg<String> instanceName,
+    required RefTo<GoogleBigtableInstance> instanceName,
     TfArg<String>? project,
-    required TfArg<String> table,
+    required RefTo<GoogleBigtableTable> table,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_name': instanceName,
+           'instance_name': instanceName.encodeAs('name'),
            'project': ?project,
-           'table': table,
+           'table': table.encodeAs('name'),
          },
        );
 

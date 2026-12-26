@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../alloydb/google_alloydb_cluster.dart' show GoogleAlloydbCluster;
 import '../alloydb/google_alloydb_instance.dart';
 
 /// Sensitive field paths for `google_alloydb_instance`.
@@ -14,7 +15,7 @@ const Set<String> _googleAlloydbInstanceSensitive = <String>{};
 final class DataGoogleAlloydbInstance extends Data {
   DataGoogleAlloydbInstance(
     super.localName, {
-    required TfArg<String> clusterId,
+    required RefTo<GoogleAlloydbCluster> clusterId,
     required TfArg<String> instanceId,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -24,7 +25,7 @@ final class DataGoogleAlloydbInstance extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster_id': clusterId,
+           'cluster_id': clusterId.encodeAs('cluster_id'),
            'instance_id': instanceId,
            'location': ?location,
            'project': ?project,

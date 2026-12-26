@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_gdc_application_environment.dart'
+    show GoogleDataprocGdcApplicationEnvironment;
+
 /// Sensitive field paths for `google_dataproc_gdc_spark_application`.
 const Set<String> _googleDataprocGdcSparkApplicationSensitive = <String>{};
 
@@ -315,7 +318,7 @@ final class GoogleDataprocGdcSparkApplication extends Resource {
   GoogleDataprocGdcSparkApplication(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
-    TfArg<String>? applicationEnvironment,
+    RefTo<GoogleDataprocGdcApplicationEnvironment>? applicationEnvironment,
     TfArg<String>? deletionPolicy,
     TfArg<List<String>>? dependencyImages,
     TfArg<String>? displayName,
@@ -336,7 +339,7 @@ final class GoogleDataprocGdcSparkApplication extends Resource {
          terraformType: tfType,
          argMap: {
            'annotations': ?annotations,
-           'application_environment': ?applicationEnvironment,
+           'application_environment': ?applicationEnvironment?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'dependency_images': ?dependencyImages,
            'display_name': ?displayName,

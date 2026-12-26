@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_scope.dart' show GoogleGkeHubScope;
 import '../container/google_gke_hub_scope_iam_policy.dart';
 
 /// Sensitive field paths for `google_gke_hub_scope_iam_policy`.
@@ -15,13 +16,16 @@ final class DataGoogleGkeHubScopeIamPolicy extends Data {
   DataGoogleGkeHubScopeIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> scopeId,
+    required RefTo<GoogleGkeHubScope> scopeId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'project': ?project, 'scope_id': scopeId},
+         argMap: {
+           'project': ?project,
+           'scope_id': scopeId.encodeAs('scope_id'),
+         },
        );
 
   static const String tfType = 'google_gke_hub_scope_iam_policy';

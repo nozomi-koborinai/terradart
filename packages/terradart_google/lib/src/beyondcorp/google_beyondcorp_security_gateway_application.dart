@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../beyondcorp/google_beyondcorp_security_gateway.dart'
+    show GoogleBeyondcorpSecurityGateway;
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+
 /// Sensitive field paths for `google_beyondcorp_security_gateway_application`.
 const Set<String> _googleBeyondcorpSecurityGatewayApplicationSensitive =
     <String>{};
@@ -134,10 +138,10 @@ final class BeyondcorpSecurityGatewayApplicationEndpoints {
 final class BeyondcorpSecurityGatewayApplicationNetwork {
   const BeyondcorpSecurityGatewayApplicationNetwork({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GoogleComputeNetwork> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `upstreams.proxy_protocol` block of
@@ -304,7 +308,7 @@ final class GoogleBeyondcorpSecurityGatewayApplication extends Resource {
   GoogleBeyondcorpSecurityGatewayApplication(
     super.localName, {
     required TfArg<String> applicationId,
-    required TfArg<String> securityGatewayId,
+    required RefTo<GoogleBeyondcorpSecurityGateway> securityGatewayId,
     TfArg<String>? displayName,
     BeyondcorpSecurityGatewayApplicationSchema? schema,
     List<BeyondcorpSecurityGatewayApplicationEndpointMatchers>?
@@ -320,7 +324,9 @@ final class GoogleBeyondcorpSecurityGatewayApplication extends Resource {
          terraformType: tfType,
          argMap: {
            'application_id': applicationId,
-           'security_gateway_id': securityGatewayId,
+           'security_gateway_id': securityGatewayId.encodeAs(
+             'security_gateway_id',
+           ),
            'display_name': ?displayName,
            'schema': ?schema,
            if (endpointMatchers != null)

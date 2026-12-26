@@ -69,7 +69,7 @@ curatedDoc: |-
   ///   name: TfArg.literal('secured-assets'),
   ///   bucketName: .literal('private-static-assets'),
   ///   enableCdn: TfArg.literal(true),
-  ///   edgeSecurityPolicy: TfArg.literal(
+  ///   edgeSecurityPolicy: .literal(
   ///     // var.security_policy_id — a CLOUD_ARMOR_EDGE-typed
   ///     // google_compute_security_policy self-link.
   ///     'projects/p/global/securityPolicies/edge-rate-limit',

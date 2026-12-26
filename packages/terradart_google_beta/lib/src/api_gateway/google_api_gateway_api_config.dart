@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../api_gateway/google_api_gateway_api.dart' show GoogleApiGatewayApi;
+
 /// Sensitive field paths for `google_api_gateway_api_config`.
 const Set<String> _googleApiGatewayApiConfigSensitive = <String>{};
 
@@ -228,7 +230,7 @@ final class ApiGatewayApiConfigDocument {
 final class GoogleApiGatewayApiConfig extends Resource {
   GoogleApiGatewayApiConfig(
     super.localName, {
-    required TfArg<String> api,
+    required RefTo<GoogleApiGatewayApi> api,
     TfArg<String>? apiConfigId,
     TfArg<String>? apiConfigIdPrefix,
     TfArg<String>? deletionPolicy,
@@ -245,7 +247,7 @@ final class GoogleApiGatewayApiConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api': api,
+           'api': api.encodeAs('api_id'),
            'api_config_id': ?apiConfigId,
            'api_config_id_prefix': ?apiConfigIdPrefix,
            'deletion_policy': ?deletionPolicy,

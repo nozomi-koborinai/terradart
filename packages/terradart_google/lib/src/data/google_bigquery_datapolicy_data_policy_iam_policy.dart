@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_datapolicy_data_policy.dart'
+    show GoogleBigqueryDatapolicyDataPolicy;
 import '../bigquery/google_bigquery_datapolicy_data_policy_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigquery_datapolicy_data_policy_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleBigqueryDatapolicyDataPolicyIamPolicySensitive =
 final class DataGoogleBigqueryDatapolicyDataPolicyIamPolicy extends Data {
   DataGoogleBigqueryDatapolicyDataPolicyIamPolicy(
     super.localName, {
-    required TfArg<String> dataPolicyId,
+    required RefTo<GoogleBigqueryDatapolicyDataPolicy> dataPolicyId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGoogleBigqueryDatapolicyDataPolicyIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_policy_id': dataPolicyId,
+           'data_policy_id': dataPolicyId.encodeAs('data_policy_id'),
            'location': ?location,
            'project': ?project,
          },

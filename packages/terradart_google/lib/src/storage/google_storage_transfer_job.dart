@@ -5,7 +5,11 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_transfer_agent_pool.dart'
+    show GoogleStorageTransferAgentPool;
 
 /// Sensitive field paths for `google_storage_transfer_job`.
 const Set<String> _googleStorageTransferJobSensitive = <String>{
@@ -719,9 +723,9 @@ final class StorageTransferJobTransferSpec {
     this.transferOptions,
   });
 
-  final TfArg<String>? sinkAgentPoolName;
+  final RefTo<GoogleStorageTransferAgentPool>? sinkAgentPoolName;
 
-  final TfArg<String>? sourceAgentPoolName;
+  final RefTo<GoogleStorageTransferAgentPool>? sourceAgentPoolName;
 
   final StorageTransferJobAwsS3CompatibleDataSource? awsS3CompatibleDataSource;
 
@@ -750,8 +754,8 @@ final class StorageTransferJobTransferSpec {
 
   @internal
   Map<String, Object?> encode() => {
-    'sink_agent_pool_name': ?sinkAgentPoolName?.toTfJson(),
-    'source_agent_pool_name': ?sourceAgentPoolName?.toTfJson(),
+    'sink_agent_pool_name': ?sinkAgentPoolName?.encodeAs('id').toTfJson(),
+    'source_agent_pool_name': ?sourceAgentPoolName?.encodeAs('id').toTfJson(),
     'aws_s3_compatible_data_source': ?awsS3CompatibleDataSource?.encode(),
     'aws_s3_data_source': ?awsS3DataSource?.encode(),
     'azure_blob_storage_data_source': ?azureBlobStorageDataSource?.encode(),
@@ -934,7 +938,7 @@ final class StorageTransferJobAwsS3DataSource {
 
   final TfArg<String>? cloudfrontDomain;
 
-  final TfArg<String>? credentialsSecret;
+  final RefTo<GoogleSecretManagerSecret>? credentialsSecret;
 
   final TfArg<bool>? managedPrivateNetwork;
 
@@ -948,7 +952,7 @@ final class StorageTransferJobAwsS3DataSource {
   Map<String, Object?> encode() => {
     'bucket_name': bucketName.toTfJson(),
     'cloudfront_domain': ?cloudfrontDomain?.toTfJson(),
-    'credentials_secret': ?credentialsSecret?.toTfJson(),
+    'credentials_secret': ?credentialsSecret?.encodeAs('name').toTfJson(),
     'managed_private_network': ?managedPrivateNetwork?.toTfJson(),
     'path': ?path?.toTfJson(),
     'role_arn': ?roleArn?.toTfJson(),
@@ -992,7 +996,7 @@ final class StorageTransferJobAzureBlobStorageDataSource {
 
   final TfArg<String> container;
 
-  final TfArg<String>? credentialsSecret;
+  final RefTo<GoogleSecretManagerSecret>? credentialsSecret;
 
   final TfArg<String>? path;
 
@@ -1007,7 +1011,7 @@ final class StorageTransferJobAzureBlobStorageDataSource {
   @internal
   Map<String, Object?> encode() => {
     'container': container.toTfJson(),
-    'credentials_secret': ?credentialsSecret?.toTfJson(),
+    'credentials_secret': ?credentialsSecret?.encodeAs('name').toTfJson(),
     'path': ?path?.toTfJson(),
     'private_network_service': ?privateNetworkService?.toTfJson(),
     'storage_account': storageAccount.toTfJson(),

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitoring/google_monitoring_notification_channel.dart'
+    show GoogleMonitoringNotificationChannel;
+
 /// Sensitive field paths for `google_monitoring_alert_policy`.
 const Set<String> _googleMonitoringAlertPolicySensitive = <String>{};
 
@@ -288,13 +291,16 @@ final class MonitoringAlertPolicyNotificationChannelStrategy {
     this.renotifyInterval,
   });
 
-  final TfArg<List<String>>? notificationChannelNames;
+  final TfArg<List<RefTo<GoogleMonitoringNotificationChannel>>>?
+  notificationChannelNames;
 
   final TfArg<String>? renotifyInterval;
 
   @internal
   Map<String, Object?> encode() => {
-    'notification_channel_names': ?notificationChannelNames?.toTfJson(),
+    'notification_channel_names': ?notificationChannelNames
+        ?.encodeAs('name')
+        .toTfJson(),
     'renotify_interval': ?renotifyInterval?.toTfJson(),
   };
 }
@@ -854,7 +860,7 @@ final class MonitoringAlertPolicyLinks {
 ///       ),
 ///     ),
 ///   ],
-///   notificationChannels: TfArg.literal(const <String>[]),
+///   notificationChannels: .literal([]),
 ///   alertStrategy: const MonitoringAlertPolicyAlertStrategy(autoClose: TfArgLiteral('1800s')),
 ///   severity: AlertSeverity.warning,
 /// );
@@ -865,7 +871,8 @@ final class GoogleMonitoringAlertPolicy extends Resource {
     required TfArg<String> displayName,
     required AlertCombiner combiner,
     required List<MonitoringAlertPolicyConditions> conditions,
-    TfArg<List<String>>? notificationChannels,
+    TfArg<List<RefTo<GoogleMonitoringNotificationChannel>>>?
+    notificationChannels,
     MonitoringAlertPolicyAlertStrategy? alertStrategy,
     MonitoringAlertPolicyDocumentation? documentation,
     TfArg<bool>? enabled,
@@ -885,7 +892,7 @@ final class GoogleMonitoringAlertPolicy extends Resource {
            'conditions': TfArg.literal([
              for (final e in conditions) e.encode(),
            ]),
-           'notification_channels': ?notificationChannels,
+           'notification_channels': ?notificationChannels?.encodeAs('id'),
            if (alertStrategy != null)
              'alert_strategy': TfArg.literal(alertStrategy.encode()),
            if (documentation != null)

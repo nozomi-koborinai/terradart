@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+import '../dialogflow/google_dialogflow_cx_flow.dart'
+    show GoogleDialogflowCxFlow;
+import '../dialogflow/google_dialogflow_cx_intent.dart'
+    show GoogleDialogflowCxIntent;
+import '../dialogflow/google_dialogflow_cx_page.dart'
+    show GoogleDialogflowCxPage;
+
 /// Sensitive field paths for `google_dialogflow_cx_test_case`.
 const Set<String> _googleDialogflowCxTestCaseSensitive = <String>{};
 
@@ -158,10 +167,10 @@ final class DialogflowCxTestCaseVirtualAgentOutput {
 final class DialogflowCxTestCaseCurrentPage {
   const DialogflowCxTestCaseCurrentPage({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleDialogflowCxPage>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `test_case_conversation_turns.virtual_agent_output.text_responses` block of
@@ -182,10 +191,10 @@ final class DialogflowCxTestCaseTextResponses {
 final class DialogflowCxTestCaseTriggeredIntent {
   const DialogflowCxTestCaseTriggeredIntent({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleDialogflowCxIntent>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `test_config` block of
@@ -214,12 +223,14 @@ sealed class DialogflowCxTestCaseStart {
   const DialogflowCxTestCaseStart();
 
   /// Sets `flow`.
-  const factory DialogflowCxTestCaseStart.flow(TfArg<String> flow) =
-      DialogflowCxTestCaseStartFlow;
+  const factory DialogflowCxTestCaseStart.flow(
+    RefTo<GoogleDialogflowCxFlow> flow,
+  ) = DialogflowCxTestCaseStartFlow;
 
   /// Sets `page`.
-  const factory DialogflowCxTestCaseStart.page(TfArg<String> page) =
-      DialogflowCxTestCaseStartPage;
+  const factory DialogflowCxTestCaseStart.page(
+    RefTo<GoogleDialogflowCxPage> page,
+  ) = DialogflowCxTestCaseStartPage;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -233,7 +244,7 @@ sealed class DialogflowCxTestCaseStart {
 final class DialogflowCxTestCaseStartFlow extends DialogflowCxTestCaseStart {
   const DialogflowCxTestCaseStartFlow(this.flow);
 
-  final TfArg<String> flow;
+  final RefTo<GoogleDialogflowCxFlow> flow;
 
   @internal
   @override
@@ -241,14 +252,14 @@ final class DialogflowCxTestCaseStartFlow extends DialogflowCxTestCaseStart {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'flow': flow.toTfJson()};
+  Map<String, Object?> encode() => {'flow': flow.encodeAs('id').toTfJson()};
 }
 
 /// The [DialogflowCxTestCaseStart.page] choice: sets `page`.
 final class DialogflowCxTestCaseStartPage extends DialogflowCxTestCaseStart {
   const DialogflowCxTestCaseStartPage(this.page);
 
-  final TfArg<String> page;
+  final RefTo<GoogleDialogflowCxPage> page;
 
   @internal
   @override
@@ -256,7 +267,7 @@ final class DialogflowCxTestCaseStartPage extends DialogflowCxTestCaseStart {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'page': page.toTfJson()};
+  Map<String, Object?> encode() => {'page': page.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_dialogflow_cx_test_case`.
@@ -277,7 +288,7 @@ final class GoogleDialogflowCxTestCase extends Resource {
   GoogleDialogflowCxTestCase(
     super.localName, {
     required TfArg<String> displayName,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     TfArg<String>? notes,
     TfArg<List<String>>? tags,
     DialogflowCxTestCaseTestConfig? testConfig,
@@ -291,7 +302,7 @@ final class GoogleDialogflowCxTestCase extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'notes': ?notes,
            'tags': ?tags,
            if (testConfig != null)

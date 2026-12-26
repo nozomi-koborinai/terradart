@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../network/google_network_connectivity_spoke.dart'
+    show GoogleNetworkConnectivitySpoke;
 
 /// Sensitive field paths for `google_compute_router`.
 const Set<String> _googleComputeRouterSensitive = <String>{
@@ -102,8 +104,9 @@ sealed class ComputeRouterNetwork {
   ) = ComputeRouterNetworkChoice;
 
   /// Sets `ncc_gateway`.
-  const factory ComputeRouterNetwork.nccGateway(TfArg<String> nccGateway) =
-      ComputeRouterNetworkNccGateway;
+  const factory ComputeRouterNetwork.nccGateway(
+    RefTo<GoogleNetworkConnectivitySpoke> nccGateway,
+  ) = ComputeRouterNetworkNccGateway;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -143,7 +146,7 @@ final class ComputeRouterNetworkChoice extends ComputeRouterNetwork {
 final class ComputeRouterNetworkNccGateway extends ComputeRouterNetwork {
   const ComputeRouterNetworkNccGateway(this.nccGateway);
 
-  final TfArg<String> nccGateway;
+  final RefTo<GoogleNetworkConnectivitySpoke> nccGateway;
 
   @internal
   @override
@@ -151,11 +154,15 @@ final class ComputeRouterNetworkNccGateway extends ComputeRouterNetwork {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'ncc_gateway': nccGateway.toTfJson()};
+  Map<String, Object?> encode() => {
+    'ncc_gateway': nccGateway.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'ncc_gateway': nccGateway};
+  Map<String, TfArg<Object?>> get argMap => {
+    'ncc_gateway': nccGateway.encodeAs('id'),
+  };
 }
 
 /// Typed helper for the `md5_authentication_keys` block of

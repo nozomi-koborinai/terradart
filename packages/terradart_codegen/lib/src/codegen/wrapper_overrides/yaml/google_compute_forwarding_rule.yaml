@@ -290,14 +290,14 @@ prelude: |
 
     /// Service Directory namespace under which to register the rule.
     /// Defaults from API when omitted.
-    final TfArg<String>? namespace;
+    final RefTo<GoogleServiceDirectoryNamespace>? namespace;
 
     /// Service Directory service name to register the rule under.
-    final TfArg<String>? service;
+    final RefTo<GoogleServiceDirectoryService>? service;
 
     Map<String, Object?> toArgMap() => {
-      if (namespace != null) 'namespace': namespace!.toTfJson(),
-      if (service != null) 'service': service!.toTfJson(),
+      if (namespace != null) 'namespace': namespace!.encodeAs('namespace_id').toTfJson(),
+      if (service != null) 'service': service!.encodeAs('service_id').toTfJson(),
     };
   }
 

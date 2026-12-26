@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../colab/google_colab_runtime_template.dart'
+    show GoogleColabRuntimeTemplate;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../dataform/google_dataform_repository.dart'
+    show GoogleDataformRepository;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
@@ -258,7 +262,7 @@ sealed class ColabScheduleCompute {
 
   /// Sets `notebook_runtime_template_resource_name`.
   const factory ColabScheduleCompute.notebookRuntimeTemplateResourceName(
-    TfArg<String> notebookRuntimeTemplateResourceName,
+    RefTo<GoogleColabRuntimeTemplate> notebookRuntimeTemplateResourceName,
   ) = ColabScheduleComputeNotebookRuntimeTemplateResourceName;
 
   /// Sets `custom_environment_spec`.
@@ -281,7 +285,7 @@ final class ColabScheduleComputeNotebookRuntimeTemplateResourceName
     this.notebookRuntimeTemplateResourceName,
   );
 
-  final TfArg<String> notebookRuntimeTemplateResourceName;
+  final RefTo<GoogleColabRuntimeTemplate> notebookRuntimeTemplateResourceName;
 
   @internal
   @override
@@ -291,7 +295,7 @@ final class ColabScheduleComputeNotebookRuntimeTemplateResourceName
   @override
   Map<String, Object?> encode() => {
     'notebook_runtime_template_resource_name':
-        notebookRuntimeTemplateResourceName.toTfJson(),
+        notebookRuntimeTemplateResourceName.encodeAs('id').toTfJson(),
   };
 }
 
@@ -644,12 +648,13 @@ final class ColabScheduleDataformRepositorySource {
 
   final TfArg<String>? commitSha;
 
-  final TfArg<String> dataformRepositoryResourceName;
+  final RefTo<GoogleDataformRepository> dataformRepositoryResourceName;
 
   @internal
   Map<String, Object?> encode() => {
     'commit_sha': ?commitSha?.toTfJson(),
     'dataform_repository_resource_name': dataformRepositoryResourceName
+        .encodeAs('id')
         .toTfJson(),
   };
 }
@@ -805,14 +810,14 @@ final class ColabScheduleDnsPeeringConfigs {
 
   final TfArg<String> domain;
 
-  final TfArg<String> targetNetwork;
+  final RefTo<GoogleComputeNetwork> targetNetwork;
 
   final TfArg<String> targetProject;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    'target_network': targetNetwork.toTfJson(),
+    'target_network': targetNetwork.encodeAs('id').toTfJson(),
     'target_project': targetProject.toTfJson(),
   };
 }

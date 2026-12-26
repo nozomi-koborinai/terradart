@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
+
 /// Sensitive field paths for `google_dialogflow_cx_tool`.
 const Set<String> _googleDialogflowCxToolSensitive = <String>{
   'open_api_spec.authentication.api_key_config.api_key',
@@ -42,7 +47,7 @@ final class DialogflowCxToolDataStoreConnections {
     this.documentProcessingMode,
   });
 
-  final TfArg<String>? dataStore;
+  final RefTo<GoogleDiscoveryEngineDataStore>? dataStore;
 
   final DialogflowCxToolDataStoreType? dataStoreType;
 
@@ -50,7 +55,7 @@ final class DialogflowCxToolDataStoreConnections {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_store': ?dataStore?.toTfJson(),
+    'data_store': ?dataStore?.encodeAs('id').toTfJson(),
     'data_store_type': ?dataStoreType?.toTfJson(),
     'document_processing_mode': ?documentProcessingMode?.toTfJson(),
   };
@@ -413,7 +418,7 @@ final class GoogleDialogflowCxTool extends Resource {
     super.localName, {
     required TfArg<String> displayName,
     required TfArg<String> description,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     DialogflowCxToolOpenApiSpec? openApiSpec,
     DialogflowCxToolFunctionSpec? functionSpec,
     DialogflowCxToolDataStoreSpec? dataStoreSpec,
@@ -427,7 +432,7 @@ final class GoogleDialogflowCxTool extends Resource {
          argMap: {
            'display_name': displayName,
            'description': description,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            if (openApiSpec != null)
              'open_api_spec': TfArg.literal(openApiSpec.encode()),
            if (functionSpec != null)

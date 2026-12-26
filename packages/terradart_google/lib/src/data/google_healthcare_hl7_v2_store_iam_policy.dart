@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/google_healthcare_hl7_v2_store.dart'
+    show GoogleHealthcareHl7V2Store;
 import '../healthcare/google_healthcare_hl7_v2_store_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_hl7_v2_store_iam_policy`.
@@ -14,11 +16,14 @@ const Set<String> _googleHealthcareHl7V2StoreIamPolicySensitive = <String>{};
 final class DataGoogleHealthcareHl7V2StoreIamPolicy extends Data {
   DataGoogleHealthcareHl7V2StoreIamPolicy(
     super.localName, {
-    required TfArg<String> hl7V2StoreId,
+    required RefTo<GoogleHealthcareHl7V2Store> hl7V2StoreId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'hl7_v2_store_id': hl7V2StoreId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'hl7_v2_store_id': hl7V2StoreId.encodeAs('id')},
+       );
 
   static const String tfType = 'google_healthcare_hl7_v2_store_iam_policy';
 

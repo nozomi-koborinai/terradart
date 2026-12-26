@@ -13,21 +13,17 @@
 
 # The cue names sibling inputs of a mutual-exclusion group, not values.
 google_compute_firewall.source_ranges: one of 'source_ranges', 'source_tags' or 'source_service_accounts' is required (sibling inputs)
-google_compute_firewall.source_service_accounts: one of 'source_ranges', 'source_tags' or 'source_service_accounts' is required (sibling inputs)
 google_compute_firewall.source_tags: one of 'source_ranges', 'source_tags' or 'source_service_accounts' is required (sibling inputs)
 google_secret_manager_secret.expire_time: only one of 'expire_time' or 'ttl' can be provided (sibling inputs)
 google_secret_manager_secret.ttl: only one of 'ttl' or 'expire_time' can be provided (sibling inputs)
 google_secret_manager_regional_secret.expire_time: only one of 'expire_time' or 'ttl' can be provided (sibling inputs)
 google_secret_manager_regional_secret.ttl: only one of 'ttl' or 'expire_time' can be provided (sibling inputs)
 google_dialogflow_cx_flow.knowledge_connector_settings.target_flow: only one of 'targetPage' or 'targetFlow' may be set (union members)
-google_dialogflow_cx_flow.knowledge_connector_settings.target_page: only one of 'targetPage' or 'targetFlow' may be set (union members)
 google_dialogflow_cx_flow.knowledge_connector_settings.trigger_fulfillment.messages.payload: only one of the message union members may be set; the payload is a JSON string
 google_dialogflow_cx_flow.knowledge_connector_settings.trigger_fulfillment.messages.output_audio_text.ssml: only one of 'text' or 'ssml' may be set; the value is SSML text
 google_dialogflow_cx_page.knowledge_connector_settings.target_flow: only one of 'targetPage' or 'targetFlow' may be set (union members)
-google_dialogflow_cx_page.knowledge_connector_settings.target_page: only one of 'targetPage' or 'targetFlow' may be set (union members)
 google_dialogflow_cx_page.knowledge_connector_settings.trigger_fulfillment.messages.payload: only one of the message union members may be set; the payload is a JSON string
 google_dialogflow_cx_page.knowledge_connector_settings.trigger_fulfillment.messages.output_audio_text.ssml: only one of 'text' or 'ssml' may be set; the value is SSML text
-google_discovery_engine_chat_engine.chat_engine_config.dialogflow_agent_to_link: exactly one of 'agent_creation_config' or 'dialogflow_agent_to_link' must be set; the value is an agent resource name
 google_monitoring_slo.windows_based_sli.good_bad_metric_filter: one of four sibling inputs must be set; the value is a monitoring filter
 google_data_loss_prevention_deidentify_template.deidentify_config.record_transformations.field_transformations.info_type_transformations.transformations.primitive_transformation.crypto_replace_ffx_fpe_config.custom_alphabet: only one of this, 'common_alphabet' or 'radix' must be specified; the value is a custom alphabet string
 
@@ -45,11 +41,6 @@ google_data_loss_prevention_job_trigger.parent: either the format 'projects/{{pr
 google_model_armor_floorsetting.parent: one of the formats 'projects/{project}', 'folders/{folder}' or 'organizations/{organizationId}'
 google_org_policy_policy.name: one of the policy resource name formats
 google_logging_folder_sink.folder: either a folder ID or 'folders/[FOLDER_ID]'
-google_compute_disk.image: one of the image reference formats (self link, project/family paths, names)
-google_compute_region_disk.image: one of the image reference formats (self link, project/family paths, names)
-google_compute_address.ip_collection: a PublicDelegatedPrefix URL in one of the listed formats
-google_compute_subnetwork.ip_collection: a PublicDelegatedPrefix URL in one of the listed formats
-google_compute_forwarding_rule.ip_collection: a PublicDelegatedPrefix URL in one of the listed formats
 google_compute_forwarding_rule.ip_address: an IP address, range or address URL in one of the listed formats
 google_compute_global_forwarding_rule.ip_address: an IP address, range or address URL in one of the listed formats
 google_network_connectivity_regional_endpoint.address: an IPv4 address or an address resource URI
@@ -59,7 +50,6 @@ google_storage_object_access_control.entity: one of the entity forms ('user-{{em
 google_storage_default_object_access_control.entity: one of the entity forms ('user-{{email}}', 'group-{{groupId}}', ...)
 google_iam_projects_policy_binding.target.principal_set: example principal set resource names for each supported type
 google_iam_organizations_policy_binding.target.principal_set: example principal set resource names for each supported type
-google_monitoring_alert_policy.alert_strategy.notification_channel_strategy.notification_channel_names: notification channel resource names
 google_network_connectivity_service_connection_policy.psc_config.allowed_google_producers_resource_hierarchy_level: 'projects/<id>', 'folders/<id>' or 'organizations/<id>' resource names
 google_app_engine_flexible_app_version.runtime_api_version: a runtime API version from the app.yaml reference, per language
 google_app_engine_standard_app_version.runtime_api_version: a runtime API version from the app.yaml reference, per language
@@ -96,8 +86,6 @@ google_compute_region_security_policy_rule.network_match.ip_protocols: each elem
 google_bigquery_routine.spark_options.main_class: names sibling inputs of a mutual-exclusion or union group, not values
 google_bigquery_routine.spark_options.main_file_uri: names sibling inputs of a mutual-exclusion or union group, not values
 google_bigquery_table.external_data_configuration.google_sheets_options.range: names sibling inputs of a mutual-exclusion or union group, not values
-google_certificate_manager_certificate.managed.dns_authorizations: names sibling inputs of a mutual-exclusion or union group, not values
-google_certificate_manager_certificate.managed.issuance_config: names sibling inputs of a mutual-exclusion or union group, not values
 google_ces_app.variable_declarations.schema.any_of: names sibling inputs of a mutual-exclusion or union group, not values
 google_ces_tool.client_function.parameters.any_of: names sibling inputs of a mutual-exclusion or union group, not values
 google_ces_tool.client_function.response.any_of: names sibling inputs of a mutual-exclusion or union group, not values
@@ -114,7 +102,6 @@ google_cloudbuild_trigger.filename: names sibling inputs of a mutual-exclusion o
 google_cloudbuild_trigger.github.push.branch: names sibling inputs of a mutual-exclusion or union group, not values
 google_cloudbuild_trigger.github.push.tag: names sibling inputs of a mutual-exclusion or union group, not values
 google_cloudbuild_trigger.included_files: names sibling inputs of a mutual-exclusion or union group, not values
-google_cloudbuild_trigger.source_to_build.repository: names sibling inputs of a mutual-exclusion or union group, not values
 google_cloudbuild_trigger.trigger_template.commit_sha: names sibling inputs of a mutual-exclusion or union group, not values
 google_cloudbuild_trigger.trigger_template.tag_name: names sibling inputs of a mutual-exclusion or union group, not values
 google_clouddomains_registration.dns_settings.glue_records.ipv4_addresses: names sibling inputs of a mutual-exclusion or union group, not values
@@ -132,15 +119,11 @@ google_compute_image.raw_disk.source: names sibling inputs of a mutual-exclusion
 google_compute_instance.name: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_instance_from_template.name: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_instance_template.disk.source: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_instance_template.disk.source_image: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_instance_template.disk.source_snapshot: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_node_template.node_type: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_backend_service.cdn_policy.cache_key_policy.query_string_blacklist: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_backend_service.cdn_policy.cache_key_policy.query_string_whitelist: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_disk.disk_encryption_key.rsa_encrypted_key_wo: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_instance_template.disk.source: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_region_instance_template.disk.source_image: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_region_instance_template.disk.source_snapshot: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.default_route_action.url_rewrite.path_template_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.route_rules.match_rules.full_path_match: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.route_rules.match_rules.header_matches.exact_match: names sibling inputs of a mutual-exclusion or union group, not values
@@ -154,7 +137,6 @@ google_compute_region_url_map.path_matcher.route_rules.match_rules.regex_match: 
 google_compute_region_url_map.path_matcher.route_rules.route_action.url_rewrite.path_prefix_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.route_rules.route_action.url_rewrite.path_template_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_router_interface.interconnect_attachment: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_router_interface.vpn_tunnel: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_service_attachment.consumer_accept_lists.endpoint_url: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_service_attachment.consumer_accept_lists.project_id_or_num: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_url_map.default_route_action.cache_policy.cache_key_policy.excluded_query_parameters: names sibling inputs of a mutual-exclusion or union group, not values
@@ -185,19 +167,14 @@ google_dataplex_datascan.data_quality_spec.rules.statistic_range_expectation.max
 google_dataplex_datascan.data_quality_spec.rules.statistic_range_expectation.min_value: names sibling inputs of a mutual-exclusion or union group, not values
 google_dialogflow_cx_flow.knowledge_connector_settings.trigger_fulfillment.messages.output_audio_text.text: names sibling inputs of a mutual-exclusion or union group, not values
 google_dialogflow_cx_flow.transition_routes.condition: names sibling inputs of a mutual-exclusion or union group, not values
-google_dialogflow_cx_flow.transition_routes.intent: names sibling inputs of a mutual-exclusion or union group, not values
 google_dialogflow_cx_page.knowledge_connector_settings.trigger_fulfillment.messages.output_audio_text.text: names sibling inputs of a mutual-exclusion or union group, not values
 google_dialogflow_cx_page.transition_routes.condition: names sibling inputs of a mutual-exclusion or union group, not values
-google_dialogflow_cx_page.transition_routes.intent: names sibling inputs of a mutual-exclusion or union group, not values
-google_dialogflow_cx_test_case.test_config.flow: names sibling inputs of a mutual-exclusion or union group, not values
-google_dialogflow_cx_test_case.test_config.page: names sibling inputs of a mutual-exclusion or union group, not values
 google_dialogflow_cx_tool.open_api_spec.text_schema: names sibling inputs of a mutual-exclusion or union group, not values
 google_dialogflow_cx_tool_version.tool.open_api_spec.text_schema: names sibling inputs of a mutual-exclusion or union group, not values
 google_endpoints_service.openapi_config: names sibling inputs of a mutual-exclusion or union group, not values
 google_gke_backup_backup_plan.backup_schedule.rpo_config.exclusion_windows.daily: names sibling inputs of a mutual-exclusion or union group, not values
 google_netapp_volume.export_policy.rules.has_root_access: names sibling inputs of a mutual-exclusion or union group, not values
 google_network_security_security_profile.url_filtering_profile.url_filters.urls: names sibling inputs of a mutual-exclusion or union group, not values
-google_network_services_edge_cache_service.routing.path_matcher.route_rule.origin: names sibling inputs of a mutual-exclusion or union group, not values
 google_network_services_edge_cache_service.routing.path_matcher.route_rule.route_action.cdn_policy.cache_key_policy.excluded_query_parameters: names sibling inputs of a mutual-exclusion or union group, not values
 google_network_services_edge_cache_service.routing.path_matcher.route_rule.route_action.cdn_policy.cache_key_policy.included_query_parameters: names sibling inputs of a mutual-exclusion or union group, not values
 google_network_services_edge_cache_service.routing.path_matcher.route_rule.route_action.url_rewrite.path_template_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
@@ -273,12 +250,6 @@ google_healthcare_fhir_store.validation_config.enabled_implementation_guides: th
 google_hypercomputecluster_cluster.orchestrator.slurm.default_partition: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_network_services_grpc_route.gateways: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_network_services_grpc_route.meshes: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_http_route.gateways: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_http_route.meshes: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_tcp_route.gateways: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_tcp_route.meshes: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_tls_route.gateways: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_tls_route.meshes: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_network_services_tls_route.target_proxies: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_os_config_patch_deployment.instance_filter.instance_name_prefixes: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_storage_transfer_job.replication_spec.object_conditions.include_prefixes: the cue describes how listed or user-supplied entries match, not a fixed value set
@@ -306,14 +277,8 @@ google_clouddeploy_automation.rules.timed_promote_release_rule.destination_targe
 google_clouddeploy_automation.selector.targets.id: a resource name, URL or id in one of the listed forms
 google_clouddeploy_deploy_policy.selectors.delivery_pipeline.id: a resource name, URL or id in one of the listed forms
 google_clouddeploy_deploy_policy.selectors.target.id: a resource name, URL or id in one of the listed forms
-google_cloudfunctions_function.vpc_connector: a resource name, URL or id in one of the listed forms
-google_compute_firewall_policy_rule.match.src_networks: a resource name, URL or id in one of the listed forms
-google_compute_image.source_image: a resource name, URL or id in one of the listed forms
 google_compute_disk.source_disk: a resource name, URL or id in one of the listed forms
-google_compute_disk.source_instant_snapshot: a resource name, URL or id in one of the listed forms
 google_compute_region_disk.source_disk: a resource name, URL or id in one of the listed forms
-google_compute_network_firewall_policy_rule.match.src_networks: a resource name, URL or id in one of the listed forms
-google_compute_region_network_firewall_policy_rule.match.src_networks: a resource name, URL or id in one of the listed forms
 google_dataplex_entry.aspects.aspect_key: a resource name, URL or id in one of the listed forms
 google_iam_folders_policy_binding.target.principal_set: a resource name, URL or id in one of the listed forms
 google_securityposture_posture_deployment.target_resource: a resource name, URL or id in one of the listed forms
@@ -326,9 +291,6 @@ google_cloud_run_domain_mapping.metadata.namespace: a project (or fleet) id or n
 google_cloud_run_service.metadata.namespace: a project (or fleet) id or number, both forms accepted
 google_cloud_run_service.template.metadata.namespace: a project (or fleet) id or number, both forms accepted
 google_gke_hub_feature.spec.clusterupgrade.upstream_fleets: a project (or fleet) id or number, both forms accepted
-google_vmwareengine_network_peering.vmware_engine_network: a project (or fleet) id or number, both forms accepted
-google_vmwareengine_network_policy.vmware_engine_network: a project (or fleet) id or number, both forms accepted
-google_vmwareengine_private_cloud.network_config.vmware_engine_network: a project (or fleet) id or number, both forms accepted
 
 google_apigee_security_action.condition_config.ip_address_ranges: an IP address, range or CIDR block
 google_compute_network_endpoint.ip_address: an IP address, range or CIDR block
@@ -390,9 +352,6 @@ google_iam_workload_identity_pool_provider.x509.trust_store.trust_anchors.pem_ce
 google_artifact_registry_repository.location: a location; the cue points at the artifact_registry_locations data source, an open list
 google_artifact_registry_rule.location: a location; the cue points at the artifact_registry_locations data source, an open list
 
-google_compute_network_firewall_policy_rule.target_forwarding_rules: forwarding rule URLs; the 'valid values' are example URL forms
-google_compute_region_network_firewall_policy_rule.target_forwarding_rules: forwarding rule URLs; the 'valid values' are example URL forms
-google_compute_region_network_firewall_policy_with_rules.rule.target_forwarding_rules: forwarding rule URLs; the 'valid values' are example URL forms
 
 google_compute_node_group.maintenance_window.start_time: a time with an optional UTC offset that resolves to a 4-hour slot ('13:00-5' is valid), so the literal strings are open
 google_compute_resource_policy.snapshot_schedule_policy.schedule.daily_schedule.start_time: a time with an optional UTC offset that resolves to a 4-hour slot ('13:00-5' is valid), so the literal strings are open
@@ -476,7 +435,6 @@ google_iam_folder_access_policy.details.rules.principals: principal identifiers 
 google_iam_project_access_policy.details.rules.principals: principal identifiers in the formats the cue introduces, not values
 google_iam_organization_access_policy.details.rules.principals: principal identifiers in the formats the cue introduces, not values
 google_network_services_authz_extension.service: a service host name or backend service URI in the formats the cue introduces, not a fixed set
-google_managed_kafka_acl_binding.acl_id: one of the ACL id path patterns ('topic/{resource_name}', ...)
 google_eventarc_google_api_source.project_subscriptions.list: the 'either ... or' is ordinary prose about the project identifier format ('project/{identifier}'), not a value set
 google_vertex_ai_training_pipeline.input_data_config.predefined_split.key: a user-defined column name of the dataset ('one of the Dataset\'s data columns'), not a fixed set
 google_vertex_ai_training_pipeline.input_data_config.stratified_split.key: a user-defined column name of the dataset ('one of the Dataset\'s data columns'), not a fixed set

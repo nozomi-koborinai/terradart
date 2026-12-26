@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../contact/google_contact_center_insights_qa_scorecard.dart'
+    show GoogleContactCenterInsightsQaScorecard;
+import '../contact/google_contact_center_insights_qa_scorecard_revision.dart'
+    show GoogleContactCenterInsightsQaScorecardRevision;
+
 /// Sensitive field paths for `google_contact_center_insights_qa_question`.
 const Set<String> _googleContactCenterInsightsQaQuestionSensitive = <String>{};
 
@@ -231,8 +236,8 @@ final class GoogleContactCenterInsightsQaQuestion extends Resource {
   GoogleContactCenterInsightsQaQuestion(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> qaScorecard,
-    required TfArg<String> revision,
+    required RefTo<GoogleContactCenterInsightsQaScorecard> qaScorecard,
+    required RefTo<GoogleContactCenterInsightsQaScorecardRevision> revision,
     TfArg<String>? questionBody,
     ContactCenterInsightsQaQuestionType? questionType,
     TfArg<String>? abbreviation,
@@ -254,8 +259,8 @@ final class GoogleContactCenterInsightsQaQuestion extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'qa_scorecard': qaScorecard,
-           'revision': revision,
+           'qa_scorecard': qaScorecard.encodeAs('qa_scorecard_id'),
+           'revision': revision.encodeAs('qa_scorecard_revision_id'),
            'question_body': ?questionBody,
            'question_type': ?questionType,
            'abbreviation': ?abbreviation,

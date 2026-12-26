@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_search_engine.dart'
+    show GoogleDiscoveryEngineSearchEngine;
+import '../model_armor/google_model_armor_template.dart'
+    show GoogleModelArmorTemplate;
+
 /// Sensitive field paths for `google_discovery_engine_assistant`.
 const Set<String> _googleDiscoveryEngineAssistantSensitive = <String>{};
 
@@ -133,15 +138,15 @@ final class DiscoveryEngineAssistantModelArmorConfig {
 
   final DiscoveryEngineAssistantFailureMode? failureMode;
 
-  final TfArg<String> responseTemplate;
+  final RefTo<GoogleModelArmorTemplate> responseTemplate;
 
-  final TfArg<String> userPromptTemplate;
+  final RefTo<GoogleModelArmorTemplate> userPromptTemplate;
 
   @internal
   Map<String, Object?> encode() => {
     'failure_mode': ?failureMode?.toTfJson(),
-    'response_template': responseTemplate.toTfJson(),
-    'user_prompt_template': userPromptTemplate.toTfJson(),
+    'response_template': responseTemplate.encodeAs('id').toTfJson(),
+    'user_prompt_template': userPromptTemplate.encodeAs('id').toTfJson(),
   };
 }
 
@@ -222,7 +227,7 @@ final class GoogleDiscoveryEngineAssistant extends Resource {
     super.localName, {
     required DiscoveryEngineAssistantLocation location,
     required TfArg<String> collectionId,
-    required TfArg<String> engineId,
+    required RefTo<GoogleDiscoveryEngineSearchEngine> engineId,
     required TfArg<String> assistantId,
     required TfArg<String> displayName,
     TfArg<String>? description,
@@ -241,7 +246,7 @@ final class GoogleDiscoveryEngineAssistant extends Resource {
          argMap: {
            'location': location,
            'collection_id': collectionId,
-           'engine_id': engineId,
+           'engine_id': engineId.encodeAs('engine_id'),
            'assistant_id': assistantId,
            'display_name': displayName,
            'description': ?description,

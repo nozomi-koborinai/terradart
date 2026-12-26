@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_apigee_datastore`.
@@ -54,7 +55,7 @@ final class ApigeeDatastoreConfig {
 
   final RefTo<GoogleStorageBucket>? bucketName;
 
-  final TfArg<String>? datasetName;
+  final RefTo<GoogleBigqueryDataset>? datasetName;
 
   final TfArg<String>? path;
 
@@ -65,7 +66,7 @@ final class ApigeeDatastoreConfig {
   @internal
   Map<String, Object?> encode() => {
     'bucket_name': ?bucketName?.encodeAs('name').toTfJson(),
-    'dataset_name': ?datasetName?.toTfJson(),
+    'dataset_name': ?datasetName?.encodeAs('dataset_id').toTfJson(),
     'path': ?path?.toTfJson(),
     'project_id': projectId.toTfJson(),
     'table_prefix': ?tablePrefix?.toTfJson(),

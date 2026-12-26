@@ -562,11 +562,11 @@ prelude: |
 
     /// Resource name of an existing Dataproc Metastore service in the
     /// form `projects/{projectId}/locations/{region}/services/{serviceId}`.
-    final TfArg<String>? metastoreService;
+    final RefTo<GoogleDataprocMetastoreService>? metastoreService;
 
     Map<String, Object?> toArgMap() => {
       if (metastoreService != null)
-        'metastore_service': metastoreService!.toTfJson(),
+        'metastore_service': metastoreService!.encodeAs('id').toTfJson(),
     };
   }
 
@@ -580,11 +580,11 @@ prelude: |
 
     /// Resource name of an existing Dataproc Cluster in the form
     /// `projects/{projectId}/regions/{region}/clusters/{clusterName}`.
-    final TfArg<String>? dataprocCluster;
+    final RefTo<GoogleDataprocCluster>? dataprocCluster;
 
     Map<String, Object?> toArgMap() => {
       if (dataprocCluster != null)
-        'dataproc_cluster': dataprocCluster!.toTfJson(),
+        'dataproc_cluster': dataprocCluster!.encodeAs('id').toTfJson(),
     };
   }
 
@@ -734,10 +734,10 @@ prelude: |
 
     /// Required. Network attachment resource name in the form
     /// `projects/{project}/regions/{region}/networkAttachments/{networkAttachment}`.
-    final TfArg<String> networkAttachment;
+    final RefTo<GoogleComputeNetworkAttachment> networkAttachment;
 
     Map<String, Object?> toArgMap() => {
-      'network_attachment': networkAttachment.toTfJson(),
+      'network_attachment': networkAttachment.encodeAs('id').toTfJson(),
     };
   }
 

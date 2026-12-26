@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_backend_service.dart'
+    show GoogleComputeRegionBackendService;
 import '../iap/google_iap_web_region_backend_service_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_web_region_backend_service_iam_policy`.
@@ -17,7 +19,7 @@ final class DataGoogleIapWebRegionBackendServiceIamPolicy extends Data {
     super.localName, {
     TfArg<String>? project,
     TfArg<String>? region,
-    required TfArg<String> webRegionBackendService,
+    required RefTo<GoogleComputeRegionBackendService> webRegionBackendService,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,9 @@ final class DataGoogleIapWebRegionBackendServiceIamPolicy extends Data {
          argMap: {
            'project': ?project,
            'region': ?region,
-           'web_region_backend_service': webRegionBackendService,
+           'web_region_backend_service': webRegionBackendService.encodeAs(
+             'name',
+           ),
          },
        );
 

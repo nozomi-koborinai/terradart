@@ -1,6 +1,8 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+import 'package:terradart_google/terradart_google.dart'
+    show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_firebase_storage_bucket`.
 const Set<String> _googleFirebaseStorageBucketSensitive = <String>{};
@@ -13,7 +15,7 @@ const Set<String> _googleFirebaseStorageBucketSensitive = <String>{};
 final class GoogleFirebaseStorageBucket extends Resource {
   GoogleFirebaseStorageBucket(
     super.localName, {
-    TfArg<String>? bucketId,
+    RefTo<GoogleStorageBucket>? bucketId,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -23,7 +25,7 @@ final class GoogleFirebaseStorageBucket extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'bucket_id': ?bucketId,
+           'bucket_id': ?bucketId?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

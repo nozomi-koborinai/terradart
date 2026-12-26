@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../bigquery/google_bigquery_dataset.dart'
     show BigqueryDatasetAccessCondition;
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_routine.dart' show GoogleBigqueryRoutine;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 
 /// Sensitive field paths for `google_bigquery_dataset_access`.
 const Set<String> _googleBigqueryDatasetAccessSensitive = <String>{};
@@ -127,13 +129,13 @@ class BigqueryDatasetAccessAuthorizedView {
 
   final RefTo<GoogleBigqueryDataset> datasetId;
   final TfArg<String> projectId;
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': projectId.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
   };
 }
 
@@ -149,13 +151,13 @@ class BigqueryDatasetAccessAuthorizedRoutine {
 
   final RefTo<GoogleBigqueryDataset> datasetId;
   final TfArg<String> projectId;
-  final TfArg<String> routineId;
+  final RefTo<GoogleBigqueryRoutine> routineId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': projectId.toTfJson(),
-    'routine_id': routineId.toTfJson(),
+    'routine_id': routineId.encodeAs('routine_id').toTfJson(),
   };
 }
 

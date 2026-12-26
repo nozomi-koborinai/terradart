@@ -75,7 +75,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         collectionId: .literal('default_collection'),
         engineId: .literal('quickstart-search'),
         displayName: .literal('Quickstart site search'),
-        dataStoreIds: .literal([dataStore.dataStoreId.interpolation]),
+        dataStoreIds: .literal([dataStore.ref]),
         searchEngineConfig: DiscoveryEngineSearchEngineConfig(
           searchTier: .searchTierStandard,
         ),
@@ -169,7 +169,7 @@ final class DiscoveryEngineCatalogStack extends Stack {
         collectionId: .literal('default_collection'),
         engineId: searchEngine.ref,
         servingConfigId: .literal('default_search'),
-        synonymsControlIds: .literal([synonyms.controlId.interpolation]),
+        synonymsControlIds: .literal([synonyms.ref]),
         dependsOn: [searchEngine, synonyms],
       ),
     );

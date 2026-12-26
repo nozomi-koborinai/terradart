@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_bigquery_job`.
@@ -365,13 +366,13 @@ final class BigqueryJobDestinationTable {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': ?datasetId?.encodeAs('dataset_id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
   };
 }
 
@@ -389,13 +390,13 @@ final class BigqueryJobSourceTables {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': ?datasetId?.encodeAs('dataset_id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -532,13 +533,13 @@ final class BigqueryJobSourceTable {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': ?datasetId?.encodeAs('dataset_id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
   };
 }
 

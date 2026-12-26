@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 import '../bigquery/google_bigquery_table_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigquery_table_iam_policy`.
@@ -17,7 +18,7 @@ final class DataGoogleBigqueryTableIamPolicy extends Data {
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
     TfArg<String>? project,
-    required TfArg<String> tableId,
+    required RefTo<GoogleBigqueryTable> tableId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +27,7 @@ final class DataGoogleBigqueryTableIamPolicy extends Data {
          argMap: {
            'dataset_id': datasetId.encodeAs('dataset_id'),
            'project': ?project,
-           'table_id': tableId,
+           'table_id': tableId.encodeAs('table_id'),
          },
        );
 

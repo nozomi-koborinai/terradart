@@ -148,7 +148,8 @@ final class AccessContextManagerAccessLevelConditions {
 
   final TfArg<List<String>>? regions;
 
-  final TfArg<List<String>>? requiredAccessLevels;
+  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>?
+  requiredAccessLevels;
 
   final AccessContextManagerAccessLevelDevicePolicy? devicePolicy;
 
@@ -161,7 +162,9 @@ final class AccessContextManagerAccessLevelConditions {
     'members': ?members?.toTfJson(),
     'negate': ?negate?.toTfJson(),
     'regions': ?regions?.toTfJson(),
-    'required_access_levels': ?requiredAccessLevels?.toTfJson(),
+    'required_access_levels': ?requiredAccessLevels
+        ?.encodeAs('name')
+        .toTfJson(),
     'device_policy': ?devicePolicy?.encode(),
     if (vpcNetworkSources != null)
       'vpc_network_sources': [for (final e in vpcNetworkSources!) e.encode()],

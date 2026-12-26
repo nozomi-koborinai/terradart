@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+
 /// Sensitive field paths for `google_network_services_edge_cache_origin`.
 const Set<String> _googleNetworkServicesEdgeCacheOriginSensitive = <String>{};
 
@@ -88,13 +91,15 @@ final class NetworkServicesEdgeCacheOriginAwsV4Authentication {
 
   final TfArg<String> originRegion;
 
-  final TfArg<String> secretAccessKeyVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretAccessKeyVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'access_key_id': accessKeyId.toTfJson(),
     'origin_region': originRegion.toTfJson(),
-    'secret_access_key_version': secretAccessKeyVersion.toTfJson(),
+    'secret_access_key_version': secretAccessKeyVersion
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -297,7 +302,7 @@ final class GoogleNetworkServicesEdgeCacheOrigin extends Resource {
     TfArg<num>? port,
     TfArg<num>? maxAttempts,
     EnumList<NetworkServicesEdgeCacheOriginRetryConditions>? retryConditions,
-    TfArg<String>? failoverOrigin,
+    RefTo<GoogleNetworkServicesEdgeCacheOrigin>? failoverOrigin,
     NetworkServicesEdgeCacheOriginTimeout? timeout,
     NetworkServicesEdgeCacheOriginAwsV4Authentication? awsV4Authentication,
     NetworkServicesEdgeCacheOriginFlexShielding? flexShielding,
@@ -320,7 +325,7 @@ final class GoogleNetworkServicesEdgeCacheOrigin extends Resource {
            'port': ?port,
            'max_attempts': ?maxAttempts,
            'retry_conditions': ?retryConditions,
-           'failover_origin': ?failoverOrigin,
+           'failover_origin': ?failoverOrigin?.encodeAs('id'),
            if (timeout != null) 'timeout': TfArg.literal(timeout.encode()),
            if (awsV4Authentication != null)
              'aws_v4_authentication': TfArg.literal(

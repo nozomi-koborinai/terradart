@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/google_netapp_kmsconfig.dart' show GoogleNetappKmsconfig;
+
 /// Sensitive field paths for `google_netapp_backup_vault`.
 const Set<String> _googleNetappBackupVaultSensitive = <String>{};
 
@@ -93,7 +95,7 @@ final class GoogleNetappBackupVault extends Resource {
     TfArg<String>? backupRegion,
     NetappBackupVaultType? backupVaultType,
     NetappBackupVaultBackupRetentionPolicy? backupRetentionPolicy,
-    TfArg<String>? kmsConfig,
+    RefTo<GoogleNetappKmsconfig>? kmsConfig,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -113,7 +115,7 @@ final class GoogleNetappBackupVault extends Resource {
              'backup_retention_policy': TfArg.literal(
                backupRetentionPolicy.encode(),
              ),
-           'kms_config': ?kmsConfig,
+           'kms_config': ?kmsConfig?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

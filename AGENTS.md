@@ -24,6 +24,7 @@ Terradart turns a Dart Stack into Terraform JSON. `terradart-codegen wrap` gener
 - Name a sealed argument after the concept its members are alternatives of (`code`, `scope`), not after the members.
 - When two packages want one type name, keep the published name and rename the newcomer.
 - An input that matches a reference pattern but names something else goes in that rule's `exclude`, with the reason.
+- An `inputs:` entry of `tool/reference_targets.yaml` takes its attribute from the provider's docs, source or tests, never from the input's name.
 - A utility provider that several packages use gets its own small package.
 - Cloudflare covers the edge around a Dart app, not Dart on Workers.
 - Nothing needs backward compatibility before 1.0. When a doc names something that was removed, fix the doc, never a CHANGELOG or a released `MIGRATING.md` section.

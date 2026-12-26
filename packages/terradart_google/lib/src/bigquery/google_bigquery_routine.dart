@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_connection.dart'
+    show GoogleBigqueryConnection;
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 
 /// Sensitive field paths for `google_bigquery_routine`.
@@ -234,13 +236,14 @@ class BigqueryRoutineRemoteFunctionOptions {
   });
 
   final TfArg<String>? endpoint;
-  final TfArg<String>? connection;
+  final RefTo<GoogleBigqueryConnection>? connection;
   final TfArg<Map<String, String>>? userDefinedContext;
   final TfArg<String>? maxBatchingRows;
 
   Map<String, Object?> toArgMap() => {
     if (endpoint != null) 'endpoint': endpoint!.toTfJson(),
-    if (connection != null) 'connection': connection!.toTfJson(),
+    if (connection != null)
+      'connection': connection!.encodeAs('name').toTfJson(),
     if (userDefinedContext != null)
       'user_defined_context': userDefinedContext!.toTfJson(),
     if (maxBatchingRows != null)
@@ -272,7 +275,7 @@ class BigqueryRoutineSparkOptions {
     this.mainClass,
   });
 
-  final TfArg<String>? connection;
+  final RefTo<GoogleBigqueryConnection>? connection;
   final TfArg<String>? runtimeVersion;
   final TfArg<String>? containerImage;
   final TfArg<Map<String, String>>? properties;
@@ -284,7 +287,8 @@ class BigqueryRoutineSparkOptions {
   final TfArg<String>? mainClass;
 
   Map<String, Object?> toArgMap() => {
-    if (connection != null) 'connection': connection!.toTfJson(),
+    if (connection != null)
+      'connection': connection!.encodeAs('name').toTfJson(),
     if (runtimeVersion != null) 'runtime_version': runtimeVersion!.toTfJson(),
     if (containerImage != null) 'container_image': containerImage!.toTfJson(),
     if (properties != null) 'properties': properties!.toTfJson(),

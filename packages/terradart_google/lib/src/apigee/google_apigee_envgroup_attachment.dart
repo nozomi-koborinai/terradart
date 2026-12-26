@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_envgroup.dart' show GoogleApigeeEnvgroup;
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_envgroup_attachment`.
 const Set<String> _googleApigeeEnvgroupAttachmentSensitive = <String>{};
 
@@ -17,8 +20,8 @@ const Set<String> _googleApigeeEnvgroupAttachmentSensitive = <String>{};
 final class GoogleApigeeEnvgroupAttachment extends Resource {
   GoogleApigeeEnvgroupAttachment(
     super.localName, {
-    required TfArg<String> envgroupId,
-    required TfArg<String> environment,
+    required RefTo<GoogleApigeeEnvgroup> envgroupId,
+    required RefTo<GoogleApigeeEnvironment> environment,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -27,8 +30,8 @@ final class GoogleApigeeEnvgroupAttachment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'envgroup_id': envgroupId,
-           'environment': environment,
+           'envgroup_id': envgroupId.encodeAs('id'),
+           'environment': environment.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
          },
        );

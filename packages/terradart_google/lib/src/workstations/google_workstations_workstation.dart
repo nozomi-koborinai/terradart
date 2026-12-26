@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workstations/google_workstations_workstation_cluster.dart'
+    show GoogleWorkstationsWorkstationCluster;
+import '../workstations/google_workstations_workstation_config.dart'
+    show GoogleWorkstationsWorkstationConfig;
+
 /// Sensitive field paths for `google_workstations_workstation`.
 const Set<String> _googleWorkstationsWorkstationSensitive = <String>{};
 
@@ -34,14 +39,14 @@ const Set<String> _googleWorkstationsWorkstationSensitive = <String>{};
 /// final cfg = add(GoogleWorkstationsWorkstationConfig(
 ///   'cfg',
 ///   workstationConfigId: .literal('cfg'),
-///   workstationClusterId: cluster.workstationClusterId,
+///   workstationClusterId: cluster.ref,
 ///   location: .literal('us-central1'),
 /// ));
 /// GoogleWorkstationsWorkstation(
 ///   'alice',
 ///   workstationId: TfArg.literal('alice'),
-///   workstationConfigId: cfg.workstationConfigId,
-///   workstationClusterId: cluster.workstationClusterId,
+///   workstationConfigId: cfg.ref,
+///   workstationClusterId: cluster.ref,
 ///   location: TfArg.literal('us-central1'),
 /// );
 /// ```
@@ -49,8 +54,8 @@ final class GoogleWorkstationsWorkstation extends Resource {
   GoogleWorkstationsWorkstation(
     super.localName, {
     required TfArg<String> workstationId,
-    required TfArg<String> workstationConfigId,
-    required TfArg<String> workstationClusterId,
+    required RefTo<GoogleWorkstationsWorkstationConfig> workstationConfigId,
+    required RefTo<GoogleWorkstationsWorkstationCluster> workstationClusterId,
     required TfArg<String> location,
     TfArg<String>? displayName,
     TfArg<Map<String, String>>? labels,
@@ -67,8 +72,12 @@ final class GoogleWorkstationsWorkstation extends Resource {
          terraformType: tfType,
          argMap: {
            'workstation_id': workstationId,
-           'workstation_config_id': workstationConfigId,
-           'workstation_cluster_id': workstationClusterId,
+           'workstation_config_id': workstationConfigId.encodeAs(
+             'workstation_config_id',
+           ),
+           'workstation_cluster_id': workstationClusterId.encodeAs(
+             'workstation_cluster_id',
+           ),
            'location': location,
            'display_name': ?displayName,
            'labels': ?labels,

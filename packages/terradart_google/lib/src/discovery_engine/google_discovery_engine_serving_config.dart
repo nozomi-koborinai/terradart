@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_control.dart'
+    show GoogleDiscoveryEngineControl;
 import '../discovery_engine/google_discovery_engine_search_engine.dart'
     show GoogleDiscoveryEngineSearchEngine;
 
@@ -53,11 +55,11 @@ final class GoogleDiscoveryEngineServingConfig extends Resource {
     TfArg<String>? collectionId,
     required RefTo<GoogleDiscoveryEngineSearchEngine> engineId,
     TfArg<String>? servingConfigId,
-    TfArg<List<String>>? synonymsControlIds,
-    TfArg<List<String>>? filterControlIds,
-    TfArg<List<String>>? boostControlIds,
-    TfArg<List<String>>? redirectControlIds,
-    TfArg<List<String>>? promoteControlIds,
+    TfArg<List<RefTo<GoogleDiscoveryEngineControl>>>? synonymsControlIds,
+    TfArg<List<RefTo<GoogleDiscoveryEngineControl>>>? filterControlIds,
+    TfArg<List<RefTo<GoogleDiscoveryEngineControl>>>? boostControlIds,
+    TfArg<List<RefTo<GoogleDiscoveryEngineControl>>>? redirectControlIds,
+    TfArg<List<RefTo<GoogleDiscoveryEngineControl>>>? promoteControlIds,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -70,11 +72,11 @@ final class GoogleDiscoveryEngineServingConfig extends Resource {
            'collection_id': ?collectionId,
            'engine_id': engineId.encodeAs('engine_id'),
            'serving_config_id': ?servingConfigId,
-           'synonyms_control_ids': ?synonymsControlIds,
-           'filter_control_ids': ?filterControlIds,
-           'boost_control_ids': ?boostControlIds,
-           'redirect_control_ids': ?redirectControlIds,
-           'promote_control_ids': ?promoteControlIds,
+           'synonyms_control_ids': ?synonymsControlIds?.encodeAs('control_id'),
+           'filter_control_ids': ?filterControlIds?.encodeAs('control_id'),
+           'boost_control_ids': ?boostControlIds?.encodeAs('control_id'),
+           'redirect_control_ids': ?redirectControlIds?.encodeAs('control_id'),
+           'promote_control_ids': ?promoteControlIds?.encodeAs('control_id'),
            'project': ?project,
          },
        );

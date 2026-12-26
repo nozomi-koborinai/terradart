@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../container/google_container_cluster.dart' show GoogleContainerCluster;
 
 /// Sensitive field paths for `google_dns_managed_zone`.
 const Set<String> _googleDnsManagedZoneSensitive = <String>{};
@@ -137,8 +138,10 @@ class DnsManagedZonePrivateVisibilityGkeCluster {
   const DnsManagedZonePrivateVisibilityGkeCluster({
     required this.gkeClusterName,
   });
-  final TfArg<String> gkeClusterName;
-  Map<String, Object?> toArgMap() => {'gke_cluster_name': gkeClusterName};
+  final RefTo<GoogleContainerCluster> gkeClusterName;
+  Map<String, Object?> toArgMap() => {
+    'gke_cluster_name': gkeClusterName.encodeAs('id'),
+  };
 }
 
 /// One entry inside `private_visibility_config.networks`.

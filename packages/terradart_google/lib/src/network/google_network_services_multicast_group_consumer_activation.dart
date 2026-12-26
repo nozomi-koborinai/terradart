@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_multicast_consumer_association.dart'
+    show GoogleNetworkServicesMulticastConsumerAssociation;
+import '../network/google_network_services_multicast_group_range_activation.dart'
+    show GoogleNetworkServicesMulticastGroupRangeActivation;
+
 /// Sensitive field paths for `google_network_services_multicast_group_consumer_activation`.
 const Set<String>
 _googleNetworkServicesMulticastGroupConsumerActivationSensitive = <String>{};
@@ -43,8 +48,10 @@ final class GoogleNetworkServicesMulticastGroupConsumerActivation
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastGroupConsumerActivationId,
-    required TfArg<String> multicastConsumerAssociation,
-    required TfArg<String> multicastGroupRangeActivation,
+    required RefTo<GoogleNetworkServicesMulticastConsumerAssociation>
+    multicastConsumerAssociation,
+    required RefTo<GoogleNetworkServicesMulticastGroupRangeActivation>
+    multicastGroupRangeActivation,
     NetworkServicesMulticastGroupConsumerActivationLogConfig? logConfig,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -60,8 +67,10 @@ final class GoogleNetworkServicesMulticastGroupConsumerActivation
            'location': location,
            'multicast_group_consumer_activation_id':
                multicastGroupConsumerActivationId,
-           'multicast_consumer_association': multicastConsumerAssociation,
-           'multicast_group_range_activation': multicastGroupRangeActivation,
+           'multicast_consumer_association': multicastConsumerAssociation
+               .encodeAs('id'),
+           'multicast_group_range_activation': multicastGroupRangeActivation
+               .encodeAs('id'),
            if (logConfig != null)
              'log_config': TfArg.literal(logConfig.encode()),
            'description': ?description,

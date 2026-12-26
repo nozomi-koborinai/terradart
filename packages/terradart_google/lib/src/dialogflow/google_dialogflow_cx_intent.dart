@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+
 /// Sensitive field paths for `google_dialogflow_cx_intent`.
 const Set<String> _googleDialogflowCxIntentSensitive = <String>{};
 
@@ -87,7 +90,7 @@ final class GoogleDialogflowCxIntent extends Resource {
   GoogleDialogflowCxIntent(
     super.localName, {
     required TfArg<String> displayName,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     TfArg<String>? description,
     TfArg<num>? priority,
     TfArg<bool>? isFallback,
@@ -106,7 +109,7 @@ final class GoogleDialogflowCxIntent extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'description': ?description,
            'priority': ?priority,
            'is_fallback': ?isFallback,

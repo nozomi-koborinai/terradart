@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_forwarding_rule.dart'
+    show GoogleComputeGlobalForwardingRule;
+import '../network/google_network_services_wasm_plugin.dart'
+    show GoogleNetworkServicesWasmPlugin;
+
 /// Sensitive field paths for `google_network_services_lb_edge_extension`.
 const Set<String> _googleNetworkServicesLbEdgeExtensionSensitive = <String>{};
 
@@ -72,7 +77,7 @@ final class NetworkServicesLbEdgeExtensionExtensions {
 
   final TfArg<String> name;
 
-  final TfArg<String> service;
+  final RefTo<GoogleNetworkServicesWasmPlugin> service;
 
   final EnumList<NetworkServicesLbEdgeExtensionSupportedEvents>?
   supportedEvents;
@@ -83,7 +88,7 @@ final class NetworkServicesLbEdgeExtensionExtensions {
     'forward_attributes': ?forwardAttributes?.toTfJson(),
     'forward_headers': ?forwardHeaders?.toTfJson(),
     'name': name.toTfJson(),
-    'service': service.toTfJson(),
+    'service': service.encodeAs('id').toTfJson(),
     'supported_events': ?supportedEvents?.toTfJson(),
   };
 }
@@ -173,7 +178,8 @@ final class GoogleNetworkServicesLbEdgeExtension extends Resource {
     required TfArg<String> location,
     required NetworkServicesLbEdgeExtensionLoadBalancingScheme
     loadBalancingScheme,
-    required TfArg<List<String>> forwardingRules,
+    required TfArg<List<RefTo<GoogleComputeGlobalForwardingRule>>>
+    forwardingRules,
     required List<NetworkServicesLbEdgeExtensionChains> extensionChains,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -189,7 +195,7 @@ final class GoogleNetworkServicesLbEdgeExtension extends Resource {
            'name': name,
            'location': location,
            'load_balancing_scheme': loadBalancingScheme,
-           'forwarding_rules': forwardingRules,
+           'forwarding_rules': forwardingRules.encodeAs('self_link'),
            'extension_chains': TfArg.literal([
              for (final e in extensionChains) e.encode(),
            ]),

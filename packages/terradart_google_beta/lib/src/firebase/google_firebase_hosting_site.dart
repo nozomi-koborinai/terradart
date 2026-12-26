@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebase/google_firebase_web_app.dart' show GoogleFirebaseWebApp;
+
 /// Sensitive field paths for `google_firebase_hosting_site`.
 const Set<String> _googleFirebaseHostingSiteSensitive = <String>{};
 
@@ -11,7 +13,7 @@ const Set<String> _googleFirebaseHostingSiteSensitive = <String>{};
 final class GoogleFirebaseHostingSite extends Resource {
   GoogleFirebaseHostingSite(
     super.localName, {
-    TfArg<String>? appId,
+    RefTo<GoogleFirebaseWebApp>? appId,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? siteId,
@@ -22,7 +24,7 @@ final class GoogleFirebaseHostingSite extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': ?appId,
+           'app_id': ?appId?.encodeAs('app_id'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'site_id': ?siteId,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_glossary.dart' show GoogleDataplexGlossary;
 import '../dataplex/google_dataplex_glossary_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_glossary_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleDataplexGlossaryIamPolicySensitive = <String>{};
 final class DataGoogleDataplexGlossaryIamPolicy extends Data {
   DataGoogleDataplexGlossaryIamPolicy(
     super.localName, {
-    required TfArg<String> glossaryId,
+    required RefTo<GoogleDataplexGlossary> glossaryId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class DataGoogleDataplexGlossaryIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'glossary_id': glossaryId,
+           'glossary_id': glossaryId.encodeAs('glossary_id'),
            'location': ?location,
            'project': ?project,
          },

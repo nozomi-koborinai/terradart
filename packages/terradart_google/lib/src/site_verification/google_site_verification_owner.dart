@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../site_verification/google_site_verification_web_resource.dart'
+    show GoogleSiteVerificationWebResource;
+
 /// Sensitive field paths for `google_site_verification_owner`.
 const Set<String> _googleSiteVerificationOwnerSensitive = <String>{};
 
@@ -18,7 +21,7 @@ final class GoogleSiteVerificationOwner extends Resource {
     super.localName, {
     TfArg<String>? deletionPolicy,
     required TfArg<String> email,
-    required TfArg<String> webResourceId,
+    required RefTo<GoogleSiteVerificationWebResource> webResourceId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,7 +31,7 @@ final class GoogleSiteVerificationOwner extends Resource {
          argMap: {
            'deletion_policy': ?deletionPolicy,
            'email': email,
-           'web_resource_id': webResourceId,
+           'web_resource_id': webResourceId.encodeAs('id'),
          },
        );
 

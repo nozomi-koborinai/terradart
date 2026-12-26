@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apphub/google_apphub_application.dart' show GoogleApphubApplication;
+
 /// Sensitive field paths for `google_apphub_service`.
 const Set<String> _googleApphubServiceSensitive = <String>{};
 
@@ -182,7 +184,7 @@ final class GoogleApphubService extends Resource {
   GoogleApphubService(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> applicationId,
+    required RefTo<GoogleApphubApplication> applicationId,
     required TfArg<String> serviceId,
     required TfArg<String> discoveredService,
     TfArg<String>? displayName,
@@ -198,7 +200,7 @@ final class GoogleApphubService extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'application_id': applicationId,
+           'application_id': applicationId.encodeAs('application_id'),
            'service_id': serviceId,
            'discovered_service': discoveredService,
            'display_name': ?displayName,

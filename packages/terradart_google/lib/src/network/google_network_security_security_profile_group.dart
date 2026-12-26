@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_security_profile.dart'
+    show GoogleNetworkSecuritySecurityProfile;
+
 /// Sensitive field paths for `google_network_security_security_profile_group`.
 const Set<String> _googleNetworkSecuritySecurityProfileGroupSensitive =
     <String>{};
@@ -30,12 +33,12 @@ final class GoogleNetworkSecuritySecurityProfileGroup extends Resource {
     TfArg<String>? location,
     TfArg<String>? parent,
     TfArg<String>? description,
-    TfArg<String>? threatPreventionProfile,
-    TfArg<String>? urlFilteringProfile,
-    TfArg<String>? customInterceptProfile,
-    TfArg<String>? customMirroringProfile,
+    RefTo<GoogleNetworkSecuritySecurityProfile>? threatPreventionProfile,
+    RefTo<GoogleNetworkSecuritySecurityProfile>? urlFilteringProfile,
+    RefTo<GoogleNetworkSecuritySecurityProfile>? customInterceptProfile,
+    RefTo<GoogleNetworkSecuritySecurityProfile>? customMirroringProfile,
     TfArg<Map<String, String>>? labels,
-    TfArg<String>? wildfireAnalysisProfile,
+    RefTo<GoogleNetworkSecuritySecurityProfile>? wildfireAnalysisProfile,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -48,12 +51,16 @@ final class GoogleNetworkSecuritySecurityProfileGroup extends Resource {
            'location': ?location,
            'parent': ?parent,
            'description': ?description,
-           'threat_prevention_profile': ?threatPreventionProfile,
-           'url_filtering_profile': ?urlFilteringProfile,
-           'custom_intercept_profile': ?customInterceptProfile,
-           'custom_mirroring_profile': ?customMirroringProfile,
+           'threat_prevention_profile': ?threatPreventionProfile?.encodeAs(
+             'id',
+           ),
+           'url_filtering_profile': ?urlFilteringProfile?.encodeAs('id'),
+           'custom_intercept_profile': ?customInterceptProfile?.encodeAs('id'),
+           'custom_mirroring_profile': ?customMirroringProfile?.encodeAs('id'),
            'labels': ?labels,
-           'wildfire_analysis_profile': ?wildfireAnalysisProfile,
+           'wildfire_analysis_profile': ?wildfireAnalysisProfile?.encodeAs(
+             'id',
+           ),
            'deletion_policy': ?deletionPolicy,
          },
        );

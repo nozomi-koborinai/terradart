@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_intercept_deployment_group.dart'
+    show GoogleNetworkSecurityInterceptDeploymentGroup;
+
 /// Sensitive field paths for `google_network_security_intercept_endpoint_group`.
 const Set<String> _googleNetworkSecurityInterceptEndpointGroupSensitive =
     <String>{};
@@ -28,7 +31,8 @@ final class GoogleNetworkSecurityInterceptEndpointGroup extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> interceptEndpointGroupId,
-    required TfArg<String> interceptDeploymentGroup,
+    required RefTo<GoogleNetworkSecurityInterceptDeploymentGroup>
+    interceptDeploymentGroup,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? project,
@@ -42,7 +46,9 @@ final class GoogleNetworkSecurityInterceptEndpointGroup extends Resource {
          argMap: {
            'location': location,
            'intercept_endpoint_group_id': interceptEndpointGroupId,
-           'intercept_deployment_group': interceptDeploymentGroup,
+           'intercept_deployment_group': interceptDeploymentGroup.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'labels': ?labels,
            'project': ?project,

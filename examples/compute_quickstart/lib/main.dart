@@ -371,7 +371,7 @@ final class NetworkStack extends Stack {
     add(
       GoogleIapTunnelInstanceIamMember(
         'bastion_iap_tunnel',
-        instance: bastion.name,
+        instance: bastion.ref,
         role: .literal('roles/iap.tunnelResourceAccessor'),
         member: oncallSre.principal,
         zone: .literal('asia-northeast1-a'),
@@ -796,8 +796,8 @@ final class NetworkStack extends Stack {
         name: .literal('ops-legacy-target-pool'),
         region: .literal('asia-northeast1'),
         description: .literal('Legacy NLB target pool (demo)'),
-        instances: .literal([bastion.selfLink.interpolation]),
-        healthChecks: .literal([legacyHttpHc.selfLink.interpolation]),
+        instances: .literal([bastion.ref]),
+        healthChecks: .literal([legacyHttpHc.ref]),
         dependsOn: [bastion, legacyHttpHc],
       ),
     );
@@ -930,7 +930,7 @@ final class NetworkStack extends Stack {
       GoogleComputeAttachedDisk(
         'bastion_data_attach',
         disk: bastionDataDisk.selfLink,
-        instance: bastion.selfLink,
+        instance: bastion.ref,
         zone: .literal('asia-northeast1-a'),
         dependsOn: [bastion, bastionDataDisk],
       ),

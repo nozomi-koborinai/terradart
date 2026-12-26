@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_build/google_cloudbuild_worker_pool.dart'
+    show GoogleCloudbuildWorkerPool;
+import '../clouddeploy/google_clouddeploy_custom_target_type.dart'
+    show GoogleClouddeployCustomTargetType;
+import '../container/google_container_cluster.dart' show GoogleContainerCluster;
+import '../container/google_gke_hub_membership.dart'
+    show GoogleGkeHubMembership;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_clouddeploy_target`.
@@ -14,10 +21,12 @@ const Set<String> _googleClouddeployTargetSensitive = <String>{};
 final class ClouddeployTargetAnthosCluster {
   const ClouddeployTargetAnthosCluster({this.membership});
 
-  final TfArg<String>? membership;
+  final RefTo<GoogleGkeHubMembership>? membership;
 
   @internal
-  Map<String, Object?> encode() => {'membership': ?membership?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'membership': ?membership?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `associated_entities` block of
@@ -52,10 +61,12 @@ final class ClouddeployTargetAssociatedEntities {
 final class ClouddeployTargetAnthosClusters {
   const ClouddeployTargetAnthosClusters({this.membership});
 
-  final TfArg<String>? membership;
+  final RefTo<GoogleGkeHubMembership>? membership;
 
   @internal
-  Map<String, Object?> encode() => {'membership': ?membership?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'membership': ?membership?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `associated_entities.gke_clusters` block of
@@ -68,7 +79,7 @@ final class ClouddeployTargetGkeClusters {
     this.proxyUrl,
   });
 
-  final TfArg<String>? cluster;
+  final RefTo<GoogleContainerCluster>? cluster;
 
   final TfArg<bool>? internalIp;
 
@@ -76,7 +87,7 @@ final class ClouddeployTargetGkeClusters {
 
   @internal
   Map<String, Object?> encode() => {
-    'cluster': ?cluster?.toTfJson(),
+    'cluster': ?cluster?.encodeAs('id').toTfJson(),
     'internal_ip': ?internalIp?.toTfJson(),
     'proxy_url': ?proxyUrl?.toTfJson(),
   };
@@ -88,11 +99,11 @@ final class ClouddeployTargetGkeClusters {
 final class ClouddeployTargetCustomTarget {
   const ClouddeployTargetCustomTarget({required this.customTargetType});
 
-  final TfArg<String> customTargetType;
+  final RefTo<GoogleClouddeployCustomTargetType> customTargetType;
 
   @internal
   Map<String, Object?> encode() => {
-    'custom_target_type': customTargetType.toTfJson(),
+    'custom_target_type': customTargetType.encodeAs('id').toTfJson(),
   };
 }
 
@@ -121,7 +132,7 @@ final class ClouddeployTargetExecutionConfigs {
 
   final TfArg<bool>? verbose;
 
-  final TfArg<String>? workerPool;
+  final RefTo<GoogleCloudbuildWorkerPool>? workerPool;
 
   final ClouddeployTargetDefaultPool? defaultPool;
 
@@ -134,7 +145,7 @@ final class ClouddeployTargetExecutionConfigs {
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),
     'usages': usages.toTfJson(),
     'verbose': ?verbose?.toTfJson(),
-    'worker_pool': ?workerPool?.toTfJson(),
+    'worker_pool': ?workerPool?.encodeAs('id').toTfJson(),
     'default_pool': ?defaultPool?.encode(),
     'private_pool': ?privatePool?.encode(),
   };
@@ -201,13 +212,13 @@ final class ClouddeployTargetPrivatePool {
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
-  final TfArg<String> workerPool;
+  final RefTo<GoogleCloudbuildWorkerPool> workerPool;
 
   @internal
   Map<String, Object?> encode() => {
     'artifact_storage': ?artifactStorage?.toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),
-    'worker_pool': workerPool.toTfJson(),
+    'worker_pool': workerPool.encodeAs('id').toTfJson(),
   };
 }
 
@@ -222,7 +233,7 @@ final class ClouddeployTargetGke {
     this.proxyUrl,
   });
 
-  final TfArg<String>? cluster;
+  final RefTo<GoogleContainerCluster>? cluster;
 
   final TfArg<bool>? dnsEndpoint;
 
@@ -232,7 +243,7 @@ final class ClouddeployTargetGke {
 
   @internal
   Map<String, Object?> encode() => {
-    'cluster': ?cluster?.toTfJson(),
+    'cluster': ?cluster?.encodeAs('id').toTfJson(),
     'dns_endpoint': ?dnsEndpoint?.toTfJson(),
     'internal_ip': ?internalIp?.toTfJson(),
     'proxy_url': ?proxyUrl?.toTfJson(),

@@ -45,7 +45,7 @@ final class NetworkServicesMeshStack extends Stack {
         'http',
         name: .literal('terradart-http-route'),
         hostnames: .literal(['example']),
-        meshes: meshId,
+        meshes: .literal([mesh.ref]),
         rules: [
           NetworkServicesHttpRouteRules(
             matches: [
@@ -100,7 +100,7 @@ final class NetworkServicesMeshStack extends Stack {
       GoogleNetworkServicesTcpRoute(
         'tcp',
         name: .literal('terradart-tcp-route'),
-        meshes: meshId,
+        meshes: .literal([mesh.ref]),
         rules: [
           NetworkServicesTcpRouteRules(
             matches: [

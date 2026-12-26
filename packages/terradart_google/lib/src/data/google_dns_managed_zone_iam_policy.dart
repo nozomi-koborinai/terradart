@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dns/google_dns_managed_zone.dart' show GoogleDnsManagedZone;
 import '../dns/google_dns_managed_zone_iam_policy.dart';
 
 /// Sensitive field paths for `google_dns_managed_zone_iam_policy`.
@@ -14,14 +15,17 @@ const Set<String> _googleDnsManagedZoneIamPolicySensitive = <String>{};
 final class DataGoogleDnsManagedZoneIamPolicy extends Data {
   DataGoogleDnsManagedZoneIamPolicy(
     super.localName, {
-    required TfArg<String> managedZone,
+    required RefTo<GoogleDnsManagedZone> managedZone,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'managed_zone': managedZone, 'project': ?project},
+         argMap: {
+           'managed_zone': managedZone.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_dns_managed_zone_iam_policy';

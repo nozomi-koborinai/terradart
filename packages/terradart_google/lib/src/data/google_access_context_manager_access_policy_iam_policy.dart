@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../access_context_manager/google_access_context_manager_access_policy.dart'
+    show GoogleAccessContextManagerAccessPolicy;
 import '../access_context_manager/google_access_context_manager_access_policy_iam_policy.dart';
 
 /// Sensitive field paths for `google_access_context_manager_access_policy_iam_policy`.
@@ -15,11 +17,11 @@ const Set<String> _googleAccessContextManagerAccessPolicyIamPolicySensitive =
 final class DataGoogleAccessContextManagerAccessPolicyIamPolicy extends Data {
   DataGoogleAccessContextManagerAccessPolicyIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleAccessContextManagerAccessPolicy> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name});
+  }) : super(terraformType: tfType, argMap: {'name': name.encodeAs('name')});
 
   static const String tfType =
       'google_access_context_manager_access_policy_iam_policy';

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+import 'package:terradart_google/terradart_google.dart'
+    show GoogleGkeHubMembership;
 
 /// Sensitive field paths for `google_gke_hub_membership_rbac_role_binding`.
 const Set<String> _googleGkeHubMembershipRbacRoleBindingSensitive = <String>{};
@@ -65,7 +67,7 @@ final class GoogleGkeHubMembershipRbacRoleBinding extends Resource {
     super.localName, {
     TfArg<String>? deletionPolicy,
     required TfArg<String> location,
-    required TfArg<String> membershipId,
+    required RefTo<GoogleGkeHubMembership> membershipId,
     required TfArg<String> membershipRbacRoleBindingId,
     TfArg<String>? project,
     required TfArg<String> user,
@@ -79,7 +81,7 @@ final class GoogleGkeHubMembershipRbacRoleBinding extends Resource {
          argMap: {
            'deletion_policy': ?deletionPolicy,
            'location': location,
-           'membership_id': membershipId,
+           'membership_id': membershipId.encodeAs('membership_id'),
            'membership_rbac_role_binding_id': membershipRbacRoleBindingId,
            'project': ?project,
            'user': user,

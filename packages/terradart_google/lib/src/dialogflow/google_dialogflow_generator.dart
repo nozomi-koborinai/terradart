@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_tool.dart' show GoogleDialogflowTool;
+
 /// Sensitive field paths for `google_dialogflow_generator`.
 const Set<String> _googleDialogflowGeneratorSensitive = <String>{};
 
@@ -351,7 +353,7 @@ final class GoogleDialogflowGenerator extends Resource {
     TfArg<String>? publishedModel,
     DialogflowGeneratorInferenceParameter? inferenceParameter,
     TfArg<String>? project,
-    TfArg<List<String>>? tools,
+    TfArg<List<RefTo<GoogleDialogflowTool>>>? tools,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -369,7 +371,7 @@ final class GoogleDialogflowGenerator extends Resource {
            if (inferenceParameter != null)
              'inference_parameter': TfArg.literal(inferenceParameter.encode()),
            'project': ?project,
-           'tools': ?tools,
+           'tools': ?tools?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
          },
        );

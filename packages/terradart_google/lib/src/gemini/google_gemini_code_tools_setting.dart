@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../developer_connect/google_developer_connect_account_connector.dart'
+    show GoogleDeveloperConnectAccountConnector;
+
 /// Sensitive field paths for `google_gemini_code_tools_setting`.
 const Set<String> _googleGeminiCodeToolsSettingSensitive = <String>{};
 
@@ -18,7 +21,7 @@ final class GeminiCodeToolsSettingEnabledTool {
     this.config,
   });
 
-  final TfArg<String>? accountConnector;
+  final RefTo<GoogleDeveloperConnectAccountConnector>? accountConnector;
 
   final TfArg<String> handle;
 
@@ -30,7 +33,7 @@ final class GeminiCodeToolsSettingEnabledTool {
 
   @internal
   Map<String, Object?> encode() => {
-    'account_connector': ?accountConnector?.toTfJson(),
+    'account_connector': ?accountConnector?.encodeAs('id').toTfJson(),
     'handle': handle.toTfJson(),
     'tool': tool.toTfJson(),
     'uri_override': ?uriOverride?.toTfJson(),

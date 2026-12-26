@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_analytics_hub_data_exchange.dart'
+    show GoogleBigqueryAnalyticsHubDataExchange;
 import '../bigquery/google_bigquery_analytics_hub_data_exchange_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigquery_analytics_hub_data_exchange_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleBigqueryAnalyticsHubDataExchangeIamPolicySensitive =
 final class DataGoogleBigqueryAnalyticsHubDataExchangeIamPolicy extends Data {
   DataGoogleBigqueryAnalyticsHubDataExchangeIamPolicy(
     super.localName, {
-    required TfArg<String> dataExchangeId,
+    required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchangeId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGoogleBigqueryAnalyticsHubDataExchangeIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_exchange_id': dataExchangeId,
+           'data_exchange_id': dataExchangeId.encodeAs('data_exchange_id'),
            'location': ?location,
            'project': ?project,
          },

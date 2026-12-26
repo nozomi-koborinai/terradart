@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
 
 /// Sensitive field paths for `google_managed_kafka_cluster`.
 const Set<String> _googleManagedKafkaClusterSensitive = <String>{};
@@ -180,10 +181,12 @@ final class ManagedKafkaClusterTrustConfig {
 final class ManagedKafkaClusterCasConfigs {
   const ManagedKafkaClusterCasConfigs({required this.caPool});
 
-  final TfArg<String> caPool;
+  final RefTo<GooglePrivatecaCaPool> caPool;
 
   @internal
-  Map<String, Object?> encode() => {'ca_pool': caPool.toTfJson()};
+  Map<String, Object?> encode() => {
+    'ca_pool': caPool.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_managed_kafka_cluster`.

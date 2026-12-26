@@ -3,7 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
+import '../compute/google_compute_instant_snapshot.dart'
+    show GoogleComputeInstantSnapshot;
 import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
+import '../compute/google_compute_storage_pool.dart'
+    show GoogleComputeStoragePool;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_compute_disk`.
@@ -147,10 +153,10 @@ class ComputeDiskGuestOsFeature {
 final class ComputeDiskAsyncPrimaryDisk {
   const ComputeDiskAsyncPrimaryDisk({required this.disk});
 
-  final TfArg<String> disk;
+  final RefTo<GoogleComputeDisk> disk;
 
   @internal
-  Map<String, Object?> encode() => {'disk': disk.toTfJson()};
+  Map<String, Object?> encode() => {'disk': disk.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `disk_encryption_key` block of
@@ -168,7 +174,7 @@ final class ComputeDiskEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final ComputeDiskRawKey? rawKey;
 
@@ -181,7 +187,9 @@ final class ComputeDiskEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     ...?rawKey?.encode(),
     'raw_key_wo_version': ?rawKeyWoVersion?.toTfJson(),
     ...?rsaEncryptedKey?.encode(),
@@ -390,7 +398,7 @@ final class GoogleComputeDisk extends Resource {
     TfArg<String>? zone,
     TfArg<String>? type,
     TfArg<num>? size,
-    TfArg<String>? image,
+    RefTo<GoogleComputeImage>? image,
     RefTo<GoogleComputeSnapshot>? snapshot,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -405,9 +413,9 @@ final class GoogleComputeDisk extends Resource {
     TfArg<num>? provisionedIops,
     TfArg<num>? provisionedThroughput,
     TfArg<String>? sourceDisk,
-    TfArg<String>? sourceInstantSnapshot,
+    RefTo<GoogleComputeInstantSnapshot>? sourceInstantSnapshot,
     TfArg<String>? sourceStorageObject,
-    TfArg<String>? storagePool,
+    RefTo<GoogleComputeStoragePool>? storagePool,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeDiskEncryptionKey? diskEncryptionKey,
@@ -426,7 +434,7 @@ final class GoogleComputeDisk extends Resource {
            'zone': ?zone,
            'type': ?type,
            'size': ?size,
-           'image': ?image,
+           'image': ?image?.encodeAs('self_link'),
            'snapshot': ?snapshot?.encodeAs('self_link'),
            'description': ?description,
            'labels': ?labels,
@@ -445,9 +453,9 @@ final class GoogleComputeDisk extends Resource {
            'provisioned_iops': ?provisionedIops,
            'provisioned_throughput': ?provisionedThroughput,
            'source_disk': ?sourceDisk,
-           'source_instant_snapshot': ?sourceInstantSnapshot,
+           'source_instant_snapshot': ?sourceInstantSnapshot?.encodeAs('id'),
            'source_storage_object': ?sourceStorageObject,
-           'storage_pool': ?storagePool,
+           'storage_pool': ?storagePool?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (diskEncryptionKey != null)

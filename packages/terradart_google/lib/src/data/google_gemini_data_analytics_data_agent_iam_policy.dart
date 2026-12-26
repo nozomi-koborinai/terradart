@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../gemini/google_gemini_data_analytics_data_agent.dart'
+    show GoogleGeminiDataAnalyticsDataAgent;
 import '../gemini/google_gemini_data_analytics_data_agent_iam_policy.dart';
 
 /// Sensitive field paths for `google_gemini_data_analytics_data_agent_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamPolicySensitive =
 final class DataGoogleGeminiDataAnalyticsDataAgentIamPolicy extends Data {
   DataGoogleGeminiDataAnalyticsDataAgentIamPolicy(
     super.localName, {
-    required TfArg<String> dataAgentId,
+    required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgentId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGoogleGeminiDataAnalyticsDataAgentIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_agent_id': dataAgentId,
+           'data_agent_id': dataAgentId.encodeAs('data_agent_id'),
            'location': ?location,
            'project': ?project,
          },

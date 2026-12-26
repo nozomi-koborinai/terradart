@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_tensorboard_experiment.dart'
+    show GoogleVertexAiTensorboardExperiment;
+
 /// Sensitive field paths for `google_vertex_ai_tensorboard_run`.
 const Set<String> _googleVertexAiTensorboardRunSensitive = <String>{};
 
@@ -19,7 +22,7 @@ final class GoogleVertexAiTensorboardRun extends Resource {
   GoogleVertexAiTensorboardRun(
     super.localName, {
     required TfArg<String> tensorboardRunId,
-    required TfArg<String> experiment,
+    required RefTo<GoogleVertexAiTensorboardExperiment> experiment,
     required TfArg<String> tensorboard,
     required TfArg<String> location,
     required TfArg<String> displayName,
@@ -35,7 +38,7 @@ final class GoogleVertexAiTensorboardRun extends Resource {
          terraformType: tfType,
          argMap: {
            'tensorboard_run_id': tensorboardRunId,
-           'experiment': experiment,
+           'experiment': experiment.encodeAs('tensorboard_experiment_id'),
            'tensorboard': tensorboard,
            'location': location,
            'display_name': displayName,

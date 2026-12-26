@@ -2,8 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_interconnect_attachment.dart'
+    show GoogleComputeInterconnectAttachment;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../compute/google_compute_vpn_tunnel.dart' show GoogleComputeVpnTunnel;
 
 /// Sensitive field paths for `google_network_management_vpc_flow_logs_config`.
 const Set<String> _googleNetworkManagementVpcFlowLogsConfigSensitive =
@@ -148,8 +151,8 @@ final class GoogleNetworkManagementVpcFlowLogsConfig extends Resource {
     required TfArg<String> location,
     RefTo<GoogleComputeNetwork>? network,
     RefTo<GoogleComputeSubnetwork>? subnet,
-    TfArg<String>? vpnTunnel,
-    TfArg<String>? interconnectAttachment,
+    RefTo<GoogleComputeVpnTunnel>? vpnTunnel,
+    RefTo<GoogleComputeInterconnectAttachment>? interconnectAttachment,
     TfArg<String>? description,
     NetworkManagementVpcFlowLogsConfigState? state,
     NetworkManagementVpcFlowLogsConfigAggregationInterval? aggregationInterval,
@@ -171,8 +174,8 @@ final class GoogleNetworkManagementVpcFlowLogsConfig extends Resource {
            'location': location,
            'network': ?network?.encodeAs('id'),
            'subnet': ?subnet?.encodeAs('id'),
-           'vpn_tunnel': ?vpnTunnel,
-           'interconnect_attachment': ?interconnectAttachment,
+           'vpn_tunnel': ?vpnTunnel?.encodeAs('id'),
+           'interconnect_attachment': ?interconnectAttachment?.encodeAs('id'),
            'description': ?description,
            'state': ?state,
            'aggregation_interval': ?aggregationInterval,

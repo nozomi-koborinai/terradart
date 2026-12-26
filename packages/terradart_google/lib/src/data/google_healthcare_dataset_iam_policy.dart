@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/google_healthcare_dataset.dart'
+    show GoogleHealthcareDataset;
 import '../healthcare/google_healthcare_dataset_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_dataset_iam_policy`.
@@ -14,11 +16,14 @@ const Set<String> _googleHealthcareDatasetIamPolicySensitive = <String>{};
 final class DataGoogleHealthcareDatasetIamPolicy extends Data {
   DataGoogleHealthcareDatasetIamPolicy(
     super.localName, {
-    required TfArg<String> datasetId,
+    required RefTo<GoogleHealthcareDataset> datasetId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'dataset_id': datasetId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'dataset_id': datasetId.encodeAs('id')},
+       );
 
   static const String tfType = 'google_healthcare_dataset_iam_policy';
 

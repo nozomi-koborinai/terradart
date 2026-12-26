@@ -4,6 +4,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_router.dart' show GoogleComputeRouter;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../compute/google_compute_vpn_tunnel.dart' show GoogleComputeVpnTunnel;
 
 /// Sensitive field paths for `google_compute_router_interface`.
 const Set<String> _googleComputeRouterInterfaceSensitive = <String>{};
@@ -19,9 +20,9 @@ final class GoogleComputeRouterInterface extends Resource {
     TfArg<String>? ipVersion,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
     TfArg<String>? interconnectAttachment,
-    TfArg<String>? vpnTunnel,
+    RefTo<GoogleComputeVpnTunnel>? vpnTunnel,
     TfArg<String>? privateIpAddress,
-    TfArg<String>? redundantInterface,
+    RefTo<GoogleComputeRouterInterface>? redundantInterface,
     TfArg<String>? project,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -38,9 +39,9 @@ final class GoogleComputeRouterInterface extends Resource {
            'ip_version': ?ipVersion,
            'subnetwork': ?subnetwork?.encodeAs('id'),
            'interconnect_attachment': ?interconnectAttachment,
-           'vpn_tunnel': ?vpnTunnel,
+           'vpn_tunnel': ?vpnTunnel?.encodeAs('name'),
            'private_ip_address': ?privateIpAddress,
-           'redundant_interface': ?redundantInterface,
+           'redundant_interface': ?redundantInterface?.encodeAs('name'),
            'project': ?project,
            'deletion_policy': ?deletionPolicy,
          },

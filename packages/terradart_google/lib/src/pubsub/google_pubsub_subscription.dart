@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigtable/google_bigtable_app_profile.dart'
+    show GoogleBigtableAppProfile;
+import '../bigtable/google_bigtable_table.dart' show GoogleBigtableTable;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
@@ -202,11 +205,11 @@ final class PubsubSubscriptionBigtableConfig {
     this.columnFamilyMapping,
   });
 
-  final TfArg<String>? appProfileId;
+  final RefTo<GoogleBigtableAppProfile>? appProfileId;
 
   final RefTo<GoogleServiceAccount>? serviceAccountEmail;
 
-  final TfArg<String> table;
+  final RefTo<GoogleBigtableTable> table;
 
   final TfArg<bool>? writeMetadata;
 
@@ -214,9 +217,9 @@ final class PubsubSubscriptionBigtableConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'app_profile_id': ?appProfileId?.toTfJson(),
+    'app_profile_id': ?appProfileId?.encodeAs('app_profile_id').toTfJson(),
     'service_account_email': ?serviceAccountEmail?.encodeAs('email').toTfJson(),
-    'table': table.toTfJson(),
+    'table': table.encodeAs('id').toTfJson(),
     'write_metadata': ?writeMetadata?.toTfJson(),
     'column_family_mapping': ?columnFamilyMapping?.encode(),
   };
@@ -400,13 +403,13 @@ final class PubsubSubscriptionDeadLetterPolicy {
     this.maxDeliveryAttempts,
   });
 
-  final TfArg<String>? deadLetterTopic;
+  final RefTo<GooglePubsubTopic>? deadLetterTopic;
 
   final TfArg<num>? maxDeliveryAttempts;
 
   @internal
   Map<String, Object?> encode() => {
-    'dead_letter_topic': ?deadLetterTopic?.toTfJson(),
+    'dead_letter_topic': ?deadLetterTopic?.encodeAs('id').toTfJson(),
     'max_delivery_attempts': ?maxDeliveryAttempts?.toTfJson(),
   };
 }

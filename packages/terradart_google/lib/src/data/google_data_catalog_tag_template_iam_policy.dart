@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_catalog/google_data_catalog_tag_template.dart'
+    show GoogleDataCatalogTagTemplate;
 import '../data_catalog/google_data_catalog_tag_template_iam_policy.dart';
 
 /// Sensitive field paths for `google_data_catalog_tag_template_iam_policy`.
@@ -16,7 +18,7 @@ final class DataGoogleDataCatalogTagTemplateIamPolicy extends Data {
     super.localName, {
     TfArg<String>? project,
     TfArg<String>? region,
-    required TfArg<String> tagTemplate,
+    required RefTo<GoogleDataCatalogTagTemplate> tagTemplate,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +27,7 @@ final class DataGoogleDataCatalogTagTemplateIamPolicy extends Data {
          argMap: {
            'project': ?project,
            'region': ?region,
-           'tag_template': tagTemplate,
+           'tag_template': tagTemplate.encodeAs('name'),
          },
        );
 

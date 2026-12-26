@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key_version.dart'
+    show GoogleKmsCryptoKeyVersion;
+
 /// Sensitive field paths for `google_folder_access_approval_settings`.
 const Set<String> _googleFolderAccessApprovalSettingsSensitive = <String>{};
 
@@ -651,7 +654,7 @@ extension type const FolderAccessApprovalSettingsEnrollmentLevel._(
 final class GoogleFolderAccessApprovalSettings extends Resource {
   GoogleFolderAccessApprovalSettings(
     super.localName, {
-    TfArg<String>? activeKeyVersion,
+    RefTo<GoogleKmsCryptoKeyVersion>? activeKeyVersion,
     TfArg<String>? deletionPolicy,
     required TfArg<String> folderId,
     TfArg<List<String>>? notificationEmails,
@@ -664,7 +667,7 @@ final class GoogleFolderAccessApprovalSettings extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'active_key_version': ?activeKeyVersion,
+           'active_key_version': ?activeKeyVersion?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'folder_id': folderId,
            'notification_emails': ?notificationEmails,

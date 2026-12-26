@@ -3,11 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_run/google_cloud_run_v2_worker_pool.dart'
+    show GoogleCloudRunV2WorkerPool;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../secret_manager/google_secret_manager_secret.dart'
     show GoogleSecretManagerSecret;
+import '../service_networking/google_vpc_access_connector.dart'
+    show GoogleVpcAccessConnector;
+import '../sql/google_sql_database_instance.dart'
+    show GoogleSqlDatabaseInstance;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_cloud_run_v2_service`.
@@ -257,7 +263,7 @@ final class CloudRunV2ServiceBuildConfig {
 
   final TfArg<String>? sourceLocation;
 
-  final TfArg<String>? workerPool;
+  final RefTo<GoogleCloudRunV2WorkerPool>? workerPool;
 
   @internal
   Map<String, Object?> encode() => {
@@ -268,7 +274,7 @@ final class CloudRunV2ServiceBuildConfig {
     'image_uri': ?imageUri?.toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('name').toTfJson(),
     'source_location': ?sourceLocation?.toTfJson(),
-    'worker_pool': ?workerPool?.toTfJson(),
+    'worker_pool': ?workerPool?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1122,10 +1128,12 @@ final class CloudRunV2ServiceSourceSecret extends CloudRunV2ServiceSource {
 final class CloudRunV2ServiceCloudSqlInstance {
   const CloudRunV2ServiceCloudSqlInstance({this.instances});
 
-  final TfArg<List<String>>? instances;
+  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
 
   @internal
-  Map<String, Object?> encode() => {'instances': ?instances?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instances': ?instances?.encodeAs('connection_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `template.volumes.empty_dir` block of
@@ -1263,8 +1271,9 @@ sealed class CloudRunV2ServiceConnection {
   const CloudRunV2ServiceConnection();
 
   /// Sets `connector`.
-  const factory CloudRunV2ServiceConnection.connector(TfArg<String> connector) =
-      CloudRunV2ServiceConnectionConnector;
+  const factory CloudRunV2ServiceConnection.connector(
+    RefTo<GoogleVpcAccessConnector> connector,
+  ) = CloudRunV2ServiceConnectionConnector;
 
   /// Sets `network_interfaces`.
   const factory CloudRunV2ServiceConnection.networkInterfaces(
@@ -1284,7 +1293,7 @@ final class CloudRunV2ServiceConnectionConnector
     extends CloudRunV2ServiceConnection {
   const CloudRunV2ServiceConnectionConnector(this.connector);
 
-  final TfArg<String> connector;
+  final RefTo<GoogleVpcAccessConnector> connector;
 
   @internal
   @override
@@ -1292,7 +1301,9 @@ final class CloudRunV2ServiceConnectionConnector
 
   @internal
   @override
-  Map<String, Object?> encode() => {'connector': connector.toTfJson()};
+  Map<String, Object?> encode() => {
+    'connector': connector.encodeAs('self_link').toTfJson(),
+  };
 }
 
 /// The [CloudRunV2ServiceConnection.networkInterfaces] choice: sets `network_interfaces`.

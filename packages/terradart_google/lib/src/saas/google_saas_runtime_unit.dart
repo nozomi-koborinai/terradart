@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apphub/google_apphub_application.dart' show GoogleApphubApplication;
+import '../saas/google_saas_runtime_tenant.dart' show GoogleSaasRuntimeTenant;
+import '../saas/google_saas_runtime_unit_kind.dart'
+    show GoogleSaasRuntimeUnitKind;
+
 /// Sensitive field paths for `google_saas_runtime_unit`.
 const Set<String> _googleSaasRuntimeUnitSensitive = <String>{};
 
@@ -53,15 +58,15 @@ final class GoogleSaasRuntimeUnit extends Resource {
   GoogleSaasRuntimeUnit(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
-    TfArg<String>? application,
+    RefTo<GoogleApphubApplication>? application,
     TfArg<String>? deletionPolicy,
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     SaasRuntimeUnitManagementMode? managementMode,
     TfArg<String>? project,
-    TfArg<String>? tenant,
+    RefTo<GoogleSaasRuntimeTenant>? tenant,
     required TfArg<String> unitId,
-    TfArg<String>? unitKind,
+    RefTo<GoogleSaasRuntimeUnitKind>? unitKind,
     SaasRuntimeUnitMaintenance? maintenance,
     super.lifecycle,
     super.dependsOn,
@@ -71,15 +76,15 @@ final class GoogleSaasRuntimeUnit extends Resource {
          terraformType: tfType,
          argMap: {
            'annotations': ?annotations,
-           'application': ?application,
+           'application': ?application?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'labels': ?labels,
            'location': location,
            'management_mode': ?managementMode,
            'project': ?project,
-           'tenant': ?tenant,
+           'tenant': ?tenant?.encodeAs('id'),
            'unit_id': unitId,
-           'unit_kind': ?unitKind,
+           'unit_kind': ?unitKind?.encodeAs('id'),
            if (maintenance != null)
              'maintenance': TfArg.literal(maintenance.encode()),
          },

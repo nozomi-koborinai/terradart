@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+import '../transcoder/google_transcoder_job_template.dart'
+    show GoogleTranscoderJobTemplate;
 
 /// Sensitive field paths for `google_transcoder_job`.
 const Set<String> _googleTranscoderJobSensitive = <String>{};
@@ -400,10 +404,12 @@ final class TranscoderJobSampleAes {
 final class TranscoderJobSecretManagerKeySource {
   const TranscoderJobSecretManagerKeySource({required this.secretVersion});
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `config.inputs` block of
@@ -660,7 +666,7 @@ final class GoogleTranscoderJob extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     TfArg<String>? project,
-    TfArg<String>? templateId,
+    RefTo<GoogleTranscoderJobTemplate>? templateId,
     TranscoderJobConfig? config,
     super.lifecycle,
     super.dependsOn,
@@ -673,7 +679,7 @@ final class GoogleTranscoderJob extends Resource {
            'labels': ?labels,
            'location': location,
            'project': ?project,
-           'template_id': ?templateId,
+           'template_id': ?templateId?.encodeAs('name'),
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );

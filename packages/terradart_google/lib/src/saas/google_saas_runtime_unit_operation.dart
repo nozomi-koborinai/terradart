@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../saas/google_saas_runtime_release.dart' show GoogleSaasRuntimeRelease;
+import '../saas/google_saas_runtime_unit.dart' show GoogleSaasRuntimeUnit;
+
 /// Sensitive field paths for `google_saas_runtime_unit_operation`.
 const Set<String> _googleSaasRuntimeUnitOperationSensitive = <String>{};
 
@@ -22,13 +25,13 @@ final class SaasRuntimeUnitOperationDeprovision {
 final class SaasRuntimeUnitOperationProvision {
   const SaasRuntimeUnitOperationProvision({this.release, this.inputVariables});
 
-  final TfArg<String>? release;
+  final RefTo<GoogleSaasRuntimeRelease>? release;
 
   final List<SaasRuntimeUnitOperationInputVariables>? inputVariables;
 
   @internal
   Map<String, Object?> encode() => {
-    'release': ?release?.toTfJson(),
+    'release': ?release?.encodeAs('id').toTfJson(),
     if (inputVariables != null)
       'input_variables': [for (final e in inputVariables!) e.encode()],
   };
@@ -89,13 +92,13 @@ extension type const SaasRuntimeUnitOperationType._(TfArg<String> _)
 final class SaasRuntimeUnitOperationUpgrade {
   const SaasRuntimeUnitOperationUpgrade({this.release, this.inputVariables});
 
-  final TfArg<String>? release;
+  final RefTo<GoogleSaasRuntimeRelease>? release;
 
   final List<SaasRuntimeUnitOperationInputVariables>? inputVariables;
 
   @internal
   Map<String, Object?> encode() => {
-    'release': ?release?.toTfJson(),
+    'release': ?release?.encodeAs('id').toTfJson(),
     if (inputVariables != null)
       'input_variables': [for (final e in inputVariables!) e.encode()],
   };
@@ -114,7 +117,7 @@ final class GoogleSaasRuntimeUnitOperation extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> unit,
+    required RefTo<GoogleSaasRuntimeUnit> unit,
     required TfArg<String> unitOperationId,
     TfArg<bool>? waitForCompletion,
     SaasRuntimeUnitOperationDeprovision? deprovision,
@@ -132,7 +135,7 @@ final class GoogleSaasRuntimeUnitOperation extends Resource {
            'labels': ?labels,
            'location': location,
            'project': ?project,
-           'unit': unit,
+           'unit': unit.encodeAs('id'),
            'unit_operation_id': unitOperationId,
            'wait_for_completion': ?waitForCompletion,
            if (deprovision != null)

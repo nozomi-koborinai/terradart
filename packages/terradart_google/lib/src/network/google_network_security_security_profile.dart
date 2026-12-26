@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_intercept_endpoint_group.dart'
+    show GoogleNetworkSecurityInterceptEndpointGroup;
+import '../network/google_network_security_mirroring_deployment_group.dart'
+    show GoogleNetworkSecurityMirroringDeploymentGroup;
+import '../network/google_network_security_mirroring_endpoint_group.dart'
+    show GoogleNetworkSecurityMirroringEndpointGroup;
+
 /// Sensitive field paths for `google_network_security_security_profile`.
 const Set<String> _googleNetworkSecuritySecurityProfileSensitive = <String>{};
 
@@ -234,11 +241,14 @@ final class NetworkSecuritySecurityProfileCustomInterceptProfile {
     required this.interceptEndpointGroup,
   });
 
-  final TfArg<String> interceptEndpointGroup;
+  final RefTo<GoogleNetworkSecurityInterceptEndpointGroup>
+  interceptEndpointGroup;
 
   @internal
   Map<String, Object?> encode() => {
-    'intercept_endpoint_group': interceptEndpointGroup.toTfJson(),
+    'intercept_endpoint_group': interceptEndpointGroup
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -251,14 +261,20 @@ final class NetworkSecuritySecurityProfileCustomMirroringProfile {
     required this.mirroringEndpointGroup,
   });
 
-  final TfArg<List<String>>? mirroringDeploymentGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>>?
+  mirroringDeploymentGroups;
 
-  final TfArg<String> mirroringEndpointGroup;
+  final RefTo<GoogleNetworkSecurityMirroringEndpointGroup>
+  mirroringEndpointGroup;
 
   @internal
   Map<String, Object?> encode() => {
-    'mirroring_deployment_groups': ?mirroringDeploymentGroups?.toTfJson(),
-    'mirroring_endpoint_group': mirroringEndpointGroup.toTfJson(),
+    'mirroring_deployment_groups': ?mirroringDeploymentGroups
+        ?.encodeAs('id')
+        .toTfJson(),
+    'mirroring_endpoint_group': mirroringEndpointGroup
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 

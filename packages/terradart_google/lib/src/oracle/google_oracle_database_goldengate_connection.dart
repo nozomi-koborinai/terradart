@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/google_oracle_database_goldengate_deployment.dart'
+    show GoogleOracleDatabaseGoldengateDeployment;
 import '../oracle/google_oracle_database_odb_network.dart'
     show GoogleOracleDatabaseOdbNetwork;
 import '../oracle/google_oracle_database_odb_subnet.dart'
@@ -900,7 +902,7 @@ final class OracleDatabaseGoldengateConnectionGoldengateConnectionProperties {
     this.username,
   });
 
-  final TfArg<String>? goldengateDeploymentId;
+  final RefTo<GoogleOracleDatabaseGoldengateDeployment>? goldengateDeploymentId;
 
   final TfArg<String>? host;
 
@@ -916,7 +918,9 @@ final class OracleDatabaseGoldengateConnectionGoldengateConnectionProperties {
 
   @internal
   Map<String, Object?> encode() => {
-    'goldengate_deployment_id': ?goldengateDeploymentId?.toTfJson(),
+    'goldengate_deployment_id': ?goldengateDeploymentId
+        ?.encodeAs('id')
+        .toTfJson(),
     'host': ?host?.toTfJson(),
     'password': ?password?.toTfJson(),
     'password_secret_version': ?passwordSecretVersion?.toTfJson(),

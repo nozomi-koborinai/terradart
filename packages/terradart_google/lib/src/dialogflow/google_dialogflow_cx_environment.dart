@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+import '../dialogflow/google_dialogflow_cx_version.dart'
+    show GoogleDialogflowCxVersion;
+
 /// Sensitive field paths for `google_dialogflow_cx_environment`.
 const Set<String> _googleDialogflowCxEnvironmentSensitive = <String>{};
 
@@ -12,10 +17,12 @@ const Set<String> _googleDialogflowCxEnvironmentSensitive = <String>{};
 final class DialogflowCxEnvironmentVersionConfigs {
   const DialogflowCxEnvironmentVersionConfigs({required this.version});
 
-  final TfArg<String> version;
+  final RefTo<GoogleDialogflowCxVersion> version;
 
   @internal
-  Map<String, Object?> encode() => {'version': version.toTfJson()};
+  Map<String, Object?> encode() => {
+    'version': version.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_dialogflow_cx_environment`.
@@ -41,7 +48,7 @@ final class GoogleDialogflowCxEnvironment extends Resource {
   GoogleDialogflowCxEnvironment(
     super.localName, {
     required TfArg<String> displayName,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     TfArg<String>? description,
     required List<DialogflowCxEnvironmentVersionConfigs> versionConfigs,
     TfArg<String>? deletionPolicy,
@@ -53,7 +60,7 @@ final class GoogleDialogflowCxEnvironment extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'description': ?description,
            'version_configs': TfArg.literal([
              for (final e in versionConfigs) e.encode(),

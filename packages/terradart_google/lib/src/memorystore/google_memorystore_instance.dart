@@ -5,6 +5,9 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../memorystore/google_memorystore_acl_policy.dart'
+    show GoogleMemorystoreAclPolicy;
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
 
 /// Sensitive field paths for `google_memorystore_instance`.
 const Set<String> _googleMemorystoreInstanceSensitive = <String>{};
@@ -341,10 +344,12 @@ extension type const MemorystoreInstanceRole._(TfArg<String> _)
 final class MemorystoreInstancePrimaryInstance {
   const MemorystoreInstancePrimaryInstance({this.instance});
 
-  final TfArg<String>? instance;
+  final RefTo<GoogleMemorystoreInstance>? instance;
 
   @internal
-  Map<String, Object?> encode() => {'instance': ?instance?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instance': ?instance?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `cross_instance_replication_config.secondary_instances` block of
@@ -353,10 +358,12 @@ final class MemorystoreInstancePrimaryInstance {
 final class MemorystoreInstanceSecondaryInstances {
   const MemorystoreInstanceSecondaryInstances({this.instance});
 
-  final TfArg<String>? instance;
+  final RefTo<GoogleMemorystoreInstance>? instance;
 
   @internal
-  Map<String, Object?> encode() => {'instance': ?instance?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instance': ?instance?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `desired_auto_created_endpoints` block of
@@ -773,11 +780,11 @@ final class GoogleMemorystoreInstance extends Resource {
     RefTo<GoogleKmsCryptoKey>? kmsKey,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? deletionProtectionEnabled,
-    TfArg<String>? aclPolicy,
+    RefTo<GoogleMemorystoreAclPolicy>? aclPolicy,
     TfArg<Map<String, String>>? engineConfigs,
     TfArg<String>? maintenanceVersion,
     MemorystoreInstanceServerCaMode? serverCaMode,
-    TfArg<String>? serverCaPool,
+    RefTo<GooglePrivatecaCaPool>? serverCaPool,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -824,11 +831,11 @@ final class GoogleMemorystoreInstance extends Resource {
            'kms_key': ?kmsKey?.encodeAs('id'),
            'labels': ?labels,
            'deletion_protection_enabled': ?deletionProtectionEnabled,
-           'acl_policy': ?aclPolicy,
+           'acl_policy': ?aclPolicy?.encodeAs('id'),
            'engine_configs': ?engineConfigs,
            'maintenance_version': ?maintenanceVersion,
            'server_ca_mode': ?serverCaMode,
-           'server_ca_pool': ?serverCaPool,
+           'server_ca_pool': ?serverCaPool?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

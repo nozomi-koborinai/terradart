@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_datascan.dart' show GoogleDataplexDatascan;
 import '../dataplex/google_dataplex_datascan_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_datascan_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleDataplexDatascanIamPolicySensitive = <String>{};
 final class DataGoogleDataplexDatascanIamPolicy extends Data {
   DataGoogleDataplexDatascanIamPolicy(
     super.localName, {
-    required TfArg<String> dataScanId,
+    required RefTo<GoogleDataplexDatascan> dataScanId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class DataGoogleDataplexDatascanIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_scan_id': dataScanId,
+           'data_scan_id': dataScanId.encodeAs('data_scan_id'),
            'location': ?location,
            'project': ?project,
          },

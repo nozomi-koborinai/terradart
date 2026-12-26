@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key_version.dart'
+    show GoogleKmsCryptoKeyVersion;
+
 /// Sensitive field paths for `google_project_access_approval_settings`.
 const Set<String> _googleProjectAccessApprovalSettingsSensitive = <String>{};
 
@@ -658,7 +661,7 @@ extension type const ProjectAccessApprovalSettingsEnrollmentLevel._(
 final class GoogleProjectAccessApprovalSettings extends Resource {
   GoogleProjectAccessApprovalSettings(
     super.localName, {
-    TfArg<String>? activeKeyVersion,
+    RefTo<GoogleKmsCryptoKeyVersion>? activeKeyVersion,
     TfArg<String>? deletionPolicy,
     TfArg<List<String>>? notificationEmails,
     TfArg<String>? project,
@@ -672,7 +675,7 @@ final class GoogleProjectAccessApprovalSettings extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'active_key_version': ?activeKeyVersion,
+           'active_key_version': ?activeKeyVersion?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'notification_emails': ?notificationEmails,
            'project': ?project,

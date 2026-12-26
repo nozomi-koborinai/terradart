@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
 import '../iam/google_iam_workforce_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_iam_workforce_pool_iam_policy`.
@@ -15,13 +16,16 @@ final class DataGoogleIamWorkforcePoolIamPolicy extends Data {
   DataGoogleIamWorkforcePoolIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> workforcePoolId,
+    required RefTo<GoogleIamWorkforcePool> workforcePoolId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'workforce_pool_id': workforcePoolId},
+         argMap: {
+           'location': ?location,
+           'workforce_pool_id': workforcePoolId.encodeAs('workforce_pool_id'),
+         },
        );
 
   static const String tfType = 'google_iam_workforce_pool_iam_policy';

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_analytics_hub_data_exchange.dart'
+    show GoogleBigqueryAnalyticsHubDataExchange;
+import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_routine.dart' show GoogleBigqueryRoutine;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_bigquery_analytics_hub_listing`.
@@ -218,7 +223,7 @@ final class BigqueryAnalyticsHubListingBigqueryDataset {
     this.selectedResources,
   });
 
-  final TfArg<String> dataset;
+  final RefTo<GoogleBigqueryDataset> dataset;
 
   final TfArg<List<String>>? replicaLocations;
 
@@ -226,7 +231,7 @@ final class BigqueryAnalyticsHubListingBigqueryDataset {
 
   @internal
   Map<String, Object?> encode() => {
-    'dataset': dataset.toTfJson(),
+    'dataset': dataset.encodeAs('id').toTfJson(),
     'replica_locations': ?replicaLocations?.toTfJson(),
     if (selectedResources != null)
       'selected_resources': [for (final e in selectedResources!) e.encode()],
@@ -242,14 +247,14 @@ final class BigqueryAnalyticsHubListingSelectedResources {
     this.table,
   });
 
-  final TfArg<String>? routine;
+  final RefTo<GoogleBigqueryRoutine>? routine;
 
-  final TfArg<String>? table;
+  final RefTo<GoogleBigqueryTable>? table;
 
   @internal
   Map<String, Object?> encode() => {
-    'routine': ?routine?.toTfJson(),
-    'table': ?table?.toTfJson(),
+    'routine': ?routine?.encodeAs('id').toTfJson(),
+    'table': ?table?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -341,7 +346,7 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
     super.localName, {
     TfArg<bool>? allowOnlyMetadataSharing,
     EnumList<BigqueryAnalyticsHubListingCategories>? categories,
-    required TfArg<String> dataExchangeId,
+    required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchangeId,
     TfArg<bool>? deleteCommercial,
     TfArg<String>? description,
     BigqueryAnalyticsHubListingDiscoveryType? discoveryType,
@@ -368,7 +373,7 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
          argMap: {
            'allow_only_metadata_sharing': ?allowOnlyMetadataSharing,
            'categories': ?categories,
-           'data_exchange_id': dataExchangeId,
+           'data_exchange_id': dataExchangeId.encodeAs('data_exchange_id'),
            'delete_commercial': ?deleteCommercial,
            'description': ?description,
            'discovery_type': ?discoveryType,

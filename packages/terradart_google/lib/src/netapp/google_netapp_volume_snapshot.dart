@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/google_netapp_volume.dart' show GoogleNetappVolume;
+
 /// Sensitive field paths for `google_netapp_volume_snapshot`.
 const Set<String> _googleNetappVolumeSnapshotSensitive = <String>{};
 
@@ -36,7 +38,7 @@ const Set<String> _googleNetappVolumeSnapshotSensitive = <String>{};
 ///   'snap',
 ///   name: TfArg.literal('daily'),
 ///   location: TfArg.literal('us-central1'),
-///   volumeName: vol.name,
+///   volumeName: vol.ref,
 /// );
 /// ```
 final class GoogleNetappVolumeSnapshot extends Resource {
@@ -44,7 +46,7 @@ final class GoogleNetappVolumeSnapshot extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> location,
-    required TfArg<String> volumeName,
+    required RefTo<GoogleNetappVolume> volumeName,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
@@ -58,7 +60,7 @@ final class GoogleNetappVolumeSnapshot extends Resource {
          argMap: {
            'name': name,
            'location': location,
-           'volume_name': volumeName,
+           'volume_name': volumeName.encodeAs('name'),
            'description': ?description,
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,

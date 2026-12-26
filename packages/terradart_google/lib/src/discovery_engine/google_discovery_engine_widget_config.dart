@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_search_engine.dart'
+    show GoogleDiscoveryEngineSearchEngine;
+
 /// Sensitive field paths for `google_discovery_engine_widget_config`.
 const Set<String> _googleDiscoveryEngineWidgetConfigSensitive = <String>{};
 
@@ -494,7 +497,7 @@ final class GoogleDiscoveryEngineWidgetConfig extends Resource {
   GoogleDiscoveryEngineWidgetConfig(
     super.localName, {
     required DiscoveryEngineWidgetConfigLocation location,
-    required TfArg<String> engineId,
+    required RefTo<GoogleDiscoveryEngineSearchEngine> engineId,
     TfArg<String>? collectionId,
     TfArg<String>? widgetConfigId,
     DiscoveryEngineWidgetConfigAccessSettings? accessSettings,
@@ -510,7 +513,7 @@ final class GoogleDiscoveryEngineWidgetConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'engine_id': engineId,
+           'engine_id': engineId.encodeAs('engine_id'),
            'collection_id': ?collectionId,
            'widget_config_id': ?widgetConfigId,
            if (accessSettings != null)

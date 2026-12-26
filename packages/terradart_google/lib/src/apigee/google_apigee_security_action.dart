@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_api.dart' show GoogleApigeeApi;
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_security_action`.
 const Set<String> _googleApigeeSecurityActionSensitive = <String>{};
 
@@ -352,10 +355,10 @@ final class ApigeeSecurityActionHeaders {
 final class GoogleApigeeSecurityAction extends Resource {
   GoogleApigeeSecurityAction(
     super.localName, {
-    TfArg<List<String>>? apiProxies,
+    TfArg<List<RefTo<GoogleApigeeApi>>>? apiProxies,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
-    required TfArg<String> envId,
+    required RefTo<GoogleApigeeEnvironment> envId,
     ApigeeSecurityActionExpiration? expiration,
     required TfArg<String> orgId,
     required TfArg<String> securityActionId,
@@ -369,10 +372,10 @@ final class GoogleApigeeSecurityAction extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'api_proxies': ?apiProxies,
+           'api_proxies': ?apiProxies?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
-           'env_id': envId,
+           'env_id': envId.encodeAs('name'),
            ...?expiration?.argMap,
            'org_id': orgId,
            'security_action_id': securityActionId,

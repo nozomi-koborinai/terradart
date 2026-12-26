@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../datastream/google_datastream_connection_profile.dart'
+    show GoogleDatastreamConnectionProfile;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
@@ -676,13 +678,15 @@ final class DatastreamStreamDestinationConfig {
     required this.system,
   });
 
-  final TfArg<String> destinationConnectionProfile;
+  final RefTo<GoogleDatastreamConnectionProfile> destinationConnectionProfile;
 
   final DatastreamStreamDestinationConfigSystem system;
 
   @internal
   Map<String, Object?> encode() => {
-    'destination_connection_profile': destinationConnectionProfile.toTfJson(),
+    'destination_connection_profile': destinationConnectionProfile
+        .encodeAs('id')
+        .toTfJson(),
     ...system.encode(),
   };
 }
@@ -1596,13 +1600,15 @@ final class DatastreamStreamSourceConfig {
     required this.system,
   });
 
-  final TfArg<String> sourceConnectionProfile;
+  final RefTo<GoogleDatastreamConnectionProfile> sourceConnectionProfile;
 
   final DatastreamStreamSourceConfigSystem system;
 
   @internal
   Map<String, Object?> encode() => {
-    'source_connection_profile': sourceConnectionProfile.toTfJson(),
+    'source_connection_profile': sourceConnectionProfile
+        .encodeAs('id')
+        .toTfJson(),
     ...system.encode(),
   };
 }

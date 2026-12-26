@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../privateca/google_privateca_certificate_template.dart'
+    show GooglePrivatecaCertificateTemplate;
 import '../privateca/google_privateca_certificate_template_iam_policy.dart';
 
 /// Sensitive field paths for `google_privateca_certificate_template_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googlePrivatecaCertificateTemplateIamPolicySensitive =
 final class DataGooglePrivatecaCertificateTemplateIamPolicy extends Data {
   DataGooglePrivatecaCertificateTemplateIamPolicy(
     super.localName, {
-    required TfArg<String> certificateTemplate,
+    required RefTo<GooglePrivatecaCertificateTemplate> certificateTemplate,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGooglePrivatecaCertificateTemplateIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'certificate_template': certificateTemplate,
+           'certificate_template': certificateTemplate.encodeAs('id'),
            'location': ?location,
            'project': ?project,
          },

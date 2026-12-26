@@ -3,9 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_network_attachment.dart'
     show GoogleComputeNetworkAttachment;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
+import '../compute/google_compute_storage_pool.dart'
+    show GoogleComputeStoragePool;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -487,7 +493,7 @@ final class ComputeInstanceInitializeParams {
 
   final TfArg<bool>? enableConfidentialCompute;
 
-  final TfArg<String>? image;
+  final RefTo<GoogleComputeImage>? image;
 
   final TfArg<Map<String, String>>? labels;
 
@@ -499,13 +505,13 @@ final class ComputeInstanceInitializeParams {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<String>>? resourcePolicies;
+  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
 
   final TfArg<num>? size;
 
-  final TfArg<String>? snapshot;
+  final RefTo<GoogleComputeSnapshot>? snapshot;
 
-  final TfArg<String>? storagePool;
+  final RefTo<GoogleComputeStoragePool>? storagePool;
 
   final TfArg<String>? type;
 
@@ -517,16 +523,16 @@ final class ComputeInstanceInitializeParams {
   Map<String, Object?> encode() => {
     'architecture': ?architecture?.toTfJson(),
     'enable_confidential_compute': ?enableConfidentialCompute?.toTfJson(),
-    'image': ?image?.toTfJson(),
+    'image': ?image?.encodeAs('self_link').toTfJson(),
     'labels': ?labels?.toTfJson(),
     'provisioned_iops': ?provisionedIops?.toTfJson(),
     'provisioned_throughput': ?provisionedThroughput?.toTfJson(),
     'replica_zones': ?replicaZones?.toTfJson(),
     'resource_manager_tags': ?resourceManagerTags?.toTfJson(),
-    'resource_policies': ?resourcePolicies?.toTfJson(),
+    'resource_policies': ?resourcePolicies?.encodeAs('id').toTfJson(),
     'size': ?size?.toTfJson(),
-    'snapshot': ?snapshot?.toTfJson(),
-    'storage_pool': ?storagePool?.toTfJson(),
+    'snapshot': ?snapshot?.encodeAs('name').toTfJson(),
+    'storage_pool': ?storagePool?.encodeAs('id').toTfJson(),
     'type': ?type?.toTfJson(),
     'source_image_encryption_key': ?sourceImageEncryptionKey?.encode(),
     'source_snapshot_encryption_key': ?sourceSnapshotEncryptionKey?.encode(),
@@ -1251,7 +1257,7 @@ final class GoogleComputeInstance extends Resource {
     ComputeInstanceDesiredStatus? desiredStatus,
     TfArg<String>? minCpuPlatform,
     TfArg<bool>? enableDisplay,
-    TfArg<List<String>>? resourcePolicies,
+    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
     ComputeInstanceKeyRevocationActionType? keyRevocationActionType,
     required ComputeInstanceBootDisk bootDisk,
     required List<ComputeInstanceNetworkInterface> networkInterface,
@@ -1292,7 +1298,7 @@ final class GoogleComputeInstance extends Resource {
            'desired_status': ?desiredStatus,
            'min_cpu_platform': ?minCpuPlatform,
            'enable_display': ?enableDisplay,
-           'resource_policies': ?resourcePolicies,
+           'resource_policies': ?resourcePolicies?.encodeAs('self_link'),
            'key_revocation_action_type': ?keyRevocationActionType,
            'boot_disk': TfArg.literal(bootDisk.encode()),
            'network_interface': TfArg.literal([

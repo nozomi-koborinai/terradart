@@ -85,13 +85,13 @@ prelude: |
 
     final BigqueryDatapolicyv2DataPolicyPredefinedExpression?
         predefinedExpression;
-    final TfArg<String>? routine;
+    final RefTo<GoogleBigqueryRoutine>? routine;
 
     @internal
     Map<String, Object?> encode() => {
           if (predefinedExpression != null)
             'predefined_expression': predefinedExpression!.toTfJson(),
-          if (routine != null) 'routine': routine!.toTfJson(),
+          if (routine != null) 'routine': routine!.encodeAs('id').toTfJson(),
         };
   }
 
@@ -103,12 +103,12 @@ prelude: |
       required this.value,
     });
 
-    final TfArg<String> key;
+    final RefTo<GoogleTagsTagKey> key;
     final TfArg<String> value;
 
     @internal
     Map<String, Object?> encode() => {
-          'key': key.toTfJson(),
+          'key': key.encodeAs('namespaced_name').toTfJson(),
           'value': value.toTfJson(),
         };
   }

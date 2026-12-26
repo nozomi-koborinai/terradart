@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_feature.dart' show GoogleGkeHubFeature;
 import '../container/google_gke_hub_feature_iam_policy.dart';
 
 /// Sensitive field paths for `google_gke_hub_feature_iam_policy`.
@@ -15,14 +16,18 @@ final class DataGoogleGkeHubFeatureIamPolicy extends Data {
   DataGoogleGkeHubFeatureIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleGkeHubFeature> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_gke_hub_feature_iam_policy';

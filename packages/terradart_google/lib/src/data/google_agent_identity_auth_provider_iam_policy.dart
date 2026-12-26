@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../agent/google_agent_identity_auth_provider.dart'
+    show GoogleAgentIdentityAuthProvider;
 import '../agent/google_agent_identity_auth_provider_iam_policy.dart';
 
 /// Sensitive field paths for `google_agent_identity_auth_provider_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleAgentIdentityAuthProviderIamPolicySensitive =
 final class DataGoogleAgentIdentityAuthProviderIamPolicy extends Data {
   DataGoogleAgentIdentityAuthProviderIamPolicy(
     super.localName, {
-    required TfArg<String> authProviderId,
+    required RefTo<GoogleAgentIdentityAuthProvider> authProviderId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGoogleAgentIdentityAuthProviderIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'auth_provider_id': authProviderId,
+           'auth_provider_id': authProviderId.encodeAs('auth_provider_id'),
            'location': ?location,
            'project': ?project,
          },

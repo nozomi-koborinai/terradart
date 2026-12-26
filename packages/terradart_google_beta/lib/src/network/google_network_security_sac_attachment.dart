@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_sac_realm.dart'
+    show GoogleNetworkSecuritySacRealm;
+
 /// Sensitive field paths for `google_network_security_sac_attachment`.
 const Set<String> _googleNetworkSecuritySacAttachmentSensitive = <String>{};
 
@@ -39,7 +42,7 @@ final class GoogleNetworkSecuritySacAttachment extends Resource {
     required TfArg<String> name,
     required TfArg<String> nccGateway,
     TfArg<String>? project,
-    required TfArg<String> sacRealm,
+    required RefTo<GoogleNetworkSecuritySacRealm> sacRealm,
     TfArg<String>? timeZone,
     NetworkSecuritySacAttachmentSymantecOptions? symantecOptions,
     super.lifecycle,
@@ -56,7 +59,7 @@ final class GoogleNetworkSecuritySacAttachment extends Resource {
            'name': name,
            'ncc_gateway': nccGateway,
            'project': ?project,
-           'sac_realm': sacRealm,
+           'sac_realm': sacRealm.encodeAs('id'),
            'time_zone': ?timeZone,
            if (symantecOptions != null)
              'symantec_options': TfArg.literal(symantecOptions.encode()),

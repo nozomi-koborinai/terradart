@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+import '../apigee/google_apigee_sharedflow.dart' show GoogleApigeeSharedflow;
+
 /// Sensitive field paths for `google_apigee_flowhook`.
 const Set<String> _googleApigeeFlowhookSensitive = <String>{};
 
@@ -50,9 +53,9 @@ final class GoogleApigeeFlowhook extends Resource {
   GoogleApigeeFlowhook(
     super.localName, {
     required TfArg<String> orgId,
-    required TfArg<String> environment,
+    required RefTo<GoogleApigeeEnvironment> environment,
     required ApigeeFlowhookFlowHookPoint flowHookPoint,
-    required TfArg<String> sharedflow,
+    required RefTo<GoogleApigeeSharedflow> sharedflow,
     TfArg<String>? description,
     TfArg<bool>? continueOnError,
     TfArg<String>? deletionPolicy,
@@ -64,9 +67,9 @@ final class GoogleApigeeFlowhook extends Resource {
          terraformType: tfType,
          argMap: {
            'org_id': orgId,
-           'environment': environment,
+           'environment': environment.encodeAs('name'),
            'flow_hook_point': flowHookPoint,
-           'sharedflow': sharedflow,
+           'sharedflow': sharedflow.encodeAs('name'),
            'description': ?description,
            'continue_on_error': ?continueOnError,
            'deletion_policy': ?deletionPolicy,

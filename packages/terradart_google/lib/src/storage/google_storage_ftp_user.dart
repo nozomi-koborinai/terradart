@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_ftp_server.dart' show GoogleStorageFtpServer;
 
 /// Sensitive field paths for `google_storage_ftp_user`.
 const Set<String> _googleStorageFtpUserSensitive = <String>{};
@@ -100,7 +101,7 @@ extension type const StorageFtpUserCredentialType._(TfArg<String> _)
 final class GoogleStorageFtpUser extends Resource {
   GoogleStorageFtpUser(
     super.localName, {
-    required TfArg<String> serverId,
+    required RefTo<GoogleStorageFtpServer> serverId,
     required TfArg<String> userId,
     required TfArg<String> location,
     required RefTo<GoogleServiceAccount> customerServiceAccount,
@@ -116,7 +117,7 @@ final class GoogleStorageFtpUser extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'server_id': serverId,
+           'server_id': serverId.encodeAs('server_id'),
            'user_id': userId,
            'location': location,
            'customer_service_account': customerServiceAccount.encodeAs('email'),

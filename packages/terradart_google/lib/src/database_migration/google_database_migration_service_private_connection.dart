@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+
 /// Sensitive field paths for `google_database_migration_service_private_connection`.
 const Set<String> _googleDatabaseMigrationServicePrivateConnectionSensitive =
     <String>{};
@@ -133,11 +136,11 @@ final class DatabaseMigrationServicePrivateConnectionPscInterfaceConfig {
     required this.networkAttachment,
   });
 
-  final TfArg<String> networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment> networkAttachment;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': networkAttachment.toTfJson(),
+    'network_attachment': networkAttachment.encodeAs('id').toTfJson(),
   };
 }
 

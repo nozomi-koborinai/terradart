@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../biglake/google_biglake_hive_catalog.dart'
+    show GoogleBiglakeHiveCatalog;
+import '../biglake/google_biglake_hive_database.dart'
+    show GoogleBiglakeHiveDatabase;
+
 /// Sensitive field paths for `google_biglake_hive_table`.
 const Set<String> _googleBiglakeHiveTableSensitive = <String>{};
 
@@ -260,8 +265,8 @@ final class BiglakeHiveTableSortCols {
 final class GoogleBiglakeHiveTable extends Resource {
   GoogleBiglakeHiveTable(
     super.localName, {
-    required TfArg<String> catalog,
-    required TfArg<String> database,
+    required RefTo<GoogleBiglakeHiveCatalog> catalog,
+    required RefTo<GoogleBiglakeHiveDatabase> database,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     required TfArg<String> name,
@@ -278,8 +283,8 @@ final class GoogleBiglakeHiveTable extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'catalog': catalog,
-           'database': database,
+           'catalog': catalog.encodeAs('name'),
+           'database': database.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'name': name,

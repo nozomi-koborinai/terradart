@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../clouddeploy/google_clouddeploy_target.dart'
+    show GoogleClouddeployTarget;
+
 /// Sensitive field paths for `google_clouddeploy_delivery_pipeline`.
 const Set<String> _googleClouddeployDeliveryPipelineSensitive = <String>{};
 
@@ -33,7 +36,7 @@ final class ClouddeployDeliveryPipelineStages {
 
   final TfArg<List<String>>? profiles;
 
-  final TfArg<String>? targetId;
+  final RefTo<GoogleClouddeployTarget>? targetId;
 
   final List<ClouddeployDeliveryPipelineDeployParameters>? deployParameters;
 
@@ -42,7 +45,7 @@ final class ClouddeployDeliveryPipelineStages {
   @internal
   Map<String, Object?> encode() => {
     'profiles': ?profiles?.toTfJson(),
-    'target_id': ?targetId?.toTfJson(),
+    'target_id': ?targetId?.encodeAs('id').toTfJson(),
     if (deployParameters != null)
       'deploy_parameters': [for (final e in deployParameters!) e.encode()],
     'strategy': ?strategy?.encode(),

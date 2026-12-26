@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_instance_group_manager.dart'
+    show GoogleComputeRegionInstanceGroupManager;
+
 /// Sensitive field paths for `google_compute_region_autoscaler`.
 const Set<String> _googleComputeRegionAutoscalerSensitive = <String>{};
 
@@ -461,7 +464,7 @@ class ComputeRegionAutoscalerScalingSchedule {
 ///   'web_autoscaler',
 ///   name: TfArg.literal('web-autoscaler'),
 ///   region: TfArg.literal('asia-northeast1'),
-///   target: rigm.selfLink,
+///   target: rigm.ref,
 ///   autoscalingPolicy: ComputeRegionAutoscalerAutoscalingPolicy(
 ///     minReplicas: .literal(2),
 ///     maxReplicas: .literal(20),
@@ -492,7 +495,7 @@ final class GoogleComputeRegionAutoscaler extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> region,
-    required TfArg<String> target,
+    required RefTo<GoogleComputeRegionInstanceGroupManager> target,
     required ComputeRegionAutoscalerAutoscalingPolicy autoscalingPolicy,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -506,7 +509,7 @@ final class GoogleComputeRegionAutoscaler extends Resource {
          argMap: {
            'name': name,
            'region': region,
-           'target': target,
+           'target': target.encodeAs('self_link'),
            'autoscaling_policy': TfArg.literal([autoscalingPolicy.toArgMap()]),
            'description': ?description,
            'deletion_policy': ?deletionPolicy,

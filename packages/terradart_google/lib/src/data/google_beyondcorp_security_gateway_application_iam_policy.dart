@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../beyondcorp/google_beyondcorp_security_gateway.dart'
+    show GoogleBeyondcorpSecurityGateway;
+import '../beyondcorp/google_beyondcorp_security_gateway_application.dart'
+    show GoogleBeyondcorpSecurityGatewayApplication;
 import '../beyondcorp/google_beyondcorp_security_gateway_application_iam_policy.dart';
 
 /// Sensitive field paths for `google_beyondcorp_security_gateway_application_iam_policy`.
@@ -16,18 +20,20 @@ final class DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy
     extends Data {
   DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy(
     super.localName, {
-    required TfArg<String> applicationId,
+    required RefTo<GoogleBeyondcorpSecurityGatewayApplication> applicationId,
     TfArg<String>? project,
-    required TfArg<String> securityGatewayId,
+    required RefTo<GoogleBeyondcorpSecurityGateway> securityGatewayId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'application_id': applicationId,
+           'application_id': applicationId.encodeAs('application_id'),
            'project': ?project,
-           'security_gateway_id': securityGatewayId,
+           'security_gateway_id': securityGatewayId.encodeAs(
+             'security_gateway_id',
+           ),
          },
        );
 

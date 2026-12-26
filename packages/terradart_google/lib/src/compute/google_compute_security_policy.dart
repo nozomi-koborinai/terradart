@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../recaptcha/google_recaptcha_enterprise_key.dart'
+    show GoogleRecaptchaEnterpriseKey;
+
 /// Sensitive field paths for `google_compute_security_policy`.
 const Set<String> _googleComputeSecurityPolicySensitive = <String>{};
 
@@ -988,10 +991,10 @@ class ComputeSecurityPolicyRecaptchaOptionsConfig {
 
   /// reCAPTCHA site key (callers are responsible for ensuring it is
   /// valid and created from the reCAPTCHA API). Required by the schema.
-  final TfArg<String> redirectSiteKey;
+  final RefTo<GoogleRecaptchaEnterpriseKey> redirectSiteKey;
 
   Map<String, Object?> toArgMap() => {
-    'redirect_site_key': redirectSiteKey.toTfJson(),
+    'redirect_site_key': redirectSiteKey.encodeAs('name').toTfJson(),
   };
 }
 

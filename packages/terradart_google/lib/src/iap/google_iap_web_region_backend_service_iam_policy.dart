@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_backend_service.dart'
+    show GoogleComputeRegionBackendService;
+
 /// Sensitive field paths for `google_iap_web_region_backend_service_iam_policy`.
 const Set<String> _googleIapWebRegionBackendServiceIamPolicySensitive =
     <String>{};
@@ -15,7 +18,7 @@ const Set<String> _googleIapWebRegionBackendServiceIamPolicySensitive =
 final class GoogleIapWebRegionBackendServiceIamPolicy extends Resource {
   GoogleIapWebRegionBackendServiceIamPolicy(
     super.localName, {
-    required TfArg<String> webRegionBackendService,
+    required RefTo<GoogleComputeRegionBackendService> webRegionBackendService,
     required TfArg<String> policyData,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -26,7 +29,9 @@ final class GoogleIapWebRegionBackendServiceIamPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'web_region_backend_service': webRegionBackendService,
+           'web_region_backend_service': webRegionBackendService.encodeAs(
+             'name',
+           ),
            'policy_data': policyData,
            'region': ?region,
            'project': ?project,

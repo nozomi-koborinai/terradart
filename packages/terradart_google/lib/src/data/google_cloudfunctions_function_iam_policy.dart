@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloudfunctions/google_cloudfunctions_function.dart'
+    show GoogleCloudfunctionsFunction;
 import '../cloudfunctions/google_cloudfunctions_function_iam_policy.dart';
 
 /// Sensitive field paths for `google_cloudfunctions_function_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleCloudfunctionsFunctionIamPolicySensitive = <String>{};
 final class DataGoogleCloudfunctionsFunctionIamPolicy extends Data {
   DataGoogleCloudfunctionsFunctionIamPolicy(
     super.localName, {
-    required TfArg<String> cloudFunction,
+    required RefTo<GoogleCloudfunctionsFunction> cloudFunction,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataGoogleCloudfunctionsFunctionIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cloud_function': cloudFunction,
+           'cloud_function': cloudFunction.encodeAs('name'),
            'project': ?project,
            'region': ?region,
          },

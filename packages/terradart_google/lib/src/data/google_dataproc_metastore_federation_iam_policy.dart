@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_metastore_federation.dart'
+    show GoogleDataprocMetastoreFederation;
 import '../dataproc/google_dataproc_metastore_federation_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataproc_metastore_federation_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleDataprocMetastoreFederationIamPolicySensitive =
 final class DataGoogleDataprocMetastoreFederationIamPolicy extends Data {
   DataGoogleDataprocMetastoreFederationIamPolicy(
     super.localName, {
-    required TfArg<String> federationId,
+    required RefTo<GoogleDataprocMetastoreFederation> federationId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGoogleDataprocMetastoreFederationIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'federation_id': federationId,
+           'federation_id': federationId.encodeAs('federation_id'),
            'location': ?location,
            'project': ?project,
          },

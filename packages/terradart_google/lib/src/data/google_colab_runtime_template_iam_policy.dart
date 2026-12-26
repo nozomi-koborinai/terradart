@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../colab/google_colab_runtime_template.dart'
+    show GoogleColabRuntimeTemplate;
 import '../colab/google_colab_runtime_template_iam_policy.dart';
 
 /// Sensitive field paths for `google_colab_runtime_template_iam_policy`.
@@ -16,7 +18,7 @@ final class DataGoogleColabRuntimeTemplateIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> runtimeTemplate,
+    required RefTo<GoogleColabRuntimeTemplate> runtimeTemplate,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +27,7 @@ final class DataGoogleColabRuntimeTemplateIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'runtime_template': runtimeTemplate,
+           'runtime_template': runtimeTemplate.encodeAs('name'),
          },
        );
 

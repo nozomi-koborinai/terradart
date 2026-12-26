@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../container/google_container_cluster.dart' show GoogleContainerCluster;
 
 /// Sensitive field paths for `google_dns_response_policy`.
 const Set<String> _googleDnsResponsePolicySensitive = <String>{};
@@ -14,11 +15,11 @@ const Set<String> _googleDnsResponsePolicySensitive = <String>{};
 final class DnsResponsePolicyGkeClusters {
   const DnsResponsePolicyGkeClusters({required this.gkeClusterName});
 
-  final TfArg<String> gkeClusterName;
+  final RefTo<GoogleContainerCluster> gkeClusterName;
 
   @internal
   Map<String, Object?> encode() => {
-    'gke_cluster_name': gkeClusterName.toTfJson(),
+    'gke_cluster_name': gkeClusterName.encodeAs('id').toTfJson(),
   };
 }
 

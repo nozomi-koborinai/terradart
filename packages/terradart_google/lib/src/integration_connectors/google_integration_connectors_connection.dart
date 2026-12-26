@@ -3,9 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_service_attachment.dart'
+    show GoogleComputeServiceAttachment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 
 /// Sensitive field paths for `google_integration_connectors_connection`.
 const Set<String> _googleIntegrationConnectorsConnectionSensitive = <String>{};
@@ -217,10 +221,12 @@ final class IntegrationConnectorsConnectionSecretValue {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `auth_config.oauth2_auth_code_flow` block of
@@ -264,10 +270,12 @@ final class IntegrationConnectorsConnectionClientSecret {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `auth_config.oauth2_client_credentials` block of
@@ -316,10 +324,12 @@ final class IntegrationConnectorsConnectionOauth2JwtBearer {
 final class IntegrationConnectorsConnectionClientKey {
   const IntegrationConnectorsConnectionClientKey({required this.secretVersion});
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `auth_config.oauth2_jwt_bearer.jwt_claims` block of
@@ -382,10 +392,12 @@ final class IntegrationConnectorsConnectionSshClientCert {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `auth_config.ssh_public_key.ssh_client_cert_pass` block of
@@ -396,10 +408,12 @@ final class IntegrationConnectorsConnectionSshClientCertPass {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `auth_config.user_password` block of
@@ -429,10 +443,12 @@ final class IntegrationConnectorsConnectionUserPassword {
 final class IntegrationConnectorsConnectionPassword {
   const IntegrationConnectorsConnectionPassword({required this.secretVersion});
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `config_variable` block of
@@ -507,13 +523,13 @@ final class IntegrationConnectorsConnectionDestination {
 
   final TfArg<num>? port;
 
-  final TfArg<String>? serviceAttachment;
+  final RefTo<GoogleComputeServiceAttachment>? serviceAttachment;
 
   @internal
   Map<String, Object?> encode() => {
     'host': ?host?.toTfJson(),
     'port': ?port?.toTfJson(),
-    'service_attachment': ?serviceAttachment?.toTfJson(),
+    'service_attachment': ?serviceAttachment?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -991,10 +1007,12 @@ final class IntegrationConnectorsConnectionClientCertificate {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `ssl_config.client_private_key` block of
@@ -1005,10 +1023,12 @@ final class IntegrationConnectorsConnectionClientPrivateKey {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `ssl_config.client_private_key_pass` block of
@@ -1019,10 +1039,12 @@ final class IntegrationConnectorsConnectionClientPrivateKeyPass {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `ssl_config.private_server_certificate` block of
@@ -1033,10 +1055,12 @@ final class IntegrationConnectorsConnectionPrivateServerCertificate {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `traffic_shaping_configs` block of

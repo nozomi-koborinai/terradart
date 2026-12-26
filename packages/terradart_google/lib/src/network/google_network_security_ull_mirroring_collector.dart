@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_forwarding_rule.dart'
+    show GoogleComputeForwardingRule;
 import '../network/google_network_security_ull_mirroring_engine.dart'
     show GoogleNetworkSecurityUllMirroringEngine;
 
@@ -51,7 +53,7 @@ final class GoogleNetworkSecurityUllMirroringCollector extends Resource {
     required TfArg<String> location,
     required TfArg<String> ullMirroringCollectorId,
     required RefTo<GoogleNetworkSecurityUllMirroringEngine> engine,
-    required TfArg<String> forwardingRule,
+    required RefTo<GoogleComputeForwardingRule> forwardingRule,
     TfArg<Map<String, String>>? labels,
     NetworkSecurityUllMirroringCollectorDeletionPolicy? deletionPolicy,
     TfArg<String>? project,
@@ -65,7 +67,7 @@ final class GoogleNetworkSecurityUllMirroringCollector extends Resource {
            'location': location,
            'ull_mirroring_collector_id': ullMirroringCollectorId,
            'engine': engine.encodeAs('name'),
-           'forwarding_rule': forwardingRule,
+           'forwarding_rule': forwardingRule.encodeAs('id'),
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

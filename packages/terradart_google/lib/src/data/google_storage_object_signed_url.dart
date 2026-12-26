@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_bucket_object.dart'
+    show GoogleStorageBucketObject;
 
 /// Sensitive field paths for `google_storage_object_signed_url`.
 const Set<String> _googleStorageObjectSignedUrlSensitive = <String>{
@@ -23,7 +25,7 @@ final class DataGoogleStorageObjectSignedUrl extends Data {
     TfArg<String>? duration,
     TfArg<Map<String, String>>? extensionHeaders,
     TfArg<String>? httpMethod,
-    required TfArg<String> path,
+    required RefTo<GoogleStorageBucketObject> path,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -37,7 +39,7 @@ final class DataGoogleStorageObjectSignedUrl extends Data {
            'duration': ?duration,
            'extension_headers': ?extensionHeaders,
            'http_method': ?httpMethod,
-           'path': path,
+           'path': path.encodeAs('name'),
          },
        );
 

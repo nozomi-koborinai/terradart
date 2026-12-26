@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../document_ai/google_document_ai_schema.dart'
+    show GoogleDocumentAiSchema;
+
 /// Sensitive field paths for `google_document_ai_schema_version`.
 const Set<String> _googleDocumentAiSchemaVersionSensitive = <String>{};
 
@@ -210,7 +213,7 @@ final class GoogleDocumentAiSchemaVersion extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> schemaId,
+    required RefTo<GoogleDocumentAiSchema> schemaId,
     required DocumentAiSchemaVersionSchema schema,
     super.lifecycle,
     super.dependsOn,
@@ -224,7 +227,7 @@ final class GoogleDocumentAiSchemaVersion extends Resource {
            'labels': ?labels,
            'location': location,
            'project': ?project,
-           'schema_id': schemaId,
+           'schema_id': schemaId.encodeAs('name'),
            'schema': TfArg.literal(schema.encode()),
          },
        );

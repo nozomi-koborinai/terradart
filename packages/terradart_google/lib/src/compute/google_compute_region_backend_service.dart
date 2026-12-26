@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_endpoint_group.dart'
+    show GoogleComputeNetworkEndpointGroup;
+import '../compute/google_compute_region_security_policy.dart'
+    show GoogleComputeRegionSecurityPolicy;
 
 /// Sensitive field paths for `google_compute_region_backend_service`.
 const Set<String> _googleComputeRegionBackendServiceSensitive = <String>{
@@ -883,13 +888,13 @@ final class ComputeRegionBackendServiceLeader {
     this.networkEndpoint,
   });
 
-  final TfArg<String>? backendGroup;
+  final RefTo<GoogleComputeNetworkEndpointGroup>? backendGroup;
 
   final ComputeRegionBackendServiceNetworkEndpoint? networkEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
-    'backend_group': ?backendGroup?.toTfJson(),
+    'backend_group': ?backendGroup?.encodeAs('self_link').toTfJson(),
     'network_endpoint': ?networkEndpoint?.encode(),
   };
 }
@@ -900,10 +905,12 @@ final class ComputeRegionBackendServiceLeader {
 final class ComputeRegionBackendServiceNetworkEndpoint {
   const ComputeRegionBackendServiceNetworkEndpoint({this.instance});
 
-  final TfArg<String>? instance;
+  final RefTo<GoogleComputeInstance>? instance;
 
   @internal
-  Map<String, Object?> encode() => {'instance': ?instance?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instance': ?instance?.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `iap` block of
@@ -1294,7 +1301,7 @@ final class ComputeRegionBackendServiceSubjectAltNames {
 ///     // `google_compute_region_health_check` is acceptable.
 ///     'projects/p/regions/asia-northeast1/healthChecks/api-hc',
 ///   ]),
-///   securityPolicy: TfArg.literal(
+///   securityPolicy: .literal(
 ///     // var.security_policy_id — see Batch 4 regional Cloud Armor.
 ///     'projects/p/regions/asia-northeast1/securityPolicies/edge-deny-all',
 ///   ),
@@ -1347,7 +1354,7 @@ final class GoogleComputeRegionBackendService extends Resource {
     RegionBackendServiceIpAddressSelectionPolicy? ipAddressSelectionPolicy,
     RefTo<GoogleComputeNetwork>? network,
     TfArg<List<String>>? healthChecks,
-    TfArg<String>? securityPolicy,
+    RefTo<GoogleComputeRegionSecurityPolicy>? securityPolicy,
     List<ComputeRegionBackendServiceBackend>? backend,
     ComputeRegionBackendServiceCdnPolicy? cdnPolicy,
     ComputeRegionBackendServiceIap? iap,
@@ -1391,7 +1398,7 @@ final class GoogleComputeRegionBackendService extends Resource {
            'ip_address_selection_policy': ?ipAddressSelectionPolicy,
            'network': ?network?.encodeAs('id'),
            'health_checks': ?healthChecks,
-           'security_policy': ?securityPolicy,
+           'security_policy': ?securityPolicy?.encodeAs('id'),
            if (backend != null)
              'backend': TfArg.literal([for (final e in backend) e.encode()]),
            if (cdnPolicy != null)

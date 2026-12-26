@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../project/google_resource_manager_boundary.dart'
+    show GoogleResourceManagerBoundary;
+
 /// Sensitive field paths for `google_resource_manager_capability_config`.
 const Set<String> _googleResourceManagerCapabilityConfigSensitive = <String>{};
 
@@ -37,7 +40,7 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
   GoogleResourceManagerCapabilityConfig(
     super.localName, {
     required TfArg<String> capabilityConfigId,
-    TfArg<List<String>>? boundaries,
+    TfArg<List<RefTo<GoogleResourceManagerBoundary>>>? boundaries,
     TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
     TfArg<String>? managementProject,
@@ -51,7 +54,7 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'capability_config_id': capabilityConfigId,
-           'boundaries': ?boundaries,
+           'boundaries': ?boundaries?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
            'management_project': ?managementProject,

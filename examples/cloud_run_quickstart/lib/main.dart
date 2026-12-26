@@ -189,7 +189,7 @@ final class ApiServiceStack extends Stack {
         'psa',
         network: vpc.ref,
         service: .literal('servicenetworking.googleapis.com'),
-        reservedPeeringRanges: .literal([psaRange.name.interpolation]),
+        reservedPeeringRanges: .literal([psaRange.ref]),
         dependsOn: apiDeps,
       ),
     );
@@ -257,7 +257,7 @@ final class ApiServiceStack extends Stack {
         // secret-backed env var below (see the IAM member above).
         serviceAccount: .of(runtimeSa),
         vpcAccess: .new(
-          connection: .connector(runConnector.selfLink),
+          connection: .connector(runConnector.ref),
           egress: .privateRangesOnly,
         ),
         containers: [

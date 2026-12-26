@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+
 /// Sensitive field paths for `google_cloudbuildv2_connection`.
 const Set<String> _googleCloudbuildv2ConnectionSensitive = <String>{};
 
@@ -28,11 +31,13 @@ class Cloudbuildv2ConnectionGithubAuthorizerCredential {
   /// OAuth token (format `projects/*/secrets/*/versions/*`). Optional —
   /// the GitHub App installation can be configured without it during a
   /// staged rollout, but production connections almost always set it.
-  final TfArg<String>? oauthTokenSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>? oauthTokenSecretVersion;
 
   Map<String, Object?> toArgMap() => {
     if (oauthTokenSecretVersion != null)
-      'oauth_token_secret_version': oauthTokenSecretVersion!.toTfJson(),
+      'oauth_token_secret_version': oauthTokenSecretVersion!
+          .encodeAs('id')
+          .toTfJson(),
   };
 }
 
@@ -108,11 +113,11 @@ class Cloudbuildv2ConnectionGithubEnterpriseConfig {
 
   /// Self-link of the [GoogleSecretManagerSecretVersion] holding the
   /// GitHub App private key (format `projects/*/secrets/*/versions/*`).
-  final TfArg<String>? privateKeySecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>? privateKeySecretVersion;
 
   /// Self-link of the [GoogleSecretManagerSecretVersion] holding the
   /// webhook secret used to verify GitHub webhook events.
-  final TfArg<String>? webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>? webhookSecretSecretVersion;
 
   /// Optional Service Directory wiring for on-premises GHE servers not
   /// reachable from the public internet.
@@ -129,9 +134,13 @@ class Cloudbuildv2ConnectionGithubEnterpriseConfig {
       'app_installation_id': appInstallationId!.toTfJson(),
     if (appSlug != null) 'app_slug': appSlug!.toTfJson(),
     if (privateKeySecretVersion != null)
-      'private_key_secret_version': privateKeySecretVersion!.toTfJson(),
+      'private_key_secret_version': privateKeySecretVersion!
+          .encodeAs('id')
+          .toTfJson(),
     if (webhookSecretSecretVersion != null)
-      'webhook_secret_secret_version': webhookSecretSecretVersion!.toTfJson(),
+      'webhook_secret_secret_version': webhookSecretSecretVersion!
+          .encodeAs('id')
+          .toTfJson(),
     if (serviceDirectoryConfig != null)
       'service_directory_config': [serviceDirectoryConfig!.toArgMap()],
     if (sslCa != null) 'ssl_ca': sslCa!.toTfJson(),
@@ -151,10 +160,12 @@ class Cloudbuildv2ConnectionUserCredential {
   /// Required. Self-link of the [GoogleSecretManagerSecretVersion]
   /// holding the user access token (format
   /// `projects/*/secrets/*/versions/*`).
-  final TfArg<String> userTokenSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> userTokenSecretVersion;
 
   Map<String, Object?> toArgMap() => {
-    'user_token_secret_version': userTokenSecretVersion.toTfJson(),
+    'user_token_secret_version': userTokenSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -174,7 +185,7 @@ class Cloudbuildv2ConnectionGitlabConfig {
   /// Required. Self-link of the [GoogleSecretManagerSecretVersion]
   /// holding the webhook secret used to verify GitLab webhook events.
   /// Immutable after creation per schema.
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   /// Required. GitLab personal access token with the minimum `read_api`
   /// scope. Used by Cloud Build to enumerate repositories.
@@ -196,7 +207,9 @@ class Cloudbuildv2ConnectionGitlabConfig {
   final TfArg<String>? sslCa;
 
   Map<String, Object?> toArgMap() => {
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'read_authorizer_credential': [readAuthorizerCredential.toArgMap()],
     'authorizer_credential': [authorizerCredential.toArgMap()],
     if (hostUri != null) 'host_uri': hostUri!.toTfJson(),
@@ -225,7 +238,7 @@ class Cloudbuildv2ConnectionBitbucketDataCenterConfig {
 
   /// Required. Self-link of the [GoogleSecretManagerSecretVersion]
   /// holding the webhook secret. Immutable after creation per schema.
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   /// Required. HTTP access token with `REPO_READ` access.
   final Cloudbuildv2ConnectionUserCredential readAuthorizerCredential;
@@ -243,7 +256,9 @@ class Cloudbuildv2ConnectionBitbucketDataCenterConfig {
 
   Map<String, Object?> toArgMap() => {
     'host_uri': hostUri.toTfJson(),
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'read_authorizer_credential': [readAuthorizerCredential.toArgMap()],
     'authorizer_credential': [authorizerCredential.toArgMap()],
     if (serviceDirectoryConfig != null)
@@ -268,7 +283,7 @@ class Cloudbuildv2ConnectionBitbucketCloudConfig {
 
   /// Required. Self-link of the [GoogleSecretManagerSecretVersion]
   /// holding the webhook secret. Immutable after creation per schema.
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   /// Required. Access token with `repository` access. Workspace,
   /// project, or repository access tokens are all accepted — using a
@@ -282,7 +297,9 @@ class Cloudbuildv2ConnectionBitbucketCloudConfig {
 
   Map<String, Object?> toArgMap() => {
     'workspace': workspace.toTfJson(),
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'read_authorizer_credential': [readAuthorizerCredential.toArgMap()],
     'authorizer_credential': [authorizerCredential.toArgMap()],
   };
@@ -516,7 +533,7 @@ final class Cloudbuildv2ConnectionHostBitbucketDataCenterConfig
 ///     .new(
 ///       appInstallationId: TfArg.literal(123456),
 ///       authorizerCredential: .new(
-///             oauthTokenSecretVersion: oauthSecretVersion.id,
+///             oauthTokenSecretVersion: oauthSecretVersion.ref,
 ///           ),
 ///     ),
 ///   ),

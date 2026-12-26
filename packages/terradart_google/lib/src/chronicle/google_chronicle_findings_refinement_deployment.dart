@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_findings_refinement.dart'
+    show GoogleChronicleFindingsRefinement;
+import '../chronicle/google_chronicle_rule.dart' show GoogleChronicleRule;
+
 /// Sensitive field paths for `google_chronicle_findings_refinement_deployment`.
 const Set<String> _googleChronicleFindingsRefinementDeploymentSensitive =
     <String>{};
@@ -21,13 +25,13 @@ final class ChronicleFindingsRefinementDeploymentDetectionExclusionApplication {
 
   final TfArg<List<String>>? curatedRules;
 
-  final TfArg<List<String>>? rules;
+  final TfArg<List<RefTo<GoogleChronicleRule>>>? rules;
 
   @internal
   Map<String, Object?> encode() => {
     'curated_rule_sets': ?curatedRuleSets?.toTfJson(),
     'curated_rules': ?curatedRules?.toTfJson(),
-    'rules': ?rules?.toTfJson(),
+    'rules': ?rules?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -50,7 +54,7 @@ final class ChronicleFindingsRefinementDeploymentDetectionExclusionApplication {
 final class GoogleChronicleFindingsRefinementDeployment extends Resource {
   GoogleChronicleFindingsRefinementDeployment(
     super.localName, {
-    required TfArg<String> findingsRefinement,
+    required RefTo<GoogleChronicleFindingsRefinement> findingsRefinement,
     required TfArg<String> location,
     required TfArg<String> instance,
     TfArg<bool>? enabled,
@@ -65,7 +69,7 @@ final class GoogleChronicleFindingsRefinementDeployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'findings_refinement': findingsRefinement,
+           'findings_refinement': findingsRefinement.encodeAs('name'),
            'location': location,
            'instance': instance,
            'enabled': ?enabled,

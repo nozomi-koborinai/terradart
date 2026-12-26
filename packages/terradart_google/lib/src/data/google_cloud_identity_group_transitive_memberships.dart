@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../identity/google_cloud_identity_group.dart'
+    show GoogleCloudIdentityGroup;
+
 /// Sensitive field paths for `google_cloud_identity_group_transitive_memberships`.
 const Set<String> _googleCloudIdentityGroupTransitiveMembershipsSensitive =
     <String>{};
@@ -13,11 +16,11 @@ const Set<String> _googleCloudIdentityGroupTransitiveMembershipsSensitive =
 final class DataGoogleCloudIdentityGroupTransitiveMemberships extends Data {
   DataGoogleCloudIdentityGroupTransitiveMemberships(
     super.localName, {
-    required TfArg<String> group,
+    required RefTo<GoogleCloudIdentityGroup> group,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'group': group});
+  }) : super(terraformType: tfType, argMap: {'group': group.encodeAs('id')});
 
   static const String tfType =
       'google_cloud_identity_group_transitive_memberships';

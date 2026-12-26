@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
@@ -132,10 +133,10 @@ class ComputeRegionDiskGuestOsFeature {
 final class ComputeRegionDiskAsyncPrimaryDisk {
   const ComputeRegionDiskAsyncPrimaryDisk({required this.disk});
 
-  final TfArg<String> disk;
+  final RefTo<GoogleComputeRegionDisk> disk;
 
   @internal
-  Map<String, Object?> encode() => {'disk': disk.toTfJson()};
+  Map<String, Object?> encode() => {'disk': disk.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `disk_encryption_key` block of
@@ -350,7 +351,7 @@ final class GoogleComputeRegionDisk extends Resource {
     required TfArg<List<String>> replicaZones,
     TfArg<String>? type,
     TfArg<num>? size,
-    TfArg<String>? image,
+    RefTo<GoogleComputeImage>? image,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     List<ComputeRegionDiskGuestOsFeature>? guestOsFeatures,
@@ -381,7 +382,7 @@ final class GoogleComputeRegionDisk extends Resource {
            'replica_zones': replicaZones,
            'type': ?type,
            'size': ?size,
-           'image': ?image,
+           'image': ?image?.encodeAs('self_link'),
            'description': ?description,
            'labels': ?labels,
            if (guestOsFeatures != null)

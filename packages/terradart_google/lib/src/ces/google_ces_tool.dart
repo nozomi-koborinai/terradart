@@ -4,6 +4,12 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ces/google_ces_app.dart' show GoogleCesApp;
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
+import '../discovery_engine/google_discovery_engine_search_engine.dart'
+    show GoogleDiscoveryEngineSearchEngine;
+import '../vertex_ai/google_vertex_ai_rag_corpus.dart'
+    show GoogleVertexAiRagCorpus;
 
 /// Sensitive field paths for `google_ces_tool`.
 const Set<String> _googleCesToolSensitive = <String>{};
@@ -355,13 +361,13 @@ extension type const CesToolFilterParameterBehavior._(TfArg<String> _)
 final class CesToolBoostSpecs {
   const CesToolBoostSpecs({required this.dataStores, required this.spec});
 
-  final TfArg<List<String>> dataStores;
+  final TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStores;
 
   final List<CesToolSpec> spec;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_stores': dataStores.toTfJson(),
+    'data_stores': dataStores.encodeAs('name').toTfJson(),
     'spec': [for (final e in spec) e.encode()],
   };
 }
@@ -501,10 +507,10 @@ final class CesToolDataStoreSource {
 final class CesToolDataStore {
   const CesToolDataStore({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GoogleDiscoveryEngineDataStore> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('name').toTfJson()};
 }
 
 /// Typed helper for the `data_store_tool.engine_source` block of
@@ -517,7 +523,7 @@ final class CesToolEngineSource {
     this.dataStoreSources,
   });
 
-  final TfArg<String> engine;
+  final RefTo<GoogleDiscoveryEngineSearchEngine> engine;
 
   final TfArg<String>? filter;
 
@@ -525,7 +531,7 @@ final class CesToolEngineSource {
 
   @internal
   Map<String, Object?> encode() => {
-    'engine': engine.toTfJson(),
+    'engine': engine.encodeAs('name').toTfJson(),
     'filter': ?filter?.toTfJson(),
     if (dataStoreSources != null)
       'data_store_sources': [for (final e in dataStoreSources!) e.encode()],
@@ -738,7 +744,7 @@ final class CesToolFileSearchTool {
 
   final TfArg<String>? description;
 
-  final TfArg<String>? fileCorpus;
+  final RefTo<GoogleVertexAiRagCorpus>? fileCorpus;
 
   final TfArg<String> name;
 
@@ -746,7 +752,7 @@ final class CesToolFileSearchTool {
   Map<String, Object?> encode() => {
     'corpus_type': ?corpusType?.toTfJson(),
     'description': ?description?.toTfJson(),
-    'file_corpus': ?fileCorpus?.toTfJson(),
+    'file_corpus': ?fileCorpus?.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -1006,7 +1012,7 @@ final class CesToolDataMapping {
 
   final CesToolMode? mode;
 
-  final TfArg<String>? sourceToolName;
+  final RefTo<GoogleCesTool>? sourceToolName;
 
   final CesToolDataMappingPythonFunction? pythonFunction;
 
@@ -1014,7 +1020,7 @@ final class CesToolDataMapping {
   Map<String, Object?> encode() => {
     'field_mappings': ?fieldMappings?.toTfJson(),
     'mode': ?mode?.toTfJson(),
-    'source_tool_name': ?sourceToolName?.toTfJson(),
+    'source_tool_name': ?sourceToolName?.encodeAs('id').toTfJson(),
     'python_function': ?pythonFunction?.encode(),
   };
 }

@@ -87,7 +87,7 @@ final class ContactCenterInsightsStack extends Stack {
         'greeting',
         location: .literal('us-central1'),
         qaScorecard: .literal(scorecardId),
-        revision: revision.qaScorecardRevisionId,
+        revision: revision.ref,
         questionBody: .literal('Did the agent greet the customer?'),
         questionType: .customizable,
         abbreviation: .literal('Greeting'),

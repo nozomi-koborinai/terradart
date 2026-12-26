@@ -3,7 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 import 'package:terradart_google/terradart_google.dart'
-    show GoogleStorageBucket;
+    show GoogleComputeInstance, GoogleStorageBucket;
 
 /// Sensitive field paths for `google_os_config_guest_policies`.
 const Set<String> _googleOsConfigGuestPoliciesSensitive = <String>{};
@@ -22,7 +22,7 @@ final class OsConfigGuestPoliciesAssignment {
 
   final TfArg<List<String>>? instanceNamePrefixes;
 
-  final TfArg<List<String>>? instances;
+  final TfArg<List<RefTo<GoogleComputeInstance>>>? instances;
 
   final TfArg<List<String>>? zones;
 
@@ -33,7 +33,7 @@ final class OsConfigGuestPoliciesAssignment {
   @internal
   Map<String, Object?> encode() => {
     'instance_name_prefixes': ?instanceNamePrefixes?.toTfJson(),
-    'instances': ?instances?.toTfJson(),
+    'instances': ?instances?.encodeAs('id').toTfJson(),
     'zones': ?zones?.toTfJson(),
     if (groupLabels != null)
       'group_labels': [for (final e in groupLabels!) e.encode()],

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_connectivity_internal_range.dart'
+    show GoogleNetworkConnectivityInternalRange;
+import '../network/google_network_services_multicast_domain.dart'
+    show GoogleNetworkServicesMulticastDomain;
+
 /// Sensitive field paths for `google_network_services_multicast_group_range`.
 const Set<String> _googleNetworkServicesMulticastGroupRangeSensitive =
     <String>{};
@@ -66,8 +71,9 @@ final class GoogleNetworkServicesMulticastGroupRange extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastGroupRangeId,
-    required TfArg<String> multicastDomain,
-    required TfArg<String> reservedInternalRange,
+    required RefTo<GoogleNetworkServicesMulticastDomain> multicastDomain,
+    required RefTo<GoogleNetworkConnectivityInternalRange>
+    reservedInternalRange,
     NetworkServicesMulticastGroupRangeDistributionScope? distributionScope,
     TfArg<bool>? requireExplicitAccept,
     TfArg<List<String>>? consumerAcceptList,
@@ -85,8 +91,8 @@ final class GoogleNetworkServicesMulticastGroupRange extends Resource {
          argMap: {
            'location': location,
            'multicast_group_range_id': multicastGroupRangeId,
-           'multicast_domain': multicastDomain,
-           'reserved_internal_range': reservedInternalRange,
+           'multicast_domain': multicastDomain.encodeAs('id'),
+           'reserved_internal_range': reservedInternalRange.encodeAs('id'),
            'distribution_scope': ?distributionScope,
            'require_explicit_accept': ?requireExplicitAccept,
            'consumer_accept_list': ?consumerAcceptList,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../binary_authorization/google_binary_authorization_attestor.dart'
+    show GoogleBinaryAuthorizationAttestor;
+
 /// Sensitive field paths for `google_binary_authorization_policy`.
 const Set<String> _googleBinaryAuthorizationPolicySensitive = <String>{};
 
@@ -62,14 +65,17 @@ final class BinaryAuthorizationPolicyClusterAdmissionRules {
 
   final BinaryAuthorizationPolicyEvaluationMode evaluationMode;
 
-  final TfArg<List<String>>? requireAttestationsBy;
+  final TfArg<List<RefTo<GoogleBinaryAuthorizationAttestor>>>?
+  requireAttestationsBy;
 
   @internal
   Map<String, Object?> encode() => {
     'cluster': cluster.toTfJson(),
     'enforcement_mode': enforcementMode.toTfJson(),
     'evaluation_mode': evaluationMode.toTfJson(),
-    'require_attestations_by': ?requireAttestationsBy?.toTfJson(),
+    'require_attestations_by': ?requireAttestationsBy
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -138,13 +144,16 @@ final class BinaryAuthorizationPolicyDefaultAdmissionRule {
 
   final BinaryAuthorizationPolicyEvaluationMode evaluationMode;
 
-  final TfArg<List<String>>? requireAttestationsBy;
+  final TfArg<List<RefTo<GoogleBinaryAuthorizationAttestor>>>?
+  requireAttestationsBy;
 
   @internal
   Map<String, Object?> encode() => {
     'enforcement_mode': enforcementMode.toTfJson(),
     'evaluation_mode': evaluationMode.toTfJson(),
-    'require_attestations_by': ?requireAttestationsBy?.toTfJson(),
+    'require_attestations_by': ?requireAttestationsBy
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 

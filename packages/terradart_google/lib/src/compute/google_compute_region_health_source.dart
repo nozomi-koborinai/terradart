@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_region_backend_service.dart'
     show GoogleComputeRegionBackendService;
+import '../compute/google_compute_region_health_aggregation_policy.dart'
+    show GoogleComputeRegionHealthAggregationPolicy;
 
 /// Sensitive field paths for `google_compute_region_health_source`.
 const Set<String> _googleComputeRegionHealthSourceSensitive = <String>{};
@@ -40,7 +42,7 @@ final class GoogleComputeRegionHealthSource extends Resource {
     required TfArg<String> name,
     required TfArg<String> region,
     required ComputeRegionHealthSourceType sourceType,
-    TfArg<String>? healthAggregationPolicy,
+    RefTo<GoogleComputeRegionHealthAggregationPolicy>? healthAggregationPolicy,
     TfArg<List<RefTo<GoogleComputeRegionBackendService>>>? sources,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -55,7 +57,9 @@ final class GoogleComputeRegionHealthSource extends Resource {
            'name': name,
            'region': region,
            'source_type': sourceType,
-           'health_aggregation_policy': ?healthAggregationPolicy,
+           'health_aggregation_policy': ?healthAggregationPolicy?.encodeAs(
+             'id',
+           ),
            'sources': ?sources?.encodeAs('self_link'),
            'description': ?description,
            'deletion_policy': ?deletionPolicy,

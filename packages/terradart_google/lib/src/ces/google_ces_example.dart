@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ces/google_ces_agent.dart' show GoogleCesAgent;
 import '../ces/google_ces_app.dart' show GoogleCesApp;
+import '../ces/google_ces_tool.dart' show GoogleCesTool;
 import '../ces/google_ces_toolset.dart' show GoogleCesToolset;
 
 /// Sensitive field paths for `google_ces_example`.
@@ -73,10 +74,12 @@ final class CesExampleChunks {
 final class CesExampleAgentTransfer {
   const CesExampleAgentTransfer({required this.targetAgent});
 
-  final TfArg<String> targetAgent;
+  final RefTo<GoogleCesAgent> targetAgent;
 
   @internal
-  Map<String, Object?> encode() => {'target_agent': targetAgent.toTfJson()};
+  Map<String, Object?> encode() => {
+    'target_agent': targetAgent.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `messages.chunks.blob` block of
@@ -130,7 +133,7 @@ final class CesExampleToolCall {
 
   final TfArg<String>? id;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesExampleToolsetTool? toolsetTool;
 
@@ -138,7 +141,7 @@ final class CesExampleToolCall {
   Map<String, Object?> encode() => {
     'args': ?args?.toTfJson(),
     'id': ?id?.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }
@@ -176,7 +179,7 @@ final class CesExampleToolResponse {
 
   final TfArg<String> response;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesExampleToolsetTool? toolsetTool;
 
@@ -184,7 +187,7 @@ final class CesExampleToolResponse {
   Map<String, Object?> encode() => {
     'id': ?id?.toTfJson(),
     'response': response.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebase/google_firebase_hosting_site.dart'
+    show GoogleFirebaseHostingSite;
+
 /// Sensitive field paths for `google_firebase_hosting_channel`.
 const Set<String> _googleFirebaseHostingChannelSensitive = <String>{};
 
@@ -89,7 +92,7 @@ final class GoogleFirebaseHostingChannel extends Resource {
     FirebaseHostingChannelExpiration? expiration,
     TfArg<Map<String, String>>? labels,
     TfArg<num>? retainedReleaseCount,
-    required TfArg<String> siteId,
+    required RefTo<GoogleFirebaseHostingSite> siteId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -102,7 +105,7 @@ final class GoogleFirebaseHostingChannel extends Resource {
            ...?expiration?.argMap,
            'labels': ?labels,
            'retained_release_count': ?retainedReleaseCount,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('site_id'),
          },
        );
 

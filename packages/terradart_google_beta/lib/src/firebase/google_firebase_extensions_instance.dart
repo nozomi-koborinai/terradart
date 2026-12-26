@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+import 'package:terradart_google/terradart_google.dart'
+    show GoogleEventarcChannel;
 
 /// Sensitive field paths for `google_firebase_extensions_instance`.
 const Set<String> _googleFirebaseExtensionsInstanceSensitive = <String>{};
@@ -21,7 +23,7 @@ final class FirebaseExtensionsInstanceConfig {
 
   final TfArg<List<String>>? allowedEventTypes;
 
-  final TfArg<String>? eventarcChannel;
+  final RefTo<GoogleEventarcChannel>? eventarcChannel;
 
   final TfArg<String> extensionRef;
 
@@ -34,7 +36,7 @@ final class FirebaseExtensionsInstanceConfig {
   @internal
   Map<String, Object?> encode() => {
     'allowed_event_types': ?allowedEventTypes?.toTfJson(),
-    'eventarc_channel': ?eventarcChannel?.toTfJson(),
+    'eventarc_channel': ?eventarcChannel?.encodeAs('id').toTfJson(),
     'extension_ref': extensionRef.toTfJson(),
     'extension_version': ?extensionVersion?.toTfJson(),
     'params': params.toTfJson(),

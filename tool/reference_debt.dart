@@ -1,0 +1,177 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:terradart_migrate/terradart_migrate.dart';
+import 'package:yaml/yaml.dart';
+
+import 'bump_api_surface.dart' show laneManifests;
+import 'google_enum_sources.dart' show stringInputs;
+import 'wrap_lanes.dart' show referenceDebtLanes, referenceTargetsPath;
+
+const referenceDebtPath = 'tool/reference_debt.yaml';
+
+/// The one reason `--fix` writes: a new input nobody has looked at yet.
+const awaitingReviewPrefix = 'awaiting-review:';
+
+/// A project, folder or billing account comes from the environment, not from
+/// a resource of the same Stack.
+const _ambientTargets = {
+  'google_project',
+  'google_folder',
+  'google_billing_subaccount',
+};
+
+final _suffix = RegExp(r'_(ids?|names?|self_links?|uris?|urls?|links?)$');
+
+String _singular(String name) => name.endsWith('ies')
+    ? '${name.substring(0, name.length - 3)}y'
+    : RegExp(r'(s|x|z|ch|sh)es$').hasMatch(name)
+    ? name.substring(0, name.length - 2)
+    : name.endsWith('s') && !name.endsWith('ss')
+    ? name.substring(0, name.length - 1)
+    : name;
+
+/// The factory [leaf], an input of [type], is named after: one of the
+/// type's own service (`google_compute_instance.resource_policies` →
+/// `google_compute_resource_policy`), or any whole name (`kms_crypto_key`).
+String? namedFactory(String type, String leaf, Set<String> catalog) {
+  final stems = {
+    leaf,
+    leaf.replaceFirst(_suffix, ''),
+  }.expand((s) => {s, _singular(s)});
+  final service = type.split('_').skip(1).toList();
+  for (var n = service.length - 1; n >= 0; n--) {
+    final prefix = ['google', ...service.take(n)].join('_');
+    for (final stem in stems) {
+      final target = '${prefix}_$stem';
+      if (catalog.contains(target)) return target;
+    }
+  }
+  return null;
+}
+
+/// Every plain string input of [manifest] that is named after a factory of
+/// [catalog], as `<type>.<path>` (`data.<type>.<path>`) → that factory.
+Map<String, String> untypedReferences(
+  MigrateManifest manifest,
+  Set<String> catalog,
+) {
+  final filledByParent = {
+    for (final entry in manifest.entries)
+      for (final slot in entry.slots)
+        if (slot.defaultsFrom != null) (entry.kind, entry.tfType, slot.tfName),
+  };
+  final out = <String, String>{};
+  for (final MapEntry(key: input, value: enumValues) in stringInputs(
+    manifest,
+  ).entries) {
+    if (enumValues != null || filledByParent.contains(input)) continue;
+    final (kind, type, path) = input;
+    final target = namedFactory(type, path.split('.').last, catalog);
+    if (target == null || _ambientTargets.contains(target)) continue;
+    if (target == type && !path.contains('.')) continue;
+    final prefix = kind == CatalogKind.dataSource ? 'data.' : '';
+    out['$prefix$type.$path'] = target;
+  }
+  return out;
+}
+
+Map<String, Map<String, String>> parseReferenceDebt(String source) {
+  final doc = loadYaml(source);
+  if (doc == null) return {};
+  if (doc is! YamlMap || doc.values.any((v) => v is! YamlMap)) {
+    throw const FormatException('$referenceDebtPath: expected lanes of inputs');
+  }
+  return {
+    for (final MapEntry(key: lane, value: inputs) in doc.entries)
+      '$lane': {
+        for (final MapEntry(key: input, value: reason)
+            in (inputs as YamlMap).entries)
+          '$input': '$reason',
+      },
+  };
+}
+
+String renderReferenceDebt(Map<String, Map<String, String>> debt) {
+  final out = StringBuffer()
+    ..writeln('# Inputs named after a factory that stay strings, with why')
+    ..writeln('# (tool/reference_debt.dart, lanes google and google-beta).')
+    ..writeln('#')
+    ..writeln('# To type one, add it to the `inputs:` of its lane in')
+    ..writeln('# tool/reference_targets.yaml with the attribute the provider')
+    ..writeln(
+      '# docs or tests pass it, and re-run the wrap lane. A schema bump',
+    )
+    ..writeln('# records a new one as `$awaitingReviewPrefix`; replace that')
+    ..writeln('# with the type or a reason. `--fix` drops an entry whose input')
+    ..writeln('# is gone or typed, and never rewrites a reason.');
+  for (final MapEntry(key: lane, value: inputs) in debt.entries) {
+    if (inputs.isEmpty) continue;
+    out.writeln('$lane:');
+    for (final input in inputs.keys.toList()..sort()) {
+      out.writeln('  $input: ${jsonEncode(inputs[input])}');
+    }
+  }
+  return out.toString();
+}
+
+({Map<String, String> debt, List<String> missing, List<String> stale})
+syncReferenceDebt(Map<String, String> debt, Map<String, String> untyped) => (
+  debt: {
+    for (final MapEntry(key: input, value: target) in untyped.entries)
+      input: debt[input] ?? '$awaitingReviewPrefix is it a $target?',
+  },
+  missing: [
+    for (final MapEntry(key: input, value: target) in untyped.entries)
+      if (!debt.containsKey(input)) '$input (named after $target)',
+  ],
+  stale: [
+    for (final input in debt.keys)
+      if (!untyped.containsKey(input)) input,
+  ],
+);
+
+Map<String, String> laneUntypedReferences(String providersYaml, String lane) {
+  final manifests = laneManifests(providersYaml, referenceDebtLanes[lane]!);
+  return untypedReferences(manifests.first, {
+    for (final manifest in manifests)
+      for (final entry in manifest.entries)
+        if (entry.kind == CatalogKind.resource) entry.tfType,
+  });
+}
+
+void main(List<String> args) {
+  final fix = args.contains('--fix');
+  final providersYaml = File('tool/providers.yaml').readAsStringSync();
+  final file = File(referenceDebtPath);
+  final debt = parseReferenceDebt(
+    file.existsSync() ? file.readAsStringSync() : '',
+  );
+  var failed = false;
+  for (final lane in referenceDebtLanes.keys) {
+    final (debt: next, :missing, :stale) = syncReferenceDebt(
+      debt[lane] ?? const {},
+      laneUntypedReferences(providersYaml, lane),
+    );
+    debt[lane] = next;
+    print(
+      'reference_debt ($lane): ${next.length} strings, ${missing.length} '
+      'without an entry, ${stale.length} stale',
+    );
+    if (fix) continue;
+    for (final m in missing) {
+      print('$m: type it in $referenceTargetsPath, or give the reason here');
+    }
+    for (final s in stale) {
+      print('$s: stale, the input is typed or gone');
+    }
+    failed = failed || missing.isNotEmpty || stale.isNotEmpty;
+  }
+  if (fix) {
+    file.writeAsStringSync(renderReferenceDebt(debt));
+    print('wrote $referenceDebtPath');
+  } else if (failed) {
+    print('run: dart tool/reference_debt.dart --fix');
+    exit(1);
+  }
+}

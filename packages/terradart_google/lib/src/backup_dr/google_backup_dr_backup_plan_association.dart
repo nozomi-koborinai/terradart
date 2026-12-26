@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup_dr/google_backup_dr_backup_plan.dart'
+    show GoogleBackupDrBackupPlan;
+
 /// Sensitive field paths for `google_backup_dr_backup_plan_association`.
 const Set<String> _googleBackupDrBackupPlanAssociationSensitive = <String>{};
 
@@ -23,7 +26,7 @@ final class GoogleBackupDrBackupPlanAssociation extends Resource {
     super.localName, {
     required TfArg<String> backupPlanAssociationId,
     required TfArg<String> location,
-    required TfArg<String> backupPlan,
+    required RefTo<GoogleBackupDrBackupPlan> backupPlan,
     required TfArg<String> resource,
     required TfArg<String> resourceType,
     TfArg<String>? deletionPolicy,
@@ -37,7 +40,7 @@ final class GoogleBackupDrBackupPlanAssociation extends Resource {
          argMap: {
            'backup_plan_association_id': backupPlanAssociationId,
            'location': location,
-           'backup_plan': backupPlan,
+           'backup_plan': backupPlan.encodeAs('name'),
            'resource': resource,
            'resource_type': resourceType,
            'deletion_policy': ?deletionPolicy,

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_membership.dart'
+    show GoogleGkeHubMembership;
+import '../iam/google_iam_workload_identity_pool.dart'
+    show GoogleIamWorkloadIdentityPool;
+
 /// Sensitive field paths for `google_gke_hub_feature`.
 const Set<String> _googleGkeHubFeatureSensitive = <String>{};
 
@@ -744,11 +749,11 @@ final class GkeHubFeatureFleetScopeLogsConfig {
 final class GkeHubFeatureMulticlusteringress {
   const GkeHubFeatureMulticlusteringress({required this.configMembership});
 
-  final TfArg<String> configMembership;
+  final RefTo<GoogleGkeHubMembership> configMembership;
 
   @internal
   Map<String, Object?> encode() => {
-    'config_membership': configMembership.toTfJson(),
+    'config_membership': configMembership.encodeAs('id').toTfJson(),
   };
 }
 
@@ -772,11 +777,11 @@ final class GkeHubFeatureRbacrolebindingactuation {
 final class GkeHubFeatureWorkloadidentity {
   const GkeHubFeatureWorkloadidentity({this.scopeTenancyPool});
 
-  final TfArg<String>? scopeTenancyPool;
+  final RefTo<GoogleIamWorkloadIdentityPool>? scopeTenancyPool;
 
   @internal
   Map<String, Object?> encode() => {
-    'scope_tenancy_pool': ?scopeTenancyPool?.toTfJson(),
+    'scope_tenancy_pool': ?scopeTenancyPool?.encodeAs('name').toTfJson(),
   };
 }
 

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../developer_connect/google_developer_connect_connection.dart'
+    show GoogleDeveloperConnectConnection;
+
 /// Sensitive field paths for `google_developer_connect_git_repository_link`.
 const Set<String> _googleDeveloperConnectGitRepositoryLinkSensitive =
     <String>{};
@@ -26,7 +29,7 @@ final class GoogleDeveloperConnectGitRepositoryLink extends Resource {
     required TfArg<String> gitRepositoryLinkId,
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
-    required TfArg<String> parentConnection,
+    required RefTo<GoogleDeveloperConnectConnection> parentConnection,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -42,7 +45,7 @@ final class GoogleDeveloperConnectGitRepositoryLink extends Resource {
            'git_repository_link_id': gitRepositoryLinkId,
            'labels': ?labels,
            'location': location,
-           'parent_connection': parentConnection,
+           'parent_connection': parentConnection.encodeAs('connection_id'),
            'project': ?project,
          },
        );

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_image_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_image_iam_policy`.
@@ -14,14 +15,14 @@ const Set<String> _googleComputeImageIamPolicySensitive = <String>{};
 final class DataGoogleComputeImageIamPolicy extends Data {
   DataGoogleComputeImageIamPolicy(
     super.localName, {
-    required TfArg<String> image,
+    required RefTo<GoogleComputeImage> image,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'image': image, 'project': ?project},
+         argMap: {'image': image.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType = 'google_compute_image_iam_policy';

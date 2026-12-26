@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app/google_app_engine_application.dart'
+    show GoogleAppEngineApplication;
+
 /// Sensitive field paths for `google_iap_web_type_app_engine_iam_policy`.
 const Set<String> _googleIapWebTypeAppEngineIamPolicySensitive = <String>{};
 
@@ -14,7 +17,7 @@ const Set<String> _googleIapWebTypeAppEngineIamPolicySensitive = <String>{};
 final class GoogleIapWebTypeAppEngineIamPolicy extends Resource {
   GoogleIapWebTypeAppEngineIamPolicy(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<GoogleAppEngineApplication> appId,
     required TfArg<String> policyData,
     TfArg<String>? project,
     super.lifecycle,
@@ -24,7 +27,7 @@ final class GoogleIapWebTypeAppEngineIamPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
+           'app_id': appId.encodeAs('app_id'),
            'policy_data': policyData,
            'project': ?project,
          },

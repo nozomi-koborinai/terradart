@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate_map.dart'
+    show GoogleCertificateManagerCertificateMap;
 import '../compute/google_compute_backend_service.dart'
     show GoogleComputeBackendService;
 import '../compute/google_compute_ssl_policy.dart' show GoogleComputeSslPolicy;
@@ -31,7 +33,7 @@ final class GoogleComputeTargetSslProxy extends Resource {
   GoogleComputeTargetSslProxy(
     super.localName, {
     required RefTo<GoogleComputeBackendService> backendService,
-    TfArg<String>? certificateMap,
+    RefTo<GoogleCertificateManagerCertificateMap>? certificateMap,
     TfArg<String>? description,
     required TfArg<String> name,
     TfArg<String>? deletionPolicy,
@@ -47,7 +49,7 @@ final class GoogleComputeTargetSslProxy extends Resource {
          terraformType: tfType,
          argMap: {
            'backend_service': backendService.encodeAs('self_link'),
-           'certificate_map': ?certificateMap,
+           'certificate_map': ?certificateMap?.encodeAs('id'),
            'description': ?description,
            'name': name,
            'deletion_policy': ?deletionPolicy,

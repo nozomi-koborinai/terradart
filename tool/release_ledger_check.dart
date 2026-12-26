@@ -8,6 +8,7 @@ import 'bump_new_factories.dart'
     show awaitingExampleToken, curationBacklogPath, exampleDebtPath;
 import 'migrating_cells.dart' show publishedVersions;
 import 'record_dropped_inputs.dart' show droppedInputDebtPath;
+import 'reference_debt.dart' show awaitingReviewPrefix, referenceDebtPath;
 import 'wrap_lanes.dart' show sealedNameDebtPath;
 
 const publishWorkflowPath = '.github/workflows/publish.yml';
@@ -33,6 +34,9 @@ Map<String, String> awaitingExampleLines(String source) =>
 
 Map<String, String> awaitingDecisionLines(String source) =>
     _linesWith(droppedInputDebtPrefix, source);
+
+Map<String, String> awaitingReviewLines(String source) =>
+    _linesWith(awaitingReviewPrefix, source);
 
 Map<String, String> _linesWith(String token, String source) => {
   for (final raw in source.split('\n'))
@@ -85,6 +89,8 @@ class ReleaseLedgerReport {
     required this.newBacklog,
     required this.dropped,
     required this.newDropped,
+    required this.references,
+    required this.newReferences,
     required this.unpublished,
   });
 
@@ -97,6 +103,8 @@ class ReleaseLedgerReport {
     String? previousCurationBacklog,
     String droppedInputDebt = '',
     String? previousDroppedInputDebt,
+    String referenceDebt = '',
+    String? previousReferenceDebt,
     List<String> unpublished = const [],
   }) {
     final awaiting = awaitingExampleLines(exampleDebt);
@@ -111,6 +119,10 @@ class ReleaseLedgerReport {
     final oldDropped = previousDroppedInputDebt == null
         ? null
         : awaitingDecisionLines(previousDroppedInputDebt);
+    final references = awaitingReviewLines(referenceDebt);
+    final oldReferences = previousReferenceDebt == null
+        ? null
+        : awaitingReviewLines(previousReferenceDebt);
     return ReleaseLedgerReport(
       since: since,
       sealed: sealedNameEntries(sealedNameDebt),
@@ -131,6 +143,13 @@ class ReleaseLedgerReport {
               for (final k in dropped.keys)
                 if (!oldDropped.containsKey(k)) k,
             ],
+      references: references,
+      newReferences: oldReferences == null
+          ? null
+          : [
+              for (final k in references.keys)
+                if (!oldReferences.containsKey(k)) k,
+            ],
       unpublished: unpublished,
     );
   }
@@ -146,6 +165,10 @@ class ReleaseLedgerReport {
   /// Null when [since] has no ledger to compare with, so that the release
   /// after the ledger was added does not list every input as new.
   final List<String>? newDropped;
+  final Map<String, String> references;
+
+  /// Null for the reason [newDropped] is.
+  final List<String>? newReferences;
 
   /// Packages [publishWorkflowPath] ships that pub.dev has no version of.
   final List<String> unpublished;
@@ -193,11 +216,18 @@ class ReleaseLedgerReport {
       newDropped,
       separator: ': ',
     );
+    _section(
+      buf,
+      '`$referenceDebtPath` `$awaitingReviewPrefix` lines',
+      references,
+      newReferences,
+      separator: ': ',
+    );
     buf
       ..writeln()
       ..writeln(
-        'Pay the example, backlog and dropped-input entries down before '
-        'tagging, or accept them by keeping this report in the release PR '
+        'Pay the example, backlog, dropped-input and reference entries down '
+        'before tagging, or accept them by keeping this report in the release PR '
         'body.',
       );
     return buf.toString();
@@ -281,6 +311,8 @@ Future<void> main(List<String> args) async {
     previousCurationBacklog: showAt(since, curationBacklogPath),
     droppedInputDebt: File(droppedInputDebtPath).readAsStringSync(),
     previousDroppedInputDebt: showAt(since, droppedInputDebtPath),
+    referenceDebt: File(referenceDebtPath).readAsStringSync(),
+    previousReferenceDebt: showAt(since, referenceDebtPath),
     unpublished: [
       for (final MapEntry(key: package, value: versions) in published.entries)
         if (versions.isEmpty) package,

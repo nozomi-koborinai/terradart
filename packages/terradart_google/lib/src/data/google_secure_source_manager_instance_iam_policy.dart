@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secure/google_secure_source_manager_instance.dart'
+    show GoogleSecureSourceManagerInstance;
 import '../secure/google_secure_source_manager_instance_iam_policy.dart';
 
 /// Sensitive field paths for `google_secure_source_manager_instance_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleSecureSourceManagerInstanceIamPolicySensitive =
 final class DataGoogleSecureSourceManagerInstanceIamPolicy extends Data {
   DataGoogleSecureSourceManagerInstanceIamPolicy(
     super.localName, {
-    required TfArg<String> instanceId,
+    required RefTo<GoogleSecureSourceManagerInstance> instanceId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -24,7 +26,7 @@ final class DataGoogleSecureSourceManagerInstanceIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('instance_id'),
            'location': ?location,
            'project': ?project,
          },

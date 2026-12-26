@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app/google_app_engine_application.dart'
+    show GoogleAppEngineApplication;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_web_type_app_engine_iam_member`.
@@ -49,7 +51,7 @@ final class IapWebTypeAppEngineIamMemberCondition {
 /// final sa = add(GoogleServiceAccount('sa', accountId: .literal('sa')));
 /// GoogleIapWebTypeAppEngineIamMember(
 ///   'app_invoker',
-///   appId: TfArg.literal(projectId),
+///   appId: .literal(projectId),
 ///   role: TfArg.literal('roles/iap.httpsResourceAccessor'),
 ///   member: sa.principal,
 /// );
@@ -57,7 +59,7 @@ final class IapWebTypeAppEngineIamMemberCondition {
 final class GoogleIapWebTypeAppEngineIamMember extends Resource {
   GoogleIapWebTypeAppEngineIamMember(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<GoogleAppEngineApplication> appId,
     required TfArg<String> role,
     required IamPrincipal member,
     IapWebTypeAppEngineIamMemberCondition? condition,
@@ -69,7 +71,7 @@ final class GoogleIapWebTypeAppEngineIamMember extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
+           'app_id': appId.encodeAs('app_id'),
            'role': role,
            'member': member,
            if (condition != null)

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../pubsub/google_pubsub_schema.dart' show GooglePubsubSchema;
 import '../pubsub/google_pubsub_schema_iam_policy.dart';
 
 /// Sensitive field paths for `google_pubsub_schema_iam_policy`.
@@ -15,13 +16,13 @@ final class DataGooglePubsubSchemaIamPolicy extends Data {
   DataGooglePubsubSchemaIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> schema,
+    required RefTo<GooglePubsubSchema> schema,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'project': ?project, 'schema': schema},
+         argMap: {'project': ?project, 'schema': schema.encodeAs('name')},
        );
 
   static const String tfType = 'google_pubsub_schema_iam_policy';

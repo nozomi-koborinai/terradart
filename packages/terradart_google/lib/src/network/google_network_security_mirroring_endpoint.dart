@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_mirroring_endpoint_group.dart'
+    show GoogleNetworkSecurityMirroringEndpointGroup;
+
 /// Sensitive field paths for `google_network_security_mirroring_endpoint`.
 const Set<String> _googleNetworkSecurityMirroringEndpointSensitive = <String>{};
 
@@ -25,7 +28,8 @@ final class GoogleNetworkSecurityMirroringEndpoint extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> mirroringEndpointId,
-    required TfArg<String> mirroringEndpointGroup,
+    required RefTo<GoogleNetworkSecurityMirroringEndpointGroup>
+    mirroringEndpointGroup,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? project,
@@ -39,7 +43,7 @@ final class GoogleNetworkSecurityMirroringEndpoint extends Resource {
          argMap: {
            'location': location,
            'mirroring_endpoint_id': mirroringEndpointId,
-           'mirroring_endpoint_group': mirroringEndpointGroup,
+           'mirroring_endpoint_group': mirroringEndpointGroup.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            'project': ?project,

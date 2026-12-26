@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_data_fusion_instance`.
@@ -103,10 +106,12 @@ extension type const DataFusionInstanceAcceleratorsState._(TfArg<String> _)
 final class DataFusionInstanceCryptoKeyConfig {
   const DataFusionInstanceCryptoKeyConfig({required this.keyReference});
 
-  final TfArg<String> keyReference;
+  final RefTo<GoogleKmsCryptoKey> keyReference;
 
   @internal
-  Map<String, Object?> encode() => {'key_reference': keyReference.toTfJson()};
+  Map<String, Object?> encode() => {
+    'key_reference': keyReference.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `event_publish_config` block of
@@ -260,13 +265,13 @@ final class DataFusionInstancePrivateServiceConnectConfig {
     this.unreachableCidrBlock,
   });
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final TfArg<String>? unreachableCidrBlock;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     'unreachable_cidr_block': ?unreachableCidrBlock?.toTfJson(),
   };
 }

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+
 /// Sensitive field paths for `google_apigee_dns_zone`.
 const Set<String> _googleApigeeDnsZoneSensitive = <String>{};
 
@@ -15,13 +17,13 @@ final class ApigeeDnsZonePeeringConfig {
     required this.targetProjectId,
   });
 
-  final TfArg<String> targetNetworkId;
+  final RefTo<GoogleComputeNetwork> targetNetworkId;
 
   final TfArg<String> targetProjectId;
 
   @internal
   Map<String, Object?> encode() => {
-    'target_network_id': targetNetworkId.toTfJson(),
+    'target_network_id': targetNetworkId.encodeAs('id').toTfJson(),
     'target_project_id': targetProjectId.toTfJson(),
   };
 }

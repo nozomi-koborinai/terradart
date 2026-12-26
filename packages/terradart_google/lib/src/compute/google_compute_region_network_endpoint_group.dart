@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_service_attachment.dart'
+    show GoogleComputeServiceAttachment;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 
 /// Sensitive field paths for `google_compute_region_network_endpoint_group`.
@@ -382,7 +384,7 @@ final class GoogleComputeRegionNetworkEndpointGroup extends Resource {
     required TfArg<String> region,
     RegionNetworkEndpointGroupType? networkEndpointType,
     ComputeRegionNetworkEndpointGroupServerless? serverless,
-    TfArg<String>? pscTargetService,
+    RefTo<GoogleComputeServiceAttachment>? pscTargetService,
     ComputeRegionNetworkEndpointGroupPscData? pscData,
     RefTo<GoogleComputeNetwork>? network,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
@@ -400,7 +402,7 @@ final class GoogleComputeRegionNetworkEndpointGroup extends Resource {
            'region': region,
            'network_endpoint_type': ?networkEndpointType,
            ...?serverless?.argMap,
-           'psc_target_service': ?pscTargetService,
+           'psc_target_service': ?pscTargetService?.encodeAs('self_link'),
            if (pscData != null) 'psc_data': TfArg.literal(pscData.encode()),
            'network': ?network?.encodeAs('id'),
            'subnetwork': ?subnetwork?.encodeAs('id'),

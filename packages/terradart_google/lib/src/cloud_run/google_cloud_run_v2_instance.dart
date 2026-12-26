@@ -666,14 +666,14 @@ final class CloudRunV2InstanceSecret {
 
   final TfArg<num>? defaultMode;
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecret> secret;
 
   final List<CloudRunV2InstanceItems>? items;
 
   @internal
   Map<String, Object?> encode() => {
     'default_mode': ?defaultMode?.toTfJson(),
-    'secret': secret.toTfJson(),
+    'secret': secret.encodeAs('secret_id').toTfJson(),
     if (items != null) 'items': [for (final e in items!) e.encode()],
   };
 }

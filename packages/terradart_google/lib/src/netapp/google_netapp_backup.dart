@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/google_netapp_backup_vault.dart' show GoogleNetappBackupVault;
+import '../netapp/google_netapp_storage_pool.dart' show GoogleNetappStoragePool;
+import '../netapp/google_netapp_volume.dart' show GoogleNetappVolume;
+import '../netapp/google_netapp_volume_snapshot.dart'
+    show GoogleNetappVolumeSnapshot;
+
 /// Sensitive field paths for `google_netapp_backup`.
 const Set<String> _googleNetappBackupSensitive = <String>{};
 
@@ -18,14 +24,14 @@ final class NetappBackupOntapSource {
 
   final TfArg<String>? snapshotUuid;
 
-  final TfArg<String> storagePool;
+  final RefTo<GoogleNetappStoragePool> storagePool;
 
   final TfArg<String> volumeUuid;
 
   @internal
   Map<String, Object?> encode() => {
     'snapshot_uuid': ?snapshotUuid?.toTfJson(),
-    'storage_pool': storagePool.toTfJson(),
+    'storage_pool': storagePool.encodeAs('id').toTfJson(),
     'volume_uuid': volumeUuid.toTfJson(),
   };
 }
@@ -58,9 +64,9 @@ final class GoogleNetappBackup extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> location,
-    required TfArg<String> vaultName,
-    TfArg<String>? sourceVolume,
-    TfArg<String>? sourceSnapshot,
+    required RefTo<GoogleNetappBackupVault> vaultName,
+    RefTo<GoogleNetappVolume>? sourceVolume,
+    RefTo<GoogleNetappVolumeSnapshot>? sourceSnapshot,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
@@ -75,9 +81,9 @@ final class GoogleNetappBackup extends Resource {
          argMap: {
            'name': name,
            'location': location,
-           'vault_name': vaultName,
-           'source_volume': ?sourceVolume,
-           'source_snapshot': ?sourceSnapshot,
+           'vault_name': vaultName.encodeAs('name'),
+           'source_volume': ?sourceVolume?.encodeAs('id'),
+           'source_snapshot': ?sourceSnapshot?.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,

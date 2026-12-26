@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_multicast_domain.dart'
+    show GoogleNetworkServicesMulticastDomain;
+
 /// Sensitive field paths for `google_network_services_multicast_domain_activation`.
 const Set<String> _googleNetworkServicesMulticastDomainActivationSensitive =
     <String>{};
@@ -60,7 +63,7 @@ final class GoogleNetworkServicesMulticastDomainActivation extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastDomainActivationId,
-    required TfArg<String> multicastDomain,
+    required RefTo<GoogleNetworkServicesMulticastDomain> multicastDomain,
     NetworkServicesMulticastDomainActivationTrafficSpec? trafficSpec,
     TfArg<bool>? disablePlacementPolicy,
     TfArg<String>? description,
@@ -76,7 +79,7 @@ final class GoogleNetworkServicesMulticastDomainActivation extends Resource {
          argMap: {
            'location': location,
            'multicast_domain_activation_id': multicastDomainActivationId,
-           'multicast_domain': multicastDomain,
+           'multicast_domain': multicastDomain.encodeAs('id'),
            if (trafficSpec != null)
              'traffic_spec': TfArg.literal(trafficSpec.encode()),
            'disable_placement_policy': ?disablePlacementPolicy,

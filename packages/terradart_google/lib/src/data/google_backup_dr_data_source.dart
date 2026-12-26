@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup_dr/google_backup_dr_backup_vault.dart'
+    show GoogleBackupDrBackupVault;
+
 /// Sensitive field paths for `google_backup_dr_data_source`.
 const Set<String> _googleBackupDrDataSourceSensitive = <String>{};
 
@@ -12,7 +15,7 @@ const Set<String> _googleBackupDrDataSourceSensitive = <String>{};
 final class DataGoogleBackupDrDataSource extends Data {
   DataGoogleBackupDrDataSource(
     super.localName, {
-    required TfArg<String> backupVaultId,
+    required RefTo<GoogleBackupDrBackupVault> backupVaultId,
     required TfArg<String> dataSourceId,
     required TfArg<String> location,
     TfArg<String>? project,
@@ -22,7 +25,7 @@ final class DataGoogleBackupDrDataSource extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backup_vault_id': backupVaultId,
+           'backup_vault_id': backupVaultId.encodeAs('backup_vault_id'),
            'data_source_id': dataSourceId,
            'location': location,
            'project': ?project,

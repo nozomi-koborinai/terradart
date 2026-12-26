@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_reasoning_engine.dart'
+    show GoogleVertexAiReasoningEngine;
 import '../vertex_ai/google_vertex_ai_reasoning_engine_iam_policy.dart';
 
 /// Sensitive field paths for `google_vertex_ai_reasoning_engine_iam_policy`.
@@ -15,7 +17,7 @@ final class DataGoogleVertexAiReasoningEngineIamPolicy extends Data {
   DataGoogleVertexAiReasoningEngineIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> reasoningEngine,
+    required RefTo<GoogleVertexAiReasoningEngine> reasoningEngine,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
@@ -24,7 +26,7 @@ final class DataGoogleVertexAiReasoningEngineIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'project': ?project,
-           'reasoning_engine': reasoningEngine,
+           'reasoning_engine': reasoningEngine.encodeAs('name'),
            'region': ?region,
          },
        );

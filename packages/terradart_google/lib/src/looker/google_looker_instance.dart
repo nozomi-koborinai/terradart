@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_address.dart'
+    show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
@@ -457,7 +459,7 @@ final class GoogleLookerInstance extends Resource {
     TfArg<bool>? privateIpEnabled,
     TfArg<bool>? pscEnabled,
     TfArg<bool>? publicIpEnabled,
-    TfArg<String>? reservedRange,
+    RefTo<GoogleComputeGlobalAddress>? reservedRange,
     LookerInstancePscConfig? pscConfig,
     LookerInstanceUserMetadata? userMetadata,
     super.lifecycle,
@@ -500,7 +502,7 @@ final class GoogleLookerInstance extends Resource {
            'private_ip_enabled': ?privateIpEnabled,
            'psc_enabled': ?pscEnabled,
            'public_ip_enabled': ?publicIpEnabled,
-           'reserved_range': ?reservedRange,
+           'reserved_range': ?reservedRange?.encodeAs('name'),
            if (pscConfig != null)
              'psc_config': TfArg.literal(pscConfig.encode()),
            if (userMetadata != null)

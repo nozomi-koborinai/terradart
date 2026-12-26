@@ -2,7 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/google_healthcare_consent_store.dart'
+    show GoogleHealthcareConsentStore;
 import '../healthcare/google_healthcare_consent_store_iam_policy.dart';
+import '../healthcare/google_healthcare_dataset.dart'
+    show GoogleHealthcareDataset;
 
 /// Sensitive field paths for `google_healthcare_consent_store_iam_policy`.
 const Set<String> _googleHealthcareConsentStoreIamPolicySensitive = <String>{};
@@ -14,14 +18,17 @@ const Set<String> _googleHealthcareConsentStoreIamPolicySensitive = <String>{};
 final class DataGoogleHealthcareConsentStoreIamPolicy extends Data {
   DataGoogleHealthcareConsentStoreIamPolicy(
     super.localName, {
-    required TfArg<String> consentStoreId,
-    required TfArg<String> dataset,
+    required RefTo<GoogleHealthcareConsentStore> consentStoreId,
+    required RefTo<GoogleHealthcareDataset> dataset,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'consent_store_id': consentStoreId, 'dataset': dataset},
+         argMap: {
+           'consent_store_id': consentStoreId.encodeAs('name'),
+           'dataset': dataset.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'google_healthcare_consent_store_iam_policy';

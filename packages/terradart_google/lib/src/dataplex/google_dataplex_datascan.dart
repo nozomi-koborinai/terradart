@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_connection.dart'
+    show GoogleBigqueryConnection;
+import '../dataplex/google_dataplex_entry.dart' show GoogleDataplexEntry;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_dataplex_datascan`.
@@ -230,7 +233,7 @@ final class DataplexDatascanBigqueryPublishingConfig {
     this.tableType,
   });
 
-  final TfArg<String>? connection;
+  final RefTo<GoogleBigqueryConnection>? connection;
 
   final TfArg<String>? location;
 
@@ -240,7 +243,7 @@ final class DataplexDatascanBigqueryPublishingConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection': ?connection?.toTfJson(),
+    'connection': ?connection?.encodeAs('id').toTfJson(),
     'location': ?location?.toTfJson(),
     'project': ?project?.toTfJson(),
     'table_type': ?tableType?.toTfJson(),
@@ -933,13 +936,13 @@ final class DataplexDatascanTableConditionExpectation {
 final class DataplexDatascanTemplateReference {
   const DataplexDatascanTemplateReference({required this.name, this.values});
 
-  final TfArg<String> name;
+  final RefTo<GoogleDataplexEntry> name;
 
   final List<DataplexDatascanValues>? values;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     if (values != null) 'values': [for (final e in values!) e.encode()],
   };
 }

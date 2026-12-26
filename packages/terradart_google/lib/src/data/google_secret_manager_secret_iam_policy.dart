@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
 import '../secret_manager/google_secret_manager_secret_iam_policy.dart';
 
 /// Sensitive field paths for `google_secret_manager_secret_iam_policy`.
@@ -15,13 +17,16 @@ final class DataGoogleSecretManagerSecretIamPolicy extends Data {
   DataGoogleSecretManagerSecretIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> secretId,
+    required RefTo<GoogleSecretManagerSecret> secretId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'project': ?project, 'secret_id': secretId},
+         argMap: {
+           'project': ?project,
+           'secret_id': secretId.encodeAs('secret_id'),
+         },
        );
 
   static const String tfType = 'google_secret_manager_secret_iam_policy';

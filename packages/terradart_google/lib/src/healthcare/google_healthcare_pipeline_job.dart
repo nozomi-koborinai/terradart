@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/google_healthcare_dataset.dart'
+    show GoogleHealthcareDataset;
+
 /// Sensitive field paths for `google_healthcare_pipeline_job`.
 const Set<String> _googleHealthcarePipelineJobSensitive = <String>{};
 
@@ -280,7 +283,7 @@ final class HealthcarePipelineJobMergeConfig {
 final class GoogleHealthcarePipelineJob extends Resource {
   GoogleHealthcarePipelineJob(
     super.localName, {
-    required TfArg<String> dataset,
+    required RefTo<GoogleHealthcareDataset> dataset,
     TfArg<String>? deletionPolicy,
     TfArg<bool>? disableLineage,
     TfArg<Map<String, String>>? labels,
@@ -294,7 +297,7 @@ final class GoogleHealthcarePipelineJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dataset': dataset,
+           'dataset': dataset.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'disable_lineage': ?disableLineage,
            'labels': ?labels,

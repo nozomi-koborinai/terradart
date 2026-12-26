@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_env_references`.
 const Set<String> _googleApigeeEnvReferencesSensitive = <String>{};
 
@@ -42,7 +44,7 @@ final class GoogleApigeeEnvReferences extends Resource {
   GoogleApigeeEnvReferences(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> envId,
+    required RefTo<GoogleApigeeEnvironment> envId,
     required TfArg<String> refers,
     required ApigeeEnvReferencesResourceType resourceType,
     TfArg<String>? description,
@@ -55,7 +57,7 @@ final class GoogleApigeeEnvReferences extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'env_id': envId,
+           'env_id': envId.encodeAs('id'),
            'refers': refers,
            'resource_type': resourceType,
            'description': ?description,

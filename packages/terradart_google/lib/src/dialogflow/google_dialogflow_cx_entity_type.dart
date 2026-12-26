@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+
 /// Sensitive field paths for `google_dialogflow_cx_entity_type`.
 const Set<String> _googleDialogflowCxEntityTypeSensitive = <String>{};
 
@@ -104,7 +107,7 @@ final class GoogleDialogflowCxEntityType extends Resource {
     super.localName, {
     required TfArg<String> displayName,
     required DialogflowCxEntityTypeKind kind,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     TfArg<String>? languageCode,
     DialogflowCxEntityTypeAutoExpansionMode? autoExpansionMode,
     TfArg<bool>? enableFuzzyExtraction,
@@ -121,7 +124,7 @@ final class GoogleDialogflowCxEntityType extends Resource {
          argMap: {
            'display_name': displayName,
            'kind': kind,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'language_code': ?languageCode,
            'auto_expansion_mode': ?autoExpansionMode,
            'enable_fuzzy_extraction': ?enableFuzzyExtraction,

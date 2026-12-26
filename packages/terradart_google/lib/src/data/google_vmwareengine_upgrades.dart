@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
+
 /// Sensitive field paths for `google_vmwareengine_upgrades`.
 const Set<String> _googleVmwareengineUpgradesSensitive = <String>{};
 
@@ -13,11 +16,14 @@ final class DataGoogleVmwareengineUpgrades extends Data {
   DataGoogleVmwareengineUpgrades(
     super.localName, {
     TfArg<String>? name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': ?name, 'parent': parent});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'name': ?name, 'parent': parent.encodeAs('id')},
+       );
 
   static const String tfType = 'google_vmwareengine_upgrades';
 

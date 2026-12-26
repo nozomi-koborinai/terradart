@@ -3,7 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../compute/google_compute_router.dart' show GoogleComputeRouter;
+import '../compute/google_compute_router_interface.dart'
+    show GoogleComputeRouterInterface;
+import '../compute/google_compute_router_route_policy.dart'
+    show GoogleComputeRouterRoutePolicy;
 
 /// Sensitive field paths for `google_compute_router_peer`.
 const Set<String> _googleComputeRouterPeerSensitive = <String>{
@@ -164,7 +169,7 @@ final class GoogleComputeRouterPeer extends Resource {
     super.localName, {
     required TfArg<String> name,
     required RefTo<GoogleComputeRouter> router,
-    required TfArg<String> interface,
+    required RefTo<GoogleComputeRouterInterface> interface,
     required TfArg<num> peerAsn,
     TfArg<String>? region,
     TfArg<String>? peerIpAddress,
@@ -179,9 +184,9 @@ final class GoogleComputeRouterPeer extends Resource {
     TfArg<String>? ipv6NexthopAddress,
     TfArg<String>? peerIpv4NexthopAddress,
     TfArg<String>? peerIpv6NexthopAddress,
-    TfArg<List<String>>? exportPolicies,
-    TfArg<List<String>>? importPolicies,
-    TfArg<String>? routerApplianceInstance,
+    TfArg<List<RefTo<GoogleComputeRouterRoutePolicy>>>? exportPolicies,
+    TfArg<List<RefTo<GoogleComputeRouterRoutePolicy>>>? importPolicies,
+    RefTo<GoogleComputeInstance>? routerApplianceInstance,
     TfArg<num>? customLearnedRoutePriority,
     TfArg<bool>? zeroAdvertisedRoutePriority,
     TfArg<bool>? zeroCustomLearnedRoutePriority,
@@ -200,7 +205,7 @@ final class GoogleComputeRouterPeer extends Resource {
          argMap: {
            'name': name,
            'router': router.encodeAs('name'),
-           'interface': interface,
+           'interface': interface.encodeAs('name'),
            'peer_asn': peerAsn,
            'region': ?region,
            'peer_ip_address': ?peerIpAddress,
@@ -215,9 +220,11 @@ final class GoogleComputeRouterPeer extends Resource {
            'ipv6_nexthop_address': ?ipv6NexthopAddress,
            'peer_ipv4_nexthop_address': ?peerIpv4NexthopAddress,
            'peer_ipv6_nexthop_address': ?peerIpv6NexthopAddress,
-           'export_policies': ?exportPolicies,
-           'import_policies': ?importPolicies,
-           'router_appliance_instance': ?routerApplianceInstance,
+           'export_policies': ?exportPolicies?.encodeAs('name'),
+           'import_policies': ?importPolicies?.encodeAs('name'),
+           'router_appliance_instance': ?routerApplianceInstance?.encodeAs(
+             'self_link',
+           ),
            'custom_learned_route_priority': ?customLearnedRoutePriority,
            'zero_advertised_route_priority': ?zeroAdvertisedRoutePriority,
            'zero_custom_learned_route_priority':

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_disk.dart'
+    show GoogleComputeRegionDisk;
 import '../compute/google_compute_region_disk_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_region_disk_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleComputeRegionDiskIamPolicySensitive = <String>{};
 final class DataGoogleComputeRegionDiskIamPolicy extends Data {
   DataGoogleComputeRegionDiskIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeRegionDisk> name,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -22,7 +24,11 @@ final class DataGoogleComputeRegionDiskIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'region': ?region},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'google_compute_region_disk_iam_policy';

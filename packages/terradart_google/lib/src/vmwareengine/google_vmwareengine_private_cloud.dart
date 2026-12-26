@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_network.dart'
+    show GoogleVmwareengineNetwork;
+
 /// Sensitive field paths for `google_vmwareengine_private_cloud`.
 const Set<String> _googleVmwareenginePrivateCloudSensitive = <String>{};
 
@@ -241,12 +244,12 @@ final class VmwareenginePrivateCloudNetworkConfig {
 
   final TfArg<String> managementCidr;
 
-  final TfArg<String>? vmwareEngineNetwork;
+  final RefTo<GoogleVmwareengineNetwork>? vmwareEngineNetwork;
 
   @internal
   Map<String, Object?> encode() => {
     'management_cidr': managementCidr.toTfJson(),
-    'vmware_engine_network': ?vmwareEngineNetwork?.toTfJson(),
+    'vmware_engine_network': ?vmwareEngineNetwork?.encodeAs('id').toTfJson(),
   };
 }
 

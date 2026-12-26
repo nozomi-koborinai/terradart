@@ -31,7 +31,7 @@ curatedDoc: |-
   ///   'vol',
   ///   name: TfArg.literal('data'),
   ///   location: TfArg.literal('us-central1'),
-  ///   storagePool: pool.name,
+  ///   storagePool: pool.ref,
   ///   capacityGib: TfArg.literal('100'),
   ///   protocols: .literal([.nfsv3]),
   ///   shareName: TfArg.literal('data'),

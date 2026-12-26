@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../workstations/google_workstations_workstation_cluster.dart'
+    show GoogleWorkstationsWorkstationCluster;
 
 /// Sensitive field paths for `google_workstations_workstation_config`.
 const Set<String> _googleWorkstationsWorkstationConfigSensitive = <String>{};
@@ -73,12 +77,14 @@ final class WorkstationsWorkstationConfigEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey> kmsKey;
 
-  final TfArg<String> kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount> kmsKeyServiceAccount;
 
   @internal
   Map<String, Object?> encode() => {
     'kms_key': kmsKey.encodeAs('id').toTfJson(),
-    'kms_key_service_account': kmsKeyServiceAccount.toTfJson(),
+    'kms_key_service_account': kmsKeyServiceAccount
+        .encodeAs('email')
+        .toTfJson(),
   };
 }
 
@@ -117,16 +123,16 @@ final class WorkstationsWorkstationConfigEphemeralDirectoriesGcePd {
 
   final TfArg<bool>? readOnly;
 
-  final TfArg<String>? sourceImage;
+  final RefTo<GoogleComputeImage>? sourceImage;
 
-  final TfArg<String>? sourceSnapshot;
+  final RefTo<GoogleComputeSnapshot>? sourceSnapshot;
 
   @internal
   Map<String, Object?> encode() => {
     'disk_type': ?diskType?.toTfJson(),
     'read_only': ?readOnly?.toTfJson(),
-    'source_image': ?sourceImage?.toTfJson(),
-    'source_snapshot': ?sourceSnapshot?.toTfJson(),
+    'source_image': ?sourceImage?.encodeAs('id').toTfJson(),
+    'source_snapshot': ?sourceSnapshot?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -357,14 +363,14 @@ final class WorkstationsWorkstationConfigGceHd {
 
   final TfArg<num>? sizeGb;
 
-  final TfArg<String>? sourceSnapshot;
+  final RefTo<GoogleComputeSnapshot>? sourceSnapshot;
 
   @internal
   Map<String, Object?> encode() => {
     'archive_timeout': ?archiveTimeout?.toTfJson(),
     'reclaim_policy': ?reclaimPolicy?.toTfJson(),
     'size_gb': ?sizeGb?.toTfJson(),
-    'source_snapshot': ?sourceSnapshot?.toTfJson(),
+    'source_snapshot': ?sourceSnapshot?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -413,7 +419,7 @@ final class WorkstationsWorkstationConfigPersistentDirectoriesGcePd {
 
   final TfArg<num>? sizeGb;
 
-  final TfArg<String>? sourceSnapshot;
+  final RefTo<GoogleComputeSnapshot>? sourceSnapshot;
 
   @internal
   Map<String, Object?> encode() => {
@@ -421,7 +427,7 @@ final class WorkstationsWorkstationConfigPersistentDirectoriesGcePd {
     'fs_type': ?fsType?.toTfJson(),
     'reclaim_policy': ?reclaimPolicy?.toTfJson(),
     'size_gb': ?sizeGb?.toTfJson(),
-    'source_snapshot': ?sourceSnapshot?.toTfJson(),
+    'source_snapshot': ?sourceSnapshot?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -475,7 +481,7 @@ final class WorkstationsWorkstationConfigReadinessChecks {
 /// GoogleWorkstationsWorkstationConfig(
 ///   'cfg',
 ///   workstationConfigId: TfArg.literal('dev'),
-///   workstationClusterId: cluster.workstationClusterId,
+///   workstationClusterId: cluster.ref,
 ///   location: TfArg.literal('us-central1'),
 ///   host: WorkstationsWorkstationConfigHost(
 ///     gceInstance: .new(
@@ -489,7 +495,7 @@ final class GoogleWorkstationsWorkstationConfig extends Resource {
   GoogleWorkstationsWorkstationConfig(
     super.localName, {
     required TfArg<String> workstationConfigId,
-    required TfArg<String> workstationClusterId,
+    required RefTo<GoogleWorkstationsWorkstationCluster> workstationClusterId,
     required TfArg<String> location,
     TfArg<String>? displayName,
     TfArg<Map<String, String>>? labels,
@@ -519,7 +525,9 @@ final class GoogleWorkstationsWorkstationConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'workstation_config_id': workstationConfigId,
-           'workstation_cluster_id': workstationClusterId,
+           'workstation_cluster_id': workstationClusterId.encodeAs(
+             'workstation_cluster_id',
+           ),
            'location': location,
            'display_name': ?displayName,
            'labels': ?labels,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_build/google_cloudbuildv2_repository.dart'
+    show GoogleCloudbuildv2Repository;
+
 /// Sensitive field paths for `google_clouddeploy_custom_target_type`.
 const Set<String> _googleClouddeployCustomTargetTypeSensitive = <String>{};
 
@@ -175,13 +178,13 @@ final class ClouddeployCustomTargetTypeGoogleCloudBuildRepo {
 
   final TfArg<String>? ref;
 
-  final TfArg<String> repository;
+  final RefTo<GoogleCloudbuildv2Repository> repository;
 
   @internal
   Map<String, Object?> encode() => {
     'path': ?path?.toTfJson(),
     'ref': ?ref?.toTfJson(),
-    'repository': repository.toTfJson(),
+    'repository': repository.encodeAs('id').toTfJson(),
   };
 }
 

@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_aspect_type.dart'
+    show GoogleDataplexAspectType;
+import '../dataplex/google_dataplex_entry_group.dart'
+    show GoogleDataplexEntryGroup;
+import '../dataplex/google_dataplex_entry_type.dart'
+    show GoogleDataplexEntryType;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_dataplex_metadata_feed`.
@@ -18,17 +24,17 @@ final class DataplexMetadataFeedFilters {
     this.entryTypes,
   });
 
-  final TfArg<List<String>>? aspectTypes;
+  final TfArg<List<RefTo<GoogleDataplexAspectType>>>? aspectTypes;
 
   final EnumList<DataplexMetadataFeedChangeTypes>? changeTypes;
 
-  final TfArg<List<String>>? entryTypes;
+  final TfArg<List<RefTo<GoogleDataplexEntryType>>>? entryTypes;
 
   @internal
   Map<String, Object?> encode() => {
-    'aspect_types': ?aspectTypes?.toTfJson(),
+    'aspect_types': ?aspectTypes?.encodeAs('id').toTfJson(),
     'change_types': ?changeTypes?.toTfJson(),
-    'entry_types': ?entryTypes?.toTfJson(),
+    'entry_types': ?entryTypes?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -68,7 +74,7 @@ final class DataplexMetadataFeedScope {
     this.projects,
   });
 
-  final TfArg<List<String>>? entryGroups;
+  final TfArg<List<RefTo<GoogleDataplexEntryGroup>>>? entryGroups;
 
   final TfArg<bool>? organizationLevel;
 
@@ -76,7 +82,7 @@ final class DataplexMetadataFeedScope {
 
   @internal
   Map<String, Object?> encode() => {
-    'entry_groups': ?entryGroups?.toTfJson(),
+    'entry_groups': ?entryGroups?.encodeAs('id').toTfJson(),
     'organization_level': ?organizationLevel?.toTfJson(),
     'projects': ?projects?.toTfJson(),
   };

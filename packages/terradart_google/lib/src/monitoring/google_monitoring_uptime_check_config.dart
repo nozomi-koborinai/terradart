@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_functions/google_cloudfunctions2_function.dart'
+    show GoogleCloudfunctions2Function;
 import '../monitoring/google_monitoring_group.dart' show GoogleMonitoringGroup;
 
 /// Sensitive field paths for `google_monitoring_uptime_check_config`.
@@ -765,10 +767,10 @@ final class MonitoringUptimeCheckConfigSyntheticMonitor {
 final class MonitoringUptimeCheckConfigCloudFunctionV2 {
   const MonitoringUptimeCheckConfigCloudFunctionV2({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GoogleCloudfunctions2Function> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `tcp_check` block of

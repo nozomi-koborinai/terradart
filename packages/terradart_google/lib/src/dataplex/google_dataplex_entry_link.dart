@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_entry.dart' show GoogleDataplexEntry;
+import '../dataplex/google_dataplex_entry_group.dart'
+    show GoogleDataplexEntryGroup;
+
 /// Sensitive field paths for `google_dataplex_entry_link`.
 const Set<String> _googleDataplexEntryLinkSensitive = <String>{};
 
@@ -48,7 +52,7 @@ final class DataplexEntryLinkEntryReferences {
     this.type,
   });
 
-  final TfArg<String> name;
+  final RefTo<GoogleDataplexEntry> name;
 
   final TfArg<String>? path;
 
@@ -56,7 +60,7 @@ final class DataplexEntryLinkEntryReferences {
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'path': ?path?.toTfJson(),
     'type': ?type?.toTfJson(),
   };
@@ -91,7 +95,7 @@ extension type const DataplexEntryLinkEntryReferencesType._(TfArg<String> _)
 final class GoogleDataplexEntryLink extends Resource {
   GoogleDataplexEntryLink(
     super.localName, {
-    required TfArg<String> entryGroupId,
+    required RefTo<GoogleDataplexEntryGroup> entryGroupId,
     required TfArg<String> entryLinkId,
     required TfArg<String> entryLinkType,
     required TfArg<String> location,
@@ -106,7 +110,7 @@ final class GoogleDataplexEntryLink extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'entry_group_id': entryGroupId,
+           'entry_group_id': entryGroupId.encodeAs('entry_group_id'),
            'entry_link_id': entryLinkId,
            'entry_link_type': entryLinkType,
            'location': location,

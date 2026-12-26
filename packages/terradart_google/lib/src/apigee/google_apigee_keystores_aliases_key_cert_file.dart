@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_env_keystore.dart' show GoogleApigeeEnvKeystore;
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_keystores_aliases_key_cert_file`.
 const Set<String> _googleApigeeKeystoresAliasesKeyCertFileSensitive = <String>{
   'key',
@@ -28,8 +31,8 @@ final class GoogleApigeeKeystoresAliasesKeyCertFile extends Resource {
     super.localName, {
     required TfArg<String> alias,
     required TfArg<String> orgId,
-    required TfArg<String> environment,
-    required TfArg<String> keystore,
+    required RefTo<GoogleApigeeEnvironment> environment,
+    required RefTo<GoogleApigeeEnvKeystore> keystore,
     required TfArg<String> cert,
     Sensitive<String>? key,
     Sensitive<String>? password,
@@ -42,8 +45,8 @@ final class GoogleApigeeKeystoresAliasesKeyCertFile extends Resource {
          argMap: {
            'alias': alias,
            'org_id': orgId,
-           'environment': environment,
-           'keystore': keystore,
+           'environment': environment.encodeAs('name'),
+           'keystore': keystore.encodeAs('name'),
            'cert': cert,
            'key': ?key,
            'password': ?password,

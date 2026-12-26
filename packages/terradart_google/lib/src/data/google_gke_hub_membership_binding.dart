@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_membership.dart'
+    show GoogleGkeHubMembership;
 import '../container/google_gke_hub_membership_binding.dart';
 
 /// Sensitive field paths for `google_gke_hub_membership_binding`.
@@ -16,7 +18,7 @@ final class DataGoogleGkeHubMembershipBinding extends Data {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> membershipBindingId,
-    required TfArg<String> membershipId,
+    required RefTo<GoogleGkeHubMembership> membershipId,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -26,7 +28,7 @@ final class DataGoogleGkeHubMembershipBinding extends Data {
          argMap: {
            'location': location,
            'membership_binding_id': membershipBindingId,
-           'membership_id': membershipId,
+           'membership_id': membershipId.encodeAs('membership_id'),
            'project': ?project,
          },
        );

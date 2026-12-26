@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_reservation.dart'
+    show GoogleComputeReservation;
+
 /// Sensitive field paths for `google_compute_reservation_sub_block`.
 const Set<String> _googleComputeReservationSubBlockSensitive = <String>{};
 
@@ -14,7 +17,7 @@ final class DataGoogleComputeReservationSubBlock extends Data {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? project,
-    required TfArg<String> reservation,
+    required RefTo<GoogleComputeReservation> reservation,
     required TfArg<String> reservationBlock,
     TfArg<String>? zone,
     super.dependsOn,
@@ -25,7 +28,7 @@ final class DataGoogleComputeReservationSubBlock extends Data {
          argMap: {
            'name': name,
            'project': ?project,
-           'reservation': reservation,
+           'reservation': reservation.encodeAs('name'),
            'reservation_block': reservationBlock,
            'zone': ?zone,
          },

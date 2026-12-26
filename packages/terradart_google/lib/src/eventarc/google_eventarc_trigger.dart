@@ -3,8 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../eventarc/google_eventarc_channel.dart' show GoogleEventarcChannel;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../workflows/google_workflows_workflow.dart'
+    show GoogleWorkflowsWorkflow;
 
 /// Sensitive field paths for `google_eventarc_trigger`.
 const Set<String> _googleEventarcTriggerSensitive = <String>{};
@@ -37,7 +42,7 @@ final class EventarcTriggerDestination {
     this.networkConfig,
   });
 
-  final TfArg<String>? workflow;
+  final RefTo<GoogleWorkflowsWorkflow>? workflow;
 
   final EventarcTriggerCloudRunService? cloudRunService;
 
@@ -49,7 +54,7 @@ final class EventarcTriggerDestination {
 
   @internal
   Map<String, Object?> encode() => {
-    'workflow': ?workflow?.toTfJson(),
+    'workflow': ?workflow?.encodeAs('id').toTfJson(),
     'cloud_run_service': ?cloudRunService?.encode(),
     'gke': ?gke?.encode(),
     'http_endpoint': ?httpEndpoint?.encode(),
@@ -131,11 +136,11 @@ final class EventarcTriggerHttpEndpoint {
 final class EventarcTriggerNetworkConfig {
   const EventarcTriggerNetworkConfig({required this.networkAttachment});
 
-  final TfArg<String> networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment> networkAttachment;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': networkAttachment.toTfJson(),
+    'network_attachment': networkAttachment.encodeAs('id').toTfJson(),
   };
 }
 
@@ -283,7 +288,7 @@ final class GoogleEventarcTrigger extends Resource {
     required EventarcTriggerDestination destination,
     EventarcTriggerTransport? transport,
     RefTo<GoogleServiceAccount>? serviceAccount,
-    TfArg<String>? channel,
+    RefTo<GoogleEventarcChannel>? channel,
     TfArg<String>? eventDataContentType,
     EventarcTriggerRetryPolicy? retryPolicy,
     TfArg<Map<String, String>>? labels,
@@ -305,7 +310,7 @@ final class GoogleEventarcTrigger extends Resource {
            if (transport != null)
              'transport': TfArg.literal(transport.encode()),
            'service_account': ?serviceAccount?.encodeAs('email'),
-           'channel': ?channel,
+           'channel': ?channel?.encodeAs('id'),
            'event_data_content_type': ?eventDataContentType,
            if (retryPolicy != null)
              'retry_policy': TfArg.literal(retryPolicy.encode()),

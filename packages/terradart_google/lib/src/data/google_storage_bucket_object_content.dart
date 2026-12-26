@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_bucket_object.dart'
+    show GoogleStorageBucketObject;
 
 /// Sensitive field paths for `google_storage_bucket_object_content`.
 const Set<String> _googleStorageBucketObjectContentSensitive = <String>{};
@@ -16,7 +18,7 @@ final class DataGoogleStorageBucketObjectContent extends Data {
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
     TfArg<String>? content,
-    required TfArg<String> name,
+    required RefTo<GoogleStorageBucketObject> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +27,7 @@ final class DataGoogleStorageBucketObjectContent extends Data {
          argMap: {
            'bucket': bucket.encodeAs('name'),
            'content': ?content,
-           'name': name,
+           'name': name.encodeAs('name'),
          },
        );
 

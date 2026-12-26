@@ -30,9 +30,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain_resource',
           dartName: 'domainResource',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleActiveDirectoryDomain',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'labels',
@@ -225,9 +226,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api',
           dartName: 'api',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleApiGatewayApi',
+          attribute: 'api_id',
         ),
         MigrateSlot(
           tfName: 'api_config_id',
@@ -734,9 +736,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'api_config',
           dartName: 'apiConfig',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleApiGatewayApiConfig',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -1095,9 +1098,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'data_exchange_id',
           dartName: 'dataExchangeId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleBigqueryAnalyticsHubDataExchange',
+          attribute: 'data_exchange_id',
         ),
         MigrateSlot(
           tfName: 'data_exchange_location',
@@ -2283,9 +2287,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_machine_image',
           dartName: 'sourceMachineImage',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleComputeMachineImage',
+          attribute: 'self_link',
         ),
         MigrateSlot(
           tfName: 'tags',
@@ -4102,9 +4107,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'template_id',
           dartName: 'templateId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseAiLogicPromptTemplate',
+          attribute: 'template_id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -4557,9 +4563,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'site_id',
           dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseHostingSite',
+          attribute: 'site_id',
         ),
       ],
       getters: <MigrateGetter>[
@@ -4652,9 +4659,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'site_id',
           dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseHostingSite',
+          attribute: 'site_id',
         ),
         MigrateSlot(
           tfName: 'wait_dns_verification',
@@ -4764,9 +4772,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'channel_id',
           dartName: 'channelId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseHostingChannel',
+          attribute: 'channel_id',
         ),
         MigrateSlot(
           tfName: 'message',
@@ -4778,9 +4787,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'site_id',
           dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseHostingSite',
+          attribute: 'site_id',
         ),
         MigrateSlot(
           tfName: 'type',
@@ -4838,9 +4848,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'app_id',
           dartName: 'appId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseWebApp',
+          attribute: 'app_id',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -4900,9 +4911,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'site_id',
           dartName: 'siteId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleFirebaseHostingSite',
+          attribute: 'site_id',
         ),
         MigrateSlot(
           tfName: 'config',
@@ -4970,9 +4982,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'bucket_id',
           dartName: 'bucketId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleStorageBucket',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -5185,9 +5198,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'membership_id',
           dartName: 'membershipId',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleGkeHubMembership',
+          attribute: 'membership_id',
         ),
         MigrateSlot(
           tfName: 'membership_rbac_role_binding_id',
@@ -5536,9 +5550,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sac_realm',
           dartName: 'sacRealm',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleNetworkSecuritySacRealm',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'time_zone',
@@ -6222,9 +6237,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'parent',
           dartName: 'parent',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleRuntimeconfigConfig',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'project',
@@ -8672,9 +8688,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_agent',
           dartName: 'targetAgent',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleCesAgent',
+          attribute: 'id',
         ),
       ],
     ),
@@ -8841,9 +8858,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'target_agent',
           dartName: 'targetAgent',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesAgent',
+          attribute: 'id',
         ),
       ],
     ),
@@ -8867,9 +8885,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool',
           dartName: 'tool',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesTool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'toolset_tool',
@@ -8901,9 +8920,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool',
           dartName: 'tool',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesTool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'toolset_tool',
@@ -8975,9 +8995,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool',
           dartName: 'tool',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesTool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'toolset_tool',
@@ -9151,9 +9172,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool',
           dartName: 'tool',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesTool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'toolset_tool',
@@ -9206,9 +9228,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool',
           dartName: 'tool',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesTool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'toolset_tool',
@@ -9254,9 +9277,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'tool',
           dartName: 'tool',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleCesTool',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'toolset_tool',
@@ -10189,9 +10213,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'network_attachment',
           dartName: 'networkAttachment',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleComputeNetworkAttachment',
+          attribute: 'self_link',
         ),
         MigrateSlot(
           tfName: 'network_ip',
@@ -10589,9 +10614,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'kms_key_service_account',
               dartName: 'kmsKeyServiceAccount',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'String',
+              dartType: 'GoogleServiceAccount',
+              attribute: 'email',
             ),
             MigrateSlot(
               tfName: 'raw_key',
@@ -10661,9 +10687,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kms_key_service_account',
           dartName: 'kmsKeyServiceAccount',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleServiceAccount',
+          attribute: 'email',
         ),
         MigrateSlot(
           tfName: 'raw_key',
@@ -10999,9 +11026,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
             MigrateSlot(
               tfName: 'name',
               dartName: 'name',
-              kind: MigrateSlotKind.scalar,
+              kind: MigrateSlotKind.reference,
               required: false,
-              dartType: 'String',
+              dartType: 'GoogleTagsTagValue',
+              attribute: 'id',
             ),
           ],
         ),
@@ -11155,9 +11183,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'eventarc_channel',
           dartName: 'eventarcChannel',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleEventarcChannel',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'extension_ref',
@@ -11665,9 +11694,11 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'instances',
           dartName: 'instances',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'GoogleComputeInstance',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'zones',
@@ -12781,9 +12812,10 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'source_disk',
           dartName: 'sourceDisk',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'String',
+          dartType: 'GoogleComputeDisk',
+          attribute: 'id',
         ),
       ],
     ),

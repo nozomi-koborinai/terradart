@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup_dr/google_backup_dr_auto_protection_policy.dart'
+    show GoogleBackupDrAutoProtectionPolicy;
+
 /// Sensitive field paths for `google_backup_dr_auto_protection_policy_binding`.
 const Set<String> _googleBackupDrAutoProtectionPolicyBindingSensitive =
     <String>{};
@@ -15,7 +18,7 @@ final class GoogleBackupDrAutoProtectionPolicyBinding extends Resource {
   GoogleBackupDrAutoProtectionPolicyBinding(
     super.localName, {
     required TfArg<String> autoProtectionPolicyBindingId,
-    required TfArg<String> autoProtectionPolicyId,
+    required RefTo<GoogleBackupDrAutoProtectionPolicy> autoProtectionPolicyId,
     TfArg<String>? deletionPolicy,
     required TfArg<String> location,
     TfArg<String>? project,
@@ -29,7 +32,9 @@ final class GoogleBackupDrAutoProtectionPolicyBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'auto_protection_policy_binding_id': autoProtectionPolicyBindingId,
-           'auto_protection_policy_id': autoProtectionPolicyId,
+           'auto_protection_policy_id': autoProtectionPolicyId.encodeAs(
+             'auto_protection_policy_id',
+           ),
            'deletion_policy': ?deletionPolicy,
            'location': location,
            'project': ?project,

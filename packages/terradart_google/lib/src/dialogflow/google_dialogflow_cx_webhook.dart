@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_dialogflow_cx_webhook`.
@@ -256,7 +258,7 @@ final class GoogleDialogflowCxWebhook extends Resource {
   GoogleDialogflowCxWebhook(
     super.localName, {
     required TfArg<String> displayName,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     TfArg<String>? timeout,
     TfArg<bool>? disabled,
     TfArg<bool>? enableStackdriverLogging,
@@ -273,7 +275,7 @@ final class GoogleDialogflowCxWebhook extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'timeout': ?timeout,
            'disabled': ?disabled,
            'enable_stackdriver_logging': ?enableStackdriverLogging,

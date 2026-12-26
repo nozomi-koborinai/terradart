@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
+
 /// Sensitive field paths for `google_discovery_engine_recommendation_engine`.
 const Set<String> _googleDiscoveryEngineRecommendationEngineSensitive =
     <String>{};
@@ -332,7 +335,7 @@ final class GoogleDiscoveryEngineRecommendationEngine extends Resource {
     required DiscoveryEngineRecommendationEngineLocation location,
     required TfArg<String> engineId,
     required TfArg<String> displayName,
-    required TfArg<List<String>> dataStoreIds,
+    required TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStoreIds,
     DiscoveryEngineRecommendationEngineIndustryVertical? industryVertical,
     DiscoveryEngineRecommendationEngineMediaRecommendationEngineConfig?
     mediaRecommendationEngineConfig,
@@ -349,7 +352,7 @@ final class GoogleDiscoveryEngineRecommendationEngine extends Resource {
            'location': location,
            'engine_id': engineId,
            'display_name': displayName,
-           'data_store_ids': dataStoreIds,
+           'data_store_ids': dataStoreIds.encodeAs('data_store_id'),
            'industry_vertical': ?industryVertical,
            if (mediaRecommendationEngineConfig != null)
              'media_recommendation_engine_config': TfArg.literal(

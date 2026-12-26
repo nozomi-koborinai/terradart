@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../vmwareengine/google_vmwareengine_external_address.dart';
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
 
 /// Sensitive field paths for `google_vmwareengine_external_address`.
 const Set<String> _googleVmwareengineExternalAddressSensitive = <String>{};
@@ -15,11 +17,14 @@ final class DataGoogleVmwareengineExternalAddress extends Data {
   DataGoogleVmwareengineExternalAddress(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'name': name, 'parent': parent.encodeAs('id')},
+       );
 
   static const String tfType = 'google_vmwareengine_external_address';
 

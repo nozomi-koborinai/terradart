@@ -4,9 +4,16 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_node_group.dart' show GoogleComputeNodeGroup;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../container/google_container_cluster.dart' show GoogleContainerCluster;
+import '../dataproc/google_dataproc_autoscaling_policy.dart'
+    show GoogleDataprocAutoscalingPolicy;
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_dataproc_cluster`.
 const Set<String> _googleDataprocClusterSensitive = <String>{};
@@ -46,9 +53,9 @@ final class DataprocClusterConfig {
 
   final DataprocClusterEngine? engine;
 
-  final TfArg<String>? stagingBucket;
+  final RefTo<GoogleStorageBucket>? stagingBucket;
 
-  final TfArg<String>? tempBucket;
+  final RefTo<GoogleStorageBucket>? tempBucket;
 
   final DataprocClusterAutoscalingConfig? autoscalingConfig;
 
@@ -90,8 +97,8 @@ final class DataprocClusterConfig {
     'cluster_tier': ?clusterTier?.toTfJson(),
     'cluster_type': ?clusterType?.toTfJson(),
     'engine': ?engine?.toTfJson(),
-    'staging_bucket': ?stagingBucket?.toTfJson(),
-    'temp_bucket': ?tempBucket?.toTfJson(),
+    'staging_bucket': ?stagingBucket?.encodeAs('name').toTfJson(),
+    'temp_bucket': ?tempBucket?.encodeAs('name').toTfJson(),
     'autoscaling_config': ?autoscalingConfig?.encode(),
     if (auxiliaryNodeGroups != null)
       'auxiliary_node_groups': [
@@ -179,10 +186,12 @@ extension type const DataprocClusterEngine._(TfArg<String> _)
 final class DataprocClusterAutoscalingConfig {
   const DataprocClusterAutoscalingConfig({required this.policyUri});
 
-  final TfArg<String> policyUri;
+  final RefTo<GoogleDataprocAutoscalingPolicy> policyUri;
 
   @internal
-  Map<String, Object?> encode() => {'policy_uri': policyUri.toTfJson()};
+  Map<String, Object?> encode() => {
+    'policy_uri': policyUri.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `cluster_config.auxiliary_node_groups` block of
@@ -588,10 +597,12 @@ extension type const DataprocClusterTargetShape._(TfArg<String> _)
 final class DataprocClusterNodeGroupAffinity {
   const DataprocClusterNodeGroupAffinity({required this.nodeGroupUri});
 
-  final TfArg<String> nodeGroupUri;
+  final RefTo<GoogleComputeNodeGroup> nodeGroupUri;
 
   @internal
-  Map<String, Object?> encode() => {'node_group_uri': nodeGroupUri.toTfJson()};
+  Map<String, Object?> encode() => {
+    'node_group_uri': nodeGroupUri.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `cluster_config.gce_cluster_config.reservation_affinity` block of
@@ -967,11 +978,13 @@ final class DataprocClusterMetastoreConfig {
     required this.dataprocMetastoreService,
   });
 
-  final TfArg<String> dataprocMetastoreService;
+  final RefTo<GoogleDataprocMetastoreService> dataprocMetastoreService;
 
   @internal
   Map<String, Object?> encode() => {
-    'dataproc_metastore_service': dataprocMetastoreService.toTfJson(),
+    'dataproc_metastore_service': dataprocMetastoreService
+        .encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -1443,11 +1456,13 @@ final class DataprocClusterAuxiliaryServicesConfigMetastoreConfig {
     this.dataprocMetastoreService,
   });
 
-  final TfArg<String>? dataprocMetastoreService;
+  final RefTo<GoogleDataprocMetastoreService>? dataprocMetastoreService;
 
   @internal
   Map<String, Object?> encode() => {
-    'dataproc_metastore_service': ?dataprocMetastoreService?.toTfJson(),
+    'dataproc_metastore_service': ?dataprocMetastoreService
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -1498,13 +1513,13 @@ final class DataprocClusterGkeClusterConfig {
     this.nodePoolTarget,
   });
 
-  final TfArg<String>? gkeClusterTarget;
+  final RefTo<GoogleContainerCluster>? gkeClusterTarget;
 
   final List<DataprocClusterNodePoolTarget>? nodePoolTarget;
 
   @internal
   Map<String, Object?> encode() => {
-    'gke_cluster_target': ?gkeClusterTarget?.toTfJson(),
+    'gke_cluster_target': ?gkeClusterTarget?.encodeAs('id').toTfJson(),
     if (nodePoolTarget != null)
       'node_pool_target': [for (final e in nodePoolTarget!) e.encode()],
   };

@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../database_migration/google_database_migration_service_private_connection.dart'
+    show GoogleDatabaseMigrationServicePrivateConnection;
+import '../sql/google_sql_database_instance.dart'
+    show GoogleSqlDatabaseInstance;
 
 /// Sensitive field paths for `google_database_migration_service_connection_profile`.
 const Set<String> _googleDatabaseMigrationServiceConnectionProfileSensitive =
@@ -1020,11 +1024,12 @@ final class DatabaseMigrationServiceConnectionProfilePrivateConnectivity {
     required this.privateConnection,
   });
 
-  final TfArg<String> privateConnection;
+  final RefTo<GoogleDatabaseMigrationServicePrivateConnection>
+  privateConnection;
 
   @internal
   Map<String, Object?> encode() => {
-    'private_connection': privateConnection.toTfJson(),
+    'private_connection': privateConnection.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1080,7 +1085,7 @@ final class DatabaseMigrationServiceConnectionProfilePostgresql {
 
   final TfArg<String>? alloydbClusterId;
 
-  final TfArg<String>? cloudSqlId;
+  final RefTo<GoogleSqlDatabaseInstance>? cloudSqlId;
 
   final TfArg<String>? database;
 
@@ -1100,7 +1105,7 @@ final class DatabaseMigrationServiceConnectionProfilePostgresql {
   @internal
   Map<String, Object?> encode() => {
     'alloydb_cluster_id': ?alloydbClusterId?.toTfJson(),
-    'cloud_sql_id': ?cloudSqlId?.toTfJson(),
+    'cloud_sql_id': ?cloudSqlId?.encodeAs('name').toTfJson(),
     'database': ?database?.toTfJson(),
     'host': ?host?.toTfJson(),
     'password': ?password?.toTfJson(),

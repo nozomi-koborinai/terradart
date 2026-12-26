@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../alloydb/google_alloydb_backup.dart' show GoogleAlloydbBackup;
 import '../compute/google_compute_global_address.dart'
     show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
@@ -691,10 +692,12 @@ final class AlloydbClusterPscConfig {
 final class AlloydbClusterRestoreBackupSource {
   const AlloydbClusterRestoreBackupSource({required this.backupName});
 
-  final TfArg<String> backupName;
+  final RefTo<GoogleAlloydbBackup> backupName;
 
   @internal
-  Map<String, Object?> encode() => {'backup_name': backupName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'backup_name': backupName.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `restore_backupdr_backup_source` block of
@@ -738,13 +741,13 @@ final class AlloydbClusterRestoreContinuousBackupSource {
     required this.pointInTime,
   });
 
-  final TfArg<String> cluster;
+  final RefTo<GoogleAlloydbCluster> cluster;
 
   final TfArg<String> pointInTime;
 
   @internal
   Map<String, Object?> encode() => {
-    'cluster': cluster.toTfJson(),
+    'cluster': cluster.encodeAs('name').toTfJson(),
     'point_in_time': pointInTime.toTfJson(),
   };
 }
@@ -755,11 +758,11 @@ final class AlloydbClusterRestoreContinuousBackupSource {
 final class AlloydbClusterSecondaryConfig {
   const AlloydbClusterSecondaryConfig({required this.primaryClusterName});
 
-  final TfArg<String> primaryClusterName;
+  final RefTo<GoogleAlloydbCluster> primaryClusterName;
 
   @internal
   Map<String, Object?> encode() => {
-    'primary_cluster_name': primaryClusterName.toTfJson(),
+    'primary_cluster_name': primaryClusterName.encodeAs('name').toTfJson(),
   };
 }
 
@@ -791,7 +794,7 @@ final class AlloydbClusterSecondaryConfig {
 ///   'psa',
 ///   network: vpc.ref,
 ///   service: .literal('servicenetworking.googleapis.com'),
-///   reservedPeeringRanges: .literal(['psa-range']),
+///   reservedPeeringRanges: .literal([.literal('psa-range')]),
 /// ));
 /// GoogleAlloydbCluster(
 ///   'app',

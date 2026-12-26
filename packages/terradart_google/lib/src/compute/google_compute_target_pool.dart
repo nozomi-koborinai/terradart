@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_http_health_check.dart'
+    show GoogleComputeHttpHealthCheck;
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
+
 /// Sensitive field paths for `google_compute_target_pool`.
 const Set<String> _googleComputeTargetPoolSensitive = <String>{};
 
@@ -64,8 +68,8 @@ final class GoogleComputeTargetPool extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<String>? description,
-    TfArg<List<String>>? instances,
-    TfArg<List<String>>? healthChecks,
+    TfArg<List<RefTo<GoogleComputeInstance>>>? instances,
+    TfArg<List<RefTo<GoogleComputeHttpHealthCheck>>>? healthChecks,
     ComputeTargetPoolSessionAffinity? sessionAffinity,
     TfArg<String>? backupPool,
     TfArg<num>? failoverRatio,
@@ -81,8 +85,8 @@ final class GoogleComputeTargetPool extends Resource {
            'name': name,
            'region': ?region,
            'description': ?description,
-           'instances': ?instances,
-           'health_checks': ?healthChecks,
+           'instances': ?instances?.encodeAs('self_link'),
+           'health_checks': ?healthChecks?.encodeAs('self_link'),
            'session_affinity': ?sessionAffinity,
            'backup_pool': ?backupPool,
            'failover_ratio': ?failoverRatio,

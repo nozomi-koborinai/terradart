@@ -290,8 +290,10 @@ final class DataplexCatalogStack extends Stack {
         ),
         filters: DataplexMetadataFeedFilters(
           entryTypes: .literal([
-            'projects/${current.number.interpolation}/locations/us-central1'
-                '/entryTypes/terradart-dataset',
+            .expression(
+              'projects/${current.number.interpolation}/locations/us-central1'
+              '/entryTypes/terradart-dataset',
+            ),
           ]),
         ),
         pubsubTopic: catalogChangesTopic.ref,
@@ -368,7 +370,7 @@ final class DataplexCatalogStack extends Stack {
         ),
         entryReferences: [
           DataplexEntryLinkEntryReferences(
-            name: customerDatasetEntry.name,
+            name: customerDatasetEntry.ref,
             type: .source,
           ),
           DataplexEntryLinkEntryReferences(

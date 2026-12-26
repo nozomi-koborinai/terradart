@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_featurestore_entitytype.dart'
+    show GoogleVertexAiFeaturestoreEntitytype;
+
 /// Sensitive field paths for `google_vertex_ai_featurestore_entitytype_feature`.
 const Set<String> _googleVertexAiFeaturestoreEntitytypeFeatureSensitive =
     <String>{};
@@ -90,7 +93,7 @@ extension type const VertexAiFeaturestoreEntitytypeFeatureValueType._(
 /// ));
 /// GoogleVertexAiFeaturestoreEntitytypeFeature(
 ///   'age',
-///   entitytype: entity.name,
+///   entitytype: entity.ref,
 ///   name: TfArg.literal('age'),
 ///   valueType: .int64,
 /// );
@@ -98,7 +101,7 @@ extension type const VertexAiFeaturestoreEntitytypeFeatureValueType._(
 final class GoogleVertexAiFeaturestoreEntitytypeFeature extends Resource {
   GoogleVertexAiFeaturestoreEntitytypeFeature(
     super.localName, {
-    required TfArg<String> entitytype,
+    required RefTo<GoogleVertexAiFeaturestoreEntitytype> entitytype,
     TfArg<String>? name,
     required VertexAiFeaturestoreEntitytypeFeatureValueType valueType,
     TfArg<String>? description,
@@ -111,7 +114,7 @@ final class GoogleVertexAiFeaturestoreEntitytypeFeature extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'entitytype': entitytype,
+           'entitytype': entitytype.encodeAs('id'),
            'name': ?name,
            'value_type': valueType,
            'description': ?description,

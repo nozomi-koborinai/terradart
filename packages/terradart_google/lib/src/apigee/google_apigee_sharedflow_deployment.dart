@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+import '../apigee/google_apigee_sharedflow.dart' show GoogleApigeeSharedflow;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_apigee_sharedflow_deployment`.
@@ -23,8 +25,8 @@ final class GoogleApigeeSharedflowDeployment extends Resource {
   GoogleApigeeSharedflowDeployment(
     super.localName, {
     required TfArg<String> orgId,
-    required TfArg<String> environment,
-    required TfArg<String> sharedflowId,
+    required RefTo<GoogleApigeeEnvironment> environment,
+    required RefTo<GoogleApigeeSharedflow> sharedflowId,
     required TfArg<String> revision,
     RefTo<GoogleServiceAccount>? serviceAccount,
     TfArg<String>? deletionPolicy,
@@ -36,8 +38,8 @@ final class GoogleApigeeSharedflowDeployment extends Resource {
          terraformType: tfType,
          argMap: {
            'org_id': orgId,
-           'environment': environment,
-           'sharedflow_id': sharedflowId,
+           'environment': environment.encodeAs('name'),
+           'sharedflow_id': sharedflowId.encodeAs('name'),
            'revision': revision,
            'service_account': ?serviceAccount?.encodeAs('email'),
            'deletion_policy': ?deletionPolicy,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_membership.dart'
+    show GoogleGkeHubMembership;
 import '../container/google_gke_hub_scope.dart' show GoogleGkeHubScope;
 
 /// Sensitive field paths for `google_gke_hub_membership_binding`.
@@ -25,7 +27,7 @@ final class GoogleGkeHubMembershipBinding extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     required TfArg<String> membershipBindingId,
-    required TfArg<String> membershipId,
+    required RefTo<GoogleGkeHubMembership> membershipId,
     TfArg<String>? project,
     required RefTo<GoogleGkeHubScope> scope,
     super.lifecycle,
@@ -39,7 +41,7 @@ final class GoogleGkeHubMembershipBinding extends Resource {
            'labels': ?labels,
            'location': location,
            'membership_binding_id': membershipBindingId,
-           'membership_id': membershipId,
+           'membership_id': membershipId.encodeAs('membership_id'),
            'project': ?project,
            'scope': scope.encodeAs('name'),
          },

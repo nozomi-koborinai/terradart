@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_public_delegated_prefix.dart'
+    show GoogleComputePublicDelegatedPrefix;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 
 /// Sensitive field paths for `google_compute_address`.
@@ -152,7 +154,7 @@ final class GoogleComputeAddress extends Resource {
     Ipv6EndpointType? ipv6EndpointType,
     RefTo<GoogleComputeNetwork>? network,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
-    TfArg<String>? ipCollection,
+    RefTo<GoogleComputePublicDelegatedPrefix>? ipCollection,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -175,7 +177,7 @@ final class GoogleComputeAddress extends Resource {
            'ipv6_endpoint_type': ?ipv6EndpointType,
            'network': ?network?.encodeAs('id'),
            'subnetwork': ?subnetwork?.encodeAs('id'),
-           'ip_collection': ?ipCollection,
+           'ip_collection': ?ipCollection?.encodeAs('self_link'),
            'labels': ?labels,
            'description': ?description,
            'deletion_policy': ?deletionPolicy,

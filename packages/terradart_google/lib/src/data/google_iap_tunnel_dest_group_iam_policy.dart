@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iap/google_iap_tunnel_dest_group.dart' show GoogleIapTunnelDestGroup;
 import '../iap/google_iap_tunnel_dest_group_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_tunnel_dest_group_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleIapTunnelDestGroupIamPolicySensitive = <String>{};
 final class DataGoogleIapTunnelDestGroupIamPolicy extends Data {
   DataGoogleIapTunnelDestGroupIamPolicy(
     super.localName, {
-    required TfArg<String> destGroup,
+    required RefTo<GoogleIapTunnelDestGroup> destGroup,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class DataGoogleIapTunnelDestGroupIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'dest_group': destGroup,
+           'dest_group': destGroup.encodeAs('group_name'),
            'project': ?project,
            'region': ?region,
          },

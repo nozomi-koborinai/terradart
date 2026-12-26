@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_environment_debugmask`.
 const Set<String> _googleApigeeEnvironmentDebugmaskSensitive = <String>{};
 
@@ -18,7 +20,7 @@ const Set<String> _googleApigeeEnvironmentDebugmaskSensitive = <String>{};
 final class GoogleApigeeEnvironmentDebugmask extends Resource {
   GoogleApigeeEnvironmentDebugmask(
     super.localName, {
-    required TfArg<String> envId,
+    required RefTo<GoogleApigeeEnvironment> envId,
     TfArg<List<String>>? faultXPaths,
     TfArg<Map<String, String>>? namespaces,
     TfArg<List<String>>? requestJsonPaths,
@@ -33,7 +35,7 @@ final class GoogleApigeeEnvironmentDebugmask extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'env_id': envId,
+           'env_id': envId.encodeAs('id'),
            'fault_x_paths': ?faultXPaths,
            'namespaces': ?namespaces,
            'request_json_paths': ?requestJsonPaths,

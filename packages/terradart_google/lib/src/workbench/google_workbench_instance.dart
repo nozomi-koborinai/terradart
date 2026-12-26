@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -387,7 +389,7 @@ final class WorkbenchInstanceDataDisks {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKey;
 
-  final TfArg<List<String>>? resourcePolicies;
+  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
 
   @internal
   Map<String, Object?> encode() => {
@@ -395,7 +397,7 @@ final class WorkbenchInstanceDataDisks {
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
     'disk_type': ?diskType?.toTfJson(),
     'kms_key': ?kmsKey?.encodeAs('id').toTfJson(),
-    'resource_policies': ?resourcePolicies?.toTfJson(),
+    'resource_policies': ?resourcePolicies?.encodeAs('id').toTfJson(),
   };
 }
 

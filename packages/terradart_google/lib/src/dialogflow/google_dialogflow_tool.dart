@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../integration_connectors/google_integration_connectors_connection.dart'
+    show GoogleIntegrationConnectorsConnection;
+
 /// Sensitive field paths for `google_dialogflow_tool`.
 const Set<String> _googleDialogflowToolSensitive = <String>{
   'open_api_spec.authentication.api_key_config.api_key',
@@ -120,13 +123,13 @@ final class DialogflowToolConnectorSpec {
     required this.actions,
   });
 
-  final TfArg<String> name;
+  final RefTo<GoogleIntegrationConnectorsConnection> name;
 
   final List<DialogflowToolActions> actions;
 
   @internal
   Map<String, Object?> encode() => {
-    'name': name.toTfJson(),
+    'name': name.encodeAs('id').toTfJson(),
     'actions': [for (final e in actions) e.encode()],
   };
 }

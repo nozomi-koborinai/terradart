@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../agent/google_agent_identity_auth_provider.dart'
+    show GoogleAgentIdentityAuthProvider;
+
 /// Sensitive field paths for `google_agent_registry_binding`.
 const Set<String> _googleAgentRegistryBindingSensitive = <String>{};
 
@@ -16,7 +19,7 @@ final class AgentRegistryBindingAuthProviderBinding {
     this.scopes,
   });
 
-  final TfArg<String> authProvider;
+  final RefTo<GoogleAgentIdentityAuthProvider> authProvider;
 
   final TfArg<String>? continueUri;
 
@@ -24,7 +27,7 @@ final class AgentRegistryBindingAuthProviderBinding {
 
   @internal
   Map<String, Object?> encode() => {
-    'auth_provider': authProvider.toTfJson(),
+    'auth_provider': authProvider.encodeAs('id').toTfJson(),
     'continue_uri': ?continueUri?.toTfJson(),
     'scopes': ?scopes?.toTfJson(),
   };

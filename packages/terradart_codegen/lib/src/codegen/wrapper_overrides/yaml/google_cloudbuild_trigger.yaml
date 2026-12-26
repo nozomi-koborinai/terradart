@@ -88,7 +88,7 @@ curatedDoc: |-
   ///   serviceAccount: .of(runner),
   ///   buildSpec: .filename(.literal('cloudbuild.yaml')),
   ///   repositoryEventConfig: CloudbuildTriggerRepositoryEventConfig(
-  ///     repository: repository.id,
+  ///     repository: repository.ref,
   ///     pullRequest: .new(
   ///       branch: .literal(r'^main$'),
   ///       commentControl: .commentsEnabled,

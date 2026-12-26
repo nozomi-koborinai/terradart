@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
+
 /// Sensitive field paths for `google_iam_workforce_pool_provider`.
 const Set<String> _googleIamWorkforcePoolProviderSensitive = <String>{
   'extended_attributes_oauth2_client.client_secret.value.plain_text',
@@ -553,7 +555,7 @@ final class IamWorkforcePoolProviderSaml {
 /// GoogleIamWorkforcePoolProvider(
 ///   'oidc',
 ///   location: .literal('global'),
-///   workforcePoolId: pool.workforcePoolId,
+///   workforcePoolId: pool.ref,
 ///   providerId: .literal('terradart-oidc'),
 ///   trustSource: .oidc(
 ///     .new(
@@ -567,7 +569,7 @@ final class GoogleIamWorkforcePoolProvider extends Resource {
   GoogleIamWorkforcePoolProvider(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> workforcePoolId,
+    required RefTo<GoogleIamWorkforcePool> workforcePoolId,
     required TfArg<String> providerId,
     TfArg<String>? displayName,
     TfArg<String>? description,
@@ -588,7 +590,7 @@ final class GoogleIamWorkforcePoolProvider extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'workforce_pool_id': workforcePoolId,
+           'workforce_pool_id': workforcePoolId.encodeAs('workforce_pool_id'),
            'provider_id': providerId,
            'display_name': ?displayName,
            'description': ?description,

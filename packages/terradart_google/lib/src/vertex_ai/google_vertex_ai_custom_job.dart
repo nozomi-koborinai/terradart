@@ -3,9 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_address.dart'
+    show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../vertex_ai/google_vertex_ai_tensorboard.dart'
+    show GoogleVertexAiTensorboard;
 
 /// Sensitive field paths for `google_vertex_ai_custom_job`.
 const Set<String> _googleVertexAiCustomJobSensitive = <String>{};
@@ -62,11 +68,11 @@ final class VertexAiCustomJobSpec {
 
   final TfArg<String>? protectedArtifactLocationId;
 
-  final TfArg<List<String>>? reservedIpRanges;
+  final TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges;
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
-  final TfArg<String>? tensorboard;
+  final RefTo<GoogleVertexAiTensorboard>? tensorboard;
 
   final VertexAiCustomJobBaseOutputDirectory? baseOutputDirectory;
 
@@ -86,9 +92,9 @@ final class VertexAiCustomJobSpec {
     'network': ?network?.encodeAs('id').toTfJson(),
     'persistent_resource_id': ?persistentResourceId?.toTfJson(),
     'protected_artifact_location_id': ?protectedArtifactLocationId?.toTfJson(),
-    'reserved_ip_ranges': ?reservedIpRanges?.toTfJson(),
+    'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name').toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),
-    'tensorboard': ?tensorboard?.toTfJson(),
+    'tensorboard': ?tensorboard?.encodeAs('id').toTfJson(),
     'base_output_directory': ?baseOutputDirectory?.encode(),
     'psc_interface_config': ?pscInterfaceConfig?.encode(),
     'scheduling': ?scheduling?.encode(),
@@ -119,13 +125,13 @@ final class VertexAiCustomJobPscInterfaceConfig {
     this.dnsPeeringConfigs,
   });
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final List<VertexAiCustomJobDnsPeeringConfigs>? dnsPeeringConfigs;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     if (dnsPeeringConfigs != null)
       'dns_peering_configs': [for (final e in dnsPeeringConfigs!) e.encode()],
   };

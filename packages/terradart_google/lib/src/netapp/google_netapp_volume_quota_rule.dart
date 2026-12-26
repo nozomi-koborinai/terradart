@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/google_netapp_volume.dart' show GoogleNetappVolume;
+
 /// Sensitive field paths for `google_netapp_volume_quota_rule`.
 const Set<String> _googleNetappVolumeQuotaRuleSensitive = <String>{};
 
@@ -50,7 +52,7 @@ final class GoogleNetappVolumeQuotaRule extends Resource {
   GoogleNetappVolumeQuotaRule(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> volumeName,
+    required RefTo<GoogleNetappVolume> volumeName,
     required NetappVolumeQuotaRuleType type,
     required TfArg<num> diskLimitMib,
     TfArg<String>? target,
@@ -67,7 +69,7 @@ final class GoogleNetappVolumeQuotaRule extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'volume_name': volumeName,
+           'volume_name': volumeName.encodeAs('name'),
            'type': type,
            'disk_limit_mib': diskLimitMib,
            'target': ?target,

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebaserules/google_firebaserules_ruleset.dart'
+    show GoogleFirebaserulesRuleset;
+
 /// Sensitive field paths for `google_firebaserules_release`.
 const Set<String> _googleFirebaserulesReleaseSensitive = <String>{};
 
@@ -19,7 +22,7 @@ final class GoogleFirebaserulesRelease extends Resource {
     TfArg<String>? deletionPolicy,
     required TfArg<String> name,
     TfArg<String>? project,
-    required TfArg<String> rulesetName,
+    required RefTo<GoogleFirebaserulesRuleset> rulesetName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,7 +33,7 @@ final class GoogleFirebaserulesRelease extends Resource {
            'deletion_policy': ?deletionPolicy,
            'name': name,
            'project': ?project,
-           'ruleset_name': rulesetName,
+           'ruleset_name': rulesetName.encodeAs('id'),
          },
        );
 

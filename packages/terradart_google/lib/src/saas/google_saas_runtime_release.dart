@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../saas/google_saas_runtime_unit_kind.dart'
+    show GoogleSaasRuntimeUnitKind;
+
 /// Sensitive field paths for `google_saas_runtime_release`.
 const Set<String> _googleSaasRuntimeReleaseSensitive = <String>{};
 
@@ -71,11 +74,13 @@ extension type const SaasRuntimeReleaseType._(TfArg<String> _)
 final class SaasRuntimeReleaseRequirements {
   const SaasRuntimeReleaseRequirements({this.upgradeableFromReleases});
 
-  final TfArg<List<String>>? upgradeableFromReleases;
+  final TfArg<List<RefTo<GoogleSaasRuntimeRelease>>>? upgradeableFromReleases;
 
   @internal
   Map<String, Object?> encode() => {
-    'upgradeable_from_releases': ?upgradeableFromReleases?.toTfJson(),
+    'upgradeable_from_releases': ?upgradeableFromReleases
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -93,7 +98,7 @@ final class GoogleSaasRuntimeRelease extends Resource {
     required TfArg<String> location,
     TfArg<String>? project,
     required TfArg<String> releaseId,
-    required TfArg<String> unitKind,
+    required RefTo<GoogleSaasRuntimeUnitKind> unitKind,
     SaasRuntimeReleaseBlueprint? blueprint,
     List<SaasRuntimeReleaseInputVariableDefaults>? inputVariableDefaults,
     SaasRuntimeReleaseRequirements? releaseRequirements,
@@ -110,7 +115,7 @@ final class GoogleSaasRuntimeRelease extends Resource {
            'location': location,
            'project': ?project,
            'release_id': releaseId,
-           'unit_kind': unitKind,
+           'unit_kind': unitKind.encodeAs('id'),
            if (blueprint != null)
              'blueprint': TfArg.literal(blueprint.encode()),
            if (inputVariableDefaults != null)

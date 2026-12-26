@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_regional_secret.dart'
+    show GoogleSecretManagerRegionalSecret;
+
 /// Sensitive field paths for `google_biglake_iceberg_catalog`.
 const Set<String> _googleBiglakeIcebergCatalogSensitive = <String>{};
 
@@ -68,7 +71,7 @@ final class BiglakeIcebergCatalogFederatedCatalogOptions {
     this.unityCatalogInfo,
   });
 
-  final TfArg<String>? secretName;
+  final RefTo<GoogleSecretManagerRegionalSecret>? secretName;
 
   final TfArg<String>? serviceDirectoryName;
 
@@ -80,7 +83,7 @@ final class BiglakeIcebergCatalogFederatedCatalogOptions {
 
   @internal
   Map<String, Object?> encode() => {
-    'secret_name': ?secretName?.toTfJson(),
+    'secret_name': ?secretName?.encodeAs('id').toTfJson(),
     'service_directory_name': ?serviceDirectoryName?.toTfJson(),
     'glue_catalog_info': ?glueCatalogInfo?.encode(),
     'refresh_options': ?refreshOptions?.encode(),

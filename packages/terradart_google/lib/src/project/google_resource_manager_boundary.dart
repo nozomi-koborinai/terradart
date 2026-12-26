@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../tags/google_tags_tag_value.dart' show GoogleTagsTagValue;
+
 /// Sensitive field paths for `google_resource_manager_boundary`.
 const Set<String> _googleResourceManagerBoundarySensitive = <String>{};
 
@@ -29,12 +31,12 @@ final class ResourceManagerBoundaryTagFilter {
 
   final TfArg<String> tagKey;
 
-  final TfArg<String> tagValue;
+  final RefTo<GoogleTagsTagValue> tagValue;
 
   @internal
   Map<String, Object?> encode() => {
     'tag_key': tagKey.toTfJson(),
-    'tag_value': tagValue.toTfJson(),
+    'tag_value': tagValue.encodeAs('short_name').toTfJson(),
   };
 }
 

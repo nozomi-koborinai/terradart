@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
+
 /// Sensitive field paths for `google_compute_attached_disk`.
 const Set<String> _googleComputeAttachedDiskSensitive = <String>{};
 
@@ -41,7 +43,7 @@ final class GoogleComputeAttachedDisk extends Resource {
   GoogleComputeAttachedDisk(
     super.localName, {
     required TfArg<String> disk,
-    required TfArg<String> instance,
+    required RefTo<GoogleComputeInstance> instance,
     TfArg<String>? deviceName,
     ComputeAttachedDiskMode? mode,
     ComputeAttachedDiskInterface? interface,
@@ -56,7 +58,7 @@ final class GoogleComputeAttachedDisk extends Resource {
          terraformType: tfType,
          argMap: {
            'disk': disk,
-           'instance': instance,
+           'instance': instance.encodeAs('self_link'),
            'device_name': ?deviceName,
            'mode': ?mode,
            'interface': ?interface,

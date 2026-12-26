@@ -66,7 +66,7 @@ void main() {
         view: BigqueryDatasetView(
           projectId: const TfArg.literal('p'),
           datasetId: RefTo.literal('analytics'),
-          tableId: const TfArg.literal('daily_view'),
+          tableId: .literal('daily_view'),
         ),
       );
       expect(
@@ -113,7 +113,7 @@ void main() {
         routine: BigqueryDatasetRoutineRef(
           projectId: const TfArg.literal('p'),
           datasetId: RefTo.literal('lib'),
-          routineId: const TfArg.literal('cleanse'),
+          routineId: .literal('cleanse'),
         ),
       );
       final encoded = access.encode();

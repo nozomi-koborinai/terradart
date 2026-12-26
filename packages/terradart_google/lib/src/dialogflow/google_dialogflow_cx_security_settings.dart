@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dlp/google_data_loss_prevention_deidentify_template.dart'
+    show GoogleDataLossPreventionDeidentifyTemplate;
+import '../dlp/google_data_loss_prevention_inspect_template.dart'
+    show GoogleDataLossPreventionInspectTemplate;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_dialogflow_cx_security_settings`.
@@ -273,8 +277,8 @@ final class GoogleDialogflowCxSecuritySettings extends Resource {
     required TfArg<String> location,
     DialogflowCxSecuritySettingsRedactionStrategy? redactionStrategy,
     DialogflowCxSecuritySettingsRedactionScope? redactionScope,
-    TfArg<String>? inspectTemplate,
-    TfArg<String>? deidentifyTemplate,
+    RefTo<GoogleDataLossPreventionInspectTemplate>? inspectTemplate,
+    RefTo<GoogleDataLossPreventionDeidentifyTemplate>? deidentifyTemplate,
     DialogflowCxSecuritySettingsRetention? retention,
     EnumList<DialogflowCxSecuritySettingsPurgeDataTypes>? purgeDataTypes,
     DialogflowCxSecuritySettingsAudioExportSettings? audioExportSettings,
@@ -292,8 +296,8 @@ final class GoogleDialogflowCxSecuritySettings extends Resource {
            'location': location,
            'redaction_strategy': ?redactionStrategy,
            'redaction_scope': ?redactionScope,
-           'inspect_template': ?inspectTemplate,
-           'deidentify_template': ?deidentifyTemplate,
+           'inspect_template': ?inspectTemplate?.encodeAs('id'),
+           'deidentify_template': ?deidentifyTemplate?.encodeAs('id'),
            ...?retention?.argMap,
            'purge_data_types': ?purgeDataTypes,
            if (audioExportSettings != null)

@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
+import '../compute/google_compute_interconnect_attachment.dart'
+    show GoogleComputeInterconnectAttachment;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_vpn_tunnel.dart' show GoogleComputeVpnTunnel;
 import '../network/google_network_connectivity_hub.dart'
     show GoogleNetworkConnectivityHub;
 
@@ -305,7 +309,7 @@ final class NetworkConnectivitySpokeLinkedInterconnectAttachments {
 
   final TfArg<bool> siteToSiteDataTransfer;
 
-  final TfArg<List<String>> uris;
+  final TfArg<List<RefTo<GoogleComputeInterconnectAttachment>>> uris;
 
   @internal
   Map<String, Object?> encode() => {
@@ -314,7 +318,7 @@ final class NetworkConnectivitySpokeLinkedInterconnectAttachments {
     'include_export_ranges': ?includeExportRanges?.toTfJson(),
     'include_import_ranges': ?includeImportRanges?.toTfJson(),
     'site_to_site_data_transfer': siteToSiteDataTransfer.toTfJson(),
-    'uris': uris.toTfJson(),
+    'uris': uris.encodeAs('self_link').toTfJson(),
   };
 }
 
@@ -393,12 +397,12 @@ final class NetworkConnectivitySpokeInstances {
 
   final TfArg<String> ipAddress;
 
-  final TfArg<String> virtualMachine;
+  final RefTo<GoogleComputeInstance> virtualMachine;
 
   @internal
   Map<String, Object?> encode() => {
     'ip_address': ipAddress.toTfJson(),
-    'virtual_machine': virtualMachine.toTfJson(),
+    'virtual_machine': virtualMachine.encodeAs('self_link').toTfJson(),
   };
 }
 
@@ -449,7 +453,7 @@ final class NetworkConnectivitySpokeLinkedVpnTunnels {
 
   final TfArg<bool> siteToSiteDataTransfer;
 
-  final TfArg<List<String>> uris;
+  final TfArg<List<RefTo<GoogleComputeVpnTunnel>>> uris;
 
   @internal
   Map<String, Object?> encode() => {
@@ -458,7 +462,7 @@ final class NetworkConnectivitySpokeLinkedVpnTunnels {
     'include_export_ranges': ?includeExportRanges?.toTfJson(),
     'include_import_ranges': ?includeImportRanges?.toTfJson(),
     'site_to_site_data_transfer': siteToSiteDataTransfer.toTfJson(),
-    'uris': uris.toTfJson(),
+    'uris': uris.encodeAs('self_link').toTfJson(),
   };
 }
 

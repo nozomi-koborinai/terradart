@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_entry_group.dart'
+    show GoogleDataplexEntryGroup;
 import '../dataplex/google_dataplex_entry_group_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_entry_group_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleDataplexEntryGroupIamPolicySensitive = <String>{};
 final class DataGoogleDataplexEntryGroupIamPolicy extends Data {
   DataGoogleDataplexEntryGroupIamPolicy(
     super.localName, {
-    required TfArg<String> entryGroupId,
+    required RefTo<GoogleDataplexEntryGroup> entryGroupId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataGoogleDataplexEntryGroupIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'entry_group_id': entryGroupId,
+           'entry_group_id': entryGroupId.encodeAs('entry_group_id'),
            'location': ?location,
            'project': ?project,
          },

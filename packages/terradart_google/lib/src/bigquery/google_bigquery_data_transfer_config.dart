@@ -4,7 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../pubsub/google_pubsub_subscription.dart'
+    show GooglePubsubSubscription;
+import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_bigquery_data_transfer_config`.
 const Set<String> _googleBigqueryDataTransferConfigSensitive = <String>{
@@ -91,11 +95,11 @@ final class BigqueryDataTransferConfigEventDrivenSchedule {
     required this.pubsubSubscription,
   });
 
-  final TfArg<String> pubsubSubscription;
+  final RefTo<GooglePubsubSubscription> pubsubSubscription;
 
   @internal
   Map<String, Object?> encode() => {
-    'pubsub_subscription': pubsubSubscription.toTfJson(),
+    'pubsub_subscription': pubsubSubscription.encodeAs('id').toTfJson(),
   };
 }
 
@@ -312,8 +316,8 @@ final class GoogleBigqueryDataTransferConfig extends Resource {
     BigqueryDataTransferConfigScheduleOptions? scheduleOptions,
     BigqueryDataTransferConfigScheduleOptionsV2? scheduleOptionsV2,
     TfArg<bool>? disabled,
-    TfArg<String>? serviceAccountName,
-    TfArg<String>? notificationPubsubTopic,
+    RefTo<GoogleServiceAccount>? serviceAccountName,
+    RefTo<GooglePubsubTopic>? notificationPubsubTopic,
     BigqueryDataTransferConfigEmailPreferences? emailPreferences,
     BigqueryDataTransferConfigSensitiveParams? sensitiveParams,
     BigqueryDataTransferConfigEncryptionConfiguration? encryptionConfiguration,
@@ -340,8 +344,10 @@ final class GoogleBigqueryDataTransferConfig extends Resource {
            if (scheduleOptionsV2 != null)
              'schedule_options_v2': TfArg.literal(scheduleOptionsV2.encode()),
            'disabled': ?disabled,
-           'service_account_name': ?serviceAccountName,
-           'notification_pubsub_topic': ?notificationPubsubTopic,
+           'service_account_name': ?serviceAccountName?.encodeAs('email'),
+           'notification_pubsub_topic': ?notificationPubsubTopic?.encodeAs(
+             'id',
+           ),
            if (emailPreferences != null)
              'email_preferences': TfArg.literal(emailPreferences.encode()),
            if (sensitiveParams != null)

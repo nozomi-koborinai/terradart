@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
+
 /// Sensitive field paths for `google_discovery_engine_acl_config`.
 const Set<String> _googleDiscoveryEngineAclConfigSensitive = <String>{};
 
@@ -72,11 +74,11 @@ extension type const DiscoveryEngineAclConfigIdpType._(TfArg<String> _)
 final class DiscoveryEngineAclConfigExternalIdpConfig {
   const DiscoveryEngineAclConfigExternalIdpConfig({this.workforcePoolName});
 
-  final TfArg<String>? workforcePoolName;
+  final RefTo<GoogleIamWorkforcePool>? workforcePoolName;
 
   @internal
   Map<String, Object?> encode() => {
-    'workforce_pool_name': ?workforcePoolName?.toTfJson(),
+    'workforce_pool_name': ?workforcePoolName?.encodeAs('id').toTfJson(),
   };
 }
 

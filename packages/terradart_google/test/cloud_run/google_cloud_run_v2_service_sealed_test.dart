@@ -39,8 +39,10 @@ void main() {
     test('every variant encodes exactly its own block key', () {
       final variants = <String, CloudRunV2ServiceSource>{
         'secret': .secret(CloudRunV2ServiceSecret(secret: .literal('s'))),
-        'cloud_sql_instance': const .cloudSqlInstance(
-          CloudRunV2ServiceCloudSqlInstance(instances: .literal(['p:r:i'])),
+        'cloud_sql_instance': .cloudSqlInstance(
+          CloudRunV2ServiceCloudSqlInstance(
+            instances: .literal([.literal('p:r:i')]),
+          ),
         ),
         'empty_dir': const .emptyDir(
           CloudRunV2ServiceEmptyDir(sizeLimit: .literal('500Mi')),

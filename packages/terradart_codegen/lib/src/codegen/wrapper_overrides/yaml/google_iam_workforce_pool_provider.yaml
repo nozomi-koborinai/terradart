@@ -22,7 +22,7 @@ curatedDoc: |-
   /// GoogleIamWorkforcePoolProvider(
   ///   'oidc',
   ///   location: .literal('global'),
-  ///   workforcePoolId: pool.workforcePoolId,
+  ///   workforcePoolId: pool.ref,
   ///   providerId: .literal('terradart-oidc'),
   ///   trustSource: .oidc(
   ///     .new(

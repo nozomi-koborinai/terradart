@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_connection.dart'
+    show GoogleBigqueryConnection;
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
@@ -204,7 +206,7 @@ final class BigqueryTableBiglakeConfiguration {
     required this.tableFormat,
   });
 
-  final TfArg<String> connectionId;
+  final RefTo<GoogleBigqueryConnection> connectionId;
 
   final BigqueryTableFileFormat fileFormat;
 
@@ -214,7 +216,7 @@ final class BigqueryTableBiglakeConfiguration {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_id': connectionId.toTfJson(),
+    'connection_id': connectionId.encodeAs('name').toTfJson(),
     'file_format': fileFormat.toTfJson(),
     'storage_uri': storageUri.toTfJson(),
     'table_format': tableFormat.toTfJson(),
@@ -271,7 +273,7 @@ final class BigqueryTableExternalCatalogTableOptions {
     this.storageDescriptor,
   });
 
-  final TfArg<String>? connectionId;
+  final RefTo<GoogleBigqueryConnection>? connectionId;
 
   final TfArg<Map<String, String>>? parameters;
 
@@ -279,7 +281,7 @@ final class BigqueryTableExternalCatalogTableOptions {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection_id': ?connectionId?.toTfJson(),
+    'connection_id': ?connectionId?.encodeAs('name').toTfJson(),
     'parameters': ?parameters?.toTfJson(),
     'storage_descriptor': ?storageDescriptor?.encode(),
   };
@@ -369,7 +371,7 @@ final class BigqueryTableExternalDataConfiguration {
 
   final ExternalDataCompression? compression;
 
-  final TfArg<String>? connectionId;
+  final RefTo<GoogleBigqueryConnection>? connectionId;
 
   final EnumList<BigqueryTableDecimalTargetTypes>? decimalTargetTypes;
 
@@ -411,7 +413,7 @@ final class BigqueryTableExternalDataConfiguration {
   Map<String, Object?> encode() => {
     'autodetect': autodetect.toTfJson(),
     'compression': ?compression?.toTfJson(),
-    'connection_id': ?connectionId?.toTfJson(),
+    'connection_id': ?connectionId?.encodeAs('id').toTfJson(),
     'decimal_target_types': ?decimalTargetTypes?.toTfJson(),
     'file_set_spec_type': ?fileSetSpecType?.toTfJson(),
     'ignore_unknown_values': ?ignoreUnknownValues?.toTfJson(),
@@ -982,13 +984,13 @@ final class BigqueryTableReferencedTable {
 
   final TfArg<String> projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': projectId.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
   };
 }
 
@@ -1017,7 +1019,7 @@ final class BigqueryTableReplicationInfo {
 
   final TfArg<num>? replicationIntervalMs;
 
-  final TfArg<String> sourceDatasetId;
+  final RefTo<GoogleBigqueryDataset> sourceDatasetId;
 
   final TfArg<String> sourceProjectId;
 
@@ -1026,7 +1028,7 @@ final class BigqueryTableReplicationInfo {
   @internal
   Map<String, Object?> encode() => {
     'replication_interval_ms': ?replicationIntervalMs?.toTfJson(),
-    'source_dataset_id': sourceDatasetId.toTfJson(),
+    'source_dataset_id': sourceDatasetId.encodeAs('dataset_id').toTfJson(),
     'source_project_id': sourceProjectId.toTfJson(),
     'source_table_id': sourceTableId.toTfJson(),
   };

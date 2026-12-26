@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../saas/google_saas_runtime_saas.dart' show GoogleSaasRuntimeSaas;
+
 /// Sensitive field paths for `google_saas_runtime_tenant`.
 const Set<String> _googleSaasRuntimeTenantSensitive = <String>{};
 
@@ -19,7 +21,7 @@ final class GoogleSaasRuntimeTenant extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> saas,
+    required RefTo<GoogleSaasRuntimeSaas> saas,
     required TfArg<String> tenantId,
     super.lifecycle,
     super.dependsOn,
@@ -34,7 +36,7 @@ final class GoogleSaasRuntimeTenant extends Resource {
            'labels': ?labels,
            'location': location,
            'project': ?project,
-           'saas': saas,
+           'saas': saas.encodeAs('id'),
            'tenant_id': tenantId,
          },
        );

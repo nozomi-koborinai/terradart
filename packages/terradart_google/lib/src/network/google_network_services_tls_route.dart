@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_gateway.dart'
+    show GoogleNetworkServicesGateway;
+import '../network/google_network_services_mesh.dart'
+    show GoogleNetworkServicesMesh;
+
 /// Sensitive field paths for `google_network_services_tls_route`.
 const Set<String> _googleNetworkServicesTlsRouteSensitive = <String>{};
 
@@ -89,8 +94,8 @@ final class GoogleNetworkServicesTlsRoute extends Resource {
     super.localName, {
     required TfArg<String> name,
     required List<NetworkServicesTlsRouteRules> rules,
-    TfArg<List<String>>? meshes,
-    TfArg<List<String>>? gateways,
+    TfArg<List<RefTo<GoogleNetworkServicesMesh>>>? meshes,
+    TfArg<List<RefTo<GoogleNetworkServicesGateway>>>? gateways,
     TfArg<List<String>>? targetProxies,
     TfArg<String>? location,
     TfArg<String>? description,
@@ -105,8 +110,8 @@ final class GoogleNetworkServicesTlsRoute extends Resource {
          argMap: {
            'name': name,
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
-           'meshes': ?meshes,
-           'gateways': ?gateways,
+           'meshes': ?meshes?.encodeAs('id'),
+           'gateways': ?gateways?.encodeAs('id'),
            'target_proxies': ?targetProxies,
            'location': ?location,
            'description': ?description,

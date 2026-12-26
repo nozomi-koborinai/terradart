@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../edgecontainer/google_edgecontainer_cluster.dart'
+    show GoogleEdgecontainerCluster;
+
 /// Sensitive field paths for `google_edgecontainer_vpn_connection`.
 const Set<String> _googleEdgecontainerVpnConnectionSensitive = <String>{};
 
@@ -39,9 +43,9 @@ final class GoogleEdgecontainerVpnConnection extends Resource {
   GoogleEdgecontainerVpnConnection(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> cluster,
+    required RefTo<GoogleEdgecontainerCluster> cluster,
     required TfArg<String> location,
-    TfArg<String>? vpc,
+    RefTo<GoogleComputeNetwork>? vpc,
     TfArg<String>? router,
     EdgecontainerVpnConnectionVpcProject? vpcProject,
     TfArg<bool>? enableHighAvailability,
@@ -57,9 +61,9 @@ final class GoogleEdgecontainerVpnConnection extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'cluster': cluster,
+           'cluster': cluster.encodeAs('id'),
            'location': location,
-           'vpc': ?vpc,
+           'vpc': ?vpc?.encodeAs('name'),
            'router': ?router,
            if (vpcProject != null)
              'vpc_project': TfArg.literal(vpcProject.encode()),

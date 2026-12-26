@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../network/google_network_services_agent_connectivity_template.dart'
+    show GoogleNetworkServicesAgentConnectivityTemplate;
+
 /// Sensitive field paths for `google_network_services_agent_gateway`.
 const Set<String> _googleNetworkServicesAgentGatewaySensitive = <String>{};
 
@@ -141,14 +147,14 @@ final class NetworkServicesAgentGatewayDnsPeeringConfig {
 
   final TfArg<List<String>> domains;
 
-  final TfArg<String> targetNetwork;
+  final RefTo<GoogleComputeNetwork> targetNetwork;
 
   final TfArg<String> targetProject;
 
   @internal
   Map<String, Object?> encode() => {
     'domains': domains.toTfJson(),
-    'target_network': targetNetwork.toTfJson(),
+    'target_network': targetNetwork.encodeAs('id').toTfJson(),
     'target_project': targetProject.toTfJson(),
   };
 }
@@ -159,11 +165,11 @@ final class NetworkServicesAgentGatewayDnsPeeringConfig {
 final class NetworkServicesAgentGatewayEgress {
   const NetworkServicesAgentGatewayEgress({required this.networkAttachment});
 
-  final TfArg<String> networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment> networkAttachment;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': networkAttachment.toTfJson(),
+    'network_attachment': networkAttachment.encodeAs('id').toTfJson(),
   };
 }
 
@@ -202,7 +208,8 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
     TfArg<List<String>>? registries,
     NetworkServicesAgentGatewayNetworkConfig? networkConfig,
     TfArg<Map<String, String>>? labels,
-    TfArg<String>? agentConnectivityTemplate,
+    RefTo<GoogleNetworkServicesAgentConnectivityTemplate>?
+    agentConnectivityTemplate,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -220,7 +227,9 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
            if (networkConfig != null)
              'network_config': TfArg.literal(networkConfig.encode()),
            'labels': ?labels,
-           'agent_connectivity_template': ?agentConnectivityTemplate,
+           'agent_connectivity_template': ?agentConnectivityTemplate?.encodeAs(
+             'id',
+           ),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            deployment.blockKey: TfArg.literal([deployment.encode()]),

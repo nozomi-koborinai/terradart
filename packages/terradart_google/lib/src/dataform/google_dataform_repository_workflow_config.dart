@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataform/google_dataform_repository.dart'
+    show GoogleDataformRepository;
+import '../dataform/google_dataform_repository_release_config.dart'
+    show GoogleDataformRepositoryReleaseConfig;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_dataform_repository_workflow_config`.
@@ -83,8 +87,8 @@ final class GoogleDataformRepositoryWorkflowConfig extends Resource {
     required TfArg<String> name,
     TfArg<String>? project,
     TfArg<String>? region,
-    required TfArg<String> releaseConfig,
-    TfArg<String>? repository,
+    required RefTo<GoogleDataformRepositoryReleaseConfig> releaseConfig,
+    RefTo<GoogleDataformRepository>? repository,
     TfArg<String>? timeZone,
     DataformRepositoryWorkflowConfigInvocationConfig? invocationConfig,
     super.lifecycle,
@@ -100,8 +104,8 @@ final class GoogleDataformRepositoryWorkflowConfig extends Resource {
            'name': name,
            'project': ?project,
            'region': ?region,
-           'release_config': releaseConfig,
-           'repository': ?repository,
+           'release_config': releaseConfig.encodeAs('id'),
+           'repository': ?repository?.encodeAs('name'),
            'time_zone': ?timeZone,
            if (invocationConfig != null)
              'invocation_config': TfArg.literal(invocationConfig.encode()),

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+
 /// Sensitive field paths for `google_active_directory_domain`.
 const Set<String> _googleActiveDirectoryDomainSensitive = <String>{};
 
@@ -25,7 +27,7 @@ final class GoogleActiveDirectoryDomain extends Resource {
     required TfArg<String> domainName,
     required TfArg<List<String>> locations,
     required TfArg<String> reservedIpRange,
-    TfArg<List<String>>? authorizedNetworks,
+    TfArg<List<RefTo<GoogleComputeNetwork>>>? authorizedNetworks,
     TfArg<String>? admin,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? deletionProtection,
@@ -41,7 +43,7 @@ final class GoogleActiveDirectoryDomain extends Resource {
            'domain_name': domainName,
            'locations': locations,
            'reserved_ip_range': reservedIpRange,
-           'authorized_networks': ?authorizedNetworks,
+           'authorized_networks': ?authorizedNetworks?.encodeAs('id'),
            'admin': ?admin,
            'labels': ?labels,
            'deletion_protection': ?deletionProtection,

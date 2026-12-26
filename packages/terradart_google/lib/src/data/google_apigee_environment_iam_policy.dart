@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
 import '../apigee/google_apigee_environment_iam_policy.dart';
 
 /// Sensitive field paths for `google_apigee_environment_iam_policy`.
@@ -14,12 +15,15 @@ const Set<String> _googleApigeeEnvironmentIamPolicySensitive = <String>{};
 final class DataGoogleApigeeEnvironmentIamPolicy extends Data {
   DataGoogleApigeeEnvironmentIamPolicy(
     super.localName, {
-    required TfArg<String> envId,
+    required RefTo<GoogleApigeeEnvironment> envId,
     required TfArg<String> orgId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'env_id': envId, 'org_id': orgId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'env_id': envId.encodeAs('name'), 'org_id': orgId},
+       );
 
   static const String tfType = 'google_apigee_environment_iam_policy';
 

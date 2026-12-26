@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_instance.dart' show GoogleApigeeInstance;
+
 /// Sensitive field paths for `google_apigee_nat_address`.
 const Set<String> _googleApigeeNatAddressSensitive = <String>{};
 
@@ -22,7 +24,7 @@ final class GoogleApigeeNatAddress extends Resource {
   GoogleApigeeNatAddress(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> instanceId,
+    required RefTo<GoogleApigeeInstance> instanceId,
     TfArg<bool>? activate,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -33,7 +35,7 @@ final class GoogleApigeeNatAddress extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'instance_id': instanceId,
+           'instance_id': instanceId.encodeAs('id'),
            'activate': ?activate,
            'deletion_policy': ?deletionPolicy,
          },

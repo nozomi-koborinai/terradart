@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate.dart'
+    show GoogleCertificateManagerCertificate;
 import '../compute/google_compute_region_ssl_certificate.dart'
     show GoogleComputeRegionSslCertificate;
 import '../compute/google_compute_region_ssl_policy.dart'
@@ -24,7 +26,8 @@ sealed class ComputeRegionTargetHttpsProxyCertificates {
 
   /// Sets `certificate_manager_certificates`.
   const factory ComputeRegionTargetHttpsProxyCertificates.certificateManagerCertificates(
-    TfArg<List<String>> certificateManagerCertificates,
+    TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+    certificateManagerCertificates,
   ) = ComputeRegionTargetHttpsProxyCertificateManagerCertificates;
 
   /// Sets `ssl_certificates`.
@@ -52,7 +55,8 @@ final class ComputeRegionTargetHttpsProxyCertificateManagerCertificates
     this.certificateManagerCertificates,
   );
 
-  final TfArg<List<String>> certificateManagerCertificates;
+  final TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+  certificateManagerCertificates;
 
   @internal
   @override
@@ -62,13 +66,16 @@ final class ComputeRegionTargetHttpsProxyCertificateManagerCertificates
   @override
   Map<String, Object?> encode() => {
     'certificate_manager_certificates': certificateManagerCertificates
+        .encodeAs('id')
         .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'certificate_manager_certificates': certificateManagerCertificates,
+    'certificate_manager_certificates': certificateManagerCertificates.encodeAs(
+      'id',
+    ),
   };
 }
 

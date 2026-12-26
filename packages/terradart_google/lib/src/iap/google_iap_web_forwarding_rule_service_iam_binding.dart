@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_forwarding_rule.dart'
+    show GoogleComputeGlobalForwardingRule;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_web_forwarding_rule_service_iam_binding`.
@@ -43,7 +45,7 @@ final class IapWebForwardingRuleServiceIamBindingCondition {
 final class GoogleIapWebForwardingRuleServiceIamBinding extends Resource {
   GoogleIapWebForwardingRuleServiceIamBinding(
     super.localName, {
-    required TfArg<String> forwardingRuleServiceName,
+    required RefTo<GoogleComputeGlobalForwardingRule> forwardingRuleServiceName,
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
     IapWebForwardingRuleServiceIamBindingCondition? condition,
@@ -55,7 +57,9 @@ final class GoogleIapWebForwardingRuleServiceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'forwarding_rule_service_name': forwardingRuleServiceName,
+           'forwarding_rule_service_name': forwardingRuleServiceName.encodeAs(
+             'name',
+           ),
            'role': role,
            'members': members,
            if (condition != null)

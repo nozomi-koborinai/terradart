@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../edgecontainer/google_edgecontainer_cluster.dart'
+    show GoogleEdgecontainerCluster;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_edgecontainer_node_pool`.
@@ -55,7 +57,7 @@ final class GoogleEdgecontainerNodePool extends Resource {
   GoogleEdgecontainerNodePool(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> cluster,
+    required RefTo<GoogleEdgecontainerCluster> cluster,
     required TfArg<String> location,
     required TfArg<String> nodeLocation,
     required TfArg<num> nodeCount,
@@ -73,7 +75,7 @@ final class GoogleEdgecontainerNodePool extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'cluster': cluster,
+           'cluster': cluster.encodeAs('name'),
            'location': location,
            'node_location': nodeLocation,
            'node_count': nodeCount,

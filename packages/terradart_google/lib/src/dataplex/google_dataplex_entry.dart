@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_entry_group.dart'
+    show GoogleDataplexEntryGroup;
+import '../dataplex/google_dataplex_entry_type.dart'
+    show GoogleDataplexEntryType;
+
 /// Sensitive field paths for `google_dataplex_entry`.
 const Set<String> _googleDataplexEntrySensitive = <String>{};
 
@@ -118,12 +123,12 @@ final class DataplexEntryAncestors {
 final class GoogleDataplexEntry extends Resource {
   GoogleDataplexEntry(
     super.localName, {
-    TfArg<String>? entryGroupId,
+    RefTo<GoogleDataplexEntryGroup>? entryGroupId,
     TfArg<String>? entryId,
-    required TfArg<String> entryType,
+    required RefTo<GoogleDataplexEntryType> entryType,
     TfArg<String>? location,
     TfArg<String>? fullyQualifiedName,
-    TfArg<String>? parentEntry,
+    RefTo<GoogleDataplexEntry>? parentEntry,
     DataplexEntrySource? entrySource,
     List<DataplexEntryAspects>? aspects,
     TfArg<String>? deletionPolicy,
@@ -135,12 +140,12 @@ final class GoogleDataplexEntry extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'entry_group_id': ?entryGroupId,
+           'entry_group_id': ?entryGroupId?.encodeAs('entry_group_id'),
            'entry_id': ?entryId,
-           'entry_type': entryType,
+           'entry_type': entryType.encodeAs('name'),
            'location': ?location,
            'fully_qualified_name': ?fullyQualifiedName,
-           'parent_entry': ?parentEntry,
+           'parent_entry': ?parentEntry?.encodeAs('id'),
            if (entrySource != null)
              'entry_source': TfArg.literal(entrySource.encode()),
            if (aspects != null)

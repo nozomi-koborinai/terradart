@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+import '../dialogflow/google_dialogflow_cx_tool.dart'
+    show GoogleDialogflowCxTool;
+
 /// Sensitive field paths for `google_dialogflow_cx_playbook`.
 const Set<String> _googleDialogflowCxPlaybookSensitive = <String>{};
 
@@ -96,9 +101,9 @@ final class GoogleDialogflowCxPlaybook extends Resource {
     super.localName, {
     required TfArg<String> displayName,
     required TfArg<String> goal,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     DialogflowCxPlaybookType? playbookType,
-    TfArg<List<String>>? referencedTools,
+    TfArg<List<RefTo<GoogleDialogflowCxTool>>>? referencedTools,
     DialogflowCxPlaybookInstruction? instruction,
     DialogflowCxPlaybookLlmModelSettings? llmModelSettings,
     TfArg<String>? deletionPolicy,
@@ -111,9 +116,9 @@ final class GoogleDialogflowCxPlaybook extends Resource {
          argMap: {
            'display_name': displayName,
            'goal': goal,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'playbook_type': ?playbookType,
-           'referenced_tools': ?referencedTools,
+           'referenced_tools': ?referencedTools?.encodeAs('id'),
            if (instruction != null)
              'instruction': TfArg.literal(instruction.encode()),
            if (llmModelSettings != null)

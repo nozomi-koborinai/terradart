@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../managed/google_managed_kafka_cluster.dart'
+    show GoogleManagedKafkaCluster;
 
 /// Sensitive field paths for `google_managed_kafka_connect_cluster`.
 const Set<String> _googleManagedKafkaConnectClusterSensitive = <String>{};
@@ -118,7 +120,7 @@ final class ManagedKafkaConnectClusterNetworkConfigs {
 /// GoogleManagedKafkaConnectCluster(
 ///   'connect',
 ///   connectClusterId: TfArg.literal('terradart-connect'),
-///   kafkaCluster: cluster.name,
+///   kafkaCluster: cluster.ref,
 ///   location: TfArg.literal('us-central1'),
 ///   capacityConfig: ManagedKafkaConnectClusterCapacityConfig(
 ///     vcpuCount: TfArg.literal('3'),
@@ -139,7 +141,7 @@ final class GoogleManagedKafkaConnectCluster extends Resource {
   GoogleManagedKafkaConnectCluster(
     super.localName, {
     required TfArg<String> connectClusterId,
-    required TfArg<String> kafkaCluster,
+    required RefTo<GoogleManagedKafkaCluster> kafkaCluster,
     required TfArg<String> location,
     required ManagedKafkaConnectClusterCapacityConfig capacityConfig,
     required ManagedKafkaConnectClusterGcpConfig gcpConfig,
@@ -154,7 +156,7 @@ final class GoogleManagedKafkaConnectCluster extends Resource {
          terraformType: tfType,
          argMap: {
            'connect_cluster_id': connectClusterId,
-           'kafka_cluster': kafkaCluster,
+           'kafka_cluster': kafkaCluster.encodeAs('id'),
            'location': location,
            'capacity_config': TfArg.literal(capacityConfig.encode()),
            'gcp_config': TfArg.literal(gcpConfig.encode()),

@@ -207,13 +207,13 @@ prelude: |
 
     /// Optional reserved internal range path. Mutually exclusive with
     /// [ipCidrRange] in most configurations.
-    final TfArg<String>? reservedInternalRange;
+    final RefTo<GoogleNetworkConnectivityInternalRange>? reservedInternalRange;
 
     Map<String, Object?> toArgMap() => {
       'range_name': rangeName.toTfJson(),
       if (ipCidrRange != null) 'ip_cidr_range': ipCidrRange!.toTfJson(),
       if (reservedInternalRange != null)
-        'reserved_internal_range': reservedInternalRange!.toTfJson(),
+        'reserved_internal_range': reservedInternalRange!.encodeAs('id').toTfJson(),
     };
   }
 

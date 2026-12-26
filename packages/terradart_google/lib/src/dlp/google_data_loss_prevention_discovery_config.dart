@@ -4,7 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../sql/google_sql_database_instance.dart'
+    show GoogleSqlDatabaseInstance;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_data_loss_prevention_discovery_config`.
@@ -1031,13 +1034,13 @@ final class DataLossPreventionDiscoveryConfigTableReference {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
   };
 }
 
@@ -1301,7 +1304,7 @@ final class DataLossPreventionDiscoveryConfigDatabaseResourceReference {
 
   final TfArg<String> databaseResource;
 
-  final TfArg<String> instance;
+  final RefTo<GoogleSqlDatabaseInstance> instance;
 
   final TfArg<String> projectId;
 
@@ -1309,7 +1312,7 @@ final class DataLossPreventionDiscoveryConfigDatabaseResourceReference {
   Map<String, Object?> encode() => {
     'database': database.toTfJson(),
     'database_resource': databaseResource.toTfJson(),
-    'instance': instance.toTfJson(),
+    'instance': instance.encodeAs('name').toTfJson(),
     'project_id': projectId.toTfJson(),
   };
 }

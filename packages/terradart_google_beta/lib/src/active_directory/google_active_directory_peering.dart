@@ -2,7 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 import 'package:terradart_google/terradart_google.dart'
-    show GoogleComputeNetwork;
+    show GoogleActiveDirectoryDomain, GoogleComputeNetwork;
 
 /// Sensitive field paths for `google_active_directory_peering`.
 const Set<String> _googleActiveDirectoryPeeringSensitive = <String>{};
@@ -15,7 +15,7 @@ final class GoogleActiveDirectoryPeering extends Resource {
     super.localName, {
     required RefTo<GoogleComputeNetwork> authorizedNetwork,
     TfArg<String>? deletionPolicy,
-    required TfArg<String> domainResource,
+    required RefTo<GoogleActiveDirectoryDomain> domainResource,
     TfArg<Map<String, String>>? labels,
     required TfArg<String> peeringId,
     TfArg<String>? project,
@@ -30,7 +30,7 @@ final class GoogleActiveDirectoryPeering extends Resource {
          argMap: {
            'authorized_network': authorizedNetwork.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
-           'domain_resource': domainResource,
+           'domain_resource': domainResource.encodeAs('name'),
            'labels': ?labels,
            'peering_id': peeringId,
            'project': ?project,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../iap/google_iap_tunnel_instance_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_tunnel_instance_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleIapTunnelInstanceIamPolicySensitive = <String>{};
 final class DataGoogleIapTunnelInstanceIamPolicy extends Data {
   DataGoogleIapTunnelInstanceIamPolicy(
     super.localName, {
-    required TfArg<String> instance,
+    required RefTo<GoogleComputeInstance> instance,
     TfArg<String>? project,
     TfArg<String>? zone,
     super.dependsOn,
@@ -22,7 +23,11 @@ final class DataGoogleIapTunnelInstanceIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'instance': instance, 'project': ?project, 'zone': ?zone},
+         argMap: {
+           'instance': instance.encodeAs('name'),
+           'project': ?project,
+           'zone': ?zone,
+         },
        );
 
   static const String tfType = 'google_iap_tunnel_instance_iam_policy';

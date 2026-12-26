@@ -149,6 +149,30 @@ google_b.kept_out: deprecated by the provider
     expect(first, isNot(contains('google_a.new')));
   });
 
+  test('unreviewed references are reported and do not block', () {
+    ReleaseLedgerReport report(String? previous) => ReleaseLedgerReport.from(
+      since: 'v0.30.0',
+      sealedNameDebt: '{}\n',
+      exampleDebt: '',
+      curationBacklog: 'entries: []\n',
+      referenceDebt: '''
+# records a new one as `awaiting-review:`
+google:
+  google_a.new: "awaiting-review: is it a google_new?"
+  google_b.name: "a free value"
+''',
+      previousReferenceDebt: previous,
+    );
+
+    final next = report('google:\n  google_b.name: "a free value"\n');
+    expect(next.blocked, isFalse);
+    expect(next.newReferences, ['google_a.new']);
+    expect(
+      report(null).render(),
+      contains('`awaiting-review:` lines: 1 (no ledger at v0.30.0)'),
+    );
+  });
+
   test('a package pub.dev has no version of blocks the release', () {
     ReleaseLedgerReport report(List<String> unpublished) =>
         ReleaseLedgerReport.from(

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataform/google_dataform_repository.dart'
+    show GoogleDataformRepository;
+
 /// Sensitive field paths for `google_dataform_repository_release_config`.
 const Set<String> _googleDataformRepositoryReleaseConfigSensitive = <String>{};
 
@@ -63,7 +66,7 @@ final class GoogleDataformRepositoryReleaseConfig extends Resource {
     required TfArg<String> name,
     TfArg<String>? project,
     TfArg<String>? region,
-    TfArg<String>? repository,
+    RefTo<GoogleDataformRepository>? repository,
     TfArg<String>? timeZone,
     DataformRepositoryReleaseConfigCodeCompilationConfig? codeCompilationConfig,
     super.lifecycle,
@@ -80,7 +83,7 @@ final class GoogleDataformRepositoryReleaseConfig extends Resource {
            'name': name,
            'project': ?project,
            'region': ?region,
-           'repository': ?repository,
+           'repository': ?repository?.encodeAs('name'),
            'time_zone': ?timeZone,
            if (codeCompilationConfig != null)
              'code_compilation_config': TfArg.literal(

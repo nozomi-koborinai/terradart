@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_lustre_instance`.
@@ -375,7 +377,7 @@ final class GoogleLustreInstance extends Resource {
     LustreInstancePerUnitStorageThroughput? perUnitStorageThroughput,
     TfArg<bool>? gkeSupportEnabled,
     RefTo<GoogleKmsCryptoKey>? kmsKey,
-    TfArg<String>? placementPolicy,
+    RefTo<GoogleComputeResourcePolicy>? placementPolicy,
     LustreInstanceAccessRulesOptions? accessRulesOptions,
     LustreInstanceDynamicTierOptions? dynamicTierOptions,
     LustreInstanceMaintenancePolicy? maintenancePolicy,
@@ -399,7 +401,7 @@ final class GoogleLustreInstance extends Resource {
            'per_unit_storage_throughput': ?perUnitStorageThroughput,
            'gke_support_enabled': ?gkeSupportEnabled,
            'kms_key': ?kmsKey?.encodeAs('id'),
-           'placement_policy': ?placementPolicy,
+           'placement_policy': ?placementPolicy?.encodeAs('id'),
            if (accessRulesOptions != null)
              'access_rules_options': TfArg.literal(accessRulesOptions.encode()),
            if (dynamicTierOptions != null)

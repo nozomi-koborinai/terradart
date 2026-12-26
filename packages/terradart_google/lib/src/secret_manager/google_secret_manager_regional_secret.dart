@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_secret_manager_regional_secret`.
 const Set<String> _googleSecretManagerRegionalSecretSensitive = <String>{};
@@ -82,10 +83,10 @@ final class SecretManagerRegionalSecretRotation {
 final class SecretManagerRegionalSecretTopics {
   const SecretManagerRegionalSecretTopics({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GooglePubsubTopic> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_secret_manager_regional_secret`.

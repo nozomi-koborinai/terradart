@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate.dart'
+    show GoogleCertificateManagerCertificate;
 import '../certificate_manager/google_certificate_manager_certificate_map.dart'
     show GoogleCertificateManagerCertificateMap;
 
@@ -141,7 +143,7 @@ final class CertificateManagerCertificateMapEntryMatchMatcher
 ///   match: CertificateManagerCertificateMapEntryMatch.hostname(
 ///     .literal('app.example.com'),
 ///   ),
-///   certificates: .literal([cmCert.id.interpolation]),
+///   certificates: .literal([cmCert.ref]),
 /// );
 /// ```
 final class GoogleCertificateManagerCertificateMapEntry extends Resource {
@@ -149,7 +151,8 @@ final class GoogleCertificateManagerCertificateMapEntry extends Resource {
     super.localName, {
     required TfArg<String> name,
     required RefTo<GoogleCertificateManagerCertificateMap> map,
-    required TfArg<List<String>> certificates,
+    required TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+    certificates,
     required CertificateManagerCertificateMapEntryMatch match,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -164,7 +167,7 @@ final class GoogleCertificateManagerCertificateMapEntry extends Resource {
          argMap: {
            'name': name,
            'map': map.encodeAs('name'),
-           'certificates': certificates,
+           'certificates': certificates.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            ...match.argMap,

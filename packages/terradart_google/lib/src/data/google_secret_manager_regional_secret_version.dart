@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_regional_secret.dart'
+    show GoogleSecretManagerRegionalSecret;
 import '../secret_manager/google_secret_manager_regional_secret_version.dart';
 
 /// Sensitive field paths for `google_secret_manager_regional_secret_version`.
@@ -19,7 +21,7 @@ final class DataGoogleSecretManagerRegionalSecretVersion extends Data {
     TfArg<bool>? isSecretDataBase64,
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> secret,
+    required RefTo<GoogleSecretManagerRegionalSecret> secret,
     TfArg<String>? version,
     super.dependsOn,
     super.provider,
@@ -30,7 +32,7 @@ final class DataGoogleSecretManagerRegionalSecretVersion extends Data {
            'is_secret_data_base64': ?isSecretDataBase64,
            'location': ?location,
            'project': ?project,
-           'secret': secret,
+           'secret': secret.encodeAs('secret_id'),
            'version': ?version,
          },
        );

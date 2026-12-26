@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+import 'package:terradart_google/terradart_google.dart' show GoogleTagsTagValue;
 
 import '../compute/google_compute_region_network_policy.dart'
     show GoogleComputeRegionNetworkPolicy;
@@ -279,10 +280,10 @@ final class ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags 
     this.name,
   });
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_compute_region_network_policy_traffic_classification_rule`.

@@ -4,9 +4,14 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../container/google_container_cluster.dart' show GoogleContainerCluster;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 
 /// Sensitive field paths for `google_container_node_pool`.
 const Set<String> _googleContainerNodePoolSensitive = <String>{};
@@ -331,7 +336,7 @@ final class ContainerNodePoolNodeConfig {
     this.workloadMetadataConfig,
   });
 
-  final TfArg<String>? bootDiskKmsKey;
+  final RefTo<GoogleKmsCryptoKey>? bootDiskKmsKey;
 
   final TfArg<num>? diskSizeGb;
 
@@ -426,7 +431,7 @@ final class ContainerNodePoolNodeConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'boot_disk_kms_key': ?bootDiskKmsKey?.toTfJson(),
+    'boot_disk_kms_key': ?bootDiskKmsKey?.encodeAs('id').toTfJson(),
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
     'disk_type': ?diskType?.toTfJson(),
     'enable_confidential_storage': ?enableConfidentialStorage?.toTfJson(),
@@ -751,10 +756,12 @@ final class ContainerNodePoolGcpSecretManagerCertificateConfig {
     required this.secretUri,
   });
 
-  final TfArg<String> secretUri;
+  final RefTo<GoogleSecretManagerSecretVersion> secretUri;
 
   @internal
-  Map<String, Object?> encode() => {'secret_uri': secretUri.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_uri': secretUri.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `node_config.containerd_config.registry_hosts` block of
@@ -846,11 +853,13 @@ extension type const ContainerNodePoolCapabilities._(TfArg<String> _)
 final class ContainerNodePoolCa {
   const ContainerNodePoolCa({this.gcpSecretManagerSecretUri});
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -877,11 +886,13 @@ final class ContainerNodePoolClient {
 final class ContainerNodePoolCert {
   const ContainerNodePoolCert({this.gcpSecretManagerSecretUri});
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -891,11 +902,13 @@ final class ContainerNodePoolCert {
 final class ContainerNodePoolKey {
   const ContainerNodePoolKey({this.gcpSecretManagerSecretUri});
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -1583,7 +1596,7 @@ final class ContainerNodePoolInitScript {
     this.gcsUri,
   });
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   final TfArg<num>? gcsGeneration;
 
@@ -1591,7 +1604,9 @@ final class ContainerNodePoolInitScript {
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
     'gcs_generation': ?gcsGeneration?.toTfJson(),
     'gcs_uri': ?gcsUri?.toTfJson(),
   };
@@ -2179,7 +2194,7 @@ final class ContainerNodePoolPlacementPolicy {
     required this.type,
   });
 
-  final TfArg<String>? policyName;
+  final RefTo<GoogleComputeResourcePolicy>? policyName;
 
   final TfArg<String>? tpuTopology;
 
@@ -2187,7 +2202,7 @@ final class ContainerNodePoolPlacementPolicy {
 
   @internal
   Map<String, Object?> encode() => {
-    'policy_name': ?policyName?.toTfJson(),
+    'policy_name': ?policyName?.encodeAs('name').toTfJson(),
     'tpu_topology': ?tpuTopology?.toTfJson(),
     'type': type.toTfJson(),
   };

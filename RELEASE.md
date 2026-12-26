@@ -14,6 +14,7 @@ terradart bumps every workspace package in lockstep (`tool/bump_version.sh`); al
   - `tool/sealed_name_debt.yaml` must be empty — the check fails otherwise, and so does the bump. A temporary `Or` name must not ship: once it is published, renaming it is a breaking change. Name each group with a `sealedNames` entry in its override and re-run `terradart-codegen wrap`.
   - Every package `publish.yml` ships must be on pub.dev — the check fails otherwise, and so does the bump. Publish a new package by hand first ([Initial publish](#initial-publish-before-the-release)).
   - `awaiting-example:` lines in `tool/example_debt.yaml` and entries in `tool/curation_backlog.yaml` are reported with the ones new since the last tag. Pay them down first (a Wave, or an example backfill) or accept them explicitly by pasting the report into the release PR body. Normal PR CI never fails on a non-empty backlog.
+  - `awaiting-review:` lines in `tool/reference_debt.yaml` are string inputs a schema bump added that are named after a factory of their service. Type each in `tool/reference_targets.yaml`, or replace the line with the reason it stays a string.
 - [ ] Bump every pubspec to the target version with a single command:
 
   ```bash

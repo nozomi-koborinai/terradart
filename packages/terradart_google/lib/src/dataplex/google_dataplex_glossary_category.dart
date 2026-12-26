@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_glossary.dart' show GoogleDataplexGlossary;
+
 /// Sensitive field paths for `google_dataplex_glossary_category`.
 const Set<String> _googleDataplexGlossaryCategorySensitive = <String>{};
 
@@ -13,7 +15,7 @@ final class GoogleDataplexGlossaryCategory extends Resource {
   GoogleDataplexGlossaryCategory(
     super.localName, {
     TfArg<String>? categoryId,
-    TfArg<String>? glossaryId,
+    RefTo<GoogleDataplexGlossary>? glossaryId,
     required TfArg<String> parent,
     required TfArg<String> location,
     TfArg<String>? displayName,
@@ -29,7 +31,7 @@ final class GoogleDataplexGlossaryCategory extends Resource {
          terraformType: tfType,
          argMap: {
            'category_id': ?categoryId,
-           'glossary_id': ?glossaryId,
+           'glossary_id': ?glossaryId?.encodeAs('glossary_id'),
            'parent': parent,
            'location': location,
            'display_name': ?displayName,

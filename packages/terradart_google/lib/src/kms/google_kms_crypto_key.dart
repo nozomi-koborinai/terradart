@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_ekm_connection.dart' show GoogleKmsEkmConnection;
 import '../kms/google_kms_key_ring.dart' show GoogleKmsKeyRing;
 
 /// Sensitive field paths for `google_kms_crypto_key`.
@@ -352,7 +353,7 @@ final class GoogleKmsCryptoKey extends Resource {
     TfArg<bool>? skipInitialVersionCreation,
     TfArg<String>? destroyScheduledDuration,
     TfArg<bool>? importOnly,
-    TfArg<String>? cryptoKeyBackend,
+    RefTo<GoogleKmsEkmConnection>? cryptoKeyBackend,
     KmsCryptoKeyVersionTemplate? versionTemplate,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -370,7 +371,7 @@ final class GoogleKmsCryptoKey extends Resource {
            'skip_initial_version_creation': ?skipInitialVersionCreation,
            'destroy_scheduled_duration': ?destroyScheduledDuration,
            'import_only': ?importOnly,
-           'crypto_key_backend': ?cryptoKeyBackend,
+           'crypto_key_backend': ?cryptoKeyBackend?.encodeAs('id'),
            if (versionTemplate != null)
              'version_template': TfArg.literal([versionTemplate.toArgMap()]),
            'deletion_policy': ?deletionPolicy,

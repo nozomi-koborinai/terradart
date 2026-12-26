@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_routine.dart' show GoogleBigqueryRoutine;
+import '../tags/google_tags_tag_key.dart' show GoogleTagsTagKey;
+
 /// Sensitive field paths for `google_bigquery_datapolicyv2_data_policy`.
 const Set<String> _googleBigqueryDatapolicyv2DataPolicySensitive = <String>{};
 
@@ -99,13 +102,13 @@ class BigqueryDatapolicyv2DataPolicyDataMaskingPolicy {
 
   final BigqueryDatapolicyv2DataPolicyPredefinedExpression?
   predefinedExpression;
-  final TfArg<String>? routine;
+  final RefTo<GoogleBigqueryRoutine>? routine;
 
   @internal
   Map<String, Object?> encode() => {
     if (predefinedExpression != null)
       'predefined_expression': predefinedExpression!.toTfJson(),
-    if (routine != null) 'routine': routine!.toTfJson(),
+    if (routine != null) 'routine': routine!.encodeAs('id').toTfJson(),
   };
 }
 
@@ -117,12 +120,12 @@ class BigqueryDatapolicyv2DataPolicyDataGovernanceTag {
     required this.value,
   });
 
-  final TfArg<String> key;
+  final RefTo<GoogleTagsTagKey> key;
   final TfArg<String> value;
 
   @internal
   Map<String, Object?> encode() => {
-    'key': key.toTfJson(),
+    'key': key.encodeAs('namespaced_name').toTfJson(),
     'value': value.toTfJson(),
   };
 }

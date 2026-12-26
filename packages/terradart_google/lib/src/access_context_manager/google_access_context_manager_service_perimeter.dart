@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../access_context_manager/google_access_context_manager_access_level.dart'
+    show GoogleAccessContextManagerAccessLevel;
+
 /// Sensitive field paths for `google_access_context_manager_service_perimeter`.
 const Set<String> _googleAccessContextManagerServicePerimeterSensitive =
     <String>{};
@@ -44,7 +47,7 @@ final class AccessContextManagerServicePerimeterSpec {
     this.vpcAccessibleServices,
   });
 
-  final TfArg<List<String>>? accessLevels;
+  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
 
   final TfArg<List<String>>? resources;
 
@@ -61,7 +64,7 @@ final class AccessContextManagerServicePerimeterSpec {
 
   @internal
   Map<String, Object?> encode() => {
-    'access_levels': ?accessLevels?.toTfJson(),
+    'access_levels': ?accessLevels?.encodeAs('name').toTfJson(),
     'resources': ?resources?.toTfJson(),
     'restricted_services': ?restrictedServices?.toTfJson(),
     if (egressPolicies != null)
@@ -209,7 +212,7 @@ final class AccessContextManagerServicePerimeterSources {
     this.pscEndpoint,
   });
 
-  final TfArg<String>? accessLevel;
+  final RefTo<GoogleAccessContextManagerAccessLevel>? accessLevel;
 
   final TfArg<String>? resource;
 
@@ -217,7 +220,7 @@ final class AccessContextManagerServicePerimeterSources {
 
   @internal
   Map<String, Object?> encode() => {
-    'access_level': ?accessLevel?.toTfJson(),
+    'access_level': ?accessLevel?.encodeAs('name').toTfJson(),
     'resource': ?resource?.toTfJson(),
     'psc_endpoint': ?pscEndpoint?.encode(),
   };
@@ -526,7 +529,7 @@ final class AccessContextManagerServicePerimeterStatus {
     this.vpcAccessibleServices,
   });
 
-  final TfArg<List<String>>? accessLevels;
+  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
 
   final TfArg<List<String>>? resources;
 
@@ -543,7 +546,7 @@ final class AccessContextManagerServicePerimeterStatus {
 
   @internal
   Map<String, Object?> encode() => {
-    'access_levels': ?accessLevels?.toTfJson(),
+    'access_levels': ?accessLevels?.encodeAs('name').toTfJson(),
     'resources': ?resources?.toTfJson(),
     'restricted_services': ?restrictedServices?.toTfJson(),
     if (egressPolicies != null)

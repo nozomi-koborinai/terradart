@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../clouddeploy/google_clouddeploy_delivery_pipeline.dart'
+    show GoogleClouddeployDeliveryPipeline;
 import '../clouddeploy/google_clouddeploy_delivery_pipeline_iam_policy.dart';
 
 /// Sensitive field paths for `google_clouddeploy_delivery_pipeline_iam_policy`.
@@ -16,14 +18,18 @@ final class DataGoogleClouddeployDeliveryPipelineIamPolicy extends Data {
   DataGoogleClouddeployDeliveryPipelineIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleClouddeployDeliveryPipeline> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType =

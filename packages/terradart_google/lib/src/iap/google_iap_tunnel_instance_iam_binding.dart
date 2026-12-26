@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_tunnel_instance_iam_binding`.
@@ -42,7 +43,7 @@ final class IapTunnelInstanceIamBindingCondition {
 final class GoogleIapTunnelInstanceIamBinding extends Resource {
   GoogleIapTunnelInstanceIamBinding(
     super.localName, {
-    required TfArg<String> instance,
+    required RefTo<GoogleComputeInstance> instance,
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
     IapTunnelInstanceIamBindingCondition? condition,
@@ -55,7 +56,7 @@ final class GoogleIapTunnelInstanceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance': instance,
+           'instance': instance.encodeAs('name'),
            'role': role,
            'members': members,
            if (condition != null)

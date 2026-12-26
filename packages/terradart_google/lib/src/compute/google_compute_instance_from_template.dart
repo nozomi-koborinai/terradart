@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -313,7 +316,7 @@ final class ComputeInstanceFromTemplateInitializeParams {
 
   final TfArg<bool>? enableConfidentialCompute;
 
-  final TfArg<String>? image;
+  final RefTo<GoogleComputeImage>? image;
 
   final TfArg<Map<String, String>>? labels;
 
@@ -345,7 +348,7 @@ final class ComputeInstanceFromTemplateInitializeParams {
   Map<String, Object?> encode() => {
     'architecture': ?architecture?.toTfJson(),
     'enable_confidential_compute': ?enableConfidentialCompute?.toTfJson(),
-    'image': ?image?.toTfJson(),
+    'image': ?image?.encodeAs('self_link').toTfJson(),
     'labels': ?labels?.toTfJson(),
     'provisioned_iops': ?provisionedIops?.toTfJson(),
     'provisioned_throughput': ?provisionedThroughput?.toTfJson(),
@@ -569,7 +572,7 @@ final class ComputeInstanceFromTemplateNetworkInterface {
 
   final RefTo<GoogleComputeNetwork>? network;
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final TfArg<String>? networkIp;
 
@@ -600,7 +603,7 @@ final class ComputeInstanceFromTemplateNetworkInterface {
     'internal_ipv6_prefix_length': ?internalIpv6PrefixLength?.toTfJson(),
     'ipv6_address': ?ipv6Address?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('self_link').toTfJson(),
     'network_ip': ?networkIp?.toTfJson(),
     'nic_type': ?nicType?.toTfJson(),
     'queue_count': ?queueCount?.toTfJson(),

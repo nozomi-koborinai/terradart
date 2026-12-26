@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../design/google_design_center_space.dart' show GoogleDesignCenterSpace;
 import '../design/google_design_center_space_iam_policy.dart';
 
 /// Sensitive field paths for `google_design_center_space_iam_policy`.
@@ -16,7 +17,7 @@ final class DataGoogleDesignCenterSpaceIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> spaceId,
+    required RefTo<GoogleDesignCenterSpace> spaceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +26,7 @@ final class DataGoogleDesignCenterSpaceIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'space_id': spaceId,
+           'space_id': spaceId.encodeAs('space_id'),
          },
        );
 

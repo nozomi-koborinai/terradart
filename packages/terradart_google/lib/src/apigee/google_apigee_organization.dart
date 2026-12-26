@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_apigee_organization`.
 const Set<String> _googleApigeeOrganizationSensitive = <String>{};
@@ -148,9 +149,9 @@ final class GoogleApigeeOrganization extends Resource {
     TfArg<bool>? disableVpcPeering,
     ApigeeOrganizationRetention? retention,
     TfArg<String>? apiConsumerDataLocation,
-    TfArg<String>? apiConsumerDataEncryptionKeyName,
+    RefTo<GoogleKmsCryptoKey>? apiConsumerDataEncryptionKeyName,
     TfArg<String>? controlPlaneEncryptionKeyName,
-    TfArg<String>? runtimeDatabaseEncryptionKeyName,
+    RefTo<GoogleKmsCryptoKey>? runtimeDatabaseEncryptionKeyName,
     ApigeeOrganizationProperties? properties,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -171,10 +172,10 @@ final class GoogleApigeeOrganization extends Resource {
            'retention': ?retention,
            'api_consumer_data_location': ?apiConsumerDataLocation,
            'api_consumer_data_encryption_key_name':
-               ?apiConsumerDataEncryptionKeyName,
+               ?apiConsumerDataEncryptionKeyName?.encodeAs('id'),
            'control_plane_encryption_key_name': ?controlPlaneEncryptionKeyName,
            'runtime_database_encryption_key_name':
-               ?runtimeDatabaseEncryptionKeyName,
+               ?runtimeDatabaseEncryptionKeyName?.encodeAs('id'),
            if (properties != null)
              'properties': TfArg.literal(properties.encode()),
            'deletion_policy': ?deletionPolicy,

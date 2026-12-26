@@ -8,6 +8,8 @@ import '../oracle/google_oracle_database_cloud_exadata_infrastructure.dart'
     show GoogleOracleDatabaseCloudExadataInfrastructure;
 import '../oracle/google_oracle_database_exascale_db_storage_vault.dart'
     show GoogleOracleDatabaseExascaleDbStorageVault;
+import '../oracle/google_oracle_database_odb_dns_zone.dart'
+    show GoogleOracleDatabaseOdbDnsZone;
 import '../oracle/google_oracle_database_odb_network.dart'
     show GoogleOracleDatabaseOdbNetwork;
 import '../oracle/google_oracle_database_odb_subnet.dart'
@@ -310,7 +312,7 @@ final class GoogleOracleDatabaseCloudVmCluster extends Resource {
     RefTo<GoogleOracleDatabaseOdbSubnet>? backupOdbSubnet,
     OracleDatabaseCloudVmClusterProperties? properties,
     TfArg<Map<String, String>>? labels,
-    TfArg<String>? odbDnsZone,
+    RefTo<GoogleOracleDatabaseOdbDnsZone>? odbDnsZone,
     OracleDatabaseCloudVmClusterDeletionPolicy? deletionPolicy,
     TfArg<bool>? deletionProtection,
     TfArg<String>? project,
@@ -335,7 +337,7 @@ final class GoogleOracleDatabaseCloudVmCluster extends Resource {
            if (properties != null)
              'properties': TfArg.literal(properties.encode()),
            'labels': ?labels,
-           'odb_dns_zone': ?odbDnsZone,
+           'odb_dns_zone': ?odbDnsZone?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'deletion_protection': ?deletionProtection,
            'project': ?project,

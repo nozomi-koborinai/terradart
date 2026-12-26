@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_routine.dart' show GoogleBigqueryRoutine;
 import '../bigquery/google_bigquery_routine_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigquery_routine_iam_policy`.
@@ -17,7 +18,7 @@ final class DataGoogleBigqueryRoutineIamPolicy extends Data {
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
     TfArg<String>? project,
-    required TfArg<String> routineId,
+    required RefTo<GoogleBigqueryRoutine> routineId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +27,7 @@ final class DataGoogleBigqueryRoutineIamPolicy extends Data {
          argMap: {
            'dataset_id': datasetId.encodeAs('dataset_id'),
            'project': ?project,
-           'routine_id': routineId,
+           'routine_id': routineId.encodeAs('routine_id'),
          },
        );
 

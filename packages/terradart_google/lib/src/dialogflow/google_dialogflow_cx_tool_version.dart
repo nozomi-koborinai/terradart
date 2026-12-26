@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_tool.dart'
+    show GoogleDialogflowCxTool;
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
+
 /// Sensitive field paths for `google_dialogflow_cx_tool_version`.
 const Set<String> _googleDialogflowCxToolVersionSensitive = <String>{
   'tool.open_api_spec.authentication.api_key_config.api_key',
@@ -74,7 +79,7 @@ final class DialogflowCxToolVersionDataStoreConnections {
     this.documentProcessingMode,
   });
 
-  final TfArg<String>? dataStore;
+  final RefTo<GoogleDiscoveryEngineDataStore>? dataStore;
 
   final DialogflowCxToolVersionDataStoreType? dataStoreType;
 
@@ -82,7 +87,7 @@ final class DialogflowCxToolVersionDataStoreConnections {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_store': ?dataStore?.toTfJson(),
+    'data_store': ?dataStore?.encodeAs('id').toTfJson(),
     'data_store_type': ?dataStoreType?.toTfJson(),
     'document_processing_mode': ?documentProcessingMode?.toTfJson(),
   };
@@ -451,7 +456,7 @@ final class GoogleDialogflowCxToolVersion extends Resource {
   GoogleDialogflowCxToolVersion(
     super.localName, {
     required TfArg<String> displayName,
-    required TfArg<String> parent,
+    required RefTo<GoogleDialogflowCxTool> parent,
     required DialogflowCxToolVersionTool tool,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -462,7 +467,7 @@ final class GoogleDialogflowCxToolVersion extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': displayName,
-           'parent': parent,
+           'parent': parent.encodeAs('id'),
            'tool': TfArg.literal(tool.encode()),
            'deletion_policy': ?deletionPolicy,
          },

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../monitoring/google_monitoring_notification_channel.dart'
+    show GoogleMonitoringNotificationChannel;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_billing_budget`.
@@ -50,7 +52,8 @@ final class BillingBudgetAllUpdatesRule {
 
   final TfArg<bool>? enableProjectLevelRecipients;
 
-  final TfArg<List<String>>? monitoringNotificationChannels;
+  final TfArg<List<RefTo<GoogleMonitoringNotificationChannel>>>?
+  monitoringNotificationChannels;
 
   final RefTo<GooglePubsubTopic>? pubsubTopic;
 
@@ -62,7 +65,8 @@ final class BillingBudgetAllUpdatesRule {
     'enable_project_level_recipients': ?enableProjectLevelRecipients
         ?.toTfJson(),
     'monitoring_notification_channels': ?monitoringNotificationChannels
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'pubsub_topic': ?pubsubTopic?.encodeAs('id').toTfJson(),
     'schema_version': ?schemaVersion?.toTfJson(),
   };

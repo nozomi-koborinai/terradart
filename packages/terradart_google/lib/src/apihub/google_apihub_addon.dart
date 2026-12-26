@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apihub/google_apihub_plugin_instance.dart'
+    show GoogleApihubPluginInstance;
+
 /// Sensitive field paths for `google_apihub_addon`.
 const Set<String> _googleApihubAddonSensitive = <String>{};
 
@@ -109,7 +112,7 @@ final class ApihubAddonGatewayPluginConfigs {
     this.apigeeXHybridConfig,
   });
 
-  final TfArg<String> pluginInstance;
+  final RefTo<GoogleApihubPluginInstance> pluginInstance;
 
   final ApihubAddonApigeeEdgeConfig? apigeeEdgeConfig;
 
@@ -119,7 +122,7 @@ final class ApihubAddonGatewayPluginConfigs {
 
   @internal
   Map<String, Object?> encode() => {
-    'plugin_instance': pluginInstance.toTfJson(),
+    'plugin_instance': pluginInstance.encodeAs('id').toTfJson(),
     'apigee_edge_config': ?apigeeEdgeConfig?.encode(),
     'apigee_opdk_config': ?apigeeOpdkConfig?.encode(),
     'apigee_x_hybrid_config': ?apigeeXHybridConfig?.encode(),

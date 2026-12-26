@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../network/google_network_services_multicast_domain_activation.dart'
+    show GoogleNetworkServicesMulticastDomainActivation;
 
 /// Sensitive field paths for `google_network_services_multicast_consumer_association`.
 const Set<String> _googleNetworkServicesMulticastConsumerAssociationSensitive =
@@ -29,7 +31,8 @@ final class GoogleNetworkServicesMulticastConsumerAssociation extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastConsumerAssociationId,
-    required TfArg<String> multicastDomainActivation,
+    required RefTo<GoogleNetworkServicesMulticastDomainActivation>
+    multicastDomainActivation,
     required RefTo<GoogleComputeNetwork> network,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -44,7 +47,9 @@ final class GoogleNetworkServicesMulticastConsumerAssociation extends Resource {
          argMap: {
            'location': location,
            'multicast_consumer_association_id': multicastConsumerAssociationId,
-           'multicast_domain_activation': multicastDomainActivation,
+           'multicast_domain_activation': multicastDomainActivation.encodeAs(
+             'id',
+           ),
            'network': network.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,

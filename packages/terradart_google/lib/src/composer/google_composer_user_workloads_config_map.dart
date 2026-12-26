@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../composer/google_composer_environment.dart'
+    show GoogleComposerEnvironment;
+
 /// Sensitive field paths for `google_composer_user_workloads_config_map`.
 const Set<String> _googleComposerUserWorkloadsConfigMapSensitive = <String>{};
 
@@ -22,7 +25,7 @@ const Set<String> _googleComposerUserWorkloadsConfigMapSensitive = <String>{};
 /// GoogleComposerUserWorkloadsConfigMap(
 ///   'cfg',
 ///   name: TfArg.literal('app-config'),
-///   environment: env.name,
+///   environment: env.ref,
 ///   region: TfArg.literal('us-central1'),
 ///   data: TfArg.literal({
 ///     'KEY': 'value',
@@ -33,7 +36,7 @@ final class GoogleComposerUserWorkloadsConfigMap extends Resource {
   GoogleComposerUserWorkloadsConfigMap(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> environment,
+    required RefTo<GoogleComposerEnvironment> environment,
     TfArg<String>? region,
     TfArg<Map<String, String>>? data,
     TfArg<String>? deletionPolicy,
@@ -46,7 +49,7 @@ final class GoogleComposerUserWorkloadsConfigMap extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'environment': environment,
+           'environment': environment.encodeAs('name'),
            'region': ?region,
            'data': ?data,
            'deletion_policy': ?deletionPolicy,

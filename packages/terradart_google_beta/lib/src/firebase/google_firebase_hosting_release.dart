@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebase/google_firebase_hosting_channel.dart'
+    show GoogleFirebaseHostingChannel;
+import '../firebase/google_firebase_hosting_site.dart'
+    show GoogleFirebaseHostingSite;
 import '../firebase/google_firebase_hosting_version.dart'
     show GoogleFirebaseHostingVersion;
 
@@ -39,9 +43,9 @@ extension type const FirebaseHostingReleaseType._(TfArg<String> _)
 final class GoogleFirebaseHostingRelease extends Resource {
   GoogleFirebaseHostingRelease(
     super.localName, {
-    TfArg<String>? channelId,
+    RefTo<GoogleFirebaseHostingChannel>? channelId,
     TfArg<String>? message,
-    required TfArg<String> siteId,
+    required RefTo<GoogleFirebaseHostingSite> siteId,
     FirebaseHostingReleaseType? type,
     RefTo<GoogleFirebaseHostingVersion>? versionName,
     super.lifecycle,
@@ -51,9 +55,9 @@ final class GoogleFirebaseHostingRelease extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'channel_id': ?channelId,
+           'channel_id': ?channelId?.encodeAs('channel_id'),
            'message': ?message,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('site_id'),
            'type': ?type,
            'version_name': ?versionName?.encodeAs('name'),
          },

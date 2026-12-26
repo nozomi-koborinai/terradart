@@ -305,7 +305,8 @@ final class GoogleAccessContextManagerAccessLevelCondition extends Resource {
     TfArg<bool>? negate,
     AccessContextManagerAccessLevelConditionDevicePolicy? devicePolicy,
     TfArg<List<String>>? regions,
-    TfArg<List<String>>? requiredAccessLevels,
+    TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>?
+    requiredAccessLevels,
     List<AccessContextManagerAccessLevelConditionVpcNetworkSources>?
     vpcNetworkSources,
     TfArg<String>? deletionPolicy,
@@ -323,7 +324,7 @@ final class GoogleAccessContextManagerAccessLevelCondition extends Resource {
            if (devicePolicy != null)
              'device_policy': TfArg.literal(devicePolicy.encode()),
            'regions': ?regions,
-           'required_access_levels': ?requiredAccessLevels,
+           'required_access_levels': ?requiredAccessLevels?.encodeAs('name'),
            if (vpcNetworkSources != null)
              'vpc_network_sources': TfArg.literal([
                for (final e in vpcNetworkSources) e.encode(),

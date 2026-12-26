@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_peering.dart'
+    show GoogleComputeNetworkPeering;
 
 /// Sensitive field paths for `google_compute_network_peering_routes_config`.
 const Set<String> _googleComputeNetworkPeeringRoutesConfigSensitive =
@@ -13,7 +15,7 @@ final class GoogleComputeNetworkPeeringRoutesConfig extends Resource {
   GoogleComputeNetworkPeeringRoutesConfig(
     super.localName, {
     required RefTo<GoogleComputeNetwork> network,
-    required TfArg<String> peering,
+    required RefTo<GoogleComputeNetworkPeering> peering,
     required TfArg<bool> importCustomRoutes,
     required TfArg<bool> exportCustomRoutes,
     TfArg<bool>? importSubnetRoutesWithPublicIp,
@@ -27,7 +29,7 @@ final class GoogleComputeNetworkPeeringRoutesConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'network': network.encodeAs('name'),
-           'peering': peering,
+           'peering': peering.encodeAs('name'),
            'import_custom_routes': importCustomRoutes,
            'export_custom_routes': exportCustomRoutes,
            'import_subnet_routes_with_public_ip':

@@ -6,7 +6,12 @@ import 'package:terradart_core/terradart_core.dart';
 import '../compute/google_compute_global_address.dart'
     show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
 
 /// Sensitive field paths for `google_sql_database_instance`.
 const Set<String> _googleSqlDatabaseInstanceSensitive = <String>{
@@ -365,7 +370,7 @@ final class SqlDatabaseInstanceClone {
 
   final TfArg<String>? sourceInstanceDeletionTime;
 
-  final TfArg<String> sourceInstanceName;
+  final RefTo<GoogleSqlDatabaseInstance> sourceInstanceName;
 
   final TfArg<String>? sourceProject;
 
@@ -376,7 +381,7 @@ final class SqlDatabaseInstanceClone {
     'point_in_time': ?pointInTime?.toTfJson(),
     'preferred_zone': ?preferredZone?.toTfJson(),
     'source_instance_deletion_time': ?sourceInstanceDeletionTime?.toTfJson(),
-    'source_instance_name': sourceInstanceName.toTfJson(),
+    'source_instance_name': sourceInstanceName.encodeAs('name').toTfJson(),
     'source_project': ?sourceProject?.toTfJson(),
   };
 }
@@ -766,7 +771,7 @@ final class SqlDatabaseInstanceActiveDirectoryConfig {
     this.organizationalUnit,
   });
 
-  final TfArg<String>? adminCredentialSecretName;
+  final RefTo<GoogleSecretManagerSecret>? adminCredentialSecretName;
 
   final TfArg<List<String>>? dnsServers;
 
@@ -778,7 +783,9 @@ final class SqlDatabaseInstanceActiveDirectoryConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'admin_credential_secret_name': ?adminCredentialSecretName?.toTfJson(),
+    'admin_credential_secret_name': ?adminCredentialSecretName
+        ?.encodeAs('id')
+        .toTfJson(),
     'dns_servers': ?dnsServers?.toTfJson(),
     'domain': domain.toTfJson(),
     'mode': ?mode?.toTfJson(),
@@ -1100,7 +1107,7 @@ final class SqlDatabaseInstanceIpConfiguration {
 
   final SqlDatabaseInstanceServerCaMode? serverCaMode;
 
-  final TfArg<String>? serverCaPool;
+  final RefTo<GooglePrivatecaCaPool>? serverCaPool;
 
   final SqlDatabaseInstanceServerCertificateRotationMode?
   serverCertificateRotationMode;
@@ -1121,7 +1128,7 @@ final class SqlDatabaseInstanceIpConfiguration {
     'ipv4_enabled': ?ipv4Enabled?.toTfJson(),
     'private_network': ?privateNetwork?.encodeAs('self_link').toTfJson(),
     'server_ca_mode': ?serverCaMode?.toTfJson(),
-    'server_ca_pool': ?serverCaPool?.toTfJson(),
+    'server_ca_pool': ?serverCaPool?.encodeAs('id').toTfJson(),
     'server_certificate_rotation_mode': ?serverCertificateRotationMode
         ?.toTfJson(),
     'ssl_mode': ?sslMode?.toTfJson(),
@@ -1250,7 +1257,7 @@ final class SqlDatabaseInstancePscConfig {
 
   final TfArg<List<String>>? allowedConsumerProjects;
 
-  final TfArg<String>? networkAttachmentUri;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachmentUri;
 
   final TfArg<bool>? pscAutoConnectionPolicyEnabled;
 
@@ -1265,7 +1272,7 @@ final class SqlDatabaseInstancePscConfig {
   @internal
   Map<String, Object?> encode() => {
     'allowed_consumer_projects': ?allowedConsumerProjects?.toTfJson(),
-    'network_attachment_uri': ?networkAttachmentUri?.toTfJson(),
+    'network_attachment_uri': ?networkAttachmentUri?.encodeAs('id').toTfJson(),
     'psc_auto_connection_policy_enabled': ?pscAutoConnectionPolicyEnabled
         ?.toTfJson(),
     'psc_auto_dns_enabled': ?pscAutoDnsEnabled?.toTfJson(),
@@ -1586,13 +1593,13 @@ final class GoogleSqlDatabaseInstance extends Resource {
     TfArg<String>? rootPasswordWo,
     TfArg<String>? rootPasswordWoVersion,
     TfArg<bool>? deletionProtection,
-    TfArg<String>? masterInstanceName,
+    RefTo<GoogleSqlDatabaseInstance>? masterInstanceName,
     SqlDatabaseInstanceReplicaConfiguration? replicaConfiguration,
     SqlDatabaseInstanceType? instanceType,
     TfArg<num>? nodeCount,
     TfArg<String>? maintenanceVersion,
     RefTo<GoogleKmsCryptoKey>? encryptionKeyName,
-    TfArg<List<String>>? replicaNames,
+    TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? replicaNames,
     TfArg<String>? finalBackupDescription,
     TfArg<String>? backupdrBackup,
     SqlDatabaseInstanceDatabaseCenterIntegration? databaseCenterIntegration,
@@ -1622,7 +1629,7 @@ final class GoogleSqlDatabaseInstance extends Resource {
            'root_password_wo': ?rootPasswordWo,
            'root_password_wo_version': ?rootPasswordWoVersion,
            'deletion_protection': ?deletionProtection,
-           'master_instance_name': ?masterInstanceName,
+           'master_instance_name': ?masterInstanceName?.encodeAs('name'),
            if (replicaConfiguration != null)
              'replica_configuration': TfArg.literal(
                replicaConfiguration.encode(),
@@ -1631,7 +1638,7 @@ final class GoogleSqlDatabaseInstance extends Resource {
            'node_count': ?nodeCount,
            'maintenance_version': ?maintenanceVersion,
            'encryption_key_name': ?encryptionKeyName?.encodeAs('id'),
-           'replica_names': ?replicaNames,
+           'replica_names': ?replicaNames?.encodeAs('name'),
            'final_backup_description': ?finalBackupDescription,
            'backupdr_backup': ?backupdrBackup,
            'database_center_integration': ?databaseCenterIntegration,

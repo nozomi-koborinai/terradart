@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed/google_managed_kafka_cluster.dart'
+    show GoogleManagedKafkaCluster;
+
 /// Sensitive field paths for `google_managed_kafka_topic`.
 const Set<String> _googleManagedKafkaTopicSensitive = <String>{};
 
@@ -44,7 +47,7 @@ const Set<String> _googleManagedKafkaTopicSensitive = <String>{};
 /// GoogleManagedKafkaTopic(
 ///   'events',
 ///   topicId: TfArg.literal('events'),
-///   cluster: cluster.clusterId,
+///   cluster: cluster.ref,
 ///   location: TfArg.literal('us-central1'),
 ///   replicationFactor: TfArg.literal(3),
 ///   partitionCount: TfArg.literal(3),
@@ -54,7 +57,7 @@ final class GoogleManagedKafkaTopic extends Resource {
   GoogleManagedKafkaTopic(
     super.localName, {
     required TfArg<String> topicId,
-    required TfArg<String> cluster,
+    required RefTo<GoogleManagedKafkaCluster> cluster,
     required TfArg<String> location,
     required TfArg<num> replicationFactor,
     TfArg<num>? partitionCount,
@@ -69,7 +72,7 @@ final class GoogleManagedKafkaTopic extends Resource {
          terraformType: tfType,
          argMap: {
            'topic_id': topicId,
-           'cluster': cluster,
+           'cluster': cluster.encodeAs('cluster_id'),
            'location': location,
            'replication_factor': replicationFactor,
            'partition_count': ?partitionCount,

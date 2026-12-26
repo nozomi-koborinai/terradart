@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate_issuance_config.dart'
+    show GoogleCertificateManagerCertificateIssuanceConfig;
+import '../certificate_manager/google_certificate_manager_dns_authorization.dart'
+    show GoogleCertificateManagerDnsAuthorization;
+
 /// Sensitive field paths for `google_certificate_manager_certificate`.
 const Set<String> _googleCertificateManagerCertificateSensitive = <String>{
   'self_managed.certificate_pem',
@@ -125,17 +130,19 @@ final class CertificateManagerCertificateManaged {
     this.issuanceConfig,
   });
 
-  final TfArg<List<String>>? dnsAuthorizations;
+  final TfArg<List<RefTo<GoogleCertificateManagerDnsAuthorization>>>?
+  dnsAuthorizations;
 
   final TfArg<List<String>>? domains;
 
-  final TfArg<String>? issuanceConfig;
+  final RefTo<GoogleCertificateManagerCertificateIssuanceConfig>?
+  issuanceConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    'dns_authorizations': ?dnsAuthorizations?.toTfJson(),
+    'dns_authorizations': ?dnsAuthorizations?.encodeAs('id').toTfJson(),
     'domains': ?domains?.toTfJson(),
-    'issuance_config': ?issuanceConfig?.toTfJson(),
+    'issuance_config': ?issuanceConfig?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -347,7 +354,7 @@ final class CertificateManagerCertificatePrivateKeyPemPrivateKeyWo
 ///   provisioning: .managed(
 ///     .new(
 ///       domains: .literal(['app.example.com']),
-///       dnsAuthorizations: .literal([dnsAuth.id.interpolation]),
+///       dnsAuthorizations: .literal([dnsAuth.ref]),
 ///     ),
 ///   ),
 /// );

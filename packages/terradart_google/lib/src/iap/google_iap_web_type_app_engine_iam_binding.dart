@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../app/google_app_engine_application.dart'
+    show GoogleAppEngineApplication;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_web_type_app_engine_iam_binding`.
@@ -42,7 +44,7 @@ final class IapWebTypeAppEngineIamBindingCondition {
 final class GoogleIapWebTypeAppEngineIamBinding extends Resource {
   GoogleIapWebTypeAppEngineIamBinding(
     super.localName, {
-    required TfArg<String> appId,
+    required RefTo<GoogleAppEngineApplication> appId,
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
     IapWebTypeAppEngineIamBindingCondition? condition,
@@ -54,7 +56,7 @@ final class GoogleIapWebTypeAppEngineIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'app_id': appId,
+           'app_id': appId.encodeAs('app_id'),
            'role': role,
            'members': members,
            if (condition != null)

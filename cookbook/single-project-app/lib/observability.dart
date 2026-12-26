@@ -90,6 +90,8 @@ GoogleMonitoringAlertPolicy buildDownAlert(
     ),
   ],
   notificationChannels: .literal([
-    '\${google_monitoring_notification_channel.email_channel.name}',
+    .expression(
+      '\${google_monitoring_notification_channel.email_channel.name}',
+    ),
   ]),
 );

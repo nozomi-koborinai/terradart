@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_connectivity_multicloud_data_transfer_config.dart'
+    show GoogleNetworkConnectivityMulticloudDataTransferConfig;
+
 /// Sensitive field paths for `google_network_connectivity_destination`.
 const Set<String> _googleNetworkConnectivityDestinationSensitive = <String>{};
 
@@ -44,7 +47,8 @@ final class GoogleNetworkConnectivityDestination extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> name,
-    required TfArg<String> multicloudDataTransferConfig,
+    required RefTo<GoogleNetworkConnectivityMulticloudDataTransferConfig>
+    multicloudDataTransferConfig,
     required TfArg<String> ipPrefix,
     required List<NetworkConnectivityDestinationEndpoints> endpoints,
     TfArg<String>? description,
@@ -60,7 +64,8 @@ final class GoogleNetworkConnectivityDestination extends Resource {
          argMap: {
            'location': location,
            'name': name,
-           'multicloud_data_transfer_config': multicloudDataTransferConfig,
+           'multicloud_data_transfer_config': multicloudDataTransferConfig
+               .encodeAs('name'),
            'ip_prefix': ipPrefix,
            'endpoints': TfArg.literal([for (final e in endpoints) e.encode()]),
            'description': ?description,

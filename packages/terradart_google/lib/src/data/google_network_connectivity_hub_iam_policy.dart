@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_connectivity_hub.dart'
+    show GoogleNetworkConnectivityHub;
 import '../network/google_network_connectivity_hub_iam_policy.dart';
 
 /// Sensitive field paths for `google_network_connectivity_hub_iam_policy`.
@@ -14,12 +16,15 @@ const Set<String> _googleNetworkConnectivityHubIamPolicySensitive = <String>{};
 final class DataGoogleNetworkConnectivityHubIamPolicy extends Data {
   DataGoogleNetworkConnectivityHubIamPolicy(
     super.localName, {
-    required TfArg<String> hub,
+    required RefTo<GoogleNetworkConnectivityHub> hub,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'hub': hub, 'project': ?project});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'hub': hub.encodeAs('name'), 'project': ?project},
+       );
 
   static const String tfType = 'google_network_connectivity_hub_iam_policy';
 

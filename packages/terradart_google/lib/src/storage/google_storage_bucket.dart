@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_storage_bucket`.
 const Set<String> _googleStorageBucketSensitive = <String>{};
@@ -151,7 +152,7 @@ final class StorageBucketEncryption {
     this.googleManagedEncryptionEnforcementConfig,
   });
 
-  final TfArg<String>? defaultKmsKeyName;
+  final RefTo<GoogleKmsCryptoKey>? defaultKmsKeyName;
 
   final StorageBucketCustomerManagedEncryptionEnforcementConfig?
   customerManagedEncryptionEnforcementConfig;
@@ -164,7 +165,7 @@ final class StorageBucketEncryption {
 
   @internal
   Map<String, Object?> encode() => {
-    'default_kms_key_name': ?defaultKmsKeyName?.toTfJson(),
+    'default_kms_key_name': ?defaultKmsKeyName?.encodeAs('id').toTfJson(),
     'customer_managed_encryption_enforcement_config':
         ?customerManagedEncryptionEnforcementConfig?.encode(),
     'customer_supplied_encryption_enforcement_config':

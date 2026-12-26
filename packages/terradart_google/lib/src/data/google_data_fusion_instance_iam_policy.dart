@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_fusion/google_data_fusion_instance.dart'
+    show GoogleDataFusionInstance;
 import '../data_fusion/google_data_fusion_instance_iam_policy.dart';
 
 /// Sensitive field paths for `google_data_fusion_instance_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleDataFusionInstanceIamPolicySensitive = <String>{};
 final class DataGoogleDataFusionInstanceIamPolicy extends Data {
   DataGoogleDataFusionInstanceIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleDataFusionInstance> name,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -22,7 +24,11 @@ final class DataGoogleDataFusionInstanceIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'region': ?region},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'google_data_fusion_instance_iam_policy';

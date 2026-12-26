@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_api.dart' show GoogleApigeeApi;
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_apigee_environment_api_revision_deployment`.
@@ -25,8 +27,8 @@ final class GoogleApigeeEnvironmentApiRevisionDeployment extends Resource {
   GoogleApigeeEnvironmentApiRevisionDeployment(
     super.localName, {
     required TfArg<String> orgId,
-    required TfArg<String> environment,
-    required TfArg<String> api,
+    required RefTo<GoogleApigeeEnvironment> environment,
+    required RefTo<GoogleApigeeApi> api,
     required TfArg<num> revision,
     TfArg<bool>? override,
     TfArg<bool>? sequencedRollout,
@@ -40,8 +42,8 @@ final class GoogleApigeeEnvironmentApiRevisionDeployment extends Resource {
          terraformType: tfType,
          argMap: {
            'org_id': orgId,
-           'environment': environment,
-           'api': api,
+           'environment': environment.encodeAs('name'),
+           'api': api.encodeAs('name'),
            'revision': revision,
            'override': ?override,
            'sequenced_rollout': ?sequencedRollout,

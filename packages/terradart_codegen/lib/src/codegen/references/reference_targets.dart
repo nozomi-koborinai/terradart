@@ -12,7 +12,8 @@ final class ReferenceRule {
   const ReferenceRule({
     required this.target,
     required this.attribute,
-    required this.slots,
+    this.slots,
+    this.inputs = const {},
     this.types,
     this.attributes = const {},
     this.exclude = const {},
@@ -24,7 +25,11 @@ final class ReferenceRule {
 
   final String attribute;
 
-  final RegExp slots;
+  /// Null when the rule lists its [inputs].
+  final RegExp? slots;
+
+  /// `<type>.<path>` keys, instead of a [slots] pattern.
+  final Set<String> inputs;
 
   final RegExp? types;
 
@@ -207,6 +212,8 @@ List<ReferenceRule> loadReferenceRules(String path, String providerSource) {
     for (final (i, raw) in section.indexed)
       if (raw is YamlMap && raw.containsKey('inherit'))
         ..._inheritRules(doc, raw, context: '$path: $providerSource[$i]')
+      else if (raw is YamlMap && raw.containsKey('inputs'))
+        ..._parseInputs(raw, context: '$path: $providerSource[$i]')
       else if (!_isSectionEntry(raw))
         _parseRule(raw, context: '$path: $providerSource[$i]'),
   ];
@@ -251,7 +258,8 @@ List<ReferenceRule> _inheritRules(
     for (final (i, rule) in section.indexed)
       if (rule is YamlMap && rule.containsKey('inherit'))
         throw FormatException('$context: $source[$i] inherits in turn')
-      else if (_isSectionEntry(rule))
+      else if (_isSectionEntry(rule) ||
+          (rule is YamlMap && rule.containsKey('inputs')))
         ...const <ReferenceRule>[]
       else
         _parseRule(
@@ -342,6 +350,29 @@ ReferenceRule _parseRule(Object? raw, {required String context}) {
   );
 }
 
+/// `- inputs: {<type>.<path>: <target>.<attribute>}`, as one rule per target
+/// and attribute.
+List<ReferenceRule> _parseInputs(YamlMap raw, {required String context}) {
+  final inputs = raw['inputs'];
+  if (raw.length != 1 || inputs is! YamlMap) {
+    throw FormatException('$context: "inputs" must be a map of its own');
+  }
+  final byReference = <String, Set<String>>{};
+  for (final MapEntry(key: input, value: reference) in inputs.entries) {
+    if (reference is! String || reference.split('.').length != 2) {
+      throw FormatException(
+        '$context: "$input" needs a <target>.<attribute>: $reference',
+      );
+    }
+    (byReference[reference] ??= {}).add('$input');
+  }
+  return [
+    for (final MapEntry(key: reference, value: inputs) in byReference.entries)
+      if (reference.split('.') case [final target, final attribute])
+        ReferenceRule(target: target, attribute: attribute, inputs: inputs),
+  ];
+}
+
 extension on ReferenceRule {
   ReferenceRule inherit({
     required Map<String, String> attributes,
@@ -387,6 +418,7 @@ final class ReferenceResolution {
   const ReferenceResolution({
     required this.byResource,
     required this.errors,
+    this.stale = const [],
     this.byDataSource = const {},
     this.principal,
     this.principalResources = const {},
@@ -403,6 +435,11 @@ final class ReferenceResolution {
   final Map<String, Map<String, ResolvedReference>> byDataSource;
 
   final List<String> errors;
+
+  /// Entries of an `inputs:` map the schema no longer supports. They stay
+  /// strings and only `wrap --check` fails on them, so a schema bump that
+  /// drops an input, a target or its attribute still regenerates.
+  final List<String> stale;
 
   int get slotCount => [
     ...byResource.values,
@@ -424,6 +461,7 @@ ReferenceResolution resolveReferences({
   bool complete = true,
 }) {
   final errors = <String>[];
+  final stale = <String>[];
   final byResource = <String, Map<String, ResolvedReference>>{};
   final byDataSource = <String, Map<String, ResolvedReference>>{};
   final inputs = <({String type, bool data}), Map<String, bool>>{
@@ -610,7 +648,12 @@ ReferenceResolution resolveReferences({
   for (final rule in rules) {
     final resolved = targetOf(rule.target);
     if (resolved == null) {
-      errors.add('${rule.target}: target is not a curated resource');
+      const reason = 'target is not a curated resource';
+      if (rule.slots == null) {
+        stale.addAll(rule.inputs.map((i) => '"$i": ${rule.target}: $reason'));
+      } else {
+        errors.add('${rule.target}: $reason');
+      }
       continue;
     }
     final (dir: targetDir, block: targetBlock, data: targetData, :package) =
@@ -635,15 +678,33 @@ ReferenceResolution resolveReferences({
       }
     }
 
+    if (rule.slots == null &&
+        !(targetAttributes.contains(rule.attribute) &&
+            (dataAttributes?.contains(rule.attribute) ?? true))) {
+      stale.addAll(
+        rule.inputs.map(
+          (i) =>
+              '"$i": ${rule.target} does not export "${rule.attribute}" as a '
+              'resource and as a data source',
+        ),
+      );
+      continue;
+    }
     checkAttribute(rule.attribute, 'the rule');
     final matched = <String>{};
     for (final MapEntry(key: (:type, :data), value: slots) in inputs.entries) {
       for (final MapEntry(key: path, value: list) in slots.entries) {
-        if (!rule.slots.hasMatch(path)) continue;
-        if (rule.types case final types? when !types.hasMatch(type)) continue;
-        if (type == rule.target && !path.contains('.')) continue;
         final key = data ? 'data.$type.$path' : '$type.$path';
         final twin = '$type.$path';
+        if (rule.slots case final slots?) {
+          if (!slots.hasMatch(path)) continue;
+          if (rule.types case final types? when !types.hasMatch(type)) continue;
+          if (type == rule.target && !path.contains('.')) continue;
+        } else if (!rule.inputs.contains(key)) {
+          if (!rule.inputs.contains(twin) || claimedBy.containsKey(key)) {
+            continue;
+          }
+        }
         if (claimedBy[key] case 'parents' || 'principals') continue;
         matched.add(key);
         if (rule.exclude.contains(key) || rule.exclude.contains(twin)) {
@@ -688,6 +749,14 @@ ReferenceResolution resolveReferences({
       for (final MapEntry(key: key, value: attribute)
           in rule.attributes.entries) {
         if (matched.contains(key)) checkAttribute(attribute, '"$key"');
+      }
+      continue;
+    }
+    if (complete && rule.slots == null) {
+      for (final key in rule.inputs) {
+        if (!matched.contains(key)) {
+          stale.add('"$key": no such string input');
+        }
       }
       continue;
     }
@@ -804,6 +873,7 @@ ReferenceResolution resolveReferences({
     byResource: byResource,
     byDataSource: byDataSource,
     errors: errors,
+    stale: stale,
     principal: principal,
     principalResources: principalResources,
     principalDataSources: principalDataSources,

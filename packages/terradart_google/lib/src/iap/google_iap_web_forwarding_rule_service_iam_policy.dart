@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_forwarding_rule.dart'
+    show GoogleComputeGlobalForwardingRule;
+
 /// Sensitive field paths for `google_iap_web_forwarding_rule_service_iam_policy`.
 const Set<String> _googleIapWebForwardingRuleServiceIamPolicySensitive =
     <String>{};
@@ -15,7 +18,7 @@ const Set<String> _googleIapWebForwardingRuleServiceIamPolicySensitive =
 final class GoogleIapWebForwardingRuleServiceIamPolicy extends Resource {
   GoogleIapWebForwardingRuleServiceIamPolicy(
     super.localName, {
-    required TfArg<String> forwardingRuleServiceName,
+    required RefTo<GoogleComputeGlobalForwardingRule> forwardingRuleServiceName,
     required TfArg<String> policyData,
     TfArg<String>? project,
     super.lifecycle,
@@ -25,7 +28,9 @@ final class GoogleIapWebForwardingRuleServiceIamPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'forwarding_rule_service_name': forwardingRuleServiceName,
+           'forwarding_rule_service_name': forwardingRuleServiceName.encodeAs(
+             'name',
+           ),
            'policy_data': policyData,
            'project': ?project,
          },

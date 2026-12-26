@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../dataproc/google_dataproc_cluster.dart' show GoogleDataprocCluster;
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_bigquery_connection`.
@@ -440,11 +445,11 @@ class BigqueryConnectionSparkMetastoreServiceConfig {
 
   /// Resource name of an existing Dataproc Metastore service in the
   /// form `projects/{projectId}/locations/{region}/services/{serviceId}`.
-  final TfArg<String>? metastoreService;
+  final RefTo<GoogleDataprocMetastoreService>? metastoreService;
 
   Map<String, Object?> toArgMap() => {
     if (metastoreService != null)
-      'metastore_service': metastoreService!.toTfJson(),
+      'metastore_service': metastoreService!.encodeAs('id').toTfJson(),
   };
 }
 
@@ -456,11 +461,11 @@ class BigqueryConnectionSparkSparkHistoryServerConfig {
 
   /// Resource name of an existing Dataproc Cluster in the form
   /// `projects/{projectId}/regions/{region}/clusters/{clusterName}`.
-  final TfArg<String>? dataprocCluster;
+  final RefTo<GoogleDataprocCluster>? dataprocCluster;
 
   Map<String, Object?> toArgMap() => {
     if (dataprocCluster != null)
-      'dataproc_cluster': dataprocCluster!.toTfJson(),
+      'dataproc_cluster': dataprocCluster!.encodeAs('id').toTfJson(),
   };
 }
 
@@ -607,10 +612,10 @@ class BigqueryConnectionConfigurationNetworkPrivateServiceConnect {
 
   /// Required. Network attachment resource name in the form
   /// `projects/{project}/regions/{region}/networkAttachments/{networkAttachment}`.
-  final TfArg<String> networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment> networkAttachment;
 
   Map<String, Object?> toArgMap() => {
-    'network_attachment': networkAttachment.toTfJson(),
+    'network_attachment': networkAttachment.encodeAs('id').toTfJson(),
   };
 }
 

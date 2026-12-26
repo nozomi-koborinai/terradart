@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
+import '../privateca/google_privateca_certificate_authority.dart'
+    show GooglePrivatecaCertificateAuthority;
 import '../privateca/google_privateca_certificate_template.dart'
     show GooglePrivatecaCertificateTemplate;
 
@@ -588,7 +590,7 @@ final class GooglePrivatecaCertificate extends Resource {
     required TfArg<String> name,
     required RefTo<GooglePrivatecaCaPool> pool,
     required TfArg<String> location,
-    TfArg<String>? certificateAuthority,
+    RefTo<GooglePrivatecaCertificateAuthority>? certificateAuthority,
     TfArg<String>? lifetime,
     required PrivatecaCertificateRequest request,
     RefTo<GooglePrivatecaCertificateTemplate>? certificateTemplate,
@@ -606,7 +608,9 @@ final class GooglePrivatecaCertificate extends Resource {
            'name': name,
            'pool': pool.encodeAs('name'),
            'location': location,
-           'certificate_authority': ?certificateAuthority,
+           'certificate_authority': ?certificateAuthority?.encodeAs(
+             'certificate_authority_id',
+           ),
            'lifetime': ?lifetime,
            ...request.argMap,
            'certificate_template': ?certificateTemplate?.encodeAs('id'),

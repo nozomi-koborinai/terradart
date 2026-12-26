@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_network.dart'
+    show GoogleVmwareengineNetwork;
+
 /// Sensitive field paths for `google_vmwareengine_network_peering`.
 const Set<String> _googleVmwareengineNetworkPeeringSensitive = <String>{};
 
@@ -75,7 +78,7 @@ final class GoogleVmwareengineNetworkPeering extends Resource {
   GoogleVmwareengineNetworkPeering(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> vmwareEngineNetwork,
+    required RefTo<GoogleVmwareengineNetwork> vmwareEngineNetwork,
     required TfArg<String> peerNetwork,
     required VmwareengineNetworkPeeringPeerNetworkType peerNetworkType,
     TfArg<String>? description,
@@ -93,7 +96,7 @@ final class GoogleVmwareengineNetworkPeering extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'vmware_engine_network': vmwareEngineNetwork,
+           'vmware_engine_network': vmwareEngineNetwork.encodeAs('id'),
            'peer_network': peerNetwork,
            'peer_network_type': peerNetworkType,
            'description': ?description,

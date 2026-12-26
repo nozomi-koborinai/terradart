@@ -4,7 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ces/google_ces_app.dart' show GoogleCesApp;
+import '../ces/google_ces_guardrail.dart' show GoogleCesGuardrail;
+import '../ces/google_ces_tool.dart' show GoogleCesTool;
 import '../ces/google_ces_toolset.dart' show GoogleCesToolset;
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_ces_agent`.
@@ -546,7 +550,7 @@ final class CesAgentRemoteDialogflowAgent {
     this.respectResponseInterruptionSettings,
   });
 
-  final TfArg<String> agent;
+  final RefTo<GoogleDialogflowCxAgent> agent;
 
   final TfArg<String>? environmentId;
 
@@ -562,7 +566,7 @@ final class CesAgentRemoteDialogflowAgent {
 
   @internal
   Map<String, Object?> encode() => {
-    'agent': agent.toTfJson(),
+    'agent': agent.encodeAs('id').toTfJson(),
     'environment_id': ?environmentId?.toTfJson(),
     'flow_id': flowId.toTfJson(),
     'input_variable_mapping': ?inputVariableMapping?.toTfJson(),
@@ -601,7 +605,7 @@ final class CesAgentTransferRules {
     this.disablePlannerTransfer,
   });
 
-  final TfArg<String> childAgent;
+  final RefTo<GoogleCesAgent> childAgent;
 
   final CesAgentDirection direction;
 
@@ -611,7 +615,7 @@ final class CesAgentTransferRules {
 
   @internal
   Map<String, Object?> encode() => {
-    'child_agent': childAgent.toTfJson(),
+    'child_agent': childAgent.encodeAs('id').toTfJson(),
     'direction': direction.toTfJson(),
     'deterministic_transfer': ?deterministicTransfer?.encode(),
     'disable_planner_transfer': ?disablePlannerTransfer?.encode(),
@@ -742,10 +746,10 @@ final class GoogleCesAgent extends Resource {
     CesAgentModelSettings? modelSettings,
     CesAgentRemoteDialogflowAgent? remoteDialogflowAgent,
     CesAgentRemoteA2aAgent? remoteA2aAgent,
-    TfArg<List<String>>? tools,
+    TfArg<List<RefTo<GoogleCesTool>>>? tools,
     List<CesAgentToolsets>? toolsets,
-    TfArg<List<String>>? guardrails,
-    TfArg<List<String>>? childAgents,
+    TfArg<List<RefTo<GoogleCesGuardrail>>>? guardrails,
+    TfArg<List<RefTo<GoogleCesAgent>>>? childAgents,
     List<CesAgentBeforeAgentCallbacks>? beforeAgentCallbacks,
     List<CesAgentAfterAgentCallbacks>? afterAgentCallbacks,
     List<CesAgentBeforeModelCallbacks>? beforeModelCallbacks,
@@ -777,11 +781,11 @@ final class GoogleCesAgent extends Resource {
              ),
            if (remoteA2aAgent != null)
              'remote_a2a_agent': TfArg.literal(remoteA2aAgent.encode()),
-           'tools': ?tools,
+           'tools': ?tools?.encodeAs('id'),
            if (toolsets != null)
              'toolsets': TfArg.literal([for (final e in toolsets) e.encode()]),
-           'guardrails': ?guardrails,
-           'child_agents': ?childAgents,
+           'guardrails': ?guardrails?.encodeAs('id'),
+           'child_agents': ?childAgents?.encodeAs('id'),
            if (beforeAgentCallbacks != null)
              'before_agent_callbacks': TfArg.literal([
                for (final e in beforeAgentCallbacks) e.encode(),

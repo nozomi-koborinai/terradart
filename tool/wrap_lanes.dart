@@ -31,6 +31,14 @@ typedef MmSync = ({String providerRepo, String servicesDir});
 
 const referenceTargetsPath = 'tool/reference_targets.yaml';
 
+/// Lanes `tool/reference_debt.dart` checks, each with the lanes whose
+/// factories its inputs may name. Declared here because importing that file
+/// compiles every migration manifest into each tool that reads this one.
+const referenceDebtLanes = {
+  'google': ['google'],
+  'google-beta': ['google-beta', 'google'],
+};
+
 enum ReferenceMode { check, typed }
 
 class WrapLane {
@@ -863,6 +871,14 @@ Future<void> main(List<String> args) async {
             );
             if (code != 0) {
               failed.add('${lane.name} (prose sources, exit $code)');
+            }
+          }
+          if (referenceDebtLanes.containsKey(lane.name)) {
+            final code = await _runTool(repoRoot, 'tool/reference_debt.dart', [
+              '--fix',
+            ], label: 'reference_debt --fix');
+            if (code != 0) {
+              failed.add('${lane.name} (reference debt, exit $code)');
             }
           }
         }

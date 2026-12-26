@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_backend_service.dart'
+    show GoogleComputeBackendService;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_web_backend_service_iam_binding`.
@@ -61,7 +63,7 @@ final class IapWebBackendServiceIamBindingCondition {
 final class GoogleIapWebBackendServiceIamBinding extends Resource {
   GoogleIapWebBackendServiceIamBinding(
     super.localName, {
-    required TfArg<String> webBackendService,
+    required RefTo<GoogleComputeBackendService> webBackendService,
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
     IapWebBackendServiceIamBindingCondition? condition,
@@ -73,7 +75,7 @@ final class GoogleIapWebBackendServiceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'web_backend_service': webBackendService,
+           'web_backend_service': webBackendService.encodeAs('name'),
            'role': role,
            'members': members,
            if (condition != null)

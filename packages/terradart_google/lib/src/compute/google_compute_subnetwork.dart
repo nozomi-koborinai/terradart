@@ -4,6 +4,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_public_delegated_prefix.dart'
+    show GoogleComputePublicDelegatedPrefix;
+import '../network/google_network_connectivity_internal_range.dart'
+    show GoogleNetworkConnectivityInternalRange;
 
 /// Sensitive field paths for `google_compute_subnetwork`.
 const Set<String> _googleComputeSubnetworkSensitive = <String>{};
@@ -257,13 +261,15 @@ class ComputeSubnetworkSecondaryIpRange {
 
   /// Optional reserved internal range path. Mutually exclusive with
   /// [ipCidrRange] in most configurations.
-  final TfArg<String>? reservedInternalRange;
+  final RefTo<GoogleNetworkConnectivityInternalRange>? reservedInternalRange;
 
   Map<String, Object?> toArgMap() => {
     'range_name': rangeName.toTfJson(),
     if (ipCidrRange != null) 'ip_cidr_range': ipCidrRange!.toTfJson(),
     if (reservedInternalRange != null)
-      'reserved_internal_range': reservedInternalRange!.toTfJson(),
+      'reserved_internal_range': reservedInternalRange!
+          .encodeAs('id')
+          .toTfJson(),
   };
 }
 
@@ -394,8 +400,8 @@ final class GoogleComputeSubnetwork extends Resource {
     SubnetworkIpv6AccessType? ipv6AccessType,
     TfArg<String>? externalIpv6Prefix,
     TfArg<String>? internalIpv6Prefix,
-    TfArg<String>? ipCollection,
-    TfArg<String>? reservedInternalRange,
+    RefTo<GoogleComputePublicDelegatedPrefix>? ipCollection,
+    RefTo<GoogleNetworkConnectivityInternalRange>? reservedInternalRange,
     SubnetworkResolveSubnetMask? resolveSubnetMask,
     TfArg<bool>? sendSecondaryIpRangeIfEmpty,
     TfArg<bool>? allowSubnetCidrRoutesOverlap,
@@ -428,8 +434,8 @@ final class GoogleComputeSubnetwork extends Resource {
            'ipv6_access_type': ?ipv6AccessType,
            'external_ipv6_prefix': ?externalIpv6Prefix,
            'internal_ipv6_prefix': ?internalIpv6Prefix,
-           'ip_collection': ?ipCollection,
-           'reserved_internal_range': ?reservedInternalRange,
+           'ip_collection': ?ipCollection?.encodeAs('id'),
+           'reserved_internal_range': ?reservedInternalRange?.encodeAs('id'),
            'resolve_subnet_mask': ?resolveSubnetMask,
            'send_secondary_ip_range_if_empty': ?sendSecondaryIpRangeIfEmpty,
            'allow_subnet_cidr_routes_overlap': ?allowSubnetCidrRoutesOverlap,

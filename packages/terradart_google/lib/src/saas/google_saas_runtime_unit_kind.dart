@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../saas/google_saas_runtime_release.dart' show GoogleSaasRuntimeRelease;
+import '../saas/google_saas_runtime_saas.dart' show GoogleSaasRuntimeSaas;
+
 /// Sensitive field paths for `google_saas_runtime_unit_kind`.
 const Set<String> _googleSaasRuntimeUnitKindSensitive = <String>{};
 
@@ -111,12 +114,12 @@ final class SaasRuntimeUnitKindDependencies {
 
   final TfArg<String> alias;
 
-  final TfArg<String> unitKind;
+  final RefTo<GoogleSaasRuntimeUnitKind> unitKind;
 
   @internal
   Map<String, Object?> encode() => {
     'alias': alias.toTfJson(),
-    'unit_kind': unitKind.toTfJson(),
+    'unit_kind': unitKind.encodeAs('id').toTfJson(),
   };
 }
 
@@ -223,12 +226,12 @@ final class GoogleSaasRuntimeUnitKind extends Resource {
   GoogleSaasRuntimeUnitKind(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
-    TfArg<String>? defaultRelease,
+    RefTo<GoogleSaasRuntimeRelease>? defaultRelease,
     TfArg<String>? deletionPolicy,
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> saas,
+    required RefTo<GoogleSaasRuntimeSaas> saas,
     required TfArg<String> unitKindId,
     SaasRuntimeUnitKindAppParams? appParams,
     SaasRuntimeUnitKindApplicationTemplateComponent?
@@ -244,12 +247,12 @@ final class GoogleSaasRuntimeUnitKind extends Resource {
          terraformType: tfType,
          argMap: {
            'annotations': ?annotations,
-           'default_release': ?defaultRelease,
+           'default_release': ?defaultRelease?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'labels': ?labels,
            'location': location,
            'project': ?project,
-           'saas': saas,
+           'saas': saas.encodeAs('id'),
            'unit_kind_id': unitKindId,
            if (appParams != null)
              'app_params': TfArg.literal(appParams.encode()),

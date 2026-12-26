@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../document_ai/google_document_ai_processor.dart'
+    show GoogleDocumentAiProcessor;
+import '../vertex_ai/google_vertex_ai_rag_corpus.dart'
+    show GoogleVertexAiRagCorpus;
+
 /// Sensitive field paths for `google_vertex_ai_rag_file`.
 const Set<String> _googleVertexAiRagFileSensitive = <String>{};
 
@@ -210,12 +215,12 @@ final class VertexAiRagFileLayoutParser {
 
   final TfArg<num>? maxParsingRequestsPerMin;
 
-  final TfArg<String>? processorName;
+  final RefTo<GoogleDocumentAiProcessor>? processorName;
 
   @internal
   Map<String, Object?> encode() => {
     'max_parsing_requests_per_min': ?maxParsingRequestsPerMin?.toTfJson(),
-    'processor_name': ?processorName?.toTfJson(),
+    'processor_name': ?processorName?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -306,7 +311,7 @@ final class GoogleVertexAiRagFile extends Resource {
     TfArg<String>? deletionPolicy,
     TfArg<num>? maxEmbeddingRequestsPerMin,
     TfArg<String>? project,
-    required TfArg<String> ragCorpus,
+    required RefTo<GoogleVertexAiRagCorpus> ragCorpus,
     required TfArg<String> region,
     required VertexAiRagFileSource source,
     VertexAiRagFileParsingConfig? ragFileParsingConfig,
@@ -321,7 +326,7 @@ final class GoogleVertexAiRagFile extends Resource {
            'deletion_policy': ?deletionPolicy,
            'max_embedding_requests_per_min': ?maxEmbeddingRequestsPerMin,
            'project': ?project,
-           'rag_corpus': ragCorpus,
+           'rag_corpus': ragCorpus.encodeAs('name'),
            'region': region,
            ...source.argMap,
            if (ragFileParsingConfig != null)

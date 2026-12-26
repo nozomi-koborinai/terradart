@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sourcerepo/google_sourcerepo_repository.dart'
+    show GoogleSourcerepoRepository;
 import '../sourcerepo/google_sourcerepo_repository_iam_policy.dart';
 
 /// Sensitive field paths for `google_sourcerepo_repository_iam_policy`.
@@ -15,13 +17,16 @@ final class DataGoogleSourcerepoRepositoryIamPolicy extends Data {
   DataGoogleSourcerepoRepositoryIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> repository,
+    required RefTo<GoogleSourcerepoRepository> repository,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'project': ?project, 'repository': repository},
+         argMap: {
+           'project': ?project,
+           'repository': repository.encodeAs('name'),
+         },
        );
 
   static const String tfType = 'google_sourcerepo_repository_iam_policy';

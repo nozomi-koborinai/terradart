@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_instant_snapshot.dart'
+    show GoogleComputeRegionInstantSnapshot;
 import '../compute/google_compute_region_instant_snapshot_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_region_instant_snapshot_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleComputeRegionInstantSnapshotIamPolicySensitive =
 final class DataGoogleComputeRegionInstantSnapshotIamPolicy extends Data {
   DataGoogleComputeRegionInstantSnapshotIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeRegionInstantSnapshot> name,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -23,7 +25,11 @@ final class DataGoogleComputeRegionInstantSnapshotIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'region': ?region},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'region': ?region,
+         },
        );
 
   static const String tfType =

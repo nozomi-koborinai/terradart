@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_key_ring.dart' show GoogleKmsKeyRing;
 import '../kms/google_kms_key_ring_iam_policy.dart';
 
 /// Sensitive field paths for `google_kms_key_ring_iam_policy`.
@@ -14,11 +15,14 @@ const Set<String> _googleKmsKeyRingIamPolicySensitive = <String>{};
 final class DataGoogleKmsKeyRingIamPolicy extends Data {
   DataGoogleKmsKeyRingIamPolicy(
     super.localName, {
-    required TfArg<String> keyRingId,
+    required RefTo<GoogleKmsKeyRing> keyRingId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'key_ring_id': keyRingId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'key_ring_id': keyRingId.encodeAs('id')},
+       );
 
   static const String tfType = 'google_kms_key_ring_iam_policy';
 

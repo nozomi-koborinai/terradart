@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+
 /// Sensitive field paths for `google_secret_manager_secret_version_access`.
 const Set<String> _googleSecretManagerSecretVersionAccessSensitive = <String>{
   'secret_data',
@@ -16,7 +19,7 @@ final class DataGoogleSecretManagerSecretVersionAccess extends Data {
     super.localName, {
     TfArg<bool>? isSecretDataBase64,
     TfArg<String>? project,
-    required TfArg<String> secret,
+    required RefTo<GoogleSecretManagerSecretVersion> secret,
     TfArg<String>? version,
     super.dependsOn,
     super.provider,
@@ -26,7 +29,7 @@ final class DataGoogleSecretManagerSecretVersionAccess extends Data {
          argMap: {
            'is_secret_data_base64': ?isSecretDataBase64,
            'project': ?project,
-           'secret': secret,
+           'secret': secret.encodeAs('secret'),
            'version': ?version,
          },
        );

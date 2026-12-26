@@ -30,7 +30,7 @@ curatedDoc: |-
   /// ));
   /// final fv = GoogleVertexAiFeatureOnlineStoreFeatureview(
   ///   'fv',
-  ///   featureOnlineStore: fos.name,
+  ///   featureOnlineStore: fos.ref,
   ///   name: .literal('customer_view'),
   ///   region: .literal('us-central1'),
   ///   source: .featureRegistrySource(
@@ -38,7 +38,7 @@ curatedDoc: |-
   ///       featureGroups: [
   ///         .new(
   ///           featureGroupId: .literal('terradart_customer_features'),
-  ///           featureIds: .literal(['feature_score']),
+  ///           featureIds: .literal([.literal('feature_score')]),
   ///         ),
   ///       ],
   ///     ),

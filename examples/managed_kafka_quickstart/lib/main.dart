@@ -102,7 +102,7 @@ final class ManagedKafkaStack extends Stack {
       GoogleManagedKafkaTopic(
         'orders',
         topicId: .literal('orders'),
-        cluster: kafka.clusterId,
+        cluster: kafka.ref,
         location: .literal(region),
         partitionCount: .literal(3),
         replicationFactor: .literal(3),
@@ -146,7 +146,7 @@ final class ManagedKafkaStack extends Stack {
       GoogleManagedKafkaAcl(
         'orders',
         aclId: .expression('topic/${orders.topicId.interpolation}'),
-        cluster: kafka.clusterId,
+        cluster: kafka.ref,
         location: .literal(region),
         aclEntries: [
           .new(
@@ -167,7 +167,7 @@ final class ManagedKafkaStack extends Stack {
       GoogleManagedKafkaConnectCluster(
         'orders',
         connectClusterId: .literal('orders-connect'),
-        kafkaCluster: kafka.id,
+        kafkaCluster: kafka.ref,
         location: .literal(region),
         capacityConfig: ManagedKafkaConnectClusterCapacityConfig(
           vcpuCount: .literal(minVcpus),
@@ -212,7 +212,7 @@ final class ManagedKafkaStack extends Stack {
       GoogleManagedKafkaConnector(
         'orders_to_pubsub',
         connectorId: .literal(connectorId),
-        connectCluster: connect.connectClusterId,
+        connectCluster: connect.ref,
         location: .literal(region),
         configs: .literal({
           'connector.class':

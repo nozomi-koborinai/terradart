@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_address_group.dart'
+    show GoogleNetworkSecurityAddressGroup;
 import '../network/google_network_security_address_group_iam_policy.dart';
 
 /// Sensitive field paths for `google_network_security_address_group_iam_policy`.
@@ -16,14 +18,18 @@ final class DataGoogleNetworkSecurityAddressGroupIamPolicy extends Data {
   DataGoogleNetworkSecurityAddressGroupIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleNetworkSecurityAddressGroup> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType =

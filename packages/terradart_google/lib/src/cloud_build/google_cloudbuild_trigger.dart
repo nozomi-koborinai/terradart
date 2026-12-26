@@ -3,9 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_build/google_cloudbuild_bitbucket_server_config.dart'
+    show GoogleCloudbuildBitbucketServerConfig;
+import '../cloud_build/google_cloudbuildv2_repository.dart'
+    show GoogleCloudbuildv2Repository;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_cloudbuild_trigger`.
@@ -1165,7 +1171,7 @@ final class CloudbuildTriggerGitFileSource {
     this.uri,
   });
 
-  final TfArg<String>? bitbucketServerConfig;
+  final RefTo<GoogleCloudbuildBitbucketServerConfig>? bitbucketServerConfig;
 
   final TfArg<String>? githubEnterpriseConfig;
 
@@ -1173,7 +1179,7 @@ final class CloudbuildTriggerGitFileSource {
 
   final CloudbuildTriggerRepoType repoType;
 
-  final TfArg<String>? repository;
+  final RefTo<GoogleCloudbuildv2Repository>? repository;
 
   final TfArg<String>? revision;
 
@@ -1181,11 +1187,13 @@ final class CloudbuildTriggerGitFileSource {
 
   @internal
   Map<String, Object?> encode() => {
-    'bitbucket_server_config': ?bitbucketServerConfig?.toTfJson(),
+    'bitbucket_server_config': ?bitbucketServerConfig
+        ?.encodeAs('id')
+        .toTfJson(),
     'github_enterprise_config': ?githubEnterpriseConfig?.toTfJson(),
     'path': path.toTfJson(),
     'repo_type': repoType.toTfJson(),
-    'repository': ?repository?.toTfJson(),
+    'repository': ?repository?.encodeAs('id').toTfJson(),
     'revision': ?revision?.toTfJson(),
     'uri': ?uri?.toTfJson(),
   };
@@ -1332,7 +1340,7 @@ final class CloudbuildTriggerRepositoryEventConfig {
     this.push,
   });
 
-  final TfArg<String>? repository;
+  final RefTo<GoogleCloudbuildv2Repository>? repository;
 
   final CloudbuildTriggerDeveloperConnectEventConfigPullRequest? pullRequest;
 
@@ -1340,7 +1348,7 @@ final class CloudbuildTriggerRepositoryEventConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'repository': ?repository?.toTfJson(),
+    'repository': ?repository?.encodeAs('id').toTfJson(),
     'pull_request': ?pullRequest?.encode(),
     'push': ?push?.encode(),
   };
@@ -1359,7 +1367,7 @@ final class CloudbuildTriggerSourceToBuild {
     this.uri,
   });
 
-  final TfArg<String>? bitbucketServerConfig;
+  final RefTo<GoogleCloudbuildBitbucketServerConfig>? bitbucketServerConfig;
 
   final TfArg<String>? githubEnterpriseConfig;
 
@@ -1367,17 +1375,19 @@ final class CloudbuildTriggerSourceToBuild {
 
   final CloudbuildTriggerRepoType repoType;
 
-  final TfArg<String>? repository;
+  final RefTo<GoogleCloudbuildv2Repository>? repository;
 
   final TfArg<String>? uri;
 
   @internal
   Map<String, Object?> encode() => {
-    'bitbucket_server_config': ?bitbucketServerConfig?.toTfJson(),
+    'bitbucket_server_config': ?bitbucketServerConfig
+        ?.encodeAs('id')
+        .toTfJson(),
     'github_enterprise_config': ?githubEnterpriseConfig?.toTfJson(),
     'ref': ref.toTfJson(),
     'repo_type': repoType.toTfJson(),
-    'repository': ?repository?.toTfJson(),
+    'repository': ?repository?.encodeAs('id').toTfJson(),
     'uri': ?uri?.toTfJson(),
   };
 }
@@ -1494,10 +1504,10 @@ final class CloudbuildTriggerRevisionCommitSha
 final class CloudbuildTriggerWebhookConfig {
   const CloudbuildTriggerWebhookConfig({required this.secret});
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecretVersion> secret;
 
   @internal
-  Map<String, Object?> encode() => {'secret': secret.toTfJson()};
+  Map<String, Object?> encode() => {'secret': secret.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_cloudbuild_trigger`.
@@ -1588,7 +1598,7 @@ final class CloudbuildTriggerWebhookConfig {
 ///   serviceAccount: .of(runner),
 ///   buildSpec: .filename(.literal('cloudbuild.yaml')),
 ///   repositoryEventConfig: CloudbuildTriggerRepositoryEventConfig(
-///     repository: repository.id,
+///     repository: repository.ref,
 ///     pullRequest: .new(
 ///       branch: .literal(r'^main$'),
 ///       commentControl: .commentsEnabled,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_catalog/google_data_catalog_entry_group.dart'
+    show GoogleDataCatalogEntryGroup;
 import '../data_catalog/google_data_catalog_entry_group_iam_policy.dart';
 
 /// Sensitive field paths for `google_data_catalog_entry_group_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleDataCatalogEntryGroupIamPolicySensitive = <String>{};
 final class DataGoogleDataCatalogEntryGroupIamPolicy extends Data {
   DataGoogleDataCatalogEntryGroupIamPolicy(
     super.localName, {
-    required TfArg<String> entryGroup,
+    required RefTo<GoogleDataCatalogEntryGroup> entryGroup,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataGoogleDataCatalogEntryGroupIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'entry_group': entryGroup,
+           'entry_group': entryGroup.encodeAs('name'),
            'project': ?project,
            'region': ?region,
          },

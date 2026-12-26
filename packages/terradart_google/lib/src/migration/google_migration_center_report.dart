@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../migration/google_migration_center_report_config.dart'
+    show GoogleMigrationCenterReportConfig;
+
 /// Sensitive field paths for `google_migration_center_report`.
 const Set<String> _googleMigrationCenterReportSensitive = <String>{};
 
@@ -65,7 +68,7 @@ final class GoogleMigrationCenterReport extends Resource {
   GoogleMigrationCenterReport(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> reportConfig,
+    required RefTo<GoogleMigrationCenterReportConfig> reportConfig,
     required TfArg<String> reportId,
     MigrationCenterReportType? type,
     TfArg<String>? displayName,
@@ -80,7 +83,7 @@ final class GoogleMigrationCenterReport extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'report_config': reportConfig,
+           'report_config': reportConfig.encodeAs('report_config_id'),
            'report_id': reportId,
            'type': ?type,
            'display_name': ?displayName,

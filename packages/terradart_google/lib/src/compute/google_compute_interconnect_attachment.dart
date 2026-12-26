@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_address.dart' show GoogleComputeAddress;
+import '../compute/google_compute_interconnect.dart'
+    show GoogleComputeInterconnect;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_router.dart' show GoogleComputeRouter;
 
@@ -330,7 +332,7 @@ final class GoogleComputeInterconnectAttachment extends Resource {
     super.localName, {
     required TfArg<String> name,
     ComputeInterconnectAttachmentType? type,
-    TfArg<String>? interconnect,
+    RefTo<GoogleComputeInterconnect>? interconnect,
     RefTo<GoogleComputeRouter>? router,
     TfArg<String>? region,
     ComputeInterconnectAttachmentBandwidth? bandwidth,
@@ -362,7 +364,7 @@ final class GoogleComputeInterconnectAttachment extends Resource {
          argMap: {
            'name': name,
            'type': ?type,
-           'interconnect': ?interconnect,
+           'interconnect': ?interconnect?.encodeAs('id'),
            'router': ?router?.encodeAs('self_link'),
            'region': ?region,
            'bandwidth': ?bandwidth,

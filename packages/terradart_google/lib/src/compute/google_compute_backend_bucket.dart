@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_security_policy.dart'
+    show GoogleComputeSecurityPolicy;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_compute_backend_bucket`.
@@ -342,7 +344,7 @@ class ComputeBackendBucketParams {
 ///   name: TfArg.literal('secured-assets'),
 ///   bucketName: .literal('private-static-assets'),
 ///   enableCdn: TfArg.literal(true),
-///   edgeSecurityPolicy: TfArg.literal(
+///   edgeSecurityPolicy: .literal(
 ///     // var.security_policy_id — a CLOUD_ARMOR_EDGE-typed
 ///     // google_compute_security_policy self-link.
 ///     'projects/p/global/securityPolicies/edge-rate-limit',
@@ -370,7 +372,7 @@ final class GoogleComputeBackendBucket extends Resource {
     TfArg<bool>? enableCdn,
     BackendBucketCompressionMode? compressionMode,
     TfArg<List<String>>? customResponseHeaders,
-    TfArg<String>? edgeSecurityPolicy,
+    RefTo<GoogleComputeSecurityPolicy>? edgeSecurityPolicy,
     BackendBucketLoadBalancingScheme? loadBalancingScheme,
     ComputeBackendBucketCdnPolicy? cdnPolicy,
     ComputeBackendBucketParams? params,
@@ -389,7 +391,7 @@ final class GoogleComputeBackendBucket extends Resource {
            'enable_cdn': ?enableCdn,
            'compression_mode': ?compressionMode,
            'custom_response_headers': ?customResponseHeaders,
-           'edge_security_policy': ?edgeSecurityPolicy,
+           'edge_security_policy': ?edgeSecurityPolicy?.encodeAs('id'),
            'load_balancing_scheme': ?loadBalancingScheme,
            if (cdnPolicy != null)
              'cdn_policy': TfArg.literal([cdnPolicy.toArgMap()]),
