@@ -14,14 +14,13 @@ const Set<String> _awsAccountaccessEntitlementsSensitive = <String>{};
 /// `aws_accountaccess_entitlements` (derived from provider schema).
 @immutable
 final class DataAccountaccessEntitlementsFilter {
-  const DataAccountaccessEntitlementsFilter({this.principalRole});
+  const DataAccountaccessEntitlementsFilter({required this.principalRole});
 
-  final List<DataAccountaccessEntitlementsPrincipalRole>? principalRole;
+  final DataAccountaccessEntitlementsPrincipalRole principalRole;
 
   @internal
   Map<String, Object?> encode() => {
-    if (principalRole != null)
-      'principal_role': [for (final e in principalRole!) e.encode()],
+    'principal_role': [principalRole.encode()],
   };
 }
 
@@ -39,14 +38,13 @@ final class DataAccountaccessEntitlementsPrincipalRole {
 
   final RefTo<AwsIamRole>? roleArn;
 
-  final List<DataAccountaccessEntitlementsPrincipal>? principal;
+  final DataAccountaccessEntitlementsPrincipal? principal;
 
   @internal
   Map<String, Object?> encode() => {
     'account_id': ?accountId?.toTfJson(),
     'role_arn': ?roleArn?.encodeAs('arn').toTfJson(),
-    if (principal != null)
-      'principal': [for (final e in principal!) e.encode()],
+    if (principal != null) 'principal': [principal!.encode()],
   };
 }
 
@@ -54,35 +52,71 @@ final class DataAccountaccessEntitlementsPrincipalRole {
 /// `aws_accountaccess_entitlements` (derived from provider schema).
 @immutable
 final class DataAccountaccessEntitlementsPrincipal {
-  const DataAccountaccessEntitlementsPrincipal({this.identityCenter});
+  const DataAccountaccessEntitlementsPrincipal({required this.identityCenter});
 
-  final List<DataAccountaccessEntitlementsIdentityCenter>? identityCenter;
+  final DataAccountaccessEntitlementsIdentityCenter identityCenter;
 
   @internal
   Map<String, Object?> encode() => {
-    if (identityCenter != null)
-      'identity_center': [for (final e in identityCenter!) e.encode()],
+    'identity_center': [identityCenter.encode()],
   };
 }
 
-/// Typed helper for the `filter.principal_role.principal.identity_center` block of
-/// `aws_accountaccess_entitlements` (derived from provider schema).
-@immutable
-final class DataAccountaccessEntitlementsIdentityCenter {
-  const DataAccountaccessEntitlementsIdentityCenter({
-    this.groupId,
-    this.userId,
-  });
+/// Exactly one of `group_id`, `user_id` on the `filter.principal_role.principal.identity_center` block of `aws_accountaccess_entitlements`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.groupId(...)`.
+sealed class DataAccountaccessEntitlementsIdentityCenter {
+  const DataAccountaccessEntitlementsIdentityCenter();
 
-  final TfArg<String>? groupId;
+  /// Sets `group_id`.
+  const factory DataAccountaccessEntitlementsIdentityCenter.groupId(
+    TfArg<String> groupId,
+  ) = DataAccountaccessEntitlementsIdentityCenterGroupId;
 
-  final TfArg<String>? userId;
+  /// Sets `user_id`.
+  const factory DataAccountaccessEntitlementsIdentityCenter.userId(
+    TfArg<String> userId,
+  ) = DataAccountaccessEntitlementsIdentityCenterUserId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
-  Map<String, Object?> encode() => {
-    'group_id': ?groupId?.toTfJson(),
-    'user_id': ?userId?.toTfJson(),
-  };
+  Map<String, Object?> encode();
+}
+
+/// The [DataAccountaccessEntitlementsIdentityCenter.groupId] choice: sets `group_id`.
+final class DataAccountaccessEntitlementsIdentityCenterGroupId
+    extends DataAccountaccessEntitlementsIdentityCenter {
+  const DataAccountaccessEntitlementsIdentityCenterGroupId(this.groupId);
+
+  final TfArg<String> groupId;
+
+  @internal
+  @override
+  String get blockKey => 'group_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'group_id': groupId.toTfJson()};
+}
+
+/// The [DataAccountaccessEntitlementsIdentityCenter.userId] choice: sets `user_id`.
+final class DataAccountaccessEntitlementsIdentityCenterUserId
+    extends DataAccountaccessEntitlementsIdentityCenter {
+  const DataAccountaccessEntitlementsIdentityCenterUserId(this.userId);
+
+  final TfArg<String> userId;
+
+  @internal
+  @override
+  String get blockKey => 'user_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'user_id': userId.toTfJson()};
 }
 
 /// Factory wrapper for `aws_accountaccess_entitlements`.
@@ -91,7 +125,7 @@ final class DataAwsAccountaccessEntitlements extends Data {
     super.localName, {
     required RefTo<AwsAccountaccessApplication> applicationArn,
     TfArg<String>? region,
-    List<DataAccountaccessEntitlementsFilter>? filter,
+    required DataAccountaccessEntitlementsFilter filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -100,8 +134,7 @@ final class DataAwsAccountaccessEntitlements extends Data {
          argMap: {
            'application_arn': applicationArn.encodeAs('arn'),
            'region': ?region,
-           if (filter != null)
-             'filter': TfArg.literal([for (final e in filter) e.encode()]),
+           'filter': TfArg.literal([filter.encode()]),
          },
        );
 

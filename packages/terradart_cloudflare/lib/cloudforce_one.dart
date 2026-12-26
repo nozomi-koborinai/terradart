@@ -20,6 +20,9 @@ export 'src/data/cloudflare_cloudforce_one_request.dart'
         DataCloudflareCloudforceOneRequest,
         DataCloudforceOneRequestFilter,
         DataCloudforceOneRequestFilterStatus,
+        DataCloudforceOneRequestLookup,
+        DataCloudforceOneRequestLookupFilter,
+        DataCloudforceOneRequestLookupRequestId,
         DataCloudforceOneRequestSortOrder;
 export 'src/data/cloudflare_cloudforce_one_request_asset.dart'
     show DataCloudflareCloudforceOneRequestAsset;

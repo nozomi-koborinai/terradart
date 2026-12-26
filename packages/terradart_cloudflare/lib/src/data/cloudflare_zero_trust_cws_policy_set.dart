@@ -11,22 +11,22 @@ import '../zero_trust/cloudflare_zero_trust_cws_policy_set.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy_set`.
 const Set<String> _cloudflareZeroTrustCwsPolicySetSensitive = <String>{};
 
-/// Exactly one of `filter`, `policy_set_id` on `data.cloudflare_zero_trust_cws_policy_set`: the provider rejects
+/// Exactly one of `policy_set_id`, `filter` on `data.cloudflare_zero_trust_cws_policy_set`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.filter(...)`.
+/// Pick one with a dot shorthand: `.policySetId(...)`.
 sealed class DataZeroTrustCwsPolicySetLookup {
   const DataZeroTrustCwsPolicySetLookup();
-
-  /// Sets `filter`.
-  const factory DataZeroTrustCwsPolicySetLookup.filter(
-    DataZeroTrustCwsPolicySetFilter filter,
-  ) = DataZeroTrustCwsPolicySetLookupFilter;
 
   /// Sets `policy_set_id`.
   const factory DataZeroTrustCwsPolicySetLookup.policySetId(
     TfArg<String> policySetId,
   ) = DataZeroTrustCwsPolicySetLookupPolicySetId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsPolicySetLookup.filter(
+    DataZeroTrustCwsPolicySetFilter filter,
+  ) = DataZeroTrustCwsPolicySetLookupFilter;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -39,6 +39,26 @@ sealed class DataZeroTrustCwsPolicySetLookup {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsPolicySetLookup.policySetId] choice: sets `policy_set_id`.
+final class DataZeroTrustCwsPolicySetLookupPolicySetId
+    extends DataZeroTrustCwsPolicySetLookup {
+  const DataZeroTrustCwsPolicySetLookupPolicySetId(this.policySetId);
+
+  final TfArg<String> policySetId;
+
+  @internal
+  @override
+  String get blockKey => 'policy_set_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'policy_set_id': policySetId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'policy_set_id': policySetId};
 }
 
 /// The [DataZeroTrustCwsPolicySetLookup.filter] choice: sets `filter`.
@@ -61,26 +81,6 @@ final class DataZeroTrustCwsPolicySetLookupFilter
   Map<String, TfArg<Object?>> get argMap => {
     'filter': TfArg.literal(filter.encode()),
   };
-}
-
-/// The [DataZeroTrustCwsPolicySetLookup.policySetId] choice: sets `policy_set_id`.
-final class DataZeroTrustCwsPolicySetLookupPolicySetId
-    extends DataZeroTrustCwsPolicySetLookup {
-  const DataZeroTrustCwsPolicySetLookupPolicySetId(this.policySetId);
-
-  final TfArg<String> policySetId;
-
-  @internal
-  @override
-  String get blockKey => 'policy_set_id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'policy_set_id': policySetId.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'policy_set_id': policySetId};
 }
 
 /// Typed helper for the `filter` block of

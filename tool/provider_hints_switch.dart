@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override.dart';
 
 import 'extract_provider_hints.dart';
 import 'provider_hints_aws.dart';
@@ -17,17 +18,7 @@ typedef SwitchValueSets = ({
 /// A set that is not certain (a case that is not a string, or two switches
 /// that disagree) is an unresolved site, never a partial hint.
 SwitchValueSets scanCreateSwitches(File resourceGo) {
-  final package = GoPackage();
-  final sources = StringBuffer();
-  final files = resourceGo.parent.listSync().whereType<File>().where(
-    (f) => f.path.endsWith('.go') && !f.path.endsWith('_test.go'),
-  );
-  for (final f in files.toList()..sort((a, b) => a.path.compareTo(b.path))) {
-    final src = f.readAsStringSync();
-    package.addFile(src, file: p.basename(f.path));
-    sources.writeln(src);
-  }
-
+  final (:package, :sources) = _packageOf(resourceGo);
   final sets = <String, List<String>>{};
   final unresolved = <String>{};
   for (final MapEntry(key: name, value: create) in package.funcs.entries) {
@@ -35,9 +26,9 @@ SwitchValueSets scanCreateSwitches(File resourceGo) {
         create.file != p.basename(resourceGo.path)) {
       continue;
     }
-    final model = _planModel(create.body);
+    final model = _model(create.body, 'Plan');
     if (model == null) continue;
-    final fields = _stringAttributes('$sources', model);
+    final fields = _stringAttributes(sources, model);
     for (final f in _reachable(package, create)) {
       for (final s in _rejectingSwitches(f, model, package.consts)) {
         final attribute = fields[s.field];
@@ -65,9 +56,111 @@ SwitchValueSets scanCreateSwitches(File resourceGo) {
 bool _sameMembers(List<String> a, List<String> b) =>
     a.length == b.length && a.toSet().containsAll(b);
 
-/// The struct that `req.Plan.Get(ctx, &plan)` fills.
-String? _planModel(List<GoToken> body) {
-  final at = _indexOf(body, const ['Plan', '.', 'Get', '(', 'ctx', ',', '&']);
+({GoPackage package, String sources}) _packageOf(File go) {
+  final package = GoPackage();
+  final sources = StringBuffer();
+  final files = go.parent.listSync().whereType<File>().where(
+    (f) => f.path.endsWith('.go') && !f.path.endsWith('_test.go'),
+  );
+  for (final f in files.toList()..sort((a, b) => a.path.compareTo(b.path))) {
+    final src = f.readAsStringSync();
+    package.addFile(src, file: p.basename(f.path));
+    sources.writeln(src);
+  }
+  return (package: package, sources: '$sources');
+}
+
+/// The inputs of which `Create`, or `Read` of a data source, sends one and
+/// ignores the other:
+///
+/// ```go
+/// if !data.AccountID.IsNull() {
+///   params.AccountID = cloudflare.F(data.AccountID.ValueString())
+/// } else {
+///   params.ZoneID = cloudflare.F(data.ZoneID.ValueString())
+/// }
+/// ```
+///
+/// The API rejects a request with neither, so exactly one is set. No validator
+/// in a resource's schema shows such a pair.
+List<List<List<String>>> scanScopeBranches(File go, WrapperOverrideKind kind) {
+  final (:package, :sources) = _packageOf(go);
+  final (method, source) = switch (kind) {
+    WrapperOverrideKind.resource => ('.Create', 'Plan'),
+    WrapperOverrideKind.dataSource => ('.Read', 'Config'),
+  };
+  final out = <String, List<List<String>>>{};
+  for (final MapEntry(key: name, value: f) in package.funcs.entries) {
+    if (!name.endsWith(method) || f.file != p.basename(go.path)) continue;
+    final model = _model(f.body, source);
+    if (model == null) continue;
+    final fields = _stringAttributes(sources, model);
+    final bodies = [
+      f.body,
+      for (final MapEntry(:key, :value) in package.funcs.entries)
+        if (key.startsWith('$model.')) value.body,
+    ];
+    for (final body in bodies) {
+      for (final (a, b) in _branches(body)) {
+        final (first, second) = (fields[a], fields[b]);
+        if (first == null || second == null) {
+          throw FormatException(
+            '${go.path}: $model.$a and $model.$b are not string attributes',
+          );
+        }
+        out['$first,$second'] = [
+          [first],
+          [second],
+        ];
+      }
+    }
+  }
+  return out.values.toList();
+}
+
+Iterable<(String, String)> _branches(List<GoToken> t) sync* {
+  for (var i = 0; i < t.length; i++) {
+    if (!_at(t, i, const ['if', '!']) ||
+        !_at(t, i + 3, const ['.']) ||
+        !_at(t, i + 5, const ['.', 'IsNull', '(', ')', '{'])) {
+      continue;
+    }
+    final (variable, field) = (t[i + 2].text, t[i + 4].text);
+    final open = i + 9;
+    final close = _closing(t, open);
+    if (!_at(t, close + 1, const ['else', '{'])) continue;
+    final sent = _sentFrom(t.sublist(open + 1, close), variable);
+    final other = _sentFrom(
+      t.sublist(close + 3, _closing(t, close + 2)),
+      variable,
+    );
+    if (sent == field && other != null) yield (field, other);
+  }
+}
+
+/// The field `F` of a body that is only `<x>.F = ...(<variable>.F...)`.
+String? _sentFrom(List<GoToken> t, String variable) {
+  if (t.length < 7 || !_at(t, 1, const ['.']) || !_at(t, 3, const ['='])) {
+    return null;
+  }
+  final field = t[2].text;
+  final reads = _indexOf(t, [variable, '.', field], from: 4);
+  final more = _indexOf(t, const ['='], from: 4);
+  return reads >= 0 && more < 0 ? field : null;
+}
+
+int _closing(List<GoToken> t, int open) {
+  var depth = 0;
+  for (var i = open; i < t.length; i++) {
+    depth += _nesting(t[i]);
+    if (depth == 0) return i;
+  }
+  return t.length;
+}
+
+/// The struct that `req.<source>.Get(ctx, &data)` fills.
+String? _model(List<GoToken> body, String source) {
+  final at = _indexOf(body, [source, '.', 'Get', '(', 'ctx', ',', '&']);
   if (at < 0 || at + 7 >= body.length) return null;
   return _typeOf(body, body[at + 7].text, after: 'var');
 }

@@ -38,16 +38,23 @@ export 'src/api_gateway/aws_api_gateway_gateway_response.dart'
 export 'src/api_gateway/aws_api_gateway_integration.dart'
     show
         ApiGatewayIntegrationConnectionType,
+        ApiGatewayIntegrationContentHandling,
+        ApiGatewayIntegrationHttpMethod,
+        ApiGatewayIntegrationIntegrationHttpMethod,
         ApiGatewayIntegrationPassthroughBehavior,
         ApiGatewayIntegrationResponseTransferMode,
         ApiGatewayIntegrationTlsConfig,
         ApiGatewayIntegrationType,
         AwsApiGatewayIntegration;
 export 'src/api_gateway/aws_api_gateway_integration_response.dart'
-    show AwsApiGatewayIntegrationResponse;
-export 'src/api_gateway/aws_api_gateway_method.dart' show AwsApiGatewayMethod;
+    show
+        ApiGatewayIntegrationResponseContentHandling,
+        ApiGatewayIntegrationResponseHttpMethod,
+        AwsApiGatewayIntegrationResponse;
+export 'src/api_gateway/aws_api_gateway_method.dart'
+    show ApiGatewayMethodHttpMethod, AwsApiGatewayMethod;
 export 'src/api_gateway/aws_api_gateway_method_response.dart'
-    show AwsApiGatewayMethodResponse;
+    show ApiGatewayMethodResponseHttpMethod, AwsApiGatewayMethodResponse;
 export 'src/api_gateway/aws_api_gateway_method_settings.dart'
     show
         ApiGatewayMethodSettings,
@@ -99,8 +106,13 @@ export 'src/data/aws_api_gateway_authorizers.dart'
     show DataAwsApiGatewayAuthorizers;
 export 'src/data/aws_api_gateway_domain_name.dart'
     show DataAwsApiGatewayDomainName;
-export 'src/data/aws_api_gateway_export.dart' show DataAwsApiGatewayExport;
+export 'src/data/aws_api_gateway_export.dart'
+    show
+        DataApiGatewayExportAccepts,
+        DataApiGatewayExportType,
+        DataAwsApiGatewayExport;
 export 'src/data/aws_api_gateway_resource.dart' show DataAwsApiGatewayResource;
 export 'src/data/aws_api_gateway_rest_api.dart' show DataAwsApiGatewayRestApi;
-export 'src/data/aws_api_gateway_sdk.dart' show DataAwsApiGatewaySdk;
+export 'src/data/aws_api_gateway_sdk.dart'
+    show DataApiGatewaySdkType, DataAwsApiGatewaySdk;
 export 'src/data/aws_api_gateway_vpc_link.dart' show DataAwsApiGatewayVpcLink;

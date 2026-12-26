@@ -5,11 +5,4 @@ deriveClassDoc: true
 deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
-
-enumValues:
-  hub_content_type:
-    - Model
-    - Notebook
-    - ModelReference
-    - DataSet
-    - JsonDoc
+deriveExactlyOne: true

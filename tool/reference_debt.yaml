@@ -602,8 +602,6 @@ cloudflare:
   data.cloudflare_zero_trust_access_infrastructure_target.filter.target_ids: "looks up the data source's own resource"
   data.cloudflare_zero_trust_access_infrastructure_targets.tag: "key:value tag filter, not a cloudflare_zero_trust_access_tag"
   data.cloudflare_zero_trust_access_infrastructure_targets.target_ids: "looks up the data source's own resource"
-  data.cloudflare_zero_trust_casb_finding_type.filter.types: "finding category enum (Content/Posture), not a cloudflare_zero_trust_casb_finding_type"
-  data.cloudflare_zero_trust_casb_finding_types.types: "finding category enum (Content/Posture), not a cloudflare_zero_trust_casb_finding_type"
   data.cloudflare_zero_trust_dex_test.filter.test_name: "looks up the data source's own resource"
   data.cloudflare_zero_trust_dex_tests.test_name: "looks up the data source's own resource"
   data.cloudflare_zero_trust_dlp_custom_prompt_topic.entry_id: "looks up a custom prompt topic, which no resource creates"

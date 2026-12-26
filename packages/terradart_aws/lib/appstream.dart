@@ -50,4 +50,11 @@ export 'src/appstream/aws_appstream_user_stack_association.dart'
     show
         AppstreamUserStackAssociationAuthenticationType,
         AwsAppstreamUserStackAssociation;
-export 'src/data/aws_appstream_image.dart' show DataAwsAppstreamImage;
+export 'src/data/aws_appstream_image.dart'
+    show
+        DataAppstreamImageLookup,
+        DataAppstreamImageLookupArn,
+        DataAppstreamImageLookupName,
+        DataAppstreamImageLookupNameRegex,
+        DataAppstreamImageType,
+        DataAwsAppstreamImage;

@@ -9,6 +9,80 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_email_routing_rule`.
 const Set<String> _cloudflareEmailRoutingRuleSensitive = <String>{};
 
+/// Exactly one of `rule_identifier`, `filter` on `data.cloudflare_email_routing_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.ruleIdentifier(...)`.
+sealed class DataEmailRoutingRuleLookup {
+  const DataEmailRoutingRuleLookup();
+
+  /// Sets `rule_identifier`.
+  const factory DataEmailRoutingRuleLookup.ruleIdentifier(
+    TfArg<String> ruleIdentifier,
+  ) = DataEmailRoutingRuleLookupRuleIdentifier;
+
+  /// Sets `filter`.
+  const factory DataEmailRoutingRuleLookup.filter(
+    DataEmailRoutingRuleFilter filter,
+  ) = DataEmailRoutingRuleLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailRoutingRuleLookup.ruleIdentifier] choice: sets `rule_identifier`.
+final class DataEmailRoutingRuleLookupRuleIdentifier
+    extends DataEmailRoutingRuleLookup {
+  const DataEmailRoutingRuleLookupRuleIdentifier(this.ruleIdentifier);
+
+  final TfArg<String> ruleIdentifier;
+
+  @internal
+  @override
+  String get blockKey => 'rule_identifier';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'rule_identifier': ruleIdentifier.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'rule_identifier': ruleIdentifier};
+}
+
+/// The [DataEmailRoutingRuleLookup.filter] choice: sets `filter`.
+final class DataEmailRoutingRuleLookupFilter
+    extends DataEmailRoutingRuleLookup {
+  const DataEmailRoutingRuleLookupFilter(this.filter);
+
+  final DataEmailRoutingRuleFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_routing_rule` (derived from provider schema).
 @immutable
@@ -29,19 +103,14 @@ final class DataEmailRoutingRuleFilter {
 final class DataCloudflareEmailRoutingRule extends Data {
   DataCloudflareEmailRoutingRule(
     super.localName, {
-    TfArg<String>? ruleIdentifier,
+    required DataEmailRoutingRuleLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataEmailRoutingRuleFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'rule_identifier': ?ruleIdentifier,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_email_routing_rule';

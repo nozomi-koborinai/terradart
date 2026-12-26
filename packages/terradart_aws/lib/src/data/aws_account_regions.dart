@@ -5,12 +5,51 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_account_regions`.
 const Set<String> _awsAccountRegionsSensitive = <String>{};
 
+/// Data Account Regions Region Opt Status enum for `region_opt_status_contains`.
+extension type const DataAccountRegionsRegionOptStatusContains._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataAccountRegionsRegionOptStatusContains.variable(String name)
+    : this._(TfArg.variable(name));
+  DataAccountRegionsRegionOptStatusContains.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataAccountRegionsRegionOptStatusContains.arg(TfArg<String> arg)
+    : this._(arg);
+  DataAccountRegionsRegionOptStatusContains.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const enabled = DataAccountRegionsRegionOptStatusContains._(
+    TfArgLiteral('ENABLED'),
+  );
+  static const enabling = DataAccountRegionsRegionOptStatusContains._(
+    TfArgLiteral('ENABLING'),
+  );
+  static const disabling = DataAccountRegionsRegionOptStatusContains._(
+    TfArgLiteral('DISABLING'),
+  );
+  static const disabled = DataAccountRegionsRegionOptStatusContains._(
+    TfArgLiteral('DISABLED'),
+  );
+  static const enabledByDefault = DataAccountRegionsRegionOptStatusContains._(
+    TfArgLiteral('ENABLED_BY_DEFAULT'),
+  );
+
+  static const List<DataAccountRegionsRegionOptStatusContains> values = [
+    enabled,
+    enabling,
+    disabling,
+    disabled,
+    enabledByDefault,
+  ];
+}
+
 /// Factory wrapper for `aws_account_regions`.
 final class DataAwsAccountRegions extends Data {
   DataAwsAccountRegions(
     super.localName, {
     TfArg<String>? accountId,
-    TfArg<List<String>>? regionOptStatusContains,
+    List<DataAccountRegionsRegionOptStatusContains>? regionOptStatusContains,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -18,7 +57,7 @@ final class DataAwsAccountRegions extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId,
-           'region_opt_status_contains': ?regionOptStatusContains,
+           'region_opt_status_contains': ?regionOptStatusContains?.encode(),
          },
        );
 

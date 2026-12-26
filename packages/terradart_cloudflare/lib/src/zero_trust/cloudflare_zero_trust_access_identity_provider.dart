@@ -91,6 +91,82 @@ extension type const ZeroTrustAccessIdentityProviderType._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_zero_trust_access_identity_provider`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class ZeroTrustAccessIdentityProviderScope {
+  const ZeroTrustAccessIdentityProviderScope();
+
+  /// Sets `account_id`.
+  const factory ZeroTrustAccessIdentityProviderScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = ZeroTrustAccessIdentityProviderScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory ZeroTrustAccessIdentityProviderScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = ZeroTrustAccessIdentityProviderScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustAccessIdentityProviderScope.accountId] choice: sets `account_id`.
+final class ZeroTrustAccessIdentityProviderScopeAccountId
+    extends ZeroTrustAccessIdentityProviderScope {
+  const ZeroTrustAccessIdentityProviderScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [ZeroTrustAccessIdentityProviderScope.zoneId] choice: sets `zone_id`.
+final class ZeroTrustAccessIdentityProviderScopeZoneId
+    extends ZeroTrustAccessIdentityProviderScope {
+  const ZeroTrustAccessIdentityProviderScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Typed helper for the `config` block of
 /// `cloudflare_zero_trust_access_identity_provider` (derived from provider schema).
 @immutable
@@ -362,12 +438,11 @@ extension type const ZeroTrustAccessIdentityProviderIdentityUpdateBehavior._(
 final class CloudflareZeroTrustAccessIdentityProvider extends Resource {
   CloudflareZeroTrustAccessIdentityProvider(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required ZeroTrustAccessIdentityProviderScope scope,
     required TfArg<String> name,
     TfArg<bool>? readOnly,
     TfArg<String>? samlCertificateSetId,
     required ZeroTrustAccessIdentityProviderType type,
-    RefTo<CloudflareZone>? zoneId,
     required ZeroTrustAccessIdentityProviderConfig config,
     ZeroTrustAccessIdentityProviderScimConfig? scimConfig,
     super.lifecycle,
@@ -377,12 +452,11 @@ final class CloudflareZeroTrustAccessIdentityProvider extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'name': name,
            'read_only': ?readOnly,
            'saml_certificate_set_id': ?samlCertificateSetId,
            'type': type,
-           'zone_id': ?zoneId?.encodeAs('id'),
            'config': TfArg.literal(config.encode()),
            if (scimConfig != null)
              'scim_config': TfArg.literal(scimConfig.encode()),

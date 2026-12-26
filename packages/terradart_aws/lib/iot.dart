@@ -5,7 +5,8 @@ library;
 
 export 'package:terradart_core/terradart_core.dart';
 
-export 'src/data/aws_iot_endpoint.dart' show DataAwsIotEndpoint;
+export 'src/data/aws_iot_endpoint.dart'
+    show DataAwsIotEndpoint, DataIotEndpointType;
 export 'src/data/aws_iot_registration_code.dart'
     show DataAwsIotRegistrationCode;
 export 'src/iot/aws_iot_authorizer.dart'
@@ -80,6 +81,25 @@ export 'src/iot/aws_iot_topic_rule.dart'
         IotTopicRuleDynamodbv2,
         IotTopicRuleElasticsearch,
         IotTopicRuleErrorAction,
+        IotTopicRuleErrorActionCloudwatchAlarm,
+        IotTopicRuleErrorActionCloudwatchLogs,
+        IotTopicRuleErrorActionCloudwatchMetric,
+        IotTopicRuleErrorActionDynamodb,
+        IotTopicRuleErrorActionDynamodbv2,
+        IotTopicRuleErrorActionElasticsearch,
+        IotTopicRuleErrorActionFirehose,
+        IotTopicRuleErrorActionHttp,
+        IotTopicRuleErrorActionIotAnalytics,
+        IotTopicRuleErrorActionIotEvents,
+        IotTopicRuleErrorActionKafka,
+        IotTopicRuleErrorActionKinesis,
+        IotTopicRuleErrorActionLambda,
+        IotTopicRuleErrorActionRepublish,
+        IotTopicRuleErrorActionS3,
+        IotTopicRuleErrorActionSns,
+        IotTopicRuleErrorActionSqs,
+        IotTopicRuleErrorActionStepFunctions,
+        IotTopicRuleErrorActionTimestream,
         IotTopicRuleFirehose,
         IotTopicRuleHeader,
         IotTopicRuleHttp,

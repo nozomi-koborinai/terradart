@@ -234,19 +234,14 @@ final class AppwriteLeftoverStack extends Stack {
     );
     add(DataAppwriteDocumentsdb('documentsdb', id: .literal('leftover')));
     add(DataAppwriteDocumentsdbSpecifications('documentsdb_specifications'));
-    add(
-      DataAppwriteDomain(
-        'domain',
-        identifier: .domain(.literal('leftover.example.com')),
-      ),
-    );
+    add(DataAppwriteDomain('domain', identifier: .id(.literal('leftover'))));
     add(DataAppwriteEscalation('escalation', id: .literal('leftover')));
     add(DataAppwriteMonitor('monitor', id: .literal('leftover')));
     add(DataAppwriteProject('project', id: .literal('leftover')));
     add(
       DataAppwriteProxyRule(
         'proxy_rule',
-        identifier: .domain(.literal('leftover.example.com')),
+        identifier: .id(.literal('leftover')),
       ),
     );
     add(DataAppwriteVectorsdb('vectorsdb', id: .literal('leftover')));

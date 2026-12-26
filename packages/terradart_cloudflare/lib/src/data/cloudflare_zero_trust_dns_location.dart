@@ -9,6 +9,78 @@ import '../zero_trust/cloudflare_zero_trust_dns_location.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_dns_location`.
 const Set<String> _cloudflareZeroTrustDnsLocationSensitive = <String>{};
 
+/// Exactly one of `location_id`, `filter` on `data.cloudflare_zero_trust_dns_location`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.locationId(...)`.
+sealed class DataZeroTrustDnsLocationLookup {
+  const DataZeroTrustDnsLocationLookup();
+
+  /// Sets `location_id`.
+  const factory DataZeroTrustDnsLocationLookup.locationId(
+    TfArg<String> locationId,
+  ) = DataZeroTrustDnsLocationLookupLocationId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustDnsLocationLookup.filter(
+    DataZeroTrustDnsLocationFilter filter,
+  ) = DataZeroTrustDnsLocationLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustDnsLocationLookup.locationId] choice: sets `location_id`.
+final class DataZeroTrustDnsLocationLookupLocationId
+    extends DataZeroTrustDnsLocationLookup {
+  const DataZeroTrustDnsLocationLookupLocationId(this.locationId);
+
+  final TfArg<String> locationId;
+
+  @internal
+  @override
+  String get blockKey => 'location_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'location_id': locationId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'location_id': locationId};
+}
+
+/// The [DataZeroTrustDnsLocationLookup.filter] choice: sets `filter`.
+final class DataZeroTrustDnsLocationLookupFilter
+    extends DataZeroTrustDnsLocationLookup {
+  const DataZeroTrustDnsLocationLookupFilter(this.filter);
+
+  final DataZeroTrustDnsLocationFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_dns_location` (derived from provider schema).
 @immutable
@@ -86,18 +158,13 @@ final class DataCloudflareZeroTrustDnsLocation extends Data {
   DataCloudflareZeroTrustDnsLocation(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? locationId,
-    DataZeroTrustDnsLocationFilter? filter,
+    required DataZeroTrustDnsLocationLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'location_id': ?locationId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_dns_location';

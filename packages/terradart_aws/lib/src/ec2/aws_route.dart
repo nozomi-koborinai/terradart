@@ -16,23 +16,61 @@ import '../odb/aws_odb_network.dart' show AwsOdbNetwork;
 /// Sensitive field paths for `aws_route`.
 const Set<String> _awsRouteSensitive = <String>{};
 
-/// At most one of `carrier_gateway_id`, `destination_ipv6_cidr_block` on `aws_route`: the provider rejects
-/// more than one, so each variant sets one of them and a
-/// null choice sets none.
+/// Exactly one of `carrier_gateway_id`, `core_network_arn`, `egress_only_gateway_id`, `gateway_id`, `local_gateway_id`, `nat_gateway_id`, `network_interface_id`, `odb_network_arn`, `transit_gateway_id`, `vpc_endpoint_id`, `vpc_peering_connection_id` on `aws_route`: the provider rejects
+/// none and more than one, so each variant sets one of them.
 ///
 /// Pick one with a dot shorthand: `.carrierGatewayId(...)`.
-sealed class RouteCarrierIpv6 {
-  const RouteCarrierIpv6();
+sealed class RouteTarget {
+  const RouteTarget();
 
   /// Sets `carrier_gateway_id`.
-  const factory RouteCarrierIpv6.carrierGatewayId(
+  const factory RouteTarget.carrierGatewayId(
     RefTo<AwsEc2CarrierGateway> carrierGatewayId,
-  ) = RouteCarrierIpv6CarrierGatewayId;
+  ) = RouteTargetCarrierGatewayId;
 
-  /// Sets `destination_ipv6_cidr_block`.
-  const factory RouteCarrierIpv6.destinationIpv6CidrBlock(
-    TfArg<String> destinationIpv6CidrBlock,
-  ) = RouteCarrierIpv6DestinationIpv6CidrBlock;
+  /// Sets `core_network_arn`.
+  const factory RouteTarget.coreNetworkArn(TfArg<String> coreNetworkArn) =
+      RouteTargetCoreNetworkArn;
+
+  /// Sets `egress_only_gateway_id`.
+  const factory RouteTarget.egressOnlyGatewayId(
+    RefTo<AwsEgressOnlyInternetGateway> egressOnlyGatewayId,
+  ) = RouteTargetEgressOnlyGatewayId;
+
+  /// Sets `gateway_id`.
+  const factory RouteTarget.gatewayId(TfArg<String> gatewayId) =
+      RouteTargetGatewayId;
+
+  /// Sets `local_gateway_id`.
+  const factory RouteTarget.localGatewayId(TfArg<String> localGatewayId) =
+      RouteTargetLocalGatewayId;
+
+  /// Sets `nat_gateway_id`.
+  const factory RouteTarget.natGatewayId(RefTo<AwsNatGateway> natGatewayId) =
+      RouteTargetNatGatewayId;
+
+  /// Sets `network_interface_id`.
+  const factory RouteTarget.networkInterfaceId(
+    TfArg<String> networkInterfaceId,
+  ) = RouteTargetNetworkInterfaceId;
+
+  /// Sets `odb_network_arn`.
+  const factory RouteTarget.odbNetworkArn(RefTo<AwsOdbNetwork> odbNetworkArn) =
+      RouteTargetOdbNetworkArn;
+
+  /// Sets `transit_gateway_id`.
+  const factory RouteTarget.transitGatewayId(
+    RefTo<AwsEc2TransitGateway> transitGatewayId,
+  ) = RouteTargetTransitGatewayId;
+
+  /// Sets `vpc_endpoint_id`.
+  const factory RouteTarget.vpcEndpointId(RefTo<AwsVpcEndpoint> vpcEndpointId) =
+      RouteTargetVpcEndpointId;
+
+  /// Sets `vpc_peering_connection_id`.
+  const factory RouteTarget.vpcPeeringConnectionId(
+    RefTo<AwsVpcPeeringConnection> vpcPeeringConnectionId,
+  ) = RouteTargetVpcPeeringConnectionId;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -47,9 +85,9 @@ sealed class RouteCarrierIpv6 {
   Map<String, TfArg<Object?>> get argMap;
 }
 
-/// The [RouteCarrierIpv6.carrierGatewayId] choice: sets `carrier_gateway_id`.
-final class RouteCarrierIpv6CarrierGatewayId extends RouteCarrierIpv6 {
-  const RouteCarrierIpv6CarrierGatewayId(this.carrierGatewayId);
+/// The [RouteTarget.carrierGatewayId] choice: sets `carrier_gateway_id`.
+final class RouteTargetCarrierGatewayId extends RouteTarget {
+  const RouteTargetCarrierGatewayId(this.carrierGatewayId);
 
   final RefTo<AwsEc2CarrierGateway> carrierGatewayId;
 
@@ -70,86 +108,32 @@ final class RouteCarrierIpv6CarrierGatewayId extends RouteCarrierIpv6 {
   };
 }
 
-/// The [RouteCarrierIpv6.destinationIpv6CidrBlock] choice: sets `destination_ipv6_cidr_block`.
-final class RouteCarrierIpv6DestinationIpv6CidrBlock extends RouteCarrierIpv6 {
-  const RouteCarrierIpv6DestinationIpv6CidrBlock(this.destinationIpv6CidrBlock);
+/// The [RouteTarget.coreNetworkArn] choice: sets `core_network_arn`.
+final class RouteTargetCoreNetworkArn extends RouteTarget {
+  const RouteTargetCoreNetworkArn(this.coreNetworkArn);
 
-  final TfArg<String> destinationIpv6CidrBlock;
+  final TfArg<String> coreNetworkArn;
 
   @internal
   @override
-  String get blockKey => 'destination_ipv6_cidr_block';
+  String get blockKey => 'core_network_arn';
 
   @internal
   @override
   Map<String, Object?> encode() => {
-    'destination_ipv6_cidr_block': destinationIpv6CidrBlock.toTfJson(),
+    'core_network_arn': coreNetworkArn.toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'destination_ipv6_cidr_block': destinationIpv6CidrBlock,
+    'core_network_arn': coreNetworkArn,
   };
 }
 
-/// At most one of `destination_cidr_block`, `egress_only_gateway_id` on `aws_route`: the provider rejects
-/// more than one, so each variant sets one of them and a
-/// null choice sets none.
-///
-/// Pick one with a dot shorthand: `.destinationCidrBlock(...)`.
-sealed class RouteIpv4Egress {
-  const RouteIpv4Egress();
-
-  /// Sets `destination_cidr_block`.
-  const factory RouteIpv4Egress.destinationCidrBlock(
-    TfArg<String> destinationCidrBlock,
-  ) = RouteIpv4EgressDestinationCidrBlock;
-
-  /// Sets `egress_only_gateway_id`.
-  const factory RouteIpv4Egress.egressOnlyGatewayId(
-    RefTo<AwsEgressOnlyInternetGateway> egressOnlyGatewayId,
-  ) = RouteIpv4EgressOnlyGatewayId;
-
-  /// The Terraform argument this choice sets.
-  @internal
-  String get blockKey;
-
-  @internal
-  Map<String, Object?> encode();
-
-  /// The resource arguments behind [encode], as the caller's
-  /// [TfArg]s.
-  @internal
-  Map<String, TfArg<Object?>> get argMap;
-}
-
-/// The [RouteIpv4Egress.destinationCidrBlock] choice: sets `destination_cidr_block`.
-final class RouteIpv4EgressDestinationCidrBlock extends RouteIpv4Egress {
-  const RouteIpv4EgressDestinationCidrBlock(this.destinationCidrBlock);
-
-  final TfArg<String> destinationCidrBlock;
-
-  @internal
-  @override
-  String get blockKey => 'destination_cidr_block';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {
-    'destination_cidr_block': destinationCidrBlock.toTfJson(),
-  };
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {
-    'destination_cidr_block': destinationCidrBlock,
-  };
-}
-
-/// The [RouteIpv4Egress.egressOnlyGatewayId] choice: sets `egress_only_gateway_id`.
-final class RouteIpv4EgressOnlyGatewayId extends RouteIpv4Egress {
-  const RouteIpv4EgressOnlyGatewayId(this.egressOnlyGatewayId);
+/// The [RouteTarget.egressOnlyGatewayId] choice: sets `egress_only_gateway_id`.
+final class RouteTargetEgressOnlyGatewayId extends RouteTarget {
+  const RouteTargetEgressOnlyGatewayId(this.egressOnlyGatewayId);
 
   final RefTo<AwsEgressOnlyInternetGateway> egressOnlyGatewayId;
 
@@ -170,23 +154,209 @@ final class RouteIpv4EgressOnlyGatewayId extends RouteIpv4Egress {
   };
 }
 
-/// At most one of `destination_prefix_list_id`, `vpc_endpoint_id` on `aws_route`: the provider rejects
-/// more than one, so each variant sets one of them and a
-/// null choice sets none.
+/// The [RouteTarget.gatewayId] choice: sets `gateway_id`.
+final class RouteTargetGatewayId extends RouteTarget {
+  const RouteTargetGatewayId(this.gatewayId);
+
+  final TfArg<String> gatewayId;
+
+  @internal
+  @override
+  String get blockKey => 'gateway_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'gateway_id': gatewayId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'gateway_id': gatewayId};
+}
+
+/// The [RouteTarget.localGatewayId] choice: sets `local_gateway_id`.
+final class RouteTargetLocalGatewayId extends RouteTarget {
+  const RouteTargetLocalGatewayId(this.localGatewayId);
+
+  final TfArg<String> localGatewayId;
+
+  @internal
+  @override
+  String get blockKey => 'local_gateway_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'local_gateway_id': localGatewayId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'local_gateway_id': localGatewayId,
+  };
+}
+
+/// The [RouteTarget.natGatewayId] choice: sets `nat_gateway_id`.
+final class RouteTargetNatGatewayId extends RouteTarget {
+  const RouteTargetNatGatewayId(this.natGatewayId);
+
+  final RefTo<AwsNatGateway> natGatewayId;
+
+  @internal
+  @override
+  String get blockKey => 'nat_gateway_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'nat_gateway_id': natGatewayId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'nat_gateway_id': natGatewayId.encodeAs('id'),
+  };
+}
+
+/// The [RouteTarget.networkInterfaceId] choice: sets `network_interface_id`.
+final class RouteTargetNetworkInterfaceId extends RouteTarget {
+  const RouteTargetNetworkInterfaceId(this.networkInterfaceId);
+
+  final TfArg<String> networkInterfaceId;
+
+  @internal
+  @override
+  String get blockKey => 'network_interface_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'network_interface_id': networkInterfaceId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'network_interface_id': networkInterfaceId,
+  };
+}
+
+/// The [RouteTarget.odbNetworkArn] choice: sets `odb_network_arn`.
+final class RouteTargetOdbNetworkArn extends RouteTarget {
+  const RouteTargetOdbNetworkArn(this.odbNetworkArn);
+
+  final RefTo<AwsOdbNetwork> odbNetworkArn;
+
+  @internal
+  @override
+  String get blockKey => 'odb_network_arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'odb_network_arn': odbNetworkArn.encodeAs('arn').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'odb_network_arn': odbNetworkArn.encodeAs('arn'),
+  };
+}
+
+/// The [RouteTarget.transitGatewayId] choice: sets `transit_gateway_id`.
+final class RouteTargetTransitGatewayId extends RouteTarget {
+  const RouteTargetTransitGatewayId(this.transitGatewayId);
+
+  final RefTo<AwsEc2TransitGateway> transitGatewayId;
+
+  @internal
+  @override
+  String get blockKey => 'transit_gateway_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'transit_gateway_id': transitGatewayId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'transit_gateway_id': transitGatewayId.encodeAs('id'),
+  };
+}
+
+/// The [RouteTarget.vpcEndpointId] choice: sets `vpc_endpoint_id`.
+final class RouteTargetVpcEndpointId extends RouteTarget {
+  const RouteTargetVpcEndpointId(this.vpcEndpointId);
+
+  final RefTo<AwsVpcEndpoint> vpcEndpointId;
+
+  @internal
+  @override
+  String get blockKey => 'vpc_endpoint_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
+  };
+}
+
+/// The [RouteTarget.vpcPeeringConnectionId] choice: sets `vpc_peering_connection_id`.
+final class RouteTargetVpcPeeringConnectionId extends RouteTarget {
+  const RouteTargetVpcPeeringConnectionId(this.vpcPeeringConnectionId);
+
+  final RefTo<AwsVpcPeeringConnection> vpcPeeringConnectionId;
+
+  @internal
+  @override
+  String get blockKey => 'vpc_peering_connection_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'vpc_peering_connection_id': vpcPeeringConnectionId
+        .encodeAs('id')
+        .toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'vpc_peering_connection_id': vpcPeeringConnectionId.encodeAs('id'),
+  };
+}
+
+/// Exactly one of `destination_cidr_block`, `destination_ipv6_cidr_block`, `destination_prefix_list_id` on `aws_route`: the provider rejects
+/// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.destinationPrefixListId(...)`.
-sealed class RoutePrefixListEndpoint {
-  const RoutePrefixListEndpoint();
+/// Pick one with a dot shorthand: `.destinationCidrBlock(...)`.
+sealed class RouteDestination {
+  const RouteDestination();
+
+  /// Sets `destination_cidr_block`.
+  const factory RouteDestination.destinationCidrBlock(
+    TfArg<String> destinationCidrBlock,
+  ) = RouteDestinationCidrBlock;
+
+  /// Sets `destination_ipv6_cidr_block`.
+  const factory RouteDestination.destinationIpv6CidrBlock(
+    TfArg<String> destinationIpv6CidrBlock,
+  ) = RouteDestinationIpv6CidrBlock;
 
   /// Sets `destination_prefix_list_id`.
-  const factory RoutePrefixListEndpoint.destinationPrefixListId(
+  const factory RouteDestination.destinationPrefixListId(
     RefTo<AwsEc2ManagedPrefixList> destinationPrefixListId,
-  ) = RoutePrefixListEndpointDestinationPrefixListId;
-
-  /// Sets `vpc_endpoint_id`.
-  const factory RoutePrefixListEndpoint.vpcEndpointId(
-    RefTo<AwsVpcEndpoint> vpcEndpointId,
-  ) = RoutePrefixListEndpointVpcEndpointId;
+  ) = RouteDestinationPrefixListId;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -201,12 +371,55 @@ sealed class RoutePrefixListEndpoint {
   Map<String, TfArg<Object?>> get argMap;
 }
 
-/// The [RoutePrefixListEndpoint.destinationPrefixListId] choice: sets `destination_prefix_list_id`.
-final class RoutePrefixListEndpointDestinationPrefixListId
-    extends RoutePrefixListEndpoint {
-  const RoutePrefixListEndpointDestinationPrefixListId(
-    this.destinationPrefixListId,
-  );
+/// The [RouteDestination.destinationCidrBlock] choice: sets `destination_cidr_block`.
+final class RouteDestinationCidrBlock extends RouteDestination {
+  const RouteDestinationCidrBlock(this.destinationCidrBlock);
+
+  final TfArg<String> destinationCidrBlock;
+
+  @internal
+  @override
+  String get blockKey => 'destination_cidr_block';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'destination_cidr_block': destinationCidrBlock.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'destination_cidr_block': destinationCidrBlock,
+  };
+}
+
+/// The [RouteDestination.destinationIpv6CidrBlock] choice: sets `destination_ipv6_cidr_block`.
+final class RouteDestinationIpv6CidrBlock extends RouteDestination {
+  const RouteDestinationIpv6CidrBlock(this.destinationIpv6CidrBlock);
+
+  final TfArg<String> destinationIpv6CidrBlock;
+
+  @internal
+  @override
+  String get blockKey => 'destination_ipv6_cidr_block';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'destination_ipv6_cidr_block': destinationIpv6CidrBlock.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'destination_ipv6_cidr_block': destinationIpv6CidrBlock,
+  };
+}
+
+/// The [RouteDestination.destinationPrefixListId] choice: sets `destination_prefix_list_id`.
+final class RouteDestinationPrefixListId extends RouteDestination {
+  const RouteDestinationPrefixListId(this.destinationPrefixListId);
 
   final RefTo<AwsEc2ManagedPrefixList> destinationPrefixListId;
 
@@ -229,47 +442,14 @@ final class RoutePrefixListEndpointDestinationPrefixListId
   };
 }
 
-/// The [RoutePrefixListEndpoint.vpcEndpointId] choice: sets `vpc_endpoint_id`.
-final class RoutePrefixListEndpointVpcEndpointId
-    extends RoutePrefixListEndpoint {
-  const RoutePrefixListEndpointVpcEndpointId(this.vpcEndpointId);
-
-  final RefTo<AwsVpcEndpoint> vpcEndpointId;
-
-  @internal
-  @override
-  String get blockKey => 'vpc_endpoint_id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {
-    'vpc_endpoint_id': vpcEndpointId.encodeAs('id').toTfJson(),
-  };
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {
-    'vpc_endpoint_id': vpcEndpointId.encodeAs('id'),
-  };
-}
-
 /// Factory wrapper for `aws_route`.
 final class AwsRoute extends Resource {
   AwsRoute(
     super.localName, {
-    RouteCarrierIpv6? carrierIpv6,
-    TfArg<String>? coreNetworkArn,
-    RouteIpv4Egress? ipv4Egress,
-    RoutePrefixListEndpoint? prefixListEndpoint,
-    TfArg<String>? gatewayId,
-    TfArg<String>? localGatewayId,
-    RefTo<AwsNatGateway>? natGatewayId,
-    TfArg<String>? networkInterfaceId,
-    RefTo<AwsOdbNetwork>? odbNetworkArn,
+    required RouteTarget target,
+    required RouteDestination destination,
     TfArg<String>? region,
     required TfArg<String> routeTableId,
-    RefTo<AwsEc2TransitGateway>? transitGatewayId,
-    RefTo<AwsVpcPeeringConnection>? vpcPeeringConnectionId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -277,19 +457,10 @@ final class AwsRoute extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           ...?carrierIpv6?.argMap,
-           'core_network_arn': ?coreNetworkArn,
-           ...?ipv4Egress?.argMap,
-           ...?prefixListEndpoint?.argMap,
-           'gateway_id': ?gatewayId,
-           'local_gateway_id': ?localGatewayId,
-           'nat_gateway_id': ?natGatewayId?.encodeAs('id'),
-           'network_interface_id': ?networkInterfaceId,
-           'odb_network_arn': ?odbNetworkArn?.encodeAs('arn'),
+           ...target.argMap,
+           ...destination.argMap,
            'region': ?region,
            'route_table_id': routeTableId,
-           'transit_gateway_id': ?transitGatewayId?.encodeAs('id'),
-           'vpc_peering_connection_id': ?vpcPeeringConnectionId?.encodeAs('id'),
          },
        );
 

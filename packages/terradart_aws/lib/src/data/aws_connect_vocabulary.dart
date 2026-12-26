@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
@@ -8,15 +9,83 @@ import '../connect/aws_connect_vocabulary.dart';
 /// Sensitive field paths for `aws_connect_vocabulary`.
 const Set<String> _awsConnectVocabularySensitive = <String>{};
 
+/// Exactly one of `name`, `vocabulary_id` on `data.aws_connect_vocabulary`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataConnectVocabularyLookup {
+  const DataConnectVocabularyLookup();
+
+  /// Sets `name`.
+  const factory DataConnectVocabularyLookup.name(TfArg<String> name) =
+      DataConnectVocabularyLookupName;
+
+  /// Sets `vocabulary_id`.
+  const factory DataConnectVocabularyLookup.vocabularyId(
+    TfArg<String> vocabularyId,
+  ) = DataConnectVocabularyLookupVocabularyId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectVocabularyLookup.name] choice: sets `name`.
+final class DataConnectVocabularyLookupName
+    extends DataConnectVocabularyLookup {
+  const DataConnectVocabularyLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataConnectVocabularyLookup.vocabularyId] choice: sets `vocabulary_id`.
+final class DataConnectVocabularyLookupVocabularyId
+    extends DataConnectVocabularyLookup {
+  const DataConnectVocabularyLookupVocabularyId(this.vocabularyId);
+
+  final TfArg<String> vocabularyId;
+
+  @internal
+  @override
+  String get blockKey => 'vocabulary_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'vocabulary_id': vocabularyId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'vocabulary_id': vocabularyId};
+}
+
 /// Factory wrapper for `aws_connect_vocabulary`.
 final class DataAwsConnectVocabulary extends Data {
   DataAwsConnectVocabulary(
     super.localName, {
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
+    required DataConnectVocabularyLookup lookup,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? vocabularyId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,10 +93,9 @@ final class DataAwsConnectVocabulary extends Data {
          terraformType: tfType,
          argMap: {
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
+           ...lookup.argMap,
            'region': ?region,
            'tags': ?tags,
-           'vocabulary_id': ?vocabularyId,
          },
        );
 

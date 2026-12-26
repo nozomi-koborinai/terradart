@@ -78,7 +78,7 @@ final class FisExperimentTemplateActionTarget {
     required this.value,
   });
 
-  final TfArg<String> key;
+  final FisExperimentTemplateKey key;
 
   final TfArg<String> value;
 
@@ -87,6 +87,85 @@ final class FisExperimentTemplateActionTarget {
     'key': key.toTfJson(),
     'value': value.toTfJson(),
   };
+}
+
+/// `key` — derived from the provider schema description.
+extension type const FisExperimentTemplateKey._(TfArg<String> _)
+    implements TfArg<String> {
+  FisExperimentTemplateKey.variable(String name) : this._(TfArg.variable(name));
+  FisExperimentTemplateKey.expression(String template)
+    : this._(TfArg.expression(template));
+  const FisExperimentTemplateKey.arg(TfArg<String> arg) : this._(arg);
+
+  static const autoScalingGroups = FisExperimentTemplateKey._(
+    TfArgLiteral('AutoScalingGroups'),
+  );
+  static const buckets = FisExperimentTemplateKey._(TfArgLiteral('Buckets'));
+  static const cluster = FisExperimentTemplateKey._(TfArgLiteral('Cluster'));
+  static const clusters = FisExperimentTemplateKey._(TfArgLiteral('Clusters'));
+  static const dbinstances = FisExperimentTemplateKey._(
+    TfArgLiteral('DBInstances'),
+  );
+  static const functions = FisExperimentTemplateKey._(
+    TfArgLiteral('Functions'),
+  );
+  static const instances = FisExperimentTemplateKey._(
+    TfArgLiteral('Instances'),
+  );
+  static const kinesisStreams = FisExperimentTemplateKey._(
+    TfArgLiteral('KinesisStreams'),
+  );
+  static const managedResources = FisExperimentTemplateKey._(
+    TfArgLiteral('ManagedResources'),
+  );
+  static const multiRegionClusters = FisExperimentTemplateKey._(
+    TfArgLiteral('MultiRegionClusters'),
+  );
+  static const nodegroups = FisExperimentTemplateKey._(
+    TfArgLiteral('Nodegroups'),
+  );
+  static const pods = FisExperimentTemplateKey._(TfArgLiteral('Pods'));
+  static const replicationGroups = FisExperimentTemplateKey._(
+    TfArgLiteral('ReplicationGroups'),
+  );
+  static const roles = FisExperimentTemplateKey._(TfArgLiteral('Roles'));
+  static const spotInstances = FisExperimentTemplateKey._(
+    TfArgLiteral('SpotInstances'),
+  );
+  static const subnets = FisExperimentTemplateKey._(TfArgLiteral('Subnets'));
+  static const tables = FisExperimentTemplateKey._(TfArgLiteral('Tables'));
+  static const tasks = FisExperimentTemplateKey._(TfArgLiteral('Tasks'));
+  static const transitGateways = FisExperimentTemplateKey._(
+    TfArgLiteral('TransitGateways'),
+  );
+  static const volumes = FisExperimentTemplateKey._(TfArgLiteral('Volumes'));
+  static const vpcendpoints = FisExperimentTemplateKey._(
+    TfArgLiteral('VPCEndpoints'),
+  );
+
+  static const List<FisExperimentTemplateKey> values = [
+    autoScalingGroups,
+    buckets,
+    cluster,
+    clusters,
+    dbinstances,
+    functions,
+    instances,
+    kinesisStreams,
+    managedResources,
+    multiRegionClusters,
+    nodegroups,
+    pods,
+    replicationGroups,
+    roles,
+    spotInstances,
+    subnets,
+    tables,
+    tasks,
+    transitGateways,
+    volumes,
+    vpcendpoints,
+  ];
 }
 
 /// Typed helper for the `experiment_options` block of
@@ -299,7 +378,7 @@ final class FisExperimentTemplateCloudwatchLogsConfiguration {
 final class FisExperimentTemplateStopCondition {
   const FisExperimentTemplateStopCondition({required this.source, this.value});
 
-  final TfArg<String> source;
+  final FisExperimentTemplateSource source;
 
   final TfArg<String>? value;
 
@@ -308,6 +387,26 @@ final class FisExperimentTemplateStopCondition {
     'source': source.toTfJson(),
     'value': ?value?.toTfJson(),
   };
+}
+
+/// `source` — derived from the provider schema description.
+extension type const FisExperimentTemplateSource._(TfArg<String> _)
+    implements TfArg<String> {
+  FisExperimentTemplateSource.variable(String name)
+    : this._(TfArg.variable(name));
+  FisExperimentTemplateSource.expression(String template)
+    : this._(TfArg.expression(template));
+  const FisExperimentTemplateSource.arg(TfArg<String> arg) : this._(arg);
+
+  static const awsCloudwatchAlarm = FisExperimentTemplateSource._(
+    TfArgLiteral('aws:cloudwatch:alarm'),
+  );
+  static const none = FisExperimentTemplateSource._(TfArgLiteral('none'));
+
+  static const List<FisExperimentTemplateSource> values = [
+    awsCloudwatchAlarm,
+    none,
+  ];
 }
 
 /// Typed helper for the `target` block of

@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../batch/aws_batch_job_definition.dart';
@@ -7,23 +8,106 @@ import '../batch/aws_batch_job_definition.dart';
 /// Sensitive field paths for `aws_batch_job_definition`.
 const Set<String> _awsBatchJobDefinitionSensitive = <String>{};
 
+/// Data Batch Job Definition enum for `status`.
+extension type const DataBatchJobDefinitionStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  DataBatchJobDefinitionStatus.variable(String name)
+    : this._(TfArg.variable(name));
+  DataBatchJobDefinitionStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataBatchJobDefinitionStatus.arg(TfArg<String> arg) : this._(arg);
+
+  static const inactive = DataBatchJobDefinitionStatus._(
+    TfArgLiteral('INACTIVE'),
+  );
+  static const active = DataBatchJobDefinitionStatus._(TfArgLiteral('ACTIVE'));
+
+  static const List<DataBatchJobDefinitionStatus> values = [inactive, active];
+}
+
+/// Exactly one of `arn`, `name` on `data.aws_batch_job_definition`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.arn(...)`.
+sealed class DataBatchJobDefinitionLookup {
+  const DataBatchJobDefinitionLookup();
+
+  /// Sets `arn`.
+  const factory DataBatchJobDefinitionLookup.arn(TfArg<String> arn) =
+      DataBatchJobDefinitionLookupArn;
+
+  /// Sets `name`.
+  const factory DataBatchJobDefinitionLookup.name(TfArg<String> name) =
+      DataBatchJobDefinitionLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataBatchJobDefinitionLookup.arn] choice: sets `arn`.
+final class DataBatchJobDefinitionLookupArn
+    extends DataBatchJobDefinitionLookup {
+  const DataBatchJobDefinitionLookupArn(this.arn);
+
+  final TfArg<String> arn;
+
+  @internal
+  @override
+  String get blockKey => 'arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'arn': arn};
+}
+
+/// The [DataBatchJobDefinitionLookup.name] choice: sets `name`.
+final class DataBatchJobDefinitionLookupName
+    extends DataBatchJobDefinitionLookup {
+  const DataBatchJobDefinitionLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_batch_job_definition`.
 final class DataAwsBatchJobDefinition extends Data {
   DataAwsBatchJobDefinition(
     super.localName, {
-    TfArg<String>? arn,
-    TfArg<String>? name,
+    required DataBatchJobDefinitionLookup lookup,
     TfArg<String>? region,
     TfArg<num>? revision,
-    TfArg<String>? status,
+    DataBatchJobDefinitionStatus? status,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
          argMap: {
-           'arn': ?arn,
-           'name': ?name,
+           ...lookup.argMap,
            'region': ?region,
            'revision': ?revision,
            'status': ?status,

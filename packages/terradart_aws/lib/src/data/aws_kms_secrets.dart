@@ -23,7 +23,7 @@ final class DataKmsSecretsSecret {
 
   final TfArg<Map<String, String>>? context;
 
-  final TfArg<String>? encryptionAlgorithm;
+  final DataKmsSecretsEncryptionAlgorithm? encryptionAlgorithm;
 
   final TfArg<List<String>>? grantTokens;
 
@@ -42,6 +42,36 @@ final class DataKmsSecretsSecret {
     'name': name.toTfJson(),
     'payload': payload.toTfJson(),
   };
+}
+
+/// `encryption_algorithm` — derived from the provider schema description.
+extension type const DataKmsSecretsEncryptionAlgorithm._(TfArg<String> _)
+    implements TfArg<String> {
+  DataKmsSecretsEncryptionAlgorithm.variable(String name)
+    : this._(TfArg.variable(name));
+  DataKmsSecretsEncryptionAlgorithm.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataKmsSecretsEncryptionAlgorithm.arg(TfArg<String> arg) : this._(arg);
+
+  static const symmetricDefault = DataKmsSecretsEncryptionAlgorithm._(
+    TfArgLiteral('SYMMETRIC_DEFAULT'),
+  );
+  static const rsaesOaepSha1 = DataKmsSecretsEncryptionAlgorithm._(
+    TfArgLiteral('RSAES_OAEP_SHA_1'),
+  );
+  static const rsaesOaepSha256 = DataKmsSecretsEncryptionAlgorithm._(
+    TfArgLiteral('RSAES_OAEP_SHA_256'),
+  );
+  static const sm2pke = DataKmsSecretsEncryptionAlgorithm._(
+    TfArgLiteral('SM2PKE'),
+  );
+
+  static const List<DataKmsSecretsEncryptionAlgorithm> values = [
+    symmetricDefault,
+    rsaesOaepSha1,
+    rsaesOaepSha256,
+    sm2pke,
+  ];
 }
 
 /// Factory wrapper for `aws_kms_secrets`.

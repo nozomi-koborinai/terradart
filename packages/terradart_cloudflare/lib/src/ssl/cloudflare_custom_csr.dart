@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -22,6 +23,78 @@ extension type const CustomCsrKeyType._(TfArg<String> _)
   static const List<CustomCsrKeyType> values = [rsa2048, p256v1];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_custom_csr`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class CustomCsrScope {
+  const CustomCsrScope();
+
+  /// Sets `account_id`.
+  const factory CustomCsrScope.accountId(RefTo<CloudflareAccount> accountId) =
+      CustomCsrScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory CustomCsrScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      CustomCsrScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [CustomCsrScope.accountId] choice: sets `account_id`.
+final class CustomCsrScopeAccountId extends CustomCsrScope {
+  const CustomCsrScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [CustomCsrScope.zoneId] choice: sets `zone_id`.
+final class CustomCsrScopeZoneId extends CustomCsrScope {
+  const CustomCsrScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Factory wrapper for `cloudflare_custom_csr`.
 ///
 /// Accepted Permissions
@@ -31,7 +104,7 @@ extension type const CustomCsrKeyType._(TfArg<String> _)
 final class CloudflareCustomCsr extends Resource {
   CloudflareCustomCsr(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required CustomCsrScope scope,
     required TfArg<String> commonName,
     required TfArg<String> country,
     TfArg<String>? description,
@@ -42,7 +115,6 @@ final class CloudflareCustomCsr extends Resource {
     TfArg<String>? organizationalUnit,
     required TfArg<List<String>> sans,
     required TfArg<String> state,
-    RefTo<CloudflareZone>? zoneId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -50,7 +122,7 @@ final class CloudflareCustomCsr extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'common_name': commonName,
            'country': country,
            'description': ?description,
@@ -61,7 +133,6 @@ final class CloudflareCustomCsr extends Resource {
            'organizational_unit': ?organizationalUnit,
            'sans': sans,
            'state': state,
-           'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
 

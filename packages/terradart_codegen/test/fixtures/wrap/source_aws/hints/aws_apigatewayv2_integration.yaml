@@ -11,6 +11,16 @@ properties:
     enum_values:
       - "CONVERT_TO_BINARY"
       - "CONVERT_TO_TEXT"
+  - api_name: integration_method
+    enum_values:
+      - "ANY"
+      - "DELETE"
+      - "GET"
+      - "HEAD"
+      - "OPTIONS"
+      - "PATCH"
+      - "POST"
+      - "PUT"
   - api_name: integration_type
     enum_values:
       - "AWS"

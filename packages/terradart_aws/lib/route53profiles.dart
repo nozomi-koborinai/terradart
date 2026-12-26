@@ -6,7 +6,11 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_route53profiles_profile.dart'
-    show DataAwsRoute53profilesProfile;
+    show
+        DataAwsRoute53profilesProfile,
+        DataRoute53profilesProfileLookup,
+        DataRoute53profilesProfileLookupId,
+        DataRoute53profilesProfileLookupName;
 export 'src/data/aws_route53profiles_profiles.dart'
     show DataAwsRoute53profilesProfiles;
 export 'src/route53profiles/aws_route53profiles_association.dart'

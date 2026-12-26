@@ -10,6 +10,53 @@ import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_virtual_network.d
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredRoutesSensitive =
     <String>{};
 
+/// Data Zero Trust Tunnel Cloudflared Routes Tun enum for `tun_types`.
+extension type const DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataZeroTrustTunnelCloudflaredRoutesTunTypes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataZeroTrustTunnelCloudflaredRoutesTunTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataZeroTrustTunnelCloudflaredRoutesTunTypes.arg(TfArg<String> arg)
+    : this._(arg);
+  DataZeroTrustTunnelCloudflaredRoutesTunTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const cfdTunnel = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('cfd_tunnel'),
+  );
+  static const warpConnector = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('warp_connector'),
+  );
+  static const warp = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('warp'),
+  );
+  static const magic = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('magic'),
+  );
+  static const ipSec = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('ip_sec'),
+  );
+  static const gre = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('gre'),
+  );
+  static const cni = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
+    TfArgLiteral('cni'),
+  );
+
+  static const List<DataZeroTrustTunnelCloudflaredRoutesTunTypes> values = [
+    cfdTunnel,
+    warpConnector,
+    warp,
+    magic,
+    ipSec,
+    gre,
+    cni,
+  ];
+}
+
 /// Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared_routes`.
 ///
 /// Accepted Permissions
@@ -27,7 +74,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoutes extends Data {
     TfArg<String>? networkSubset,
     TfArg<String>? networkSuperset,
     TfArg<String>? routeId,
-    TfArg<List<String>>? tunTypes,
+    List<DataZeroTrustTunnelCloudflaredRoutesTunTypes>? tunTypes,
     TfArg<String>? tunnelId,
     RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>? virtualNetworkId,
     super.dependsOn,
@@ -44,7 +91,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoutes extends Data {
            'network_subset': ?networkSubset,
            'network_superset': ?networkSuperset,
            'route_id': ?routeId,
-           'tun_types': ?tunTypes,
+           'tun_types': ?tunTypes?.encode(),
            'tunnel_id': ?tunnelId,
            'virtual_network_id': ?virtualNetworkId?.encodeAs('id'),
          },

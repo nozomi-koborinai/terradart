@@ -24,16 +24,35 @@ export 'src/data/cloudflare_certificate_pack.dart'
         DataCertificatePackDeploy,
         DataCertificatePackFilter,
         DataCertificatePackFilterStatus,
+        DataCertificatePackLookup,
+        DataCertificatePackLookupCertificatePackId,
+        DataCertificatePackLookupFilter,
         DataCloudflareCertificatePack;
 export 'src/data/cloudflare_client_certificate.dart'
     show
         DataClientCertificateFilter,
         DataClientCertificateFilterStatus,
+        DataClientCertificateLookup,
+        DataClientCertificateLookupClientCertificateId,
+        DataClientCertificateLookupFilter,
         DataCloudflareClientCertificate;
 export 'src/data/cloudflare_custom_csr.dart'
-    show DataCloudflareCustomCsr, DataCustomCsrFilter;
+    show
+        DataCloudflareCustomCsr,
+        DataCustomCsrFilter,
+        DataCustomCsrLookup,
+        DataCustomCsrLookupCustomCsrId,
+        DataCustomCsrLookupFilter,
+        DataCustomCsrScope,
+        DataCustomCsrScopeAccountId,
+        DataCustomCsrScopeZoneId;
 export 'src/data/cloudflare_custom_origin_trust_store.dart'
-    show DataCloudflareCustomOriginTrustStore, DataCustomOriginTrustStoreFilter;
+    show
+        DataCloudflareCustomOriginTrustStore,
+        DataCustomOriginTrustStoreFilter,
+        DataCustomOriginTrustStoreLookup,
+        DataCustomOriginTrustStoreLookupCustomOriginTrustStoreId,
+        DataCustomOriginTrustStoreLookupFilter;
 export 'src/data/cloudflare_custom_origin_trust_stores.dart'
     show DataCloudflareCustomOriginTrustStores;
 export 'src/data/cloudflare_custom_ssl.dart'
@@ -41,6 +60,9 @@ export 'src/data/cloudflare_custom_ssl.dart'
         DataCloudflareCustomSsl,
         DataCustomSslFilter,
         DataCustomSslFilterStatus,
+        DataCustomSslLookup,
+        DataCustomSslLookupCustomCertificateId,
+        DataCustomSslLookupFilter,
         DataCustomSslMatch;
 export 'src/data/cloudflare_hostname_tls_setting.dart'
     show DataCloudflareHostnameTlsSetting, DataHostnameTlsSettingName;
@@ -53,7 +75,12 @@ export 'src/data/cloudflare_mtls_certificate.dart'
 export 'src/data/cloudflare_mtls_certificate_associations.dart'
     show DataCloudflareMtlsCertificateAssociations;
 export 'src/data/cloudflare_origin_ca_certificate.dart'
-    show DataCloudflareOriginCaCertificate, DataOriginCaCertificateFilter;
+    show
+        DataCloudflareOriginCaCertificate,
+        DataOriginCaCertificateFilter,
+        DataOriginCaCertificateLookup,
+        DataOriginCaCertificateLookupCertificateId,
+        DataOriginCaCertificateLookupFilter;
 export 'src/data/cloudflare_origin_tls_compliance_modes.dart'
     show DataCloudflareOriginTlsComplianceModes;
 export 'src/data/cloudflare_total_tls.dart' show DataCloudflareTotalTls;
@@ -78,7 +105,12 @@ export 'src/ssl/cloudflare_certificate_pack.dart'
 export 'src/ssl/cloudflare_client_certificate.dart'
     show CloudflareClientCertificate;
 export 'src/ssl/cloudflare_custom_csr.dart'
-    show CloudflareCustomCsr, CustomCsrKeyType;
+    show
+        CloudflareCustomCsr,
+        CustomCsrKeyType,
+        CustomCsrScope,
+        CustomCsrScopeAccountId,
+        CustomCsrScopeZoneId;
 export 'src/ssl/cloudflare_custom_origin_trust_store.dart'
     show CloudflareCustomOriginTrustStore;
 export 'src/ssl/cloudflare_custom_ssl.dart'

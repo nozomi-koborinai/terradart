@@ -6,15 +6,27 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_opensearchserverless_access_policy.dart'
-    show DataAwsOpensearchserverlessAccessPolicy;
+    show
+        DataAwsOpensearchserverlessAccessPolicy,
+        DataOpensearchserverlessAccessPolicyType;
 export 'src/data/aws_opensearchserverless_collection.dart'
-    show DataAwsOpensearchserverlessCollection;
+    show
+        DataAwsOpensearchserverlessCollection,
+        DataOpensearchserverlessCollectionLookup,
+        DataOpensearchserverlessCollectionLookupId,
+        DataOpensearchserverlessCollectionLookupName;
 export 'src/data/aws_opensearchserverless_collection_group.dart'
-    show DataAwsOpensearchserverlessCollectionGroup;
+    show
+        DataAwsOpensearchserverlessCollectionGroup,
+        DataOpensearchserverlessCollectionGroupLookup,
+        DataOpensearchserverlessCollectionGroupLookupId,
+        DataOpensearchserverlessCollectionGroupLookupName;
 export 'src/data/aws_opensearchserverless_collection_groups.dart'
     show DataAwsOpensearchserverlessCollectionGroups;
 export 'src/data/aws_opensearchserverless_lifecycle_policy.dart'
-    show DataAwsOpensearchserverlessLifecyclePolicy;
+    show
+        DataAwsOpensearchserverlessLifecyclePolicy,
+        DataOpensearchserverlessLifecyclePolicyType;
 export 'src/data/aws_opensearchserverless_security_config.dart'
     show
         DataAwsOpensearchserverlessSecurityConfig,

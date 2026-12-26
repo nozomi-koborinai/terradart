@@ -5,6 +5,29 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_service_discovery_dns_namespace`.
 const Set<String> _awsServiceDiscoveryDnsNamespaceSensitive = <String>{};
 
+/// Data Service Discovery Dns Namespace enum for `type`.
+extension type const DataServiceDiscoveryDnsNamespaceType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataServiceDiscoveryDnsNamespaceType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataServiceDiscoveryDnsNamespaceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataServiceDiscoveryDnsNamespaceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const dnsPublic = DataServiceDiscoveryDnsNamespaceType._(
+    TfArgLiteral('DNS_PUBLIC'),
+  );
+  static const dnsPrivate = DataServiceDiscoveryDnsNamespaceType._(
+    TfArgLiteral('DNS_PRIVATE'),
+  );
+
+  static const List<DataServiceDiscoveryDnsNamespaceType> values = [
+    dnsPublic,
+    dnsPrivate,
+  ];
+}
+
 /// Factory wrapper for `aws_service_discovery_dns_namespace`.
 final class DataAwsServiceDiscoveryDnsNamespace extends Data {
   DataAwsServiceDiscoveryDnsNamespace(
@@ -12,7 +35,7 @@ final class DataAwsServiceDiscoveryDnsNamespace extends Data {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    required TfArg<String> type,
+    required DataServiceDiscoveryDnsNamespaceType type,
     super.dependsOn,
     super.provider,
     super.timeouts,

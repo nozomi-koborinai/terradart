@@ -5,6 +5,33 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_rds_reserved_instance_offering`.
 const Set<String> _awsRdsReservedInstanceOfferingSensitive = <String>{};
 
+/// Data Rds Reserved Instance Offering enum for `offering_type`.
+extension type const DataRdsReservedInstanceOfferingType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataRdsReservedInstanceOfferingType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataRdsReservedInstanceOfferingType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataRdsReservedInstanceOfferingType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const partialUpfront = DataRdsReservedInstanceOfferingType._(
+    TfArgLiteral('Partial Upfront'),
+  );
+  static const allUpfront = DataRdsReservedInstanceOfferingType._(
+    TfArgLiteral('All Upfront'),
+  );
+  static const noUpfront = DataRdsReservedInstanceOfferingType._(
+    TfArgLiteral('No Upfront'),
+  );
+
+  static const List<DataRdsReservedInstanceOfferingType> values = [
+    partialUpfront,
+    allUpfront,
+    noUpfront,
+  ];
+}
+
 /// Factory wrapper for `aws_rds_reserved_instance_offering`.
 final class DataAwsRdsReservedInstanceOffering extends Data {
   DataAwsRdsReservedInstanceOffering(
@@ -12,7 +39,7 @@ final class DataAwsRdsReservedInstanceOffering extends Data {
     required TfArg<String> dbInstanceClass,
     required TfArg<num> duration,
     required TfArg<bool> multiAz,
-    required TfArg<String> offeringType,
+    required DataRdsReservedInstanceOfferingType offeringType,
     required TfArg<String> productDescription,
     TfArg<String>? region,
     super.dependsOn,

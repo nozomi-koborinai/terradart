@@ -32,3 +32,5 @@ properties:
         enum_values:
           - "user"
           - "organization"
+exactly_one_of_groups:
+  - ["account_id", "zone_id"]

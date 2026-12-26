@@ -10,18 +10,26 @@ export 'src/data/cloudflare_secrets_store.dart'
         DataCloudflareSecretsStore,
         DataSecretsStoreDirection,
         DataSecretsStoreFilter,
+        DataSecretsStoreLookup,
+        DataSecretsStoreLookupFilter,
+        DataSecretsStoreLookupStoreId,
         DataSecretsStoreOrder;
 export 'src/data/cloudflare_secrets_store_secret.dart'
     show
         DataCloudflareSecretsStoreSecret,
         DataSecretsStoreSecretDirection,
         DataSecretsStoreSecretFilter,
+        DataSecretsStoreSecretFilterScopes,
+        DataSecretsStoreSecretLookup,
+        DataSecretsStoreSecretLookupFilter,
+        DataSecretsStoreSecretLookupSecretId,
         DataSecretsStoreSecretOrder;
 export 'src/data/cloudflare_secrets_store_secrets.dart'
     show
         DataCloudflareSecretsStoreSecrets,
         DataSecretsStoreSecretsDirection,
-        DataSecretsStoreSecretsOrder;
+        DataSecretsStoreSecretsOrder,
+        DataSecretsStoreSecretsScopes;
 export 'src/data/cloudflare_secrets_stores.dart'
     show
         DataCloudflareSecretsStores,

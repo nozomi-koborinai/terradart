@@ -11,22 +11,22 @@ import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_secret.dart';
 /// Sensitive field paths for `cloudflare_zero_trust_cws_basic_auth_secret`.
 const Set<String> _cloudflareZeroTrustCwsBasicAuthSecretSensitive = <String>{};
 
-/// Exactly one of `filter`, `secret_id` on `data.cloudflare_zero_trust_cws_basic_auth_secret`: the provider rejects
+/// Exactly one of `secret_id`, `filter` on `data.cloudflare_zero_trust_cws_basic_auth_secret`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.filter(...)`.
+/// Pick one with a dot shorthand: `.secretId(...)`.
 sealed class DataZeroTrustCwsBasicAuthSecretLookup {
   const DataZeroTrustCwsBasicAuthSecretLookup();
-
-  /// Sets `filter`.
-  const factory DataZeroTrustCwsBasicAuthSecretLookup.filter(
-    DataZeroTrustCwsBasicAuthSecretFilter filter,
-  ) = DataZeroTrustCwsBasicAuthSecretLookupFilter;
 
   /// Sets `secret_id`.
   const factory DataZeroTrustCwsBasicAuthSecretLookup.secretId(
     TfArg<String> secretId,
   ) = DataZeroTrustCwsBasicAuthSecretLookupSecretId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsBasicAuthSecretLookup.filter(
+    DataZeroTrustCwsBasicAuthSecretFilter filter,
+  ) = DataZeroTrustCwsBasicAuthSecretLookupFilter;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -39,6 +39,26 @@ sealed class DataZeroTrustCwsBasicAuthSecretLookup {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsBasicAuthSecretLookup.secretId] choice: sets `secret_id`.
+final class DataZeroTrustCwsBasicAuthSecretLookupSecretId
+    extends DataZeroTrustCwsBasicAuthSecretLookup {
+  const DataZeroTrustCwsBasicAuthSecretLookupSecretId(this.secretId);
+
+  final TfArg<String> secretId;
+
+  @internal
+  @override
+  String get blockKey => 'secret_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'secret_id': secretId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'secret_id': secretId};
 }
 
 /// The [DataZeroTrustCwsBasicAuthSecretLookup.filter] choice: sets `filter`.
@@ -61,26 +81,6 @@ final class DataZeroTrustCwsBasicAuthSecretLookupFilter
   Map<String, TfArg<Object?>> get argMap => {
     'filter': TfArg.literal(filter.encode()),
   };
-}
-
-/// The [DataZeroTrustCwsBasicAuthSecretLookup.secretId] choice: sets `secret_id`.
-final class DataZeroTrustCwsBasicAuthSecretLookupSecretId
-    extends DataZeroTrustCwsBasicAuthSecretLookup {
-  const DataZeroTrustCwsBasicAuthSecretLookupSecretId(this.secretId);
-
-  final TfArg<String> secretId;
-
-  @internal
-  @override
-  String get blockKey => 'secret_id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'secret_id': secretId.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'secret_id': secretId};
 }
 
 /// Typed helper for the `filter` block of

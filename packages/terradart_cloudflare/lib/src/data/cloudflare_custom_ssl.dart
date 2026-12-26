@@ -9,6 +9,79 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_custom_ssl`.
 const Set<String> _cloudflareCustomSslSensitive = <String>{};
 
+/// Exactly one of `custom_certificate_id`, `filter` on `data.cloudflare_custom_ssl`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.customCertificateId(...)`.
+sealed class DataCustomSslLookup {
+  const DataCustomSslLookup();
+
+  /// Sets `custom_certificate_id`.
+  const factory DataCustomSslLookup.customCertificateId(
+    TfArg<String> customCertificateId,
+  ) = DataCustomSslLookupCustomCertificateId;
+
+  /// Sets `filter`.
+  const factory DataCustomSslLookup.filter(DataCustomSslFilter filter) =
+      DataCustomSslLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCustomSslLookup.customCertificateId] choice: sets `custom_certificate_id`.
+final class DataCustomSslLookupCustomCertificateId extends DataCustomSslLookup {
+  const DataCustomSslLookupCustomCertificateId(this.customCertificateId);
+
+  final TfArg<String> customCertificateId;
+
+  @internal
+  @override
+  String get blockKey => 'custom_certificate_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'custom_certificate_id': customCertificateId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'custom_certificate_id': customCertificateId,
+  };
+}
+
+/// The [DataCustomSslLookup.filter] choice: sets `filter`.
+final class DataCustomSslLookupFilter extends DataCustomSslLookup {
+  const DataCustomSslLookupFilter(this.filter);
+
+  final DataCustomSslFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_custom_ssl` (derived from provider schema).
 @immutable
@@ -75,19 +148,14 @@ extension type const DataCustomSslFilterStatus._(TfArg<String> _)
 final class DataCloudflareCustomSsl extends Data {
   DataCloudflareCustomSsl(
     super.localName, {
-    TfArg<String>? customCertificateId,
+    required DataCustomSslLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataCustomSslFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'custom_certificate_id': ?customCertificateId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_custom_ssl';

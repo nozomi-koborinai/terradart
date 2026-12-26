@@ -877,14 +877,14 @@ extension type const BedrockagentcoreOauth2CredentialProviderSigningAlgorithm._(
 @immutable
 final class BedrockagentcoreOauth2CredentialProviderPrivateKeySource {
   const BedrockagentcoreOauth2CredentialProviderPrivateKeySource({
-    this.kmsKeySource,
+    required this.kmsKeySource,
   });
 
-  final BedrockagentcoreOauth2CredentialProviderKmsKeySource? kmsKeySource;
+  final BedrockagentcoreOauth2CredentialProviderKmsKeySource kmsKeySource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (kmsKeySource != null) 'kms_key_source': [kmsKeySource!.encode()],
+    'kms_key_source': [kmsKeySource.encode()],
   };
 }
 

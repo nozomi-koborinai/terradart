@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudfront/aws_cloudfront_origin_request_policy.dart';
@@ -7,16 +8,84 @@ import '../cloudfront/aws_cloudfront_origin_request_policy.dart';
 /// Sensitive field paths for `aws_cloudfront_origin_request_policy`.
 const Set<String> _awsCloudfrontOriginRequestPolicySensitive = <String>{};
 
+/// Exactly one of `id`, `name` on `data.aws_cloudfront_origin_request_policy`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataCloudfrontOriginRequestPolicyLookup {
+  const DataCloudfrontOriginRequestPolicyLookup();
+
+  /// Sets `id`.
+  const factory DataCloudfrontOriginRequestPolicyLookup.id(TfArg<String> id) =
+      DataCloudfrontOriginRequestPolicyLookupId;
+
+  /// Sets `name`.
+  const factory DataCloudfrontOriginRequestPolicyLookup.name(
+    TfArg<String> name,
+  ) = DataCloudfrontOriginRequestPolicyLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCloudfrontOriginRequestPolicyLookup.id] choice: sets `id`.
+final class DataCloudfrontOriginRequestPolicyLookupId
+    extends DataCloudfrontOriginRequestPolicyLookup {
+  const DataCloudfrontOriginRequestPolicyLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataCloudfrontOriginRequestPolicyLookup.name] choice: sets `name`.
+final class DataCloudfrontOriginRequestPolicyLookupName
+    extends DataCloudfrontOriginRequestPolicyLookup {
+  const DataCloudfrontOriginRequestPolicyLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_cloudfront_origin_request_policy`.
 final class DataAwsCloudfrontOriginRequestPolicy extends Data {
   DataAwsCloudfrontOriginRequestPolicy(
     super.localName, {
-    TfArg<String>? id,
-    TfArg<String>? name,
+    required DataCloudfrontOriginRequestPolicyLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'id': ?id, 'name': ?name});
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'aws_cloudfront_origin_request_policy';
 

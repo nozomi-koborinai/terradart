@@ -169,13 +169,13 @@ extension type const BedrockagentcoreAgentRuntime._(TfArg<String> _)
 /// `aws_bedrockagentcore_agent_runtime` (derived from provider schema).
 @immutable
 final class BedrockagentcoreAgentRuntimeCode {
-  const BedrockagentcoreAgentRuntimeCode({this.s3});
+  const BedrockagentcoreAgentRuntimeCode({required this.s3});
 
-  final BedrockagentcoreAgentRuntimeS3? s3;
+  final BedrockagentcoreAgentRuntimeS3 s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [s3!.encode()],
+    's3': [s3.encode()],
   };
 }
 
@@ -222,15 +222,14 @@ final class BedrockagentcoreAgentRuntimeContainerConfiguration {
 @immutable
 final class BedrockagentcoreAgentRuntimeAuthorizerConfiguration {
   const BedrockagentcoreAgentRuntimeAuthorizerConfiguration({
-    this.customJwtAuthorizer,
+    required this.customJwtAuthorizer,
   });
 
-  final BedrockagentcoreAgentRuntimeCustomJwtAuthorizer? customJwtAuthorizer;
+  final BedrockagentcoreAgentRuntimeCustomJwtAuthorizer customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
+    'custom_jwt_authorizer': [customJwtAuthorizer.encode()],
   };
 }
 

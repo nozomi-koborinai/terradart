@@ -9,7 +9,12 @@ export 'src/data/aws_identitystore_group.dart'
     show
         DataAwsIdentitystoreGroup,
         DataIdentitystoreGroupAlternateIdentifier,
+        DataIdentitystoreGroupAlternateIdentifierExternalId,
+        DataIdentitystoreGroupAlternateIdentifierUniqueAttribute,
         DataIdentitystoreGroupExternalId,
+        DataIdentitystoreGroupLookup,
+        DataIdentitystoreGroupLookupAlternateIdentifier,
+        DataIdentitystoreGroupLookupGroupId,
         DataIdentitystoreGroupUniqueAttribute;
 export 'src/data/aws_identitystore_group_memberships.dart'
     show DataAwsIdentitystoreGroupMemberships;
@@ -18,7 +23,12 @@ export 'src/data/aws_identitystore_user.dart'
     show
         DataAwsIdentitystoreUser,
         DataIdentitystoreUserAlternateIdentifier,
+        DataIdentitystoreUserAlternateIdentifierExternalId,
+        DataIdentitystoreUserAlternateIdentifierUniqueAttribute,
         DataIdentitystoreUserExternalId,
+        DataIdentitystoreUserLookup,
+        DataIdentitystoreUserLookupAlternateIdentifier,
+        DataIdentitystoreUserLookupUserId,
         DataIdentitystoreUserUniqueAttribute;
 export 'src/data/aws_identitystore_users.dart' show DataAwsIdentitystoreUsers;
 export 'src/identitystore/aws_identitystore_group.dart'

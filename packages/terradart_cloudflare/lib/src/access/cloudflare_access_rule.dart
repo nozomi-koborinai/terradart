@@ -34,6 +34,78 @@ extension type const AccessRuleMode._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_access_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class AccessRuleScope {
+  const AccessRuleScope();
+
+  /// Sets `account_id`.
+  const factory AccessRuleScope.accountId(RefTo<CloudflareAccount> accountId) =
+      AccessRuleScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory AccessRuleScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      AccessRuleScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [AccessRuleScope.accountId] choice: sets `account_id`.
+final class AccessRuleScopeAccountId extends AccessRuleScope {
+  const AccessRuleScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [AccessRuleScope.zoneId] choice: sets `zone_id`.
+final class AccessRuleScopeZoneId extends AccessRuleScope {
+  const AccessRuleScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Typed helper for the `configuration` block of
 /// `cloudflare_access_rule` (derived from provider schema).
 @immutable
@@ -77,10 +149,9 @@ extension type const AccessRuleTarget._(TfArg<String> _)
 final class CloudflareAccessRule extends Resource {
   CloudflareAccessRule(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required AccessRuleScope scope,
     required AccessRuleMode mode,
     TfArg<String>? notes,
-    RefTo<CloudflareZone>? zoneId,
     required AccessRuleConfiguration configuration,
     super.lifecycle,
     super.dependsOn,
@@ -89,10 +160,9 @@ final class CloudflareAccessRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'mode': mode,
            'notes': ?notes,
-           'zone_id': ?zoneId?.encodeAs('id'),
            'configuration': TfArg.literal(configuration.encode()),
          },
        );

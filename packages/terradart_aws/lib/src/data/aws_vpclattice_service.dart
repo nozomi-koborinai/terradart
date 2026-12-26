@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../vpclattice/aws_vpclattice_service.dart';
@@ -7,25 +8,92 @@ import '../vpclattice/aws_vpclattice_service.dart';
 /// Sensitive field paths for `aws_vpclattice_service`.
 const Set<String> _awsVpclatticeServiceSensitive = <String>{};
 
+/// Exactly one of `name`, `service_identifier` on `data.aws_vpclattice_service`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataVpclatticeServiceLookup {
+  const DataVpclatticeServiceLookup();
+
+  /// Sets `name`.
+  const factory DataVpclatticeServiceLookup.name(TfArg<String> name) =
+      DataVpclatticeServiceLookupName;
+
+  /// Sets `service_identifier`.
+  const factory DataVpclatticeServiceLookup.serviceIdentifier(
+    TfArg<String> serviceIdentifier,
+  ) = DataVpclatticeServiceLookupServiceIdentifier;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataVpclatticeServiceLookup.name] choice: sets `name`.
+final class DataVpclatticeServiceLookupName
+    extends DataVpclatticeServiceLookup {
+  const DataVpclatticeServiceLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataVpclatticeServiceLookup.serviceIdentifier] choice: sets `service_identifier`.
+final class DataVpclatticeServiceLookupServiceIdentifier
+    extends DataVpclatticeServiceLookup {
+  const DataVpclatticeServiceLookupServiceIdentifier(this.serviceIdentifier);
+
+  final TfArg<String> serviceIdentifier;
+
+  @internal
+  @override
+  String get blockKey => 'service_identifier';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'service_identifier': serviceIdentifier.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'service_identifier': serviceIdentifier,
+  };
+}
+
 /// Factory wrapper for `aws_vpclattice_service`.
 final class DataAwsVpclatticeService extends Data {
   DataAwsVpclatticeService(
     super.localName, {
-    TfArg<String>? name,
+    required DataVpclatticeServiceLookup lookup,
     TfArg<String>? region,
-    TfArg<String>? serviceIdentifier,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'name': ?name,
-           'region': ?region,
-           'service_identifier': ?serviceIdentifier,
-           'tags': ?tags,
-         },
+         argMap: {...lookup.argMap, 'region': ?region, 'tags': ?tags},
        );
 
   static const String tfType = 'aws_vpclattice_service';

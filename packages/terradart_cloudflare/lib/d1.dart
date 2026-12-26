@@ -14,5 +14,13 @@ export 'src/d1/cloudflare_d1_database.dart'
         D1DatabasePrimaryLocationHint,
         D1DatabaseReadReplication;
 export 'src/data/cloudflare_d1_database.dart'
-    show DataCloudflareD1Database, DataD1DatabaseFilter;
-export 'src/data/cloudflare_d1_databases.dart' show DataCloudflareD1Databases;
+    show
+        DataCloudflareD1Database,
+        DataD1DatabaseFields,
+        DataD1DatabaseFilter,
+        DataD1DatabaseFilterFields,
+        DataD1DatabaseLookup,
+        DataD1DatabaseLookupDatabaseId,
+        DataD1DatabaseLookupFilter;
+export 'src/data/cloudflare_d1_databases.dart'
+    show DataCloudflareD1Databases, DataD1DatabasesFields;

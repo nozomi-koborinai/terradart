@@ -23,6 +23,74 @@ extension type const DataShareIncludeTagsFrom._(TfArg<String> _)
   static const List<DataShareIncludeTagsFrom> values = [api, mirror];
 }
 
+/// Exactly one of `share_id`, `filter` on `data.cloudflare_share`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.shareId(...)`.
+sealed class DataShareLookup {
+  const DataShareLookup();
+
+  /// Sets `share_id`.
+  const factory DataShareLookup.shareId(TfArg<String> shareId) =
+      DataShareLookupShareId;
+
+  /// Sets `filter`.
+  const factory DataShareLookup.filter(DataShareFilter filter) =
+      DataShareLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataShareLookup.shareId] choice: sets `share_id`.
+final class DataShareLookupShareId extends DataShareLookup {
+  const DataShareLookupShareId(this.shareId);
+
+  final TfArg<String> shareId;
+
+  @internal
+  @override
+  String get blockKey => 'share_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'share_id': shareId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'share_id': shareId};
+}
+
+/// The [DataShareLookup.filter] choice: sets `filter`.
+final class DataShareLookupFilter extends DataShareLookup {
+  const DataShareLookupFilter(this.filter);
+
+  final DataShareFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_share` (derived from provider schema).
 @immutable
@@ -46,7 +114,7 @@ final class DataShareFilter {
 
   final DataShareOrder? order;
 
-  final TfArg<List<String>>? resourceTypes;
+  final List<DataShareResourceTypes>? resourceTypes;
 
   final DataShareFilterStatus? status;
 
@@ -126,6 +194,49 @@ extension type const DataShareOrder._(TfArg<String> _)
   static const List<DataShareOrder> values = [name, created];
 }
 
+/// `resource_types` — derived from the provider schema description.
+extension type const DataShareResourceTypes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataShareResourceTypes.variable(String name) : this._(TfArg.variable(name));
+  DataShareResourceTypes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataShareResourceTypes.arg(TfArg<String> arg) : this._(arg);
+  DataShareResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const customRuleset = DataShareResourceTypes._(
+    TfArgLiteral('custom-ruleset'),
+  );
+  static const gatewayPolicy = DataShareResourceTypes._(
+    TfArgLiteral('gateway-policy'),
+  );
+  static const gatewayDestinationIp = DataShareResourceTypes._(
+    TfArgLiteral('gateway-destination-ip'),
+  );
+  static const gatewayBlockPageSettings = DataShareResourceTypes._(
+    TfArgLiteral('gateway-block-page-settings'),
+  );
+  static const gatewayExtendedEmailMatching = DataShareResourceTypes._(
+    TfArgLiteral('gateway-extended-email-matching'),
+  );
+  static const idpFederationGrant = DataShareResourceTypes._(
+    TfArgLiteral('idp-federation-grant'),
+  );
+  static const trustGrant = DataShareResourceTypes._(
+    TfArgLiteral('trust-grant'),
+  );
+
+  static const List<DataShareResourceTypes> values = [
+    customRuleset,
+    gatewayPolicy,
+    gatewayDestinationIp,
+    gatewayBlockPageSettings,
+    gatewayExtendedEmailMatching,
+    idpFederationGrant,
+    trustGrant,
+  ];
+}
+
 /// `status` — derived from the provider schema description.
 extension type const DataShareFilterStatus._(TfArg<String> _)
     implements TfArg<String> {
@@ -170,8 +281,7 @@ final class DataCloudflareShare extends Data {
     TfArg<bool>? includeRecipientCounts,
     TfArg<bool>? includeResources,
     DataShareIncludeTagsFrom? includeTagsFrom,
-    TfArg<String>? shareId,
-    DataShareFilter? filter,
+    required DataShareLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -182,8 +292,7 @@ final class DataCloudflareShare extends Data {
            'include_recipient_counts': ?includeRecipientCounts,
            'include_resources': ?includeResources,
            'include_tags_from': ?includeTagsFrom,
-           'share_id': ?shareId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
+           ...lookup.argMap,
          },
        );
 

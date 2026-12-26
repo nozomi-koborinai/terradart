@@ -1,10 +1,12 @@
 import '../exactly_one_placement.dart';
 import '../exactly_one_types.dart';
 import '../naming.dart';
+import '../wrapper_overrides/wrapper_override.dart';
 
 Set<String> rootSealedTypeNames(
   String stem,
   List<BlockGroup> groups, {
+  required WrapperOverrideKind kind,
   Map<String, String>? sealedNames,
 }) {
   final human = {
@@ -16,6 +18,7 @@ Set<String> rootSealedTypeNames(
       for (final t in preferredSealedTypes(
         placement,
         (members) => human[sealedGroupKeyOf(const [], members)],
+        derive: (members) => deriveRootSealedConcept(kind, members),
       ))
         if (sealedTypeName(stem, t.concept) case final sealed?) ...[
           sealed,

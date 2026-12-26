@@ -6,9 +6,3 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
-
-exactlyOneOf:
-  - "find_one_by, workload_id"
-
-sealedNames:
-  "find_one_by, workload_id": lookup

@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudfront/aws_cloudfront_connection_group.dart';
@@ -7,18 +8,90 @@ import '../cloudfront/aws_cloudfront_connection_group.dart';
 /// Sensitive field paths for `aws_cloudfront_connection_group`.
 const Set<String> _awsCloudfrontConnectionGroupSensitive = <String>{};
 
+/// Exactly one of `id`, `routing_endpoint` on `data.aws_cloudfront_connection_group`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataCloudfrontConnectionGroupLookup {
+  const DataCloudfrontConnectionGroupLookup();
+
+  /// Sets `id`.
+  const factory DataCloudfrontConnectionGroupLookup.id(TfArg<String> id) =
+      DataCloudfrontConnectionGroupLookupId;
+
+  /// Sets `routing_endpoint`.
+  const factory DataCloudfrontConnectionGroupLookup.routingEndpoint(
+    TfArg<String> routingEndpoint,
+  ) = DataCloudfrontConnectionGroupLookupRoutingEndpoint;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCloudfrontConnectionGroupLookup.id] choice: sets `id`.
+final class DataCloudfrontConnectionGroupLookupId
+    extends DataCloudfrontConnectionGroupLookup {
+  const DataCloudfrontConnectionGroupLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataCloudfrontConnectionGroupLookup.routingEndpoint] choice: sets `routing_endpoint`.
+final class DataCloudfrontConnectionGroupLookupRoutingEndpoint
+    extends DataCloudfrontConnectionGroupLookup {
+  const DataCloudfrontConnectionGroupLookupRoutingEndpoint(
+    this.routingEndpoint,
+  );
+
+  final TfArg<String> routingEndpoint;
+
+  @internal
+  @override
+  String get blockKey => 'routing_endpoint';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'routing_endpoint': routingEndpoint.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'routing_endpoint': routingEndpoint,
+  };
+}
+
 /// Factory wrapper for `aws_cloudfront_connection_group`.
 final class DataAwsCloudfrontConnectionGroup extends Data {
   DataAwsCloudfrontConnectionGroup(
     super.localName, {
-    TfArg<String>? routingEndpoint,
+    required DataCloudfrontConnectionGroupLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(
-         terraformType: tfType,
-         argMap: {'routing_endpoint': ?routingEndpoint},
-       );
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'aws_cloudfront_connection_group';
 

@@ -5,11 +5,65 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_dx_hosted_connection`.
 const Set<String> _awsDxHostedConnectionSensitive = <String>{};
 
+/// Dx Hosted Connection enum for `bandwidth`.
+extension type const DxHostedConnectionBandwidth._(TfArg<String> _)
+    implements TfArg<String> {
+  DxHostedConnectionBandwidth.variable(String name)
+    : this._(TfArg.variable(name));
+  DxHostedConnectionBandwidth.expression(String template)
+    : this._(TfArg.expression(template));
+  const DxHostedConnectionBandwidth.arg(TfArg<String> arg) : this._(arg);
+
+  static const v1gbps = DxHostedConnectionBandwidth._(TfArgLiteral('1Gbps'));
+  static const v2gbps = DxHostedConnectionBandwidth._(TfArgLiteral('2Gbps'));
+  static const v5gbps = DxHostedConnectionBandwidth._(TfArgLiteral('5Gbps'));
+  static const v10gbps = DxHostedConnectionBandwidth._(TfArgLiteral('10Gbps'));
+  static const v25gbps = DxHostedConnectionBandwidth._(TfArgLiteral('25Gbps'));
+  static const v100gbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('100Gbps'),
+  );
+  static const v400gbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('400Gbps'),
+  );
+  static const v50mbps = DxHostedConnectionBandwidth._(TfArgLiteral('50Mbps'));
+  static const v100mbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('100Mbps'),
+  );
+  static const v200mbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('200Mbps'),
+  );
+  static const v300mbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('300Mbps'),
+  );
+  static const v400mbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('400Mbps'),
+  );
+  static const v500mbps = DxHostedConnectionBandwidth._(
+    TfArgLiteral('500Mbps'),
+  );
+
+  static const List<DxHostedConnectionBandwidth> values = [
+    v1gbps,
+    v2gbps,
+    v5gbps,
+    v10gbps,
+    v25gbps,
+    v100gbps,
+    v400gbps,
+    v50mbps,
+    v100mbps,
+    v200mbps,
+    v300mbps,
+    v400mbps,
+    v500mbps,
+  ];
+}
+
 /// Factory wrapper for `aws_dx_hosted_connection`.
 final class AwsDxHostedConnection extends Resource {
   AwsDxHostedConnection(
     super.localName, {
-    required TfArg<String> bandwidth,
+    required DxHostedConnectionBandwidth bandwidth,
     required TfArg<String> connectionId,
     required TfArg<String> name,
     required TfArg<String> ownerAccountId,

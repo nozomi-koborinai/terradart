@@ -57,6 +57,38 @@ extension type const Apigatewayv2IntegrationContentHandlingStrategy._(
   ];
 }
 
+/// Apigatewayv2 Integration enum for `integration_method`.
+extension type const Apigatewayv2IntegrationMethod._(TfArg<String> _)
+    implements TfArg<String> {
+  Apigatewayv2IntegrationMethod.variable(String name)
+    : this._(TfArg.variable(name));
+  Apigatewayv2IntegrationMethod.expression(String template)
+    : this._(TfArg.expression(template));
+  const Apigatewayv2IntegrationMethod.arg(TfArg<String> arg) : this._(arg);
+
+  static const any = Apigatewayv2IntegrationMethod._(TfArgLiteral('ANY'));
+  static const delete = Apigatewayv2IntegrationMethod._(TfArgLiteral('DELETE'));
+  static const get = Apigatewayv2IntegrationMethod._(TfArgLiteral('GET'));
+  static const head = Apigatewayv2IntegrationMethod._(TfArgLiteral('HEAD'));
+  static const options = Apigatewayv2IntegrationMethod._(
+    TfArgLiteral('OPTIONS'),
+  );
+  static const patch = Apigatewayv2IntegrationMethod._(TfArgLiteral('PATCH'));
+  static const post = Apigatewayv2IntegrationMethod._(TfArgLiteral('POST'));
+  static const put = Apigatewayv2IntegrationMethod._(TfArgLiteral('PUT'));
+
+  static const List<Apigatewayv2IntegrationMethod> values = [
+    any,
+    delete,
+    get,
+    head,
+    options,
+    patch,
+    post,
+    put,
+  ];
+}
+
 /// Apigatewayv2 Integration enum for `integration_type`.
 extension type const Apigatewayv2IntegrationType._(TfArg<String> _)
     implements TfArg<String> {
@@ -183,7 +215,7 @@ final class AwsApigatewayv2Integration extends Resource {
     Apigatewayv2IntegrationContentHandlingStrategy? contentHandlingStrategy,
     TfArg<String>? credentialsArn,
     TfArg<String>? description,
-    TfArg<String>? integrationMethod,
+    Apigatewayv2IntegrationMethod? integrationMethod,
     TfArg<String>? integrationSubtype,
     required Apigatewayv2IntegrationType integrationType,
     TfArg<String>? integrationUri,

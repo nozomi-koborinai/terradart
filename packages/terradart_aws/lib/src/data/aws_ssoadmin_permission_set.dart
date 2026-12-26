@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ssoadmin/aws_ssoadmin_permission_set.dart';
@@ -7,13 +8,80 @@ import '../ssoadmin/aws_ssoadmin_permission_set.dart';
 /// Sensitive field paths for `aws_ssoadmin_permission_set`.
 const Set<String> _awsSsoadminPermissionSetSensitive = <String>{};
 
+/// Exactly one of `arn`, `name` on `data.aws_ssoadmin_permission_set`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.arn(...)`.
+sealed class DataSsoadminPermissionSetLookup {
+  const DataSsoadminPermissionSetLookup();
+
+  /// Sets `arn`.
+  const factory DataSsoadminPermissionSetLookup.arn(TfArg<String> arn) =
+      DataSsoadminPermissionSetLookupArn;
+
+  /// Sets `name`.
+  const factory DataSsoadminPermissionSetLookup.name(TfArg<String> name) =
+      DataSsoadminPermissionSetLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataSsoadminPermissionSetLookup.arn] choice: sets `arn`.
+final class DataSsoadminPermissionSetLookupArn
+    extends DataSsoadminPermissionSetLookup {
+  const DataSsoadminPermissionSetLookupArn(this.arn);
+
+  final TfArg<String> arn;
+
+  @internal
+  @override
+  String get blockKey => 'arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'arn': arn};
+}
+
+/// The [DataSsoadminPermissionSetLookup.name] choice: sets `name`.
+final class DataSsoadminPermissionSetLookupName
+    extends DataSsoadminPermissionSetLookup {
+  const DataSsoadminPermissionSetLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_ssoadmin_permission_set`.
 final class DataAwsSsoadminPermissionSet extends Data {
   DataAwsSsoadminPermissionSet(
     super.localName, {
-    TfArg<String>? arn,
+    required DataSsoadminPermissionSetLookup lookup,
     required TfArg<String> instanceArn,
-    TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -22,9 +90,8 @@ final class DataAwsSsoadminPermissionSet extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'arn': ?arn,
+           ...lookup.argMap,
            'instance_arn': instanceArn,
-           'name': ?name,
            'region': ?region,
            'tags': ?tags,
          },

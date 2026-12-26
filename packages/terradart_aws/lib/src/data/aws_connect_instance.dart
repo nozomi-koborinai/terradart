@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_instance.dart';
@@ -7,12 +8,80 @@ import '../connect/aws_connect_instance.dart';
 /// Sensitive field paths for `aws_connect_instance`.
 const Set<String> _awsConnectInstanceSensitive = <String>{};
 
+/// Exactly one of `instance_alias`, `instance_id` on `data.aws_connect_instance`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.instanceAlias(...)`.
+sealed class DataConnectInstanceLookup {
+  const DataConnectInstanceLookup();
+
+  /// Sets `instance_alias`.
+  const factory DataConnectInstanceLookup.instanceAlias(
+    TfArg<String> instanceAlias,
+  ) = DataConnectInstanceLookupInstanceAlias;
+
+  /// Sets `instance_id`.
+  const factory DataConnectInstanceLookup.instanceId(TfArg<String> instanceId) =
+      DataConnectInstanceLookupInstanceId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectInstanceLookup.instanceAlias] choice: sets `instance_alias`.
+final class DataConnectInstanceLookupInstanceAlias
+    extends DataConnectInstanceLookup {
+  const DataConnectInstanceLookupInstanceAlias(this.instanceAlias);
+
+  final TfArg<String> instanceAlias;
+
+  @internal
+  @override
+  String get blockKey => 'instance_alias';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'instance_alias': instanceAlias.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'instance_alias': instanceAlias};
+}
+
+/// The [DataConnectInstanceLookup.instanceId] choice: sets `instance_id`.
+final class DataConnectInstanceLookupInstanceId
+    extends DataConnectInstanceLookup {
+  const DataConnectInstanceLookupInstanceId(this.instanceId);
+
+  final TfArg<String> instanceId;
+
+  @internal
+  @override
+  String get blockKey => 'instance_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'instance_id': instanceId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'instance_id': instanceId};
+}
+
 /// Factory wrapper for `aws_connect_instance`.
 final class DataAwsConnectInstance extends Data {
   DataAwsConnectInstance(
     super.localName, {
-    TfArg<String>? instanceAlias,
-    TfArg<String>? instanceId,
+    required DataConnectInstanceLookup lookup,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -20,12 +89,7 @@ final class DataAwsConnectInstance extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'instance_alias': ?instanceAlias,
-           'instance_id': ?instanceId,
-           'region': ?region,
-           'tags': ?tags,
-         },
+         argMap: {...lookup.argMap, 'region': ?region, 'tags': ?tags},
        );
 
   static const String tfType = 'aws_connect_instance';

@@ -7,6 +7,20 @@ import '../ec2/aws_ebs_volume.dart' show AwsEbsVolume;
 /// Sensitive field paths for `aws_ebs_snapshot`.
 const Set<String> _awsEbsSnapshotSensitive = <String>{};
 
+/// Ebs Snapshot Storage enum for `storage_tier`.
+extension type const EbsSnapshotStorageTier._(TfArg<String> _)
+    implements TfArg<String> {
+  EbsSnapshotStorageTier.variable(String name) : this._(TfArg.variable(name));
+  EbsSnapshotStorageTier.expression(String template)
+    : this._(TfArg.expression(template));
+  const EbsSnapshotStorageTier.arg(TfArg<String> arg) : this._(arg);
+
+  static const archive = EbsSnapshotStorageTier._(TfArgLiteral('archive'));
+  static const standard = EbsSnapshotStorageTier._(TfArgLiteral('standard'));
+
+  static const List<EbsSnapshotStorageTier> values = [archive, standard];
+}
+
 /// Factory wrapper for `aws_ebs_snapshot`.
 final class AwsEbsSnapshot extends Resource {
   AwsEbsSnapshot(
@@ -15,7 +29,7 @@ final class AwsEbsSnapshot extends Resource {
     TfArg<String>? outpostArn,
     TfArg<bool>? permanentRestore,
     TfArg<String>? region,
-    TfArg<String>? storageTier,
+    EbsSnapshotStorageTier? storageTier,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? temporaryRestoreDays,
     required RefTo<AwsEbsVolume> volumeId,

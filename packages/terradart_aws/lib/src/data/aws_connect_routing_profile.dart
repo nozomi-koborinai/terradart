@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
@@ -8,14 +9,86 @@ import '../connect/aws_connect_routing_profile.dart';
 /// Sensitive field paths for `aws_connect_routing_profile`.
 const Set<String> _awsConnectRoutingProfileSensitive = <String>{};
 
+/// Exactly one of `name`, `routing_profile_id` on `data.aws_connect_routing_profile`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataConnectRoutingProfileLookup {
+  const DataConnectRoutingProfileLookup();
+
+  /// Sets `name`.
+  const factory DataConnectRoutingProfileLookup.name(TfArg<String> name) =
+      DataConnectRoutingProfileLookupName;
+
+  /// Sets `routing_profile_id`.
+  const factory DataConnectRoutingProfileLookup.routingProfileId(
+    TfArg<String> routingProfileId,
+  ) = DataConnectRoutingProfileLookupRoutingProfileId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectRoutingProfileLookup.name] choice: sets `name`.
+final class DataConnectRoutingProfileLookupName
+    extends DataConnectRoutingProfileLookup {
+  const DataConnectRoutingProfileLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataConnectRoutingProfileLookup.routingProfileId] choice: sets `routing_profile_id`.
+final class DataConnectRoutingProfileLookupRoutingProfileId
+    extends DataConnectRoutingProfileLookup {
+  const DataConnectRoutingProfileLookupRoutingProfileId(this.routingProfileId);
+
+  final TfArg<String> routingProfileId;
+
+  @internal
+  @override
+  String get blockKey => 'routing_profile_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'routing_profile_id': routingProfileId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'routing_profile_id': routingProfileId,
+  };
+}
+
 /// Factory wrapper for `aws_connect_routing_profile`.
 final class DataAwsConnectRoutingProfile extends Data {
   DataAwsConnectRoutingProfile(
     super.localName, {
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
+    required DataConnectRoutingProfileLookup lookup,
     TfArg<String>? region,
-    TfArg<String>? routingProfileId,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
     super.provider,
@@ -24,9 +97,8 @@ final class DataAwsConnectRoutingProfile extends Data {
          terraformType: tfType,
          argMap: {
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
+           ...lookup.argMap,
            'region': ?region,
-           'routing_profile_id': ?routingProfileId,
            'tags': ?tags,
          },
        );

@@ -10,6 +10,74 @@ import '../flagship/cloudflare_flagship_flag.dart';
 /// Sensitive field paths for `cloudflare_flagship_flag`.
 const Set<String> _cloudflareFlagshipFlagSensitive = <String>{};
 
+/// Exactly one of `flag_key`, `filter` on `data.cloudflare_flagship_flag`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.flagKey(...)`.
+sealed class DataFlagshipFlagLookup {
+  const DataFlagshipFlagLookup();
+
+  /// Sets `flag_key`.
+  const factory DataFlagshipFlagLookup.flagKey(TfArg<String> flagKey) =
+      DataFlagshipFlagLookupFlagKey;
+
+  /// Sets `filter`.
+  const factory DataFlagshipFlagLookup.filter(DataFlagshipFlagFilter filter) =
+      DataFlagshipFlagLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataFlagshipFlagLookup.flagKey] choice: sets `flag_key`.
+final class DataFlagshipFlagLookupFlagKey extends DataFlagshipFlagLookup {
+  const DataFlagshipFlagLookupFlagKey(this.flagKey);
+
+  final TfArg<String> flagKey;
+
+  @internal
+  @override
+  String get blockKey => 'flag_key';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'flag_key': flagKey.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'flag_key': flagKey};
+}
+
+/// The [DataFlagshipFlagLookup.filter] choice: sets `filter`.
+final class DataFlagshipFlagLookupFilter extends DataFlagshipFlagLookup {
+  const DataFlagshipFlagLookupFilter(this.filter);
+
+  final DataFlagshipFlagFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_flagship_flag` (derived from provider schema).
 @immutable
@@ -32,8 +100,7 @@ final class DataCloudflareFlagshipFlag extends Data {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     required RefTo<CloudflareFlagshipApp> appId,
-    TfArg<String>? flagKey,
-    DataFlagshipFlagFilter? filter,
+    required DataFlagshipFlagLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -42,8 +109,7 @@ final class DataCloudflareFlagshipFlag extends Data {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'app_id': appId.encodeAs('id'),
-           'flag_key': ?flagKey,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
+           ...lookup.argMap,
          },
        );
 

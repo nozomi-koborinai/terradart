@@ -66,7 +66,12 @@ export 'src/data/cloudflare_api_shield_discovery_operations.dart'
 export 'src/data/cloudflare_api_shield_operation.dart'
     show
         DataApiShieldOperationDirection,
+        DataApiShieldOperationFeature,
         DataApiShieldOperationFilter,
+        DataApiShieldOperationFilterFeature,
+        DataApiShieldOperationLookup,
+        DataApiShieldOperationLookupFilter,
+        DataApiShieldOperationLookupOperationId,
         DataApiShieldOperationOrder,
         DataCloudflareApiShieldOperation;
 export 'src/data/cloudflare_api_shield_operation_schema_validation_settings.dart'
@@ -74,6 +79,7 @@ export 'src/data/cloudflare_api_shield_operation_schema_validation_settings.dart
 export 'src/data/cloudflare_api_shield_operations.dart'
     show
         DataApiShieldOperationsDirection,
+        DataApiShieldOperationsFeature,
         DataApiShieldOperationsOrder,
         DataCloudflareApiShieldOperations;
 export 'src/data/cloudflare_api_shield_schema.dart'
@@ -89,7 +95,10 @@ export 'src/data/cloudflare_schema_validation_operation_settings_list.dart'
 export 'src/data/cloudflare_schema_validation_schemas.dart'
     show
         DataCloudflareSchemaValidationSchemas,
-        DataSchemaValidationSchemasFilter;
+        DataSchemaValidationSchemasFilter,
+        DataSchemaValidationSchemasLookup,
+        DataSchemaValidationSchemasLookupFilter,
+        DataSchemaValidationSchemasLookupSchemaId;
 export 'src/data/cloudflare_schema_validation_schemas_list.dart'
     show DataCloudflareSchemaValidationSchemasList;
 export 'src/data/cloudflare_schema_validation_settings.dart'
@@ -102,7 +111,10 @@ export 'src/data/cloudflare_token_validation_rules.dart'
     show
         DataCloudflareTokenValidationRules,
         DataTokenValidationRulesFilter,
-        DataTokenValidationRulesFilterAction;
+        DataTokenValidationRulesFilterAction,
+        DataTokenValidationRulesLookup,
+        DataTokenValidationRulesLookupFilter,
+        DataTokenValidationRulesLookupRuleId;
 export 'src/data/cloudflare_token_validation_rules_list.dart'
     show
         DataCloudflareTokenValidationRulesList,

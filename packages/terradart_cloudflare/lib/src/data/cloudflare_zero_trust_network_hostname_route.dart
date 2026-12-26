@@ -10,6 +10,84 @@ import '../zero_trust/cloudflare_zero_trust_network_hostname_route.dart';
 const Set<String> _cloudflareZeroTrustNetworkHostnameRouteSensitive =
     <String>{};
 
+/// Exactly one of `hostname_route_id`, `filter` on `data.cloudflare_zero_trust_network_hostname_route`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.hostnameRouteId(...)`.
+sealed class DataZeroTrustNetworkHostnameRouteLookup {
+  const DataZeroTrustNetworkHostnameRouteLookup();
+
+  /// Sets `hostname_route_id`.
+  const factory DataZeroTrustNetworkHostnameRouteLookup.hostnameRouteId(
+    TfArg<String> hostnameRouteId,
+  ) = DataZeroTrustNetworkHostnameRouteLookupHostnameRouteId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustNetworkHostnameRouteLookup.filter(
+    DataZeroTrustNetworkHostnameRouteFilter filter,
+  ) = DataZeroTrustNetworkHostnameRouteLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustNetworkHostnameRouteLookup.hostnameRouteId] choice: sets `hostname_route_id`.
+final class DataZeroTrustNetworkHostnameRouteLookupHostnameRouteId
+    extends DataZeroTrustNetworkHostnameRouteLookup {
+  const DataZeroTrustNetworkHostnameRouteLookupHostnameRouteId(
+    this.hostnameRouteId,
+  );
+
+  final TfArg<String> hostnameRouteId;
+
+  @internal
+  @override
+  String get blockKey => 'hostname_route_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'hostname_route_id': hostnameRouteId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'hostname_route_id': hostnameRouteId,
+  };
+}
+
+/// The [DataZeroTrustNetworkHostnameRouteLookup.filter] choice: sets `filter`.
+final class DataZeroTrustNetworkHostnameRouteLookupFilter
+    extends DataZeroTrustNetworkHostnameRouteLookup {
+  const DataZeroTrustNetworkHostnameRouteLookupFilter(this.filter);
+
+  final DataZeroTrustNetworkHostnameRouteFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_network_hostname_route` (derived from provider schema).
 @immutable
@@ -56,18 +134,13 @@ final class DataCloudflareZeroTrustNetworkHostnameRoute extends Data {
   DataCloudflareZeroTrustNetworkHostnameRoute(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? hostnameRouteId,
-    DataZeroTrustNetworkHostnameRouteFilter? filter,
+    required DataZeroTrustNetworkHostnameRouteLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'hostname_route_id': ?hostnameRouteId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_zero_trust_network_hostname_route';

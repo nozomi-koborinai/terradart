@@ -13,6 +13,7 @@ export 'src/cloudformation/aws_cloudformation_stack.dart'
 export 'src/cloudformation/aws_cloudformation_stack_instances.dart'
     show
         AwsCloudformationStackInstances,
+        CloudformationStackInstancesAccountFilterType,
         CloudformationStackInstancesCallAs,
         CloudformationStackInstancesConcurrencyMode,
         CloudformationStackInstancesDeploymentTargets,
@@ -49,6 +50,7 @@ export 'src/cloudformation/aws_cloudformation_stack_set.dart'
 export 'src/cloudformation/aws_cloudformation_stack_set_instance.dart'
     show
         AwsCloudformationStackSetInstance,
+        CloudformationStackSetInstanceAccountFilterType,
         CloudformationStackSetInstanceCallAs,
         CloudformationStackSetInstanceConcurrencyMode,
         CloudformationStackSetInstanceDeploymentTargets,
@@ -74,4 +76,5 @@ export 'src/cloudformation/aws_cloudformation_type.dart'
 export 'src/data/aws_cloudformation_export.dart'
     show DataAwsCloudformationExport;
 export 'src/data/aws_cloudformation_stack.dart' show DataAwsCloudformationStack;
-export 'src/data/aws_cloudformation_type.dart' show DataAwsCloudformationType;
+export 'src/data/aws_cloudformation_type.dart'
+    show DataAwsCloudformationType, DataCloudformationType;

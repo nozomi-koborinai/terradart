@@ -48,12 +48,12 @@ class WrapInitGenerator {
       axes.add(const FilledAxis('deriveNestedTypes', 'true'));
       axes.add(const FilledAxis('deriveOutputGetters', 'true'));
     }
-    if (providerRules.derivedEnumDefaults &&
-        kind == WrapperOverrideKind.resource) {
+    final hinted =
+        kind == WrapperOverrideKind.resource || providerRules.dataSourceHints;
+    if (providerRules.derivedEnumDefaults && hinted) {
       axes.add(const FilledAxis('deriveEnums', 'true'));
     }
-    if (providerRules.exactlyOneDefaults &&
-        kind == WrapperOverrideKind.resource) {
+    if (providerRules.exactlyOneDefaults && hinted) {
       axes.add(const FilledAxis('deriveExactlyOne', 'true'));
     }
     final authoritativeIam = kind == WrapperOverrideKind.resource

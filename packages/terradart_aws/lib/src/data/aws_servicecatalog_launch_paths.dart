@@ -8,11 +8,40 @@ import '../servicecatalog/aws_servicecatalog_product.dart'
 /// Sensitive field paths for `aws_servicecatalog_launch_paths`.
 const Set<String> _awsServicecatalogLaunchPathsSensitive = <String>{};
 
+/// Data Servicecatalog Launch Paths Accept enum for `accept_language`.
+extension type const DataServicecatalogLaunchPathsAcceptLanguage._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataServicecatalogLaunchPathsAcceptLanguage.variable(String name)
+    : this._(TfArg.variable(name));
+  DataServicecatalogLaunchPathsAcceptLanguage.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataServicecatalogLaunchPathsAcceptLanguage.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const en = DataServicecatalogLaunchPathsAcceptLanguage._(
+    TfArgLiteral('en'),
+  );
+  static const jp = DataServicecatalogLaunchPathsAcceptLanguage._(
+    TfArgLiteral('jp'),
+  );
+  static const zh = DataServicecatalogLaunchPathsAcceptLanguage._(
+    TfArgLiteral('zh'),
+  );
+
+  static const List<DataServicecatalogLaunchPathsAcceptLanguage> values = [
+    en,
+    jp,
+    zh,
+  ];
+}
+
 /// Factory wrapper for `aws_servicecatalog_launch_paths`.
 final class DataAwsServicecatalogLaunchPaths extends Data {
   DataAwsServicecatalogLaunchPaths(
     super.localName, {
-    TfArg<String>? acceptLanguage,
+    DataServicecatalogLaunchPathsAcceptLanguage? acceptLanguage,
     required RefTo<AwsServicecatalogProduct> productId,
     TfArg<String>? region,
     super.dependsOn,

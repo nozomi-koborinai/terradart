@@ -15,7 +15,12 @@ export 'src/data/cloudflare_load_balancer_monitor_groups.dart'
 export 'src/data/cloudflare_load_balancer_monitors.dart'
     show DataCloudflareLoadBalancerMonitors;
 export 'src/data/cloudflare_load_balancer_pool.dart'
-    show DataCloudflareLoadBalancerPool, DataLoadBalancerPoolFilter;
+    show
+        DataCloudflareLoadBalancerPool,
+        DataLoadBalancerPoolFilter,
+        DataLoadBalancerPoolLookup,
+        DataLoadBalancerPoolLookupFilter,
+        DataLoadBalancerPoolLookupPoolId;
 export 'src/data/cloudflare_load_balancer_pools.dart'
     show DataCloudflareLoadBalancerPools;
 export 'src/load_balancer/cloudflare_load_balancer.dart'

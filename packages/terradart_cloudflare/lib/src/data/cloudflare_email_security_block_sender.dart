@@ -9,6 +9,78 @@ import '../email/cloudflare_email_security_block_sender.dart';
 /// Sensitive field paths for `cloudflare_email_security_block_sender`.
 const Set<String> _cloudflareEmailSecurityBlockSenderSensitive = <String>{};
 
+/// Exactly one of `pattern_id`, `filter` on `data.cloudflare_email_security_block_sender`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.patternId(...)`.
+sealed class DataEmailSecurityBlockSenderLookup {
+  const DataEmailSecurityBlockSenderLookup();
+
+  /// Sets `pattern_id`.
+  const factory DataEmailSecurityBlockSenderLookup.patternId(
+    TfArg<String> patternId,
+  ) = DataEmailSecurityBlockSenderLookupPatternId;
+
+  /// Sets `filter`.
+  const factory DataEmailSecurityBlockSenderLookup.filter(
+    DataEmailSecurityBlockSenderFilter filter,
+  ) = DataEmailSecurityBlockSenderLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailSecurityBlockSenderLookup.patternId] choice: sets `pattern_id`.
+final class DataEmailSecurityBlockSenderLookupPatternId
+    extends DataEmailSecurityBlockSenderLookup {
+  const DataEmailSecurityBlockSenderLookupPatternId(this.patternId);
+
+  final TfArg<String> patternId;
+
+  @internal
+  @override
+  String get blockKey => 'pattern_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'pattern_id': patternId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'pattern_id': patternId};
+}
+
+/// The [DataEmailSecurityBlockSenderLookup.filter] choice: sets `filter`.
+final class DataEmailSecurityBlockSenderLookupFilter
+    extends DataEmailSecurityBlockSenderLookup {
+  const DataEmailSecurityBlockSenderLookupFilter(this.filter);
+
+  final DataEmailSecurityBlockSenderFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_security_block_sender` (derived from provider schema).
 @immutable
@@ -129,18 +201,13 @@ final class DataCloudflareEmailSecurityBlockSender extends Data {
   DataCloudflareEmailSecurityBlockSender(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? patternId,
-    DataEmailSecurityBlockSenderFilter? filter,
+    required DataEmailSecurityBlockSenderLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'pattern_id': ?patternId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_email_security_block_sender';

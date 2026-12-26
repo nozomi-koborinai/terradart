@@ -9,6 +9,77 @@ import '../magic/cloudflare_magic_transit_site.dart';
 /// Sensitive field paths for `cloudflare_magic_transit_site`.
 const Set<String> _cloudflareMagicTransitSiteSensitive = <String>{};
 
+/// Exactly one of `site_id`, `filter` on `data.cloudflare_magic_transit_site`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.siteId(...)`.
+sealed class DataMagicTransitSiteLookup {
+  const DataMagicTransitSiteLookup();
+
+  /// Sets `site_id`.
+  const factory DataMagicTransitSiteLookup.siteId(TfArg<String> siteId) =
+      DataMagicTransitSiteLookupSiteId;
+
+  /// Sets `filter`.
+  const factory DataMagicTransitSiteLookup.filter(
+    DataMagicTransitSiteFilter filter,
+  ) = DataMagicTransitSiteLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataMagicTransitSiteLookup.siteId] choice: sets `site_id`.
+final class DataMagicTransitSiteLookupSiteId
+    extends DataMagicTransitSiteLookup {
+  const DataMagicTransitSiteLookupSiteId(this.siteId);
+
+  final TfArg<String> siteId;
+
+  @internal
+  @override
+  String get blockKey => 'site_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'site_id': siteId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'site_id': siteId};
+}
+
+/// The [DataMagicTransitSiteLookup.filter] choice: sets `filter`.
+final class DataMagicTransitSiteLookupFilter
+    extends DataMagicTransitSiteLookup {
+  const DataMagicTransitSiteLookupFilter(this.filter);
+
+  final DataMagicTransitSiteFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_magic_transit_site` (derived from provider schema).
 @immutable
@@ -31,18 +102,13 @@ final class DataCloudflareMagicTransitSite extends Data {
   DataCloudflareMagicTransitSite(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? siteId,
-    DataMagicTransitSiteFilter? filter,
+    required DataMagicTransitSiteLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'site_id': ?siteId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_magic_transit_site';

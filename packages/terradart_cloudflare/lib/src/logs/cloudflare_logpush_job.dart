@@ -185,6 +185,78 @@ extension type const LogpushJobKind._(TfArg<String> _)
   static const List<LogpushJobKind> values = [empty, edge];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_logpush_job`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class LogpushJobScope {
+  const LogpushJobScope();
+
+  /// Sets `account_id`.
+  const factory LogpushJobScope.accountId(RefTo<CloudflareAccount> accountId) =
+      LogpushJobScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory LogpushJobScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      LogpushJobScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [LogpushJobScope.accountId] choice: sets `account_id`.
+final class LogpushJobScopeAccountId extends LogpushJobScope {
+  const LogpushJobScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [LogpushJobScope.zoneId] choice: sets `zone_id`.
+final class LogpushJobScopeZoneId extends LogpushJobScope {
+  const LogpushJobScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Typed helper for the `output_options` block of
 /// `cloudflare_logpush_job` (derived from provider schema).
 @immutable
@@ -299,7 +371,7 @@ extension type const LogpushJobTimestampFormat._(TfArg<String> _)
 final class CloudflareLogpushJob extends Resource {
   CloudflareLogpushJob(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required LogpushJobScope scope,
     LogpushJobDataset? dataset,
     required Sensitive<String> destinationConf,
     TfArg<bool>? enabled,
@@ -313,7 +385,6 @@ final class CloudflareLogpushJob extends Resource {
     TfArg<num>? maxUploadRecords,
     TfArg<String>? name,
     Sensitive<String>? ownershipChallenge,
-    RefTo<CloudflareZone>? zoneId,
     LogpushJobOutputOptions? outputOptions,
     super.lifecycle,
     super.dependsOn,
@@ -322,7 +393,7 @@ final class CloudflareLogpushJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'dataset': ?dataset,
            'destination_conf': destinationConf,
            'enabled': ?enabled,
@@ -336,7 +407,6 @@ final class CloudflareLogpushJob extends Resource {
            'max_upload_records': ?maxUploadRecords,
            'name': ?name,
            'ownership_challenge': ?ownershipChallenge,
-           'zone_id': ?zoneId?.encodeAs('id'),
            if (outputOptions != null)
              'output_options': TfArg.literal(outputOptions.encode()),
          },

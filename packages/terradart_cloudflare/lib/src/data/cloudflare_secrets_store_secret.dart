@@ -10,6 +10,77 @@ import '../secrets/cloudflare_secrets_store_secret.dart';
 /// Sensitive field paths for `cloudflare_secrets_store_secret`.
 const Set<String> _cloudflareSecretsStoreSecretSensitive = <String>{};
 
+/// Exactly one of `secret_id`, `filter` on `data.cloudflare_secrets_store_secret`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.secretId(...)`.
+sealed class DataSecretsStoreSecretLookup {
+  const DataSecretsStoreSecretLookup();
+
+  /// Sets `secret_id`.
+  const factory DataSecretsStoreSecretLookup.secretId(TfArg<String> secretId) =
+      DataSecretsStoreSecretLookupSecretId;
+
+  /// Sets `filter`.
+  const factory DataSecretsStoreSecretLookup.filter(
+    DataSecretsStoreSecretFilter filter,
+  ) = DataSecretsStoreSecretLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataSecretsStoreSecretLookup.secretId] choice: sets `secret_id`.
+final class DataSecretsStoreSecretLookupSecretId
+    extends DataSecretsStoreSecretLookup {
+  const DataSecretsStoreSecretLookupSecretId(this.secretId);
+
+  final TfArg<String> secretId;
+
+  @internal
+  @override
+  String get blockKey => 'secret_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'secret_id': secretId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'secret_id': secretId};
+}
+
+/// The [DataSecretsStoreSecretLookup.filter] choice: sets `filter`.
+final class DataSecretsStoreSecretLookupFilter
+    extends DataSecretsStoreSecretLookup {
+  const DataSecretsStoreSecretLookupFilter(this.filter);
+
+  final DataSecretsStoreSecretFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_secrets_store_secret` (derived from provider schema).
 @immutable
@@ -25,7 +96,7 @@ final class DataSecretsStoreSecretFilter {
 
   final DataSecretsStoreSecretOrder? order;
 
-  final TfArg<List<String>>? scopes;
+  final List<DataSecretsStoreSecretFilterScopes>? scopes;
 
   final TfArg<String>? search;
 
@@ -79,6 +150,48 @@ extension type const DataSecretsStoreSecretOrder._(TfArg<String> _)
   ];
 }
 
+/// `scopes` — derived from the provider schema description.
+extension type const DataSecretsStoreSecretFilterScopes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataSecretsStoreSecretFilterScopes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataSecretsStoreSecretFilterScopes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataSecretsStoreSecretFilterScopes.arg(TfArg<String> arg) : this._(arg);
+  DataSecretsStoreSecretFilterScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const workers = DataSecretsStoreSecretFilterScopes._(
+    TfArgLiteral('workers'),
+  );
+  static const aiGateway = DataSecretsStoreSecretFilterScopes._(
+    TfArgLiteral('ai_gateway'),
+  );
+  static const dex = DataSecretsStoreSecretFilterScopes._(TfArgLiteral('dex'));
+  static const access = DataSecretsStoreSecretFilterScopes._(
+    TfArgLiteral('access'),
+  );
+  static const containers = DataSecretsStoreSecretFilterScopes._(
+    TfArgLiteral('containers'),
+  );
+  static const websearch = DataSecretsStoreSecretFilterScopes._(
+    TfArgLiteral('websearch'),
+  );
+  static const agents = DataSecretsStoreSecretFilterScopes._(
+    TfArgLiteral('agents'),
+  );
+
+  static const List<DataSecretsStoreSecretFilterScopes> values = [
+    workers,
+    aiGateway,
+    dex,
+    access,
+    containers,
+    websearch,
+    agents,
+  ];
+}
+
 /// Factory wrapper for `cloudflare_secrets_store_secret`.
 ///
 /// Accepted Permissions
@@ -88,9 +201,8 @@ final class DataCloudflareSecretsStoreSecret extends Data {
   DataCloudflareSecretsStoreSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? secretId,
+    required DataSecretsStoreSecretLookup lookup,
     required RefTo<CloudflareSecretsStore> storeId,
-    DataSecretsStoreSecretFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -98,9 +210,8 @@ final class DataCloudflareSecretsStoreSecret extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'secret_id': ?secretId,
+           ...lookup.argMap,
            'store_id': storeId.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
 

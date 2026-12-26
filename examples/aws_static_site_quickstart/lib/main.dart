@@ -103,7 +103,7 @@ final class AwsStaticSiteStack extends Stack {
 
     final cachingOptimized = DataAwsCloudfrontCachePolicy(
       'caching_optimized',
-      name: .literal('Managed-CachingOptimized'),
+      lookup: .name(.literal('Managed-CachingOptimized')),
     );
     add(cachingOptimized);
 
@@ -159,7 +159,7 @@ final class AwsStaticSiteStack extends Stack {
       statement: [
         DataIamPolicyDocumentStatement(
           sid: .literal('AllowCloudFrontRead'),
-          effect: .literal('Allow'),
+          effect: .allow,
           actions: .literal(['s3:GetObject']),
           resources: .literal(['${bucket.arn.interpolation}/*']),
           principals: [

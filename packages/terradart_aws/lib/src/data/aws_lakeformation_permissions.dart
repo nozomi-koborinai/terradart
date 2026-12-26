@@ -116,7 +116,7 @@ final class DataLakeformationPermissionsLfTagPolicy {
 
   final TfArg<String>? catalogId;
 
-  final TfArg<String> resourceType;
+  final DataLakeformationPermissionsResourceType resourceType;
 
   final List<DataLakeformationPermissionsExpression> expression;
 
@@ -126,6 +126,29 @@ final class DataLakeformationPermissionsLfTagPolicy {
     'resource_type': resourceType.toTfJson(),
     'expression': [for (final e in expression) e.encode()],
   };
+}
+
+/// `resource_type` — derived from the provider schema description.
+extension type const DataLakeformationPermissionsResourceType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataLakeformationPermissionsResourceType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataLakeformationPermissionsResourceType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataLakeformationPermissionsResourceType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const database = DataLakeformationPermissionsResourceType._(
+    TfArgLiteral('DATABASE'),
+  );
+  static const table = DataLakeformationPermissionsResourceType._(
+    TfArgLiteral('TABLE'),
+  );
+
+  static const List<DataLakeformationPermissionsResourceType> values = [
+    database,
+    table,
+  ];
 }
 
 /// Typed helper for the `lf_tag_policy.expression` block of

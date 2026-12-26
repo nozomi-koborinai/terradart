@@ -8,6 +8,74 @@ import '../account/cloudflare_account.dart';
 /// Sensitive field paths for `cloudflare_account`.
 const Set<String> _cloudflareAccountSensitive = <String>{};
 
+/// Exactly one of `account_id`, `filter` on `data.cloudflare_account`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataAccountLookup {
+  const DataAccountLookup();
+
+  /// Sets `account_id`.
+  const factory DataAccountLookup.accountId(TfArg<String> accountId) =
+      DataAccountLookupAccountId;
+
+  /// Sets `filter`.
+  const factory DataAccountLookup.filter(DataAccountFilter filter) =
+      DataAccountLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAccountLookup.accountId] choice: sets `account_id`.
+final class DataAccountLookupAccountId extends DataAccountLookup {
+  const DataAccountLookupAccountId(this.accountId);
+
+  final TfArg<String> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'account_id': accountId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'account_id': accountId};
+}
+
+/// The [DataAccountLookup.filter] choice: sets `filter`.
+final class DataAccountLookupFilter extends DataAccountLookup {
+  const DataAccountLookupFilter(this.filter);
+
+  final DataAccountFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_account` (derived from provider schema).
 @immutable
@@ -64,18 +132,11 @@ extension type const DataAccountDirection._(TfArg<String> _)
 final class DataCloudflareAccount extends Data {
   DataCloudflareAccount(
     super.localName, {
-    TfArg<String>? accountId,
-    DataAccountFilter? filter,
+    required DataAccountLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(
-         terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
-       );
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'cloudflare_account';
 

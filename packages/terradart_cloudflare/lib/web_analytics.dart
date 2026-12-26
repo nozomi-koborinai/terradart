@@ -9,6 +9,9 @@ export 'src/data/cloudflare_web_analytics_site.dart'
     show
         DataCloudflareWebAnalyticsSite,
         DataWebAnalyticsSiteFilter,
+        DataWebAnalyticsSiteLookup,
+        DataWebAnalyticsSiteLookupFilter,
+        DataWebAnalyticsSiteLookupSiteId,
         DataWebAnalyticsSiteOrderBy;
 export 'src/data/cloudflare_web_analytics_sites.dart'
     show DataCloudflareWebAnalyticsSites, DataWebAnalyticsSitesOrderBy;

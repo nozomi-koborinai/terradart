@@ -8,6 +8,23 @@ import '../kms/aws_kms_key.dart' show AwsKmsKey;
 /// Sensitive field paths for `aws_ebs_snapshot_copy`.
 const Set<String> _awsEbsSnapshotCopySensitive = <String>{};
 
+/// Ebs Snapshot Copy Storage enum for `storage_tier`.
+extension type const EbsSnapshotCopyStorageTier._(TfArg<String> _)
+    implements TfArg<String> {
+  EbsSnapshotCopyStorageTier.variable(String name)
+    : this._(TfArg.variable(name));
+  EbsSnapshotCopyStorageTier.expression(String template)
+    : this._(TfArg.expression(template));
+  const EbsSnapshotCopyStorageTier.arg(TfArg<String> arg) : this._(arg);
+
+  static const archive = EbsSnapshotCopyStorageTier._(TfArgLiteral('archive'));
+  static const standard = EbsSnapshotCopyStorageTier._(
+    TfArgLiteral('standard'),
+  );
+
+  static const List<EbsSnapshotCopyStorageTier> values = [archive, standard];
+}
+
 /// Factory wrapper for `aws_ebs_snapshot_copy`.
 final class AwsEbsSnapshotCopy extends Resource {
   AwsEbsSnapshotCopy(
@@ -20,7 +37,7 @@ final class AwsEbsSnapshotCopy extends Resource {
     TfArg<String>? region,
     required TfArg<String> sourceRegion,
     required RefTo<AwsEbsSnapshot> sourceSnapshotId,
-    TfArg<String>? storageTier,
+    EbsSnapshotCopyStorageTier? storageTier,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? temporaryRestoreDays,
     super.lifecycle,

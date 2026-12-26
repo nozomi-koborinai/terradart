@@ -25,9 +25,12 @@ export 'src/data/aws_route53_resolver_query_log_config.dart'
         DataAwsRoute53ResolverQueryLogConfig,
         DataRoute53ResolverQueryLogConfigFilter;
 export 'src/data/aws_route53_resolver_rule.dart'
-    show DataAwsRoute53ResolverRule;
+    show DataAwsRoute53ResolverRule, DataRoute53ResolverRuleType;
 export 'src/data/aws_route53_resolver_rules.dart'
-    show DataAwsRoute53ResolverRules;
+    show
+        DataAwsRoute53ResolverRules,
+        DataRoute53ResolverRulesRuleType,
+        DataRoute53ResolverRulesShareStatus;
 export 'src/data/aws_route53_traffic_policy_document.dart'
     show
         DataAwsRoute53TrafficPolicyDocument,
@@ -38,7 +41,9 @@ export 'src/data/aws_route53_traffic_policy_document.dart'
         DataRoute53TrafficPolicyDocumentPrimary,
         DataRoute53TrafficPolicyDocumentRegion,
         DataRoute53TrafficPolicyDocumentRule,
-        DataRoute53TrafficPolicyDocumentSecondary;
+        DataRoute53TrafficPolicyDocumentSecondary,
+        DataRoute53TrafficPolicyDocumentType,
+        DataRoute53TrafficPolicyDocumentVersion;
 export 'src/data/aws_route53_zone.dart' show DataAwsRoute53Zone;
 export 'src/data/aws_route53_zones.dart' show DataAwsRoute53Zones;
 export 'src/route53/aws_route53_cidr_collection.dart'

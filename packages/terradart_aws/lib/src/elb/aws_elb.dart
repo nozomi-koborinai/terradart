@@ -170,11 +170,11 @@ final class ElbListener {
 
   final TfArg<num> instancePort;
 
-  final TfArg<String> instanceProtocol;
+  final ElbInstanceProtocol instanceProtocol;
 
   final TfArg<num> lbPort;
 
-  final TfArg<String> lbProtocol;
+  final ElbLbProtocol lbProtocol;
 
   final RefTo<AwsIamServerCertificate>? sslCertificateId;
 
@@ -186,6 +186,37 @@ final class ElbListener {
     'lb_protocol': lbProtocol.toTfJson(),
     'ssl_certificate_id': ?sslCertificateId?.encodeAs('arn').toTfJson(),
   };
+}
+
+/// `instance_protocol` — derived from the provider schema description.
+extension type const ElbInstanceProtocol._(TfArg<String> _)
+    implements TfArg<String> {
+  ElbInstanceProtocol.variable(String name) : this._(TfArg.variable(name));
+  ElbInstanceProtocol.expression(String template)
+    : this._(TfArg.expression(template));
+  const ElbInstanceProtocol.arg(TfArg<String> arg) : this._(arg);
+
+  static const http = ElbInstanceProtocol._(TfArgLiteral('HTTP'));
+  static const https = ElbInstanceProtocol._(TfArgLiteral('HTTPS'));
+  static const ssl = ElbInstanceProtocol._(TfArgLiteral('SSL'));
+  static const tcp = ElbInstanceProtocol._(TfArgLiteral('TCP'));
+
+  static const List<ElbInstanceProtocol> values = [http, https, ssl, tcp];
+}
+
+/// `lb_protocol` — derived from the provider schema description.
+extension type const ElbLbProtocol._(TfArg<String> _) implements TfArg<String> {
+  ElbLbProtocol.variable(String name) : this._(TfArg.variable(name));
+  ElbLbProtocol.expression(String template)
+    : this._(TfArg.expression(template));
+  const ElbLbProtocol.arg(TfArg<String> arg) : this._(arg);
+
+  static const http = ElbLbProtocol._(TfArgLiteral('HTTP'));
+  static const https = ElbLbProtocol._(TfArgLiteral('HTTPS'));
+  static const ssl = ElbLbProtocol._(TfArgLiteral('SSL'));
+  static const tcp = ElbLbProtocol._(TfArgLiteral('TCP'));
+
+  static const List<ElbLbProtocol> values = [http, https, ssl, tcp];
 }
 
 /// Factory wrapper for `aws_elb`.

@@ -6,6 +6,46 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_instances`.
 const Set<String> _awsInstancesSensitive = <String>{};
 
+/// Data Instances Instance State enum for `instance_state_names`.
+extension type const DataInstancesInstanceStateNames._(TfArg<String> _)
+    implements TfArg<String> {
+  DataInstancesInstanceStateNames.variable(String name)
+    : this._(TfArg.variable(name));
+  DataInstancesInstanceStateNames.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataInstancesInstanceStateNames.arg(TfArg<String> arg) : this._(arg);
+  DataInstancesInstanceStateNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const pending = DataInstancesInstanceStateNames._(
+    TfArgLiteral('pending'),
+  );
+  static const running = DataInstancesInstanceStateNames._(
+    TfArgLiteral('running'),
+  );
+  static const shuttingDown = DataInstancesInstanceStateNames._(
+    TfArgLiteral('shutting-down'),
+  );
+  static const terminated = DataInstancesInstanceStateNames._(
+    TfArgLiteral('terminated'),
+  );
+  static const stopping = DataInstancesInstanceStateNames._(
+    TfArgLiteral('stopping'),
+  );
+  static const stopped = DataInstancesInstanceStateNames._(
+    TfArgLiteral('stopped'),
+  );
+
+  static const List<DataInstancesInstanceStateNames> values = [
+    pending,
+    running,
+    shuttingDown,
+    terminated,
+    stopping,
+    stopped,
+  ];
+}
+
 /// Typed helper for the `filter` block of
 /// `aws_instances` (derived from provider schema).
 @immutable
@@ -27,7 +67,7 @@ final class DataInstancesFilter {
 final class DataAwsInstances extends Data {
   DataAwsInstances(
     super.localName, {
-    TfArg<List<String>>? instanceStateNames,
+    List<DataInstancesInstanceStateNames>? instanceStateNames,
     TfArg<Map<String, String>>? instanceTags,
     TfArg<String>? region,
     List<DataInstancesFilter>? filter,
@@ -37,7 +77,7 @@ final class DataAwsInstances extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance_state_names': ?instanceStateNames,
+           'instance_state_names': ?instanceStateNames?.encode(),
            'instance_tags': ?instanceTags,
            'region': ?region,
            if (filter != null)

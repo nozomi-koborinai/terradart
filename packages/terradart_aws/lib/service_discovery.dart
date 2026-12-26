@@ -6,7 +6,9 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_service_discovery_dns_namespace.dart'
-    show DataAwsServiceDiscoveryDnsNamespace;
+    show
+        DataAwsServiceDiscoveryDnsNamespace,
+        DataServiceDiscoveryDnsNamespaceType;
 export 'src/data/aws_service_discovery_http_namespace.dart'
     show DataAwsServiceDiscoveryHttpNamespace;
 export 'src/data/aws_service_discovery_service.dart'

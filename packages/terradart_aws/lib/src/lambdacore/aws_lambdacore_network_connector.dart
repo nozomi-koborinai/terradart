@@ -14,15 +14,15 @@ const Set<String> _awsLambdacoreNetworkConnectorSensitive = <String>{};
 /// `aws_lambdacore_network_connector` (derived from provider schema).
 @immutable
 final class LambdacoreNetworkConnectorConfiguration {
-  const LambdacoreNetworkConnectorConfiguration({this.vpcEgressConfiguration});
+  const LambdacoreNetworkConnectorConfiguration({
+    required this.vpcEgressConfiguration,
+  });
 
-  final LambdacoreNetworkConnectorVpcEgressConfiguration?
-  vpcEgressConfiguration;
+  final LambdacoreNetworkConnectorVpcEgressConfiguration vpcEgressConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (vpcEgressConfiguration != null)
-      'vpc_egress_configuration': [vpcEgressConfiguration!.encode()],
+    'vpc_egress_configuration': [vpcEgressConfiguration.encode()],
   };
 }
 

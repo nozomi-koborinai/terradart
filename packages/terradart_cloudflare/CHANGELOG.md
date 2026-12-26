@@ -7,6 +7,7 @@
 - **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
 - **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
 - **Breaking:** 17 factories take one sealed `scope`, `vendor` or `lookup` in place of exclusive optional arguments. See [MIGRATING.md](../../MIGRATING.md#cloudflare-exclusive-groups-are-one-sealed-argument).
+- **Breaking:** 77 data sources take one required `lookup`, and 14 resources and 30 data sources take one required `scope` in place of `accountId` and `zoneId`. 22 data source inputs take a list of enum members. See [MIGRATING.md](../../MIGRATING.md#cloudflare-scope-and-lookup-are-sealed-arguments).
 
 ## 0.39.0 - 2026-12-24
 

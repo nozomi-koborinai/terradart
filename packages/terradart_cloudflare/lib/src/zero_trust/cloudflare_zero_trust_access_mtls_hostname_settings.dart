@@ -10,6 +10,82 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 const Set<String> _cloudflareZeroTrustAccessMtlsHostnameSettingsSensitive =
     <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_zero_trust_access_mtls_hostname_settings`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class ZeroTrustAccessMtlsHostnameSettingsScope {
+  const ZeroTrustAccessMtlsHostnameSettingsScope();
+
+  /// Sets `account_id`.
+  const factory ZeroTrustAccessMtlsHostnameSettingsScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = ZeroTrustAccessMtlsHostnameSettingsScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory ZeroTrustAccessMtlsHostnameSettingsScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = ZeroTrustAccessMtlsHostnameSettingsScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustAccessMtlsHostnameSettingsScope.accountId] choice: sets `account_id`.
+final class ZeroTrustAccessMtlsHostnameSettingsScopeAccountId
+    extends ZeroTrustAccessMtlsHostnameSettingsScope {
+  const ZeroTrustAccessMtlsHostnameSettingsScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [ZeroTrustAccessMtlsHostnameSettingsScope.zoneId] choice: sets `zone_id`.
+final class ZeroTrustAccessMtlsHostnameSettingsScopeZoneId
+    extends ZeroTrustAccessMtlsHostnameSettingsScope {
+  const ZeroTrustAccessMtlsHostnameSettingsScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Typed helper for the `settings` block of
 /// `cloudflare_zero_trust_access_mtls_hostname_settings` (derived from provider schema).
 @immutable
@@ -43,8 +119,7 @@ final class ZeroTrustAccessMtlsHostnameSettings {
 final class CloudflareZeroTrustAccessMtlsHostnameSettings extends Resource {
   CloudflareZeroTrustAccessMtlsHostnameSettings(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
-    RefTo<CloudflareZone>? zoneId,
+    required ZeroTrustAccessMtlsHostnameSettingsScope scope,
     required List<ZeroTrustAccessMtlsHostnameSettings> settings,
     super.lifecycle,
     super.dependsOn,
@@ -53,8 +128,7 @@ final class CloudflareZeroTrustAccessMtlsHostnameSettings extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'zone_id': ?zoneId?.encodeAs('id'),
+           ...scope.argMap,
            'settings': TfArg.literal([for (final e in settings) e.encode()]),
          },
        );

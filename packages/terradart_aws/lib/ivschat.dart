@@ -16,4 +16,7 @@ export 'src/ivschat/aws_ivschat_logging_configuration.dart'
         IvschatLoggingConfigurationFirehose,
         IvschatLoggingConfigurationS3;
 export 'src/ivschat/aws_ivschat_room.dart'
-    show AwsIvschatRoom, IvschatRoomMessageReviewHandler;
+    show
+        AwsIvschatRoom,
+        IvschatRoomFallbackResult,
+        IvschatRoomMessageReviewHandler;

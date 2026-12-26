@@ -79,6 +79,82 @@ extension type const ZeroTrustAccessApplicationType._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_zero_trust_access_application`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class ZeroTrustAccessApplicationScope {
+  const ZeroTrustAccessApplicationScope();
+
+  /// Sets `account_id`.
+  const factory ZeroTrustAccessApplicationScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = ZeroTrustAccessApplicationScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory ZeroTrustAccessApplicationScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = ZeroTrustAccessApplicationScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustAccessApplicationScope.accountId] choice: sets `account_id`.
+final class ZeroTrustAccessApplicationScopeAccountId
+    extends ZeroTrustAccessApplicationScope {
+  const ZeroTrustAccessApplicationScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [ZeroTrustAccessApplicationScope.zoneId] choice: sets `zone_id`.
+final class ZeroTrustAccessApplicationScopeZoneId
+    extends ZeroTrustAccessApplicationScope {
+  const ZeroTrustAccessApplicationScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// At most one of `self_hosted_domains`, `destinations` on `cloudflare_zero_trust_access_application`: the provider rejects
 /// more than one, so each variant sets one of them and a
 /// null choice sets none.
@@ -2079,7 +2155,7 @@ final class ZeroTrustAccessApplicationCustomClaims {
 
   final TfArg<bool>? required;
 
-  final ZeroTrustAccessApplicationScope? scope;
+  final ZeroTrustAccessApplicationCustomClaimsScope? scope;
 
   final ZeroTrustAccessApplicationCustomClaimsSource? source;
 
@@ -2093,26 +2169,31 @@ final class ZeroTrustAccessApplicationCustomClaims {
 }
 
 /// `scope` — derived from the provider schema description.
-extension type const ZeroTrustAccessApplicationScope._(TfArg<String> _)
+extension type const ZeroTrustAccessApplicationCustomClaimsScope._(
+  TfArg<String> _
+)
     implements TfArg<String> {
-  ZeroTrustAccessApplicationScope.variable(String name)
+  ZeroTrustAccessApplicationCustomClaimsScope.variable(String name)
     : this._(TfArg.variable(name));
-  ZeroTrustAccessApplicationScope.expression(String template)
+  ZeroTrustAccessApplicationCustomClaimsScope.expression(String template)
     : this._(TfArg.expression(template));
-  const ZeroTrustAccessApplicationScope.arg(TfArg<String> arg) : this._(arg);
+  const ZeroTrustAccessApplicationCustomClaimsScope.arg(TfArg<String> arg)
+    : this._(arg);
 
-  static const groups = ZeroTrustAccessApplicationScope._(
+  static const groups = ZeroTrustAccessApplicationCustomClaimsScope._(
     TfArgLiteral('groups'),
   );
-  static const profile = ZeroTrustAccessApplicationScope._(
+  static const profile = ZeroTrustAccessApplicationCustomClaimsScope._(
     TfArgLiteral('profile'),
   );
-  static const email = ZeroTrustAccessApplicationScope._(TfArgLiteral('email'));
-  static const openid = ZeroTrustAccessApplicationScope._(
+  static const email = ZeroTrustAccessApplicationCustomClaimsScope._(
+    TfArgLiteral('email'),
+  );
+  static const openid = ZeroTrustAccessApplicationCustomClaimsScope._(
     TfArgLiteral('openid'),
   );
 
-  static const List<ZeroTrustAccessApplicationScope> values = [
+  static const List<ZeroTrustAccessApplicationCustomClaimsScope> values = [
     groups,
     profile,
     email,
@@ -2499,7 +2580,7 @@ final class ZeroTrustAccessApplicationTargetCriteriaRequire {
 final class CloudflareZeroTrustAccessApplication extends Resource {
   CloudflareZeroTrustAccessApplication(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required ZeroTrustAccessApplicationScope scope,
     TfArg<bool>? allowAuthenticateViaWarp,
     TfArg<bool>? allowIframe,
     List<RefTo<CloudflareZeroTrustAccessIdentityProvider>>? allowedIdps,
@@ -2528,7 +2609,6 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
     TfArg<bool>? skipInterstitial,
     List<RefTo<CloudflareZeroTrustAccessTag>>? tags,
     ZeroTrustAccessApplicationType? type,
-    RefTo<CloudflareZone>? zoneId,
     ZeroTrustAccessApplicationCorsHeaders? corsHeaders,
     List<ZeroTrustAccessApplicationFooterLinks>? footerLinks,
     ZeroTrustAccessApplicationLandingPageDesign? landingPageDesign,
@@ -2545,7 +2625,7 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'allow_authenticate_via_warp': ?allowAuthenticateViaWarp,
            'allow_iframe': ?allowIframe,
            'allowed_idps': ?allowedIdps?.encodeAs('id'),
@@ -2574,7 +2654,6 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
            'skip_interstitial': ?skipInterstitial,
            'tags': ?tags?.encodeAs('name'),
            'type': ?type,
-           'zone_id': ?zoneId?.encodeAs('id'),
            if (corsHeaders != null)
              'cors_headers': TfArg.literal(corsHeaders.encode()),
            if (footerLinks != null)

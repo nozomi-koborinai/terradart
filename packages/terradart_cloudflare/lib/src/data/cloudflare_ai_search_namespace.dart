@@ -9,6 +9,77 @@ import '../ai/cloudflare_ai_search_namespace.dart';
 /// Sensitive field paths for `cloudflare_ai_search_namespace`.
 const Set<String> _cloudflareAiSearchNamespaceSensitive = <String>{};
 
+/// Exactly one of `name`, `filter` on `data.cloudflare_ai_search_namespace`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.name(...)`.
+sealed class DataAiSearchNamespaceLookup {
+  const DataAiSearchNamespaceLookup();
+
+  /// Sets `name`.
+  const factory DataAiSearchNamespaceLookup.name(TfArg<String> name) =
+      DataAiSearchNamespaceLookupName;
+
+  /// Sets `filter`.
+  const factory DataAiSearchNamespaceLookup.filter(
+    DataAiSearchNamespaceFilter filter,
+  ) = DataAiSearchNamespaceLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAiSearchNamespaceLookup.name] choice: sets `name`.
+final class DataAiSearchNamespaceLookupName
+    extends DataAiSearchNamespaceLookup {
+  const DataAiSearchNamespaceLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
+/// The [DataAiSearchNamespaceLookup.filter] choice: sets `filter`.
+final class DataAiSearchNamespaceLookupFilter
+    extends DataAiSearchNamespaceLookup {
+  const DataAiSearchNamespaceLookupFilter(this.filter);
+
+  final DataAiSearchNamespaceFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_ai_search_namespace` (derived from provider schema).
 @immutable
@@ -31,18 +102,13 @@ final class DataCloudflareAiSearchNamespace extends Data {
   DataCloudflareAiSearchNamespace(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? name,
-    DataAiSearchNamespaceFilter? filter,
+    required DataAiSearchNamespaceLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'name': ?name,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_ai_search_namespace';

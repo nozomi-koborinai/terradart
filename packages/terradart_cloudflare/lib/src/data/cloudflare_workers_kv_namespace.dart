@@ -9,6 +9,78 @@ import '../workers/cloudflare_workers_kv_namespace.dart';
 /// Sensitive field paths for `cloudflare_workers_kv_namespace`.
 const Set<String> _cloudflareWorkersKvNamespaceSensitive = <String>{};
 
+/// Exactly one of `namespace_id`, `filter` on `data.cloudflare_workers_kv_namespace`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.namespaceId(...)`.
+sealed class DataWorkersKvNamespaceLookup {
+  const DataWorkersKvNamespaceLookup();
+
+  /// Sets `namespace_id`.
+  const factory DataWorkersKvNamespaceLookup.namespaceId(
+    TfArg<String> namespaceId,
+  ) = DataWorkersKvNamespaceLookupNamespaceId;
+
+  /// Sets `filter`.
+  const factory DataWorkersKvNamespaceLookup.filter(
+    DataWorkersKvNamespaceFilter filter,
+  ) = DataWorkersKvNamespaceLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataWorkersKvNamespaceLookup.namespaceId] choice: sets `namespace_id`.
+final class DataWorkersKvNamespaceLookupNamespaceId
+    extends DataWorkersKvNamespaceLookup {
+  const DataWorkersKvNamespaceLookupNamespaceId(this.namespaceId);
+
+  final TfArg<String> namespaceId;
+
+  @internal
+  @override
+  String get blockKey => 'namespace_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'namespace_id': namespaceId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'namespace_id': namespaceId};
+}
+
+/// The [DataWorkersKvNamespaceLookup.filter] choice: sets `filter`.
+final class DataWorkersKvNamespaceLookupFilter
+    extends DataWorkersKvNamespaceLookup {
+  const DataWorkersKvNamespaceLookupFilter(this.filter);
+
+  final DataWorkersKvNamespaceFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_workers_kv_namespace` (derived from provider schema).
 @immutable
@@ -66,18 +138,13 @@ final class DataCloudflareWorkersKvNamespace extends Data {
   DataCloudflareWorkersKvNamespace(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? namespaceId,
-    DataWorkersKvNamespaceFilter? filter,
+    required DataWorkersKvNamespaceLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'namespace_id': ?namespaceId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_workers_kv_namespace';

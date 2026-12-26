@@ -109,13 +109,21 @@ export 'src/ai/cloudflare_ai_security.dart' show CloudflareAiSecurity;
 export 'src/ai/cloudflare_ai_security_custom_topics.dart'
     show AiSecurityCustomTopics, CloudflareAiSecurityCustomTopics;
 export 'src/data/cloudflare_ai_gateway.dart'
-    show DataAiGatewayFilter, DataCloudflareAiGateway;
+    show
+        DataAiGatewayFilter,
+        DataAiGatewayLookup,
+        DataAiGatewayLookupFilter,
+        DataAiGatewayLookupId,
+        DataCloudflareAiGateway;
 export 'src/data/cloudflare_ai_gateway_dynamic_routing.dart'
     show DataCloudflareAiGatewayDynamicRouting;
 export 'src/data/cloudflare_ai_gateways.dart' show DataCloudflareAiGateways;
 export 'src/data/cloudflare_ai_search_instance.dart'
     show
         DataAiSearchInstanceFilter,
+        DataAiSearchInstanceLookup,
+        DataAiSearchInstanceLookupFilter,
+        DataAiSearchInstanceLookupId,
         DataAiSearchInstanceOrderBy,
         DataAiSearchInstanceOrderByDirection,
         DataCloudflareAiSearchInstance;
@@ -125,11 +133,21 @@ export 'src/data/cloudflare_ai_search_instances.dart'
         DataAiSearchInstancesOrderByDirection,
         DataCloudflareAiSearchInstances;
 export 'src/data/cloudflare_ai_search_namespace.dart'
-    show DataAiSearchNamespaceFilter, DataCloudflareAiSearchNamespace;
+    show
+        DataAiSearchNamespaceFilter,
+        DataAiSearchNamespaceLookup,
+        DataAiSearchNamespaceLookupFilter,
+        DataAiSearchNamespaceLookupName,
+        DataCloudflareAiSearchNamespace;
 export 'src/data/cloudflare_ai_search_namespaces.dart'
     show DataCloudflareAiSearchNamespaces;
 export 'src/data/cloudflare_ai_search_token.dart'
-    show DataAiSearchTokenFilter, DataCloudflareAiSearchToken;
+    show
+        DataAiSearchTokenFilter,
+        DataAiSearchTokenLookup,
+        DataAiSearchTokenLookupFilter,
+        DataAiSearchTokenLookupId,
+        DataCloudflareAiSearchToken;
 export 'src/data/cloudflare_ai_search_tokens.dart'
     show DataCloudflareAiSearchTokens;
 export 'src/data/cloudflare_ai_security.dart' show DataCloudflareAiSecurity;

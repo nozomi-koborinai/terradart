@@ -6,9 +6,13 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_neptune_engine_version.dart'
-    show DataAwsNeptuneEngineVersion;
+    show DataAwsNeptuneEngineVersion, DataNeptuneEngineVersionEngine;
 export 'src/data/aws_neptune_orderable_db_instance.dart'
-    show DataAwsNeptuneOrderableDbInstance;
+    show
+        DataAwsNeptuneOrderableDbInstance,
+        DataNeptuneOrderableDbInstanceSelection,
+        DataNeptuneOrderableDbInstanceSelectionInstanceClass,
+        DataNeptuneOrderableDbInstanceSelectionPreferredInstanceClasses;
 export 'src/neptune/aws_neptune_cluster.dart'
     show
         AwsNeptuneCluster,

@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -8,6 +9,82 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_zero_trust_access_mtls_certificate`.
 const Set<String> _cloudflareZeroTrustAccessMtlsCertificateSensitive =
     <String>{};
+
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_zero_trust_access_mtls_certificate`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class ZeroTrustAccessMtlsCertificateScope {
+  const ZeroTrustAccessMtlsCertificateScope();
+
+  /// Sets `account_id`.
+  const factory ZeroTrustAccessMtlsCertificateScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = ZeroTrustAccessMtlsCertificateScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory ZeroTrustAccessMtlsCertificateScope.zoneId(
+    RefTo<CloudflareZone> zoneId,
+  ) = ZeroTrustAccessMtlsCertificateScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustAccessMtlsCertificateScope.accountId] choice: sets `account_id`.
+final class ZeroTrustAccessMtlsCertificateScopeAccountId
+    extends ZeroTrustAccessMtlsCertificateScope {
+  const ZeroTrustAccessMtlsCertificateScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [ZeroTrustAccessMtlsCertificateScope.zoneId] choice: sets `zone_id`.
+final class ZeroTrustAccessMtlsCertificateScopeZoneId
+    extends ZeroTrustAccessMtlsCertificateScope {
+  const ZeroTrustAccessMtlsCertificateScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
 
 /// Factory wrapper for `cloudflare_zero_trust_access_mtls_certificate`.
 ///
@@ -18,11 +95,10 @@ const Set<String> _cloudflareZeroTrustAccessMtlsCertificateSensitive =
 final class CloudflareZeroTrustAccessMtlsCertificate extends Resource {
   CloudflareZeroTrustAccessMtlsCertificate(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required ZeroTrustAccessMtlsCertificateScope scope,
     TfArg<List<String>>? associatedHostnames,
     required TfArg<String> certificate,
     required TfArg<String> name,
-    RefTo<CloudflareZone>? zoneId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,11 +106,10 @@ final class CloudflareZeroTrustAccessMtlsCertificate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'associated_hostnames': ?associatedHostnames,
            'certificate': certificate,
            'name': name,
-           'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
 

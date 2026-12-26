@@ -7,6 +7,14 @@ properties:
     enum_values:
       - "Enabled"
       - "Suspended"
+  - api_name: acl
+    enum_values:
+      - "private"
+      - "public-read"
+      - "public-read-write"
+      - "authenticated-read"
+      - "aws-exec-read"
+      - "log-delivery-write"
   - api_name: bucket_namespace
     enum_values:
       - "account-regional"

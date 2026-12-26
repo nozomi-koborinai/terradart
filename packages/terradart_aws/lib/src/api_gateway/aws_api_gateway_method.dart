@@ -11,6 +11,36 @@ import '../api_gateway/aws_api_gateway_rest_api.dart' show AwsApiGatewayRestApi;
 /// Sensitive field paths for `aws_api_gateway_method`.
 const Set<String> _awsApiGatewayMethodSensitive = <String>{};
 
+/// Api Gateway Method Http enum for `http_method`.
+extension type const ApiGatewayMethodHttpMethod._(TfArg<String> _)
+    implements TfArg<String> {
+  ApiGatewayMethodHttpMethod.variable(String name)
+    : this._(TfArg.variable(name));
+  ApiGatewayMethodHttpMethod.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApiGatewayMethodHttpMethod.arg(TfArg<String> arg) : this._(arg);
+
+  static const any = ApiGatewayMethodHttpMethod._(TfArgLiteral('ANY'));
+  static const delete = ApiGatewayMethodHttpMethod._(TfArgLiteral('DELETE'));
+  static const get = ApiGatewayMethodHttpMethod._(TfArgLiteral('GET'));
+  static const head = ApiGatewayMethodHttpMethod._(TfArgLiteral('HEAD'));
+  static const options = ApiGatewayMethodHttpMethod._(TfArgLiteral('OPTIONS'));
+  static const patch = ApiGatewayMethodHttpMethod._(TfArgLiteral('PATCH'));
+  static const post = ApiGatewayMethodHttpMethod._(TfArgLiteral('POST'));
+  static const put = ApiGatewayMethodHttpMethod._(TfArgLiteral('PUT'));
+
+  static const List<ApiGatewayMethodHttpMethod> values = [
+    any,
+    delete,
+    get,
+    head,
+    options,
+    patch,
+    post,
+    put,
+  ];
+}
+
 /// Factory wrapper for `aws_api_gateway_method`.
 final class AwsApiGatewayMethod extends Resource {
   AwsApiGatewayMethod(
@@ -19,7 +49,7 @@ final class AwsApiGatewayMethod extends Resource {
     required TfArg<String> authorization,
     TfArg<List<String>>? authorizationScopes,
     RefTo<AwsApiGatewayAuthorizer>? authorizerId,
-    required TfArg<String> httpMethod,
+    required ApiGatewayMethodHttpMethod httpMethod,
     TfArg<String>? operationName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? requestModels,

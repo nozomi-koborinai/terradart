@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../cloudfront/aws_cloudfront_cache_policy.dart';
@@ -7,16 +8,83 @@ import '../cloudfront/aws_cloudfront_cache_policy.dart';
 /// Sensitive field paths for `aws_cloudfront_cache_policy`.
 const Set<String> _awsCloudfrontCachePolicySensitive = <String>{};
 
+/// Exactly one of `id`, `name` on `data.aws_cloudfront_cache_policy`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataCloudfrontCachePolicyLookup {
+  const DataCloudfrontCachePolicyLookup();
+
+  /// Sets `id`.
+  const factory DataCloudfrontCachePolicyLookup.id(TfArg<String> id) =
+      DataCloudfrontCachePolicyLookupId;
+
+  /// Sets `name`.
+  const factory DataCloudfrontCachePolicyLookup.name(TfArg<String> name) =
+      DataCloudfrontCachePolicyLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCloudfrontCachePolicyLookup.id] choice: sets `id`.
+final class DataCloudfrontCachePolicyLookupId
+    extends DataCloudfrontCachePolicyLookup {
+  const DataCloudfrontCachePolicyLookupId(this.id);
+
+  final TfArg<String> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataCloudfrontCachePolicyLookup.name] choice: sets `name`.
+final class DataCloudfrontCachePolicyLookupName
+    extends DataCloudfrontCachePolicyLookup {
+  const DataCloudfrontCachePolicyLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_cloudfront_cache_policy`.
 final class DataAwsCloudfrontCachePolicy extends Data {
   DataAwsCloudfrontCachePolicy(
     super.localName, {
-    TfArg<String>? id,
-    TfArg<String>? name,
+    required DataCloudfrontCachePolicyLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'id': ?id, 'name': ?name});
+  }) : super(terraformType: tfType, argMap: {...lookup.argMap});
 
   static const String tfType = 'aws_cloudfront_cache_policy';
 

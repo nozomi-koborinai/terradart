@@ -6,7 +6,11 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_synthetics_runtime_version.dart'
-    show DataAwsSyntheticsRuntimeVersion;
+    show
+        DataAwsSyntheticsRuntimeVersion,
+        DataSyntheticsRuntimeVersionSelection,
+        DataSyntheticsRuntimeVersionSelectionLatest,
+        DataSyntheticsRuntimeVersionSelectionVersion;
 export 'src/data/aws_synthetics_runtime_versions.dart'
     show DataAwsSyntheticsRuntimeVersions;
 export 'src/synthetics/aws_synthetics_canary.dart'

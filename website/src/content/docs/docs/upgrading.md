@@ -15,7 +15,7 @@ Read this page before every **minor** bump. Breaking changes land only on minor 
 4. **Rename enum members to their new spelling.** They keep the word breaks of the Terraform value: `.secureString`, not `.securestring`.
 5. **Pass write-only secrets from a sensitive variable.** Inputs such as `passwordWo` take a `Sensitive<T>`, so a `.literal(...)` no longer compiles there.
 6. **On AWS, drop the list around a block that the provider takes once**, and pass the blocks that are now `required`. The block that stood inside the list stays as it was.
-7. **Use the enum member or the sealed variant** where the compiler reports a string or an argument that is gone. An Azure `identity` takes the enum member `.systemAssigned` as its `type`, and 17 Cloudflare factories take one `scope`, `vendor` or `lookup`.
+7. **Use the enum member or the sealed variant** where the compiler reports a string or an argument that is gone. An Azure `identity` takes the enum member `.systemAssigned` as its `type`, many AWS and Cloudflare data sources take one `lookup`, and Cloudflare factories that accept an account or a zone take one `scope`.
 8. **Read `terradart plan` before you apply.** The Terraform JSON changes only where a `ref` emits another attribute than the one you passed, or where a secret moved to a variable.
 
 This Stack uses the new forms of steps 2 to 4:

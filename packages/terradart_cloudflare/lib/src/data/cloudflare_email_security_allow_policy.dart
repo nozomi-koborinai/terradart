@@ -9,6 +9,78 @@ import '../email/cloudflare_email_security_allow_policy.dart';
 /// Sensitive field paths for `cloudflare_email_security_allow_policy`.
 const Set<String> _cloudflareEmailSecurityAllowPolicySensitive = <String>{};
 
+/// Exactly one of `policy_id`, `filter` on `data.cloudflare_email_security_allow_policy`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.policyId(...)`.
+sealed class DataEmailSecurityAllowPolicyLookup {
+  const DataEmailSecurityAllowPolicyLookup();
+
+  /// Sets `policy_id`.
+  const factory DataEmailSecurityAllowPolicyLookup.policyId(
+    TfArg<String> policyId,
+  ) = DataEmailSecurityAllowPolicyLookupPolicyId;
+
+  /// Sets `filter`.
+  const factory DataEmailSecurityAllowPolicyLookup.filter(
+    DataEmailSecurityAllowPolicyFilter filter,
+  ) = DataEmailSecurityAllowPolicyLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailSecurityAllowPolicyLookup.policyId] choice: sets `policy_id`.
+final class DataEmailSecurityAllowPolicyLookupPolicyId
+    extends DataEmailSecurityAllowPolicyLookup {
+  const DataEmailSecurityAllowPolicyLookupPolicyId(this.policyId);
+
+  final TfArg<String> policyId;
+
+  @internal
+  @override
+  String get blockKey => 'policy_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'policy_id': policyId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'policy_id': policyId};
+}
+
+/// The [DataEmailSecurityAllowPolicyLookup.filter] choice: sets `filter`.
+final class DataEmailSecurityAllowPolicyLookupFilter
+    extends DataEmailSecurityAllowPolicyLookup {
+  const DataEmailSecurityAllowPolicyLookupFilter(this.filter);
+
+  final DataEmailSecurityAllowPolicyFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_security_allow_policy` (derived from provider schema).
 @immutable
@@ -145,18 +217,13 @@ final class DataCloudflareEmailSecurityAllowPolicy extends Data {
   DataCloudflareEmailSecurityAllowPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? policyId,
-    DataEmailSecurityAllowPolicyFilter? filter,
+    required DataEmailSecurityAllowPolicyLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'policy_id': ?policyId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_email_security_allow_policy';

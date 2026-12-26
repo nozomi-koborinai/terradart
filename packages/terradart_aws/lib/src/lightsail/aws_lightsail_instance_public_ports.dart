@@ -29,7 +29,7 @@ final class LightsailInstancePublicPortsPortInfo {
 
   final TfArg<List<String>>? ipv6Cidrs;
 
-  final TfArg<String> protocol;
+  final LightsailInstancePublicPortsProtocol protocol;
 
   final TfArg<num> toPort;
 
@@ -42,6 +42,41 @@ final class LightsailInstancePublicPortsPortInfo {
     'protocol': protocol.toTfJson(),
     'to_port': toPort.toTfJson(),
   };
+}
+
+/// `protocol` — derived from the provider schema description.
+extension type const LightsailInstancePublicPortsProtocol._(TfArg<String> _)
+    implements TfArg<String> {
+  LightsailInstancePublicPortsProtocol.variable(String name)
+    : this._(TfArg.variable(name));
+  LightsailInstancePublicPortsProtocol.expression(String template)
+    : this._(TfArg.expression(template));
+  const LightsailInstancePublicPortsProtocol.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const tcp = LightsailInstancePublicPortsProtocol._(
+    TfArgLiteral('tcp'),
+  );
+  static const all = LightsailInstancePublicPortsProtocol._(
+    TfArgLiteral('all'),
+  );
+  static const udp = LightsailInstancePublicPortsProtocol._(
+    TfArgLiteral('udp'),
+  );
+  static const icmp = LightsailInstancePublicPortsProtocol._(
+    TfArgLiteral('icmp'),
+  );
+  static const icmpv6 = LightsailInstancePublicPortsProtocol._(
+    TfArgLiteral('icmpv6'),
+  );
+
+  static const List<LightsailInstancePublicPortsProtocol> values = [
+    tcp,
+    all,
+    udp,
+    icmp,
+    icmpv6,
+  ];
 }
 
 /// Factory wrapper for `aws_lightsail_instance_public_ports`.

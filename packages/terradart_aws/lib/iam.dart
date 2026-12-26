@@ -12,7 +12,11 @@ export 'src/data/aws_iam_instance_profile.dart' show DataAwsIamInstanceProfile;
 export 'src/data/aws_iam_instance_profiles.dart'
     show DataAwsIamInstanceProfiles;
 export 'src/data/aws_iam_openid_connect_provider.dart'
-    show DataAwsIamOpenidConnectProvider;
+    show
+        DataAwsIamOpenidConnectProvider,
+        DataIamOpenidConnectProviderLookup,
+        DataIamOpenidConnectProviderLookupArn,
+        DataIamOpenidConnectProviderLookupUrl;
 export 'src/data/aws_iam_outbound_web_identity_federation.dart'
     show DataAwsIamOutboundWebIdentityFederation;
 export 'src/data/aws_iam_policy.dart' show DataAwsIamPolicy;
@@ -20,9 +24,11 @@ export 'src/data/aws_iam_policy_document.dart'
     show
         DataAwsIamPolicyDocument,
         DataIamPolicyDocumentCondition,
+        DataIamPolicyDocumentEffect,
         DataIamPolicyDocumentNotPrincipals,
         DataIamPolicyDocumentPrincipals,
-        DataIamPolicyDocumentStatement;
+        DataIamPolicyDocumentStatement,
+        DataIamPolicyDocumentVersion;
 export 'src/data/aws_iam_principal_policy_simulation.dart'
     show
         DataAwsIamPrincipalPolicySimulation,
@@ -34,10 +40,15 @@ export 'src/data/aws_iam_role_policy_attachments.dart'
 export 'src/data/aws_iam_roles.dart' show DataAwsIamRoles;
 export 'src/data/aws_iam_saml_provider.dart' show DataAwsIamSamlProvider;
 export 'src/data/aws_iam_server_certificate.dart'
-    show DataAwsIamServerCertificate;
+    show
+        DataAwsIamServerCertificate,
+        DataIamServerCertificateName,
+        DataIamServerCertificateNameChoice,
+        DataIamServerCertificateNamePrefix;
 export 'src/data/aws_iam_session_context.dart' show DataAwsIamSessionContext;
 export 'src/data/aws_iam_user.dart' show DataAwsIamUser;
-export 'src/data/aws_iam_user_ssh_key.dart' show DataAwsIamUserSshKey;
+export 'src/data/aws_iam_user_ssh_key.dart'
+    show DataAwsIamUserSshKey, DataIamUserSshKeyEncoding;
 export 'src/data/aws_iam_users.dart' show DataAwsIamUsers;
 export 'src/iam/aws_iam_access_key.dart'
     show AwsIamAccessKey, IamAccessKeyStatus;

@@ -10,6 +10,78 @@ import '../zero_trust/cloudflare_zero_trust_resource_library_application.dart';
 const Set<String> _cloudflareZeroTrustResourceLibraryApplicationSensitive =
     <String>{};
 
+/// Exactly one of `id`, `filter` on `data.cloudflare_zero_trust_resource_library_application`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.id(...)`.
+sealed class DataZeroTrustResourceLibraryApplicationLookup {
+  const DataZeroTrustResourceLibraryApplicationLookup();
+
+  /// Sets `id`.
+  const factory DataZeroTrustResourceLibraryApplicationLookup.id(
+    TfArg<num> id,
+  ) = DataZeroTrustResourceLibraryApplicationLookupId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustResourceLibraryApplicationLookup.filter(
+    DataZeroTrustResourceLibraryApplicationFilter filter,
+  ) = DataZeroTrustResourceLibraryApplicationLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustResourceLibraryApplicationLookup.id] choice: sets `id`.
+final class DataZeroTrustResourceLibraryApplicationLookupId
+    extends DataZeroTrustResourceLibraryApplicationLookup {
+  const DataZeroTrustResourceLibraryApplicationLookupId(this.id);
+
+  final TfArg<num> id;
+
+  @internal
+  @override
+  String get blockKey => 'id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'id': id.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'id': id};
+}
+
+/// The [DataZeroTrustResourceLibraryApplicationLookup.filter] choice: sets `filter`.
+final class DataZeroTrustResourceLibraryApplicationLookupFilter
+    extends DataZeroTrustResourceLibraryApplicationLookup {
+  const DataZeroTrustResourceLibraryApplicationLookupFilter(this.filter);
+
+  final DataZeroTrustResourceLibraryApplicationFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_resource_library_application` (derived from provider schema).
 @immutable
@@ -60,18 +132,13 @@ final class DataCloudflareZeroTrustResourceLibraryApplication extends Data {
   DataCloudflareZeroTrustResourceLibraryApplication(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<num>? id,
-    DataZeroTrustResourceLibraryApplicationFilter? filter,
+    required DataZeroTrustResourceLibraryApplicationLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'id': ?id,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType =

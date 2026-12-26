@@ -23,7 +23,7 @@ final class EmrInstanceGroupEbsConfig {
 
   final TfArg<num> size;
 
-  final TfArg<String> type;
+  final EmrInstanceGroupType type;
 
   final TfArg<num>? volumesPerInstance;
 
@@ -34,6 +34,33 @@ final class EmrInstanceGroupEbsConfig {
     'type': type.toTfJson(),
     'volumes_per_instance': ?volumesPerInstance?.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EmrInstanceGroupType._(TfArg<String> _)
+    implements TfArg<String> {
+  EmrInstanceGroupType.variable(String name) : this._(TfArg.variable(name));
+  EmrInstanceGroupType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EmrInstanceGroupType.arg(TfArg<String> arg) : this._(arg);
+
+  static const gp3 = EmrInstanceGroupType._(TfArgLiteral('gp3'));
+  static const gp2 = EmrInstanceGroupType._(TfArgLiteral('gp2'));
+  static const io1 = EmrInstanceGroupType._(TfArgLiteral('io1'));
+  static const io2 = EmrInstanceGroupType._(TfArgLiteral('io2'));
+  static const standard = EmrInstanceGroupType._(TfArgLiteral('standard'));
+  static const st1 = EmrInstanceGroupType._(TfArgLiteral('st1'));
+  static const sc1 = EmrInstanceGroupType._(TfArgLiteral('sc1'));
+
+  static const List<EmrInstanceGroupType> values = [
+    gp3,
+    gp2,
+    io1,
+    io2,
+    standard,
+    st1,
+    sc1,
+  ];
 }
 
 /// Factory wrapper for `aws_emr_instance_group`.

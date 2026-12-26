@@ -6,7 +6,7 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_networkfirewall_firewall.dart'
-    show DataAwsNetworkfirewallFirewall;
+    show DataAwsNetworkfirewallFirewall, DataNetworkfirewallFirewallType;
 export 'src/data/aws_networkfirewall_firewall_policy.dart'
     show DataAwsNetworkfirewallFirewallPolicy;
 export 'src/data/aws_networkfirewall_resource_policy.dart'

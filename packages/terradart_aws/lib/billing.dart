@@ -15,4 +15,5 @@ export 'src/billing/aws_billing_view.dart'
         BillingViewTimeRange;
 export 'src/data/aws_billing_service_account.dart'
     show DataAwsBillingServiceAccount;
-export 'src/data/aws_billing_views.dart' show DataAwsBillingViews;
+export 'src/data/aws_billing_views.dart'
+    show DataAwsBillingViews, DataBillingViewsBillingViewTypes;

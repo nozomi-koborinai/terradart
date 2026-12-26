@@ -8,7 +8,11 @@ export 'package:terradart_core/terradart_core.dart';
 export 'src/data/aws_secretsmanager_random_password.dart'
     show DataAwsSecretsmanagerRandomPassword;
 export 'src/data/aws_secretsmanager_secret.dart'
-    show DataAwsSecretsmanagerSecret;
+    show
+        DataAwsSecretsmanagerSecret,
+        DataSecretsmanagerSecretLookup,
+        DataSecretsmanagerSecretLookupArn,
+        DataSecretsmanagerSecretLookupName;
 export 'src/data/aws_secretsmanager_secret_rotation.dart'
     show DataAwsSecretsmanagerSecretRotation;
 export 'src/data/aws_secretsmanager_secret_version.dart'

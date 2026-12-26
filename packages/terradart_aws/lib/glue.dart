@@ -6,7 +6,12 @@ library;
 export 'package:terradart_core/terradart_core.dart';
 
 export 'src/data/aws_glue_catalog.dart' show DataAwsGlueCatalog;
-export 'src/data/aws_glue_catalog_table.dart' show DataAwsGlueCatalogTable;
+export 'src/data/aws_glue_catalog_table.dart'
+    show
+        DataAwsGlueCatalogTable,
+        DataGlueCatalogTableSnapshot,
+        DataGlueCatalogTableSnapshotQueryAsOfTime,
+        DataGlueCatalogTableSnapshotTransactionId;
 export 'src/data/aws_glue_connection.dart' show DataAwsGlueConnection;
 export 'src/data/aws_glue_data_catalog_encryption_settings.dart'
     show DataAwsGlueDataCatalogEncryptionSettings;
@@ -16,7 +21,8 @@ export 'src/data/aws_glue_script.dart'
         DataAwsGlueScript,
         DataGlueScriptArgs,
         DataGlueScriptDagEdge,
-        DataGlueScriptDagNode;
+        DataGlueScriptDagNode,
+        DataGlueScriptLanguage;
 export 'src/glue/aws_glue_catalog.dart'
     show
         AwsGlueCatalog,
@@ -110,7 +116,8 @@ export 'src/glue/aws_glue_connection.dart'
         GlueConnectionOauth2ClientApplication,
         GlueConnectionOauth2Credentials,
         GlueConnectionOauth2Properties,
-        GlueConnectionPhysicalConnectionRequirements;
+        GlueConnectionPhysicalConnectionRequirements,
+        GlueConnectionType;
 export 'src/glue/aws_glue_crawler.dart'
     show
         AwsGlueCrawler,
@@ -159,7 +166,8 @@ export 'src/glue/aws_glue_job.dart'
         GlueJobProvider,
         GlueJobPythonVersion,
         GlueJobRuntime,
-        GlueJobSourceControlDetails;
+        GlueJobSourceControlDetails,
+        GlueJobWorkerType;
 export 'src/glue/aws_glue_ml_transform.dart'
     show
         AwsGlueMlTransform,

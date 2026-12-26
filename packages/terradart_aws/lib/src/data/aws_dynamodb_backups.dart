@@ -7,11 +7,35 @@ import '../dynamodb/aws_dynamodb_table.dart' show AwsDynamodbTable;
 /// Sensitive field paths for `aws_dynamodb_backups`.
 const Set<String> _awsDynamodbBackupsSensitive = <String>{};
 
+/// Data Dynamodb Backups Backup enum for `backup_type`.
+extension type const DataDynamodbBackupsBackupType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataDynamodbBackupsBackupType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataDynamodbBackupsBackupType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataDynamodbBackupsBackupType.arg(TfArg<String> arg) : this._(arg);
+
+  static const user = DataDynamodbBackupsBackupType._(TfArgLiteral('USER'));
+  static const system = DataDynamodbBackupsBackupType._(TfArgLiteral('SYSTEM'));
+  static const awsBackup = DataDynamodbBackupsBackupType._(
+    TfArgLiteral('AWS_BACKUP'),
+  );
+  static const all = DataDynamodbBackupsBackupType._(TfArgLiteral('ALL'));
+
+  static const List<DataDynamodbBackupsBackupType> values = [
+    user,
+    system,
+    awsBackup,
+    all,
+  ];
+}
+
 /// Factory wrapper for `aws_dynamodb_backups`.
 final class DataAwsDynamodbBackups extends Data {
   DataAwsDynamodbBackups(
     super.localName, {
-    TfArg<String>? backupType,
+    DataDynamodbBackupsBackupType? backupType,
     TfArg<String>? region,
     RefTo<AwsDynamodbTable>? tableName,
     TfArg<String>? timeRangeLowerBound,

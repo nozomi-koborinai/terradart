@@ -9,6 +9,78 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_user_agent_blocking_rule`.
 const Set<String> _cloudflareUserAgentBlockingRuleSensitive = <String>{};
 
+/// Exactly one of `ua_rule_id`, `filter` on `data.cloudflare_user_agent_blocking_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.uaRuleId(...)`.
+sealed class DataUserAgentBlockingRuleLookup {
+  const DataUserAgentBlockingRuleLookup();
+
+  /// Sets `ua_rule_id`.
+  const factory DataUserAgentBlockingRuleLookup.uaRuleId(
+    TfArg<String> uaRuleId,
+  ) = DataUserAgentBlockingRuleLookupUaRuleId;
+
+  /// Sets `filter`.
+  const factory DataUserAgentBlockingRuleLookup.filter(
+    DataUserAgentBlockingRuleFilter filter,
+  ) = DataUserAgentBlockingRuleLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataUserAgentBlockingRuleLookup.uaRuleId] choice: sets `ua_rule_id`.
+final class DataUserAgentBlockingRuleLookupUaRuleId
+    extends DataUserAgentBlockingRuleLookup {
+  const DataUserAgentBlockingRuleLookupUaRuleId(this.uaRuleId);
+
+  final TfArg<String> uaRuleId;
+
+  @internal
+  @override
+  String get blockKey => 'ua_rule_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'ua_rule_id': uaRuleId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'ua_rule_id': uaRuleId};
+}
+
+/// The [DataUserAgentBlockingRuleLookup.filter] choice: sets `filter`.
+final class DataUserAgentBlockingRuleLookupFilter
+    extends DataUserAgentBlockingRuleLookup {
+  const DataUserAgentBlockingRuleLookupFilter(this.filter);
+
+  final DataUserAgentBlockingRuleFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_user_agent_blocking_rule` (derived from provider schema).
 @immutable
@@ -41,19 +113,14 @@ final class DataUserAgentBlockingRuleFilter {
 final class DataCloudflareUserAgentBlockingRule extends Data {
   DataCloudflareUserAgentBlockingRule(
     super.localName, {
-    TfArg<String>? uaRuleId,
+    required DataUserAgentBlockingRuleLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataUserAgentBlockingRuleFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'ua_rule_id': ?uaRuleId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_user_agent_blocking_rule';

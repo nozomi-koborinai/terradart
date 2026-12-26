@@ -9,6 +9,78 @@ import '../elb/aws_lb_listener_rule.dart';
 /// Sensitive field paths for `aws_lb_listener_rule`.
 const Set<String> _awsLbListenerRuleSensitive = <String>{};
 
+/// Exactly one of `arn`, `listener_arn` on `data.aws_lb_listener_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.arn(...)`.
+sealed class DataLbListenerRuleLookup {
+  const DataLbListenerRuleLookup();
+
+  /// Sets `arn`.
+  const factory DataLbListenerRuleLookup.arn(TfArg<String> arn) =
+      DataLbListenerRuleLookupArn;
+
+  /// Sets `listener_arn`.
+  const factory DataLbListenerRuleLookup.listenerArn(
+    RefTo<AwsLbListener> listenerArn,
+  ) = DataLbListenerRuleLookupListenerArn;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataLbListenerRuleLookup.arn] choice: sets `arn`.
+final class DataLbListenerRuleLookupArn extends DataLbListenerRuleLookup {
+  const DataLbListenerRuleLookupArn(this.arn);
+
+  final TfArg<String> arn;
+
+  @internal
+  @override
+  String get blockKey => 'arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'arn': arn};
+}
+
+/// The [DataLbListenerRuleLookup.listenerArn] choice: sets `listener_arn`.
+final class DataLbListenerRuleLookupListenerArn
+    extends DataLbListenerRuleLookup {
+  const DataLbListenerRuleLookupListenerArn(this.listenerArn);
+
+  final RefTo<AwsLbListener> listenerArn;
+
+  @internal
+  @override
+  String get blockKey => 'listener_arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'listener_arn': listenerArn.encodeAs('arn').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'listener_arn': listenerArn.encodeAs('arn'),
+  };
+}
+
 /// Typed helper for the `action` block of
 /// `aws_lb_listener_rule` (derived from provider schema).
 @immutable
@@ -338,8 +410,7 @@ final class DataLbListenerRuleUrlRewriteConfig {
 final class DataAwsLbListenerRule extends Data {
   DataAwsLbListenerRule(
     super.localName, {
-    TfArg<String>? arn,
-    RefTo<AwsLbListener>? listenerArn,
+    required DataLbListenerRuleLookup lookup,
     TfArg<num>? priority,
     TfArg<String>? region,
     List<DataLbListenerRuleAction>? action,
@@ -351,8 +422,7 @@ final class DataAwsLbListenerRule extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'arn': ?arn,
-           'listener_arn': ?listenerArn?.encodeAs('arn'),
+           ...lookup.argMap,
            'priority': ?priority,
            'region': ?region,
            if (action != null)

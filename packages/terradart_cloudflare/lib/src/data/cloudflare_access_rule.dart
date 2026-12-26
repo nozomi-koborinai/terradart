@@ -10,6 +10,147 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_access_rule`.
 const Set<String> _cloudflareAccessRuleSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_access_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataAccessRuleScope {
+  const DataAccessRuleScope();
+
+  /// Sets `account_id`.
+  const factory DataAccessRuleScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataAccessRuleScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataAccessRuleScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      DataAccessRuleScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAccessRuleScope.accountId] choice: sets `account_id`.
+final class DataAccessRuleScopeAccountId extends DataAccessRuleScope {
+  const DataAccessRuleScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataAccessRuleScope.zoneId] choice: sets `zone_id`.
+final class DataAccessRuleScopeZoneId extends DataAccessRuleScope {
+  const DataAccessRuleScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
+/// Exactly one of `rule_id`, `filter` on `data.cloudflare_access_rule`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.ruleId(...)`.
+sealed class DataAccessRuleLookup {
+  const DataAccessRuleLookup();
+
+  /// Sets `rule_id`.
+  const factory DataAccessRuleLookup.ruleId(TfArg<String> ruleId) =
+      DataAccessRuleLookupRuleId;
+
+  /// Sets `filter`.
+  const factory DataAccessRuleLookup.filter(DataAccessRuleFilter filter) =
+      DataAccessRuleLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataAccessRuleLookup.ruleId] choice: sets `rule_id`.
+final class DataAccessRuleLookupRuleId extends DataAccessRuleLookup {
+  const DataAccessRuleLookupRuleId(this.ruleId);
+
+  final TfArg<String> ruleId;
+
+  @internal
+  @override
+  String get blockKey => 'rule_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'rule_id': ruleId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'rule_id': ruleId};
+}
+
+/// The [DataAccessRuleLookup.filter] choice: sets `filter`.
+final class DataAccessRuleLookupFilter extends DataAccessRuleLookup {
+  const DataAccessRuleLookupFilter(this.filter);
+
+  final DataAccessRuleFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_access_rule` (derived from provider schema).
 @immutable
@@ -170,21 +311,14 @@ extension type const DataAccessRuleTarget._(TfArg<String> _)
 final class DataCloudflareAccessRule extends Data {
   DataCloudflareAccessRule(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? ruleId,
-    RefTo<CloudflareZone>? zoneId,
-    DataAccessRuleFilter? filter,
+    required DataAccessRuleScope scope,
+    required DataAccessRuleLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'rule_id': ?ruleId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...scope.argMap, ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_access_rule';

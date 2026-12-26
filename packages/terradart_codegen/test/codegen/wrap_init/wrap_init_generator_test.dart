@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:terradart_codegen/src/codegen/constructor_params.dart';
+import 'package:terradart_codegen/src/codegen/providers/aws_provider_rules.dart';
 import 'package:terradart_codegen/src/codegen/providers/google_provider_rules.dart';
+import 'package:terradart_codegen/src/codegen/providers/provider_rules.dart';
 import 'package:terradart_codegen/src/codegen/wrap_init/clock.dart';
 import 'package:terradart_codegen/src/codegen/wrap_init/output_dir_resolver.dart';
 import 'package:terradart_codegen/src/codegen/wrap_init/wrap_init_draft.dart';
@@ -151,6 +153,32 @@ void main() {
               )
               as FilledAxis;
       expect(axis.value, 'bare');
+    });
+
+    test('a data source derives enums and sealed groups on a lane whose '
+        'hints cover data sources', () {
+      Iterable<String> keys(ProviderRules rules) =>
+          WrapInitGenerator(
+                clock: FixedClock(DateTime.utc(2026, 1, 1)),
+                outputDirResolver: OutputDirResolver(
+                  aliases: rules.outputDirAliases,
+                ),
+                providerRules: rules,
+              )
+              .generate(
+                terraformType: 'google_project',
+                def: googleProject,
+                kind: WrapperOverrideKind.dataSource,
+                mm: null,
+              )
+              .axes
+              .map((a) => a.key);
+      final derived = {'deriveEnums', 'deriveExactlyOne'};
+      expect(keys(const AwsProviderRules()), containsAll(derived));
+      expect(
+        keys(const GoogleProviderRules()).toSet().intersection(derived),
+        isEmpty,
+      );
     });
 
     test('schemaStubBodyMode line omitted for resource (default)', () {

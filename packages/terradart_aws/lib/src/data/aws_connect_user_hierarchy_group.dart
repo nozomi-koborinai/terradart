@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../connect/aws_connect_instance.dart' show AwsConnectInstance;
@@ -8,13 +9,87 @@ import '../connect/aws_connect_user_hierarchy_group.dart';
 /// Sensitive field paths for `aws_connect_user_hierarchy_group`.
 const Set<String> _awsConnectUserHierarchyGroupSensitive = <String>{};
 
+/// Exactly one of `hierarchy_group_id`, `name` on `data.aws_connect_user_hierarchy_group`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.hierarchyGroupId(...)`.
+sealed class DataConnectUserHierarchyGroupLookup {
+  const DataConnectUserHierarchyGroupLookup();
+
+  /// Sets `hierarchy_group_id`.
+  const factory DataConnectUserHierarchyGroupLookup.hierarchyGroupId(
+    TfArg<String> hierarchyGroupId,
+  ) = DataConnectUserHierarchyGroupLookupHierarchyGroupId;
+
+  /// Sets `name`.
+  const factory DataConnectUserHierarchyGroupLookup.name(TfArg<String> name) =
+      DataConnectUserHierarchyGroupLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataConnectUserHierarchyGroupLookup.hierarchyGroupId] choice: sets `hierarchy_group_id`.
+final class DataConnectUserHierarchyGroupLookupHierarchyGroupId
+    extends DataConnectUserHierarchyGroupLookup {
+  const DataConnectUserHierarchyGroupLookupHierarchyGroupId(
+    this.hierarchyGroupId,
+  );
+
+  final TfArg<String> hierarchyGroupId;
+
+  @internal
+  @override
+  String get blockKey => 'hierarchy_group_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'hierarchy_group_id': hierarchyGroupId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'hierarchy_group_id': hierarchyGroupId,
+  };
+}
+
+/// The [DataConnectUserHierarchyGroupLookup.name] choice: sets `name`.
+final class DataConnectUserHierarchyGroupLookupName
+    extends DataConnectUserHierarchyGroupLookup {
+  const DataConnectUserHierarchyGroupLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_connect_user_hierarchy_group`.
 final class DataAwsConnectUserHierarchyGroup extends Data {
   DataAwsConnectUserHierarchyGroup(
     super.localName, {
-    TfArg<String>? hierarchyGroupId,
+    required DataConnectUserHierarchyGroupLookup lookup,
     required RefTo<AwsConnectInstance> instanceId,
-    TfArg<String>? name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -23,9 +98,8 @@ final class DataAwsConnectUserHierarchyGroup extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'hierarchy_group_id': ?hierarchyGroupId,
+           ...lookup.argMap,
            'instance_id': instanceId.encodeAs('id'),
-           'name': ?name,
            'region': ?region,
            'tags': ?tags,
          },

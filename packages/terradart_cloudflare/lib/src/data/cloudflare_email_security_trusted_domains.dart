@@ -9,6 +9,84 @@ import '../email/cloudflare_email_security_trusted_domains.dart';
 /// Sensitive field paths for `cloudflare_email_security_trusted_domains`.
 const Set<String> _cloudflareEmailSecurityTrustedDomainsSensitive = <String>{};
 
+/// Exactly one of `trusted_domain_id`, `filter` on `data.cloudflare_email_security_trusted_domains`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.trustedDomainId(...)`.
+sealed class DataEmailSecurityTrustedDomainsLookup {
+  const DataEmailSecurityTrustedDomainsLookup();
+
+  /// Sets `trusted_domain_id`.
+  const factory DataEmailSecurityTrustedDomainsLookup.trustedDomainId(
+    TfArg<String> trustedDomainId,
+  ) = DataEmailSecurityTrustedDomainsLookupTrustedDomainId;
+
+  /// Sets `filter`.
+  const factory DataEmailSecurityTrustedDomainsLookup.filter(
+    DataEmailSecurityTrustedDomainsFilter filter,
+  ) = DataEmailSecurityTrustedDomainsLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailSecurityTrustedDomainsLookup.trustedDomainId] choice: sets `trusted_domain_id`.
+final class DataEmailSecurityTrustedDomainsLookupTrustedDomainId
+    extends DataEmailSecurityTrustedDomainsLookup {
+  const DataEmailSecurityTrustedDomainsLookupTrustedDomainId(
+    this.trustedDomainId,
+  );
+
+  final TfArg<String> trustedDomainId;
+
+  @internal
+  @override
+  String get blockKey => 'trusted_domain_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'trusted_domain_id': trustedDomainId.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'trusted_domain_id': trustedDomainId,
+  };
+}
+
+/// The [DataEmailSecurityTrustedDomainsLookup.filter] choice: sets `filter`.
+final class DataEmailSecurityTrustedDomainsLookupFilter
+    extends DataEmailSecurityTrustedDomainsLookup {
+  const DataEmailSecurityTrustedDomainsLookupFilter(this.filter);
+
+  final DataEmailSecurityTrustedDomainsFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_security_trusted_domains` (derived from provider schema).
 @immutable
@@ -100,18 +178,13 @@ final class DataCloudflareEmailSecurityTrustedDomains extends Data {
   DataCloudflareEmailSecurityTrustedDomains(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? trustedDomainId,
-    DataEmailSecurityTrustedDomainsFilter? filter,
+    required DataEmailSecurityTrustedDomainsLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'trusted_domain_id': ?trustedDomainId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_email_security_trusted_domains';

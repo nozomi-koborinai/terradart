@@ -9,6 +9,9 @@ export 'src/data/cloudflare_worker.dart'
     show
         DataCloudflareWorker,
         DataWorkerFilter,
+        DataWorkerLookup,
+        DataWorkerLookupFilter,
+        DataWorkerLookupWorkerId,
         DataWorkerOrder,
         DataWorkerOrderBy;
 export 'src/data/cloudflare_worker_version.dart'
@@ -18,7 +21,12 @@ export 'src/data/cloudflare_workers.dart'
 export 'src/data/cloudflare_workers_cron_trigger.dart'
     show DataCloudflareWorkersCronTrigger;
 export 'src/data/cloudflare_workers_custom_domain.dart'
-    show DataCloudflareWorkersCustomDomain, DataWorkersCustomDomainFilter;
+    show
+        DataCloudflareWorkersCustomDomain,
+        DataWorkersCustomDomainFilter,
+        DataWorkersCustomDomainLookup,
+        DataWorkersCustomDomainLookupDomainId,
+        DataWorkersCustomDomainLookupFilter;
 export 'src/data/cloudflare_workers_custom_domains.dart'
     show DataCloudflareWorkersCustomDomains;
 export 'src/data/cloudflare_workers_deployment.dart'
@@ -35,6 +43,9 @@ export 'src/data/cloudflare_workers_kv_namespace.dart'
         DataCloudflareWorkersKvNamespace,
         DataWorkersKvNamespaceDirection,
         DataWorkersKvNamespaceFilter,
+        DataWorkersKvNamespaceLookup,
+        DataWorkersKvNamespaceLookupFilter,
+        DataWorkersKvNamespaceLookupNamespaceId,
         DataWorkersKvNamespaceOrder;
 export 'src/data/cloudflare_workers_kv_namespaces.dart'
     show
@@ -45,7 +56,12 @@ export 'src/data/cloudflare_workers_route.dart' show DataCloudflareWorkersRoute;
 export 'src/data/cloudflare_workers_routes.dart'
     show DataCloudflareWorkersRoutes;
 export 'src/data/cloudflare_workers_script.dart'
-    show DataCloudflareWorkersScript, DataWorkersScriptFilter;
+    show
+        DataCloudflareWorkersScript,
+        DataWorkersScriptFilter,
+        DataWorkersScriptLookup,
+        DataWorkersScriptLookupFilter,
+        DataWorkersScriptLookupScriptName;
 export 'src/data/cloudflare_workers_script_subdomain.dart'
     show DataCloudflareWorkersScriptSubdomain;
 export 'src/data/cloudflare_workers_scripts.dart'

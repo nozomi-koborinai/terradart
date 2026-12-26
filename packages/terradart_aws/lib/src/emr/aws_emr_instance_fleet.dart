@@ -79,7 +79,7 @@ final class EmrInstanceFleetEbsConfig {
 
   final TfArg<num> size;
 
-  final TfArg<String> type;
+  final EmrInstanceFleetType type;
 
   final TfArg<num>? volumesPerInstance;
 
@@ -90,6 +90,33 @@ final class EmrInstanceFleetEbsConfig {
     'type': type.toTfJson(),
     'volumes_per_instance': ?volumesPerInstance?.toTfJson(),
   };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const EmrInstanceFleetType._(TfArg<String> _)
+    implements TfArg<String> {
+  EmrInstanceFleetType.variable(String name) : this._(TfArg.variable(name));
+  EmrInstanceFleetType.expression(String template)
+    : this._(TfArg.expression(template));
+  const EmrInstanceFleetType.arg(TfArg<String> arg) : this._(arg);
+
+  static const gp3 = EmrInstanceFleetType._(TfArgLiteral('gp3'));
+  static const gp2 = EmrInstanceFleetType._(TfArgLiteral('gp2'));
+  static const io1 = EmrInstanceFleetType._(TfArgLiteral('io1'));
+  static const io2 = EmrInstanceFleetType._(TfArgLiteral('io2'));
+  static const standard = EmrInstanceFleetType._(TfArgLiteral('standard'));
+  static const st1 = EmrInstanceFleetType._(TfArgLiteral('st1'));
+  static const sc1 = EmrInstanceFleetType._(TfArgLiteral('sc1'));
+
+  static const List<EmrInstanceFleetType> values = [
+    gp3,
+    gp2,
+    io1,
+    io2,
+    standard,
+    st1,
+    sc1,
+  ];
 }
 
 /// Typed helper for the `launch_specifications` block of

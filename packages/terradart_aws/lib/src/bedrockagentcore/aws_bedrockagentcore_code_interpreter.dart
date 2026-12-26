@@ -30,13 +30,13 @@ final class BedrockagentcoreCodeInterpreterCertificate {
 /// `aws_bedrockagentcore_code_interpreter` (derived from provider schema).
 @immutable
 final class BedrockagentcoreCodeInterpreterLocation {
-  const BedrockagentcoreCodeInterpreterLocation({this.secretsManager});
+  const BedrockagentcoreCodeInterpreterLocation({required this.secretsManager});
 
-  final BedrockagentcoreCodeInterpreterSecretsManager? secretsManager;
+  final BedrockagentcoreCodeInterpreterSecretsManager secretsManager;
 
   @internal
   Map<String, Object?> encode() => {
-    if (secretsManager != null) 'secrets_manager': [secretsManager!.encode()],
+    'secrets_manager': [secretsManager.encode()],
   };
 }
 

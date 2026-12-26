@@ -53,6 +53,44 @@ extension type const DataSecretsStoreSecretsOrder._(TfArg<String> _)
   ];
 }
 
+/// Data Secrets Store Secrets enum for `scopes`.
+extension type const DataSecretsStoreSecretsScopes._(TfArg<String> _)
+    implements TfArg<String> {
+  DataSecretsStoreSecretsScopes.variable(String name)
+    : this._(TfArg.variable(name));
+  DataSecretsStoreSecretsScopes.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataSecretsStoreSecretsScopes.arg(TfArg<String> arg) : this._(arg);
+  DataSecretsStoreSecretsScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
+
+  static const workers = DataSecretsStoreSecretsScopes._(
+    TfArgLiteral('workers'),
+  );
+  static const aiGateway = DataSecretsStoreSecretsScopes._(
+    TfArgLiteral('ai_gateway'),
+  );
+  static const dex = DataSecretsStoreSecretsScopes._(TfArgLiteral('dex'));
+  static const access = DataSecretsStoreSecretsScopes._(TfArgLiteral('access'));
+  static const containers = DataSecretsStoreSecretsScopes._(
+    TfArgLiteral('containers'),
+  );
+  static const websearch = DataSecretsStoreSecretsScopes._(
+    TfArgLiteral('websearch'),
+  );
+  static const agents = DataSecretsStoreSecretsScopes._(TfArgLiteral('agents'));
+
+  static const List<DataSecretsStoreSecretsScopes> values = [
+    workers,
+    aiGateway,
+    dex,
+    access,
+    containers,
+    websearch,
+    agents,
+  ];
+}
+
 /// Factory wrapper for `cloudflare_secrets_store_secrets`.
 ///
 /// Accepted Permissions
@@ -65,7 +103,7 @@ final class DataCloudflareSecretsStoreSecrets extends Data {
     DataSecretsStoreSecretsDirection? direction,
     TfArg<num>? maxItems,
     DataSecretsStoreSecretsOrder? order,
-    TfArg<List<String>>? scopes,
+    List<DataSecretsStoreSecretsScopes>? scopes,
     TfArg<String>? search,
     required RefTo<CloudflareSecretsStore> storeId,
     super.dependsOn,
@@ -78,7 +116,7 @@ final class DataCloudflareSecretsStoreSecrets extends Data {
            'direction': ?direction,
            'max_items': ?maxItems,
            'order': ?order,
-           'scopes': ?scopes,
+           'scopes': ?scopes?.encode(),
            'search': ?search,
            'store_id': storeId.encodeAs('id'),
          },

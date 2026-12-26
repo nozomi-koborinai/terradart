@@ -42,5 +42,7 @@ files:
   hints/appwrite_vectorsdb.yaml: "30e5b41800f404f9"
   hints/appwrite_waf_rule.yaml: "68af1335781fb2ee"
   hints/appwrite_webhook.yaml: "c94245167278a548"
+  hints/data/appwrite_domain.yaml: "3b599e0f7d3b5bb8"
+  hints/data/appwrite_proxy_rule.yaml: "4726ba6a5b4e99bb"
   provider_version.txt: "8113ce620372292c"
   schema.json: "8d05872638662038"

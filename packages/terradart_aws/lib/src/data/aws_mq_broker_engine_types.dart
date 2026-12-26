@@ -5,11 +5,33 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `aws_mq_broker_engine_types`.
 const Set<String> _awsMqBrokerEngineTypesSensitive = <String>{};
 
+/// Data Mq Broker Engine Types Engine enum for `engine_type`.
+extension type const DataMqBrokerEngineTypesEngineType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataMqBrokerEngineTypesEngineType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataMqBrokerEngineTypesEngineType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataMqBrokerEngineTypesEngineType.arg(TfArg<String> arg) : this._(arg);
+
+  static const activemq = DataMqBrokerEngineTypesEngineType._(
+    TfArgLiteral('ACTIVEMQ'),
+  );
+  static const rabbitmq = DataMqBrokerEngineTypesEngineType._(
+    TfArgLiteral('RABBITMQ'),
+  );
+
+  static const List<DataMqBrokerEngineTypesEngineType> values = [
+    activemq,
+    rabbitmq,
+  ];
+}
+
 /// Factory wrapper for `aws_mq_broker_engine_types`.
 final class DataAwsMqBrokerEngineTypes extends Data {
   DataAwsMqBrokerEngineTypes(
     super.localName, {
-    TfArg<String>? engineType,
+    DataMqBrokerEngineTypesEngineType? engineType,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,

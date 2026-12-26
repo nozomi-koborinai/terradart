@@ -32,7 +32,7 @@ Beta marks a settled API shape across every provider package. 0.40.0 is the firs
 
 ### Reference inputs that still take a string
 
-About 620 inputs are named after another resource of their service but take a `TfArg<String>`, not a `RefTo<R>`. Most of them accept several resource types or a free value, or need a value that the resource does not export. For a few, no provider doc or test shows which attribute they take. For example, `group` on `AwsIamGroupPolicy` takes the `name` of the `AwsIamGroup`, and the compiler does not check that the name comes from a group.
+About 610 inputs are named after another resource of their service but take a `TfArg<String>`, not a `RefTo<R>`. Most of them accept several resource types or a free value, or need a value that the resource does not export. For a few, no provider doc or test shows which attribute they take. For example, `group` on `AwsIamGroupPolicy` takes the `name` of the `AwsIamGroup`, and the compiler does not check that the name comes from a group.
 
 [`tool/reference_debt.yaml`](https://github.com/nozomi-koborinai/terradart/blob/main/tool/reference_debt.yaml) lists each input with its reason. The check that fills the list goes by the input's name, so an input whose name does not match a resource can be missing from it. Typing one later is a breaking change, so it waits for a minor release and gets a `MIGRATING.md` entry.
 

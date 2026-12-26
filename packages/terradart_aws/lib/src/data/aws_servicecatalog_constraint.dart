@@ -7,11 +7,40 @@ import '../servicecatalog/aws_servicecatalog_constraint.dart';
 /// Sensitive field paths for `aws_servicecatalog_constraint`.
 const Set<String> _awsServicecatalogConstraintSensitive = <String>{};
 
+/// Data Servicecatalog Constraint Accept enum for `accept_language`.
+extension type const DataServicecatalogConstraintAcceptLanguage._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataServicecatalogConstraintAcceptLanguage.variable(String name)
+    : this._(TfArg.variable(name));
+  DataServicecatalogConstraintAcceptLanguage.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataServicecatalogConstraintAcceptLanguage.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const en = DataServicecatalogConstraintAcceptLanguage._(
+    TfArgLiteral('en'),
+  );
+  static const jp = DataServicecatalogConstraintAcceptLanguage._(
+    TfArgLiteral('jp'),
+  );
+  static const zh = DataServicecatalogConstraintAcceptLanguage._(
+    TfArgLiteral('zh'),
+  );
+
+  static const List<DataServicecatalogConstraintAcceptLanguage> values = [
+    en,
+    jp,
+    zh,
+  ];
+}
+
 /// Factory wrapper for `aws_servicecatalog_constraint`.
 final class DataAwsServicecatalogConstraint extends Data {
   DataAwsServicecatalogConstraint(
     super.localName, {
-    TfArg<String>? acceptLanguage,
+    DataServicecatalogConstraintAcceptLanguage? acceptLanguage,
     TfArg<String>? description,
     required TfArg<String> id,
     TfArg<String>? region,

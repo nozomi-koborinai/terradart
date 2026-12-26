@@ -13,8 +13,13 @@ export 'src/data/aws_ecr_lifecycle_policy_document.dart'
     show
         DataAwsEcrLifecyclePolicyDocument,
         DataEcrLifecyclePolicyDocumentAction,
+        DataEcrLifecyclePolicyDocumentCountType,
         DataEcrLifecyclePolicyDocumentRule,
-        DataEcrLifecyclePolicyDocumentSelection;
+        DataEcrLifecyclePolicyDocumentSelection,
+        DataEcrLifecyclePolicyDocumentStorageClass,
+        DataEcrLifecyclePolicyDocumentTagStatus,
+        DataEcrLifecyclePolicyDocumentTargetStorageClass,
+        DataEcrLifecyclePolicyDocumentType;
 export 'src/data/aws_ecr_pull_through_cache_rule.dart'
     show DataAwsEcrPullThroughCacheRule;
 export 'src/data/aws_ecr_repositories.dart' show DataAwsEcrRepositories;

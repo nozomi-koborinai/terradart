@@ -2,6 +2,10 @@ kind: data_source
 outputDir: data
 schemaStubBodyMode: bare
 deriveEnums: true
+deriveExactlyOne: true
 deriveClassDoc: true
 deriveOutputGetters: true
 deriveNestedTypes: true
+
+sealedNames:
+  "default_for_new_launches, latest_valid_till": selection

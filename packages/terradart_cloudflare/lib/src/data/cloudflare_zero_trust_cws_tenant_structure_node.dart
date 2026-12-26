@@ -12,22 +12,22 @@ import '../zero_trust/cloudflare_zero_trust_cws_tenant_structure_node.dart';
 const Set<String> _cloudflareZeroTrustCwsTenantStructureNodeSensitive =
     <String>{};
 
-/// Exactly one of `filter`, `node_id` on `data.cloudflare_zero_trust_cws_tenant_structure_node`: the provider rejects
+/// Exactly one of `node_id`, `filter` on `data.cloudflare_zero_trust_cws_tenant_structure_node`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
-/// Pick one with a dot shorthand: `.filter(...)`.
+/// Pick one with a dot shorthand: `.nodeId(...)`.
 sealed class DataZeroTrustCwsTenantStructureNodeLookup {
   const DataZeroTrustCwsTenantStructureNodeLookup();
-
-  /// Sets `filter`.
-  const factory DataZeroTrustCwsTenantStructureNodeLookup.filter(
-    DataZeroTrustCwsTenantStructureNodeFilter filter,
-  ) = DataZeroTrustCwsTenantStructureNodeLookupFilter;
 
   /// Sets `node_id`.
   const factory DataZeroTrustCwsTenantStructureNodeLookup.nodeId(
     TfArg<String> nodeId,
   ) = DataZeroTrustCwsTenantStructureNodeLookupNodeId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustCwsTenantStructureNodeLookup.filter(
+    DataZeroTrustCwsTenantStructureNodeFilter filter,
+  ) = DataZeroTrustCwsTenantStructureNodeLookupFilter;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -40,6 +40,26 @@ sealed class DataZeroTrustCwsTenantStructureNodeLookup {
   /// [TfArg]s.
   @internal
   Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustCwsTenantStructureNodeLookup.nodeId] choice: sets `node_id`.
+final class DataZeroTrustCwsTenantStructureNodeLookupNodeId
+    extends DataZeroTrustCwsTenantStructureNodeLookup {
+  const DataZeroTrustCwsTenantStructureNodeLookupNodeId(this.nodeId);
+
+  final TfArg<String> nodeId;
+
+  @internal
+  @override
+  String get blockKey => 'node_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'node_id': nodeId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'node_id': nodeId};
 }
 
 /// The [DataZeroTrustCwsTenantStructureNodeLookup.filter] choice: sets `filter`.
@@ -62,26 +82,6 @@ final class DataZeroTrustCwsTenantStructureNodeLookupFilter
   Map<String, TfArg<Object?>> get argMap => {
     'filter': TfArg.literal(filter.encode()),
   };
-}
-
-/// The [DataZeroTrustCwsTenantStructureNodeLookup.nodeId] choice: sets `node_id`.
-final class DataZeroTrustCwsTenantStructureNodeLookupNodeId
-    extends DataZeroTrustCwsTenantStructureNodeLookup {
-  const DataZeroTrustCwsTenantStructureNodeLookupNodeId(this.nodeId);
-
-  final TfArg<String> nodeId;
-
-  @internal
-  @override
-  String get blockKey => 'node_id';
-
-  @internal
-  @override
-  Map<String, Object?> encode() => {'node_id': nodeId.toTfJson()};
-
-  @internal
-  @override
-  Map<String, TfArg<Object?>> get argMap => {'node_id': nodeId};
 }
 
 /// Typed helper for the `filter` block of

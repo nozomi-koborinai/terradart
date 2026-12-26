@@ -14,6 +14,7 @@ import 'http_retry.dart';
 import 'provider_hints_aws.dart';
 import 'provider_hints_aws_blocks.dart';
 import 'provider_hints_azurerm.dart';
+import 'provider_hints_framework_data.dart';
 import 'provider_hints_framework_flat.dart';
 import 'provider_hints_switch.dart';
 
@@ -137,6 +138,8 @@ const _relationValidators = {
   'Conflicting',
 };
 
+const configValidatorKinds = {'resourcevalidator', 'datasourcevalidator'};
+
 const attributeValidatorKinds = {
   'boolvalidator',
   'dynamicvalidator',
@@ -158,6 +161,9 @@ typedef FrameworkSchemaScan = ({
   List<List<List<String>>> groups,
   List<List<List<String>>> atMostOne,
   List<String> unsealed,
+
+  /// The paths, each with its validator, whose relation is not evaluable.
+  List<String> unresolvedGroupSites,
   int unresolved,
 });
 
@@ -206,7 +212,7 @@ FrameworkSchemaScan scanFrameworkSchema(
   final exact = <List<String>>[];
   final atLeast = <List<String>>[];
   final conflicts = <(String, String)>[];
-  var unresolved = 0;
+  final unresolvedGroupSites = <String>[];
   bool punct(int i, String t) =>
       i < toks.length && toks[i].kind == GoTok.punct && toks[i].text == t;
   bool ident(int i, [String? t]) =>
@@ -218,7 +224,7 @@ FrameworkSchemaScan scanFrameworkSchema(
   while (i < toks.length) {
     final t = toks[i];
     if (t.kind == GoTok.ident &&
-        (t.text == 'resourcevalidator' ||
+        (configValidatorKinds.contains(t.text) ||
             attributeValidatorKinds.contains(t.text)) &&
         punct(i + 1, '.') &&
         ident(i + 2) &&
@@ -229,10 +235,12 @@ FrameworkSchemaScan scanFrameworkSchema(
         for (final f in frames)
           if (f.key != null) f.key!,
       ];
-      final self = t.text != 'resourcevalidator';
+      final self = !configValidatorKinds.contains(t.text);
       final paths = parseFrameworkPaths(toks, i + 4, close, here);
       if (paths == null || (self && here.isEmpty)) {
-        unresolved++;
+        unresolvedGroupSites.add(
+          '${here.join('.')} ${t.text}.${toks[i + 2].text}',
+        );
       } else {
         final members = [
           for (final m in [if (self) here, ...paths]) m.join('.'),
@@ -325,7 +333,8 @@ FrameworkSchemaScan scanFrameworkSchema(
     groups: split(groups.exactlyOne),
     atMostOne: split(groups.atMostOne),
     unsealed: groups.unsealed,
-    unresolved: unresolved,
+    unresolvedGroupSites: unresolvedGroupSites,
+    unresolved: unresolvedGroupSites.length,
   );
 }
 
@@ -643,20 +652,21 @@ dart tool/extract_provider_hints.dart \\
 ''';
 
 const _frameworkSources =
-    '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource\n'
-    'schemas under `internal/services/`, and the `switch` over an attribute\n'
-    'in `Create` whose `default:` is an error';
+    '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource and\n'
+    'data source schemas under `internal/services/`, and the `switch` over an\n'
+    'attribute in `Create` whose `default:` is an error';
 const _flatFrameworkSources =
-    '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource\n'
-    'schemas under `internal/provider/`, also through a helper function or a\n'
-    'slice, with an imported Go module\'s constants read at the version the\n'
-    'provider\'s `go.mod` requires';
+    '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource and\n'
+    'data source schemas under `internal/provider/`, also through a helper\n'
+    'function or a slice, with an imported Go module\'s constants read at the\n'
+    'version the provider\'s `go.mod` requires';
 const _frameworkGroups =
     '\n\n`exactly_one_of_groups` lists the input sets the provider requires\n'
     'exactly one of (`<kind>validator.ExactlyOneOf` on an attribute or\n'
     '`resourcevalidator.ExactlyOneOf` in `ConfigValidators`, or an\n'
     '`AtLeastOneOf` set whose members all pairwise `ConflictsWith` /\n'
-    '`Conflicting`), as dotted paths that share one parent block; `wrap`\n'
+    '`Conflicting`, or the `account_id` / `zone_id` pair that `Create` or\n'
+    '`Read` branches on), as dotted paths that share one parent block; `wrap`\n'
     'turns each into a required sealed type. `at_most_one_of_groups` lists\n'
     'the other sets of one block\'s inputs that pairwise `ConflictsWith` /\n'
     '`Conflicting` (and conflict with nothing else): the provider accepts\n'
@@ -692,9 +702,9 @@ const _azurermSources =
 const _awsSources =
     '`enum.Validate[T]`, `fwtypes.StringEnumType[T]`,\n'
     '`validation.StringInSlice` and `stringvalidator.OneOf` in the resource\n'
-    'schemas under `internal/service/`, with `T`\'s members read from the\n'
-    'aws-sdk-go-v2 `types/enums.go` at the version the provider\'s `go.mod`\n'
-    'requires';
+    'and data source schemas under `internal/service/`, with `T`\'s members\n'
+    'read from the aws-sdk-go-v2 `types/enums.go` at the version the\n'
+    'provider\'s `go.mod` requires';
 
 Map<String, String> readUnresolvedLedger(
   String provider, {
@@ -759,12 +769,13 @@ Future<Directory> _download(String repo, String version) async {
   return tmp;
 }
 
-/// Scans a plugin-framework provider whose resources live under
-/// `internal/services/`.
+/// Scans a plugin-framework provider that keeps its resources and data sources
+/// under `internal/services/`. Each of [dataSourceTypes] must have a source.
 AwsHintsScan scanFrameworkProvider(
   Directory root, {
   required String provider,
   required Iterable<String> knownTypes,
+  Iterable<String> dataSourceTypes = const [],
 }) {
   final services = Directory(p.join(root.path, 'internal', 'services'));
   if (!services.existsSync()) {
@@ -781,73 +792,96 @@ AwsHintsScan scanFrameworkProvider(
   final sets = FrameworkValueSets(root, module, external: (_) => null);
   final dirs = services.listSync().whereType<Directory>().toList()
     ..sort((a, b) => a.path.compareTo(b.path));
-  final sources = [
-    for (final dir in dirs)
-      for (final source in resourceSources(dir))
-        (source: source, typeNameSrc: source.typeName.readAsStringSync()),
-  ];
-  final claimed = {
-    for (final s in sources)
-      ?resourceTypeName(s.typeNameSrc, provider: provider),
-  };
-  final unclaimed = [
-    for (final t in knownTypes)
-      if (!claimed.contains(t)) t,
-  ];
   final result = AwsHintsScan({});
-  for (final s in sources) {
-    final types = resourceTypeNames(
-      s.typeNameSrc,
-      provider: provider,
-      knownTypes: unclaimed,
-    );
-    if (types.isEmpty) continue;
-    final sourcePath = p.relative(s.source.schema.path, from: root.path);
-    final src = s.source.schema.readAsStringSync();
-    final imports = parseGoImports(src);
-    final packageDir = p.posix.joinAll(
-      p.split(p.relative(s.source.schema.parent.path, from: root.path)),
-    );
-    final FrameworkSchemaScan scan;
-    try {
-      scan = scanFrameworkSchema(
-        src,
-        readValueSet: (toks, i) => sets.read(
-          toks,
-          i,
-          imports: imports,
-          packagePath: '$module/$packageDir',
-        ),
-      );
-    } on FormatException catch (e) {
-      throw FormatException('$sourcePath: ${e.message}');
-    }
-    result
-      ..groupValidators += scan.groups.length + scan.atMostOne.length
-      ..unresolvedGroups += scan.unresolved;
-    final switches = scanCreateSwitches(s.source.typeName);
-    final validated = {
-      for (final h in scan.hints) h.dotted,
-      ...scan.unresolvedSites,
+  for (final (kind, known, sourcesOf) in [
+    (WrapperOverrideKind.resource, knownTypes, resourceSources),
+    (WrapperOverrideKind.dataSource, dataSourceTypes, dataSourceSources),
+  ]) {
+    final sources = [
+      for (final dir in dirs)
+        for (final source in sourcesOf(dir))
+          (source: source, typeNameSrc: source.typeName.readAsStringSync()),
+    ];
+    final claimed = {
+      for (final s in sources)
+        ?resourceTypeName(s.typeNameSrc, provider: provider),
     };
-    for (final type in types) {
-      result.unresolvedSites.addAll([
-        for (final site in scan.unresolvedSites) '$type $site',
-        for (final site in switches.unresolvedSites)
-          if (!validated.contains(site)) '$type $site',
-      ]);
-      result.byType[type] = (
-        sourcePath: sourcePath,
-        hints: [
-          ...scan.hints,
-          for (final h in switches.hints)
-            if (!validated.contains(h.dotted)) h,
-        ],
-        groups: scan.groups,
-        atMostOne: scan.atMostOne,
+    final unclaimed = [
+      for (final t in known)
+        if (!claimed.contains(t)) t,
+    ];
+    for (final s in sources) {
+      final types = resourceTypeNames(
+        s.typeNameSrc,
+        provider: provider,
+        knownTypes: unclaimed,
       );
-      result.unsealed.addAll([for (final u in scan.unsealed) '$type $u']);
+      if (types.isEmpty) continue;
+      final sourcePath = p.relative(s.source.schema.path, from: root.path);
+      final src = s.source.schema.readAsStringSync();
+      final imports = parseGoImports(src);
+      final packageDir = p.posix.joinAll(
+        p.split(p.relative(s.source.schema.parent.path, from: root.path)),
+      );
+      final FrameworkSchemaScan scan;
+      try {
+        scan = scanFrameworkSchema(
+          src,
+          readValueSet: (toks, i) => sets.read(
+            toks,
+            i,
+            imports: imports,
+            packagePath: '$module/$packageDir',
+          ),
+        );
+      } on FormatException catch (e) {
+        throw FormatException('$sourcePath: ${e.message}');
+      }
+      final groups = withScopeBranches(
+        scan,
+        scanScopeBranches(s.source.typeName, kind),
+      );
+      result
+        ..groupValidators += groups.exactlyOne.length + groups.atMostOne.length
+        ..unresolvedGroups += scan.unresolved;
+      final SwitchValueSets switches = kind == WrapperOverrideKind.resource
+          ? scanCreateSwitches(s.source.typeName)
+          : (hints: const [], unresolvedSites: const []);
+      final validated = {
+        for (final h in scan.hints) h.dotted,
+        ...scan.unresolvedSites,
+      };
+      for (final type in types) {
+        final label = kind.label(type);
+        result.unresolvedSites.addAll([
+          for (final site in scan.unresolvedSites) '$label $site',
+          for (final site in switches.unresolvedSites)
+            if (!validated.contains(site)) '$label $site',
+          if (kind == WrapperOverrideKind.dataSource)
+            for (final site in scan.unresolvedGroupSites) '$label $site',
+        ]);
+        result.of(kind)[type] = (
+          sourcePath: sourcePath,
+          hints: [
+            ...scan.hints,
+            for (final h in switches.hints)
+              if (!validated.contains(h.dotted)) h,
+          ],
+          groups: groups.exactlyOne,
+          atMostOne: groups.atMostOne,
+        );
+        result.unsealed.addAll([for (final u in scan.unsealed) '$label $u']);
+      }
     }
+  }
+  final unnamed = [
+    for (final type in dataSourceTypes)
+      if (!result.dataSourcesByType.containsKey(type)) type,
+  ];
+  if (unnamed.isNotEmpty) {
+    throw FormatException(
+      'no internal/services/*/*data_source.go names ${unnamed.join(', ')}',
+    );
   }
   return result;
 }
@@ -912,7 +946,7 @@ Future<void> main(List<String> args) async {
       : _HintDialect.framework;
   final found = byKind((_) => <String, AwsTypeHints>{});
   final unsealed = <String>[];
-  var blockLimits = const <String, BlockLimits>{};
+  var blockLimits = byKind((_) => <String, BlockLimits>{});
   if (dialect == _HintDialect.aws) {
     var sdk = sdkDir;
     if (sdk == null) {
@@ -923,12 +957,21 @@ Future<void> main(List<String> args) async {
         _fail(_exitFetch, 'aws-sdk-go-v2 enums: $e');
       }
     }
-    final scan = scanAwsProvider(root, sdkDir: sdk);
-    found.resources.addAll(scan.byType);
+    final scan = scanAwsProvider(
+      root,
+      sdkDir: sdk,
+      inSchema: (type, path) => switch (schemas.dataSources[type]) {
+        null => false,
+        final block => _hasPath(block, path),
+      },
+    );
+    for (final kind in WrapperOverrideKind.values) {
+      found.of(kind).addAll(scan.of(kind));
+    }
     unsealed.addAll(scan.unsealed);
     print(
       'extract_provider_hints: ${scan.validators} value-set validator(s) '
-      'in resource schemas, ${scan.unresolved} not evaluable (dropped); '
+      'in resource and data source schemas, ${scan.unresolved} not evaluable (dropped); '
       '${scan.openSets} Any(...) alternative(s) skipped',
     );
     print(
@@ -936,16 +979,24 @@ Future<void> main(List<String> args) async {
       'validator(s), ${scan.unresolvedGroups} relation validator(s) not '
       'evaluable (dropped)',
     );
-    final unread = unreadBlockLimits(
-      schemas.resources,
-      scan.blockLimits,
-      scanned: scan.byType.keys.toSet(),
-    );
-    for (final MapEntry(:key, :value) in unread.entries) {
-      print('block limit not read: $key ($value)');
+    final sites = [...scan.unresolvedSites];
+    for (final kind in WrapperOverrideKind.values) {
+      final unread = unreadBlockLimits(
+        schemas.of(kind),
+        scan.blockLimits.of(kind),
+        scanned: scan.of(kind).keys.toSet(),
+      );
+      for (final MapEntry(:key, :value) in unread.entries) {
+        print('block limit not read: ${kind.label(key)} ($value)');
+        sites.add(kind.label(key));
+      }
+    }
+    for (final site in scan.unread) {
+      print('validator not read: $site');
+      if (site.startsWith('data.')) sites.add(site);
     }
     final unresolved = unresolvedSiteErrors(
-      unread.keys.toList(),
+      sites,
       readUnresolvedLedger(provider),
     );
     if (unresolved.isNotEmpty) {
@@ -1010,6 +1061,7 @@ Future<void> main(List<String> args) async {
         root,
         provider: provider,
         knownTypes: schemas.resources.keys,
+        dataSourceTypes: schemas.dataSources.keys,
       );
     } on FileSystemException catch (e) {
       _fail(_exitFetch, '${e.message} under ${e.path}');
@@ -1023,11 +1075,14 @@ Future<void> main(List<String> args) async {
     if (unresolved.isNotEmpty) {
       _fail(_exitData, unresolved.join('\n'));
     }
-    found.resources.addAll(scan.byType);
+    for (final kind in WrapperOverrideKind.values) {
+      found.of(kind).addAll(scan.of(kind));
+    }
     unsealed.addAll(scan.unsealed);
     print(
       'extract_provider_hints: ${scan.groupValidators} exactly-one / '
-      'at-most-one group(s) in resource schemas, ${scan.unresolvedGroups} '
+      'at-most-one group(s) in resource and data source schemas, '
+      '${scan.unresolvedGroups} '
       'relation validator(s) not evaluable (dropped)',
     );
   }
@@ -1072,6 +1127,22 @@ final class HintsWriteReport {
   final skipped = <String>[];
 }
 
+bool _hasPath(Map<String, dynamic> block, List<String> path) {
+  Map<String, dynamic>? current = block;
+  for (final name in path) {
+    if (current == null) return false;
+    final attributes = current['attributes'] as Map<String, dynamic>?;
+    final blocks = current['block_types'] as Map<String, dynamic>?;
+    final attribute = attributes?[name] as Map<String, dynamic>?;
+    final nested = blocks?[name] as Map<String, dynamic>?;
+    if (attribute == null && nested == null) return false;
+    current =
+        (attribute?['nested_type'] ?? nested?['block'])
+            as Map<String, dynamic>?;
+  }
+  return true;
+}
+
 bool _isListBlock(Map<String, dynamic> block, List<String> path) {
   Map<String, dynamic>? current = block;
   Map<String, dynamic>? body;
@@ -1091,7 +1162,10 @@ HintsWriteReport writeProviderHints({
   required ByKind<Map<String, AwsTypeHints>> found,
   required ByKind<Map<String, Map<String, dynamic>>> schemas,
   required String readme,
-  Map<String, BlockLimits> blockLimits = const {},
+  ByKind<Map<String, BlockLimits>> blockLimits = (
+    resources: const {},
+    dataSources: const {},
+  ),
 }) {
   final root = Directory(providerHintsDir(schemaDir, .resource));
   if (root.existsSync()) root.deleteSync(recursive: true);
@@ -1142,9 +1216,7 @@ HintsWriteReport writeProviderHints({
             notString.add('$label.${h.dotted}');
         }
       }
-      final limits = kind == WrapperOverrideKind.resource
-          ? blockLimits[type] ?? const <String, BlockLimit>{}
-          : const <String, BlockLimit>{};
+      final limits = blockLimits.of(kind)[type] ?? const <String, BlockLimit>{};
       final listed = <String, BlockLimit>{};
       for (final MapEntry(key: path, value: limit) in limits.entries) {
         if (!limit.required && !limit.single) continue;

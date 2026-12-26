@@ -33,9 +33,15 @@ export 'src/data/aws_ec2_host.dart' show DataAwsEc2Host, DataEc2HostFilter;
 export 'src/data/aws_ec2_hosts.dart' show DataAwsEc2Hosts, DataEc2HostsFilter;
 export 'src/data/aws_ec2_instance_type.dart' show DataAwsEc2InstanceType;
 export 'src/data/aws_ec2_instance_type_offering.dart'
-    show DataAwsEc2InstanceTypeOffering, DataEc2InstanceTypeOfferingFilter;
+    show
+        DataAwsEc2InstanceTypeOffering,
+        DataEc2InstanceTypeOfferingFilter,
+        DataEc2InstanceTypeOfferingLocationType;
 export 'src/data/aws_ec2_instance_type_offerings.dart'
-    show DataAwsEc2InstanceTypeOfferings, DataEc2InstanceTypeOfferingsFilter;
+    show
+        DataAwsEc2InstanceTypeOfferings,
+        DataEc2InstanceTypeOfferingsFilter,
+        DataEc2InstanceTypeOfferingsLocationType;
 export 'src/data/aws_ec2_instance_types.dart'
     show DataAwsEc2InstanceTypes, DataEc2InstanceTypesFilter;
 export 'src/data/aws_ec2_local_gateway.dart'
@@ -176,7 +182,13 @@ export 'src/data/aws_vpc_endpoint.dart'
 export 'src/data/aws_vpc_endpoint_associations.dart'
     show DataAwsVpcEndpointAssociations;
 export 'src/data/aws_vpc_endpoint_service.dart'
-    show DataAwsVpcEndpointService, DataVpcEndpointServiceFilter;
+    show
+        DataAwsVpcEndpointService,
+        DataVpcEndpointServiceFilter,
+        DataVpcEndpointServiceLookup,
+        DataVpcEndpointServiceLookupService,
+        DataVpcEndpointServiceLookupServiceName,
+        DataVpcEndpointServiceType;
 export 'src/data/aws_vpc_ipam.dart' show DataAwsVpcIpam;
 export 'src/data/aws_vpc_ipam_pool.dart'
     show DataAwsVpcIpamPool, DataVpcIpamPoolFilter;
@@ -235,6 +247,7 @@ export 'src/ec2/aws_customer_gateway.dart'
 export 'src/ec2/aws_default_network_acl.dart'
     show
         AwsDefaultNetworkAcl,
+        DefaultNetworkAclAction,
         DefaultNetworkAclEgress,
         DefaultNetworkAclIngress;
 export 'src/ec2/aws_default_route_table.dart' show AwsDefaultRouteTable;
@@ -249,10 +262,12 @@ export 'src/ec2/aws_ebs_encryption_by_default.dart'
     show AwsEbsEncryptionByDefault;
 export 'src/ec2/aws_ebs_fast_snapshot_restore.dart'
     show AwsEbsFastSnapshotRestore;
-export 'src/ec2/aws_ebs_snapshot.dart' show AwsEbsSnapshot;
+export 'src/ec2/aws_ebs_snapshot.dart'
+    show AwsEbsSnapshot, EbsSnapshotStorageTier;
 export 'src/ec2/aws_ebs_snapshot_block_public_access.dart'
     show AwsEbsSnapshotBlockPublicAccess, EbsSnapshotBlockPublicAccessState;
-export 'src/ec2/aws_ebs_snapshot_copy.dart' show AwsEbsSnapshotCopy;
+export 'src/ec2/aws_ebs_snapshot_copy.dart'
+    show AwsEbsSnapshotCopy, EbsSnapshotCopyStorageTier;
 export 'src/ec2/aws_ebs_snapshot_import.dart'
     show
         AwsEbsSnapshotImport,
@@ -262,6 +277,7 @@ export 'src/ec2/aws_ebs_snapshot_import.dart'
         EbsSnapshotImportSource,
         EbsSnapshotImportSourceUrl,
         EbsSnapshotImportSourceUserBucket,
+        EbsSnapshotImportStorageTier,
         EbsSnapshotImportUserBucket;
 export 'src/ec2/aws_ebs_volume.dart' show AwsEbsVolume;
 export 'src/ec2/aws_ebs_volume_copy.dart'
@@ -349,9 +365,11 @@ export 'src/ec2/aws_ec2_fleet.dart'
         Ec2FleetNetworkBandwidthGbps,
         Ec2FleetNetworkInterfaceCount,
         Ec2FleetOnDemandOptions,
+        Ec2FleetOnDemandOptionsAllocationStrategy,
         Ec2FleetOverride,
         Ec2FleetReplacementStrategy,
         Ec2FleetSpotOptions,
+        Ec2FleetSpotOptionsAllocationStrategy,
         Ec2FleetTargetCapacitySpecification,
         Ec2FleetTargetCapacityUnitType,
         Ec2FleetTotalLocalStorageGb,
@@ -740,15 +758,22 @@ export 'src/ec2/aws_placement_group.dart'
 export 'src/ec2/aws_route.dart'
     show
         AwsRoute,
-        RouteCarrierIpv6,
-        RouteCarrierIpv6CarrierGatewayId,
-        RouteCarrierIpv6DestinationIpv6CidrBlock,
-        RouteIpv4Egress,
-        RouteIpv4EgressDestinationCidrBlock,
-        RouteIpv4EgressOnlyGatewayId,
-        RoutePrefixListEndpoint,
-        RoutePrefixListEndpointDestinationPrefixListId,
-        RoutePrefixListEndpointVpcEndpointId;
+        RouteDestination,
+        RouteDestinationCidrBlock,
+        RouteDestinationIpv6CidrBlock,
+        RouteDestinationPrefixListId,
+        RouteTarget,
+        RouteTargetCarrierGatewayId,
+        RouteTargetCoreNetworkArn,
+        RouteTargetEgressOnlyGatewayId,
+        RouteTargetGatewayId,
+        RouteTargetLocalGatewayId,
+        RouteTargetNatGatewayId,
+        RouteTargetNetworkInterfaceId,
+        RouteTargetOdbNetworkArn,
+        RouteTargetTransitGatewayId,
+        RouteTargetVpcEndpointId,
+        RouteTargetVpcPeeringConnectionId;
 export 'src/ec2/aws_route_table.dart' show AwsRouteTable;
 export 'src/ec2/aws_route_table_association.dart'
     show
@@ -836,6 +861,7 @@ export 'src/ec2/aws_spot_instance_request.dart'
         SpotInstanceRequestIdentifier,
         SpotInstanceRequestIdentifierId,
         SpotInstanceRequestIdentifierName,
+        SpotInstanceRequestInstanceInterruptionBehavior,
         SpotInstanceRequestInstanceMetadataTags,
         SpotInstanceRequestInterfaceType,
         SpotInstanceRequestLaunchTemplate,
@@ -850,6 +876,7 @@ export 'src/ec2/aws_spot_instance_request.dart'
         SpotInstanceRequestPrivateDnsNameOptions,
         SpotInstanceRequestRootBlockDevice,
         SpotInstanceRequestSecondaryNetworkInterface,
+        SpotInstanceRequestSpotType,
         SpotInstanceRequestTenancy,
         SpotInstanceRequestUserData,
         SpotInstanceRequestUserDataBase64,
@@ -1014,7 +1041,9 @@ export 'src/ec2/aws_vpn_concentrator.dart'
 export 'src/ec2/aws_vpn_connection.dart'
     show
         AwsVpnConnection,
+        VpnConnectionBgpLogOutputFormat,
         VpnConnectionCloudwatchLogOptions,
+        VpnConnectionLogOutputFormat,
         VpnConnectionOutsideIpAddressType,
         VpnConnectionPresharedKeyStorage,
         VpnConnectionTunnel1DpdTimeoutAction,

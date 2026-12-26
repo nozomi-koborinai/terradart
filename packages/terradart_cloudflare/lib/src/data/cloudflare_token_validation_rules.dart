@@ -9,6 +9,77 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_token_validation_rules`.
 const Set<String> _cloudflareTokenValidationRulesSensitive = <String>{};
 
+/// Exactly one of `rule_id`, `filter` on `data.cloudflare_token_validation_rules`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.ruleId(...)`.
+sealed class DataTokenValidationRulesLookup {
+  const DataTokenValidationRulesLookup();
+
+  /// Sets `rule_id`.
+  const factory DataTokenValidationRulesLookup.ruleId(TfArg<String> ruleId) =
+      DataTokenValidationRulesLookupRuleId;
+
+  /// Sets `filter`.
+  const factory DataTokenValidationRulesLookup.filter(
+    DataTokenValidationRulesFilter filter,
+  ) = DataTokenValidationRulesLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataTokenValidationRulesLookup.ruleId] choice: sets `rule_id`.
+final class DataTokenValidationRulesLookupRuleId
+    extends DataTokenValidationRulesLookup {
+  const DataTokenValidationRulesLookupRuleId(this.ruleId);
+
+  final TfArg<String> ruleId;
+
+  @internal
+  @override
+  String get blockKey => 'rule_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'rule_id': ruleId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'rule_id': ruleId};
+}
+
+/// The [DataTokenValidationRulesLookup.filter] choice: sets `filter`.
+final class DataTokenValidationRulesLookupFilter
+    extends DataTokenValidationRulesLookup {
+  const DataTokenValidationRulesLookupFilter(this.filter);
+
+  final DataTokenValidationRulesFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_token_validation_rules` (derived from provider schema).
 @immutable
@@ -74,19 +145,14 @@ extension type const DataTokenValidationRulesFilterAction._(TfArg<String> _)
 final class DataCloudflareTokenValidationRules extends Data {
   DataCloudflareTokenValidationRules(
     super.localName, {
-    TfArg<String>? ruleId,
+    required DataTokenValidationRulesLookup lookup,
     RefTo<CloudflareZone>? zoneId,
-    DataTokenValidationRulesFilter? filter,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'rule_id': ?ruleId,
-           'zone_id': ?zoneId?.encodeAs('id'),
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {...lookup.argMap, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_token_validation_rules';

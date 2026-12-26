@@ -7,11 +7,28 @@ import '../auditmanager/aws_auditmanager_framework.dart';
 /// Sensitive field paths for `aws_auditmanager_framework`.
 const Set<String> _awsAuditmanagerFrameworkSensitive = <String>{};
 
+/// Data Auditmanager Framework enum for `framework_type`.
+extension type const DataAuditmanagerFrameworkType._(TfArg<String> _)
+    implements TfArg<String> {
+  DataAuditmanagerFrameworkType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataAuditmanagerFrameworkType.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataAuditmanagerFrameworkType.arg(TfArg<String> arg) : this._(arg);
+
+  static const standard = DataAuditmanagerFrameworkType._(
+    TfArgLiteral('Standard'),
+  );
+  static const custom = DataAuditmanagerFrameworkType._(TfArgLiteral('Custom'));
+
+  static const List<DataAuditmanagerFrameworkType> values = [standard, custom];
+}
+
 /// Factory wrapper for `aws_auditmanager_framework`.
 final class DataAwsAuditmanagerFramework extends Data {
   DataAwsAuditmanagerFramework(
     super.localName, {
-    required TfArg<String> frameworkType,
+    required DataAuditmanagerFrameworkType frameworkType,
     required TfArg<String> name,
     TfArg<String>? region,
     super.dependsOn,

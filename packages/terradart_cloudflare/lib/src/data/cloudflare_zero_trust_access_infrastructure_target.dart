@@ -10,6 +10,78 @@ import '../zero_trust/cloudflare_zero_trust_access_infrastructure_target.dart';
 const Set<String> _cloudflareZeroTrustAccessInfrastructureTargetSensitive =
     <String>{};
 
+/// Exactly one of `target_id`, `filter` on `data.cloudflare_zero_trust_access_infrastructure_target`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.targetId(...)`.
+sealed class DataZeroTrustAccessInfrastructureTargetLookup {
+  const DataZeroTrustAccessInfrastructureTargetLookup();
+
+  /// Sets `target_id`.
+  const factory DataZeroTrustAccessInfrastructureTargetLookup.targetId(
+    TfArg<String> targetId,
+  ) = DataZeroTrustAccessInfrastructureTargetLookupTargetId;
+
+  /// Sets `filter`.
+  const factory DataZeroTrustAccessInfrastructureTargetLookup.filter(
+    DataZeroTrustAccessInfrastructureTargetFilter filter,
+  ) = DataZeroTrustAccessInfrastructureTargetLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataZeroTrustAccessInfrastructureTargetLookup.targetId] choice: sets `target_id`.
+final class DataZeroTrustAccessInfrastructureTargetLookupTargetId
+    extends DataZeroTrustAccessInfrastructureTargetLookup {
+  const DataZeroTrustAccessInfrastructureTargetLookupTargetId(this.targetId);
+
+  final TfArg<String> targetId;
+
+  @internal
+  @override
+  String get blockKey => 'target_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'target_id': targetId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'target_id': targetId};
+}
+
+/// The [DataZeroTrustAccessInfrastructureTargetLookup.filter] choice: sets `filter`.
+final class DataZeroTrustAccessInfrastructureTargetLookupFilter
+    extends DataZeroTrustAccessInfrastructureTargetLookup {
+  const DataZeroTrustAccessInfrastructureTargetLookupFilter(this.filter);
+
+  final DataZeroTrustAccessInfrastructureTargetFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_zero_trust_access_infrastructure_target` (derived from provider schema).
 @immutable
@@ -157,18 +229,13 @@ final class DataCloudflareZeroTrustAccessInfrastructureTarget extends Data {
   DataCloudflareZeroTrustAccessInfrastructureTarget(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? targetId,
-    DataZeroTrustAccessInfrastructureTargetFilter? filter,
+    required DataZeroTrustAccessInfrastructureTargetLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'target_id': ?targetId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType =

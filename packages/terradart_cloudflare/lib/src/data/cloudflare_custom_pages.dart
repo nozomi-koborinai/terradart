@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
@@ -61,6 +62,79 @@ extension type const DataCustomPagesIdentifier._(TfArg<String> _)
   ];
 }
 
+/// Exactly one of `account_id`, `zone_id` on `data.cloudflare_custom_pages`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class DataCustomPagesScope {
+  const DataCustomPagesScope();
+
+  /// Sets `account_id`.
+  const factory DataCustomPagesScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = DataCustomPagesScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory DataCustomPagesScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      DataCustomPagesScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCustomPagesScope.accountId] choice: sets `account_id`.
+final class DataCustomPagesScopeAccountId extends DataCustomPagesScope {
+  const DataCustomPagesScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [DataCustomPagesScope.zoneId] choice: sets `zone_id`.
+final class DataCustomPagesScopeZoneId extends DataCustomPagesScope {
+  const DataCustomPagesScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Factory wrapper for `cloudflare_custom_pages`.
 ///
 /// Accepted Permissions
@@ -70,19 +144,14 @@ extension type const DataCustomPagesIdentifier._(TfArg<String> _)
 final class DataCloudflareCustomPages extends Data {
   DataCloudflareCustomPages(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required DataCustomPagesScope scope,
     required DataCustomPagesIdentifier identifier,
-    RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'identifier': identifier,
-           'zone_id': ?zoneId?.encodeAs('id'),
-         },
+         argMap: {...scope.argMap, 'identifier': identifier},
        );
 
   static const String tfType = 'cloudflare_custom_pages';

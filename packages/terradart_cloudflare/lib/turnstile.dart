@@ -10,6 +10,9 @@ export 'src/data/cloudflare_turnstile_widget.dart'
         DataCloudflareTurnstileWidget,
         DataTurnstileWidgetDirection,
         DataTurnstileWidgetFilter,
+        DataTurnstileWidgetLookup,
+        DataTurnstileWidgetLookupFilter,
+        DataTurnstileWidgetLookupSitekey,
         DataTurnstileWidgetOrder;
 export 'src/data/cloudflare_turnstile_widgets.dart'
     show

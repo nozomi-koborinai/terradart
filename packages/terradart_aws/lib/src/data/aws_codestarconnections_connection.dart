@@ -1,5 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../codestarconnections/aws_codestarconnections_connection.dart';
@@ -7,12 +8,80 @@ import '../codestarconnections/aws_codestarconnections_connection.dart';
 /// Sensitive field paths for `aws_codestarconnections_connection`.
 const Set<String> _awsCodestarconnectionsConnectionSensitive = <String>{};
 
+/// Exactly one of `arn`, `name` on `data.aws_codestarconnections_connection`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.arn(...)`.
+sealed class DataCodestarconnectionsConnectionLookup {
+  const DataCodestarconnectionsConnectionLookup();
+
+  /// Sets `arn`.
+  const factory DataCodestarconnectionsConnectionLookup.arn(TfArg<String> arn) =
+      DataCodestarconnectionsConnectionLookupArn;
+
+  /// Sets `name`.
+  const factory DataCodestarconnectionsConnectionLookup.name(
+    TfArg<String> name,
+  ) = DataCodestarconnectionsConnectionLookupName;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataCodestarconnectionsConnectionLookup.arn] choice: sets `arn`.
+final class DataCodestarconnectionsConnectionLookupArn
+    extends DataCodestarconnectionsConnectionLookup {
+  const DataCodestarconnectionsConnectionLookupArn(this.arn);
+
+  final TfArg<String> arn;
+
+  @internal
+  @override
+  String get blockKey => 'arn';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'arn': arn.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'arn': arn};
+}
+
+/// The [DataCodestarconnectionsConnectionLookup.name] choice: sets `name`.
+final class DataCodestarconnectionsConnectionLookupName
+    extends DataCodestarconnectionsConnectionLookup {
+  const DataCodestarconnectionsConnectionLookupName(this.name);
+
+  final TfArg<String> name;
+
+  @internal
+  @override
+  String get blockKey => 'name';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'name': name};
+}
+
 /// Factory wrapper for `aws_codestarconnections_connection`.
 final class DataAwsCodestarconnectionsConnection extends Data {
   DataAwsCodestarconnectionsConnection(
     super.localName, {
-    TfArg<String>? arn,
-    TfArg<String>? name,
+    required DataCodestarconnectionsConnectionLookup lookup,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     super.dependsOn,
@@ -20,7 +89,7 @@ final class DataAwsCodestarconnectionsConnection extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'arn': ?arn, 'name': ?name, 'region': ?region, 'tags': ?tags},
+         argMap: {...lookup.argMap, 'region': ?region, 'tags': ?tags},
        );
 
   static const String tfType = 'aws_codestarconnections_connection';

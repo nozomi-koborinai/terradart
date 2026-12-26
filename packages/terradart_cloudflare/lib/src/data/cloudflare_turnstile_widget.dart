@@ -9,6 +9,75 @@ import '../turnstile/cloudflare_turnstile_widget.dart';
 /// Sensitive field paths for `cloudflare_turnstile_widget`.
 const Set<String> _cloudflareTurnstileWidgetSensitive = <String>{'secret'};
 
+/// Exactly one of `sitekey`, `filter` on `data.cloudflare_turnstile_widget`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.sitekey(...)`.
+sealed class DataTurnstileWidgetLookup {
+  const DataTurnstileWidgetLookup();
+
+  /// Sets `sitekey`.
+  const factory DataTurnstileWidgetLookup.sitekey(TfArg<String> sitekey) =
+      DataTurnstileWidgetLookupSitekey;
+
+  /// Sets `filter`.
+  const factory DataTurnstileWidgetLookup.filter(
+    DataTurnstileWidgetFilter filter,
+  ) = DataTurnstileWidgetLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataTurnstileWidgetLookup.sitekey] choice: sets `sitekey`.
+final class DataTurnstileWidgetLookupSitekey extends DataTurnstileWidgetLookup {
+  const DataTurnstileWidgetLookupSitekey(this.sitekey);
+
+  final TfArg<String> sitekey;
+
+  @internal
+  @override
+  String get blockKey => 'sitekey';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'sitekey': sitekey.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'sitekey': sitekey};
+}
+
+/// The [DataTurnstileWidgetLookup.filter] choice: sets `filter`.
+final class DataTurnstileWidgetLookupFilter extends DataTurnstileWidgetLookup {
+  const DataTurnstileWidgetLookupFilter(this.filter);
+
+  final DataTurnstileWidgetFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_turnstile_widget` (derived from provider schema).
 @immutable
@@ -81,18 +150,13 @@ final class DataCloudflareTurnstileWidget extends Data {
   DataCloudflareTurnstileWidget(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? sitekey,
-    DataTurnstileWidgetFilter? filter,
+    required DataTurnstileWidgetLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'sitekey': ?sitekey,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_turnstile_widget';

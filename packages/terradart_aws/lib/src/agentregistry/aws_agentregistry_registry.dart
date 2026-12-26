@@ -130,15 +130,14 @@ extension type const AgentregistryRegistryAuthorizerType._(TfArg<String> _)
 @immutable
 final class AgentregistryRegistryAuthorizerConfiguration {
   const AgentregistryRegistryAuthorizerConfiguration({
-    this.customJwtAuthorizer,
+    required this.customJwtAuthorizer,
   });
 
-  final AgentregistryRegistryCustomJwtAuthorizer? customJwtAuthorizer;
+  final AgentregistryRegistryCustomJwtAuthorizer customJwtAuthorizer;
 
   @internal
   Map<String, Object?> encode() => {
-    if (customJwtAuthorizer != null)
-      'custom_jwt_authorizer': [customJwtAuthorizer!.encode()],
+    'custom_jwt_authorizer': [customJwtAuthorizer.encode()],
   };
 }
 

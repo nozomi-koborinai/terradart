@@ -70,7 +70,13 @@ export 'src/account/cloudflare_organization_profile.dart'
     show CloudflareOrganizationProfile;
 export 'src/account/cloudflare_sso_connector.dart' show CloudflareSsoConnector;
 export 'src/data/cloudflare_account.dart'
-    show DataAccountDirection, DataAccountFilter, DataCloudflareAccount;
+    show
+        DataAccountDirection,
+        DataAccountFilter,
+        DataAccountLookup,
+        DataAccountLookupAccountId,
+        DataAccountLookupFilter,
+        DataCloudflareAccount;
 export 'src/data/cloudflare_account_api_token_permission_groups.dart'
     show DataCloudflareAccountApiTokenPermissionGroups;
 export 'src/data/cloudflare_account_api_token_permission_groups_list.dart'
@@ -82,6 +88,9 @@ export 'src/data/cloudflare_account_dns_settings_internal_view.dart'
         DataAccountDnsSettingsInternalViewDirection,
         DataAccountDnsSettingsInternalViewFilter,
         DataAccountDnsSettingsInternalViewFilterName,
+        DataAccountDnsSettingsInternalViewLookup,
+        DataAccountDnsSettingsInternalViewLookupFilter,
+        DataAccountDnsSettingsInternalViewLookupViewId,
         DataAccountDnsSettingsInternalViewMatch,
         DataAccountDnsSettingsInternalViewOrder,
         DataCloudflareAccountDnsSettingsInternalView;
@@ -97,6 +106,9 @@ export 'src/data/cloudflare_account_member.dart'
         DataAccountMemberDirection,
         DataAccountMemberFilter,
         DataAccountMemberFilterStatus,
+        DataAccountMemberLookup,
+        DataAccountMemberLookupFilter,
+        DataAccountMemberLookupMemberId,
         DataAccountMemberOrder,
         DataCloudflareAccountMember;
 export 'src/data/cloudflare_account_members.dart'
@@ -112,16 +124,29 @@ export 'src/data/cloudflare_account_permission_groups.dart'
 export 'src/data/cloudflare_account_role.dart' show DataCloudflareAccountRole;
 export 'src/data/cloudflare_account_roles.dart' show DataCloudflareAccountRoles;
 export 'src/data/cloudflare_account_subscription.dart'
-    show DataCloudflareAccountSubscription;
+    show
+        DataAccountSubscriptionScope,
+        DataAccountSubscriptionScopeAccountId,
+        DataAccountSubscriptionScopeZoneId,
+        DataCloudflareAccountSubscription;
 export 'src/data/cloudflare_account_token.dart'
     show
         DataAccountTokenDirection,
         DataAccountTokenFilter,
+        DataAccountTokenLookup,
+        DataAccountTokenLookupFilter,
+        DataAccountTokenLookupTokenId,
         DataCloudflareAccountToken;
 export 'src/data/cloudflare_account_tokens.dart'
     show DataAccountTokensDirection, DataCloudflareAccountTokens;
 export 'src/data/cloudflare_api_token.dart'
-    show DataApiTokenDirection, DataApiTokenFilter, DataCloudflareApiToken;
+    show
+        DataApiTokenDirection,
+        DataApiTokenFilter,
+        DataApiTokenLookup,
+        DataApiTokenLookupFilter,
+        DataApiTokenLookupTokenId,
+        DataCloudflareApiToken;
 export 'src/data/cloudflare_api_token_permission_groups_list.dart'
     show DataCloudflareApiTokenPermissionGroupsList;
 export 'src/data/cloudflare_oauth_client.dart' show DataCloudflareOauthClient;
@@ -132,6 +157,9 @@ export 'src/data/cloudflare_organization.dart'
         DataOrganizationDirection,
         DataOrganizationFilter,
         DataOrganizationFilterName,
+        DataOrganizationLookup,
+        DataOrganizationLookupFilter,
+        DataOrganizationLookupOrganizationId,
         DataOrganizationMember,
         DataOrganizationOrderBy,
         DataOrganizationParent;

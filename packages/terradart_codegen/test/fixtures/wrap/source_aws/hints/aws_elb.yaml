@@ -8,5 +8,19 @@ properties:
       - "monitor"
       - "defensive"
       - "strictest"
+  - api_name: listener
+    properties:
+      - api_name: instance_protocol
+        enum_values:
+          - "HTTP"
+          - "HTTPS"
+          - "SSL"
+          - "TCP"
+      - api_name: lb_protocol
+        enum_values:
+          - "HTTP"
+          - "HTTPS"
+          - "SSL"
+          - "TCP"
 at_most_one_of_groups:
   - ["name", "name_prefix"]

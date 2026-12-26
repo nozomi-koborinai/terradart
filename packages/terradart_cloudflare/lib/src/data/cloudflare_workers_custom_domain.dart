@@ -10,6 +10,77 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_workers_custom_domain`.
 const Set<String> _cloudflareWorkersCustomDomainSensitive = <String>{};
 
+/// Exactly one of `domain_id`, `filter` on `data.cloudflare_workers_custom_domain`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.domainId(...)`.
+sealed class DataWorkersCustomDomainLookup {
+  const DataWorkersCustomDomainLookup();
+
+  /// Sets `domain_id`.
+  const factory DataWorkersCustomDomainLookup.domainId(TfArg<String> domainId) =
+      DataWorkersCustomDomainLookupDomainId;
+
+  /// Sets `filter`.
+  const factory DataWorkersCustomDomainLookup.filter(
+    DataWorkersCustomDomainFilter filter,
+  ) = DataWorkersCustomDomainLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataWorkersCustomDomainLookup.domainId] choice: sets `domain_id`.
+final class DataWorkersCustomDomainLookupDomainId
+    extends DataWorkersCustomDomainLookup {
+  const DataWorkersCustomDomainLookupDomainId(this.domainId);
+
+  final TfArg<String> domainId;
+
+  @internal
+  @override
+  String get blockKey => 'domain_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'domain_id': domainId.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'domain_id': domainId};
+}
+
+/// The [DataWorkersCustomDomainLookup.filter] choice: sets `filter`.
+final class DataWorkersCustomDomainLookupFilter
+    extends DataWorkersCustomDomainLookup {
+  const DataWorkersCustomDomainLookupFilter(this.filter);
+
+  final DataWorkersCustomDomainFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_workers_custom_domain` (derived from provider schema).
 @immutable
@@ -61,18 +132,13 @@ final class DataCloudflareWorkersCustomDomain extends Data {
   DataCloudflareWorkersCustomDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? domainId,
-    DataWorkersCustomDomainFilter? filter,
+    required DataWorkersCustomDomainLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': accountId.encodeAs('id'),
-           'domain_id': ?domainId,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': accountId.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_workers_custom_domain';

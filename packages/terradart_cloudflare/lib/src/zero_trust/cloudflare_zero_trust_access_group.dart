@@ -13,6 +13,80 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 /// Sensitive field paths for `cloudflare_zero_trust_access_group`.
 const Set<String> _cloudflareZeroTrustAccessGroupSensitive = <String>{};
 
+/// Exactly one of `account_id`, `zone_id` on `cloudflare_zero_trust_access_group`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.accountId(...)`.
+sealed class ZeroTrustAccessGroupScope {
+  const ZeroTrustAccessGroupScope();
+
+  /// Sets `account_id`.
+  const factory ZeroTrustAccessGroupScope.accountId(
+    RefTo<CloudflareAccount> accountId,
+  ) = ZeroTrustAccessGroupScopeAccountId;
+
+  /// Sets `zone_id`.
+  const factory ZeroTrustAccessGroupScope.zoneId(RefTo<CloudflareZone> zoneId) =
+      ZeroTrustAccessGroupScopeZoneId;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [ZeroTrustAccessGroupScope.accountId] choice: sets `account_id`.
+final class ZeroTrustAccessGroupScopeAccountId
+    extends ZeroTrustAccessGroupScope {
+  const ZeroTrustAccessGroupScopeAccountId(this.accountId);
+
+  final RefTo<CloudflareAccount> accountId;
+
+  @internal
+  @override
+  String get blockKey => 'account_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'account_id': accountId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'account_id': accountId.encodeAs('id'),
+  };
+}
+
+/// The [ZeroTrustAccessGroupScope.zoneId] choice: sets `zone_id`.
+final class ZeroTrustAccessGroupScopeZoneId extends ZeroTrustAccessGroupScope {
+  const ZeroTrustAccessGroupScopeZoneId(this.zoneId);
+
+  final RefTo<CloudflareZone> zoneId;
+
+  @internal
+  @override
+  String get blockKey => 'zone_id';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'zone_id': zoneId.encodeAs('id').toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'zone_id': zoneId.encodeAs('id')};
+}
+
 /// Typed helper for the `exclude` block of
 /// `cloudflare_zero_trust_access_group` (derived from provider schema).
 @immutable
@@ -864,10 +938,9 @@ final class ZeroTrustAccessGroupRequire {
 final class CloudflareZeroTrustAccessGroup extends Resource {
   CloudflareZeroTrustAccessGroup(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required ZeroTrustAccessGroupScope scope,
     TfArg<bool>? isDefault,
     required TfArg<String> name,
-    RefTo<CloudflareZone>? zoneId,
     List<ZeroTrustAccessGroupExclude>? exclude,
     required List<ZeroTrustAccessGroupInclude> include,
     List<ZeroTrustAccessGroupRequire>? require,
@@ -878,10 +951,9 @@ final class CloudflareZeroTrustAccessGroup extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
+           ...scope.argMap,
            'is_default': ?isDefault,
            'name': name,
-           'zone_id': ?zoneId?.encodeAs('id'),
            if (exclude != null)
              'exclude': TfArg.literal([for (final e in exclude) e.encode()]),
            'include': TfArg.literal([for (final e in include) e.encode()]),

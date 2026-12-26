@@ -3,6 +3,13 @@
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
 properties:
+  - api_name: health_check
+    properties:
+      - api_name: protocol
+        enum_values:
+          - "HTTP"
+          - "HTTPS"
+          - "TCP"
   - api_name: ip_address_type
     enum_values:
       - "ipv4"

@@ -55,7 +55,12 @@ export 'src/data/cloudflare_security_insights_configuration.dart'
     show DataCloudflareSecurityInsightsConfiguration;
 export 'src/data/cloudflare_security_txt.dart' show DataCloudflareSecurityTxt;
 export 'src/data/cloudflare_user_agent_blocking_rule.dart'
-    show DataCloudflareUserAgentBlockingRule, DataUserAgentBlockingRuleFilter;
+    show
+        DataCloudflareUserAgentBlockingRule,
+        DataUserAgentBlockingRuleFilter,
+        DataUserAgentBlockingRuleLookup,
+        DataUserAgentBlockingRuleLookupFilter,
+        DataUserAgentBlockingRuleLookupUaRuleId;
 export 'src/data/cloudflare_vulnerability_scanner_credential.dart'
     show DataCloudflareVulnerabilityScannerCredential;
 export 'src/data/cloudflare_vulnerability_scanner_credential_set.dart'

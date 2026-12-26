@@ -9,6 +9,84 @@ import '../email/cloudflare_email_routing_address.dart';
 /// Sensitive field paths for `cloudflare_email_routing_address`.
 const Set<String> _cloudflareEmailRoutingAddressSensitive = <String>{};
 
+/// Exactly one of `destination_address_identifier`, `filter` on `data.cloudflare_email_routing_address`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.destinationAddressIdentifier(...)`.
+sealed class DataEmailRoutingAddressLookup {
+  const DataEmailRoutingAddressLookup();
+
+  /// Sets `destination_address_identifier`.
+  const factory DataEmailRoutingAddressLookup.destinationAddressIdentifier(
+    TfArg<String> destinationAddressIdentifier,
+  ) = DataEmailRoutingAddressLookupDestinationAddressIdentifier;
+
+  /// Sets `filter`.
+  const factory DataEmailRoutingAddressLookup.filter(
+    DataEmailRoutingAddressFilter filter,
+  ) = DataEmailRoutingAddressLookupFilter;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [DataEmailRoutingAddressLookup.destinationAddressIdentifier] choice: sets `destination_address_identifier`.
+final class DataEmailRoutingAddressLookupDestinationAddressIdentifier
+    extends DataEmailRoutingAddressLookup {
+  const DataEmailRoutingAddressLookupDestinationAddressIdentifier(
+    this.destinationAddressIdentifier,
+  );
+
+  final TfArg<String> destinationAddressIdentifier;
+
+  @internal
+  @override
+  String get blockKey => 'destination_address_identifier';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'destination_address_identifier': destinationAddressIdentifier.toTfJson(),
+  };
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'destination_address_identifier': destinationAddressIdentifier,
+  };
+}
+
+/// The [DataEmailRoutingAddressLookup.filter] choice: sets `filter`.
+final class DataEmailRoutingAddressLookupFilter
+    extends DataEmailRoutingAddressLookup {
+  const DataEmailRoutingAddressLookupFilter(this.filter);
+
+  final DataEmailRoutingAddressFilter filter;
+
+  @internal
+  @override
+  String get blockKey => 'filter';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'filter': filter.encode()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {
+    'filter': TfArg.literal(filter.encode()),
+  };
+}
+
 /// Typed helper for the `filter` block of
 /// `cloudflare_email_routing_address` (derived from provider schema).
 @immutable
@@ -50,18 +128,13 @@ final class DataCloudflareEmailRoutingAddress extends Data {
   DataCloudflareEmailRoutingAddress(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
-    TfArg<String>? destinationAddressIdentifier,
-    DataEmailRoutingAddressFilter? filter,
+    required DataEmailRoutingAddressLookup lookup,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {
-           'account_id': ?accountId?.encodeAs('id'),
-           'destination_address_identifier': ?destinationAddressIdentifier,
-           if (filter != null) 'filter': TfArg.literal(filter.encode()),
-         },
+         argMap: {'account_id': ?accountId?.encodeAs('id'), ...lookup.argMap},
        );
 
   static const String tfType = 'cloudflare_email_routing_address';

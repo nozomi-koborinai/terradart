@@ -35,6 +35,7 @@ export 'src/apigatewayv2/aws_apigatewayv2_integration.dart'
     show
         Apigatewayv2IntegrationConnectionType,
         Apigatewayv2IntegrationContentHandlingStrategy,
+        Apigatewayv2IntegrationMethod,
         Apigatewayv2IntegrationPassthroughBehavior,
         Apigatewayv2IntegrationPayloadFormatVersion,
         Apigatewayv2IntegrationResponseParameters,
@@ -75,6 +76,11 @@ export 'src/apigatewayv2/aws_apigatewayv2_vpc_link.dart'
     show AwsApigatewayv2VpcLink;
 export 'src/data/aws_apigatewayv2_api.dart' show DataAwsApigatewayv2Api;
 export 'src/data/aws_apigatewayv2_apis.dart' show DataAwsApigatewayv2Apis;
-export 'src/data/aws_apigatewayv2_export.dart' show DataAwsApigatewayv2Export;
+export 'src/data/aws_apigatewayv2_export.dart'
+    show
+        DataApigatewayv2ExportOutputType,
+        DataApigatewayv2ExportSpecification,
+        DataApigatewayv2ExportVersion,
+        DataAwsApigatewayv2Export;
 export 'src/data/aws_apigatewayv2_vpc_link.dart'
     show DataAwsApigatewayv2VpcLink;

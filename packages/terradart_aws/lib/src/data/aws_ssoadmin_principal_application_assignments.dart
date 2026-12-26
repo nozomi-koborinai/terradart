@@ -7,6 +7,33 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _awsSsoadminPrincipalApplicationAssignmentsSensitive =
     <String>{};
 
+/// Data Ssoadmin Principal Application Assignments Principal enum for `principal_type`.
+extension type const DataSsoadminPrincipalApplicationAssignmentsPrincipalType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  DataSsoadminPrincipalApplicationAssignmentsPrincipalType.variable(String name)
+    : this._(TfArg.variable(name));
+  DataSsoadminPrincipalApplicationAssignmentsPrincipalType.expression(
+    String template,
+  ) : this._(TfArg.expression(template));
+  const DataSsoadminPrincipalApplicationAssignmentsPrincipalType.arg(
+    TfArg<String> arg,
+  ) : this._(arg);
+
+  static const user =
+      DataSsoadminPrincipalApplicationAssignmentsPrincipalType._(
+        TfArgLiteral('USER'),
+      );
+  static const group =
+      DataSsoadminPrincipalApplicationAssignmentsPrincipalType._(
+        TfArgLiteral('GROUP'),
+      );
+
+  static const List<DataSsoadminPrincipalApplicationAssignmentsPrincipalType>
+  values = [user, group];
+}
+
 /// Typed helper for the `application_assignments` block of
 /// `aws_ssoadmin_principal_application_assignments` (derived from provider schema).
 @immutable
@@ -23,7 +50,8 @@ final class DataAwsSsoadminPrincipalApplicationAssignments extends Data {
     super.localName, {
     required TfArg<String> instanceArn,
     required TfArg<String> principalId,
-    required TfArg<String> principalType,
+    required DataSsoadminPrincipalApplicationAssignmentsPrincipalType
+    principalType,
     TfArg<String>? region,
     List<DataSsoadminPrincipalApplicationAssignments>? applicationAssignments,
     super.dependsOn,
