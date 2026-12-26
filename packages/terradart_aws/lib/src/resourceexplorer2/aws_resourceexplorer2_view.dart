@@ -24,10 +24,29 @@ final class Resourceexplorer2ViewFilters {
 final class Resourceexplorer2ViewIncludedProperty {
   const Resourceexplorer2ViewIncludedProperty({required this.name});
 
-  final TfArg<String> name;
+  final Resourceexplorer2ViewIncludedPropertyName name;
 
   @internal
   Map<String, Object?> encode() => {'name': name.toTfJson()};
+}
+
+/// `name` — derived from the provider schema description.
+extension type const Resourceexplorer2ViewIncludedPropertyName._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  Resourceexplorer2ViewIncludedPropertyName.variable(String name)
+    : this._(TfArg.variable(name));
+  Resourceexplorer2ViewIncludedPropertyName.expression(String template)
+    : this._(TfArg.expression(template));
+  const Resourceexplorer2ViewIncludedPropertyName.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const tags = Resourceexplorer2ViewIncludedPropertyName._(
+    TfArgLiteral('tags'),
+  );
+
+  static const List<Resourceexplorer2ViewIncludedPropertyName> values = [tags];
 }
 
 /// Factory wrapper for `aws_resourceexplorer2_view`.

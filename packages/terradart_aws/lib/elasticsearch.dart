@@ -30,6 +30,7 @@ export 'src/elasticsearch/aws_elasticsearch_domain.dart'
         ElasticsearchDomainUnit,
         ElasticsearchDomainVolumeType,
         ElasticsearchDomainVpcOptions,
+        ElasticsearchDomainWarmType,
         ElasticsearchDomainZoneAwarenessConfig;
 export 'src/elasticsearch/aws_elasticsearch_domain_policy.dart'
     show AwsElasticsearchDomainPolicy;

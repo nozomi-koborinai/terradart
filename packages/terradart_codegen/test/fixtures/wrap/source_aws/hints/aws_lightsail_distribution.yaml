@@ -3,12 +3,59 @@
 # re-extract with the command in README.md.
 provider_version: "6.75.0"
 properties:
+  - api_name: cache_behavior
+    properties:
+      - api_name: behavior
+        enum_values:
+          - "dont-cache"
+          - "cache"
   - api_name: cache_behavior_settings
     properties:
+      - api_name: forwarded_cookies
+        properties:
+          - api_name: option
+            enum_values:
+              - "none"
+              - "allow-list"
+              - "all"
       - api_name: forwarded_headers
         properties:
+          - api_name: headers_allow_list
+            enum_values:
+              - "Accept"
+              - "Accept-Charset"
+              - "Accept-Datetime"
+              - "Accept-Encoding"
+              - "Accept-Language"
+              - "Authorization"
+              - "CloudFront-Forwarded-Proto"
+              - "CloudFront-Is-Desktop-Viewer"
+              - "CloudFront-Is-Mobile-Viewer"
+              - "CloudFront-Is-SmartTV-Viewer"
+              - "CloudFront-Is-Tablet-Viewer"
+              - "CloudFront-Viewer-Country"
+              - "Host"
+              - "Origin"
+              - "Referer"
           - api_name: option
             enum_values:
               - "default"
               - "allow-list"
               - "all"
+  - api_name: default_cache_behavior
+    properties:
+      - api_name: behavior
+        enum_values:
+          - "dont-cache"
+          - "cache"
+  - api_name: ip_address_type
+    enum_values:
+      - "dualstack"
+      - "ipv4"
+      - "ipv6"
+  - api_name: origin
+    properties:
+      - api_name: protocol_policy
+        enum_values:
+          - "http-only"
+          - "https-only"

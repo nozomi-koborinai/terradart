@@ -9,3 +9,8 @@ properties:
         enum_values:
           - "Enabled"
           - "Disabled"
+      - api_name: status
+        enum_values:
+          - "Enabled"
+          - "Suspended"
+          - "Disabled"

@@ -13,4 +13,5 @@ export 'src/resourceexplorer2/aws_resourceexplorer2_view.dart'
     show
         AwsResourceexplorer2View,
         Resourceexplorer2ViewFilters,
-        Resourceexplorer2ViewIncludedProperty;
+        Resourceexplorer2ViewIncludedProperty,
+        Resourceexplorer2ViewIncludedPropertyName;

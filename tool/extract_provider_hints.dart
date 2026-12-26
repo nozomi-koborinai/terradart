@@ -944,10 +944,10 @@ Future<void> main(List<String> args) async {
     for (final MapEntry(:key, :value) in unread.entries) {
       print('block limit not read: $key ($value)');
     }
-    final unresolved = unresolvedSiteErrors(
-      unread.keys.toList(),
-      readUnresolvedLedger(provider),
-    );
+    final unresolved = unresolvedSiteErrors([
+      ...scan.unresolvedSites,
+      ...unread.keys,
+    ], readUnresolvedLedger(provider));
     if (unresolved.isNotEmpty) {
       _fail(_exitData, unresolved.join('\n'));
     }

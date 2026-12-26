@@ -38,16 +38,23 @@ export 'src/api_gateway/aws_api_gateway_gateway_response.dart'
 export 'src/api_gateway/aws_api_gateway_integration.dart'
     show
         ApiGatewayIntegrationConnectionType,
+        ApiGatewayIntegrationContentHandling,
+        ApiGatewayIntegrationHttpMethod,
+        ApiGatewayIntegrationIntegrationHttpMethod,
         ApiGatewayIntegrationPassthroughBehavior,
         ApiGatewayIntegrationResponseTransferMode,
         ApiGatewayIntegrationTlsConfig,
         ApiGatewayIntegrationType,
         AwsApiGatewayIntegration;
 export 'src/api_gateway/aws_api_gateway_integration_response.dart'
-    show AwsApiGatewayIntegrationResponse;
-export 'src/api_gateway/aws_api_gateway_method.dart' show AwsApiGatewayMethod;
+    show
+        ApiGatewayIntegrationResponseContentHandling,
+        ApiGatewayIntegrationResponseHttpMethod,
+        AwsApiGatewayIntegrationResponse;
+export 'src/api_gateway/aws_api_gateway_method.dart'
+    show ApiGatewayMethodHttpMethod, AwsApiGatewayMethod;
 export 'src/api_gateway/aws_api_gateway_method_response.dart'
-    show AwsApiGatewayMethodResponse;
+    show ApiGatewayMethodResponseHttpMethod, AwsApiGatewayMethodResponse;
 export 'src/api_gateway/aws_api_gateway_method_settings.dart'
     show
         ApiGatewayMethodSettings,

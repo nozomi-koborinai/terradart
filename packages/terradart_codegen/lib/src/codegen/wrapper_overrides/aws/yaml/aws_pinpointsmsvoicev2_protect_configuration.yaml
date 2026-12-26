@@ -4,19 +4,3 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
-
-enumValues:
-  mms_default_status:
-    - ALLOW
-    - BLOCK
-  rcs_default_status:
-    - ALLOW
-    - BLOCK
-  sms_default_status:
-    - ALLOW
-    - BLOCK
-    - FILTER
-    - MONITOR
-  voice_default_status:
-    - ALLOW
-    - BLOCK

@@ -269,7 +269,7 @@ final class LbTargetGroupHealthCheck {
 
   final TfArg<String>? port;
 
-  final TfArg<String>? protocol;
+  final LbTargetGroupHealthCheckProtocol? protocol;
 
   final TfArg<num>? timeout;
 
@@ -287,6 +287,28 @@ final class LbTargetGroupHealthCheck {
     'timeout': ?timeout?.toTfJson(),
     'unhealthy_threshold': ?unhealthyThreshold?.toTfJson(),
   };
+}
+
+/// `protocol` — derived from the provider schema description.
+extension type const LbTargetGroupHealthCheckProtocol._(TfArg<String> _)
+    implements TfArg<String> {
+  LbTargetGroupHealthCheckProtocol.variable(String name)
+    : this._(TfArg.variable(name));
+  LbTargetGroupHealthCheckProtocol.expression(String template)
+    : this._(TfArg.expression(template));
+  const LbTargetGroupHealthCheckProtocol.arg(TfArg<String> arg) : this._(arg);
+
+  static const http = LbTargetGroupHealthCheckProtocol._(TfArgLiteral('HTTP'));
+  static const https = LbTargetGroupHealthCheckProtocol._(
+    TfArgLiteral('HTTPS'),
+  );
+  static const tcp = LbTargetGroupHealthCheckProtocol._(TfArgLiteral('TCP'));
+
+  static const List<LbTargetGroupHealthCheckProtocol> values = [
+    http,
+    https,
+    tcp,
+  ];
 }
 
 /// Typed helper for the `stickiness` block of

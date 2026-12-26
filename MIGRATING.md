@@ -15243,6 +15243,64 @@ resources and data sources take `RefTo<AwsLambdawebFunction>` instead of
 - `AwsLambdawebFunction.functionName` and `DataAwsLambdawebFunction.functionName` take `TfArg<String>` instead of `RefTo<AwsLambdaFunction>`.
 - `AwsLambdawebFunctionEndpoint.functionName`, `DataAwsLambdawebFunctionEndpoint.functionName`, and `AwsLambdawebFunctionRevision.functionName` take `RefTo<AwsLambdawebFunction>` instead of `RefTo<AwsLambdaFunction>` (emitting `function_name`).
 
+### Remaining AWS closed value sets and package-level sealed choices
+
+**Breaking (`terradart_aws`).** The AWS provider-hint extractor now evaluates
+`Type.Values(...)` method expressions, `enum.EnumValues` / `enum.EnumSlice`,
+`tfslices.AppendUnique` / `tfslices.RemoveAll`, package-level `var` slices,
+const references, 1-arg enum-to-string loop helpers, local slice literals in
+validator helpers, and parameterized schema helpers. Closed value-set inputs
+now take generated enums (or a plain Dart `List<E>` for
+`LightsailDistributionForwardedHeaders.headersAllowList`), and package-level
+`ExactlyOneOf` groups on `AwsRoute`, `AwsIotTopicRule`, and six `AwsDx*`
+resources become sealed choices.
+
+Pass an enum member or sealed variant with a dot shorthand. A value an enum
+does not list goes through `.arg(.literal(...))`. For
+`LightsailDistributionForwardedHeaders.headersAllowList`, pass a plain Dart
+list of enum members. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `S3BucketVersioningConfiguration(status: .literal('Enabled'))` | `S3BucketVersioningConfiguration(status: .enabled)` |
+| `LightsailDistributionForwardedHeaders(headersAllowList: .literal(['Accept', 'Origin']))` | `LightsailDistributionForwardedHeaders(headersAllowList: [.accept, .origin])` |
+| `AwsRoute('default', routeTableId: .literal('rtb-123'), ipv4Egress: .destinationCidrBlock(.literal('0.0.0.0/0')), gatewayId: .literal('igw-123'))` | `AwsRoute('default', routeTableId: .literal('rtb-123'), destination: .destinationCidrBlock(.literal('0.0.0.0/0')), target: .gatewayId(.literal('igw-123')))` |
+
+Inputs that now take a generated enum:
+
+- `AlbTargetGroupHealthCheck.protocol` → `AlbTargetGroupHealthCheckProtocol`
+- `AwsApiGatewayIntegration.contentHandling` → `ApiGatewayIntegrationContentHandling`, `AwsApiGatewayIntegration.httpMethod` → `ApiGatewayIntegrationHttpMethod`, `AwsApiGatewayIntegration.integrationHttpMethod` → `ApiGatewayIntegrationIntegrationHttpMethod`
+- `AwsApiGatewayIntegrationResponse.contentHandling` → `ApiGatewayIntegrationResponseContentHandling`, `AwsApiGatewayIntegrationResponse.httpMethod` → `ApiGatewayIntegrationResponseHttpMethod`
+- `AwsApiGatewayMethod.httpMethod` → `ApiGatewayMethodHttpMethod`
+- `AwsApiGatewayMethodResponse.httpMethod` → `ApiGatewayMethodResponseHttpMethod`
+- `AwsApigatewayv2Integration.integrationMethod` → `Apigatewayv2IntegrationMethod`
+- `AwsDxConnection.bandwidth` → `DxConnectionBandwidth`, `AwsDxHostedConnection.bandwidth` → `DxHostedConnectionBandwidth`, `AwsDxLag.connectionsBandwidth` → `DxLagConnectionsBandwidth`
+- `AwsEbsSnapshot.storageTier` → `EbsSnapshotStorageTier`, `AwsEbsSnapshotCopy.storageTier` → `EbsSnapshotCopyStorageTier`, `AwsEbsSnapshotImport.storageTier` → `EbsSnapshotImportStorageTier`
+- `AwsEcsAccountSettingDefault.name` → `EcsAccountSettingDefaultName`
+- `AwsGlueConnection.connectionType` → `GlueConnectionType`, `AwsGlueJob.workerType` → `GlueJobWorkerType`
+- `AwsLightsailContainerService.power` → `LightsailContainerServicePower`
+- `AwsLightsailDistribution.ipAddressType` → `LightsailDistributionIpAddressType`, `LightsailDistributionCacheBehavior.behavior` and `LightsailDistributionDefaultCacheBehavior.behavior` → `LightsailDistributionBehavior`, `LightsailDistributionForwardedCookies.option` → `LightsailDistributionForwardedCookiesOption` (replacing `LightsailDistributionOption`), `LightsailDistributionForwardedHeaders.headersAllowList` → `List<LightsailDistributionHeadersAllowList>`, `LightsailDistributionOrigin.protocolPolicy` → `LightsailDistributionProtocolPolicy`
+- `AwsTranscribeVocabulary.languageCode` → `TranscribeVocabularyLanguageCode`, `AwsTranscribeVocabularyFilter.languageCode` → `TranscribeVocabularyFilterLanguageCode`
+- `CloudformationStackInstancesDeploymentTargets.accountFilterType` → `CloudformationStackInstancesAccountFilterType`, `CloudformationStackSetInstanceDeploymentTargets.accountFilterType` → `CloudformationStackSetInstanceAccountFilterType`
+- `DefaultNetworkAclEgress.action` and `DefaultNetworkAclIngress.action` → `DefaultNetworkAclAction`
+- `Ec2FleetOnDemandOptions.allocationStrategy` → `Ec2FleetOnDemandOptionsAllocationStrategy`, `Ec2FleetSpotOptions.allocationStrategy` → `Ec2FleetSpotOptionsAllocationStrategy`
+- `ElasticsearchDomainClusterConfig.warmType` → `ElasticsearchDomainWarmType`
+- `ElbListener.instanceProtocol` → `ElbInstanceProtocol`, `ElbListener.lbProtocol` → `ElbLbProtocol`
+- `EmrClusterEbsConfig.type` and `EmrClusterInstanceTypeConfigsEbsConfig.type` → `EmrClusterType`, `EmrInstanceFleetEbsConfig.type` → `EmrInstanceFleetType`, `EmrInstanceGroupEbsConfig.type` → `EmrInstanceGroupType`
+- `FisExperimentTemplateActionTarget.key` → `FisExperimentTemplateKey`, `FisExperimentTemplateStopCondition.source` → `FisExperimentTemplateSource`
+- `IvschatRoomMessageReviewHandler.fallbackResult` → `IvschatRoomFallbackResult`
+- `LbTargetGroupHealthCheck.protocol` → `LbTargetGroupHealthCheckProtocol`
+- `LightsailInstanceAddOn.type` → `LightsailInstanceType`, `LightsailInstancePublicPortsPortInfo.protocol` → `LightsailInstancePublicPortsProtocol`
+- `Resourceexplorer2ViewIncludedProperty.name` → `Resourceexplorer2ViewIncludedPropertyName`
+- `S3BucketAccessAcl.acl` → `S3BucketAcl`, `S3BucketAclPolicyAcl.acl` → `S3BucketAclAcl`, `S3BucketVersioningConfiguration.status` → `S3BucketVersioningStatus`
+- `VpnConnectionCloudwatchLogOptions.bgpLogOutputFormat` → `VpnConnectionBgpLogOutputFormat`, `VpnConnectionCloudwatchLogOptions.logOutputFormat` → `VpnConnectionLogOutputFormat`
+
+Blocks and arguments that are now sealed:
+
+- `AwsDxBgpPeer`, `AwsDxHostedPrivateVirtualInterface`, `AwsDxHostedPublicVirtualInterface`, `AwsDxHostedTransitVirtualInterface`, `AwsDxPrivateVirtualInterface`, and `AwsDxTransitVirtualInterface`: `bgpAsn` and `bgpAsnLong` are replaced by required sealed `bgpAsn`.
+- `AwsIotTopicRule.errorAction`: `IotTopicRuleErrorAction` is now a sealed choice.
+- `AwsRoute`: `carrierIpv6`, `ipv4Egress`, `prefixListEndpoint`, `coreNetworkArn`, `gatewayId`, `localGatewayId`, and `networkInterfaceId` are replaced by required sealed `destination` and `target`.
+
 ### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_cloudflare`, `terradart_appwrite`).** 91 more inputs of

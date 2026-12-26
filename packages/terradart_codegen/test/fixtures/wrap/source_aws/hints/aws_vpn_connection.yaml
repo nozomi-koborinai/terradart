@@ -20,6 +20,18 @@ properties:
     enum_values:
       - "ikev1"
       - "ikev2"
+  - api_name: tunnel1_log_options
+    properties:
+      - api_name: cloudwatch_log_options
+        properties:
+          - api_name: bgp_log_output_format
+            enum_values:
+              - "json"
+              - "text"
+          - api_name: log_output_format
+            enum_values:
+              - "json"
+              - "text"
   - api_name: tunnel1_phase1_encryption_algorithms
     enum_values:
       - "AES128"
@@ -57,6 +69,18 @@ properties:
     enum_values:
       - "ikev1"
       - "ikev2"
+  - api_name: tunnel2_log_options
+    properties:
+      - api_name: cloudwatch_log_options
+        properties:
+          - api_name: bgp_log_output_format
+            enum_values:
+              - "json"
+              - "text"
+          - api_name: log_output_format
+            enum_values:
+              - "json"
+              - "text"
   - api_name: tunnel2_phase1_encryption_algorithms
     enum_values:
       - "AES128"

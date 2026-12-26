@@ -35,6 +35,7 @@ export 'src/apigatewayv2/aws_apigatewayv2_integration.dart'
     show
         Apigatewayv2IntegrationConnectionType,
         Apigatewayv2IntegrationContentHandlingStrategy,
+        Apigatewayv2IntegrationMethod,
         Apigatewayv2IntegrationPassthroughBehavior,
         Apigatewayv2IntegrationPayloadFormatVersion,
         Apigatewayv2IntegrationResponseParameters,

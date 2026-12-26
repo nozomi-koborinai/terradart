@@ -197,7 +197,7 @@ final class CloudformationStackSetInstanceDeploymentTargets {
     this.organizationalUnitIds,
   });
 
-  final TfArg<String>? accountFilterType;
+  final CloudformationStackSetInstanceAccountFilterType? accountFilterType;
 
   final TfArg<List<String>>? accounts;
 
@@ -212,6 +212,39 @@ final class CloudformationStackSetInstanceDeploymentTargets {
     'accounts_url': ?accountsUrl?.toTfJson(),
     'organizational_unit_ids': ?organizationalUnitIds?.toTfJson(),
   };
+}
+
+/// `account_filter_type` — derived from the provider schema description.
+extension type const CloudformationStackSetInstanceAccountFilterType._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  CloudformationStackSetInstanceAccountFilterType.variable(String name)
+    : this._(TfArg.variable(name));
+  CloudformationStackSetInstanceAccountFilterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CloudformationStackSetInstanceAccountFilterType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const none = CloudformationStackSetInstanceAccountFilterType._(
+    TfArgLiteral('NONE'),
+  );
+  static const intersection = CloudformationStackSetInstanceAccountFilterType._(
+    TfArgLiteral('INTERSECTION'),
+  );
+  static const difference = CloudformationStackSetInstanceAccountFilterType._(
+    TfArgLiteral('DIFFERENCE'),
+  );
+  static const union = CloudformationStackSetInstanceAccountFilterType._(
+    TfArgLiteral('UNION'),
+  );
+
+  static const List<CloudformationStackSetInstanceAccountFilterType> values = [
+    none,
+    intersection,
+    difference,
+    union,
+  ];
 }
 
 /// Typed helper for the `operation_preferences` block of
