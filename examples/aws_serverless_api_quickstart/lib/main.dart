@@ -46,7 +46,7 @@ final class AwsServerlessApiStack extends Stack {
         'lambda_trust',
         statement: [
           DataIamPolicyDocumentStatement(
-            effect: .literal('Allow'),
+            effect: .allow,
             actions: .literal(['sts:AssumeRole']),
             principals: [
               .new(
@@ -106,7 +106,7 @@ final class AwsServerlessApiStack extends Stack {
         statement: [
           DataIamPolicyDocumentStatement(
             sid: .literal('WriteFunctionLogs'),
-            effect: .literal('Allow'),
+            effect: .allow,
             actions: .literal(['logs:CreateLogStream', 'logs:PutLogEvents']),
             resources: .literal([
               logs.arn.interpolation,
@@ -115,7 +115,7 @@ final class AwsServerlessApiStack extends Stack {
           ),
           DataIamPolicyDocumentStatement(
             sid: .literal('ReadWriteItems'),
-            effect: .literal('Allow'),
+            effect: .allow,
             actions: .literal([
               'dynamodb:GetItem',
               'dynamodb:PutItem',

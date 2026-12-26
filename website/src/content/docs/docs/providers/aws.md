@@ -425,7 +425,7 @@ final class FlutterWebStack extends Stack {
 
     final cachePolicy = DataAwsCloudfrontCachePolicy(
       'caching_optimized',
-      name: .literal('Managed-CachingOptimized'),
+      lookup: .name(.literal('Managed-CachingOptimized')),
     );
     add(cachePolicy);
 

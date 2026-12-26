@@ -7179,6 +7179,378 @@ The inputs follow by library.
 - One helper: `XrayIndexingRule.probabilistic`.
 - One helper, required: `AwsXrayIndexingRule.rule`.
 
+### AWS data sources take enums and one sealed `lookup`
+
+**Breaking (`terradart_aws`).** The limits that the provider's code puts on a
+data source are types now, as they are on a resource. 122 inputs with a fixed
+value set take an enum, two of them on the resource `AwsSpotInstanceRequest`. 55
+data sources take their exclusive inputs as one sealed argument, which is
+`lookup` where the inputs identify the object. 6 blocks that the provider limits
+to one take one helper. The Terraform JSON stays the same. A value that an enum
+does not list goes through `.arg(.literal(...))`.
+
+| Before | After |
+|---|---|
+| `DataIamPolicyDocumentStatement(effect: .literal('Allow'), actions: ...)` | `DataIamPolicyDocumentStatement(effect: .allow, actions: ...)` |
+| `DataAwsCloudfrontCachePolicy('optimized', name: .literal('Managed-CachingOptimized'))` | `DataAwsCloudfrontCachePolicy('optimized', lookup: .name(.literal('Managed-CachingOptimized')))` |
+| `DataAwsSecretsmanagerSecret('db', arn: .literal(arn))` | `DataAwsSecretsmanagerSecret('db', lookup: .arn(.literal(arn)))` |
+| `DataAwsIdentitystoreGroup('admins', identityStoreId: ..., alternateIdentifier: .uniqueAttribute(...))` | `DataAwsIdentitystoreGroup('admins', identityStoreId: ..., lookup: .alternateIdentifier(.uniqueAttribute(...)))` |
+| `DataAwsEcrLifecyclePolicyDocument('keep', rule: [.new(selection: [.new(...)], ...)])` | `DataAwsEcrLifecyclePolicyDocument('keep', rule: [.new(selection: .new(...), ...)])` |
+
+`DataAwsEc2SpotPrice.instanceType` stays a `String`. The sealed arguments, each
+with the arguments that it replaces:
+
+- `DataAwsAccountaccessApplication.lookup` (required) for
+  `DataAwsAccountaccessApplication.arn`,
+  `DataAwsAccountaccessApplication.identityCenterInstanceArn`.
+- `DataAwsAppconfigApplication.lookup` (required) for
+  `DataAwsAppconfigApplication.name`; `.id(...)` is new.
+- `DataAwsAppstreamImage.lookup` for `DataAwsAppstreamImage.arn`,
+  `DataAwsAppstreamImage.name`, `DataAwsAppstreamImage.nameRegex`.
+- `DataAwsBatchJobDefinition.lookup` (required) for
+  `DataAwsBatchJobDefinition.arn`, `DataAwsBatchJobDefinition.name`.
+- `DataAwsCloudfrontCachePolicy.lookup` (required) for
+  `DataAwsCloudfrontCachePolicy.id`, `DataAwsCloudfrontCachePolicy.name`.
+- `DataAwsCloudfrontConnectionGroup.lookup` (required) for
+  `DataAwsCloudfrontConnectionGroup.routingEndpoint`; `.id(...)` is new.
+- `DataAwsCloudfrontDistributionTenant.lookup` (required) for
+  `DataAwsCloudfrontDistributionTenant.arn`,
+  `DataAwsCloudfrontDistributionTenant.domain`,
+  `DataAwsCloudfrontDistributionTenant.name`; `.id(...)` is new.
+- `DataAwsCloudfrontOriginRequestPolicy.lookup` (required) for
+  `DataAwsCloudfrontOriginRequestPolicy.id`,
+  `DataAwsCloudfrontOriginRequestPolicy.name`.
+- `DataAwsCloudfrontResponseHeadersPolicy.lookup` (required) for
+  `DataAwsCloudfrontResponseHeadersPolicy.name`; `.id(...)` is new.
+- `DataAwsCodestarconnectionsConnection.lookup` (required) for
+  `DataAwsCodestarconnectionsConnection.arn`,
+  `DataAwsCodestarconnectionsConnection.name`.
+- `DataAwsConnectContactFlow.lookup` (required) for
+  `DataAwsConnectContactFlow.contactFlowId`, `DataAwsConnectContactFlow.name`.
+- `DataAwsConnectContactFlowModule.lookup` (required) for
+  `DataAwsConnectContactFlowModule.contactFlowModuleId`,
+  `DataAwsConnectContactFlowModule.name`.
+- `DataAwsConnectHoursOfOperation.lookup` (required) for
+  `DataAwsConnectHoursOfOperation.hoursOfOperationId`,
+  `DataAwsConnectHoursOfOperation.name`.
+- `DataAwsConnectInstance.lookup` (required) for
+  `DataAwsConnectInstance.instanceAlias`, `DataAwsConnectInstance.instanceId`.
+- `DataAwsConnectQueue.lookup` (required) for `DataAwsConnectQueue.name`,
+  `DataAwsConnectQueue.queueId`.
+- `DataAwsConnectQuickConnect.lookup` (required) for
+  `DataAwsConnectQuickConnect.name`,
+  `DataAwsConnectQuickConnect.quickConnectId`.
+- `DataAwsConnectRoutingProfile.lookup` (required) for
+  `DataAwsConnectRoutingProfile.name`,
+  `DataAwsConnectRoutingProfile.routingProfileId`.
+- `DataAwsConnectSecurityProfile.lookup` (required) for
+  `DataAwsConnectSecurityProfile.name`,
+  `DataAwsConnectSecurityProfile.securityProfileId`.
+- `DataAwsConnectUser.lookup` (required) for `DataAwsConnectUser.name`,
+  `DataAwsConnectUser.userId`.
+- `DataAwsConnectUserHierarchyGroup.lookup` (required) for
+  `DataAwsConnectUserHierarchyGroup.hierarchyGroupId`,
+  `DataAwsConnectUserHierarchyGroup.name`.
+- `DataAwsConnectVocabulary.lookup` (required) for
+  `DataAwsConnectVocabulary.name`, `DataAwsConnectVocabulary.vocabularyId`.
+- `DataAwsElasticacheServiceUpdateActions.lookup` for
+  `DataAwsElasticacheServiceUpdateActions.cacheClusterId`,
+  `DataAwsElasticacheServiceUpdateActions.replicationGroupId`.
+- `DataAwsIamOpenidConnectProvider.lookup` (required) for
+  `DataAwsIamOpenidConnectProvider.arn`, `DataAwsIamOpenidConnectProvider.url`.
+- `DataAwsIdentitystoreGroup.lookup` (required) for
+  `DataAwsIdentitystoreGroup.alternateIdentifier`,
+  `DataAwsIdentitystoreGroup.groupId`.
+- `DataAwsIdentitystoreUser.lookup` (required) for
+  `DataAwsIdentitystoreUser.alternateIdentifier`,
+  `DataAwsIdentitystoreUser.userId`.
+- `DataAwsKmsCustomKeyStore.lookup` for
+  `DataAwsKmsCustomKeyStore.customKeyStoreId`,
+  `DataAwsKmsCustomKeyStore.customKeyStoreName`.
+- `DataAwsLbListenerRule.lookup` (required) for `DataAwsLbListenerRule.arn`,
+  `DataAwsLbListenerRule.listenerArn`.
+- `DataAwsMqBroker.lookup` for `DataAwsMqBroker.brokerId`,
+  `DataAwsMqBroker.brokerName`.
+- `DataAwsOpensearchserverlessCollection.lookup` (required) for
+  `DataAwsOpensearchserverlessCollection.id`,
+  `DataAwsOpensearchserverlessCollection.name`.
+- `DataAwsOpensearchserverlessCollectionGroup.lookup` for
+  `DataAwsOpensearchserverlessCollectionGroup.id`,
+  `DataAwsOpensearchserverlessCollectionGroup.name`.
+- `DataAwsOutpostsSite.lookup` (required) for `DataAwsOutpostsSite.name`;
+  `.id(...)` is new.
+- `DataAwsRegion.lookup` for `DataAwsRegion.name`, `DataAwsRegion.region`.
+- `DataAwsRoute53profilesProfile.lookup` (required) for
+  `DataAwsRoute53profilesProfile.name`; `.id(...)` is new.
+- `DataAwsSecretsmanagerSecret.lookup` (required) for
+  `DataAwsSecretsmanagerSecret.arn`, `DataAwsSecretsmanagerSecret.name`.
+- `DataAwsServicecatalogappregistryAttributeGroup.lookup` (required) for
+  `DataAwsServicecatalogappregistryAttributeGroup.arn`,
+  `DataAwsServicecatalogappregistryAttributeGroup.name`; `.id(...)` is new.
+- `DataAwsServicecatalogappregistryAttributeGroupAssociations.lookup` (required)
+  for `DataAwsServicecatalogappregistryAttributeGroupAssociations.id`,
+  `DataAwsServicecatalogappregistryAttributeGroupAssociations.name`.
+- `DataAwsServicequotasServiceQuota.lookup` (required) for
+  `DataAwsServicequotasServiceQuota.quotaCode`,
+  `DataAwsServicequotasServiceQuota.quotaName`.
+- `DataAwsSfnActivity.lookup` (required) for `DataAwsSfnActivity.arn`,
+  `DataAwsSfnActivity.name`.
+- `DataAwsShieldProtection.lookup` (required) for
+  `DataAwsShieldProtection.protectionId`, `DataAwsShieldProtection.resourceArn`.
+- `DataAwsSsoadminPermissionSet.lookup` (required) for
+  `DataAwsSsoadminPermissionSet.arn`, `DataAwsSsoadminPermissionSet.name`.
+- `DataAwsVpcEndpointService.lookup` for `DataAwsVpcEndpointService.service`,
+  `DataAwsVpcEndpointService.serviceName`.
+- `DataAwsVpclatticeService.lookup` (required) for
+  `DataAwsVpclatticeService.name`, `DataAwsVpclatticeService.serviceIdentifier`.
+- `DataAwsVpclatticeServiceNetworkServiceAssociations.lookup` (required) for
+  `DataAwsVpclatticeServiceNetworkServiceAssociations.serviceIdentifier`,
+  `DataAwsVpclatticeServiceNetworkServiceAssociations.serviceNetworkIdentifier`.
+- `DataAwsWafv2WebAcl.lookup` (required) for `DataAwsWafv2WebAcl.name`,
+  `DataAwsWafv2WebAcl.resourceArn`.
+- `DataAwsCeTags.query` for `DataAwsCeTags.searchString`,
+  `DataAwsCeTags.sortBy`.
+- `DataAwsDocdbEngineVersion.selection` for
+  `DataAwsDocdbEngineVersion.preferredVersions`,
+  `DataAwsDocdbEngineVersion.version`.
+- `DataAwsDocdbOrderableDbInstance.selection` for
+  `DataAwsDocdbOrderableDbInstance.instanceClass`,
+  `DataAwsDocdbOrderableDbInstance.preferredInstanceClasses`.
+- `DataAwsGlueCatalogTable.snapshot` for
+  `DataAwsGlueCatalogTable.queryAsOfTime`,
+  `DataAwsGlueCatalogTable.transactionId`.
+- `DataAwsIamServerCertificate.name` for `DataAwsIamServerCertificate.name`,
+  `DataAwsIamServerCertificate.namePrefix`.
+- `DataAwsMskKafkaVersion.selection` (required) for
+  `DataAwsMskKafkaVersion.preferredVersions`, `DataAwsMskKafkaVersion.version`.
+- `DataAwsNeptuneOrderableDbInstance.selection` for
+  `DataAwsNeptuneOrderableDbInstance.instanceClass`,
+  `DataAwsNeptuneOrderableDbInstance.preferredInstanceClasses`.
+- `DataAwsOutpostsOutpostInstanceType.selection` for
+  `DataAwsOutpostsOutpostInstanceType.instanceType`,
+  `DataAwsOutpostsOutpostInstanceType.preferredInstanceTypes`.
+- `DataAwsRdsCertificate.selection` for
+  `DataAwsRdsCertificate.defaultForNewLaunches`,
+  `DataAwsRdsCertificate.latestValidTill`.
+- `DataAwsServicequotasTemplates.region` (required) for
+  `DataAwsServicequotasTemplates.awsRegion`,
+  `DataAwsServicequotasTemplates.region`.
+- `DataAwsSyntheticsRuntimeVersion.selection` (required) for
+  `DataAwsSyntheticsRuntimeVersion.latest`,
+  `DataAwsSyntheticsRuntimeVersion.version`.
+
+The blocks that take one helper:
+
+- `DataAccountaccessEntitlementsFilter.principalRole`, required
+- `DataAccountaccessEntitlementsPrincipalRole.principal`
+- `DataAwsAccountaccessEntitlements.filter`, required
+- `DataEcrLifecyclePolicyDocumentRule.action`
+- `DataEcrLifecyclePolicyDocumentRule.selection`, required
+- `DataAccountaccessEntitlementsPrincipal.identityCenter`, whose class
+  `DataAccountaccessEntitlementsIdentityCenter` is replaced by a sealed one
+- `DataAwsEcrLifecyclePolicyDocument.rule` stays a list and is `required`
+- `DataIdentitystoreGroupAlternateIdentifier` and
+  `DataIdentitystoreUserAlternateIdentifier` keep their names and move from a
+  direct argument into `lookup`
+
+The inputs and their enum types:
+
+- `AwsSpotInstanceRequest.instanceInterruptionBehavior` →
+  `SpotInstanceRequestInstanceInterruptionBehavior`
+- `AwsSpotInstanceRequest.spotType` → `SpotInstanceRequestSpotType`
+- `DataAwsAccountRegions.regionOptStatusContains` →
+  `EnumList<DataAccountRegionsRegionOptStatusContains>`
+- `DataAwsAcmCertificate.keyTypes` → `EnumList<DataAcmCertificateKeyTypes>`
+- `DataAwsApiGatewayExport.accepts` → `DataApiGatewayExportAccepts`
+- `DataAwsApiGatewayExport.exportType` → `DataApiGatewayExportType`
+- `DataAwsApiGatewaySdk.sdkType` → `DataApiGatewaySdkType`
+- `DataAwsApigatewayv2Export.exportVersion` → `DataApigatewayv2ExportVersion`
+- `DataAwsApigatewayv2Export.outputType` → `DataApigatewayv2ExportOutputType`
+- `DataAwsApigatewayv2Export.specification` →
+  `DataApigatewayv2ExportSpecification`
+- `DataAwsAppstreamImage.type` → `DataAppstreamImageType`
+- `DataAwsAuditmanagerControl.type` → `DataAuditmanagerControlType`
+- `DataAwsAuditmanagerFramework.frameworkType` → `DataAuditmanagerFrameworkType`
+- `DataAwsAvailabilityZones.state` → `DataAvailabilityZonesState`
+- `DataAwsBatchJobDefinition.status` → `DataBatchJobDefinitionStatus`
+- `DataAwsBedrockFoundationModelAgreementOffers.offerType` →
+  `DataBedrockFoundationModelAgreementOffersOfferType`
+- `DataAwsBedrockFoundationModels.byCustomizationType` →
+  `DataBedrockFoundationModelsByCustomizationType`
+- `DataAwsBedrockFoundationModels.byInferenceType` →
+  `DataBedrockFoundationModelsByInferenceType`
+- `DataAwsBedrockFoundationModels.byOutputModality` →
+  `DataBedrockFoundationModelsByOutputModality`
+- `DataAwsBedrockInferenceProfiles.type` → `DataBedrockInferenceProfilesType`
+- `DataAwsBillingViews.billingViewTypes` →
+  `EnumList<DataBillingViewsBillingViewTypes>`
+- `DataAwsCloudformationType.type` → `DataCloudformationType`
+- `DataAwsCloudfrontFunction.stage` → `DataCloudfrontFunctionStage`
+- `DataAwsCodeartifactRepositoryEndpoint.format` →
+  `DataCodeartifactRepositoryEndpointFormat`
+- `DataAwsConnectInstanceStorageConfig.resourceType` →
+  `DataConnectInstanceStorageConfigResourceType`
+- `DataAwsDbEventCategories.sourceType` → `DataDbEventCategoriesSourceType`
+- `DataAwsDevopsguruResourceCollection.type` →
+  `DataDevopsguruResourceCollectionType`
+- `DataAwsDynamodbBackups.backupType` → `DataDynamodbBackupsBackupType`
+- `DataAwsEc2InstanceTypeOffering.locationType` →
+  `DataEc2InstanceTypeOfferingLocationType`
+- `DataAwsEc2InstanceTypeOfferings.locationType` →
+  `DataEc2InstanceTypeOfferingsLocationType`
+- `DataAwsEcsTaskExecution.launchType` → `DataEcsTaskExecutionLaunchType`
+- `DataAwsEcsTaskExecution.propagateTags` → `DataEcsTaskExecutionPropagateTags`
+- `DataAwsEksClusterVersions.versionStatus` →
+  `DataEksClusterVersionsVersionStatus`
+- `DataAwsElasticacheReservedCacheNodeOffering.duration` →
+  `DataElasticacheReservedCacheNodeOfferingDuration`
+- `DataAwsElasticacheReservedCacheNodeOffering.offeringType` →
+  `DataElasticacheReservedCacheNodeOfferingType`
+- `DataAwsElasticacheReservedCacheNodeOffering.productDescription` →
+  `DataElasticacheReservedCacheNodeOfferingProductDescription`
+- `DataAwsElasticacheServiceUpdateActions.serviceUpdateStatus` →
+  `EnumList<DataElasticacheServiceUpdateActionsServiceUpdateStatus>`
+- `DataAwsElasticacheServiceUpdates.status` →
+  `EnumList<DataElasticacheServiceUpdatesStatus>`
+- `DataAwsGlueScript.language` → `DataGlueScriptLanguage`
+- `DataAwsIamPolicyDocument.version` → `DataIamPolicyDocumentVersion`
+- `DataAwsIamUserSshKey.encoding` → `DataIamUserSshKeyEncoding`
+- `DataAwsImagebuilderComponents.owner` → `DataImagebuilderComponentsOwner`
+- `DataAwsImagebuilderContainerRecipes.owner` →
+  `DataImagebuilderContainerRecipesOwner`
+- `DataAwsImagebuilderImageRecipes.owner` → `DataImagebuilderImageRecipesOwner`
+- `DataAwsInstances.instanceStateNames` →
+  `EnumList<DataInstancesInstanceStateNames>`
+- `DataAwsIotEndpoint.endpointType` → `DataIotEndpointType`
+- `DataAwsLambdaLayerVersion.compatibleArchitecture` →
+  `DataLambdaLayerVersionCompatibleArchitecture`
+- `DataAwsLambdaLayerVersion.compatibleRuntime` →
+  `DataLambdaLayerVersionCompatibleRuntime`
+- `DataAwsLbHostedZoneId.loadBalancerType` →
+  `DataLbHostedZoneIdLoadBalancerType`
+- `DataAwsMqBrokerEngineTypes.engineType` → `DataMqBrokerEngineTypesEngineType`
+- `DataAwsMqBrokerInstanceTypeOfferings.engineType` →
+  `DataMqBrokerInstanceTypeOfferingsEngineType`
+- `DataAwsMqBrokerInstanceTypeOfferings.storageType` →
+  `DataMqBrokerInstanceTypeOfferingsStorageType`
+- `DataAwsNeptuneEngineVersion.engine` → `DataNeptuneEngineVersionEngine`
+- `DataAwsNetworkfirewallFirewall.firewallType` →
+  `DataNetworkfirewallFirewallType`
+- `DataAwsNetworkmanagerCoreNetworkPolicyDocument.version` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentVersion`
+- `DataAwsOpensearchserverlessAccessPolicy.type` →
+  `DataOpensearchserverlessAccessPolicyType`
+- `DataAwsOpensearchserverlessLifecyclePolicy.type` →
+  `DataOpensearchserverlessLifecyclePolicyType`
+- `DataAwsOutpostsAssets.statusIdFilter` →
+  `EnumList<DataOutpostsAssetsStatusIdFilter>`
+- `DataAwsPollyVoices.engine` → `DataPollyVoicesEngine`
+- `DataAwsPollyVoices.languageCode` → `DataPollyVoicesLanguageCode`
+- `DataAwsRamResourceShare.resourceOwner` → `DataRamResourceShareResourceOwner`
+- `DataAwsRamResourceShare.resourceShareStatus` →
+  `DataRamResourceShareStatusFilter`
+- `DataAwsRdsEvents.sourceType` → `DataRdsEventsSourceType`
+- `DataAwsRdsReservedInstanceOffering.offeringType` →
+  `DataRdsReservedInstanceOfferingType`
+- `DataAwsRedshiftProducerDataShares.status` →
+  `DataRedshiftProducerDataSharesStatus`
+- `DataAwsRoute53ResolverRule.ruleType` → `DataRoute53ResolverRuleType`
+- `DataAwsRoute53ResolverRules.ruleType` → `DataRoute53ResolverRulesRuleType`
+- `DataAwsRoute53ResolverRules.shareStatus` →
+  `DataRoute53ResolverRulesShareStatus`
+- `DataAwsRoute53TrafficPolicyDocument.version` →
+  `DataRoute53TrafficPolicyDocumentVersion`
+- `DataAwsS3Object.checksumMode` → `DataS3ObjectChecksumMode`
+- `DataAwsS3Objects.encodingType` → `DataS3ObjectsEncodingType`
+- `DataAwsS3Objects.requestPayer` → `DataS3ObjectsRequestPayer`
+- `DataAwsSagemakerHubContent.hubContentType` → `DataSagemakerHubContentType`
+- `DataAwsSagemakerPrebuiltEcrImage.repositoryName` →
+  `DataSagemakerPrebuiltEcrImageRepositoryName`
+- `DataAwsSavingsplansOfferings.currencies` →
+  `EnumList<DataSavingsplansOfferingsCurrencies>`
+- `DataAwsSavingsplansOfferings.paymentOptions` →
+  `EnumList<DataSavingsplansOfferingsPaymentOptions>`
+- `DataAwsSavingsplansOfferings.planTypes` →
+  `EnumList<DataSavingsplansOfferingsPlanTypes>`
+- `DataAwsSavingsplansOfferings.productType` →
+  `DataSavingsplansOfferingsProductType`
+- `DataAwsServiceDiscoveryDnsNamespace.type` →
+  `DataServiceDiscoveryDnsNamespaceType`
+- `DataAwsServicecatalogConstraint.acceptLanguage` →
+  `DataServicecatalogConstraintAcceptLanguage`
+- `DataAwsServicecatalogLaunchPaths.acceptLanguage` →
+  `DataServicecatalogLaunchPathsAcceptLanguage`
+- `DataAwsServicecatalogPortfolio.acceptLanguage` →
+  `DataServicecatalogPortfolioAcceptLanguage`
+- `DataAwsServicecatalogPortfolioConstraints.acceptLanguage` →
+  `DataServicecatalogPortfolioConstraintsAcceptLanguage`
+- `DataAwsServicecatalogProduct.acceptLanguage` →
+  `DataServicecatalogProductAcceptLanguage`
+- `DataAwsServicecatalogProvisioningArtifacts.acceptLanguage` →
+  `DataServicecatalogProvisioningArtifactsAcceptLanguage`
+- `DataAwsSsmDocument.documentFormat` → `DataSsmDocumentFormat`
+- `DataAwsSsmPatchBaseline.operatingSystem` →
+  `DataSsmPatchBaselineOperatingSystem`
+- `DataAwsSsoadminPrincipalApplicationAssignments.principalType` →
+  `DataSsoadminPrincipalApplicationAssignmentsPrincipalType`
+- `DataAwsVpcEndpointService.serviceType` → `DataVpcEndpointServiceType`
+- `DataAwsWafv2IpSet.scope` → `DataWafv2IpSetScope`
+- `DataAwsWafv2ManagedRuleGroup.scope` → `DataWafv2ManagedRuleGroupScope`
+- `DataAwsWafv2RegexPatternSet.scope` → `DataWafv2RegexPatternSetScope`
+- `DataAwsWafv2RuleGroup.scope` → `DataWafv2RuleGroupScope`
+- `DataAwsWafv2WebAcl.scope` → `DataWafv2WebAclScope`
+- `DataCeTagsCostCategory.matchOptions` → `EnumList<DataCeTagsMatchOptions>`
+- `DataCeTagsDimension.key` → `DataCeTagsKey`
+- `DataCeTagsDimension.matchOptions` → `EnumList<DataCeTagsMatchOptions>`
+- `DataCeTagsFilterTags.matchOptions` → `EnumList<DataCeTagsMatchOptions>`
+- `DataCeTagsSortBy.sortOrder` → `DataCeTagsSortOrder`
+- `DataEcrLifecyclePolicyDocumentAction.targetStorageClass` →
+  `DataEcrLifecyclePolicyDocumentTargetStorageClass`
+- `DataEcrLifecyclePolicyDocumentAction.type` →
+  `DataEcrLifecyclePolicyDocumentType`
+- `DataEcrLifecyclePolicyDocumentSelection.countType` →
+  `DataEcrLifecyclePolicyDocumentCountType`
+- `DataEcrLifecyclePolicyDocumentSelection.storageClass` →
+  `DataEcrLifecyclePolicyDocumentStorageClass`
+- `DataEcrLifecyclePolicyDocumentSelection.tagStatus` →
+  `DataEcrLifecyclePolicyDocumentTagStatus`
+- `DataEcsTaskExecutionPlacementConstraints.type` → `DataEcsTaskExecutionType`
+- `DataEcsTaskExecutionResourceRequirements.type` →
+  `DataEcsTaskExecutionResourceRequirementsType`
+- `DataIamPolicyDocumentStatement.effect` → `DataIamPolicyDocumentEffect`
+- `DataKmsSecretsSecret.encryptionAlgorithm` →
+  `DataKmsSecretsEncryptionAlgorithm`
+- `DataLakeformationPermissionsLfTagPolicy.resourceType` →
+  `DataLakeformationPermissionsResourceType`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentConditions.operator` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentOperator`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentConditions.type` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesType`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPolicies.conditionLogic`
+  → `DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic`
+-
+  `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentPoliciesAction.associationMethod`
+  → `DataNetworkmanagerCoreNetworkPolicyDocumentAssociationMethod`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingConditions.type`
+  →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentAttachmentRoutingPolicyRulesType`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditions.type` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentMatchConditionsType`
+-
+  `DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicies.routingPolicyDirection`
+  → `DataNetworkmanagerCoreNetworkPolicyDocumentRoutingPolicyDirection`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinition.conditionLogic` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentConditionLogic`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentRuleDefinitionAction.type` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentActionType`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActions.action` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActionsAction`
+- `DataNetworkmanagerCoreNetworkPolicyDocumentSegmentActions.mode` →
+  `DataNetworkmanagerCoreNetworkPolicyDocumentMode`
+- `DataRoute53TrafficPolicyDocumentEndpoint.type` →
+  `DataRoute53TrafficPolicyDocumentType`
+- `DataSavingsplansOfferingsFilter.name` → `DataSavingsplansOfferingsName`
+
 ### More Azure inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_azure`).** 2,000 more inputs of `terradart_azure` that
@@ -10877,6 +11249,22 @@ The inputs and their enum types:
 - `AppwriteWafRule.strategy` → `WafRuleStrategy`
 - `AppwriteWafRule.type` → `WafRuleAction`
 
+### Appwrite data sources take one sealed `lookup`
+
+**Breaking (`terradart_appwrite`).** `DataAppwriteDomain` and
+`DataAppwriteProxyRule` take an ID or a domain as one required `lookup`. The
+Terraform JSON stays the same.
+
+| Before | After |
+|---|---|
+| `DataAppwriteDomain('app', domain: .literal('example.com'))` | `DataAppwriteDomain('app', lookup: .domain(.literal('example.com')))` |
+| `DataAppwriteProxyRule('app', id: .literal('rule'))` | `DataAppwriteProxyRule('app', lookup: .id(.literal('rule')))` |
+
+- `DataAppwriteDomain.lookup` (required) for `DataAppwriteDomain.id`,
+  `DataAppwriteDomain.domain`.
+- `DataAppwriteProxyRule.lookup` (required) for `DataAppwriteProxyRule.id`,
+  `DataAppwriteProxyRule.domain`.
+
 ### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_cloudflare`).** 127 more arguments (165 schema inputs)
@@ -11120,6 +11508,447 @@ attribute its `ref` emits, and the inputs that take it.
 - `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
   `DataCloudflareZeroTrustTunnelCloudflaredRoutes.virtualNetworkId`,
   `DataZeroTrustTunnelCloudflaredRouteFilter.virtualNetworkId`.
+
+### Cloudflare `scope` and `lookup` are sealed arguments
+
+**Breaking (`terradart_cloudflare`).** 15 resources and 32 data sources take
+either an account or a zone. They take it as one required `scope` now, in place
+of `accountId` and `zoneId`. 90 data sources take the object's ID or a filter as
+one required `lookup`. 22 data source inputs with a fixed value set take an
+`EnumList`. The Terraform JSON stays the same.
+
+| Before | After |
+|---|---|
+| `CloudflareZeroTrustAccessGroup('staff', accountId: account.ref, name: ..., include: ...)` | `CloudflareZeroTrustAccessGroup('staff', scope: .accountId(account.ref), name: ..., include: ...)` |
+| `CloudflareLogpushJob('http', zoneId: zone.ref, destinationConf: ...)` | `CloudflareLogpushJob('http', scope: .zoneId(zone.ref), destinationConf: ...)` |
+| `DataCloudflareZone('site', filter: .new(name: .literal('example.com')))` | `DataCloudflareZone('site', lookup: .filter(.new(name: .literal('example.com'))))` |
+| `DataCloudflareZone('site', zoneId: zone.ref)` | `DataCloudflareZone('site', lookup: .zoneId(zone.ref))` |
+
+The enum of `ZeroTrustAccessApplicationCustomClaims.scope` is
+`ZeroTrustAccessApplicationCustomClaimsScope` now. The name
+`ZeroTrustAccessApplicationScope` belongs to the sealed
+`CloudflareZeroTrustAccessApplication.scope`. A dot shorthand (`.email`) needs
+no change.
+
+`scope` replaces these arguments:
+
+- `CloudflareAccessRule.scope` (required) for `CloudflareAccessRule.accountId`,
+  `CloudflareAccessRule.zoneId`.
+- `CloudflareCustomCsr.scope` (required) for `CloudflareCustomCsr.accountId`,
+  `CloudflareCustomCsr.zoneId`.
+- `CloudflareCustomPageAsset.scope` (required) for
+  `CloudflareCustomPageAsset.accountId`, `CloudflareCustomPageAsset.zoneId`.
+- `CloudflareCustomPages.scope` (required) for
+  `CloudflareCustomPages.accountId`, `CloudflareCustomPages.zoneId`.
+- `CloudflareLogpushJob.scope` (required) for `CloudflareLogpushJob.accountId`,
+  `CloudflareLogpushJob.zoneId`.
+- `CloudflareLogpushOwnershipChallenge.scope` (required) for
+  `CloudflareLogpushOwnershipChallenge.accountId`,
+  `CloudflareLogpushOwnershipChallenge.zoneId`.
+- `CloudflareWafPayloadLoggingKey.scope` (required) for
+  `CloudflareWafPayloadLoggingKey.accountId`,
+  `CloudflareWafPayloadLoggingKey.zoneId`.
+- `CloudflareZeroTrustAccessApplication.scope` (required) for
+  `CloudflareZeroTrustAccessApplication.accountId`,
+  `CloudflareZeroTrustAccessApplication.zoneId`.
+- `CloudflareZeroTrustAccessGroup.scope` (required) for
+  `CloudflareZeroTrustAccessGroup.accountId`,
+  `CloudflareZeroTrustAccessGroup.zoneId`.
+- `CloudflareZeroTrustAccessIdentityProvider.scope` (required) for
+  `CloudflareZeroTrustAccessIdentityProvider.accountId`,
+  `CloudflareZeroTrustAccessIdentityProvider.zoneId`.
+- `CloudflareZeroTrustAccessMtlsCertificate.scope` (required) for
+  `CloudflareZeroTrustAccessMtlsCertificate.accountId`,
+  `CloudflareZeroTrustAccessMtlsCertificate.zoneId`.
+- `CloudflareZeroTrustAccessMtlsHostnameSettings.scope` (required) for
+  `CloudflareZeroTrustAccessMtlsHostnameSettings.accountId`,
+  `CloudflareZeroTrustAccessMtlsHostnameSettings.zoneId`.
+- `CloudflareZeroTrustAccessServiceToken.scope` (required) for
+  `CloudflareZeroTrustAccessServiceToken.accountId`,
+  `CloudflareZeroTrustAccessServiceToken.zoneId`.
+- `CloudflareZeroTrustAccessShortLivedCertificate.scope` (required) for
+  `CloudflareZeroTrustAccessShortLivedCertificate.accountId`,
+  `CloudflareZeroTrustAccessShortLivedCertificate.zoneId`.
+- `CloudflareZeroTrustOrganization.scope` (required) for
+  `CloudflareZeroTrustOrganization.accountId`,
+  `CloudflareZeroTrustOrganization.zoneId`.
+- `DataCloudflareAccessRule.scope` (required) for
+  `DataCloudflareAccessRule.accountId`, `DataCloudflareAccessRule.zoneId`.
+- `DataCloudflareAccessRules.scope` (required) for
+  `DataCloudflareAccessRules.accountId`, `DataCloudflareAccessRules.zoneId`.
+- `DataCloudflareAccountSubscription.scope` (required) for
+  `DataCloudflareAccountSubscription.accountId`,
+  `DataCloudflareAccountSubscription.zoneId`.
+- `DataCloudflareCustomCsr.scope` (required) for
+  `DataCloudflareCustomCsr.accountId`, `DataCloudflareCustomCsr.zoneId`.
+- `DataCloudflareCustomCsrs.scope` (required) for
+  `DataCloudflareCustomCsrs.accountId`, `DataCloudflareCustomCsrs.zoneId`.
+- `DataCloudflareCustomPageAsset.scope` (required) for
+  `DataCloudflareCustomPageAsset.accountId`,
+  `DataCloudflareCustomPageAsset.zoneId`.
+- `DataCloudflareCustomPageAssets.scope` (required) for
+  `DataCloudflareCustomPageAssets.accountId`,
+  `DataCloudflareCustomPageAssets.zoneId`.
+- `DataCloudflareCustomPages.scope` (required) for
+  `DataCloudflareCustomPages.accountId`, `DataCloudflareCustomPages.zoneId`.
+- `DataCloudflareCustomPagesList.scope` (required) for
+  `DataCloudflareCustomPagesList.accountId`,
+  `DataCloudflareCustomPagesList.zoneId`.
+- `DataCloudflareLogExplorerDatasets.scope` (required) for
+  `DataCloudflareLogExplorerDatasets.accountId`,
+  `DataCloudflareLogExplorerDatasets.zoneId`.
+- `DataCloudflareLogpushDatasetField.scope` (required) for
+  `DataCloudflareLogpushDatasetField.accountId`,
+  `DataCloudflareLogpushDatasetField.zoneId`.
+- `DataCloudflareLogpushDatasetJob.scope` (required) for
+  `DataCloudflareLogpushDatasetJob.accountId`,
+  `DataCloudflareLogpushDatasetJob.zoneId`.
+- `DataCloudflareLogpushJob.scope` (required) for
+  `DataCloudflareLogpushJob.accountId`, `DataCloudflareLogpushJob.zoneId`.
+- `DataCloudflareLogpushJobs.scope` (required) for
+  `DataCloudflareLogpushJobs.accountId`, `DataCloudflareLogpushJobs.zoneId`.
+- `DataCloudflareRuleset.scope` (required) for
+  `DataCloudflareRuleset.accountId`, `DataCloudflareRuleset.zoneId`.
+- `DataCloudflareRulesets.scope` (required) for
+  `DataCloudflareRulesets.accountId`, `DataCloudflareRulesets.zoneId`.
+- `DataCloudflareWafPayloadLoggingKey.scope` (required) for
+  `DataCloudflareWafPayloadLoggingKey.accountId`,
+  `DataCloudflareWafPayloadLoggingKey.zoneId`.
+- `DataCloudflareWaitingRooms.scope` (required) for
+  `DataCloudflareWaitingRooms.accountId`, `DataCloudflareWaitingRooms.zoneId`.
+- `DataCloudflareZeroTrustAccessApplication.scope` (required) for
+  `DataCloudflareZeroTrustAccessApplication.accountId`,
+  `DataCloudflareZeroTrustAccessApplication.zoneId`.
+- `DataCloudflareZeroTrustAccessApplications.scope` (required) for
+  `DataCloudflareZeroTrustAccessApplications.accountId`,
+  `DataCloudflareZeroTrustAccessApplications.zoneId`.
+- `DataCloudflareZeroTrustAccessGroup.scope` (required) for
+  `DataCloudflareZeroTrustAccessGroup.accountId`,
+  `DataCloudflareZeroTrustAccessGroup.zoneId`.
+- `DataCloudflareZeroTrustAccessGroups.scope` (required) for
+  `DataCloudflareZeroTrustAccessGroups.accountId`,
+  `DataCloudflareZeroTrustAccessGroups.zoneId`.
+- `DataCloudflareZeroTrustAccessIdentityProvider.scope` (required) for
+  `DataCloudflareZeroTrustAccessIdentityProvider.accountId`,
+  `DataCloudflareZeroTrustAccessIdentityProvider.zoneId`.
+- `DataCloudflareZeroTrustAccessIdentityProviders.scope` (required) for
+  `DataCloudflareZeroTrustAccessIdentityProviders.accountId`,
+  `DataCloudflareZeroTrustAccessIdentityProviders.zoneId`.
+- `DataCloudflareZeroTrustAccessMtlsCertificate.scope` (required) for
+  `DataCloudflareZeroTrustAccessMtlsCertificate.accountId`,
+  `DataCloudflareZeroTrustAccessMtlsCertificate.zoneId`.
+- `DataCloudflareZeroTrustAccessMtlsCertificates.scope` (required) for
+  `DataCloudflareZeroTrustAccessMtlsCertificates.accountId`,
+  `DataCloudflareZeroTrustAccessMtlsCertificates.zoneId`.
+- `DataCloudflareZeroTrustAccessMtlsHostnameSettings.scope` (required) for
+  `DataCloudflareZeroTrustAccessMtlsHostnameSettings.accountId`,
+  `DataCloudflareZeroTrustAccessMtlsHostnameSettings.zoneId`.
+- `DataCloudflareZeroTrustAccessServiceToken.scope` (required) for
+  `DataCloudflareZeroTrustAccessServiceToken.accountId`,
+  `DataCloudflareZeroTrustAccessServiceToken.zoneId`.
+- `DataCloudflareZeroTrustAccessServiceTokens.scope` (required) for
+  `DataCloudflareZeroTrustAccessServiceTokens.accountId`,
+  `DataCloudflareZeroTrustAccessServiceTokens.zoneId`.
+- `DataCloudflareZeroTrustAccessShortLivedCertificate.scope` (required) for
+  `DataCloudflareZeroTrustAccessShortLivedCertificate.accountId`,
+  `DataCloudflareZeroTrustAccessShortLivedCertificate.zoneId`.
+- `DataCloudflareZeroTrustAccessShortLivedCertificates.scope` (required) for
+  `DataCloudflareZeroTrustAccessShortLivedCertificates.accountId`,
+  `DataCloudflareZeroTrustAccessShortLivedCertificates.zoneId`.
+- `DataCloudflareZeroTrustOrganization.scope` (required) for
+  `DataCloudflareZeroTrustOrganization.accountId`,
+  `DataCloudflareZeroTrustOrganization.zoneId`.
+
+`lookup` replaces these arguments:
+
+- `DataCloudflareAccessRule.lookup` (required) for
+  `DataCloudflareAccessRule.ruleId`, `DataCloudflareAccessRule.filter`.
+- `DataCloudflareAccount.lookup` (required) for
+  `DataCloudflareAccount.accountId`, `DataCloudflareAccount.filter`.
+- `DataCloudflareAccountDnsSettingsInternalView.lookup` (required) for
+  `DataCloudflareAccountDnsSettingsInternalView.viewId`,
+  `DataCloudflareAccountDnsSettingsInternalView.filter`.
+- `DataCloudflareAccountMember.lookup` (required) for
+  `DataCloudflareAccountMember.memberId`, `DataCloudflareAccountMember.filter`.
+- `DataCloudflareAccountToken.lookup` (required) for
+  `DataCloudflareAccountToken.tokenId`, `DataCloudflareAccountToken.filter`.
+- `DataCloudflareAiGateway.lookup` (required) for `DataCloudflareAiGateway.id`,
+  `DataCloudflareAiGateway.filter`.
+- `DataCloudflareAiSearchInstance.lookup` (required) for
+  `DataCloudflareAiSearchInstance.id`, `DataCloudflareAiSearchInstance.filter`.
+- `DataCloudflareAiSearchNamespace.lookup` (required) for
+  `DataCloudflareAiSearchNamespace.name`,
+  `DataCloudflareAiSearchNamespace.filter`.
+- `DataCloudflareAiSearchToken.lookup` (required) for
+  `DataCloudflareAiSearchToken.id`, `DataCloudflareAiSearchToken.filter`.
+- `DataCloudflareApiShieldOperation.lookup` (required) for
+  `DataCloudflareApiShieldOperation.operationId`,
+  `DataCloudflareApiShieldOperation.filter`.
+- `DataCloudflareApiToken.lookup` (required) for
+  `DataCloudflareApiToken.tokenId`, `DataCloudflareApiToken.filter`.
+- `DataCloudflareCertificatePack.lookup` (required) for
+  `DataCloudflareCertificatePack.certificatePackId`,
+  `DataCloudflareCertificatePack.filter`.
+- `DataCloudflareClientCertificate.lookup` (required) for
+  `DataCloudflareClientCertificate.clientCertificateId`,
+  `DataCloudflareClientCertificate.filter`.
+- `DataCloudflareCloudforceOneRequest.lookup` (required) for
+  `DataCloudflareCloudforceOneRequest.requestId`,
+  `DataCloudflareCloudforceOneRequest.filter`.
+- `DataCloudflareConnectivityDirectoryService.lookup` (required) for
+  `DataCloudflareConnectivityDirectoryService.serviceId`,
+  `DataCloudflareConnectivityDirectoryService.filter`.
+- `DataCloudflareCustomCsr.lookup` (required) for
+  `DataCloudflareCustomCsr.customCsrId`, `DataCloudflareCustomCsr.filter`.
+- `DataCloudflareCustomHostname.lookup` (required) for
+  `DataCloudflareCustomHostname.customHostnameId`,
+  `DataCloudflareCustomHostname.filter`.
+- `DataCloudflareCustomOriginTrustStore.lookup` (required) for
+  `DataCloudflareCustomOriginTrustStore.customOriginTrustStoreId`,
+  `DataCloudflareCustomOriginTrustStore.filter`.
+- `DataCloudflareCustomSsl.lookup` (required) for
+  `DataCloudflareCustomSsl.customCertificateId`,
+  `DataCloudflareCustomSsl.filter`.
+- `DataCloudflareD1Database.lookup` (required) for
+  `DataCloudflareD1Database.databaseId`, `DataCloudflareD1Database.filter`.
+- `DataCloudflareDnsRecord.lookup` (required) for
+  `DataCloudflareDnsRecord.dnsRecordId`, `DataCloudflareDnsRecord.filter`.
+- `DataCloudflareEmailRoutingAddress.lookup` (required) for
+  `DataCloudflareEmailRoutingAddress.destinationAddressIdentifier`,
+  `DataCloudflareEmailRoutingAddress.filter`.
+- `DataCloudflareEmailRoutingRule.lookup` (required) for
+  `DataCloudflareEmailRoutingRule.ruleIdentifier`,
+  `DataCloudflareEmailRoutingRule.filter`.
+- `DataCloudflareEmailSecurityAllowPolicy.lookup` (required) for
+  `DataCloudflareEmailSecurityAllowPolicy.policyId`,
+  `DataCloudflareEmailSecurityAllowPolicy.filter`.
+- `DataCloudflareEmailSecurityBlockSender.lookup` (required) for
+  `DataCloudflareEmailSecurityBlockSender.patternId`,
+  `DataCloudflareEmailSecurityBlockSender.filter`.
+- `DataCloudflareEmailSecurityDomain.lookup` (required) for
+  `DataCloudflareEmailSecurityDomain.domainId`,
+  `DataCloudflareEmailSecurityDomain.filter`.
+- `DataCloudflareEmailSecurityImpersonationRegistry.lookup` (required) for
+  `DataCloudflareEmailSecurityImpersonationRegistry.impersonationRegistryId`,
+  `DataCloudflareEmailSecurityImpersonationRegistry.filter`.
+- `DataCloudflareEmailSecurityTrustedDomains.lookup` (required) for
+  `DataCloudflareEmailSecurityTrustedDomains.trustedDomainId`,
+  `DataCloudflareEmailSecurityTrustedDomains.filter`.
+- `DataCloudflareFilter.lookup` (required) for `DataCloudflareFilter.filterId`,
+  `DataCloudflareFilter.filter`.
+- `DataCloudflareFlagshipFlag.lookup` (required) for
+  `DataCloudflareFlagshipFlag.flagKey`, `DataCloudflareFlagshipFlag.filter`.
+- `DataCloudflareLoadBalancerPool.lookup` (required) for
+  `DataCloudflareLoadBalancerPool.poolId`,
+  `DataCloudflareLoadBalancerPool.filter`.
+- `DataCloudflareMagicTransitConnector.lookup` (required) for
+  `DataCloudflareMagicTransitConnector.connectorId`,
+  `DataCloudflareMagicTransitConnector.filter`.
+- `DataCloudflareMagicTransitSite.lookup` (required) for
+  `DataCloudflareMagicTransitSite.siteId`,
+  `DataCloudflareMagicTransitSite.filter`.
+- `DataCloudflareMoqRelay.lookup` (required) for
+  `DataCloudflareMoqRelay.relayId`, `DataCloudflareMoqRelay.filter`.
+- `DataCloudflareOrganization.lookup` (required) for
+  `DataCloudflareOrganization.organizationId`,
+  `DataCloudflareOrganization.filter`.
+- `DataCloudflareOriginCaCertificate.lookup` (required) for
+  `DataCloudflareOriginCaCertificate.certificateId`,
+  `DataCloudflareOriginCaCertificate.filter`.
+- `DataCloudflarePipelineSink.lookup` (required) for
+  `DataCloudflarePipelineSink.sinkId`, `DataCloudflarePipelineSink.filter`.
+- `DataCloudflarePipelineStream.lookup` (required) for
+  `DataCloudflarePipelineStream.streamId`,
+  `DataCloudflarePipelineStream.filter`.
+- `DataCloudflareRuleset.lookup` (required) for `DataCloudflareRuleset.id`,
+  `DataCloudflareRuleset.rulesetId`.
+- `DataCloudflareSchemaValidationSchemas.lookup` (required) for
+  `DataCloudflareSchemaValidationSchemas.schemaId`,
+  `DataCloudflareSchemaValidationSchemas.filter`.
+- `DataCloudflareSecretsStore.lookup` (required) for
+  `DataCloudflareSecretsStore.storeId`, `DataCloudflareSecretsStore.filter`.
+- `DataCloudflareSecretsStoreSecret.lookup` (required) for
+  `DataCloudflareSecretsStoreSecret.secretId`,
+  `DataCloudflareSecretsStoreSecret.filter`.
+- `DataCloudflareShare.lookup` (required) for `DataCloudflareShare.shareId`,
+  `DataCloudflareShare.filter`.
+- `DataCloudflareShareResource.lookup` (required) for
+  `DataCloudflareShareResource.shareResourceId`,
+  `DataCloudflareShareResource.filter`.
+- `DataCloudflareSpectrumApplication.lookup` (required) for
+  `DataCloudflareSpectrumApplication.appId`,
+  `DataCloudflareSpectrumApplication.filter`.
+- `DataCloudflareTokenValidationRules.lookup` (required) for
+  `DataCloudflareTokenValidationRules.ruleId`,
+  `DataCloudflareTokenValidationRules.filter`.
+- `DataCloudflareTurnstileWidget.lookup` (required) for
+  `DataCloudflareTurnstileWidget.sitekey`,
+  `DataCloudflareTurnstileWidget.filter`.
+- `DataCloudflareUserAgentBlockingRule.lookup` (required) for
+  `DataCloudflareUserAgentBlockingRule.uaRuleId`,
+  `DataCloudflareUserAgentBlockingRule.filter`.
+- `DataCloudflareUserGroup.lookup` (required) for
+  `DataCloudflareUserGroup.userGroupId`, `DataCloudflareUserGroup.filter`.
+- `DataCloudflareWebAnalyticsSite.lookup` (required) for
+  `DataCloudflareWebAnalyticsSite.siteId`,
+  `DataCloudflareWebAnalyticsSite.filter`.
+- `DataCloudflareWorker.lookup` (required) for `DataCloudflareWorker.workerId`,
+  `DataCloudflareWorker.filter`.
+- `DataCloudflareWorkersCustomDomain.lookup` (required) for
+  `DataCloudflareWorkersCustomDomain.domainId`,
+  `DataCloudflareWorkersCustomDomain.filter`.
+- `DataCloudflareWorkersKvNamespace.lookup` (required) for
+  `DataCloudflareWorkersKvNamespace.namespaceId`,
+  `DataCloudflareWorkersKvNamespace.filter`.
+- `DataCloudflareWorkersScript.lookup` (required) for
+  `DataCloudflareWorkersScript.scriptName`,
+  `DataCloudflareWorkersScript.filter`.
+- `DataCloudflareWorkflow.lookup` (required) for
+  `DataCloudflareWorkflow.workflowName`, `DataCloudflareWorkflow.filter`.
+- `DataCloudflareZeroTrustAccessAiControlsMcpPortal.lookup` (required) for
+  `DataCloudflareZeroTrustAccessAiControlsMcpPortal.id`,
+  `DataCloudflareZeroTrustAccessAiControlsMcpPortal.filter`.
+- `DataCloudflareZeroTrustAccessAiControlsMcpServer.lookup` (required) for
+  `DataCloudflareZeroTrustAccessAiControlsMcpServer.id`,
+  `DataCloudflareZeroTrustAccessAiControlsMcpServer.filter`.
+- `DataCloudflareZeroTrustAccessApplication.lookup` (required) for
+  `DataCloudflareZeroTrustAccessApplication.appId`,
+  `DataCloudflareZeroTrustAccessApplication.filter`.
+- `DataCloudflareZeroTrustAccessGroup.lookup` (required) for
+  `DataCloudflareZeroTrustAccessGroup.groupId`,
+  `DataCloudflareZeroTrustAccessGroup.filter`.
+- `DataCloudflareZeroTrustAccessIdentityProvider.lookup` (required) for
+  `DataCloudflareZeroTrustAccessIdentityProvider.identityProviderId`,
+  `DataCloudflareZeroTrustAccessIdentityProvider.filter`.
+- `DataCloudflareZeroTrustAccessInfrastructureTarget.lookup` (required) for
+  `DataCloudflareZeroTrustAccessInfrastructureTarget.targetId`,
+  `DataCloudflareZeroTrustAccessInfrastructureTarget.filter`.
+- `DataCloudflareZeroTrustAccessServiceToken.lookup` (required) for
+  `DataCloudflareZeroTrustAccessServiceToken.serviceTokenId`,
+  `DataCloudflareZeroTrustAccessServiceToken.filter`.
+- `DataCloudflareZeroTrustCasbFindingType.lookup` (required) for
+  `DataCloudflareZeroTrustCasbFindingType.findingTypeId`,
+  `DataCloudflareZeroTrustCasbFindingType.filter`.
+- `DataCloudflareZeroTrustCasbIntegration.lookup` (required) for
+  `DataCloudflareZeroTrustCasbIntegration.id`,
+  `DataCloudflareZeroTrustCasbIntegration.filter`.
+- `DataCloudflareZeroTrustCwsBasicAuthCredential.lookup` (required) for
+  `DataCloudflareZeroTrustCwsBasicAuthCredential.credentialId`,
+  `DataCloudflareZeroTrustCwsBasicAuthCredential.filter`.
+- `DataCloudflareZeroTrustCwsBasicAuthSecret.lookup` (required) for
+  `DataCloudflareZeroTrustCwsBasicAuthSecret.secretId`,
+  `DataCloudflareZeroTrustCwsBasicAuthSecret.filter`.
+- `DataCloudflareZeroTrustCwsDeployment.lookup` (required) for
+  `DataCloudflareZeroTrustCwsDeployment.deploymentId`,
+  `DataCloudflareZeroTrustCwsDeployment.filter`.
+- `DataCloudflareZeroTrustCwsDomainAcl.lookup` (required) for
+  `DataCloudflareZeroTrustCwsDomainAcl.domainAclId`,
+  `DataCloudflareZeroTrustCwsDomainAcl.filter`.
+- `DataCloudflareZeroTrustCwsPolicy.lookup` (required) for
+  `DataCloudflareZeroTrustCwsPolicy.policyId`,
+  `DataCloudflareZeroTrustCwsPolicy.findOneBy`.
+- `DataCloudflareZeroTrustCwsPolicySet.lookup` (required) for
+  `DataCloudflareZeroTrustCwsPolicySet.policySetId`,
+  `DataCloudflareZeroTrustCwsPolicySet.filter`.
+- `DataCloudflareZeroTrustCwsRegoMetadata.lookup` (required) for
+  `DataCloudflareZeroTrustCwsRegoMetadata.regoMetadataId`,
+  `DataCloudflareZeroTrustCwsRegoMetadata.filter`.
+- `DataCloudflareZeroTrustCwsRegoModule.lookup` (required) for
+  `DataCloudflareZeroTrustCwsRegoModule.regoModuleId`,
+  `DataCloudflareZeroTrustCwsRegoModule.filter`.
+- `DataCloudflareZeroTrustCwsTenantStructure.lookup` (required) for
+  `DataCloudflareZeroTrustCwsTenantStructure.structureId`,
+  `DataCloudflareZeroTrustCwsTenantStructure.filter`.
+- `DataCloudflareZeroTrustCwsTenantStructureNode.lookup` (required) for
+  `DataCloudflareZeroTrustCwsTenantStructureNode.nodeId`,
+  `DataCloudflareZeroTrustCwsTenantStructureNode.filter`.
+- `DataCloudflareZeroTrustCwsWorkload.lookup` (required) for
+  `DataCloudflareZeroTrustCwsWorkload.workloadId`,
+  `DataCloudflareZeroTrustCwsWorkload.findOneBy`.
+- `DataCloudflareZeroTrustDeviceCustomProfile.lookup` (required) for
+  `DataCloudflareZeroTrustDeviceCustomProfile.policyId`,
+  `DataCloudflareZeroTrustDeviceCustomProfile.filter`.
+- `DataCloudflareZeroTrustDeviceIpProfile.lookup` (required) for
+  `DataCloudflareZeroTrustDeviceIpProfile.profileId`,
+  `DataCloudflareZeroTrustDeviceIpProfile.filter`.
+- `DataCloudflareZeroTrustDexTest.lookup` (required) for
+  `DataCloudflareZeroTrustDexTest.dexTestId`,
+  `DataCloudflareZeroTrustDexTest.filter`.
+- `DataCloudflareZeroTrustDnsLocation.lookup` (required) for
+  `DataCloudflareZeroTrustDnsLocation.locationId`,
+  `DataCloudflareZeroTrustDnsLocation.filter`.
+- `DataCloudflareZeroTrustGatewayPolicy.lookup` (required) for
+  `DataCloudflareZeroTrustGatewayPolicy.ruleId`,
+  `DataCloudflareZeroTrustGatewayPolicy.filter`.
+- `DataCloudflareZeroTrustGatewayProxyEndpoint.lookup` (required) for
+  `DataCloudflareZeroTrustGatewayProxyEndpoint.proxyEndpointId`,
+  `DataCloudflareZeroTrustGatewayProxyEndpoint.filter`.
+- `DataCloudflareZeroTrustList.lookup` (required) for
+  `DataCloudflareZeroTrustList.listId`, `DataCloudflareZeroTrustList.filter`.
+- `DataCloudflareZeroTrustNetworkHostnameRoute.lookup` (required) for
+  `DataCloudflareZeroTrustNetworkHostnameRoute.hostnameRouteId`,
+  `DataCloudflareZeroTrustNetworkHostnameRoute.filter`.
+- `DataCloudflareZeroTrustResourceLibraryApplication.lookup` (required) for
+  `DataCloudflareZeroTrustResourceLibraryApplication.id`,
+  `DataCloudflareZeroTrustResourceLibraryApplication.filter`.
+- `DataCloudflareZeroTrustTunnelCloudflared.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelCloudflared.tunnelId`,
+  `DataCloudflareZeroTrustTunnelCloudflared.filter`.
+- `DataCloudflareZeroTrustTunnelCloudflaredRoute.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelCloudflaredRoute.routeId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredRoute.filter`.
+- `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.virtualNetworkId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.filter`.
+- `DataCloudflareZeroTrustTunnelWarpConnector.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelWarpConnector.tunnelId`,
+  `DataCloudflareZeroTrustTunnelWarpConnector.filter`.
+- `DataCloudflareZone.lookup` (required) for `DataCloudflareZone.zoneId`,
+  `DataCloudflareZone.filter`.
+- `DataCloudflareZoneLockdown.lookup` (required) for
+  `DataCloudflareZoneLockdown.lockDownsId`, `DataCloudflareZoneLockdown.filter`.
+
+The inputs and their enum types:
+
+- `DataApiShieldOperationFilter.feature` →
+  `EnumList<DataApiShieldOperationFilterFeature>`
+- `DataCloudflareApiShieldOperation.feature` →
+  `EnumList<DataApiShieldOperationFeature>`
+- `DataCloudflareApiShieldOperations.feature` →
+  `EnumList<DataApiShieldOperationsFeature>`
+- `DataCloudflareD1Database.fields` → `EnumList<DataD1DatabaseFields>`
+- `DataCloudflareD1Databases.fields` → `EnumList<DataD1DatabasesFields>`
+- `DataCloudflareSecretsStoreSecrets.scopes` →
+  `EnumList<DataSecretsStoreSecretsScopes>`
+- `DataCloudflareShares.resourceTypes` → `EnumList<DataSharesResourceTypes>`
+- `DataCloudflareZeroTrustCasbFindingTypes.origins` →
+  `EnumList<DataZeroTrustCasbFindingTypesOrigins>`
+- `DataCloudflareZeroTrustCasbFindingTypes.severities` →
+  `EnumList<DataZeroTrustCasbFindingTypesSeverities>`
+- `DataCloudflareZeroTrustCasbFindingTypes.types` →
+  `EnumList<DataZeroTrustCasbFindingTypes>`
+- `DataCloudflareZeroTrustCasbFindingTypes.vendors` →
+  `EnumList<DataZeroTrustCasbFindingTypesVendors>`
+- `DataCloudflareZeroTrustTunnelCloudflaredRoutes.tunTypes` →
+  `EnumList<DataZeroTrustTunnelCloudflaredRoutesTunTypes>`
+- `DataCloudflareZones.type` → `EnumList<DataZonesType>`
+- `DataD1DatabaseFilter.fields` → `EnumList<DataD1DatabaseFilterFields>`
+- `DataSecretsStoreSecretFilter.scopes` →
+  `EnumList<DataSecretsStoreSecretFilterScopes>`
+- `DataShareFilter.resourceTypes` → `EnumList<DataShareResourceTypes>`
+- `DataZeroTrustCasbFindingTypeFilter.origins` →
+  `EnumList<DataZeroTrustCasbFindingTypeOrigins>`
+- `DataZeroTrustCasbFindingTypeFilter.severities` →
+  `EnumList<DataZeroTrustCasbFindingTypeSeverities>`
+- `DataZeroTrustCasbFindingTypeFilter.types` →
+  `EnumList<DataZeroTrustCasbFindingTypeTypes>`
+- `DataZeroTrustCasbFindingTypeFilter.vendors` →
+  `EnumList<DataZeroTrustCasbFindingTypeVendors>`
+- `DataZeroTrustTunnelCloudflaredRouteFilter.tunTypes` →
+  `EnumList<DataZeroTrustTunnelCloudflaredRouteTunTypes>`
+- `DataZoneFilter.type` → `EnumList<DataZoneFilterType>`
+- `ZeroTrustAccessApplicationCustomClaims.scope` →
+  `ZeroTrustAccessApplicationCustomClaimsScope`
 
 ### More Azure inputs that name another resource take `RefTo<R>`
 

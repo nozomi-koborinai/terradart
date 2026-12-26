@@ -143,7 +143,7 @@ final class AwsEcsExpressStack extends Stack {
       '${localName}_trust',
       statement: [
         DataIamPolicyDocumentStatement(
-          effect: .literal('Allow'),
+          effect: .allow,
           actions: .literal(['sts:AssumeRole']),
           principals: [
             .new(type: .literal('Service'), identifiers: .literal([service])),
