@@ -7,7 +7,7 @@ import { CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components
 
 Define a cloud resource in Dart, provision it with one command, and read its outputs back in your app as typed Dart. For Google Cloud, AWS, Azure, Cloudflare, and Supabase, the [`terradart` command](/docs/cli/) downloads a checksum-verified OpenTofu automatically (Appwrite requires Terraform on your `PATH`).
 
-This guide tracks the **0.39.x** **alpha** line — breaking changes land only on **minor** bumps (see [Status & versioning](/docs/status/) and the [path to beta](/docs/status/#path-to-beta)).
+This guide tracks the **0.40.x** **beta** line — breaking changes land only on **minor** bumps (see [Status & versioning](/docs/status/) and the [beta criteria](/docs/status/#beta-criteria)).
 
 ## Choose your path
 
@@ -54,9 +54,9 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_google: ^0.39.0
-  # terradart_google_beta: ^0.39.0  # beta-only types (Firebase, ...)
+  terradart_core: ^0.40.0
+  terradart_google: ^0.40.0
+  # terradart_google_beta: ^0.40.0  # beta-only types (Firebase, ...)
 ```
 
 </TabItem>
@@ -68,8 +68,8 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_aws: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_aws: ^0.40.0
 ```
 
 </TabItem>
@@ -81,8 +81,8 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_azure: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_azure: ^0.40.0
 ```
 
 </TabItem>
@@ -94,8 +94,8 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_cloudflare: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_cloudflare: ^0.40.0
 ```
 
 </TabItem>
@@ -107,8 +107,8 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_appwrite: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_appwrite: ^0.40.0
 terradart:
   engine: terraform # Appwrite currently needs Terraform on PATH
 ```
@@ -122,8 +122,8 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_supabase: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_supabase: ^0.40.0
 ```
 
 </TabItem>
@@ -400,5 +400,5 @@ Rename `orders-prod` in the Stack and the subscriber follows on the next synth �
 - Providers: [Google Cloud](/docs/providers/google/) (with google-beta and Firebase), [AWS](/docs/providers/aws/), [Azure](/docs/providers/azure/), [Cloudflare](/docs/providers/cloudflare/), [Appwrite](/docs/providers/appwrite/), [Supabase](/docs/providers/supabase/)
 - [Migrating from HCL](/docs/migrate-from-hcl/) — bring an existing Terraform tree over
 - [Upgrading](/docs/upgrading/) — read before every minor bump
-- [Status & versioning](/docs/status/) — alpha vs beta vs 1.0
+- [Status & versioning](/docs/status/) — what beta promises, and the way to 1.0
 - [Examples](https://github.com/nozomi-koborinai/terradart/tree/main/examples) and [cookbook](https://github.com/nozomi-koborinai/terradart/tree/main/cookbook) for fuller stacks

@@ -12,8 +12,8 @@ Ships **1422 curated resource factories + 476 data sources** (1898 catalog entri
 
 ```yaml
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_google: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_google: ^0.40.0
 ```
 
 ## Usage example

@@ -7,7 +7,7 @@ The HCL → Dart migrator library behind `terradart migrate` ([#80](https://gith
 
 ## Status
 
-**Alpha** — same expectations as the rest of Terradart (pin versions, read release notes). The library migrates a Terraform source tree (`*.tf` and `*.tf.json`, through `terradart_hcl`) into a Dart package with a leftover sidecar per directory. It reads files only: no Terraform run, no state access, nothing written into the source tree or outside `--out`. The user command is `terradart migrate` in [`terradart_cli`](../terradart_cli/). This package stays a library: the migration manifests and `migrateModule` / `migrateTree` are what the command and the gates call. The `terradart-migrate` executable still runs, and prints that it is deprecated.
+**Beta** — same expectations as the rest of Terradart (pin versions, read release notes). The library migrates a Terraform source tree (`*.tf` and `*.tf.json`, through `terradart_hcl`) into a Dart package with a leftover sidecar per directory. It reads files only: no Terraform run, no state access, nothing written into the source tree or outside `--out`. The user command is `terradart migrate` in [`terradart_cli`](../terradart_cli/). This package stays a library: the migration manifests and `migrateModule` / `migrateTree` are what the command and the gates call. The `terradart-migrate` executable still runs, and prints that it is deprecated.
 
 ## Install
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`hashicorp/aws` 6.75.0).
+- **Breaking:** 2,193 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#aws-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking:** 1,641 blocks that the provider takes once take one helper, not a list, and 378 blocks that it requires are `required`. See [MIGRATING.md](../../MIGRATING.md#aws-blocks-that-take-one-helper-and-blocks-that-are-required).
+- **Breaking:** more fixed value sets are enums, and more exclusive inputs are one sealed argument. `AwsRoute` takes one `destination` and one `target`. See [MIGRATING.md](../../MIGRATING.md#more-aws-inputs-are-enums-or-sealed-choices) and [MIGRATING.md](../../MIGRATING.md#remaining-aws-closed-value-sets-and-package-level-sealed-choices).
+- **Breaking:** 121 data source inputs take an enum, and 55 data sources take their exclusive inputs as one sealed argument, mostly `lookup: .name(...)`. 19 more nested blocks of resources are `required`. See [MIGRATING.md](../../MIGRATING.md#aws-data-sources-take-enums-and-one-sealed-lookup).
+- **Breaking:** `functionName` of the `AwsLambdaweb*` factories takes an `AwsLambdawebFunction`, not an `AwsLambdaFunction`. See [MIGRATING.md](../../MIGRATING.md#curated-aws-backlog-overrides-and-lambda-web-function-references).
+- **Breaking:** write-only inputs, such as `masterPasswordWo` on `DocdbClusterMasterPassword`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
+
 ## 0.39.0 - 2026-12-24
 
 - Follows `hashicorp/aws` 6.75.0 (was 6.74.0), and synth output pins that version. Adds `AwsContinuumCollector`, `AwsContinuumIntegration`, `AwsEventbridgev2EventBus`, `AwsTimestreaminfluxdbDbBackup` and `DataAwsTimestreaminfluxdbDbBackups` (1775 resources + 690 data sources).

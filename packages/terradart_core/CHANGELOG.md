@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release.
+- **Breaking:** the `EnumList` type is gone. Write `List<E>`. A list argument of references or enum members is a plain Dart list, and `.allOf(handle)` stands in it for a whole list that Terraform resolves. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- Adds `TfArgAll` and `ArgList`, which the provider packages use for those lists.
+
 ## 0.39.0 - 2026-12-24
 
 - `Data` gains the protected method `refAs`, which generated data sources call to build their `ref` getter. Code that uses a data source keeps reading `ref`.

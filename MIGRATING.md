@@ -1,6 +1,37 @@
 # Migrating terradart
 
-## Unreleased
+## 0.39.x → 0.40.0
+
+Start with the first three sections, which apply to most Stacks, then read the
+ones for your providers. Each section gives the rule, examples of it and every
+input that changed. When the compiler reports an argument, search this file for
+its name.
+
+- [A list of references, enum members, principals or permissions is a plain Dart list](#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list)
+- [Write-only inputs take `Sensitive<T>`](#write-only-inputs-take-sensitivet)
+- [Enum member names keep word breaks](#enum-member-names-keep-word-breaks)
+- [Google inputs that name another resource take `RefTo<R>`](#google-inputs-that-name-another-resource-take-reftor)
+- [Google subnetwork inputs take `RefTo<GoogleComputeSubnetwork>`](#google-subnetwork-inputs-take-reftogooglecomputesubnetwork)
+- [More Google inputs that name another resource take `RefTo<R>`](#more-google-inputs-that-name-another-resource-take-reftor)
+- [Curated Google backlog factories](#curated-google-backlog-factories)
+- [AWS inputs that name another resource take `RefTo<R>`](#aws-inputs-that-name-another-resource-take-reftor)
+- [More AWS inputs that name another resource take `RefTo<R>`](#more-aws-inputs-that-name-another-resource-take-reftor)
+- [AWS blocks that take one helper, and blocks that are required](#aws-blocks-that-take-one-helper-and-blocks-that-are-required)
+- [More AWS inputs are enums or sealed choices](#more-aws-inputs-are-enums-or-sealed-choices)
+- [Remaining AWS closed value sets and package-level sealed choices](#remaining-aws-closed-value-sets-and-package-level-sealed-choices)
+- [AWS data sources take enums and one sealed `lookup`](#aws-data-sources-take-enums-and-one-sealed-lookup)
+- [Curated AWS backlog overrides and Lambda Web function references](#curated-aws-backlog-overrides-and-lambda-web-function-references)
+- [Azure inputs that name another resource take `RefTo<R>`](#azure-inputs-that-name-another-resource-take-reftor)
+- [More Azure inputs that name another resource take `RefTo<R>`](#more-azure-inputs-that-name-another-resource-take-reftor)
+- [Remaining Azure inputs that name another resource take `RefTo<R>`](#remaining-azure-inputs-that-name-another-resource-take-reftor)
+- [Azure managed identity `identity.type` inputs are enums](#azure-managed-identity-identitytype-inputs-are-enums)
+- [Azure delegated-schema enums and sealed groups](#azure-delegated-schema-enums-and-sealed-groups)
+- [More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`](#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor)
+- [Remaining Cloudflare inputs that name another resource take `RefTo<R>`](#remaining-cloudflare-inputs-that-name-another-resource-take-reftor)
+- [Cloudflare exclusive groups are one sealed argument](#cloudflare-exclusive-groups-are-one-sealed-argument)
+- [Cloudflare `scope` and `lookup` are sealed arguments](#cloudflare-scope-and-lookup-are-sealed-arguments)
+- [More Appwrite inputs with a fixed value set are enums](#more-appwrite-inputs-with-a-fixed-value-set-are-enums)
+- [Sealed exclusive arguments in `terradart_appwrite`](#sealed-exclusive-arguments-in-terradart_appwrite)
 
 ### A list of references, enum members, principals or permissions is a plain Dart list
 
@@ -1194,6 +1225,79 @@ The inputs, by library:
   `GoogleVertexAiFeatureOnlineStoreIamBinding.members`,
   `GoogleVertexAiFeaturestoreEntitytypeIamBinding.members`,
   `GoogleVertexAiFeaturestoreIamBinding.members`.
+
+### Write-only inputs take `Sensitive<T>`
+
+**Breaking (`terradart_google`, `terradart_google_beta`, `terradart_aws`,
+`terradart_azure`).** Every provider schema attribute marked `write_only: true`
+now takes `Sensitive<T>` and is added to the resource's `sensitiveFields`, even
+when the upstream provider schema leaves `sensitive` unset. Plain literals
+(`.literal(...)`) are rejected at compile time so a write-only secret never
+lands in `tf-out/main.tf.json`.
+
+- Pass a sensitive Terraform variable (`variable<String>('...', sensitive: true)`),
+  `.variable('...')`, `.expression(...)`, or a `TfRef<String>` attribute getter.
+- Drop `const` on any payload or helper constructor that holds a write-only
+  input, because `Sensitive` values are not `const`.
+- Every `*_wo_version` companion input keeps `TfArg<T>` and still takes
+  `.literal(...)`.
+- `terradart migrate` refuses to copy a literal into a write-only input and
+  keeps `terraform.workspace` as `.expression(...)` there rather than emitting
+  `.workspace()` or `.literal(workspace)`.
+
+| Before | After |
+|---|---|
+| `GoogleSqlUser('app', passwordWo: .literal('...'), ...)` | `GoogleSqlUser('app', passwordWo: .variable('db_password'), ...)` |
+| `const SecretManagerSecretVersionWriteOnlyPayload(secretDataWo: .literal('...'), secretDataWoVersion: .literal('1'))` | `SecretManagerSecretVersionWriteOnlyPayload(secretDataWo: .variable('db_password'), secretDataWoVersion: const .literal('1'))` |
+| `AlloydbUserPassword.passwordWo(.literal('...'))` | `AlloydbUserPassword.passwordWo(.variable('db_password'))` |
+| `FirebaseAiLogicConfigApiKey.apiKeyWo(.literal('...'))` | `FirebaseAiLogicConfigApiKey.apiKeyWo(.variable('api_key'))` |
+| `AcmCertificateSource.privateKeyWo(.literal('...'))` | `AcmCertificateSource.privateKeyWo(.variable('private_key'))` |
+| `KeyVaultSecretValue.valueWo(.literal('...'))` | `KeyVaultSecretValue.valueWo(.variable('secret_value'))` |
+
+The affected inputs, by package:
+
+- **`terradart_google`**:
+  `AgentIdentityAuthProviderThreeLeggedOauthClientSecret.clientSecretWo`,
+  `AgentIdentityAuthProviderTwoLeggedOauthClientSecret.clientSecretWo`,
+  `AlloydbClusterPassword.passwordWo`, `AlloydbUserPassword.passwordWo`,
+  `AppEngineApplicationIap.oauth2ClientSecretWo`,
+  `BigqueryConnectionCloudSqlPassword.passwordWo`,
+  `BigqueryDataTransferConfigSecretAccessKey.secretAccessKeyWo`,
+  `CertificateManagerCertificatePrivateKey.pemPrivateKeyWo`,
+  `CesDeploymentInstagramCredentialsAuthCode.authCodeWo`,
+  `CesDeploymentPin.pinWo`,
+  `CesDeploymentWhatsappCredentialsAuthCode.authCodeWo`,
+  `ComputeBackendServiceOauth2ClientId.oauth2ClientIdWo`,
+  `ComputeBackendServiceOauth2ClientSecret.oauth2ClientSecretWo`,
+  `ComputeDiskRawKey.rawKeyWo`, `ComputeDiskRsaEncryptedKey.rsaEncryptedKeyWo`,
+  `ComputeRegionDiskRawKey.rawKeyWo`,
+  `ComputeRegionDiskRsaEncryptedKey.rsaEncryptedKeyWo`,
+  `ComputeRegionSslCertificatePrivateKey.privateKeyWo`,
+  `ComputeSslCertificatePrivateKey.privateKeyWo`,
+  `ComputeVpnTunnelSharedSecret.sharedSecretWo`,
+  `GoogleSqlDatabaseInstance.rootPasswordWo`, `GoogleSqlUser.passwordWo`,
+  `IamWorkforcePoolProviderPlainText.plainTextWo`,
+  `MonitoringNotificationChannelCredential.authTokenWo`,
+  `MonitoringNotificationChannelCredential.passwordWo`,
+  `MonitoringNotificationChannelCredential.serviceKeyWo`,
+  `MonitoringUptimeCheckConfigPassword.passwordWo`,
+  `SecretManagerRegionalSecretManagedRotationPassword.passwordWo`,
+  `SecretManagerRegionalSecretVersionPayload.secretDataWo`,
+  `SecretManagerSecretVersionPayload.writeOnly` (`secretDataWo`).
+- **`terradart_google_beta`**:
+  `FirebaseAiLogicConfigApiKey.apiKeyWo`.
+- **`terradart_aws`**:
+  `AcmCertificateSource.privateKeyWo`,
+  `DocdbClusterMasterPassword.masterPasswordWo`,
+  `RedshiftserverlessNamespaceAdminPassword.adminUserPasswordWo`.
+- **`terradart_azure`**:
+  `AzurermSearchServiceDatasourceBlob.connectionStringWo`,
+  `AzurermSubnet.networkSecurityGroupIdWo`, `AzurermSubnet.routeTableIdWo`,
+  `HorizondbClusterAdministratorPassword.administratorPasswordWo`,
+  `IothubDeviceUpdateInstanceDiagnosticStorageAccount.connectionStringWo`,
+  `KeyVaultSecretValue.valueWo`, `MssqlJobCredentialPassword.passwordWo`,
+  `MysqlFlexibleServerAdministratorPassword.administratorPasswordWo`,
+  `PostgresqlFlexibleServerAdministratorPassword.administratorPasswordWo`.
 
 ### Enum member names keep word breaks
 
@@ -4441,314 +4545,6 @@ unchanged.
 | `StorageBucketRestrictionMode` | `fullyrestricted` | `fullyRestricted` |
 | `StorageBucketRestrictionMode` | `notrestricted` | `notRestricted` |
 
-### Azure inputs that name another resource take `RefTo<R>`
-
-**Breaking (`terradart_azure`).** An input that names another resource now
-takes that resource's `ref` inside a nested block too, as `subnetId` on
-`AzurermPrivateEndpoint` already did. So does every other input that takes a
-subnet ID, such as `virtualNetworkSubnetId`, inside a block or not. These 190
-inputs took a `TfArg<String>` or a `TfArg<List<String>>`. Pass the `ref` of the
-resource, or of the data source that reads it:
-
-- `.literal(...)`, `.variable(...)` and `.expression(...)` compile unchanged
-  when you write them as dot shorthands outside a `const` expression. Drop an
-  explicit `TfArg` from them.
-- A `const` helper that holds a `.literal(...)` at one of these fields stops
-  compiling, because `RefTo.literal` is not `const`. Drop the `const`.
-- Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-- A list input (`virtualNetworkSubnetIds`, `subnetIds`) takes a plain Dart list
-  with one `RefTo` per entry. Give each string in it its own `.literal(...)`,
-  and wrap a whole list, such as a variable, in `[.allOf(...)]`.
-
-The Terraform JSON does not change for a Stack that passed the attribute
-listed below.
-
-| Before | After |
-|---|---|
-| `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: AzurermSubnet('app', ...).id)` | `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: AzurermSubnet('app', ...).ref)` |
-| `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: TfArg.variable('subnet_id'))` | `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: .variable('subnet_id'))` |
-| `const BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` | `BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` |
-| `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).id)` | `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).ref)` |
-| `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).name, ...)` | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).ref, ...)` |
-| `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).id, ...)` | `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).ref, ...)` |
-| `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).id)` | `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).ref)` |
-| `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal(['/subscriptions/s/subnets/app']), ...)` | `KeyVaultNetworkAcls(virtualNetworkSubnetIds: [.literal('/subscriptions/s/subnets/app')], ...)` |
-| `ContainerGroupAddress.subnetIds(.literal(['/subscriptions/s/subnets/app']))` | `ContainerGroupAddress.subnetIds([.literal('/subscriptions/s/subnets/app')])` |
-
-The fields, by the resource they name:
-
-- `subnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `ActiveDirectoryDomainServiceInitialReplicaSet`,
-  `ApiManagementVirtualNetworkConfiguration`,
-  `ApplicationGatewayFrontendIpConfiguration`,
-  `ApplicationGatewayIpConfiguration`,
-  `ApplicationGatewayPrivateLinkConfigurationIpConfiguration`,
-  `BastionHostIpConfiguration`, `BatchPoolNetworkConfiguration`,
-  `CognitiveAccountNetworkInjection`, `CognitiveAccountVirtualNetworkRules`,
-  `DataFactoryIntegrationRuntimeAzureSsisExpressVnetIntegration`,
-  `DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId`,
-  `DedicatedHardwareSecurityModuleManagementNetworkProfile`,
-  `DedicatedHardwareSecurityModuleNetworkProfile`,
-  `ElasticSanVolumeGroupNetworkRule`, `FirewallIpConfiguration`,
-  `FirewallManagementIpConfiguration`, `HdinsightHadoopClusterHeadNode`,
-  `HdinsightHadoopClusterIpConfiguration`, `HdinsightHadoopClusterWorkerNode`,
-  `HdinsightHadoopClusterZookeeperNode`, `HdinsightHbaseClusterHeadNode`,
-  `HdinsightHbaseClusterIpConfiguration`, `HdinsightHbaseClusterWorkerNode`,
-  `HdinsightHbaseClusterZookeeperNode`,
-  `HdinsightInteractiveQueryClusterHeadNode`,
-  `HdinsightInteractiveQueryClusterIpConfiguration`,
-  `HdinsightInteractiveQueryClusterWorkerNode`,
-  `HdinsightInteractiveQueryClusterZookeeperNode`,
-  `HdinsightKafkaClusterHeadNode`, `HdinsightKafkaClusterIpConfiguration`,
-  `HdinsightKafkaClusterKafkaManagementNode`,
-  `HdinsightKafkaClusterWorkerNode`, `HdinsightKafkaClusterZookeeperNode`,
-  `HdinsightSparkClusterHeadNode`, `HdinsightSparkClusterIpConfiguration`,
-  `HdinsightSparkClusterWorkerNode`, `HdinsightSparkClusterZookeeperNode`,
-  `KubernetesAutomaticClusterApiServerAccess`,
-  `KubernetesClusterApiServerAccessProfile`,
-  `KubernetesClusterIngressApplicationGateway`, `LbFrontendIpConfiguration`,
-  `LinuxVirtualMachineScaleSetIpConfiguration`,
-  `MachineLearningWorkspaceServerlessCompute`,
-  `ManagedDevopsPoolVirtualMachineScaleSetFabric`,
-  `MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration`,
-  `MssqlVirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration`,
-  `NetappVolumeGroupOracleVolume`, `NetappVolumeGroupSapHanaVolume`,
-  `NetworkInterfaceIpConfiguration`, `NetworkProfileIpConfiguration`,
-  `NginxDeploymentFrontendPrivate`, `NginxDeploymentNetworkInterface`,
-  `OrchestratedVirtualMachineScaleSetIpConfiguration`,
-  `PrivateDnsResolverInboundEndpointIpConfigurations`,
-  `PrivateLinkServiceNatIpConfiguration`, `RedhatOpenshiftClusterMainProfile`,
-  `RedhatOpenshiftClusterWorkerProfile`, `ServicebusNamespaceNetworkRules`,
-  `VirtualMachineScaleSetIpConfiguration`,
-  `VirtualNetworkGatewayIpConfiguration`,
-  `WindowsVirtualMachineScaleSetIpConfiguration`,
-  `WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration`,
-  `WorkloadsSapThreeTierVirtualInstanceApplicationServerConfiguration`,
-  `WorkloadsSapThreeTierVirtualInstanceCentralServerConfiguration`,
-  `WorkloadsSapThreeTierVirtualInstanceDatabaseServerConfiguration`.
-- `virtualNetworkSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermContainerRegistryAgentPool`, `AzurermFunctionAppFlexConsumption`,
-  `AzurermLinuxFunctionApp`, `AzurermLinuxFunctionAppSlot`,
-  `AzurermLinuxWebApp`, `AzurermLinuxWebAppSlot`, `AzurermLogicAppStandard`,
-  `AzurermWindowsFunctionApp`, `AzurermWindowsFunctionAppSlot`,
-  `AzurermWindowsWebApp`, `AzurermWindowsWebAppSlot`,
-  `FunctionAppFlexConsumptionIpRestriction`,
-  `FunctionAppFlexConsumptionScmIpRestriction`,
-  `LinuxFunctionAppIpRestriction`, `LinuxFunctionAppScmIpRestriction`,
-  `LinuxFunctionAppSlotIpRestriction`, `LinuxFunctionAppSlotScmIpRestriction`,
-  `LinuxWebAppIpRestriction`, `LinuxWebAppScmIpRestriction`,
-  `LinuxWebAppSlotIpRestriction`, `LinuxWebAppSlotScmIpRestriction`,
-  `LogicAppStandardIpRestriction`, `LogicAppStandardScmIpRestriction`,
-  `WindowsFunctionAppIpRestriction`, `WindowsFunctionAppScmIpRestriction`,
-  `WindowsFunctionAppSlotIpRestriction`,
-  `WindowsFunctionAppSlotScmIpRestriction`, `WindowsWebAppIpRestriction`,
-  `WindowsWebAppScmIpRestriction`, `WindowsWebAppSlotIpRestriction`,
-  `WindowsWebAppSlotScmIpRestriction`.
-- `trustedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
-- `untrustedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
-- `virtualNetworkSubnetIds` takes a list of `RefTo<AzurermSubnet>` and emits
-  each `id`: `AzurermStorageAccountNetworkRules`, `KeyVaultNetworkAcls`,
-  `StorageAccountNetworkRules`.
-- `delegatedManagementSubnetId` takes `RefTo<AzurermSubnet>` and emits its
-  `id`: `AzurermCosmosdbCassandraCluster`,
-  `AzurermCosmosdbCassandraDatacenter`.
-- `delegatedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermMysqlFlexibleServer`, `AzurermPostgresqlFlexibleServer`.
-- `podSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermKubernetesClusterNodePool`, `KubernetesClusterDefaultNodePool`.
-- `subnetResourceId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermMachineLearningComputeCluster`,
-  `AzurermMachineLearningComputeInstance`.
-- `vnetSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermKubernetesClusterNodePool`, `KubernetesClusterDefaultNodePool`.
-- `appSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `SpringCloudServiceNetwork`.
-- `backendSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermApiManagementStandaloneGateway`.
-- `computeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermSynapseWorkspace`.
-- `infrastructureSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `AzurermContainerAppEnvironment`.
-- `nodeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `KubernetesAutomaticClusterHostedSystem`.
-- `serviceRuntimeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `SpringCloudServiceNetwork`.
-- `subnetIds` takes a list of `RefTo<AzurermSubnet>` and emits each `id`:
-  `ContainerGroupAddressSubnetIds`.
-- `systemNodeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
-  `KubernetesAutomaticClusterHostedSystem`.
-- `virtualNetworkId` takes `RefTo<AzurermVirtualNetwork>` and emits its `id`:
-  `DatabricksWorkspaceCustomParameters`, `HdinsightHadoopClusterHeadNode`,
-  `HdinsightHadoopClusterWorkerNode`, `HdinsightHadoopClusterZookeeperNode`,
-  `HdinsightHbaseClusterHeadNode`, `HdinsightHbaseClusterWorkerNode`,
-  `HdinsightHbaseClusterZookeeperNode`,
-  `HdinsightInteractiveQueryClusterHeadNode`,
-  `HdinsightInteractiveQueryClusterWorkerNode`,
-  `HdinsightInteractiveQueryClusterZookeeperNode`,
-  `HdinsightKafkaClusterHeadNode`, `HdinsightKafkaClusterKafkaManagementNode`,
-  `HdinsightKafkaClusterWorkerNode`, `HdinsightKafkaClusterZookeeperNode`,
-  `HdinsightSparkClusterHeadNode`, `HdinsightSparkClusterWorkerNode`,
-  `HdinsightSparkClusterZookeeperNode`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
-  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
-- `networkSecurityGroupId` takes `RefTo<AzurermNetworkSecurityGroup>` and
-  emits its `id`: `LinuxVirtualMachineScaleSetNetworkInterface`,
-  `OrchestratedVirtualMachineScaleSetNetworkInterface`,
-  `VirtualMachineScaleSetNetworkProfile`,
-  `WindowsVirtualMachineScaleSetNetworkInterface`.
-- `keyVaultId` takes `RefTo<AzurermKeyVault>` and emits its `id`:
-  `AiFoundryEncryption`, `AppServiceConnectionSecretStore`,
-  `FunctionAppConnectionSecretStore`,
-  `KubernetesAutomaticClusterCertificateAuthority`,
-  `KubernetesClusterCertificateAuthority`,
-  `KubernetesClusterKeyManagementService`,
-  `LinuxVirtualMachineScaleSetSecret`, `LinuxVirtualMachineSecret`,
-  `LogicAppIntegrationAccountCertificateKeyVaultKey`,
-  `MachineLearningWorkspaceEncryption`,
-  `OrchestratedVirtualMachineScaleSetLinuxConfigurationSecret`,
-  `OrchestratedVirtualMachineScaleSetWindowsConfigurationSecret`,
-  `SpringCloudConnectionSecretStore`, `WindowsVirtualMachineScaleSetSecret`,
-  `WindowsVirtualMachineSecret`.
-- `storageAccountId` takes `RefTo<AzurermStorageAccount>` and emits its `id`:
-  `CognitiveAccountStorage`,
-  `EventgridEventSubscriptionStorageBlobDeadLetterDestination`,
-  `EventgridEventSubscriptionStorageQueueEndpoint`,
-  `EventgridSystemTopicEventSubscriptionStorageBlobDeadLetterDestination`,
-  `EventgridSystemTopicEventSubscriptionStorageQueueEndpoint`,
-  `EventhubDestination`, `HdinsightHadoopClusterStorageAccount`,
-  `HdinsightHadoopClusterStorageAccountGen2`,
-  `HdinsightHbaseClusterStorageAccount`,
-  `HdinsightHbaseClusterStorageAccountGen2`,
-  `HdinsightInteractiveQueryClusterStorageAccount`,
-  `HdinsightInteractiveQueryClusterStorageAccountGen2`,
-  `HdinsightKafkaClusterStorageAccount`,
-  `HdinsightKafkaClusterStorageAccountGen2`,
-  `HdinsightSparkClusterStorageAccount`,
-  `HdinsightSparkClusterStorageAccountGen2`, `HealthcareDicomServiceStorage`,
-  `MapsAccountDataStore`, `MonitorDataCollectionRuleStorageBlob`,
-  `MonitorDataCollectionRuleStorageBlobDirect`,
-  `MonitorDataCollectionRuleStorageTableDirect`, `MssqlDatabaseImport`,
-  `VideoIndexerAccountStorage`, `VirtualMachinePacketCaptureStorageLocation`,
-  `VirtualMachineScaleSetPacketCaptureStorageLocation`.
-- `storageAccountName` takes `RefTo<AzurermStorageAccount>` and emits its
-  `name`: `ContainerGroupVolume`, `ServiceFabricClusterDiagnosticsConfig`.
-- `resourceGroupName` takes `RefTo<AzurermResourceGroup>` and emits its
-  `name`: `DataShareDatasetBlobStorageAccount`.
-
-### Write-only inputs take `Sensitive<T>`
-
-**Breaking (`terradart_google`, `terradart_google_beta`, `terradart_aws`,
-`terradart_azure`).** Every provider schema attribute marked `write_only: true`
-now takes `Sensitive<T>` and is added to the resource's `sensitiveFields`, even
-when the upstream provider schema leaves `sensitive` unset. Plain literals
-(`.literal(...)`) are rejected at compile time so a write-only secret never
-lands in `tf-out/main.tf.json`.
-
-- Pass a sensitive Terraform variable (`variable<String>('...', sensitive: true)`),
-  `.variable('...')`, `.expression(...)`, or a `TfRef<String>` attribute getter.
-- Drop `const` on any payload or helper constructor that holds a write-only
-  input, because `Sensitive` values are not `const`.
-- Every `*_wo_version` companion input keeps `TfArg<T>` and still takes
-  `.literal(...)`.
-- `terradart migrate` refuses to copy a literal into a write-only input and
-  keeps `terraform.workspace` as `.expression(...)` there rather than emitting
-  `.workspace()` or `.literal(workspace)`.
-
-| Before | After |
-|---|---|
-| `GoogleSqlUser('app', passwordWo: .literal('...'), ...)` | `GoogleSqlUser('app', passwordWo: .variable('db_password'), ...)` |
-| `const SecretManagerSecretVersionWriteOnlyPayload(secretDataWo: .literal('...'), secretDataWoVersion: .literal('1'))` | `SecretManagerSecretVersionWriteOnlyPayload(secretDataWo: .variable('db_password'), secretDataWoVersion: const .literal('1'))` |
-| `AlloydbUserPassword.passwordWo(.literal('...'))` | `AlloydbUserPassword.passwordWo(.variable('db_password'))` |
-| `FirebaseAiLogicConfigApiKey.apiKeyWo(.literal('...'))` | `FirebaseAiLogicConfigApiKey.apiKeyWo(.variable('api_key'))` |
-| `AcmCertificateSource.privateKeyWo(.literal('...'))` | `AcmCertificateSource.privateKeyWo(.variable('private_key'))` |
-| `KeyVaultSecretValue.valueWo(.literal('...'))` | `KeyVaultSecretValue.valueWo(.variable('secret_value'))` |
-
-The affected inputs, by package:
-
-- **`terradart_google`**:
-  `AgentIdentityAuthProviderThreeLeggedOauthClientSecret.clientSecretWo`,
-  `AgentIdentityAuthProviderTwoLeggedOauthClientSecret.clientSecretWo`,
-  `AlloydbClusterPassword.passwordWo`, `AlloydbUserPassword.passwordWo`,
-  `AppEngineApplicationIap.oauth2ClientSecretWo`,
-  `BigqueryConnectionCloudSqlPassword.passwordWo`,
-  `BigqueryDataTransferConfigSecretAccessKey.secretAccessKeyWo`,
-  `CertificateManagerCertificatePrivateKey.pemPrivateKeyWo`,
-  `CesDeploymentInstagramCredentialsAuthCode.authCodeWo`,
-  `CesDeploymentPin.pinWo`,
-  `CesDeploymentWhatsappCredentialsAuthCode.authCodeWo`,
-  `ComputeBackendServiceOauth2ClientId.oauth2ClientIdWo`,
-  `ComputeBackendServiceOauth2ClientSecret.oauth2ClientSecretWo`,
-  `ComputeDiskRawKey.rawKeyWo`, `ComputeDiskRsaEncryptedKey.rsaEncryptedKeyWo`,
-  `ComputeRegionDiskRawKey.rawKeyWo`,
-  `ComputeRegionDiskRsaEncryptedKey.rsaEncryptedKeyWo`,
-  `ComputeRegionSslCertificatePrivateKey.privateKeyWo`,
-  `ComputeSslCertificatePrivateKey.privateKeyWo`,
-  `ComputeVpnTunnelSharedSecret.sharedSecretWo`,
-  `GoogleSqlDatabaseInstance.rootPasswordWo`, `GoogleSqlUser.passwordWo`,
-  `IamWorkforcePoolProviderPlainText.plainTextWo`,
-  `MonitoringNotificationChannelCredential.authTokenWo`,
-  `MonitoringNotificationChannelCredential.passwordWo`,
-  `MonitoringNotificationChannelCredential.serviceKeyWo`,
-  `MonitoringUptimeCheckConfigPassword.passwordWo`,
-  `SecretManagerRegionalSecretManagedRotationPassword.passwordWo`,
-  `SecretManagerRegionalSecretVersionPayload.secretDataWo`,
-  `SecretManagerSecretVersionPayload.writeOnly` (`secretDataWo`).
-- **`terradart_google_beta`**:
-  `FirebaseAiLogicConfigApiKey.apiKeyWo`.
-- **`terradart_aws`**:
-  `AcmCertificateSource.privateKeyWo`,
-  `DocdbClusterMasterPassword.masterPasswordWo`,
-  `RedshiftserverlessNamespaceAdminPassword.adminUserPasswordWo`.
-- **`terradart_azure`**:
-  `AzurermSearchServiceDatasourceBlob.connectionStringWo`,
-  `AzurermSubnet.networkSecurityGroupIdWo`, `AzurermSubnet.routeTableIdWo`,
-  `HorizondbClusterAdministratorPassword.administratorPasswordWo`,
-  `IothubDeviceUpdateInstanceDiagnosticStorageAccount.connectionStringWo`,
-  `KeyVaultSecretValue.valueWo`, `MssqlJobCredentialPassword.passwordWo`,
-  `MysqlFlexibleServerAdministratorPassword.administratorPasswordWo`,
-  `PostgresqlFlexibleServerAdministratorPassword.administratorPasswordWo`.
-
-### Google subnetwork inputs take `RefTo<GoogleComputeSubnetwork>`
-
-**Breaking (`terradart_google`).** Every input that names a Compute Engine
-subnetwork takes the subnetwork's `ref`, like `subnetwork` on
-`ComputeInstanceNetworkInterface`. These inputs took a `TfArg<String>` or a
-`TfArg<List<String>>`:
-
-- `ManagedKafkaConnectClusterNetworkConfigs.primarySubnet` emits the `id`.
-- `ContainerClusterPrivateClusterConfig.privateEndpointSubnetwork` emits the
-  `id`.
-- `ComposerEnvironmentPrivateEnvironmentConfig.cloudComposerConnectionSubnetwork`
-  emits the `id`.
-- `NetworkConnectivityServiceConnectionPolicyPscConfig.subnetworks`, a list,
-  emits each `id`.
-- `DataplexTaskVpcNetwork.subNetwork` emits the `id`.
-- `VpcAccessConnectorSubnet.name` emits the `name`, because the connector takes
-  no path.
-
-The `id` is `projects/{project}/regions/{region}/subnetworks/{subnet_id}`. The
-Terraform JSON does not change for a Stack that passed the attribute listed
-above. The rules above for `.literal(...)`, `const` and `.arg(...)` hold here
-too. `subnetworks` takes a plain Dart list, in which each string needs its own
-`.literal(...)`.
-
-| Before | After |
-|---|---|
-| `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).id)` | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).ref)` |
-| `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).id)` | `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).ref)` |
-| `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).id)` | `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).ref)` |
-| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).id.interpolation]))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: [GoogleComputeSubnetwork('psc', ...).ref])` |
-| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal(['projects/p/regions/us-central1/subnetworks/psc']))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: [.literal('projects/p/regions/us-central1/subnetworks/psc')])` |
-| `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).id)` | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).ref)` |
-| `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).name)` | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).ref)` |
-
 ### Google inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_google`, `terradart_google_beta`).** 975 inputs of
@@ -6533,6 +6329,192 @@ attribute its `ref` emits, and the inputs that take it.
 #### `terradart_google_beta/tpu.dart`
 
 - `GoogleComputeDisk`, `id`: `TpuV2VmDataDisks.sourceDisk`.
+
+### Google subnetwork inputs take `RefTo<GoogleComputeSubnetwork>`
+
+**Breaking (`terradart_google`).** Every input that names a Compute Engine
+subnetwork takes the subnetwork's `ref`, like `subnetwork` on
+`ComputeInstanceNetworkInterface`. These inputs took a `TfArg<String>` or a
+`TfArg<List<String>>`:
+
+- `ManagedKafkaConnectClusterNetworkConfigs.primarySubnet` emits the `id`.
+- `ContainerClusterPrivateClusterConfig.privateEndpointSubnetwork` emits the
+  `id`.
+- `ComposerEnvironmentPrivateEnvironmentConfig.cloudComposerConnectionSubnetwork`
+  emits the `id`.
+- `NetworkConnectivityServiceConnectionPolicyPscConfig.subnetworks`, a list,
+  emits each `id`.
+- `DataplexTaskVpcNetwork.subNetwork` emits the `id`.
+- `VpcAccessConnectorSubnet.name` emits the `name`, because the connector takes
+  no path.
+
+The `id` is `projects/{project}/regions/{region}/subnetworks/{subnet_id}`. The
+Terraform JSON does not change for a Stack that passed the attribute listed
+above. The rules above for `.literal(...)`, `const` and `.arg(...)` hold here
+too. `subnetworks` takes a plain Dart list, in which each string needs its own
+`.literal(...)`.
+
+| Before | After |
+|---|---|
+| `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).id)` | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).ref)` |
+| `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).id)` | `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).ref)` |
+| `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).id)` | `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).ref)` |
+| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).id.interpolation]))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: [GoogleComputeSubnetwork('psc', ...).ref])` |
+| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal(['projects/p/regions/us-central1/subnetworks/psc']))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: [.literal('projects/p/regions/us-central1/subnetworks/psc')])` |
+| `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).id)` | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).ref)` |
+| `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).name)` | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).ref)` |
+
+### More Google inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_google`, `terradart_google_beta`).** 33 more inputs of
+`terradart_google` and 2 more inputs of `terradart_google_beta` that took a
+`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
+they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. A list input takes a plain Dart list. Give each string in it its own
+   `.literal(...)`, and wrap a whole list, such as a variable, in
+   `[.allOf(...)]`.
+
+| Before | After |
+|---|---|
+| `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).domainName, ...)` | `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).ref, ...)` |
+| `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).selfLink, ...)` | `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).ref, ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).id.interpolation]), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: [GoogleNetworkServicesMesh('app', ...).ref], ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal(['projects/p/locations/global/meshes/app']), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: [.literal('projects/p/locations/global/meshes/app')], ...)` |
+| `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).selfLink)` | `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).ref)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_google/active_directory.dart`
+
+- `GoogleActiveDirectoryDomain`, `domain_name`:
+  `GoogleActiveDirectoryDomainTrust.domain`.
+
+#### `terradart_google/apigee.dart`
+
+- `GoogleApigeeEnvironment`, `name`:
+  `GoogleApigeeApiProduct.environments`.
+
+#### `terradart_google/backup_dr.dart`
+
+- `GoogleBackupDrBackupVault`, `backup_vault_id`:
+  `DataGoogleBackupDrDataSources.backupVaultId`.
+
+#### `terradart_google/ces.dart`
+
+- `GoogleCesGuardrail`, `id`:
+  `GoogleCesApp.guardrails`.
+
+#### `terradart_google/chronicle.dart`
+
+- `GoogleChronicleDashboardChart`, `name`:
+  `ChronicleNativeDashboardCharts.dashboardChart`.
+
+#### `terradart_google/cloud_run.dart`
+
+- `GoogleSqlDatabaseInstance`, `connection_name`:
+  `CloudRunV2InstanceCloudSqlInstance.instances`.
+
+#### `terradart_google/cloud_sql.dart`
+
+- `GoogleSqlDatabase`, `name`:
+  `SqlDatabaseInstanceClone.databaseNames`.
+
+#### `terradart_google/clouddeploy.dart`
+
+- `GoogleClouddeployTarget`, `name`:
+  `ClouddeployTargetMultiTarget.targetIds`.
+
+#### `terradart_google/compute.dart`
+
+- `GoogleComputeInterconnect`, `id`:
+  `ComputeInterconnectGroupInterconnects.interconnect`,
+  `ComputeWireGroupInterconnects.interconnect`.
+- `GoogleComputeInterconnectAttachment`, `self_link`:
+  `ComputeInterconnectAttachmentGroupAttachments.attachment`,
+  `GoogleComputeRouterInterface.interconnectAttachment`.
+- `GoogleComputeInterconnectGroup`, `id`:
+  `GoogleComputeInterconnectAttachmentGroup.interconnectGroup`.
+- `GoogleComputeResourcePolicy`, `id`:
+  `ComputeInstanceFromTemplateInitializeParams.resourcePolicies`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `GoogleComputeInstanceFromTemplate.resourcePolicies`.
+- `GoogleComputeSnapshot`, `name`:
+  `ComputeInstanceFromTemplateInitializeParams.snapshot`.
+- `GoogleComputeStoragePool`, `id`:
+  `ComputeInstanceFromTemplateInitializeParams.storagePool`.
+
+#### `terradart_google/database_migration.dart`
+
+- `GoogleAlloydbCluster`, `cluster_id`:
+  `DatabaseMigrationServiceConnectionProfilePostgresql.alloydbClusterId`.
+
+#### `terradart_google/dataproc.dart`
+
+- `GoogleDataprocCluster`, `id`:
+  `DataprocClusterSparkHistoryServerConfig.dataprocCluster`.
+
+#### `terradart_google/design.dart`
+
+- `GoogleDesignCenterSpace`, `space_id`:
+  `GoogleDesignCenterApplication.space`.
+
+#### `terradart_google/dialogflow.dart`
+
+- `GoogleDialogflowCxSecuritySettings`, `id`:
+  `GoogleDialogflowCxWebhook.securitySettings`.
+
+#### `terradart_google/discovery_engine.dart`
+
+- `GoogleDiscoveryEngineDataStore`, `name`:
+  `DiscoveryEngineControlBoostAction.dataStore`,
+  `DiscoveryEngineControlFilterAction.dataStore`,
+  `DiscoveryEngineControlPromoteAction.dataStore`.
+
+#### `terradart_google/dlp.dart`
+
+- `GoogleDataLossPreventionDeidentifyTemplate`, `id`:
+  `DataLossPreventionJobTriggerTransformationConfig.deidentifyTemplate`.
+
+#### `terradart_google/network.dart`
+
+- `GoogleNetworkConnectivityGroup`, `id`:
+  `GoogleNetworkConnectivitySpoke.group`.
+- `GoogleNetworkConnectivityHub`, `id`:
+  `GoogleNetworkConnectivityTransport.hub`.
+- `GoogleNetworkSecurityTlsInspectionPolicy`, `id`:
+  `GoogleNetworkSecurityFirewallEndpointAssociation.tlsInspectionPolicy`.
+- `GoogleNetworkServicesGateway`, `id`:
+  `GoogleNetworkServicesGrpcRoute.gateways`.
+- `GoogleNetworkServicesMesh`, `id`:
+  `GoogleNetworkServicesGrpcRoute.meshes`.
+
+#### `terradart_google/oracle.dart`
+
+- `GoogleOracleDatabaseAutonomousDatabase`, `name`:
+  `OracleDatabaseAutonomousDatabaseSourceConfig.autonomousDatabase`.
+- `GoogleOracleDatabaseCloudVmCluster`, `cloud_vm_cluster_id`:
+  `DataGoogleOracleDatabaseDbNodes.cloudVmCluster`.
+
+#### `terradart_google/vertex_ai.dart`
+
+- `GoogleVertexAiPersistentResource`, `name`:
+  `VertexAiCustomJobSpec.persistentResourceId`.
+
+#### `terradart_google_beta/compute.dart`
+
+- `GoogleComputeRegionSecurityPolicy`, `self_link`:
+  `ComputeInstanceFromMachineImageNetworkInterface.securityPolicy`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `GoogleComputeInstanceFromMachineImage.resourcePolicies`.
 
 ### Curated Google backlog factories
 
@@ -9724,6 +9706,441 @@ attribute its `ref` emits, and the inputs that take it.
 - `AwsWorkspaceswebUserSettings`, `user_settings_arn`:
   `AwsWorkspaceswebUserSettingsAssociation.userSettingsArn`.
 
+### More AWS inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_aws`).** 162 more inputs of `terradart_aws` (171 schema
+paths) that took a `TfArg<String>` or a `TfArg<List<String>>` now take the
+`ref` of the resource they name, or of the data source that reads it. To
+rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. A list input takes a plain Dart list. Give each string in it its own
+   `.literal(...)`, and wrap a whole list, such as a variable, in
+   `[.allOf(...)]`.
+
+| Before | After |
+|---|---|
+| `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).name)` | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).ref)` |
+| `AwsDbInstance('db', dbSubnetGroupName: TfArg.variable('subnet_group'), ...)` | `AwsDbInstance('db', dbSubnetGroupName: .variable('subnet_group'), ...)` |
+| `AwsInstance('web', ami: AwsAmi('img', ...).id, ...)` | `AwsInstance('web', ami: AwsAmi('img', ...).ref, ...)` |
+| `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal(['/aws/app']), ...)` | `AwsCloudwatchQueryDefinition('q', logGroupNames: [.literal('/aws/app')], ...)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_aws/api_gateway.dart`
+
+- `AwsApiGatewayClientCertificate`, `id`:
+  `AwsApiGatewayStage.clientCertificateId`.
+- `AwsApiGatewayDocumentationVersion`, `version`:
+  `AwsApiGatewayStage.documentationVersion`.
+
+#### `terradart_aws/appflow.dart`
+
+- `AwsAppflowConnectorProfile`, `name`:
+  `AppflowFlowDestinationFlowConfig.connectorProfileName`,
+  `AppflowFlowSourceFlowConfig.connectorProfileName`.
+
+#### `terradart_aws/appmesh.dart`
+
+- `AwsAppmeshMesh`, `name`: `AwsAppmeshVirtualGateway.meshName`,
+  `AwsAppmeshVirtualNode.meshName`, `AwsAppmeshVirtualService.meshName`.
+- `AwsAppmeshVirtualService`, `name`:
+  `AppmeshVirtualNodeVirtualService.virtualServiceName`.
+- `AwsServiceDiscoveryService`, `name`:
+  `AppmeshVirtualNodeAwsCloudMap.serviceName`.
+
+#### `terradart_aws/autoscaling.dart`
+
+- `AwsPlacementGroup`, `name`: `AwsAutoscalingGroup.placementGroup`.
+
+#### `terradart_aws/autoscalingplans.dart`
+
+- `AwsCloudformationStack`, `id`:
+  `AutoscalingplansScalingPlanApplicationSourceSelectorCloudformationStackArn.cloudformationStackArn`.
+
+#### `terradart_aws/backup.dart`
+
+- `AwsBackupFramework`, `arn`: `BackupReportPlanReportSetting.frameworkArns`.
+
+#### `terradart_aws/bedrock.dart`
+
+- `AwsBedrockGuardrailVersion`, `version`:
+  `AwsBedrockEnforcedGuardrailConfiguration.guardrailVersion`.
+
+#### `terradart_aws/bedrockagent.dart`
+
+- `AwsBedrockagentAgentAlias`, `agent_alias_arn`:
+  `BedrockagentFlowAgent.agentAliasArn`.
+- `AwsBedrockagentKnowledgeBase`, `id`:
+  `BedrockagentFlowKnowledgeBase.knowledgeBaseId`.
+- `AwsKendraIndex`, `arn`:
+  `BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration.kendraIndexArn`.
+
+#### `terradart_aws/bedrockagentcore.dart`
+
+- `AwsBedrockagentcoreBrowser`, `browser_arn`:
+  `BedrockagentcoreHarnessAgentcoreBrowser.browserArn`.
+- `AwsBedrockagentcoreCodeInterpreter`, `code_interpreter_arn`:
+  `BedrockagentcoreHarnessAgentcoreCodeInterpreter.codeInterpreterArn`.
+- `AwsBedrockagentcoreEvaluator`, `evaluator_id`:
+  `BedrockagentcoreOnlineEvaluationConfigEvaluator.evaluatorId`.
+- `AwsBedrockagentcoreGateway`, `gateway_arn`:
+  `BedrockagentcoreHarnessAgentcoreGateway.gatewayArn`.
+- `AwsBedrockagentcoreWorkloadIdentity`, `name`:
+  `BedrockagentcoreAgentRuntimeAllowedWorkloadConfiguration.workloadIdentities`,
+  `BedrockagentcoreGatewayAllowedWorkloadConfiguration.workloadIdentities`,
+  `BedrockagentcoreHarnessAllowedWorkloadConfiguration.workloadIdentities`,
+  `BedrockagentcoreRegistryAllowedWorkloadConfiguration.workloadIdentities`.
+
+#### `terradart_aws/bedrockdataautomation.dart`
+
+- `AwsBedrockdataautomationBlueprint`, `arn`:
+  `BedrockdataautomationProjectFallbackBlueprint.blueprintArn`.
+
+#### `terradart_aws/budgets.dart`
+
+- `AwsBillingView`, `arn`: `AwsBudgetsBudget.billingViewArn`.
+
+#### `terradart_aws/cleanrooms.dart`
+
+- `AwsGlueCatalogTable`, `name`: `CleanroomsConfiguredTableReference.tableName`.
+
+#### `terradart_aws/cloudfront.dart`
+
+- `AwsCloudfrontAnycastIpList`, `id`:
+  `AwsCloudfrontConnectionGroup.anycastIpListId`,
+  `AwsCloudfrontDistribution.anycastIpListId`.
+- `AwsCloudfrontConnectionGroup`, `id`:
+  `AwsCloudfrontDistributionTenant.connectionGroupId`.
+- `AwsCloudfrontOriginAccessIdentity`, `cloudfront_access_identity_path`:
+  `CloudfrontDistributionS3OriginConfig.originAccessIdentity`.
+- `AwsCloudfrontOriginRequestPolicy`, `id`:
+  `CloudfrontMultitenantDistributionCacheBehavior.originRequestPolicyId`,
+  `CloudfrontMultitenantDistributionDefaultCacheBehavior.originRequestPolicyId`.
+- `AwsCloudfrontRealtimeLogConfig`, `arn`:
+  `CloudfrontMultitenantDistributionCacheBehavior.realtimeLogConfigArn`,
+  `CloudfrontMultitenantDistributionDefaultCacheBehavior.realtimeLogConfigArn`.
+- `AwsCloudfrontResponseHeadersPolicy`, `id`:
+  `CloudfrontMultitenantDistributionCacheBehavior.responseHeadersPolicyId`,
+  `CloudfrontMultitenantDistributionDefaultCacheBehavior.responseHeadersPolicyId`.
+- `AwsCloudfrontVpcOrigin`, `id`:
+  `CloudfrontMultitenantDistributionVpcOriginConfig.vpcOriginId`.
+
+#### `terradart_aws/cloudwatch.dart`
+
+- `AwsCloudwatchEventBus`, `name`: `AwsCloudwatchEventRule.eventBusName`.
+- `AwsCloudwatchEventRule`, `name`: `AwsCloudwatchEventTarget.rule`.
+- `AwsCloudwatchLogGroup`, `name`: `AwsCloudwatchQueryDefinition.logGroupNames`.
+
+#### `terradart_aws/codecatalyst.dart`
+
+- `AwsCodecatalystProject`, `name`: `AwsCodecatalystDevEnvironment.projectName`,
+  `AwsCodecatalystSourceRepository.projectName`.
+
+#### `terradart_aws/codecommit.dart`
+
+- `AwsCodecommitRepository`, `repository_name`:
+  `AwsCodecommitTrigger.repositoryName`.
+
+#### `terradart_aws/connect.dart`
+
+- `AwsConnectContactFlow`, `contact_flow_id`:
+  `ConnectQuickConnectQueueConfig.contactFlowId`,
+  `ConnectQuickConnectUserConfig.contactFlowId`.
+- `AwsConnectQueue`, `queue_id`: `ConnectQuickConnectQueueConfig.queueId`.
+- `AwsConnectUser`, `user_id`: `ConnectQuickConnectUserConfig.userId`.
+
+#### `terradart_aws/data.dart`
+
+- `AwsCodecatalystProject`, `name`:
+  `DataAwsCodecatalystDevEnvironment.projectName`.
+- `AwsEc2LocalGatewayRouteTable`, `local_gateway_route_table_id`:
+  `DataAwsEc2CoipPool.localGatewayRouteTableId`.
+- `AwsEcsCapacityProvider`, `name`:
+  `DataEcsTaskExecutionCapacityProviderStrategy.capacityProvider`.
+- `AwsNetworkmanagerDevice`, `id`: `DataAwsNetworkmanagerConnections.deviceId`.
+- `AwsNetworkmanagerSite`, `id`: `DataAwsNetworkmanagerDevices.siteId`,
+  `DataAwsNetworkmanagerLinks.siteId`.
+- `AwsOdbCloudExadataInfrastructure`, `id`:
+  `DataAwsOdbDbServers.cloudExadataInfrastructureId`.
+- `AwsOdbNetwork`, `arn`: `DataAwsRoute.odbNetworkArn`.
+- `AwsRoute53HealthCheck`, `id`:
+  `DataRoute53TrafficPolicyDocumentGeoProximityLocation.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentItems.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentLocation.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentPrimary.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentRegion.healthCheck`,
+  `DataRoute53TrafficPolicyDocumentSecondary.healthCheck`.
+- `AwsServicecatalogProduct`, `id`:
+  `DataAwsServicecatalogPortfolioConstraints.productId`.
+
+#### `terradart_aws/datazone.dart`
+
+- `AwsDatazoneGlossaryTerm`, `id`: `AwsDatazoneProject.glossaryTerms`.
+
+#### `terradart_aws/dax.dart`
+
+- `AwsDaxParameterGroup`, `name`: `AwsDaxCluster.parameterGroupName`.
+- `AwsDaxSubnetGroup`, `name`: `AwsDaxCluster.subnetGroupName`.
+
+#### `terradart_aws/db.dart`
+
+- `AwsDbOptionGroup`, `name`: `AwsDbSnapshotCopy.optionGroupName`.
+- `AwsDbSubnetGroup`, `name`: `AwsDbInstance.dbSubnetGroupName`.
+
+#### `terradart_aws/dms.dart`
+
+- `AwsDmsCertificate`, `certificate_arn`: `AwsDmsS3Endpoint.certificateArn`,
+  `DmsDataProviderDocDbSettings.certificateArn`,
+  `DmsDataProviderIbmDb2LuwSettings.certificateArn`,
+  `DmsDataProviderIbmDb2ZosSettings.certificateArn`,
+  `DmsDataProviderMariaDbSettings.certificateArn`,
+  `DmsDataProviderMicrosoftSqlServerSettings.certificateArn`,
+  `DmsDataProviderMongoDbSettings.certificateArn`,
+  `DmsDataProviderMysqlSettings.certificateArn`,
+  `DmsDataProviderOracleSettings.certificateArn`,
+  `DmsDataProviderPostgresqlSettings.certificateArn`,
+  `DmsDataProviderSybaseAseSettings.certificateArn`.
+- `AwsDmsReplicationSubnetGroup`, `replication_subnet_group_id`:
+  `AwsDmsReplicationInstance.replicationSubnetGroupId`.
+
+#### `terradart_aws/dsql.dart`
+
+- `AwsDsqlCluster`, `arn`: `DsqlClusterMultiRegionProperties.clusters`.
+
+#### `terradart_aws/dx.dart`
+
+- `AwsDxGateway`, `id`:
+  `DxHostedPrivateVirtualInterfaceAccepterDxGatewayId.dxGatewayId`.
+
+#### `terradart_aws/ec2.dart`
+
+- `AwsAmi`, `id`: `AwsInstance.ami`.
+- `AwsEc2TransitGateway`, `id`:
+  `Ec2ClientVpnEndpointTransitGatewayConfiguration.transitGatewayId`.
+- `AwsIamInstanceProfile`, `name`:
+  `SpotFleetRequestLaunchSpecification.iamInstanceProfile`.
+- `AwsLaunchTemplate`, `name`:
+  `Ec2FleetLaunchTemplateSpecification.launchTemplateName`.
+- `AwsOdbNetwork`, `arn`: `AwsRoute.odbNetworkArn`.
+- `AwsPlacementGroup`, `arn`: `AwsEc2CapacityReservation.placementGroupArn`.
+- `AwsPlacementGroup`, `name`:
+  `SpotInstanceRequestPlacementGroup.placementGroup`.
+- `AwsPlacementGroup`, `placement_group_id`:
+  `SpotInstanceRequestPlacementGroupId.placementGroupId`.
+- `AwsSecurityGroup`, `name`:
+  `LaunchTemplateSecurityGroupsSecurityGroupNames.securityGroupNames`.
+- `AwsVpcEndpoint`, `id`:
+  `VpcEndpointConnectionNotificationVpcEndpointId.vpcEndpointId`.
+
+#### `terradart_aws/ecs.dart`
+
+- `AwsIamRole`, `arn`: `AwsEcsService.iamRole`.
+
+#### `terradart_aws/elastic_beanstalk.dart`
+
+- `AwsElasticBeanstalkEnvironment`, `id`:
+  `AwsElasticBeanstalkConfigurationTemplate.environmentId`.
+
+#### `terradart_aws/elasticache.dart`
+
+- `AwsElasticacheGlobalReplicationGroup`, `global_replication_group_id`:
+  `AwsElasticacheReplicationGroup.globalReplicationGroupId`.
+- `AwsElasticacheParameterGroup`, `name`:
+  `AwsElasticacheCluster.parameterGroupName`.
+
+#### `terradart_aws/elb.dart`
+
+- `AwsAlbListener`, `arn`: `AwsAlbListenerCertificate.listenerArn`.
+- `AwsAlbTargetGroup`, `arn`: `AlbListenerDefaultAction.targetGroupArn`.
+- `AwsLbTargetGroup`, `arn`: `LbListenerDefaultAction.targetGroupArn`.
+
+#### `terradart_aws/fsx.dart`
+
+- `AwsFsxBackup`, `id`: `AwsFsxOpenzfsFileSystem.backupId`.
+- `AwsFsxOpenzfsSnapshot`, `arn`: `FsxOpenzfsVolumeOriginSnapshot.snapshotArn`.
+
+#### `terradart_aws/glue.dart`
+
+- `AwsGlueConnection`, `name`:
+  `GlueCatalogDatabaseFederatedDatabase.connectionName`,
+  `GlueCrawlerCatalogTarget.connectionName`,
+  `GlueMlTransformInputRecordTables.connectionName`.
+- `AwsGlueSecurityConfiguration`, `name`: `AwsGlueJob.securityConfiguration`.
+
+#### `terradart_aws/ivs.dart`
+
+- `AwsIvsRecordingConfiguration`, `arn`:
+  `AwsIvsChannel.recordingConfigurationArn`.
+
+#### `terradart_aws/kendra.dart`
+
+- `AwsKendraDataSource`, `data_source_id`:
+  `KendraExperienceContentSourceConfiguration.dataSourceIds`.
+
+#### `terradart_aws/kms.dart`
+
+- `AwsKmsCustomKeyStore`, `id`: `AwsKmsKey.customKeyStoreId`.
+
+#### `terradart_aws/lexv2models.dart`
+
+- `AwsKendraIndex`, `arn`: `Lexv2modelsIntentKendraConfiguration.kendraIndex`.
+- `AwsLexv2modelsIntent`, `intent_id`: `AwsLexv2modelsSlot.intentId`.
+- `AwsLexv2modelsSlotType`, `slot_type_id`: `AwsLexv2modelsSlot.slotTypeId`,
+  `Lexv2modelsSlotTypeSubSlots.slotTypeId`.
+
+#### `terradart_aws/licensemanager.dart`
+
+- `AwsLicensemanagerLicenseConfiguration`, `arn`:
+  `AwsLicensemanagerAssociation.licenseConfigurationArn`.
+
+#### `terradart_aws/lightsail.dart`
+
+- `AwsLightsailCertificate`, `name`: `AwsLightsailDistribution.certificateName`,
+  `LightsailContainerServiceCertificate.certificateName`.
+- `AwsLightsailDomain`, `domain_name`: `AwsLightsailDomainEntry.domainName`.
+
+#### `terradart_aws/mailmanager.dart`
+
+- `AwsMailmanagerRelay`, `id`: `MailmanagerRuleSetRelay.relay`.
+
+#### `terradart_aws/medialive.dart`
+
+- `AwsMediaPackageChannel`, `channel_id`:
+  `MedialiveChannelMediaPackageSettings.channelId`.
+- `AwsMedialiveMultiplex`, `id`:
+  `MedialiveChannelMultiplexSettings.multiplexId`.
+
+#### `terradart_aws/memorydb.dart`
+
+- `AwsMemorydbParameterGroup`, `name`: `AwsMemorydbCluster.parameterGroupName`.
+
+#### `terradart_aws/neptune.dart`
+
+- `AwsNeptuneSubnetGroup`, `name`:
+  `AwsNeptuneClusterInstance.neptuneSubnetGroupName`.
+
+#### `terradart_aws/networkfirewall.dart`
+
+- `AwsNetworkfirewallTlsInspectionConfiguration`, `arn`:
+  `NetworkfirewallFirewallPolicy.tlsInspectionConfigurationArn`.
+
+#### `terradart_aws/networkmanager.dart`
+
+- `AwsNetworkmanagerLink`, `id`:
+  `AwsNetworkmanagerCustomerGatewayAssociation.linkId`,
+  `AwsNetworkmanagerTransitGatewayConnectPeerAssociation.linkId`.
+
+#### `terradart_aws/odb.dart`
+
+- `AwsOdbNetwork`, `arn`: `AwsOdbNetworkPeeringConnection.odbNetworkArn`.
+- `AwsOdbNetwork`, `id`: `AwsOdbNetworkPeeringConnection.odbNetworkId`.
+
+#### `terradart_aws/outposts.dart`
+
+- `AwsInstance`, `id`: `OutpostsCapacityTaskInstancesToExclude.instances`.
+
+#### `terradart_aws/pinpointsmsvoicev2.dart`
+
+- `AwsPinpointsmsvoicev2ConfigurationSet`, `name`:
+  `AwsPinpointsmsvoicev2EventDestination.configurationSetName`.
+
+#### `terradart_aws/quicksight.dart`
+
+- `AwsQuicksightDataSet`, `arn`:
+  `QuicksightTemplateDataSetReferences.dataSetArn`.
+- `AwsQuicksightDataSource`, `arn`: `QuicksightDataSetCustomSql.dataSourceArn`.
+- `AwsQuicksightGroup`, `group_name`:
+  `QuicksightIamPolicyAssignmentIdentities.group`.
+- `AwsQuicksightNamespace`, `namespace`:
+  `AwsQuicksightIamPolicyAssignment.namespace`,
+  `AwsQuicksightRoleCustomPermission.namespace`,
+  `AwsQuicksightRoleMembership.namespace`,
+  `AwsQuicksightUserCustomPermission.namespace`,
+  `QuicksightDataSetRowLevelPermissionDataSet.namespace`.
+- `AwsQuicksightTheme`, `arn`: `AwsQuicksightAnalysis.themeArn`,
+  `AwsQuicksightDashboard.themeArn`.
+
+#### `terradart_aws/ram.dart`
+
+- `AwsRamPermission`, `arn`: `AwsRamResourceShare.permissionArns`.
+
+#### `terradart_aws/rds.dart`
+
+- `AwsDbSubnetGroup`, `name`: `AwsRdsCluster.dbSubnetGroupName`.
+
+#### `terradart_aws/redshift.dart`
+
+- `AwsRedshiftSnapshotCopyGrant`, `snapshot_copy_grant_name`:
+  `AwsRedshiftSnapshotCopy.snapshotCopyGrantName`.
+
+#### `terradart_aws/resiliencehubv2.dart`
+
+- `AwsResiliencehubv2UserJourney`, `user_journey_id`:
+  `Resiliencehubv2ServiceAssociatedSystem.userJourneyIds`.
+
+#### `terradart_aws/route53.dart`
+
+- `AwsRoute53TrafficPolicyInstance`, `id`:
+  `Route53RecordsExclusiveResourceRecordSet.trafficPolicyInstanceId`.
+
+#### `terradart_aws/s3tables.dart`
+
+- `AwsS3tablesNamespace`, `namespace`: `AwsS3tablesTablePolicy.namespace`.
+
+#### `terradart_aws/s3vectors.dart`
+
+- `AwsS3vectorsVectorBucket`, `vector_bucket_arn`:
+  `AwsS3vectorsVectorBucketPolicy.vectorBucketArn`.
+
+#### `terradart_aws/sagemaker.dart`
+
+- `AwsIotThing`, `name`: `SagemakerDevice.iotThingName`.
+- `AwsSagemakerAlgorithm`, `arn`:
+  `SagemakerTrainingJobAlgorithmSpecification.algorithmName`.
+- `AwsSagemakerAppImageConfig`, `app_image_config_name`:
+  `SagemakerSpaceCustomImage.appImageConfigName`,
+  `SagemakerUserProfileCustomImage.appImageConfigName`.
+- `AwsSagemakerHumanTaskUi`, `arn`:
+  `SagemakerLabelingJobUiConfig.humanTaskUiArn`.
+- `AwsSagemakerImage`, `arn`: `SagemakerAppResourceSpec.sagemakerImageArn`,
+  `SagemakerSpaceDefaultResourceSpec.sagemakerImageArn`.
+- `AwsSagemakerImage`, `image_name`: `AwsSagemakerImageVersion.imageName`,
+  `SagemakerSpaceCustomImage.imageName`,
+  `SagemakerUserProfileCustomImage.imageName`.
+- `AwsSagemakerImageVersion`, `arn`:
+  `SagemakerAppResourceSpec.sagemakerImageVersionArn`.
+
+#### `terradart_aws/schemas.dart`
+
+- `AwsSchemasRegistry`, `name`: `AwsSchemasRegistryPolicy.registryName`.
+
+#### `terradart_aws/servicecatalog.dart`
+
+- `AwsServicecatalogProvisioningArtifact`, `provisioning_artifact_id`:
+  `ServicecatalogProvisionedProductProvisioningArtifactId.provisioningArtifactId`.
+
+#### `terradart_aws/ssm.dart`
+
+- `AwsIamRole`, `name`: `AwsSsmActivation.iamRole`.
+
+#### `terradart_aws/workmail.dart`
+
+- `AwsWorkmailOrganization`, `organization_id`:
+  `AwsWorkmailDefaultDomain.organizationId`, `AwsWorkmailDomain.organizationId`.
+
+#### `terradart_aws/workspacesweb.dart`
+
+- `AwsWorkspaceswebBrowserSettings`, `browser_settings_arn`:
+  `AwsWorkspaceswebPortal.browserSettingsArn`.
+
 ### AWS blocks that take one helper, and blocks that are required
 
 **Breaking (`terradart_aws`).** The AWS provider limits many blocks to one, or
@@ -11736,6 +12153,142 @@ The inputs follow by library.
 - One helper: `XrayIndexingRule.probabilistic`.
 - One helper, required: `AwsXrayIndexingRule.rule`.
 
+### More AWS inputs are enums or sealed choices
+
+**Breaking (`terradart_aws`).** The AWS provider-hint extractor now follows
+validators and custom enum types held in local variables or no-argument
+closures, and reads `tfobjectvalidator` child-relation validators
+(`ExactlyOneOfChildren`, `AtLeastOneOfChildren`, `AtMostOneOfChildren`). Across
+45 AWS resources, fixed-value inputs now take generated enums (or a plain
+list of them for `CodepipelinePullRequest.events`), exclusive blocks become sealed choices,
+and `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now
+required.
+
+Pass an enum member or sealed variant with a dot shorthand. A value an enum
+does not list goes through `.arg(.literal(...))`. For
+`CodepipelinePullRequest.events`, pass a plain Dart list of enum members. The
+Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .literal('SingleAvailabilityZone'), type: .literal('Directory'))` | `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), location: ..., dataRedundancy: .singleAvailabilityZone, type: .directory)` |
+| `CodepipelinePullRequest(events: .literal(['OPEN', 'UPDATED']))` | `CodepipelinePullRequest(events: [.open, .updated])` |
+| `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: [ContinuumIntegrationProviderConfiguration(github: [ContinuumIntegrationGithub(organizationName: .literal('acme'))])])` | `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: .github(.new(organizationName: .literal('acme'), authorization: ...)))` |
+| `SagemakerTrainingJobAlgorithmSpecification(trainingImage: .literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest'))` | `SagemakerTrainingJobAlgorithmSpecification(algorithm: .trainingImage(.literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest')))` |
+
+Inputs that now take a generated enum:
+
+- `AwsCloudwatchContributorManagedInsightRule.state` → `CloudwatchContributorManagedInsightRuleState`
+- `AwsCodeguruprofilerProfilingGroup.computePlatform` → `CodeguruprofilerProfilingGroupComputePlatform`
+- `AwsDirectoryServiceTrust.trustType` → `DirectoryServiceTrustType`
+- `AwsEc2InstanceMetadataDefaults.httpEndpoint` → `Ec2InstanceMetadataDefaultsHttpEndpoint`, `AwsEc2InstanceMetadataDefaults.httpTokens` → `Ec2InstanceMetadataDefaultsHttpTokens`, `AwsEc2InstanceMetadataDefaults.instanceMetadataTags` → `Ec2InstanceMetadataDefaultsInstanceMetadataTags`
+- `AwsImagebuilderLifecyclePolicy.status` → `ImagebuilderLifecyclePolicyStatus`
+- `AwsOdbAutonomousDatabase.autonomousMaintenanceScheduleType` → `OdbAutonomousDatabaseAutonomousMaintenanceScheduleType`, `AwsOdbAutonomousDatabase.databaseEdition` → `OdbAutonomousDatabaseEdition`, `AwsOdbAutonomousDatabase.dbWorkload` → `OdbAutonomousDatabaseDbWorkload`, `AwsOdbAutonomousDatabase.licenseModel` → `OdbAutonomousDatabaseLicenseModel`, `AwsOdbAutonomousDatabase.openMode` → `OdbAutonomousDatabaseOpenMode`, `AwsOdbAutonomousDatabase.permissionLevel` → `OdbAutonomousDatabasePermissionLevel`, `AwsOdbAutonomousDatabase.refreshableMode` → `OdbAutonomousDatabaseRefreshableMode`, `AwsOdbAutonomousDatabase.source` → `OdbAutonomousDatabaseSource`, `AwsOdbAutonomousDatabase.standbyAllowlistedIpsSource` → `OdbAutonomousDatabaseStandbyAllowlistedIpsSource`
+- `AwsOdbCloudVmCluster.licenseModel` → `OdbCloudVmClusterLicenseModel`
+- `AwsS3DirectoryBucket.dataRedundancy` → `S3DirectoryBucketDataRedundancy`, `AwsS3DirectoryBucket.type` → `S3DirectoryBucketType`, `S3DirectoryBucketLocation.type` → `S3DirectoryBucketLocationType`
+- `AwsUxcAccountCustomizations.accountColor` → `UxcAccountCustomizationsAccountColor`
+- `AwsVpclatticeResourceConfiguration.type` → `VpclatticeResourceConfigurationType`
+- `CodepipelineCondition.result` → `CodepipelineResult`, `CodepipelinePullRequest.events` → `List<CodepipelineEvents>`, `CodepipelineRuleTypeId.category` → `CodepipelineRuleTypeIdCategory`, `CodepipelineRuleTypeId.owner` → `CodepipelineRuleTypeIdOwner`, `CodepipelineTrigger.providerType` → `CodepipelineProviderType`
+- `DatazoneDomainSingleSignOn.type` → `DatazoneDomainType`
+- `EmrClusterOnDemandSpecification.allocationStrategy` → `EmrClusterOnDemandSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.allocationStrategy` → `EmrClusterSpotSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.timeoutAction` → `EmrClusterTimeoutAction`
+- `FmsPolicyFirstEntry.ruleAction` and `FmsPolicyLastEntry.ruleAction` → `FmsPolicyRuleAction`
+- `KinesisFirehoseDeliveryStreamParameters.parameterName` → `KinesisFirehoseDeliveryStreamParameterName`, `KinesisFirehoseDeliveryStreamProcessors.type` → `KinesisFirehoseDeliveryStreamType`, `KinesisFirehoseDeliveryStreamRequestConfiguration.contentEncoding` → `KinesisFirehoseDeliveryStreamContentEncoding`, `KinesisFirehoseDeliveryStreamS3BackupConfiguration.compressionFormat` and `KinesisFirehoseDeliveryStreamS3Configuration.compressionFormat` → `KinesisFirehoseDeliveryStreamCompressionFormat`
+- `Route53domainsRegisteredDomainAdminContact`, `Route53domainsRegisteredDomainBillingContact`, `Route53domainsRegisteredDomainRegistrantContact`, `Route53domainsRegisteredDomainTechContact`: `contactType` → `Route53domainsRegisteredDomainContactType`, `countryCode` → `Route53domainsRegisteredDomainCountryCode`
+- `S3controlStorageLensConfigurationS3BucketDestination.format` → `S3controlStorageLensConfigurationFormat`, `S3controlStorageLensConfigurationS3BucketDestination.outputSchemaVersion` → `S3controlStorageLensConfigurationOutputSchemaVersion`
+- `SecurityhubConfigurationPolicyParameter.valueType` → `SecurityhubConfigurationPolicyValueType`
+
+Blocks and arguments that are now sealed (or newly required):
+
+- `AccountaccessEntitlementPrincipal.identityCenter`: `AccountaccessEntitlementIdentityCenter` is now a sealed choice.
+- `AgentregistryRegistryCustomJwtAuthorizer.privateEndpoint` and `AgentregistryRegistryPrivateEndpointOverride.privateEndpoint`: `AgentregistryRegistryPrivateEndpoint` is now a sealed choice.
+- `AwsApigatewayv2RoutingRule.condition`: `Apigatewayv2RoutingRuleCondition` is now a sealed choice.
+- `AwsBedrockagentcoreAgentRuntime.agentRuntimeArtifact` (`BedrockagentcoreAgentRuntimeArtifact`), `AwsBedrockagentcoreAgentRuntime.filesystemConfiguration` (`BedrockagentcoreAgentRuntimeFilesystemConfiguration`), `BedrockagentcoreAgentRuntimeCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreAgentRuntimePrivateEndpointOverrides.privateEndpoint` (`BedrockagentcoreAgentRuntimePrivateEndpoint`) are now sealed choices.
+- `BedrockagentcoreGatewayCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreGatewayPrivateEndpointOverrides.privateEndpoint`: `BedrockagentcoreGatewayPrivateEndpoint` is now a sealed choice.
+- `AwsBedrockagentcoreGatewayTarget.credentialProviderConfiguration` (`BedrockagentcoreGatewayTargetCredentialProviderConfiguration`), `AwsBedrockagentcoreGatewayTarget.privateEndpoint` (`BedrockagentcoreGatewayTargetPrivateEndpoint`), `AwsBedrockagentcoreGatewayTarget.targetConfiguration` (`BedrockagentcoreGatewayTargetConfiguration`), `BedrockagentcoreGatewayTargetLambda.toolSchema` (`BedrockagentcoreGatewayTargetToolSchema`), `BedrockagentcoreGatewayTargetMcpServer.mcpToolSchema` (`BedrockagentcoreGatewayTargetMcpToolSchema`), and `BedrockagentcoreGatewayTargetSchema.source` (`BedrockagentcoreGatewayTargetSchemaSource`) are now sealed choices.
+- `BedrockagentcoreGatewayTargetInputSchema`, `BedrockagentcoreGatewayTargetItems`, `BedrockagentcoreGatewayTargetOutputSchema`, and `BedrockagentcoreGatewayTargetProperty`: `items` and `property` are replaced by sealed `nestedSchema`.
+- `BedrockagentcoreGatewayTargetItemsItems` and `BedrockagentcoreGatewayTargetItemsProperty`: `itemsJson` and `propertiesJson` are replaced by a sealed choice.
+- `AwsBedrockagentcoreHarness.memory` (`BedrockagentcoreHarnessMemory`), `AwsBedrockagentcoreHarness.model` (`BedrockagentcoreHarnessModel`), `AwsBedrockagentcoreHarness.skill` (`BedrockagentcoreHarnessSkill`), `BedrockagentcoreHarnessAgentcoreGateway.outboundAuth` (`BedrockagentcoreHarnessOutboundAuth`), `BedrockagentcoreHarnessAgentcoreRuntimeEnvironment.filesystemConfiguration` (`BedrockagentcoreHarnessFilesystemConfiguration`), `BedrockagentcoreHarnessCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreHarnessPrivateEndpointOverrides.privateEndpoint` (`BedrockagentcoreHarnessPrivateEndpoint`), and `BedrockagentcoreHarnessTool.config` (`BedrockagentcoreHarnessConfig`) are now sealed choices.
+- `BedrockagentcoreMemoryStrategyLlmExtractionConfig.validation`: `BedrockagentcoreMemoryStrategyValidation` is now a sealed choice.
+- `BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig.oauthDiscovery` (`BedrockagentcoreOauth2CredentialProviderOauthDiscovery`), `BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig.privateEndpoint`, and `BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride.privateEndpoint` (`BedrockagentcoreOauth2CredentialProviderPrivateEndpoint`) are now sealed choices.
+- `BedrockagentcoreRegistryCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreRegistryPrivateEndpointOverrides.privateEndpoint`: `BedrockagentcoreRegistryPrivateEndpoint` is now a sealed choice.
+- `BedrockagentDataSourceConfiguration`: `confluenceConfiguration`, `managedKnowledgeBaseConnectorConfiguration`, `s3Configuration`, `salesforceConfiguration`, `sharePointConfiguration`, and `webConfiguration` are replaced by sealed `connector`.
+- `BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration.syncSchedule` (`BedrockagentDataSourceSyncSchedule`) and `BedrockagentDataSourceMonthly.dayOfMonth` (`BedrockagentDataSourceDayOfMonth`) are now sealed choices.
+- `BedrockagentDataSourceParsingConfiguration`: `bedrockDataAutomationConfiguration` and `bedrockFoundationModelConfiguration` are replaced by a sealed choice.
+- `BedrockagentKnowledgeBaseConfiguration`: `kendraKnowledgeBaseConfiguration`, `managedKnowledgeBaseConfiguration`, `sqlKnowledgeBaseConfiguration`, and `vectorKnowledgeBaseConfiguration` are replaced by required sealed `knowledgeBaseConfiguration`.
+- `BedrockagentKnowledgeBaseQueryEngineConfiguration`: `provisionedConfiguration` and `serverlessConfiguration` are replaced by required sealed `engine`.
+- `BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration`: `awsDataCatalogConfiguration` and `redshiftConfiguration` are replaced by required sealed `storage`.
+- `BedrockagentKnowledgeBaseStorageConfiguration`: `mongoDbAtlasConfiguration`, `neptuneAnalyticsConfiguration`, `opensearchManagedClusterConfiguration`, `opensearchServerlessConfiguration`, `pineconeConfiguration`, `rdsConfiguration`, `redisEnterpriseCloudConfiguration`, and `s3VectorsConfiguration` are replaced by required sealed `vectorStore`.
+- `AwsContinuumIntegration.providerConfiguration`: `ContinuumIntegrationProviderConfiguration` is now a sealed choice.
+- `AwsDatazonePolicyGrant.detail` (`DatazonePolicyGrantDetail`) and `AwsDatazonePolicyGrant.principal` (`DatazonePolicyGrantPrincipal`) are now sealed choices.
+- `AwsLambdamicrovmsMicrovm.logging`: `LambdamicrovmsMicrovmLogging` is now a sealed choice.
+- `NetworksecuritymanagerScopeConfiguration.accountFilter` (`NetworksecuritymanagerScopeAccountFilter`), `NetworksecuritymanagerScopeResourceScopeExclude.expression`, and `NetworksecuritymanagerScopeResourceScopeInclude.expression` (`NetworksecuritymanagerScopeExpression`) are now sealed choices; `NetworksecuritymanagerScopeResourceScope` replaces `exclude`, `include`, and `includeAll` with required sealed `filter`.
+- `ObservabilityadminTelemetryRuleFilters.conditions` (`ObservabilityadminTelemetryRuleConditions`) and `ObservabilityadminTelemetryRuleForOrganizationFilters.conditions` (`ObservabilityadminTelemetryRuleForOrganizationConditions`) are now sealed choices.
+- `AwsOdbAutonomousDatabase.sourceConfiguration`: `OdbAutonomousDatabaseSourceConfiguration` is now a sealed choice.
+- `AwsPrometheusScraper.destination` (`PrometheusScraperDestination`) and `AwsPrometheusScraper.source` (`PrometheusScraperSource`) are now sealed choices.
+- `AwsRedshiftIdcApplication.serviceIntegration`: `RedshiftIdcApplicationServiceIntegration` is now a sealed choice.
+- `AwsResiliencehubv2InputSource.resourceConfiguration`: `Resiliencehubv2InputSourceResourceConfiguration` is now a sealed choice.
+- `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now required.
+- `SagemakerTrainingJobAlgorithmSpecification`: `algorithmName` and `trainingImage` are replaced by required sealed `algorithm`.
+- `AwsSecurityhubConnectorV2.connectorProvider`: `SecurityhubConnectorV2ConnectorProvider` is now a sealed choice.
+
+### Remaining AWS closed value sets and package-level sealed choices
+
+**Breaking (`terradart_aws`).** The AWS provider-hint extractor now evaluates
+`Type.Values(...)` method expressions, `enum.EnumValues` / `enum.EnumSlice`,
+`tfslices.AppendUnique` / `tfslices.RemoveAll`, package-level `var` slices,
+const references, 1-arg enum-to-string loop helpers, local slice literals in
+validator helpers, and parameterized schema helpers. Closed value-set inputs
+now take generated enums (or a plain Dart `List<E>` for
+`LightsailDistributionForwardedHeaders.headersAllowList`), and package-level
+`ExactlyOneOf` groups on `AwsRoute`, `AwsIotTopicRule`, and six `AwsDx*`
+resources become sealed choices.
+
+Pass an enum member or sealed variant with a dot shorthand. A value an enum
+does not list goes through `.arg(.literal(...))`. For
+`LightsailDistributionForwardedHeaders.headersAllowList`, pass a plain Dart
+list of enum members. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `S3BucketVersioningConfiguration(status: .literal('Enabled'))` | `S3BucketVersioningConfiguration(status: .enabled)` |
+| `LightsailDistributionForwardedHeaders(headersAllowList: .literal(['Accept', 'Origin']))` | `LightsailDistributionForwardedHeaders(headersAllowList: [.accept, .origin])` |
+| `AwsRoute('default', routeTableId: .literal('rtb-123'), ipv4Egress: .destinationCidrBlock(.literal('0.0.0.0/0')), gatewayId: .literal('igw-123'))` | `AwsRoute('default', routeTableId: .literal('rtb-123'), destination: .destinationCidrBlock(.literal('0.0.0.0/0')), target: .gatewayId(.literal('igw-123')))` |
+
+Inputs that now take a generated enum:
+
+- `AlbTargetGroupHealthCheck.protocol` → `AlbTargetGroupHealthCheckProtocol`
+- `AwsApiGatewayIntegration.contentHandling` → `ApiGatewayIntegrationContentHandling`, `AwsApiGatewayIntegration.httpMethod` → `ApiGatewayIntegrationHttpMethod`, `AwsApiGatewayIntegration.integrationHttpMethod` → `ApiGatewayIntegrationIntegrationHttpMethod`
+- `AwsApiGatewayIntegrationResponse.contentHandling` → `ApiGatewayIntegrationResponseContentHandling`, `AwsApiGatewayIntegrationResponse.httpMethod` → `ApiGatewayIntegrationResponseHttpMethod`
+- `AwsApiGatewayMethod.httpMethod` → `ApiGatewayMethodHttpMethod`
+- `AwsApiGatewayMethodResponse.httpMethod` → `ApiGatewayMethodResponseHttpMethod`
+- `AwsApigatewayv2Integration.integrationMethod` → `Apigatewayv2IntegrationMethod`
+- `AwsDxConnection.bandwidth` → `DxConnectionBandwidth`, `AwsDxHostedConnection.bandwidth` → `DxHostedConnectionBandwidth`, `AwsDxLag.connectionsBandwidth` → `DxLagConnectionsBandwidth`
+- `AwsEbsSnapshot.storageTier` → `EbsSnapshotStorageTier`, `AwsEbsSnapshotCopy.storageTier` → `EbsSnapshotCopyStorageTier`, `AwsEbsSnapshotImport.storageTier` → `EbsSnapshotImportStorageTier`
+- `AwsEcsAccountSettingDefault.name` → `EcsAccountSettingDefaultName`
+- `AwsGlueConnection.connectionType` → `GlueConnectionType`, `AwsGlueJob.workerType` → `GlueJobWorkerType`
+- `AwsLightsailContainerService.power` → `LightsailContainerServicePower`
+- `AwsLightsailDistribution.ipAddressType` → `LightsailDistributionIpAddressType`, `LightsailDistributionCacheBehavior.behavior` and `LightsailDistributionDefaultCacheBehavior.behavior` → `LightsailDistributionBehavior`, `LightsailDistributionForwardedCookies.option` → `LightsailDistributionForwardedCookiesOption` (replacing `LightsailDistributionOption`), `LightsailDistributionForwardedHeaders.headersAllowList` → `List<LightsailDistributionHeadersAllowList>`, `LightsailDistributionOrigin.protocolPolicy` → `LightsailDistributionProtocolPolicy`
+- `AwsTranscribeVocabulary.languageCode` → `TranscribeVocabularyLanguageCode`, `AwsTranscribeVocabularyFilter.languageCode` → `TranscribeVocabularyFilterLanguageCode`
+- `CloudformationStackInstancesDeploymentTargets.accountFilterType` → `CloudformationStackInstancesAccountFilterType`, `CloudformationStackSetInstanceDeploymentTargets.accountFilterType` → `CloudformationStackSetInstanceAccountFilterType`
+- `DefaultNetworkAclEgress.action` and `DefaultNetworkAclIngress.action` → `DefaultNetworkAclAction`
+- `Ec2FleetOnDemandOptions.allocationStrategy` → `Ec2FleetOnDemandOptionsAllocationStrategy`, `Ec2FleetSpotOptions.allocationStrategy` → `Ec2FleetSpotOptionsAllocationStrategy`
+- `ElasticsearchDomainClusterConfig.warmType` → `ElasticsearchDomainWarmType`
+- `ElbListener.instanceProtocol` → `ElbInstanceProtocol`, `ElbListener.lbProtocol` → `ElbLbProtocol`
+- `EmrClusterEbsConfig.type` and `EmrClusterInstanceTypeConfigsEbsConfig.type` → `EmrClusterType`, `EmrInstanceFleetEbsConfig.type` → `EmrInstanceFleetType`, `EmrInstanceGroupEbsConfig.type` → `EmrInstanceGroupType`
+- `FisExperimentTemplateActionTarget.key` → `FisExperimentTemplateKey`, `FisExperimentTemplateStopCondition.source` → `FisExperimentTemplateSource`
+- `IvschatRoomMessageReviewHandler.fallbackResult` → `IvschatRoomFallbackResult`
+- `LbTargetGroupHealthCheck.protocol` → `LbTargetGroupHealthCheckProtocol`
+- `LightsailInstanceAddOn.type` → `LightsailInstanceType`, `LightsailInstancePublicPortsPortInfo.protocol` → `LightsailInstancePublicPortsProtocol`
+- `Resourceexplorer2ViewIncludedProperty.name` → `Resourceexplorer2ViewIncludedPropertyName`
+- `S3BucketAccessAcl.acl` → `S3BucketAcl`, `S3BucketAclPolicyAcl.acl` → `S3BucketAclAcl`, `S3BucketVersioningConfiguration.status` → `S3BucketVersioningStatus`
+- `VpnConnectionCloudwatchLogOptions.bgpLogOutputFormat` → `VpnConnectionBgpLogOutputFormat`, `VpnConnectionCloudwatchLogOptions.logOutputFormat` → `VpnConnectionLogOutputFormat`
+
+Blocks and arguments that are now sealed:
+
+- `AwsDxBgpPeer`, `AwsDxHostedPrivateVirtualInterface`, `AwsDxHostedPublicVirtualInterface`, `AwsDxHostedTransitVirtualInterface`, `AwsDxPrivateVirtualInterface`, and `AwsDxTransitVirtualInterface`: `bgpAsn` and `bgpAsnLong` are replaced by required sealed `bgpAsn`.
+- `AwsIotTopicRule.errorAction`: `IotTopicRuleErrorAction` is now a sealed choice.
+- `AwsRoute`: `carrierIpv6`, `ipv4Egress`, `prefixListEndpoint`, `coreNetworkArn`, `gatewayId`, `localGatewayId`, and `networkInterfaceId` are replaced by required sealed `destination` and `target`.
+
 ### AWS data sources take enums and one sealed `lookup`
 
 **Breaking (`terradart_aws`).** The limits that the provider's code puts on a
@@ -12130,6 +12683,233 @@ The inputs and their enum types:
 - `DataRoute53TrafficPolicyDocumentEndpoint.type` →
   `DataRoute53TrafficPolicyDocumentType`
 - `DataSavingsplansOfferingsFilter.name` → `DataSavingsplansOfferingsName`
+
+### Curated AWS backlog overrides and Lambda Web function references
+
+**Breaking (`terradart_aws`).** Curating the AWS backlog adds channel-status
+enums on `AwsPinpointsmsvoicev2ProtectConfiguration`, a content-type enum on
+`DataAwsSagemakerHubContent`, a sealed `cidr` on
+`DirectoryServiceIpRoutesExclusiveIpRoute`, a reviewed `filter` name on
+`NetworksecuritymanagerScopeResourceScope`, and corrects `functionName` on the
+`aws_lambdaweb_*` factories so `AwsLambdawebFunction` and
+`DataAwsLambdawebFunction` take a plain `TfArg<String>` while their sibling
+resources and data sources take `RefTo<AwsLambdawebFunction>` instead of
+`RefTo<AwsLambdaFunction>`. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AwsPinpointsmsvoicev2ProtectConfiguration('pc', smsDefaultStatus: .literal('MONITOR'))` | `AwsPinpointsmsvoicev2ProtectConfiguration('pc', smsDefaultStatus: .monitor)` |
+| `DirectoryServiceIpRoutesExclusiveIpRoute(cidrIpv6: .literal('2001:db8::/32'))` | `DirectoryServiceIpRoutesExclusiveIpRoute(cidr: .cidrIpv6(.literal('2001:db8::/32')))` |
+| `DataAwsSagemakerHubContent('hc', hubContentName: .literal('m'), hubContentType: .literal('Model'), hubName: .literal('h'))` | `DataAwsSagemakerHubContent('hc', hubContentName: .literal('m'), hubContentType: .model, hubName: .literal('h'))` |
+| `AwsLambdawebFunctionEndpoint('ep', authType: .iamauth, endpointName: .literal('prod'), endpointType: .homeregion, functionName: AwsLambdaFunction('fn', ...).ref)` | `AwsLambdawebFunctionEndpoint('ep', authType: .iamAuth, endpointName: .literal('prod'), endpointType: .homeRegion, functionName: AwsLambdawebFunction('fn', ...).ref)` |
+
+- `AwsPinpointsmsvoicev2ProtectConfiguration`: `mmsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus`, `rcsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus`, `smsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus`, `voiceDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus`.
+- `DataAwsSagemakerHubContent.hubContentType` → `DataSagemakerHubContentType`.
+- `DirectoryServiceIpRoutesExclusiveIpRoute`: `cidrIp` and `cidrIpv6` are replaced by required sealed `cidr` (`DirectoryServiceIpRoutesExclusiveCidr`).
+- `NetworksecuritymanagerScopeResourceScope.filter`: required sealed choice (`NetworksecuritymanagerScopeFilter`).
+- `AwsLambdawebFunction.functionName` and `DataAwsLambdawebFunction.functionName` take `TfArg<String>` instead of `RefTo<AwsLambdaFunction>`.
+- `AwsLambdawebFunctionEndpoint.functionName`, `DataAwsLambdawebFunctionEndpoint.functionName`, and `AwsLambdawebFunctionRevision.functionName` take `RefTo<AwsLambdawebFunction>` instead of `RefTo<AwsLambdaFunction>` (emitting `function_name`).
+
+### Azure inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_azure`).** An input that names another resource now
+takes that resource's `ref` inside a nested block too, as `subnetId` on
+`AzurermPrivateEndpoint` already did. So does every other input that takes a
+subnet ID, such as `virtualNetworkSubnetId`, inside a block or not. These 190
+inputs took a `TfArg<String>` or a `TfArg<List<String>>`. Pass the `ref` of the
+resource, or of the data source that reads it:
+
+- `.literal(...)`, `.variable(...)` and `.expression(...)` compile unchanged
+  when you write them as dot shorthands outside a `const` expression. Drop an
+  explicit `TfArg` from them.
+- A `const` helper that holds a `.literal(...)` at one of these fields stops
+  compiling, because `RefTo.literal` is not `const`. Drop the `const`.
+- Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+- A list input (`virtualNetworkSubnetIds`, `subnetIds`) takes a plain Dart list
+  with one `RefTo` per entry. Give each string in it its own `.literal(...)`,
+  and wrap a whole list, such as a variable, in `[.allOf(...)]`.
+
+The Terraform JSON does not change for a Stack that passed the attribute
+listed below.
+
+| Before | After |
+|---|---|
+| `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: AzurermSubnet('app', ...).id)` | `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: AzurermSubnet('app', ...).ref)` |
+| `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: TfArg.variable('subnet_id'))` | `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: .variable('subnet_id'))` |
+| `const BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` | `BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` |
+| `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).id)` | `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).ref)` |
+| `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).name, ...)` | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).ref, ...)` |
+| `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).id, ...)` | `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).ref, ...)` |
+| `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).id)` | `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).ref)` |
+| `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal(['/subscriptions/s/subnets/app']), ...)` | `KeyVaultNetworkAcls(virtualNetworkSubnetIds: [.literal('/subscriptions/s/subnets/app')], ...)` |
+| `ContainerGroupAddress.subnetIds(.literal(['/subscriptions/s/subnets/app']))` | `ContainerGroupAddress.subnetIds([.literal('/subscriptions/s/subnets/app')])` |
+
+The fields, by the resource they name:
+
+- `subnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `ActiveDirectoryDomainServiceInitialReplicaSet`,
+  `ApiManagementVirtualNetworkConfiguration`,
+  `ApplicationGatewayFrontendIpConfiguration`,
+  `ApplicationGatewayIpConfiguration`,
+  `ApplicationGatewayPrivateLinkConfigurationIpConfiguration`,
+  `BastionHostIpConfiguration`, `BatchPoolNetworkConfiguration`,
+  `CognitiveAccountNetworkInjection`, `CognitiveAccountVirtualNetworkRules`,
+  `DataFactoryIntegrationRuntimeAzureSsisExpressVnetIntegration`,
+  `DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId`,
+  `DedicatedHardwareSecurityModuleManagementNetworkProfile`,
+  `DedicatedHardwareSecurityModuleNetworkProfile`,
+  `ElasticSanVolumeGroupNetworkRule`, `FirewallIpConfiguration`,
+  `FirewallManagementIpConfiguration`, `HdinsightHadoopClusterHeadNode`,
+  `HdinsightHadoopClusterIpConfiguration`, `HdinsightHadoopClusterWorkerNode`,
+  `HdinsightHadoopClusterZookeeperNode`, `HdinsightHbaseClusterHeadNode`,
+  `HdinsightHbaseClusterIpConfiguration`, `HdinsightHbaseClusterWorkerNode`,
+  `HdinsightHbaseClusterZookeeperNode`,
+  `HdinsightInteractiveQueryClusterHeadNode`,
+  `HdinsightInteractiveQueryClusterIpConfiguration`,
+  `HdinsightInteractiveQueryClusterWorkerNode`,
+  `HdinsightInteractiveQueryClusterZookeeperNode`,
+  `HdinsightKafkaClusterHeadNode`, `HdinsightKafkaClusterIpConfiguration`,
+  `HdinsightKafkaClusterKafkaManagementNode`,
+  `HdinsightKafkaClusterWorkerNode`, `HdinsightKafkaClusterZookeeperNode`,
+  `HdinsightSparkClusterHeadNode`, `HdinsightSparkClusterIpConfiguration`,
+  `HdinsightSparkClusterWorkerNode`, `HdinsightSparkClusterZookeeperNode`,
+  `KubernetesAutomaticClusterApiServerAccess`,
+  `KubernetesClusterApiServerAccessProfile`,
+  `KubernetesClusterIngressApplicationGateway`, `LbFrontendIpConfiguration`,
+  `LinuxVirtualMachineScaleSetIpConfiguration`,
+  `MachineLearningWorkspaceServerlessCompute`,
+  `ManagedDevopsPoolVirtualMachineScaleSetFabric`,
+  `MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration`,
+  `MssqlVirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration`,
+  `NetappVolumeGroupOracleVolume`, `NetappVolumeGroupSapHanaVolume`,
+  `NetworkInterfaceIpConfiguration`, `NetworkProfileIpConfiguration`,
+  `NginxDeploymentFrontendPrivate`, `NginxDeploymentNetworkInterface`,
+  `OrchestratedVirtualMachineScaleSetIpConfiguration`,
+  `PrivateDnsResolverInboundEndpointIpConfigurations`,
+  `PrivateLinkServiceNatIpConfiguration`, `RedhatOpenshiftClusterMainProfile`,
+  `RedhatOpenshiftClusterWorkerProfile`, `ServicebusNamespaceNetworkRules`,
+  `VirtualMachineScaleSetIpConfiguration`,
+  `VirtualNetworkGatewayIpConfiguration`,
+  `WindowsVirtualMachineScaleSetIpConfiguration`,
+  `WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration`,
+  `WorkloadsSapThreeTierVirtualInstanceApplicationServerConfiguration`,
+  `WorkloadsSapThreeTierVirtualInstanceCentralServerConfiguration`,
+  `WorkloadsSapThreeTierVirtualInstanceDatabaseServerConfiguration`.
+- `virtualNetworkSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermContainerRegistryAgentPool`, `AzurermFunctionAppFlexConsumption`,
+  `AzurermLinuxFunctionApp`, `AzurermLinuxFunctionAppSlot`,
+  `AzurermLinuxWebApp`, `AzurermLinuxWebAppSlot`, `AzurermLogicAppStandard`,
+  `AzurermWindowsFunctionApp`, `AzurermWindowsFunctionAppSlot`,
+  `AzurermWindowsWebApp`, `AzurermWindowsWebAppSlot`,
+  `FunctionAppFlexConsumptionIpRestriction`,
+  `FunctionAppFlexConsumptionScmIpRestriction`,
+  `LinuxFunctionAppIpRestriction`, `LinuxFunctionAppScmIpRestriction`,
+  `LinuxFunctionAppSlotIpRestriction`, `LinuxFunctionAppSlotScmIpRestriction`,
+  `LinuxWebAppIpRestriction`, `LinuxWebAppScmIpRestriction`,
+  `LinuxWebAppSlotIpRestriction`, `LinuxWebAppSlotScmIpRestriction`,
+  `LogicAppStandardIpRestriction`, `LogicAppStandardScmIpRestriction`,
+  `WindowsFunctionAppIpRestriction`, `WindowsFunctionAppScmIpRestriction`,
+  `WindowsFunctionAppSlotIpRestriction`,
+  `WindowsFunctionAppSlotScmIpRestriction`, `WindowsWebAppIpRestriction`,
+  `WindowsWebAppScmIpRestriction`, `WindowsWebAppSlotIpRestriction`,
+  `WindowsWebAppSlotScmIpRestriction`.
+- `trustedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
+- `untrustedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
+- `virtualNetworkSubnetIds` takes a list of `RefTo<AzurermSubnet>` and emits
+  each `id`: `AzurermStorageAccountNetworkRules`, `KeyVaultNetworkAcls`,
+  `StorageAccountNetworkRules`.
+- `delegatedManagementSubnetId` takes `RefTo<AzurermSubnet>` and emits its
+  `id`: `AzurermCosmosdbCassandraCluster`,
+  `AzurermCosmosdbCassandraDatacenter`.
+- `delegatedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermMysqlFlexibleServer`, `AzurermPostgresqlFlexibleServer`.
+- `podSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermKubernetesClusterNodePool`, `KubernetesClusterDefaultNodePool`.
+- `subnetResourceId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermMachineLearningComputeCluster`,
+  `AzurermMachineLearningComputeInstance`.
+- `vnetSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermKubernetesClusterNodePool`, `KubernetesClusterDefaultNodePool`.
+- `appSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `SpringCloudServiceNetwork`.
+- `backendSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermApiManagementStandaloneGateway`.
+- `computeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermSynapseWorkspace`.
+- `infrastructureSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermContainerAppEnvironment`.
+- `nodeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `KubernetesAutomaticClusterHostedSystem`.
+- `serviceRuntimeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `SpringCloudServiceNetwork`.
+- `subnetIds` takes a list of `RefTo<AzurermSubnet>` and emits each `id`:
+  `ContainerGroupAddressSubnetIds`.
+- `systemNodeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `KubernetesAutomaticClusterHostedSystem`.
+- `virtualNetworkId` takes `RefTo<AzurermVirtualNetwork>` and emits its `id`:
+  `DatabricksWorkspaceCustomParameters`, `HdinsightHadoopClusterHeadNode`,
+  `HdinsightHadoopClusterWorkerNode`, `HdinsightHadoopClusterZookeeperNode`,
+  `HdinsightHbaseClusterHeadNode`, `HdinsightHbaseClusterWorkerNode`,
+  `HdinsightHbaseClusterZookeeperNode`,
+  `HdinsightInteractiveQueryClusterHeadNode`,
+  `HdinsightInteractiveQueryClusterWorkerNode`,
+  `HdinsightInteractiveQueryClusterZookeeperNode`,
+  `HdinsightKafkaClusterHeadNode`, `HdinsightKafkaClusterKafkaManagementNode`,
+  `HdinsightKafkaClusterWorkerNode`, `HdinsightKafkaClusterZookeeperNode`,
+  `HdinsightSparkClusterHeadNode`, `HdinsightSparkClusterWorkerNode`,
+  `HdinsightSparkClusterZookeeperNode`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
+- `networkSecurityGroupId` takes `RefTo<AzurermNetworkSecurityGroup>` and
+  emits its `id`: `LinuxVirtualMachineScaleSetNetworkInterface`,
+  `OrchestratedVirtualMachineScaleSetNetworkInterface`,
+  `VirtualMachineScaleSetNetworkProfile`,
+  `WindowsVirtualMachineScaleSetNetworkInterface`.
+- `keyVaultId` takes `RefTo<AzurermKeyVault>` and emits its `id`:
+  `AiFoundryEncryption`, `AppServiceConnectionSecretStore`,
+  `FunctionAppConnectionSecretStore`,
+  `KubernetesAutomaticClusterCertificateAuthority`,
+  `KubernetesClusterCertificateAuthority`,
+  `KubernetesClusterKeyManagementService`,
+  `LinuxVirtualMachineScaleSetSecret`, `LinuxVirtualMachineSecret`,
+  `LogicAppIntegrationAccountCertificateKeyVaultKey`,
+  `MachineLearningWorkspaceEncryption`,
+  `OrchestratedVirtualMachineScaleSetLinuxConfigurationSecret`,
+  `OrchestratedVirtualMachineScaleSetWindowsConfigurationSecret`,
+  `SpringCloudConnectionSecretStore`, `WindowsVirtualMachineScaleSetSecret`,
+  `WindowsVirtualMachineSecret`.
+- `storageAccountId` takes `RefTo<AzurermStorageAccount>` and emits its `id`:
+  `CognitiveAccountStorage`,
+  `EventgridEventSubscriptionStorageBlobDeadLetterDestination`,
+  `EventgridEventSubscriptionStorageQueueEndpoint`,
+  `EventgridSystemTopicEventSubscriptionStorageBlobDeadLetterDestination`,
+  `EventgridSystemTopicEventSubscriptionStorageQueueEndpoint`,
+  `EventhubDestination`, `HdinsightHadoopClusterStorageAccount`,
+  `HdinsightHadoopClusterStorageAccountGen2`,
+  `HdinsightHbaseClusterStorageAccount`,
+  `HdinsightHbaseClusterStorageAccountGen2`,
+  `HdinsightInteractiveQueryClusterStorageAccount`,
+  `HdinsightInteractiveQueryClusterStorageAccountGen2`,
+  `HdinsightKafkaClusterStorageAccount`,
+  `HdinsightKafkaClusterStorageAccountGen2`,
+  `HdinsightSparkClusterStorageAccount`,
+  `HdinsightSparkClusterStorageAccountGen2`, `HealthcareDicomServiceStorage`,
+  `MapsAccountDataStore`, `MonitorDataCollectionRuleStorageBlob`,
+  `MonitorDataCollectionRuleStorageBlobDirect`,
+  `MonitorDataCollectionRuleStorageTableDirect`, `MssqlDatabaseImport`,
+  `VideoIndexerAccountStorage`, `VirtualMachinePacketCaptureStorageLocation`,
+  `VirtualMachineScaleSetPacketCaptureStorageLocation`.
+- `storageAccountName` takes `RefTo<AzurermStorageAccount>` and emits its
+  `name`: `ContainerGroupVolume`, `ServiceFabricClusterDiagnosticsConfig`.
+- `resourceGroupName` takes `RefTo<AzurermResourceGroup>` and emits its
+  `name`: `DataShareDatasetBlobStorageAccount`.
 
 ### More Azure inputs that name another resource take `RefTo<R>`
 
@@ -15099,1626 +15879,7 @@ attribute its `ref` emits, and the inputs that take it.
   `WorkloadsSapSingleNodeVirtualInstanceIdentity.identityIds`,
   `WorkloadsSapThreeTierVirtualInstanceIdentity.identityIds`.
 
-### More AWS inputs that name another resource take `RefTo<R>`
-
-**Breaking (`terradart_aws`).** 162 more inputs of `terradart_aws` (171 schema
-paths) that took a `TfArg<String>` or a `TfArg<List<String>>` now take the
-`ref` of the resource they name, or of the data source that reads it. To
-rewrite a call:
-
-1. Pass the `ref` where you passed an attribute of the resource. It emits the
-   attribute listed below. For the same Terraform JSON with another attribute,
-   wrap the attribute in `.arg(...)`.
-2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
-   Drop an explicit `TfArg` from them, and drop a `const` around them, because
-   `RefTo.literal` is not `const`.
-3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
-
-| Before | After |
-|---|---|
-| `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).name)` | `AwsCloudwatchEventTarget('t', arn: ..., rule: AwsCloudwatchEventRule('r', ...).ref)` |
-| `AwsDbInstance('db', dbSubnetGroupName: TfArg.variable('subnet_group'), ...)` | `AwsDbInstance('db', dbSubnetGroupName: .variable('subnet_group'), ...)` |
-| `AwsInstance('web', ami: AwsAmi('img', ...).id, ...)` | `AwsInstance('web', ami: AwsAmi('img', ...).ref, ...)` |
-| `AwsCloudwatchQueryDefinition('q', logGroupNames: .literal(['/aws/app']), ...)` | `AwsCloudwatchQueryDefinition('q', logGroupNames: [.literal('/aws/app')], ...)` |
-
-The inputs follow by library. Each line gives the resource to pass, the
-attribute its `ref` emits, and the inputs that take it.
-
-#### `terradart_aws/api_gateway.dart`
-
-- `AwsApiGatewayClientCertificate`, `id`:
-  `AwsApiGatewayStage.clientCertificateId`.
-- `AwsApiGatewayDocumentationVersion`, `version`:
-  `AwsApiGatewayStage.documentationVersion`.
-
-#### `terradart_aws/appflow.dart`
-
-- `AwsAppflowConnectorProfile`, `name`:
-  `AppflowFlowDestinationFlowConfig.connectorProfileName`,
-  `AppflowFlowSourceFlowConfig.connectorProfileName`.
-
-#### `terradart_aws/appmesh.dart`
-
-- `AwsAppmeshMesh`, `name`: `AwsAppmeshVirtualGateway.meshName`,
-  `AwsAppmeshVirtualNode.meshName`, `AwsAppmeshVirtualService.meshName`.
-- `AwsAppmeshVirtualService`, `name`:
-  `AppmeshVirtualNodeVirtualService.virtualServiceName`.
-- `AwsServiceDiscoveryService`, `name`:
-  `AppmeshVirtualNodeAwsCloudMap.serviceName`.
-
-#### `terradart_aws/autoscaling.dart`
-
-- `AwsPlacementGroup`, `name`: `AwsAutoscalingGroup.placementGroup`.
-
-#### `terradart_aws/autoscalingplans.dart`
-
-- `AwsCloudformationStack`, `id`:
-  `AutoscalingplansScalingPlanApplicationSourceSelectorCloudformationStackArn.cloudformationStackArn`.
-
-#### `terradart_aws/backup.dart`
-
-- `AwsBackupFramework`, `arn`: `BackupReportPlanReportSetting.frameworkArns`.
-
-#### `terradart_aws/bedrock.dart`
-
-- `AwsBedrockGuardrailVersion`, `version`:
-  `AwsBedrockEnforcedGuardrailConfiguration.guardrailVersion`.
-
-#### `terradart_aws/bedrockagent.dart`
-
-- `AwsBedrockagentAgentAlias`, `agent_alias_arn`:
-  `BedrockagentFlowAgent.agentAliasArn`.
-- `AwsBedrockagentKnowledgeBase`, `id`:
-  `BedrockagentFlowKnowledgeBase.knowledgeBaseId`.
-- `AwsKendraIndex`, `arn`:
-  `BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration.kendraIndexArn`.
-
-#### `terradart_aws/bedrockagentcore.dart`
-
-- `AwsBedrockagentcoreBrowser`, `browser_arn`:
-  `BedrockagentcoreHarnessAgentcoreBrowser.browserArn`.
-- `AwsBedrockagentcoreCodeInterpreter`, `code_interpreter_arn`:
-  `BedrockagentcoreHarnessAgentcoreCodeInterpreter.codeInterpreterArn`.
-- `AwsBedrockagentcoreEvaluator`, `evaluator_id`:
-  `BedrockagentcoreOnlineEvaluationConfigEvaluator.evaluatorId`.
-- `AwsBedrockagentcoreGateway`, `gateway_arn`:
-  `BedrockagentcoreHarnessAgentcoreGateway.gatewayArn`.
-- `AwsBedrockagentcoreWorkloadIdentity`, `name`:
-  `BedrockagentcoreAgentRuntimeAllowedWorkloadConfiguration.workloadIdentities`,
-  `BedrockagentcoreGatewayAllowedWorkloadConfiguration.workloadIdentities`,
-  `BedrockagentcoreHarnessAllowedWorkloadConfiguration.workloadIdentities`,
-  `BedrockagentcoreRegistryAllowedWorkloadConfiguration.workloadIdentities`.
-
-#### `terradart_aws/bedrockdataautomation.dart`
-
-- `AwsBedrockdataautomationBlueprint`, `arn`:
-  `BedrockdataautomationProjectFallbackBlueprint.blueprintArn`.
-
-#### `terradart_aws/budgets.dart`
-
-- `AwsBillingView`, `arn`: `AwsBudgetsBudget.billingViewArn`.
-
-#### `terradart_aws/cleanrooms.dart`
-
-- `AwsGlueCatalogTable`, `name`: `CleanroomsConfiguredTableReference.tableName`.
-
-#### `terradart_aws/cloudfront.dart`
-
-- `AwsCloudfrontAnycastIpList`, `id`:
-  `AwsCloudfrontConnectionGroup.anycastIpListId`,
-  `AwsCloudfrontDistribution.anycastIpListId`.
-- `AwsCloudfrontConnectionGroup`, `id`:
-  `AwsCloudfrontDistributionTenant.connectionGroupId`.
-- `AwsCloudfrontOriginAccessIdentity`, `cloudfront_access_identity_path`:
-  `CloudfrontDistributionS3OriginConfig.originAccessIdentity`.
-- `AwsCloudfrontOriginRequestPolicy`, `id`:
-  `CloudfrontMultitenantDistributionCacheBehavior.originRequestPolicyId`,
-  `CloudfrontMultitenantDistributionDefaultCacheBehavior.originRequestPolicyId`.
-- `AwsCloudfrontRealtimeLogConfig`, `arn`:
-  `CloudfrontMultitenantDistributionCacheBehavior.realtimeLogConfigArn`,
-  `CloudfrontMultitenantDistributionDefaultCacheBehavior.realtimeLogConfigArn`.
-- `AwsCloudfrontResponseHeadersPolicy`, `id`:
-  `CloudfrontMultitenantDistributionCacheBehavior.responseHeadersPolicyId`,
-  `CloudfrontMultitenantDistributionDefaultCacheBehavior.responseHeadersPolicyId`.
-- `AwsCloudfrontVpcOrigin`, `id`:
-  `CloudfrontMultitenantDistributionVpcOriginConfig.vpcOriginId`.
-
-#### `terradart_aws/cloudwatch.dart`
-
-- `AwsCloudwatchEventBus`, `name`: `AwsCloudwatchEventRule.eventBusName`.
-- `AwsCloudwatchEventRule`, `name`: `AwsCloudwatchEventTarget.rule`.
-- `AwsCloudwatchLogGroup`, `name`: `AwsCloudwatchQueryDefinition.logGroupNames`.
-
-#### `terradart_aws/codecatalyst.dart`
-
-- `AwsCodecatalystProject`, `name`: `AwsCodecatalystDevEnvironment.projectName`,
-  `AwsCodecatalystSourceRepository.projectName`.
-
-#### `terradart_aws/codecommit.dart`
-
-- `AwsCodecommitRepository`, `repository_name`:
-  `AwsCodecommitTrigger.repositoryName`.
-
-#### `terradart_aws/connect.dart`
-
-- `AwsConnectContactFlow`, `contact_flow_id`:
-  `ConnectQuickConnectQueueConfig.contactFlowId`,
-  `ConnectQuickConnectUserConfig.contactFlowId`.
-- `AwsConnectQueue`, `queue_id`: `ConnectQuickConnectQueueConfig.queueId`.
-- `AwsConnectUser`, `user_id`: `ConnectQuickConnectUserConfig.userId`.
-
-#### `terradart_aws/data.dart`
-
-- `AwsCodecatalystProject`, `name`:
-  `DataAwsCodecatalystDevEnvironment.projectName`.
-- `AwsEc2LocalGatewayRouteTable`, `local_gateway_route_table_id`:
-  `DataAwsEc2CoipPool.localGatewayRouteTableId`.
-- `AwsEcsCapacityProvider`, `name`:
-  `DataEcsTaskExecutionCapacityProviderStrategy.capacityProvider`.
-- `AwsNetworkmanagerDevice`, `id`: `DataAwsNetworkmanagerConnections.deviceId`.
-- `AwsNetworkmanagerSite`, `id`: `DataAwsNetworkmanagerDevices.siteId`,
-  `DataAwsNetworkmanagerLinks.siteId`.
-- `AwsOdbCloudExadataInfrastructure`, `id`:
-  `DataAwsOdbDbServers.cloudExadataInfrastructureId`.
-- `AwsOdbNetwork`, `arn`: `DataAwsRoute.odbNetworkArn`.
-- `AwsRoute53HealthCheck`, `id`:
-  `DataRoute53TrafficPolicyDocumentGeoProximityLocation.healthCheck`,
-  `DataRoute53TrafficPolicyDocumentItems.healthCheck`,
-  `DataRoute53TrafficPolicyDocumentLocation.healthCheck`,
-  `DataRoute53TrafficPolicyDocumentPrimary.healthCheck`,
-  `DataRoute53TrafficPolicyDocumentRegion.healthCheck`,
-  `DataRoute53TrafficPolicyDocumentSecondary.healthCheck`.
-- `AwsServicecatalogProduct`, `id`:
-  `DataAwsServicecatalogPortfolioConstraints.productId`.
-
-#### `terradart_aws/datazone.dart`
-
-- `AwsDatazoneGlossaryTerm`, `id`: `AwsDatazoneProject.glossaryTerms`.
-
-#### `terradart_aws/dax.dart`
-
-- `AwsDaxParameterGroup`, `name`: `AwsDaxCluster.parameterGroupName`.
-- `AwsDaxSubnetGroup`, `name`: `AwsDaxCluster.subnetGroupName`.
-
-#### `terradart_aws/db.dart`
-
-- `AwsDbOptionGroup`, `name`: `AwsDbSnapshotCopy.optionGroupName`.
-- `AwsDbSubnetGroup`, `name`: `AwsDbInstance.dbSubnetGroupName`.
-
-#### `terradart_aws/dms.dart`
-
-- `AwsDmsCertificate`, `certificate_arn`: `AwsDmsS3Endpoint.certificateArn`,
-  `DmsDataProviderDocDbSettings.certificateArn`,
-  `DmsDataProviderIbmDb2LuwSettings.certificateArn`,
-  `DmsDataProviderIbmDb2ZosSettings.certificateArn`,
-  `DmsDataProviderMariaDbSettings.certificateArn`,
-  `DmsDataProviderMicrosoftSqlServerSettings.certificateArn`,
-  `DmsDataProviderMongoDbSettings.certificateArn`,
-  `DmsDataProviderMysqlSettings.certificateArn`,
-  `DmsDataProviderOracleSettings.certificateArn`,
-  `DmsDataProviderPostgresqlSettings.certificateArn`,
-  `DmsDataProviderSybaseAseSettings.certificateArn`.
-- `AwsDmsReplicationSubnetGroup`, `replication_subnet_group_id`:
-  `AwsDmsReplicationInstance.replicationSubnetGroupId`.
-
-#### `terradart_aws/dsql.dart`
-
-- `AwsDsqlCluster`, `arn`: `DsqlClusterMultiRegionProperties.clusters`.
-
-#### `terradart_aws/dx.dart`
-
-- `AwsDxGateway`, `id`:
-  `DxHostedPrivateVirtualInterfaceAccepterDxGatewayId.dxGatewayId`.
-
-#### `terradart_aws/ec2.dart`
-
-- `AwsAmi`, `id`: `AwsInstance.ami`.
-- `AwsEc2TransitGateway`, `id`:
-  `Ec2ClientVpnEndpointTransitGatewayConfiguration.transitGatewayId`.
-- `AwsIamInstanceProfile`, `name`:
-  `SpotFleetRequestLaunchSpecification.iamInstanceProfile`.
-- `AwsLaunchTemplate`, `name`:
-  `Ec2FleetLaunchTemplateSpecification.launchTemplateName`.
-- `AwsOdbNetwork`, `arn`: `AwsRoute.odbNetworkArn`.
-- `AwsPlacementGroup`, `arn`: `AwsEc2CapacityReservation.placementGroupArn`.
-- `AwsPlacementGroup`, `name`:
-  `SpotInstanceRequestPlacementGroup.placementGroup`.
-- `AwsPlacementGroup`, `placement_group_id`:
-  `SpotInstanceRequestPlacementGroupId.placementGroupId`.
-- `AwsSecurityGroup`, `name`:
-  `LaunchTemplateSecurityGroupsSecurityGroupNames.securityGroupNames`.
-- `AwsVpcEndpoint`, `id`:
-  `VpcEndpointConnectionNotificationVpcEndpointId.vpcEndpointId`.
-
-#### `terradart_aws/ecs.dart`
-
-- `AwsIamRole`, `arn`: `AwsEcsService.iamRole`.
-
-#### `terradart_aws/elastic_beanstalk.dart`
-
-- `AwsElasticBeanstalkEnvironment`, `id`:
-  `AwsElasticBeanstalkConfigurationTemplate.environmentId`.
-
-#### `terradart_aws/elasticache.dart`
-
-- `AwsElasticacheGlobalReplicationGroup`, `global_replication_group_id`:
-  `AwsElasticacheReplicationGroup.globalReplicationGroupId`.
-- `AwsElasticacheParameterGroup`, `name`:
-  `AwsElasticacheCluster.parameterGroupName`.
-
-#### `terradart_aws/elb.dart`
-
-- `AwsAlbListener`, `arn`: `AwsAlbListenerCertificate.listenerArn`.
-- `AwsAlbTargetGroup`, `arn`: `AlbListenerDefaultAction.targetGroupArn`.
-- `AwsLbTargetGroup`, `arn`: `LbListenerDefaultAction.targetGroupArn`.
-
-#### `terradart_aws/fsx.dart`
-
-- `AwsFsxBackup`, `id`: `AwsFsxOpenzfsFileSystem.backupId`.
-- `AwsFsxOpenzfsSnapshot`, `arn`: `FsxOpenzfsVolumeOriginSnapshot.snapshotArn`.
-
-#### `terradart_aws/glue.dart`
-
-- `AwsGlueConnection`, `name`:
-  `GlueCatalogDatabaseFederatedDatabase.connectionName`,
-  `GlueCrawlerCatalogTarget.connectionName`,
-  `GlueMlTransformInputRecordTables.connectionName`.
-- `AwsGlueSecurityConfiguration`, `name`: `AwsGlueJob.securityConfiguration`.
-
-#### `terradart_aws/ivs.dart`
-
-- `AwsIvsRecordingConfiguration`, `arn`:
-  `AwsIvsChannel.recordingConfigurationArn`.
-
-#### `terradart_aws/kendra.dart`
-
-- `AwsKendraDataSource`, `data_source_id`:
-  `KendraExperienceContentSourceConfiguration.dataSourceIds`.
-
-#### `terradart_aws/kms.dart`
-
-- `AwsKmsCustomKeyStore`, `id`: `AwsKmsKey.customKeyStoreId`.
-
-#### `terradart_aws/lexv2models.dart`
-
-- `AwsKendraIndex`, `arn`: `Lexv2modelsIntentKendraConfiguration.kendraIndex`.
-- `AwsLexv2modelsIntent`, `intent_id`: `AwsLexv2modelsSlot.intentId`.
-- `AwsLexv2modelsSlotType`, `slot_type_id`: `AwsLexv2modelsSlot.slotTypeId`,
-  `Lexv2modelsSlotTypeSubSlots.slotTypeId`.
-
-#### `terradart_aws/licensemanager.dart`
-
-- `AwsLicensemanagerLicenseConfiguration`, `arn`:
-  `AwsLicensemanagerAssociation.licenseConfigurationArn`.
-
-#### `terradart_aws/lightsail.dart`
-
-- `AwsLightsailCertificate`, `name`: `AwsLightsailDistribution.certificateName`,
-  `LightsailContainerServiceCertificate.certificateName`.
-- `AwsLightsailDomain`, `domain_name`: `AwsLightsailDomainEntry.domainName`.
-
-#### `terradart_aws/mailmanager.dart`
-
-- `AwsMailmanagerRelay`, `id`: `MailmanagerRuleSetRelay.relay`.
-
-#### `terradart_aws/medialive.dart`
-
-- `AwsMediaPackageChannel`, `channel_id`:
-  `MedialiveChannelMediaPackageSettings.channelId`.
-- `AwsMedialiveMultiplex`, `id`:
-  `MedialiveChannelMultiplexSettings.multiplexId`.
-
-#### `terradart_aws/memorydb.dart`
-
-- `AwsMemorydbParameterGroup`, `name`: `AwsMemorydbCluster.parameterGroupName`.
-
-#### `terradart_aws/neptune.dart`
-
-- `AwsNeptuneSubnetGroup`, `name`:
-  `AwsNeptuneClusterInstance.neptuneSubnetGroupName`.
-
-#### `terradart_aws/networkfirewall.dart`
-
-- `AwsNetworkfirewallTlsInspectionConfiguration`, `arn`:
-  `NetworkfirewallFirewallPolicy.tlsInspectionConfigurationArn`.
-
-#### `terradart_aws/networkmanager.dart`
-
-- `AwsNetworkmanagerLink`, `id`:
-  `AwsNetworkmanagerCustomerGatewayAssociation.linkId`,
-  `AwsNetworkmanagerTransitGatewayConnectPeerAssociation.linkId`.
-
-#### `terradart_aws/odb.dart`
-
-- `AwsOdbNetwork`, `arn`: `AwsOdbNetworkPeeringConnection.odbNetworkArn`.
-- `AwsOdbNetwork`, `id`: `AwsOdbNetworkPeeringConnection.odbNetworkId`.
-
-#### `terradart_aws/outposts.dart`
-
-- `AwsInstance`, `id`: `OutpostsCapacityTaskInstancesToExclude.instances`.
-
-#### `terradart_aws/pinpointsmsvoicev2.dart`
-
-- `AwsPinpointsmsvoicev2ConfigurationSet`, `name`:
-  `AwsPinpointsmsvoicev2EventDestination.configurationSetName`.
-
-#### `terradart_aws/quicksight.dart`
-
-- `AwsQuicksightDataSet`, `arn`:
-  `QuicksightTemplateDataSetReferences.dataSetArn`.
-- `AwsQuicksightDataSource`, `arn`: `QuicksightDataSetCustomSql.dataSourceArn`.
-- `AwsQuicksightGroup`, `group_name`:
-  `QuicksightIamPolicyAssignmentIdentities.group`.
-- `AwsQuicksightNamespace`, `namespace`:
-  `AwsQuicksightIamPolicyAssignment.namespace`,
-  `AwsQuicksightRoleCustomPermission.namespace`,
-  `AwsQuicksightRoleMembership.namespace`,
-  `AwsQuicksightUserCustomPermission.namespace`,
-  `QuicksightDataSetRowLevelPermissionDataSet.namespace`.
-- `AwsQuicksightTheme`, `arn`: `AwsQuicksightAnalysis.themeArn`,
-  `AwsQuicksightDashboard.themeArn`.
-
-#### `terradart_aws/ram.dart`
-
-- `AwsRamPermission`, `arn`: `AwsRamResourceShare.permissionArns`.
-
-#### `terradart_aws/rds.dart`
-
-- `AwsDbSubnetGroup`, `name`: `AwsRdsCluster.dbSubnetGroupName`.
-
-#### `terradart_aws/redshift.dart`
-
-- `AwsRedshiftSnapshotCopyGrant`, `snapshot_copy_grant_name`:
-  `AwsRedshiftSnapshotCopy.snapshotCopyGrantName`.
-
-#### `terradart_aws/resiliencehubv2.dart`
-
-- `AwsResiliencehubv2UserJourney`, `user_journey_id`:
-  `Resiliencehubv2ServiceAssociatedSystem.userJourneyIds`.
-
-#### `terradart_aws/route53.dart`
-
-- `AwsRoute53TrafficPolicyInstance`, `id`:
-  `Route53RecordsExclusiveResourceRecordSet.trafficPolicyInstanceId`.
-
-#### `terradart_aws/s3tables.dart`
-
-- `AwsS3tablesNamespace`, `namespace`: `AwsS3tablesTablePolicy.namespace`.
-
-#### `terradart_aws/s3vectors.dart`
-
-- `AwsS3vectorsVectorBucket`, `vector_bucket_arn`:
-  `AwsS3vectorsVectorBucketPolicy.vectorBucketArn`.
-
-#### `terradart_aws/sagemaker.dart`
-
-- `AwsIotThing`, `name`: `SagemakerDevice.iotThingName`.
-- `AwsSagemakerAlgorithm`, `arn`:
-  `SagemakerTrainingJobAlgorithmSpecification.algorithmName`.
-- `AwsSagemakerAppImageConfig`, `app_image_config_name`:
-  `SagemakerSpaceCustomImage.appImageConfigName`,
-  `SagemakerUserProfileCustomImage.appImageConfigName`.
-- `AwsSagemakerHumanTaskUi`, `arn`:
-  `SagemakerLabelingJobUiConfig.humanTaskUiArn`.
-- `AwsSagemakerImage`, `arn`: `SagemakerAppResourceSpec.sagemakerImageArn`,
-  `SagemakerSpaceDefaultResourceSpec.sagemakerImageArn`.
-- `AwsSagemakerImage`, `image_name`: `AwsSagemakerImageVersion.imageName`,
-  `SagemakerSpaceCustomImage.imageName`,
-  `SagemakerUserProfileCustomImage.imageName`.
-- `AwsSagemakerImageVersion`, `arn`:
-  `SagemakerAppResourceSpec.sagemakerImageVersionArn`.
-
-#### `terradart_aws/schemas.dart`
-
-- `AwsSchemasRegistry`, `name`: `AwsSchemasRegistryPolicy.registryName`.
-
-#### `terradart_aws/servicecatalog.dart`
-
-- `AwsServicecatalogProvisioningArtifact`, `provisioning_artifact_id`:
-  `ServicecatalogProvisionedProductProvisioningArtifactId.provisioningArtifactId`.
-
-#### `terradart_aws/ssm.dart`
-
-- `AwsIamRole`, `name`: `AwsSsmActivation.iamRole`.
-
-#### `terradart_aws/workmail.dart`
-
-- `AwsWorkmailOrganization`, `organization_id`:
-  `AwsWorkmailDefaultDomain.organizationId`, `AwsWorkmailDomain.organizationId`.
-
-#### `terradart_aws/workspacesweb.dart`
-
-- `AwsWorkspaceswebBrowserSettings`, `browser_settings_arn`:
-  `AwsWorkspaceswebPortal.browserSettingsArn`.
-
-### More AWS inputs are enums or sealed choices
-
-**Breaking (`terradart_aws`).** The AWS provider-hint extractor now follows
-validators and custom enum types held in local variables or no-argument
-closures, and reads `tfobjectvalidator` child-relation validators
-(`ExactlyOneOfChildren`, `AtLeastOneOfChildren`, `AtMostOneOfChildren`). Across
-45 AWS resources, fixed-value inputs now take generated enums (or a plain
-list of them for `CodepipelinePullRequest.events`), exclusive blocks become sealed choices,
-and `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now
-required.
-
-Pass an enum member or sealed variant with a dot shorthand. A value an enum
-does not list goes through `.arg(.literal(...))`. For
-`CodepipelinePullRequest.events`, pass a plain Dart list of enum members. The
-Terraform JSON is unchanged.
-
-| Before | After |
-|---|---|
-| `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), dataRedundancy: .literal('SingleAvailabilityZone'), type: .literal('Directory'))` | `AwsS3DirectoryBucket('b', bucket: .literal('app--use1-az4--x-s3'), location: ..., dataRedundancy: .singleAvailabilityZone, type: .directory)` |
-| `CodepipelinePullRequest(events: .literal(['OPEN', 'UPDATED']))` | `CodepipelinePullRequest(events: [.open, .updated])` |
-| `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: [ContinuumIntegrationProviderConfiguration(github: [ContinuumIntegrationGithub(organizationName: .literal('acme'))])])` | `AwsContinuumIntegration('gh', name: .literal('gh'), providerConfiguration: .github(.new(organizationName: .literal('acme'), authorization: ...)))` |
-| `SagemakerTrainingJobAlgorithmSpecification(trainingImage: .literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest'))` | `SagemakerTrainingJobAlgorithmSpecification(algorithm: .trainingImage(.literal('123456789012.dkr.ecr.us-east-1.amazonaws.com/train:latest')))` |
-
-Inputs that now take a generated enum:
-
-- `AwsCloudwatchContributorManagedInsightRule.state` → `CloudwatchContributorManagedInsightRuleState`
-- `AwsCodeguruprofilerProfilingGroup.computePlatform` → `CodeguruprofilerProfilingGroupComputePlatform`
-- `AwsDirectoryServiceTrust.trustType` → `DirectoryServiceTrustType`
-- `AwsEc2InstanceMetadataDefaults.httpEndpoint` → `Ec2InstanceMetadataDefaultsHttpEndpoint`, `AwsEc2InstanceMetadataDefaults.httpTokens` → `Ec2InstanceMetadataDefaultsHttpTokens`, `AwsEc2InstanceMetadataDefaults.instanceMetadataTags` → `Ec2InstanceMetadataDefaultsInstanceMetadataTags`
-- `AwsImagebuilderLifecyclePolicy.status` → `ImagebuilderLifecyclePolicyStatus`
-- `AwsOdbAutonomousDatabase.autonomousMaintenanceScheduleType` → `OdbAutonomousDatabaseAutonomousMaintenanceScheduleType`, `AwsOdbAutonomousDatabase.databaseEdition` → `OdbAutonomousDatabaseEdition`, `AwsOdbAutonomousDatabase.dbWorkload` → `OdbAutonomousDatabaseDbWorkload`, `AwsOdbAutonomousDatabase.licenseModel` → `OdbAutonomousDatabaseLicenseModel`, `AwsOdbAutonomousDatabase.openMode` → `OdbAutonomousDatabaseOpenMode`, `AwsOdbAutonomousDatabase.permissionLevel` → `OdbAutonomousDatabasePermissionLevel`, `AwsOdbAutonomousDatabase.refreshableMode` → `OdbAutonomousDatabaseRefreshableMode`, `AwsOdbAutonomousDatabase.source` → `OdbAutonomousDatabaseSource`, `AwsOdbAutonomousDatabase.standbyAllowlistedIpsSource` → `OdbAutonomousDatabaseStandbyAllowlistedIpsSource`
-- `AwsOdbCloudVmCluster.licenseModel` → `OdbCloudVmClusterLicenseModel`
-- `AwsS3DirectoryBucket.dataRedundancy` → `S3DirectoryBucketDataRedundancy`, `AwsS3DirectoryBucket.type` → `S3DirectoryBucketType`, `S3DirectoryBucketLocation.type` → `S3DirectoryBucketLocationType`
-- `AwsUxcAccountCustomizations.accountColor` → `UxcAccountCustomizationsAccountColor`
-- `AwsVpclatticeResourceConfiguration.type` → `VpclatticeResourceConfigurationType`
-- `CodepipelineCondition.result` → `CodepipelineResult`, `CodepipelinePullRequest.events` → `List<CodepipelineEvents>`, `CodepipelineRuleTypeId.category` → `CodepipelineRuleTypeIdCategory`, `CodepipelineRuleTypeId.owner` → `CodepipelineRuleTypeIdOwner`, `CodepipelineTrigger.providerType` → `CodepipelineProviderType`
-- `DatazoneDomainSingleSignOn.type` → `DatazoneDomainType`
-- `EmrClusterOnDemandSpecification.allocationStrategy` → `EmrClusterOnDemandSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.allocationStrategy` → `EmrClusterSpotSpecificationAllocationStrategy`, `EmrClusterSpotSpecification.timeoutAction` → `EmrClusterTimeoutAction`
-- `FmsPolicyFirstEntry.ruleAction` and `FmsPolicyLastEntry.ruleAction` → `FmsPolicyRuleAction`
-- `KinesisFirehoseDeliveryStreamParameters.parameterName` → `KinesisFirehoseDeliveryStreamParameterName`, `KinesisFirehoseDeliveryStreamProcessors.type` → `KinesisFirehoseDeliveryStreamType`, `KinesisFirehoseDeliveryStreamRequestConfiguration.contentEncoding` → `KinesisFirehoseDeliveryStreamContentEncoding`, `KinesisFirehoseDeliveryStreamS3BackupConfiguration.compressionFormat` and `KinesisFirehoseDeliveryStreamS3Configuration.compressionFormat` → `KinesisFirehoseDeliveryStreamCompressionFormat`
-- `Route53domainsRegisteredDomainAdminContact`, `Route53domainsRegisteredDomainBillingContact`, `Route53domainsRegisteredDomainRegistrantContact`, `Route53domainsRegisteredDomainTechContact`: `contactType` → `Route53domainsRegisteredDomainContactType`, `countryCode` → `Route53domainsRegisteredDomainCountryCode`
-- `S3controlStorageLensConfigurationS3BucketDestination.format` → `S3controlStorageLensConfigurationFormat`, `S3controlStorageLensConfigurationS3BucketDestination.outputSchemaVersion` → `S3controlStorageLensConfigurationOutputSchemaVersion`
-- `SecurityhubConfigurationPolicyParameter.valueType` → `SecurityhubConfigurationPolicyValueType`
-
-Blocks and arguments that are now sealed (or newly required):
-
-- `AccountaccessEntitlementPrincipal.identityCenter`: `AccountaccessEntitlementIdentityCenter` is now a sealed choice.
-- `AgentregistryRegistryCustomJwtAuthorizer.privateEndpoint` and `AgentregistryRegistryPrivateEndpointOverride.privateEndpoint`: `AgentregistryRegistryPrivateEndpoint` is now a sealed choice.
-- `AwsApigatewayv2RoutingRule.condition`: `Apigatewayv2RoutingRuleCondition` is now a sealed choice.
-- `AwsBedrockagentcoreAgentRuntime.agentRuntimeArtifact` (`BedrockagentcoreAgentRuntimeArtifact`), `AwsBedrockagentcoreAgentRuntime.filesystemConfiguration` (`BedrockagentcoreAgentRuntimeFilesystemConfiguration`), `BedrockagentcoreAgentRuntimeCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreAgentRuntimePrivateEndpointOverrides.privateEndpoint` (`BedrockagentcoreAgentRuntimePrivateEndpoint`) are now sealed choices.
-- `BedrockagentcoreGatewayCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreGatewayPrivateEndpointOverrides.privateEndpoint`: `BedrockagentcoreGatewayPrivateEndpoint` is now a sealed choice.
-- `AwsBedrockagentcoreGatewayTarget.credentialProviderConfiguration` (`BedrockagentcoreGatewayTargetCredentialProviderConfiguration`), `AwsBedrockagentcoreGatewayTarget.privateEndpoint` (`BedrockagentcoreGatewayTargetPrivateEndpoint`), `AwsBedrockagentcoreGatewayTarget.targetConfiguration` (`BedrockagentcoreGatewayTargetConfiguration`), `BedrockagentcoreGatewayTargetLambda.toolSchema` (`BedrockagentcoreGatewayTargetToolSchema`), `BedrockagentcoreGatewayTargetMcpServer.mcpToolSchema` (`BedrockagentcoreGatewayTargetMcpToolSchema`), and `BedrockagentcoreGatewayTargetSchema.source` (`BedrockagentcoreGatewayTargetSchemaSource`) are now sealed choices.
-- `BedrockagentcoreGatewayTargetInputSchema`, `BedrockagentcoreGatewayTargetItems`, `BedrockagentcoreGatewayTargetOutputSchema`, and `BedrockagentcoreGatewayTargetProperty`: `items` and `property` are replaced by sealed `nestedSchema`.
-- `BedrockagentcoreGatewayTargetItemsItems` and `BedrockagentcoreGatewayTargetItemsProperty`: `itemsJson` and `propertiesJson` are replaced by a sealed choice.
-- `AwsBedrockagentcoreHarness.memory` (`BedrockagentcoreHarnessMemory`), `AwsBedrockagentcoreHarness.model` (`BedrockagentcoreHarnessModel`), `AwsBedrockagentcoreHarness.skill` (`BedrockagentcoreHarnessSkill`), `BedrockagentcoreHarnessAgentcoreGateway.outboundAuth` (`BedrockagentcoreHarnessOutboundAuth`), `BedrockagentcoreHarnessAgentcoreRuntimeEnvironment.filesystemConfiguration` (`BedrockagentcoreHarnessFilesystemConfiguration`), `BedrockagentcoreHarnessCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreHarnessPrivateEndpointOverrides.privateEndpoint` (`BedrockagentcoreHarnessPrivateEndpoint`), and `BedrockagentcoreHarnessTool.config` (`BedrockagentcoreHarnessConfig`) are now sealed choices.
-- `BedrockagentcoreMemoryStrategyLlmExtractionConfig.validation`: `BedrockagentcoreMemoryStrategyValidation` is now a sealed choice.
-- `BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig.oauthDiscovery` (`BedrockagentcoreOauth2CredentialProviderOauthDiscovery`), `BedrockagentcoreOauth2CredentialProviderCustomOauth2ProviderConfig.privateEndpoint`, and `BedrockagentcoreOauth2CredentialProviderPrivateEndpointOverride.privateEndpoint` (`BedrockagentcoreOauth2CredentialProviderPrivateEndpoint`) are now sealed choices.
-- `BedrockagentcoreRegistryCustomJwtAuthorizer.privateEndpoint` and `BedrockagentcoreRegistryPrivateEndpointOverrides.privateEndpoint`: `BedrockagentcoreRegistryPrivateEndpoint` is now a sealed choice.
-- `BedrockagentDataSourceConfiguration`: `confluenceConfiguration`, `managedKnowledgeBaseConnectorConfiguration`, `s3Configuration`, `salesforceConfiguration`, `sharePointConfiguration`, and `webConfiguration` are replaced by sealed `connector`.
-- `BedrockagentDataSourceManagedKnowledgeBaseConnectorConfiguration.syncSchedule` (`BedrockagentDataSourceSyncSchedule`) and `BedrockagentDataSourceMonthly.dayOfMonth` (`BedrockagentDataSourceDayOfMonth`) are now sealed choices.
-- `BedrockagentDataSourceParsingConfiguration`: `bedrockDataAutomationConfiguration` and `bedrockFoundationModelConfiguration` are replaced by a sealed choice.
-- `BedrockagentKnowledgeBaseConfiguration`: `kendraKnowledgeBaseConfiguration`, `managedKnowledgeBaseConfiguration`, `sqlKnowledgeBaseConfiguration`, and `vectorKnowledgeBaseConfiguration` are replaced by required sealed `knowledgeBaseConfiguration`.
-- `BedrockagentKnowledgeBaseQueryEngineConfiguration`: `provisionedConfiguration` and `serverlessConfiguration` are replaced by required sealed `engine`.
-- `BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration`: `awsDataCatalogConfiguration` and `redshiftConfiguration` are replaced by required sealed `storage`.
-- `BedrockagentKnowledgeBaseStorageConfiguration`: `mongoDbAtlasConfiguration`, `neptuneAnalyticsConfiguration`, `opensearchManagedClusterConfiguration`, `opensearchServerlessConfiguration`, `pineconeConfiguration`, `rdsConfiguration`, `redisEnterpriseCloudConfiguration`, and `s3VectorsConfiguration` are replaced by required sealed `vectorStore`.
-- `AwsContinuumIntegration.providerConfiguration`: `ContinuumIntegrationProviderConfiguration` is now a sealed choice.
-- `AwsDatazonePolicyGrant.detail` (`DatazonePolicyGrantDetail`) and `AwsDatazonePolicyGrant.principal` (`DatazonePolicyGrantPrincipal`) are now sealed choices.
-- `AwsLambdamicrovmsMicrovm.logging`: `LambdamicrovmsMicrovmLogging` is now a sealed choice.
-- `NetworksecuritymanagerScopeConfiguration.accountFilter` (`NetworksecuritymanagerScopeAccountFilter`), `NetworksecuritymanagerScopeResourceScopeExclude.expression`, and `NetworksecuritymanagerScopeResourceScopeInclude.expression` (`NetworksecuritymanagerScopeExpression`) are now sealed choices; `NetworksecuritymanagerScopeResourceScope` replaces `exclude`, `include`, and `includeAll` with required sealed `filter`.
-- `ObservabilityadminTelemetryRuleFilters.conditions` (`ObservabilityadminTelemetryRuleConditions`) and `ObservabilityadminTelemetryRuleForOrganizationFilters.conditions` (`ObservabilityadminTelemetryRuleForOrganizationConditions`) are now sealed choices.
-- `AwsOdbAutonomousDatabase.sourceConfiguration`: `OdbAutonomousDatabaseSourceConfiguration` is now a sealed choice.
-- `AwsPrometheusScraper.destination` (`PrometheusScraperDestination`) and `AwsPrometheusScraper.source` (`PrometheusScraperSource`) are now sealed choices.
-- `AwsRedshiftIdcApplication.serviceIntegration`: `RedshiftIdcApplicationServiceIntegration` is now a sealed choice.
-- `AwsResiliencehubv2InputSource.resourceConfiguration`: `Resiliencehubv2InputSourceResourceConfiguration` is now a sealed choice.
-- `SagemakerHyperParameterTuningJobAlgorithmSpecification.algorithm` is now required.
-- `SagemakerTrainingJobAlgorithmSpecification`: `algorithmName` and `trainingImage` are replaced by required sealed `algorithm`.
-- `AwsSecurityhubConnectorV2.connectorProvider`: `SecurityhubConnectorV2ConnectorProvider` is now a sealed choice.
-
-### Curated AWS backlog overrides and Lambda Web function references
-
-**Breaking (`terradart_aws`).** Curating the AWS backlog adds channel-status
-enums on `AwsPinpointsmsvoicev2ProtectConfiguration`, a content-type enum on
-`DataAwsSagemakerHubContent`, a sealed `cidr` on
-`DirectoryServiceIpRoutesExclusiveIpRoute`, a reviewed `filter` name on
-`NetworksecuritymanagerScopeResourceScope`, and corrects `functionName` on the
-`aws_lambdaweb_*` factories so `AwsLambdawebFunction` and
-`DataAwsLambdawebFunction` take a plain `TfArg<String>` while their sibling
-resources and data sources take `RefTo<AwsLambdawebFunction>` instead of
-`RefTo<AwsLambdaFunction>`. The Terraform JSON is unchanged.
-
-| Before | After |
-|---|---|
-| `AwsPinpointsmsvoicev2ProtectConfiguration('pc', smsDefaultStatus: .literal('MONITOR'))` | `AwsPinpointsmsvoicev2ProtectConfiguration('pc', smsDefaultStatus: .monitor)` |
-| `DirectoryServiceIpRoutesExclusiveIpRoute(cidrIpv6: .literal('2001:db8::/32'))` | `DirectoryServiceIpRoutesExclusiveIpRoute(cidr: .cidrIpv6(.literal('2001:db8::/32')))` |
-| `DataAwsSagemakerHubContent('hc', hubContentName: .literal('m'), hubContentType: .literal('Model'), hubName: .literal('h'))` | `DataAwsSagemakerHubContent('hc', hubContentName: .literal('m'), hubContentType: .model, hubName: .literal('h'))` |
-| `AwsLambdawebFunctionEndpoint('ep', authType: .iamauth, endpointName: .literal('prod'), endpointType: .homeregion, functionName: AwsLambdaFunction('fn', ...).ref)` | `AwsLambdawebFunctionEndpoint('ep', authType: .iamAuth, endpointName: .literal('prod'), endpointType: .homeRegion, functionName: AwsLambdawebFunction('fn', ...).ref)` |
-
-- `AwsPinpointsmsvoicev2ProtectConfiguration`: `mmsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationMmsDefaultStatus`, `rcsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationRcsDefaultStatus`, `smsDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationSmsDefaultStatus`, `voiceDefaultStatus` → `Pinpointsmsvoicev2ProtectConfigurationVoiceDefaultStatus`.
-- `DataAwsSagemakerHubContent.hubContentType` → `DataSagemakerHubContentType`.
-- `DirectoryServiceIpRoutesExclusiveIpRoute`: `cidrIp` and `cidrIpv6` are replaced by required sealed `cidr` (`DirectoryServiceIpRoutesExclusiveCidr`).
-- `NetworksecuritymanagerScopeResourceScope.filter`: required sealed choice (`NetworksecuritymanagerScopeFilter`).
-- `AwsLambdawebFunction.functionName` and `DataAwsLambdawebFunction.functionName` take `TfArg<String>` instead of `RefTo<AwsLambdaFunction>`.
-- `AwsLambdawebFunctionEndpoint.functionName`, `DataAwsLambdawebFunctionEndpoint.functionName`, and `AwsLambdawebFunctionRevision.functionName` take `RefTo<AwsLambdawebFunction>` instead of `RefTo<AwsLambdaFunction>` (emitting `function_name`).
-
-### Remaining AWS closed value sets and package-level sealed choices
-
-**Breaking (`terradart_aws`).** The AWS provider-hint extractor now evaluates
-`Type.Values(...)` method expressions, `enum.EnumValues` / `enum.EnumSlice`,
-`tfslices.AppendUnique` / `tfslices.RemoveAll`, package-level `var` slices,
-const references, 1-arg enum-to-string loop helpers, local slice literals in
-validator helpers, and parameterized schema helpers. Closed value-set inputs
-now take generated enums (or a plain Dart `List<E>` for
-`LightsailDistributionForwardedHeaders.headersAllowList`), and package-level
-`ExactlyOneOf` groups on `AwsRoute`, `AwsIotTopicRule`, and six `AwsDx*`
-resources become sealed choices.
-
-Pass an enum member or sealed variant with a dot shorthand. A value an enum
-does not list goes through `.arg(.literal(...))`. For
-`LightsailDistributionForwardedHeaders.headersAllowList`, pass a plain Dart
-list of enum members. The Terraform JSON is unchanged.
-
-| Before | After |
-|---|---|
-| `S3BucketVersioningConfiguration(status: .literal('Enabled'))` | `S3BucketVersioningConfiguration(status: .enabled)` |
-| `LightsailDistributionForwardedHeaders(headersAllowList: .literal(['Accept', 'Origin']))` | `LightsailDistributionForwardedHeaders(headersAllowList: [.accept, .origin])` |
-| `AwsRoute('default', routeTableId: .literal('rtb-123'), ipv4Egress: .destinationCidrBlock(.literal('0.0.0.0/0')), gatewayId: .literal('igw-123'))` | `AwsRoute('default', routeTableId: .literal('rtb-123'), destination: .destinationCidrBlock(.literal('0.0.0.0/0')), target: .gatewayId(.literal('igw-123')))` |
-
-Inputs that now take a generated enum:
-
-- `AlbTargetGroupHealthCheck.protocol` → `AlbTargetGroupHealthCheckProtocol`
-- `AwsApiGatewayIntegration.contentHandling` → `ApiGatewayIntegrationContentHandling`, `AwsApiGatewayIntegration.httpMethod` → `ApiGatewayIntegrationHttpMethod`, `AwsApiGatewayIntegration.integrationHttpMethod` → `ApiGatewayIntegrationIntegrationHttpMethod`
-- `AwsApiGatewayIntegrationResponse.contentHandling` → `ApiGatewayIntegrationResponseContentHandling`, `AwsApiGatewayIntegrationResponse.httpMethod` → `ApiGatewayIntegrationResponseHttpMethod`
-- `AwsApiGatewayMethod.httpMethod` → `ApiGatewayMethodHttpMethod`
-- `AwsApiGatewayMethodResponse.httpMethod` → `ApiGatewayMethodResponseHttpMethod`
-- `AwsApigatewayv2Integration.integrationMethod` → `Apigatewayv2IntegrationMethod`
-- `AwsDxConnection.bandwidth` → `DxConnectionBandwidth`, `AwsDxHostedConnection.bandwidth` → `DxHostedConnectionBandwidth`, `AwsDxLag.connectionsBandwidth` → `DxLagConnectionsBandwidth`
-- `AwsEbsSnapshot.storageTier` → `EbsSnapshotStorageTier`, `AwsEbsSnapshotCopy.storageTier` → `EbsSnapshotCopyStorageTier`, `AwsEbsSnapshotImport.storageTier` → `EbsSnapshotImportStorageTier`
-- `AwsEcsAccountSettingDefault.name` → `EcsAccountSettingDefaultName`
-- `AwsGlueConnection.connectionType` → `GlueConnectionType`, `AwsGlueJob.workerType` → `GlueJobWorkerType`
-- `AwsLightsailContainerService.power` → `LightsailContainerServicePower`
-- `AwsLightsailDistribution.ipAddressType` → `LightsailDistributionIpAddressType`, `LightsailDistributionCacheBehavior.behavior` and `LightsailDistributionDefaultCacheBehavior.behavior` → `LightsailDistributionBehavior`, `LightsailDistributionForwardedCookies.option` → `LightsailDistributionForwardedCookiesOption` (replacing `LightsailDistributionOption`), `LightsailDistributionForwardedHeaders.headersAllowList` → `List<LightsailDistributionHeadersAllowList>`, `LightsailDistributionOrigin.protocolPolicy` → `LightsailDistributionProtocolPolicy`
-- `AwsTranscribeVocabulary.languageCode` → `TranscribeVocabularyLanguageCode`, `AwsTranscribeVocabularyFilter.languageCode` → `TranscribeVocabularyFilterLanguageCode`
-- `CloudformationStackInstancesDeploymentTargets.accountFilterType` → `CloudformationStackInstancesAccountFilterType`, `CloudformationStackSetInstanceDeploymentTargets.accountFilterType` → `CloudformationStackSetInstanceAccountFilterType`
-- `DefaultNetworkAclEgress.action` and `DefaultNetworkAclIngress.action` → `DefaultNetworkAclAction`
-- `Ec2FleetOnDemandOptions.allocationStrategy` → `Ec2FleetOnDemandOptionsAllocationStrategy`, `Ec2FleetSpotOptions.allocationStrategy` → `Ec2FleetSpotOptionsAllocationStrategy`
-- `ElasticsearchDomainClusterConfig.warmType` → `ElasticsearchDomainWarmType`
-- `ElbListener.instanceProtocol` → `ElbInstanceProtocol`, `ElbListener.lbProtocol` → `ElbLbProtocol`
-- `EmrClusterEbsConfig.type` and `EmrClusterInstanceTypeConfigsEbsConfig.type` → `EmrClusterType`, `EmrInstanceFleetEbsConfig.type` → `EmrInstanceFleetType`, `EmrInstanceGroupEbsConfig.type` → `EmrInstanceGroupType`
-- `FisExperimentTemplateActionTarget.key` → `FisExperimentTemplateKey`, `FisExperimentTemplateStopCondition.source` → `FisExperimentTemplateSource`
-- `IvschatRoomMessageReviewHandler.fallbackResult` → `IvschatRoomFallbackResult`
-- `LbTargetGroupHealthCheck.protocol` → `LbTargetGroupHealthCheckProtocol`
-- `LightsailInstanceAddOn.type` → `LightsailInstanceType`, `LightsailInstancePublicPortsPortInfo.protocol` → `LightsailInstancePublicPortsProtocol`
-- `Resourceexplorer2ViewIncludedProperty.name` → `Resourceexplorer2ViewIncludedPropertyName`
-- `S3BucketAccessAcl.acl` → `S3BucketAcl`, `S3BucketAclPolicyAcl.acl` → `S3BucketAclAcl`, `S3BucketVersioningConfiguration.status` → `S3BucketVersioningStatus`
-- `VpnConnectionCloudwatchLogOptions.bgpLogOutputFormat` → `VpnConnectionBgpLogOutputFormat`, `VpnConnectionCloudwatchLogOptions.logOutputFormat` → `VpnConnectionLogOutputFormat`
-
-Blocks and arguments that are now sealed:
-
-- `AwsDxBgpPeer`, `AwsDxHostedPrivateVirtualInterface`, `AwsDxHostedPublicVirtualInterface`, `AwsDxHostedTransitVirtualInterface`, `AwsDxPrivateVirtualInterface`, and `AwsDxTransitVirtualInterface`: `bgpAsn` and `bgpAsnLong` are replaced by required sealed `bgpAsn`.
-- `AwsIotTopicRule.errorAction`: `IotTopicRuleErrorAction` is now a sealed choice.
-- `AwsRoute`: `carrierIpv6`, `ipv4Egress`, `prefixListEndpoint`, `coreNetworkArn`, `gatewayId`, `localGatewayId`, and `networkInterfaceId` are replaced by required sealed `destination` and `target`.
-
-### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
-
-**Breaking (`terradart_cloudflare`, `terradart_appwrite`).** 91 more inputs of
-`terradart_cloudflare` and 27 more inputs of `terradart_appwrite` that took a
-`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
-they name, or of the data source that reads it. To rewrite a call:
-
-1. Pass the `ref` where you passed an attribute of the resource. It emits the
-   attribute listed below. For the same Terraform JSON with another attribute,
-   wrap the attribute in `.arg(...)`.
-2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
-   Drop an explicit `TfArg` from them, and drop a `const` around them, because
-   `RefTo.literal` is not `const`.
-3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
-
-| Before | After |
-|---|---|
-| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).name)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).ref)` |
-| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: TfArg.variable('bucket_name'))` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .variable('bucket_name'))` |
-| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).id)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .arg(CloudflareR2Bucket('assets', ...).id))` |
-| `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: [.literal('peer-1')], zoneId: .literal('z'))` |
-| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .a, value: .literal('203.0.113.10'))` |
-| `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: [.literal('email')], databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
-
-The inputs follow by library. Each line gives the resource to pass, the
-attribute its `ref` emits, and the inputs that take it.
-
-#### `terradart_cloudflare/ai.dart`
-
-- `CloudflareAiSearchNamespace`, `name`:
-  `CloudflareAiSearchInstance.namespace`,
-  `DataCloudflareAiSearchInstance.namespace`.
-- `CloudflareAiSearchToken`, `id`: `CloudflareAiSearchInstance.tokenId`.
-- `CloudflareApiToken`, `id`: `CloudflareAiSearchToken.cfApiId`.
-
-#### `terradart_cloudflare/api_shield.dart`
-
-- `CloudflareApiShieldOperation`, `id`:
-  `CloudflareApiShieldOperationSchemaValidationSettings.operationId`,
-  `DataCloudflareApiShieldOperationSchemaValidationSettings.operationId`,
-  `TokenValidationRulesExclude.operationIds`.
-- `CloudflareApiShieldOperation`, `operation_id`:
-  `CloudflareSchemaValidationOperationSettings.operationId`,
-  `DataCloudflareSchemaValidationOperationSettings.operationId`.
-
-#### `terradart_cloudflare/connectivity.dart`
-
-- `CloudflareZeroTrustTunnelCloudflared`, `id`:
-  `ConnectivityDirectoryServiceResolverNetwork.tunnelId`.
-
-#### `terradart_cloudflare/data.dart`
-
-- `CloudflareQueue`, `id`: `DataCloudflareQueueConsumers.queueId`.
-
-#### `terradart_cloudflare/dns.dart`
-
-- `CloudflareDnsZoneTransfersPeer`, `id`:
-  `CloudflareDnsZoneTransfersIncoming.peers`,
-  `CloudflareDnsZoneTransfersOutgoing.peers`.
-
-#### `terradart_cloudflare/load_balancer.dart`
-
-- `CloudflareLoadBalancerMonitor`, `id`:
-  `LoadBalancerMonitorGroupMembers.monitorId`.
-- `CloudflareLoadBalancerPool`, `id`: `CloudflareLoadBalancer.defaultPools`,
-  `CloudflareLoadBalancer.fallbackPool`.
-- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
-  `LoadBalancerPoolOrigins.virtualNetworkId`.
-
-#### `terradart_cloudflare/notifications.dart`
-
-- `CloudflareNotificationPolicyWebhooks`, `id`:
-  `NotificationPolicyWebhooks.id`.
-
-#### `terradart_cloudflare/pages.dart`
-
-- `CloudflarePagesProject`, `name`: `CloudflarePagesDomain.projectName`,
-  `DataCloudflarePagesDomain.projectName`.
-- `CloudflareWorkersKvNamespace`, `id`: `PagesProjectKvNamespaces.namespaceId`.
-
-#### `terradart_cloudflare/pipeline.dart`
-
-- `CloudflareR2Bucket`, `name`: `PipelineSinkConfig.bucket`.
-
-#### `terradart_cloudflare/queues.dart`
-
-- `CloudflareQueue`, `id`: `CloudflareQueueConsumer.queueId`,
-  `DataCloudflareQueueConsumer.queueId`.
-- `CloudflareQueue`, `queue_name`: `CloudflareQueueConsumer.deadLetterQueue`.
-
-#### `terradart_cloudflare/r2.dart`
-
-- `CloudflareR2Bucket`, `name`: `CloudflareR2BucketCors.bucketName`,
-  `CloudflareR2BucketLifecycle.bucketName`,
-  `CloudflareR2BucketLock.bucketName`, `CloudflareR2CustomDomain.bucketName`,
-  `CloudflareR2DataCatalog.bucketName`, `CloudflareR2ManagedDomain.bucketName`,
-  `DataCloudflareR2BucketCors.bucketName`,
-  `DataCloudflareR2BucketLifecycle.bucketName`,
-  `DataCloudflareR2BucketLock.bucketName`,
-  `DataCloudflareR2CustomDomain.bucketName`,
-  `DataCloudflareR2DataCatalog.bucketName`.
-
-#### `terradart_cloudflare/rules.dart`
-
-- `CloudflareList`, `id`: `CloudflareListItem.listId`,
-  `DataCloudflareListItem.listId`.
-- `CloudflareList`, `name`: `RulesetFromList.name`.
-- `CloudflareRuleset`, `id`: `RulesetActionParameters.id`.
-
-#### `terradart_cloudflare/security.dart`
-
-- `CloudflareVulnerabilityScannerCredentialSet`, `id`:
-  `CloudflareVulnerabilityScannerCredential.credentialSetId`,
-  `DataCloudflareVulnerabilityScannerCredential.credentialSetId`.
-
-#### `terradart_cloudflare/ssl.dart`
-
-- `CloudflareAuthenticatedOriginPullsHostnameCertificate`, `id`:
-  `AuthenticatedOriginPullsConfig.certId`.
-
-#### `terradart_cloudflare/waiting_room.dart`
-
-- `CloudflareWaitingRoom`, `id`: `CloudflareWaitingRoomEvent.waitingRoomId`,
-  `CloudflareWaitingRoomRules.waitingRoomId`,
-  `DataCloudflareWaitingRoomEvent.waitingRoomId`,
-  `DataCloudflareWaitingRoomRules.waitingRoomId`.
-
-#### `terradart_cloudflare/workers.dart`
-
-- `CloudflareQueue`, `queue_name`: `WorkersScriptBindings.queueName`.
-- `CloudflareWorker`, `id`: `CloudflareWorkerVersion.workerId`,
-  `DataCloudflareWorkerVersion.workerId`.
-- `CloudflareWorker`, `name`: `CloudflareWorkersDeployment.scriptName`,
-  `DataCloudflareWorkersDeployment.scriptName`.
-- `CloudflareWorkerVersion`, `id`: `WorkersDeploymentVersions.versionId`.
-- `CloudflareWorkersKvNamespace`, `id`: `CloudflareWorkersKv.namespaceId`,
-  `DataCloudflareWorkersKv.namespaceId`.
-
-#### `terradart_cloudflare/zero_trust.dart`
-
-- `CloudflareAccountDnsSettingsInternalView`, `id`:
-  `ZeroTrustGatewayPolicyResolveDnsInternally.viewId`.
-- `CloudflareWorker`, `id`: `ZeroTrustAccessApplicationDestinations.workerId`.
-- `CloudflareZeroTrustAccessAiControlsMcpServer`, `id`:
-  `ZeroTrustAccessAiControlsMcpPortalServers.serverId`.
-- `CloudflareZeroTrustAccessApplication`, `id`:
-  `CloudflareZeroTrustAccessShortLivedCertificate.appId`,
-  `DataCloudflareZeroTrustAccessShortLivedCertificate.appId`.
-- `CloudflareZeroTrustAccessGroup`, `id`: `ZeroTrustAccessPolicyGroup.id`.
-- `CloudflareZeroTrustAccessIdentityProvider`, `id`:
-  `CloudflareZeroTrustAccessApplication.allowedIdps`,
-  `ZeroTrustAccessApplicationScimConfig.idpUid`,
-  `ZeroTrustAccessGroupAuthContext.identityProviderId`,
-  `ZeroTrustAccessGroupGithubOrganization.identityProviderId`.
-- `CloudflareZeroTrustAccessPolicy`, `id`:
-  `ZeroTrustAccessApplicationPolicyId.id`.
-- `CloudflareZeroTrustAccessServiceToken`, `id`:
-  `ZeroTrustAccessPolicyServiceToken.tokenId`.
-- `CloudflareZeroTrustDeviceCustomProfile`, `id`:
-  `CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback.policyId`,
-  `DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback.policyId`.
-- `CloudflareZeroTrustDexRule`, `id`: `ZeroTrustDexTestTargetPolicies.id`.
-- `CloudflareZeroTrustDlpCustomProfile`, `id`:
-  `CloudflareZeroTrustDlpCustomEntry.profileId`.
-- `CloudflareZeroTrustDlpDataTag`, `id`:
-  `CloudflareZeroTrustDlpDataClass.dataTags`.
-- `CloudflareZeroTrustDlpDataTagCategory`, `id`:
-  `CloudflareZeroTrustDlpDataTag.categoryId`,
-  `DataCloudflareZeroTrustDlpDataTag.categoryId`.
-- `CloudflareZeroTrustDlpSensitivityGroup`, `id`:
-  `CloudflareZeroTrustDlpSensitivityLevel.sensitivityGroupId`,
-  `CloudflareZeroTrustDlpSensitivityLevelOrder.sensitivityGroupId`,
-  `DataCloudflareZeroTrustDlpSensitivityLevel.sensitivityGroupId`,
-  `DataCloudflareZeroTrustDlpSensitivityLevelOrder.sensitivityGroupId`,
-  `ZeroTrustDlpDataClassSensitivityLevels.groupId`.
-- `CloudflareZeroTrustDlpSensitivityLevel`, `id`:
-  `CloudflareZeroTrustDlpSensitivityLevelOrder.levelIds`,
-  `ZeroTrustDlpDataClassSensitivityLevels.levelId`.
-- `CloudflareZeroTrustList`, `id`: `ZeroTrustAccessGroupEmailList.id`.
-- `CloudflareZeroTrustTunnelCloudflared`, `id`:
-  `CloudflareZeroTrustTunnelCloudflaredConfig.tunnelId`,
-  `CloudflareZeroTrustTunnelCloudflaredRoute.tunnelId`,
-  `DataCloudflareZeroTrustTunnelCloudflaredConfig.tunnelId`,
-  `DataCloudflareZeroTrustTunnelCloudflaredToken.tunnelId`.
-- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
-  `CloudflareZeroTrustTunnelCloudflaredRoute.virtualNetworkId`,
-  `ZeroTrustAccessInfrastructureTargetIpv4.virtualNetworkId`,
-  `ZeroTrustDeviceCustomProfileVirtualNetworks.allowed`,
-  `ZeroTrustDeviceCustomProfileVirtualNetworks.defaultCase`.
-- `CloudflareZeroTrustTunnelWarpConnector`, `id`:
-  `DataCloudflareZeroTrustTunnelWarpConnectorToken.tunnelId`.
-
-#### `terradart_appwrite/analytics.dart`
-
-- `AppwriteAnalyticsProperty`, `id`: `AppwriteAnalyticsAnnotation.propertyId`.
-
-#### `terradart_appwrite/app.dart`
-
-- `AppwriteApp`, `id`: `AppwriteAppKey.appId`, `AppwriteAppSecret.appId`.
-- `AppwriteAuthTeam`, `id`: `AppwriteApp.teamId`.
-
-#### `terradart_appwrite/auth.dart`
-
-- `AppwriteApp`, `id`: `AppwriteAuthTeamInstallation.appId`.
-- `AppwriteAuthTeam`, `id`: `AppwriteAuthTeamInstallation.teamId`,
-  `AppwriteAuthTeamMembership.teamId`.
-- `AppwriteAuthUser`, `id`: `AppwriteAuthUserTarget.userId`,
-  `AuthTeamMembershipMemberUserId.userId`.
-- `AppwriteMessagingProvider`, `id`: `AppwriteAuthUserTarget.providerId`.
-
-#### `terradart_appwrite/documentsdb.dart`
-
-- `AppwriteDocumentsdb`, `id`: `AppwriteDocumentsdbCollection.databaseId`,
-  `AppwriteDocumentsdbDocument.databaseId`,
-  `AppwriteDocumentsdbIndex.databaseId`.
-- `AppwriteDocumentsdbCollection`, `id`:
-  `AppwriteDocumentsdbDocument.collectionId`,
-  `AppwriteDocumentsdbIndex.collectionId`.
-
-#### `terradart_appwrite/domain.dart`
-
-- `AppwriteDomain`, `id`: `AppwriteDomainNameservers.domainId`,
-  `AppwriteDomainNameserversVerification.domainId`,
-  `AppwriteDomainRecord.domainId`.
-
-#### `terradart_appwrite/messaging.dart`
-
-- `AppwriteAuthUserTarget`, `id`: `AppwriteMessagingSubscriber.targetId`.
-
-#### `terradart_appwrite/monitor.dart`
-
-- `AppwriteEscalation`, `id`: `AppwriteMonitor.escalationId`.
-
-#### `terradart_appwrite/storage.dart`
-
-- `AppwriteStorageFile`, `id`: `AppwriteStorageFileToken.fileId`.
-
-#### `terradart_appwrite/tablesdb.dart`
-
-- `AppwriteTablesdbColumn`, `key`: `AppwriteTablesdbIndex.columns`.
-
-#### `terradart_appwrite/vectorsdb.dart`
-
-- `AppwriteVectorsdb`, `id`: `AppwriteVectorsdbCollection.databaseId`,
-  `AppwriteVectorsdbDocument.databaseId`, `AppwriteVectorsdbIndex.databaseId`.
-- `AppwriteVectorsdbCollection`, `id`:
-  `AppwriteVectorsdbDocument.collectionId`,
-  `AppwriteVectorsdbIndex.collectionId`.
-
-### More Appwrite inputs with a fixed value set are enums
-
-**Breaking (`terradart_appwrite`).** 22 inputs across 13 resources now take a
-generated enum instead of a raw `String` (or a `List` of enum members instead of
-a `TfArg<List<String>>` on `AppwriteProjectEnvironment.resources`), after the
-provider-hint extractor was taught to read non-literal `stringvalidator.OneOf`
-value sets and stop computed type names from overwriting literal ones.
-
-Pass a member with a dot shorthand (`.site`, `.a`, `.deny`). A value the enum
-does not list goes through `.arg(.literal(...))`. Single values still take
-`.variable(...)` and `.expression(...)`. For `AppwriteProjectEnvironment.resources`,
-pass a plain Dart list of enum members, and wrap a whole list, such as a
-variable, in `[.allOf(...)]`. The Terraform JSON is unchanged.
-
-| Before | After |
-|---|---|
-| `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .literal('site'))` | `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .site)` |
-| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal(['user', 'database']))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: [.user, .database])` |
-| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: [.allOf(.variable('env_resources'))])` |
-| `AppwriteWafRule('block', name: .literal('block'), type: .literal('deny'))` | `AppwriteWafRule('block', name: .literal('block'), type: .deny)` |
-| `AppwriteProjectOauthProvider('gh', providerId: .literal('github'))` | `AppwriteProjectOauthProvider('gh', providerId: .github)` |
-
-The inputs and their enum types:
-
-- `AppwriteAnalyticsProperty.type` → `AnalyticsPropertyType`
-- `AppwriteApp.type` → `AppType`
-- `AppwriteAuthUserTarget.providerType` → `AuthUserTargetProviderType`
-- `AppwriteDomainRecord.type` → `DomainRecordType`
-- `AppwriteMonitor.method` → `MonitorMethod`
-- `AppwriteMonitor.record` → `MonitorRecord`
-- `AppwriteMonitor.severity` → `MonitorSeverity`
-- `AppwriteMonitor.tlsMode` → `MonitorTlsMode`
-- `AppwriteMonitor.type` → `MonitorType`
-- `AppwriteProjectEmailTemplate.locale` → `ProjectEmailTemplateLocale`
-- `AppwriteProjectEmailTemplate.type` → `ProjectEmailTemplateType`
-- `AppwriteProjectEnvironment.resources` → `List<ProjectEnvironmentResources>`
-- `AppwriteProjectLdap.encryption` → `ProjectLdapEncryption`
-- `AppwriteProjectOauthProvider.providerId` → `ProjectOauthProviderName`
-- `AppwriteProjectPlatform.type` → `ProjectPlatformType`
-- `AppwriteProjectSmtp.secure` → `ProjectSmtpSecure`
-- `AppwriteProxyRule.redirectResourceType` → `ProxyRuleRedirectResourceType`
-- `AppwriteProxyRule.type` → `ProxyRuleType`
-- `AppwriteWafRule.challengeType` → `WafRuleChallengeType`
-- `AppwriteWafRule.resourceType` → `WafRuleResourceType`
-- `AppwriteWafRule.strategy` → `WafRuleStrategy`
-- `AppwriteWafRule.type` → `WafRuleAction`
-
-### Sealed exclusive arguments in `terradart_appwrite`
-
-**Breaking (`terradart_appwrite`).** Exclusive inputs on two resources and two
-data sources now take a sealed argument instead of separate optional parameters:
-
-- `AppwriteMonitor`: `domain`, `host` and `url` are replaced by the optional
-  sealed `target` (`MonitorTarget`: `.domain(...)`, `.host(...)`, `.url(...)`).
-- `AppwriteProjectPlatform`: `applicationId`, `bundleIdentifier`, `hostname`,
-  `packageIdentifierName` and `packageName` are replaced by the required sealed
-  `identifier` (`ProjectPlatformIdentifier`: `.applicationId(...)`,
-  `.bundleIdentifier(...)`, `.hostname(...)`, `.packageIdentifierName(...)`,
-  `.packageName(...)`).
-- `DataAppwriteDomain`: `domain` and `id` are replaced by the required sealed
-  `identifier` (`DataDomainIdentifier`: `.domain(...)`, `.id(...)`).
-- `DataAppwriteProxyRule`: `domain` and `id` are replaced by the required sealed
-  `identifier` (`DataProxyRuleIdentifier`: `.domain(...)`, `.id(...)`).
-
-The Terraform JSON is unchanged.
-
-| Before | After |
-|---|---|
-| `AppwriteMonitor('api', name: .literal('api'), type: .literal('http'), url: .literal('https://example.com'))` | `AppwriteMonitor('api', name: .literal('api'), type: .http, target: .url(.literal('https://example.com')))` |
-| `AppwriteProjectPlatform('web', name: .literal('web'), type: .literal('web'), hostname: .literal('app.example.com'))` | `AppwriteProjectPlatform('web', name: .literal('web'), type: .web, identifier: .hostname(.literal('app.example.com')))` |
-| `DataAppwriteDomain('main', domain: .literal('example.com'))` | `DataAppwriteDomain('main', identifier: .domain(.literal('example.com')))` |
-| `DataAppwriteProxyRule('dash', domain: .literal('app.example.com'))` | `DataAppwriteProxyRule('dash', identifier: .domain(.literal('app.example.com')))` |
-
-### Cloudflare exclusive groups are one sealed argument
-
-**Breaking (`terradart_cloudflare`).** Each group below took separate optional
-arguments for mutually exclusive inputs. It is now one required sealed argument
-named for the concept, with one variant per input. Inside
-`CloudflareZeroTrustCasbIntegration`, `ZeroTrustCasbIntegrationAnthropic` and
-`ZeroTrustCasbIntegrationOpenai` are now sealed classes with one variant per
-authentication method. The Terraform JSON for the same choice is unchanged.
-
-| Before | After |
-|---|---|
-| `CloudflareWafPayloadLoggingKey('k', accountId: .literal('acc'), publicKey: .literal('pk'))` | `CloudflareWafPayloadLoggingKey('k', scope: .accountId(.literal('acc')), publicKey: .literal('pk'))` |
-| `CloudflareWafPayloadLoggingKey('k', zoneId: .literal('z'), publicKey: .literal('pk'))` | `CloudflareWafPayloadLoggingKey('k', scope: .zoneId(.literal('z')), publicKey: .literal('pk'))` |
-| `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('anthropic'), paused: .literal(false), anthropic: ZeroTrustCasbIntegrationAnthropic(anthropicAdminApiKey: .new(apiKey: apiKey)))` | `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('anthropic'), vendor: .anthropic(.anthropicAdminApiKey(.new(apiKey: apiKey))), paused: .literal(false))` |
-| `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('openai'), paused: .literal(false), openai: ZeroTrustCasbIntegrationOpenai(chatgptStandardApiKey: .new(adminApiKey: apiKey, organizationId: .literal('org'))))` | `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('openai'), vendor: .openai(.chatgptStandardApiKey(.new(adminApiKey: apiKey, organizationId: .literal('org')))), paused: .literal(false))` |
-| `DataCloudflareWafPayloadLoggingKey('k', accountId: .literal('acc'))` | `DataCloudflareWafPayloadLoggingKey('k', scope: .accountId(.literal('acc')))` |
-| `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), id: .literal('id'))` | `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), lookup: .id(.literal('id')))` |
-| `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), filter: .new(direction: .asc))` | `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), lookup: .filter(.new(direction: .asc)))` |
-
-The sealed arguments by type:
-
-- `CloudflareWafPayloadLoggingKey`: `scope` replaces `accountId` and `zoneId`.
-- `CloudflareZeroTrustCasbIntegration`: `vendor` replaces `anthropic`, `aws`,
-  `box`, `googleCloudPlatform`, `googleWorkspace`, and `openai`.
-  `ZeroTrustCasbIntegrationAnthropic` seals `anthropicAdminApiKey`,
-  `anthropicComplianceApiKey`, and `anthropicWorkspaceApiKey`;
-  `ZeroTrustCasbIntegrationOpenai` seals `chatgptComplianceApiKey` and
-  `chatgptStandardApiKey`.
-- `DataCloudflareLogExplorerDatasets`: `scope` replaces `accountId` and
-  `zoneId`.
-- `DataCloudflareWafPayloadLoggingKey`: `scope` replaces `accountId` and
-  `zoneId`.
-- `DataCloudflareZeroTrustCasbFindingType`: `lookup` replaces `findingTypeId`
-  and `filter`.
-- `DataCloudflareZeroTrustCasbIntegration`: `lookup` replaces `id` and `filter`.
-- `DataCloudflareZeroTrustCwsBasicAuthCredential`: `lookup` replaces
-  `credentialId` and `filter`.
-- `DataCloudflareZeroTrustCwsBasicAuthSecret`: `lookup` replaces `secretId` and
-  `filter`.
-- `DataCloudflareZeroTrustCwsDeployment`: `lookup` replaces `deploymentId` and
-  `filter`.
-- `DataCloudflareZeroTrustCwsDomainAcl`: `lookup` replaces `domainAclId` and
-  `filter`.
-- `DataCloudflareZeroTrustCwsPolicy`: `lookup` replaces `policyId` and
-  `findOneBy`.
-- `DataCloudflareZeroTrustCwsPolicySet`: `lookup` replaces `policySetId` and
-  `filter`.
-- `DataCloudflareZeroTrustCwsRegoMetadata`: `lookup` replaces `regoMetadataId`
-  and `filter`.
-- `DataCloudflareZeroTrustCwsRegoModule`: `lookup` replaces `regoModuleId` and
-  `filter`.
-- `DataCloudflareZeroTrustCwsTenantStructure`: `lookup` replaces `structureId`
-  and `filter`.
-- `DataCloudflareZeroTrustCwsTenantStructureNode`: `lookup` replaces `nodeId`
-  and `filter`.
-- `DataCloudflareZeroTrustCwsWorkload`: `lookup` replaces `workloadId` and
-  `findOneBy`.
-
-### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
-
-**Breaking (`terradart_cloudflare`).** 127 more arguments (165 schema inputs)
-of `terradart_cloudflare` that took a `TfArg<String>` or a
-`TfArg<List<String>>` now take the `ref` of the resource they name, or of the
-data source that reads it. To rewrite a call:
-
-1. Pass the `ref` where you passed an attribute of the resource. It emits the
-   attribute listed below. For the same Terraform JSON with another attribute,
-   wrap the attribute in `.arg(...)`.
-2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
-   Drop an explicit `TfArg` from them, and drop a `const` around them, because
-   `RefTo.literal` is not `const`.
-3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
-4. A list input takes a plain Dart list. Give each string in it its own
-   `.literal(...)`, and wrap a whole list, such as a variable, in
-   `[.allOf(...)]`.
-
-| Before | After |
-|---|---|
-| `ZeroTrustAccessPolicyOidc(claimName: .literal('groups'), claimValue: .literal('eng'), identityProviderId: CloudflareZeroTrustAccessIdentityProvider('oidc', ...).id)` | `ZeroTrustAccessPolicyOidc(claimName: .literal('groups'), claimValue: .literal('eng'), identityProviderId: CloudflareZeroTrustAccessIdentityProvider('oidc', ...).ref)` |
-| `CloudflareMagicTransitSiteAcl('acl', accountId: .literal('acc'), name: .literal('allow'), siteId: TfArg.variable('site_id'), ...)` | `CloudflareMagicTransitSiteAcl('acl', accountId: .literal('acc'), name: .literal('allow'), siteId: .variable('site_id'), ...)` |
-| `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: .literal(['z1']))` | `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: [.literal('z1')])` |
-
-The inputs follow by library. Each line gives the resource to pass, the
-attribute its `ref` emits, and the inputs that take it.
-
-#### `terradart_cloudflare/account.dart`
-
-- `CloudflareOrganization`, `id`:
-  `CloudflareOrganizationProfile.organizationId`,
-  `DataCloudflareOrganizationProfile.organizationId`.
-- `CloudflareZone`, `id`: `CloudflareAccountDnsSettingsInternalView.zones`.
-- `CloudflareZone`, `name`: `DataAccountDnsSettingsInternalViewFilter.zoneName`,
-  `DataCloudflareAccountDnsSettingsInternalViews.zoneName`.
-
-#### `terradart_cloudflare/ai.dart`
-
-- `CloudflareAiGateway`, `id`: `CloudflareAiGatewayDynamicRouting.gatewayId`,
-  `CloudflareAiSearchInstance.aiGatewayId`,
-  `DataCloudflareAiGatewayDynamicRouting.gatewayId`.
-- `CloudflareAiSearchNamespace`, `name`:
-  `DataCloudflareAiSearchInstances.namespace`.
-
-#### `terradart_cloudflare/cloudforce_one.dart`
-
-- `CloudflareCloudforceOneRequest`, `id`:
-  `CloudflareCloudforceOneRequestAsset.requestId`,
-  `CloudflareCloudforceOneRequestMessage.requestId`,
-  `DataCloudflareCloudforceOneRequestAsset.requestId`,
-  `DataCloudflareCloudforceOneRequestMessage.requestId`.
-
-#### `terradart_cloudflare/connectivity.dart`
-
-- `CloudflareMtlsCertificate`, `id`:
-  `ConnectivityDirectoryServiceTlsSettings.clientCertificate`.
-
-#### `terradart_cloudflare/custom_hostname.dart`
-
-- `CloudflareCustomCsr`, `id`: `CustomHostnameSsl.customCsrId`.
-
-#### `terradart_cloudflare/data.dart`
-
-- `CloudflareList`, `id`: `DataCloudflareListItems.listId`.
-- `CloudflareWorker`, `id`: `DataCloudflareWorkerVersions.workerId`.
-
-#### `terradart_cloudflare/dns.dart`
-
-- `CloudflareDnsZoneTransfersTsig`, `id`:
-  `CloudflareDnsZoneTransfersPeer.tsigId`.
-
-#### `terradart_cloudflare/flagship.dart`
-
-- `CloudflareFlagshipApp`, `id`: `CloudflareFlagshipFlag.appId`,
-  `DataCloudflareFlagshipFlag.appId`, `DataCloudflareFlagshipFlags.appId`.
-
-#### `terradart_cloudflare/hyperdrive.dart`
-
-- `CloudflareMtlsCertificate`, `id`: `HyperdriveConfigMtls.mtlsCertificateId`.
-
-#### `terradart_cloudflare/load_balancer.dart`
-
-- `CloudflareLoadBalancerMonitor`, `id`: `CloudflareLoadBalancerPool.monitor`,
-  `DataCloudflareLoadBalancerPools.monitor`,
-  `DataLoadBalancerPoolFilter.monitor`.
-- `CloudflareLoadBalancerMonitorGroup`, `id`:
-  `CloudflareLoadBalancerPool.monitorGroup`.
-
-#### `terradart_cloudflare/magic.dart`
-
-- `CloudflareMagicTransitConnector`, `id`:
-  `CloudflareMagicTransitSite.connectorId`.
-- `CloudflareMagicTransitSite`, `id`: `CloudflareMagicTransitSiteAcl.siteId`,
-  `CloudflareMagicTransitSiteLan.siteId`,
-  `CloudflareMagicTransitSiteWan.siteId`,
-  `DataCloudflareMagicTransitSiteAcl.siteId`,
-  `DataCloudflareMagicTransitSiteAcls.siteId`,
-  `DataCloudflareMagicTransitSiteLan.siteId`,
-  `DataCloudflareMagicTransitSiteLans.siteId`,
-  `DataCloudflareMagicTransitSiteWan.siteId`,
-  `DataCloudflareMagicTransitSiteWans.siteId`.
-- `CloudflareMagicTransitSiteLan`, `id`: `MagicTransitSiteAclLan1.lanId`,
-  `MagicTransitSiteAclLan2.lanId`.
-- `CloudflareMagicTransitSiteLan`, `name`: `MagicTransitSiteAclLan1.lanName`,
-  `MagicTransitSiteAclLan2.lanName`.
-
-#### `terradart_cloudflare/pages.dart`
-
-- `CloudflarePagesProject`, `name`: `DataCloudflarePagesDomains.projectName`.
-
-#### `terradart_cloudflare/pipeline.dart`
-
-- `CloudflarePipeline`, `id`: `DataCloudflarePipelineSinks.pipelineId`,
-  `DataCloudflarePipelineStreams.pipelineId`,
-  `DataPipelineSinkFilter.pipelineId`, `DataPipelineStreamFilter.pipelineId`.
-
-#### `terradart_cloudflare/r2.dart`
-
-- `CloudflareQueue`, `id`: `CloudflareR2BucketEventNotification.queueId`,
-  `DataCloudflareR2BucketEventNotification.queueId`.
-- `CloudflareR2Bucket`, `name`:
-  `CloudflareR2BucketEventNotification.bucketName`,
-  `CloudflareR2BucketSippy.bucketName`,
-  `DataCloudflareR2BucketEventNotification.bucketName`,
-  `DataCloudflareR2BucketSippy.bucketName`.
-
-#### `terradart_cloudflare/rules.dart`
-
-- `CloudflareRuleset`, `id`: `RulesetActionParameters.rulesets`.
-
-#### `terradart_cloudflare/secrets.dart`
-
-- `CloudflareSecretsStore`, `id`: `CloudflareSecretsStoreSecret.storeId`,
-  `DataCloudflareSecretsStoreSecret.storeId`,
-  `DataCloudflareSecretsStoreSecrets.storeId`.
-
-#### `terradart_cloudflare/security.dart`
-
-- `CloudflareVulnerabilityScannerCredentialSet`, `id`:
-  `DataCloudflareVulnerabilityScannerCredentials.credentialSetId`.
-
-#### `terradart_cloudflare/share.dart`
-
-- `CloudflareOrganization`, `id`: `ShareRecipients.organizationId`.
-- `CloudflareShare`, `id`: `CloudflareShareRecipient.shareId`,
-  `CloudflareShareResource.shareId`, `DataCloudflareShareRecipient.shareId`,
-  `DataCloudflareShareRecipients.shareId`,
-  `DataCloudflareShareResource.shareId`, `DataCloudflareShareResources.shareId`.
-
-#### `terradart_cloudflare/snippet.dart`
-
-- `CloudflareSnippet`, `snippet_name`: `SnippetRules.snippetName`.
-
-#### `terradart_cloudflare/ssl.dart`
-
-- `CloudflareCustomCsr`, `id`: `CloudflareCustomSsl.customCsrId`.
-- `CloudflareMtlsCertificate`, `id`:
-  `CloudflareCertificateAuthoritiesHostnameAssociations.mtlsCertificateId`,
-  `DataCloudflareCertificateAuthoritiesHostnameAssociations.mtlsCertificateId`,
-  `DataCloudflareMtlsCertificateAssociations.mtlsCertificateId`.
-
-#### `terradart_cloudflare/waiting_room.dart`
-
-- `CloudflareWaitingRoom`, `id`:
-  `DataCloudflareWaitingRoomEvents.waitingRoomId`.
-
-#### `terradart_cloudflare/workers.dart`
-
-- `CloudflareQueue`, `queue_name`: `WorkerVersionBindings.queueName`.
-- `CloudflareWorker`, `name`: `DataCloudflareWorkersDeployments.scriptName`.
-- `CloudflareWorkflow`, `name`: `WorkerVersionBindings.workflowName`,
-  `WorkersScriptBindings.workflowName`.
-- `CloudflareZone`, `name`: `CloudflareWorkersCustomDomain.zoneName`,
-  `DataCloudflareWorkersCustomDomains.zoneName`,
-  `DataWorkersCustomDomainFilter.zoneName`.
-
-#### `terradart_cloudflare/zero_trust.dart`
-
-- `CloudflareWorker`, `id`: `ZeroTrustGatewayPolicyForward.workerId`.
-- `CloudflareZeroTrustAccessCustomPage`, `id`:
-  `CloudflareZeroTrustAccessApplication.customPages`.
-- `CloudflareZeroTrustAccessIdentityProvider`, `id`:
-  `ZeroTrustAccessApplicationAuthContext.identityProviderId`,
-  `ZeroTrustAccessApplicationAzureAd.identityProviderId`,
-  `ZeroTrustAccessApplicationGithubOrganization.identityProviderId`,
-  `ZeroTrustAccessApplicationGsuite.identityProviderId`,
-  `ZeroTrustAccessApplicationOidc.identityProviderId`,
-  `ZeroTrustAccessApplicationOkta.identityProviderId`,
-  `ZeroTrustAccessApplicationSaml.identityProviderId`,
-  `ZeroTrustAccessGroupAzureAd.identityProviderId`,
-  `ZeroTrustAccessGroupGsuite.identityProviderId`,
-  `ZeroTrustAccessGroupOidc.identityProviderId`,
-  `ZeroTrustAccessGroupOkta.identityProviderId`,
-  `ZeroTrustAccessGroupSaml.identityProviderId`,
-  `ZeroTrustAccessPolicyAuthContext.identityProviderId`,
-  `ZeroTrustAccessPolicyAzureAd.identityProviderId`,
-  `ZeroTrustAccessPolicyGithubOrganization.identityProviderId`,
-  `ZeroTrustAccessPolicyGsuite.identityProviderId`,
-  `ZeroTrustAccessPolicyOidc.identityProviderId`,
-  `ZeroTrustAccessPolicyOkta.identityProviderId`,
-  `ZeroTrustAccessPolicySaml.identityProviderId`.
-- `CloudflareZeroTrustAccessTag`, `name`:
-  `CloudflareZeroTrustAccessApplication.tags`.
-- `CloudflareZeroTrustCasbFindingType`, `id`:
-  `CloudflareZeroTrustCasbPolicy.findingTypeId`.
-- `CloudflareZeroTrustCasbIntegration`, `id`:
-  `CloudflareZeroTrustCasbFindingType.integrationIds`,
-  `CloudflareZeroTrustCasbPolicy.integrationIds`.
-- `CloudflareZeroTrustCwsBasicAuthCredential`, `id`:
-  `CloudflareZeroTrustCwsBasicAuthSecret.credentialId`,
-  `CloudflareZeroTrustCwsDeployment.basicAuthCredentialIds`,
-  `DataCloudflareZeroTrustCwsBasicAuthSecret.credentialId`,
-  `DataCloudflareZeroTrustCwsBasicAuthSecrets.credentialId`.
-- `CloudflareZeroTrustCwsDeployment`, `id`:
-  `DataCloudflareZeroTrustCwsBasicAuthCredentials.deploymentId`,
-  `DataCloudflareZeroTrustCwsDomainAcls.deploymentId`,
-  `DataCloudflareZeroTrustCwsPolicySets.deploymentId`,
-  `DataZeroTrustCwsBasicAuthCredentialFilter.deploymentId`,
-  `DataZeroTrustCwsDomainAclFilter.deploymentId`,
-  `DataZeroTrustCwsPolicySetFilter.deploymentId`.
-- `CloudflareZeroTrustCwsDomainAcl`, `id`:
-  `CloudflareZeroTrustCwsDeployment.domainAclId`.
-- `CloudflareZeroTrustCwsPolicy`, `id`:
-  `ZeroTrustCwsPolicySetPolicies.policyId`.
-- `CloudflareZeroTrustCwsPolicySet`, `id`:
-  `CloudflareZeroTrustCwsDeployment.policySetIds`,
-  `DataCloudflareZeroTrustCwsPolicies.policySetId`,
-  `DataCloudflareZeroTrustCwsWorkloads.policySetId`,
-  `DataZeroTrustCwsPolicyFindOneBy.policySetId`,
-  `DataZeroTrustCwsWorkloadFindOneBy.policySetId`.
-- `CloudflareZeroTrustCwsTenantStructure`, `id`:
-  `CloudflareZeroTrustCwsTenantStructureNode.structureId`,
-  `DataCloudflareZeroTrustCwsTenantStructureNode.structureId`,
-  `DataCloudflareZeroTrustCwsTenantStructureNodes.structureId`.
-- `CloudflareZeroTrustDeviceSubnet`, `id`:
-  `CloudflareZeroTrustDeviceIpProfile.subnetId`.
-- `CloudflareZeroTrustDlpDataClass`, `id`:
-  `CloudflareZeroTrustDlpCustomProfile.dataClasses`.
-- `CloudflareZeroTrustDlpDataTag`, `id`:
-  `CloudflareZeroTrustDlpCustomProfile.dataTags`.
-- `CloudflareZeroTrustDlpSensitivityGroup`, `id`:
-  `DataCloudflareZeroTrustDlpSensitivityLevels.sensitivityGroupId`.
-- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
-  `DataCloudflareZeroTrustTunnelCloudflaredRoutes.virtualNetworkId`,
-  `DataZeroTrustTunnelCloudflaredRouteFilter.virtualNetworkId`.
-
-### Cloudflare `scope` and `lookup` are sealed arguments
-
-**Breaking (`terradart_cloudflare`).** 14 resources and 30 data sources take
-either an account or a zone. They take it as one required `scope` now, in place
-of `accountId` and `zoneId`. 77 data sources take the object's ID or a filter as
-one required `lookup`. 22 data source inputs with a fixed value set take a
-`List` of an enum. The Terraform JSON stays the same.
-
-| Before | After |
-|---|---|
-| `CloudflareZeroTrustAccessGroup('staff', accountId: account.ref, name: ..., include: ...)` | `CloudflareZeroTrustAccessGroup('staff', scope: .accountId(account.ref), name: ..., include: ...)` |
-| `CloudflareLogpushJob('http', zoneId: zone.ref, destinationConf: ...)` | `CloudflareLogpushJob('http', scope: .zoneId(zone.ref), destinationConf: ...)` |
-| `DataCloudflareZone('site', filter: .new(name: .literal('example.com')))` | `DataCloudflareZone('site', lookup: .filter(.new(name: .literal('example.com'))))` |
-| `DataCloudflareZone('site', zoneId: zone.ref)` | `DataCloudflareZone('site', lookup: .zoneId(zone.ref))` |
-
-The enum of `ZeroTrustAccessApplicationCustomClaims.scope` is
-`ZeroTrustAccessApplicationCustomClaimsScope` now. The name
-`ZeroTrustAccessApplicationScope` belongs to the sealed
-`CloudflareZeroTrustAccessApplication.scope`. A dot shorthand (`.email`) needs
-no change.
-
-`scope` replaces these arguments:
-
-- `CloudflareAccessRule.scope` (required) for `CloudflareAccessRule.accountId`,
-  `CloudflareAccessRule.zoneId`.
-- `CloudflareCustomCsr.scope` (required) for `CloudflareCustomCsr.accountId`,
-  `CloudflareCustomCsr.zoneId`.
-- `CloudflareCustomPageAsset.scope` (required) for
-  `CloudflareCustomPageAsset.accountId`, `CloudflareCustomPageAsset.zoneId`.
-- `CloudflareCustomPages.scope` (required) for
-  `CloudflareCustomPages.accountId`, `CloudflareCustomPages.zoneId`.
-- `CloudflareLogpushJob.scope` (required) for `CloudflareLogpushJob.accountId`,
-  `CloudflareLogpushJob.zoneId`.
-- `CloudflareLogpushOwnershipChallenge.scope` (required) for
-  `CloudflareLogpushOwnershipChallenge.accountId`,
-  `CloudflareLogpushOwnershipChallenge.zoneId`.
-- `CloudflareZeroTrustAccessApplication.scope` (required) for
-  `CloudflareZeroTrustAccessApplication.accountId`,
-  `CloudflareZeroTrustAccessApplication.zoneId`.
-- `CloudflareZeroTrustAccessGroup.scope` (required) for
-  `CloudflareZeroTrustAccessGroup.accountId`,
-  `CloudflareZeroTrustAccessGroup.zoneId`.
-- `CloudflareZeroTrustAccessIdentityProvider.scope` (required) for
-  `CloudflareZeroTrustAccessIdentityProvider.accountId`,
-  `CloudflareZeroTrustAccessIdentityProvider.zoneId`.
-- `CloudflareZeroTrustAccessMtlsCertificate.scope` (required) for
-  `CloudflareZeroTrustAccessMtlsCertificate.accountId`,
-  `CloudflareZeroTrustAccessMtlsCertificate.zoneId`.
-- `CloudflareZeroTrustAccessMtlsHostnameSettings.scope` (required) for
-  `CloudflareZeroTrustAccessMtlsHostnameSettings.accountId`,
-  `CloudflareZeroTrustAccessMtlsHostnameSettings.zoneId`.
-- `CloudflareZeroTrustAccessServiceToken.scope` (required) for
-  `CloudflareZeroTrustAccessServiceToken.accountId`,
-  `CloudflareZeroTrustAccessServiceToken.zoneId`.
-- `CloudflareZeroTrustAccessShortLivedCertificate.scope` (required) for
-  `CloudflareZeroTrustAccessShortLivedCertificate.accountId`,
-  `CloudflareZeroTrustAccessShortLivedCertificate.zoneId`.
-- `CloudflareZeroTrustOrganization.scope` (required) for
-  `CloudflareZeroTrustOrganization.accountId`,
-  `CloudflareZeroTrustOrganization.zoneId`.
-- `DataCloudflareAccessRule.scope` (required) for
-  `DataCloudflareAccessRule.accountId`, `DataCloudflareAccessRule.zoneId`.
-- `DataCloudflareAccessRules.scope` (required) for
-  `DataCloudflareAccessRules.accountId`, `DataCloudflareAccessRules.zoneId`.
-- `DataCloudflareAccountSubscription.scope` (required) for
-  `DataCloudflareAccountSubscription.accountId`,
-  `DataCloudflareAccountSubscription.zoneId`.
-- `DataCloudflareCustomCsr.scope` (required) for
-  `DataCloudflareCustomCsr.accountId`, `DataCloudflareCustomCsr.zoneId`.
-- `DataCloudflareCustomCsrs.scope` (required) for
-  `DataCloudflareCustomCsrs.accountId`, `DataCloudflareCustomCsrs.zoneId`.
-- `DataCloudflareCustomPageAsset.scope` (required) for
-  `DataCloudflareCustomPageAsset.accountId`,
-  `DataCloudflareCustomPageAsset.zoneId`.
-- `DataCloudflareCustomPageAssets.scope` (required) for
-  `DataCloudflareCustomPageAssets.accountId`,
-  `DataCloudflareCustomPageAssets.zoneId`.
-- `DataCloudflareCustomPages.scope` (required) for
-  `DataCloudflareCustomPages.accountId`, `DataCloudflareCustomPages.zoneId`.
-- `DataCloudflareCustomPagesList.scope` (required) for
-  `DataCloudflareCustomPagesList.accountId`,
-  `DataCloudflareCustomPagesList.zoneId`.
-- `DataCloudflareLogpushDatasetField.scope` (required) for
-  `DataCloudflareLogpushDatasetField.accountId`,
-  `DataCloudflareLogpushDatasetField.zoneId`.
-- `DataCloudflareLogpushDatasetJob.scope` (required) for
-  `DataCloudflareLogpushDatasetJob.accountId`,
-  `DataCloudflareLogpushDatasetJob.zoneId`.
-- `DataCloudflareLogpushJob.scope` (required) for
-  `DataCloudflareLogpushJob.accountId`, `DataCloudflareLogpushJob.zoneId`.
-- `DataCloudflareLogpushJobs.scope` (required) for
-  `DataCloudflareLogpushJobs.accountId`, `DataCloudflareLogpushJobs.zoneId`.
-- `DataCloudflareRuleset.scope` (required) for
-  `DataCloudflareRuleset.accountId`, `DataCloudflareRuleset.zoneId`.
-- `DataCloudflareRulesets.scope` (required) for
-  `DataCloudflareRulesets.accountId`, `DataCloudflareRulesets.zoneId`.
-- `DataCloudflareWaitingRooms.scope` (required) for
-  `DataCloudflareWaitingRooms.accountId`, `DataCloudflareWaitingRooms.zoneId`.
-- `DataCloudflareZeroTrustAccessApplication.scope` (required) for
-  `DataCloudflareZeroTrustAccessApplication.accountId`,
-  `DataCloudflareZeroTrustAccessApplication.zoneId`.
-- `DataCloudflareZeroTrustAccessApplications.scope` (required) for
-  `DataCloudflareZeroTrustAccessApplications.accountId`,
-  `DataCloudflareZeroTrustAccessApplications.zoneId`.
-- `DataCloudflareZeroTrustAccessGroup.scope` (required) for
-  `DataCloudflareZeroTrustAccessGroup.accountId`,
-  `DataCloudflareZeroTrustAccessGroup.zoneId`.
-- `DataCloudflareZeroTrustAccessGroups.scope` (required) for
-  `DataCloudflareZeroTrustAccessGroups.accountId`,
-  `DataCloudflareZeroTrustAccessGroups.zoneId`.
-- `DataCloudflareZeroTrustAccessIdentityProvider.scope` (required) for
-  `DataCloudflareZeroTrustAccessIdentityProvider.accountId`,
-  `DataCloudflareZeroTrustAccessIdentityProvider.zoneId`.
-- `DataCloudflareZeroTrustAccessIdentityProviders.scope` (required) for
-  `DataCloudflareZeroTrustAccessIdentityProviders.accountId`,
-  `DataCloudflareZeroTrustAccessIdentityProviders.zoneId`.
-- `DataCloudflareZeroTrustAccessMtlsCertificate.scope` (required) for
-  `DataCloudflareZeroTrustAccessMtlsCertificate.accountId`,
-  `DataCloudflareZeroTrustAccessMtlsCertificate.zoneId`.
-- `DataCloudflareZeroTrustAccessMtlsCertificates.scope` (required) for
-  `DataCloudflareZeroTrustAccessMtlsCertificates.accountId`,
-  `DataCloudflareZeroTrustAccessMtlsCertificates.zoneId`.
-- `DataCloudflareZeroTrustAccessMtlsHostnameSettings.scope` (required) for
-  `DataCloudflareZeroTrustAccessMtlsHostnameSettings.accountId`,
-  `DataCloudflareZeroTrustAccessMtlsHostnameSettings.zoneId`.
-- `DataCloudflareZeroTrustAccessServiceToken.scope` (required) for
-  `DataCloudflareZeroTrustAccessServiceToken.accountId`,
-  `DataCloudflareZeroTrustAccessServiceToken.zoneId`.
-- `DataCloudflareZeroTrustAccessServiceTokens.scope` (required) for
-  `DataCloudflareZeroTrustAccessServiceTokens.accountId`,
-  `DataCloudflareZeroTrustAccessServiceTokens.zoneId`.
-- `DataCloudflareZeroTrustAccessShortLivedCertificate.scope` (required) for
-  `DataCloudflareZeroTrustAccessShortLivedCertificate.accountId`,
-  `DataCloudflareZeroTrustAccessShortLivedCertificate.zoneId`.
-- `DataCloudflareZeroTrustAccessShortLivedCertificates.scope` (required) for
-  `DataCloudflareZeroTrustAccessShortLivedCertificates.accountId`,
-  `DataCloudflareZeroTrustAccessShortLivedCertificates.zoneId`.
-- `DataCloudflareZeroTrustOrganization.scope` (required) for
-  `DataCloudflareZeroTrustOrganization.accountId`,
-  `DataCloudflareZeroTrustOrganization.zoneId`.
-
-`lookup` replaces these arguments:
-
-- `DataCloudflareAccessRule.lookup` (required) for
-  `DataCloudflareAccessRule.ruleId`, `DataCloudflareAccessRule.filter`.
-- `DataCloudflareAccount.lookup` (required) for
-  `DataCloudflareAccount.accountId`, `DataCloudflareAccount.filter`.
-- `DataCloudflareAccountDnsSettingsInternalView.lookup` (required) for
-  `DataCloudflareAccountDnsSettingsInternalView.viewId`,
-  `DataCloudflareAccountDnsSettingsInternalView.filter`.
-- `DataCloudflareAccountMember.lookup` (required) for
-  `DataCloudflareAccountMember.memberId`, `DataCloudflareAccountMember.filter`.
-- `DataCloudflareAccountToken.lookup` (required) for
-  `DataCloudflareAccountToken.tokenId`, `DataCloudflareAccountToken.filter`.
-- `DataCloudflareAiGateway.lookup` (required) for `DataCloudflareAiGateway.id`,
-  `DataCloudflareAiGateway.filter`.
-- `DataCloudflareAiSearchInstance.lookup` (required) for
-  `DataCloudflareAiSearchInstance.id`, `DataCloudflareAiSearchInstance.filter`.
-- `DataCloudflareAiSearchNamespace.lookup` (required) for
-  `DataCloudflareAiSearchNamespace.name`,
-  `DataCloudflareAiSearchNamespace.filter`.
-- `DataCloudflareAiSearchToken.lookup` (required) for
-  `DataCloudflareAiSearchToken.id`, `DataCloudflareAiSearchToken.filter`.
-- `DataCloudflareApiShieldOperation.lookup` (required) for
-  `DataCloudflareApiShieldOperation.operationId`,
-  `DataCloudflareApiShieldOperation.filter`.
-- `DataCloudflareApiToken.lookup` (required) for
-  `DataCloudflareApiToken.tokenId`, `DataCloudflareApiToken.filter`.
-- `DataCloudflareCertificatePack.lookup` (required) for
-  `DataCloudflareCertificatePack.certificatePackId`,
-  `DataCloudflareCertificatePack.filter`.
-- `DataCloudflareClientCertificate.lookup` (required) for
-  `DataCloudflareClientCertificate.clientCertificateId`,
-  `DataCloudflareClientCertificate.filter`.
-- `DataCloudflareCloudforceOneRequest.lookup` (required) for
-  `DataCloudflareCloudforceOneRequest.requestId`,
-  `DataCloudflareCloudforceOneRequest.filter`.
-- `DataCloudflareConnectivityDirectoryService.lookup` (required) for
-  `DataCloudflareConnectivityDirectoryService.serviceId`,
-  `DataCloudflareConnectivityDirectoryService.filter`.
-- `DataCloudflareCustomCsr.lookup` (required) for
-  `DataCloudflareCustomCsr.customCsrId`, `DataCloudflareCustomCsr.filter`.
-- `DataCloudflareCustomHostname.lookup` (required) for
-  `DataCloudflareCustomHostname.customHostnameId`,
-  `DataCloudflareCustomHostname.filter`.
-- `DataCloudflareCustomOriginTrustStore.lookup` (required) for
-  `DataCloudflareCustomOriginTrustStore.customOriginTrustStoreId`,
-  `DataCloudflareCustomOriginTrustStore.filter`.
-- `DataCloudflareCustomSsl.lookup` (required) for
-  `DataCloudflareCustomSsl.customCertificateId`,
-  `DataCloudflareCustomSsl.filter`.
-- `DataCloudflareD1Database.lookup` (required) for
-  `DataCloudflareD1Database.databaseId`, `DataCloudflareD1Database.filter`.
-- `DataCloudflareDnsRecord.lookup` (required) for
-  `DataCloudflareDnsRecord.dnsRecordId`, `DataCloudflareDnsRecord.filter`.
-- `DataCloudflareEmailRoutingAddress.lookup` (required) for
-  `DataCloudflareEmailRoutingAddress.destinationAddressIdentifier`,
-  `DataCloudflareEmailRoutingAddress.filter`.
-- `DataCloudflareEmailRoutingRule.lookup` (required) for
-  `DataCloudflareEmailRoutingRule.ruleIdentifier`,
-  `DataCloudflareEmailRoutingRule.filter`.
-- `DataCloudflareEmailSecurityAllowPolicy.lookup` (required) for
-  `DataCloudflareEmailSecurityAllowPolicy.policyId`,
-  `DataCloudflareEmailSecurityAllowPolicy.filter`.
-- `DataCloudflareEmailSecurityBlockSender.lookup` (required) for
-  `DataCloudflareEmailSecurityBlockSender.patternId`,
-  `DataCloudflareEmailSecurityBlockSender.filter`.
-- `DataCloudflareEmailSecurityDomain.lookup` (required) for
-  `DataCloudflareEmailSecurityDomain.domainId`,
-  `DataCloudflareEmailSecurityDomain.filter`.
-- `DataCloudflareEmailSecurityImpersonationRegistry.lookup` (required) for
-  `DataCloudflareEmailSecurityImpersonationRegistry.impersonationRegistryId`,
-  `DataCloudflareEmailSecurityImpersonationRegistry.filter`.
-- `DataCloudflareEmailSecurityTrustedDomains.lookup` (required) for
-  `DataCloudflareEmailSecurityTrustedDomains.trustedDomainId`,
-  `DataCloudflareEmailSecurityTrustedDomains.filter`.
-- `DataCloudflareFilter.lookup` (required) for `DataCloudflareFilter.filterId`,
-  `DataCloudflareFilter.filter`.
-- `DataCloudflareFlagshipFlag.lookup` (required) for
-  `DataCloudflareFlagshipFlag.flagKey`, `DataCloudflareFlagshipFlag.filter`.
-- `DataCloudflareLoadBalancerPool.lookup` (required) for
-  `DataCloudflareLoadBalancerPool.poolId`,
-  `DataCloudflareLoadBalancerPool.filter`.
-- `DataCloudflareMagicTransitConnector.lookup` (required) for
-  `DataCloudflareMagicTransitConnector.connectorId`,
-  `DataCloudflareMagicTransitConnector.filter`.
-- `DataCloudflareMagicTransitSite.lookup` (required) for
-  `DataCloudflareMagicTransitSite.siteId`,
-  `DataCloudflareMagicTransitSite.filter`.
-- `DataCloudflareMoqRelay.lookup` (required) for
-  `DataCloudflareMoqRelay.relayId`, `DataCloudflareMoqRelay.filter`.
-- `DataCloudflareOrganization.lookup` (required) for
-  `DataCloudflareOrganization.organizationId`,
-  `DataCloudflareOrganization.filter`.
-- `DataCloudflareOriginCaCertificate.lookup` (required) for
-  `DataCloudflareOriginCaCertificate.certificateId`,
-  `DataCloudflareOriginCaCertificate.filter`.
-- `DataCloudflarePipelineSink.lookup` (required) for
-  `DataCloudflarePipelineSink.sinkId`, `DataCloudflarePipelineSink.filter`.
-- `DataCloudflarePipelineStream.lookup` (required) for
-  `DataCloudflarePipelineStream.streamId`,
-  `DataCloudflarePipelineStream.filter`.
-- `DataCloudflareRuleset.lookup` (required) for `DataCloudflareRuleset.id`,
-  `DataCloudflareRuleset.rulesetId`.
-- `DataCloudflareSchemaValidationSchemas.lookup` (required) for
-  `DataCloudflareSchemaValidationSchemas.schemaId`,
-  `DataCloudflareSchemaValidationSchemas.filter`.
-- `DataCloudflareSecretsStore.lookup` (required) for
-  `DataCloudflareSecretsStore.storeId`, `DataCloudflareSecretsStore.filter`.
-- `DataCloudflareSecretsStoreSecret.lookup` (required) for
-  `DataCloudflareSecretsStoreSecret.secretId`,
-  `DataCloudflareSecretsStoreSecret.filter`.
-- `DataCloudflareShare.lookup` (required) for `DataCloudflareShare.shareId`,
-  `DataCloudflareShare.filter`.
-- `DataCloudflareShareResource.lookup` (required) for
-  `DataCloudflareShareResource.shareResourceId`,
-  `DataCloudflareShareResource.filter`.
-- `DataCloudflareSpectrumApplication.lookup` (required) for
-  `DataCloudflareSpectrumApplication.appId`,
-  `DataCloudflareSpectrumApplication.filter`.
-- `DataCloudflareTokenValidationRules.lookup` (required) for
-  `DataCloudflareTokenValidationRules.ruleId`,
-  `DataCloudflareTokenValidationRules.filter`.
-- `DataCloudflareTurnstileWidget.lookup` (required) for
-  `DataCloudflareTurnstileWidget.sitekey`,
-  `DataCloudflareTurnstileWidget.filter`.
-- `DataCloudflareUserAgentBlockingRule.lookup` (required) for
-  `DataCloudflareUserAgentBlockingRule.uaRuleId`,
-  `DataCloudflareUserAgentBlockingRule.filter`.
-- `DataCloudflareUserGroup.lookup` (required) for
-  `DataCloudflareUserGroup.userGroupId`, `DataCloudflareUserGroup.filter`.
-- `DataCloudflareWebAnalyticsSite.lookup` (required) for
-  `DataCloudflareWebAnalyticsSite.siteId`,
-  `DataCloudflareWebAnalyticsSite.filter`.
-- `DataCloudflareWorker.lookup` (required) for `DataCloudflareWorker.workerId`,
-  `DataCloudflareWorker.filter`.
-- `DataCloudflareWorkersCustomDomain.lookup` (required) for
-  `DataCloudflareWorkersCustomDomain.domainId`,
-  `DataCloudflareWorkersCustomDomain.filter`.
-- `DataCloudflareWorkersKvNamespace.lookup` (required) for
-  `DataCloudflareWorkersKvNamespace.namespaceId`,
-  `DataCloudflareWorkersKvNamespace.filter`.
-- `DataCloudflareWorkersScript.lookup` (required) for
-  `DataCloudflareWorkersScript.scriptName`,
-  `DataCloudflareWorkersScript.filter`.
-- `DataCloudflareWorkflow.lookup` (required) for
-  `DataCloudflareWorkflow.workflowName`, `DataCloudflareWorkflow.filter`.
-- `DataCloudflareZeroTrustAccessAiControlsMcpPortal.lookup` (required) for
-  `DataCloudflareZeroTrustAccessAiControlsMcpPortal.id`,
-  `DataCloudflareZeroTrustAccessAiControlsMcpPortal.filter`.
-- `DataCloudflareZeroTrustAccessAiControlsMcpServer.lookup` (required) for
-  `DataCloudflareZeroTrustAccessAiControlsMcpServer.id`,
-  `DataCloudflareZeroTrustAccessAiControlsMcpServer.filter`.
-- `DataCloudflareZeroTrustAccessApplication.lookup` (required) for
-  `DataCloudflareZeroTrustAccessApplication.appId`,
-  `DataCloudflareZeroTrustAccessApplication.filter`.
-- `DataCloudflareZeroTrustAccessGroup.lookup` (required) for
-  `DataCloudflareZeroTrustAccessGroup.groupId`,
-  `DataCloudflareZeroTrustAccessGroup.filter`.
-- `DataCloudflareZeroTrustAccessIdentityProvider.lookup` (required) for
-  `DataCloudflareZeroTrustAccessIdentityProvider.identityProviderId`,
-  `DataCloudflareZeroTrustAccessIdentityProvider.filter`.
-- `DataCloudflareZeroTrustAccessInfrastructureTarget.lookup` (required) for
-  `DataCloudflareZeroTrustAccessInfrastructureTarget.targetId`,
-  `DataCloudflareZeroTrustAccessInfrastructureTarget.filter`.
-- `DataCloudflareZeroTrustAccessServiceToken.lookup` (required) for
-  `DataCloudflareZeroTrustAccessServiceToken.serviceTokenId`,
-  `DataCloudflareZeroTrustAccessServiceToken.filter`.
-- `DataCloudflareZeroTrustDeviceCustomProfile.lookup` (required) for
-  `DataCloudflareZeroTrustDeviceCustomProfile.policyId`,
-  `DataCloudflareZeroTrustDeviceCustomProfile.filter`.
-- `DataCloudflareZeroTrustDeviceIpProfile.lookup` (required) for
-  `DataCloudflareZeroTrustDeviceIpProfile.profileId`,
-  `DataCloudflareZeroTrustDeviceIpProfile.filter`.
-- `DataCloudflareZeroTrustDexTest.lookup` (required) for
-  `DataCloudflareZeroTrustDexTest.dexTestId`,
-  `DataCloudflareZeroTrustDexTest.filter`.
-- `DataCloudflareZeroTrustDnsLocation.lookup` (required) for
-  `DataCloudflareZeroTrustDnsLocation.locationId`,
-  `DataCloudflareZeroTrustDnsLocation.filter`.
-- `DataCloudflareZeroTrustGatewayPolicy.lookup` (required) for
-  `DataCloudflareZeroTrustGatewayPolicy.ruleId`,
-  `DataCloudflareZeroTrustGatewayPolicy.filter`.
-- `DataCloudflareZeroTrustGatewayProxyEndpoint.lookup` (required) for
-  `DataCloudflareZeroTrustGatewayProxyEndpoint.proxyEndpointId`,
-  `DataCloudflareZeroTrustGatewayProxyEndpoint.filter`.
-- `DataCloudflareZeroTrustList.lookup` (required) for
-  `DataCloudflareZeroTrustList.listId`, `DataCloudflareZeroTrustList.filter`.
-- `DataCloudflareZeroTrustNetworkHostnameRoute.lookup` (required) for
-  `DataCloudflareZeroTrustNetworkHostnameRoute.hostnameRouteId`,
-  `DataCloudflareZeroTrustNetworkHostnameRoute.filter`.
-- `DataCloudflareZeroTrustResourceLibraryApplication.lookup` (required) for
-  `DataCloudflareZeroTrustResourceLibraryApplication.id`,
-  `DataCloudflareZeroTrustResourceLibraryApplication.filter`.
-- `DataCloudflareZeroTrustTunnelCloudflared.lookup` (required) for
-  `DataCloudflareZeroTrustTunnelCloudflared.tunnelId`,
-  `DataCloudflareZeroTrustTunnelCloudflared.filter`.
-- `DataCloudflareZeroTrustTunnelCloudflaredRoute.lookup` (required) for
-  `DataCloudflareZeroTrustTunnelCloudflaredRoute.routeId`,
-  `DataCloudflareZeroTrustTunnelCloudflaredRoute.filter`.
-- `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.lookup` (required) for
-  `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.virtualNetworkId`,
-  `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.filter`.
-- `DataCloudflareZeroTrustTunnelWarpConnector.lookup` (required) for
-  `DataCloudflareZeroTrustTunnelWarpConnector.tunnelId`,
-  `DataCloudflareZeroTrustTunnelWarpConnector.filter`.
-- `DataCloudflareZone.lookup` (required) for `DataCloudflareZone.zoneId`,
-  `DataCloudflareZone.filter`.
-- `DataCloudflareZoneLockdown.lookup` (required) for
-  `DataCloudflareZoneLockdown.lockDownsId`, `DataCloudflareZoneLockdown.filter`.
-
-The inputs and their enum types:
-
-- `DataApiShieldOperationFilter.feature` →
-  `List<DataApiShieldOperationFilterFeature>`
-- `DataCloudflareApiShieldOperation.feature` →
-  `List<DataApiShieldOperationFeature>`
-- `DataCloudflareApiShieldOperations.feature` →
-  `List<DataApiShieldOperationsFeature>`
-- `DataCloudflareD1Database.fields` → `List<DataD1DatabaseFields>`
-- `DataCloudflareD1Databases.fields` → `List<DataD1DatabasesFields>`
-- `DataCloudflareSecretsStoreSecrets.scopes` →
-  `List<DataSecretsStoreSecretsScopes>`
-- `DataCloudflareShares.resourceTypes` → `List<DataSharesResourceTypes>`
-- `DataCloudflareZeroTrustCasbFindingTypes.origins` →
-  `List<DataZeroTrustCasbFindingTypesOrigins>`
-- `DataCloudflareZeroTrustCasbFindingTypes.severities` →
-  `List<DataZeroTrustCasbFindingTypesSeverities>`
-- `DataCloudflareZeroTrustCasbFindingTypes.types` →
-  `List<DataZeroTrustCasbFindingTypes>`
-- `DataCloudflareZeroTrustCasbFindingTypes.vendors` →
-  `List<DataZeroTrustCasbFindingTypesVendors>`
-- `DataCloudflareZeroTrustTunnelCloudflaredRoutes.tunTypes` →
-  `List<DataZeroTrustTunnelCloudflaredRoutesTunTypes>`
-- `DataCloudflareZones.type` → `List<DataZonesType>`
-- `DataD1DatabaseFilter.fields` → `List<DataD1DatabaseFilterFields>`
-- `DataSecretsStoreSecretFilter.scopes` →
-  `List<DataSecretsStoreSecretFilterScopes>`
-- `DataShareFilter.resourceTypes` → `List<DataShareResourceTypes>`
-- `DataZeroTrustCasbFindingTypeFilter.origins` →
-  `List<DataZeroTrustCasbFindingTypeOrigins>`
-- `DataZeroTrustCasbFindingTypeFilter.severities` →
-  `List<DataZeroTrustCasbFindingTypeSeverities>`
-- `DataZeroTrustCasbFindingTypeFilter.types` →
-  `List<DataZeroTrustCasbFindingTypeTypes>`
-- `DataZeroTrustCasbFindingTypeFilter.vendors` →
-  `List<DataZeroTrustCasbFindingTypeVendors>`
-- `DataZeroTrustTunnelCloudflaredRouteFilter.tunTypes` →
-  `List<DataZeroTrustTunnelCloudflaredRouteTunTypes>`
-- `DataZoneFilter.type` → `List<DataZoneFilterType>`
-- `ZeroTrustAccessApplicationCustomClaims.scope` →
-  `ZeroTrustAccessApplicationCustomClaimsScope`
-
-### More Azure inputs that name another resource take `RefTo<R>`
+### Remaining Azure inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_azure`).** 52 more schema inputs (50 Dart arguments) of
 `terradart_azure` that took a `TfArg<String>` or a `TfArg<List<String>>` now
@@ -17158,10 +16319,10 @@ The enum inputs and their types:
 - `SubscriptionPolicyAssignmentOverridesSelectors.kind` → `SubscriptionPolicyAssignmentOverridesKind`
 - `SubscriptionPolicyAssignmentResourceSelectorsSelectors.kind` → `SubscriptionPolicyAssignmentResourceSelectorsKind`
 
-### More Google inputs that name another resource take `RefTo<R>`
+### More Cloudflare and Appwrite inputs that name another resource take `RefTo<R>`
 
-**Breaking (`terradart_google`, `terradart_google_beta`).** 33 more inputs of
-`terradart_google` and 2 more inputs of `terradart_google_beta` that took a
+**Breaking (`terradart_cloudflare`, `terradart_appwrite`).** 91 more inputs of
+`terradart_cloudflare` and 27 more inputs of `terradart_appwrite` that took a
 `TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
 they name, or of the data source that reads it. To rewrite a call:
 
@@ -17178,137 +16339,1007 @@ they name, or of the data source that reads it. To rewrite a call:
 
 | Before | After |
 |---|---|
-| `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).domainName, ...)` | `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).ref, ...)` |
-| `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).selfLink, ...)` | `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).ref, ...)` |
-| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).id.interpolation]), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: [GoogleNetworkServicesMesh('app', ...).ref], ...)` |
-| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal(['projects/p/locations/global/meshes/app']), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: [.literal('projects/p/locations/global/meshes/app')], ...)` |
-| `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).selfLink)` | `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).ref)` |
+| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).name)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).ref)` |
+| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: TfArg.variable('bucket_name'))` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .variable('bucket_name'))` |
+| `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: CloudflareR2Bucket('assets', ...).id)` | `CloudflareR2BucketCors('cors', accountId: .literal('acc'), bucketName: .arg(CloudflareR2Bucket('assets', ...).id))` |
+| `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: .literal(['peer-1']), zoneId: .literal('z'))` | `CloudflareDnsZoneTransfersIncoming('in', name: .literal('primary'), peers: [.literal('peer-1')], zoneId: .literal('z'))` |
+| `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).id, name: .literal('www'), type: .literal('A'), value: .literal('203.0.113.10'))` | `AppwriteDomainRecord('www', domainId: AppwriteDomain('main', ...).ref, name: .literal('www'), type: .a, value: .literal('203.0.113.10'))` |
+| `AppwriteTablesdbIndex('idx', columns: .literal(['email']), databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` | `AppwriteTablesdbIndex('idx', columns: [.literal('email')], databaseId: .literal('db'), tableId: .literal('users'), type: .literal('unique'))` |
 
 The inputs follow by library. Each line gives the resource to pass, the
 attribute its `ref` emits, and the inputs that take it.
 
-#### `terradart_google/active_directory.dart`
+#### `terradart_cloudflare/ai.dart`
 
-- `GoogleActiveDirectoryDomain`, `domain_name`:
-  `GoogleActiveDirectoryDomainTrust.domain`.
+- `CloudflareAiSearchNamespace`, `name`:
+  `CloudflareAiSearchInstance.namespace`,
+  `DataCloudflareAiSearchInstance.namespace`.
+- `CloudflareAiSearchToken`, `id`: `CloudflareAiSearchInstance.tokenId`.
+- `CloudflareApiToken`, `id`: `CloudflareAiSearchToken.cfApiId`.
 
-#### `terradart_google/apigee.dart`
+#### `terradart_cloudflare/api_shield.dart`
 
-- `GoogleApigeeEnvironment`, `name`:
-  `GoogleApigeeApiProduct.environments`.
+- `CloudflareApiShieldOperation`, `id`:
+  `CloudflareApiShieldOperationSchemaValidationSettings.operationId`,
+  `DataCloudflareApiShieldOperationSchemaValidationSettings.operationId`,
+  `TokenValidationRulesExclude.operationIds`.
+- `CloudflareApiShieldOperation`, `operation_id`:
+  `CloudflareSchemaValidationOperationSettings.operationId`,
+  `DataCloudflareSchemaValidationOperationSettings.operationId`.
 
-#### `terradart_google/backup_dr.dart`
+#### `terradart_cloudflare/connectivity.dart`
 
-- `GoogleBackupDrBackupVault`, `backup_vault_id`:
-  `DataGoogleBackupDrDataSources.backupVaultId`.
+- `CloudflareZeroTrustTunnelCloudflared`, `id`:
+  `ConnectivityDirectoryServiceResolverNetwork.tunnelId`.
 
-#### `terradart_google/ces.dart`
+#### `terradart_cloudflare/data.dart`
 
-- `GoogleCesGuardrail`, `id`:
-  `GoogleCesApp.guardrails`.
+- `CloudflareQueue`, `id`: `DataCloudflareQueueConsumers.queueId`.
 
-#### `terradart_google/chronicle.dart`
+#### `terradart_cloudflare/dns.dart`
 
-- `GoogleChronicleDashboardChart`, `name`:
-  `ChronicleNativeDashboardCharts.dashboardChart`.
+- `CloudflareDnsZoneTransfersPeer`, `id`:
+  `CloudflareDnsZoneTransfersIncoming.peers`,
+  `CloudflareDnsZoneTransfersOutgoing.peers`.
 
-#### `terradart_google/cloud_run.dart`
+#### `terradart_cloudflare/load_balancer.dart`
 
-- `GoogleSqlDatabaseInstance`, `connection_name`:
-  `CloudRunV2InstanceCloudSqlInstance.instances`.
+- `CloudflareLoadBalancerMonitor`, `id`:
+  `LoadBalancerMonitorGroupMembers.monitorId`.
+- `CloudflareLoadBalancerPool`, `id`: `CloudflareLoadBalancer.defaultPools`,
+  `CloudflareLoadBalancer.fallbackPool`.
+- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
+  `LoadBalancerPoolOrigins.virtualNetworkId`.
 
-#### `terradart_google/cloud_sql.dart`
+#### `terradart_cloudflare/notifications.dart`
 
-- `GoogleSqlDatabase`, `name`:
-  `SqlDatabaseInstanceClone.databaseNames`.
+- `CloudflareNotificationPolicyWebhooks`, `id`:
+  `NotificationPolicyWebhooks.id`.
 
-#### `terradart_google/clouddeploy.dart`
+#### `terradart_cloudflare/pages.dart`
 
-- `GoogleClouddeployTarget`, `name`:
-  `ClouddeployTargetMultiTarget.targetIds`.
+- `CloudflarePagesProject`, `name`: `CloudflarePagesDomain.projectName`,
+  `DataCloudflarePagesDomain.projectName`.
+- `CloudflareWorkersKvNamespace`, `id`: `PagesProjectKvNamespaces.namespaceId`.
 
-#### `terradart_google/compute.dart`
+#### `terradart_cloudflare/pipeline.dart`
 
-- `GoogleComputeInterconnect`, `id`:
-  `ComputeInterconnectGroupInterconnects.interconnect`,
-  `ComputeWireGroupInterconnects.interconnect`.
-- `GoogleComputeInterconnectAttachment`, `self_link`:
-  `ComputeInterconnectAttachmentGroupAttachments.attachment`,
-  `GoogleComputeRouterInterface.interconnectAttachment`.
-- `GoogleComputeInterconnectGroup`, `id`:
-  `GoogleComputeInterconnectAttachmentGroup.interconnectGroup`.
-- `GoogleComputeResourcePolicy`, `id`:
-  `ComputeInstanceFromTemplateInitializeParams.resourcePolicies`.
-- `GoogleComputeResourcePolicy`, `self_link`:
-  `GoogleComputeInstanceFromTemplate.resourcePolicies`.
-- `GoogleComputeSnapshot`, `name`:
-  `ComputeInstanceFromTemplateInitializeParams.snapshot`.
-- `GoogleComputeStoragePool`, `id`:
-  `ComputeInstanceFromTemplateInitializeParams.storagePool`.
+- `CloudflareR2Bucket`, `name`: `PipelineSinkConfig.bucket`.
 
-#### `terradart_google/database_migration.dart`
+#### `terradart_cloudflare/queues.dart`
 
-- `GoogleAlloydbCluster`, `cluster_id`:
-  `DatabaseMigrationServiceConnectionProfilePostgresql.alloydbClusterId`.
+- `CloudflareQueue`, `id`: `CloudflareQueueConsumer.queueId`,
+  `DataCloudflareQueueConsumer.queueId`.
+- `CloudflareQueue`, `queue_name`: `CloudflareQueueConsumer.deadLetterQueue`.
 
-#### `terradart_google/dataproc.dart`
+#### `terradart_cloudflare/r2.dart`
 
-- `GoogleDataprocCluster`, `id`:
-  `DataprocClusterSparkHistoryServerConfig.dataprocCluster`.
+- `CloudflareR2Bucket`, `name`: `CloudflareR2BucketCors.bucketName`,
+  `CloudflareR2BucketLifecycle.bucketName`,
+  `CloudflareR2BucketLock.bucketName`, `CloudflareR2CustomDomain.bucketName`,
+  `CloudflareR2DataCatalog.bucketName`, `CloudflareR2ManagedDomain.bucketName`,
+  `DataCloudflareR2BucketCors.bucketName`,
+  `DataCloudflareR2BucketLifecycle.bucketName`,
+  `DataCloudflareR2BucketLock.bucketName`,
+  `DataCloudflareR2CustomDomain.bucketName`,
+  `DataCloudflareR2DataCatalog.bucketName`.
 
-#### `terradart_google/design.dart`
+#### `terradart_cloudflare/rules.dart`
 
-- `GoogleDesignCenterSpace`, `space_id`:
-  `GoogleDesignCenterApplication.space`.
+- `CloudflareList`, `id`: `CloudflareListItem.listId`,
+  `DataCloudflareListItem.listId`.
+- `CloudflareList`, `name`: `RulesetFromList.name`.
+- `CloudflareRuleset`, `id`: `RulesetActionParameters.id`.
 
-#### `terradart_google/dialogflow.dart`
+#### `terradart_cloudflare/security.dart`
 
-- `GoogleDialogflowCxSecuritySettings`, `id`:
-  `GoogleDialogflowCxWebhook.securitySettings`.
+- `CloudflareVulnerabilityScannerCredentialSet`, `id`:
+  `CloudflareVulnerabilityScannerCredential.credentialSetId`,
+  `DataCloudflareVulnerabilityScannerCredential.credentialSetId`.
 
-#### `terradart_google/discovery_engine.dart`
+#### `terradart_cloudflare/ssl.dart`
 
-- `GoogleDiscoveryEngineDataStore`, `name`:
-  `DiscoveryEngineControlBoostAction.dataStore`,
-  `DiscoveryEngineControlFilterAction.dataStore`,
-  `DiscoveryEngineControlPromoteAction.dataStore`.
+- `CloudflareAuthenticatedOriginPullsHostnameCertificate`, `id`:
+  `AuthenticatedOriginPullsConfig.certId`.
 
-#### `terradart_google/dlp.dart`
+#### `terradart_cloudflare/waiting_room.dart`
 
-- `GoogleDataLossPreventionDeidentifyTemplate`, `id`:
-  `DataLossPreventionJobTriggerTransformationConfig.deidentifyTemplate`.
+- `CloudflareWaitingRoom`, `id`: `CloudflareWaitingRoomEvent.waitingRoomId`,
+  `CloudflareWaitingRoomRules.waitingRoomId`,
+  `DataCloudflareWaitingRoomEvent.waitingRoomId`,
+  `DataCloudflareWaitingRoomRules.waitingRoomId`.
 
-#### `terradart_google/network.dart`
+#### `terradart_cloudflare/workers.dart`
 
-- `GoogleNetworkConnectivityGroup`, `id`:
-  `GoogleNetworkConnectivitySpoke.group`.
-- `GoogleNetworkConnectivityHub`, `id`:
-  `GoogleNetworkConnectivityTransport.hub`.
-- `GoogleNetworkSecurityTlsInspectionPolicy`, `id`:
-  `GoogleNetworkSecurityFirewallEndpointAssociation.tlsInspectionPolicy`.
-- `GoogleNetworkServicesGateway`, `id`:
-  `GoogleNetworkServicesGrpcRoute.gateways`.
-- `GoogleNetworkServicesMesh`, `id`:
-  `GoogleNetworkServicesGrpcRoute.meshes`.
+- `CloudflareQueue`, `queue_name`: `WorkersScriptBindings.queueName`.
+- `CloudflareWorker`, `id`: `CloudflareWorkerVersion.workerId`,
+  `DataCloudflareWorkerVersion.workerId`.
+- `CloudflareWorker`, `name`: `CloudflareWorkersDeployment.scriptName`,
+  `DataCloudflareWorkersDeployment.scriptName`.
+- `CloudflareWorkerVersion`, `id`: `WorkersDeploymentVersions.versionId`.
+- `CloudflareWorkersKvNamespace`, `id`: `CloudflareWorkersKv.namespaceId`,
+  `DataCloudflareWorkersKv.namespaceId`.
 
-#### `terradart_google/oracle.dart`
+#### `terradart_cloudflare/zero_trust.dart`
 
-- `GoogleOracleDatabaseAutonomousDatabase`, `name`:
-  `OracleDatabaseAutonomousDatabaseSourceConfig.autonomousDatabase`.
-- `GoogleOracleDatabaseCloudVmCluster`, `cloud_vm_cluster_id`:
-  `DataGoogleOracleDatabaseDbNodes.cloudVmCluster`.
+- `CloudflareAccountDnsSettingsInternalView`, `id`:
+  `ZeroTrustGatewayPolicyResolveDnsInternally.viewId`.
+- `CloudflareWorker`, `id`: `ZeroTrustAccessApplicationDestinations.workerId`.
+- `CloudflareZeroTrustAccessAiControlsMcpServer`, `id`:
+  `ZeroTrustAccessAiControlsMcpPortalServers.serverId`.
+- `CloudflareZeroTrustAccessApplication`, `id`:
+  `CloudflareZeroTrustAccessShortLivedCertificate.appId`,
+  `DataCloudflareZeroTrustAccessShortLivedCertificate.appId`.
+- `CloudflareZeroTrustAccessGroup`, `id`: `ZeroTrustAccessPolicyGroup.id`.
+- `CloudflareZeroTrustAccessIdentityProvider`, `id`:
+  `CloudflareZeroTrustAccessApplication.allowedIdps`,
+  `ZeroTrustAccessApplicationScimConfig.idpUid`,
+  `ZeroTrustAccessGroupAuthContext.identityProviderId`,
+  `ZeroTrustAccessGroupGithubOrganization.identityProviderId`.
+- `CloudflareZeroTrustAccessPolicy`, `id`:
+  `ZeroTrustAccessApplicationPolicyId.id`.
+- `CloudflareZeroTrustAccessServiceToken`, `id`:
+  `ZeroTrustAccessPolicyServiceToken.tokenId`.
+- `CloudflareZeroTrustDeviceCustomProfile`, `id`:
+  `CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback.policyId`,
+  `DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback.policyId`.
+- `CloudflareZeroTrustDexRule`, `id`: `ZeroTrustDexTestTargetPolicies.id`.
+- `CloudflareZeroTrustDlpCustomProfile`, `id`:
+  `CloudflareZeroTrustDlpCustomEntry.profileId`.
+- `CloudflareZeroTrustDlpDataTag`, `id`:
+  `CloudflareZeroTrustDlpDataClass.dataTags`.
+- `CloudflareZeroTrustDlpDataTagCategory`, `id`:
+  `CloudflareZeroTrustDlpDataTag.categoryId`,
+  `DataCloudflareZeroTrustDlpDataTag.categoryId`.
+- `CloudflareZeroTrustDlpSensitivityGroup`, `id`:
+  `CloudflareZeroTrustDlpSensitivityLevel.sensitivityGroupId`,
+  `CloudflareZeroTrustDlpSensitivityLevelOrder.sensitivityGroupId`,
+  `DataCloudflareZeroTrustDlpSensitivityLevel.sensitivityGroupId`,
+  `DataCloudflareZeroTrustDlpSensitivityLevelOrder.sensitivityGroupId`,
+  `ZeroTrustDlpDataClassSensitivityLevels.groupId`.
+- `CloudflareZeroTrustDlpSensitivityLevel`, `id`:
+  `CloudflareZeroTrustDlpSensitivityLevelOrder.levelIds`,
+  `ZeroTrustDlpDataClassSensitivityLevels.levelId`.
+- `CloudflareZeroTrustList`, `id`: `ZeroTrustAccessGroupEmailList.id`.
+- `CloudflareZeroTrustTunnelCloudflared`, `id`:
+  `CloudflareZeroTrustTunnelCloudflaredConfig.tunnelId`,
+  `CloudflareZeroTrustTunnelCloudflaredRoute.tunnelId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredConfig.tunnelId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredToken.tunnelId`.
+- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
+  `CloudflareZeroTrustTunnelCloudflaredRoute.virtualNetworkId`,
+  `ZeroTrustAccessInfrastructureTargetIpv4.virtualNetworkId`,
+  `ZeroTrustDeviceCustomProfileVirtualNetworks.allowed`,
+  `ZeroTrustDeviceCustomProfileVirtualNetworks.defaultCase`.
+- `CloudflareZeroTrustTunnelWarpConnector`, `id`:
+  `DataCloudflareZeroTrustTunnelWarpConnectorToken.tunnelId`.
 
-#### `terradart_google/vertex_ai.dart`
+#### `terradart_appwrite/analytics.dart`
 
-- `GoogleVertexAiPersistentResource`, `name`:
-  `VertexAiCustomJobSpec.persistentResourceId`.
+- `AppwriteAnalyticsProperty`, `id`: `AppwriteAnalyticsAnnotation.propertyId`.
 
-#### `terradart_google_beta/compute.dart`
+#### `terradart_appwrite/app.dart`
 
-- `GoogleComputeRegionSecurityPolicy`, `self_link`:
-  `ComputeInstanceFromMachineImageNetworkInterface.securityPolicy`.
-- `GoogleComputeResourcePolicy`, `self_link`:
-  `GoogleComputeInstanceFromMachineImage.resourcePolicies`.
+- `AppwriteApp`, `id`: `AppwriteAppKey.appId`, `AppwriteAppSecret.appId`.
+- `AppwriteAuthTeam`, `id`: `AppwriteApp.teamId`.
+
+#### `terradart_appwrite/auth.dart`
+
+- `AppwriteApp`, `id`: `AppwriteAuthTeamInstallation.appId`.
+- `AppwriteAuthTeam`, `id`: `AppwriteAuthTeamInstallation.teamId`,
+  `AppwriteAuthTeamMembership.teamId`.
+- `AppwriteAuthUser`, `id`: `AppwriteAuthUserTarget.userId`,
+  `AuthTeamMembershipMemberUserId.userId`.
+- `AppwriteMessagingProvider`, `id`: `AppwriteAuthUserTarget.providerId`.
+
+#### `terradart_appwrite/documentsdb.dart`
+
+- `AppwriteDocumentsdb`, `id`: `AppwriteDocumentsdbCollection.databaseId`,
+  `AppwriteDocumentsdbDocument.databaseId`,
+  `AppwriteDocumentsdbIndex.databaseId`.
+- `AppwriteDocumentsdbCollection`, `id`:
+  `AppwriteDocumentsdbDocument.collectionId`,
+  `AppwriteDocumentsdbIndex.collectionId`.
+
+#### `terradart_appwrite/domain.dart`
+
+- `AppwriteDomain`, `id`: `AppwriteDomainNameservers.domainId`,
+  `AppwriteDomainNameserversVerification.domainId`,
+  `AppwriteDomainRecord.domainId`.
+
+#### `terradart_appwrite/messaging.dart`
+
+- `AppwriteAuthUserTarget`, `id`: `AppwriteMessagingSubscriber.targetId`.
+
+#### `terradart_appwrite/monitor.dart`
+
+- `AppwriteEscalation`, `id`: `AppwriteMonitor.escalationId`.
+
+#### `terradart_appwrite/storage.dart`
+
+- `AppwriteStorageFile`, `id`: `AppwriteStorageFileToken.fileId`.
+
+#### `terradart_appwrite/tablesdb.dart`
+
+- `AppwriteTablesdbColumn`, `key`: `AppwriteTablesdbIndex.columns`.
+
+#### `terradart_appwrite/vectorsdb.dart`
+
+- `AppwriteVectorsdb`, `id`: `AppwriteVectorsdbCollection.databaseId`,
+  `AppwriteVectorsdbDocument.databaseId`, `AppwriteVectorsdbIndex.databaseId`.
+- `AppwriteVectorsdbCollection`, `id`:
+  `AppwriteVectorsdbDocument.collectionId`,
+  `AppwriteVectorsdbIndex.collectionId`.
+
+### Remaining Cloudflare inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_cloudflare`).** 127 more arguments (165 schema inputs)
+of `terradart_cloudflare` that took a `TfArg<String>` or a
+`TfArg<List<String>>` now take the `ref` of the resource they name, or of the
+data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. A list input takes a plain Dart list. Give each string in it its own
+   `.literal(...)`, and wrap a whole list, such as a variable, in
+   `[.allOf(...)]`.
+
+| Before | After |
+|---|---|
+| `ZeroTrustAccessPolicyOidc(claimName: .literal('groups'), claimValue: .literal('eng'), identityProviderId: CloudflareZeroTrustAccessIdentityProvider('oidc', ...).id)` | `ZeroTrustAccessPolicyOidc(claimName: .literal('groups'), claimValue: .literal('eng'), identityProviderId: CloudflareZeroTrustAccessIdentityProvider('oidc', ...).ref)` |
+| `CloudflareMagicTransitSiteAcl('acl', accountId: .literal('acc'), name: .literal('allow'), siteId: TfArg.variable('site_id'), ...)` | `CloudflareMagicTransitSiteAcl('acl', accountId: .literal('acc'), name: .literal('allow'), siteId: .variable('site_id'), ...)` |
+| `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: .literal(['z1']))` | `CloudflareAccountDnsSettingsInternalView('v', accountId: .literal('acc'), name: .literal('corp'), zones: [.literal('z1')])` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_cloudflare/account.dart`
+
+- `CloudflareOrganization`, `id`:
+  `CloudflareOrganizationProfile.organizationId`,
+  `DataCloudflareOrganizationProfile.organizationId`.
+- `CloudflareZone`, `id`: `CloudflareAccountDnsSettingsInternalView.zones`.
+- `CloudflareZone`, `name`: `DataAccountDnsSettingsInternalViewFilter.zoneName`,
+  `DataCloudflareAccountDnsSettingsInternalViews.zoneName`.
+
+#### `terradart_cloudflare/ai.dart`
+
+- `CloudflareAiGateway`, `id`: `CloudflareAiGatewayDynamicRouting.gatewayId`,
+  `CloudflareAiSearchInstance.aiGatewayId`,
+  `DataCloudflareAiGatewayDynamicRouting.gatewayId`.
+- `CloudflareAiSearchNamespace`, `name`:
+  `DataCloudflareAiSearchInstances.namespace`.
+
+#### `terradart_cloudflare/cloudforce_one.dart`
+
+- `CloudflareCloudforceOneRequest`, `id`:
+  `CloudflareCloudforceOneRequestAsset.requestId`,
+  `CloudflareCloudforceOneRequestMessage.requestId`,
+  `DataCloudflareCloudforceOneRequestAsset.requestId`,
+  `DataCloudflareCloudforceOneRequestMessage.requestId`.
+
+#### `terradart_cloudflare/connectivity.dart`
+
+- `CloudflareMtlsCertificate`, `id`:
+  `ConnectivityDirectoryServiceTlsSettings.clientCertificate`.
+
+#### `terradart_cloudflare/custom_hostname.dart`
+
+- `CloudflareCustomCsr`, `id`: `CustomHostnameSsl.customCsrId`.
+
+#### `terradart_cloudflare/data.dart`
+
+- `CloudflareList`, `id`: `DataCloudflareListItems.listId`.
+- `CloudflareWorker`, `id`: `DataCloudflareWorkerVersions.workerId`.
+
+#### `terradart_cloudflare/dns.dart`
+
+- `CloudflareDnsZoneTransfersTsig`, `id`:
+  `CloudflareDnsZoneTransfersPeer.tsigId`.
+
+#### `terradart_cloudflare/flagship.dart`
+
+- `CloudflareFlagshipApp`, `id`: `CloudflareFlagshipFlag.appId`,
+  `DataCloudflareFlagshipFlag.appId`, `DataCloudflareFlagshipFlags.appId`.
+
+#### `terradart_cloudflare/hyperdrive.dart`
+
+- `CloudflareMtlsCertificate`, `id`: `HyperdriveConfigMtls.mtlsCertificateId`.
+
+#### `terradart_cloudflare/load_balancer.dart`
+
+- `CloudflareLoadBalancerMonitor`, `id`: `CloudflareLoadBalancerPool.monitor`,
+  `DataCloudflareLoadBalancerPools.monitor`,
+  `DataLoadBalancerPoolFilter.monitor`.
+- `CloudflareLoadBalancerMonitorGroup`, `id`:
+  `CloudflareLoadBalancerPool.monitorGroup`.
+
+#### `terradart_cloudflare/magic.dart`
+
+- `CloudflareMagicTransitConnector`, `id`:
+  `CloudflareMagicTransitSite.connectorId`.
+- `CloudflareMagicTransitSite`, `id`: `CloudflareMagicTransitSiteAcl.siteId`,
+  `CloudflareMagicTransitSiteLan.siteId`,
+  `CloudflareMagicTransitSiteWan.siteId`,
+  `DataCloudflareMagicTransitSiteAcl.siteId`,
+  `DataCloudflareMagicTransitSiteAcls.siteId`,
+  `DataCloudflareMagicTransitSiteLan.siteId`,
+  `DataCloudflareMagicTransitSiteLans.siteId`,
+  `DataCloudflareMagicTransitSiteWan.siteId`,
+  `DataCloudflareMagicTransitSiteWans.siteId`.
+- `CloudflareMagicTransitSiteLan`, `id`: `MagicTransitSiteAclLan1.lanId`,
+  `MagicTransitSiteAclLan2.lanId`.
+- `CloudflareMagicTransitSiteLan`, `name`: `MagicTransitSiteAclLan1.lanName`,
+  `MagicTransitSiteAclLan2.lanName`.
+
+#### `terradart_cloudflare/pages.dart`
+
+- `CloudflarePagesProject`, `name`: `DataCloudflarePagesDomains.projectName`.
+
+#### `terradart_cloudflare/pipeline.dart`
+
+- `CloudflarePipeline`, `id`: `DataCloudflarePipelineSinks.pipelineId`,
+  `DataCloudflarePipelineStreams.pipelineId`,
+  `DataPipelineSinkFilter.pipelineId`, `DataPipelineStreamFilter.pipelineId`.
+
+#### `terradart_cloudflare/r2.dart`
+
+- `CloudflareQueue`, `id`: `CloudflareR2BucketEventNotification.queueId`,
+  `DataCloudflareR2BucketEventNotification.queueId`.
+- `CloudflareR2Bucket`, `name`:
+  `CloudflareR2BucketEventNotification.bucketName`,
+  `CloudflareR2BucketSippy.bucketName`,
+  `DataCloudflareR2BucketEventNotification.bucketName`,
+  `DataCloudflareR2BucketSippy.bucketName`.
+
+#### `terradart_cloudflare/rules.dart`
+
+- `CloudflareRuleset`, `id`: `RulesetActionParameters.rulesets`.
+
+#### `terradart_cloudflare/secrets.dart`
+
+- `CloudflareSecretsStore`, `id`: `CloudflareSecretsStoreSecret.storeId`,
+  `DataCloudflareSecretsStoreSecret.storeId`,
+  `DataCloudflareSecretsStoreSecrets.storeId`.
+
+#### `terradart_cloudflare/security.dart`
+
+- `CloudflareVulnerabilityScannerCredentialSet`, `id`:
+  `DataCloudflareVulnerabilityScannerCredentials.credentialSetId`.
+
+#### `terradart_cloudflare/share.dart`
+
+- `CloudflareOrganization`, `id`: `ShareRecipients.organizationId`.
+- `CloudflareShare`, `id`: `CloudflareShareRecipient.shareId`,
+  `CloudflareShareResource.shareId`, `DataCloudflareShareRecipient.shareId`,
+  `DataCloudflareShareRecipients.shareId`,
+  `DataCloudflareShareResource.shareId`, `DataCloudflareShareResources.shareId`.
+
+#### `terradart_cloudflare/snippet.dart`
+
+- `CloudflareSnippet`, `snippet_name`: `SnippetRules.snippetName`.
+
+#### `terradart_cloudflare/ssl.dart`
+
+- `CloudflareCustomCsr`, `id`: `CloudflareCustomSsl.customCsrId`.
+- `CloudflareMtlsCertificate`, `id`:
+  `CloudflareCertificateAuthoritiesHostnameAssociations.mtlsCertificateId`,
+  `DataCloudflareCertificateAuthoritiesHostnameAssociations.mtlsCertificateId`,
+  `DataCloudflareMtlsCertificateAssociations.mtlsCertificateId`.
+
+#### `terradart_cloudflare/waiting_room.dart`
+
+- `CloudflareWaitingRoom`, `id`:
+  `DataCloudflareWaitingRoomEvents.waitingRoomId`.
+
+#### `terradart_cloudflare/workers.dart`
+
+- `CloudflareQueue`, `queue_name`: `WorkerVersionBindings.queueName`.
+- `CloudflareWorker`, `name`: `DataCloudflareWorkersDeployments.scriptName`.
+- `CloudflareWorkflow`, `name`: `WorkerVersionBindings.workflowName`,
+  `WorkersScriptBindings.workflowName`.
+- `CloudflareZone`, `name`: `CloudflareWorkersCustomDomain.zoneName`,
+  `DataCloudflareWorkersCustomDomains.zoneName`,
+  `DataWorkersCustomDomainFilter.zoneName`.
+
+#### `terradart_cloudflare/zero_trust.dart`
+
+- `CloudflareWorker`, `id`: `ZeroTrustGatewayPolicyForward.workerId`.
+- `CloudflareZeroTrustAccessCustomPage`, `id`:
+  `CloudflareZeroTrustAccessApplication.customPages`.
+- `CloudflareZeroTrustAccessIdentityProvider`, `id`:
+  `ZeroTrustAccessApplicationAuthContext.identityProviderId`,
+  `ZeroTrustAccessApplicationAzureAd.identityProviderId`,
+  `ZeroTrustAccessApplicationGithubOrganization.identityProviderId`,
+  `ZeroTrustAccessApplicationGsuite.identityProviderId`,
+  `ZeroTrustAccessApplicationOidc.identityProviderId`,
+  `ZeroTrustAccessApplicationOkta.identityProviderId`,
+  `ZeroTrustAccessApplicationSaml.identityProviderId`,
+  `ZeroTrustAccessGroupAzureAd.identityProviderId`,
+  `ZeroTrustAccessGroupGsuite.identityProviderId`,
+  `ZeroTrustAccessGroupOidc.identityProviderId`,
+  `ZeroTrustAccessGroupOkta.identityProviderId`,
+  `ZeroTrustAccessGroupSaml.identityProviderId`,
+  `ZeroTrustAccessPolicyAuthContext.identityProviderId`,
+  `ZeroTrustAccessPolicyAzureAd.identityProviderId`,
+  `ZeroTrustAccessPolicyGithubOrganization.identityProviderId`,
+  `ZeroTrustAccessPolicyGsuite.identityProviderId`,
+  `ZeroTrustAccessPolicyOidc.identityProviderId`,
+  `ZeroTrustAccessPolicyOkta.identityProviderId`,
+  `ZeroTrustAccessPolicySaml.identityProviderId`.
+- `CloudflareZeroTrustAccessTag`, `name`:
+  `CloudflareZeroTrustAccessApplication.tags`.
+- `CloudflareZeroTrustCasbFindingType`, `id`:
+  `CloudflareZeroTrustCasbPolicy.findingTypeId`.
+- `CloudflareZeroTrustCasbIntegration`, `id`:
+  `CloudflareZeroTrustCasbFindingType.integrationIds`,
+  `CloudflareZeroTrustCasbPolicy.integrationIds`.
+- `CloudflareZeroTrustCwsBasicAuthCredential`, `id`:
+  `CloudflareZeroTrustCwsBasicAuthSecret.credentialId`,
+  `CloudflareZeroTrustCwsDeployment.basicAuthCredentialIds`,
+  `DataCloudflareZeroTrustCwsBasicAuthSecret.credentialId`,
+  `DataCloudflareZeroTrustCwsBasicAuthSecrets.credentialId`.
+- `CloudflareZeroTrustCwsDeployment`, `id`:
+  `DataCloudflareZeroTrustCwsBasicAuthCredentials.deploymentId`,
+  `DataCloudflareZeroTrustCwsDomainAcls.deploymentId`,
+  `DataCloudflareZeroTrustCwsPolicySets.deploymentId`,
+  `DataZeroTrustCwsBasicAuthCredentialFilter.deploymentId`,
+  `DataZeroTrustCwsDomainAclFilter.deploymentId`,
+  `DataZeroTrustCwsPolicySetFilter.deploymentId`.
+- `CloudflareZeroTrustCwsDomainAcl`, `id`:
+  `CloudflareZeroTrustCwsDeployment.domainAclId`.
+- `CloudflareZeroTrustCwsPolicy`, `id`:
+  `ZeroTrustCwsPolicySetPolicies.policyId`.
+- `CloudflareZeroTrustCwsPolicySet`, `id`:
+  `CloudflareZeroTrustCwsDeployment.policySetIds`,
+  `DataCloudflareZeroTrustCwsPolicies.policySetId`,
+  `DataCloudflareZeroTrustCwsWorkloads.policySetId`,
+  `DataZeroTrustCwsPolicyFindOneBy.policySetId`,
+  `DataZeroTrustCwsWorkloadFindOneBy.policySetId`.
+- `CloudflareZeroTrustCwsTenantStructure`, `id`:
+  `CloudflareZeroTrustCwsTenantStructureNode.structureId`,
+  `DataCloudflareZeroTrustCwsTenantStructureNode.structureId`,
+  `DataCloudflareZeroTrustCwsTenantStructureNodes.structureId`.
+- `CloudflareZeroTrustDeviceSubnet`, `id`:
+  `CloudflareZeroTrustDeviceIpProfile.subnetId`.
+- `CloudflareZeroTrustDlpDataClass`, `id`:
+  `CloudflareZeroTrustDlpCustomProfile.dataClasses`.
+- `CloudflareZeroTrustDlpDataTag`, `id`:
+  `CloudflareZeroTrustDlpCustomProfile.dataTags`.
+- `CloudflareZeroTrustDlpSensitivityGroup`, `id`:
+  `DataCloudflareZeroTrustDlpSensitivityLevels.sensitivityGroupId`.
+- `CloudflareZeroTrustTunnelCloudflaredVirtualNetwork`, `id`:
+  `DataCloudflareZeroTrustTunnelCloudflaredRoutes.virtualNetworkId`,
+  `DataZeroTrustTunnelCloudflaredRouteFilter.virtualNetworkId`.
+
+### Cloudflare exclusive groups are one sealed argument
+
+**Breaking (`terradart_cloudflare`).** Each group below took separate optional
+arguments for mutually exclusive inputs. It is now one required sealed argument
+named for the concept, with one variant per input. Inside
+`CloudflareZeroTrustCasbIntegration`, `ZeroTrustCasbIntegrationAnthropic` and
+`ZeroTrustCasbIntegrationOpenai` are now sealed classes with one variant per
+authentication method. The Terraform JSON for the same choice is unchanged.
+
+| Before | After |
+|---|---|
+| `CloudflareWafPayloadLoggingKey('k', accountId: .literal('acc'), publicKey: .literal('pk'))` | `CloudflareWafPayloadLoggingKey('k', scope: .accountId(.literal('acc')), publicKey: .literal('pk'))` |
+| `CloudflareWafPayloadLoggingKey('k', zoneId: .literal('z'), publicKey: .literal('pk'))` | `CloudflareWafPayloadLoggingKey('k', scope: .zoneId(.literal('z')), publicKey: .literal('pk'))` |
+| `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('anthropic'), paused: .literal(false), anthropic: ZeroTrustCasbIntegrationAnthropic(anthropicAdminApiKey: .new(apiKey: apiKey)))` | `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('anthropic'), vendor: .anthropic(.anthropicAdminApiKey(.new(apiKey: apiKey))), paused: .literal(false))` |
+| `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('openai'), paused: .literal(false), openai: ZeroTrustCasbIntegrationOpenai(chatgptStandardApiKey: .new(adminApiKey: apiKey, organizationId: .literal('org'))))` | `CloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), name: .literal('openai'), vendor: .openai(.chatgptStandardApiKey(.new(adminApiKey: apiKey, organizationId: .literal('org')))), paused: .literal(false))` |
+| `DataCloudflareWafPayloadLoggingKey('k', accountId: .literal('acc'))` | `DataCloudflareWafPayloadLoggingKey('k', scope: .accountId(.literal('acc')))` |
+| `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), id: .literal('id'))` | `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), lookup: .id(.literal('id')))` |
+| `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), filter: .new(direction: .asc))` | `DataCloudflareZeroTrustCasbIntegration('i', accountId: .literal('acc'), lookup: .filter(.new(direction: .asc)))` |
+
+The sealed arguments by type:
+
+- `CloudflareWafPayloadLoggingKey`: `scope` replaces `accountId` and `zoneId`.
+- `CloudflareZeroTrustCasbIntegration`: `vendor` replaces `anthropic`, `aws`,
+  `box`, `googleCloudPlatform`, `googleWorkspace`, and `openai`.
+  `ZeroTrustCasbIntegrationAnthropic` seals `anthropicAdminApiKey`,
+  `anthropicComplianceApiKey`, and `anthropicWorkspaceApiKey`;
+  `ZeroTrustCasbIntegrationOpenai` seals `chatgptComplianceApiKey` and
+  `chatgptStandardApiKey`.
+- `DataCloudflareLogExplorerDatasets`: `scope` replaces `accountId` and
+  `zoneId`.
+- `DataCloudflareWafPayloadLoggingKey`: `scope` replaces `accountId` and
+  `zoneId`.
+- `DataCloudflareZeroTrustCasbFindingType`: `lookup` replaces `findingTypeId`
+  and `filter`.
+- `DataCloudflareZeroTrustCasbIntegration`: `lookup` replaces `id` and `filter`.
+- `DataCloudflareZeroTrustCwsBasicAuthCredential`: `lookup` replaces
+  `credentialId` and `filter`.
+- `DataCloudflareZeroTrustCwsBasicAuthSecret`: `lookup` replaces `secretId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsDeployment`: `lookup` replaces `deploymentId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsDomainAcl`: `lookup` replaces `domainAclId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsPolicy`: `lookup` replaces `policyId` and
+  `findOneBy`.
+- `DataCloudflareZeroTrustCwsPolicySet`: `lookup` replaces `policySetId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsRegoMetadata`: `lookup` replaces `regoMetadataId`
+  and `filter`.
+- `DataCloudflareZeroTrustCwsRegoModule`: `lookup` replaces `regoModuleId` and
+  `filter`.
+- `DataCloudflareZeroTrustCwsTenantStructure`: `lookup` replaces `structureId`
+  and `filter`.
+- `DataCloudflareZeroTrustCwsTenantStructureNode`: `lookup` replaces `nodeId`
+  and `filter`.
+- `DataCloudflareZeroTrustCwsWorkload`: `lookup` replaces `workloadId` and
+  `findOneBy`.
+
+### Cloudflare `scope` and `lookup` are sealed arguments
+
+**Breaking (`terradart_cloudflare`).** 14 resources and 30 data sources take
+either an account or a zone. They take it as one required `scope` now, in place
+of `accountId` and `zoneId`. 77 data sources take the object's ID or a filter as
+one required `lookup`. 22 data source inputs with a fixed value set take a
+`List` of an enum. The Terraform JSON stays the same.
+
+| Before | After |
+|---|---|
+| `CloudflareZeroTrustAccessGroup('staff', accountId: account.ref, name: ..., include: ...)` | `CloudflareZeroTrustAccessGroup('staff', scope: .accountId(account.ref), name: ..., include: ...)` |
+| `CloudflareLogpushJob('http', zoneId: zone.ref, destinationConf: ...)` | `CloudflareLogpushJob('http', scope: .zoneId(zone.ref), destinationConf: ...)` |
+| `DataCloudflareZone('site', filter: .new(name: .literal('example.com')))` | `DataCloudflareZone('site', lookup: .filter(.new(name: .literal('example.com'))))` |
+| `DataCloudflareZone('site', zoneId: zone.ref)` | `DataCloudflareZone('site', lookup: .zoneId(zone.ref))` |
+
+The enum of `ZeroTrustAccessApplicationCustomClaims.scope` is
+`ZeroTrustAccessApplicationCustomClaimsScope` now. The name
+`ZeroTrustAccessApplicationScope` belongs to the sealed
+`CloudflareZeroTrustAccessApplication.scope`. A dot shorthand (`.email`) needs
+no change.
+
+`scope` replaces these arguments:
+
+- `CloudflareAccessRule.scope` (required) for `CloudflareAccessRule.accountId`,
+  `CloudflareAccessRule.zoneId`.
+- `CloudflareCustomCsr.scope` (required) for `CloudflareCustomCsr.accountId`,
+  `CloudflareCustomCsr.zoneId`.
+- `CloudflareCustomPageAsset.scope` (required) for
+  `CloudflareCustomPageAsset.accountId`, `CloudflareCustomPageAsset.zoneId`.
+- `CloudflareCustomPages.scope` (required) for
+  `CloudflareCustomPages.accountId`, `CloudflareCustomPages.zoneId`.
+- `CloudflareLogpushJob.scope` (required) for `CloudflareLogpushJob.accountId`,
+  `CloudflareLogpushJob.zoneId`.
+- `CloudflareLogpushOwnershipChallenge.scope` (required) for
+  `CloudflareLogpushOwnershipChallenge.accountId`,
+  `CloudflareLogpushOwnershipChallenge.zoneId`.
+- `CloudflareZeroTrustAccessApplication.scope` (required) for
+  `CloudflareZeroTrustAccessApplication.accountId`,
+  `CloudflareZeroTrustAccessApplication.zoneId`.
+- `CloudflareZeroTrustAccessGroup.scope` (required) for
+  `CloudflareZeroTrustAccessGroup.accountId`,
+  `CloudflareZeroTrustAccessGroup.zoneId`.
+- `CloudflareZeroTrustAccessIdentityProvider.scope` (required) for
+  `CloudflareZeroTrustAccessIdentityProvider.accountId`,
+  `CloudflareZeroTrustAccessIdentityProvider.zoneId`.
+- `CloudflareZeroTrustAccessMtlsCertificate.scope` (required) for
+  `CloudflareZeroTrustAccessMtlsCertificate.accountId`,
+  `CloudflareZeroTrustAccessMtlsCertificate.zoneId`.
+- `CloudflareZeroTrustAccessMtlsHostnameSettings.scope` (required) for
+  `CloudflareZeroTrustAccessMtlsHostnameSettings.accountId`,
+  `CloudflareZeroTrustAccessMtlsHostnameSettings.zoneId`.
+- `CloudflareZeroTrustAccessServiceToken.scope` (required) for
+  `CloudflareZeroTrustAccessServiceToken.accountId`,
+  `CloudflareZeroTrustAccessServiceToken.zoneId`.
+- `CloudflareZeroTrustAccessShortLivedCertificate.scope` (required) for
+  `CloudflareZeroTrustAccessShortLivedCertificate.accountId`,
+  `CloudflareZeroTrustAccessShortLivedCertificate.zoneId`.
+- `CloudflareZeroTrustOrganization.scope` (required) for
+  `CloudflareZeroTrustOrganization.accountId`,
+  `CloudflareZeroTrustOrganization.zoneId`.
+- `DataCloudflareAccessRule.scope` (required) for
+  `DataCloudflareAccessRule.accountId`, `DataCloudflareAccessRule.zoneId`.
+- `DataCloudflareAccessRules.scope` (required) for
+  `DataCloudflareAccessRules.accountId`, `DataCloudflareAccessRules.zoneId`.
+- `DataCloudflareAccountSubscription.scope` (required) for
+  `DataCloudflareAccountSubscription.accountId`,
+  `DataCloudflareAccountSubscription.zoneId`.
+- `DataCloudflareCustomCsr.scope` (required) for
+  `DataCloudflareCustomCsr.accountId`, `DataCloudflareCustomCsr.zoneId`.
+- `DataCloudflareCustomCsrs.scope` (required) for
+  `DataCloudflareCustomCsrs.accountId`, `DataCloudflareCustomCsrs.zoneId`.
+- `DataCloudflareCustomPageAsset.scope` (required) for
+  `DataCloudflareCustomPageAsset.accountId`,
+  `DataCloudflareCustomPageAsset.zoneId`.
+- `DataCloudflareCustomPageAssets.scope` (required) for
+  `DataCloudflareCustomPageAssets.accountId`,
+  `DataCloudflareCustomPageAssets.zoneId`.
+- `DataCloudflareCustomPages.scope` (required) for
+  `DataCloudflareCustomPages.accountId`, `DataCloudflareCustomPages.zoneId`.
+- `DataCloudflareCustomPagesList.scope` (required) for
+  `DataCloudflareCustomPagesList.accountId`,
+  `DataCloudflareCustomPagesList.zoneId`.
+- `DataCloudflareLogpushDatasetField.scope` (required) for
+  `DataCloudflareLogpushDatasetField.accountId`,
+  `DataCloudflareLogpushDatasetField.zoneId`.
+- `DataCloudflareLogpushDatasetJob.scope` (required) for
+  `DataCloudflareLogpushDatasetJob.accountId`,
+  `DataCloudflareLogpushDatasetJob.zoneId`.
+- `DataCloudflareLogpushJob.scope` (required) for
+  `DataCloudflareLogpushJob.accountId`, `DataCloudflareLogpushJob.zoneId`.
+- `DataCloudflareLogpushJobs.scope` (required) for
+  `DataCloudflareLogpushJobs.accountId`, `DataCloudflareLogpushJobs.zoneId`.
+- `DataCloudflareRuleset.scope` (required) for
+  `DataCloudflareRuleset.accountId`, `DataCloudflareRuleset.zoneId`.
+- `DataCloudflareRulesets.scope` (required) for
+  `DataCloudflareRulesets.accountId`, `DataCloudflareRulesets.zoneId`.
+- `DataCloudflareWaitingRooms.scope` (required) for
+  `DataCloudflareWaitingRooms.accountId`, `DataCloudflareWaitingRooms.zoneId`.
+- `DataCloudflareZeroTrustAccessApplication.scope` (required) for
+  `DataCloudflareZeroTrustAccessApplication.accountId`,
+  `DataCloudflareZeroTrustAccessApplication.zoneId`.
+- `DataCloudflareZeroTrustAccessApplications.scope` (required) for
+  `DataCloudflareZeroTrustAccessApplications.accountId`,
+  `DataCloudflareZeroTrustAccessApplications.zoneId`.
+- `DataCloudflareZeroTrustAccessGroup.scope` (required) for
+  `DataCloudflareZeroTrustAccessGroup.accountId`,
+  `DataCloudflareZeroTrustAccessGroup.zoneId`.
+- `DataCloudflareZeroTrustAccessGroups.scope` (required) for
+  `DataCloudflareZeroTrustAccessGroups.accountId`,
+  `DataCloudflareZeroTrustAccessGroups.zoneId`.
+- `DataCloudflareZeroTrustAccessIdentityProvider.scope` (required) for
+  `DataCloudflareZeroTrustAccessIdentityProvider.accountId`,
+  `DataCloudflareZeroTrustAccessIdentityProvider.zoneId`.
+- `DataCloudflareZeroTrustAccessIdentityProviders.scope` (required) for
+  `DataCloudflareZeroTrustAccessIdentityProviders.accountId`,
+  `DataCloudflareZeroTrustAccessIdentityProviders.zoneId`.
+- `DataCloudflareZeroTrustAccessMtlsCertificate.scope` (required) for
+  `DataCloudflareZeroTrustAccessMtlsCertificate.accountId`,
+  `DataCloudflareZeroTrustAccessMtlsCertificate.zoneId`.
+- `DataCloudflareZeroTrustAccessMtlsCertificates.scope` (required) for
+  `DataCloudflareZeroTrustAccessMtlsCertificates.accountId`,
+  `DataCloudflareZeroTrustAccessMtlsCertificates.zoneId`.
+- `DataCloudflareZeroTrustAccessMtlsHostnameSettings.scope` (required) for
+  `DataCloudflareZeroTrustAccessMtlsHostnameSettings.accountId`,
+  `DataCloudflareZeroTrustAccessMtlsHostnameSettings.zoneId`.
+- `DataCloudflareZeroTrustAccessServiceToken.scope` (required) for
+  `DataCloudflareZeroTrustAccessServiceToken.accountId`,
+  `DataCloudflareZeroTrustAccessServiceToken.zoneId`.
+- `DataCloudflareZeroTrustAccessServiceTokens.scope` (required) for
+  `DataCloudflareZeroTrustAccessServiceTokens.accountId`,
+  `DataCloudflareZeroTrustAccessServiceTokens.zoneId`.
+- `DataCloudflareZeroTrustAccessShortLivedCertificate.scope` (required) for
+  `DataCloudflareZeroTrustAccessShortLivedCertificate.accountId`,
+  `DataCloudflareZeroTrustAccessShortLivedCertificate.zoneId`.
+- `DataCloudflareZeroTrustAccessShortLivedCertificates.scope` (required) for
+  `DataCloudflareZeroTrustAccessShortLivedCertificates.accountId`,
+  `DataCloudflareZeroTrustAccessShortLivedCertificates.zoneId`.
+- `DataCloudflareZeroTrustOrganization.scope` (required) for
+  `DataCloudflareZeroTrustOrganization.accountId`,
+  `DataCloudflareZeroTrustOrganization.zoneId`.
+
+`lookup` replaces these arguments:
+
+- `DataCloudflareAccessRule.lookup` (required) for
+  `DataCloudflareAccessRule.ruleId`, `DataCloudflareAccessRule.filter`.
+- `DataCloudflareAccount.lookup` (required) for
+  `DataCloudflareAccount.accountId`, `DataCloudflareAccount.filter`.
+- `DataCloudflareAccountDnsSettingsInternalView.lookup` (required) for
+  `DataCloudflareAccountDnsSettingsInternalView.viewId`,
+  `DataCloudflareAccountDnsSettingsInternalView.filter`.
+- `DataCloudflareAccountMember.lookup` (required) for
+  `DataCloudflareAccountMember.memberId`, `DataCloudflareAccountMember.filter`.
+- `DataCloudflareAccountToken.lookup` (required) for
+  `DataCloudflareAccountToken.tokenId`, `DataCloudflareAccountToken.filter`.
+- `DataCloudflareAiGateway.lookup` (required) for `DataCloudflareAiGateway.id`,
+  `DataCloudflareAiGateway.filter`.
+- `DataCloudflareAiSearchInstance.lookup` (required) for
+  `DataCloudflareAiSearchInstance.id`, `DataCloudflareAiSearchInstance.filter`.
+- `DataCloudflareAiSearchNamespace.lookup` (required) for
+  `DataCloudflareAiSearchNamespace.name`,
+  `DataCloudflareAiSearchNamespace.filter`.
+- `DataCloudflareAiSearchToken.lookup` (required) for
+  `DataCloudflareAiSearchToken.id`, `DataCloudflareAiSearchToken.filter`.
+- `DataCloudflareApiShieldOperation.lookup` (required) for
+  `DataCloudflareApiShieldOperation.operationId`,
+  `DataCloudflareApiShieldOperation.filter`.
+- `DataCloudflareApiToken.lookup` (required) for
+  `DataCloudflareApiToken.tokenId`, `DataCloudflareApiToken.filter`.
+- `DataCloudflareCertificatePack.lookup` (required) for
+  `DataCloudflareCertificatePack.certificatePackId`,
+  `DataCloudflareCertificatePack.filter`.
+- `DataCloudflareClientCertificate.lookup` (required) for
+  `DataCloudflareClientCertificate.clientCertificateId`,
+  `DataCloudflareClientCertificate.filter`.
+- `DataCloudflareCloudforceOneRequest.lookup` (required) for
+  `DataCloudflareCloudforceOneRequest.requestId`,
+  `DataCloudflareCloudforceOneRequest.filter`.
+- `DataCloudflareConnectivityDirectoryService.lookup` (required) for
+  `DataCloudflareConnectivityDirectoryService.serviceId`,
+  `DataCloudflareConnectivityDirectoryService.filter`.
+- `DataCloudflareCustomCsr.lookup` (required) for
+  `DataCloudflareCustomCsr.customCsrId`, `DataCloudflareCustomCsr.filter`.
+- `DataCloudflareCustomHostname.lookup` (required) for
+  `DataCloudflareCustomHostname.customHostnameId`,
+  `DataCloudflareCustomHostname.filter`.
+- `DataCloudflareCustomOriginTrustStore.lookup` (required) for
+  `DataCloudflareCustomOriginTrustStore.customOriginTrustStoreId`,
+  `DataCloudflareCustomOriginTrustStore.filter`.
+- `DataCloudflareCustomSsl.lookup` (required) for
+  `DataCloudflareCustomSsl.customCertificateId`,
+  `DataCloudflareCustomSsl.filter`.
+- `DataCloudflareD1Database.lookup` (required) for
+  `DataCloudflareD1Database.databaseId`, `DataCloudflareD1Database.filter`.
+- `DataCloudflareDnsRecord.lookup` (required) for
+  `DataCloudflareDnsRecord.dnsRecordId`, `DataCloudflareDnsRecord.filter`.
+- `DataCloudflareEmailRoutingAddress.lookup` (required) for
+  `DataCloudflareEmailRoutingAddress.destinationAddressIdentifier`,
+  `DataCloudflareEmailRoutingAddress.filter`.
+- `DataCloudflareEmailRoutingRule.lookup` (required) for
+  `DataCloudflareEmailRoutingRule.ruleIdentifier`,
+  `DataCloudflareEmailRoutingRule.filter`.
+- `DataCloudflareEmailSecurityAllowPolicy.lookup` (required) for
+  `DataCloudflareEmailSecurityAllowPolicy.policyId`,
+  `DataCloudflareEmailSecurityAllowPolicy.filter`.
+- `DataCloudflareEmailSecurityBlockSender.lookup` (required) for
+  `DataCloudflareEmailSecurityBlockSender.patternId`,
+  `DataCloudflareEmailSecurityBlockSender.filter`.
+- `DataCloudflareEmailSecurityDomain.lookup` (required) for
+  `DataCloudflareEmailSecurityDomain.domainId`,
+  `DataCloudflareEmailSecurityDomain.filter`.
+- `DataCloudflareEmailSecurityImpersonationRegistry.lookup` (required) for
+  `DataCloudflareEmailSecurityImpersonationRegistry.impersonationRegistryId`,
+  `DataCloudflareEmailSecurityImpersonationRegistry.filter`.
+- `DataCloudflareEmailSecurityTrustedDomains.lookup` (required) for
+  `DataCloudflareEmailSecurityTrustedDomains.trustedDomainId`,
+  `DataCloudflareEmailSecurityTrustedDomains.filter`.
+- `DataCloudflareFilter.lookup` (required) for `DataCloudflareFilter.filterId`,
+  `DataCloudflareFilter.filter`.
+- `DataCloudflareFlagshipFlag.lookup` (required) for
+  `DataCloudflareFlagshipFlag.flagKey`, `DataCloudflareFlagshipFlag.filter`.
+- `DataCloudflareLoadBalancerPool.lookup` (required) for
+  `DataCloudflareLoadBalancerPool.poolId`,
+  `DataCloudflareLoadBalancerPool.filter`.
+- `DataCloudflareMagicTransitConnector.lookup` (required) for
+  `DataCloudflareMagicTransitConnector.connectorId`,
+  `DataCloudflareMagicTransitConnector.filter`.
+- `DataCloudflareMagicTransitSite.lookup` (required) for
+  `DataCloudflareMagicTransitSite.siteId`,
+  `DataCloudflareMagicTransitSite.filter`.
+- `DataCloudflareMoqRelay.lookup` (required) for
+  `DataCloudflareMoqRelay.relayId`, `DataCloudflareMoqRelay.filter`.
+- `DataCloudflareOrganization.lookup` (required) for
+  `DataCloudflareOrganization.organizationId`,
+  `DataCloudflareOrganization.filter`.
+- `DataCloudflareOriginCaCertificate.lookup` (required) for
+  `DataCloudflareOriginCaCertificate.certificateId`,
+  `DataCloudflareOriginCaCertificate.filter`.
+- `DataCloudflarePipelineSink.lookup` (required) for
+  `DataCloudflarePipelineSink.sinkId`, `DataCloudflarePipelineSink.filter`.
+- `DataCloudflarePipelineStream.lookup` (required) for
+  `DataCloudflarePipelineStream.streamId`,
+  `DataCloudflarePipelineStream.filter`.
+- `DataCloudflareRuleset.lookup` (required) for `DataCloudflareRuleset.id`,
+  `DataCloudflareRuleset.rulesetId`.
+- `DataCloudflareSchemaValidationSchemas.lookup` (required) for
+  `DataCloudflareSchemaValidationSchemas.schemaId`,
+  `DataCloudflareSchemaValidationSchemas.filter`.
+- `DataCloudflareSecretsStore.lookup` (required) for
+  `DataCloudflareSecretsStore.storeId`, `DataCloudflareSecretsStore.filter`.
+- `DataCloudflareSecretsStoreSecret.lookup` (required) for
+  `DataCloudflareSecretsStoreSecret.secretId`,
+  `DataCloudflareSecretsStoreSecret.filter`.
+- `DataCloudflareShare.lookup` (required) for `DataCloudflareShare.shareId`,
+  `DataCloudflareShare.filter`.
+- `DataCloudflareShareResource.lookup` (required) for
+  `DataCloudflareShareResource.shareResourceId`,
+  `DataCloudflareShareResource.filter`.
+- `DataCloudflareSpectrumApplication.lookup` (required) for
+  `DataCloudflareSpectrumApplication.appId`,
+  `DataCloudflareSpectrumApplication.filter`.
+- `DataCloudflareTokenValidationRules.lookup` (required) for
+  `DataCloudflareTokenValidationRules.ruleId`,
+  `DataCloudflareTokenValidationRules.filter`.
+- `DataCloudflareTurnstileWidget.lookup` (required) for
+  `DataCloudflareTurnstileWidget.sitekey`,
+  `DataCloudflareTurnstileWidget.filter`.
+- `DataCloudflareUserAgentBlockingRule.lookup` (required) for
+  `DataCloudflareUserAgentBlockingRule.uaRuleId`,
+  `DataCloudflareUserAgentBlockingRule.filter`.
+- `DataCloudflareUserGroup.lookup` (required) for
+  `DataCloudflareUserGroup.userGroupId`, `DataCloudflareUserGroup.filter`.
+- `DataCloudflareWebAnalyticsSite.lookup` (required) for
+  `DataCloudflareWebAnalyticsSite.siteId`,
+  `DataCloudflareWebAnalyticsSite.filter`.
+- `DataCloudflareWorker.lookup` (required) for `DataCloudflareWorker.workerId`,
+  `DataCloudflareWorker.filter`.
+- `DataCloudflareWorkersCustomDomain.lookup` (required) for
+  `DataCloudflareWorkersCustomDomain.domainId`,
+  `DataCloudflareWorkersCustomDomain.filter`.
+- `DataCloudflareWorkersKvNamespace.lookup` (required) for
+  `DataCloudflareWorkersKvNamespace.namespaceId`,
+  `DataCloudflareWorkersKvNamespace.filter`.
+- `DataCloudflareWorkersScript.lookup` (required) for
+  `DataCloudflareWorkersScript.scriptName`,
+  `DataCloudflareWorkersScript.filter`.
+- `DataCloudflareWorkflow.lookup` (required) for
+  `DataCloudflareWorkflow.workflowName`, `DataCloudflareWorkflow.filter`.
+- `DataCloudflareZeroTrustAccessAiControlsMcpPortal.lookup` (required) for
+  `DataCloudflareZeroTrustAccessAiControlsMcpPortal.id`,
+  `DataCloudflareZeroTrustAccessAiControlsMcpPortal.filter`.
+- `DataCloudflareZeroTrustAccessAiControlsMcpServer.lookup` (required) for
+  `DataCloudflareZeroTrustAccessAiControlsMcpServer.id`,
+  `DataCloudflareZeroTrustAccessAiControlsMcpServer.filter`.
+- `DataCloudflareZeroTrustAccessApplication.lookup` (required) for
+  `DataCloudflareZeroTrustAccessApplication.appId`,
+  `DataCloudflareZeroTrustAccessApplication.filter`.
+- `DataCloudflareZeroTrustAccessGroup.lookup` (required) for
+  `DataCloudflareZeroTrustAccessGroup.groupId`,
+  `DataCloudflareZeroTrustAccessGroup.filter`.
+- `DataCloudflareZeroTrustAccessIdentityProvider.lookup` (required) for
+  `DataCloudflareZeroTrustAccessIdentityProvider.identityProviderId`,
+  `DataCloudflareZeroTrustAccessIdentityProvider.filter`.
+- `DataCloudflareZeroTrustAccessInfrastructureTarget.lookup` (required) for
+  `DataCloudflareZeroTrustAccessInfrastructureTarget.targetId`,
+  `DataCloudflareZeroTrustAccessInfrastructureTarget.filter`.
+- `DataCloudflareZeroTrustAccessServiceToken.lookup` (required) for
+  `DataCloudflareZeroTrustAccessServiceToken.serviceTokenId`,
+  `DataCloudflareZeroTrustAccessServiceToken.filter`.
+- `DataCloudflareZeroTrustDeviceCustomProfile.lookup` (required) for
+  `DataCloudflareZeroTrustDeviceCustomProfile.policyId`,
+  `DataCloudflareZeroTrustDeviceCustomProfile.filter`.
+- `DataCloudflareZeroTrustDeviceIpProfile.lookup` (required) for
+  `DataCloudflareZeroTrustDeviceIpProfile.profileId`,
+  `DataCloudflareZeroTrustDeviceIpProfile.filter`.
+- `DataCloudflareZeroTrustDexTest.lookup` (required) for
+  `DataCloudflareZeroTrustDexTest.dexTestId`,
+  `DataCloudflareZeroTrustDexTest.filter`.
+- `DataCloudflareZeroTrustDnsLocation.lookup` (required) for
+  `DataCloudflareZeroTrustDnsLocation.locationId`,
+  `DataCloudflareZeroTrustDnsLocation.filter`.
+- `DataCloudflareZeroTrustGatewayPolicy.lookup` (required) for
+  `DataCloudflareZeroTrustGatewayPolicy.ruleId`,
+  `DataCloudflareZeroTrustGatewayPolicy.filter`.
+- `DataCloudflareZeroTrustGatewayProxyEndpoint.lookup` (required) for
+  `DataCloudflareZeroTrustGatewayProxyEndpoint.proxyEndpointId`,
+  `DataCloudflareZeroTrustGatewayProxyEndpoint.filter`.
+- `DataCloudflareZeroTrustList.lookup` (required) for
+  `DataCloudflareZeroTrustList.listId`, `DataCloudflareZeroTrustList.filter`.
+- `DataCloudflareZeroTrustNetworkHostnameRoute.lookup` (required) for
+  `DataCloudflareZeroTrustNetworkHostnameRoute.hostnameRouteId`,
+  `DataCloudflareZeroTrustNetworkHostnameRoute.filter`.
+- `DataCloudflareZeroTrustResourceLibraryApplication.lookup` (required) for
+  `DataCloudflareZeroTrustResourceLibraryApplication.id`,
+  `DataCloudflareZeroTrustResourceLibraryApplication.filter`.
+- `DataCloudflareZeroTrustTunnelCloudflared.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelCloudflared.tunnelId`,
+  `DataCloudflareZeroTrustTunnelCloudflared.filter`.
+- `DataCloudflareZeroTrustTunnelCloudflaredRoute.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelCloudflaredRoute.routeId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredRoute.filter`.
+- `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.virtualNetworkId`,
+  `DataCloudflareZeroTrustTunnelCloudflaredVirtualNetwork.filter`.
+- `DataCloudflareZeroTrustTunnelWarpConnector.lookup` (required) for
+  `DataCloudflareZeroTrustTunnelWarpConnector.tunnelId`,
+  `DataCloudflareZeroTrustTunnelWarpConnector.filter`.
+- `DataCloudflareZone.lookup` (required) for `DataCloudflareZone.zoneId`,
+  `DataCloudflareZone.filter`.
+- `DataCloudflareZoneLockdown.lookup` (required) for
+  `DataCloudflareZoneLockdown.lockDownsId`, `DataCloudflareZoneLockdown.filter`.
+
+The inputs and their enum types:
+
+- `DataApiShieldOperationFilter.feature` →
+  `List<DataApiShieldOperationFilterFeature>`
+- `DataCloudflareApiShieldOperation.feature` →
+  `List<DataApiShieldOperationFeature>`
+- `DataCloudflareApiShieldOperations.feature` →
+  `List<DataApiShieldOperationsFeature>`
+- `DataCloudflareD1Database.fields` → `List<DataD1DatabaseFields>`
+- `DataCloudflareD1Databases.fields` → `List<DataD1DatabasesFields>`
+- `DataCloudflareSecretsStoreSecrets.scopes` →
+  `List<DataSecretsStoreSecretsScopes>`
+- `DataCloudflareShares.resourceTypes` → `List<DataSharesResourceTypes>`
+- `DataCloudflareZeroTrustCasbFindingTypes.origins` →
+  `List<DataZeroTrustCasbFindingTypesOrigins>`
+- `DataCloudflareZeroTrustCasbFindingTypes.severities` →
+  `List<DataZeroTrustCasbFindingTypesSeverities>`
+- `DataCloudflareZeroTrustCasbFindingTypes.types` →
+  `List<DataZeroTrustCasbFindingTypes>`
+- `DataCloudflareZeroTrustCasbFindingTypes.vendors` →
+  `List<DataZeroTrustCasbFindingTypesVendors>`
+- `DataCloudflareZeroTrustTunnelCloudflaredRoutes.tunTypes` →
+  `List<DataZeroTrustTunnelCloudflaredRoutesTunTypes>`
+- `DataCloudflareZones.type` → `List<DataZonesType>`
+- `DataD1DatabaseFilter.fields` → `List<DataD1DatabaseFilterFields>`
+- `DataSecretsStoreSecretFilter.scopes` →
+  `List<DataSecretsStoreSecretFilterScopes>`
+- `DataShareFilter.resourceTypes` → `List<DataShareResourceTypes>`
+- `DataZeroTrustCasbFindingTypeFilter.origins` →
+  `List<DataZeroTrustCasbFindingTypeOrigins>`
+- `DataZeroTrustCasbFindingTypeFilter.severities` →
+  `List<DataZeroTrustCasbFindingTypeSeverities>`
+- `DataZeroTrustCasbFindingTypeFilter.types` →
+  `List<DataZeroTrustCasbFindingTypeTypes>`
+- `DataZeroTrustCasbFindingTypeFilter.vendors` →
+  `List<DataZeroTrustCasbFindingTypeVendors>`
+- `DataZeroTrustTunnelCloudflaredRouteFilter.tunTypes` →
+  `List<DataZeroTrustTunnelCloudflaredRouteTunTypes>`
+- `DataZoneFilter.type` → `List<DataZoneFilterType>`
+- `ZeroTrustAccessApplicationCustomClaims.scope` →
+  `ZeroTrustAccessApplicationCustomClaimsScope`
+
+### More Appwrite inputs with a fixed value set are enums
+
+**Breaking (`terradart_appwrite`).** 22 inputs across 13 resources now take a
+generated enum instead of a raw `String` (or a `List` of enum members instead of
+a `TfArg<List<String>>` on `AppwriteProjectEnvironment.resources`), after the
+provider-hint extractor was taught to read non-literal `stringvalidator.OneOf`
+value sets and stop computed type names from overwriting literal ones.
+
+Pass a member with a dot shorthand (`.site`, `.a`, `.deny`). A value the enum
+does not list goes through `.arg(.literal(...))`. Single values still take
+`.variable(...)` and `.expression(...)`. For `AppwriteProjectEnvironment.resources`,
+pass a plain Dart list of enum members, and wrap a whole list, such as a
+variable, in `[.allOf(...)]`. The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .literal('site'))` | `AppwriteProxyRule('r', domain: .literal('app.example.com'), type: .site)` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .literal(['user', 'database']))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: [.user, .database])` |
+| `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: .variable('env_resources'))` | `AppwriteProjectEnvironment('staging', name: .literal('staging'), resources: [.allOf(.variable('env_resources'))])` |
+| `AppwriteWafRule('block', name: .literal('block'), type: .literal('deny'))` | `AppwriteWafRule('block', name: .literal('block'), type: .deny)` |
+| `AppwriteProjectOauthProvider('gh', providerId: .literal('github'))` | `AppwriteProjectOauthProvider('gh', providerId: .github)` |
+
+The inputs and their enum types:
+
+- `AppwriteAnalyticsProperty.type` → `AnalyticsPropertyType`
+- `AppwriteApp.type` → `AppType`
+- `AppwriteAuthUserTarget.providerType` → `AuthUserTargetProviderType`
+- `AppwriteDomainRecord.type` → `DomainRecordType`
+- `AppwriteMonitor.method` → `MonitorMethod`
+- `AppwriteMonitor.record` → `MonitorRecord`
+- `AppwriteMonitor.severity` → `MonitorSeverity`
+- `AppwriteMonitor.tlsMode` → `MonitorTlsMode`
+- `AppwriteMonitor.type` → `MonitorType`
+- `AppwriteProjectEmailTemplate.locale` → `ProjectEmailTemplateLocale`
+- `AppwriteProjectEmailTemplate.type` → `ProjectEmailTemplateType`
+- `AppwriteProjectEnvironment.resources` → `List<ProjectEnvironmentResources>`
+- `AppwriteProjectLdap.encryption` → `ProjectLdapEncryption`
+- `AppwriteProjectOauthProvider.providerId` → `ProjectOauthProviderName`
+- `AppwriteProjectPlatform.type` → `ProjectPlatformType`
+- `AppwriteProjectSmtp.secure` → `ProjectSmtpSecure`
+- `AppwriteProxyRule.redirectResourceType` → `ProxyRuleRedirectResourceType`
+- `AppwriteProxyRule.type` → `ProxyRuleType`
+- `AppwriteWafRule.challengeType` → `WafRuleChallengeType`
+- `AppwriteWafRule.resourceType` → `WafRuleResourceType`
+- `AppwriteWafRule.strategy` → `WafRuleStrategy`
+- `AppwriteWafRule.type` → `WafRuleAction`
+
+### Sealed exclusive arguments in `terradart_appwrite`
+
+**Breaking (`terradart_appwrite`).** Exclusive inputs on two resources and two
+data sources now take a sealed argument instead of separate optional parameters:
+
+- `AppwriteMonitor`: `domain`, `host` and `url` are replaced by the optional
+  sealed `target` (`MonitorTarget`: `.domain(...)`, `.host(...)`, `.url(...)`).
+- `AppwriteProjectPlatform`: `applicationId`, `bundleIdentifier`, `hostname`,
+  `packageIdentifierName` and `packageName` are replaced by the required sealed
+  `identifier` (`ProjectPlatformIdentifier`: `.applicationId(...)`,
+  `.bundleIdentifier(...)`, `.hostname(...)`, `.packageIdentifierName(...)`,
+  `.packageName(...)`).
+- `DataAppwriteDomain`: `domain` and `id` are replaced by the required sealed
+  `identifier` (`DataDomainIdentifier`: `.domain(...)`, `.id(...)`).
+- `DataAppwriteProxyRule`: `domain` and `id` are replaced by the required sealed
+  `identifier` (`DataProxyRuleIdentifier`: `.domain(...)`, `.id(...)`).
+
+The Terraform JSON is unchanged.
+
+| Before | After |
+|---|---|
+| `AppwriteMonitor('api', name: .literal('api'), type: .literal('http'), url: .literal('https://example.com'))` | `AppwriteMonitor('api', name: .literal('api'), type: .http, target: .url(.literal('https://example.com')))` |
+| `AppwriteProjectPlatform('web', name: .literal('web'), type: .literal('web'), hostname: .literal('app.example.com'))` | `AppwriteProjectPlatform('web', name: .literal('web'), type: .web, identifier: .hostname(.literal('app.example.com')))` |
+| `DataAppwriteDomain('main', domain: .literal('example.com'))` | `DataAppwriteDomain('main', identifier: .domain(.literal('example.com')))` |
+| `DataAppwriteProxyRule('dash', domain: .literal('app.example.com'))` | `DataAppwriteProxyRule('dash', identifier: .domain(.literal('app.example.com')))` |
 
 ## 0.38.x → 0.39.0
 

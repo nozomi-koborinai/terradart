@@ -82,7 +82,7 @@ For full guides, see [terradart.dev/docs](https://terradart.dev/docs/getting-sta
 
 ```yaml
 dependencies:
-  terradart_core: ^0.39.0
+  terradart_core: ^0.40.0
 ```
 
 Check [pub.dev](https://pub.dev/packages/terradart_core) for the latest patch. Read [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md) before minor bumps.

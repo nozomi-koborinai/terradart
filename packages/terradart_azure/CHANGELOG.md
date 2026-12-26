@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`hashicorp/azurerm` 5.16.0).
+- **Breaking:** 2,240 inputs that name another resource, inside nested blocks too, take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#azure-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking:** `type` of every managed `identity` block is an enum, such as `.systemAssigned`. So are 87 more inputs, and four exclusive pairs are one sealed argument. See [MIGRATING.md](../../MIGRATING.md#azure-managed-identity-identitytype-inputs-are-enums) and [MIGRATING.md](../../MIGRATING.md#azure-delegated-schema-enums-and-sealed-groups).
+- **Breaking:** write-only inputs, such as `valueWo` on `KeyVaultSecretValue`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
+
 ## 0.39.0 - 2026-12-24
 
 - **Breaking (provider 5.16.0):** `AzurermOracleCloudVmCluster.licenseModel` takes `OracleCloudVmClusterLicenseModel`, and `OracleExadataInfrastructureMaintenanceWindow.patchingMode` takes `OracleExadataInfrastructurePatchingMode`, instead of a string. The Terraform JSON for the same values is unchanged. See [MIGRATING.md](../../MIGRATING.md#azure-provider-5160).

@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.40.0 - 2026-12-26
 
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`appwrite/appwrite` 2.9.0).
+- **Breaking:** 27 more inputs that name another resource take its `RefTo<R>` instead of a string, `domainId` on `AppwriteDomainRecord` among them. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references, enum members or permissions is a plain Dart list: `permissions: [.read(.any)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking:** 22 inputs with a fixed value set take an enum, and `AppwriteMonitor`, `AppwriteProjectPlatform`, `DataAppwriteDomain` and `DataAppwriteProxyRule` take one sealed argument in place of exclusive ones. See [MIGRATING.md](../../MIGRATING.md#more-appwrite-inputs-with-a-fixed-value-set-are-enums) and [MIGRATING.md](../../MIGRATING.md#sealed-exclusive-arguments-in-terradart_appwrite).
 - `MessagingProviderType` gains `ses` and `appwrite`, the two types of `AppwriteMessagingProvider` it lacked. The provider has accepted both since 2.6.0.
 
 ## 0.39.0 - 2026-12-24

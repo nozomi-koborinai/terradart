@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to file. terradart is **alpha** on
-        **0.39.x** today. Single-maintainer;
+        Thanks for taking the time to file. terradart is **beta** on
+        **0.40.x** today. Single-maintainer;
         triage is best-effort. See https://terradart.dev/docs/status/
 
         Feature requests are welcome — no timeline promises, but they help

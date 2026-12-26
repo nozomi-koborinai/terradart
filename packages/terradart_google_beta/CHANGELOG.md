@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`hashicorp/google-beta` 8.12.0).
+- **Breaking:** 33 inputs that name another resource take its `RefTo<R>` instead of a string. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#google-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references, enum members or principals is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** write-only inputs, such as `apiKeyWo` on `FirebaseAiLogicConfigApiKey`, take `Sensitive<T>`. Pass a sensitive variable, because a `.literal(...)` no longer compiles there. See [MIGRATING.md](../../MIGRATING.md#write-only-inputs-take-sensitivet).
+
 ## 0.39.0 - 2026-12-24
 
 - No API changes and no provider pin moves (`hashicorp/google-beta` 8.12.0). The generated files are reordered and carry no `// ignore:` comments.

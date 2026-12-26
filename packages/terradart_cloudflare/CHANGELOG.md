@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.40.0 - 2026-12-26
+
+- First beta release. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example. No provider pin moves (`cloudflare/cloudflare` 5.30.0).
+- **Breaking:** 218 more inputs that name another resource take its `RefTo<R>` instead of a string, `bucketName` on the R2 bucket resources among them. Pass the `ref` where you passed an attribute, and wrap any other `TfArg<String>` in `.arg(...)`. See [MIGRATING.md](../../MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
+- **Breaking:** a list of references or enum members is a plain Dart list: `[a.ref, b.ref]`. Drop the `.literal(...)` around it, and pass a whole list that Terraform resolves as `[.allOf(handle)]`. See [MIGRATING.md](../../MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking:** enum member names keep the word breaks of the Terraform value: `ReadWrite` is `.readWrite`, not `.readwrite`. See [MIGRATING.md](../../MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking:** 17 factories take one sealed `scope`, `vendor` or `lookup` in place of exclusive optional arguments. See [MIGRATING.md](../../MIGRATING.md#cloudflare-exclusive-groups-are-one-sealed-argument).
+- **Breaking:** 77 data sources take one required `lookup`, and 14 resources and 30 data sources take one required `scope` in place of `accountId` and `zoneId`. 22 data source inputs take a list of enum members. See [MIGRATING.md](../../MIGRATING.md#cloudflare-scope-and-lookup-are-sealed-arguments).
+
 ## 0.39.0 - 2026-12-24
 
 - **Breaking (provider 5.30.0):** ten resources and data sources change. See [MIGRATING.md](../../MIGRATING.md#cloudflare-provider-5300) for each rewrite.

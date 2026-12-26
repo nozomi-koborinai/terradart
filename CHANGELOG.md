@@ -6,9 +6,62 @@ Per-package changelogs live alongside each package and are the system of record 
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-26
+
+Lockstep release across the thirteen packages, and the first beta. The API shape is settled, and CI checks the [beta criteria](https://terradart.dev/docs/status/#beta-criteria) on every pull request.
+
+**Breaking** for the Dart APIs of `terradart_core`, `terradart_google`, `terradart_google_beta`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare` and `terradart_appwrite`. Most Stacks need edits. [Upgrading](https://terradart.dev/docs/upgrading/) shows each kind of edit with an example, and [MIGRATING.md](MIGRATING.md#039x--0400) lists every changed input. GitHub does not render a file of that size, so open it with **Raw** and search for the name of your argument. The other six packages have no breaking changes.
+
+What to change, in short:
+
+1. Pass a resource's `ref` where you passed its `id`, `name` or `arn`.
+2. Write a list of references or enum members as a plain Dart list: `[a.ref, b.ref]`, not `.literal([...])`.
+3. Rename enum members to their new spelling: `.secureString`, not `.securestring`.
+4. Pass a write-only secret from a sensitive variable, never as a literal.
+5. On AWS, drop the list around a block that the provider takes once, and pass the blocks that are now required.
+6. Use the enum member or the sealed variant where the compiler reports a string or an argument that is gone: `lookup: .name(...)` on many AWS and Cloudflare data sources, `scope: .accountId(...)` on Cloudflare.
+
+The Terraform JSON stays the same, with two exceptions: a `ref` that emits another attribute than the one you passed, and a secret that moves from a literal to a variable. Read `terradart plan` before you apply. No provider pin moves, and no factory of the published packages is added or removed.
+
+### Changed
+
+- **Breaking: inputs that name another resource take `RefTo<R>`.** About 5,700 inputs took a string. Some reference inputs still do, each with its reason in [`tool/reference_debt.yaml`](tool/reference_debt.yaml).
+  - `terradart_google` and `terradart_google_beta` (#1122, #1123, #1125, #1138): 1,014 and 33 inputs. See [MIGRATING.md](MIGRATING.md#google-inputs-that-name-another-resource-take-reftor).
+  - `terradart_aws` (#1127, #1139): 2,193 inputs. See [MIGRATING.md](MIGRATING.md#aws-inputs-that-name-another-resource-take-reftor). The `functionName` of the `AwsLambdaweb*` factories now takes an `AwsLambdawebFunction`, not an `AwsLambdaFunction` (#1154).
+  - `terradart_azure` (#1118, #1122, #1129, #1137): 2,240 inputs, inside nested blocks too. See [MIGRATING.md](MIGRATING.md#azure-inputs-that-name-another-resource-take-reftor).
+  - `terradart_cloudflare` and `terradart_appwrite` (#1134, #1136): 218 and 27 inputs. See [MIGRATING.md](MIGRATING.md#more-cloudflare-and-appwrite-inputs-that-name-another-resource-take-reftor).
+- **Breaking: a list of references, enum members, IAM principals or Appwrite permissions is a plain Dart list** (#1157). 1,009 list inputs across six provider packages. A whole list that Terraform resolves goes in as `[.allOf(handle)]`, also beside single members. The `EnumList` type of `terradart_core` is gone: write `List<E>`. A list of strings or numbers still takes `.literal([...])`. See [MIGRATING.md](MIGRATING.md#a-list-of-references-enum-members-principals-or-permissions-is-a-plain-dart-list).
+- **Breaking: enum member names keep word breaks** (`terradart_google`, `terradart_aws`, `terradart_azure`, `terradart_cloudflare`, `terradart_appwrite`, #1146). `ReadWrite` is `.readWrite`, not `.readwrite`. 3,204 members of 1,025 enums. See [MIGRATING.md](MIGRATING.md#enum-member-names-keep-word-breaks).
+- **Breaking: write-only inputs take `Sensitive<T>`** (`terradart_google`, `terradart_google_beta`, `terradart_aws`, `terradart_azure`, #1145). A `.literal(...)` no longer compiles there, so a password never lands in the Terraform JSON. See [MIGRATING.md](MIGRATING.md#write-only-inputs-take-sensitivet).
+- **Breaking: AWS blocks follow the provider's limits** (`terradart_aws`, #1148). 1,641 blocks that the provider takes once take one helper, not a list, and 378 blocks that it requires are `required`. See [MIGRATING.md](MIGRATING.md#aws-blocks-that-take-one-helper-and-blocks-that-are-required).
+- **Breaking: more fixed value sets are enums, and more exclusive inputs are one sealed argument.**
+  - `terradart_aws` (#1149, #1154, #1156): among them `status` on `S3BucketVersioningConfiguration` and `type` on `AwsS3DirectoryBucket`. `AwsRoute` takes one `destination` and one `target`. See [MIGRATING.md](MIGRATING.md#more-aws-inputs-are-enums-or-sealed-choices), [MIGRATING.md](MIGRATING.md#remaining-aws-closed-value-sets-and-package-level-sealed-choices) and [MIGRATING.md](MIGRATING.md#curated-aws-backlog-overrides-and-lambda-web-function-references).
+  - `terradart_azure` (#1151, #1155): `type` of every managed `identity` block, 87 inputs of cost management, NetApp buckets, deployment scripts and similar resources, and four sealed groups. See [MIGRATING.md](MIGRATING.md#azure-managed-identity-identitytype-inputs-are-enums) and [MIGRATING.md](MIGRATING.md#azure-delegated-schema-enums-and-sealed-groups).
+  - `terradart_cloudflare` (#1144): 17 factories take `scope`, `vendor` or `lookup`. See [MIGRATING.md](MIGRATING.md#cloudflare-exclusive-groups-are-one-sealed-argument).
+  - `terradart_appwrite` (#1141, #1147): 22 inputs, and a sealed argument on four factories. See [MIGRATING.md](MIGRATING.md#more-appwrite-inputs-with-a-fixed-value-set-are-enums) and [MIGRATING.md](MIGRATING.md#sealed-exclusive-arguments-in-terradart_appwrite).
+  - `terradart_google` (#1153): six types, among them `CloudRunV2InstanceEnv` and `GoogleDataflowFlexTemplateJob`. See [MIGRATING.md](MIGRATING.md#curated-google-backlog-factories).
+- **Breaking: data sources follow the provider's value sets and exclusive groups** (#1158). Pass `lookup: .name(...)` where you passed `name:`.
+  - `terradart_aws`: 121 inputs take an enum, such as `effect: .allow` in an IAM policy document. 55 data sources take their exclusive inputs as one sealed argument, which is `lookup` on 44 of them. 19 more nested blocks of resources are `required`. See [MIGRATING.md](MIGRATING.md#aws-data-sources-take-enums-and-one-sealed-lookup).
+  - `terradart_cloudflare`: 77 data sources take one required `lookup`, and 14 resources and 30 data sources take one required `scope` in place of `accountId` and `zoneId`, among them `CloudflareZeroTrustAccessApplication` and `CloudflareLogpushJob`. 22 data source inputs take a list of enum members. The enum `ZeroTrustAccessApplicationScope` is `ZeroTrustAccessApplicationCustomClaimsScope` now. See [MIGRATING.md](MIGRATING.md#cloudflare-scope-and-lookup-are-sealed-arguments).
+- **`terradart migrate` writes the new forms.** It also resolves a splat, a `for`, `values`, `element`, `one` or `concat` over a literal `count` or `for_each` to the `ref` of each instance (`terradart_migrate`, #1142).
+- **Tooling** (`tool/`). The weekly provider update no longer merges by itself when it adds an input that may name a resource (#1140). CI fails on such an input without a type or a reason (#1125), on a provider input that no constructor takes (#1109), and on a breaking API change without a `MIGRATING.md` entry (#1106). New commands check the release and write its notes (#1108, #1112).
+
 ### Added
 
-- **397 Google inputs that no constructor took** (`terradart_google`), on 288 resources and one data source. 208 of them are `deletionPolicy`, for example on `GooglePubsubTopic`, `GoogleStorageBucket` and `GoogleSqlDatabaseInstance`. The other 189 include `customerManagedKey` and `redisConfigs` on `GoogleRedisInstance`, `sourceDisk` and `provisionedIops` on `GoogleComputeDisk`, and `labels` on Dataplex types. Every argument is optional, so existing code compiles unchanged and the Terraform JSON stays the same.
+- **`terradart_supabase`** (#1097, #1098). A factory for each of the 7 resources and 4 data sources of `supabase/supabase` 1.13.0. Its 0.39.0 went to pub.dev after the 0.39.0 release of the other packages, so this is its first lockstep release. `terradart migrate` translates Supabase modules.
+- **397 Google inputs that no constructor took** (`terradart_google`, #1114), on 288 resources and one data source. 208 of them are `deletionPolicy`, for example on `GooglePubsubTopic`, `GoogleStorageBucket` and `GoogleSqlDatabaseInstance`. The other 189 include `customerManagedKey` and `redisConfigs` on `GoogleRedisInstance`, `sourceDisk` and `provisionedIops` on `GoogleComputeDisk`, and `labels` on Dataplex types. Every argument is optional.
+- **Two messaging provider types** (`terradart_appwrite`, #1105). `MessagingProviderType` gains `ses` and `appwrite`.
+
+### Fixed
+
+- `terradart migrate` reads an attribute in brackets, such as `aws_vpc.main["id"]`, like `aws_vpc.main.id`. It synthesized an invalid expression (`terradart_migrate`, #1142).
+
+### Docs
+
+- The README, the website and the package READMEs describe Terradart as beta. [Status](https://terradart.dev/docs/status/) lists the beta criteria and what they leave out, and [Upgrading](https://terradart.dev/docs/upgrading/) covers 0.40.0.
+- The 241 generated factories that no one had reviewed are reviewed, and many gained class docs on behavior that the schema does not show (#1143, #1144, #1147, #1153, #1154).
+- Rewrote the README, the website docs and the pub.dev descriptions for readability (#1128), and spelled the product name Terradart (#1124).
+- Added a Managed Service for Apache Kafka quickstart (#1119) and a Supabase quickstart (#1098).
 
 ## [0.39.0] - 2026-12-24
 

@@ -10,8 +10,8 @@ description: terradart_supabase — the supabase/supabase provider as typed Dart
 ```yaml
 # pubspec.yaml
 dependencies:
-  terradart_core: ^0.39.0
-  terradart_supabase: ^0.39.0
+  terradart_core: ^0.40.0
+  terradart_supabase: ^0.40.0
 ```
 
 ## Credentials

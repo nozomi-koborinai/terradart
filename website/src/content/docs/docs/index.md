@@ -5,7 +5,7 @@ description: Guides for Terradart — cloud infrastructure in typed Dart, from t
 
 Terradart lets you write your infrastructure and your app in one typed Dart codebase. A `Stack` synthesizes standard Terraform JSON for Google Cloud, AWS, Azure, Cloudflare, Appwrite and Supabase, and the values your app needs reach it as a generated Dart file instead of copied strings.
 
-Guides track the **0.39.x** line on pub.dev. Every Dart snippet on this site compiles against it in CI.
+Guides track the **0.40.x** line on pub.dev. Every Dart snippet on this site compiles against it in CI.
 
 ## Start
 
@@ -50,5 +50,5 @@ Pick the guide for where you start. Each is one path you can paste, from `dart i
 ## Project
 
 - [Upgrading](/docs/upgrading/) — breaking changes in the current minor; read before every minor bump
-- [Status & versioning](/docs/status/) — alpha, path to beta, 1.0
+- [Status & versioning](/docs/status/) — what beta promises, and the way to 1.0
 - [README](https://github.com/nozomi-koborinai/terradart/blob/main/README.md), [examples](https://github.com/nozomi-koborinai/terradart/tree/main/examples) and [cookbook](https://github.com/nozomi-koborinai/terradart/tree/main/cookbook) on GitHub
