@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_dashboard_chart.dart'
+    show GoogleChronicleDashboardChart;
+
 /// Sensitive field paths for `google_chronicle_native_dashboard`.
 const Set<String> _googleChronicleNativeDashboardSensitive = <String>{};
 
@@ -298,7 +301,7 @@ final class ChronicleNativeDashboardCharts {
     this.chartLayout,
   });
 
-  final TfArg<String>? dashboardChart;
+  final RefTo<GoogleChronicleDashboardChart>? dashboardChart;
 
   final TfArg<List<String>>? filtersIds;
 
@@ -306,7 +309,7 @@ final class ChronicleNativeDashboardCharts {
 
   @internal
   Map<String, Object?> encode() => {
-    'dashboard_chart': ?dashboardChart?.toTfJson(),
+    'dashboard_chart': ?dashboardChart?.encodeAs('name').toTfJson(),
     'filters_ids': ?filtersIds?.toTfJson(),
     'chart_layout': ?chartLayout?.encode(),
   };

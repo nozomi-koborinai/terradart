@@ -1472,11 +1472,11 @@ final class DataprocClusterAuxiliaryServicesConfigMetastoreConfig {
 final class DataprocClusterSparkHistoryServerConfig {
   const DataprocClusterSparkHistoryServerConfig({this.dataprocCluster});
 
-  final TfArg<String>? dataprocCluster;
+  final RefTo<GoogleDataprocCluster>? dataprocCluster;
 
   @internal
   Map<String, Object?> encode() => {
-    'dataproc_cluster': ?dataprocCluster?.toTfJson(),
+    'dataproc_cluster': ?dataprocCluster?.encodeAs('id').toTfJson(),
   };
 }
 

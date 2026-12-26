@@ -7,6 +7,11 @@ import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_network_attachment.dart'
     show GoogleComputeNetworkAttachment;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
+import '../compute/google_compute_storage_pool.dart'
+    show GoogleComputeStoragePool;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -328,13 +333,13 @@ final class ComputeInstanceFromTemplateInitializeParams {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<String>>? resourcePolicies;
+  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
 
   final TfArg<num>? size;
 
-  final TfArg<String>? snapshot;
+  final RefTo<GoogleComputeSnapshot>? snapshot;
 
-  final TfArg<String>? storagePool;
+  final RefTo<GoogleComputeStoragePool>? storagePool;
 
   final TfArg<String>? type;
 
@@ -354,10 +359,10 @@ final class ComputeInstanceFromTemplateInitializeParams {
     'provisioned_throughput': ?provisionedThroughput?.toTfJson(),
     'replica_zones': ?replicaZones?.toTfJson(),
     'resource_manager_tags': ?resourceManagerTags?.toTfJson(),
-    'resource_policies': ?resourcePolicies?.toTfJson(),
+    'resource_policies': ?resourcePolicies?.encodeAs('id').toTfJson(),
     'size': ?size?.toTfJson(),
-    'snapshot': ?snapshot?.toTfJson(),
-    'storage_pool': ?storagePool?.toTfJson(),
+    'snapshot': ?snapshot?.encodeAs('name').toTfJson(),
+    'storage_pool': ?storagePool?.encodeAs('id').toTfJson(),
     'type': ?type?.toTfJson(),
     'source_image_encryption_key': ?sourceImageEncryptionKey?.encode(),
     'source_snapshot_encryption_key': ?sourceSnapshotEncryptionKey?.encode(),
@@ -1310,7 +1315,7 @@ final class GoogleComputeInstanceFromTemplate extends Resource {
     TfArg<String>? hostname,
     ComputeInstanceFromTemplateKeyRevocationActionType? keyRevocationActionType,
     TfArg<String>? minCpuPlatform,
-    TfArg<List<String>>? resourcePolicies,
+    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
     TfArg<String>? project,
     ComputeInstanceFromTemplateAdvancedMachineFeatures? advancedMachineFeatures,
     List<ComputeInstanceFromTemplateAttachedDisk>? attachedDisk,
@@ -1354,7 +1359,7 @@ final class GoogleComputeInstanceFromTemplate extends Resource {
            'hostname': ?hostname,
            'key_revocation_action_type': ?keyRevocationActionType,
            'min_cpu_platform': ?minCpuPlatform,
-           'resource_policies': ?resourcePolicies,
+           'resource_policies': ?resourcePolicies?.encodeAs('self_link'),
            'project': ?project,
            if (advancedMachineFeatures != null)
              'advanced_machine_features': TfArg.literal(

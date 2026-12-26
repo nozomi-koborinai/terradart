@@ -136,7 +136,6 @@ google_compute_region_url_map.path_matcher.route_rules.match_rules.query_paramet
 google_compute_region_url_map.path_matcher.route_rules.match_rules.regex_match: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.route_rules.route_action.url_rewrite.path_prefix_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_region_url_map.path_matcher.route_rules.route_action.url_rewrite.path_template_rewrite: names sibling inputs of a mutual-exclusion or union group, not values
-google_compute_router_interface.interconnect_attachment: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_service_attachment.consumer_accept_lists.endpoint_url: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_service_attachment.consumer_accept_lists.project_id_or_num: names sibling inputs of a mutual-exclusion or union group, not values
 google_compute_url_map.default_route_action.cache_policy.cache_key_policy.excluded_query_parameters: names sibling inputs of a mutual-exclusion or union group, not values
@@ -248,8 +247,6 @@ google_data_loss_prevention_job_trigger.inspect_job.storage_config.hybrid_option
 google_gke_backup_restore_plan.restore_config.transformation_rules.resource_filter.namespaces: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_healthcare_fhir_store.validation_config.enabled_implementation_guides: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_hypercomputecluster_cluster.orchestrator.slurm.default_partition: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_grpc_route.gateways: the cue describes how listed or user-supplied entries match, not a fixed value set
-google_network_services_grpc_route.meshes: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_network_services_tls_route.target_proxies: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_os_config_patch_deployment.instance_filter.instance_name_prefixes: the cue describes how listed or user-supplied entries match, not a fixed value set
 google_storage_transfer_job.replication_spec.object_conditions.include_prefixes: the cue describes how listed or user-supplied entries match, not a fixed value set

@@ -9209,6 +9209,156 @@ attribute its `ref` emits, and the inputs that take it.
 - `AzurermSpringCloudStorage`, `name`:
   `SpringCloudAppCustomPersistentDisk.storageName`.
 
+### More Google inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_google`, `terradart_google_beta`).** 33 more inputs of
+`terradart_google` and 2 more inputs of `terradart_google_beta` that took a
+`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
+they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).domainName, ...)` | `GoogleActiveDirectoryDomainTrust('trust', domain: GoogleActiveDirectoryDomain('ad', ...).ref, ...)` |
+| `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).selfLink, ...)` | `GoogleComputeRouterInterface('iface', interconnectAttachment: GoogleComputeInterconnectAttachment('vlan', ...).ref, ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).id.interpolation]), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([GoogleNetworkServicesMesh('app', ...).ref]), ...)` |
+| `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal(['projects/p/locations/global/meshes/app']), ...)` | `GoogleNetworkServicesGrpcRoute('grpc', meshes: .literal([.literal('projects/p/locations/global/meshes/app')]), ...)` |
+| `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).selfLink)` | `ComputeInstanceFromMachineImageNetworkInterface(securityPolicy: GoogleComputeRegionSecurityPolicy('edge', ...).ref)` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_google/active_directory.dart`
+
+- `GoogleActiveDirectoryDomain`, `domain_name`:
+  `GoogleActiveDirectoryDomainTrust.domain`.
+
+#### `terradart_google/apigee.dart`
+
+- `GoogleApigeeEnvironment`, `name`:
+  `GoogleApigeeApiProduct.environments`.
+
+#### `terradart_google/backup_dr.dart`
+
+- `GoogleBackupDrBackupVault`, `backup_vault_id`:
+  `DataGoogleBackupDrDataSources.backupVaultId`.
+
+#### `terradart_google/ces.dart`
+
+- `GoogleCesGuardrail`, `id`:
+  `GoogleCesApp.guardrails`.
+
+#### `terradart_google/chronicle.dart`
+
+- `GoogleChronicleDashboardChart`, `name`:
+  `ChronicleNativeDashboardCharts.dashboardChart`.
+
+#### `terradart_google/cloud_run.dart`
+
+- `GoogleSqlDatabaseInstance`, `connection_name`:
+  `CloudRunV2InstanceCloudSqlInstance.instances`.
+
+#### `terradart_google/cloud_sql.dart`
+
+- `GoogleSqlDatabase`, `name`:
+  `SqlDatabaseInstanceClone.databaseNames`.
+
+#### `terradart_google/clouddeploy.dart`
+
+- `GoogleClouddeployTarget`, `name`:
+  `ClouddeployTargetMultiTarget.targetIds`.
+
+#### `terradart_google/compute.dart`
+
+- `GoogleComputeInterconnect`, `id`:
+  `ComputeInterconnectGroupInterconnects.interconnect`,
+  `ComputeWireGroupInterconnects.interconnect`.
+- `GoogleComputeInterconnectAttachment`, `self_link`:
+  `ComputeInterconnectAttachmentGroupAttachments.attachment`,
+  `GoogleComputeRouterInterface.interconnectAttachment`.
+- `GoogleComputeInterconnectGroup`, `id`:
+  `GoogleComputeInterconnectAttachmentGroup.interconnectGroup`.
+- `GoogleComputeResourcePolicy`, `id`:
+  `ComputeInstanceFromTemplateInitializeParams.resourcePolicies`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `GoogleComputeInstanceFromTemplate.resourcePolicies`.
+- `GoogleComputeSnapshot`, `name`:
+  `ComputeInstanceFromTemplateInitializeParams.snapshot`.
+- `GoogleComputeStoragePool`, `id`:
+  `ComputeInstanceFromTemplateInitializeParams.storagePool`.
+
+#### `terradart_google/database_migration.dart`
+
+- `GoogleAlloydbCluster`, `cluster_id`:
+  `DatabaseMigrationServiceConnectionProfilePostgresql.alloydbClusterId`.
+
+#### `terradart_google/dataproc.dart`
+
+- `GoogleDataprocCluster`, `id`:
+  `DataprocClusterSparkHistoryServerConfig.dataprocCluster`.
+
+#### `terradart_google/design.dart`
+
+- `GoogleDesignCenterSpace`, `space_id`:
+  `GoogleDesignCenterApplication.space`.
+
+#### `terradart_google/dialogflow.dart`
+
+- `GoogleDialogflowCxSecuritySettings`, `id`:
+  `GoogleDialogflowCxWebhook.securitySettings`.
+
+#### `terradart_google/discovery_engine.dart`
+
+- `GoogleDiscoveryEngineDataStore`, `name`:
+  `DiscoveryEngineControlBoostAction.dataStore`,
+  `DiscoveryEngineControlFilterAction.dataStore`,
+  `DiscoveryEngineControlPromoteAction.dataStore`.
+
+#### `terradart_google/dlp.dart`
+
+- `GoogleDataLossPreventionDeidentifyTemplate`, `id`:
+  `DataLossPreventionJobTriggerTransformationConfig.deidentifyTemplate`.
+
+#### `terradart_google/network.dart`
+
+- `GoogleNetworkConnectivityGroup`, `id`:
+  `GoogleNetworkConnectivitySpoke.group`.
+- `GoogleNetworkConnectivityHub`, `id`:
+  `GoogleNetworkConnectivityTransport.hub`.
+- `GoogleNetworkSecurityTlsInspectionPolicy`, `id`:
+  `GoogleNetworkSecurityFirewallEndpointAssociation.tlsInspectionPolicy`.
+- `GoogleNetworkServicesGateway`, `id`:
+  `GoogleNetworkServicesGrpcRoute.gateways`.
+- `GoogleNetworkServicesMesh`, `id`:
+  `GoogleNetworkServicesGrpcRoute.meshes`.
+
+#### `terradart_google/oracle.dart`
+
+- `GoogleOracleDatabaseAutonomousDatabase`, `name`:
+  `OracleDatabaseAutonomousDatabaseSourceConfig.autonomousDatabase`.
+- `GoogleOracleDatabaseCloudVmCluster`, `cloud_vm_cluster_id`:
+  `DataGoogleOracleDatabaseDbNodes.cloudVmCluster`.
+
+#### `terradart_google/vertex_ai.dart`
+
+- `GoogleVertexAiPersistentResource`, `name`:
+  `VertexAiCustomJobSpec.persistentResourceId`.
+
+#### `terradart_google_beta/compute.dart`
+
+- `GoogleComputeRegionSecurityPolicy`, `self_link`:
+  `ComputeInstanceFromMachineImageNetworkInterface.securityPolicy`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `GoogleComputeInstanceFromMachineImage.resourcePolicies`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0
