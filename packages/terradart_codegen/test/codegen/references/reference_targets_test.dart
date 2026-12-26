@@ -196,7 +196,7 @@ void main() {
       final vm = r.byResource['google_x_vm']!;
       expect(vm.keys, unorderedEquals(['network', 'networks', 'nic.network']));
       expect(vm['network']!.dartType, 'RefTo<GoogleXNetwork>');
-      expect(vm['networks']!.dartType, 'TfArg<List<RefTo<GoogleXNetwork>>>');
+      expect(vm['networks']!.dartType, 'List<RefTo<GoogleXNetwork>>');
       expect(vm['network']!.attribute, 'self_link');
       expect(
         vm['network']!.import,
@@ -787,7 +787,7 @@ hashicorp/google:
         contains("import '../x/google_x_network.dart' show GoogleXNetwork;"),
       );
       expect(src, contains('RefTo<GoogleXNetwork>? network'));
-      expect(src, contains('TfArg<List<RefTo<GoogleXNetwork>>>? networks'));
+      expect(src, contains('List<RefTo<GoogleXNetwork>>? networks'));
       expect(src, contains("'network': ?network?.encodeAs('self_link')"));
       expect(src, contains("'networks': ?networks?.encodeAs('self_link')"));
       expect(src, contains('final RefTo<GoogleXNetwork> network;'));
@@ -1496,7 +1496,7 @@ hashicorp/google:
       expect(member.dartType, 'IamPrincipal');
       expect(member.encode, isEmpty);
       final list = r.byResource['google_y_topic_iam_binding']!['members']!;
-      expect(list.dartType, 'TfArg<List<IamPrincipal>>');
+      expect(list.dartType, 'List<IamPrincipal>');
     });
 
     test('blocks with a computed member get a principal getter', () {
@@ -1572,7 +1572,8 @@ hashicorp/google:
       expect(member, contains('required IamPrincipal member,'));
       expect(member, contains("'member': member}"));
       final binding = emit('google_y_topic_iam_binding');
-      expect(binding, contains('required TfArg<List<IamPrincipal>> members,'));
+      expect(binding, contains('required List<IamPrincipal> members,'));
+      expect(binding, contains("'members': members.encode()"));
 
       final entry = buildMigrateEntry(
         tfType: 'google_y_account',
@@ -1593,6 +1594,7 @@ hashicorp/google:
       final slot = slots.singleWhere((s) => s.tfName == 'members');
       expect(slot.kind, MigrateSlotKind.principal);
       expect(slot.repeated, isTrue);
+      expect(slot.wrapped, isFalse);
       expect(slot.dartType, 'IamPrincipal');
     });
 
@@ -1640,7 +1642,7 @@ appwrite/appwrite:
       expect(r.errors, isEmpty);
       final list = r.byResource['google_y_topic_iam_binding']!['members']!;
       expect(list.principal, isTrue);
-      expect(list.dartType, 'TfArg<List<AppwritePermission>>');
+      expect(list.dartType, 'List<AppwritePermission>');
       expect(
         list.import,
         "import '../auth/appwrite_permission.dart' show AppwritePermission;",

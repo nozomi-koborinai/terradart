@@ -116,6 +116,30 @@ void main() {
     );
   });
 
+  test('a list of references turning into a plain list is breaking', () {
+    MigrateSlot networks({required bool wrapped}) => MigrateSlot(
+      tfName: 'networks',
+      dartName: 'networks',
+      kind: MigrateSlotKind.reference,
+      required: false,
+      repeated: true,
+      wrapped: wrapped,
+      dartType: 'GoogleComputeNetwork',
+      attribute: 'id',
+    );
+    expect(
+      breaking(
+        manifest(slots: [networks(wrapped: true)]),
+        manifest(slots: [networks(wrapped: false)]),
+      ),
+      [
+        'changed slot:terradart_google:GooglePubsubTopic.networks: '
+            'reference|GoogleComputeNetwork||repeated → '
+            'reference|GoogleComputeNetwork||repeated|bare',
+      ],
+    );
+  });
+
   test('an optional slot turning required is breaking', () {
     expect(
       breaking(

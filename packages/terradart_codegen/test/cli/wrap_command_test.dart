@@ -1579,15 +1579,17 @@ paramOrder: [name, mode, kind, regions, grants, settings]
       },
     );
 
-    test('on: a list of strings takes an EnumList', () async {
+    test('on: a list of strings is a List whose enum has allOf', () async {
       final (code, _) = await wrap(providerEnums: true);
       expect(code, CliExitCodes.success);
       final src = emitted();
-      expect(src, contains('EnumList<XThingRegions>? regions'));
-      expect(src, contains('required EnumList<XThingGrants> grants'));
+      expect(src, contains('List<XThingRegions>? regions'));
+      expect(src, contains('required List<XThingGrants> grants'));
       expect(src, contains("TfArgLiteral('WNAM')"));
-      expect(src, contains("'regions': ?regions,"));
-      expect(src, contains("'grants': grants,"));
+      expect(src, contains("'regions': ?regions?.encode(),"));
+      expect(src, contains("'grants': grants.encode(),"));
+      expect(src, contains('XThingRegions.allOf(TfArg<List<String>> whole)'));
+      expect(src, isNot(contains('XThingMode.allOf(')));
     });
 
     test('a hint file at another release fails closed (E405)', () async {

@@ -76,7 +76,7 @@ final class _GoogleDataSourceStack implements CoverageStackGenerator {
     final unplaceable = <String, String>{};
 
     for (final file in files) {
-      final src = readWrapperSource(file);
+      final src = file.readAsStringSync();
       final classMatch = RegExp(
         r'final class (\w+)\s+extends Data \{',
       ).firstMatch(src);
